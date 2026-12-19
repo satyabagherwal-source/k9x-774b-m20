@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T15:36:10.542Z",
-  "total_verified_learnings": 9364,
+  "last_updated": "2026-12-19T15:56:12.363Z",
+  "total_verified_learnings": 9365,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38393,
+  "total_items": 38415,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -230126,8 +230126,8 @@
       "slug": "sceneview-sceneview",
       "platform": "github",
       "source_url": "https://github.com/sceneview/sceneview",
-      "source_version": "d31d7096",
-      "content_hash": "94beb5c6a6d8bec42865a66db64418b5d9c230fd0140bdabe2b652b3306c64b0",
+      "source_version": "9305a77c",
+      "content_hash": "37ed5fd1b710f874191035dcb15e7b497322e95004b42d4d9a3f45054b05f57a",
       "dossier_path": "07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
       "promoted_rules": [
@@ -230180,6 +230180,11 @@
           "number": 14315,
           "title": "SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15003,
+          "title": "changing depthMode on a running session no longer crashes ARCore",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230187,7 +230192,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T04:53:44.288Z",
+      "verified_at": "2026-12-19T15:53:21.417Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230241,10 +230246,10 @@
       "relative_path": "08_VERIFICATION/sceneview-sceneview-verification-protocol-empirical-defect-shield-for-sceneview-.md",
       "title": "Verification Protocol: Empirical Defect Shield for sceneview/sceneview",
       "repository": "sceneview/sceneview",
-      "source_version": "d31d7096",
-      "content_hash": "3a958402357daa76305905da78687038de7988fe6f8aba36854a479a9deaf8f4",
+      "source_version": "9305a77c",
+      "content_hash": "bf09c3add0fa9f6298e0b032f1576b585a613ba478c425bea6bcb8a9823fb7be",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:53:45.679Z"
+      "persisted_at": "2026-12-19T15:53:23.219Z"
     },
     "learn-github-higress-group-higress": {
       "learning_id": "learn-github-higress-group-higress",
@@ -230822,9 +230827,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sceneview-sceneview-learnings",
       "repository": "sceneview-sceneview-learnings",
       "source_version": "HEAD",
-      "content_hash": "6eaa2de66674c2f0ec8082c6f960fbff416c9349733cbcbb2c0de0a61324554c",
+      "content_hash": "11c4f494c46a76a8bf481e9c34d81cf163f42706fb9e5ed6f72e7b22e896ee0e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:53:59.617Z"
+      "persisted_at": "2026-12-19T15:56:12.363Z"
     },
     "candidate_directive-mcp-server-preserve-proxy-tool-input-schemas": {
       "item_id": "candidate_directive-mcp-server-preserve-proxy-tool-input-schemas",
@@ -234932,16 +234937,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-      "content_hash": "99b5776e237f7472c102bb1cd7c39455ea8db89afe0199adcc4abe30c28e2bce",
+      "content_hash": "1d24df391595d497fcefc67d7db2d30520ced8a17d3000ec16fe2d8f3837923b",
       "dossier_path": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 15006,
+          "title": "Invariant Sinkhorn Iteration Clamping for Extreme-Context Hyper-Connections",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15007,
+          "title": "Multi-Token Prediction (MTP) Speculative Truncation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T00:36:13.073Z",
+      "verified_at": "2026-12-19T15:55:19.617Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238071,8 +238087,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "8207bb8c",
-      "content_hash": "353fa4cc647c325025b2aaf4821883e06b50b9a66748a78fe8d98744e440817f",
+      "source_version": "3f903542",
+      "content_hash": "e80a39f37b8e3a455abcde12a0636105d9bb98840e606150075b568997d76b82",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238775,6 +238791,11 @@
           "number": 14980,
           "title": "Draft NUC 238 State Output After Runs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15005,
+          "title": "Add training pair synthesis to ARC3 workbench",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238782,7 +238803,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T13:17:29.123Z",
+      "verified_at": "2026-12-19T15:53:31.504Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238824,10 +238845,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b62cf5d6",
-      "content_hash": "34fa0018bb92b89022119bdbfcbbcd48edc50a5248ef786e834973ed049cb508",
+      "source_version": "3f903542",
+      "content_hash": "f54bc9c69d5d5ce8c4289dfed3d0ee82c30b349d2914adab11c08d791bf57011",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T12:03:08.802Z"
+      "persisted_at": "2026-12-19T15:53:32.918Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238836,10 +238857,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "8207bb8c",
-      "content_hash": "971d305860f71bc27103072e5de9eb1e965b8a0f1e39c449fb114b20a3fa48ca",
+      "source_version": "3f903542",
+      "content_hash": "2f1ca1b5cb9a520a7918a8fcb07c72fc34223948972560040670b53903877388",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T13:17:31.098Z"
+      "persisted_at": "2026-12-19T15:53:33.323Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -250664,8 +250685,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "3a80b755",
-      "content_hash": "abf1d6289b8996209d3dea5efcd0aa51a7258d6a00b36af0e68b8d241e7bd6c2",
+      "source_version": "de803a1f",
+      "content_hash": "e1d585549c5fe000f2620bef015cd9b061a89ff08e0604df1631ebd8d7872480",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -250848,6 +250869,11 @@
           "number": 14786,
           "title": "State Machine Terminal Control Flow Signal Isolation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15004,
+          "title": "[CI] Address UI bundle size review comments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250855,7 +250881,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T10:38:44.324Z",
+      "verified_at": "2026-12-19T15:53:25.159Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250909,10 +250935,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "3a80b755",
-      "content_hash": "9ea3174ee00a86b0ba5cc75ba13de4da98ec381908bd8ba8b2aeb105ea0f1155",
+      "source_version": "de803a1f",
+      "content_hash": "29a905dd5fe3ac09dd520910937dad4b16a8bdc017e6464d21beb6e716d7d29e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T10:38:47.557Z"
+      "persisted_at": "2026-12-19T15:53:27.040Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -335762,10 +335788,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sceneview-sceneview-architecture-intelligence-sceneview-sceneview-core-invariant.md",
       "title": "Architecture Intelligence: sceneview/sceneview Core Invariants",
       "repository": "sceneview/sceneview",
-      "source_version": "8a3f4274",
-      "content_hash": "248265626be733c0f1b9537c7072526d5444929d1d3b0899bc6c28d9a8659a2b",
+      "source_version": "9305a77c",
+      "content_hash": "4dc36a12fa45c5750be456dfd8665f7a348d19d64590f39b9dcbdd919f80a76d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T06:27:57.893Z"
+      "persisted_at": "2026-12-19T15:53:22.793Z"
     },
     "rule-9738": {
       "learning_id": "rule-9738",
@@ -335825,9 +335851,9 @@
       "title": "Architecture Intelligence: sceneview-sceneview-learnings Core Invariants",
       "repository": "sceneview-sceneview-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc3823efe3e27e6ffcc33d6890abbd7658738f2e65c4f36a3b0fd15e175b15ba",
+      "content_hash": "f290bb9f10c2a0e16de6f79d5c27e24380c14b31fde28e9c3bf7bea2db92e123",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T06:28:10.559Z"
+      "persisted_at": "2026-12-19T15:56:11.878Z"
     },
     "rule-9739": {
       "learning_id": "rule-9739",
@@ -384232,10 +384258,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshery-meshery-quality-verification-intelligence-meshery-meshery-core-invariant.md",
       "title": "Quality & Verification Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "4b4ad12e",
-      "content_hash": "6776ebd4167080941016e8ede02b5f7fa00c7815b5b7f719fac2f2355f7fcfa9",
+      "source_version": "de803a1f",
+      "content_hash": "78918d431a560098c87de351f6b266ea34e2a843235e9b6894900b8a18d733f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T06:43:49.029Z"
+      "persisted_at": "2026-12-19T15:53:26.670Z"
     },
     "domain_intelligence-quality-verification-intelligence-meshery-meshery-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-meshery-meshery-learnings-core-invariants",
@@ -538854,6 +538880,303 @@
       "content_hash": "2368b95f3fd27d98e71fd51a4cabd2694867fe7aa8924c9c23d9efe449f8d57a",
       "domain_letter": "K",
       "persisted_at": "2026-12-19T15:36:06.079Z"
+    },
+    "learn-github-mahmud0808-teledrive": {
+      "learning_id": "learn-github-mahmud0808-teledrive",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Mahmud0808/TeleDrive",
+      "repository": "Mahmud0808/TeleDrive",
+      "slug": "mahmud0808-teledrive",
+      "platform": "github",
+      "source_url": "https://github.com/Mahmud0808/TeleDrive",
+      "source_version": "5126d7db",
+      "content_hash": "d32560b1168e874c5ba8d6b8fc73eb6ee8f85b041d1dc43e51856826cf4d5e2a",
+      "dossier_path": "07_PROJECT_LEARNING/mahmud0808-teledrive-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/mahmud0808-teledrive-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15002,
+          "title": "Render Markdown with the mikepenz renderer",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-19T15:53:15.991Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15002": {
+      "learning_id": "rule-15002",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15002,
+      "title": "Render Markdown with the mikepenz renderer",
+      "source_url": "https://github.com/Mahmud0808/TeleDrive",
+      "source_version": "5126d7db",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T15:53:15.991Z"
+    },
+    "candidate_directive-render-markdown-with-the-mikepenz-renderer": {
+      "item_id": "candidate_directive-render-markdown-with-the-mikepenz-renderer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MC9L-render-markdown-with-the-mikepenz-renderer.md",
+      "title": "Render Markdown with the mikepenz renderer",
+      "repository": "mahmud0808-teledrive-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a56f09437fa0923d783ee355b3555660f157fd750b93dabe87fcacba8b03d7a0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T15:55:26.746Z"
+    },
+    "domain_intelligence-design-intelligence-mahmud0808-teledrive-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-mahmud0808-teledrive-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-mahmud0808-teledrive-design-intelligence-mahmud0808-teledrive-core-invariants.md",
+      "title": "Design Intelligence: Mahmud0808/TeleDrive Core Invariants",
+      "repository": "Mahmud0808/TeleDrive",
+      "source_version": "5126d7db",
+      "content_hash": "a7c7662deebf3931bcab250159c03ef3293a6702745888d43bb5ced45ff5ed58",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-19T15:53:17.393Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mahmud0808-teledrive": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mahmud0808-teledrive",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mahmud0808-teledrive-verification-protocol-empirical-defect-shield-for-mahmud080.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Mahmud0808/TeleDrive",
+      "repository": "Mahmud0808/TeleDrive",
+      "source_version": "5126d7db",
+      "content_hash": "a0ff68408861f231d9520540d958916550f8406af7131245a5407eaa6841244e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T15:53:17.876Z"
+    },
+    "rule-15003": {
+      "learning_id": "rule-15003",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15003,
+      "title": "changing depthMode on a running session no longer crashes ARCore",
+      "source_url": "https://github.com/sceneview/sceneview",
+      "source_version": "9305a77c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T15:53:21.417Z"
+    },
+    "candidate_directive-changing-depthmode-on-a-running-session-no-longer-crashes-arcore": {
+      "item_id": "candidate_directive-changing-depthmode-on-a-running-session-no-longer-crashes-arcore",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JOA6-changing-depthmode-on-a-running-session-no-longer-crashes-arcore.md",
+      "title": "changing depthMode on a running session no longer crashes ARCore",
+      "repository": "sceneview/sceneview",
+      "source_version": "9305a77c",
+      "content_hash": "46fad16299d83b6f891bebc6fb778843396037f4b06dd302b7520f910182ad4a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T15:53:22.352Z"
+    },
+    "rule-15004": {
+      "learning_id": "rule-15004",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15004,
+      "title": "[CI] Address UI bundle size review comments",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "de803a1f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T15:53:25.159Z"
+    },
+    "candidate_directive-ci-address-ui-bundle-size-review-comments": {
+      "item_id": "candidate_directive-ci-address-ui-bundle-size-review-comments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JR8X-ci-address-ui-bundle-size-review-comments.md",
+      "title": "[CI] Address UI bundle size review comments",
+      "repository": "meshery/meshery",
+      "source_version": "de803a1f",
+      "content_hash": "d1da30e5e08ab9a9feb6c6da4d38f3e978154c2236190936efc58c7cb71fdca1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T15:53:26.194Z"
+    },
+    "rule-15005": {
+      "learning_id": "rule-15005",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15005,
+      "title": "Add training pair synthesis to ARC3 workbench",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "3f903542",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T15:53:31.504Z"
+    },
+    "candidate_directive-add-training-pair-synthesis-to-arc3-workbench": {
+      "item_id": "candidate_directive-add-training-pair-synthesis-to-arc3-workbench",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JW3C-add-training-pair-synthesis-to-arc3-workbench.md",
+      "title": "Add training pair synthesis to ARC3 workbench",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "3f903542",
+      "content_hash": "a93fe673e22715b893e8d43b7c0d75f934d3bcc466e17b530c6e8fd4c28dc92d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T15:53:32.473Z"
+    },
+    "rule-15006": {
+      "learning_id": "rule-15006",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15006,
+      "title": "Invariant Sinkhorn Iteration Clamping for Extreme-Context Hyper-Connections",
+      "source_url": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
+      "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T15:55:19.617Z"
+    },
+    "rule-15007": {
+      "learning_id": "rule-15007",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15007,
+      "title": "Multi-Token Prediction (MTP) Speculative Truncation Invariant",
+      "source_url": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
+      "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T15:55:19.617Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-i": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-venastine-research-xing4-0-29b-a4b-gguf-quality-verification-intelligence-ven.md",
+      "title": "Quality & Verification Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
+      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
+      "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
+      "content_hash": "cfa938061e8bdedfc3be630351da7d1e8df3bbc7c7517e6505c8d31d72eff639",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T15:55:21.024Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-venastine-research-xing4-0-29b": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-venastine-research-xing4-0-29b",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-venastine-research-xing4-0-29b-a4b-gguf-verification-protocol-empirical-defec.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Venastine-Research/Xing4.0-29B-A4B-GGUF",
+      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
+      "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
+      "content_hash": "20f551f28217835c0a00c89a71ed94c41970e4c45b9f2c9730136b1106a25e46",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T15:55:21.494Z"
+    },
+    "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mahmud0808-teledrive-learnings-content-information-intelligence-mahmud0808-teled.md",
+      "title": "Content & Information Intelligence: mahmud0808-teledrive-learnings Core Invariants",
+      "repository": "mahmud0808-teledrive-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6d44b9b0894ab70302951abe7badb3535c1780277c47d5052df6ef978b75e25c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T15:55:27.184Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mahmud0808-teledrive-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mahmud0808-teledrive-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mahmud0808-teledrive-learnings-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mahmud0808-teledrive-learnings",
+      "repository": "mahmud0808-teledrive-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3357ff8c5a44556fd0978568cb93cb1d0cca94791064167fcb3a9f23a480bbe7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T15:55:27.537Z"
+    },
+    "candidate_directive-invariant-sinkhorn-iteration-clamping-for-extreme-context-hyper-connections": {
+      "item_id": "candidate_directive-invariant-sinkhorn-iteration-clamping-for-extreme-context-hyper-connections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N5NH-invariant-sinkhorn-iteration-clamping-for-extreme-context-hyper-connections.md",
+      "title": "Invariant Sinkhorn Iteration Clamping for Extreme-Context Hyper-Connections",
+      "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b9ddeaafa0e3d812feddff6b42dc6c303632988e7fb4cb84c2fc9f41b8777f19",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T15:56:04.831Z"
+    },
+    "candidate_directive-multi-token-prediction-mtp-speculative-truncation-invariant": {
+      "item_id": "candidate_directive-multi-token-prediction-mtp-speculative-truncation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N5NI-multi-token-prediction-mtp-speculative-truncation-invariant.md",
+      "title": "Multi-Token Prediction (MTP) Speculative Truncation Invariant",
+      "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d761fa214c399010c1947a8441ec315f784d9274d47fb90657db54e900fd0c35",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T15:56:05.353Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-lea": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-lea",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-quality-verification-intell.md",
+      "title": "Quality & Verification Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
+      "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "81a74ddabd774e5fa0835357fe3863f3c17ecd8afd735a535ac94c4c4f1d38f2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T15:56:05.855Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-venastine-research-xing4-0-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-venastine-research-xing4-0-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-verification-protocol-empir.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
+      "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ac1b3450772e5ad85500f95af5065abb2d9f08e1e0aefc3d4baf7267fc72dc3a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T15:56:06.260Z"
+    },
+    "candidate_directive-ar-changing-depthmode-on-a-running-session-no-longer-crashes-arcore": {
+      "item_id": "candidate_directive-ar-changing-depthmode-on-a-running-session-no-longer-crashes-arcore",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N9SJ-ar-changing-depthmode-on-a-running-session-no-longer-crashes-arcore.md",
+      "title": "ar): changing depthMode on a running session no longer crashes ARCore",
+      "repository": "sceneview-sceneview-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b151316866281fefa4951ec7d52268500339c44b80822e0618ac661d56b12f3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T15:56:10.211Z"
     }
   },
   "ai-builder-brain": {

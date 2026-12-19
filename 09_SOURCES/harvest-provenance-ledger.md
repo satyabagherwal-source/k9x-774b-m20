@@ -20399,3 +20399,9 @@ Every entry in this ledger must capture:
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `4ce3ff11` | Multi-dimensional audit evidence | 2026-12-19T15:14:01.528Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `41fb8241` | Multi-dimensional audit evidence | 2026-12-19T15:34:41.282Z |
 | `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-19T15:35:58.600Z |
+| `learn-github-mahmud0808-teledrive` | `https://github.com/Mahmud0808/TeleDrive` | `5126d7db` | Multi-dimensional audit evidence | 2026-12-19T15:53:16.525Z |
+| `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `9305a77c` | Multi-dimensional audit evidence | 2026-12-19T15:53:21.866Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `de803a1f` | Multi-dimensional audit evidence | 2026-12-19T15:53:25.683Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3f903542` | Multi-dimensional audit evidence | 2026-12-19T15:53:32.012Z |
+| `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-12-19T15:55:20.154Z |
+| `learn-dom-d-6497651a` | `project://hf-venastine-research-xing4.0-29b-a4b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md` | 2026-12-19T15:56:04.237Z |

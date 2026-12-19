@@ -1075,8 +1075,8 @@
     "sourceUrl": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
     "sourceVersion": "hf-venastine-research-xing4.0-29b-a4b-gguf",
     "license": "Open-Source",
-    "contentHash": "99b5776e237f7472c102bb1cd7c39455ea8db89afe0199adcc4abe30c28e2bce",
-    "lastHarvestedAt": "2026-12-14T00:36:13.426Z",
+    "contentHash": "1d24df391595d497fcefc67d7db2d30520ced8a17d3000ec16fe2d8f3837923b",
+    "lastHarvestedAt": "2026-12-19T15:55:20.154Z",
     "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf"
   },
   "hf-naiveai-naive-n0.5-flash": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "8207bb8c",
+    "sourceVersion": "3f903542",
     "license": "Apache-2.0",
-    "contentHash": "353fa4cc647c325025b2aaf4821883e06b50b9a66748a78fe8d98744e440817f",
-    "lastHarvestedAt": "2026-12-19T13:17:29.600Z",
+    "contentHash": "e80a39f37b8e3a455abcde12a0636105d9bb98840e606150075b568997d76b82",
+    "lastHarvestedAt": "2026-12-19T15:53:32.012Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "3a80b755",
+    "sourceVersion": "de803a1f",
     "license": "Apache-2.0",
-    "contentHash": "abf1d6289b8996209d3dea5efcd0aa51a7258d6a00b36af0e68b8d241e7bd6c2",
-    "lastHarvestedAt": "2026-12-18T10:38:44.807Z",
+    "contentHash": "e1d585549c5fe000f2620bef015cd9b061a89ff08e0604df1631ebd8d7872480",
+    "lastHarvestedAt": "2026-12-19T15:53:25.683Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -12253,10 +12253,10 @@
     "repository": "sceneview/sceneview",
     "platform": "github",
     "sourceUrl": "https://github.com/sceneview/sceneview",
-    "sourceVersion": "d31d7096",
+    "sourceVersion": "9305a77c",
     "license": "Apache-2.0",
-    "contentHash": "94beb5c6a6d8bec42865a66db64418b5d9c230fd0140bdabe2b652b3306c64b0",
-    "lastHarvestedAt": "2026-12-16T04:53:44.676Z",
+    "contentHash": "37ed5fd1b710f874191035dcb15e7b497322e95004b42d4d9a3f45054b05f57a",
+    "lastHarvestedAt": "2026-12-19T15:53:21.866Z",
     "learningId": "learn-github-sceneview-sceneview"
   },
   "hf-tencent-qwen3.8-27b-dspine-b16": {
@@ -15128,5 +15128,15 @@
     "contentHash": "d75d0bab51c13a02dbb6228199946a104e4f408f9b446ac9b63bfd189e17365d",
     "lastHarvestedAt": "2026-12-19T14:17:58.574Z",
     "learningId": "learn-github-mvanhorn-last30days-skill"
+  },
+  "mahmud0808-teledrive": {
+    "repository": "Mahmud0808/TeleDrive",
+    "platform": "github",
+    "sourceUrl": "https://github.com/Mahmud0808/TeleDrive",
+    "sourceVersion": "5126d7db",
+    "license": "Apache-2.0",
+    "contentHash": "d32560b1168e874c5ba8d6b8fc73eb6ee8f85b041d1dc43e51856826cf4d5e2a",
+    "lastHarvestedAt": "2026-12-19T15:53:16.525Z",
+    "learningId": "learn-github-mahmud0808-teledrive"
   }
 }

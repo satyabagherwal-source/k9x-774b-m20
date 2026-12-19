@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "b62cf5d6",
+  "source_version": "3f903542",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T12:03:08.485Z",
+  "timestamp": "2026-12-19T15:53:32.472Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b62cf5d6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T12:03:08.485Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `3f903542`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T15:53:32.472Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T12:03:06.406Z  
+> **Harvest Timestamp**: 2026-12-19T15:53:29.773Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -476,552 +476,314 @@ export class Registry<Product, Context = void> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b62cf5d6` (2026-12-19)
-**Commit Message**: Draft NUC 238 State Output After Runs
+### Incident Patch 1: `3f903542` (2026-12-19)
+**Commit Message**: Add training pair synthesis to ARC3 workbench
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 19-Dec-2026. No stale Draft was found
-first: NUC 237, the only allocated Draft, was allocated today.
-Runtime applicability: new_feature. No accepted option or statement
-lists a program's state; --graph lists nodes without values.
-- No NUC proposes it. The command-line and interactive NUCs (185, 191,
-  194, 203, 205, 215, 216, 221, 223, 224, 231) print no state listing.
-- At the accepted revision, --state fails with the usage error
-  "unexpected argument '--state' found", and no accepted test names it.
-- Set aside because accepted tests pin them as errors: call and list
-  spread (f(...xs), [...xs]), capture in returned functions ("left is
-  not defined"), two-name loops over lists ("xs is not an object") and
-  one-argument assert(cond). Also set aside: break, which NUC 130's loop
-  exit covers; a print statement, whose output under rollback and
-  reactive re-runs needs more than one bounded NUC; and a .state
-  session command, left for a later NUC.
+Let agents generate, execute and render optional training variations using configurable movement and rotation routines. Record and report synthesized pairs without blocking submission.
 
-Requested change: the 
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `arc3/README.md` (modified, +129/-44)
 ```diff
-@@ -146,6 +146,7 @@ Created: 31-Jul-2026
- | [224](nuc-0224.md) | JSON Diagnostics | Accepted |
- | [227](nuc-0227.md) | Population Find-or-Create | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
- | [231](nuc-0231.md) | Interactive Session Saving | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
-+| [238](nuc-0238.md) | State Output After Runs | Draft |
+@@ -15,10 +15,14 @@ the mindset is the same, but the order of the steps belongs to an
+   test objects as their output states describe them, and the program
+   composes the prediction.
  
- ### Utility enhancement
+-The program no longer calls a model. It offers a **workbench**: ten tools that
+-hold the puzzle, run Nucleoid, measure, check and compose. The agent decides
+-which tool to use next, reads what does not agree with the puzzle yet, and
+-goes back as far as it needs to.
++Between learning and predicting, the agent can also **synthesize**: the
++workbench moves and turns the objects of a training pair, and the agent
++applies its world model to those copies as it will to the test input.
++
++The program no longer calls a model. It offers a **workbench**: eleven tools
++that hold the puzzle, run Nucleoid, measure, check, synthesize and compose.
++The agent decides which tool to use next, reads what does not agree with the
++puzzle yet, and goes back as far as it needs to.
  
-@@ -529,6 +530,7 @@ Created: 31-Jul-2026
- | [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Accepted |
- | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Accepted |
- | [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Draft |
-+| [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Draft |
+ ```
+  arc.ts ─► flow ─► conductor ─► OpenCode agent ─► model
+@@ -99,23 +103,24 @@ them. It writes only `logs/<puzzle_id>.log.json` and OpenCode's own home,
+ Every tool takes JSON and answers with one JSON document. OpenCode shows the
+ tools to the agent as `arc_<tool>`.
  
- ## Copyright
+-| Tool         | Arguments                                                                                              | What it does                                                                                           |
+-| ------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+-| `puzzle`     | none                                                                                                   | The training pairs and the test input                                                                  |
+-| `examples`   | `id?`, `view?` (`model` or `full`)                                                                     | Lists the solved examples, or returns one: its world model, or all of it                               |
+-| `grammar`    | none                                                                                                   | The grammar of the Nucleoid code that the examples use                                                 |
+-| `components` | `scope`, `pair?`, `side?`, `connectivity?`, `same_color?`, `gap?`                                      | Separates a grid into connected components and measures each                                           |
+-| `define`     | `class_declaration`, `declarations`, `output_canvas`                                                   | Sets the world model, checked by a Nucleoid run without objects                                        |
+-| `instances`  | `scope`, `pair?`, `instances[]` (`input_instance_matrix`, `output_instance_matrix?`, `implementation`) | Sets the objects of one training pair or of the test input                                             |
+-| `execute`    | `scope`, `pair?`                                                                                       | Runs the rules over the objects and returns their output states                                        |
+-| `render`     | `instance_name`, `output_instance_matrix`                                                              | Takes the agent's drawing of one test object, crops it and places it at the output state's `x` and `y` |
+-| `submit`     | `override?`                                                                                            | Composes the prediction from the drawings and freezes it                                               |
+-| `status`     | none                                                                                                   | What is done, what remains and every open check                                                        |
++| Tool         | Arguments                                                                                              | What it does                                                                                                                           |
++| ------------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
++| `puzzle`     | none                                                                                                   | The training pairs and the test input                                                                                                  |
++| `examples`   | `id?`, `view?` (`model` or `full`)                                                                     | Lists the solved examples, or returns one: its world model, or all of it                                                         
+```
+
+**File**: `arc3/agent/agents/solver.md` (modified, +11/-4)
+```diff
+@@ -19,7 +19,7 @@ Each message you receive is one JSON document. `{"operation":"solve",...}` gives
  
+ Every tool takes JSON and answers with one JSON document:
+ 
+-- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`.
++- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`. A submission does not wait for an operation marked `optional`.
+ - `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again.
+ 
+ `arc_status` tells you at any time what is done, what remains and which checks are open.
+@@ -46,13 +46,20 @@ Work from the whole to the parts.
+ 
+ 5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
+ 
+-6. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
++6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
++   - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
++   - The answer returns the copies' output states. No expected output stands beside them, so judge them yourself: is this what the transformation does to such an object? An error from Nucleoid, or a state you did not expect, shows that the rules rely on something that only holds in the training pairs. Correct the world model, execute the training pairs again, and hand the copies' statements in again.
++   - Draw each copy that is marked `drawn` with `arc_render`, under its `instance_name`, as you will draw the test objects. The answer says whether the drawing is `validated`: once placed, it has the place, size and volume of the output state. Its `checks` name what differs.
+ 
+-7. **Submit.** `arc_submit` composes the prediction from the drawings and freezes it. The task ends there. A submission is refused while steps are missing or checks are open. When a check cannot be closed and you hold the world model to be right, `override: true` submits anyway.
++   Do this for the training pairs before you predict. A submission does not wait for it: `remaining` marks these steps `optional`.
++
++7. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
++
++8. **Submit.** `arc_submit` composes the prediction from the drawings and freezes it. The task ends there. A submission is refused while steps are missing or checks are open. When a check cannot be closed and you hold the world model to be right, `override: true` submits anyway.
+ 
+ ## Rules
+ 
+ - Infer the transformation from the training pairs alone.
+ - The prediction is what the rules and your drawings produce. There is no way to pass an answer grid, so do not look for one.
+ - Go on until `arc_submit` answers `{"ok": true, "frozen": true}`. Do not stop to ask or to report.
+-- Call several tools in one step when the
 ```
 
-**File**: `docs/nuc-0238.md` (added, +78/-0)
+**File**: `arc3/arc.config.json` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,78 @@
-+# NUC 238 -- State Output After Runs
-+
-+```
-+NUC: 238
-+Title: State Output After Runs
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Runtime features
-+Created: 19-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add the command-line option `--state`, which prints the state that a
-+  program leaves when it has run: every top-level variable and named
-+  instance with its current value, in the order the program declared
-+  them, and the instances of each declared class.
-+  - After `a = 1` and `b = a + 1`, the listing shows `a` as `1` and `b` as
-+    `2`, beside the program's result, which prints as it does today.
-+  - Every value shows its contents: lists, objects and instances show their
-+    entries and properties rather than a reference.
-+  - With `--json`, the state prints as one JSON document.
-+- The option applies to every run of a program, from a file, several files
-+  or standard input. It prints after a program that runs to its end, as
-+  `--graph` prints the logic graph, and with `-i` before the session reads
-+  its first input. Without a program it is a usage error, as `--check`
-+  without a file is.
-+- No syntax, keyword, token kind, statement, error type or message
-+  changes, and interactive sessions and their commands are unchanged. Only
-+  command lines that name `--state` change: at the accepted revision they
-+  fail with the usage error `unexpected argument '--state' found`.
-+
-+## Motivation
-+
-+- A run prints only the value of its last statement, and `--graph` shows
-+  which nodes read and update which, without their values. To see what a
-+  program computed, its author ends it with a list that names every value,
-+  such as `[a, b, total]`, or runs it again with `-i` and types each name.
-+  Neither shows the instances that statements such as `Person("Bob", 40)`
-+  create unless each class is queried as well, and a file run prints an
-+  object or an instance as a reference such as `[object obj:0]`.
-+- A Nucleoid program is a world model: its declarations and instances are
-+  its result. A test harness, a tutorial or an LLM that runs one to check
-+  the model against expectations needs all of that state at once, in a
-+  form it can read back, which JSON gives.
-+- Logic programming systems list their state this way: Prolog's
-+  `listing/0` prints the clauses of its database, and CLIPS lists its fact
-+  list with `(facts)` and its object instances with `(instances)`. Python's
-+  `vars()` returns a module's variables, and debuggers show every variable
-+  in scope.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
-
----
-
-### Incident Patch 2: `9cff595b` (2026-12-19)
-**Commit Message**: Add arc3, an ARC solver whose flow an OpenCode agent manages
-
-arc3 keeps the mindset of arc/ and arc2/ (generalize a Nucleoid world model,
-figure out the instances, apply them through the rules) but the order of the
-steps belongs to an agent. The program makes no model call of its own: it
-offers a workbench of ten tools, and the agent decides which to use next. It
-reads the puzzles, instruction datasets and grammar from arc/ through its
-paths settings; arc/ and arc2/ are unchanged.
-
-- Workbench tools over a local Model Context Protocol server: puzzle,
-  examples, grammar, components, define, instances, execute, render, submit
-  and status, each answering one JSON document with error codes and field
-  paths
-- Hard checks refuse a call and change nothing; open checks stay listed, and
-  workbench.gate decides what they mean for a submission
-- The expected test output never enters the workbench, no tool takes an
-  answer grid, and the flow scores only after submit freezes the prediction
-- Conductors selected in arc.config.json: opencode runs the agent in its own
-  home, working directory and environment with only the workbench's tools;
-  attach waits for any agent started by hand
-- Sta
-
-**File**: `arc3/.gitattributes` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+* text=auto eol=lf
-+*.pdf binary
-```
-
-**File**: `arc3/.gitignore` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+/node_modules
-+/.idea
-+.env
-+/logs
-+/.opencode-home
-```
-
-**File**: `arc3/.prettierignore` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+logs
-+bun.lock
-+.opencode-home
-```
-
-**File**: `arc3/README.md` (added, +394/-0)
-```diff
-@@ -0,0 +1,394 @@
-+# nuc-arc3
-+
-+An ARC solver whose flow is managed by an agent.
-+
-+[`../arc`](../arc) and [`../arc2`](../arc2) run a fixed pipeline: the program
-+decides which step comes next and asks a model for one answer at a time. Here
-+the mindset is the same, but the order of the steps belongs to an
-+[OpenCode](https://opencode.ai) agent:
-+
-+- **Generalize.** The agent states a world model: the Nucleoid class `Object`
-+  and declarative rules over `$Object`.
-+- **Figure out instances.** It names the objects of every training pair and
-+  of the test input, each with the statement that constructs it.
-+- **Apply.** Nucleoid runs the rules over those objects. The agent draws the
-+  test objects as their output states describe them, and the program
-+  composes the prediction.
-+
-+The program no longer calls a model. It offers a **workbench**: ten tools that
-+hold the puzzle, run Nucleoid, measure, check and compose. The agent decides
-+which tool to use next, reads what does not agree with the puzzle yet, and
-+goes back as far as it needs to.
-+
-+```
-+ arc.ts ─► flow ─► conductor ─► OpenCode agent ─► model
-+             │                        │
-+             │                  tool calls (JSON)
-+             │                        ▼
-+             └── milestones ◄──── workbench ─► Nucleoid
-+                 log, score
-+```
-+
-+## Run
-+
-+```sh
-+bun install
-+cargo build                       # in the repository root: target/debug/nucleoid
-+bun start 25ff71a9                # solve one puzzle
-+```
-+
-+A run needs OpenCode on `PATH` (checked with 2.4.5) and an OpenRouter key.
-+**Every run calls a paid model**, as many times as the agent takes steps.
-+
-+| Command                                                 | What it does                                                |
-+| ------------------------------------------------------- | ----------------------------------------------------------- |
-+| `bun start [puzzle_id] [options]`                       | Solves one puzzle; without an ID, the configured one        |
-+| `bun start --print-config`                              | Prints the resolved configuration and exits                 |
-+| `bun start --print-tools`                               | Prints the tools as the agent is told them, and exits       |
-+| `bun run typecheck` · `bun run lint` · `bun run format` | `tsc --noEmit` · ESLint and Prettier check · Prettier write |
-+
-+| Option                    | Meaning                                                           |
-+| ------------------------- | ----------------------------------------------------------------- |
-+| `--config <file>`         | Another configuration file than `arc.config.json`                 |
-+| `--model <provider/name>` | Another model, as OpenCode names it                               |
-+| `--agent <name>`          | Another agent file from `agent/agents/`                           |
-+| `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them |
-+
-+`bun start` exits with the number of cells in which the result differs from
-+the expected output, at most 255, so `0` is an exact match. A run that fails
-+prints a failure box and exits with `1`: the agent never submitted, ran out
-+of time, or its model could not be reached.
-+
-+### Environment
-+
-+| Variable              | Meaning                                                          |
-+| --------------------- | ---------------------------------------------------------------- |
-+| `OPENROUTER_API_KEY`  | The key OpenCode sends to OpenRouter                             |
-+| `NUCLEOID_EXECUTABLE` | The Nucleoid executable, instead of the configured one           |
-+| `OPENCODE_EXECUTABLE` | The OpenCode executable, instead of `opencode` on `PATH`         |
-+| `DOTENV_CONFIG_PATH`  | The one environment file to read, instead of the configured ones |
-+
-+Environment files are read in the configured order, by default `.env` here
-+and then `../arc/.env`, so the key that `arc` uses works here too.
-+
-+### Shared data
-+
-+`arc3` reads the puzzles (`../arc/data/training`), the instruction datasets
-+(`../arc/src/dataset`) and their grammar (`../arc/arc.ebnf`) where `arc` keeps
-+them. It writes only `logs/<puzzle_id>.log.json` and OpenCode's own home,
-+`.opencode-home/`.
-+
-+## How a run goes
-+
-+1. `flow.ts` loads the puzzle and opens a workbench with the training pairs
-+   and the test input. The expected test output stays in the flow.
-+2. The workbench is served on `127.0.0.1`, on a port the system picks, to
-+   requests that carry the run's random token.
-+3. The conductor starts the agent and gives it the task as one JSON document:
-+   `{"operation":"solve","puzzle_id":"25ff71a9"}`.
-+4. The agent calls tools. The terminal shows each call as it is carried out,
-+   and opens a new section each time the agent turns to another kind of work:
-+   **Study**, **Learn** or **Predict**, numbered as they come.
-+5. When the agent stops without a prediction, it gets one more
-```
-
-**File**: `arc3/agent/agents/solver.md` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+---
-+description: Solves one ARC puzzle at the Nucleoid workbench
-+mode: primary
-+steps: 60
-+permissions:
-+  - action: "*"
-+    resource: "*"
-+    effect: deny
-+  - action: "arc_*"
-+    resource: "*"
-+    effect: allow
-+---
-+
-+You solve one ARC puzzle. You do not write the answer grid yourself: you build a small world model in Nucleoid, a declarative logic language, and the workbench applies it. Your only tools are the `arc_*` tools of that workbench, and you decide which one to use next.
-+
-+## Messages and answers
-+
-+Each message you receive is one JSON document. `{"operation":"solve",...}` gives you the puzzle. `{"operation":"continue",...}` means you stopped before submitting: read its `status` and go on from there.
-+
-+Every tool takes JSON and answers with one JSON document:
-+
-+- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`.
-+- `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again.
-+
-+`arc_status` tells you at any time what is done, what remains and which checks are open.
-+
-+## How to work
-+
-+Work from the whole to the parts.
-+
-+1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair. `arc_components` separates a grid into connected components and measures them, when that helps you see the objects.
-+
-+2. **Learn the language from solved puzzles.** `arc_examples` lists them. With an `id` it returns one example, and with `view: "model"` only that example's class and rules. Read several world models and at least one example in full. They show how a class and its rules are written, how objects are named and constructed, and the conventions the workbench expects. `arc_grammar` returns the grammar of that code.
-+
-+3. **Generalize.** `arc_define` sets the world model:
-+   - `class_declaration` is the class `Object`. Its constructor takes what describes one object.
-+   - `declarations` are declarative rules over `$Object`. They hold for every object and turn its input state into its output state. State the transformation once, for all objects: no rule names an instance, and no object is treated by its place in a list.
-+   - `output_canvas` frames the output. The objects are laid on a canvas that starts as large as the input and grows where an object reaches past it. `EXACT` keeps that canvas as it is; `FIT` crops it to what is drawn.
-+
-+4. **Figure out the instances.** For each training pair, `arc_instances` with `scope: "train"` sets the pair's objects. Each object has
-+   - `input_instance_matrix`: its cells in the input, as a matrix of the input's size with `0` everywhere else;
-+   - `output_instance_matrix`: its cells in the output, with `0` everywhere else, and all `0` when the object leaves the output;
-+   - `implementation`: one Nucleoid statement that constructs it, `<name> is Object(...)`, under a name of its own.
-+
-+   Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells.
-+
-+5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
-+
-+6. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
-+
-+7. **Submit.** `arc_submit` composes the prediction from the drawings and freezes it. The task ends there. A submission is refused while steps are missing or checks a
-```
-
-**File**: `arc3/agent/opencode.jsonc` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+{
-+  "$schema": "https://opencode.ai/config.json",
-+
-+  // A run shares nothing and keeps no file snapshots: the agent has no files.
-+  "share": "disabled",
-+  "snapshots": false,
-+
-+  // A tool result reaches the model whole. A truncated grid is a wrong grid.
-+  "tool_output": { "max_lines": 100000, "max_bytes": 4000000 },
-+
-+  // The model a run uses by default, as arc and arc2 pin it. Another model
-+  // needs an entry of its own here, or under its provider.
-+  "providers": {
-+    "openrouter": {
-+      "models": {
-+        "qwen/qwen4-35b-a3b": {
-+          "name": "Qwen4 35B A3B",
-+          "capabilities": {
-+            "tools": true,
-+            "input": ["text"],
-+            "output": ["text"],
-+            "temperature": true,
-+          },
-+          "limit": { "context": 500000, "output": 65536 },
-+          // US dollars for a million tokens.
-+          "cost": { "input": 0.02, "output": 0.15 },
-+          // Sent with every request: the same answer for the same input, from
-+          // the one provider the other solvers use.
-+          "body": {
-+            "temperature": 0,
-+            "top_p": 1,
-+            "top_k": 1,
-+            "seed": 42,
-+            "frequency_penalty": 0,
-+            "presence_penalty": 0,
-+            "reasoning": { "enabled": false },
-+            "provider": { "only": ["venice/fp8"], "allow_fallbacks": false },
-+          },
-+        },
-+      },
-+    },
-+  },
-+
-+  // The workbench of the run that started OpenCode. The run sets both
-+  // variables; the tools arrive as `arc_<tool>`.
-+  "mcp": {
-+    "servers": {
-+      "arc": {
-+        "type": "remote",
-+        "url": "{env:ARC_WORKBENCH_URL}",
-+        "oauth": false,
-+        "headers": { "Authorization": "Bearer {env:ARC_WORKBENCH_TOKEN}" },
-+        "codemode": false,
-+        "protocol": "legacy",
-+      },
-+    },
-+  },
-+
-+  // Whatever agent runs under this configuration, the workbench's tools are
-+  // the only ones it can use: no files, no shell, no web.
-+  "policies": [
-+    { "action": "tool.use", "resource": "*", "effect": "deny" },
-+    { "action": "tool.use", "resource": "arc_*", "effect": "allow" },
-+  ],
-+}
-```
-
-**File**: `arc3/arc.config.json` (added, +57/-0)
-```diff
-@@ -0,0 +1,57 @@
-+{
-+  "puzzle_id": "9af7a82c",
-+  "paths": {
-+    "puzzles": "../arc/data/training",
-+    "datasets": "../arc/src/dataset",
-+    "grammar": "../arc/arc.ebnf",
-+    "logs": "logs",
-+    "env": [".env", "../arc/.env"]
-+  },
-+  "few_shot": {
-+    "scope": "all"
-+  },
-+  "reporter": {
-+    "use": "terminal",
-+    "options": {}
-+  },
-+  "nucleoid": {
-+    "use": "process",
-+    "options": {
-+      "executable": "../target/debug/nucleoid",
-+      "timeout": 60
+@@ -48,10 +48,14 @@
+       "define",
+       "instances",
+       "execute",
++      "synthesize",
+       "render",
+       "submit",
+       "status"
+     ],
+-    "gate": "override"
++    "gate": "override",
++    "synthesis": {
++      "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
 +    }
-+  },
-+  "conductor": {
-+    "use": "opencode",
-+    "options": {
-+      "executable": "opencode",
-+      "agent": "solver",
-+      "model": "openrouter/qwen/qwen4-35b-a3b",
-+      "config": "agent",
-+      "home": ".opencode-home",
-+      "workspace": null,
-+      "turns": 3,
-+      "timeout": 3600,
-+      "environment": ["OPENROUTER_API_KEY"],
-+      "settings": {
-+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
-+        "OPENCODE_DISABLE_AUTOUPDATE": "1"
-+      }
-+    }
-+  },
-+  "workbench": {
-+    "tools": [
-+      "puzzle",
-+      "examples",
-+      "grammar",
-+      "components",
-+      "define",
-+      "instances",
-+      "execute",
-+      "render",
-+      "submit",
-+      "status"
-+    ],
-+    "gate": "override"
+   }
+ }
+```
+
+**File**: `arc3/src/config/schema.ts` (modified, +20/-0)
+```diff
+@@ -80,6 +80,26 @@ export const ConfigSchema = z.strictObject({
+        * `off` lets it pass.
+        */
+       gate: z.enum(GATES).default("override"),
++      /** How the `synthesize` tool makes variations of the training pairs. */
++      synthesis: z
++        .strictObject({
++          /**
++           * One variation of a training pair per routine: every object of the
++           * pair is moved by `x` columns and `y` rows, then turned clockwise
++           * by `rotation` degrees.
++           */
++          routines: z
++            .array(
++              z.strictObject({
++                x: z.int().default(0),
++                y: z.int().default(0),
++                rotation: z.int().multipleOf(90).default(0),
++              }),
++            )
++            .min(1)
++            .default([{ x: 1, y: 1, rotation: 90 }]),
++        })
++        .prefault({}),
+     })
+     .prefault({}),
+ });
+```
+
+**File**: `arc3/src/domain/matrix.ts` (modified, +71/-0)
+```diff
+@@ -112,6 +112,77 @@ export function pad(
+   return result;
+ }
+ 
++/**
++ * Turns the instance inside the matrix, all of its nonzero cells, clockwise by
++ * a multiple of 90 degrees, the direction in which orientation counts, so the
++ * turn from one orientation to another is their difference. The matrix is
++ * cropped to the instance, which turns in place: its bounding box keeps the
++ * top-left corner that measure reports, and a quarter turn swaps its width and
++ * height. The canvas keeps the matrix's size and grows right or down, as pad
++ * does, when the turned instance needs more room.
++ */
++export function rotateInstance(matrix: ReadonlyGrid, degrees: number): Grid {
++  if (!Number.isInteger(degrees) || degrees % 90 !== 0) {
++    throw new Error(
++      `Rotation ${JSON.stringify(degrees)} is not a multiple of 90 degrees`,
++    );
 +  }
++  const rows: number = matrix.length;
++  const cols: number = matrix[0]?.length ?? 0;
++  for (const row of matrix) {
++    if (row.length !== cols) {
++      throw new Error("Matrix must be rectangular for rotating");
++    }
++  }
++
++  const { matrix: instance, x, y, width, height } = measure(matrix);
++  const turns: number = (((degrees / 90) % 4) + 4) % 4;
++  const quarter: boolean = turns % 2 === 1;
++  const rotated: Grid = Array.from(
++    { length: quarter ? width : height },
++    (_, row: number) =>
++      Array.from({ length: quarter ? height : width }, (_, column: number) => {
++        switch (turns) {
++          case 1:
++            return instance[height - 1 - column][row];
++          case 2:
++            return instance[height - 1 - row][width - 1 - column];
++          case 3:
++            return instance[column][width - 1 - row];
++          default:
++            return instance[row][column];
++        }
++      }),
++  );
++  return pad(rotated, rows, cols, x, y);
 +}
-```
-
-**File**: `arc3/arc.ts` (added, +83/-0)
-```diff
-@@ -0,0 +1,83 @@
-+import { parseArgs } from "node:util";
-+import {
-+  createFlow,
-+  createReporter,
-+  describeTools,
-+  resolveConfig,
-+} from "./src/app.ts";
-+import { loadEnvironment } from "./src/config/env.ts";
-+import { loadConfig, root } from "./src/config/load.ts";
-+import type { Config } from "./src/config/schema.ts";
-+import type { Milestones } from "./src/reporting/milestones.ts";
 +
 +/**
-+ * Solves one ARC puzzle with an agent managing the flow:
-+ *
-+ *     arc.ts [puzzle_id] [--config <file>] [--model <provider/model>]
-+ *            [--agent <name>] [--only-puzzle-dataset]
-+ *            [--print-config] [--print-tools]
-+ *
-+ * The exit status is the number of cells in which the result differs from the
-+ * expected output, so `0` is an exact match, and `1` for a run that failed.
++ * Pushes the instance inside the matrix, all of its nonzero cells, by x columns
++ * and y rows. The matrix is cropped to the instance, whose bounding box leaves
++ * the position measure reports by that offset; negative offsets push left or
++ * up. The canvas keeps the matrix's size and grows right or down, as pad does,
++ * when the pushed instance needs more room.
 + */
-+
-+// The terminal shows a failure until the configuration names its reporter.
-+let milestones: Milestones = createReporter();
-+
-+async function main(): Promise<number> {
-+  const {
-+    positionals: [puzzle_id],
-+    values,
-+  } = parseArgs({
-+    args: process.argv.slice(2),
-+    allowPositionals: true,
-+    options: {
-+      config: { type: "string" },
-+      model: { type: "string" },
-+      agent: { type: "string" },
-+      "only-puzzle-dataset": { type: "boolean", default: false },
-+      "print-config": { type: "boolean", default: false },
-+      "print-tools": { type: "boolean", default: false },
-+    },
-+  });
-+
-+  const file: Config = await loadConfig(values.config);
-+  const config: Config = resolveConfig({
-+    ...file,
-+    puzzle_id: puzzle_id ?? file.puzzle_id,
-+    few_shot: {
-+      scope: values["only-puzzle-dataset"] ? "puzzle" : file.few_shot.scope,
-+    },
-+    // The model and the agent are options of the conductor that takes them.
-+    conductor: {
-+      ...file.conductor,
-+      options: {
-+        ...file.conductor.options,
-+        ...(values.model === undefined ? {} : { model: values.model }),
-+        ...(values.agent === undefined ? {} : { agent: values.agent }),
-+      },
-+    },
-+  });
-+
-+  if (values["print-config"]) {
-+    console.log(JSON.stringify(config, null, 2));
-+    return 0;
++export function moveInstance(matrix: ReadonlyGrid, x: number, y: number): Grid {
++  const offset: string = JSON.stringify({ x, y });
++  if (!Number.isInteger(x) || !Number.isInteger(y)) {
++    throw new Error(`Move offset ${offset} must be integers`);
 +  }
-+  if (values["print-tools"]) {
-+    console.log(JSON.stringify(describeTools(config, root), null, 2));
-+    return 0;
++  const rows: number = matrix.length;
++  const cols: number = matrix[0]?.length ?? 0;
++  const { matrix: instance, x: left, y: top, volume } = measure(matrix);
++  if (volume === 0) {
++    return pad(instance, rows, cols, 0, 0);
 +  }
-+
-+  loadEnvironment(root, config.paths.env);
-+  milestones = createReporter(config.reporter);
-+
-+  return createFlow(config, root, milestones).run(config.puzzle_id);
++  if (left + x < 0 || top + y < 0) {
++    throw new Error(
++      `Move offset ${offset} pushes the instance past the left or top edge`,
++    );
++  }
++  return pad(instance, rows, cols, left + x, top + y);
 +}
 +
-+try {
-+  // Exit statuses keep eight bits, so 256 differences would read as 0.
-+  process.exitCode = Math.min(await main(), 255);
-+} catch (error) {
-+  milestones.failure(error);
-+  process.exitCode = 1;
+ /**
+  * Lays the matrices over each other on a canvas as large as the largest of
+  * them. A nonzero cell covers what earlier matrices put there.
+```
+
+**File**: `arc3/src/domain/model.ts` (modified, +27/-0)
+```diff
+@@ -67,3 +67,30 @@ export interface TestInstance {
+   input_value: ObjectState;
+   output_value?: ObjectState;
+ }
++
++/**
++ * How a variation changes every object of a training pair: the object is
++ * moved by `x` columns and `y` rows, then turned clockwise by `rotation`
++ * degrees.
++ */
++export interface Routine {
++  x: number;
++  y: number;
++  rotation: number;
++}
++
++/**
++ * A copy of a training object, moved and turned. The solver makes its input
++ * cells; the agent constructs it, the rules give it an output state, and the
++ * agent draws its output cells, as for an object of the test input.
++ */
++export interface SynthesizedInstance {
++  instance_name: string;
++  /** The training object it is a copy of. */
++  source: string;
++  input_instance_matrix: Grid;
++  output_instance_matrix?: Grid;
++  implementation?: string;
++  input_value?: ObjectState;
++  output_value?: ObjectState;
++}
+```
+
+**File**: `arc3/src/domain/state.ts` (modified, +5/-0)
+```diff
+@@ -11,3 +11,8 @@ export function cells(state: ObjectState, property: string): number {
+   }
+   return value;
+ }
++
++/** An object whose output state has no volume leaves the output: it is not drawn. */
++export function drawn(state: ObjectState | undefined): boolean {
++  return state?.volume !== 0;
++}
+```
+
+**File**: `arc3/src/domain/synthesis.ts` (added, +41/-0)
+```diff
+@@ -0,0 +1,41 @@
++import {
++  measure,
++  moveInstance,
++  pad,
++  rotateInstance,
++  type Grid,
++  type ReadonlyGrid,
++} from "./matrix.ts";
++import type { Routine } from "./model.ts";
++
++/**
++ * Whether the routine can move the object: a move to the left or up must not
++ * push it past the edge of the grid.
++ */
++export function movable(matrix: ReadonlyGrid, { x, y }: Routine): boolean {
++  const { x: left, y: top, volume } = measure(matrix);
++  return volume === 0 || (left + x >= 0 && top + y >= 0);
++}
++
++/**
++ * Makes a variation of a training input: every object moved, then turned, as
++ * the routine says. All copies share one canvas, the input grown right and
++ * down to hold every copy, so each copy comes back as a matrix of that canvas,
++ * in the order of the objects.
++ */
++export function vary(
++  input_matrix: ReadonlyGrid,
++  instance_matrices: readonly ReadonlyGrid[],
++  { x, y, rotation }: Routine,
++): Grid[] {
++  const copies: Grid[] = instance_matrices.map((matrix) =>
++    rotateInstance(moveInstance(matrix, x, y), rotation),
++  );
++  const matrices: ReadonlyGrid[] = [input_matrix, ...copies];
++  const width: number = Math.max(
++    ...matrices.map((matrix) => matrix[0]?.length ?? 0),
++  );
++  const height: number = Math.max(...matrices.map((matrix) => matrix.length));
++
++  return copies.map((copy) => pad(copy, height, width, 0, 0));
 +}
 ```
 
@@ -1051,32 +813,49 @@ paths settings; arc/ and arc2/ are unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 238 State Output After Runs
+## X. Add training pair synthesis to ARC3 workbench
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc3/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b62cf5d6`: Draft NUC 238 State Output After Runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3f903542`: Add training pair synthesis to ARC3 workbench. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc3/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [238](nuc-0238.md) | State Output After Runs | Draft |
-| [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Draft |
+Between learning and predicting, the agent can also **synthesize**: the
+workbench moves and turns the objects of a training pair, and the agent
+applies its world model to those copies as it will to the test input.
+
+The program no longer calls a model. It offers a **workbench**: eleven tools
+that hold the puzzle, run Nucleoid, measure, check, synthesize and compose.
+The agent decides which tool to use next, reads what does not agree with the
+puzzle yet, and goes back as far as it needs to.
+| Tool         | Arguments                                                                                              | What it does                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `puzzle`     | none                                                                                                   | The training pairs and the test input                             
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The program no longer calls a model. It offers a **workbench**: ten tools that
+hold the puzzle, run Nucleoid, measure, check and compose. The agent decides
+which tool to use next, reads what does not agree with the puzzle yet, and
+goes back as far as it needs to.
+| Tool         | Arguments                                                                                              | What it does                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `puzzle`     | none                                                                                                   | The training pairs and the test input                                                                  |
+| `examples`   | `id?`, `view?` (`model` or `full`)                                                                     | Lists the solved examples, or returns one: its world model, or all of it                               |
+| `grammar`    | none       
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b62cf5d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3f903542` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

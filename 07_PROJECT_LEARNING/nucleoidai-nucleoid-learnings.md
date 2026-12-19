@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `8207bb8c`  
+> **Source Version**: `3f903542`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T13:17:28.497Z  
+> **Timestamp**: 2026-12-19T15:53:29.779Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T13:17:28.490Z  
+> **Harvest Timestamp**: 2026-12-19T15:53:29.773Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -462,364 +462,315 @@ export class Registry<Product, Context = void> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `17ba6026` (2026-12-19)
-**Commit Message**: NUC 237 Nil as Null
+### Incident Patch 1: `3f903542` (2026-12-19)
+**Commit Message**: Add training pair synthesis to ARC3 workbench
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Language compatibility,
-drawn uniformly; its token comparison is skipped entirely, which is not
-a failed policy check.
+Let agents generate, execute and render optional training variations using configurable movement and rotation routines. Record and report synthesized pairs without blocking submission.
 
-The change: nil, the absent value of Ruby, Go, Swift and Lua, reads as
-null where nothing binds the name, as NUC 234 reads True and False.
-- A value read of nil gives null exactly where the accepted runtime
-  raised ReferenceError("nil is not defined"): after every binding of
-  the name and after the accepted deferred reads of a deleted or
-  pending name. The read records no dependency, so after x = nil a
-  later nil = 0 leaves x null.
-- Word positions keep the text, so x is nil still stores "nil" and
-  value is nil compares with the text; calls such as nil() and the
-  other paths that NUC 237 lists keep their errors.
-- Literal positions, parameter defaults, class and initializing
-  parameters and enum member values, take nil as the literal null;
-  signed forms keep their error.
-- No keyword or token ki
-
-**File**: `FEATURES.md` (modified, +28/-0)
+**File**: `arc3/README.md` (modified, +129/-44)
 ```diff
-@@ -1195,6 +1195,34 @@ assert(shown, 12)
-   unknown value. See the
-   [root contract](nucleoid.spec.md#nullish-coalescing).
+@@ -15,10 +15,14 @@ the mindset is the same, but the order of the steps belongs to an
+   test objects as their output states describe them, and the program
+   composes the prediction.
  
-+## Nil as null
+-The program no longer calls a model. It offers a **workbench**: ten tools that
+-hold the puzzle, run Nucleoid, measure, check and compose. The agent decides
+-which tool to use next, reads what does not agree with the puzzle yet, and
+-goes back as far as it needs to.
++Between learning and predicting, the agent can also **synthesize**: the
++workbench moves and turns the objects of a training pair, and the agent
++applies its world model to those copies as it will to the test input.
 +
-+**A nil token keeps a Go-style sign-in check and its default live**
-+
-+```nuc
-+token = nil
-+if token != nil:
-+    state = "signed in"
-+else:
-+    state = "guest"
-+user = token ?? "anonymous"
-+assert([state, user, typeof nil], ["guest", "anonymous", "null"])
-+token = "ada"
-+[state, user]
-+# return: ["signed in","ada"]
-+```
-+
-+- [NUC 237](docs/nuc-0237.md) reads `nil`, which Ruby, Go, Swift and Lua
-+  write for the absent value, as `null`, as Nucleoid already reads `None`
-+  and `undefined`. It stays a name, so a variable, parameter, class or
-+  function named `nil` keeps its reading, and only reads that raised
-+  `ReferenceError("nil is not defined")` change.
-+- `state` and `user` follow `token` once it arrives: the standing `if`
-+  takes its other branch and `??` stops defaulting. Parameter defaults and
-+  enum member values take `nil` as the literal `null`, as in
-+  `def greet(name, title = nil)`, while `x is nil` keeps the word `"nil"`.
-+  See the [root contract](nucleoid.spec.md#nil-as-null).
-+
- ## Instance list ranges and list queries
++The program no longer calls a model. It offers a **workbench**: eleven tools
++that hold the puzzle, run Nucleoid, measure, check, synthesize and compose.
++The agent decides which tool to use next, reads what does not agree with the
++puzzle yet, and goes back as far as it needs to.
  
- **Instance lists slice like lists and answer live queries**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +19/-15)
-```diff
-@@ -1073,18 +1073,22 @@
- {"id":"spec-1073","description":"Nucleoid keeps sign copying reactive","code":"magnitude = 3\ndirection = -1\ncopied = Math.copySign(magnitude, direction)\nassert(copied, -3)\ndirection = 1\nassert(copied, 3)\nmagnitude = -7\nassert(copied, 7)\ndirection = -0\nassert(copied, -7)\nmagnitude = 0\nassert(1 / copied, Number.NEGATIVE_INFINITY)\ndirection = 0\nassert(1 / copied, Number.POSITIVE_INFINITY)\n1","return":"1"}
- {"id":"spec-1074","description":"Nucleoid keeps squares reactive","code":"sample = {amplitude: 3}\noffset = 2\nsquared = Math.square(sample.amplitude + offset)\nassert(squared, 25)\nsample.amplitude = -4\nassert(squared, 4)\noffset = 1\nassert(squared, 9)\nsample.amplitude = 0\nassert(squared, 1)\noffset = -1\nassert(squared, 1)\nsample.amplitude = 3\nassert(squared, 4)\n1","return":"1"}
- {"id":"spec-1075","description":"Nucleoid fills nullish values with one-shot assignments","code":"source = 5\nchosen = null\nchosen ??:= source\nassert(chosen, 5)\nsource = 9\nassert(chosen, 5)\nchosen = 0\nchosen ??:= missing\nassert(chosen, 0)\nchosen = false\nchosen ??:= missing\nassert(chosen, false)\nchosen = \"\"\nchosen ??:= missing\nassert(chosen, \"\")\nchosen = null\nchosen ??:= 99\nassert(chosen, 99)\n1","return":"1"}
--{"id":"spec-1076","description":"Nucleoid counts direct inputs in reasoning selections","code":"price = 3\nquantity = 4\nsubtotal = price * quantity\ntax = subtotal / 10\ntotal = subtotal + tax\ncounts = total |> why |> indegrees\nassert(counts, [2, 2, 1, 0, 0])\nprice = 5\nassert(counts, [2, 2, 1, 0, 0])\ntax = price * quantity\nassert(counts, [2, 2, 2, 0, 0])\ntax = 0\nassert(counts, [2, 2, 0, 0, 0])\ntotal = subtotal\nassert(counts, [1, 2, 0, 0])\nsubtotal = price\nassert(counts, [1, 1, 0])\n1","return":"1"}
--{"id":"spec-1077","description":"Nucleoid keeps cubes reactive","code":"sample = {amplitude: 3}\noffset = 2\ncubed = Math.cube(sample.amplitude + offset)\nassert(cubed, 125)\nsample.amplitude = -4\nassert(cubed, -8)\noffset = 1\nassert(cubed, -27)\nsample.amplitude = 0\nassert(cubed, 1)\noffset = -1\nassert(cubed, -1)\nsample.amplitude = 3\nassert(cubed, 8)\n1","return":"1"}
--{"id":"spec-1078","description":"Nucleoid reduces a live ratio with Math.gcd","code":"cement = 300\nsand = 600\ngravel = 1200\nunit = Math.gcd(cement, sand, gravel)\nratio = [cement / unit, sand / unit, gravel / unit]\nassert: unit, 300\nsand = 750\nratio","return":"[2,5,8]"}
--{"id":"spec-1079","description":"Nucleoid finds when live cycles meet with Math.lcm","code":"bus = 12\ntram = 18\ntogether = Math.lcm(bus, tram)\nassert: together, 36\ntram = 8\ntogether","return":"24"}
--{"id":"spec-1080","description":"Nucleoid takes any number of integers in Math.gcd and Math.lcm and gives NaN outside them","code":"[Math.gcd(12, 18, 27), Math.gcd(4, -6), Math.gcd(0, 5), Math.gcd(), Math.lcm(2, 3, 4), Math.lcm(-4, 6), Math.lcm(0, 5), Math.lcm(), Number.isNaN(Math.gcd(1.5, 3)), Number.isNaN(Math.lcm(0, 1 / 0)), Number.isNaN(Math.gcd(\"a\", 4))]","return":"[3,2,5,0,12,12,0,1,true,true,true]"}
--{"id":"spec-1081","description":"Nucleoid rolls back failed updates through Math.gcd and Math.lcm","code":"depth = 18\ntile = Math.gcd(12, depth)\nspan = Math.lcm(8, depth)\ntry: depth = 20; assert: [tile, span], [4, 40]; throw \"UNDO\" catch: [tile, span]","return":"[6,72]"}
--{"id":"spec-1082","description":"Nucleoid keeps Fisher's z of a correlation live with Math.atanh","code":"r = 0.3\nn = 40\nz = Math.atanh(r) * Math.sqrt(n - 3)\nassert: Math.round(z * 100) / 100, 1.88\nn = 60\nMath.round(z * 100) / 100","return":"2.34"}
--{"id":"spec-1083","description":"Nucleoid gives exact hyperbolic values at domain edges and NaN outside the domains","code":"[Math.sinh(0), Math.cosh(0), Math.tanh(1 / 0), Math.asinh(0), Math.acosh(1), Math.atanh(0), Math.atanh(1) == 1 / 0, Math.sinh(-1 / 0) == -1 / 0, Number.isNaN(Math.acosh(0.5)), Number.isNaN(Math.atanh(2)), Number.isNaN(Math.sinh(\"a\"))]","return":"[0,1,1,0,0,0,true,true,true,true,true]"}
--{"id":"spec-1084","description":"Nucleoid rolls back failed updates through Math.sinh and Math.asinh","code":"g = 1.03\nyears = 5\nearth = Math.round(Math.sinh(g * years) / g)\ncrew = Math.round(Math.asinh(g * years) / g * 10) / 10\ntry: years = 10; assert: [earth, crew], [14433, 2.9]; throw \"UNDO\" catch: [earth, crew]","return":"[84,2.3]"}
--{"id":"spec-1085","description":"Nucleoid runs deferred suites on block exit","code":"audit = []\ndef complete(value):\n    defer:\n        audit.push(value)\n    if value > 0:\n        return value * 2\n    if value < 0:\n        return -value\n    return 0\nassert(complete(3), 6)\nassert(audit, [3])\nassert(complete(-4), 4)\nassert(audit, [3, -4])\nassert(complete(0), 0)\nassert(audit, [3, -4, 0])\n1","return":"1"}
--{"id":"spec-1086","description":"Nucleoid separates list elements on new lines","code":"seed = 2\nreadings = [\n    seed\n    seed + 1\n    seed * 2\n]\nassert(readings, [2, 3, 4])\nassert(readings.length, 3)\nassert(rea
-```
-
-**File**: `dataset/nucleoid.synth.237.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-237-0001","description":"Ruby and Go's nil reads as null in declarations and lists","code":"x = nil\ny = [nil, 1]\n[x, y, typeof nil]","return":"[null,[null,1],\"null\"]"}
-+{"id":"synth-237-0002","description":"A Go-style error check compares the error with nil","code":"def check(err):\n    if err != nil:\n        return \"failed: \" + err\n    return \"ok\"\n[check(nil), check(\"timeout\")]","return":"[\"ok\",\"failed: timeout\"]"}
-+{"id":"synth-237-0003","description":"A function returns nil when it has no value to give","code":"def parse_port(text):\n    if text == \"\":\n        return nil\n    return Number(text)\n[parse_port(\"\"), parse_port(\"8080\")]","return":"[null,8080]"}
-+{"id":"synth-237-0004","description":"A parameter default of nil is used when the argument is omitted","code":"def greet(name, title = nil):\n    return name if title == nil else title + \" \" + name\n[greet(\"Ada\"), greet(\"Ada\", \"Dr.\")]","return":"[\"Ada\",\"Dr. Ada\"]"}
-+{"id":"synth-237-0005","description":"An enum member takes nil as its value","code":"enum Slot: EMPTY = nil, FULL = 1\n[Slot.EMPTY, Slot.FULL]","return":"[null,1]"}
-+{"id":"synth-237-0006","description":"An indented enum member takes nil as its value","code":"enum Level:\n    UNSET = nil\n    LOW = 1\n    HIGH = 2\n[Level.UNSET, Level.HIGH]","return":"[null,2]"}
-+{"id":"synth-237-0007","description":"An initializing class parameter defaults to nil","code":"class Box(this.label = nil)\n[Box().label, Box(\"tools\").label]","return":"[null,\"tools\"]"}
-+{"id":"synth-237-0008","description":"A class level rule gives each member a discount or nil","code":"class Member(this.age)\n$Member.discount = 10 if $Member.age > 65 else nil\nyoung = Member(30)\nassert(young.discount, null)\nyoung.age = 70\nyoung.discount","return":"10"}
-+{"id":"synth-237-0009","description":"A comprehension marks every zero score with nil and stays live","code":"scores = [7, 0, 9]\nmarks = [nil if s == 0 else s for s in scores]\nscores.push(0)\nmarks","return":"[7,null,9,null]"}
-+{"id":"synth-237-0010","description":"F-strings and templates render nil as null","code":"token = nil\n[f\"token={token}\", `state=${nil}`]","return":"[\"token=null\",\"state=null\"]"}
-+{"id":"synth-237-0011","description":"A variable named nil shadows the constant, and deleting it nulls its dependents while nil reads null again","code":"nil = 42\nshadowed = nil + 1\nassert(shadowed, 43)\ndelete nil\n[shadowed, nil == null]","return":"[null,true]"}
-+{"id":"synth-237-0012","description":"An is assignment keeps the word nil as its text","code":"answer is nil\ncheck = (null is nil)\n[answer, check, null is null]","return":"[\"nil\",false,true]"}
-```
-
-**File**: `docs/README.md` (modified, +44/-1)
-```diff
-@@ -790,7 +790,8 @@ Full detail: [NUC 2](nuc-0002.md).
- - `true`, `false`, `null`. Python's `True` and `False` read as `true` and
-   `false` where nothing binds the name
-   ([Python-style True and False](#python-style-true-and-false)), and `None`
--  is `null`.
-+  is `null`, as is `nil` where nothing binds the name
-+  ([Nil as null](#nil-as-null)).
- - Lists in brackets, whose rows a semicolon may separate, as in `[a, b; c, d]`
-   ([Semicolon-separated list rows](#semicolon-separated-list-rows)); objects in
-   braces, with quoted or bare keys.
-@@ -2065,6 +2066,45 @@ delete True
-   five entries define deferred reads, other paths such as `True()` and
-   `$True`, which keep their errors, and the near misses.
- 
-+### Nil as null
-+
-+```
-+reply = nil
-+shown = reply ?? "waiting"
-+def upper(name) => nil if name == "" else name.toUpperCase()
-+assert([shown, upper(""), upper("ada"), typeof nil], ["waiting", null, "ADA", "null"])
-+nil = "bound"
-+assert([reply, shown, nil], [null, "waiting", "bound"])
-+reply = "hi"
-+assert(shown, "hi")
-+delete nil
-+[nil, typeof nil]
-+```
-+
-+- [NUC 237](nuc-0237.md) reads `nil`, which Ruby, Go, Swift and Lua write
-+  for the absent value, as `null`, as Nucleoid already reads `None` and
-+  `undefined`. It stays a name: a read gives `null` exactly where it would
-+  otherwise raise `ReferenceError("nil is not defined")`, in every value
-+  position, so `typeof nil` is `"null"` and `nil == null` is `true`.
-+- Every binding wins, as for any name: parameters, loop names, variables,
-+  classes, enums and functions named `nil`. After `nil = "bound"`, `nil`
-+  reads `"bound"` until `delete nil`, while `reply`, declared from `nil`,
-+  keeps `null`: the read records no dependency. Properties such as `o.nil`
-+  and `{nil: 1}` keys are not names.
-+- Parameter defaults and enum member values take it as the literal
-+  `null`, even when a binding named `nil` exists:
-+  `def greet(name, title = nil)`, `class Contact(name, phone = nil)` and
-+  `enum Slot: EMPTY = nil, FULL = 1`.
-+- Word positions keep their text: `state is nil` stores `"nil"`, and
-+  `value is nil` compares with that text, so it is `false` when `value` is
-+  `null`. Write `value is null` or `value == nil` there.
-+- This is the executable entry
-+  `Nucleoid reads nil as null until a binding takes the name` in
-+  `tests/reference.md`; it returns `[null, "null"]`. The
-+  [root contract](../nucleoid.spec.md#nil-as-null) and its four entries
-+  define deferred reads, other paths such as `nil()` and `$nil`, which
-+  keep their errors, and the near misses.
-+
- ### Instance keywords
- 
- - `this` and `self` are interchangeable keywords for the current instance in constructors, methods, and class-level rules.
-@@ -8667,6 +8707,9 @@ left ?? right                          left unless it is null, else right (NUC 6
- True  False                            true and false where nothing binds the name (NUC 234)
- def f(on = True)  enum E: A = False    literal defaults and enum values take them too
- if flag is True:                       a word: compares with the text "True"; write true or ==
-+nil                                    null where nothing binds the name (NUC 237)
-+def f(a = nil)  class P(b = nil)       literal defaults and enum values take it too
-+if value is nil:                       a word: compares with the text "nil"; write null or ==
- if value is "EXACT":                   value == "EXACT" in a condition or other enclosed position (NUC 86)
- if value is EXACT:                     a bare word reads its variable, else its own text "EXACT" (NUC 86)
- flag = (value is not EXACT)            != with the same word rule; bare at statement level is a name (NUC 86)
-```
-
-**File**: `docs/examples.md` (modified, +27/-0)
-```diff
-@@ -2662,6 +2662,33 @@ labels
- - See [NUC 60](nuc-0060.md) and the
-   [root contract](../nucleoid.spec.md#nullish-coalescing).
- 
-+## Nil as null
-+
-+**A nil default keeps every user's contact live**
-+
-+```nuc
-+class User(name, email = nil):
-+    this.name = name
-+    this.email = email
-+$User.contact = $User.email ?? "no email"
-+ada = User("Ada")
-+bo = User("Bo", "bo@x.org")
-+assert([ada.contact, bo.contact], ["no email", "bo@x.org"])
-+ada.email = "ada@x.org"
-+bo.email = nil
-+[ada.contact, bo.contact]
-+# return: ["ada@x.org","no email"]
-+```
-+
-+- Each user is written with the `nil` of Ruby and Go: the class parameter
-+  `email = nil` is a literal default, and the class-level rule
-+  `$User.contact` falls back to `"no email"` while a user's email is
-+  `nil`.
-+- Ada's new address replaces her fallback, and clearing Bo's with `nil`
-+  brings his back, as the same program written with `null` would. See
-+  [NUC 237](nuc-0237.md) and the
-+  [root contract](../nucleoid.spec.md#nil-as-null).
-+
- ## Instance list ranges and list queries
- 
- **Live leaderboards read instance lists by range and position**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -281,7 +281,7 @@ Created: 31-Jul-2026
- | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
- | [225](nuc-0225.md) | Character List Method Aliases | Accepted |
- | [234](nuc-0234.md) | Python-Style True and False | Accepted |
--| [237](nuc-0237.md) | Nil as Null | Draft |
-+| [237](nuc-0237.md) | Nil as Null | Accepted |
- 
- ### Documentation
- 
-@@ -529,7 +529,7 @@ Created: 31-Jul-2026
- | [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
- | [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Accepted |
- | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Accepted |
--| [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Draft |
-+| [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Accepted |
- | [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Draft |
- 
- ## Copyright
-```
-
-**File**: `docs/nuc-0237.md` (modified, +1200/-28)
-```diff
-@@ -4,43 +4,58 @@
- NUC: 237
- Title: Nil as Null
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Language compatibility
- Created: 19-Dec-2026
  ```
+  arc.ts ─► flow ─► conductor ─► OpenCode agent ─► model
+@@ -99,23 +103,24 @@ them. It writes only `logs/<puzzle_id>.log.json` and OpenCode's own home,
+ Every tool takes JSON and answers with one JSON document. OpenCode shows the
+ tools to the agent as `arc_<tool>`.
  
- ## Abstract
- 
--- Read `nil`, the null of Ruby, Go, Swift, Lua and Objective-C, as
--  `null`. It joins the null spellings that Nucleoid already accepts: the
--  lexer reads `None` and `undefined` as `null`, and
-+- Read `nil`, which Ruby, Go, Swift, Lua and Objective-C write for the
-+  absent value, as `null`. It joins the null spellings that Nucleoid
-+  already accepts: the lexer reads `None` and `undefined` as `null`, and
-   [NUC 234](nuc-0234.md) reads Python's `True` and `False` as the
-   booleans.
-   - `x = nil`, `return nil`, `[nil, 1]`, `{a: nil}`, `f(nil)`,
--    `x ?? nil`, `typeof nil` and `if x == nil:` work as those languages
--    write them, and `nil == null`.
-+    `x ?? nil`, `if err != nil:` and `if x == nil:` read `null` where
-+    those languages read their absent value, `typeof nil` is `"null"`,
-+    and `nil == null`.
-   - Values display and serialize as `null`.
- - `nil` is a name, not a keyword: a built-in constant that every binding
--  of the same name shadows, as NUC 234's `True` and `False` are.
-+  of the same name shadows, as NUC 234's `True` and `False` are and as
-+  Go's predeclared `nil` is.
-   - A read of `nil` gives `null` only where the accepted runtime raises
-     `ReferenceError("nil is not defined")`.
--  - Variables, functions, classes, parameters, binders and properties
--    named `nil` keep their accepted readings: `nil = Math.clamp(null, -1, 1)`,
--    a case of `nucleoid.spec.md`, still binds a variable, and `def nil()`
--    still defines a function.
--  - Word positions keep their accepted text: `x is nil` still assigns the
--    text `nil`.
-+  - Variables, functions, classes, enums, parameters, binders and
-+    properties named `nil` keep their accepted readings:
-+    `nil = Math.clamp(null, -1, 1)`, a case of `nucleoid.spec.md`, still
-+    binds a variable, and `def nil()` still defines a function.
-+  - The reads that the accepted runtime defers are unchanged: the reads of
-+    a deleted `nil` that its dependents take, and the reads of a name that
-+    a word reading, below, made a statement depend on, when a later
-+    propagation re-evaluates that statement.
-+  - Like the built-in globals such as `Math`, the read records no
-+    dependency: a declaration that read `null` keeps it when a later
-+    statement binds the name.
-+  - Like the keyword `null`, and unlike a variable that holds `null`, the
-+    read does not make a declaration `null`: `[nil, 1]` is a list, as
-+    `[null, 1]` is.
-+- Word positions keep their accepted text: `x is nil` still assigns the
-+  text `"nil"`, and `if value is nil:` still compares with that text.
- - The scalar literal positions that accept `null` also accept `nil` as
-   that literal: parameter defaults ([NUC 54](nuc-0054.md)), class
--  parameters included, and enum member values ([NUC 90](nuc-0090.md)). At
--  the accepted revision they raise
--  `SyntaxError("Expected a scalar literal parameter default")` and
-+  parameters included, and enum member values ([NUC 90](nuc-0090.md)).
-+  At the accepted revision they raise
-+  `SyntaxError("Expected a scalar literal parameter default")`, or
-+  `SyntaxError("Expected a parameter but found keyword 'this'")` after a
-+  method's `self` receiver, and enum members raise
-   `SyntaxError("Expected a scalar literal enum member value")`.
--- `Nil`, `NIL` and `NULL` keep their errors, as NUC 234's tests require.
--  No keyword, token kind or global name is added, and only programs that
--  raised a `ReferenceError` or a `SyntaxError` at the accepted revision
--  change.
-+- `Nil`, `NIL`, `NULL`, `Null`, `nullptr` and the other near misses keep
-+  their errors; NUC 234's tests pin `Nil` and `NULL`. No keyword, token
-+  kind or global name is added, the lexer still reads `nil` as an
-+  identifier, and only programs that raised a `ReferenceError` or a
-+  `SyntaxError` at the accepted revision change.
- - This continuous Language compatibility proposal skips the token
-   comparison, as NUC 1's matrix requires for its category.
- 
-@@ -53,9 +68,9 @@ Created: 19-Dec-2026
- - Nucleoid already reads the null spellings of its other source
-   languages: `null` (JavaScript, Java, C#, Kotlin, Dart), `undefined` and
-   Python's `None`, and NUC 234 added Python's `True` and `False`. `nil` is
--  the most widespread null spelling that it still rejects: at the accepted
--  revision `x = nil` raises `ReferenceError("nil is not defined")` at
--  column 1 of its statement, and `def f(a = nil)` raises
-+  a null spelling that it still rejects: at the accepted revision
-+  `x = nil` raises `ReferenceError("nil is not defined")` at column 1 of
-+  its statement, and `def f(a = nil)` raises
-   `SyntaxError("Expected a scalar literal parameter default")`.
- - Following NUC 234's design for `True` and `False` keeps `nil` an
-   ordinary name wh
+-| Tool         | Arguments                                                                                              | What it does                                                                                           |
+-| ------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+-| `puzzle`     | none                                                                                                   | The training pairs and the test input                                                                  |
+-| `examples`   | `id?`, `view?` (`model` or `full`)                                                                     | Lists the solved examples, or returns one: its world model, or all of it                               |
+-| `grammar`    | none                                                                                                   | The grammar of the Nucleoid code that the examples use                                                 |
+-| `components` | `scope`, `pair?`, `side?`, `connectivity?`, `same_color?`, `gap?`                                      | Separates a grid into connected components and measures each                                           |
+-| `define`     | `class_declaration`, `declarations`, `output_canvas`                                                   | Sets the world model, checked by a Nucleoid run without objects                                        |
+-| `instances`  | `scope`, `pair?`, `instances[]` (`input_instance_matrix`, `output_instance_matrix?`, `implementation`) | Sets the objects of one training pair or of the test input                                             |
+-| `execute`    | `scope`, `pair?`                                                                                       | Runs the rules over the objects and returns their output states                                        |
+-| `render`     | `instance_name`, `output_instance_matrix`                                                              | Takes the agent's drawing of one test object, crops it and places it at the output state's `x` and `y` |
+-| `submit`     | `override?`                                                                                            | Composes the prediction from the drawings and freezes it                                               |
+-| `status`     | none                                                                                                   | What is done, what remains and every open check                                                        |
++| Tool         | Arguments                                                                                              | What it does                                                                                                                           |
++| ------------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
++| `puzzle`     | none                                                                                                   | The training pairs and the test input                                                                                                  |
++| `examples`   | `id?`, `view?` (`model` or `full`)                                                                     | Lists the solved examples, or returns one: its world model, or all of it                                                         
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +8/-1)
+**File**: `arc3/agent/agents/solver.md` (modified, +11/-4)
 ```diff
-@@ -58,6 +58,11 @@
-  *   otherwise raise "<name> is not defined"; every binding, word position
-  *   and deferred read keeps its reading. A scalarLiteral takes them as
-  *   TRUE and FALSE.
-+ * - 'nil' is a NAME token too, never a spelling of NULL (NUC 237). A '/'
-+ *   after it follows a name, so 'nil / 2' divides. A read of it gives null
-+ *   where nothing binds the name and the runtime would otherwise raise
-+ *   "nil is not defined"; every binding, word position and deferred read
-+ *   keeps its reading. A scalarLiteral takes it as NULL.
-  * - C-style comments win over regular expressions and division. Line
-  *   comments start with '//'; block comments end at the first star-slash, do
-  *   not nest, and fail when unterminated. So '//' is a comment, never an
-@@ -486,7 +491,8 @@ enumMember
-    STRING_TEMPLATE here is the text its quoted string decodes to, with '$'
-    and '${' as text, as before NUC 177. An FSTRING is not a scalar
-    literal. The NAMEs 'True' and 'False' are the booleans of TRUE and FALSE
--   here, whatever binds those names, and take no sign (NUC 234). */
-+   here, whatever binds those names, and take no sign (NUC 234). The NAME
-+   'nil' is NULL here in the same way (NUC 237). */
- scalarLiteral
-     ::= (MINUS | PLUS)? NUMBER
-       | STRING
-@@ -496,6 +502,7 @@ scalarLiteral
-       | 'True'                            /* ParameterDefault::Bool(true) */
-       | 'False'                           /* ParameterDefault::Bool(false) */
-       | NULL
-+      | 'nil'                             /* ParameterDefault::Null */
+@@ -19,7 +19,7 @@ Each message you receive is one JSON document. `{"operation":"solve",...}` gives
  
- ifStmt
-     ::= IF conditionClause                /* Stmt::If */
+ Every tool takes JSON and answers with one JSON document:
+ 
+-- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`.
++- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`. A submission does not wait for an operation marked `optional`.
+ - `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again.
+ 
+ `arc_status` tells you at any time what is done, what remains and which checks are open.
+@@ -46,13 +46,20 @@ Work from the whole to the parts.
+ 
+ 5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
+ 
+-6. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
++6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
++   - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
++   - The answer returns the copies' output states. No expected output stands beside them, so judge them yourself: is this what the transformation does to such an object? An error from Nucleoid, or a state you did not expect, shows that the rules rely on something that only holds in the training pairs. Correct the world model, execute the training pairs again, and hand the copies' statements in again.
++   - Draw each copy that is marked `drawn` with `arc_render`, under its `instance_name`, as you will draw the test objects. The answer says whether the drawing is `validated`: once placed, it has the place, size and volume of the output state. Its `checks` name what differs.
+ 
+-7. **Submit.** `arc_submit` composes the prediction from the drawings and freezes it. The task ends there. A submission is refused while steps are missing or checks are open. When a check cannot be closed and you hold the world model to be right, `override: true` submits anyway.
++   Do this for the training pairs before you predict. A submission does not wait for it: `remaining` marks these steps `optional`.
++
++7. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
++
++8. **Submit.** `arc_submit` composes the prediction from the drawings and freezes it. The task ends there. A submission is refused while steps are missing or checks are open. When a check cannot be closed and you hold the world model to be right, `override: true` submits anyway.
+ 
+ ## Rules
+ 
+ - Infer the transformation from the training pairs alone.
+ - The prediction is what the rules and your drawings produce. There is no way to pass an answer grid, so do not look for one.
+ - Go on until `arc_submit` answers `{"ok": true, "frozen": true}`. Do not stop to ask or to report.
+-- Call several tools in one step when the
+```
+
+**File**: `arc3/arc.config.json` (modified, +5/-1)
+```diff
+@@ -48,10 +48,14 @@
+       "define",
+       "instances",
+       "execute",
++      "synthesize",
+       "render",
+       "submit",
+       "status"
+     ],
+-    "gate": "override"
++    "gate": "override",
++    "synthesis": {
++      "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
++    }
+   }
+ }
+```
+
+**File**: `arc3/src/config/schema.ts` (modified, +20/-0)
+```diff
+@@ -80,6 +80,26 @@ export const ConfigSchema = z.strictObject({
+        * `off` lets it pass.
+        */
+       gate: z.enum(GATES).default("override"),
++      /** How the `synthesize` tool makes variations of the training pairs. */
++      synthesis: z
++        .strictObject({
++          /**
++           * One variation of a training pair per routine: every object of the
++           * pair is moved by `x` columns and `y` rows, then turned clockwise
++           * by `rotation` degrees.
++           */
++          routines: z
++            .array(
++              z.strictObject({
++                x: z.int().default(0),
++                y: z.int().default(0),
++                rotation: z.int().multipleOf(90).default(0),
++              }),
++            )
++            .min(1)
++            .default([{ x: 1, y: 1, rotation: 90 }]),
++        })
++        .prefault({}),
+     })
+     .prefault({}),
+ });
+```
+
+**File**: `arc3/src/domain/matrix.ts` (modified, +71/-0)
+```diff
+@@ -112,6 +112,77 @@ export function pad(
+   return result;
+ }
+ 
++/**
++ * Turns the instance inside the matrix, all of its nonzero cells, clockwise by
++ * a multiple of 90 degrees, the direction in which orientation counts, so the
++ * turn from one orientation to another is their difference. The matrix is
++ * cropped to the instance, which turns in place: its bounding box keeps the
++ * top-left corner that measure reports, and a quarter turn swaps its width and
++ * height. The canvas keeps the matrix's size and grows right or down, as pad
++ * does, when the turned instance needs more room.
++ */
++export function rotateInstance(matrix: ReadonlyGrid, degrees: number): Grid {
++  if (!Number.isInteger(degrees) || degrees % 90 !== 0) {
++    throw new Error(
++      `Rotation ${JSON.stringify(degrees)} is not a multiple of 90 degrees`,
++    );
++  }
++  const rows: number = matrix.length;
++  const cols: number = matrix[0]?.length ?? 0;
++  for (const row of matrix) {
++    if (row.length !== cols) {
++      throw new Error("Matrix must be rectangular for rotating");
++    }
++  }
++
++  const { matrix: instance, x, y, width, height } = measure(matrix);
++  const turns: number = (((degrees / 90) % 4) + 4) % 4;
++  const quarter: boolean = turns % 2 === 1;
++  const rotated: Grid = Array.from(
++    { length: quarter ? width : height },
++    (_, row: number) =>
++      Array.from({ length: quarter ? height : width }, (_, column: number) => {
++        switch (turns) {
++          case 1:
++            return instance[height - 1 - column][row];
++          case 2:
++            return instance[height - 1 - row][width - 1 - column];
++          case 3:
++            return instance[column][width - 1 - row];
++          default:
++            return instance[row][column];
++        }
++      }),
++  );
++  return pad(rotated, rows, cols, x, y);
++}
++
++/**
++ * Pushes the instance inside the matrix, all of its nonzero cells, by x columns
++ * and y rows. The matrix is cropped to the instance, whose bounding box leaves
++ * the position measure reports by that offset; negative offsets push left or
++ * up. The canvas keeps the matrix's size and grows right or down, as pad does,
++ * when the pushed instance needs more room.
++ */
++export function moveInstance(matrix: ReadonlyGrid, x: number, y: number): Grid {
++  const offset: string = JSON.stringify({ x, y });
++  if (!Number.isInteger(x) || !Number.isInteger(y)) {
++    throw new Error(`Move offset ${offset} must be integers`);
++  }
++  const rows: number = matrix.length;
++  const cols: number = matrix[0]?.length ?? 0;
++  const { matrix: instance, x: left, y: top, volume } = measure(matrix);
++  if (volume === 0) {
++    return pad(instance, rows, cols, 0, 0);
++  }
++  if (left + x < 0 || top + y < 0) {
++    throw new Error(
++      `Move offset ${offset} pushes the instance past the left or top edge`,
++    );
++  }
++  return pad(instance, rows, cols, left + x, top + y);
++}
++
+ /**
+  * Lays the matrices over each other on a canvas as large as the largest of
+  * them. A nonzero cell covers what earlier matrices put there.
+```
+
+**File**: `arc3/src/domain/model.ts` (modified, +27/-0)
+```diff
+@@ -67,3 +67,30 @@ export interface TestInstance {
+   input_value: ObjectState;
+   output_value?: ObjectState;
+ }
++
++/**
++ * How a variation changes every object of a training pair: the object is
++ * moved by `x` columns and `y` rows, then turned clockwise by `rotation`
++ * degrees.
++ */
++export interface Routine {
++  x: number;
++  y: number;
++  rotation: number;
++}
++
++/**
++ * A copy of a training object, moved and turned. The solver makes its input
++ * cells; the agent constructs it, the rules give it an output state, and the
++ * agent draws its output cells, as for an object of the test input.
++ */
++export interface SynthesizedInstance {
++  instance_name: string;
++  /** The training object it is a copy of. */
++  source: string;
++  input_instance_matrix: Grid;
++  output_instance_matrix?: Grid;
++  implementation?: string;
++  input_value?: ObjectState;
++  output_value?: ObjectState;
++}
+```
+
+**File**: `arc3/src/domain/state.ts` (modified, +5/-0)
+```diff
+@@ -11,3 +11,8 @@ export function cells(state: ObjectState, property: string): number {
+   }
+   return value;
+ }
++
++/** An object whose output state has no volume leaves the output: it is not drawn. */
++export function drawn(state: ObjectState | undefined): boolean {
++  return state?.volume !== 0;
++}
+```
+
+**File**: `arc3/src/domain/synthesis.ts` (added, +41/-0)
+```diff
+@@ -0,0 +1,41 @@
++import {
++  measure,
++  moveInstance,
++  pad,
++  rotateInstance,
++  type Grid,
++  type ReadonlyGrid,
++} from "./matrix.ts";
++import type { Routine } from "./model.ts";
++
++/**
++ * Whether the routine can move the object: a move to the left or up must not
++ * push it past the edge of the grid.
++ */
++export function movable(matrix: ReadonlyGrid, { x, y }: Routine): boolean {
++  const { x: left, y: top, volume } = measure(matrix);
++  return volume === 0 || (left + x >= 0 && top + y >= 0);
++}
++
++/**
++ * Makes a variation of a training input: every object moved, then turned, as
++ * the routine says. All copies share one canvas, the input grown right and
++ * down to hold every copy, so each copy comes back as a matrix of that canvas,
++ * in the order of the objects.
++ */
++export function vary(
++  input_matrix: ReadonlyGrid,
++  instance_matrices: readonly ReadonlyGrid[],
++  { x, y, rotation }: Routine,
++): Grid[] {
++  const copies: Grid[] = instance_matrices.map((matrix) =>
++    rotateInstance(moveInstance(matrix, x, y), rotation),
++  );
++  const matrices: ReadonlyGrid[] = [input_matrix, ...copies];
++  const width: number = Math.max(
++    ...matrices.map((matrix) => matrix[0]?.length ?? 0),
++  );
++  const height: number = Math.max(...matrices.map((matrix) => matrix.length));
++
++  return copies.map((copy) => pad(copy, height, width, 0, 0));
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -848,55 +799,46 @@ null where nothing binds the name, as NUC 234 reads True and False.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 237 Nil as Null
+## X. Add training pair synthesis to ARC3 workbench
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc3/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `17ba6026`: NUC 237 Nil as Null. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3f903542`: Add training pair synthesis to ARC3 workbench. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc3/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Nil as null
+Between learning and predicting, the agent can also **synthesize**: the
+workbench moves and turns the objects of a training pair, and the agent
+applies its world model to those copies as it will to the test input.
 
-**A nil token keeps a Go-style sign-in check and its default live**
-
-```nuc
-token = nil
-if token != nil:
-    state = "signed in"
-else:
-    state = "guest"
-user = token ?? "anonymous"
-assert([state, user, typeof nil], ["guest", "anonymous", "null"])
-token = "ada"
-[state, user]
-# return: ["signed in","ada"]
-```
-
-- [NUC 237](docs/nuc-0237.md) reads `nil`, which Ruby, Go, Swift and Lua
-  write for the absent value, as `null`, as Nucleoid already reads `None`
-  and `undefined`. It stays a name, so a variable, parameter, class or
-  function named `nil` keeps its reading, and only reads that raised
-  `ReferenceError("nil is not defined")` change.
-- `state` and `user` follow `token` once it arrives: the standing `if`
-  takes its other branch and `??` stops defaulting. Parameter defaults and
-  enum member values take `nil` as the literal `null`, as in
-  `def greet(name, title = nil)`, while `x is nil` keeps the word `"nil"`.
-  See the [root contract](nucleoid.spec.md#nil-as-null).
-
+The program no longer calls a model. It offers a **workbench**: eleven tools
+that hold the puzzle, run Nucleoid, measure, check, synthesize and compose.
+The agent decides which tool to use next, reads what does not agree with the
+puzzle yet, and goes back as far as it needs to.
+| Tool         | Arguments                                                                                              | What it does                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `puzzle`     | none                                                                                                   | The training pairs and the test input                             
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The program no longer calls a model. It offers a **workbench**: ten tools that
+hold the puzzle, run Nucleoid, measure, check and compose. The agent decides
+which tool to use next, reads what does not agree with the puzzle yet, and
+goes back as far as it needs to.
+| Tool         | Arguments                                                                                              | What it does                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `puzzle`     | none                                                                                                   | The training pairs and the test input                                                                  |
+| `examples`   | `id?`, `view?` (`model` or `full`)                                                                     | Lists the solved examples, or returns one: its world model, or all of it                               |
+| `grammar`    | none       
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `17ba6026` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3f903542` are properly handled with clean fallback behavior.

@@ -20366,3 +20366,9 @@
 | `CYCLE-20261219-52NM` | `2026-12-19T15:14:01.522Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14999` | Yes (`b142bc2c...`) |
 | `CYCLE-20261219-VN98` | `2026-12-19T15:34:41.276Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14779` | Yes (`65822a75...`) |
 | `CYCLE-20261219-XAWY` | `2026-12-19T15:35:58.594Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15000, Rule 15001` | Yes (`f944d25b...`) |
+| `CYCLE-20261219-JJS6` | `2026-12-19T15:53:16.518Z` | `Mahmud0808/TeleDrive` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15002` | Yes (`d32560b1...`) |
+| `CYCLE-20261219-JNWJ` | `2026-12-19T15:53:21.859Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15003` | Yes (`37ed5fd1...`) |
+| `CYCLE-20261219-JQUK` | `2026-12-19T15:53:25.676Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15004` | Yes (`e1d58554...`) |
+| `CYCLE-20261219-JVQD` | `2026-12-19T15:53:32.005Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15005` | Yes (`e80a39f3...`) |
+| `CYCLE-20261219-M76B` | `2026-12-19T15:55:20.147Z` | `Venastine-Research/Xing4.0-29B-A4B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15006, Rule 15007` | Yes (`1d24df39...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T15:56:04.237Z` | `hf-venastine-research-xing4.0-29b-a4b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6497651A` [Domain D] | Yes (`3aeb958c...`) |

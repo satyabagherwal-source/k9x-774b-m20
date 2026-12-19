@@ -24514,5 +24514,20 @@
     "qualityScore": 45479,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-19T14:14:19.996Z"
+  },
+  {
+    "name": "TeleDrive",
+    "fullName": "Mahmud0808/TeleDrive",
+    "url": "https://github.com/Mahmud0808/TeleDrive",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "Turn a private Telegram channel into your personal cloud drive. Android, Windows, Linux and macOS, auto backup, optional E2E encryption, built-in file manager and player.",
+    "stars": 1003,
+    "forks": 110,
+    "openIssues": 52,
+    "language": "Kotlin",
+    "qualityScore": 889,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-19T15:51:19.280Z"
   }
 ]

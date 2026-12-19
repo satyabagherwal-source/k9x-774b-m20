@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T15:35:58.612Z",
+  "last_updated": "2026-12-19T15:55:20.166Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1415,14 +1415,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "content_hash": "99b5776e237f7472c102bb1cd7c39455ea8db89afe0199adcc4abe30c28e2bce",
-      "verified_at": "2026-12-14T00:36:13.435Z",
+      "content_hash": "1d24df391595d497fcefc67d7db2d30520ced8a17d3000ec16fe2d8f3837923b",
+      "verified_at": "2026-12-19T15:55:20.165Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T00:36:13.435Z"
+      "last_updated": "2026-12-19T15:55:20.165Z"
     },
     "NaiveAI/Naive-N0.5-Flash": {
       "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "353fa4cc647c325025b2aaf4821883e06b50b9a66748a78fe8d98744e440817f",
-      "verified_at": "2026-12-19T13:17:29.740Z",
+      "content_hash": "e80a39f37b8e3a455abcde12a0636105d9bb98840e606150075b568997d76b82",
+      "verified_at": "2026-12-19T15:53:32.023Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T13:17:29.740Z"
+      "last_updated": "2026-12-19T15:53:32.023Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "abf1d6289b8996209d3dea5efcd0aa51a7258d6a00b36af0e68b8d241e7bd6c2",
-      "verified_at": "2026-12-18T10:38:45.040Z",
+      "content_hash": "e1d585549c5fe000f2620bef015cd9b061a89ff08e0604df1631ebd8d7872480",
+      "verified_at": "2026-12-19T15:53:25.695Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T10:38:45.040Z"
+      "last_updated": "2026-12-19T15:53:25.695Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -18441,14 +18441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sceneview-sceneview",
-      "content_hash": "94beb5c6a6d8bec42865a66db64418b5d9c230fd0140bdabe2b652b3306c64b0",
-      "verified_at": "2026-12-16T04:53:44.685Z",
+      "content_hash": "37ed5fd1b710f874191035dcb15e7b497322e95004b42d4d9a3f45054b05f57a",
+      "verified_at": "2026-12-19T15:53:21.877Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T04:53:44.685Z"
+      "last_updated": "2026-12-19T15:53:21.877Z"
     },
     "tencent/Qwen3.8-27B-DSpine-b16": {
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
@@ -22904,6 +22904,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-19T14:17:58.587Z"
+    },
+    "Mahmud0808/TeleDrive": {
+      "repository": "Mahmud0808/TeleDrive",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-mahmud0808-teledrive",
+      "content_hash": "d32560b1168e874c5ba8d6b8fc73eb6ee8f85b041d1dc43e51856826cf4d5e2a",
+      "verified_at": "2026-12-19T15:53:16.537Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-19T15:53:16.537Z"
     }
   },
   "repos": {

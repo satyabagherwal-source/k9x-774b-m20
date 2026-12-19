@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T06:28:10.321Z",
+  "timestamp": "2026-12-19T15:56:09.937Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sceneview-sceneview-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sceneview-sceneview-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T06:28:10.321Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T15:56:09.937Z`  
 > **Learning ID**: `LEARN-EVO-sceneview-sceneview-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sceneview-sceneview-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source**: github ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
-> **Source Version**: `8a3f4274`  
+> **Source Version**: `9305a77c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T06:27:56.587Z  
+> **Timestamp**: 2026-12-19T15:53:19.593Z  
 > **Learning ID**: `learn-github-sceneview-sceneview`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T06:27:56.581Z  
+> **Harvest Timestamp**: 2026-12-19T15:53:19.586Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `sceneview/sceneview`
-- **Description**: Declarative 3D and AR for Android with Jetpack Compose, Filament and ARCore, plus web and Compose Multiplatform desktop. Open source, Apache 2.0. SwiftUI, Flutter and React Native: end of life at 4.68.0.
+- **Description**: Declarative 3D & AR for Jetpack Compose (Filament + ARCore), Web & Compose Multiplatform. Open source, Apache 2.0.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1379 stars
+- **Stars / Engagement**: 1404 stars
 
 ---
 
@@ -709,8 +709,11 @@ class ARCore(
 
     /** Updates only the native session, outside the host's per-frame callbacks. */
     @MainThread
-    internal fun updateSessionOrNull(): Frame? = try {
-        session?.updateOrNull()
+    internal fun updateSessionOrNull(beforeUpdate: () -> Unit = {}): Frame? = try {
+        session?.let {
+            beforeUpdate()
+            it.updateOrNull()
+        }
     } catch (exception: FatalException) {
         // A fatal native session cannot recover on the next frame (#4501). Close it before
         // notifying the host, so even a throwing callback cannot leave the retry loop running.
@@ -725,8 +728,7 @@ class ARCore(
      * Initializes the ARCore session lifecycle.
      *
      * @param context  Android context for session creation.
-     * @param handler  Permission handler for camera permission and ARCore install checks.
-     *      
+     * @param ha
 ```
 
 ### Core Architecture Module: `arsceneview/src/main/java/io/github/sceneview/ar/ARCoreAvailabilityOverlay.kt`
@@ -1014,8 +1016,10 @@ internal class ARTrackingStateLog {
 package io.github.sceneview.ar
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import io.github.sceneview.haptic.ARHapticEvent
 import io.github.sceneview.math.Size
 
 import kotlin.math.abs
@@ -1090,7 +1094,83 @@ data class FrameInput(
     val anchorTracking: Boolean? = null,
 )
 
+internal enum class PlacementSource { SURFACE, ESTIMATED }
+
+internal enum class PlacementAttempt { UNAVAILABLE, FAILED, SETTLED, APPROXIMATE }
+
+/** One user request, served on a tracked frame and retried with progressively longer waits. */
+internal class RecenterRequest(
+    private val surface: PlacementSurface,
+    private val onFailure: () -> Unit,
+) {
+    private var cameraTracking = false
+    private var expiresAt: Long? = null
+    // Attempts at 0, 100, 300, 700 and 1500 ms fit within the request lifetime.
+    private val retry = AnchorRetryPolicy(limit = 5)
+
+    /** Losing camera tracking cancels a queued move without failure feedback. */
+    fun onCameraTracking(tracking: Boolean) {
+        cameraTracking = tracking
+        if (!tracking) cancel()
+    }
+
+    fun request(now: Long): Boolean {
+        if (surface == PlacementSurface.WALL || !cameraTracking) return false
+        retry.reset()
+        expiresAt = now + 2_000L
+        return true
+    }
+
+    fun onFrame(now: Long, ready: Boolean, relocate: () -> Boolean) {
+        val deadline = expiresAt ?: return
+        if (now >= deadline) return fail()
+        if (!ready || !retry.isDue(now)) return
+        if (relocate()) {
+            cancel()
+        } else {
+            retry.failed(now)
+            if (retry.isExhausted) fail()
+        }
+    }
+
+    private fun fail() {
+        cancel()
+        onFailure()
+    }
+
+    fun cancel() {
+        expiresAt = null
+    }
+}
+
+/**
+ * State for [AutoPlacementScene]. Only `result.planeOrNull != null` on the current
+ * [AutoPlacementResult] confirms a measured plane. A settled estimate may still use a guess.
+ */
 class AutoPlacementState {
+
+    /**
+     * Tracked search time before trying the estimated floor, in milliseconds (600 by default).
+     * Set to `null` to wait for a detected surface. Wall placement always waits for a wall.
+     */
+    var estimatedFallbackMillis: Long? by mutableStateOf(PlacementFeel.ESTIMATED_FALLBACK_MS)
+
+    /** The placement uses the estimated floor, including after refinement onto a world anchor. */
+    var isEstimated: Boolean by mutableStateOf(false)
+        private set
+
+    /**
+     * The placement has a surface, a refined point or a stable estimate. After five seconds of
+     * active refinement without a match, it keeps its estimated height and [isEstimated] stays true.
+     */
+    var isSettled: Boolean by mutableStateOf(false)
+        private set
+
+    internal fun onPlacementAnchor(source: PlacementSource, settled: Boolean) {
+        isEstimated = source == PlacementSource.ESTIMATED
+        isSettled = settled
+        recoveringSince = null
+    }
 
     /** Current multiplier of the selected preview/authored base size. */
     var scaleFactor: Float by mutableStateOf(1f)
@@ -1130,8 +1210,9 @@ class AutoPlacementState {
         get() = baseSize?.let { it * scaleFactor }
 
     /**
-     * The model was placed with [PlacementSize.RealWorld] and is shown at exactly 100 % — what
-     * the user sees is the object's true size.
+     * The model was placed at its authored size ([PlacementSize.RealWorld], or the default when
+     * the 10 m rule does not apply) and is shown at exactly 100 % — what the user sees is the
+     * object's true size.
      */
     val isAtRealWorldSize: Boolean
         get() = baseSize != null && baseIsRealWorld && scaleFactor == 1f
@@ -1155,13 +1236,14 @@ class AutoPlacementState {
     }
 
     internal var moveAction: ((Float, Float) -> Boolean)? = null
+    internal var recenterAction: (() -> Boolean)? = null
     internal var rotateAction: ((Float) -> Unit)? = null
     internal var scaleAction: ((Float) -> Unit)? = null
     internal var scaleToggleAction: (() -> Unit)? = null
 
     /**
      * Draw the selection ring — a thin white footprint ring on the surface around the placed
-     * [AutoPlacementModel] — while [isSelected] (Scene Viewer's selection affordance). On by
+     * [AutoPlacementModel] — while the object is being adjusted. On by
      * default; set `false` to draw your own selection chrome from [isSelected].
      */
     var showsSelectionRing: Boolean by mutableStateOf(true)
@@ -1169,82 +1251,25 @@ class AutoPlacementState {
     /**
      * Draw a soft contact shadow under the placed [AutoPlacementModel] when it stands on a floor
      * or a table, so it reads as resting on the surface rather than hovering above it — whatever
-     * the estimated light, which may put the real shadow off to one side or nowhere. On by
-     * default; set `false` to keep only the real shadow (`groundShadows`) or draw your own.
+     * the estimated light. Off by default: the bounds-based pool cannot infer actual contact
+     * points (for example chair legs) or lighting. `groundShadows` keeps the light-driven shadow.
+     * Enable this with [allowsOffPolygonFloorDrag] for a shadow beyond the detected polygon.
      * Never drawn for a wall placement.
      */
-    var showsContactShadow: Boolean by mutableStateOf(true)
+    var showsContactShadow: Boolean by mutableStateOf(false)
 
     /**
-     * Let the user resize the placed object with a pinch, [scaleTo] or the double-tap.
-     *
-     * Set `false` for anything that must stay at real size (furniture, a pool, a shed): the
-     * pinch, [scaleTo] and the double-tap stop resizing it, move and rotate keep working, and
-     * an object already resized animates back to 100 %. Same meaning as Quick Look's
-     * `allowsContentScaling = false`, Scene Viewer's `resizable=false` and model-viewer's
-     * `ar-scale="fixed"`.
-     *
-     * ```kotlin
-     * val state = remember { AutoPlacementState().apply { allowsScaling = false } }
-     * ```
+     * Draw the detected surfaces while the object looks for one and while it moves, then fade them
+     * once it stands still (#5209): the rule [guide] describes. On by default; set `false` for a
+     * scene that should never show the surfaces. On surfaces without a session callback, the first
+     * marks also turn implicit depth on until the session closes: fading them, or turning this
+     * off later, leaves the depth mode unchanged.
      */
-    var allowsScaling: Boolean by mutableStateOf(true)
-
-    /** Gesture-driven haptic events (snap, limit, invalid move); set by [ARHapticFeedback]. */
-    internal var gestureHapticSink: ((io.github.sceneview.haptic.ARHapticEvent) -> Unit)? = null
-    private val canManipulate: Boolean
-        get() = isSelected && (phase == PlacementPhase.PLACED || phase == PlacementPhase.ADJUSTING)
-
-    /** Accessibility alternative: metres along the surface's right and up (wall) / forward axes. */
-    fun moveBy(x: Float, y: Float): Boolean = canManipulate && x.isFinite() && y.isFinite() &&
-        moveAction?.invoke(x, y) == true
-
-    /** Accessibility alternative: degrees about the surface normal, preserving contact. */
-    fun rotateBy(degrees: Float) {
-        if (canManipulate && degrees.isFinite()) rotateAction?.invoke(degrees)
-    }
+    var showsPlaneGuide: Boolean by mutableStateOf(true)
 
     /**
-     * How far the pinch, [scaleTo] and the double-tap may resize the placed object, as a
-     * multiplier of its base size: 25–400 % by default, Scene Viewer's range.
-     *
-     * Widen it when the base size is not the only sensible one — a 1:16 miniature that the
-     * user may pinch all the way up to real size takes `0.25f..16f`. The 100 % detent stays
-     * at the base size. An empty or non-positive range is ignored. Changing it does not resize
-     * an object already placed: [scaleFactor] keeps its value, even outside the new range,
-     * until the next pinch, [scaleTo] or double-tap brings it back inside.
-     *
-     * ```kotlin
-     * val state = remember { AutoPlacementState().apply { scaleRange = 0.25f..16f } }
-     * ```
-     */
-    var scaleRange: ClosedFloatingPointRange<Float> by mutableStateOf(ScaleSnap.RANGE)
-
-    /** [scaleRange], or the default one when it is unusable. */
-    internal val usableScaleRange: ClosedFloatingPointRange<Float>
-        get() = scaleRange.takeIf {
-            it.start > 0f && it.start.isFinite() && it.endInclusive.isFinite() && it.start <= it.endInclusive
-        } ?: ScaleSnap.RANGE
-
-    /**
-     * Accessibility alternative: uniform base-size multiplier, clamped to [scaleRange]
-     * (25–400 % by default) without notice — a factor outside it lands on the nearest bound.
-     * Ignored while [allowsScaling] is `false`.
-     */
-    fun scaleTo(factor: Float) {
-        if (allowsScaling && canManipulate && factor.isFinite()) {
-            val range = usableScaleRange
-            scaleAction?.invoke(factor.coerceIn(range.start, range.endInclusive))
-        }
-    }
-
-    /**
-     * The double-tap on the placed object: selects it, then animates it back to exactly
-     * 100 % if it was resized — or, already at 100 %, back to the size the user had pinched
-     * it to before (a toggle, not a one-way reset). Never resized, it plays the 100 %
-     * rebound so the tap is acknowledged. While [allowsScaling] is `false` it only selects.
-     * Wire it to `onDoubleTap` when the tapped node is the placed model;
-     * [AutoPlacementScene] already
+     * What the placement shows right now: the surfaces, the footprint ring, and whether dimension
+     * marks should be drawn. [AutoPlacementScene]
 ```
 
 ### Core Architecture Module: `arsceneview/src/main/java/io/github/sceneview/ar/HostLifecycle.kt`
@@ -1357,11 +1382,11 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5162** (2026-11-19): **Node editing overlay: the selection ring collapses to a dot when the node's yaw is ~90° from the camera**
-  *Symptoms*: Found while reviewing #5161 (the PR does not cause it; present on `main` since #3357).  **Symptom.** In the demo "Camera & object controls" → Move, on the Damaged Helmet: during a twist the selection ring shrinks to a dot, stays a dot at rest, and stays a dot during a pinch; a second twist brings back a full ring.  **Cause.** `sceneview/src/main/java/io/github/sceneview/gesture/NodeEditingOverlay.kt` (~521): `radiusX` is only the screen-x span of the node-local X chord, so the ring width is `R · |cos(node yaw − camera azimuth)|`. The helmet rests at −22° yaw with the Hero camera at 32°, so the ring is already at 59 % width at rest; after a −35°/−37° twist the yaw is ~90° from the camera → 1.7 %, a dot.  **Fix.** Project both local axes and take the ellipse's extent from both: with `a = (xPos − xNeg)/2` and `b = (zPos − zNeg)/2` in screen space, `radiusX = hypot(a.x, b.x)` and `radiusY = hypot(a.y, b.y)`. Add a JVM test: rotating the node about Y keeps the ring's screen width within a tolerance of its rest width.  Proof needed: emulator captures of the same twist before/after, light and dark. 
+- **Issue #5931** (2026-12-19): **AR: hiding the plane marks after a placement can crash ARCore (ms_depth) in 4.81.0 and 4.82.0**
+  *Symptoms*: **Affected:** 4.81.0 and 4.82.0 (since #5605), `arsceneview` on devices with the Depth API. 4.80.0 and earlier do not turn this depth on.  ## What happens  An `ARSceneView` with no `depthMode` and no `sessionConfiguration` turns depth on (`AUTOMATIC`) while it draws the plane marks, and off (`DISABLED`) when the app hides them. Hiding them after a placement is the usual pattern, and our own performance guide recommends it:  ```kotlin ARSceneView(planeRenderer = anchor == null) { /* … */ } ```  That second `Session.configure()` runs on a live session. ARCore frees the depth state while its `ms_depth` thread is still working on a frame, and the process dies a few milliseconds later:  ``` Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR) in tid … (ms_depth)      libarcore_c.so Fatal signal 6 (SIGABRT) in tid … (ms_depth)      Scudo ERROR: invalid chunk state when deallocating address … ```  It is a native crash: no Java exception, nothing a `try`/`catch` can stop.  `AutoPlacementScene` does the same when the app turns `state.showsPlaneGuide` off after the placement.  ## Measured  | Where | Depth switched off | Crashes | Delay after `configure()` | |---|---|---|---| | Pixel 4a, Google Play Services for AR 1.58, recorded session replayed in the Pool demo (4.82.0), 35 launches | 70 times | 10 | 7 to 48 ms | | CI replay bench, x86_64 emulator, same demo | about 71 times | 4 | 4 to 139 ms |  This is also the `SIGABRT` in `ms_depth` noted in #5870, which was put down to replaying a reco
 
-- **Issue #5134** (2026-11-18): **ARSceneView: sceneUnderstanding silently overrides planeRenderer (occlusion = true turns planes back on)**
-  *Symptoms*: Found while reviewing #5087.  `ARSceneView` applies two plane-visibility knobs in two `SideEffect`s (`ARSceneView.kt` ~1519-1540): `planeRenderer`, then the grouped `sceneUnderstanding.planeVisualization`. Both run on the main thread and the grouped one always wins, as the KDoc (~600-612) and `llms.txt` (~677) say. It is not a race, but it is a trap:  - `SceneUnderstanding(occlusion = true)` — the `llms.txt` sample (~702) — silently forces planes back on over `planeRenderer = false`. An app that turns occlusion on through the grouped settings loses its plane toggle with no warning. - Each recomposition where the two disagree refreshes every plane renderable twice.  Proposed fix: - [ ] Skip the `planeRenderer` write when `sceneUnderstanding.planeVisualization` is non-null (or the reverse: let an explicit `planeRenderer` win), so only one knob writes. - [ ] Document "do not combine `planeRenderer` with `sceneUnderstanding`" in the KDoc and `llms.txt`, and fix the `llms.txt` sample so turning occlusion on does not force planes on. - [ ] A test: `sceneUnderstanding = SceneUnderstanding(occlusion = true)` with `planeRenderer = false` keeps planes hidden. 
+- **Issue #5822** (2026-12-16): **Nodes built without a material can abort under DPCF shadows (same Filament path as #5820)**
+  *Symptoms*: ## What can happen  #5820 was a native abort: a depth-mesh primitive had no material, so Filament drew it with its **default material**. With DPCF shadows, which are the default in both `createARView` and the 3D view, every shadow receiver is also drawn as a caster. The shadow pass then requests variant `MNT | DEP`. Filament's `defaultMaterial.mat` declares `variantFilter : [ vsm ]`, so that variant does not exist, and the process aborts:  ``` PostconditionPanic: Requested variant (MNT | DEP) with specKey 0 does not exist for material Filament Default Material ```  #5821 fixes `DepthMeshNode` only. The same Filament path stays reachable from every node that can be built without a material, because `MeshNode` skips `material(0, …)` when the material is null (`MeshNode.kt:100-102`, `RenderableNode.kt:259-261`). It was found by review and has not been reproduced yet. It most likely covers:  - `MeshNode`, `RenderableNode`, `GeometryNode` and its subclasses: `CubeNode`, `SphereNode`, `PlaneNode`, `CylinderNode`, `ConeNode`, `CapsuleNode`, `TorusNode`, `TubeNode`, `LineNode`, `PathNode`, `ShapeNode`; - `PointCloudNode` (`PointCloudNode.kt:82`); - `StreetscapeGeometryNode` and `SceneMeshNode` (`StreetscapeMeshRenderable.kt:133`).  These nodes are safe because they always bind a material or turn shadows off: `AugmentedFaceNode`, `PlaneVisualizer`, `ARCameraStream`, `SplatNode`, `ViewNode`, `VideoNode`. The demos pass materials everywhere, so only library consumers are exposed, for ex
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1378,1525 +1403,775 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0db548c6` (2026-11-20)
-**Commit Message**: fix(demo): bound the 3D scan journal and release the live model on exit (#5186)
+### Incident Patch 1: `3f9eba7b` (2026-12-19)
+**Commit Message**: fix(ar): changing depthMode on a running session no longer crashes ARCore (#5933)
 
-* fix(demo): bound the 3D scan journal and release the live model on exit
+* test(ar): switch depth many times on a replayed session
 
-A 406-second room scan ran a real user's 256 MB Java heap out of memory
-(Crashlytics, 4.69.5). Two retentions grew with the scan or outlived it:
-
-- the scan's replay journal had no total budget; it is now an
-  ArDebugJournal capped at 4 MiB that halves camera and point
-  observations across the timeline when full, keeping photo poses,
-  planes, depth counts and floor cells;
-- the live model's TSDF (up to ~48 MB) stayed in a process-wide slot
-  after leaving the demo; a per-demo owner now forgets it on exit or on a
-  discarded capture, while a successful save still hands it to the
-  result screen.
-
-Closing a capture also releases its trace, dense map, photos and
-thumbnails. Debug builds log heap and journal sizes every minute of a
-scan (tag SceneView/ScanMem) for device measurements.
-
-Refs #5043
+Three ways to switch depth while the bundled recording plays: hiding the plane
+marks, the typed depthMode, and configure() between pause() and resume().
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* chore(changelog): number the scan memory fragment
+* fix(ar): keep ARCore's depth running when an app takes it off live
+
+ARCore frees its depth state as soon as a config takes depth off, while its own ms_depth thread may
+still be using it. A pause around the change does not stop that thread: on a Pixel 4a the process
+still died 8 ms after the paused configure.
+
+ARSession.configure now leaves depth on in ARCore until the camera has been off for a second, and
+the session reads, and behaves, as the app set it.
+
+Refs #5931
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* test(demo): check ScanMem log lines only in debug builds
+* fix(ar): read ARCore's real depth mode before deciding to keep it
 
-The memory release a
+Session.getConfig() calls the getConfig(Config) override, so a second change made while depth was
+kept running read DISABLED and cut it after all.
 
-**File**: `changelog.d/5186-scan-oom.md` (added, +2/-0)
+Refs #5931
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(ar): say what hiding the plane marks 
+
+**File**: `arsceneview/api/arsceneview.api` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,2 @@
-+<!-- category: Fixed -->
-+- **Demo app: smoother, more reliable 3D scans.** The demo now requests a large heap, so long room scans keep full model detail, with a memory safety net on phones still below 384 MiB. The replay journal, previously unbounded, is capped (8 MiB on a 512 MiB heap) and always keeps photos, floor coverage, anchors and when each plane appeared or was removed. Leaving a scan frees its memory reliably, and the saved-scans list loads lazily, so exits no longer freeze.
+@@ -1294,6 +1294,8 @@ public final class io/github/sceneview/ar/arcore/ARSession : com/google/ar/core/
+ 	public synthetic fun <init> (Landroid/content/Context;Ljava/util/Set;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+ 	public fun close ()V
+ 	public fun configure (Lcom/google/ar/core/Config;)V
++	public fun getConfig ()Lcom/google/ar/core/Config;
++	public fun getConfig (Lcom/google/ar/core/Config;)V
+ 	public final fun getDisplayHeight ()I
+ 	public final fun getDisplayRotation ()I
+ 	public final fun getDisplayWidth ()I
 ```
 
-**File**: `samples/android-demo/src/main/AndroidManifest.xml` (modified, +1/-0)
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/ARSceneView.kt` (modified, +11/-9)
 ```diff
-@@ -102,6 +102,7 @@
-         android:fullBackupContent="@xml/backup_descriptor"
-         android:icon="@mipmap/ic_launcher"
-         android:label="@string/launcher_label"
-+        android:largeHeap="true"
-         android:roundIcon="@mipmap/ic_launcher_round"
-         android:supportsRtl="true"
-         android:theme="@style/Theme.SceneViewDemo">
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ARRerunDemo.kt` (modified, +113/-33)
-```diff
-@@ -29,6 +29,9 @@ import androidx.compose.foundation.layout.Column
- import androidx.compose.foundation.layout.Row
- import androidx.compose.foundation.layout.Spacer
- import androidx.compose.foundation.layout.WindowInsets
-+import androidx.compose.foundation.layout.WindowInsetsSides
-+import androidx.compose.foundation.layout.only
-+import androidx.compose.foundation.layout.windowInsetsPadding
- import androidx.compose.foundation.layout.fillMaxSize
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.heightIn
-@@ -41,6 +44,7 @@ import androidx.compose.foundation.layout.widthIn
- import androidx.compose.foundation.shape.CircleShape
- import androidx.compose.foundation.shape.RoundedCornerShape
- import androidx.compose.material.icons.Icons
-+import androidx.compose.material.icons.automirrored.filled.ArrowBack
- import androidx.compose.material.icons.outlined.RestartAlt
- import androidx.compose.material.icons.rounded.ExpandLess
- import androidx.compose.material.icons.rounded.ExpandMore
-@@ -90,6 +94,7 @@ import androidx.compose.ui.platform.LocalConfiguration
- import androidx.compose.ui.platform.LocalContext
- import androidx.compose.ui.platform.LocalDensity
- import androidx.compose.ui.platform.LocalLayoutDirection
-+import androidx.compose.ui.platform.LocalLocale
- import androidx.compose.ui.platform.LocalWindowInfo
- import androidx.compose.ui.platform.testTag
- import androidx.compose.ui.res.stringResource
-@@ -216,7 +221,6 @@ import io.github.sceneview.demo.demos.internal.rerunShowsSaveAction
- import io.github.sceneview.demo.demos.internal.rerunStatusUx
- import io.github.sceneview.demo.demos.internal.turnedBy
- import io.github.sceneview.demo.rememberArPlaybackDataset
--import io.github.sceneview.demo.theme.LocalStageChrome
- import io.github.sceneview.demo.theme.SceneViewTokens
- import io.github.sceneview.demo.theme.SceneViewTokens.ArOverlay
- import io.github.sceneview.demo.theme.SceneViewTokens.Space
-@@ -237,6 +241,8 @@ import kotlin.math.roundToInt
- import kotlin.math.sin
- import kotlinx.coroutines.CancellationException
- import kotlinx.coroutines.Dispatchers
-+import io.github.sceneview.demo.ui.GlassIconButton
-+import io.github.sceneview.demo.ui.GlassPill
- import kotlinx.coroutines.Job
- import kotlinx.coroutines.cancel
- import kotlinx.coroutines.delay
-@@ -279,6 +285,7 @@ fun ARRerunDemo(onBack: () -> Unit, startInDollhouse: Boolean = false) {
-     val context = LocalContext.current
-     val scope = rememberCoroutineScope()
-     ForgetRoomSurveysOnExit()
-+    val liveModels = rememberRerunLiveModels()
-     // Replay a recorded ARCore dataset when the device-QA harness deep-links this demo
-     // with `--es ar_playback_file <path>` (#1576): that harness drives the live path.
-     val arPlaybackDataset = rememberArPlaybackDataset()
-@@ -304,8 +311,9 @@ fun ARRerunDemo(onBack: () -> Unit, startInDollhouse: Boolean = false) {
-     var exampleRead by remember { mutableStateOf(false) }
-     var exampleAsked by remember { mutableStateOf(false) }
-     // The room feeds the example replay and the staged QA capture states.
--    val sample by produceState<RerunReplayMedia?>(null) {
--        value = runCatching { loadRerunReplay(context) }.getOrNull()
-+    var sample by remember { mutableStateOf<RerunReplayMedia?>(null) }
-+    LaunchedEffect(Unit) {
-+        sample = runCatching { loadRerunReplay(context) }.getOrNull()
-         exampleRead = true
-     }
- 
-@@ -314,8 +322,10 @@ fun ARRerunDemo(onBack: () -> Unit, startInDollhouse: Boolean = false) {
-     var sessionsVersion by remember { mutableIntStateOf(0) }
-     // A scan saved after its capture screen was left (#4500) lands in the list too.
-     val savedAway = RerunScanBuilds.savedAway
--    val sessions by produceState<List<LandingSession>?>(null, sessionsVersion, savedAway) {
--        value = store.landingSessions()
-+    val landingCache = remember { RerunLandingCache() }
-+    val landingLocale = LocalLocale.current.platformLocale
-+    val sessions by produceState<List<LandingSession>?>(null, sessionsVersion, savedAway, landingLocale) {
-+        value = store.landingSessions(landingCache, landingLocale)
-     }
-     // What the landing says about the last file opened: why it did not open, or that it is opening.
-     var notice by remember { mutableStateOf<String?>(null) }
-@@ -362,6 +372,13 @@ fun ARRerunDemo(onBack: () -> Unit, startInDollhouse: Boolean = false) {
-             },
-         )
-     }
-+    // Save hands the live TSDF to this demo, not to one result tab. mesh releases it after
-+    // extraction, clearScanResult releases it on leaving the result, and this effect covers
-+    // source replacement and demo exit. Capture Discard uses dropCapture/ScanCapture.close(false).
-+    DisposableEffect(modelSource) {
-+        val live = modelSource as? RerunModelSource.Live
-+        onDispose { live?.release() }
-+    }
-     // The model on screen, once built or read back: what the export sheet writes first.
-     var resultModel by remember { 
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ArDebugView.kt` (modified, +4/-1)
-```diff
-@@ -299,7 +299,10 @@ internal class ArDebugRecorder {
-         livePlanes += seen
-     }
- 
--    private fun reset(trace: ArDebugTrace) {
-+    /** Detaches a closed capture even when no subsequent AR frame arrives. */
-+    fun clear() = reset(null)
-+
-+    private fun reset(trace: ArDebugTrace?) {
-         recordedFor = trace
-         pointsGate.reset()
-         planesGate.reset()
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/RerunLandingUi.kt` (modified, +83/-77)
-```diff
-@@ -7,6 +7,9 @@ import androidx.compose.foundation.clickable
- import androidx.compose.foundation.layout.Arrangement
- import androidx.compose.foundation.layout.Box
- import androidx.compose.foundation.layout.Column
-+import androidx.compose.foundation.layout.PaddingValues
-+import androidx.compose.foundation.lazy.LazyColumn
-+import androidx.compose.foundation.lazy.items
- import androidx.compose.foundation.layout.Row
- import androidx.compose.foundation.layout.RowScope
- import androidx.compose.foundation.layout.WindowInsets
-@@ -63,7 +66,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
- import androidx.compose.ui.graphics.vector.ImageVector
- import androidx.compose.ui.layout.ContentScale
- import androidx.compose.ui.platform.LocalContext
--import androidx.compose.ui.platform.LocalLocale
- import androidx.compose.ui.platform.testTag
- import androidx.compose.ui.res.stringResource
- import androidx.compose.ui.semantics.Role
-@@ -120,63 +122,42 @@ internal class RerunLandingActions(
+@@ -375,10 +375,10 @@ internal data class PlaneDepthRequest(
+      *
+      * SceneView never switches depth off on its own there (#5931). ARCore can kill the process when
+      * depth goes off while its depth thread works on a frame: a signal in `libarcore_c.so`, thread
+-     * `ms_depth`, within 139 ms of `configure`, 10 times in 70 on a Pixel 4a. Most AR apps hide the
++     * `ms_depth`, 10 times in 70 on a Pixel 4a, within 48 ms of `configure`. Most AR apps hide the
+      * plane marks after a placement, so the marks only stop being drawn and sampled: the depth
+      * they asked for stays on until the session closes, and still belongs to the marks alone.
+-     * A typed mode or a callback keeps the last word.
++     * A typed mode or a callback keeps the last word; [ARSession.configure] makes it safe.
+      */
+     inline fun onRunningSession(
+         current: Config.DepthMode,
+@@ -744,9 +744,11 @@ fun ARSceneView(
+      * `DepthPoint` hits. Filter for `Plane`, or pass [Config.DepthMode.DISABLED] or
+      * `planeDepthOcclusion = false` from the start to avoid depth processing and its battery cost.
+      *
+-     * Do not switch a running session back to `DISABLED`: ARCore can kill the process while its
+-     * depth thread works on a frame. Choose the mode when the scene enters the composition, or wrap
+-     * the `ARSceneView` in `key(depthMode) { … }` so the change gets a new session.
++     * Once depth runs, ARCore keeps its mode until the session resumes from a pause of at least a
++     * second, or closes ([ARSession.configure] says why). Meanwhile, back to `DISABLED`, SceneView
++     * stops using depth but ARCore computes it; from `RAW_DEPTH_ONLY` to `AUTOMATIC`, SceneView
++     * uses raw depth. To switch for good at once, wrap the `ARSceneView` in
++     * `key(depthMode) { … }`, which gives it a new session.
+      *
+      * A [sessionConfiguration] callback receives the typed mode or `DISABLED` and owns the final
+      * choice. To occlude models, explicitly enable depth here or in the callback and enable
+@@ -832,9 +834,9 @@ fun ARSceneView(
+      * **⚠️ Mid-session config changes are accepted but not free.** This callback is reactive —
+      * editing it re-runs [Session.configure] on the live session. Most `Config` knobs
+      * reconfigure cheaply, but some force a camera-pipeline restart with a visible frame drop
+-     * and brief tracking loss — notably toggling [Config.DepthMode] or any change that switches
+-     * the camera config (see [sessionCameraConfig]). Switching depth off this way can also kill the
+-     * process inside ARCore (see [depthMode]). When in doubt, wrap the `ARSceneView` in
++     * and brief tracking loss — notably turning [Config.DepthMode] on or any change that switches
++     * the camera config (see [sessionCameraConfig]). A depth mode that already runs does not
++     * change at once (see [depthMode]). When in doubt, wrap the `ARSceneView` in
+      * `key(...) { … }` keyed on the changing value so Compose rebuilds the session cleanly.
+      */
+     sessionConfiguration: ((session: Session, Config) -> Unit)? = null,
+@@ -3118,7 +3120,7 @@ fun ARSceneView(
   */
- @Composable
- internal fun RerunLanding(state: RerunLandingState, actions: RerunLandingActions) {
--    LandingPage(state, actions)
-+    SessionsSection(state, actions)
- }
+ internal val LocalPlaneShadowReceiver = staticCompositionLocalOf { PlaneVisualDefaults.SHADOW_RECEIVER }
  
- /** The themed stage the landing is drawn on. */
- private val stage: StageChrome @Composable get() = LocalStageChrome.current
- 
- @Composable
- private fun LandingPage(state: RerunLandingState, actions: RerunLandingActions) {
--    Box(
--        modifier = Modifier
--            .fillMaxSize()
--            .background(stage.ground),
--        contentAlignment = Alignment.TopCenter,
--    ) {
--        Column(
--            modifier = Modifier
--                .fillMaxSize()
--                .rerunPageScroll()
--                .padding(horizontal = Space.md),
--            horizontalAlignment = Alignment.CenterHorizontally,
--        ) {
--            Column(
--                modifier = Modifier
--                    .widthIn(max = RerunPageMaxWidth)
--                    .fillMaxWidth(),
--                verticalArrangement = Arrangement.spacedBy(Space.md),
--            ) {
--                Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
--                    Text(
--                        text = ScanCopy.LANDING_TITLE,
--                        style = Type.display.copy(color = stage.onGlass),
--                        modifier = Modifier.semantics { heading() },
--                    )
--                    Text(text = ScanCopy.LANDING_BODY, style = Type.body.copy(color = stage.onGlassMuted))
--                }
--                RecordRoomCard(onClick = actions.onRecord)
--                Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
--                    GlassAction(
--                        icon = Icons.Rounded.PlayArrow,
--                        label = ScanCopy.WATCH_SAMPLE,
--                        onClick = actions.onWatchSample,
--                        modifier = Modifier.weight(1f).testTag(WATCH_SAMPLE_TAG),
--                    )
--                    GlassAction(
--                        icon = Icons.Outlined.FileOpen,
--                        label = ScanCopy.OPEN_FILE,
--                        onClick = actions.onOpenFile,
--                        modifier = Modifier.testTag(OPEN_FILE_TAG),
--                    )
--                }
--                // What happened to the file just opened: under the button that opened it, not
--                // inside the list of sessions.
--                state.notice?.let { NoticeCard(it, onDismiss = actions.onDismissNotice) }
--                if (state.openingFile) OpeningCard(ScanCopy.OPENING_FILE)
--                SessionsSection(state, actions)
--            }
-+    Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
-+        Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
-+            Text(
-+                text = ScanCopy.LANDING_TITLE,
-+                style = Type.display.copy(color = stage.onGlass),
-+                modifier = Modifier.semantics { heading() },
-+            )
-+            Text(text = ScanCopy.LANDING_BODY, style = Type.body.copy(color = stage.onGlassMuted))
-         }
-+        RecordRoomCard(onClick = actions.onRecord)
-+        Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-+            GlassAction(
-+                icon = Icons.Rounded.PlayArrow,
-+                label = ScanCopy.WATCH_SAMPLE,
-+                onClick = actions.onWatchSample,
-+                modifier = Modifier.weight(1f).testTag(WATCH_SAMPLE_TAG),
-+            )
-+            GlassAction(
-+                icon = Icons.Outlined.FileOpen,
-+                label = ScanCopy.OPEN_FILE,
-+                onClick = actions.onOpenFile,
-+                modifier = Modifier.testTag(OPEN_FILE_TAG),
-+            )
-+        }
-+        // What happened to the file just opened: under the button that opened it, not
-+        // inside the list of sessions.
-+        state.notice?.let { NoticeCard(it, onDismiss = actions.onDismissNotice) }
-+        if (state.openingFile) OpeningCard(ScanC
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/RerunModelUi.kt` (modified, +111/-40)
-```diff
-@@ -135,6 +135,7 @@ import io.github.sceneview.demo.demos.internal.RoomMeasure
- import io.github.sceneview.demo.demos.internal.ScanGround
- import io.github.sceneview.demo.demos.internal.ScanGroundMeshes
- import io.github.sceneview.demo.demos.internal.ScanPreset
-+import io.github.sceneview.demo.demos.internal.ScanMemoryBudget
- import io.github.sceneview.demo.demos.internal.ScanResultCamera
- import io.github.sceneview.demo.demos.internal.ScanResultCut
- import io.github.sceneview.demo.demos.internal.ScanResultFrame
-@@ -274,10 +275,15 @@ internal sealed interface RerunModelSource {
-  * lens, fresh depth only — on its own worker: a frame that arrives while one integrates is left
-  * to the surfel map alone, so neither slows the other.
-  */
--internal class RerunLiveModel(private val preset: ScanPreset = ScanPreset.ROOM) {
-+internal class RerunLiveModel(
-+    private val owner: RerunLiveModels.Owner,
-+    private val preset: ScanPreset = ScanPreset.ROOM,
-+    budget: ScanMemoryBudget = ScanMemoryBudget(Runtime.getRuntime().maxMemory()),
-+) {
-     /** The TSDF while it records; `null` once [keepFor] has handed it on, so only its slot holds it. */
-     @Volatile
--    private var tsdf: RerunTsdf? = RerunTsdf(voxelM = preset.modelVoxelM)
-+    private var tsdf: RerunTsdf? = RerunTsdf(voxelM = budget.modelVoxelM(preset), maxBytes = budget.tsdfBytes)
-+    private var transferred: java.lang.ref.WeakReference<RerunTsdf>? = null
-     private val busy = AtomicBoolean(false)
- 
-     @Volatile
-@@ -315,31 +321,86 @@ internal class RerunLiveModel(private val preset: ScanPreset = ScanPreset.ROOM)
-     fun keepFor(pack: RerunCapturePack?) {
-         val tsdf = tsdf ?: return
-         this.tsdf = null
--        if (pack != null && tsdf.frames > 0) RerunLiveModels.keep(pack, tsdf)
-+        if (pack != null && tsdf.frames > 0) {
-+            owner.keep(pack, tsdf)
-+            transferred = java.lang.ref.WeakReference(tsdf)
-+        }
-+    }
-+
-+    /** Drops an abandoned capture's TSDF; an integration already running releases its local copy on return. */
-+    fun close(keepTransferred: Boolean = false): Job? {
-+        val worker = job
-+        worker?.cancel()
-+        job = null
-+        tsdf = null
-+        if (!keepTransferred) transferred?.get()?.let(RerunLiveModels::forget)
-+        transferred = null
-+        return worker
-     }
- }
+-/** Temporary visibility of placement marks. The host's planeRenderer flag controls implicit depth. */
++/** Temporary visibility of placement marks. The host's planeRenderer flag requests implicit depth, once. */
+ internal val LocalPlacementGuideVisible = compositionLocalOf { true }
  
  /**
-  * The last recording's TSDF, kept in memory with the scan it belongs to (one slot: ~50 MB at
-- * most). A scan reopened from the list in the same process finds it by its manifest's bytes.
-+ * most). It survives capture -> result so [RerunModelSource.of] can mesh it. The owning demo
-+ * releases it on exit; a later reopen uses the saved model or surfels instead.
-  */
- internal object RerunLiveModels {
-     @Volatile
-     private var kept: Pair<ByteArray, RerunTsdf>? = null
- 
--    fun keep(pack: RerunCapturePack, tsdf: RerunTsdf) {
-+    @Synchronized
-+    private fun keep(pack: RerunCapturePack, tsdf: RerunTsdf) {
-         kept = pack.manifest to tsdf
-     }
- 
-+    @Synchronized
-     fun find(pack: RerunCapturePack?): RerunTsdf? {
-         pack ?: return null
-         return kept?.takeIf { it.first.contentEquals(pack.manifest) }?.second
-     }
- 
-     /** Empties the slot when it holds [tsdf]. */
-+    @Synchronized
-     fun forget(tsdf: RerunTsdf) {
-         if (kept?.second === tsdf) kept = null
-     }
-+
-+    /** One demo composition, including its result screen. A detached save cannot refill a closed owner. */
-+    class Owner : AutoCloseable {
-+        private var closed = false
-+        // The owner must not undo Live.release() by retaining a second strong reference.
-+        private var held: java.lang.ref.WeakReference<RerunTsdf>? = null
-+
-+        @Synchronized
-+        fun keep(pack: RerunCapturePack, tsdf: RerunTsdf) {
-+            if (closed) return
-+            held = java.lang.ref.WeakReference(tsdf)
-+            RerunLiveModels.keep(pack, tsdf)
-+        }
-+
-+        @Synchronized
-+        override fun close() {
-+            closed = true
-+            forget()
-+        }
-+
-+        /** AR placement has no model-result reader. The owner stays reusable for another capture. */
-+        @Synchronized
-+        fun forget() {
-+            held?.get()?.let(RerunLiveModels::forget)
-+            held = null
-+        }
-+    }
-+}
-+
-+/** The cache belongs to the entire demo, so capture -> result can still use the live TSDF. */
-+@Composable
-+internal fun rememberRerunLiveModels(): RerunLiveModels.Owner {
-+    val owner = remember { RerunLiveModels.Owner() }
-+    DisposableEffect(owner) {
-+        onDispose { owner.close() }
-+    }
-+    return owner
- }
- 
- /**
-@@ -485,8 +546,9 @@ private class Meshed(
- /**
-  * Fuses [source] (unless done) and meshes it. Nothing past this function holds the TSDF, so the
-  * finish's peak — the cleaning and the photos — never sits on top of its up to
-- * [RerunTsdf.MAX_BYTES]. A recording's TSDF that big is also let go from its slot: reopened
-- * without a model kep
 ```
 
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/RerunScan.kt` (modified, +125/-16)
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/arcore/ArSession.kt` (modified, +100/-1)
 ```diff
-@@ -8,6 +8,7 @@ import android.util.Log
- import com.google.ar.core.CameraIntrinsics
+@@ -3,8 +3,10 @@ package io.github.sceneview.ar.arcore
+ import android.content.Context
+ import android.graphics.Bitmap
+ import android.graphics.Rect
++import android.media.Image
+ import android.os.Build
+ import android.os.Looper
++import android.os.SystemClock
+ import android.view.Display
+ import android.view.WindowManager
+ import com.google.ar.core.AugmentedImageDatabase
+@@ -55,6 +57,12 @@ class ARSession(
+     }
+ 
+     var isResumed = false
++        set(value) {
++            if (field && !value) pausedAtMillis = SystemClock.uptimeMillis()
++            field = value
++        }
++    private var pausedAtMillis = 0L
++    private val cameraOffMillis: Long get() = if (isResumed) 0 else SystemClock.uptimeMillis() - pausedAtMillis
+ 
+     private val closeListeners = mutableListOf<() -> Unit>()
+ 
+@@ -107,7 +115,33 @@ class ARSession(
+ 
+     // Owned by the session so swapping camera streams cannot promote plane depth to model depth.
+     internal var planeOnlyDepth = false
++        get() = field || isDepthTurnedOff
++
++    /** ARCore runs another depth mode than the one the app asked for: see [configure]. */
++    internal var keptDepth: KeptDepth? = null
++        private set
++
++    /** Off for the app, although ARCore can still be computing it. */
++    internal val isDepthTurnedOff get() = keptDepth?.requested == Config.DepthMode.DISABLED
+ 
++    /**
++     * Applies [config] to the session.
++     *
++     * Depth turns on at once, but a [Config.DepthMode] that runs stays until the session resumes
++     * from a pause of at least a second, or closes. Changing it frees the depth state while ARCore's
++     * `ms_depth` thread may still be working on the last image, even paused, and that can kill the
++     * process (a signal in `libarcore_c.so`, #5931). [getConfig] returns the mode asked for, and
++     * until then:
++     * - [Config.DepthMode.DISABLED]: SceneView and its nodes stop using depth, but ARCore computes
++     *   it, and the [Frame] can still give the app a depth image, or a `DepthPoint` in
++     *   [Frame.hitTest].
++     * - [Config.DepthMode.RAW_DEPTH_ONLY] after `AUTOMATIC`: raw depth is there at once.
++     * - [Config.DepthMode.AUTOMATIC] after `RAW_DEPTH_ONLY`: SceneView uses raw depth.
++     *   [Frame.acquireDepthImage16Bits] throws `IllegalStateException`, [depthImage] returns `null`.
++     *
++     * One change is still immediate: with a [cameraConfig] that has no depth, ARCore refuses the
++     * running mode. Leave a second between the pause and that `configure`.
++     */
+     override fun configure(config: Config) {
+         // Every fallback below MUST run before `super.configure(config)` hands the config to
+         // ARCore. They exist to keep an unsupported combination from reaching `nativeConfigure`,
+@@ -141,18 +175,49 @@ class ARSession(
+ 
+         hasAugmentedImageDatabase = (config.augmentedImageDatabase?.numImages ?: 0) > 0
+ 
+-        super.configure(config)
++        // Not `super.getConfig()`: ARCore's own calls the override below, which hides a kept depth.
++        val running = Config(this)
++        super.getConfig(running)
++        // A camera without depth can have been chosen meanwhile: ARCore would refuse the kept mode.
++        val kept = KeptDepth(running.depthMode, requested = config.depthMode)
++            .takeIf { it.isNeeded(cameraOffMillis) && isDepthModeSupported(it.running) }
++        if (kept != null) config.depthMode = kept.running
+ 
++        try {
++            super.configure(config)
++            keptDepth = kept
++        } finally {
++            // The app's own object: ARCore can refuse it, and the app try again with it.
++            if (kept != null) config.depthMode = kept.requested
++        }
+         onConfigChanged(this, config)
+     }
+ 
++    override fun getConfig(): Config = super.getConfig().also { showRequestedDepth(it) }
++
++    override fun getConfig(config: Config) {
++        super.getConfig(config)
++        showRequestedDepth(config)
++    }
++
++    // Any later change starts from this config: it must carry what the app asked for.
++    private fun showRequestedDepth(config: Config) {
++        keptDepth?.let { config.depthMode = it.requested }
++    }
++
+     override fun resume() {
+         resumeReportingFailure()?.let { throw it }
+     }
+ 
+     /** Only native resume failures are returned; geometry and host callbacks may throw. */
+     internal fun resumeReportingFailure(): Exception? {
+         check(!isClosed) { "Cannot resume a closed ARCore session (#4026)" }
++        // The pause was long enough for ARCore to change its depth mode. If it refuses, the session
++        // still resumes, in the mode that ran.
++        if (keptDepth?.isNeeded(cameraOffMillis) == false) {
++            runCatching { configure(getConfig()) }
++                .onFailure { android.util.Log.w("ARCore", "Could not change the depth mode", it) }
++        }
+         try {
+             super.resume()
+         } catch (exception: Exception) {
+@@ -274,6 +339,40 @@ class ARSession(
+   
+```
+
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/arcore/DepthHitResult.kt` (modified, +7/-4)
+```diff
+@@ -2,6 +2,7 @@ package io.github.sceneview.ar.arcore
+ 
+ import com.google.ar.core.Coordinates2d
  import com.google.ar.core.Frame
- import com.google.ar.core.Pose
-+import io.github.sceneview.demo.BuildConfig
- import io.github.sceneview.demo.demos.internal.AdaptiveConfidence
- import io.github.sceneview.demo.demos.internal.ArDebugEvent
- import io.github.sceneview.demo.demos.internal.ArDebugGeometry
-@@ -38,6 +39,7 @@ import io.github.sceneview.demo.demos.internal.ScanCutoff
- import io.github.sceneview.demo.demos.internal.ScanPhotoMotion
- import io.github.sceneview.demo.demos.internal.ScanPhotoPolicy
- import io.github.sceneview.demo.demos.internal.ScanPreset
-+import io.github.sceneview.demo.demos.internal.ScanMemoryBudget
- import io.github.sceneview.demo.demos.internal.ScanProjection
- import io.github.sceneview.demo.demos.internal.ScanSharpPicker
- import io.github.sceneview.demo.demos.internal.YuvFrame
-@@ -75,20 +77,28 @@ import java.util.concurrent.atomic.AtomicInteger
-  * Main thread, like the recorder, except the photo encoding and the depth fusion it launches in
-  * [scope].
++import com.google.ar.core.Session
+ import com.google.ar.core.TrackingState
+ import dev.romainguy.kotlin.math.cross
+ import dev.romainguy.kotlin.math.distance
+@@ -68,13 +69,15 @@ private const val NORMAL_SAMPLE_RADIUS = 2
+  *         increasing distances. A list return would always have at most one element here, so
+  *         the API is flattened to `DepthHitResult?` for ergonomics.
   */
--internal class ScanCapture private constructor(
-+internal class ScanCapture(
-     /** The CPU camera image's lens: the photos' and the sparse points' colours. */
-     private val intrinsics: ScanIntrinsics,
-     /** The GPU camera texture's lens, which ARCore aligns the raw depth with. */
-     private val textureIntrinsics: ScanIntrinsics?,
-     private val lens: ReplayLens,
-     private val scope: CoroutineScope,
-+    private val modelOwner: RerunLiveModels.Owner,
-     /** Whether the session runs ARCore's raw depth: the scan's tier. */
-     val rawDepth: Boolean,
-     /** What is scanned decides the photo spacing, the depth kept and the model's voxel (#4647). */
-     val preset: ScanPreset = ScanPreset.ROOM,
--) {
-+    private val budget: ScanMemoryBudget = ScanMemoryBudget(Runtime.getRuntime().maxMemory()),
-+) : AutoCloseable {
-     /** The scan's trace; its journal is what [finish] saves. */
--    val trace = ArDebugTrace().apply {
-+    val trace = ArDebugTrace(
-+        journalMaxBytes = budget.journalBytes,
-+        observationMaxBytes = budget.observationBytes,
-+        observationMaxCount = ArDebugTrace.MAX_OBSERVATIONS,
-+    ) {
-+        Log.w(MEMORY_TAG, "journal cap ${budget.journalBytes} bytes reached; decimating scan observations")
-+    }.apply {
-         keyframeSpacing = ReplayGeometry.KEYFRAME_SPACING_M
-         journal = ArrayList()
-         // #4683: an object keeps arm's length in its sparse points and planes too, depth or not.
-@@ -115,11 +125,12 @@ internal class ScanCapture private constructor(
-     // one runs is skipped, never queued, so a slow phone thins the depth instead of lagging.
-     // The map keeps a whole flat or house within this phone's budget: past it, it coarsens the
-     // regions the camera has left instead of dropping what is new (#4629).
--    private val dense = if (rawDepth) ScanDenseMap() else null
-+    private var dense = if (rawDepth) ScanDenseMap(maxPoints = budget.densePoints) else null
-     private val fusing = AtomicBoolean(false)
-     private var fuseJob: Job? = null
-     // The final model's TSDF, fed the same depth copies on its own worker (RerunModelUi.kt).
--    private val model = if (rawDepth) RerunLiveModel(preset) else null
-+    private var model = if (rawDepth) RerunLiveModel(modelOwner, preset, budget) else null
-+    private val closed = AtomicBoolean(false)
-     // Which depth estimate was taken last, and how long the scan has waited for one.
-     private val depthWindow = DepthWindow()
-     private var loggedSizes = false
-@@ -135,9 +146,9 @@ internal class ScanCapture private constructor(
-     private val denseKept = AtomicInteger(0)
-     private var recordedTotal = 0
- 
--    // The dense frame count each DepthStats on the timeline was written at, in order: what
--    // [finish] turns into the saved cloud's prefix found by then (ScanDenseMap.revealed).
--    private val recordedFrames = ArrayList<Int>()
-+    // The dense frame count at each DepthStats timestamp. Keyed by time so journal decimation
-+    // cannot shift the saved cloud's reveal counts onto different events.
-+    private val recordedFrames = HashMap<Long, Int>()
- 
-     // Why depth frames did or did not grow the map, logged every two seconds for a device run.
-     private val intake = DepthIntake()
-@@ -150,6 +161,11 @@ internal class ScanCapture private constructor(
- 
-     /** The journal [finish] took, kept so Try again rebuilds from it after a build that threw. */
-     private var finishedEvents: List<ArDebugEvent>? = null
-+    private var finishedBytes = 0L
+-fun Frame.hitTestDepth(xPx: Float, yPx: Float): DepthHitResult? {
++fun Frame.hitTestDepth(xPx: Float, yPx: Float): DepthHitResult? =
++    hitTestDepth(xPx, yPx, session = null)
 +
-+    /** Cleanup outlives the capture scope, which the screen cancels before calling [close]. */
-+    internal var releaseJob: Job? = null
-+        private set
++/** The public [hitTestDepth], on the depth that the app asked [session] for. */
++internal fun Frame.hitTestDepth(xPx: Float, yPx: Float, session: Session?): DepthHitResult? {
+     val camera = camera
+     if (camera.trackingState != TrackingState.TRACKING) return null
  
-     /**
-      * Points the saved scan keeps so far: the HUD's count, the same figure the saved scan shows.
-@@ -199,14 +215,15 @@ internal class ScanCapture private constructor(
-     /** The scan as it grow
+-    val depthImage = runCatching { acquireDepthImage16Bits() }.getOrNull()
+-        ?: runCatching { acquireRawDepthImage16Bits() }.getOrNull()
+-        ?: return null
++    val depthImage = acquireRequestedDepthImage(session) ?: return null
+ 
+     try {
+         val depthWidth = depthImage.width
 ```
 
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/RerunScanBuilds.kt` (modified, +22/-0)
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/arcore/Frame.kt` (modified, +5/-2)
 ```diff
-@@ -1,5 +1,9 @@
- package io.github.sceneview.demo.demos
- 
-+import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.DisposableEffect
-+import androidx.compose.runtime.SideEffect
-+import androidx.compose.runtime.remember
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.mutableIntStateOf
- import androidx.compose.runtime.setValue
-@@ -37,3 +41,21 @@ internal object RerunScanBuilds {
-         if (away) savedAway++
-     }
+@@ -181,8 +181,9 @@ internal const val CPU_IMAGE_LOG_TAG = "SceneView.CpuImage"
+  * Wraps [Frame.acquireDepthImage16Bits] — exposed publicly (#1771) so apps can drive
+  * custom occlusion, physics raycasts, AR overlays gated on depth confidence, etc.
+  *
+- * Returns `null` if depth is not yet available (`NotYetAvailableException` from ARCore).
+- * Requires [com.google.ar.core.Config.DepthMode.AUTOMATIC] enabled on the session.
++ * Returns `null` when ARCore has no smoothed depth: not computed yet, or the session runs another
++ * mode than [com.google.ar.core.Config.DepthMode.AUTOMATIC]. A running session that switches from
++ * `RAW_DEPTH_ONLY` keeps raw depth alone for a while: see [ARSession.configure].
+  *
+  * **The returned [Image] is caller-owned** — close it via `use { }` or an explicit
+  * `image.close()` in a `finally` block. Failing to close will leak the native handle and
+@@ -194,6 +195,8 @@ fun Frame.depthImage(): Image? = try {
+     acquireDepthImage16Bits()
+ } catch (_: NotYetAvailableException) {
+     null
++} catch (_: IllegalStateException) {
++    null
  }
-+
-+/** A stale accessibility node keeps only this small, cleared handle after its screen closes. */
-+internal class RerunClick : () -> Unit {
-+    internal var action: (() -> Unit)? = null
-+        private set
-+
-+    fun update(action: () -> Unit) { this.action = action }
-+    fun clear() { action = null }
-+    override fun invoke() { action?.invoke() }
-+}
-+
-+@Composable
-+internal fun rememberRerunClick(action: () -> Unit): RerunClick {
-+    val click = remember { RerunClick() }
-+    SideEffect { click.update(action) }
-+    DisposableEffect(click) { onDispose { click.clear() } }
-+    return click
-+}
-```
-
----
-
-### Incident Patch 2: `ce630c48` (2026-11-20)
-**Commit Message**: fix(demo): discard AR session state after a fatal session failure (#5196)
-
-* fix(demo): discard AR session state after a fatal session failure
-
-After a fatal session.update() failure the SDK closes the session and
-creates a new one on Retry. Seven demos kept anchors, augmented images,
-frames or futures of the closed session and read them afterwards.
-
-- Each demo's session-bound state now lives in a small holder
-  (DemoSessionState) cleared on ARSessionFailure.Fatal; late async
-  results from the old session are rejected by a generation counter.
-- AR Image, Orbital AR, Depth of Field, Cloud Anchor, Geospatial
-  Anchors, Record & Playback, Point and Ask, and the shared
-  FeaturePlacementScene.
-- AR Surfaces keeps the sofa on a nonfatal resume failure, where its
-  anchor is still valid.
-
-Measure and 3D Scan are left for a later change: other branches are
-editing them.
-
-Tests: DemoClosedSessionTest (12). Whole demo debug suite: 4685 pass;
-detekt clean.
-
-Refs #5132
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* fix(demo): address the closed-session review
-
-- Point and Ask no longer hands its failure flag to DemoScaffold, which
-  replaced the scene with the no-retry card and dis
-
-**File**: `changelog.d/5132-ar-demos-closed-session.md` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+<!-- category: Fixed -->
-+- **Demo app: AR demos no longer touch a closed camera session after a failure, preventing crashes.** AR Surfaces keeps its sofa when the camera only failed to resume.
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/common/placement/ARFeatureComparison.kt` (modified, +3/-0)
-```diff
-@@ -285,6 +285,9 @@ private fun FeatureComparisonSession(feature: PlacementFeature, onBack: () -> Un
-                     }
-                 },
-                 onSessionFailed = { cameraFailed = true },
-+                onSessionFailure = { failure ->
-+                    if (failure is ARSessionFailure.Fatal) session = null
-+                },
-                 onARCoreAvailability = { availability = it },
-                 onTrackingFailureChanged = { trackingFailure = it },
-             ) { placement ->
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/common/placement/FeaturePlacementScene.kt` (modified, +11/-4)
-```diff
-@@ -13,6 +13,8 @@ import io.github.sceneview.ar.camera.ARCameraStream
- import io.github.sceneview.ar.rememberHostLifecycle
- import io.github.sceneview.loaders.MaterialLoader
- import io.github.sceneview.loaders.ModelLoader
-+import io.github.sceneview.demo.demos.internal.FeaturePlacementSessionState
-+import io.github.sceneview.demo.demos.internal.onFailure
- import io.github.sceneview.rememberOnGestureListener
- import java.io.File
  
-@@ -34,6 +36,7 @@ internal fun FeaturePlacementScene(
-     onSessionResumed: (Session) -> Unit = {},
-     onSessionUpdated: (Session, Frame) -> Unit = { _, _ -> },
-     onSessionFailed: (Exception) -> Unit = {},
-+    onSessionFailure: (ARSessionFailure) -> Unit = {},
-     onARCoreAvailability: (ARCoreAvailability?) -> Unit = {},
-     arCoreAvailabilityOverlay: (@Composable BoxScope.(ARCoreAvailabilityState) -> Unit)? =
-         { ARCoreAvailabilityOverlay(it) },
-@@ -42,8 +45,9 @@ internal fun FeaturePlacementScene(
-     content: @Composable ARSceneScope.(AutoPlacementResult?) -> Unit,
- ) {
-     var viewport by remember { mutableStateOf(IntSize.Zero) }
--    var placement by remember(state) { mutableStateOf<AutoPlacementResult?>(null) }
--    var planes by remember { mutableStateOf<List<Plane>>(emptyList()) }
-+    val sessionState = remember(state) { FeaturePlacementSessionState<AutoPlacementResult, Plane>() }
-+    var placement by sessionState::placement
-+    var planes by sessionState::planes
-     val ready by rememberUpdatedState(assetReady)
-     LaunchedEffect(state, assetReady) {
-         if (assetReady) state.requestPlacement() else state.withdrawRequest()
-@@ -55,10 +59,9 @@ internal fun FeaturePlacementScene(
-             placement = null
-         }
-     }
--    val currentPlacement by rememberUpdatedState(placement)
-     DisposableEffect(state) {
-         onDispose {
--            currentPlacement?.anchor?.detach()
-+            sessionState.placement?.anchor?.detach()
-             state.dismiss()
-         }
-     }
-@@ -77,6 +80,10 @@ internal fun FeaturePlacementScene(
-             onSessionResumed(session)
-         },
-         onSessionFailed = { state.cameraFailed(); onSessionFailed(it) },
-+        onSessionFailure = { failure ->
-+            if (sessionState.onFailure(failure)) state.resetPlacement(SystemClock.uptimeMillis())
-+            onSessionFailure(failure)
-+        },
-         onARCoreAvailability = onARCoreAvailability,
-         arCoreAvailabilityOverlay = arCoreAvailabilityOverlay,
-         onTrackingFailureChanged = onTrackingFailureChanged,
+ /**
 ```
 
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ARCloudAnchorDemo.kt` (modified, +22/-9)
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/camera/ARCameraStream.kt` (modified, +2/-1)
 ```diff
-@@ -51,7 +51,8 @@ import io.github.sceneview.ar.ARHapticFeedback
- import io.github.sceneview.ar.AutoPlacementModel
- import io.github.sceneview.ar.rememberAutoPlacementState
- import io.github.sceneview.demo.common.placement.FeaturePlacementScene
--import io.github.sceneview.demo.demos.internal.CloudRequestGeneration
-+import io.github.sceneview.demo.demos.internal.CloudAnchorSessionState
-+import io.github.sceneview.demo.demos.internal.onFailure
- import io.github.sceneview.math.Position
- import io.github.sceneview.ar.rememberARCameraStream
- import io.github.sceneview.demo.ARCameraInitScrim
-@@ -172,18 +173,21 @@ fun ARCloudAnchorDemo(onBack: () -> Unit) {
-     ARHapticFeedback(placementState)
-     var show3D by remember { mutableStateOf(false) }
-     var invalidMove by remember { mutableStateOf(false) }
--    var localPlacement by remember { mutableStateOf<AutoPlacementResult?>(null) }
--    var resolvedAnchor by remember { mutableStateOf<Anchor?>(null) }
--    val requestGeneration = remember { CloudRequestGeneration() }
-+    val sessionState = remember {
-+        CloudAnchorSessionState<Session, AutoPlacementResult, Anchor, HostCloudAnchorFuture, ResolveCloudAnchorFuture>()
-+    }
-+    var localPlacement by sessionState::localPlacement
-+    var resolvedAnchor by sessionState::resolvedAnchor
-+    val requestGeneration = sessionState.requests
-     val mainHandler = remember { Handler(Looper.getMainLooper()) }
--    var hostFuture by remember { mutableStateOf<HostCloudAnchorFuture?>(null) }
--    var hostAnchor by remember { mutableStateOf<Anchor?>(null) }
-+    var hostFuture by sessionState::hostFuture
-+    var hostAnchor by sessionState::hostAnchor
-     var isTracking by remember { mutableStateOf(false) }
-     var cameraReady by remember { mutableStateOf(false) }
-     var arCoreAvailability by remember { mutableStateOf<ARCoreAvailability?>(null) }
-     var trackingFailureReason by remember { mutableStateOf<TrackingFailureReason?>(null) }
--    var arSession by remember { mutableStateOf<Session?>(null) }
--    var resolveFuture by remember { mutableStateOf<ResolveCloudAnchorFuture?>(null) }
-+    var arSession by sessionState::arSession
-+    var resolveFuture by sessionState::resolveFuture
- 
-     // ── Flow state ──────────────────────────────────────────────────────────
-     // `rememberSaveable` on the two pieces a rotation must not destroy: a hosted code the
-@@ -373,7 +377,7 @@ fun ARCloudAnchorDemo(onBack: () -> Unit) {
-                 // cancelled Compose coroutine would strand a late native anchor result.
-                 mainHandler.post {
-                     if (!requestGeneration.accepts(generation)) {
--                        anchor?.detach()
-+                        if (requestGeneration.canRelease(generation)) anchor?.detach()
-                     } else {
-                         resolveFuture = null
-                         if (result == Anchor.CloudAnchorState.SUCCESS && anchor != null) {
-@@ -563,6 +567,15 @@ fun ARCloudAnchorDemo(onBack: () -> Unit) {
-                 },
-                 onPlaced = { localPlacement = it },
-                 onSessionCreated = { session -> arSession = session },
-+                onSessionFailure = { failure ->
-+                    if (sessionState.onFailure(failure)) {
-+                        hostTask = CloudAnchorTask.Idle
-+                        resolveTask = CloudAnchorTask.Idle
-+                        roomQuality = RoomQuality.Insufficient
-+                        cameraReady = false
-+                        isTracking = false
-+                    }
-+                },
-                 onARCoreAvailability = { arCoreAvailability = it },
-                 arCoreAvailabilityOverlay = if (forcedScenario != null) null else { { ARCoreAvailabilityOverlay(it) } },
-                 onSessionUpdated = { session: Session, frame: Frame ->
+@@ -21,6 +21,7 @@ import com.google.ar.core.Session
+ import com.google.ar.core.TrackingState
+ import dev.romainguy.kotlin.math.Float3
+ import io.github.sceneview.ar.arcore.ARSession
++import io.github.sceneview.ar.arcore.readableDepthMode
+ import io.github.sceneview.ar.arcore.semanticImage
+ import io.github.sceneview.ar.depth.DepthOcclusionFilter
+ import io.github.sceneview.ar.depth.GroundContacts
+@@ -842,7 +843,7 @@ open class ARCameraStream(
+      */
+     private fun updateDepth(session: Session, frame: Frame) {
+         val depthImage = runCatching {
+-            when (session.config.depthMode) {
++            when (session.readableDepthMode(session.config)) {
+                 Config.DepthMode.AUTOMATIC -> frame.acquireDepthImage16Bits()
+                 Config.DepthMode.RAW_DEPTH_ONLY -> frame.acquireRawDepthImage16Bits()
+                 else -> {
 ```
 
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ARDepthOfFieldDemo.kt` (modified, +11/-2)
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/node/DepthHitResultNode.kt` (modified, +7/-3)
 ```diff
-@@ -42,6 +42,7 @@ import com.google.ar.core.Frame
+@@ -5,6 +5,7 @@ import com.google.ar.core.Frame
+ import com.google.ar.core.Pose
  import com.google.ar.core.Session
  import com.google.ar.core.TrackingState
- import io.github.sceneview.ar.ARSceneView
-+import io.github.sceneview.demo.demos.internal.PortraitSessionState
- import io.github.sceneview.ar.createARCameraStream
- import io.github.sceneview.ar.postprocessing.ARDepthOfFieldOptions
- import io.github.sceneview.ar.postprocessing.arDepthOfField
-@@ -120,7 +121,8 @@ fun ARDepthOfFieldDemo(onBack: () -> Unit) {
-     val appliedFocus = PortraitFocus.focusDistance(target, subjectDistance) ?: DEFAULT_FOCUS_METRES
++import io.github.sceneview.ar.arcore.ARSession
+ import io.github.sceneview.ar.arcore.DepthHitResult
+ import io.github.sceneview.ar.arcore.hitTestDepth
  
-     // Latest Frame for tap-to-focus. The depth API requires the Frame from the same update tick.
--    var latestFrame by remember { mutableStateOf<Frame?>(null) }
-+    val sessionState = remember { PortraitSessionState<Frame>() }
-+    var latestFrame by sessionState::latestFrame
-     // Where the focus ring is drawn, and a counter that restarts its fade on every tap.
-     var ringAt by remember { mutableStateOf<Offset?>(null) }
-     var ringTap by remember { mutableIntStateOf(0) }
-@@ -206,7 +208,14 @@ fun ARDepthOfFieldDemo(onBack: () -> Unit) {
-         Box(modifier = Modifier.fillMaxSize()) {
-             ARSceneView(
-                 lifecycle = rememberHostLifecycle(),
--                onSessionFailure = { arSessionFailed = true },
-+                onSessionFailure = {
-+                    arSessionFailed = true
-+                    // The scaffold removes the scene and closes the session on every failure.
-+                    if (sessionState.onFailure(fatal = true)) {
-+                        subjectDistance = null
-+                        ringAt = null
-+                    }
-+                },
-                 onARCoreAvailability = { arSessionUnavailable = it != null },
-                 modifier = Modifier.fillMaxSize(),
-                 engine = engine,
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ARGeospatialAnchorsDemo.kt` (modified, +47/-17)
-```diff
-@@ -40,7 +40,6 @@ import androidx.compose.runtime.Stable
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.key
- import androidx.compose.runtime.mutableIntStateOf
--import androidx.compose.runtime.mutableStateListOf
- import androidx.compose.runtime.mutableStateOf
- import androidx.compose.runtime.remember
- import androidx.compose.runtime.rememberUpdatedState
-@@ -64,7 +63,6 @@ import dev.romainguy.kotlin.math.Quaternion
- import io.github.sceneview.NodeScope
- import io.github.sceneview.ar.ARCoreAvailability
- import io.github.sceneview.ar.ARSceneView
--import io.github.sceneview.ar.arcore.awaitVpsAvailability
- import io.github.sceneview.ar.rememberARCameraStream
- import io.github.sceneview.ar.rememberHostLifecycle
- import io.github.sceneview.demo.ARCameraInitScrim
-@@ -87,7 +85,9 @@ import io.github.sceneview.demo.common.rememberHasArcoreApiKey
- import io.github.sceneview.demo.common.rememberIsNetworkAvailable
- import io.github.sceneview.demo.common.rememberQaCameraBackdropActive
- import io.github.sceneview.demo.common.toCloudServiceStatus
-+import io.github.sceneview.demo.demos.internal.GeospatialSessionState
- import io.github.sceneview.demo.demos.internal.CloudRequestGeneration
-+import io.github.sceneview.demo.demos.internal.onFailure
- import io.github.sceneview.demo.demos.internal.DropFeedback
- import io.github.sceneview.demo.demos.internal.DropOutcome
- import io.github.sceneview.demo.demos.internal.GeospatialAnchorMode
-@@ -122,6 +122,8 @@ import io.github.sceneview.rememberModelInstance
- import io.github.sceneview.rememberModelLoader
- import io.github.sceneview.sample.rememberUnlitMaterialInstance
- import java.util.Locale
-+import kotlinx.coroutines.suspendCancellableCoroutine
-+import kotlin.coroutines.resume
- import kotlin.coroutines.cancellation.CancellationException
- import kotlin.math.roundToInt
- import kotlin.math.sqrt
-@@ -356,11 +358,6 @@ private class GeospatialDrop(val id: Int, val mode: GeospatialAnchorMode) {
-     }
- }
+@@ -20,7 +21,7 @@ import io.github.sceneview.ar.arcore.hitTestDepth
+  * normal — see [DepthHitResult].
+  *
+  * Requires the [Session] to be configured with a depth mode — [com.google.ar.core.Config.DepthMode.AUTOMATIC]
+- * or [com.google.ar.core.Config.DepthMode.RAW_DEPTH_ONLY]. When depth is unavailable (not
++ * or [com.google.ar.core.Config.DepthMode.RAW_DEPTH_ONLY]. When depth is unavailable (off, not
+  * supported, not yet computed, camera not tracking, no valid depth at the pixel) the node
+  * keeps its last known pose — same fallback contract as [HitResultNode].
+  *
+@@ -54,7 +55,7 @@ open class DepthHitResultNode(
+         yPx: Float,
+     ) : this(
+         engine = engine,
+-        hitTest = { frame -> frame.hitTestDepth(xPx, yPx) },
++        hitTest = { frame -> frame.hitTestDepth(xPx, yPx, session) },
+     )
  
--/** Plain holder for the latest camera pose: written per frame, read on tap, never drawn. */
--private class CameraPoseHolder {
--    var pose: Pose? = null
--}
--
- @Composable
- private fun GeospatialSection(
-     onBack: () -> Unit,
-@@ -378,7 +375,8 @@ private fun GeospatialSection(
-     // rejected key (#3262).
-     val isNetworkAvailable = rememberIsNetworkAvailable()
- 
--    var arSession by remember { mutableStateOf<Session?>(null) }
-+    val sessionState = remember { GeospatialSessionState<Session, Pose, GeospatialDrop>() }
-+    var arSession by sessionState::arSession
-     var cameraReady by remember { mutableStateOf(false) }
-     // Whether ARCameraInitScrim's card is the one saying "Starting camera…" (#3825).
-     var cameraScrimNarrating by remember { mutableStateOf(true) }
-@@ -393,10 +391,9 @@ private fun GeospatialSection(
-     var sessionError by remember { mutableStateOf<String?>(null) }
-     val qaBackdrop = rememberQaCameraBackdropActive(cameraReady)
- 
--    val cameraPose = remember { CameraPoseHolder() }
--    val drops = remember { mutableStateListOf<GeospatialDrop>() }
-+    val drops = sessionState.drops
-     var nextId by remember { mutableStateOf(0) }
--    val requestGeneration = remember { CloudRequestGeneration() }
-+    val requestGeneration = sessionState.requests
-     val mainHandler = remember { Handler(Looper.getMainLooper()) }
- 
-     // Street View (VPS) coverage where the user stands, re-asked every ~100 m. The helper
-@@ -408,7 +405,7 @@ private fun GeospatialSection(
-         val here = latestFix ?: return@LaunchedEffect
-         if (vps == VpsCoverage.Unknown) vps = VpsCoverage.Checking
-         vps = try {
--            when (session.awaitVpsAvailability(here.latitude, here.longitude)) {
-+            when (session.awaitDemoVpsAvailability(here.latitude, here.longitude, requestGeneration, mainHandler)) {
-                 VpsAvailability.AVAILABLE -> VpsCoverage.Available
-                 VpsAvailability.UNAVAILABLE -> VpsCoverage.Unavailable
-                 else -> VpsCoverage.Error
-@@ -460,8 +457,10 @@ private fun GeospatialSection(
-         rooftop: RooftopAnchorNodeImpl?,
-     ) {
-         if (!requestGeneration.accepts(generation) || drop !in drops) {
--            terrain?.destroy()
--            rooftop?.destroy()
-+            if (requestGeneration.canRelease(generation)) {
-+                terrain?.destroy()
-+                rooftop?.destroy()
-+            }
-             return
-         }
-         drop.future = null
-@@ -480,7 +479,7 @@ private fun GeospatialSection(
-     val onDrop: () -> Unit = onDrop@{
-         val session = arSession ?: return@onDrop
-         val earth = session.earth ?: return@onDrop
--        val camera = cameraPose.pose ?: return@onDrop
-+        val camera = sessionState.cameraPose ?: return@onDrop
-         if (earth.trackingState != TrackingState.TRACKING) return@onDrop
-         val target = dropPoseAhead(
-             cameraX = camera.tx(),
-@@ -645,12 +644,25 @@ private fun GeospatialSection(
-               
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ARImageDemo.kt` (modified, +28/-5)
-```diff
-@@ -25,7 +25,6 @@ import androidx.compose.material3.Surface
- import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.getValue
--import androidx.compose.runtime.mutableStateListOf
- import androidx.compose.runtime.mutableStateOf
- import androidx.compose.runtime.remember
- import androidx.compose.runtime.rememberCoroutineScope
-@@ -44,6 +43,7 @@ import com.google.ar.core.TrackingFailureReason
- import com.google.ar.core.TrackingState
- import io.github.sceneview.ar.ARCoreAvailability
- import io.github.sceneview.ar.ARSceneView
-+import io.github.sceneview.demo.demos.internal.ImageSessionState
- import io.github.sceneview.ar.rememberARCameraStream
- import io.github.sceneview.ar.rememberHostLifecycle
- import io.github.sceneview.demo.common.QaCameraBackdrop
-@@ -73,6 +73,7 @@ import io.github.sceneview.rememberMaterialLoader
- import io.github.sceneview.rememberModelLoader
- import kotlinx.coroutines.CoroutineStart
- import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.Job
- import kotlinx.coroutines.launch
- import kotlinx.coroutines.withContext
- 
-@@ -117,7 +118,10 @@ fun ARImageDemo(onBack: () -> Unit) {
-     // image the user captures on-device via the "Capture this view" button (#1553).
-     val runtimeDatabase = rememberRuntimeAugmentedImageDatabase()
- 
--    val detectedImages = remember { mutableStateListOf<AugmentedImage>() }
-+    val sessionState = remember { ImageSessionState<AugmentedImage>() }
-+    val detectedImages = sessionState.detectedImages
-+    var captureJob by remember { mutableStateOf<Job?>(null) }
-+    var registrationJob by remember { mutableStateOf<Job?>(null) }
-     var isTracking by remember { mutableStateOf(false) }
-     // Cover the jet-black ARSceneView surface until ARCore delivers its first camera
-     // frame, so the ~1–3 s warm-up on entry doesn't read as a frozen screen (#2484).
-@@ -322,7 +326,21 @@ fun ARImageDemo(onBack: () -> Unit) {
-             if (qaBackdrop) QaCameraBackdrop(seed = "ar-image")
-             ARSceneView(
-                 lifecycle = rememberHostLifecycle(),
--                onSessionFailure = { arSessionFailed = true },
-+                onSessionFailure = {
-+                    arSessionFailed = true
-+                    // The scaffold removes the scene and closes the session on every failure.
-+                    if (sessionState.onFailure(fatal = true)) {
-+                        imageCount = 0
-+                        cameraReady = false
-+                        isTracking = false
-+                        captureRequested = false
-+                        isCapturing = false
-+                        captureStatus = null
-+                        runtimeDatabase.unbind()
-+                        captureJob?.cancel()
-+                        registrationJob?.cancel()
-+                    }
-+                },
-                 modifier = Modifier.fillMaxSize(),
-                 engine = engine,
-                 modelLoader = modelLoader,
-@@ -344,7 +362,7 @@ fun ARImageDemo(onBack: () -> Unit) {
-                     // Bind the live session so RuntimeAugmentedImageDatabase.addImage can
-                     // rebuild + reconfigure on its own. Seed the pre-bundled reference image.
-                     runtimeDatabase.bind(session)
--                    scope.launch {
-+                    registrationJob = scope.launch {
-                         runtimeDatabase.addImage("reference", referenceBitmap, 0.15f)
-                     }
-                 },
-@@ -361,12 +379,17 @@ fun ARImageDemo(onBack: () -> Unit) {
-                         // withContext). `null` (warm-up, image pool full) lands on the "try
-                         // again" message.
-                         val image = frame.cameraImage()
--                        scope.launch(start = CoroutineStart.ATOMIC) {
-+                        val generation = sessionState.generation
-+                        captureJob = scope.launch(start = CoroutineStart.ATOMIC) {
-                             val photo = image?.use { img ->
-                                 withContext(Dispatchers.Default) {
-                                     img.toArgbBitmap(rotationDegrees = 0)
-                                 }
-                             }
-+                            if (sessionState.generation != generation) {
-+                                photo?.recycle()
-+                                return@launch
-+                            }
-                             val (message, tone) = if (photo == null) {
-                                 "Camera image not ready yet — try again" to
-                                     DemoStatusTone.Guidance
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ARRecordPlaybackDemo.kt` (modified, +27/-5)
-```diff
-@@ -39,6 +39,7 @@ import com.google.ar.core.TrackingState
- import io.github.sceneview.ar.ARCoreAvailability
- import io.github.sceneview.ar.ARCoreAvailabilityOverlay
- import io.github.sceneview.ar.ARSceneView
-+import io.github.sceneview.demo.demos.internal.RecordingSessionState
- import io.github.sceneview.ar.recording.ARRecordInterpretation
- import io.github.sceneview.ar.recording.ARRecordInterpreter
- import io.github.sceneview.ar.recording.ARRecorder
-@@ -209,6 +210,7 @@ fun ARRecordPlaybackDemo(onBack: () -> Unit) {
+     /**
+@@ -79,7 +80,10 @@ open class DepthHitResultNode(
      }
  
-     fun startRecording() {
-+        if (take.arSession == null) return
-         take.placementTrack = take.recorder.addTrack(PlacementTrack.TRACK_ID, PlacementTrack.MIME_TYPE)
-         take.interpreter.reset()
-         take.writeSchedule.reset()
-@@ -550,8 +552,7 @@ private fun TakeScene(
-         if (qaBackdrop) QaCameraBackdrop(seed = QA_SEED)
-         ARSceneView(
-             lifecycle = rememberHostLifecycle(),
--            onSessionFailure = { take.sessionFailed = true },
--            onSessionResumed = { take.sessionFailed = false },
-+            onSessionFailure = { take.onSessionFailure() },
-             modifier = Modifier.fillMaxSize(),
-             engine = engine,
-             modelLoader = modelLoader,
-@@ -626,9 +627,10 @@ private class TakeState(
-     var trackingFailureReason by mutableStateOf<TrackingFailureReason?>(null)
+     override fun update(session: Session, frame: Frame) {
+-        if (update && frame.camera.trackingState == TrackingState.TRACKING) {
++        this.session = session // Read by [hitTest].
++        // Off for the app, although ARCore can still be computing it.
++        val depthOff = (session as? ARSession)?.isDepthTurnedOff == true
++        if (update && !depthOff && frame.camera.trackingState == TrackingState.TRACKING) {
+             hitTest(frame)?.let { result ->
+                 depthHitResult = result
+                 // Build a `Pose` whose translation is the depth hit point, orientation is identity
+```
+
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/node/DepthMeshNode.kt` (modified, +4/-5)
+```diff
+@@ -19,6 +19,7 @@ import io.github.sceneview.ar.ArMeshUploads
+ import io.github.sceneview.ar.arcore.DEFAULT_DEPTH_EDGE_THRESHOLD_METERS
+ import io.github.sceneview.ar.arcore.DEFAULT_DEPTH_MESH_STRIDE
+ import io.github.sceneview.ar.arcore.DepthMeshGeometry
++import io.github.sceneview.ar.arcore.acquireRequestedDepthImage
+ import io.github.sceneview.ar.arcore.buildDepthMeshGeometry
+ import io.github.sceneview.ar.arcore.transform
+ import io.github.sceneview.isValid
+@@ -192,8 +193,8 @@ open class DepthMeshNode(
+      * Called by the AR scene each frame for every [DepthMeshNode] child — same protocol as
+      * [PoseNode.update].
+      *
+-     * No-ops when the camera is not tracking, when depth is not supported / not yet computed, or
+-     * when the refresh interval has not yet elapsed.
++     * No-ops when the camera is not tracking, when depth is off, not supported or not yet
++     * computed, or when the refresh interval has not yet elapsed.
+      *
+      * Threading: must be called on the render / AR-frame thread (#1811). Calling it from a
+      * background coroutine is **unsupported** — Filament JNI calls require the main / render
+@@ -207,9 +208,7 @@ open class DepthMeshNode(
+         val now = nowMs()
+         if (now - lastRebuildTimestampMs < refreshIntervalMs) return
  
-     /** Published for `rememberARPlaybackStatus`, which has no other handle on the session. */
--    var arSession by mutableStateOf<Session?>(null)
-+    private val sessionState = RecordingSessionState<Session, Frame, Anchor>()
-+    var arSession by sessionState::arSession
+-        val depthImage = runCatching { frame.acquireDepthImage16Bits() }.getOrNull()
+-            ?: runCatching { frame.acquireRawDepthImage16Bits() }.getOrNull()
+-            ?: return
++        val depthImage = frame.acquireRequestedDepthImage(session) ?: return
  
--    val anchors = mutableStateListOf<Anchor>()
-+    val anchors = sessionState.anchors
-     var restoredCount by mutableIntStateOf(0)
-     var replayElapsedMillis by mutableLongStateOf(0L)
- 
-@@ -638,7 +640,7 @@ private class TakeState(
-     var placementTrack: ARRecorder.TrackHandle? = null
-     val writeSchedule = PlacementWriteSchedule()
- 
--    private var latestFrame: Frame? = null
-+    private var latestFrame by sessionState::latestFrame
-     private var firstFrameNanos = 0L
-     private val frameGate = NewFrameGate()
-     private val replayQueue = PlacementReplayQueue()
-@@ -647,6 +649,26 @@ private class TakeState(
-     private val packet: ByteBuffer =
-         ByteBuffer.allocateDirect(PlacementTrack.PACKET_BYTES).order(ByteOrder.LITTLE_ENDIAN)
- 
-+    fun onSessionFailure() {
-+        sessionFailed = true
-+        // The scaffold removes the scene and closes the session on every failure.
-+        if (sessionState.onFailure(fatal = true)) {
-+            // Detach first: stop then resets the recorder without touching the closed session.
-+            recorder.detach()
-+            recorder.stop()
-+            interpreter.reset()
-+            placementTrack = null
-+            writeSchedule.reset()
-+            replayQueue.reset()
-+            frameGate.reset()
-+            firstFrameNanos = 0L
-+            replayElapsedMillis = 0L
-+            restoredCount = 0
-+            cameraReady = false
-+            isTracking = false
-+        }
-+    }
-+
-     /** `onSessionUpdated` — runs on the thread that owns [frame]. */
-     fun onFrame(session: Session, frame: Frame, replaying: Boolean) {
-         cameraReady = true
+         try {
+             val depthWidth = depthImage.width
 ```
 
 ---
 
-### Incident Patch 3: `85852640` (2026-11-20)
-**Commit Message**: fix(demo): draw Measure's doors and windows on the plan, its walls list and its shares (#4783) (#5194)
+### Incident Patch 2: `1688417b` (2026-12-19)
+**Commit Message**: build(deps): Gradle 9.9.4 (security), and let the wrapper retry its download (#5782)
 
-* fix(demo): draw Measure's doors and windows on the plan, its walls list and its shares (#4783)
+* chore(deps): bump gradle-wrapper from 9.9.3 to 9.9.4
 
-Measure's Plan page handed RerunPlanView the room's survey only: the doors
-and windows marked on its walls, and the net wall area, reached the card
-under the plan and nothing else.
+Bumps [gradle-wrapper](https://github.com/gradle/gradle) from 9.9.3 to 9.9.4.
+- [Release notes](https://github.com/gradle/gradle/releases)
+- [Commits](https://github.com/gradle/gradle/compare/v9.9.3...v9.9.4)
 
-RerunPlanView now takes a PlanOpenings (openings in the plan's frame plus
-the net wall area; PlanOpenings.None by default, so 3D Scan is unchanged):
-- RoomPlanLayout breaks each wall between an opening's jambs, to scale and
-  at its position along the wall; a window gets its frame, a door (bottom
-  within 15 cm of the floor) its leaf and swing into the room.
-- SurveyReport.wallRows lists each opening under its wall and the net wall
-  area last; SurveyReport.text adds a line per opening and the net area.
-- RoomPlanPdf draws and lists them; its page drawing is split out (draw)
-  so a test can read the first page back. The DXF share gets them too.
+---
+updated-dependencies:
+- dependency-name: gradle-wrapper
+  dependency-version: 9.9.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+* build: let the Gradle wrapper retry its download, and bump the Flutter demo too
+
+main's build of 2026-12-18 failed on a single 10 s timeout while the wrapper
+downloaded Gradle ("Attempt 1/1"): allow 30 s and three retries.
+
+The Flutter demo is a Kotlin DSL build with its own wrapper, still on 9.7.1,
+which the plugin accessor advisory fixed in 9.9.4 also covers.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* changelog: format the #4783 fragment as a bullet
+---------
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Thomas Gorisse <[REDACTED_EMAIL]>
+Co-authore
 
-* fix
+**File**: `.github/DEPENDENCY_RESOLUTION.md` (modified, +13/-5)
+```diff
+@@ -65,7 +65,7 @@ Maven **group is `com.google.ar`**, artifact `core`. The problem was repository
+ order on the older PR head, plus non-exclusive includes in #5480: an include on
+ Google never excluded the same group from Central.
+ 
+-## CI network settings (Gradle 9.9.3)
++## CI network settings (Gradle 9.9.4)
+ 
+ ### December 11 cache poisoning and plugin-marker failures
+ 
+@@ -178,7 +178,15 @@ shared self-hosted Mac.
+ 
+ ### Retries and evidence
+ 
+-The wrapper version is unchanged. The shared `setup-gradle` action appends JVM
++The Gradle distribution itself is downloaded by the wrapper, before any of the
++settings below apply. With the wrapper's defaults (10 s timeout, no retry) one
++slow response fails the job: main's build of 2026-12-18 stopped on
++`gradle-9.9.3-bin.zip failed: timeout (10000ms)` after "Attempt 1/1".
++`gradle-wrapper.properties` therefore sets `networkTimeout=30000`, `retries=3`
++and `retryBackOffMs=2000` (the delay doubles: 2 + 4 + 8 s), on every machine.
++[Gradle documents these keys](https://docs.gradle.org/current/userguide/gradle_wrapper.html).
++
++For dependencies, the shared `setup-gradle` action appends JVM
+ system properties to `GRADLE_OPTS` through `GITHUB_ENV`, preserving existing
+ options. All its callers, including the reusable CI called by `nightly-ci.yml`,
+ inherit them. No user-home or project `gradle.properties` is written, so a
+@@ -192,9 +200,9 @@ self-hosted runner's interactive builds keep their defaults.
+ | `org.gradle.internal.http.socketTimeout` | 30,000 ms | 60,000 ms |
+ 
+ Verified against the pinned version's sources:
+-[ErrorHandlingModuleComponentRepository](https://github.com/gradle/gradle/blob/v9.9.3/platforms/software/dependency-management/src/main/java/org/gradle/api/internal/artifacts/ivyservice/ivyresolve/ErrorHandlingModuleComponentRepository.java),
+-[JavaSystemPropertiesHttpTimeoutSettings](https://github.com/gradle/gradle/blob/v9.9.3/platforms/software/resources-http/src/main/java/org/gradle/internal/resource/transport/http/JavaSystemPropertiesHttpTimeoutSettings.java),
+-and [NetworkingIssueVerifier](https://github.com/gradle/gradle/blob/v9.9.3/platforms/software/dependency-management/src/main/java/org/gradle/api/internal/artifacts/repositories/transport/NetworkingIssueVerifier.java).
++[ErrorHandlingModuleComponentRepository](https://github.com/gradle/gradle/blob/v9.9.4/platforms/software/dependency-management/src/main/java/org/gradle/api/internal/artifacts/ivyservice/ivyresolve/ErrorHandlingModuleComponentRepository.java),
++[JavaSystemPropertiesHttpTimeoutSettings](https://github.com/gradle/gradle/blob/v9.9.4/platforms/software/resources-http/src/main/java/org/gradle/internal/resource/transport/http/JavaSystemPropertiesHttpTimeoutSettings.java),
++and [NetworkingIssueVerifier](https://github.com/gradle/gradle/blob/v9.9.4/platforms/software/dependency-management/src/main/java/org/gradle/api/internal/artifacts/repositories/transport/NetworkingIssueVerifier.java).
+ `max.retries` is not the retry setting read by this Gradle version. Backoff doubles
+ between attempts (2 + 4 + 8 + 16 = 30 seconds total sleep). Retryable failures
+ include timeouts, HTTP 408/429 and 5xx; missing artifacts and authentication failures
+```
 
-**File**: `changelog.d/4783-measure-plan-openings.md` (added, +2/-0)
+**File**: `.github/actions/setup-gradle/action.yml` (modified, +1/-1)
+```diff
+@@ -64,7 +64,7 @@ runs:
+         cache-read-only: ${{ inputs.cache-write != 'true' || github.event_name != 'push' || github.ref != 'refs/heads/main' || runner.environment == 'self-hosted' }}
+ 
+     # Job environment only: no user-home properties file, including on the
+-    # shared self-hosted Mac. Defaults and Gradle 9.9.3 source links are in
++    # shared self-hosted Mac. Defaults and Gradle 9.9.4 source links are in
+     # .github/DEPENDENCY_RESOLUTION.md. max.retries is NOT the supported key.
+     - name: Configure CI repository retries and timeouts
+       shell: bash
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+```diff
+@@ -831,7 +831,7 @@ jobs:
+   #
+   # Memory budget for these three 16 GB Linux jobs (Kotlin 2.4.21): compilation
+   # uses a separate Kotlin daemon, inheriting Gradle's 3g heap unless overridden
+-  # (https://kotlinlang.org/docs/gradle-compilation-and-caches.html). Gradle 9.9.3
++  # (https://kotlinlang.org/docs/gradle-compilation-and-caches.html). Gradle 9.9.4
+   # defaults to one worker per CPU (four here); configuration cache also allows
+   # tasks from the same project to overlap, including debug/release. Unit-test
+   # jobs 147945777420 / 147921911521 exhausted that shared heap compiling the
+```
+
+**File**: `changelog.d/5782-gradle-9-9-4.md` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++<!-- category: Security -->
++- **SceneView builds with Gradle 9.9.4 ([#5782](https://github.com/sceneview/sceneview/pull/5782)),** which fixes a code injection through Kotlin DSL plugin accessors ([GHSA-586q-8676-p43g](https://github.com/gradle/gradle/security/advisories/GHSA-586q-8676-p43g)). Only builds of this repository are concerned; the published libraries do not change.
+```
+
+**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +4/-4)
+```diff
+@@ -1,9 +1,9 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+-networkTimeout=10000
+-retries=0
+-retryBackOffMs=500
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-bin.zip
++networkTimeout=30000
++retries=3
++retryBackOffMs=2000
+ validateDistributionUrl=true
+ zipStoreBase=GRADLE_USER_HOME
+ zipStorePath=wrapper/dists
+```
+
+**File**: `samples/flutter-demo/android/gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
+```diff
+@@ -2,4 +2,4 @@ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+ zipStoreBase=GRADLE_USER_HOME
+ zipStorePath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.7.1-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-all.zip
+```
+
+---
+
+### Incident Patch 3: `9305a77c` (2026-12-19)
+**Commit Message**: fix(ios-demo): opening the AR View tab no longer freezes the app (#5920)
+
+* fix(ios-demo): draw the card glass bands off the main thread (#5328)
+
+Opening the AR View tab blurred every card from its body: a Core Image render
+plus createCGImage, which waits for the GPU. On the CI simulator the app did
+not answer for one to four minutes, and the nightly tab test failed or passed
+on its second tap. 13 of 13 stacks taken during the freeze sit in
+GlassBandCache.band.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(ios-demo): keep a card's glass band only for the same picture and theme
+
+A band drawn off the main thread can arrive after its card changed. Keep the
+previous one only across a size change, and name the theme variant to load:
+the drawing queue has none, and the cache key ignored it.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* test(ios): a tab that needs two taps fails again
+
+#5885 gave every tab a second tap, which let the AR View freeze pass. In the
+stack capture of five iterations, three passed only on that second tap, one
+passed after 77 s on the first, one failed. Only the first tab keeps the second
+tap, for the launch overlay.
+
+Co-Authored-By: Claude 
+
+**File**: `changelog.d/5328-ar-tab-opens-at-once.md` (added, +2/-0)
 ```diff
 @@ -0,0 +1,2 @@
 +<!-- category: Fixed -->
-+- **Demo app: Measure's plan shows the doors and windows you marked.** Each one is drawn on its wall, listed under that wall with the net wall area, and carried into the PDF, DXF and text shares (#4783).
++- **iOS demo: the AR View tab opens without waiting for its cards ([#5328](https://github.com/sceneview/sceneview/issues/5328)).** The frosted band of each card is drawn in the background and fades in. The app used to blur every card before it could show the tab.
 ```
 
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ARMeasureDemo.kt` (modified, +12/-1)
+**File**: `samples/ios-demo/SceneViewDemo/Views/Home/DemoMediaCard.swift` (modified, +92/-27)
 ```diff
-@@ -162,6 +162,7 @@ import io.github.sceneview.demo.demos.internal.MeasurePlaneKind
- import io.github.sceneview.demo.demos.internal.MeasurePlanOpening
- import io.github.sceneview.demo.demos.internal.measurePlanCard
- import io.github.sceneview.demo.demos.internal.measurePlanOpenings
-+import io.github.sceneview.demo.demos.internal.measurePlanOpeningsOnPlan
- import io.github.sceneview.demo.demos.internal.measurePlanRoom
- import io.github.sceneview.demo.demos.internal.MeasurePlanTap
- import io.github.sceneview.demo.demos.internal.measurePlanTap
-@@ -1011,6 +1012,8 @@ internal class MeasurePlanPage(
-  * The whole page reads in [units], the Measure screen's: the plan, its PDF and text shares, and,
-  * with doors or windows marked, the card under the plan that names each one by the wall the plan
-  * letters it on and reads the walls' net area ([measurePlanCard]). One page, one unit system.
-+ * The doors and windows are drawn on the plan's walls too, listed under each wall with the net
-+ * area after them, and carried by the PDF, DXF and text shares (#4783).
-  */
- @Composable
- internal fun MeasurePlanOverlay(
-@@ -1053,7 +1056,15 @@ internal fun MeasurePlanOverlay(
-             },
-             bottomOverlayReservesScene = true,
-         ) {
--            RerunPlanView(survey = page.survey, title = title, date = date, units = units, locale = locale)
-+            // The doors and windows, and the walls' net area, reach the plan, its walls and its shares, not the card alone (#4783).
-+            RerunPlanView(
-+                survey = page.survey,
-+                title = title,
-+                date = date,
-+                units = units,
-+                locale = locale,
-+                openings = measurePlanOpeningsOnPlan(page.openings, net),
-+            )
-         }
-     }
- }
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/RerunPlanDxf.kt` (modified, +8/-2)
-```diff
-@@ -11,11 +11,17 @@ import io.github.sceneview.demo.demos.internal.RoomSurvey
-  * handed to the share sheet alone, typed [DXF_MIME_TYPE]; `false` when the survey has no plan to
-  * draw or the drawing could not be written. The drawing is named after the PDF of the same plan.
-  */
--internal suspend fun sharePlanDxf(context: Context, survey: RoomSurvey, words: PlanWords, title: String): Boolean {
-+internal suspend fun sharePlanDxf(
-+    context: Context,
-+    survey: RoomSurvey,
-+    words: PlanWords,
-+    title: String,
-+    openings: List<RoomPlanDxf.Opening> = emptyList(),
-+): Boolean {
-     if (!survey.hasPlan) return false
-     val drawing = planDxfWords(context, survey, words, title)
-     val name = words.pdfFile.format(title).substringBeforeLast('.') + DXF_EXTENSION
--    val uri = writePlanShare(context, name) { RoomPlanDxf.write(it, survey, words.survey, drawing) } ?: return false
-+    val uri = writePlanShare(context, name) { RoomPlanDxf.write(it, survey, words.survey, drawing, openings) } ?: return false
-     sharePlanFile(context, uri, DXF_MIME_TYPE, title)
-     return true
- }
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/RerunPlanUi.kt` (modified, +172/-49)
-```diff
-@@ -78,6 +78,9 @@ import io.github.sceneview.demo.demos.internal.DepthBackProjection
- import io.github.sceneview.demo.demos.internal.MeasureUnitSystem
- import io.github.sceneview.demo.demos.internal.PlanLine
- import io.github.sceneview.demo.demos.internal.PlanMetrics
-+import io.github.sceneview.demo.demos.internal.PlanOpening
-+import io.github.sceneview.demo.demos.internal.PlanOpenings
-+import io.github.sceneview.demo.demos.internal.RoomPlanDxf
- import io.github.sceneview.demo.demos.internal.PlanPage
- import io.github.sceneview.demo.demos.internal.PlanStroke
- import io.github.sceneview.demo.demos.internal.PlanTextRole
-@@ -197,6 +200,9 @@ private fun planWords(units: MeasureUnitSystem, locale: Locale): PlanWords = Pla
-         ),
-         units = units,
-         locale = locale,
-+        door = stringResource(R.string.demo_ar_rerun_plan_door),
-+        window = stringResource(R.string.demo_ar_rerun_plan_window),
-+        netWallArea = stringResource(R.string.demo_ar_measure_label_net_walls),
-     ),
-     surveyTitle = stringResource(R.string.demo_ar_rerun_plan_survey_title),
-     emptyTitle = stringResource(R.string.demo_ar_rerun_plan_empty_title),
-@@ -273,7 +279,11 @@ internal fun RerunPlanScreen(media: RerunReplayMedia?, title: String, date: Stri
-  * the page starts under them and is clipped there, so nothing scrolls behind a pill.
-  *
-  * @param zones the parts of the scan still to scan, in the scan's frame, laid on the plan (#4735).
-+ * @param openings the doors and windows marked on the plan's walls and the walls' net area (#4783):
-+ *   drawn on the plan, listed under their walls, and carried by the PDF, DXF and text shares. A
-+ *   3D Scan has none.
-  */
-+@Suppress("LongParameterList") // a survey, its heading, its units, and what is laid on its plan
- @Composable
- internal fun RerunPlanView(
-     survey: RoomSurvey?,
-@@ -283,6 +293,7 @@ internal fun RerunPlanView(
-     units: MeasureUnitSystem = SurveyFormat.units(LocalLocale.current.platformLocale),
-     locale: Locale = LocalLocale.current.platformLocale,
-     zones: List<RescanZone> = emptyList(),
-+    openings: PlanOpenings = PlanOpenings.None,
- ) {
-     val words = rememberPlanWords(units, locale)
-     val context = LocalContext.current
-@@ -326,9 +337,9 @@ internal fun RerunPlanView(
-                 }
-             }
-         }
--        val sharePdf = { shareFile { sharePlanPdf(context, survey, words, title, date) } }
--        val shareDxf = { shareFile { sharePlanDxf(context, survey, words, title) } }
--        val shareText = { sharePlanText(context, SurveyReport.text(survey, words.survey, title, date), title) }
-+        val sharePdf = { shareFile { sharePlanPdf(context, survey, words, title, date, openings) } }
-+        val shareDxf = { shareFile { sharePlanDxf(context, survey, words, title, openings.openings.map(::dxfOpening)) } }
-+        val shareText = { sharePlanText(context, SurveyReport.text(survey, words.survey, title, date, openings), title) }
-         val dock = maxOf(SETTINGS_FAB_RESERVED_SPACE, LocalDemoBottomChromeCover.current) + Space.md
-         // Under the header: a scrolling column clips to its own box, which starts below the pills.
-         val frame = Modifier
-@@ -344,10 +355,13 @@ internal fun RerunPlanView(
-             Row(modifier = frame, horizontalArrangement = Arrangement.spacedBy(Space.md)) {
-                 BoxWithConstraints(Modifier.weight(PLAN_SHARE).fillMaxHeight()) {
-                     if (maxHeight - dock >= maxWidth / MAX_PLAN_RATIO) {
--                        PlanCard(survey, words, Modifier.fillMaxHeight().padding(bottom = dock), fill = true, zones = zones)
-+                        PlanCard(
-+                            survey, words, Modifier.fillMaxHeight().padding(bottom = dock),
-+                            fill = true, zones = zones, openings = openings,
-+                        )
-                     } else {
-                         Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = dock)) {
--                            PlanCard(survey, words, hint = words.scrollHint, zones = zones)
-+                            PlanCard(survey, words, hint = words.scrollHint, zones = zones, openings = openings)
-                         }
-                     }
-                 }
-@@ -358,7 +372,7 @@ internal fun RerunPlanView(
-                         .padding(bottom = dock),
-                     verticalArrangement = Arrangement.spacedBy(Space.md),
-                 ) {
--                    SurveyDetails(survey, words, title, date, PlanShares(sharePdf, shareDxf, shareText))
-+                    SurveyDetails(survey, words, title, date, PlanShares(sharePdf, shareDxf, shareText), openings)
-                 }
-             }
-         } else {
-@@ -368,8 +382,8 @@ internal fun RerunPlanView(
-                     modifier = Modifier.widthIn(max = RerunPageMaxWidth).fillMaxWidth(),
-                     verticalArrangement = Arrangement.spacedBy(Space.md),
-                 ) {
--                    if (s
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/internal/MeasurePlan.kt` (modified, +19/-4)
-```diff
-@@ -94,6 +94,17 @@ fun measurePlanOpenings(outline: List<Position>, openings: List<MeasureOpening>)
-         .map { it.second }
+@@ -187,15 +187,12 @@ private struct MediaCard: View {
+         previewName: String, width: CGFloat, mediaHeight: CGFloat, bandTop: CGFloat, bandHeight: CGFloat
+     ) -> some View {
+         #if canImport(UIKit)
+-        if let band = GlassBandCache.band(
++        GridGlassBand(spec: .init(
+             previewName: previewName, width: width, mediaHeight: mediaHeight,
+             bandTop: bandTop, bandHeight: bandHeight, fadeEnd: mediaHeight - bandTop,
+-            sigma: SceneViewTokens.Home.cardGlassBlurSigma, scale: displayScale
+-        ) {
+-            Image(uiImage: band)
+-                .resizable()
+-                .frame(width: width, height: bandHeight)
+-        }
++            sigma: SceneViewTokens.Home.cardGlassBlurSigma, scale: displayScale,
++            dark: colorScheme == .dark
++        ))
+         #else
+         VStack(spacing: 0) {
+             media(width: width, height: mediaHeight)
+@@ -304,35 +301,104 @@ private struct MediaCard: View {
  }
  
-+/**
-+ * What a traced room's plan shows besides its survey (#4783): its [openings] on the plan's walls
-+ * and the walls' [netWallArea], for the drawing, the walls' table and the PDF and text shares.
-+ */
-+fun measurePlanOpeningsOnPlan(openings: List<MeasurePlanOpening>, netWallArea: Float?): PlanOpenings = PlanOpenings(
-+    openings = openings.map {
-+        PlanOpening(wall = it.opening.wall, from = it.opening.from, to = it.opening.to, bottom = it.opening.bottom, top = it.opening.top)
-+    },
-+    netWallArea = netWallArea,
-+)
+ #if canImport(UIKit)
++/// One card's frosted band. Until its bitmap is drawn the card shows the sharp
++/// picture under the glass tint, which carries the caption's contrast alone.
++/// When only the card's size changes, the band it had stays, stretched, until
++/// the new one is drawn.
++private struct GridGlassBand: View {
++    let spec: GlassBandCache.Spec
++    @State private var drawn: (spec: GlassBandCache.Spec, band: UIImage)?
 +
- /** One door or window on the card under a traced room's plan: the plan's [wall] letter, its [width] × [height]. */
- data class MeasurePlanCardOpening(val wall: String, val width: String, val height: String)
- 
-@@ -117,14 +128,18 @@ fun measurePlanCard(
-     openings = openings.map {
-         MeasurePlanCardOpening(
-             wall = it.wall,
--            width = planCardLength(it.opening.width, units, locale),
--            height = planCardLength(it.opening.height, units, locale),
-+            width = measurePlanLength(it.opening.width, units, locale),
-+            height = measurePlanLength(it.opening.height, units, locale),
-         )
-     },
- )
- 
--/** A length on the plan's card: in metres below one too, `0.90 m`; feet and inches as the Measure screen writes them. */
--private fun planCardLength(metres: Float, units: MeasureUnitSystem, locale: Locale): String = when (units) {
-+/**
-+ * A door's or a window's side on a traced room's plan page, on its card and in its walls' table
-+ * alike: in metres to the centimetre, below one too, `0.90 m`; feet and inches as the Measure
-+ * screen writes them.
-+ */
-+fun measurePlanLength(metres: Float, units: MeasureUnitSystem, locale: Locale): String = when (units) {
-     MeasureUnitSystem.Metric -> String.format(locale, "%.2f m", (metres.coerceAtLeast(0f) * CENTIMETRES_PER_METRE).roundToInt() / CENTIMETRES_PER_METRE)
-     MeasureUnitSystem.Imperial -> formatMeasureLength(metres, units, locale)
- }
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/internal/RoomPlanDxf.kt` (modified, +9/-2)
-```diff
-@@ -8,6 +8,7 @@ import kotlin.math.cos
- import kotlin.math.hypot
- import kotlin.math.max
- import kotlin.math.min
-+import kotlin.math.roundToInt
- import kotlin.math.sin
- import kotlin.math.sqrt
- 
-@@ -92,10 +93,15 @@ object RoomPlanDxf {
-         out.write(drawing.file().toByteArray(Charsets.US_ASCII))
-     }
- 
--    /** `Door 0.90 × 2.10`, `Window 1.20 × 1.20, sill 0.90`: the size the plan knows, in its units. */
-+    /**
-+     * `Door 0.93 × 2.04`, `Window 1.20 × 1.20, sill 0.90`: the size the plan knows, in its units —
-+     * to the centimetre, as the plan page's card, walls list, PDF and text write a door or a window
-+     * (#4783), not in the 5 cm steps of a wall's dimension; to the inch in feet and inches.
-+     */
-     private fun label(opening: Opening, words: Words, units: MeasureUnitSystem): String {
-         fun length(metres: Float) = when (units) {
--            MeasureUnitSystem.Metric -> SurveyFormat.length(metres)
-+            MeasureUnitSystem.Metric ->
-+                "%.2f".format(Locale.US, (metres.coerceAtLeast(0f) * CENTIMETRES_PER_METRE).roundToInt() / CENTIMETRES_PER_METRE)
-             MeasureUnitSystem.Imperial -> SurveyFormat.feetAndInchesMark(metres)
-         }
-         val size = length(opening.width) + (opening.height?.let { " × " + length(it) } ?: "")
-@@ -777,6 +783,7 @@ object RoomPlanDxf {
- 
-     // Sizes and distances on the drawing, millimetres: a 1:50 print reads its dimensions at 3 mm.
-     private const val MM = 1000.0
-+    private const val CENTIMETRES_PER_METRE = 100f
-     private const val MM_PER_INCH = 25.4
-     private const val JOIN = 1.0
-     private const val DIMENSION_OFFSET = 600.0
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/internal/RoomPlanLayout.kt` (modified, +173/-6)
-```diff
-@@ -3,10 +3,12 @@ package io.github.sceneview.demo.demos.internal
- import java.util.Locale
- import kotlin.math.abs
- import kotlin.math.ceil
-+import kotlin.math.cos
- import kotlin.math.hypot
- import kotlin.math.max
- import kotlin.math.min
- import kotlin.math.roundToInt
-+import kotlin.math.sin
- 
- /*
-  * A room survey as a dimensioned floor plan (#4540): the outline to scale, each wall's length on
-@@ -123,8 +125,11 @@ object SurveyFormat {
-     private const val EPSILON = 1e-3f
- }
- 
--/** What a line of the plan is, so each surface paints it its own way. */
--enum class PlanStroke { Wall, WallUnseen, Dimension, Extension, Tick, Scale }
-+/**
-+ * What a line of the plan is, so each surface paints it its own way. [Opening] is a door's or a
-+ * window's jambs, a window's frame and a door's leaf; [Swing] the arc a door sweeps (#4783).
-+ */
-+enum class PlanStroke { Wall, WallUnseen, Dimension, Extension, Tick, Scale, Opening, Swing }
- 
- /** What a text of the plan is. */
- enum class PlanTextRole { Dimension, Area, AreaNote, Tag, Scale }
-@@ -198,6 +203,9 @@ object RoomPlanLayout {
-     private const val SCALE_MIN = 56f
-     private const val TAG_INSET = 11f
-     private const val TAG_MIN_WALL = 26f
-+    private const val JAMB = 3.5f
-+    private const val FRAME = 1.75f
-+    private const val SWING_STEPS = 12
-     private const val TOP = 0
-     private const val RIGHT = 1
-     private const val BOTTOM = 2
-@@ -207,21 +215,30 @@ object RoomPlanLayout {
-     private const val POLE_STEPS = 40
-     private const val ALIGNED = 0.01f
- 
-+    private const val HALF_PI = (Math.PI / 2).toFloat()
-+
-     /** The round lengths a scale bar is drawn at, metres. */
-     private val SCALE_BARS = floatArrayOf(0.5f, 1f, 2f, 5f, 10f)
- 
-     /**
-      * Lays [survey] out in a [width] × [height] box. With [scales] (pixels per metre, any
-      * order) the plan is drawn at the largest of them that fits — a paper plan is at 1:50, not
-      * at 1:43; without, it fills the box.
-+     *
-+     * Each of [openings] (#4783) is drawn on its wall, to scale, where it was marked along it: the
-+     * wall broken between its two jambs, a window's frame across the gap, a door's leaf open
-+     * square into the room and the quarter circle it sweeps. A plan without any is drawn as
-+     * it always was.
-      */
-+    @Suppress("LongParameterList") // a box, its ruler and the scales and openings it may be drawn with
-     fun layout(
-         survey: RoomSurvey,
-         texts: PlanTexts,
-         width: Float,
-         height: Float,
-         metrics: PlanMetrics,
-         scales: List<Float>? = null,
-+        openings: List<PlanOpening> = emptyList(),
-     ): RoomPlanDrawing {
-         if (!survey.hasPlan) return RoomPlanDrawing(width, height, 0f, FloatArray(0), emptyList(), emptyList())
-         var rows = IntArray(SIDES)
-@@ -230,7 +247,7 @@ object RoomPlanLayout {
-         repeat(MAX_PASSES) {
-             if (drawing != null && rows.all { it == 0 }) return@repeat
-             val needed = IntArray(SIDES)
--            val pass = Pass(survey, texts, width, height, metrics, scales, rows.copyOf(), needed)
-+            val pass = Pass(survey, texts, width, height, metrics, scales, rows.copyOf(), needed, openings)
-             val settled = drawing != null && (0 until SIDES).all { needed[it] <= rows[it] }
-             drawing = pass.drawing
-             if (settled || needed.all { it == 0 }) return drawing!!
-@@ -277,6 +294,7 @@ object RoomPlanLayout {
-         scales: List<Float>?,
-         private val rows: IntArray,
-         private val needed: IntArray,
-+        private val openings: List<PlanOpening>,
-     ) {
-         private val u = metrics.unit
-         private val lines = ArrayList<PlanLine>()
-@@ -347,13 +365,18 @@ object RoomPlanLayout {
-         }
- 
-         private fun walls() {
--            for (wall in survey.walls) {
-+            survey.walls.forEachIndexed { index, wall ->
-                 val length = wall.length.value
--                if (length <= 0f) continue
-+                if (length <= 0f) return@forEachIndexed
-                 val dx = (wall.bx - wall.ax) / length
-                 val dy = (wall.by - wall.ay) / length
-+                // The doors and windows on this wall, each kept on it: the wall is not drawn across them.
-+                val cuts = openings.filter { it.wall == index }
-+                    .map { Cut(it.from.coerceIn(0f, length), it.to.coerceIn(0f, length), it.door) }
-+                    .filter { it.to > it.from }
-+                    .sortedBy { it.from }
-                 var at = 0f
--                fun run(from: Float, to: Float, stroke: PlanStroke) {
-+                fun segment(from: Float, to: Float, stroke: PlanStroke) {
-                     if (to - from <= 0f) return
-                     lines += PlanLine(
-                         x(wall.ax + dx * from),
-@@ -363,15 +386,128 @@ object RoomPlanLayout {
-                         stroke,
-                     )
-                 }
-+                fun run(from: F
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/internal/RoomSurveyReport.kt` (modified, +97/-6)
-```diff
-@@ -1,5 +1,6 @@
- package io.github.sceneview.demo.demos.internal
- 
-+import io.github.sceneview.demo.demos.internal.room.WallOpenings
- import java.util.Locale
- import kotlin.math.max
- 
-@@ -95,10 +96,51 @@ class SurveyWording(
-      * English when none is given; the Plan view, 3D Scan's and Measure's alike, passes the phone's.
-      */
-     val locale: Locale = Locale.US,
-+    /** A door, then a window, as the walls' table names an opening on a wall (#4783). */
-+    val door: String = "",
-+    val window: String = "",
-+    /** The walls' area once their doors and windows are taken off. */
-+    val netWallArea: String = "",
- )
- 
--/** One line of the survey's table. [muted] ones say a figure is missing. */
--class SurveyRow(val label: String, val value: String, val muted: Boolean = false)
-+/**
-+ * One line of the survey's table. [muted] ones say a figure is missing. A door's or a window's row
-+ * names the letter of the wall it stands on in [wall], for a table that may set it apart from that
-+ * wall's row: the PDF, at the top of a column.
-+ */
-+class SurveyRow(val label: String, val value: String, val muted: Boolean = false, val wall: String? = null)
-+
-+/**
-+ * A door or a window on a plan's wall (#4783), in the plan's frame: on the survey's wall number
-+ * [wall] (its index in [RoomSurvey.walls]), [from]..[to] metres along it from its start
-+ * ([SurveyWall.ax], [SurveyWall.ay]), [bottom]..[top] metres above the floor.
-+ */
-+data class PlanOpening(val wall: Int, val from: Float, val to: Float, val bottom: Float, val top: Float) {
-+    val width: Float get() = to - from
-+    val height: Float get() = top - bottom
-+
-+    /**
-+     * A door: an opening whose bottom is under the lowest sill 3D Scan gives a window
-+     * ([WallOpenings.belowWindowSill], 0.30 m). Measure marks doors and windows the same way, two
-+     * opposite corners, so its bottom is all that tells them apart, and on the scan's own rule.
-+     */
-+    val door: Boolean get() = WallOpenings.belowWindowSill(bottom)
-+}
-+
-+/**
-+ * What a plan shows besides its survey (#4783): the doors and windows marked on its walls, in the
-+ * plan's wall order then along each wall, and [netWallArea], the walls' area without them (m²),
-+ * `null` when none was worked out. A room traced in Measure has them; a 3D Scan has none
-+ * ([None]), and its plan, its PDF and its text read as they always have.
-+ */
-+class PlanOpenings(val openings: List<PlanOpening>, val netWallArea: Float?) {
-+    /** `true` when there is nothing to add to the survey: no opening and no net wall area. */
-+    val isEmpty: Boolean get() = openings.isEmpty() && netWallArea == null
-+
-+    companion object {
-+        val None = PlanOpenings(emptyList(), null)
++    private var band: UIImage? {
++        if let hit = GlassBandCache.cached(spec) { return hit }
++        guard let drawn, drawn.spec.previewName == spec.previewName, drawn.spec.dark == spec.dark else { return nil }
++        return drawn.band
 +    }
-+}
- 
- object SurveyReport {
-     private const val SEPARATOR = " · "
-@@ -276,10 +318,42 @@ object SurveyReport {
-             muted = area == null,
-         )
- 
--    /** One row per wall: its letter, its length, and whether it was seen. */
--    fun wallRows(survey: RoomSurvey, wording: SurveyWording): List<SurveyRow> = survey.walls.map { wall ->
-+    /**
-+     * One row per wall: its letter, its length, and whether it was seen. With [openings] (#4783),
-+     * each wall's row is followed by one per door or window on it ([openingRow]), and the walls'
-+     * net area comes last ([netWallAreaRow]); without, the rows a 3D Scan has always had.
-+     */
-+    fun wallRows(survey: RoomSurvey, wording: SurveyWording, openings: PlanOpenings = PlanOpenings.None): List<SurveyRow> {
-+        val walls = survey.walls.map { wallRow(it, wording) }
-+        if (openings.isEmpty) return walls
-+        val rows = ArrayList<SurveyRow>()
-+        walls.forEachIndexed { i, row ->
-+            rows += row
-+            openings.openings.filter { it.wall == i }.forEach { rows += openingRow(it, wording, survey.walls[i].tag) }
++
++    var body: some View {
++        let band = band
++        ZStack {
++            if let band {
++                Image(uiImage: band).resizable()
++            }
 +        }
-+        openings.netWallArea?.let { rows += netWallAreaRow(it, wording) }
-+        return rows
++        .frame(width: spec.width, height: spec.bandHeight)
++        .animation(.easeOut(duration: 0.2), value: band == nil)
++        .task(id: spec) {
++            let band = await GlassBandCache.band(spec)
++            if !Task.isCancelled { drawn = band.map { (spec, $0) } }
++        }
++    }
++}
++
+ /// The grid card's frosted band as a bitmap, rendered once per picture and size.
+ ///
+ /// A grid card's picture never moves inside its card, so its blurred copy is
+ /// static: blurring it live would run a Gaussian pass and a gradient mask per
+ /// card on every scroll frame. Here the band — the picture continued as its
+ /// mirror image, cropped to the caption band, blurred by `card-glass-blur` and
+ /// faded in over `card-glass-melt` — is drawn once and kept.
+-@MainActor
++///
++/// Never on the main thread: `createCGImage` waits for the GPU. Drawn from the
++/// card's body, one band after the other, it froze the AR View tab for 77 s to
++/// 3 min 40 on the CI simulator (#5328).
+ enum GlassBandCache {
+-    private static let cache = NSCache<NSString, UIImage>()
++    struct Spec: Hashable, Sendable {
++        let previewName: String
++        let width: CGFloat
++        /// Height of the sharp picture; the mirror starts there.
++        let mediaHeight: CGFloat
++        /// Top of the band in card space.
++        let bandTop: CGFloat
++        let bandHeight: CGFloat
++        /// Where, in band space, the fade reaches full opacity.
++        let fadeEnd: CGFloat
++        let sigma: CGFloat
++        let scale: CGFloat
++        /// Which variant of the picture: most previews have one per theme.
++        let dark: Bool
++
++        fileprivate var key: NSString {
++            "\(previewName)|\(width)|\(mediaHeight)|\(bandTop)|\(bandHeight)|\(scale)|\(dark)" as NSString
++        }
 +    }
 +
-+    /**
-+     * A door or a window as the walls' table lists it under its wall: `Door` · `0.93 m × 2.04 m`,
-+     * as wide by as high as it was marked. Written as the card under Measure's plan writes it
-+     * ([measurePlanLength]): to the centimetre in metres, so the page says one size for it.
-+     */
-+    fun openingRow(opening: PlanOpening, wording: SurveyWording, wall: String? = null): SurveyRow = SurveyRow(
-+        label = if (opening.door) wording.door else wording.window,
-+        value = measurePlanLength(opening.width, wording.units, wording.locale) + " × " +
-+            measurePlanLength(opening.height, wording.units, wording.locale),
-+        wall = wall,
-+    )
++    @MainActor private static let cache = NSCache<NSString, UIImage>()
+     private static let context = CIContext(options: [.cacheIntermediates: false])
++    private static let painter = Painter()
 +
-+    /** The walls' area net of their doors and windows, [squareMetres], as the card under Measure's plan writes it. */
-+    fun netWallAreaRow(squareMetres: Float, wording: SurveyWording): SurveyRow =
-+        SurveyRow(wording.netWallArea, formatMeasureArea(squareMetres, wording.units, wording.locale))
++    /// Draws one band at a time, off Swift's shared threads since each one blocks
++    /// on the GPU. A band nobody waits for any more is skipped: the first layout
++    /// pass asks for every card at a size it never shows.
++    private actor Painter {
++        private let queue = DispatchSerialQueue(label: "io.github.sceneview.demo.glass-band", qos: .userInitiated)
++        nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
 +
-+    private fun wallRow(wall: SurveyWal
++        func draw(_ spec: Spec) -> UIImage? {
++            Task.isCancelled ? nil : GlassBandCache.draw(spec)
++        }
++    }
++
++    @MainActor
++    static func cached(_ spec: Spec) -> UIImage? {
++        cache.object(forKey: spec.key)
++    }
++
++    @MainActor
++    static func band(_ spec: Spec) async -> UIImage? {
++        if let hit = cached(spec) { return hit }
++        let band = await painter.draw(spec)
++        if let band { cache.setObject(band, forKey: spec.key) }
++        return band
++    }
+ 
+-    /// - Parameters:
+-    ///   - mediaHeight: height of the sharp picture; the mirror starts there.
+-    ///   - bandTop: top of the band in card space.
+-    
+```
+
+**File**: `samples/ios-demo/SceneViewDemoUITests/SceneViewDemoUITests.swift` (modified, +26/-15)
+```diff
+@@ -78,11 +78,9 @@ final class SceneViewDemoUITests: XCTestCase {
+     }
+ 
+     @MainActor
+-    private func selectTab(_ title: String, in tabBar: XCUIElement) -> Bool {
++    private func selectTab(_ title: String, in tabBar: XCUIElement, taps: Int) -> Bool {
+         let button = tabBar.buttons[title]
+-        // Tap even the default Showcase tab. A launch overlay may consume
+-        // the first tap, so check readiness again before retrying.
+-        for _ in 0..<2 {
++        for _ in 0..<taps {
+             guard button.waitForExistence(timeout: 30) else {
+                 XCTFail("the \(title) tab is missing")
+                 return false
+@@ -94,7 +92,7 @@ final class SceneViewDemoUITests: XCTestCase {
+             button.tap()
+             if wait(for: button, "selected == true", timeout: 30) { return true }
+         }
+-        XCTFail("the \(title) tab did not become selected after two taps")
++        XCTFail("the \(title) tab did not become selected after \(taps) tap(s)")
+         return false
+     }
+ 
+@@ -117,13 +115,18 @@ final class SceneViewDemoUITests: XCTestCase {
+         // Avoid repeatedly enumerating the accessibility tree by index while
+         // the 3D stage starts up.
+         for (i, title) in Self.tabTitles.enumerated() {
+-            guard selectTab(title, in: tabBar) else { continue }
++            // Tap even the default Showcase tab. A launch overlay may consume that
++            // first tap, so it gets a second one. No other tab does: needing two
++            // means the app froze, which a second tap hid on AR View (#5328).
++            guard selectTab(title, in: tabBar, taps: i == 0 ? 2 : 1) else { continue }
+             if title == "About" {
+                 // The in-app tips must stay reachable under About's identity block.
+                 XCTAssertTrue(app.descendants(matching: .any)["about-support"].waitForExistence(timeout: 10),
+                               "the About tab has no Support SceneView card")
+             }
+-            Thread.sleep(forTimeInterval: 1.5)
++            // The AR cards open without their frosted band, which is drawn in the
++            // background: up to 14 s for the visible ones on CI. Capture them done.
++            Thread.sleep(forTimeInterval: title == "AR View" ? 20 : 1.5)
+             let name = String(format: "%02d-tab-%@", i + 2, slug(title))
+             capture(app, name, screenshot: XCUIScreen.main.screenshot())
+         }
+@@ -220,21 +223,29 @@ final class SceneViewDemoUITests: XCTestCase {
+                 / Double(first.count)
+         }
+ 
+-        let surveyStart = try stagePixels()
+-        Thread.sleep(forTimeInterval: 0.7)
+-        let surveyMotion = difference(surveyStart, try stagePixels())
+-        XCTAssertGreaterThan(surveyMotion, 0.1, "Survey must animate on first open")
++        // A clip loops, so two captures one or two loops apart show the same pose:
++        // Run lasts 1.158 s, a capture takes about 2 s on CI, and a fox at full
++        // gallop once differed by 0.05 (#5328). Compare the first capture with
++        // several, unevenly spaced: they cannot all fall on a whole loop.
++        func assertMoves(_ message: String) throws {
++            let first = try stagePixels()
++            var largest = 0.0
++            for pause in [0.3, 0.7, 0.5, 0.9] where largest <= 1 {
++                Thread.sleep(forTimeInterval: pause)
++                largest = max(largest, difference(first, try stagePixels()))
++            }
++            XCTAssertGreaterThan(largest, 1, message)
++        }
++
++        try assertMoves("Survey must animate on first open")
+ 
+         for clip in ["Walk", "Run"] {
+             let button = app.buttons[clip]
+             button.tap()
+             XCTAssertTrue(wait(for: button, "selected == true"),
+                           "\(clip) did not become selected")
+             Thread.sleep(forTimeInterval: 0.5)
+-            let first = try stagePixels()
+-            Thread.sleep(forTimeInterval: 0.3)
+-            XCTAssertGreaterThan(difference(first, try stagePixels()), 0.1,
+-                                 "\(clip) must visibly animate")
++            try assertMoves("\(clip) must visibly animate")
+         }
+         pause.tap()
+         XCTAssertTrue(app.buttons["Play"].exists)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5197** (2026-11-20): release: 4.70.0 — version bump + changelog collate (@github-actions[bot])
-- **PR #5196** (2026-11-20): fix(demo): discard AR session state after a fatal session failure (@ThomasGorisse)
-- **PR #5195** (2026-11-20): chore(listing): one dark Play set, four real frames, galaxy banner (@ThomasGorisse)
-- **PR #5194** (2026-11-20): fix(demo): draw Measure's doors and windows on the plan, its walls list and its shares (#4783) (@ThomasGorisse)
-- **PR #5192** (2026-11-20): fix(demo): opaque settings sheet and bottom fade on the 3D Scan landing (@ThomasGorisse)
-- **PR #5190** (2026-11-20): fix(ios-demo): label a bundled model "Built-in model", not "Offline model" (@ThomasGorisse)
+- **PR #5935** (2026-12-19): release: 4.82.1 — version bump + changelog collate (@github-actions[bot])
+- **PR #5934** (2026-12-19): fix(site): the 16 KB pages describe the share image they use (@ThomasGorisse)
+- **PR #5933** (2026-12-19): fix(ar): changing depthMode on a running session no longer crashes ARCore (@ThomasGorisse)
+- **PR #5932** (2026-12-19): fix(ar): hiding the plane marks never switches a running session's depth off (@ThomasGorisse)
+- **PR #5928** (closed): chore(deps): bump dev.romainguy:kotlin-math from 1.6.0 to 1.8.0 (@dependabot[bot])
+- **PR #5926** (2026-12-19): ci: publish Sceneform maintenance releases from here (@ThomasGorisse)
 
 ---
 
@@ -2916,22 +2191,22 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. demo): bound the 3D scan journal and release the live model on exit
+## X. ar): changing depthMode on a running session no longer crashes ARCore
 
 **RULE**:
-When implementing operations in `changelog.d/5186-scan-oom.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arsceneview/api/arsceneview.api`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0db548c6`: demo): bound the 3D scan journal and release the live model on exit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3f9eba7b`: ar): changing depthMode on a running session no longer crashes ARCore. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/5186-scan-oom.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `arsceneview/api/arsceneview.api`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-<!-- category: Fixed -->
-- **Demo app: smoother, more reliable 3D scans.** The demo now requests a large heap, so long room scans keep full model detail, with a memory safety net on phones still below 384 MiB. The replay journal, previously unbounded, is capped (8 MiB on a 512 MiB heap) and always keeps photos, floor coverage, anchors and when each plane appeared or was removed. Leaving a scan frees its memory reliably, and the saved-scans list loads lazily, so exits no longer freeze.
+	public fun getConfig ()Lcom/google/ar/core/Config;
+	public fun getConfig (Lcom/google/ar/core/Config;)V
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2941,7 +2216,7 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0db548c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3f9eba7b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
