@@ -4,24 +4,24 @@
 {
   "source_repository": "jithin-sabu/purge-app",
   "source_url": "https://github.com/jithin-sabu/purge-app",
-  "source_version": "92d641bd",
+  "source_version": "1eee1280",
   "license": "MIT",
-  "timestamp": "2026-12-06T05:15:29.191Z",
+  "timestamp": "2026-12-19T16:43:00.372Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jithin-sabu-purge-app",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `92d641bd`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T05:15:29.191Z`  
+> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `1eee1280`).  
+> **License**: MIT | **Timestamp**: `2026-12-19T16:43:00.372Z`  
 > **Learning ID**: `learn-github-jithin-sabu-purge-app`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jithin-sabu/purge-app:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:15:27.014Z  
+> **Harvest Timestamp**: 2026-12-19T16:42:57.903Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free up your Mac. Safely. A free, open-source native Mac app that clears the cache and junk your Mac piles up on its own. Files go to the Trash by default, so you can put them back.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2098 stars
+- **Stars / Engagement**: 2249 stars
 
 ---
 
@@ -64,7 +64,10 @@ import Foundation
 /// Ops: `load`, `asset-type` {assetSet}, `reset` {assetSets}, `unsubscribe`
 /// {subscriber, names}, `subscribe` {subscriber, subscriptions: [{name,
 /// usageAliasCandidates, assetSetUsages}]}, where each alias lists the values
-/// to try in order and gets the first this macOS knows. Every op refuses what it is not given:
+/// to try in order and gets the first this macOS knows. Two ops send nothing
+/// to the service: `validate` takes `subscribe`'s input and only checks it,
+/// and `fingerprint` {assetSets, aliases: {alias: [values]}} reports what this
+/// macOS has (#387). Every op refuses what it is not given:
 /// a reset with no sets is never sent, because the service reads that as all.
 @main
 enum PurgeAssetWorkerMain {
@@ -162,42 +165,44 @@ enum PurgeAssetWorkerMain {
 
         case "subscribe":
             let subscriber = try string(input, "subscriber")
-            guard let requests = input["subscriptions"] as? [[String: Any]], !requests.isEmpty else {
-                throw UnifiedAssetCalls.CallError("no subscriptions")
-            }
-            var subscriptions: [AnyObject] = []
-            var sentAliases: [String: [String: String]] = [:]
-            var leftOut: [String: [String]] = [:]
-            for request in requests {
-                let name = try string(request, "name")
-                let usages = request["assetSetUsages"] as? [String: [String: String]] ?? [:]
-                let candidates = request["usageAliasCandidates"] as? [String: [String]] ?? [:]
-                // Each alias gets the first value this macOS knows. One it knows
-                // no value for is left out rather than failing the whole request,
-                // the way 27.2's removed GenerativePlayground alias did (#385).
-                var aliases: [String: String] = [:]
-                for alias in candidates.keys.sorted() {
-                    if let value = try UnifiedAssetCalls.firstKnownValue(forAlias: alias, candidates: candidates[alias] ?? []) {
-                        aliases[alias] = value
-                    } else {
-                        leftOut[name, default: []].append(alias)
-                    }
-                }
-                // A subscription with nothing left in it would ask for nothing.
-                guard !aliases.isEmpty || !usages.isEmpty else {
-                    throw UnifiedAssetCalls.CallError(
-                        "this macOS knows none of the usage aliases for \(name): \(candidates.keys.sorted().joined(separator: ", "))")
-                }
-                sentAliases[name] = aliases
-                subscriptions.append(try UnifiedAssetCalls.makeSubscription(name: name, assetSetUsages: usages, usageAliases: aliases))
-            }
+            let checked = try checkedSubscriptions(input)
             try UnifiedAssetCalls.send([
-                "Operation": "Subscribe", "Subscriber": subscriber, "Subscriptions": subscriptions, "UserInitiated": true,
+                "Operation": "Subscribe", "Subscriber": subscriber, "Subscriptions": checked.subscriptions,
+                "UserInitiated": true,
             ], timeout: 60)
             return [
-                "subscribed": requests.compactMap { $0["name"] as? String },
-                "usageAliases": sentAliases,
-                "leftOut": leftOut,
+                "subscribed": checked.names,
+                "usageAliases": checked.aliases,
+                "leftOut": checked.leftOut,
+            ]
+
+        case "validate":
+            // subscribe's checks, and nothing sent: no row is written (#387).
+            let checked = try checkedSubscriptions(input)
+            return ["valid": checked.names, "usageAliases": checked.aliases, "leftOut": checked.leftOut]
+
+        case "fingerprint":
+            let sets = (input["assetSets"] as? [String] ?? []).filter { !$0.isEmpty }
+            let aliases = input["aliases"] as? [String: [String]] ?? [:]
+            var types: [String: Any] = [:]
+            for set in sets { types[set] = ((try? UnifiedAssetCalls.assetType(forSet: set)) ?? nil) ?? NSNull() }
+            // A probe that throws, as when the validator is gone, ends the
+            // probing but keeps the asset types and the interface report,
+            // which say what changed.
+            var accepted: [String: [String]] = [:]
+            var probeError: Any = NSNull()
+            do {
+                for alias in aliases.keys.sorted() {
+                    accepted[alias] = try (aliases[alias] ?? []).sorted().filter {
+                        try UnifiedAssetCalls.accepts(alias: alias, value: $0)
+                    }
+                }
+            } catch {
+                probeError = describe(error)
+            }
+            return [
+                "assetTypes": types, "interface": UnifiedAssetCalls.interfaceReport(sampleSet: sets.first),
+                "acceptedValues": accepted, "probeError": probeError,
             ]
 
         default:
@@ -205,24 +210,56 @@ enum PurgeAssetWorkerMain {
         }
     }
 
-    /// JSON can hold strings, numbers, bools, arrays and dictionaries; anything
-    /// else a reply carries becomes its description rather than failing the reply.
-    private static func jsonSafe(_ value: Any) -> Any {
-        switch value {
-        case let dictionary as [String: Any]:
-            var out: [String: Any] = [:]
-            for (key, inner) in dictionary { out[key] = jsonSafe(inner) }
-            return out
-        case let array as [Any]:
-            return array.map(jsonSafe)
-        case is String, is NSNumber, is NSNull:
-            return value
-        default:
-            return String(describing: value)
+    /// The subscriptions in `input`, each alias set to the first value this
+    /// macOS knows and each checked with `isValid:error:`. Sends nothing.
+    private static func checkedSubscriptions(_ input: [String: Any]) throws
+        -> (subscriptions: [AnyObject], names: [String], aliases: [String: [String: String]], leftOut: [String: [String]]) {
+        guard let requests = input["subscriptions"] as? [[String: Any]], !requests.isEmpty else {
+            throw UnifiedAssetCalls.CallError("no subscriptions")
         }
+        var subscriptions: [AnyObject] = []
+        var sentAliases: [String: [String: String]] = [:]
+        var leftOut: [String: [String]] = [:]
+        for request in requests {
+            let name = try string(request, "name")
+            // A model this macOS doesn't know would fail the whole request,
+            // so it is left out like an unknown alias (#387).
+            var usages: [String: [String: String]] = [:]
+            for (set, models) in request["assetSetUsages"] as? [String: [String: String]] ?? [:] {
+                for model in models.keys.sorted() {
+                    if try UnifiedAssetCalls.accepts(model: model, inSet: set) {
+                        usages[set, default: [:]][model] = models[model]
+                    } else {
+                        leftOut[name, default: []].append("\(set) \(model)")
+                    }
+                }
+            }
+            let candidates = request["usageAliasCandidates"] as? [String: [String]] ?? [:]
+            // Each alias gets the first value this macOS knows. One it knows
+            // no value for is left out rather than failing the whole request,
+            // the way 27.2's removed GenerativePlayground alias did (#385).
+            var aliases: [String: String] = [:]
+            for alias in candidates.keys.sorted() {
+                if let value = try UnifiedAssetCalls.firstKnownValue(forAlias: alias, candidates: candidates[alias] ?? []) {
+                    aliases[alias] = value
+                } else {
+                    leftOut[name, default: []].append(alias)
+                }
+            }
+            // A subscription with nothing left in it would ask for nothing.
+            guard !aliases.isEmpty || !usages.isEmpty else {
+                throw UnifiedAssetCalls.CallError(
+                    "this macOS knows none of the usage aliases or models for \(name): "
+                        + (leftOut[name] ?? []).joined(separator: ", "))
+            }
+            sentAliases[name] = aliases
+            subscriptions.append(try UnifiedAssetCalls.makeSubscription(name: name, assetSetUsages: usages, usageAliases: aliases))
+        }
+        return (subscriptions, requests.compactMap { $0["name"] as? String }, sentAliases, leftOut)
     }
-}
 
+    /// JSON can hold strings, numbers, bools, arrays and dictionaries; anything
+    /// else a repl
 ```
 
 ### Core Architecture Module: `PurgeAssetWorker/UnifiedAssetCalls.swift`
@@ -303,6 +340,64 @@ enum UnifiedAssetCalls {
         return nil
     }
 
+    /// Whether macOS accepts `value` for `alias`, by the same `isValid:error:`
+    /// check `firstKnownValue` uses. Sends nothing (#387).
+    static func accepts(alias: String, value: String) throws -> Bool {
+        let subscription = try newSubscription(name: "purge.aliasCheck", assetSetUsages: [:], usageAliases: [alias: value])
+        return try validationError(subscription) == nil
+    }
+
+    /// Whether macOS knows `model` in `assetSet`, by a subscription that asks
+    /// for it alone. `isValid:error:` refuses a name it doesn't know ("unknown
+    /// usage type", checked on 27.0), and one refused name fails the whole
+    /// request, so names saved on disk are checked one by one first (#387).
+    static func accepts(model: String, inSet assetSet: String) throws -> Bool {
+        let subscription = try newSubscription(
+            name: "purge.modelCheck", assetSetUsages: [assetSet: [model: "ENABLED"]], usageAliases: [:])
+        return try validationError(subscription) == nil
+    }
+
+    /// Whether each class and method Purge calls is there, by name, for the
+    /// fingerprint of a macOS build (#387). Every call goes through `message`,
+    /// which checks `responds(to:)` first, so a renamed method shows as false
+    /// instead of crashing the worker before it replies.
+    static func interfaceReport(sampleSet: String?) -> [String: Bool] {
+        _ = dlopen(frameworkPath, RTLD_NOW)
+        var report: [String: Bool] = [:]
+        let manager: AnyClass? = NSClassFromString("UAFConfigurationManager")
+        report["UAFConfigurationManager"] = manager != nil
+        report["+[UAFConfigurationManager defaultManager]"] = manager.map { class_getClassMethod($0, Selector(("defaultManager"))) != nil } ?? false
+        report["-[UAFConfigurationManager getAssetSet:]"] = manager.map { class_getInstanceMethod($0, Selector(("getAssetSet:"))) != nil } ?? false
+        // The set object's class is private and unnamed here, so the method
+        // is checked on what getAssetSet: returns for a set this macOS knows.
+        let sample = sampleSet.flatMap { name in
+            (try? configurationManager()).flatMap { message($0, "getAssetSet:", name) }
+        }
+        report["autoAssetType on getAssetSet:'s answer"] = sample?.responds(to: Selector(("autoAssetType"))) ?? false
+        let interfaceClass: AnyClass? = NSClassFromString("UAFXPCProxyServiceInterface")
+        report["+[UAFXPCProxyServiceInterface defaultInterface]"] = interfaceClass.map {
+            class_getClassMethod($0, Selector(("defaultInterface"))) != nil
+        } ?? false
+        if let interfaceClass,
+           let interface = message(interfaceClass as AnyObject, "defaultInterface") as? NSXPCInterface {
+            let selector = Selector(("operationWithConfig:completion:"))
+            report["operationWithConfig:completion:"] =
+                protocol_getMethodDescription(interface.protocol, selector, true, true).name != nil
+                || protocol_getMethodDescription(interface.protocol, selector, false, true).name != nil
+        } else {
+            report["operationWithConfig:completion:"] = false
+        }
+        let subscription: AnyClass? = NSClassFromString("UAFAssetSetSubscription")
+        report["UAFAssetSetSubscription NSSecureCoding"] = subscription.map { class_conformsToProtocol($0, NSSecureCoding.self) } ?? false
+        report["-[UAFAssetSetSubscription initWithName:assetSets:usageAliases:]"] = subscription.map {
+            class_getInstanceMethod($0, Selector(("initWithName:assetSets:usageAliases:"))) != nil
+        } ?? false
+        report["-[UAFAssetSetSubscription isValid:error:]"] = subscription.map {
+            class_getInstanceMethod($0, Selector(("isValid:error:"))) != nil
+        } ?? false
+        return report
+    }
+
     /// Sends one operation to the subscription service and waits for its reply.
     /// `config` carries "Operation" and its arguments. Throws on a missing
     /// interface, a transport error, a timeout, or an error reply.
@@ -348,73 +443,7 @@ enum UnifiedAssetCalls {
         let finish: (Error?) -> Void = { error in
             lock.lock()
             defer { lock.unlock() }
-            guard !finished else { return }
-            finished = true
-            replyError = error
-            done.signal()
-        }
-        let proxy = connection.remoteObjectProxyWithErrorHandler { error in finish(error) } as AnyObject
-        let completion: @convention(block) (NSError?) -> Void = { error in finish(error) }
-        // Blocks are objects; this hands the completion over as one.
-        let completionObject = unsafeBitCast(completion, to: AnyObject.self)
-        // The method is `oneway void`: the returned value means nothing and is left alone.
-        _ = proxy.perform(selector, with: config as NSDictionary, with: completionObject)
-
-        let waited = done.wait(timeout: .now() + timeout)
-        connection.invalidate()
-        guard waited == .success else {
-            throw CallError("no reply from \(service) in \(Int(timeout)) seconds; the request may still have run")
-        }
-        if let replyError { throw replyError }
-    }
-
-    /// A `UAFAssetSetSubscription` for a Subscribe operation, validated by macOS.
-    /// Built with its initializer's implementation directly, since it takes three
-    /// arguments, and checked against the configuration manager before it is sent.
-    static func makeSubscription(name: String, assetSetUsages: [String: [String: String]],
-                                 usageAliases: [String: String]) throws -> AnyObject {
-        let subscription = try newSubscription(name: name, assetSetUsages: assetSetUsages, usageAliases: usageAliases)
-        if let rejection = try validationError(subscription) { throw rejection }
-        return subscription
-    }
-
-    /// A `UAFAssetSetSubscription`, not yet validated.
-    private static func newSubscription(name: String, assetSetUsages: [String: [String: String]],
-                                        usageAliases: [String: String]) throws -> AnyObject {
-        try load()
-        guard let type = NSClassFromString("UAFAssetSetSubscription") else {
-            throw CallError("UAFAssetSetSubscription is missing")
-        }
-        guard class_conformsToProtocol(type, NSSecureCoding.self) else {
-            throw CallError("UAFAssetSetSubscription is not NSSecureCoding, so it cannot cross XPC")
-        }
-        let initSelector = Selector(("initWithName:assetSets:usageAliases:"))
-        guard let initMethod = class_getInstanceMethod(type, initSelector) else {
-            throw CallError("UAFAssetSetSubscription initializer is missing")
-        }
-        guard let allocated = message(type as AnyObject, "alloc") else {
-            throw CallError("UAFAssetSetSubscription could not be allocated")
-        }
-        typealias Initialize = @convention(c) (AnyObject, Selector, NSString, NSDictionary, NSDictionary) -> Unmanaged<AnyObject>?
-        let initialize = unsafeBitCast(method_getImplementation(initMethod), to: Initialize.self)
-        // alloc gave +1, init consumes it and returns +1.
-        guard let subscription = initialize(
-            allocated, initSelector, name as NSString, assetSetUsages as NSDictionary, usageAliases as NSDictionary
-        )?.takeRetainedValue() else {
-            throw CallError("UAFAssetSetSubscription returned nil")
-        }
-        return subscription
-    }
-
-    /// Why macOS rejects `subscription`, or nil when it accepts it. Throws only
-    /// when the validator itself is missing.
-    private static func validationError(_ subscription: AnyObject) throws -> Error? {
-        let validSelector = Selector(("isValid:error:"))
-        guard let validMethod = class_getInstanceMethod(type(of: subscription), validSelector) else {
-            throw CallError("UAFAssetSetSubscription validator is missing")
-        }
-        let manager = try configurationManager()
-        typealias Validate = @convention(c) (AnyObject, Sel
+            guard !finis
 ```
 
 ### Core Architecture Module: `purge/Models/ScanQueue.swift`
@@ -1350,11 +1379,11 @@ nonisolated enum ContainerAccessGate {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #506** (2026-12-01): **Apple Intelligence rows in Cleaning history are misaligned**
-  *Symptoms*: In the Cleaning history sheet, the row for an Apple Intelligence removal looks out of line. The right side reads "18.81 GB" with "5 model sets released, Apple counted 18.73 GB" under it. The detail text is long, so it wraps onto a second line, and the wrapped text doesn't line up with the size above it. The date on the left then sits beside a two-line block, which makes the whole row look off.  ## Where  `purge/Views/CleanupHistorySummaryRow.swift`. The right column is a `VStack(alignment: .trailing)`, but the detail `Text` has no `.multilineTextAlignment(.trailing)`, so its wrapped lines align left inside their frame. The detail for these entries (`detailText`, `.appleIntelligenceModels` case) is much longer than for a normal clean.  ## Expected  The row reads as cleanly as a normal clean row. Options to weigh:  - Shorten the detail so it fits one line, for example "5 model sets, Apple counted 18.73 GB", and move the rest to the detail view. - Or let the detail wrap but align it to the trailing edge and cap it at two lines. - Or put the detail under the title on the left, where there is more room.  Check every entry kind in the sheet: manual clean, automatic clean, a clean with items deleted permanently, Apple Intelligence models (measured and "Not measured"), and Kept only in iCloud. Check it in zh-Hans too, where the text length changes.  ## Screenshot  ![history-apple-intelligence-row-dark](https://github.com/jithin-sabu/purge-screenshots/blob/1131393ffe5d342bd750f254d3c4
+- **Issue #579** (2026-12-19): **Uninstall Purge leaves Time Machine exclusions on build folders**
+  *Symptoms*: ## What happens  Skip build folders in Time Machine (#560, shipped in 1.22.0, off by default) sets the backup exclusion that `tmutil addexclusion` sets on build folders such as `node_modules` and `target`. Purge keeps the list of folders it marked in `backup-exclusions.json`, in its Application Support folder.  Uninstall Purge (#330) turns off five background parts: the deleted-app watcher, the admin helper, the Finder right-click item, the cleanup reminder and launch at login. The exclusions are not one of them.  - With "Also move settings and history to the Trash" ticked, the list goes to the Trash and the marks stay on the folders. - With it unticked, the list and the marks both stay.  Either way the folders stay out of backups with no app left to show or undo it. The only way to see them is `tmutil isexcluded <folder>`.  ## How much it matters  Only people who turned the setting on are affected. The marked folders are ones a Safe rule names in a project with a lockfile, so nothing is lost that can't be rebuilt, and a folder that gets replaced (a fresh `npm install`) loses the mark by itself. It is still a trace Purge leaves behind after it uninstalls itself.  ## Proposed fix  Add a part to Uninstall Purge, listed only when Purge's list has entries or can't be read. It turns the setting off and runs the existing clear pass (`BuildFolderBackupExclusion.clearAll`), which takes away only Purge's own marks, and only from a folder that is still the one it marked. A mark that ca
 
-- **Issue #505** (2026-12-01): **Uneven spacing in the "done in 2 seconds" line**
-  *Symptoms*: The "done in 2 seconds" line on the completion screen has uneven spacing. The gap between "in" and "2" is almost gone, so it reads "done in2 seconds", while the gap between the bolt and "done" is wide.  ## Cause (likely)  `CompletionTimeTagline` in `purge/Views/AppChrome.swift` builds the line from two `Text` views in an `HStack(spacing: 0)`: `"done in "` and the time. The word gap depends on the trailing space at the end of the first `Text`, which doesn't survive as a full space here. The time is also a different font from the words (see the SF Rounded issue), which changes the spacing around the digit. The bolt or clock sits in an outer `HStack(spacing: 5)`, so its gap is set apart from the text gaps.  There is a translation problem in the same code. "done in " and the time are separate strings, so a language that puts the time first can't reorder them. zh-Hans has "耗时 " plus the time, which happens to work.  ## Expected  - Even spacing: one normal word space between "in" and the time, and an icon gap that looks matched to it. - One localized string with the time as an argument, for example `String(localized: "done in \(time)")`, with the time styled inside it (AttributedString or `Text` interpolation) so it can still be semibold and SF Rounded. - Check the short forms too: "0.4 seconds", "1 second", and "2m 5s".  ## Screenshot  ![done-in-line-dark](https://github.com/jithin-sabu/purge-screenshots/blob/5a2c433668b3c1c5f56651bb1dd3c5d92b1a1cfa/505/done-in-line-dark.webp?raw=
+- **Issue #576** (2026-12-18): **An open file reads as closed when lsof prints its name escaped**
+  *Symptoms*: Purge asks `lsof` which files are open before it moves, deletes or evicts some things. It reads an open file as closed when the file's path has a character `lsof` prints escaped.  ## What happens  `OpenFileCheck` runs `lsof -F pcn -u <uid>` and compares each `n` line to a path as printed. `lsof` does not print every name as it is on disk:  - a byte its locale can't print becomes `\xHH` - a backslash becomes `\\` - a control character becomes `\t`, `\n` or `^X`  launchd starts Purge in the C locale, so every byte outside ASCII is escaped. A file named `café.zip` is listed as `caf\xc3\xa9.zip`. That matches no path, so the check answers "free".  The paths this hits:  - an accent or any other non-ASCII letter, such as CJK text - macOS's narrow no-break space (U+202F), which macOS puts in names like `Screenshot 2026-12-18 at 6.59.48 PM.png` - a backslash, a tab or another control character  The same goes for a folder above the file, such as a home folder or project folder with an accent in its name.  ## Who calls the check  Every caller is affected: Move to… in Large Files, Keep Only in iCloud, command-line tools, AI models, old tool versions, finished worktrees, Xcode build folders, the Cowork VM image, VM folders in Large Files, and the build-cache check in scheduled cleans.  ## How it was found  In a live run of unreleased code for #368, a file with U+202F in its name was deleted while a process held it open. That code is not on `main`, but the check it called is.  ## Fix  Rea
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1371,582 +1400,1097 @@ nonisolated enum ContainerAccessGate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b9ee7e65` (2026-12-05)
-**Commit Message**: fix: size the open folder first when Everything else is measured again (#527) (#531)
+### Incident Patch 1: `b4b9fc57` (2026-12-18)
+**Commit Message**: fix: point the model block at an address that fails at once (#570) (#575)
 
-* fix: size the open folder first when Everything else is measured again (#527)
+* fix: point the model block at an address that fails at once (#570)
 
-Measure again walked every root before it touched the folder on screen.
-Someone who deleted a folder in Finder waited for the whole walk, about
-7 to 9 seconds here, to see it go.
+The block profile pointed model downloads at https://127.0.0.1:9. A refused
+connection is a network error, so nsurlsessiond retried each download with
+backoff for up to an hour. A macOS update downloads the new version's models
+before it installs, waited on those retries, and sat at about 6.4 GB.
 
-Now the open folders are sized again before the walk starts, the one on
-screen first, and each shows its new tiles as soon as it lands. Once the
-walk lands they are not sized a second time. A Stop during that sizing
-starts no walk and closes no folder, because a stopped sizing returns
-nothing and is no longer read as a folder that can't be read.
+The profile now uses https://updates.cdn-apple.com/purge-blocked/. Apple's
+server answers 403 at once, which the download service treats as final.
+Measured on macOS 27.0 with test profiles:
 
-The landing code is shared with the sizing that runs after a walk.
-Nothing here deletes anything.
+- Font downloads: the CDN path failed in 1.6 s with no retry loop.
+  127.0.0.1:9 and a .invalid host both backed off 1, 1, 2 ... 64 s.
+- Model downloads, with Purge's profile swapped to the new address: all
+  three blocked sets failed in about 1.8 s and were not queued again.
+  With the old address each one held the queue for 17 min to 2.6 h.
 
-Tests: 3254 passed, 0 failed (PurgeTests, without
-FolderSizingConcurrencyTests).
+A profile an earlier version installed still counts as Purge's block, and
+the row offers Update Profile to replace it. Remove also replaces it before
+it releases anything. The warning from #572 now shows only for an out
 
-* fix: stop waiting for a folder's sizing when it closes before the walk (#527)
-
-The sizing before the walk was awaited inline, so going back up to the
-whole map did not stop it. The walk waited for a sizing of a possibly
-large folder, then threw the result away. Cancelling alone would not
-help: the sizer can't stop partw
-
-**File**: `PurgeTests/EverythingElseFolderTests.swift` (modified, +213/-19)
+**File**: `PurgeTests/AppleIntelligenceModelReaderTests.swift` (modified, +68/-0)
 ```diff
-@@ -517,7 +517,7 @@ struct EverythingElseFolderStoreTests {
-         #expect(try tile(store, "Work").bytes == 50 * gb)
-         #expect(level.bytes == 50 * gb)
- 
--        // Closing Work while the next walk sizes it again stops that sizing,
-+        // Closing Work while the next walk sizes it again drops that sizing,
-         // and its contents from the walk before go: reopening sizes it again.
-         fake.everythingElseEvents = [
-             .planned([root]),
-@@ -538,10 +538,10 @@ struct EverythingElseFolderStoreTests {
-         store.measureEverythingElseAgain()
-         #expect(await eventually { fake.everythingElseFolderRequests.count == requestsBeforeHeld + 1 })
-         store.closeEverythingElseFolders(keeping: 0)
--        #expect(store.everythingElseStaleContents.contains("\(base)/Work"))
-         fake.holdsEverythingElseFolders = false
-         fake.finishHeldEverythingElseFolders()
-         #expect(await eventually { isIdle(store) })
-+        #expect(store.everythingElseFolderContents["\(base)/Work"] == nil)
-         store.openEverythingElseFolder(try tile(store, "Work"))
-         #expect(await eventually { store.everythingElseOpenLevel() != nil })
-         #expect(fake.everythingElseFolderRequests.count == requestsBeforeHeld + 2)
-@@ -596,8 +596,9 @@ struct EverythingElseFolderStoreTests {
-         }
-         let renders = "\(base)/Work/Renders"
- 
--        // A folder closed under one that stays open: Work is sized again, the
--        // sizing of Renders is thrown away, and Renders stays stale.
-+        // A folder closed under one that stays open: Renders is sized first
-+        // (#527), closed while held, so that sizing is thrown away; Work is
-+        // sized after it, and Renders' old sizes go when the walk lands.
-         store.openEverythingElseFolder(try tile(store, "Work"))
-         #expect(await eventually { store.everythingElseOpenLevel() != nil })
-         store.openEverythingElseFolder(try child(store.everythingElseOpenLevel(), "Renders"))
-@@ -613,20 +614,23 @@ struct EverythingElseFolderStoreTests {
-         var requests = fake.everythingElseFolderRequests.count
-         store.measureEverythingElseAgain()
-         #expect(await eventually { fake.everythingElseFolderRequests.count == requests + 1 })
-+        #expect(fake.everythingElseFolderRequests.last?.path == renders)
-         store.closeEverythingElseFolders(keeping: 1)
-         fake.holdsEverythingElseFolders = false
-         fake.finishHeldEverythingElseFolders()
-         #expect(await eventually { isIdle(store) && !store.everythingElseStaleContents.contains("\(base)/Work") })
--        #expect(store.everythingElseStaleContents.contains(renders))
-+        #expect(fake.everythingElseFolderRequests.count == requests + 2)
-+        #expect(store.everythingElseFolderContents[renders] == nil)
-         requests = fake.everythingElseFolderRequests.count
-         store.openEverythingElseFolder(try child(store.everythingElseOpenLevel(), "Renders"))
-         #expect(await eventually { store.everythingElseOpenFolders.count == 2 && !store.everythingElseStaleContents.contains(renders) })
-         #expect(fake.everythingElseFolderRequests.count == requests + 1)
-         #expect(store.everythingElseFolderContents[renders]?.folders.first?.bytes == 45 * gb)
-         store.closeEverythingElseFolders(keeping: 0)
- 
--        // A new walk starts while the sizing runs, and is stopped: Work, still
--        // open, is sized again against the figures back on screen.
-+        // Work is sized again before a walk (#527), and the walk is stopped:
-+        // Work keeps its new tiles, the map keeps the walk it showed, and Work
-+        // is not sized a third time.
-         store.openEverythingElseFolder(try tile(store, "Work"))
-         #expect(await eventually { store.everythingElseOpenLevel() != nil })
-         fake.everythingElseEvents = walk(work: 48)
-@@ -637,24 +641,27 @@ struct EverythingElseFolderStoreTests {
-             looseFileBytes: 8 * gb
-         )
-         fake.holdsEverythingElseFolders = true
-+        fake.holdsEverythingElse = true
-         requests = fake.everythingElseFolderRequests.count
-+        let walks = fake.everythingElseAccesses.count
-         store.measureEverythingElseAgain()
-         #expect(await eventually { fake.everythingElseFolderRequests.count == requests + 1 })
--        fake.holdsEverythingElse = true
--        store.measureEverythingElseAgain()
--        #expect(await eventually { store.scanQueue.active == .everythingElse })
-         fake.holdsEverythingElseFolders = false
--        store.stopEverythingElse()
-         fake.finishHeldEverythingElseFolders()
--        #expect(await eventually { isIdle(store) && !store.everythingElseStaleContents.contains("\(base)/Work") })
--        #expect(fake.everythingElseFolderRequests.count == requests + 2)
-+        #expect(await eventually { fake.everythingElseAccesses.count == walks + 1 })
-+        store.stopEverythingElse()
-+        fake.holdsEverythingElse = false
-+        f
+@@ -381,6 +381,74 @@ struct AppleIntelligenceDownloadBlockTests {
+         #expect(AppleIntelligenceDownloadBlock.installedBlocks(path: file.path) == ["com.apple.MobileAsset.UAF.FM.Visual"])
+         #expect(AppleIntelligenceDownloadBlock.installedBlocks(path: file.path + ".missing") == [])
+     }
++
++    /// A profile an earlier version installed still counts as Purge's block, so
++    /// Download Again still waits for it to go, and it is the only one marked
++    /// outdated (#570).
++    @Test func earlierProfilesCountAsBlocksAndAsOutdated() throws {
++        let file = FileManager.default.temporaryDirectory.appendingPathComponent("purge-ai-\(UUID().uuidString).plist")
++        defer { try? FileManager.default.removeItem(at: file) }
++        let earlier = try #require(AppleIntelligenceDownloadBlock.earlierBlockedURLs.first)
++        let managed: [String: Any] = [
++            "DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.FM.Visual": AppleIntelligenceDownloadBlock.blockedURL,
++            "DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.FM.CodeLM": earlier,
++            "DownloadServerBaseURLOverride-com.apple.MobileAsset.Other": "https://example.com/",
++        ]
++        try PropertyListSerialization.data(fromPropertyList: managed, format: .xml, options: 0).write(to: file)
++        #expect(AppleIntelligenceDownloadBlock.installedBlocks(path: file.path)
++            == ["com.apple.MobileAsset.UAF.FM.CodeLM", "com.apple.MobileAsset.UAF.FM.Visual"])
++        #expect(AppleIntelligenceDownloadBlock.outdatedBlocks(path: file.path) == ["com.apple.MobileAsset.UAF.FM.CodeLM"])
++        #expect(AppleIntelligenceDownloadBlock.outdatedBlocks(path: file.path + ".missing") == [])
++        // One read gives both lists, so they always describe the same profile.
++        #expect(AppleIntelligenceDownloadBlock.blocks(path: file.path) == AppleIntelligenceBlocks(
++            current: ["com.apple.MobileAsset.UAF.FM.Visual"], outdated: ["com.apple.MobileAsset.UAF.FM.CodeLM"]))
++        #expect(AppleIntelligenceDownloadBlock.blocks(path: file.path + ".missing") == AppleIntelligenceBlocks())
++        // A file that is there but can't be parsed proves nothing: not that no
++        // profile is in force.
++        try Data("not a property list".utf8).write(to: file)
++        #expect(AppleIntelligenceDownloadBlock.blocks(path: file.path) == AppleIntelligenceBlocks(isReadable: false))
++    }
++
++    /// A preferences file in a folder Purge can't search is not "no profile":
++    /// `fileExists` would answer false for it, as for a missing file (#570).
++    @Test func aFileInAFolderThatCantBeSearchedIsUnreadable() throws {
++        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("purge-ai-\(UUID().uuidString)")
++        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
++        defer {
++            try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder.path)
++            try? FileManager.default.removeItem(at: folder)
++        }
++        let file = folder.appendingPathComponent("com.apple.MobileAsset.plist")
++        let managed = ["DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.FM.Visual": AppleIntelligenceDownloadBlock.blockedURL]
++        try PropertyListSerialization.data(fromPropertyList: managed, format: .xml, options: 0).write(to: file)
++        #expect(AppleIntelligenceDownloadBlock.blocks(path: file.path).current == ["com.apple.MobileAsset.UAF.FM.Visual"])
++
++        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: folder.path)
++        #expect(!FileManager.default.fileExists(atPath: file.path))
++        #expect(AppleIntelligenceDownloadBlock.blocks(path: file.path) == AppleIntelligenceBlocks(isReadable: false))
++        #expect(AppleIntelligenceDownloadBlock.blocks(path: folder.path + "-missing/x.plist") == AppleIntelligenceBlocks())
++    }
++
++    /// The profile Purge writes points every type at Apple's server, which
++    /// refuses at once, and never at an address macOS retries for an hour per
++    /// asset while a macOS update waits (#570). It must stay a valid https URL:
++    /// `mobileassetd` drops one it can't parse and downloads from Apple.
++    @Test func newProfilesUseTheAddressThatFailsAtOnce() throws {
++        let types = AppleIntelligenceCatalog.sets.map(\.assetType)
++        let data = try AppleIntelligenceDownloadBlock.profileData(blocking: types)
++        let profile = try #require(try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
++        let payload = try #require((profile["PayloadContent"] as? [[String: Any]])?.first)
++        let domain = try #require((payload["PayloadContent"] as? [String: Any])?["com.apple.MobileAsset"] as? [String: Any])
++        let settings = try #require((domain["Forced"] as? [[String: Any]])?.first?["mcx_preference_settings"] as? [String: String])
++        #expect(settings.count == types.c
 ```
 
-**File**: `PurgeTests/EverythingElseNoDeleteTests.swift` (modified, +3/-0)
+**File**: `PurgeTests/AppleIntelligenceModelStoreTests.swift` (modified, +320/-7)
 ```diff
-@@ -25,6 +25,7 @@ struct EverythingElseNoDeleteTests {
-         "purge/Models/EverythingElseFolderHint.swift",
-         "purge/Models/EverythingElseFolderContents.swift",
-         "purge/Services/EverythingElseFolderSizer.swift",
-+        "purge/Services/EverythingElsePreSizing.swift",
-         "purge/Models/TreemapLayout.swift",
-         "purge/Models/SavedEverythingElse.swift",
-         "purge/Models/SoundLibraryFolders.swift"
-@@ -124,6 +125,8 @@ struct EverythingElseNoDeleteTests {
-             "everythingElseOpenLevel",
-             "sizeEverythingElseFolder",
-             "resizeEverythingElseFolders",
-+            "resizeOpenEverythingElseFoldersFirst",
-+            "landResizedEverythingElseFolders",
-             "cancelEverythingElseFolderSizing",
-             "everythingElseLevel",
-             "showPendingEverythingElseFolders",
-```
-
-**File**: `purge/Services/EverythingElsePreSizing.swift` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+import Foundation
-+
-+/// One open folder sized again before an Everything else walk (#527), which
-+/// the walk waits for. Closing the folder, or stopping the walk, ends the
-+/// wait at once. The sizer can't stop partway through a big folder, so the
-+/// sizing is cancelled and left to finish on its own, and its result is
-+/// dropped. Reads only: nothing here changes a file.
-+final class EverythingElsePreSizing {
-+    enum Outcome {
-+        /// The sizing finished. Nil contents: the folder can't be read.
-+        case sized(EverythingElseFolderContents?)
-+        /// The folder closed, or the walk stopped, before the sizing finished.
-+        case abandoned
-+    }
-+
-+    /// The folder being sized, by normalized path.
-+    let path: String
-+    private var continuation: CheckedContinuation<Outcome, Never>?
-+    private var sizing: Task<Void, Never>?
-+    private var isAbandoned = false
-+
-+    init(path: String) {
-+        self.path = path
-+    }
-+
-+    /// Runs `size` and waits for it, or until `abandon()`.
-+    func run(_ size: @escaping @Sendable () async -> EverythingElseFolderContents?) async -> Outcome {
-+        if isAbandoned { return .abandoned }
-+        return await withCheckedContinuation { continuation in
-+            self.continuation = continuation
-+            sizing = Task { [weak self] in
-+                let contents = await size()
-+                self?.finish(.sized(contents))
-+            }
-+        }
-+    }
-+
-+    /// Stops waiting. The sizing is cancelled, and its result, if it still
-+    /// comes, goes nowhere.
-+    func abandon() {
-+        isAbandoned = true
-+        sizing?.cancel()
-+        finish(.abandoned)
-+    }
-+
-+    private func finish(_ outcome: Outcome) {
-+        continuation?.resume(returning: outcome)
-+        continuation = nil
-+    }
-+}
-```
-
-**File**: `purge/Services/PurgeStore+EverythingElse.swift` (modified, +114/-34)
-```diff
-@@ -107,6 +107,11 @@ extension PurgeStore {
-     /// stays usable, and the new figures replace it in one step when the walk
-     /// is done. A walk of a big home folder reads millions of entries and takes
-     /// longer than anyone should wait for a page to open.
-+    ///
-+    /// Folders open on that map are sized again before the walk starts, the
-+    /// one on screen first, and each shows its new tiles as soon as it is
-+    /// sized (#527). Someone who deleted a folder inside the one they are
-+    /// looking at sees it go in seconds, not after the whole walk.
-     func measureEverythingElse() async {
-         refreshPermission()
-         everythingElseMeasureGeneration += 1
-@@ -141,10 +146,20 @@ extension PurgeStore {
-                 everythingElseRefreshProgress = nil
-             }
-         }
-+        // Sized again before the walk, so not again once it lands.
-+        var sizedBeforeWalk: Set<String> = []
-+        if previous != nil {
-+            sizedBeforeWalk = await resizeOpenEverythingElseFoldersFirst(generation: generation, access: access)
-+            guard everythingElseMeasureGeneration == generation else { return }
-+        }
- 
-         // What the other tabs measured this session: the walk counts it without
-         // reading it again, and the breakdown takes it back out as before.
--        for await event in scanSources.everythingElse(access, sizesMeasuredByOtherTabs()) {
-+        // Stopped while the open folders were sized, the walk never starts.
-+        let events = Task.isCancelled
-+            ? AsyncStream { $0.finish() }
-+            : scanSources.everythingElse(access, sizesMeasuredByOtherTabs())
-+        for await event in events {
-             guard everythingElseMeasureGeneration == generation else { return }
-             guard !Task.isCancelled else { break }
-             measurement.apply(event)
-@@ -186,18 +201,23 @@ extension PurgeStore {
-         everythingElseMeasurementRevision &+= 1
-         if previous != nil {
-             // Folders opened while the walk ran, or waiting to open, stay open,
--            // claimed against the new figures, and are sized again so their
--            // tiles add up to the new ones. Any other folder is sized again when
--            // next opened.
-+            // claimed against the new figures. Those with contents from
-+            // before the walk are sized again so their tiles add up to the new
-+            // ones. A folder still on its first sizing is not: that sizing ran
-+            // during the walk, as it did before #527. Nor is a folder sized
-+            // just before this walk. Any other folder is sized again when next
-+            // opened.
-             let openFolders = everythingElseOpenFolders + everythingElsePendingFolders
-             let openPaths = Set(openFolders.map { OverviewSizedItem.normalized($0.path) })
-             everythingElseFolderContents = everythingElseFolderContents.filter { openPaths.contains($0.key) }
--            // What is kept was sized against the walk before.
--            everythingElseStaleContents = Set(everythingElseFolderContents.keys)
-+            // The rest of what is kept was sized against the walk before.
-+            everythingElseStaleContents = Set(everythingElseFolderContents.keys).subtracting(sizedBeforeWalk)
-             everythingElseOpenableCache = [:]
-             everythingElseFolderContentsRevision &+= 1
-             everythingElseRefreshLandedCount &+= 1
--            resizeEverythingElseFolders(openFolders.filter { everythingElseFolderContents[OverviewSizedItem.normalized($0.path)] != nil })
-+            resizeEverythingElseFolders(openFolders.filter {
-+                everythingElseStaleContents.contains(OverviewSizedItem.normalized($0.path))
-+            })
-         }
-         if let saved = SavedEverythingElse(measurement) {
-             lastScanStore?.saveEverythingElse(saved)
-@@ -338,6 +358,11 @@ extension PurgeStore {
-            !everythingElseOpenFolders.contains(where: { OverviewSizedItem.normalized($0.path) == sizing.path }) {
-             cancelEverythingElseFolderSizing()
-         }
-+        // A folder sized before a walk that closes: the walk stops waiting.
-+        if let preSizing = everythingElsePreSizing,
-+           !everythingElseOpenFolders.contains(where: { OverviewSizedItem.normalized($0.path) == preSizing.path }) {
-+            preSizing.abandon()
-+        }
+@@ -56,12 +56,49 @@ struct AppleIntelligenceModelStoreTests {
+         #expect(!unread.remove && !unread.downloadAgain)
      }
  
-     /// The tiles for the folder open now, or nil on the whole map and while its
-@@ -494,36 +519,91 @@ extension PurgeStore {
-             }
-             guard let self, !Task.isCancelled, self.everythingElseMeasureGeneration == generation else { return }
-             self.everythingElseResizeTask = nil
--            if let index = self.everythingElseOpenFolders.firstIndex(where: {
--                unreadable.contains(OverviewSizedItem.normalized($0.path))
--            }) {
--                self.closeEverythingElseFolders(keeping: index)
--            } else if self.everythingEl
-```
-
-**File**: `purge/Services/PurgeStore.swift` (modified, +3/-0)
-```diff
-@@ -631,6 +631,9 @@ final class PurgeStore: ObservableObject {
-     /// Sizes the open folders again after a walk lands behind them. A new walk
-     /// or closing every folder stops it.
-     var everythingElseResizeTask: Task<Void, Never>?
-+    /// The open folder sized again before a walk starts (#527). Closing that
-+    /// folder ends the walk's wait for it.
-+    var everythingElsePreSizing: EverythingElsePreSizing?
-     /// Folders whose contents in `everythingElseFolderContents` are from the
-     /// walk before the one on screen, by normalized path. Opening one sizes it
-     /// again; sizing it takes it off. However a sizing was stopped (a folder
-```
-
----
-
-### Incident Patch 2: `05b45bc6` (2026-12-05)
-**Commit Message**: feat: find Grok Build worktrees (#528) (#529)
-
-* feat: find Grok Build worktrees (#528)
-
-Grok Build's terminal app keeps session worktrees in ~/.grok/worktrees/<repo>/<name>. Purge now looks there for orphaned worktrees, with the same rules as the other tools: listed only once the repository no longer lists them, never while a process works inside or Git holds a lock, and always Check First.
-
-Grok's worktrees.db, plugin cache and settings sit next to that folder and are never found or allowed. Full unit suite: 3260 passed, 0 failed.
-
-* test: refuse agent worktrees reached through a linked tool folder (#528)
-
-A dotfiles setup can make ~/.grok, or a tool's worktree root, a link. The scan walk follows it, so the path rule and the last check before the Trash must refuse every leaf behind it. The new test links the tool folder, the root and a group for every tool in a throwaway home, with an unlinked control that passes.
-
-* fix: check an orphaned agent worktree is unused right before its move (#528)
-
-The scan skips an orphaned worktree a process works in, a Cursor window has open, or Git has locked, but the move only checked the path and that Git no longer lists it. Something arriving b
-
-**File**: `PurgeTests/AgentWorktreeScanPolicyTests.swift` (modified, +164/-0)
-```diff
-@@ -38,12 +38,14 @@ struct AgentWorktreeScanPolicyTests {
-         try orphan(at: home.appendingPathComponent(".codex/worktrees/1f2e/app"))
-         try orphan(at: home.appendingPathComponent("conductor/workspaces/app/lisbon"))
-         try orphan(at: home.appendingPathComponent(".t3/worktrees/app/feature"))
-+        try orphan(at: home.appendingPathComponent(".grok/worktrees/app/feat"))
-         let project = home.appendingPathComponent("Documents/app", isDirectory: true)
-         try orphan(at: project.appendingPathComponent(".claude/worktrees/brave-turing"))
- 
-         #expect(found(home, projects: [project]).sorted() == [
-             ".codex/worktrees/1f2e/app",
-             ".cursor/worktrees/app/abc",
-+            ".grok/worktrees/app/feat",
-             ".t3/worktrees/app/feature",
-             "Documents/app/.claude/worktrees/brave-turing",
-             "conductor/workspaces/app/lisbon"
-@@ -78,6 +80,23 @@ struct AgentWorktreeScanPolicyTests {
-         #expect(found(home).isEmpty)
+-    /// The profile stalls macOS updates (#570), so the row says so for as long
+-    /// as it is installed, and stays out of the way while Purge works.
+-    @Test func updateNoteShowsOnlyWhileTheProfileIsInstalled() {
+-        #expect(AppleIntelligenceModelStore.showsUpdateNote(isProfileInstalled: true, isIdle: true))
+-        #expect(!AppleIntelligenceModelStore.showsUpdateNote(isProfileInstalled: true, isIdle: false))
+-        #expect(!AppleIntelligenceModelStore.showsUpdateNote(isProfileInstalled: false, isIdle: true))
++    /// An earlier version's profile stalls macOS updates (#570), so the row
++    /// offers Update Profile for it, and stays out of the way while Purge works.
++    @Test func updateProfileShowsOnlyForAnOutdatedProfile() {
++        #expect(AppleIntelligenceModelStore.showsProfileUpdate(isProfileOutdated: true, isIdle: true))
++        #expect(!AppleIntelligenceModelStore.showsProfileUpdate(isProfileOutdated: true, isIdle: false))
++        #expect(!AppleIntelligenceModelStore.showsProfileUpdate(isProfileOutdated: false, isIdle: true))
++    }
++
++    /// Remove installs a profile until one read shows every type blocked at
++    /// today's address, so removing more sets also replaces an outdated
++    /// profile, and Update Profile waits for the same thing (#570). An old
++    /// address never counts, and neither does no block at all, which is what
++    /// a read finds once the old profile is gone and before the new one is in.
++    @Test func aProfileIsCurrentOnlyWithEveryTypeAtTodaysAddress() {
++        let a = catalog[0].assetType
++        let b = catalog[1].assetType
++        #expect(Store.profileIsCurrent(blocking: [a], in: AppleIntelligenceBlocks(current: [a, b])))
++        #expect(Store.profileIsCurrent(blocking: [a, b], in: AppleIntelligenceBlocks(current: [a, b])))
++        #expect(!Store.profileIsCurrent(blocking: [a, b], in: AppleIntelligenceBlocks(current: [a])))
++        #expect(!Store.profileIsCurrent(blocking: [a], in: AppleIntelligenceBlocks(outdated: [a])))
++        #expect(!Store.profileIsCurrent(blocking: [a, b], in: AppleIntelligenceBlocks(current: [a], outdated: [b])))
++        #expect(!Store.profileIsCurrent(blocking: [a], in: AppleIntelligenceBlocks()))
++    }
++
++    /// A refresh reads which blocks are outdated, and the row offers the update
++    /// only then. Update Profile does nothing for a current profile.
++    @Test(.enabled(if: Store.isSupported, "the removal is gated to macOS 27 on Apple silicon"))
++    @MainActor func refreshMarksAnOutdatedProfile() async {
++        let mac = FakeMac(reading: reading(present: 0), blocks: [catalog[0].assetType])
++        mac.outdated = [catalog[0].assetType]
++        let store = Store(defaults: defaults.defaults, services: mac.services)
++        await store.refresh()
++        #expect(store.isProfileInstalled)
++        #expect(store.isProfileOutdated)
++        #expect(store.showsProfileUpdate)
++
++        let current = FakeMac(reading: reading(present: 0), blocks: [catalog[0].assetType])
++        let currentStore = Store(defaults: defaults.defaults, services: current.services)
++        await currentStore.refresh()
++        #expect(!currentStore.isProfileOutdated)
++        await currentStore.updateProfile()
++        #expect(currentStore.phase == .idle)
++        #expect(currentStore.lastOutcome == nil)
      }
  
-+    /// Grok keeps its worktree list in `~/.grok/worktrees.db`, next to the root, and
-+    /// real Git checkouts in its plugin cache. Only `~/.grok/worktrees` is walked.
-+    @Test
-+    func groksOwnFilesBesideItsWorktreesAreNeverFound() throws {
-+        let fm = FileManager.default
-+        let home = try makeHome()
-+        defer { try? fm.removeItem(at: home) }
-+        let grok = home.appendingPathComponent(".grok", isDirectory: true)
-+        try fm.createDirectory(at: grok, withIntermediateDirectories: true)
-+        try Data().write(to: grok.appendingPathComponent("worktrees.db"))
-+        try orphan(at: grok.appendingPathComponent("marketplace-cache/c6b314fa"))
-+        try orphan(at: grok.appendingPathComponent("sessions/app/abc"))
-+        try orphan(at: grok.appendingPathComponent("worktrees/app/feat"))
-+
-+        #expect(found(home) == [".grok/worktrees/app/feat"])
-+    }
-+
-     @Test
-     func groupingFoldersAreNeverLeaves() throws {
-         let home = try makeHome()
-@@ -152,6 +171,80 @@ struct AgentWorktreeScanPolicyTests {
-         #expect(found(home).isEmpty)
-     }
- 
-+    /// The scan's in-use check runs again right before the move (#528): a process,
-+    /// a Cursor window or an unreadable process list arriving after the scan keeps
-+    /// the worktree out of the Trash. The home is resolved because the temp folder
-+    /// sits behind the `/var` link.
-+    @Test
-+    func theMoveCheckReadsTheInUseStateAgain() throws {
-+        let home = try makeHome().resolvingSymlinksInPath()
-+        defer { try? FileManager.default.removeItem(at: home) }
-+        let leaf = try orphan(at: home.appendingPathComponent(".grok/worktrees/app/feat"))
-+        let passes = { (live: AgentWorktreeScanPolicy.LiveContext) in
-+            AgentWorktreeScanPolicy.passesImmediateTrashBoundary(leaf, home: home, live: live)
-+        }
-+        #expect(passes(idle))
-+
-+        var working = idle
-+        working.processWorkingDirectories = [leaf.appendingPathComponent("src").path]
-+        #expect(!passes(working))
-+
-+        var unreadable = idle
-+        unreadable.processWorkingDirectories = nil
-+        #expect(!passes(unreadable))
-+
-+        var openInCursor = idle
-+        openInCursor.openWorkspacePaths = [leaf.path]
-+        #expect(!passes(openInCursor))
-+    }
-+
-+    /// A Git lock that appears after the scan keeps the worktree out of the Trash.
-+    /// The leaf's admin folder names another checkout, so it reads as orphaned and
-+    /// the lock is the only thing in the way.
-+    @Test
-+    func aGitLockAfterTheScanFailsTheMoveCheck() throws {
-+        let fm = FileManager.default
-+        let home = try makeHome().resolvingSymlinksInPath()
-+        defer { try? fm.removeItem(at: home) }
-+        let leaf = home.appendingPathComponent(".grok/worktrees/app/feat", isDirectory: true)
-+        let adminDir = home.appendingPathComponent("repo/.git/worktrees/feat", isDirectory: true)
-+        let other = home.appendingPathComponent("other", isDirectory: true)
-+        try fm.createDirectory(at: leaf, withIntermediateDirectories: true)
-+        try fm.createDirectory(at: adminDir, withIntermediateDirectories: true)
-+        try fm.createDirectory(at: other, withIntermediateDirectories: true)
-+        try Data().write(to: other.appendingPathComponent(".git"))
-+        try "\(other.path)/.git\n".write(to: adminDir.appendingPathComponent("gitdir"), atomically: true, encoding: .utf8)
-+        try "gitdir: \(adminDir.path)\n".write(to: leaf.appendingPathComponent(".git"), atomically: true, encoding: .utf8)
-+        #expect(AgentWorktreeScanPolicy.passesImmediateTrashBoundary(leaf, home: home, live: idle))
-+
-+        try Data().write(to: adminDir.appendingPathComponent("index.lock"))
-+        #expect(!AgentWorktreeScanPolicy.passesImmediateTrashBoundary(leaf, home: home, live: idle))
-+    }
-+
-+    /// `FileDeleter` asks the agent worktree check once before sizing and again in
-+    /// its last move check, after sizing (#5
+     /// One set can start minutes after the one before it, so the watch does not
+@@ -336,6 +373,8 @@ struct AppleIntelligenceModelStoreTests {
+     @MainActor
+     private final class FakeMac {
+         var blocks: [String]
++        /// Blocks an earlier version's profile installed, with the old address.
++        var outdated: [String] = []
+         var siriLanguage: String? = "zh-TW"
+         var resets: [String] = []
+         /// Each release request as sent, so a test can see how many sets one named.
+@@ -372,6 +411,43 @@ struct AppleIntelligenceModelStoreTests {
+         var osBuild: String? = "26A428"
+         /// Each validate request's subscriptions, as sent.
+         var validated: [[[String: Any]]] = []
++        /// The types of each profile Purge offered for install. No profile is
++        /// written or opened, and System Settings stays shut.
++        var offeredProfiles: [[String]] = []
++        /// Whether the user installs an offered profile, so its types read as
++        /// blocked at today's address from then on.
++        var installsOfferedProfile = false
++        /// Whether the old profile goes once a profile is offered, and the new
++        /// one never arrives, so every later read finds no block at all.
++        var dropsOldProfileOnOffer = false
++        /// Runs once a profile is offered, as a click on Cancel would.
++        var afterOffer: (() -> Void)?
++        /// How long the store waits in System Settings before it gives up.
++        var settingsWait: TimeInterval = 0
+```
+
+**File**: `SECURITY.md` (modified, +9/-7)
+```diff
+@@ -156,13 +156,15 @@ and the one change it makes that outlasts the app:
+   anything, and never sends a release with an empty list, which macOS would
+   read as every asset on the Mac.
+ - **One configuration profile**, which you install yourself in System
+-  Settings. It only points the model downloads at a dead local address so
+-  macOS does not fetch them again. It stays in Device Management until you
+-  choose Download Again or remove it there. Download Again also asks macOS
+-  for the models back. When a removal took nothing, the same button reads
+-  Remove Profile and only removes the profile. The profile can make a macOS
+-  update get stuck, because the update also tries to fetch the blocked
+-  models. Remove the profile and restart the Mac before you update.
++  Settings. It only points the model downloads at a path on Apple's download
++  server that has nothing under it, so macOS asks, gets refused, and does not
++  fetch them again. Purge itself sends nothing there. It stays in Device
++  Management until you choose Download Again or remove it there. Download
++  Again also asks macOS for the models back. When a removal took nothing, the
++  same button reads Remove Profile and only removes the profile. Earlier
++  versions used a dead local address instead, which macOS kept retrying,
++  and that made macOS updates get stuck. Purge offers Update Profile to
++  replace that one.
+ - **One log read, after a failure only.** When a request fails, Purge reads
+   what the asset service, `assetsubscriptiond`, logged meanwhile with
+   `log show`, so the row's Details can show it. Private values stay redacted,
 ```
 
 **File**: `docs/features.md` (modified, +1/-1)
 ```diff
-@@ -48,7 +48,7 @@ In **Settings → Cleaning**, choose **Projects count as stale after** (1 month
+@@ -18,7 +18,7 @@ The [README](../README.md) gives the short version. This page covers every featu
+ - **Scan Everything** (⇧⌘R) scans every category, one at a time so the Mac stays responsive. When you open Purge it does the same on its own. Large Files, the app list and leftovers need Full Disk Access. Without it Purge still scans App Caches and Dev Tools, and skips the places macOS protects, such as sandboxed apps' caches
+ - Each byte is counted once: an app's cache folder counts under App Caches, not again under the app
+ - **Hidden in System Data**: a card under the categories for space macOS counts as System Data. Its **Time Machine snapshots** row is where you remove local snapshots, and on macOS 27 it also holds the Apple Intelligence models
+-- **Apple Intelligence models** (macOS 27, Apple silicon): the on-device models macOS files under System Data, with no switch to remove them. Remove releases them through Apple's asset service and installs a profile, which you approve once, so they don't download again. Download Again asks you to remove the profile in System Settings, then asks macOS for the sets Purge removed, in your Siri language. The profile can make a macOS update get stuck, so remove it and restart before you update; the row says so while the profile is installed. The size shown is Apple's figure; Purge records what the disk really gave back. If a removal fails, **Details** says what to try and shows everything macOS answered, and when nothing was removed the button reads **Remove Profile**
++- **Apple Intelligence models** (macOS 27, Apple silicon): the on-device models macOS files under System Data, with no switch to remove them. Remove releases them through Apple's asset service and installs a profile, which you approve once, so they don't download again. Download Again asks you to remove the profile in System Settings, then asks macOS for the sets Purge removed, in your Siri language. A profile from an earlier version can make a macOS update get stuck, so the row offers **Update Profile** to replace it. The size shown is Apple's figure; Purge records what the disk really gave back. If a removal fails, **Details** says what to try and shows everything macOS answered, and when nothing was removed the button reads **Remove Profile**
  
- Developer projects also come from the folders and drives you add under **Settings → Other folders to scan**. Projects found outside your home folder are always Check First, so Clean Safe Items and scheduled cleans never take them. A folder you add inside your home folder keeps the usual rules. Without Full Disk Access, only added folders inside your home folder are searched.
- 
--Git worktrees made by AI coding tools (Cursor, Codex, Conductor, T3 Code, and Claude Code) appear under **Orphaned Git Worktrees** only once their repository no longer lists them. A worktree Git still lists never appears there however old it is. It can appear under **Finished Git worktrees** instead, but only once everything in it is already in the default branch, and never while a terminal or agent is working inside it.
-+Git worktrees made by AI coding tools (Cursor, Codex, Conductor, T3 Code, Grok Build, and Claude Code) appear under **Orphaned Git Worktrees** only once their repository no longer lists them. A worktree Git still lists never appears there however old it is. It can appear under **Finished Git worktrees** instead, but only once everything in it is already in the default branch, and never while a terminal or agent is working inside it.
- 
- ## Large Files
+ ## App Caches
  
 ```
 
-**File**: `purge/Services/AgentWorktreeScanPolicy.swift` (modified, +28/-7)
+**File**: `purge/Models/AppleIntelligenceModels.swift` (modified, +11/-2)
 ```diff
-@@ -18,7 +18,8 @@ nonisolated enum AgentWorktreeScanPolicy {
-         ".cursor/worktrees",    // Cursor
-         ".codex/worktrees",     // Codex app
-         "conductor/workspaces", // Conductor
--        ".t3/worktrees"         // T3 Code
-+        ".t3/worktrees",        // T3 Code
-+        ".grok/worktrees"       // Grok Build's terminal app (#528)
-     ]
+@@ -210,6 +210,13 @@ nonisolated enum AppleIntelligenceOutcome: Equatable, Sendable {
+     case stopped(removed: Int, left: Int)
+     /// The profile was never installed, so nothing was released.
+     case profileNotInstalled
++    /// Update Profile ended before the new profile was installed, so the old
++    /// one, with the address that stalls macOS updates, is still in force (#570).
++    case profileNotUpdated
++    /// Update Profile installed the new profile. A macOS update that was
++    /// already stuck on the old address stays stuck for up to about 2 hours,
++    /// so the row says so (#570).
++    case profileUpdated
+     case notReady(String, details: String?)
+     case downloadRequested
+     /// Download Again was accepted, but nothing arrived while Purge watched.
+@@ -223,7 +230,8 @@ nonisolated enum AppleIntelligenceOutcome: Equatable, Sendable {
+         switch self {
+         case .someLeft(_, _, _, let details), .notReady(_, let details), .downloadRequestFailed(_, let details):
+             return details
+-        case .removed, .stopped, .profileNotInstalled, .downloadRequested, .downloadNotStarted, .profileStillInstalled:
++        case .removed, .stopped, .profileNotInstalled, .profileNotUpdated, .profileUpdated, .downloadRequested,
++             .downloadNotStarted, .profileStillInstalled:
+             return nil
+         }
+     }
+@@ -248,7 +256,8 @@ nonisolated enum AppleIntelligenceOutcome: Equatable, Sendable {
+                 String(localized: "Restart your Mac, then click Download Again."),
+                 String(localized: "The profile is gone, so macOS also downloads the models by itself when you use a feature that needs them."),
+             ]
+-        case .removed, .stopped, .notReady, .profileNotInstalled, .downloadRequested, .downloadNotStarted,
++        case .removed, .stopped, .notReady, .profileNotInstalled, .profileNotUpdated, .profileUpdated, .downloadRequested,
++             .downloadNotStarted,
+              .profileStillInstalled:
+             return []
+         }
+```
+
+**File**: `purge/Services/AppleIntelligenceModelReader.swift` (modified, +77/-10)
+```diff
+@@ -314,14 +314,23 @@ nonisolated enum KeyedArchiveReader {
  
-     /// Claude Code puts them inside the project: `<project>/.claude/worktrees/<name>`.
-@@ -160,21 +161,41 @@ nonisolated enum AgentWorktreeScanPolicy {
-         return !name.isEmpty && !name.contains("/")
+ /// The configuration profile that keeps removed models from downloading again.
+ /// It forces `DownloadServerBaseURLOverride-<assetType>` in `com.apple.MobileAsset`
+-/// to a dead loopback URL, which `mobileassetd` reads from
++/// to an address that refuses the download, which `mobileassetd` reads from
+ /// `/Library/Managed Preferences` (technique from pared). It holds nothing
+ /// else; removing it is the whole undo, and only the user can do that.
+ nonisolated enum AppleIntelligenceDownloadBlock {
+     static let profileIdentifier = "io.getpurge.app.apple-intelligence-models"
+     static let domain = "com.apple.MobileAsset"
+     static let keyPrefix = "DownloadServerBaseURLOverride-"
+-    static let blockedURL = "https://127.0.0.1:9/purge-blocked/"
++    /// Apple's download server, at a path it has nothing under. It answers 403
++    /// at once, which the download service takes as a final failure, so a
++    /// blocked download ends in about two seconds (#570). It has to be a valid
++    /// URL: `mobileassetd` drops one it can't parse and downloads from Apple.
++    static let blockedURL = "https://updates.cdn-apple.com/purge-blocked/"
++    /// What earlier versions put in the profile. A refused connection or a name
++    /// that never resolves is retried with backoff for up to an hour per asset,
++    /// and a macOS update waits on those downloads, so it stalled (#570). Still
++    /// read as Purge's block, but a profile with one of these needs replacing.
++    static let earlierBlockedURLs = ["https://127.0.0.1:9/purge-blocked/"]
+     static let managedPreferences = "/Library/Managed Preferences/com.apple.MobileAsset.plist"
+ 
+     /// The name System Settings lists the profile under. The steps that send the
+@@ -386,15 +395,52 @@ nonisolated enum AppleIntelligenceDownloadBlock {
+         return uuid.uuidString
      }
  
--    /// The last check before Trash: the path shape, and the repository still not
--    /// listing the folder. A checkout its repository lists fails here, even if the
--    /// repository took it back after the scan; it can go only as a finished
--    /// worktree (#483), which `FinishedWorktreeScanPolicy` checks before the move.
-+    /// The last check before Trash: the path shape, the repository still not
-+    /// listing the folder, and nothing using it now. A checkout its repository
-+    /// lists fails here, even if the repository took it back after the scan; it
-+    /// can go only as a finished worktree (#483), which `FinishedWorktreeScanPolicy`
-+    /// checks before the move. The scan's in-use check is read again, because a
-+    /// process, a Cursor window or a Git lock can arrive between the scan and the
-+    /// move (#528). `live` is for tests; nil reads the Mac as it is.
-     static func passesImmediateTrashBoundary(
-         _ url: URL,
--        home: URL = FileManager.default.homeDirectoryForCurrentUser
-+        home: URL = FileManager.default.homeDirectoryForCurrentUser,
-+        live: LiveContext? = nil
-     ) -> Bool {
-         let path = url.standardizedFileURL.path
-         let homePath = home.standardizedFileURL.path
-         guard isWhitelistedHomeRootPath(path, home: homePath)
-                 || isWhitelistedProjectWorktreePath(path, home: homePath) else {
-             return false
-         }
--        return GitWorktreeRegistration.state(of: URL(fileURLWithPath: path, isDirectory: true)) == .orphaned
-+        let worktree = URL(fileURLWithPath: path, isDirectory: true)
-+        guard GitWorktreeRegistration.state(of: worktree) == .orphaned else { return false }
-+        return !isLive(worktree, live: live ?? .current(home: home))
+-    /// The asset types the installed managed preferences block with Purge's URL.
+-    /// Empty when no profile is in force. Read from the file `mobileassetd`
+-    /// itself reads, so it says what the daemon sees.
++    /// The asset types the installed managed preferences block with Purge's
++    /// URLs, from one read of the file `mobileassetd` itself reads, so it says
++    /// what the daemon sees. Empty when no profile is in force or the file
++    /// can't be read. One read, so the two lists always describe the same
++    /// profile: a profile that goes between two reads could otherwise look
++    /// current (#570).
++    static func blocks(path: String = managedPreferences, fileManager: FileManager = .default) -> AppleIntelligenceBlocks {
++        // Only "no such file" is no profile in force. Any other failure, such
++        // as a folder on the way that can't be searched, says nothing either
++        // way, so it is marked unreadable rather than taken for no profile.
++        // `fileExists` can't tell those apart: it answers false for both.
++        let data: Data
++        do {
++            data = try Data(contentsOf: URL(fileURLWithPath: path))
++        } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
++            return AppleIntelligenceBlocks()
++        } catch {
++            return AppleIntelligenceBlocks(isReadable: false)
++        }
++        guard let plist = (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any] else {
++            return AppleIntelligenceBlocks(isReadable: false)
++        }
++        var blocks = AppleIntelligenceBlocks()
++        for (key, value) in plist {
++            guard key.hasPrefix(keyPrefix), let url = value as? String else { continue }
++            let type = String(key.dropFirst(keyPrefix.count))
++            if url == blockedURL {
++                blocks.current.append(type)
++            } else if earlierBlockedURLs.contains(url) {
++                blocks.outdated.append(type)
++            }
++        }
++        blocks.current.sort()
++        blocks.outdated.sort()
++        return blocks
 +    }
 +
-+    /// The part of `FileDeleter`'s move check that is this policy's, run again
-+    /// right before the move, after sizing, which can take a while (#528). A path
-+    /// shaped like an agent worktree must pass `passesImmediateTrashBoundary`,
-+    /// unless git lists it: a finished worktree (#483) has its own check. Any
-+    /// other path is not this policy's and passes.
-+    static func passesMoveCheck(_ url: URL, home: String, live: LiveContext? = nil) -> Bool {
-+        let homeURL = URL(fileURLWithPath: home, isDirectory: true)
-+        guard looksLikeAgentWorktreePath(url, home: homeURL),
-+              !FinishedWorktreeScanPolicy.isRegisteredWorktree(url) else {
-+            return true
-+        }
-+        return passesImmediateTrashBoundary(url, home: homeURL, live: live)
++    /// Every type Purge's block covers, with today's address or an earlier one.
+     static func installedBlocks(path: String = managedPreferences, fileManager: FileManager = .default) -> [String] {
+-        guard let plist = readPlistDictionary(atPath: path, fileManager: fileManager) else { return [] }
+-        return plist.compactMap { key, value -> String? in
+-            guard key.hasPrefix(keyPrefix), value as? String == blockedURL else { return nil }
+-            return String(key.dropFirst(keyPrefix.count))
+-        }.sorted()
++        blocks(path: path, fileManager: fileManager).installed
++    }
++
++    /// The types an earlier version's profile blocks with an address that
++    /// stalls macOS updates (#570).
++    static func outdatedBlocks(path: String = managedPreferences, fileManager: FileManager = .default) -> [String] {
++        blocks(path: path, fileManager: fileManager).outdated
      }
  
-     // MARK: - Layout
+     /// Where the profile
 ```
 
-**File**: `purge/Services/DeletionSafetyPolicy.swift` (modified, +2/-2)
+**File**: `purge/Services/AppleIntelligenceModelStore.swift` (modified, +177/-51)
 ```diff
-@@ -2065,8 +2065,8 @@ enum DeletionSafetyPolicy {
-             return .allow
+@@ -36,8 +36,22 @@ final class AppleIntelligenceModelStore: ObservableObject {
+     /// Nil until the first reading lands.
+     @Published private(set) var reading: AppleIntelligenceReading?
+     @Published private(set) var hasTriedReading = false
++    /// Purge's block as last read, both lists from one read.
++    @Published private(set) var blocks = AppleIntelligenceBlocks()
++    /// Remove replaced an earlier version's profile on its way. A macOS update
++    /// already stuck on the old address stays stuck for up to about 2 hours,
++    /// so the row says so after the removal too (#570). Cleared by the next action.
++    @Published private(set) var replacedOutdatedProfile = false
++    /// The types of an outdated profile's replacement that Remove or Update
++    /// Profile stopped waiting for, by timeout or a cancel. System Settings
++    /// can still install it after that, and a refresh then says to restart
++    /// if an update is stuck. Nothing is released then.
++    private var unfinishedReplacement: [String]?
+     /// Asset types the installed profile blocks; empty when none is installed.
+-    @Published private(set) var installedBlocks: [String] = []
++    var installedBlocks: [String] { blocks.installed }
++    /// The blocked types whose profile an earlier version installed, with an
++    /// address that stalls macOS updates (#570). Empty when it is current.
++    var outdatedBlocks: [String] { blocks.outdated }
+     @Published private(set) var otherAccounts: [AppleIntelligenceAccount] = []
+     @Published private(set) var phase: Phase = .idle
+     @Published private(set) var lastOutcome: AppleIntelligenceOutcome?
+@@ -86,7 +100,7 @@ final class AppleIntelligenceModelStore: ObservableObject {
+     /// worker, no profile, no history entry.
+     struct Services {
+         var read: @Sendable () -> AppleIntelligenceReading = { AppleIntelligenceModelReader.read() }
+-        var installedBlocks: @Sendable () -> [String] = { AppleIntelligenceDownloadBlock.installedBlocks() }
++        var blocks: @Sendable () -> AppleIntelligenceBlocks = { AppleIntelligenceDownloadBlock.blocks() }
+         var runWorker: (String, [String: Any], TimeInterval) async -> AppleIntelligenceWorker.Outcome = {
+             await AppleIntelligenceWorker.run($0, $1, timeout: $2)
          }
-         // Agent worktree leaves under the tools' own home folders (Cursor, Codex,
--        // Conductor, T3 Code). Whether one is orphaned is a scan and trash-time
--        // check; this only proves the path is that kind of folder.
-+        // Conductor, T3 Code, Grok Build). Whether one is orphaned is a scan and
-+        // trash-time check; this only proves the path is that kind of folder.
-         if AgentWorktreeScanPolicy.isWhitelistedHomeRootPath(path, home: home) {
-             return .allow
-         }
-```
-
-**File**: `purge/Services/FileDeleter.swift` (modified, +4/-1)
-```diff
-@@ -248,7 +248,8 @@ nonisolated final class FileDeleter: Sendable {
+@@ -108,6 +122,22 @@ final class AppleIntelligenceModelStore: ObservableObject {
+         var osBuild: () -> String? = { AppleIntelligenceRecoveryPlanner.currentBuild() }
+         var recordKeys: @Sendable () -> [String] = { AppleIntelligenceModelReader.descriptorKeys() }
+         var osVersion: () -> OperatingSystemVersion = { ProcessInfo.processInfo.operatingSystemVersion }
++        /// Writes the block profile for these types and opens it, so macOS
++        /// asks the user to install it. Returns the file, which goes once the
++        /// wait ends. Tests record the call instead.
++        var offerProfile: ([String]) throws -> URL = { types in
++            let url = try AppleIntelligenceDownloadBlock.writeProfile(
++                AppleIntelligenceDownloadBlock.profileData(blocking: types))
++            NSWorkspace.shared.open(url)
++            return url
++        }
++        /// Whether a profile install opens the Profiles pane and the guide
++        /// beside it. Tests turn it off, so nothing shows on the Mac.
++        var opensSettings = true
++        /// How long the user gets to act in System Settings, and how often
++        /// Purge looks. Tests shorten both.
++        var settingsWait: TimeInterval = AppleIntelligenceModelStore.settingsWait
++        var settingsPoll: Duration = .seconds(1)
  
-     /// The move check every real clean uses: nvm's rules, then Vite+'s, then
-     /// rustup's, then uv's, then pyenv's, then an Android build-tools or platform version's (#467),
--    /// then an Xcode build folder's (#480), then a finished worktree's (#483), then Claude's Cowork VM disk's (#468), then a browser
-+    /// then an Xcode build folder's (#480), then a finished worktree's (#483), then an orphaned agent
-+    /// worktree's (#528), then Claude's Cowork VM disk's (#468), then a browser
-     /// cache's shape (#440). Tests pass a throwaway home and fake reads to prove each part runs.
-     static func defaultImmediateMoveCheck(
-         home: String = FileManager.default.homeDirectoryForCurrentUser.standardizedFileURL.path,
-@@ -259,6 +260,7 @@ nonisolated final class FileDeleter: Sendable {
-         pyenv: PyenvPythonVersionPolicy.Context? = nil,
-         androidSDKVersions: AndroidSDKVersionPolicy.Context? = nil,
-         openFiles: @escaping OpenFileCheck.Lister = OpenFileCheck.liveListing,
-+        agentWorktreeLive: AgentWorktreeScanPolicy.LiveContext? = nil,
-         coworkVMImage: CoworkVMImageScanPolicy.Context? = nil
-     ) -> @Sendable (URL) -> Bool {
-         { url in
-@@ -270,6 +272,7 @@ nonisolated final class FileDeleter: Sendable {
-                 && AndroidSDKVersionPolicy.passesImmediateTrashBoundary(url, home: home, context: androidSDKVersions)
-                 && XcodeBuildFolderScanPolicy.passesImmediateTrashBoundary(url, home: home, lister: openFiles)
-                 && FinishedWorktreeScanPolicy.passesImmediateTrashBoundary(url, home: home, lister: openFiles)
-+                && AgentWorktreeScanPolicy.passesMoveCheck(url, home: home, live: agentWorktreeLive)
-                 && CoworkVMImageScanPolicy.passesImmediateTrashBoundary(url, home: home, context: coworkVMImage)
-                 && SafetyTierList.passesChromiumShapeBoundary(url, home: home)
+         init() {}
+     }
+@@ -142,12 +172,21 @@ final class AppleIntelligenceModelStore: ObservableObject {
+     var isBusy: Bool { phase != .idle }
+     var isWaitingInSettings: Bool { phase == .waitingForProfileInstall || phase == .waitingForProfileRemoval }
+     var isProfileInstalled: Bool { !installedBlocks.isEmpty }
+-    /// The installed profile stalls macOS updates, so the row says to remove it
+-    /// first (#570). While Purge works, the row's own line says what to do.
+-    var showsUpdateNote: Bool { Self.showsUpdateNote(isProfileInstalled: isProfileInstalled, isIdle: phase == .idle) }
++    /// An earlier version's profile, whose address stalls macOS updates (#570).
++    var isProfileOutdated: Bool { !outdatedBlocks.isEmpty }
++    /// The row offers Update Profile. While Purge works, its own line says what to do.
++    var showsProfileUpdate: Bool { Self.showsProfileUpdate(isProfileOutdated: isProfileOutdated, isIdle: phase == .idle) }
++
++    nonisolated static func showsProfileUpdate(isProfileOutdated: Bool, isIdle: Bool) -> Bool {
++        isProfileOutdated && isIdle
++    }
+ 
+-    nonisolated static func showsUpdateNote(isProfileInstalled: Bool, isIdle: Bool) -> Bool {
+-        isProfileInstalled && isIdle
++    /// One read of the block shows every type in `blockTypes` with today's
++    /// address. Remove installs a new profile until this 
+```
+
+**File**: `purge/Views/AppleIntelligenceModelsRow.swift` (modified, +46/-16)
+```diff
+@@ -25,10 +25,17 @@ struct OverviewAppleIntelligenceRow: View {
+ 
+     private static let info = String(localized: "These are the on-device models Apple Intelligence uses. macOS counts them as System Data. Remove has you install a profile that stops them downloading again, then asks macOS to delete them. Download Again has you remove the profile, then asks macOS to download them again. The size is Apple's number. You'll usually get back less than that.")
+ 
+-    /// The block stalls a macOS update until the profile is gone and the Mac has
+-    /// restarted (#570). The confirmation and the info popover both say so.
+-    static let updateNoteLead = String(localized: "The Purge profile can make a macOS update get stuck.")
+-    static let updateNoteDetail = String(localized: "Before you update macOS, remove the profile and restart your Mac. macOS then downloads the models again, and you can remove them after the update.")
++    /// An earlier version's profile stalls a macOS update (#570). A download
++    /// already stuck on it keeps the old address, even across a restart, until
++    /// Software Update gives up after about 2 hours of the Mac being awake, as
++    /// RemoveMacAI's users found (its issue 109). Removing the profile and
++    /// restarting ends it at once, but the update downloads again.
++    static let outdatedNoteLead = String(localized: "This profile can make a macOS update get stuck.")
++    static let outdatedNoteDetail = String(localized: "Update Profile replaces it with one macOS doesn't keep retrying. Do it a few hours before you update macOS. An update that's already stuck goes on by itself after about 2 hours with your Mac awake. Removing the profile and restarting is faster, but the update downloads again.")
++    /// For a current profile too: the new address is measured on downloads,
++    /// not on a whole macOS update, so the way out stays in reach (#570).
++    static let stuckUpdateLead = String(localized: "If a macOS update gets stuck")
++    static let stuckUpdateDetail = String(localized: "It goes on by itself after about 2 hours with your Mac awake. To go faster, remove this profile in System Settings > General > Device Management and restart your Mac.")
+ 
+     var body: some View {
+         HStack(spacing: AppStyle.Spacing.small) {
+@@ -48,12 +55,25 @@ struct OverviewAppleIntelligenceRow: View {
+                     .lineLimit(showsFailure ? 2 : 1)
+                     .fixedSize(horizontal: false, vertical: true)
+                     .help(detail)
+-                if store.showsUpdateNote {
+-                    Text("Before a macOS update, remove the profile and restart")
++                // A Remove that replaced an outdated profile says what Update
++                // Profile says once it's done (#570).
++                if store.replacedOutdatedProfile, store.phase == .idle, store.lastOutcome != .profileUpdated {
++                    Text("Profile updated. A stuck macOS update goes on within about 2 hours")
+                         .font(AppStyle.Typography.metadata)
+                         .foregroundStyle(AppColors.textSecondary)
+                         .fixedSize(horizontal: false, vertical: true)
+                 }
++                // On its own line rather than beside the row's other buttons,
++                // where a third one cut off the size and Download Again (#570).
++                if store.showsProfileUpdate {
++                    HStack(spacing: AppStyle.Spacing.xSmall) {
++                        Text("This profile can make macOS updates get stuck")
++                            .font(AppStyle.Typography.metadata)
++                            .foregroundStyle(AppColors.textSecondary)
++                            .fixedSize(horizontal: false, vertical: true)
++                        updateProfileButton
++                    }
++                }
+             }
+             Spacer(minLength: AppStyle.Spacing.small)
+             trailing
+@@ -79,8 +99,8 @@ struct OverviewAppleIntelligenceRow: View {
+         switch store.lastOutcome {
+         case .someLeft, .notReady, .downloadRequestFailed:
+             return true
+-        case .removed, .stopped, .profileNotInstalled, .downloadRequested, .downloadNotStarted,
+-             .profileStillInstalled, nil:
++        case .removed, .stopped, .profileNotInstalled, .profileNotUpdated, .profileUpdated, .downloadRequested,
++             .downloadNotStarted, .profileStillInstalled, nil:
+             return false
          }
+     }
+@@ -114,8 +134,10 @@ struct OverviewAppleIntelligenceRow: View {
+         .popover(isPresented: $isShowingInfo, arrowEdge: .bottom) {
+             VStack(alignment: .leading, spacing: AppStyle.Spacing.medium) {
+                 AppleIntelligenceBreakdown(reading: store.reading)
+-                if store.isProfileInstalled {
+-                    RemovalNotice(tone: .caution, lead: Self.updateNoteLead, detail: Self.updateNoteDetail)
++                if store.isProfileOutdated {
++                    Rem
 ```
 
 ---
 
-### Incident Patch 3: `e105c623` (2026-12-05)
-**Commit Message**: fix: add pt-BR text for the startup items strings (#532)
+### Incident Patch 2: `e56eaed9` (2026-12-17)
+**Commit Message**: fix: warn that the models profile can stall macOS updates (#570) (#572)
 
-pt-BR (#517) and startup items (#525) merged back to back, and #525's 22 new strings had no pt-BR text, so the translation check failed on main and on every open PR. This adds them, using the terms the pt-BR file already uses (Lixo, Itens de Início, Reinicie o Mac). The translation check, its 7 tests, the design lint and the repo weight check pass.
+* fix: warn that the models profile can stall macOS updates (#570)
 
-**File**: `purge/pt-BR.lproj/Localizable.strings` (modified, +24/-0)
+The profile that blocks the Apple Intelligence downloads also blocks the
+copies a macOS update fetches first, so the update can stop at about 6 GB
+with no error. Removing the profile and restarting cleared it in #570.
+
+The confirmation now says so before anyone installs the profile. The row
+and its info popover say so while the profile is installed, for people
+who installed it earlier. The profile itself is unchanged.
+
+
+* fix: use textSecondary for the update note on the row
+
+textTertiary is for icons and timestamps, never a sentence (docs/design-system.md).
+
+**File**: `PurgeTests/AppleIntelligenceModelStoreTests.swift` (modified, +8/-0)
 ```diff
-@@ -1677,3 +1677,27 @@
- "App updates" = "Atualizações de apps";
+@@ -56,6 +56,14 @@ struct AppleIntelligenceModelStoreTests {
+         #expect(!unread.remove && !unread.downloadAgain)
+     }
  
- "The picture could not be made." = "Não foi possível criar a imagem.";
++    /// The profile stalls macOS updates (#570), so the row says so for as long
++    /// as it is installed, and stays out of the way while Purge works.
++    @Test func updateNoteShowsOnlyWhileTheProfileIsInstalled() {
++        #expect(AppleIntelligenceModelStore.showsUpdateNote(isProfileInstalled: true, isIdle: true))
++        #expect(!AppleIntelligenceModelStore.showsUpdateNote(isProfileInstalled: true, isIdle: false))
++        #expect(!AppleIntelligenceModelStore.showsUpdateNote(isProfileInstalled: false, isIdle: true))
++    }
 +
-+/* Startup items and helper tools left after an uninstall (#462) */
-+"Helper Tools" = "Ferramentas Auxiliares";
-+"Startup items that run the app" = "Itens de início que executam o app";
-+"Startup items listed under the app, check each one" = "Itens de início listados sob o app, verifique cada um";
-+"Helper tools that run as root, check each one" = "Ferramentas auxiliares que rodam como root, verifique cada uma";
-+"Startup items whose program is gone" = "Itens de início cujo programa não existe mais";
-+"Startup items whose apps are gone" = "Itens de início cujos apps não existem mais";
-+"Starts a program inside this app" = "Inicia um programa dentro deste app";
-+"Listed under this app, but runs a program outside it" = "Listado sob este app, mas executa um programa fora dele";
-+"Runs as root for a startup item of this app" = "Roda como root para um item de início deste app";
-+"Starts a program that is no longer on this Mac" = "Inicia um programa que não está mais neste Mac";
-+"Names only apps that are no longer on this Mac" = "Cita apenas apps que não estão mais neste Mac";
-+"A startup item that runs part of %@ in the background. It stops working once the app is gone." = "Um item de início que executa parte de %@ em segundo plano. Ele para de funcionar quando o app sai do Mac.";
-+"Reinstalling %@ puts it back." = "Reinstalar %@ o traz de volta.";
-+"A startup item that macOS lists under %@ in Login Items & Extensions. The program it runs is outside the app, so another app from the same developer may use it too. Check before removing." = "Um item de início que o macOS lista sob %@ em Itens de Início e Extensões. O programa que ele executa fica fora do app, então outro app do mesmo desenvolvedor também pode usá-lo. Verifique antes de remover.";
-+"Removed items go to the Trash, so you can put them back until you empty it. Reinstalling %@ also puts it back." = "Itens removidos vão para o Lixo, então você pode recuperá-los até esvaziá-lo. Reinstalar %@ também o traz de volta.";
-+"A helper tool that runs as root for a startup item of %@. Another app from the same developer may use it too. Check before removing." = "Uma ferramenta auxiliar que roda como root para um item de início de %@. Outro app do mesmo desenvolvedor também pode usá-la. Verifique antes de remover.";
-+"This startup item belongs to apps that are no longer on this Mac, and no installed app claims it. It may keep running in the background until you restart. Check the name before removing it." = "Este item de início pertence a apps que não estão mais neste Mac, e nenhum app instalado o reivindica. Ele pode continuar rodando em segundo plano até você reiniciar. Verifique o nome antes de removê-lo.";
-+"This startup item starts a program that is no longer on this Mac, and no installed app claims it, so it does nothing now. Check the name before removing it." = "Este item de início inicia um programa que não está mais neste Mac, e nenhum app instalado o reivindica, então ele não faz nada agora. Verifique o nome antes de removê-lo.";
-+"A startup item whose apps are no longer on this Mac runs this helper tool, and no installed app claims it. Check the name before removing it." = "Um item de início cujos apps não estão mais neste Mac executa esta ferramenta auxiliar, e nenhum app instalado a reivindica. Verifique o nome antes de removê-la.";
-+"Restart your Mac to start paused startup items again." = "Reinicie o Mac para iniciar de novo os itens de início pausados.";
-+"Restart your Mac to finish removing startup items." = "Reinicie o Mac para terminar de remover os itens de início.";
-+"Empty your Trash, then restart your Mac to finish." = "Esvazie o Lixo e reinicie o Mac para terminar.";
+     /// One set can start minutes after the one before it, so the watch does not
+     /// end after a short pause; and it does not say "downloading" forever when
+     /// nothing comes.
+```
+
+**File**: `SECURITY.md` (modified, +3/-1)
+```diff
+@@ -160,7 +160,9 @@ and the one change it makes that outlasts the app:
+   macOS does not fetch them again. It stays in Device Management until you
+   choose Download Again or remove it there. Download Again also asks macOS
+   for the models back. When a removal took nothing, the same button reads
+-  Remove Profile and only removes the profile.
++  Remove Profile and only removes the profile. The profile can make a macOS
++  update get stuck, because the update also tries to fetch the blocked
++  models. Remove the profile and restart the Mac before you update.
+ - **One log read, after a failure only.** When a request fails, Purge reads
+   what the asset service, `assetsubscriptiond`, logged meanwhile with
+   `log show`, so the row's Details can show it. Private values stay redacted,
+```
+
+**File**: `docs/features.md` (modified, +1/-1)
+```diff
+@@ -18,7 +18,7 @@ The [README](../README.md) gives the short version. This page covers every featu
+ - **Scan Everything** (⇧⌘R) scans every category, one at a time so the Mac stays responsive. When you open Purge it does the same on its own. Large Files, the app list and leftovers need Full Disk Access. Without it Purge still scans App Caches and Dev Tools, and skips the places macOS protects, such as sandboxed apps' caches
+ - Each byte is counted once: an app's cache folder counts under App Caches, not again under the app
+ - **Hidden in System Data**: a card under the categories for space macOS counts as System Data. Its **Time Machine snapshots** row is where you remove local snapshots, and on macOS 27 it also holds the Apple Intelligence models
+-- **Apple Intelligence models** (macOS 27, Apple silicon): the on-device models macOS files under System Data, with no switch to remove them. Remove releases them through Apple's asset service and installs a profile, which you approve once, so they don't download again. Download Again asks you to remove the profile in System Settings, then asks macOS for the sets Purge removed, in your Siri language. The size shown is Apple's figure; Purge records what the disk really gave back. If a removal fails, **Details** says what to try and shows everything macOS answered, and when nothing was removed the button reads **Remove Profile**
++- **Apple Intelligence models** (macOS 27, Apple silicon): the on-device models macOS files under System Data, with no switch to remove them. Remove releases them through Apple's asset service and installs a profile, which you approve once, so they don't download again. Download Again asks you to remove the profile in System Settings, then asks macOS for the sets Purge removed, in your Siri language. The profile can make a macOS update get stuck, so remove it and restart before you update; the row says so while the profile is installed. The size shown is Apple's figure; Purge records what the disk really gave back. If a removal fails, **Details** says what to try and shows everything macOS answered, and when nothing was removed the button reads **Remove Profile**
+ 
+ ## App Caches
+ 
+```
+
+**File**: `purge/Services/AppleIntelligenceModelStore.swift` (modified, +8/-0)
+```diff
+@@ -142,6 +142,14 @@ final class AppleIntelligenceModelStore: ObservableObject {
+     var isBusy: Bool { phase != .idle }
+     var isWaitingInSettings: Bool { phase == .waitingForProfileInstall || phase == .waitingForProfileRemoval }
+     var isProfileInstalled: Bool { !installedBlocks.isEmpty }
++    /// The installed profile stalls macOS updates, so the row says to remove it
++    /// first (#570). While Purge works, the row's own line says what to do.
++    var showsUpdateNote: Bool { Self.showsUpdateNote(isProfileInstalled: isProfileInstalled, isIdle: phase == .idle) }
++
++    nonisolated static func showsUpdateNote(isProfileInstalled: Bool, isIdle: Bool) -> Bool {
++        isProfileInstalled && isIdle
++    }
++
+     /// A removal can stop while it checks the sets or between releases.
+     var canStop: Bool { phase == .checking || phase == .releasing }
+ 
+```
+
+**File**: `purge/Views/AppleIntelligenceModelsRow.swift` (modified, +20/-1)
+```diff
+@@ -25,6 +25,11 @@ struct OverviewAppleIntelligenceRow: View {
+ 
+     private static let info = String(localized: "These are the on-device models Apple Intelligence uses. macOS counts them as System Data. Remove has you install a profile that stops them downloading again, then asks macOS to delete them. Download Again has you remove the profile, then asks macOS to download them again. The size is Apple's number. You'll usually get back less than that.")
+ 
++    /// The block stalls a macOS update until the profile is gone and the Mac has
++    /// restarted (#570). The confirmation and the info popover both say so.
++    static let updateNoteLead = String(localized: "The Purge profile can make a macOS update get stuck.")
++    static let updateNoteDetail = String(localized: "Before you update macOS, remove the profile and restart your Mac. macOS then downloads the models again, and you can remove them after the update.")
++
+     var body: some View {
+         HStack(spacing: AppStyle.Spacing.small) {
+             // Apple's own mark for the feature, as an icon image with its own
+@@ -43,6 +48,12 @@ struct OverviewAppleIntelligenceRow: View {
+                     .lineLimit(showsFailure ? 2 : 1)
+                     .fixedSize(horizontal: false, vertical: true)
+                     .help(detail)
++                if store.showsUpdateNote {
++                    Text("Before a macOS update, remove the profile and restart")
++                        .font(AppStyle.Typography.metadata)
++                        .foregroundStyle(AppColors.textSecondary)
++                        .fixedSize(horizontal: false, vertical: true)
++                }
+             }
+             Spacer(minLength: AppStyle.Spacing.small)
+             trailing
+@@ -103,6 +114,9 @@ struct OverviewAppleIntelligenceRow: View {
+         .popover(isPresented: $isShowingInfo, arrowEdge: .bottom) {
+             VStack(alignment: .leading, spacing: AppStyle.Spacing.medium) {
+                 AppleIntelligenceBreakdown(reading: store.reading)
++                if store.isProfileInstalled {
++                    RemovalNotice(tone: .caution, lead: Self.updateNoteLead, detail: Self.updateNoteDetail)
++                }
+                 Text(Self.info)
+                     .font(AppStyle.Typography.callout)
+                     .foregroundStyle(AppColors.textSecondary)
+@@ -361,7 +375,12 @@ struct OverviewAppleIntelligenceConfirmation: View {
+                 detail: String(localized: "Download Again gets them back from Apple.")
+             )
+ 
+-            // The caution note follows the permanent one (#508).
++            // The caution notes follow the permanent one (#508).
++            RemovalNotice(
++                tone: .caution,
++                lead: OverviewAppleIntelligenceRow.updateNoteLead,
++                detail: OverviewAppleIntelligenceRow.updateNoteDetail
++            )
+             if downloadAgainMayFail {
+                 RemovalNotice(
+                     tone: .caution,
+```
+
+**File**: `purge/ar.lproj/Localizable.strings` (modified, +3/-0)
+```diff
+@@ -1593,6 +1593,9 @@
+ "Each tool's folder and the commands that start it go to the Trash, with the settings, keys and history inside. Purge checks nothing is using them first." = "يُنقل مجلد كل أداة والأوامر التي تشغّلها إلى سلة المهملات، ومعه الإعدادات والمفاتيح والسجل التي بداخله. يتحقق Purge أولًا من أن لا شيء يستخدمها.";
+ "Every account on this Mac shares them: %@." = "تشترك فيها كل الحسابات على هذا Mac: %@.";
+ "macOS asks you to install a profile that stops them downloading again. It's in System Settings > General > Device Management." = "يطلب منك macOS تثبيت ملف تعريف يمنع إعادة تنزيلها. يظهر في إعدادات النظام > عام > إدارة الأجهزة.";
++"The Purge profile can make a macOS update get stuck." = "قد يتسبب ملف تعريف Purge في توقف تحديث macOS.";
++"Before you update macOS, remove the profile and restart your Mac. macOS then downloads the models again, and you can remove them after the update." = "قبل تحديث macOS، أزل ملف التعريف وأعد تشغيل جهاز Mac. بعدها ينزّل macOS النماذج مجددًا، ويمكنك إزالتها بعد التحديث.";
++"Before a macOS update, remove the profile and restart" = "قبل تحديث macOS، أزل ملف التعريف وأعد التشغيل";
+ "macOS deletes the models permanently. They don't go to the Trash." = "يحذف macOS النماذج نهائيًا. ولا تُنقل إلى سلة المهملات.";
+ "No lockfile" = "لا يوجد ملف قفل";
+ "No lockfile found for %@, so reinstalling may get slightly different versions." = "لم يُعثر على ملف قفل لـ%@، لذا قد تُنزَّل عند إعادة التثبيت إصدارات مختلفة قليلًا.";
+```
+
+**File**: `purge/pt-BR.lproj/Localizable.strings` (modified, +3/-0)
+```diff
+@@ -1563,6 +1563,9 @@
+ "Runs the cask's own uninstall and Homebrew forgets the app. It can also stop background services and permanently delete helper tools and installer files." = "Roda a desinstalação do próprio cask, e o Homebrew esquece o app. Ela também pode parar serviços em segundo plano e apagar para sempre ferramentas auxiliares e arquivos de instalação.";
+ "Couldn't check the snapshots, so nothing was removed." = "Não foi possível verificar os snapshots, então nada foi removido.";
+ "macOS asks you to install a profile that stops them downloading again. It's in System Settings > General > Device Management." = "O macOS pede que você instale um perfil que impede que eles sejam baixados de novo. Ele fica em Ajustes do Sistema > Geral > Gerenciamento de Dispositivos.";
++"The Purge profile can make a macOS update get stuck." = "O perfil do Purge pode fazer uma atualização do macOS travar.";
++"Before you update macOS, remove the profile and restart your Mac. macOS then downloads the models again, and you can remove them after the update." = "Antes de atualizar o macOS, remova o perfil e reinicie o Mac. Depois disso, o macOS baixa os modelos de novo, e você pode removê-los após a atualização.";
++"Before a macOS update, remove the profile and restart" = "Antes de atualizar o macOS, remova o perfil e reinicie";
+ "Loops that Logic Pro and GarageBand share. Logic Pro removes the packs you don't use under Sound Library > Open Sound Library Manager. GarageBand has no option to remove them." = "Loops que o Logic Pro e o GarageBand compartilham. O Logic Pro remove os pacotes que você não usa em Biblioteca de Sons > Abrir Gerenciador da Biblioteca de Sons. O GarageBand não tem opção para removê-los.";
+ "No lockfile found for %@, so reinstalling may get slightly different versions." = "Nenhum lockfile encontrado para %@, então reinstalar pode trazer versões um pouco diferentes.";
+ "The manager runs its own uninstall, with its own checks. Nothing goes to the Trash." = "O gerenciador roda a própria desinstalação, com as próprias verificações. Nada vai para o Lixo.";
+```
+
+**File**: `purge/ru.lproj/Localizable.strings` (modified, +3/-0)
+```diff
+@@ -1618,6 +1618,9 @@
+ "Each tool's folder and the commands that start it go to the Trash, with the settings, keys and history inside. Purge checks nothing is using them first." = "Папка каждого инструмента и команды, которые его запускают, перемещаются в Корзину вместе с настройками, ключами и историей внутри. Сначала Purge проверит, что их никто не использует.";
+ "Every account on this Mac shares them: %@." = "Их используют все учётные записи на этом Mac: %@.";
+ "macOS asks you to install a profile that stops them downloading again. It's in System Settings > General > Device Management." = "macOS предложит установить профиль, который не даст им скачиваться снова. Он находится в «Системных настройках» > «Основные» > «Управление устройством».";
++"The Purge profile can make a macOS update get stuck." = "Из-за профиля Purge обновление macOS может зависнуть.";
++"Before you update macOS, remove the profile and restart your Mac. macOS then downloads the models again, and you can remove them after the update." = "Перед обновлением macOS удалите профиль и перезагрузите Mac. После этого macOS снова скачает модели, и их можно будет удалить после обновления.";
++"Before a macOS update, remove the profile and restart" = "Перед обновлением macOS удалите профиль и перезагрузите Mac";
+ "macOS deletes the models permanently. They don't go to the Trash." = "macOS удаляет модели безвозвратно. В Корзину они не попадают.";
+ "No lockfile" = "Нет lock-файла";
+ "No lockfile found for %@, so reinstalling may get slightly different versions." = "Для %@ не найден lock-файл, поэтому при переустановке могут скачаться немного другие версии.";
+```
+
+---
+
+### Incident Patch 3: `1eee1280` (2026-12-19)
+**Commit Message**: fix: clear Time Machine exclusions when Purge uninstalls itself (#579) (#580)
+
+* fix: clear Time Machine exclusions when Purge uninstalls itself (#579)
+
+Skip build folders in Time Machine (#560) marks build folders and keeps
+the list of them in Application Support. Uninstall Purge left the marks
+on the folders, with the list in the Trash or orphaned.
+
+Uninstall Purge now has a part for them, listed while the list holds an
+entry or can't be read. It turns the switch off and runs the existing
+clear pass, which takes away only Purge's own marks. A list that can't
+be read fails the step before anything moves.
+
+* fix: count the Time Machine part as on while the switch is on (#579)
+
+With the switch on and nothing listed when the sheet opened, a project
+scan that ended during the uninstall could mark folders after the part
+was read as off. The part is now on while the switch is on, so the
+uninstall turns the switch off before any later pass runs.
+
+CLAUDE.md and the part's comment now say that a mark whose write was
+never confirmed is left alone.
+
+* fix: read a list Purge can't reach as unreadable, not empty (#579)
+
+fileExists answers false for a file in a folder that can't be searched,
+so
+
+**File**: `CLAUDE.md` (modified, +2/-1)
+```diff
+@@ -65,7 +65,7 @@ Cloud sessions run on Linux, so they can build no Swift code. Run the three Linu
+   - Homebrew cask apps (#254) are the fifth exception, and use the fourth's runner. `HomebrewCaskCatalog` reads the Caskroom link `Caskroom/<token>/<version>/<App>.app -> /Applications/<App>.app` and nothing else; an app is a cask's only when that link points at its bundle and the cask links no other app, re-read at delete time. A cask that installs several apps is never offered, because `brew uninstall --cask` removes them all. Homebrew's uninstall also runs the cask's own `uninstall` stanza (quit, launchctl, pkgutil, delete, scripts), all of it permanent, and the sheet says so. The review sheet offers two buttons when a cask app's bundle is ticked, Remove with Homebrew and Move All to Trash, and its permanent note says Homebrew deletes the app permanently. Return confirms neither. Purge runs `brew uninstall --cask <token>` through `PackageManagerUninstaller`, never `--force` or `--zap`, then `brew cleanup --scrub <token>` to drop the cask's cached download (a plain `brew cleanup` keeps it), and its own leftover review still moves the rest to the Trash. If Homebrew refuses, the app takes the ordinary Trash route and the completion screen shows Homebrew's message. Clean Safe Items and scheduled cleans never reach this.
+   - Keep Only in iCloud (#106), Finder's Remove Download, is the sixth exception. Purge deletes no files there either. `FileManager.evictUbiquitousItem(at:)` drops the copy on this Mac, and the file stays in iCloud and at its path, so opening it downloads it again. `ICloudDownloadPolicy` is the gate, and `ICloudDownloadRemover` runs it again from disk right before each eviction. The file must sit under a folder Large Files walks, be a regular file with one name (not a link, not hard-linked), be in iCloud, be uploaded, have no sync conflict, be downloaded and current, carry the APFS purgeable flag (`EF_IS_PURGEABLE`, which a Keep Downloaded file lacks), be unchanged for five minutes, and not be open in any process (`OpenFileCheck`; when `lsof` can't be read nothing is evicted). Only `PurgeStore.confirmRemoveDownloads` calls the remover, after the user picks the rows and confirms. Clean Safe Items and scheduled cleans never do. Files in iCloud Drive's own folder (`~/Library/Mobile Documents/com~apple~CloudDocs`) are offered for Keep Only in iCloud only, never for the Trash, because trashing them removes them from every device. `PurgeTests/ICloudDownloadTests.swift` checks each gate.
+   - Time Machine local snapshots (#105) are the seventh exception. Purge deletes no files there either. `LocalSnapshotReader` lists the startup disk's Data volume with `diskutil apfs listSnapshots -plist` and keeps only names of the form `com.apple.TimeMachine.<date>` with nothing, `.local` or `.backup` after the date, so the `com.apple.os.update-*` ones and other tools' snapshots are never counted or removed. It deletes each one by its APFS UUID with `diskutil apfs deleteSnapshot /System/Volumes/Data -uuid <UUID> -wait`: one snapshot on one volume. It never runs `tmutil deletelocalsnapshots` or `thinlocalsnapshots`. The date form of the first deletes that date on every mounted disk, and its volume form deletes every snapshot. `diskutil` deletes any snapshot it is given, so `LocalSnapshotReader.delete` takes the fresh reading, deletes only `reading.targets(of:)`, and `isDeletable` checks each one again before the call: the name, the UUID, and that it is not a `.backup`, mounted or non-purgeable snapshot. That function is the only place the command is built. It never deletes what `LocalSnapshots.kept` lists: the newest snapshot by APFS transaction number, every `.backup` one (Time Machine keeps one for each backup disk), any that macOS does not mark purgeable, and any that is mounted. `LocalSnapshotStore.remove` removes nothing while `tmutil currentphase` reports a backup or can't be read, and asks again before each snapshot, so a backup that starts partway stops the rest. It reads the list again right before it deletes (`LocalSnapshots.targets(of:)`), so a snapshot that became kept while the dialog was open is spared. Only the Overview row's confirmation calls it. Clean Safe Items and scheduled cleans never do. `PurgeTests/LocalSnapshotReaderTests.swift` checks the name filter, the kept snapshots and the delete gate, and `PurgeTests/LocalSnapshotStoreTests.swift` checks what Remove deletes and spares.
+-  - Uninstall Purge (#330) is the eighth exception: the one place Purge moves its own files. `SelfUninstallPolicy` is the gate, run again from disk right before each move. The app moves only when it is the running copy's own bundle (same bundle ID, and a signature that satisfies the running process's designated requirement), a real `.app` folder and not a link, not translocated, not in a Trash, and on a writable volume. With the box ticked, the data that moves is exactly Purge's Application Support folder and its `Cac
+```
+
+**File**: `PurgeTests/BuildFolderBackupExclusionTests.swift` (modified, +236/-0)
+```diff
+@@ -317,6 +317,242 @@ struct BuildFolderBackupExclusionTests {
+         #expect(controller.failedToClearCount == 0)
+     }
+ 
++    // MARK: - Uninstall Purge (#579)
++
++    /// Records whether `folder` was still marked when each move ran.
++    private final class RecordingMover: SelfUninstallFileMover {
++        let folder: URL?
++        private(set) var markedAtDataMove: Bool??
++        private(set) var markedAtAppMove: Bool??
++        private(set) var dataMoves = 0
++        private(set) var appMoves = 0
++
++        init(watching folder: URL? = nil) {
++            self.folder = folder
++        }
++
++        func moveData() async -> SelfUninstallDataMove {
++            dataMoves += 1
++            markedAtDataMove = folder.map { BuildFolderBackupExclusion.isExcluded($0.path) }
++            return .moved
++        }
++
++        func appRefusal() async -> SelfUninstallPolicy.Refusal? { nil }
++
++        func moveApp() async -> SelfUninstallAppMove {
++            appMoves += 1
++            markedAtAppMove = folder.map { BuildFolderBackupExclusion.isExcluded($0.path) }
++            return .moved
++        }
++    }
++
++    @Test("Uninstall Purge clears Purge's marks and turns the switch off before anything moves")
++    func uninstallClearsMarksFirst() async throws {
++        let fixture = try Fixture()
++        let modules = try fixture.folder("app/node_modules")
++        let target = try fixture.folder("web/node_modules")
++        let ledger = ledger()
++        let controller = BuildFolderBackupController(defaults: defaults.defaults, ledger: ledger)
++        controller.setOn(true, artifacts: [artifact(.nodeModules, at: modules), artifact(.nodeModules, at: target)])
++        await controller.waitForPasses()
++        #expect(BuildFolderBackupExclusion.isExcluded(modules.path) == true)
++        #expect(BuildFolderBackupExclusion.isExcluded(target.path) == true)
++
++        let mover = RecordingMover(watching: modules)
++        let model = SelfUninstaller(parts: [TimeMachineMarksPart(controller: controller)], mover: mover)
++        await model.load()
++        #expect(model.partsOn == [.timeMachineMarks])
++        model.movesData = true
++        await model.start()
++
++        #expect(model.phase == .done)
++        #expect(mover.markedAtDataMove == .some(.some(false)))
++        #expect(mover.markedAtAppMove == .some(.some(false)))
++        #expect(BuildFolderBackupExclusion.isExcluded(target.path) == false)
++        #expect(!controller.isOn)
++        #expect(!defaults.defaults.bool(forKey: BuildFolderBackupExclusion.userDefaultsKey))
++        #expect(ledger.reload()?.isEmpty == true)
++    }
++
++    @Test("With the switch on and nothing listed, the part is still on, and a mark that lands after the sheet opens is cleared")
++    func uninstallCoversAScanThatEndsWhileTheSheetIsOpen() async throws {
++        let fixture = try Fixture()
++        let modules = try fixture.folder("app/node_modules")
++        let ledger = ledger()
++        let controller = BuildFolderBackupController(defaults: defaults.defaults, ledger: ledger)
++        controller.setOn(true, artifacts: [])
++        await controller.waitForPasses()
++        #expect(ledger.reload()?.isEmpty == true)
++
++        let mover = RecordingMover(watching: modules)
++        let model = SelfUninstaller(parts: [TimeMachineMarksPart(controller: controller)], mover: mover)
++        await model.load()
++        #expect(model.partsOn == [.timeMachineMarks])
++
++        // A project scan ends while the sheet is open.
++        controller.markIfOn([artifact(.nodeModules, at: modules)])
++        await controller.waitForPasses()
++        #expect(BuildFolderBackupExclusion.isExcluded(modules.path) == true)
++
++        model.movesData = true
++        await model.start()
++        #expect(model.phase == .done)
++        #expect(mover.markedAtDataMove == .some(.some(false)))
++        #expect(ledger.reload()?.isEmpty == true)
++
++        // And one that ends after the part is off marks nothing.
++        controller.markIfOn([artifact(.nodeModules, at: modules)])
++        await controller.waitForPasses()
++        #expect(BuildFolderBackupExclusion.isExcluded(modules.path) == false)
++    }
++
++    @Test("Only the released app clears the marks: a copy with another bundle ID leaves them")
++    func onlyTheReleasedAppClearsMarks() {
++        #expect(SelfUninstaller.clearsTimeMachineMarks(bundleIdentifier: SelfUninstallPolicy.releasedBundleIdentifier))
++        #expect(!SelfUninstaller.clearsTimeMachineMarks(bundleIdentifier: "io.getpurge.app.dev"))
++        #expect(!SelfUninstaller.clearsTimeMachineMarks(bundleIdentifier: ""))
++    }
++
++    @Test("Uninstall Purge leaves a folder the user excluded as it was")
++    func uninstallLeavesTheUsersOwnExclusion() async throws {
++        let fixture = try Fixture()
++        let modules = try fixture.folder("app/node_modules")
++        let own = try fixture.folder("mine/node_modules")
++        // Excluded before Purge looked, so it never joins Purge's list.
++        try
+```
+
+**File**: `docs/features.md` (modified, +1/-1)
+```diff
+@@ -196,7 +196,7 @@ You can also browse past versions on the [releases page](https://github.com/jith
+ 
+ ## Uninstalling
+ 
+-Choose **Uninstall Purge…** in the Purge menu, or **Settings → Uninstall → Uninstall…**. Purge lists what it runs in the background on your Mac (the deleted-app watcher, the admin helper, the Finder right-click item, the cleanup reminder and launch at login), turns each one off and checks it really stopped, then moves itself to the Trash and quits.
++Choose **Uninstall Purge…** in the Purge menu, or **Settings → Uninstall → Uninstall…**. Purge lists what it runs in the background on your Mac (the deleted-app watcher, the admin helper, the Finder right-click item, the cleanup reminder and launch at login), turns each one off and checks it really stopped, then moves itself to the Trash and quits. If **Skip build folders in Time Machine** is on or marked any folders, Purge turns it off and takes its marks away first, so those folders go back into your backups. If a mark can't be taken away, Purge stops and says so before anything moves; choosing **Uninstall Anyway** then leaves that folder out of backups. One rare mark stays without a warning: if Purge marked a folder but couldn't save its record of doing so, it can't tell that mark from one you or another app set, so it leaves it. To check a folder yourself, run `tmutil isexcluded` on it.
+ 
+ Your settings and cleaning history stay on your Mac, so a reinstall picks up where you left off. Tick **Also move settings and history to the Trash** to move them too. Nothing is deleted permanently; you empty the Trash when you're ready.
+ 
+```
+
+**File**: `purge/Services/BuildFolderBackupController.swift` (modified, +45/-15)
+```diff
+@@ -5,8 +5,8 @@ import Foundation
+ /// the passes that follow it. One pass runs at a time, in the order asked, so
+ /// turning the switch off while a scan's pass runs clears that pass's marks too.
+ ///
+-/// Only the switch and the end of a project scan call it. Clean Safe Items and
+-/// scheduled cleans never do.
++/// Only the switch, the end of a project scan and Uninstall Purge (#579) call
++/// it. Clean Safe Items and scheduled cleans never do.
+ @MainActor
+ final class BuildFolderBackupController: ObservableObject {
+     @Published private(set) var isOn: Bool
+@@ -63,20 +63,50 @@ final class BuildFolderBackupController: ObservableObject {
+         if on {
+             markIfOn(artifacts)
+         } else {
+-            enqueue { [ledger] in
+-                let result = await Task.detached(priority: .userInitiated) {
+-                    BuildFolderBackupExclusion.clearAll(ledger: ledger)
+-                }.value
+-                if result.listUnreadable {
+-                    self.listUnreadable = true
+-                    self.failedToClearCount = 0
+-                    return
+-                }
+-                self.listUnreadable = false
+-                self.saveFailed = result.saveFailed
+-                self.failedToClearCount = result.failedPaths.count
+-                self.listedCount = result.failedPaths.count
++            enqueueClear()
++        }
++    }
++
++    /// For Uninstall Purge (#579): whether the switch is on or a mark of
++    /// Purge's may still be on a folder. True while the switch is on, even
++    /// with nothing listed yet: a scan that ends while the sheet is open
++    /// would mark folders after the part was read as off. Also true while the
++    /// list on disk holds an entry, and when it can't be read, since its marks
++    /// can't be ruled out then. Waits for the passes asked for so far.
++    func needsTurningOffForUninstall() async -> Bool {
++        await lastPass?.value
++        if isOn { return true }
++        return await Task.detached(priority: .userInitiated) { [ledger] in
++            guard let listed = ledger.reload() else { return true }
++            return !listed.isEmpty
++        }.value
++    }
++
++    /// For Uninstall Purge (#579): turns the switch off and clears every mark
++    /// Purge added, then waits for that pass. It clears even when the switch
++    /// was already off, because marks an earlier pass couldn't take away stay
++    /// listed.
++    func turnOffForUninstall() async {
++        isOn = false
++        defaults.set(false, forKey: BuildFolderBackupExclusion.userDefaultsKey)
++        enqueueClear()
++        await lastPass?.value
++    }
++
++    private func enqueueClear() {
++        enqueue { [ledger] in
++            let result = await Task.detached(priority: .userInitiated) {
++                BuildFolderBackupExclusion.clearAll(ledger: ledger)
++            }.value
++            if result.listUnreadable {
++                self.listUnreadable = true
++                self.failedToClearCount = 0
++                return
+             }
++            self.listUnreadable = false
++            self.saveFailed = result.saveFailed
++            self.failedToClearCount = result.failedPaths.count
++            self.listedCount = result.failedPaths.count
+         }
+     }
+ 
+```
+
+**File**: `purge/Services/JSONPathStore.swift` (modified, +9/-2)
+```diff
+@@ -98,10 +98,17 @@ nonisolated final class JSONPathStore<Entry: Codable & Sendable>: @unchecked Sen
+     }
+ 
+     /// The file's entries, empty when there is no file, nil when it exists but
+-    /// can't be read or decoded.
++    /// can't be read or decoded, or when Purge can't tell whether it exists.
+     private func readFromDisk() -> [String: Entry]? {
+         ensureDirectory()
+-        guard FileManager.default.fileExists(atPath: fileURL.path) else { return [:] }
++        // `lstat`, not `fileExists`, which also answers false for a file in a
++        // folder that can't be searched. Only a name that isn't there counts
++        // as no file (#579): a list that may still hold entries must never
++        // read as empty.
++        var info = stat()
++        if lstat(fileURL.path, &info) != 0 {
++            return errno == ENOENT || errno == ENOTDIR ? [:] : nil
++        }
+         let decoder = JSONDecoder()
+         decoder.dateDecodingStrategy = .iso8601
+         guard let data = try? Data(contentsOf: fileURL),
+```
+
+**File**: `purge/Services/SelfUninstallParts.swift` (modified, +41/-7)
+```diff
+@@ -100,6 +100,28 @@ struct LoginItemPart: SelfUninstallPartControl {
+     }
+ }
+ 
++/// On while the Settings switch is on, or Purge's list of marked build folders
++/// holds an entry or can't be read. Turning it off sets the switch off, so no
++/// later scan marks a folder, and takes away only the marks on that list
++/// (`BuildFolderBackupExclusion.clearAll`). A mark that can't be taken away
++/// stays listed, so the part reads as still on and the run stops before the
++/// list can move to the Trash. One mark is left on purpose: an entry whose
++/// write was never confirmed is dropped without touching its folder, because
++/// that mark can't be told apart from another app's.
++@MainActor
++struct TimeMachineMarksPart: SelfUninstallPartControl {
++    let part = SelfUninstallPart.timeMachineMarks
++    let controller: BuildFolderBackupController
++
++    func isOn(thorough: Bool) async -> Bool {
++        await controller.needsTurningOffForUninstall()
++    }
++
++    func turnOff() async {
++        await controller.turnOffForUninstall()
++    }
++}
++
+ /// Moves Purge's files through `SelfUninstallPolicy`, off the main thread.
+ @MainActor
+ struct LiveSelfUninstallFileMover: SelfUninstallFileMover {
+@@ -230,6 +252,14 @@ enum SelfUninstallState {
+ }
+ 
+ extension SelfUninstaller {
++    /// Whether this copy may take away the Time Machine marks (#579). The list
++    /// of them is in the released app's Application Support folder, which a
++    /// copy with another bundle ID never moves (`SelfUninstallPolicy.dataFolders`),
++    /// so such a copy leaves the marks alone too: they are the released app's.
++    nonisolated static func clearsTimeMachineMarks(bundleIdentifier: String) -> Bool {
++        bundleIdentifier == SelfUninstallPolicy.releasedBundleIdentifier
++    }
++
+     /// The real parts and mover, or none of them in the unit-test host.
+     static func live(store: PurgeStore) -> SelfUninstaller {
+         let setRunning: (Bool) -> Void = { [weak store] running in
+@@ -246,14 +276,18 @@ extension SelfUninstaller {
+         guard !TestHost.isActive() else {
+             return SelfUninstaller(parts: [], mover: InertSelfUninstallFileMover(), setRunning: setRunning)
+         }
++        var parts: [SelfUninstallPartControl] = [
++            DeletedAppsWatcherPart(),
++            AdminHelperPart(),
++            FinderServicePart(),
++            CleanupReminderPart(),
++            LoginItemPart()
++        ]
++        if clearsTimeMachineMarks(bundleIdentifier: Bundle.main.bundleIdentifier ?? "") {
++            parts.append(TimeMachineMarksPart(controller: store.buildFolderBackup))
++        }
+         return SelfUninstaller(
+-            parts: [
+-                DeletedAppsWatcherPart(),
+-                AdminHelperPart(),
+-                FinderServicePart(),
+-                CleanupReminderPart(),
+-                LoginItemPart()
+-            ],
++            parts: parts,
+             mover: LiveSelfUninstallFileMover(),
+             setRunning: setRunning,
+             otherCopies: { SelfUninstallPolicy.otherCopies(of: Bundle.main.bundleURL, bundleIdentifier: Bundle.main.bundleIdentifier ?? "") }
+```
+
+**File**: `purge/Services/SelfUninstaller.swift` (modified, +6/-2)
+```diff
+@@ -1,14 +1,18 @@
+ import Combine
+ import Foundation
+ 
+-/// The background parts Uninstall Purge turns off (#330). Each is listed only
+-/// when it is on, read from macOS when the sheet opens.
++/// The parts Uninstall Purge turns off (#330). Each is listed only when it is
++/// on, read from macOS when the sheet opens.
+ enum SelfUninstallPart: String, CaseIterable, Sendable {
+     case deletedAppsWatcher
+     case adminHelper
+     case finderService
+     case cleanupReminder
+     case loginItem
++    /// The backup exclusions Skip build folders in Time Machine set (#579).
++    /// They sit on the user's build folders, so nothing would take them away
++    /// once Purge and its list of them are gone.
++    case timeMachineMarks
+ }
+ 
+ /// One background part, behind a seam so tests never touch `SMAppService`,
+```
+
+**File**: `purge/Views/SelfUninstallSheet.swift` (modified, +4/-1)
+```diff
+@@ -289,6 +289,7 @@ struct SelfUninstallSheet: View {
+         case .part(.finderService): return String(localized: "Finder right-click item")
+         case .part(.cleanupReminder): return String(localized: "Cleanup reminder")
+         case .part(.loginItem): return String(localized: "Launch at login")
++        case .part(.timeMachineMarks): return String(localized: "Skip build folders in Time Machine")
+         case .data: return String(localized: "Settings and history")
+         case .app: return String(localized: "Move Purge to the Trash")
+         }
+@@ -301,6 +302,7 @@ struct SelfUninstallSheet: View {
+         case .part(.finderService): return "filemenu.and.selection"
+         case .part(.cleanupReminder): return "bell"
+         case .part(.loginItem): return "power"
++        case .part(.timeMachineMarks): return "clock.arrow.circlepath"
+         case .data: return "folder"
+         case .app: return "trash"
+         }
+@@ -312,6 +314,7 @@ struct SelfUninstallSheet: View {
+             return String(localized: "Still in Login Items")
+         case .part(.finderService): return String(localized: "Still in Finder’s menu")
+         case .part(.cleanupReminder): return String(localized: "Still scheduled")
++        case .part(.timeMachineMarks): return String(localized: "Some folders still skip backups")
+         case .data: return String(localized: "Nothing moved")
+         case .app: return String(localized: "Not moved")
+         }
+@@ -320,7 +323,7 @@ struct SelfUninstallSheet: View {
+     static func isListedInLoginItems(_ kind: SelfUninstaller.StepKind) -> Bool {
+         switch kind {
+         case .part(.deletedAppsWatcher), .part(.adminHelper), .part(.loginItem): return true
+-        case .part(.finderService), .part(.cleanupReminder), .data, .app: return false
++        case .part(.finderService), .part(.cleanupReminder), .part(.timeMachineMarks), .data, .app: return false
+         }
+     }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #535** (2026-12-05): feat: move Large Files to another drive (#434) (@jithin-sabu)
-- **PR #533** (2026-12-05): feat: list every git worktree with its pull request state (#530) (@jithin-sabu)
-- **PR #532** (2026-12-05): fix: add pt-BR text for the startup items strings (#525) (@jithin-sabu)
-- **PR #531** (2026-12-05): fix: size the open folder first when Everything else is measured again (#527) (@jithin-sabu)
-- **PR #529** (2026-12-05): feat: find Grok Build worktrees (#528) (@jithin-sabu)
-- **PR #525** (2026-12-05): feat: remove leftover startup items and helper tools after uninstall (#462) (@jithin-sabu)
+- **PR #580** (2026-12-19): fix: clear Time Machine exclusions when Purge uninstalls itself (#579) (@jithin-sabu)
+- **PR #577** (2026-12-18): fix: see an open file whose name lsof prints escaped (#576) (@jithin-sabu)
+- **PR #575** (2026-12-18): fix: point the model block at an address that fails at once (#570) (@jithin-sabu)
+- **PR #573** (2026-12-18): feat: delete a clean's items from its finished screen (#368) (@obadasemary)
+- **PR #572** (2026-12-17): fix: warn that the models profile can stall macOS updates (#570) (@obadasemary)
+- **PR #571** (closed): feat: add opt-in Settings toggle to delete permanently instead of Trash (#368) (@mvanhorn)
 
 ---
 
@@ -1966,59 +2510,47 @@ pt-BR (#517) and startup items (#525) merged back to back, and #525's 22 new str
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. size the open folder first when Everything else is measured again
+## X. point the model block at an address that fails at once
 
 **RULE**:
-When implementing operations in `PurgeTests/EverythingElseFolderTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `PurgeTests/AppleIntelligenceModelReaderTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b9ee7e65`: size the open folder first when Everything else is measured again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b4b9fc57`: point the model block at an address that fails at once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/EverythingElseFolderTests.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/AppleIntelligenceModelReaderTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        // Closing Work while the next walk sizes it again drops that sizing,
-        #expect(store.everythingElseFolderContents["\(base)/Work"] == nil)
-        // A folder closed under one that stays open: Renders is sized first
-        // (#527), closed while held, so that sizing is thrown away; Work is
-        // sized after it, and Renders' old sizes go when the walk lands.
-        #expect(fake.everythingElseFolderRequests.last?.path == renders)
-        #expect(fake.everythingElseFolderRequests.count == requests + 2)
-        #expect(store.everythingElseFolderContents[renders] == nil)
-        // Work is sized again before a walk (#527), and the walk is stopped:
-        // Work keeps its new tiles, the map keeps the walk it showed, and Work
-        // is not sized a third time.
-        fake.holdsEverythingElse = true
-        let walks = fake.everythingElseAccesses.count
-        #expect(await eventually { fake.everythingElseAccesses.count == walks + 1 })
-        store.stopEverythingElse()
-        fake.holdsEverythingElse = false
-        f
+
+    /// A profile an earlier version installed still counts as Purge's block, so
+    /// Download Again still waits for it to go, and it is the only one marked
+    /// outdated (#570).
+    @Test func earlierProfilesCountAsBlocksAndAsOutdated() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("purge-ai-\(UUID().uuidString).plist")
+        defer { try? FileManager.default.removeItem(at: file) }
+        let earlier = try #require(AppleIntelligenceDownloadBlock.earlierBlockedURLs.first)
+        let managed: [String: Any] = [
+            "DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.FM.Visual": AppleIntelligenceDownloadBlock.blockedURL,
+            "DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.FM.CodeLM": earlier,
+            "DownloadServerBaseURLOverride-com.apple.MobileAsset.Other": "https://example.com/",
+        ]
+        try PropertyListSerialization.data(fromPropertyList: managed, format: .xml, options: 0).write(to: file)
+        #expect(AppleIntelligenceDownloadBlock.installedBlocks(path: file.path)
+            == ["com.apple.MobileAsset.UAF.FM.CodeLM", "com.apple.MobileAsset.UAF.FM.Visual"])
+        #expect(AppleIn
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        // Closing Work while the next walk sizes it again stops that sizing,
-        #expect(store.everythingElseStaleContents.contains("\(base)/Work"))
-        // A folder closed under one that stays open: Work is sized again, the
-        // sizing of Renders is thrown away, and Renders stays stale.
-        #expect(store.everythingElseStaleContents.contains(renders))
-        // A new walk starts while the sizing runs, and is stopped: Work, still
-        // open, is sized again against the figures back on screen.
-        fake.holdsEverythingElse = true
-        store.measureEverythingElseAgain()
-        #expect(await eventually { store.scanQueue.active == .everythingElse })
-        store.stopEverythingElse()
-        #expect(await eventually { isIdle(store) && !store.everythingElseStaleContents.contains("\(base)/Work") })
-        #expect(fake.everythingElseFolderRequests.count == requests + 2)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b9ee7e65` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b4b9fc57` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

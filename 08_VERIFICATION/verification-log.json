@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-XIQK",
-    "timestamp": "2026-12-17T20:12:44.444Z",
-    "repository": "SimonSchubert/LinuxCommandLibrary",
-    "learningId": "learn-github-simonschubert-linuxcommandlibrary",
-    "contentHash": "0c4826cf8f111064a30024cbf3d211edf298894a22f8c934579cce879e4365f7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-XLVB",
-    "timestamp": "2026-12-17T20:12:48.503Z",
-    "repository": "zeromicro/go-zero",
-    "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "17e01a465ba2d16cdd4509abbc278ecba13850912361c4989abb70c773389b70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-D2KJ",
-    "timestamp": "2026-12-17T20:24:49.987Z",
-    "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-    "learningId": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview",
-    "contentHash": "aa3bf917db2ca608b002a96a18cab77510fc439d2202757faa0349e31c5159dc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-D4TD",
     "timestamp": "2026-12-17T20:24:52.897Z",
     "repository": "TenStrip/10Eros-Max",
@@ -7490,6 +7445,51 @@
     "repository": "alibaba/zvec",
     "learningId": "learn-github-alibaba-zvec",
     "contentHash": "c69addf2523723c51d10fc8260a579dced03a46bd44064154f0c7fbc4b41bb0a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-BCDX",
+    "timestamp": "2026-12-19T16:42:52.917Z",
+    "repository": "openai/clip-vit-base-patch32",
+    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
+    "contentHash": "973dddce88579eb320ccd8488c94eb1a4680e7b0445814abea76a57d5dca3c14",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-BHS8",
+    "timestamp": "2026-12-19T16:42:59.912Z",
+    "repository": "jithin-sabu/purge-app",
+    "learningId": "learn-github-jithin-sabu-purge-app",
+    "contentHash": "901243123cb25a83e2fcee21c4ce9ffcac97b29e542aa2d1b1f6cb77b63a7ee5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-BNDG",
+    "timestamp": "2026-12-19T16:43:07.156Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "dcc71a1f9fbf58caebbfe2eac0535efb373a5ea2ece42b7d2f8b845045851857",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

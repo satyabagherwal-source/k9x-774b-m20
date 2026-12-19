@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T16:26:02.941Z",
+  "last_updated": "2026-12-19T16:43:18.853Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T15:36:08.864Z",
@@ -2488,7 +2488,7 @@
       "staged_for_review": 0
     },
     "hf-openai-clip-vit-base-patch32-learnings.md": {
-      "processed_at": "2026-12-14T00:59:21.932Z",
+      "processed_at": "2026-12-19T16:43:11.625Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2628,9 +2628,9 @@
       "staged_for_review": 0
     },
     "jithin-sabu-purge-app-learnings.md": {
-      "processed_at": "2026-12-16T05:18:00.971Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-19T16:43:12.586Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-baai-bge-large-en-v1.5-learnings.md": {
       "processed_at": "2026-12-14T04:37:46.621Z",
@@ -3353,7 +3353,7 @@
       "staged_for_review": 1
     },
     "langchain4j-langchain4j-learnings.md": {
-      "processed_at": "2026-12-18T07:48:38.919Z",
+      "processed_at": "2026-12-19T16:43:15.184Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5098,7 +5098,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12159,
+  "total_dossiers_evaluated": 12162,
   "total_canonical_promoted": 1094,
-  "total_staged_for_review": 8964
+  "total_staged_for_review": 8966
 }

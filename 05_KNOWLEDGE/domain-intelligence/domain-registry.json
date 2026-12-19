@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T16:26:02.407Z",
+  "last_updated": "2026-12-19T16:43:18.053Z",
   "total_records": 4473,
   "domains": {
     "A": {
@@ -12934,8 +12934,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "d64fe7ef06c82c75263d053cfd47908ed68cb6d63e2f8d0a021c233733396c06",
-      "created_at": "2026-12-18T07:48:34.215Z"
+      "content_hash": "5a036f3693058ea2307df34e9e72bf1c42db71cd1b19877967b570e634feaee0",
+      "created_at": "2026-12-19T16:43:07.960Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -16848,8 +16848,8 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-base-patch32 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-base-patch32-research-knowledge-intelligence-openai-clip-vit-.md",
       "repository": "openai/clip-vit-base-patch32",
-      "content_hash": "8b421e3b0fcdb700db47377bd6da6678f5a2f440ac0bfa6dd4ffb707839dcdf3",
-      "created_at": "2026-12-14T00:59:02.941Z"
+      "content_hash": "24cbd656175b0fcfae3af76a3cf24b2fb878e600c909ad33a6af707cdb015a84",
+      "created_at": "2026-12-19T16:42:53.380Z"
     },
     "domain_intelligence-technical-construction-intelligence-beclab-olares-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-beclab-olares-core-invariants",
@@ -16908,8 +16908,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-base-patch32-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-base-patch32-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openai-clip-vit-base-patch32-learnings",
-      "content_hash": "621e814a65867e1919799f7a94c70c6bf3f6b5ca5c498f978962bab12bac2b99",
-      "created_at": "2026-12-14T00:59:22.277Z"
+      "content_hash": "9c8e79c5a26ea5e20139ab330b4f1e611453fd3a82de6a3dfbd85e595a4d3b83",
+      "created_at": "2026-12-19T16:43:12.137Z"
     },
     "domain_intelligence-technical-construction-intelligence-beclab-olares-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-beclab-olares-learnings-core-invariants",
@@ -31015,8 +31015,8 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-learnings-technical-construction-intelligence-langchain4.md",
       "repository": "langchain4j-langchain4j-learnings",
-      "content_hash": "186b6743c16e93a0e457b23c2ab3572d75e5cf773ebb3c7cb5c89313454359b7",
-      "created_at": "2026-12-18T07:48:40.989Z"
+      "content_hash": "dc20f36a1c4ae43da239dad4e831004dd78ce001d441931488e9dda0e4b87996",
+      "created_at": "2026-12-19T16:43:18.053Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
@@ -31504,8 +31504,8 @@
       "title": "Technical Construction Intelligence: jithin-sabu/purge-app Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jithin-sabu-purge-app-technical-construction-intelligence-jithin-sabu-purge-app-.md",
       "repository": "jithin-sabu/purge-app",
-      "content_hash": "d4fa0cc9fbae1315c90d9f46967e3dbdd466306bbea866815bcf226a64b93ba6",
-      "created_at": "2026-12-06T05:15:29.526Z"
+      "content_hash": "83c47faa6df7c1850f95679078cae99cb03209bfd4379f53eee0afc7250ff29a",
+      "created_at": "2026-12-19T16:43:00.786Z"
     },
     "domain_intelligence-research-knowledge-intelligence-moonshotai-kimi-k3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-moonshotai-kimi-k3-core-invariants",
@@ -31531,8 +31531,8 @@
       "title": "Technical Construction Intelligence: jithin-sabu-purge-app-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jithin-sabu-purge-app-learnings-technical-construction-intelligence-jithin-sabu-.md",
       "repository": "jithin-sabu-purge-app-learnings",
-      "content_hash": "98803043cb889b85fe4fb22e6f8416ef6c6a8ad0802189939ba1cadf476050c2",
-      "created_at": "2026-12-06T05:15:34.650Z"
+      "content_hash": "8929be246dd1229b52785f491cc388ba820127dea57da9c6b9d9a0b84bc22c37",
+      "created_at": "2026-12-19T16:43:14.323Z"
     },
     "domain_intelligence-technical-construction-intelligence-stabilityai-stable-diffusion-xl-base-1-0-cor": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stabilityai-stable-diffusion-xl-base-1-0-cor",

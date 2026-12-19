@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T16:25:30.121Z",
+  "last_updated": "2026-12-19T16:43:07.173Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1445,14 +1445,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-clip-vit-base-patch32",
-      "content_hash": "9c60bebe8dce6257ab06bdd3a5b0b5a8fc0233eeb3a9096f3fbd8078f9b70d79",
-      "verified_at": "2026-12-14T00:59:02.638Z",
+      "content_hash": "973dddce88579eb320ccd8488c94eb1a4680e7b0445814abea76a57d5dca3c14",
+      "verified_at": "2026-12-19T16:42:52.942Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T00:59:02.638Z"
+      "last_updated": "2026-12-19T16:42:52.942Z"
     },
     "sentence-transformers/all-mpnet-base-v2": {
       "repository": "sentence-transformers/all-mpnet-base-v2",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "1e67e0a73ac3d9c1135fa91dd597c21a6a21952bedae3bb589e1cba8a4326611",
-      "verified_at": "2026-12-18T07:48:33.301Z",
+      "content_hash": "dcc71a1f9fbf58caebbfe2eac0535efb373a5ea2ece42b7d2f8b845045851857",
+      "verified_at": "2026-12-19T16:43:07.172Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T07:48:33.301Z"
+      "last_updated": "2026-12-19T16:43:07.172Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -18936,14 +18936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jithin-sabu-purge-app",
-      "content_hash": "c9d5b3c7b2041c8b1565cf36c338fa81acd25e37a340f9ea991d4cd39ac48eb9",
-      "verified_at": "2026-12-16T05:17:27.986Z",
+      "content_hash": "901243123cb25a83e2fcee21c4ce9ffcac97b29e542aa2d1b1f6cb77b63a7ee5",
+      "verified_at": "2026-12-19T16:42:59.930Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T05:17:27.987Z"
+      "last_updated": "2026-12-19T16:42:59.930Z"
     },
     "autotrust/AutoTrust-Decider-Pro-Vision-27B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",

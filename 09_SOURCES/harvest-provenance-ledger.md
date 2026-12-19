@@ -20409,3 +20409,6 @@ Every entry in this ledger must capture:
 | `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `9b19c7c7` | Multi-dimensional audit evidence | 2026-12-19T16:25:26.678Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `bb835928` | Multi-dimensional audit evidence | 2026-12-19T16:25:30.110Z |
 | `learn-dom-d-87ee8740` | `project://hf-nvidia-nemotron-labs-cascade-3-30b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings.md` | 2026-12-19T16:25:58.643Z |
+| `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-19T16:42:52.923Z |
+| `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `1eee1280` | Multi-dimensional audit evidence | 2026-12-19T16:42:59.918Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `98887945` | Multi-dimensional audit evidence | 2026-12-19T16:43:07.162Z |

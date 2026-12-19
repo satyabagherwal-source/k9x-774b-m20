@@ -1095,8 +1095,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
     "sourceVersion": "hf-openai-clip-vit-base-patch32",
     "license": "Open-Source",
-    "contentHash": "9c60bebe8dce6257ab06bdd3a5b0b5a8fc0233eeb3a9096f3fbd8078f9b70d79",
-    "lastHarvestedAt": "2026-12-14T00:59:02.629Z",
+    "contentHash": "973dddce88579eb320ccd8488c94eb1a4680e7b0445814abea76a57d5dca3c14",
+    "lastHarvestedAt": "2026-12-19T16:42:52.923Z",
     "learningId": "learn-huggingface-openai-clip-vit-base-patch32"
   },
   "hf-sentence-transformers-all-mpnet-base-v2": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "ebf7a0a8",
+    "sourceVersion": "98887945",
     "license": "Apache-2.0",
-    "contentHash": "1e67e0a73ac3d9c1135fa91dd597c21a6a21952bedae3bb589e1cba8a4326611",
-    "lastHarvestedAt": "2026-12-18T07:48:33.289Z",
+    "contentHash": "dcc71a1f9fbf58caebbfe2eac0535efb373a5ea2ece42b7d2f8b845045851857",
+    "lastHarvestedAt": "2026-12-19T16:43:07.162Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -12583,10 +12583,10 @@
     "repository": "jithin-sabu/purge-app",
     "platform": "github",
     "sourceUrl": "https://github.com/jithin-sabu/purge-app",
-    "sourceVersion": "546fe217",
+    "sourceVersion": "1eee1280",
     "license": "MIT",
-    "contentHash": "c9d5b3c7b2041c8b1565cf36c338fa81acd25e37a340f9ea991d4cd39ac48eb9",
-    "lastHarvestedAt": "2026-12-16T05:17:27.977Z",
+    "contentHash": "901243123cb25a83e2fcee21c4ce9ffcac97b29e542aa2d1b1f6cb77b63a7ee5",
+    "lastHarvestedAt": "2026-12-19T16:42:59.918Z",
     "learningId": "learn-github-jithin-sabu-purge-app"
   },
   "hf-conceptcountry-qwen-concept-27b": {

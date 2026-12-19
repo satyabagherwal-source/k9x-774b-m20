@@ -20376,3 +20376,6 @@
 | `CYCLE-20261219-OX3M` | `2026-12-19T16:25:26.674Z` | `lingyired/status-trio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15006` | Yes (`59b7c944...`) |
 | `CYCLE-20261219-OZQY` | `2026-12-19T16:25:30.106Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15007` | Yes (`c69addf2...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T16:25:58.643Z` | `hf-nvidia-nemotron-labs-cascade-3-30b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-87EE8740` [Domain D] | Yes (`a75834f4...`) |
+| `CYCLE-20261219-BCDX` | `2026-12-19T16:42:52.917Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md` | Yes (`973dddce...`) |
+| `CYCLE-20261219-BHS8` | `2026-12-19T16:42:59.912Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15008` | Yes (`90124312...`) |
+| `CYCLE-20261219-BNDG` | `2026-12-19T16:43:07.156Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15009` | Yes (`dcc71a1f...`) |
