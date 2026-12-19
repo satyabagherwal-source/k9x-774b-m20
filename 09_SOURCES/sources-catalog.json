@@ -85,8 +85,8 @@
     "sourceUrl": "https://huggingface.co/jialinyyzz/humanizer",
     "sourceVersion": "hf-jialinyyzz-humanizer",
     "license": "Open-Source",
-    "contentHash": "1749f5f501a961beb58ce0741c9597be2978f82869cde479bf47e3eb91945782",
-    "lastHarvestedAt": "2026-12-14T05:15:24.663Z",
+    "contentHash": "0d64512960c546dcef09c71321a24d536390102b4d24e848c413ece165014c20",
+    "lastHarvestedAt": "2026-12-19T21:33:25.612Z",
     "learningId": "learn-huggingface-jialinyyzz-humanizer"
   },
   "hf-autotrust-jev-27b-vl": {
@@ -6163,10 +6163,10 @@
     "repository": "kubeshark/kubeshark",
     "platform": "github",
     "sourceUrl": "https://github.com/kubeshark/kubeshark",
-    "sourceVersion": "69f8d9ea",
+    "sourceVersion": "47e110e4",
     "license": "Apache-2.0",
-    "contentHash": "ffaca4be9056b73df048cc8d379240e0f64c234f7340f1e541ba71776f68637e",
-    "lastHarvestedAt": "2026-12-18T18:05:19.791Z",
+    "contentHash": "6946808180af692e66cdb700a978e09e21450a058a1116185dc3c9d1cdaad19f",
+    "lastHarvestedAt": "2026-12-19T21:33:34.506Z",
     "learningId": "learn-github-kubeshark-kubeshark"
   },
   "duckdb-duckdb": {

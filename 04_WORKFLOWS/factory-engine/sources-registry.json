@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T21:21:30.888Z",
-    "lastVerified": "2026-12-19T21:21:30.888Z",
+    "lastChecked": "2026-12-19T21:33:38.366Z",
+    "lastVerified": "2026-12-19T21:33:38.366Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -194,9 +194,9 @@
   "justjavac-free-programming-books-zh_cn": {
     "name": "free-programming-books-zh_CN",
     "officialUrl": "https://github.com/justjavac/free-programming-books-zh_CN",
-    "lastChecked": "2026-12-16T10:58:41.254Z",
+    "lastChecked": "2026-12-19T21:33:27.270Z",
     "revisionIdentifier": "cc1108ac",
-    "lastVerified": "2026-12-16T10:58:41.254Z"
+    "lastVerified": "2026-12-19T21:33:27.270Z"
   },
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T20:42:43.833Z",
+    "lastChecked": "2026-12-19T21:33:37.293Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T20:42:43.833Z"
+    "lastVerified": "2026-12-19T21:33:37.293Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -942,9 +942,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-19T14:18:07.691Z",
+    "lastChecked": "2026-12-19T21:33:32.090Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-19T14:18:07.691Z"
+    "lastVerified": "2026-12-19T21:33:32.090Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -2254,9 +2254,9 @@
   "tach-org-tach": {
     "name": "tach",
     "officialUrl": "https://github.com/tach-org/tach",
-    "lastChecked": "2026-12-18T04:14:10.212Z",
+    "lastChecked": "2026-12-19T21:33:22.122Z",
     "revisionIdentifier": "7c27c816",
-    "lastVerified": "2026-12-18T04:14:10.212Z"
+    "lastVerified": "2026-12-19T21:33:22.122Z"
   },
   "hf-orcarouter-orcasaq-2-27b": {
     "name": "orcarouter/OrcaSAQ-2-27B",
@@ -3374,9 +3374,9 @@
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
     "officialUrl": "https://github.com/vasu-devs/JustHireMe",
-    "lastChecked": "2026-12-18T14:57:09.635Z",
+    "lastChecked": "2026-12-19T21:33:34.825Z",
     "revisionIdentifier": "dfa993c9",
-    "lastVerified": "2026-12-18T14:57:09.635Z"
+    "lastVerified": "2026-12-19T21:33:34.825Z"
   },
   "kuberwastaken-claurst": {
     "name": "claurst",
@@ -6857,14 +6857,14 @@
     "officialUrl": "https://github.com/kubeshark/kubeshark",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T18:05:18.115Z",
-    "lastVerified": "2026-12-18T18:05:18.115Z",
+    "lastChecked": "2026-12-19T21:33:32.705Z",
+    "lastVerified": "2026-12-19T21:33:32.705Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubeshark-kubeshark",
-    "contentHash": "ffaca4be9056b73df048cc8d379240e0f64c234f7340f1e541ba71776f68637e",
+    "contentHash": "6946808180af692e66cdb700a978e09e21450a058a1116185dc3c9d1cdaad19f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7201,12 +7201,12 @@
     "officialUrl": "https://huggingface.co/jialinyyzz/humanizer",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T05:15:23.567Z",
-    "lastVerified": "2026-12-14T05:15:23.567Z",
+    "lastChecked": "2026-12-19T21:33:24.656Z",
+    "lastVerified": "2026-12-19T21:33:24.656Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-jialinyyzz-humanizer",
-    "contentHash": "1749f5f501a961beb58ce0741c9597be2978f82869cde479bf47e3eb91945782",
+    "contentHash": "0d64512960c546dcef09c71321a24d536390102b4d24e848c413ece165014c20",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

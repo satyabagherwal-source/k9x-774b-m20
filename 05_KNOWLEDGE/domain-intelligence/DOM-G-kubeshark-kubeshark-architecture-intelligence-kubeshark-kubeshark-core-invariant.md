@@ -4,24 +4,24 @@
 {
   "source_repository": "kubeshark/kubeshark",
   "source_url": "https://github.com/kubeshark/kubeshark",
-  "source_version": "ff69f27d",
+  "source_version": "47e110e4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T13:47:09.092Z",
+  "timestamp": "2026-12-19T21:33:34.888Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kubeshark-kubeshark",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kubeshark/kubeshark](https://github.com/kubeshark/kubeshark) (Revision: `ff69f27d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T13:47:09.092Z`  
+> **Provenance**: Harvested from [kubeshark/kubeshark](https://github.com/kubeshark/kubeshark) (Revision: `47e110e4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T21:33:34.888Z`  
 > **Learning ID**: `learn-github-kubeshark-kubeshark`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kubeshark/kubeshark:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T13:47:06.782Z  
+> **Harvest Timestamp**: 2026-12-19T21:33:32.705Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-powered network observability for Kubernetes. Indexes L4/L7 traffic with full K8s context, decrypts TLS without keys. Queryable by AI agents via MCP and humans via dashboard.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12181 stars
+- **Stars / Engagement**: 12177 stars
 
 ---
 
@@ -708,282 +708,128 @@ func Diff(a, b []string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ff69f27d` (2026-12-16)
-**Commit Message**: Fix Helm install when KUBECONFIG lists several files (#1972)
+### Incident Patch 1: `47e110e4` (2026-12-19)
+**Commit Message**: cli: update an existing script in place instead of adding a duplicate (#1983)
 
-* Fix Helm install when KUBECONFIG lists several files
+createScript chose the key for a script by walking the scripts map,
+moving the index past every key it saw and setting it back when a title
+matched. Map iteration order is random, so whenever a higher key was
+visited after the matching one, the index moved past the match again and
+the script was stored under a new key, leaving a duplicate in the
+ConfigMap. Scripts titled "New Script" were always written to key 0 and
+replaced whatever was stored there.
 
-Helm's config flags treat the whole kubeconfig value as one file name, so
-a colon-separated KUBECONFIG failed with 'stat ...: no such file or
-directory' during the Helm install step, even though the rest of the CLI
-accepted it. Build the Helm client from the same path list handling the
-Kubernetes provider uses.
+Move the choice into scriptIndex: reuse the lowest key whose title
+matches, otherwise use the key after the highest one in use, and never
+match the "New Script" title.
 
-* Share the kubeconfig loader with Helm and honor the configured context
-
-* Reuse one discovery client and REST mapper per Helm action
-
----------
-
-Co-authored-by: Volodymyr Stoiko <[REDACTED_EMAIL]>
 Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
 
-**File**: `kubernetes/helm/helm.go` (modified, +2/-3)
+**File**: `cmd/scripts.go` (modified, +22/-11)
 ```diff
-@@ -16,7 +16,6 @@ import (
- 	"helm.sh/helm/v3/pkg/cli"
- 	"helm.sh/helm/v3/pkg/downloader"
- 	"helm.sh/helm/v3/pkg/getter"
--	"helm.sh/helm/v3/pkg/kube"
- 	"helm.sh/helm/v3/pkg/registry"
- 	"helm.sh/helm/v3/pkg/release"
- 	"helm.sh/helm/v3/pkg/repo"
-@@ -58,7 +57,7 @@ func parseOCIRef(chartRef string) (string, string, error) {
- func (h *Helm) Install() (rel *release.Release, err error) {
- 	kubeConfigPath := config.Config.KubeConfigPath()
- 	actionConfig := new(action.Configuration)
--	if err = actionConfig.Init(kube.GetConfig(kubeConfigPath, "", h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
-+	if err = actionConfig.Init(newRESTClientGetter(kubeConfigPath, config.Config.Kube.Context, h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
- 		log.Info().Msgf(format, v...)
- 	}); err != nil {
- 		return
-@@ -173,7 +172,7 @@ func (h *Helm) Install() (rel *release.Release, err error) {
- func (h *Helm) Uninstall() (resp *release.UninstallReleaseResponse, err error) {
- 	kubeConfigPath := config.Config.KubeConfigPath()
- 	actionConfig := new(action.Configuration)
--	if err = actionConfig.Init(kube.GetConfig(kubeConfigPath, "", h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
-+	if err = actionConfig.Init(newRESTClientGetter(kubeConfigPath, config.Config.Kube.Context, h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
- 		log.Info().Msgf(format, v...)
- 	}); err != nil {
- 		return
-```
-
-**File**: `kubernetes/helm/kubeconfig.go` (added, +78/-0)
-```diff
-@@ -0,0 +1,78 @@
-+package helm
-+
-+import (
-+	"sync"
-+
-+	"k8s.io/apimachinery/pkg/api/meta"
-+	"k8s.io/client-go/discovery"
-+	"k8s.io/client-go/discovery/cached/memory"
-+	"k8s.io/client-go/rest"
-+	"k8s.io/client-go/restmapper"
-+	"k8s.io/client-go/tools/clientcmd"
-+
-+	"github.com/kubeshark/kubeshark/kubernetes"
-+)
-+
-+// Helm's own config flags read a $KUBECONFIG path list as a single file name.
-+type restClientGetter struct {
-+	loader clientcmd.ClientConfig
-+
-+	mu              sync.Mutex
-+	discoveryClient discovery.CachedDiscoveryInterface
-+	restMapper      meta.RESTMapper
-+}
-+
-+func newRESTClientGetter(kubeConfigPath string, contextName string, namespace string) *restClientGetter {
-+	return &restClientGetter{loader: kubernetes.LoadClientConfig(kubeConfigPath, contextName, namespace)}
-+}
-+
-+func (g *restClientGetter) ToRESTConfig() (*rest.Config, error) {
-+	return g.loader.ClientConfig()
-+}
-+
-+func (g *restClientGetter) ToDiscoveryClient() (discovery.CachedDiscoveryInterface, error) {
-+	g.mu.Lock()
-+	defer g.mu.Unlock()
-+
-+	return g.discoveryClientLocked()
-+}
-+
-+func (g *restClientGetter) discoveryClientLocked() (discovery.CachedDiscoveryInterface, error) {
-+	if g.discoveryClient != nil {
-+		return g.discoveryClient, nil
-+	}
-+
-+	config, err := g.ToRESTConfig()
-+	if err != nil {
-+		return nil, err
-+	}
-+
-+	client, err := discovery.NewDiscoveryClientForConfig(config)
-+	if err != nil {
-+		return nil, err
-+	}
-+
-+	g.discoveryClient = memory.NewMemCacheClient(client)
-+	return g.discoveryClient, nil
-+}
-+
-+func (g *restClientGetter) ToRESTMapper() (meta.RESTMapper, error) {
-+	g.mu.Lock()
-+	defer g.mu.Unlock()
-+
-+	if g.restMapper != nil {
-+		return g.restMapper, nil
-+	}
-+
-+	client, err := g.discoveryClientLocked()
-+	if err != nil {
-+		return nil, err
-+	}
-+
-+	g.restMapper = restmapper.NewDeferredDiscoveryRESTMapper(client)
-+	return g.restMapper, nil
-+}
-+
-+func (g *restClientGetter) ToRawKubeConfigLoader() clientcmd.ClientConfig {
-+	return g.loader
-+}
-```
-
-**File**: `kubernetes/helm/kubeconfig_test.go` (added, +88/-0)
-```diff
-@@ -0,0 +1,88 @@
-+package helm
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"testing"
-+)
-+
-+func writeKubeConfig(t *testing.T, dir string, name string, server string) string {
-+	t.Helper()
-+
-+	content := `apiVersion: v1
-+kind: Config
-+current-context: ` + name + `
-+clusters:
-+- name: ` + name + `
-+  cluster:
-+    server: ` + server + `
-+contexts:
-+- name: ` + name + `
-+  context:
-+    cluster: ` + name + `
-+    user: ` + name + `
-+users:
-+- name: ` + name + `
-+  user:
-+    token: test
-+`
-+	path := filepath.Join(dir, name)
-+	if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	return path
-+}
-+
-+func TestRESTClientGetterMergesMultipleKubeConfigPaths(t *testing.T) {
-+	dir := t.TempDir()
-+	first := writeKubeConfig(t, dir, "first", "https://first.example.com")
-+	second := writeKubeConfig(t, dir, "second", "https://second.example.com")
-+
-+	getter := newRESTClientGetter(first+string(os.PathListSeparator)+second, "", "kubeshark")
-+
-+	rawConfig, err := getter.ToRawKubeConfigLoader().RawConfig()
-+	if err != nil {
-+		t.Fatalf("expected a list of kubeconfig paths to load: %v", err)
-+	}
-+	for _, name := range []string{"first", "second"} {
-+		if _, ok := rawConfig.Contexts[name]; !ok {
-+			t.Errorf("expected context %q from the merged kubeconfig files", name)
+@@ -88,6 +88,27 @@ func runScripts() {
+ 
+ }
+ 
++// scriptIndex returns the key to store a script titled title under: the key of
++// the existing script with that title, so that syncing updates it in place, or
++// otherwise the key after the highest one in use. A script titled "New Script"
++// is never matched against existing ones and always gets a fresh key.
++func scriptIndex(scripts map[int64]misc.ConfigMapScript, title string) int64 {
++	var next, match int64
++	found := false
++	for i, v := range scripts {
++		if i >= next {
++			next = i + 1
++		}
++		if title != "New Script" && v.Title == title && (!found || i < match) {
++			match, found = i, true
 +		}
 +	}
-+
-+	restConfig, err := getter.ToRESTConfig()
-+	if err != nil {
-+		t.Fatalf("expected a REST config from the merged kubeconfig files: %v", err)
++	if found {
++		return match
 +	}
-+	if restConfig.Host != "https://first.example.com" {
-+		t.Errorf("expected the first file's current context, got host %q", restConfig.Host)
-+	}
++	return next
 +}
 +
-+func TestRESTClientGetterUsesConfiguredContext(t *testing.T) {
-+	dir := t.TempDir()
-+	first := writeKubeConfig(t, dir, "first", "https://first.example.com")
-+	second := writeKubeConfig(t, dir, "second", "https://second.example.com")
-+
-+	restConfig, err := newRESTClientGetter(first+string(os.PathListSeparator)+second, "second", "kubeshark").ToRESTConfig()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if restConfig.Host != "https://second.example.com" {
-+		t.Errorf("expected the configured context's cluster, got host %q", restConfig.Host)
-+	}
-+}
-+
-+func TestRESTClientGetterUsesNamespace(t *testing.T) {
-+	dir := t.TempDir()
-+	path := writeKubeConfig(t, dir, "only", "https://only.example.com")
-+
-+	namespace, _, err := newRESTClientGetter(path, "", "kubeshark").ToRawKubeConfigLoader().Namespace()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if namespace != "kubeshark" {
-+		t.Errorf("expected namespace %q, got %q", "kubeshark", namespace)
-+	}
-+}
+ func createScript(provider *kubernetes.Provider, script misc.ConfigMapScript) (index int64, err error) {
+ 	const maxRetries = 5
+ 	var scripts map[int64]misc.ConfigMapScript
+@@ -98,17 +119,7 @@ func createScript(provider *kubernetes.Provider, script misc.ConfigMapScript) (i
+ 			return
+ 		}
+ 		script.Active = kubernetes.IsActiveScript(provider, script.Title)
+-		index = 0
+-		if script.Title != "New Script" {
+-			for i, v := range scripts {
+-				if index <= i {
+-					index = i + 1
+-				}
+-				if v.Title == script.Title {
+-					index = int64(i)
+-				}
+-			}
+-		}
++		index = scriptIndex(scripts, script.Title)
+ 		scripts[index] = script
+ 
+ 		log.Info().Str("title", script.Title).Bool("Active", script.Active).Int64("Index", index).Msg("Creating script")
 ```
 
-**File**: `kubernetes/provider.go` (modified, +4/-3)
+**File**: `cmd/scripts_test.go` (added, +42/-0)
 ```diff
-@@ -21,6 +21,7 @@ import (
- 	_ "k8s.io/client-go/plugin/pkg/client/auth"
- 	"k8s.io/client-go/rest"
- 	"k8s.io/client-go/tools/clientcmd"
-+	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
- 
- 	"github.com/kubeshark/kubeshark/config"
- 	"github.com/kubeshark/kubeshark/misc"
-@@ -37,7 +38,7 @@ type Provider struct {
- }
- 
- func NewProvider(kubeConfigPath string, contextName string) (*Provider, error) {
--	kubernetesConfig := loadKubernetesConfiguration(kubeConfigPath, contextName)
-+	kubernetesConfig := LoadClientConfig(kubeConfigPath, contextName, "")
- 	restClientConfig, err := kubernetesConfig.ClientConfig()
- 	if err != nil {
- 		if clientcmd.IsEmptyConfig(err) {
-@@ -270,19 +271,19 @@ func ValidateKubernetesVersion(serverVersionSemVer *semver.SemVersion) error {
- 	return nil
- }
- 
--func loadKubernetesConfiguration(kubeConfigPath string, context string) clientcmd.ClientConfig {
-+func LoadClientConfig(kubeConfigPath string, contextName string, namespace string) clientcmd.ClientConfig {
- 	configPathList := filepath.SplitList(kubeConfigPath)
- 	configLoadingRules := &clientcmd.ClientConfigLoadingRules{}
- 	if len(configPathList) <= 1 {
- 		configLoadingRules.ExplicitPath = kubeConfigPath
- 	} else {
- 		configLoadingRules.Precedence = configPathList
- 	}
--	contextName := context
- 	return clientcmd.NewNonInteractiveDeferredLoadingClientConfig(
- 		configLoadingRules,
- 		&clientcmd.ConfigOverrides{
- 			CurrentContext: contextName,
-+			Context:        clientcmdapi.Context{Namespace: namespace},
- 		},
- 	)
- }
+@@ -0,0 +1,42 @@
++package cmd
++
++import (
++	"testing"
++
++	"github.com/kubeshark/kubeshark/misc"
++)
++
++func TestScriptIndex(t *testing.T) {
++	scripts := map[int64]misc.ConfigMapScript{
++		0: {Title: "alpha"},
++		1: {Title: "beta"},
++		2: {Title: "gamma"},
++	}
++
++	tests := []struct {
++		name    string
++		scripts map[int64]misc.ConfigMapScript
++		title   string
++		want    int64
++	}{
++		{"no scripts yet", map[int64]misc.ConfigMapScript{}, "alpha", 0},
++		{"existing title at the lowest key", scripts, "alpha", 0},
++		{"existing title in the middle", scripts, "beta", 1},
++		{"existing title at the highest key", scripts, "gamma", 2},
++		{"new title goes after the highest key", scripts, "delta", 3},
++		{"deleted scripts leave a gap", map[int64]misc.ConfigMapScript{0: {Title: "alpha"}, 4: {Title: "beta"}}, "delta", 5},
++		{"placeholder title is never matched", map[int64]misc.ConfigMapScript{0: {Title: "New Script"}, 1: {Title: "beta"}}, "New Script", 2},
++		{"duplicate titles resolve to the lowest key", map[int64]misc.ConfigMapScript{3: {Title: "alpha"}, 1: {Title: "alpha"}, 2: {Title: "beta"}}, "alpha", 1},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			// Map iteration order is random, so repeat to catch order-dependent results.
++			for range 50 {
++				if got := scriptIndex(tt.scripts, tt.title); got != tt.want {
++					t.Fatalf("scriptIndex(%q) = %d, want %d", tt.title, got, tt.want)
++				}
++			}
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #1994** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
 - **PR #1992** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
-- **PR #1978** (2026-10-21): :bookmark: Release v53.6.0 (@corest)
-- **PR #1977** (2026-10-15): Expose the snapshot S3 skip TLS verification flag in the chart and CLI config (@corest)
-- **PR #1976** (2026-10-15): Document the trace log level and the identity data it emits (@corest)
-- **PR #1973** (2026-10-07): :bookmark: Release v53.5.0 (@corest)
+- **PR #1983** (2026-12-19): cli: update an existing script in place instead of adding a duplicate (@harshit3355)
+- **PR #1982** (2026-12-18): Bump klauspost/compress and grpc for security fixes (@corest)
+- **PR #1980** (2026-12-17): helm: default PVC volumeMode to Filesystem (@sarankumar1325)
+- **PR #1979** (2026-12-17): Fix dead install script and doc links (@sarankumar1325)
 
 ---
 
@@ -1003,34 +849,62 @@ Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Helm install when KUBECONFIG lists several files
+## X. cli: update an existing script in place instead of adding a duplicate
 
 **RULE**:
-When implementing operations in `kubernetes/helm/helm.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/scripts.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ff69f27d`: Helm install when KUBECONFIG lists several files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47e110e4`: cli: update an existing script in place instead of adding a duplicate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `kubernetes/helm/helm.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/scripts.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if err = actionConfig.Init(newRESTClientGetter(kubeConfigPath, config.Config.Kube.Context, h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
-	if err = actionConfig.Init(newRESTClientGetter(kubeConfigPath, config.Config.Kube.Context, h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
+// scriptIndex returns the key to store a script titled title under: the key of
+// the existing script with that title, so that syncing updates it in place, or
+// otherwise the key after the highest one in use. A script titled "New Script"
+// is never matched against existing ones and always gets a fresh key.
+func scriptIndex(scripts map[int64]misc.ConfigMapScript, title string) int64 {
+	var next, match int64
+	found := false
+	for i, v := range scripts {
+		if i >= next {
+			next = i + 1
+		}
+		if title != "New Script" && v.Title == title && (!found || i < match) {
+			match, found = i, true
+		}
+	}
+	if found {
+		return match
+	}
+	return next
+}
+
+		index = scriptIndex(scripts, script.Title)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"helm.sh/helm/v3/pkg/kube"
-	if err = actionConfig.Init(kube.GetConfig(kubeConfigPath, "", h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
-	if err = actionConfig.Init(kube.GetConfig(kubeConfigPath, "", h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
+		index = 0
+		if script.Title != "New Script" {
+			for i, v := range scripts {
+				if index <= i {
+					index = i + 1
+				}
+				if v.Title == script.Title {
+					index = int64(i)
+				}
+			}
+		}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ff69f27d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47e110e4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

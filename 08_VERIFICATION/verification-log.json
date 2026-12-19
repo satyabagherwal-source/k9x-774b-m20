@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-UET2",
-    "timestamp": "2026-12-18T00:50:15.542Z",
-    "repository": "inclusionAI/Ming-Image-0.2-Design",
-    "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
-    "contentHash": "f75fb62cca5f554ad80a4cd5b1f97d4f1fc5b03911ff1b8b11e1ffb63e3e1d6b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-UNNJ",
-    "timestamp": "2026-12-18T00:50:27.007Z",
-    "repository": "TableProApp/TablePro",
-    "learningId": "learn-github-tableproapp-tablepro",
-    "contentHash": "e351e1cad58c74582b91e4fc39a63e34def16664f73945cb58f148d3d71f86f2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-UQQ9",
     "timestamp": "2026-12-18T00:50:30.993Z",
     "repository": "volcengine/OpenViking",
@@ -7490,6 +7460,36 @@
     "repository": "react/react-native",
     "learningId": "learn-github-react-react-native",
     "contentHash": "7fb633c87a13229ea127e0258da285aefd24c28bcf4020801ffb94154cedacce",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-OZJA",
+    "timestamp": "2026-12-19T21:33:25.606Z",
+    "repository": "jialinyyzz/humanizer",
+    "learningId": "learn-huggingface-jialinyyzz-humanizer",
+    "contentHash": "0d64512960c546dcef09c71321a24d536390102b4d24e848c413ece165014c20",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-P6EB",
+    "timestamp": "2026-12-19T21:33:34.499Z",
+    "repository": "kubeshark/kubeshark",
+    "learningId": "learn-github-kubeshark-kubeshark",
+    "contentHash": "6946808180af692e66cdb700a978e09e21450a058a1116185dc3c9d1cdaad19f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

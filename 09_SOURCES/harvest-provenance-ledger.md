@@ -20477,3 +20477,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-19T21:21:19.318Z |
 | `learn-github-flox-flox` | `https://github.com/flox/flox` | `bf16f1b8` | Multi-dimensional audit evidence | 2026-12-19T21:21:20.675Z |
 | `learn-github-react-react-native` | `https://github.com/react/react-native` | `5ada800f` | Multi-dimensional audit evidence | 2026-12-19T21:21:26.849Z |
+| `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-19T21:33:25.612Z |
+| `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `47e110e4` | Multi-dimensional audit evidence | 2026-12-19T21:33:34.506Z |

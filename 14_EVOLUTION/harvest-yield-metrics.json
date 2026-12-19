@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T21:21:26.855Z",
-  "total_cycles_completed": 19211,
-  "total_learnings_persisted": 19211,
-  "total_rules_promoted": 16276,
+  "last_updated": "2026-12-19T21:33:34.512Z",
+  "total_cycles_completed": 19213,
+  "total_learnings_persisted": 19213,
+  "total_rules_promoted": 16277,
   "history": [
-    {
-      "timestamp": "2026-12-19T03:48:51.249Z",
-      "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T03:49:04.317Z",
-      "repository": "microsoft/Security-101",
-      "learningId": "learn-github-microsoft-security-101",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T04:02:21.701Z",
       "repository": "PSRben/VisionHOPE",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-19T21:21:26.855Z",
       "repository": "react/react-native",
       "learningId": "learn-github-react-react-native",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T21:33:25.625Z",
+      "repository": "jialinyyzz/humanizer",
+      "learningId": "learn-huggingface-jialinyyzz-humanizer",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T21:33:34.512Z",
+      "repository": "kubeshark/kubeshark",
+      "learningId": "learn-github-kubeshark-kubeshark",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
