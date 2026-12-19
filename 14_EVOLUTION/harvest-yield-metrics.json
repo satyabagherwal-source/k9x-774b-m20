@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T05:29:29.725Z",
-  "total_cycles_completed": 19035,
-  "total_learnings_persisted": 19035,
-  "total_rules_promoted": 16128,
+  "last_updated": "2026-12-19T05:40:08.551Z",
+  "total_cycles_completed": 19038,
+  "total_learnings_persisted": 19038,
+  "total_rules_promoted": 16130,
   "history": [
-    {
-      "timestamp": "2026-12-18T12:26:20.952Z",
-      "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
-      "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T12:26:34.521Z",
-      "repository": "pinecone-io/examples",
-      "learningId": "learn-github-pinecone-io-examples",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T13:01:20.526Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T13:02:57.849Z",
       "repository": "Blackfrost-AI/Cyber-Frost-35B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-19T05:29:29.725Z",
       "repository": "duckdb/duckdb",
       "learningId": "learn-github-duckdb-duckdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T05:39:53.094Z",
+      "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T05:39:55.785Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T05:40:08.551Z",
+      "repository": "ClickHouse/ClickHouse",
+      "learningId": "learn-github-clickhouse-clickhouse",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

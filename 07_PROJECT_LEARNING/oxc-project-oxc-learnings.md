@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source**: github ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
-> **Source Version**: `fdb3a8b2`  
+> **Source Version**: `9c2aca20`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T14:47:09.594Z  
+> **Timestamp**: 2026-12-19T05:39:54.276Z  
 > **Learning ID**: `learn-github-oxc-project-oxc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T14:47:09.588Z  
+> **Harvest Timestamp**: 2026-12-19T05:39:54.272Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23874 stars
+- **Stars / Engagement**: 23913 stars
 
 ---
 
@@ -1067,14 +1067,14 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31564** (2026-12-17): **perf(parser): benchmark compiler-vectorized scans and grammar fast paths together**
-  *Symptoms*: The individual parser PRs only measure part of the proposed changes. This temporary draft measures the combined effect on the five full-parser benchmarks in CodSpeed. Please leave it unmerged.  This combines the compiler-vectorized scans for identifiers, strings, JSX text and whitespace with the 4 KiB keyword table and masked loads, a shared loop for member access and calls, and a direct path for TypeScript type references. The new scans use ordinary Rust with no handwritten SIMD intrinsics.  ### Example  Input in `example.ts` · [Parser playground](https://playground.oxc.rs/?t=ast&options=%7B%22parser%22%3A%7B%22extension%22%3A%22ts%22%7D%7D&code=const+label%3A+string+%3D+store.items.get%28%22active%22%29%3F.label+%3F%3F+%22none%22%3B%0A)  ```ts const label: string = store.items.get("active")?.label ?? "none"; ```  Before output on `d22b64a`  ```text Parsed Successfully. ```  After output on `bd24304`  ```text Parsed Successfully. ```  I ran `cargo run --locked -q -p oxc_parser --example parser -- example.ts` on both revisions. Neither produced a diagnostic, and the output with `--estree` was byte-identical. The playground runs the released Oxc version.  ### Performance  The same parser changes reduced native parse time by 10.38% across 25 files locally, measured against `10e2c84` on x86-64. That figure is the geometric mean of per-file median time ratios over 20 paired rounds. The hosted comparison here is against current main. The metric of interest is the `parser[...]` CPU
-  **Post-Mortem & Fix Analysis**:
-  > <!-- seabed-report --> ## Seabed instruction counts  **Merging #31564 will regress 9 benchmarks.**  ### amd64  Measured [`bd24304`](https://github.com/oxc-project/oxc/commit/bd243049eff0db975828f0c086c4ba4e79270abf) merged into [`d22b64a`](https://github.com/oxc-project/oxc/commit/d22b64ade429fc06f786aedc0c5d78bd51023cc7).<br> Baseline: [`d22b64a`](https://github.com/oxc-project/oxc/commit/d22b64ade429fc06f786aedc0c5d78bd51023cc7).<br> Geometric mean: +0.93% across 86 benchmarks.  | Benchmark | Baseline | Measured | Change | | --- | ---: | ---: | ---: | | `lexer/kitchen-sink.tsx` | 9,585,974 | 11,409,368 | **+19.02%** | | `lexer/react.development.js` | 667,559 | 756,879 | **+13.38%** | | `lexer/RadixUIAdoptionSection.jsx` | 25,131 | 28,282 | **+12.54%** | | `lexer/App.tsx` | 4,156,241 | 4,649,592 | **+11.87%** | | `lexer/binder.ts` | 1,666,843 | 1,821,252 | **+9.26%** | | `parser/react.development.js` | 1,698,778 | 1,777,812 | **+4.65%** | | `parser/kitchen-sink.tsx` | 29,915,414 | 31,
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **degrade performance by 1.27%** > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by January 17, 2027 to keep using CodSpeed.   <details> <summary><b>2 warnings</b></summary>  > :warning: **3 benchmarks with a significant change ran on different hardware** > > Their base and head results were measured on machines with a different CPU, core count or memory, so the changes might not come from the code. Run base and head on the same runner type. > > [Learn more about Macro Runners](https://codspeed.io/docs/features/macro-runners?utm_source=github&utm_medium
+- **Issue #31651** (2026-12-18): **fix(linter/typescript/explicit-module-boundary-types): skip template tags and interpolations**
+  *Symptoms*: Oxlint required explicit parameter and return types on callbacks passed to styled-components through template interpolations.  ### Example  Input:  ```ts import styled from 'styled-components';  export const Button = styled.button<{ $size: 'sm' | 'md' }>`   padding: ${({ $size }) => ($size === 'sm' ? '4px' : '8px')}; `; ```  Before  ```text x typescript(explicit-module-boundary-types): Missing argument type on function x typescript(explicit-module-boundary-types): Missing return type on function Found 0 warnings and 2 errors. ```  After  ```text Found 0 warnings and 0 errors. ```  The rule now skips both the tag and its interpolations, as well as interpolations in plain templates. This matches `@typescript-eslint/explicit-module-boundary-types` 8.76.0 even when the tag is an inline function. Exported functions that return templates still require explicit types.  Fixes #31068 
 
-- **Issue #31561** (2026-12-17): **perf(parser): scan ASCII letters in identifiers 16 bytes at a time**
-  *Symptoms*: The lexer does a table lookup and a conditional jump for each byte after the first letter of an identifier. For `ApplicationStatus`, that means 16 separate letter checks.  This change lets LLVM check all 16 letters together. The Rust loop folds ASCII case and builds a bit mask. The existing table checks the first non-letter so digits, `_` and `$` can still continue the identifier. **Full-parser time fell by 5.12% across Oxc’s five Criterion fixtures** on the x86-64 machine tested.  The loop requires 17 readable bytes so that even a full chunk of letters leaves one byte for the table lookup. Short tails use the scalar loop. Targets without SSE2, NEON or SIMD128 also use the scalar loop. Otherwise, building the mask could require 16 scalar checks even for a one-letter name. Long runs of digits or underscores can still advance just one byte per iteration.  ### Full-parser measurements  Each run compares this branch alone with its base (`10e2c84`). Negative values mean less time per parse.  | Input | Criterion (6 pairs) | Standalone (24 pairs) | |---|---:|---:| | `RadixUIAdoptionSection.jsx` | -2.49% | -0.05% | | `react.development.js` | -6.82% | -3.39% | | `App.tsx` | -1.07% | -6.65% | | `binder.ts` | -8.62% | -11.28% | | `kitchen-sink.tsx` | -6.37% | -5.92% | | **Geometric mean, five files** | **-5.12%** | **-5.53%** |  The 95% paired bootstrap interval for Criterion was -9.42% to -1.89%. Across all 25 files in the standalone run, 22 took less time. The geome
+- **Issue #31650** (2026-12-18): **fix(parser): treat default-exported function signatures as value exports**
+  *Symptoms*: A missing function body made `module.staticExports` report a default export as type-only. The same signature in a named export was already a value. This affected both declaration files and overload signatures.  ### Example  Input (`test.d.ts`)  ```ts export default function g(): void; export function k(): void; ```  Before output (`isType` flags in source order)  ```json [true, false] ```  After output  ```json [false, false] ```  Default functions now follow the same `declare` check as named functions. Default interfaces remain type-only.   Fixes #31574 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"d77cdf77df1fa554f57135c61a7e793665f39fcd","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-18T23:38:57.373329Z">2026-12-18T23:38:57.373329Z</relative-time> | `d77cdf7` | Draft marked ready |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as rea
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** <kbd><b>NEW</b></kbd> <sub>This report is also available as an interactive artifact: <a href="https://github.com/oxc-project/oxc/pull/31650/artifacts/1">open it in the Artifacts tab</a> (turn on <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts">Pull Request Artifacts</a> first).</sub>  > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by January 17, 2027 to keep using CodSpeed.    `✅ 82` untouched benchmarks   `⏩ 28` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>codex/fix-31574-de
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1091,747 +1091,489 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cae87aea` (2026-12-17)
-**Commit Message**: fix(formatter): defer own-line comments in a nested conditional's dropped alternate parens (#31540)
-
-An own-line comment inside the dropped parens of a nested conditional's
-alternate panics the formatter (`byte range starts at 22 but ends at
-16`). It happens for a nested consequent, a nested test, and nested TS
-conditional types alike.
-
-### Example
-
-Input ([playground for this
-example](https://playground.oxc.rs/?t=formatter&options=%7B%22run%22%3A%7B%22formatter%22%3Atrue%7D%7D&code=a+%3F+%28b+%3F+c+%3A+%28d%0A%2F%2F+c%0A%29%29+%3A+e%3B%0A&formatterPanels=output);
-playground.oxc.rs runs the released version, so it still shows the
-panic):
-
-```js
-a ? (b ? c : (d
-// c
-)) : e;
-```
-
-Before output:
-
-```text
-thread 'main' panicked at crates/oxc_formatter_core/src/source/text.rs:49:19:
-byte range starts at 22 but ends at 16
-```
-
-After output:
-
-```js
-a
-  ? b
-    ? c
-    : d
-  : // c
-    e;
-```
-
-### Cause
-
-The inner conditional's span ends after the alternate's closing `)`, so
-the comment sits inside it. The inner node's trailing pass deliberately
-defers the own-line comment to the next leading pass. But the
-conditional's own `format_trailing_comments` (used after the test and
-the consequent
-
-**File**: `crates/oxc_formatter/DIVERGENCES.md` (modified, +3/-1)
-```diff
-@@ -421,7 +421,7 @@ Prettier attaches the comment as the next statement's leading and measures its b
- ## paren-comment-fixpoint
- 
- - Why: invariant (prettier/prettier#19893, prettier/prettier#19894, prettier/prettier#19930, prettier/prettier#19956)
--- Pin: `tests/fixtures/ts/semicolons/trailing-comments-parens.ts`, `tests/fixtures/ts/semicolons/trailing-comments-class-members.ts`, `tests/fixtures/js/sequence-expression/leading-comment-in-first-element-parens.js`
-+- Pin: `tests/fixtures/ts/semicolons/trailing-comments-parens.ts`, `tests/fixtures/ts/semicolons/trailing-comments-class-members.ts`, `tests/fixtures/js/sequence-expression/leading-comment-in-first-element-parens.js`, `tests/fixtures/js/conditional/alternate-paren-comment.js`, `tests/fixtures/ts/conditional-type/alternate-paren-comment.ts`
- 
- Comment placements printing Prettier's second-pass fixpoint directly, where the pin's output is not a fixpoint:
- 
-@@ -451,6 +451,8 @@ const arrowPlainBody = (a) => b /* c3 */;
- - A class member's same-line comment moves even when an own-line comment sits between it and the `;` (the pinned Prettier cancels the move on its first pass, then moves on its second — the `dmixed` pin); the own-line one defers to the next element, like statements
-   - Prettier 3.10 pulls that own-line comment onto the next member's line (`/* own line */ e = 5;`), changing its line
- - A comment inside a sequence's parenthesized first element leads the sequence, outside the formatter-added parens
-+- An own-line comment in a nested conditional's dropped alternate parens is deferred to what follows, as without the parens (`a ? (b ? c : (d` + break + `// c` + break + `)) : e` -> `: // c` + break + `e`)
-+  - Prettier's first pass keeps it own-line under the alternate, before the outer `:`
- 
- A known issue (AGENTS.md "Known issues"), shared with upstream: whether these parens survive is a group-fit decision, unknowable when the content end is chosen, so the comment settles only on the second pass when they end up dropped — a short JSX arrow body (`x = (a) => (<div /> /* c */)`), or a `;`-less return argument whose parenthesized binary fits flat (the `asiReturn` pin).
- 
-```
-
-**File**: `crates/oxc_formatter/src/utils/conditional.rs` (modified, +11/-2)
-```diff
-@@ -135,8 +135,17 @@ fn format_trailing_comments<'a>(
-             //   |        |        |
-             //   |        |        |
-             //  these are the gaps between comments
--            // If this comment is in a new line, we stop here and return the comments before this comment
--            if source_text.contains_newline_between(start, comment.span.start) {
-+            // If this comment is in a new line, we stop here and return the comments before this comment.
-+            // A comment starting before `start` is in the preceding node's dropped parens,
-+            // an own-line one its trailing pass deferred, so keep deferring it:
-+            // ```js
-+            // a ? (b ? c : (d
-+            // // comment
-+            // )) : e;
-+            // ```
-+            if comment.span.start < start
-+                || source_text.contains_newline_between(start, comment.span.start)
-+            {
-                 return &comments[..index];
-             }
-             // If this comment is a line comment or an end of line comment, so we stop here and return the comments with this comment
-```
-
-**File**: `crates/oxc_formatter/tests/fixtures/js/conditional/alternate-paren-comment.js` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+// An own-line comment in a nested conditional's dropped alternate parens
-+// is deferred to what follows, as without the parens
-+a ? (b ? c : (d
-+// c
-+)) : e;
-+
-+(a ? b : (c
-+// c
-+)) ? d : e;
-```
-
-**File**: `crates/oxc_formatter/tests/fixtures/js/conditional/alternate-paren-comment.js.snap` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+---
-+source: crates/oxc_formatter/tests/fixtures/mod.rs
-+---
-+==================== Input ====================
-+// An own-line comment in a nested conditional's dropped alternate parens
-+// is deferred to what follows, as without the parens
-+a ? (b ? c : (d
-+// c
-+)) : e;
-+
-+(a ? b : (c
-+// c
-+)) ? d : e;
-+
-+==================== Output ====================
-+------------------
-+{ printWidth: 80 }
-+------------------
-+// An own-line comment in a nested conditional's dropped alternate parens
-+// is deferred to what follows, as without the parens
-+a
-+  ? b
-+    ? c
-+    : d
-+  : // c
-+    e;
-+
-+(a ? b : c)
-+  ? // c
-+    d
-+  : e;
-+
-+-------------------
-+{ printWidth: 100 }
-+-------------------
-+// An own-line comment in a nested conditional's dropped alternate parens
-+// is deferred to what follows, as without the parens
-+a
-+  ? b
-+    ? c
-+    : d
-+  : // c
-+    e;
-+
-+(a ? b : c)
-+  ? // c
-+    d
-+  : e;
-+
-+===================== End =====================
-```
-
-**File**: `crates/oxc_formatter/tests/fixtures/ts/conditional-type/alternate-paren-comment.ts` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+// An own-line comment in a nested conditional type's dropped false type parens
-+// is deferred to what follows, as without the parens
-+type A = X extends Y ? (B extends C ? D : (E
-+// c
-+)) : G;
-+
-+type B = A extends (B extends C ? D : (E
-+// c
-+)) ? F : G;
-```
-
-**File**: `crates/oxc_formatter/tests/fixtures/ts/conditional-type/alternate-paren-comment.ts.snap` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+---
-+source: crates/oxc_formatter/tests/fixtures/mod.rs
-+---
-+==================== Input ====================
-+// An own-line comment in a nested conditional type's dropped false type parens
-+// is deferred to what follows, as without the parens
-+type A = X extends Y ? (B extends C ? D : (E
-+// c
-+)) : G;
-+
-+type B = A extends (B extends C ? D : (E
-+// c
-+)) ? F : G;
-+
-+==================== Output ====================
-+------------------
-+{ printWidth: 80 }
-+------------------
-+// An own-line comment in a nested conditional type's dropped false type parens
-+// is deferred to what follows, as without the parens
-+type A = X extends Y
-+  ? B extends C
-+    ? D
-+    : E
-+  : // c
-+    G;
-+
-+type B = A extends (B extends C ? D : E)
-+  ? // c
-+    F
-+  : G;
-+
-+-------------------
-+{ printWidth: 100 }
-+-------------------
-+// An own-line comment in a nested conditional type's dropped false type parens
-+// is deferred to what follows, as without the parens
-+type A = X extends Y
-+  ? B extends C
-+    ? D
-+    : E
-+  : // c
-+    G;
-+
-+type B = A extends (B extends C ? D : E)
-+  ? // c
-+    F
-+  : G;
-+
-+===================== End =====================
-```
-
----
-
-### Incident Patch 2: `53d5596b` (2026-12-17)
-**Commit Message**: fix(minifier): escape control characters in rebuilt template raw text (#31548)
+### Incident Patch 1: `13a56048` (2026-12-18)
+**Commit Message**: fix(minifier): record a change when marking `new RegExp` or `new ArrayBuffer` pure (#31462)
 
 <!-- claude-projects-attribution: {"github_login":"Dunqing"} -->
+_Requested by **Dunqing** · [project
+thread](https://claude.ai/code/project/chan_01W9AY21FEWcBbb9DtKdaJ2Y?thread=cmsg_01W9AY21FEWcBbb9DtKdaJ2YMCLxMepjcWDMpWMpkgiK4W)_
 
-Fixes #31471. Supersedes #31474, which escapes NUL only.
-
-Since #27940, the minifier rebuilds the raw text of a template literal
-with substitutions from its cooked value. That escaper only handled
-backslashes, backticks, `\r`, `${`, and lone surrogates, so NUL, BEL,
-backspace, vertical tab, form feed, ESC, NBSP, U+2028, and U+2029 came
-out as raw characters. A raw NUL truncates the output for consumers that
-read it as a C string, such as React Native on iOS reading a Metro
-bundle. 0.161.0 kept the escapes, and codegen still escapes all of these
-in string literals.
+Normalize's `ArrayBuffer`/`RegExp` branch set `new_expr.pure` without
+calling `ctx.notice_change()`. When that was the only change in a
+peephole pass, the fixed-point loop stopped without revisiting the tree.
+Every other branch that sets `pure` already records the change.
 
 ### Example
 
-Input ([playground for the NUL
-line](https://playground.oxc.rs/?t=codegen&options=%7B%22run%22%3A%7B%22compress%22%3Atrue%7D%7D&code=f%3Da%3D%3E%60%24%7Ba%7D%5C0%24%7Ba%7D%60),
-which runs the released version):
-
 ```js
-export const key = (a, b) => `${a}\0${b}`;
-export const sep = (a) => `${a}\v\u001b\u2028${a}`;
+export function create() { var f = 'x'; var r = new RegExp(f); function run(node) { if (r.test(node)) y(); } return run; }
 ```
 
-Before output (`cargo run -p oxc_minifier --example minifier`, raw bytes
-shown as `<NUL>`, `<VT>`, `<ESC>`, `<LS>`):
+Pass one inlines `f`, and pass two marks `new RegExp('x')` pure. Before
+this change the run stopped after pass two (1 iteration reported). Now
+pass three runs and finds nothing (2 iterations), which
+`regexp_marked_pure_requests_another_pass` checks.
 
-```text
-export const key = (a, b)
+Output does not change: the side-effect analysis already treats `new
+RegExp('x')` and `new ArrayBuffer(n)` as pure through its known-globals
+table, and the flag was set either way. Monitor Oxc's corpus 
 
-**File**: `crates/oxc_minifier/src/peephole/replace_known_methods.rs` (modified, +31/-2)
+**File**: `crates/oxc_minifier/src/peephole/normalize.rs` (modified, +4/-2)
 ```diff
-@@ -513,11 +513,19 @@ impl<'a> PeepholeOptimizations {
-         Str::from(raw.into_str())
-     }
- 
-+    /// Characters other than `$` that [`Self::template_literal_raw_pieces`] escapes.
-+    const TEMPLATE_LITERAL_ESCAPED_CHARS: [char; 12] = [
-+        '\\', '`', '\r', '\0', '\x07', '\x08', '\x0B', '\x0C', '\x1B', '\u{A0}', '\u{2028}',
-+        '\u{2029}',
-+    ];
-+
-     /// Escape a string value as template literal raw text.
--    /// Raw text is source, so a lone surrogate is written as a `\u` escape.
-+    /// Raw text is source, so it is escaped as `oxc_codegen` escapes a string literal:
-+    /// a lone surrogate is written as a `\u` escape, and control and line separator
-+    /// characters are escaped rather than written raw.
-     pub fn escape_string_for_template_literal(value: JSStr<'a>) -> Cow<'a, str> {
-         if let Some(s) = value.as_str()
--            && !s.contains(['\\', '`', '\r'])
-+            && !s.contains(Self::TEMPLATE_LITERAL_ESCAPED_CHARS)
-             && !s.contains("${")
-         {
-             return Cow::Borrowed(s);
-@@ -561,6 +569,27 @@ impl<'a> PeepholeOptimizations {
-                 Some('\\') => Some("\\\\"),
-                 Some('`') => Some("\\`"),
-                 Some('\r') => Some("\\r"),
-+                // A raw NUL truncates the output for consumers that read it as a C string.
-+                // A digit after `\0` would form a legacy octal escape, which is a syntax error
-+                // in a template literal, so `\x00` keeps the digit separate.
-+                Some('\0') => {
-+                    if chars
-+                        .peek()
-+                        .is_some_and(|next| next.to_char().is_some_and(|c| c.is_ascii_digit()))
-+                    {
-+                        Some("\\x00")
-+                    } else {
-+                        Some("\\0")
-+                    }
+@@ -519,8 +519,10 @@ impl<'a> Normalize {
+                 {
+                     return;
+                 }
+-                new_expr.pure =
+-                    is_pure_global_constructor(ident.name.as_str(), &new_expr.arguments, ctx);
++                if is_pure_global_constructor(ident.name.as_str(), &new_expr.arguments, ctx) {
++                    new_expr.pure = true;
++                    ctx.notice_change();
 +                }
-+                Some('\x07') => Some("\\x07"),
-+                Some('\x08') => Some("\\b"),
-+                Some('\x0B') => Some("\\v"),
-+                Some('\x0C') => Some("\\f"),
-+                Some('\x1B') => Some("\\x1B"),
-+                Some('\u{A0}') => Some("\\xA0"),
-+                Some('\u{2028}') => Some("\\u2028"),
-+                Some('\u{2029}') => Some("\\u2029"),
-                 Some('$') if chars.peek().is_some_and(|&next| next == '{') => Some("\\$"),
-                 _ => None,
-             };
+                 return;
+             }
+             // Typed arrays allocate a zeroed buffer and run no user code when the
 ```
 
-**File**: `crates/oxc_minifier/tests/peephole/fold_constants.rs` (modified, +17/-9)
+**File**: `crates/oxc_minifier/tests/peephole/dead_code_elimination.rs` (modified, +11/-0)
 ```diff
-@@ -1629,7 +1629,7 @@ fn test_inline_nested_template_literals() {
-     fold_same("tag`a${`b${c}d`}e`");
-     fold(r"`$${`{${a}`}`", r"`$\{${a}`");
-     fold(r"`${`${a}$`}{b`", r"`${a}$\{b`");
--    fold(r"`\0${`1${a}`}`", "`\x001${a}`");
-+    fold(r"`\0${`1${a}`}`", r"`\x001${a}`");
-     fold(r"`a${`b${c}$`}${`{${d}e`}f`", r"`ab${c}$\{${d}ef`");
-     test(
-         r"function f() { let y; y = 'Q'; return `\u0061${`b${y}c`}\u0064` }",
-@@ -1676,12 +1676,12 @@ fn template_joins_preserve_raw_boundaries() {
-     fold(r#"x = `$${"{a}\uD800"}${z}`"#, r"x = `$\{a}\ud800${z}`");
-     fold(r#"x = `$${""}{a}${z}`"#, r"x = `$\{a}${z}`");
-     fold(r"x = `${z}$` + `{a}${w}`", r"x = `${z}$\{a}${w}`");
--    fold(r#"x = `${z}\0` + "1\uD800""#, "x = `${z}\x001\\ud800`");
--    fold(r"x = `${z}\0` + `1${w}`", "x = `${z}\x001${w}`");
--    fold(r#"x = `${z}\0${""}1${w}`"#, "x = `${z}\x001${w}`");
-+    fold(r#"x = `${z}\0` + "1\uD800""#, r"x = `${z}\x001\ud800`");
-+    fold(r"x = `${z}\0` + `1${w}`", r"x = `${z}\x001${w}`");
-+    fold(r#"x = `${z}\0${""}1${w}`"#, r"x = `${z}\x001${w}`");
-     // An escaped backslash followed by zero is not a null escape.
-     fold(r#"x = `${z}\\0` + "1\uD800""#, r"x = `${z}\\01\ud800`");
--    fold(r#"x = `${z}\\\0` + "1\uD800""#, "x = `${z}\\\\\x001\\ud800`");
-+    fold(r#"x = `${z}\\\0` + "1\uD800""#, r"x = `${z}\\\x001\ud800`");
-     // Removing an unnecessary dollar escape before the join must still preserve the boundary.
-     fold(r#"x = `${z}\$` + "{a}\uD800""#, r"x = `${z}$\{a}\ud800`");
+@@ -1302,3 +1302,14 @@ fn dce_keeps_redundant_trailing_return() {
+         "export function f(x) { if (x) try { return a(); } catch { return null; } return null; }",
+     );
  }
-@@ -1778,10 +1778,18 @@ fn test_unescape_dynamic_template_literals() {
-     fold(r"`${x}\uD83D\uDE80`", "`${x}🚀`");
-     fold(r"`${x}\u0024\u007By\u007D\u0060\u005C`", r"`${x}\${y}\`\\`");
-     fold(r"`${f()}\$\u0024`", "`${f()}$$`");
--    // NUL is written raw, so a following digit cannot form a legacy octal escape.
--    fold(r"`${x}\u000D\u0000`", "`${x}\\r\0`");
--    fold(r"`${x}\u00000`", "`${x}\x000`");
--    fold(r"`${x}\0${y}`", "`${x}\0${y}`");
-+    // NUL is escaped, as `\x00` before a digit so that no legacy octal escape forms.
-+    fold(r"`${x}\u000D\u0000`", r"`${x}\r\0`");
-+    fold(r"`${x}\u00000`", r"`${x}\x000`");
-+    fold(r"`${x}\u0000${y}`", r"`${x}\0${y}`");
-+    fold_same(r"`${x}\0${y}`");
-+    fold_same(r"`${x}\x001${y}`");
-+    // Other characters that codegen escapes in a string literal are escaped too.
-+    fold(r"`${x}\u0007\u0008\u000B\u000C\u001B${y}`", r"`${x}\x07\b\v\f\x1B${y}`");
-+    fold(r"`${x}\u{A0}\u{2028}\u{2029}${y}`", r"`${x}\xA0\u2028\u2029${y}`");
-+    fold_same(r"`${x}\xA0\u2028\u2029${y}`");
-+    // A newline and a tab stay raw.
-+    fold(r"`${x}\u000A\u0009${y}`", "`${x}\n\t${y}`");
-     fold(r"`${x}\uD800\u0061\uDC00`", r"`${x}\ud800a\udc00`");
-     fold_same(r"`${x}\uD800`");
-     fold_same(r"`${x}\uDC00`");
-```
-
-**File**: `tasks/minsize/minsize.snap` (modified, +1/-1)
-```diff
-@@ -22,5 +22,5 @@ Original    | Minified    | Gzip        | Brotli      | Iterations  | File
- 
- 6.69 MB     | 2,116,894 B | 451,251 B   | 354,288 B   |           3 | antd.js
- 
--10.95 MB    | 3,282,565 B | 837,529 B   | 627,613 B   |           4 | typescript.js
-+10.95 MB    | 3,282,567 B | 837,523 B   | 627,387 B   |           4 | typescript.js
- 
++
++#[test]
++fn regexp_marked_pure_requests_another_pass() {
++    // Pass one inlines `f`, pass two marks `new RegExp('x')` pure, and pass
++    // three finds nothing.
++    test_with_iterations(
++        "export function create() { var f = 'x'; var r = new RegExp(f); function run(node) { if (r.test(node)) y(); } return run; }",
++        "export function create() { var r = /* @__PURE__ */ new RegExp('x'); function run(node) { if (r.test(node)) y(); } return run; }",
++        2,
++    );
++}
 ```
 
 ---
 
-### Incident Patch 3: `e66a51b8` (2026-12-17)
-**Commit Message**: fix(oxfmt): keep `.editorconfig` `max_line_length` in `--migrate prettier` (#31537)
+### Incident Patch 2: `4b6ce9c0` (2026-12-18)
+**Commit Message**: fix(parser): reject misplaced import and export declarations in TypeScript (#31649)
 
-Fixes #31504, closes #31506
-
-When the Prettier config omits `printWidth`, `oxfmt --migrate prettier`
-always wrote `"printWidth": 80` to keep Prettier's default.
-But Prettier falls back to `.editorconfig`'s `max_line_length` in that
-case, and Oxfmt also reads `.editorconfig` only for unset options. So
-the pinned `80` silently overrode the editorconfig value after
-migration.
-
-Now the migration asks the bundled Prettier (`resolveConfig()` with
-`editorconfig: true` vs `false`) whether `.editorconfig` decides
-`printWidth`, and leaves it unset if so.
+The parser skipped placement checks for every TypeScript file, so it
+accepted static imports and exports inside blocks and function bodies.
 
 ### Example
 
-Input:
+Input
 
-```ini
-# .editorconfig
-root = true
-
-[*]
-max_line_length = 120
+```ts
+{ export {} }
+function f() { import x from 'y'; }
 ```
 
-```json
-// .prettierrc
-{ "semi": false }
-```
-
-Command: `oxfmt --migrate prettier`
-
-Before output:
+Before
 
 ```text
-Please review:
-  - "printWidth" is not set in Prettier config, defaulting to 80 (Oxfmt default: 100)
+Parsed Successfully.
 ```
 
-```json
-{
-  "semi": false,
-  "printWidth": 80,
-  "sortPackageJson": false,
-  "ignorePatterns": []
-}
-```
-
-After output:
+After
 
 ```text
-Please review:
-  - "printWidth" is not set in Prettier config, leaving it unset since Prettier uses `.editorconfig`'s `max_line_length
+  x 'export statement' declaration can only be used at the top level of
+  | a module
+   ,-[1:3]
+ 1 | { export {} }
+   :   ^^^^^^
+ 2 | function f() { import x from 'y'; }
+   `----
 
-**File**: `.agents/skills/migrate-oxfmt/SKILL.md` (modified, +1/-1)
-```diff
-@@ -94,7 +94,7 @@ After migration, review the generated `.oxfmtrc.json` for these key differences:
- 
- ### printWidth
- 
--Prettier and Biome default is 80, Oxfmt default is 100. The migration tool sets `printWidth: 80` if not specified in your source config. Decide whether to keep 80 or adopt 100.
-+Prettier and Biome default is 80, Oxfmt default is 100. The migration tool sets `printWidth: 80` if not specified in your source config, unless Prettier would use `.editorconfig`'s `max_line_length` instead (then it is left unset, so Oxfmt also reads it from `.editorconfig`). Decide whether to keep 80 or adopt 100.
- 
- ### Unsupported Options (Prettier only)
- 
+
+  x 'import statement' declaration can only be used at the top level of
+  | a module
+   ,-[2:16]
+ 1 | { export {} }
+ 2 | function f() { import x from 'y'; }
+   :                ^^^^^^
+   `----
+
+Parsed with Errors.
 ```
 
-**File**: `apps/oxfmt/src-js/cli/migration/migrate-prettier.ts` (modified, +33/-4)
+The TypeScript exemption now applies only to the script/module check. An
+explicit statement context distinguishes declarations directly inside a
+namespace or ambient module from those in nested blocks. Local `export {
+x }` remains allowed in namespaces.
+
+Five more TypeScript conformance cases now report the expected errors.
+No positive cases regressed.
+
+Fixes #31611
+
+**File**: `crates/oxc_parser/src/context.rs` (modified, +5/-1)
 ```diff
-@@ -57,11 +57,18 @@ export async function runMigratePrettier() {
+@@ -179,6 +179,10 @@ pub enum StatementContext {
+     /// Direct child of `Program`.
+     /// Unlike `Context::TopLevel`, this excludes blocks and other nested statements.
+     Program,
++    /// Direct child of an internal `namespace N` or `module N`.
++    TSNamespace,
++    /// Direct child of an external module or `declare global`.
++    TSModule,
+     StatementList,
+     If,
+     Label,
+@@ -190,7 +194,7 @@ pub enum StatementContext {
  
-   // `printWidth` has different default between Prettier and Oxfmt.
-   // Oxfmt default is 100, Prettier default is 80.
-+  // But Prettier uses `.editorconfig`'s `max_line_length` if any, and so does Oxfmt only when unset.
-   if (typeof oxfmtrc.printWidth !== "number") {
--    warnings.push(
--      `"printWidth" is not set in Prettier config, defaulting to 80 (Oxfmt default: 100)`,
--    );
--    oxfmtrc.printWidth = 80;
-+    if (await editorconfigSetsPrintWidth(cwd)) {
-+      warnings.push(
-+        `"printWidth" is not set in Prettier config, leaving it unset since Prettier uses \`.editorconfig\`'s \`max_line_length\` instead`,
-+      );
-+    } else {
-+      warnings.push(
-+        `"printWidth" is not set in Prettier config, defaulting to 80 (Oxfmt default: 100)`,
-+      );
-+      oxfmtrc.printWidth = 80;
-+    }
-   }
-   // `sortPackageJson` is enabled by default in Oxfmt, but Prettier does not have this.
-   // Only enable if `prettier-plugin-packagejson` is used.
-@@ -222,6 +229,28 @@ async function importJson(path: string) {
-   return (await import(pathToFileURL(path).href, { with: { type: "json" } })).default;
+ impl StatementContext {
+     pub(crate) fn is_single_statement(self) -> bool {
+-        !matches!(self, Self::Program | Self::StatementList)
++        !matches!(self, Self::Program | Self::TSNamespace | Self::TSModule | Self::StatementList)
+     }
  }
  
-+// Ask Prettier, to follow its `.editorconfig` handling as-is.
-+// - An extension-less path does not match `[*.ext]` sections, close to Oxfmt's root `[*]` section
-+// - Compare with `editorconfig: false`, not to mistake `overrides` matching the path for it
-+// NOTE: This relies on the bundled Prettier.
-+// If it is not bundled anymore, resolve the user's one via `createRequire(cwd)` instead.
-+async function editorconfigSetsPrintWidth(cwd: string): Promise<boolean> {
-+  try {
-+    const { resolveConfig } = await import("prettier");
-+    const path = join(cwd, "__oxfmt_migrate__");
-+    const [withEditorconfig, withoutEditorconfig] = await Promise.all([
-+      resolveConfig(path, { editorconfig: true }),
-+      resolveConfig(path, { editorconfig: false }),
-+    ]);
-+    return withEditorconfig?.printWidth !== withoutEditorconfig?.printWidth;
-+  } catch (err) {
-+    warnings.push(
-+      `Failed to check \`.editorconfig\` for "printWidth": ${err instanceof Error ? err.message : String(err)}`,
-+    );
-+    return false;
-+  }
-+}
+```
+
+**File**: `crates/oxc_parser/src/js/function.rs` (modified, +1/-1)
+```diff
+@@ -46,7 +46,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+ 
+         let (directives, statements) =
+             self.context(Context::Return, Context::TopLevel | Context::Decorator, |p| {
+-                p.parse_directives_and_statements(/* in_ts_namespace_body */ false)
++                p.parse_directives_and_statements(StatementContext::StatementList)
+             });
+ 
+         self.state.cover_depth = cover_depth;
+```
+
+**File**: `crates/oxc_parser/src/js/module.rs` (modified, +12/-7)
+```diff
+@@ -435,16 +435,21 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+ 
+     /// Check the parse goal and placement of the `import` / `export` declaration at the current token.
+     pub(crate) fn check_module_declaration(&mut self, stmt_ctx: StatementContext) {
+-        // TypeScript cannot tell script from module by syntax,
+-        // and permits module declarations in namespaces and ambient modules.
+-        if self.is_ts {
+-            return;
+-        }
+         let statement = if self.at(Kind::Import) { "import statement" } else { "export statement" };
+         let span = self.cur_token().span();
+-        if stmt_ctx != StatementContext::Program {
++        if !matches!(
++            stmt_ctx,
++            StatementContext::Program | StatementContext::TSNamespace | StatementContext::TSModule
++        ) {
+             self.error(diagnostics::top_level(statement, span));
+-        } else if self.source_type.is_script() || self.source_type.is_commonjs() {
++            return;
++        }
 +
- async function resolvePrettierIgnore(cwd: string) {
-   const ignores = [];
++        // TypeScript cannot tell script from module by syntax.
++        if self.is_ts {
++            return;
++        }
++        if self.source_type.is_script() || self.source_type.is_commonjs() {
+             self.error(diagnostics::module_code(statement, span));
+         } else if self.source_type.is_unambiguous()
+             && !self.module_record_builder.has_module_syntax()
+```
+
+**File**: `crates/oxc_parser/src/js/statement.rs` (modified, +3/-4)
+```diff
+@@ -35,13 +35,12 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+     ///     `StatementList`[?Yield, ?Await, ?Return] `StatementListItem`[?Yield, ?Await, ?Return]
+     pub(crate) fn parse_directives_and_statements(
+         &mut self,
+-        in_ts_namespace_body: bool,
++        stmt_ctx: StatementContext,
+     ) -> (ArenaVec<'a, Directive<'a>>, ArenaVec<'a, Statement<'a>>) {
+         let mut directives = ArenaVec::new_in(self);
+ 
+-        let is_top_level = self.ctx.has_top_level();
+-        let stmt_ctx =
+-            if is_top_level { StatementContext::Program } else { StatementContext::StatementList };
++        let is_top_level = stmt_ctx == StatementContext::Program;
++        let in_ts_namespace_body = stmt_ctx == StatementContext::TSNamespace;
+         let is_ambient_block = (is_top_level || in_ts_namespace_body) && self.ctx.has_ambient();
+         let mut reported_ambient_statement = false;
  
 ```
 
-**File**: `apps/oxfmt/test/cli/migrate_prettier/0.snap.md` (modified, +12/-0)
+**File**: `crates/oxc_parser/src/lib.rs` (modified, +1/-1)
 ```diff
-@@ -8,6 +8,7 @@ oxfmt --migrate prettier
- ## File tree
- ```
- - fixtures/
-+  - .editorconfig
-   - already_exists/
-     - .oxfmtrc.json
-   - already_exists_ts/
-@@ -19,6 +20,15 @@ oxfmt --migrate prettier
-     - .prettierrc
-   - default_printwidth/
-     - .prettierrc
-+  - editorconfig_off/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_root_section/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_section_only/
-+    - .editorconfig
-+    - .prettierrc
-   - js_config/
-     - prettier.config.mjs
-   - json5_config/
-@@ -27,6 +37,8 @@ oxfmt --migrate prettier
-     - .gitkeep
-   - overrides_json/
-     - .prettierrc.json
-+  - overrides_printwidth_star/
-+    - .prettierrc
-   - package_json_shared/
-     - package.json
-     - shared.json
+@@ -1104,7 +1104,7 @@ impl<'a, C: ParserConfig> ParserImpl<'a, C> {
+         let hashbang = self.parse_hashbang();
+         self.ctx |= Context::TopLevel;
+         let (directives, statements) =
+-            self.parse_directives_and_statements(/* in_ts_namespace_body */ false);
++            self.parse_directives_and_statements(StatementContext::Program);
+ 
+         let span = Span::new(0, self.source_text.len() as u32);
+         Program::new(
 ```
 
-**File**: `apps/oxfmt/test/cli/migrate_prettier/1.snap.md` (modified, +12/-0)
+**File**: `crates/oxc_parser/src/ts/statement.rs` (modified, +7/-10)
 ```diff
-@@ -8,6 +8,7 @@ oxfmt --migrate prettier
- ## File tree
- ```
- - fixtures/
-+  - .editorconfig
-   - already_exists/ <CWD>
-     - .oxfmtrc.json
-   - already_exists_ts/
-@@ -19,6 +20,15 @@ oxfmt --migrate prettier
-     - .prettierrc
-   - default_printwidth/
-     - .prettierrc
-+  - editorconfig_off/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_root_section/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_section_only/
-+    - .editorconfig
-+    - .prettierrc
-   - js_config/
-     - prettier.config.mjs
-   - json5_config/
-@@ -27,6 +37,8 @@ oxfmt --migrate prettier
-     - .gitkeep
-   - overrides_json/
-     - .prettierrc.json
-+  - overrides_printwidth_star/
-+    - .prettierrc
-   - package_json_shared/
-     - package.json
-     - shared.json
+@@ -537,7 +537,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+             self.eat(Kind::With).then(|| self.parse_ts_module_declaration_attributes());
+         let body = if self.at(Kind::LCurly) {
+             // External module body (`declare module "x" {}`); `import`/`export` are allowed here.
+-            let block = self.parse_ts_module_block(/* in_ts_namespace_body */ false);
++            let block = self.parse_ts_module_block(StatementContext::TSModule);
+             Some(self.alloc(block))
+         } else {
+             self.asi();
+@@ -611,9 +611,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+ 
+     /// Validate a statement that appears directly in an *internal* namespace body
+     /// (`namespace N {}` / `module N {}`). Module-referencing `import`/`export` forms are not
+-    /// permitted there. Called inline from `parse_statement_list_item` while `Context::TsNamespace`
+-    /// is set, so the body is never iterated a second time. External modules
+-    /// (`declare module "x" {}`) never set the flag, so they remain unrestricted.
++    /// permitted there. External modules (`declare module "x" {}`) remain unrestricted.
+     pub(crate) fn check_namespace_body_statement(&mut self, stmt: &Statement<'a>) {
+         match stmt {
+             Statement::ExportDefaultDeclaration(decl) => {
+@@ -660,13 +658,12 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+         }
+     }
+ 
+-    fn parse_ts_module_block(&mut self, in_ts_namespace_body: bool) -> TSModuleBlock<'a> {
++    fn parse_ts_module_block(&mut self, stmt_ctx: StatementContext) -> TSModuleBlock<'a> {
+         let start = self.cur_start();
+         self.expect(Kind::LCurly);
+         // Remove TopLevel context for module block
+-        let (directives, statements) = self.context_remove(Context::TopLevel, |p| {
+-            p.parse_directives_and_statements(in_ts_namespace_body)
+-        });
++        let (directives, statements) =
++            self.context_remove(Context::TopLevel, |p| p.parse_directives_and_statements(stmt_ctx));
+         self.expect(Kind::RCurly);
+         TSModuleBlock::new(self.end_span(start), directives, statements, self)
+     }
+@@ -692,7 +689,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+         } else {
+             // Internal namespace body — validate each statement inline as it is parsed
+             // (see `check_namespace_body_statement`), avoiding a second pass over the body.
+-            let block = self.parse_ts_module_block(/* in_ts_namespace_body */ true);
++            let block = self.parse_ts_module_block(StatementContext::TSNamespace);
+             TSNamespaceDeclarationBody::TSModuleBlock(self.alloc(block))
+         };
+         self.verify_modifiers(
+@@ -720,7 +717,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+         self.expect(Kind::Global);
+         let keyword_span = self.end_span(keyword_start);
+ 
+-        let body = self.parse_ts_module_block(/* in_ts_namespace_body */ false);
++        let body = self.parse_ts_module_block(StatementContext::TSModule);
+ 
+         self.verify_modifiers(
+             modifiers,
 ```
 
-**File**: `apps/oxfmt/test/cli/migrate_prettier/10.snap.md` (modified, +12/-0)
+**File**: `tasks/coverage/snapshots/parser_typescript.snap` (modified, +469/-11)
 ```diff
-@@ -8,6 +8,7 @@ oxfmt --migrate prettier
- ## File tree
- ```
- - fixtures/
-+  - .editorconfig
-   - already_exists/
-     - .oxfmtrc.json
-   - already_exists_ts/
-@@ -19,6 +20,15 @@ oxfmt --migrate prettier
-     - .prettierrc
-   - default_printwidth/
-     - .prettierrc
-+  - editorconfig_off/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_root_section/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_section_only/
-+    - .editorconfig
-+    - .prettierrc
-   - js_config/
-     - prettier.config.mjs
-   - json5_config/
-@@ -27,6 +37,8 @@ oxfmt --migrate prettier
-     - .gitkeep
-   - overrides_json/
-     - .prettierrc.json
-+  - overrides_printwidth_star/
-+    - .prettierrc
-   - package_json_shared/
-     - package.json
-     - shared.json
+@@ -3,7 +3,7 @@ commit: 9cb19ed1
+ parser_typescript Summary:
+ AST Parsed     : 10152/10158 (99.94%)
+ Positive Passed: 10140/10158 (99.82%)
+-Negative Passed: 1741/2832 (61.48%)
++Negative Passed: 1746/2832 (61.65%)
+ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/FunctionDeclaration3.ts
+ 
+ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/FunctionDeclaration4.ts
+@@ -734,8 +734,6 @@ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler
+ 
+ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/moduleAugmentationsImports4.ts
+ 
+-Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/moduleDeclarationsInNonScopeBlock.ts
+-
+ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/moduleExportsSelfReferenceCircularity.ts
+ 
+ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/moduleKeywordDeprecated.ts
+@@ -1008,8 +1006,6 @@ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler
+ 
+ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/typeOfEnumAndVarRedeclarations.ts
+ 
+-Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/typeOnlyExportAsIfBody.ts
+-
+ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/typeParameterExplicitlyExtendsAny.ts
+ 
+ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/typeParameterWithInvalidConstraintType.ts
+@@ -1874,12 +1870,6 @@ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conforma
+ 
+ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserCommaInTypeMemberList2.ts
+ 
+-Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserModifierOnStatementInBlock1.ts
+-
+-Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserModifierOnStatementInBlock3.ts
+-
+-Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserModifierOnStatementInBlock4.ts
+-
+ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/FunctionDeclarations/parserFunctionDeclaration3.ts
+ 
+ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/FunctionDeclarations/parserFunctionDeclaration4.ts
+@@ -6212,6 +6202,14 @@ Expect to Parse: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/
+    ·                         ──────────
+    ╰────
+ 
++  × 'export statement' declaration can only be used at the top level of a module
++   ╭─[typescript/tsc/testdata/tests/cases/compiler/declarationEmitInvalidExport.ts:2:3]
++ 1 │ if (false) {
++ 2 │   export var myClass = 0;
++   ·   ──────
++ 3 │ }
++   ╰────
++
+   × Unexpected token
+    ╭─[typescript/tsc/testdata/tests/cases/compiler/declarationEmitInvalidExport.ts:5:1]
+  4 │ export type MyClass = typeof myClass;
+@@ -8263,6 +8261,13 @@ Expect to Parse: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/
+  8 │ }
+    ╰────
+ 
++  × 'export statement' declaration can only be used at the top level of a module
++   ╭─[typescript/tsc/testdata/tests/cases/compiler/exportInFunction.ts:2:5]
++ 1 │ function f() {
++ 2 │     export = 0;
++   ·     ──────
++   ╰────
++
+   × Expected `}` but found `EOF`
+    ╭─[typescript/tsc/testdata/tests/cases/compiler/exportInFunction.ts:2:16]
+  1 │ function f() {
+@@ -8833,6 +8838,14 @@ Expect to Parse: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/
+  3 │    export function f() { }
+    ╰────
+ 
++  × 'export statement' declaration can only be used at the top level of a module
++   ╭─[typescript/tsc/testdata/tests/cases/compiler/functionsWithModifiersInBlocks1.ts:3:4]
++ 2 │    declare function f() { }
++ 3 │    export function f() { }
++   ·    ──────
++ 4 │    declare export function f() { }
++   ╰────
++
+   × TS(1029): 'export' modifier must precede 'declare' modifier.
+    ╭─[typescript/tsc/testdata/tests/cases/compiler/functionsWithModifiersInBlocks1.ts:4:12]
+  3 │    export function f() { }
+@@ -10756,6 +10769,46 @@ Expect to Parse: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/
+  3 │         interface Array<T> { x }
+    ╰────
+ 
++  × 'export statement' declaration can only be used at the top level of a module
++   ╭─[typescript/tsc/testdata/tests/cases/compiler/moduleDeclarationsInNonScopeBlock.ts:2:5]
++ 1 │ {
++ 2 │     export { a } from "exportNamed";
++   ·     ──────
++ 3 │     export * from "exportStar";
++   ╰────
++
++  × 'export statement' declaration can only be used at the top level of a module
++   ╭─[typescript/tsc/testdata/tests/cases/compiler/moduleDeclarationsInNonScopeBlock.ts:3:5]
++ 2 │     export { a } from "exportNamed";
++ 3
 ```
 
-**File**: `apps/oxfmt/test/cli/migrate_prettier/11.snap.md` (modified, +12/-0)
+---
+
+### Incident Patch 3: `2f1d600c` (2026-12-18)
+**Commit Message**: fix(transformer/typescript): keep decorated field key IDs on emitted assignments (#31646)
+
+When TypeScript lowers a decorated field to an assignment, it keeps a
+temporary declaration for legacy decorators. The original key stays on
+that declaration, so its `NodeId` disappears when the transformer
+removes the placeholder. That loses the owner of `/* @__KEY__ */` in
+#31578.
+
+Give the placeholder a copy and move the original key to the emitted
+assignment. Declarations that survive still keep their original key.
+
+The printer on `main` uses source positions. I compared its output
+before and after this change for computed instance, computed static and
+literal keys. The JavaScript was byte-identical, with each annotation
+printed once on its assignment.
+
+**File**: `crates/oxc_transformer/src/typescript/class.rs` (modified, +13/-11)
 ```diff
-@@ -8,6 +8,7 @@ oxfmt --migrate prettier
- ## File tree
- ```
- - fixtures/
-+  - .editorconfig
-   - already_exists/
-     - .oxfmtrc.json
-   - already_exists_ts/
-@@ -19,6 +20,15 @@ oxfmt --migrate prettier
-     - .prettierrc
-   - default_printwidth/
-     - .prettierrc
-+  - editorconfig_off/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_root_section/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_section_only/
-+    - .editorconfig
-+    - .prettierrc
-   - js_config/
-     - prettier.config.mjs
-   - json5_config/
-@@ -27,6 +37,8 @@ oxfmt --migrate prettier
-     - .gitkeep
-   - overrides_json/
-     - .prettierrc.json
-+  - overrides_printwidth_star/
-+    - .prettierrc
-   - package_json_shared/
-     - package.json
-     - shared.json
+@@ -638,10 +638,11 @@ impl<'a> TypeScript<'a> {
+             | PropertyKey::StaticBigIntLiteral(_) => {
+                 // `class C { 'x' = true; 123 = false; }`
+                 let new_key = if keep_key {
+-                    // Keep the original key in the kept declaration, rather than leaving
+-                    // the `NullLiteral` dummy from `take_in`, which would create a `null` property.
+-                    // A literal key is side-effect free, so the copy can be used in the assignment.
+-                    take_literal_property_key(&mut key.clone_in(ctx.allocator()), ctx)
++                    let mut assignment_key = key.clone_in(ctx.allocator());
++                    if declaration == Declaration::Placeholder {
++                        std::mem::swap(key, &mut assignment_key);
++                    }
++                    take_literal_property_key(&mut assignment_key, ctx)
+                 } else {
+                     take_literal_property_key(key, ctx)
+                 }
+@@ -678,13 +679,14 @@ impl<'a> TypeScript<'a> {
+                         }
+                     }
+                 } else if keep_key {
+-                    // Keep the original key in the kept declaration, rather than leaving
+-                    // the `NullLiteral` dummy from `take_in`, which would create a `null` property.
+-                    // The key is side-effect free here, so it can be duplicated without a temp var.
+-                    let (original_key, new_key) =
+-                        duplicate_expression(key.take_in(ctx), false, ctx);
+-                    *key = original_key;
+-                    new_key
++                    let (original, copy) = duplicate_expression(key.take_in(ctx), false, ctx);
++                    if declaration == Declaration::Placeholder {
++                        *key = copy;
++                        original
++                    } else {
++                        *key = original;
++                        copy
++                    }
+                 } else {
+                     key.take_in(ctx)
+                 };
 ```
 
-**File**: `apps/oxfmt/test/cli/migrate_prettier/12.snap.md` (modified, +12/-0)
+**File**: `crates/oxc_transformer/tests/integrations/comments.rs` (modified, +18/-0)
 ```diff
-@@ -8,6 +8,7 @@ oxfmt --migrate prettier
- ## File tree
- ```
- - fixtures/
-+  - .editorconfig
-   - already_exists/
-     - .oxfmtrc.json
-   - already_exists_ts/
-@@ -19,6 +20,15 @@ oxfmt --migrate prettier
-     - .prettierrc
-   - default_printwidth/
-     - .prettierrc
-+  - editorconfig_off/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_root_section/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_section_only/
-+    - .editorconfig
-+    - .prettierrc
-   - js_config/
-     - prettier.config.mjs
-   - json5_config/
-@@ -27,6 +37,8 @@ oxfmt --migrate prettier
-     - .gitkeep
-   - overrides_json/ <CWD>
-     - .prettierrc.json
-+  - overrides_printwidth_star/
-+    - .prettierrc
-   - package_json_shared/
-     - package.json
-     - shared.json
-```
-
-**File**: `apps/oxfmt/test/cli/migrate_prettier/13.snap.md` (modified, +12/-0)
-```diff
-@@ -8,6 +8,7 @@ oxfmt --migrate prettier
- ## File tree
- ```
- - fixtures/
-+  - .editorconfig
-   - already_exists/
-     - .oxfmtrc.json
-   - already_exists_ts/
-@@ -19,6 +20,15 @@ oxfmt --migrate prettier
-     - .prettierrc
-   - default_printwidth/
-     - .prettierrc
-+  - editorconfig_off/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_root_section/
-+    - .editorconfig
-+    - .prettierrc
-+  - editorconfig_section_only/
-+    - .editorconfig
-+    - .prettierrc
-   - js_config/
-     - prettier.config.mjs
-   - json5_config/ <CWD>
-@@ -27,6 +37,8 @@ oxfmt --migrate prettier
-     - .gitkeep
-   - overrides_json/
-     - .prettierrc.json
-+  - overrides_printwidth_star/
-+    - .prettierrc
-   - package_json_shared/
-     - package.json
-     - shared.json
+@@ -27,6 +27,24 @@ fn preserve_file_coverage_comment_when_typescript_import_is_removed() {
+     }
+ }
+ 
++#[test]
++fn decorated_field_assignments_keep_property_key_annotations() {
++    let mut options = TransformOptions::default();
++    options.decorator.legacy = true;
++    options.assumptions.set_public_class_fields = true;
++    options.typescript.remove_class_fields_without_initializer = true;
++    let source = "class Foo {
++        @dec [/* @__KEY__ */ 'field'] = null;
++        @dec static [/* @__KEY__ */ 'shared'] = null;
++        @dec /* @__KEY__ */ 'literal' = null;
++    }";
++    let output = test_with_source_type(source, SourceType::ts(), &options).unwrap();
++    assert!(output.contains("this[/* @__KEY__ */ 'field'] = null;"), "{output}");
++    assert!(output.contains("this[/* @__KEY__ */ 'shared'] = null;"), "{output}");
++    assert!(output.contains("this[/* @__KEY__ */ 'literal'] = null;"), "{output}");
++    assert_eq!(output.matches("@__KEY__").count(), 3);
++}
++
+ #[test]
+ fn lowered_class_field_keeps_trailing_function_comment_inside_call() {
+     // The lowered `_defineProperty(...)` call reuses the field's span. Without a `;` after the
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31564** (closed): perf(parser): benchmark compiler-vectorized scans and grammar fast paths together (@camc314)
-- **PR #31561** (2026-12-17): perf(parser): scan ASCII letters in identifiers 16 bytes at a time (@camc314)
-- **PR #31559** (closed): feat(minifier): replace `includes` on one- and two-element arrays with comparisons (@camc314)
-- **PR #31558** (2026-12-17): chore(formatter_htmlish): bump `oxc-htmlish-parser` to 0.0.21 (@leaysgur)
-- **PR #31557** (2026-12-17): feat(minifier): inline single-use arrow initializers at call sites (@camc314)
-- **PR #31555** (2026-12-17): feat(minifier): fold constant `String.prototype.includes` calls (@camc314)
+- **PR #31651** (2026-12-18): fix(linter/typescript/explicit-module-boundary-types): skip template tags and interpolations (@camc314)
+- **PR #31650** (2026-12-18): fix(parser): treat default-exported function signatures as value exports (@camc314)
+- **PR #31649** (2026-12-18): fix(parser): reject misplaced import and export declarations in TypeScript (@camc314)
+- **PR #31648** (2026-12-18): chore(deps): bump .node-version to 26.15.1 (@camc314)
+- **PR #31646** (2026-12-18): fix(transformer/typescript): keep decorated field key IDs on emitted assignments (@camc314)
+- **PR #31641** (2026-12-18): perf(transformer): skip expression entry hooks for unaffected nodes (@camc314)
 
 ---
 
@@ -1851,30 +1593,32 @@ Please review:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. formatter): defer own-line comments in a nested conditional's dropped alternate 
+## X. minifier): record a change when marking `new RegExp` or `new ArrayBuffer` pure
 
 **RULE**:
-When implementing operations in `crates/oxc_formatter/DIVERGENCES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/oxc_minifier/src/peephole/normalize.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cae87aea`: formatter): defer own-line comments in a nested conditional's dropped alternate parens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13a56048`: minifier): record a change when marking `new RegExp` or `new ArrayBuffer` pure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_formatter/DIVERGENCES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_minifier/src/peephole/normalize.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Pin: `tests/fixtures/ts/semicolons/trailing-comments-parens.ts`, `tests/fixtures/ts/semicolons/trailing-comments-class-members.ts`, `tests/fixtures/js/sequence-expression/leading-comment-in-first-element-parens.js`, `tests/fixtures/js/conditional/alternate-paren-comment.js`, `tests/fixtures/ts/conditional-type/alternate-paren-comment.ts`
-- An own-line comment in a nested conditional's dropped alternate parens is deferred to what follows, as without the parens (`a ? (b ? c : (d` + break + `// c` + break + `)) : e` -> `: // c` + break + `e`)
-  - Prettier's first pass keeps it own-line under the alternate, before the outer `:`
+                if is_pure_global_constructor(ident.name.as_str(), &new_expr.arguments, ctx) {
+                    new_expr.pure = true;
+                    ctx.notice_change();
+                }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Pin: `tests/fixtures/ts/semicolons/trailing-comments-parens.ts`, `tests/fixtures/ts/semicolons/trailing-comments-class-members.ts`, `tests/fixtures/js/sequence-expression/leading-comment-in-first-element-parens.js`
+                new_expr.pure =
+                    is_pure_global_constructor(ident.name.as_str(), &new_expr.arguments, ctx);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cae87aea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13a56048` are properly handled with clean fallback behavior.

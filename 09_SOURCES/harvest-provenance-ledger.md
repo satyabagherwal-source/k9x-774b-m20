@@ -20276,3 +20276,7 @@ Every entry in this ledger must capture:
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `7d3e4496` | Multi-dimensional audit evidence | 2026-12-19T05:29:17.617Z |
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `667936cc` | Multi-dimensional audit evidence | 2026-12-19T05:29:26.769Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `7a68f047` | Multi-dimensional audit evidence | 2026-12-19T05:29:29.718Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-19T05:39:53.081Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `9c2aca20` | Multi-dimensional audit evidence | 2026-12-19T05:39:55.779Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `1f744884` | Multi-dimensional audit evidence | 2026-12-19T05:40:08.545Z |
+| `learn-dom-l-2e1648bd` | `project://clickhouse-clickhouse` | `1f744884` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md` | 2026-12-19T05:40:43.173Z |

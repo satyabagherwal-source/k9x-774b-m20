@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-BZ6Z",
-    "timestamp": "2026-12-17T11:04:06.635Z",
-    "repository": "risingwavelabs/risingwave",
-    "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "437f47a43daa31dcb1814c7cf8f13305a69aaa3c9ae51317d2c6bfbe6234d73f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-5YLK",
-    "timestamp": "2026-12-17T11:27:25.544Z",
-    "repository": "maxwell-model/Maxwell-V1-Flash",
-    "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
-    "contentHash": "b07673c11404a1ecb6bb3e0d93c3e7248624355025f9160c8242b2ad464f759c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-QL91",
-    "timestamp": "2026-12-17T11:43:28.021Z",
-    "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
-    "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
-    "contentHash": "a3bc0198b990419a7e3377745de0da846159f5cdae62bcccf401a053ecd3ace6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-QMVP",
     "timestamp": "2026-12-17T11:43:30.133Z",
     "repository": "zenbu-labs/terminal-browser",
@@ -7490,6 +7445,51 @@
     "repository": "duckdb/duckdb",
     "learningId": "learn-github-duckdb-duckdb",
     "contentHash": "5f171b00ac97d51521dbe35cbad342cb383d2259010eea5a989b8ff10e553607",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-MQ20",
+    "timestamp": "2026-12-19T05:39:53.064Z",
+    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+    "contentHash": "e9f83c594043f25519408593a8466e5b0fb1d1dc391132aabf17b69a40679951",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-MS5B",
+    "timestamp": "2026-12-19T05:39:55.775Z",
+    "repository": "oxc-project/oxc",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "9cf72dfdb4913f27071aa71eee73f12e509c7a0e432796aaa7492c4d3131144b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-N1ZX",
+    "timestamp": "2026-12-19T05:40:08.541Z",
+    "repository": "ClickHouse/ClickHouse",
+    "learningId": "learn-github-clickhouse-clickhouse",
+    "contentHash": "2c0ec7f351a38935eb3f941f0effb55c814fff87baf0b4f3d358c665d72cdcac",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

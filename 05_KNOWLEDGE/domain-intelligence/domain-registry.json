@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T05:29:41.499Z",
-  "total_records": 4423,
+  "last_updated": "2026-12-19T05:40:44.748Z",
+  "total_records": 4424,
   "domains": {
     "A": {
       "total": 51,
@@ -4408,7 +4408,7 @@
       ]
     },
     "L": {
-      "total": 74,
+      "total": 75,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4483,7 +4483,8 @@
         "DOM-L-FBA709ED",
         "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-learnings-core-invariants",
-        "DOM-L-FE3E60C6"
+        "DOM-L-FE3E60C6",
+        "DOM-L-2E1648BD"
       ]
     },
     "M": {
@@ -12803,8 +12804,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-research-knowledg.md",
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "content_hash": "2f6899c0ee2ce34ef33e8494df1946cc487f5adeb0254ffe46b28ad52beaa399",
-      "created_at": "2026-12-13T17:42:21.728Z"
+      "content_hash": "cc4c71f830924d5d8e02313dd8e596b5216c56b22ad5f5c0aaf83ace62f84dbc",
+      "created_at": "2026-12-19T05:39:53.459Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants",
@@ -12827,11 +12828,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
-      "content_hash": "698ed242eb1ac0d610ddf1f5a325d6689a6f3066992d2ea0605cc1bf11a84ac9",
-      "created_at": "2026-12-14T04:00:57.383Z"
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
+      "content_hash": "67a982527fb16aeffb752c99a6c46818182b0c37025f390e0e41bc681a5cfa08",
+      "created_at": "2026-12-19T05:40:14.881Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -26104,8 +26105,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "bb84ec6f3ba44c257d7e4602a139129bd02b00556d5b19b1c70c1a55084d5a5a",
-      "created_at": "2026-12-17T14:47:11.946Z"
+      "content_hash": "1e8bcac38cd566214e0ce7bffeac125936e079a7ee0ae59056efc5d0db38db7c",
+      "created_at": "2026-12-19T05:39:56.399Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -26113,8 +26114,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "2f7c85955ab902edfd2c505de143aa5681fbff7be4368cbdab523b979a7b57ba",
-      "created_at": "2026-12-17T14:47:24.067Z"
+      "content_hash": "2f4e20d073bdd8b35636f9428b0fda9efce66586330770f6c5484efb34f6f2b3",
+      "created_at": "2026-12-19T05:40:13.958Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",
@@ -43098,8 +43099,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "05f8b3c9e6fd010522aaf4c219c612da6f12d1a5cff7cd6339a4888d9b82855e",
-      "created_at": "2026-12-17T23:30:30.866Z"
+      "content_hash": "95fd1939d7fdfd2130c42c03a7cf569944bfab56fb7af4b57807a9866f0c211e",
+      "created_at": "2026-12-19T05:40:09.153Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -60759,8 +60760,8 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-learnings-architecture-intelligence-clickhouse-clickhouse-.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "4f59bade9ee0aad6c394424bd4647b0499b2bc8be9eca46dd18c0a1f37eb311c",
-      "created_at": "2026-12-17T23:30:40.597Z"
+      "content_hash": "cf8fe801a5c42667709e909c390e43e76c53e35c53301ab330043fa6417d490a",
+      "created_at": "2026-12-19T05:40:44.748Z"
     },
     "DOM-D-78509536": {
       "record_id": "DOM-D-78509536",
@@ -79173,6 +79174,54 @@
       "repository": "atanunq-viu-learnings",
       "content_hash": "998e73632e2ee2c76df0dacf8052c7c44a319effa59fbf21ea010742e764b3ec",
       "created_at": "2026-12-19T04:31:37.539Z"
+    },
+    "DOM-L-2E1648BD": {
+      "record_id": "DOM-L-2E1648BD",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Empirical Invariant Guard in BackupCoordinationFileInfos.cpp",
+      "content": "When implementing operations in `src/Backups/BackupCoordinationFileInfos.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "d0a802a8190ef99c1f74c0b2f207aa3e9530c3d437307e8e8b034592a4f1a2d4",
+      "summary": "Prevents defects observed in production commit `40e2002d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and sile -> When implementing operations in `src/Backups/BackupCoordinationFileInfos.cpp`, engineers MUST enforce rigorous boundary validation, safe sta",
+      "provenance": {
+        "source_uri": "project://clickhouse-clickhouse/clickhouse-clickhouse-learnings.md",
+        "source_version": "1f744884",
+        "observed_at": "2026-12-19T05:40:07.089Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (clickhouse-clickhouse)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of clickhouse-clickhouse"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T05:40:43.107Z"
     }
   }
 }

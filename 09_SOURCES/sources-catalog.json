@@ -705,8 +705,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
     "license": "Open-Source",
-    "contentHash": "33df3638cf621da97b572f78f4320050fd9e60b81badf36fb3531460f60f6ddb",
-    "lastHarvestedAt": "2026-12-13T17:42:21.376Z",
+    "contentHash": "e9f83c594043f25519408593a8466e5b0fb1d1dc391132aabf17b69a40679951",
+    "lastHarvestedAt": "2026-12-19T05:39:53.081Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2"
   },
   "hf-google-bert-bert-base-uncased": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "63792154",
+    "sourceVersion": "1f744884",
     "license": "Apache-2.0",
-    "contentHash": "c8fd48f39623d65076480c7a9ea0938430d202ceb8c694f72846bf93bdd71063",
-    "lastHarvestedAt": "2026-12-17T23:30:29.932Z",
+    "contentHash": "2c0ec7f351a38935eb3f941f0effb55c814fff87baf0b4f3d358c665d72cdcac",
+    "lastHarvestedAt": "2026-12-19T05:40:08.545Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "fdb3a8b2",
+    "sourceVersion": "9c2aca20",
     "license": "MIT",
-    "contentHash": "fa7b06c9eb3baf9c772836a9af3ccc9a187cf54647d8bd35bb6a5387e3661e7e",
-    "lastHarvestedAt": "2026-12-17T14:47:11.279Z",
+    "contentHash": "9cf72dfdb4913f27071aa71eee73f12e509c7a0e432796aaa7492c4d3131144b",
+    "lastHarvestedAt": "2026-12-19T05:39:55.779Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T23:30:39.886Z",
+  "timestamp": "2026-12-19T05:40:44.199Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clickhouse-clickhouse-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clickhouse-clickhouse-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T23:30:39.886Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T05:40:44.199Z`  
 > **Learning ID**: `LEARN-EVO-clickhouse-clickhouse-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clickhouse-clickhouse-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `63792154`  
+> **Source Version**: `1f744884`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T23:30:27.765Z  
+> **Timestamp**: 2026-12-19T05:40:07.089Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T23:30:27.758Z  
+> **Harvest Timestamp**: 2026-12-19T05:40:07.084Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51580 stars
+- **Stars / Engagement**: 51599 stars
 
 ---
 
@@ -1577,11 +1577,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #143543** (2026-12-18): **`generateULID` can return duplicate values for independent calls on macOS**
+  *Symptoms*: ### Describe what's wrong  Independent `generateULID` calls with different arguments can produce the same identifier on macOS. This also causes intermittent failures in existing stateless tests. The generator implementation is unchanged by the related CI proof PR and is present in its base revision, `ee1d1361137126b0176c2488c6023da5ebdad987`.  ### How to reproduce  On macOS, execute the following query repeatedly on a master build containing the replacement ULID implementation:  ```sql SELECT generateULID(1) != generateULID(2); ```  Expected: `1`. Observed intermittently: `0`.  The same failure occurs with string arguments:  ```sql SELECT generateULID('x') != generateULID('y'); ```  Expected: `1`. Observed intermittently: `0`.  ### Evidence  - [`Fast test (arm_darwin)` of `a392819c`](https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=143394&sha=a392819cadc58dbcac313ab1113ab48b12165f56&name_0=PR&name_1=Fast%20test%20%28arm_darwin%29): `02515_generate_ulid` returned `0` instead of `1` in the first column of its first output row. - [`Fast test (arm_darwin)` of `811a6ff1`](https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=143071&sha=811a6ff1c375cbfa39f75b518814c991fc7fba60&name_0=PR&name_1=Fast%20test%20%28arm_darwin%29): `05151_generate_ulid_constant_argument` returned `0` instead of `1` for the second query above.  These are existing CI executions, not local reproductions. The new 10,000-attempt proof test had not run on macOS when this issue was 
+
 - **Issue #142763** (2026-12-17): **`Protobuf` schema inference truncates `oneof` field tags to `Int8`**
   *Symptoms*: ### Describe the unexpected behaviour  With `input_format_protobuf_oneof_presence = 1`, schema inference always stores `oneof` field tags in an `Enum8`. A valid tag of `128` becomes `-128`, and reading a message with the inferred structure raises `DATA_TYPE_INCOMPATIBLE_WITH_PROTOBUF_FIELD`. A tag of `256` becomes `0`, collides with the `omitted` marker, and prevents schema inference with `SYNTAX_ERROR`.  ### How to reproduce  ```sql DESCRIBE TABLE format(Protobuf, '') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     describe_compact_output = 1,     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 128; } }';  SELECT * FROM format(ProtobufSingle, '\x80\x08\x01') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 128; } }';  DESCRIBE TABLE format(Protobuf, '') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     describe_compact_output = 1,     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 256; } }'; ```  Run the three queries individually, because the second and third raise exceptions.  Expected: inferred presence indicators preserve the tag numbers, and the second query reads `x = 1` with the `choice` indicato
-
-- **Issue #142426** (2026-12-17): **`quantilesExact*` and `quantilesExactWeighted` return `[0]` instead of `[nan]` on empty `Float32`/`Float64` input**
-  *Symptoms*: ### Describe the bug  On empty `Float32`/`Float64` input, the plural `quantilesExact`, `quantilesExactLow`, `quantilesExactHigh`, and `quantilesExactWeighted` functions return `[0]` instead of `[nan]`, which is inconsistent with the singular `quantileExact`, `quantileExactLow`, `quantileExactHigh`, and `quantileExactWeighted` functions (all of which return `nan`).  ### How to reproduce  Tested with default settings on `v26.11.1.551` and `v26.12.1.2009-testing` (`70745e84f82916c54e1229f60a91988137c0a6b9`):  ```sql SELECT quantileExact(0.5)(toFloat64(number)),        quantilesExact(0.5)(toFloat64(number)),        quantileExactWeighted(0.5)(toFloat64(number), 1),        quantilesExactWeighted(0.5)(toFloat64(number), 1) FROM numbers(0); ```  ### Actual behavior  ```text nan	[0]	nan	[0] ```  ### Expected behavior  ```text nan	[nan]	nan	[nan] ```  ### Root cause  In `src/AggregateFunctions/QuantileExact.h` (lines 189 vs 212 for `QuantileExact`, lines 385 vs 425 for `QuantileExactLow`, lines 459 vs 492 for `QuantileExactHigh`) and `src/AggregateFunctions/AggregateFunctionQuantileExactWeighted.cpp` (lines 167 vs 221), `getImpl` returns `std::numeric_limits<Value>::quiet_NaN()` for empty states (producing `nan` for floats and `0` for integers/decimals), whereas `getManyImpl` assigns `result[i] = Value()` (producing `0.0` for floats instead of `nan`).  ### Origin  Reproduces on both `v26.11.1.551` and current `master` (`70745e84f82916c54e1229f60a91988137c0a6b9`); the exact introducing 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1598,375 +1598,719 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `827590be` (2026-12-17)
-**Commit Message**: Merge pull request #143315 from evillique/fix-trino-dialect-stack-overflow
+### Incident Patch 1: `40e2002d` (2026-12-18)
+**Commit Message**: Merge pull request #142938 from ClickHouse/backup-check-memory-limit-while-collecting
 
-Fix stack overflow in the Trino dialect on a deeply nested expression
+Check the memory limit while a backup collects, assigns and writes its files, and remove the files of a backup that fails at it
 
-**File**: `src/Parsers/Trino/TrinoFunctionMapper.cpp` (modified, +3/-0)
+**File**: `src/Backups/BackupCoordinationFileInfos.cpp` (modified, +30/-1)
 ```diff
-@@ -4,6 +4,7 @@
- #include <Parsers/ASTFunction.h>
- #include <Parsers/ASTIdentifier.h>
- #include <Parsers/ASTLiteral.h>
-+#include <Common/checkStackSize.h>
+@@ -1,6 +1,9 @@
+ #include <Backups/BackupCoordinationFileInfos.h>
++#include <Backups/BackupUtils.h>
+ #include <Backups/getBackupDataFileName.h>
+ #include <IO/PackedFilesWriter.h>
++#include <Common/FailPoint.h>
++#include <Common/LockMemoryExceptionInThread.h>
+ #include <Common/quoteString.h>
  #include <Common/Exception.h>
- #include <Common/StringUtils.h>
- #include <base/defines.h>
-@@ -1372,6 +1373,8 @@ void applyToFunction(ASTPtr & node, ASTFunction & function)
- 
- void visit(ASTPtr & node)
+ #include <Common/VectorWithMemoryTracking.h>
+@@ -15,6 +18,12 @@ namespace ErrorCodes
  {
-+    checkStackSize();
+     extern const int BACKUP_ENTRY_ALREADY_EXISTS;
+     extern const int LOGICAL_ERROR;
++    extern const int MEMORY_LIMIT_EXCEEDED;
++}
 +
-     if (!node)
++namespace FailPoints
++{
++    extern const char backup_coordination_prepare_memory_limit_exceeded[];
+ }
+ 
+ 
+@@ -59,6 +68,20 @@ void copyFileInfoToReference(const BackupFileInfo & target, BackupFileInfo & ref
+     reference.encrypted_by_disk = target.encrypted_by_disk;
+ }
+ 
++/// The names of the data files that `prepare` makes grow with the number of files.
++void checkMemoryLimitInPrepare(size_t num_processed_infos)
++{
++    /// Fails at the first file info, where the check below checks the limit too, and is suppressed where the memory tracker
++    /// would not throw either.
++    fiu_do_on(FailPoints::backup_coordination_prepare_memory_limit_exceeded,
++    {
++        if (!LockMemoryExceptionInThread::isBlocked(VariableContext::Global, true) && !std::uncaught_exceptions())
++            throw Exception(ErrorCodes::MEMORY_LIMIT_EXCEEDED, "Injecting memory limit exceeded while preparing the file infos of a backup");
++    });
++
++    BackupUtils::checkMemoryLimitPeriodically(num_processed_infos);
++}
++
+ /// Sets `data_file_index` of every file of a non-plain backup that has data of its own (it is not a reference, not empty,
+ /// and not taken from the base backup as a whole) to the position of the first such file with the same size and
+ /// checksum in `file_infos_sorted_by_name`. The positions are sorted rather than mapped from the size and checksum, so it
+@@ -106,7 +129,8 @@ void BackupCoordinationFileInfos::prepare() const
+     if (prepared)
          return;
  
-```
-
-**File**: `src/Parsers/Trino/TrinoSyntaxTranslator.cpp` (modified, +6/-0)
-```diff
-@@ -1,5 +1,6 @@
- #include <Parsers/Trino/TrinoSyntaxTranslator.h>
+-    /// After a failed `prepare`, e.g. on the memory limit, the cleanup of the backup calls it again.
++    /// After a failure `prepare` runs again: the cleanup of the backup lists the files to remove through it
++    /// (see `BackupImpl::tryRemoveAllFiles`). So it starts from scratch, and every field of the infos it sets is set again.
+     file_infos_for_all_hosts.clear();
  
-+#include <Common/checkStackSize.h>
- #include <Common/Exception.h>
- #include <Common/StringUtils.h>
- #include <base/defines.h>
-@@ -206,6 +207,8 @@ class Translator
-     /// a byte-preserving string function over such an expression.
-     [[nodiscard]] bool isBinaryExpressionAt(size_t idx) const
-     {
-+        checkStackSize();
+     /// Make a list of all file infos from all hosts.
+@@ -178,11 +202,14 @@ void BackupCoordinationFileInfos::prepare() const
+         /// For plain backup all file infos are stored as is, without checking for duplicates or skipping empty files.
+         for (size_t i = 0; i != file_infos_for_all_hosts.size(); ++i)
+         {
++            checkMemoryLimitInPrepare(i);
 +
-         while (idx < tokens.size() && tokens[idx].type == TokenType::OpeningRoundBracket)
-             ++idx;
-         if (idx >= tokens.size() || tokens[idx].type != TokenType::BareWord || !isTypeAt(idx + 1, TokenType::OpeningRoundBracket))
-@@ -333,6 +336,9 @@ class Translator
+             auto & info = *(file_infos_for_all_hosts[i]);
+             info.data_file_name = info.file_name;
+             info.data_file_index = i;
+             info.base_size = 0; /// Base backup must not be used while creating a plain backup.
+             info.base_checksum = 0;
++            info.data_file_copies.clear(); /// `try_resolve_reference` fills it only after this iteration of the target.
  
-     void translateRange(size_t begin_idx, size_t end_idx, bool type_context)
-     {
-+        /// Every nested construct is translated through a nested range, and nothing else bounds the nesting of the tokens.
-+        checkStackSize();
+             if (info.reference_target.empty())
+             {
+@@ -221,6 +248,8 @@ void BackupCoordinationFileInfos::prepare() const
+ 
+         for (size_t i = 0; i != file_infos_for_all_hosts.size(); ++i)
+         {
++            checkMemoryLimitInPrepare(i);
 +
-         size_t i = begin_idx;
-         while (i < end_idx)
-             translateOne(i, end_idx, type_context);
+             auto & info = *(file_infos_for_all_hosts[i]);
+ 
+             if (!info.reference_target.empty())
 ```
 
-**File**: `tests/queries/0_stateless/06299_trino_dialect_deep_expression.reference` (added, +3/-0)
+**File**: `src/Backups/BackupEntriesCollector.cpp` (modified, +13/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+nested cast OK
-+operator chain OK
-+1
-```
-
-**File**: `tests/queries/0_stateless/06299_trino_dialect_deep_expression.sh` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+#!/usr/bin/env bash
-+# The Trino dialect translates nested constructs recursively and then walks the parsed query recursively.
-+# Neither sees the depth limits of the parser, so both must end in an exception and not in a stack overflow.
-+
-+CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+# shellcheck source=../shell_config.sh
-+. "$CUR_DIR"/../shell_config.sh
-+
-+TRINO_URL="${CLICKHOUSE_URL}&enable_trino_dialect=1&dialect=trino"
-+
-+function check()
+@@ -1129,6 +1129,7 @@ void BackupEntriesCollector::addBackupEntryUnlocked(const String & file_name, Ba
+     if (current_stage == Stage::WRITING_BACKUP)
+         throw Exception(ErrorCodes::LOGICAL_ERROR, "Adding backup entries is not allowed");
+     backup_entries.emplace_back(file_name, backup_entry);
++    BackupUtils::checkMemoryLimitPeriodically(backup_entries.size());
+ }
+ 
+ void BackupEntriesCollector::addBackupEntry(const String & file_name, BackupEntryPtr backup_entry)
+@@ -1150,16 +1151,20 @@ void BackupEntriesCollector::addBackupEntries(const BackupEntries & backup_entri
+     std::lock_guard lock(mutex);
+     if (current_stage == Stage::WRITING_BACKUP)
+         throw Exception(ErrorCodes::LOGICAL_ERROR, "Adding of backup entries is not allowed");
++    size_t num_entries_before = backup_entries.size();
+     backup_entries.insert(backup_entries.end(), backup_entries_.begin(), backup_entries_.end());
++    BackupUtils::checkMemoryLimitPeriodically(num_entries_before, backup_entries.size());
+ }
+ 
+ void BackupEntriesCollector::addBackupEntries(BackupEntries && backup_entries_)
+ {
+     std::lock_guard lock(mutex);
+     if (current_stage == Stage::WRITING_BACKUP)
+         throw Exception(ErrorCodes::LOGICAL_ERROR, "Adding of backup entries is not allowed");
++    size_t num_entries_before = backup_entries.size();
+     backup_entries.insert(
+         backup_entries.end(), std::make_move_iterator(backup_entries_.begin()), std::make_move_iterator(backup_entries_.end()));
++    BackupUtils::checkMemoryLimitPeriodically(num_entries_before, backup_entries.size());
+ }
+ 
+ void BackupEntriesCollector::addPostTask(std::function<void()> task)
+@@ -1170,6 +1175,14 @@ void BackupEntriesCollector::addPostTask(std::function<void()> task)
+     post_tasks.push(std::move(task));
+ }
+ 
++void BackupEntriesCollector::countBackupEntriesHeldByPostTask(size_t num_entries)
 +{
-+    if ${CLICKHOUSE_CURL} -sS "${TRINO_URL}" --data-binary @- | grep -q -E 'TOO_DEEP_RECURSION|TOO_DEEP_AST'
-+    then echo "$1 OK"; else echo "$1 FAIL"; fi
++    std::lock_guard lock(mutex);
++    size_t num_entries_before = num_backup_entries_held_by_post_tasks;
++    num_backup_entries_held_by_post_tasks += num_entries;
++    BackupUtils::checkMemoryLimitPeriodically(num_entries_before, num_backup_entries_held_by_post_tasks);
 +}
 +
-+# The translator.
-+python3 -c "print('SELECT ' + 'CAST(' * 16000 + '1' + ' AS BIGINT)' * 16000)" | check "nested cast"
-+
-+# The mapping of function names. The parser of `INSERT` does not check the depth of the tree before it.
-+python3 -c "print('INSERT INTO FUNCTION null(' + '1+' * 100000 + '1) VALUES (1)')" | check "operator chain"
-+
-+${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" -d "SELECT 1"
+ /// Runs all the tasks added with addPostCollectingTask().
+ void BackupEntriesCollector::runPostTasks()
+ {
 ```
 
----
-
-### Incident Patch 2: `166fbd12` (2026-12-17)
-**Commit Message**: Merge pull request #140744 from groeneai/sql-security-definer-url-base
-
-Resolve the relative sources of a `SQL SECURITY DEFINER` view against the base of the definer
-
-**File**: `src/Dictionaries/ClickHouseDictionarySource.cpp` (modified, +11/-16)
+**File**: `src/Backups/BackupEntriesCollector.h` (modified, +5/-0)
 ```diff
-@@ -34,11 +34,6 @@
- namespace DB
- {
+@@ -74,6 +74,10 @@ class BackupEntriesCollector : private boost::noncopyable
+     /// 1) we need to join (in a backup) the data of replicated tables gathered on different hosts.
+     void addPostTask(std::function<void()> task);
  
--namespace Setting
--{
--    extern const SettingsMap additional_table_filters;
--}
--
- namespace ErrorCodes
- {
-     extern const int BAD_ARGUMENTS;
-@@ -260,18 +255,18 @@ ContextMutablePtr ClickHouseDictionarySource::createQueryContext() const
++    /// Counts the backup entries that a table keeps until its post task adds them, so that the memory limit is checked
++    /// while the tables are collected, as for the entries added right away.
++    void countBackupEntriesHeldByPostTask(size_t num_entries);
++
+ private:
+     /// Returns true if the table's data is excluded via EXCEPT DATA FROM TABLE. Used internally
+     /// while gathering metadata, to decide whether a table's data entries should be collected.
+@@ -260,6 +264,7 @@ class BackupEntriesCollector : private boost::noncopyable
  
-         auto query_context = sql_security.getSQLSecurityOverriddenContext(context);
+     BackupEntries backup_entries;
+     std::queue<std::function<void()>> post_tasks;
++    size_t num_backup_entries_held_by_post_tasks = 0;
  
--        /// For a view, the changed settings of the incoming context are the ones of its invoker, who must not add
--        /// filters to the body of the view, so `getSQLSecurityOverriddenContext` drops `additional_table_filters`.
--        /// Here they are the settings of the dictionary, and its filters are a part of its definition, like
--        /// the `WHERE` of its source: put them back. A definer who is not allowed to change the setting makes
--        /// the query fail: clamping the filters away would load the rows that the dictionary excludes.
--        const auto & filters_of_dictionary = context->getSettingsRef()[Setting::additional_table_filters];
--        if (filters_of_dictionary.changed)
-+        /// `getSQLSecurityOverriddenContext` drops these as settings of an invoker, but here they are the dictionary's own,
-+        /// a part of its definition like the `WHERE` of its source. A definer who is not allowed to change one makes the
-+        /// query fail: clamping it away would load other rows than the dictionary defines.
-+        const auto & settings_of_dictionary = context->getSettingsRef();
-+        for (const auto * name : {"additional_table_filters", "url_base", "s3_base"})
-         {
--            const SettingChange filters{"additional_table_filters", filters_of_dictionary.value};
-+            if (!settings_of_dictionary.isChanged(name))
-+                continue;
-+            const SettingChange change{name, settings_of_dictionary.get(name)};
-             if (configuration.sql_security_type == SQLSecurityType::DEFINER)
--                query_context->checkSettingsConstraints(filters, SettingSource::QUERY);
--            query_context->applySettingChange(filters);
-+                query_context->checkSettingsConstraints(change, SettingSource::QUERY);
-+            query_context->applySettingChange(change);
+     ThreadPool & threadpool;
+     std::mutex mutex;
+```
+
+**File**: `src/Backups/BackupImpl.cpp` (modified, +10/-0)
+```diff
+@@ -3,6 +3,7 @@
+ #include <Backups/BackupFactory.h>
+ #include <Backups/BackupFileInfo.h>
+ #include <Backups/BackupMetadataHandler.h>
++#include <Backups/BackupUtils.h>
+ #include <Backups/BackupIO.h>
+ #include <Backups/IBackupEntry.h>
+ #include <Backups/BackupIO_S3.h>
+@@ -18,6 +19,7 @@
+ #include <Common/StackTrace.h>
+ #include <Common/StringUtils.h>
+ #include <Common/Hex.h>
++#include <Common/LockMemoryExceptionInThread.h>
+ #include <base/pathToString.h>
+ #include <Common/logger_useful.h>
+ #include <Common/quoteString.h>
+@@ -1124,6 +1126,10 @@ void BackupImpl::readBackupMetadata()
+             size_of_entries += info.size - info.base_size;
          }
  
-         query_context->setQueryKind(ClientInfo::QueryKind::INITIAL_QUERY);
-@@ -577,7 +572,7 @@ DEFINER = dict_reader SQL SECURITY DEFINER;
- 
- `SQL SECURITY INVOKER` is not supported: the data of a dictionary is loaded once and is shared by all its readers. Use `CREATE OR REPLACE DICTIONARY` to change the clause.
- 
--The `SETTINGS` of the dictionary apply on top of the settings of the definer, within the constraints of the definer: a value that the definer is not allowed to set is adjusted to the nearest allowed one, or ignored. The exception is `additional_table_filters`: if the definer is not allowed to change this setting, the dictionary fails to load instead of loading the rows that its filters exclude.
-+The `SETTINGS` of the dictionary apply on top of the settings of the definer, within the constraints of the definer: a value that the definer is not allowed to set is adjusted to the nearest allowed one, or ignored. The exceptions are `additional_table_filters`, `url_base` and `s3_base`. If the definer is not allowed to change one of them, the dictionary fails to load. Otherwise it would load rows that its filters exclude, or read a source other than the one its definition names.
- 
- If the clause is omitted, the result depends on the [`dictionaries_without_credentials_use_sql_security`](/reference/settings/server-settings/settings/access-control#access_control_improvements) setting in the `access_control_improvements` section of the server configuration:
- 
++        /// UNLOCK keeps no state per data part (see below) and releases the locks of a snapshot, so it is not refused at the memory limit.
++        if (open_mode != OpenMode::UNLOCK)
++            BackupUtils::checkMemoryLimitPeriodically(num_files);
++
+         if (!info.object_key.empty())
+         {
+             if (original_endpoint.empty() || original_namespace.empty())
+@@ -2488,6 +2494,10 @@ bool BackupImpl::tryRemoveAllFiles() noexcept
+ {
+     try
+     {
++        /// The cleanup must not be interrupted by the memory limit: it runs after a failure, often on that limit,
++        /// and an interrupted cleanup leaves the files of the backup behind, its lock file included.
++        LockMemoryExceptionInThread lock_memory_tracker(VariableContext::Global);
++
+         std::lock_guard lock{mutex};
+         if (!corrupted)
+         {
 ```
 
-**File**: `src/Storages/StorageInMemoryMetadata.cpp` (modified, +3/-0)
+**File**: `src/Backups/BackupUtils.cpp` (modified, +15/-0)
 ```diff
-@@ -271,6 +271,9 @@ ContextMutablePtr StorageInMemoryMetadata::getSQLSecurityOverriddenContext(Conte
-         changed_settings.removeSetting("parallel_replica_offset");
+@@ -24,6 +24,7 @@
+ #include <Storages/StorageProxy.h>
+ #include <Storages/StorageTimeSeries.h>
+ #include <Storages/TimeSeries/normalizeTimeSeriesDefinition.h>
++#include <Common/CurrentMemoryTracker.h>
+ #include <Common/UnorderedSetWithMemoryTracking.h>
+ #include <Common/logger_useful.h>
+ #include <Common/typeid_cast.h>
+@@ -459,4 +460,18 @@ void openBaseBackups(const IBackup & backup)
      }
+ }
  
-+    /// Relative sources in the body resolve against the base of the definer, not one that the invoker chooses.
-+    changed_settings.removeSettings({"url_base", "s3_base"});
++static constexpr size_t check_memory_limit_interval = 1000;
 +
-     /// Drop the invoker's key even if only the definer's profile activates it.
-     const bool drop_custom_key = context->canUseParallelReplicasCustomKey() || changed_settings.tryGet("parallel_replicas_custom_key");
- 
-```
-
-**File**: `tests/queries/0_stateless/06156_sql_security_definer_url_base.reference` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+--- DEFINER view, read by a user who may only read the view ---
-+BENIGN_FILE
-+ACCESS_DENIED
-+BENIGN_FILE
-+--- INVOKER view: the url_base of the user who reads it applies ---
-+PROTECTED_FILE
-+--- url_base and s3_base in the body of a view ---
-+definer	[http://definer.example/]	[s3://definer-bucket/]
-+none	[]	[]
-+invoker	[http://invoker.example/]	[s3://invoker-bucket/]
-+--- a dictionary keeps the url_base and s3_base of its own SETTINGS ---
-+d_base	http://dictionary.example/	s3://dictionary-bucket/
-+d_base_none	http://dictionary.example/	s3://dictionary-bucket/
-```
-
-**File**: `tests/queries/0_stateless/06156_sql_security_definer_url_base.sh` (added, +95/-0)
-```diff
-@@ -0,0 +1,95 @@
-+#!/usr/bin/env bash
-+# Tags: no-fasttest, no-replicated-database
-+# Tag no-fasttest: reads files of user_files through url()
-+# Tag no-replicated-database: creates users, grants and SQL SECURITY views
-+
-+CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+# shellcheck source=../shell_config.sh
-+. "$CUR_DIR"/../shell_config.sh
-+
-+# In the body of a SQL SECURITY DEFINER or NONE view, a relative source resolves against the `url_base` and `s3_base`
-+# of the definer (the server for NONE), not against the ones set by the user who reads the view.
-+
-+db="${CLICKHOUSE_DATABASE}"
-+u="${CLICKHOUSE_TEST_UNIQUE_NAME}"
-+definer="definer_${u}"
-+definer2="definer2_${u}"
-+reader="reader_${u}"
-+dir="${USER_FILES_PATH}/${u}"
-+benign_base="file://${dir}/benign/"
-+protected_base="file://${dir}/protected/"
-+
-+cleanup()
++void checkMemoryLimitPeriodically(size_t num_files)
 +{
-+    # A definer cannot be dropped while an object uses it, so the objects are dropped first, with SYNC.
-+    ${CLICKHOUSE_CLIENT} --query "
-+        DROP DICTIONARY IF EXISTS ${db}.d_base SYNC;
-+        DROP DICTIONARY IF EXISTS ${db}.d_base_none SYNC;
-+        DROP VIEW IF EXISTS ${db}.v_definer SYNC;
-+        DROP VIEW IF EXISTS ${db}.v_invoker SYNC;
-+        DROP VIEW IF EXISTS ${db}.v_set_definer SYNC;
-+        DROP VIEW IF EXISTS ${db}.v_set_none SYNC;
-+        DROP VIEW IF EXISTS ${db}.v_set_invoker SYNC;
-+        DROP USER IF EXISTS ${definer}, ${definer2}, ${reader};
-+    "
-+    rm -rf "${dir}"
++    if (num_files % check_memory_limit_interval == 0)
++        CurrentMemoryTracker::check();
 +}
 +
-+trap cleanup EXIT
-+cleanup
++void checkMemoryLimitPeriodically(size_t num_files_before, size_t num_files_after)
++{
++    if (num_files_before / check_memory_limit_interval != num_files_after / check_memory_limit_interval)
++        CurrentMemoryTracker::check();
++}
 +
-+mkdir -p "${dir}/benign" "${dir}/protected"
-+printf 'BENIGN_FILE\n' > "${dir}/benign/data.tsv"
-+printf 'PROTECTED_FILE\n' > "${dir}/protected/data.tsv"
+ }
+```
+
+**File**: `src/Backups/BackupUtils.h` (modified, +10/-0)
+```diff
+@@ -91,6 +91,16 @@ bool isCreatedOnBackupMetadataOnlyStoragePolicy(const ASTCreateQuery & create_qu
+ /// checked for the user who opens it, before another context opens them without a user. Throws for a cycle.
+ void openBaseBackups(const IBackup & backup);
+ 
++/// The state a backup keeps for each file (its backup entries and file info, the state of writing it) is allocated with `operator new`,
++/// which the memory tracker counts but does not refuse at the memory limit, so the code adding this state checks the limit itself, once per
++/// 1000 files: when `num_files`, the number of files with such state, is a multiple of 1000. A loop calling it before each file checks the
++/// limit before the first one too.
++void checkMemoryLimitPeriodically(size_t num_files);
 +
-+${CLICKHOUSE_CLIENT} --query "
-+    CREATE USER ${definer} SETTINGS url_base = '${benign_base}';
-+    GRANT CREATE TEMPORARY TABLE ON *.* TO ${definer};
-+    GRANT READ ON FILE TO ${definer};
-+    CREATE USER ${definer2} SETTINGS url_base = 'http://definer.example/', s3_base = 's3://definer-bucket/';
-+    CREATE USER ${reader};
++/// The same for files added in a batch: checks the limit when the number of files reaches or passes a multiple of 1000 on its way from
++/// `num_files_before` to `num_files_after`.
++void checkMemoryLimitPeriodically(size_t num_files_before, size_t num_files_after);
 +
-+    CREATE VIEW ${db}.v_definer DEFINER = ${definer} SQL SECURITY DEFINER AS SELECT value FROM url('data.tsv', 'TSV', 'value String');
-+    CREATE VIEW ${db}.v_invoker SQL SECURITY INVOKER AS SELECT value FROM url('data.tsv', 'TSV', 'value String');
-+    GRANT SELECT ON ${db}.v_definer TO ${reader};
-+"
+ }
+ 
+ }
+```
+
+**File**: `src/Backups/BackupsWorker.cpp` (modified, +3/-0)
+```diff
+@@ -1082,6 +1082,9 @@ void BackupsWorker::writeBackupEntries(
+         if (failed)
+             break;
+ 
++        /// Writing keeps state for each file, for example the data files the coordination has started writing.
++        BackupUtils::checkMemoryLimitPeriodically(i);
 +
-+echo "--- DEFINER view, read by a user who may only read the view ---"
-+${CLICKHOUSE_CLIENT} --user "${reader}" --query "SELECT value FROM ${db}.v_definer"
-+${CLICKHOUSE_CLIENT} --user "${reader}" --query "SELECT value FROM file('${u}/protected/data.tsv', 'TSV', 'value String')" 2>&1 \
-+    | grep -o -m1 "ACCESS_DENIED"
-+${CLICKHOUSE_CLIENT} --user "${reader}" --query "SELECT value FROM ${db}.v_definer SETTINGS url_base = '${protected_base}'"
-+
-+echo "--- INVOKER view: the url_base of the user who reads it applies ---"
-+${CLICKHOUSE_CLIENT} --query "SELECT value FROM ${db}.v_invoker SETTINGS url_base = '${protected_base}'"
-+
-+echo "--- url_base and s3_base in the body of a view ---"
-+${CLICKHOUSE_CLIENT} --query "
-+    CREATE VIEW ${db}.v_set_definer DEFINER = ${definer2} SQL SECURITY DEFINER
-+        AS SELECT 'definer' AS kind, getSetting('url_base') AS u, getSetting('s3_base') AS s;
-+    CREATE VIEW ${db}.v_set_none SQL SECURITY NONE
-+        AS SELECT 'none' AS kind, getSetting('url_base') AS u, getSetting('s3_base') AS s;
-+    CREATE VIEW ${db}.v_set_invoker SQL SECURITY INVOKER
-+        AS SELECT 'invoker' AS kind, getSetting('url_base') AS u, getSetting('s3_base') AS s;
-+"
-+for view in v_set_definer v_set_none v_set_invoker
-+do
-+    ${CLICKHOUSE_CLIENT} --query "
-+        SELECT kind, concat('[', u, ']'), concat('[', s, ']') FROM ${db}.${view}
-+        SETTINGS url_base = 'http://invoker.example/', s3_base = 's3://invoker-bucket/'"
-+done
-+
-+echo "--- a dictionary keeps the url_base and s3_base of its own SETTINGS ---"
-+definition="(k UInt64, u String, s String) PRIMARY KEY k
-+    SOURCE(CLICKHOUSE(QUERY 'SELECT toUInt64(1) AS k, getSetting(''url_base'') AS u, getSetting(''s3_base'') AS s'))
-+    LAYOUT(DIRECT())
-+    SETTINGS(url_base = 'http://dictionary.example/', s3_base = 's3://dictionary-bucket/')"
-+${CLICKHOUSE_CLIENT} --query "
-+    CREATE DICTIONARY ${db}.d_base ${definition} DEFINER = ${definer2} SQL SECURITY DEFINER;
-+    CREATE DICTIONARY ${db}.d_base_none ${definition} SQL SECURITY NONE;
-+"
-+for dictionary in d_base d_base_none
-+do
-+    ${CLICKHOUSE_CLIENT} --query "
-+        SELECT '${dictionary}', dictGet('${db}.${dictionary}', 'u', toUInt64(1)), dictGet('${db}.${dictionary}', 's', toUInt64(1))"
-+done
+         size_t index = !writing_order.empty() ? writing_order[i] : i;
+ 
+         auto & entry = backup_entries[index];
+```
+
+**File**: `src/Common/FailPoint.cpp` (modified, +1/-0)
+```diff
+@@ -377,6 +377,7 @@ namespace DB
+     ONCE(backup_fail_lock_file_write_after_open) \
+     ONCE(backup_fail_reading_archive_size) \
+     ONCE(backup_coordination_finish_zk_fail_before_op) \
++    REGULAR(backup_coordination_prepare_memory_limit_exceeded) \
+     PAUSEABLE_ONCE(backup_pause_before_lock_file_creation) \
+     PAUSEABLE_ONCE(backup_pause_after_lock_file_creation) \
+     PAUSEABLE(backup_pause_before_reading_file_contents) \
 ```
 
 ---
 
-### Incident Patch 3: `a46d0b76` (2026-12-17)
-**Commit Message**: Merge pull request #143287 from evillique/fix-parser-deep-ast-walks
+### Incident Patch 2: `1f744884` (2026-12-18)
+**Commit Message**: Merge pull request #142111 from groeneai/fix-move-factor-overshoot-141333
 
-Fix stack overflow in the parser on a deep expression with `ALL`, `SOME` or `COPY`
+Fix background moves moving several times more data than `move_factor` asks for
 
-**File**: `src/Parsers/ASTFunction.cpp` (modified, +1/-1)
+**File**: `src/Storages/MergeTree/MergeTreeData.cpp` (modified, +1/-0)
 ```diff
-@@ -987,7 +987,7 @@ void ASTFunction::formatImplWithoutAlias(WriteBuffer & ostr, const FormatSetting
-                         /// would cause inconsistent formatting when re-parsed, because the parser's fast path
-                         /// creates ASTLiteral (size=1, no parens) while ASTFunction has size>1.
-                         const auto * left_func = arguments->children[0]->as<ASTFunction>();
--                        bool left_needs_parens = arguments->children[0]->size() > 1
-+                        bool left_needs_parens = !arguments->children[0]->children.empty()
-                             && !(left_func && (left_func->name == "array" || left_func->name == "tuple"));
+@@ -16166,6 +16166,7 @@ MergeTreeData::CurrentlyMovingPartsTaggerPtr MergeTreeData::checkPartsForMove(co
  
-                         if (left_needs_parens)
-```
-
-**File**: `src/Parsers/ExpressionListParsers.cpp` (modified, +3/-0)
-```diff
-@@ -29,6 +29,7 @@
- #include <Parsers/ParserUnionQueryElement.h>
- #include <Parsers/parseIntervalKind.h>
- #include <Common/assert_cast.h>
-+#include <Common/checkStackSize.h>
- #include <Common/StringUtils.h>
+         parts_to_move.emplace_back(part, std::move(reservation));
+     }
++    MergeTreePartsMover::countPartsMovingOffDisks(parts_to_move);
+     return std::make_shared<CurrentlyMovingPartsTagger>(std::move(parts_to_move), *this);
+ }
  
- #include <Parsers/ParserSelectWithUnionQuery.h>
-@@ -3969,6 +3970,8 @@ Action ParserExpressionImpl::tryParseOperand(Layers & layers, IParser::Pos & pos
-                     {
-                         if (!node)
-                             return;
-+                        /// The operand can be as deep as a chain of operators in it.
-+                        checkStackSize();
-                         if (auto alias = node->tryGetAlias(); !alias.empty())
-                             used_identifiers.insert(alias);
-                         if (const auto * ident = node->as<ASTIdentifier>())
 ```
 
-**File**: `tests/queries/0_stateless/06297_deep_expression_in_all_some_and_copy.reference` (added, +4/-0)
+**File**: `src/Storages/MergeTree/MergeTreePartsMover.cpp` (modified, +59/-2)
 ```diff
-@@ -0,0 +1,4 @@
-+all OK
-+some OK
-+copy OK
-+1
-```
-
-**File**: `tests/queries/0_stateless/06297_deep_expression_in_all_some_and_copy.sh` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+#!/usr/bin/env bash
-+# A chain of operators parses into a tree as deep as the chain, and the parser's recursion limit does not see that depth.
-+# The walks that the parser itself does over such a tree run before any depth limit, so they must not overflow the stack.
-+
-+CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+# shellcheck source=../shell_config.sh
-+. "$CUR_DIR"/../shell_config.sh
-+
-+function check()
+@@ -6,6 +6,7 @@
+ #include <Storages/MergeTree/MergeTreePartsMover.h>
+ #include <Storages/MergeTree/MergeTreeSettings.h>
+ #include <Common/FailPoint.h>
++#include <Common/UnorderedMapWithMemoryTracking.h>
+ #include <Common/formatReadable.h>
+ #include <Common/logger_useful.h>
+ 
+@@ -99,6 +100,53 @@ class LargestPartsWithRequiredSize
+     }
+ };
+ 
++/// Bytes of the parts that any table is moving off each disk, by disk name.
++struct PartsMovingOffDisks
 +{
-+    if ${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}&max_query_size=10000000" --data-binary @- | grep -q -E 'TOO_DEEP_RECURSION|TOO_DEEP_AST'
-+    then echo "$1 OK"; else echo "$1 FAIL"; fi
++    std::mutex mutex;
++    UnorderedMapWithMemoryTracking<String, UInt64> bytes TSA_GUARDED_BY(mutex);
++};
++
++PartsMovingOffDisks & partsMovingOffDisks()
++{
++    static PartsMovingOffDisks instance;
++    return instance;
 +}
 +
-+# The search for a free lambda argument name in the left operand of a comparison with `ALL` or `SOME` over an array.
-+python3 -c "print('SELECT ' + '1+' * 300000 + '1 < ALL([1])')" | check "all"
-+python3 -c "print('SELECT ' + '1+' * 300000 + '1 > SOME([1])')" | check "some"
++void countPartsMovingOffDisksUnlocked(MergeTreeMovingParts & parts_to_move, size_t from, PartsMovingOffDisks & moving_off)
++    TSA_REQUIRES(moving_off.mutex)
++{
++    for (size_t i = from; i < parts_to_move.size(); ++i)
++    {
++        auto & entry = parts_to_move[i];
++        String disk_name = entry.part->getDataPartStorage().getDiskName();
++        UInt64 bytes = entry.part->getBytesOnDisk();
 +
-+# The parser of `COPY` formats the inner query before the depth of the tree is checked.
-+python3 -c "print('COPY (SELECT (1, 2)' + '.1' * 300000 + ') TO STDOUT')" | check "copy"
++        UInt64 & counted = moving_off.bytes[disk_name];
++        scope_guard release = [disk_name, bytes]
++        {
++            auto & moving_off_disks = partsMovingOffDisks();
++            std::lock_guard lock(moving_off_disks.mutex);
++            auto it = moving_off_disks.bytes.find(disk_name);
++            chassert(it != moving_off_disks.bytes.end() && it->second >= bytes);
++            if (it == moving_off_disks.bytes.end())
++                return;
++            it->second -= std::min(it->second, bytes);
++            if (it->second == 0)
++                moving_off_disks.bytes.erase(it);
++        };
++        counted += bytes;
++        entry.moving_off_disk = std::move(release);
++    }
++}
 +
-+${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" -d "SELECT 1"
++}
++
++void MergeTreePartsMover::countPartsMovingOffDisks(MergeTreeMovingParts & parts_to_move)
++{
++    auto & moving_off = partsMovingOffDisks();
++    std::lock_guard lock(moving_off.mutex);
++    countPartsMovingOffDisksUnlocked(parts_to_move, 0, moving_off);
+ }
+ 
+ bool MergeTreePartsMover::selectPartsForMove(
+@@ -109,12 +157,16 @@ bool MergeTreePartsMover::selectPartsForMove(
+     unsigned parts_to_move_by_policy_rules = 0;
+     unsigned parts_to_move_by_ttl_rules = 0;
+     double parts_to_move_total_size_bytes = 0.0;
++    size_t first_new_entry = parts_to_move.size();
+ 
+     MergeTreeData::DataPartsVector data_parts = data->getDataPartsVectorForInternalUsage();
+ 
+     if (data_parts.empty())
+         return false;
+ 
++    auto & moving_off = partsMovingOffDisks();
++    std::lock_guard moving_off_lock(moving_off.mutex);
++
+     std::unordered_map<DiskPtr, LargestPartsWithRequiredSize> need_to_move;
+     const auto policy = data->getStoragePolicy();
+     const auto & volumes = policy->getVolumes();
+@@ -132,8 +184,11 @@ bool MergeTreePartsMover::selectPartsForMove(
+                 {
+                     UInt64 required_maximum_available_space = static_cast<UInt64>(static_cast<double>(*total_space) * policy->getMoveFactor());
+ 
+-                    if (*unreserved_space < required_maximum_available_space && !disk->isBroken())
+-                        need_to_move.emplace(disk, required_maximum_available_space - *unreserved_space);
++                    auto moving_off_it = moving_off.bytes.find(disk->getName());
++                    UInt64 free_after_moves = *unreserved_space + (moving_off_it != moving_off.bytes.end() ? moving_off_it->second : 0);
++
++                    if (free_after_moves < required_maximum_available_space && !disk->isBroken())
++                        need_to_move.emplace(disk, required_maximum_available_space - free_after_moves);
+                 }
+             }
+         }
+@@ -213,6 +268,8 @@ bool MergeTreePartsMover::selectPartsForMove(
+         }
+     }
+ 
++    countPartsMovingOffDisksUnlocked(parts_to_move, first_new_entry, moving_off);
++
+     if (!parts_to_move.empty())
+     {
+         LOG_DEBUG(log, "Selected {} parts to move according to storage policy rules and {} parts according to TTL rules, {} total", parts_to_move_by_policy_rules, parts_to_move_by_ttl_rules, ReadableSize(parts_to_move_total_size_bytes));
+```
+
+**File**: `src/Storages/MergeTree/MergeTreePartsMover.h` (modified, +7/-0)
+```diff
+@@ -24,6 +24,9 @@ enum class MovePartsOutcome : uint8_t
+ /// Active part from storage and destination reservation where it has to be moved
+ struct MergeTreeMoveEntry
+ {
++    /// Counts the part as being moved off its disk while the entry lives. Declared first,
++    /// so it is released after `part`, whose release frees the space.
++    scope_guard moving_off_disk;
+     std::shared_ptr<const IMergeTreeDataPart> part;
+     ReservationPtr reserved_space;
+ 
+@@ -59,12 +62,16 @@ class MergeTreePartsMover
+     };
+ 
+     /// Select parts for background moves according to storage_policy configuration.
++    /// The parts that any table is moving off a disk count as free space of that disk.
+     /// Returns true if at least one part was selected for move.
+     bool selectPartsForMove(
+         MergeTreeMovingParts & parts_to_move,
+         const AllowedMovingPredicate & can_move,
+         const std::lock_guard<std::mutex> & moving_parts_lock);
+ 
++    /// Counts the parts as moving off their disks while their entries live (for `ALTER TABLE ... MOVE`).
++    static void countPartsMovingOffDisks(MergeTreeMovingParts & parts_to_move);
++
+     /// Copies part to selected reservation in detached folder. Throws exception if part already exists.
+     [[nodiscard]] TemporaryClonedPart clonePart(const MergeTreeMoveEntry & moving_part, const ReadSettings & read_settings, const WriteSettings & write_settings) const;
+ 
+```
+
+**File**: `tests/integration/test_multiple_disks/test.py` (modified, +82/-4)
+```diff
+@@ -744,7 +744,7 @@ def test_background_move(start_cluster, name, engine):
+         first_part = None
+         for i in range(5):
+             data = []  # 5MB in total
+-            for _ in range(5):
++            for _ in range(6 if i == 0 else 5):
+                 data.append(get_random_string(1024 * 1024))  # 1MB row
+             # small jbod size is 40MB, so lets insert 5MB batch 5 times
+             node1.query_with_retry(
+@@ -761,7 +761,7 @@ def test_background_move(start_cluster, name, engine):
+ 
+         retry = 20
+         i = 0
+-        # multiple moves can be assigned in parallel so we can move later parts before the oldest
++        # the first part is the largest, so it is one of the parts moved to bring jbod1 back to move_factor
+         # we need to wait explicitly until the oldest part is moved
+         while get_disk_for_part(node1, name, first_part) != "external" and i < retry:
+             time.sleep(0.5)
+@@ -845,7 +845,7 @@ def test_start_stop_moves(start_cluster, name, engine):
+         first_part = None
+         for i in range(5):
+             data = []  # 5MB in total
+-            for _ in range(5):
++            for _ in range(6 if i == 0 else 5):
+                 data.append(get_random_string(1024 * 1024))  # 1MB row
+             # jbod size is 40MB, so lets insert 5MB batch 7 times
+             node1.query_with_retry(
+@@ -876,7 +876,7 @@ def test_start_stop_moves(start_cluster, name, engine):
+ 
+         node1.query(f"SYSTEM START MOVES {name}")
+ 
+-        # multiple moves can be assigned in parallel so we can move later parts before the oldest
++        # the first part is the largest, so it is one of the parts moved to bring jbod1 back to move_factor
+         # we need to wait explicitly until the oldest part is moved
+         retry = 60
+         i = 0
+@@ -892,6 +892,84 @@ def test_start_stop_moves(start_cluster, name, engine):
+         node1.query_with_retry(f"DROP TABLE IF EXISTS {name} SYNC")
+ 
+ 
++def test_background_moves_stop_at_move_factor(start_cluster):
++    tables = ["moves_up_to_factor_1", "moves_up_to_factor_2"]
++    table_list = ", ".join(f"'{t}'" for t in tables)
++    try:
++        for table in tables:
++            node1.query(
++                f"""
++                CREATE TABLE {table} (s String CODEC(NONE)) ENGINE = MergeTree ORDER BY tuple()
++                SETTINGS storage_policy = 'moving_jbod_with_external'
++            """
++            )
++            node1.query(f"SYSTEM STOP MERGES {table}")
++            node1.query(f"SYSTEM STOP MOVES {table}")
++
++        def jbod1_unreserved():
++            return int(
++                node1.query(
++                    "SELECT unreserved_space FROM system.disks WHERE name = 'jbod1'"
++                )
++            )
++
++        # move_factor of moving_jbod_with_external, computed as MergeTreePartsMover does.
++        required = int(
++            int(
++                node1.query("SELECT total_space FROM system.disks WHERE name = 'jbod1'")
++            )
++            * 0.7
++        )
++        part_bytes = 1024 * 1024
++        assert (
++            jbod1_unreserved() > required
++        ), "jbod1 must start above the move_factor threshold"
++
++        # Leave a deficit of about 4 parts, so that each table alone holds enough parts to cover it.
++        i = 0
++        while jbod1_unreserved() >= required - 4 * part_bytes:
++            assert i < 40, "inserts do not fill jbod1"
++            node1.query(
++                f"INSERT INTO {tables[i % 2]} SELECT randomString(1024) FROM numbers(1024)"
++            )
++            i += 1
++        deficit = required - jbod1_unreserved()
++        assert (
++            node1.query(
++                f"SELECT count() FROM system.parts WHERE table IN ({table_list}) AND active AND disk_name != 'jbod1'"
++            )
++            == "0\n"
++        )
++
++        for table in tables:
++            node1.query(f"SYSTEM START MOVES {table}")
++
++        # Done when the deficit is closed and no move task is pending or running.
++        assert_eq_with_retry(
++            node1,
++            f"SELECT (SELECT unreserved_space FROM system.disks WHERE name = 'jbod1') >= {required}"
++            " AND (SELECT value FROM system.metrics WHERE metric = 'BackgroundMovePoolTask') = 0",
++            "1",
++            retry_count=300,
++            sleep_time=0.1,
++        )
++
++        moved, max_part = map(
++            int,
++            node1.query(
++                f"SELECT sumIf(bytes_on_disk, disk_name = 'external'), max(bytes_on_disk) FROM system.parts"
++                f" WHERE table IN ({table_list}) AND active"
++            ).split(),
++        )
++        # One selection takes the fewest largest parts covering the deficit, so it exceeds it by less than one part.
++        assert (
++            moved < deficit + max_part
++        ), f"moved {moved} bytes for a deficit of {deficit} bytes"
++    finally:
++        for table in tables:
++            node1.query(f"DROP TABLE IF EXISTS {table} SYNC")
++
++
+ def get_path_for_
+```
+
+---
+
+### Incident Patch 3: `27894ba1` (2026-12-18)
+**Commit Message**: Merge pull request #142184 from groeneai/fix-intersect-except-negative-zero
+
+Treat `-0.` and `0.` as the same value in `INTERSECT` and `EXCEPT`
+
+**File**: `src/Processors/QueryPlan/Optimizations/filterPushDown.cpp` (modified, +16/-0)
+```diff
+@@ -1589,6 +1589,20 @@ static bool readsDynamicStorageLayout(const ActionsDAG & dag)
+     return false;
+ }
+ 
++/// A set operation matches `-0.` with `0.`, but a predicate such as `1 / x < 0` tells them apart.
++static bool predicateReadsFloatingPointValue(const FilterStep & filter)
++{
++    const auto * predicate = filter.getExpression().tryFindInOutputs(filter.getFilterColumnName());
++    if (!predicate)
++        return true;
++
++    return anyReachableNode({predicate}, [](const ActionsDAG::Node * node)
++    {
++        return node->type == ActionsDAG::ActionType::INPUT
++            && anyInTypeTree(*node->result_type, [](const IDataType & type) { return isFloat(type); });
++    });
++}
++
+ static size_t tryPushDownOverIntersectOrExceptStep(QueryPlan::Node * parent_node, QueryPlan::Nodes & nodes, QueryPlan::Node * child_node)
+ {
+     auto & parent = parent_node->step;
+@@ -1613,6 +1627,8 @@ static size_t tryPushDownOverIntersectOrExceptStep(QueryPlan::Node * parent_node
+         return 0;
+     if (readsDynamicStorageLayout(filter->getExpression()))
+         return 0;
++    if (predicateReadsFloatingPointValue(*filter))
++        return 0;
+ 
+     /// A set operation matches NULL keys whatever lies under the null map, so the cloned filter must not read it.
+     if (dagReadsUnspecifiedValueUnderNull(filter->getExpression()))
+```
+
+**File**: `src/Processors/Transforms/IntersectOrExceptTransform.cpp` (modified, +9/-0)
+```diff
+@@ -1,3 +1,4 @@
++#include <Columns/replaceNegativeZeros.h>
+ #include <Processors/Port.h>
+ #include <Processors/Transforms/IntersectOrExceptTransform.h>
+ 
+@@ -275,6 +276,10 @@ void IntersectOrExceptTransform::accumulate(Chunk chunk)
+         column_ptrs.emplace_back(column.get());
+     }
+ 
++    /// Hash tables compare floating point keys bitwise, but `-0.` is equal to `0.`.
++    Columns normalized_columns;
++    replaceNegativeZeros(column_ptrs, normalized_columns);
++
+     if (isAllOperator())
+     {
+         /// For ALL variants, track right-side occurrence counts keyed on the real row value.
+@@ -317,6 +322,10 @@ void IntersectOrExceptTransform::filter(Chunk & chunk)
+         column_ptrs.emplace_back(column.get());
+     }
+ 
++    /// Hash tables compare floating point keys bitwise, but `-0.` is equal to `0.`.
++    Columns normalized_columns;
++    replaceNegativeZeros(column_ptrs, normalized_columns);
++
+     size_t new_rows_num = 0;
+     IColumn::Filter row_filter(num_rows);
+ 
+```
+
+**File**: `tests/queries/0_stateless/05565_negative_zero_keys.reference` (modified, +22/-0)
+```diff
+@@ -31,6 +31,28 @@ JOIN
+ 1
+ 1
+ 1
++INTERSECT / EXCEPT
++1
++0
++1
++0
++2
++1
++1
++1
++1
++1
++1
++1
++1
++1
++1
++[-inf]
++[1]
++0
++1
++1
++0
+ SQLancer
+ 1
+ 1
+```
+
+**File**: `tests/queries/0_stateless/05565_negative_zero_keys.sql` (modified, +33/-0)
+```diff
+@@ -37,6 +37,39 @@ SELECT count() FROM (SELECT -0. AS x) AS a JOIN (SELECT 0. AS x) AS b USING (x)
+ SELECT count() FROM (SELECT -0. AS x) AS a JOIN (SELECT 0. AS x) AS b USING (x) SETTINGS join_algorithm = 'full_sorting_merge';
+ SELECT count() FROM (SELECT toNullable(-0.) AS x, 1 AS y) AS a JOIN (SELECT 0. AS x, 1 AS y) AS b USING (x, y) SETTINGS join_algorithm = 'hash';
+ 
++SELECT 'INTERSECT / EXCEPT';
++SELECT count() FROM (SELECT 0. INTERSECT ALL SELECT -0.);
++SELECT count() FROM (SELECT 0. EXCEPT ALL SELECT -0.);
++SELECT count() FROM (SELECT 0. INTERSECT DISTINCT SELECT -0.) SETTINGS rewrite_intersect_except_distinct_to_join = 0;
++SELECT count() FROM (SELECT 0. EXCEPT DISTINCT SELECT -0.) SETTINGS rewrite_intersect_except_distinct_to_join = 0;
++SELECT count() FROM (SELECT arrayJoin([0., -0., 0.]) INTERSECT ALL SELECT arrayJoin([-0., -0.]));
++SELECT count() FROM (SELECT arrayJoin([0., -0., 0.]) EXCEPT ALL SELECT arrayJoin([-0., -0.]));
++SELECT count() FROM (SELECT materialize(0.) INTERSECT ALL SELECT if(number = 0, 1., -0.) FROM numbers(2)) SETTINGS max_block_size = 1;
++SELECT count() FROM (SELECT toFloat32(0.) INTERSECT ALL SELECT toFloat32(-0.));
++SELECT count() FROM (SELECT toBFloat16(0.) INTERSECT ALL SELECT toBFloat16(-0.));
++SELECT count() FROM (SELECT toNullable(0.) INTERSECT ALL SELECT toNullable(-0.));
++SELECT count() FROM (SELECT 0., 'a' INTERSECT ALL SELECT -0., 'a');
++SELECT count() FROM (SELECT (0., 'a') INTERSECT ALL SELECT (-0., 'a'));
++SELECT count() FROM (SELECT [0.] INTERSECT ALL SELECT [-0.]);
++SELECT count() FROM (SELECT map('a', 0.) INTERSECT ALL SELECT map('a', -0.));
++SELECT count() FROM (SELECT 0.::Variant(Float64, String) INTERSECT ALL SELECT (-0.)::Variant(Float64, String));
++-- A row keeps its own value.
++SELECT groupArray(1 / x) FROM (SELECT materialize(-0.) AS x INTERSECT ALL SELECT 0.);
++SELECT groupArray(1 / x) FROM (SELECT arrayJoin([-0., 1.]) AS x EXCEPT ALL SELECT 0.);
++DROP TABLE IF EXISTS t_negative_zero_set_l;
++DROP TABLE IF EXISTS t_negative_zero_set_r;
++CREATE TABLE t_negative_zero_set_l (a UInt8, x Float64) ENGINE = Memory;
++CREATE TABLE t_negative_zero_set_r (a UInt8, x Float64) ENGINE = Memory;
++INSERT INTO t_negative_zero_set_l VALUES (1, -0.);
++INSERT INTO t_negative_zero_set_r VALUES (1, 0.);
++-- A filter that tells the zeros apart is not pushed into the branches; a filter on another column still is.
++SELECT count() FROM (SELECT a, x FROM (SELECT a, x FROM t_negative_zero_set_l EXCEPT ALL SELECT a, x FROM t_negative_zero_set_r) WHERE 1 / x < 0) SETTINGS query_plan_filter_push_down = 1;
++SELECT count() FROM (SELECT a, x FROM (SELECT a, x FROM t_negative_zero_set_l INTERSECT ALL SELECT a, x FROM t_negative_zero_set_r) WHERE 1 / x < 0) SETTINGS query_plan_filter_push_down = 1;
++SELECT countIf(explain LIKE 'Filter%') FROM (EXPLAIN SELECT a, x FROM (SELECT a, x FROM t_negative_zero_set_l EXCEPT ALL SELECT a, x FROM t_negative_zero_set_r) WHERE 1 / x < 0 SETTINGS query_plan_filter_push_down = 1);
++SELECT countIf(explain LIKE 'Filter%') FROM (EXPLAIN SELECT a, x FROM (SELECT a, x FROM t_negative_zero_set_l EXCEPT ALL SELECT a, x FROM t_negative_zero_set_r) WHERE a = 1 SETTINGS query_plan_filter_push_down = 1);
++DROP TABLE t_negative_zero_set_l;
++DROP TABLE t_negative_zero_set_r;
++
+ -- The query found by SQLancer: the projection and the filter have to agree.
+ SELECT 'SQLancer';
+ DROP TABLE IF EXISTS t_negative_zero_keys;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #143415** (closed): Cherry pick #140334 to 26.9: Report the total rows and bytes of a read of a `DeltaLake` table up front (@robot-ch-test-poll)
-- **PR #143396** (2026-12-17): Backport #142800 to 26.11: Mask the password of `Remote` tables over a database with a dot in its name (@robot-clickhouse-ci-2)
-- **PR #143393** (closed): Backport #142800 to 26.9: Mask the password of `Remote` tables over a database with a dot in its name (@robot-clickhouse-ci-2)
-- **PR #143392** (2026-12-17): Backport #142800 to 26.8: Mask the password of `Remote` tables over a database with a dot in its name (@robot-clickhouse-ci-2)
-- **PR #143385** (2026-12-17): Backport #134915 to 26.12: Avoid exponential work when merging access rights trees (@robot-clickhouse)
-- **PR #143384** (2026-12-17): Backport #134915 to 26.11: Avoid exponential work when merging access rights trees (@robot-clickhouse)
+- **PR #144024** (closed): Web UI: controls of the chart of `FORMAT Chart`: full page, save as SVG and PNG (@alexey-milovidov)
+- **PR #144021** (closed): Web UI: draw the chart of `FORMAT Chart` again when the window is resized, instead of scaling it (@alexey-milovidov)
+- **PR #144018** (closed): Draw the lines of `Chart` in a terminal with box-drawing characters (@alexey-milovidov)
+- **PR #144004** (2026-12-19): Backport #141781 and #142618 to 26.8: fixes of the test `06168_create_table_as_table_function_argument_access` (@alexey-milovidov)
+- **PR #143989** (2026-12-19): Backport #142850 to 26.12: Docs: say in the 26.11 changelog that the upstream LZ4 decoder is opt-in (@robot-ch-test-poll)
+- **PR #143982** (2026-12-19): Backport #143288 to 26.11: Fix stack overflow in output formats on a deeply nested `Array` (@robot-clickhouse-ci-2)
 
 ---
 
@@ -1986,33 +2330,55 @@ Fix stack overflow in the parser on a deep expression with `ALL`, `SOME` or `COP
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in TrinoFunctionMapper.cpp
+## X. Empirical Invariant Guard in BackupCoordinationFileInfos.cpp
 
 **RULE**:
-When implementing operations in `src/Parsers/Trino/TrinoFunctionMapper.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Backups/BackupCoordinationFileInfos.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `827590be`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `40e2002d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Parsers/Trino/TrinoFunctionMapper.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Backups/BackupCoordinationFileInfos.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <Common/checkStackSize.h>
-    checkStackSize();
+#include <Backups/BackupUtils.h>
+#include <Common/FailPoint.h>
+#include <Common/LockMemoryExceptionInThread.h>
+    extern const int MEMORY_LIMIT_EXCEEDED;
+}
 
+namespace FailPoints
+{
+    extern const char backup_coordination_prepare_memory_limit_exceeded[];
+/// The names of the data files that `prepare` makes grow with the number of files.
+void checkMemoryLimitInPrepare(size_t num_processed_infos)
+{
+    /// Fails at the first file info, where the check below checks the limit too, and is suppressed where the memory tracker
+    /// would not throw either.
+    fiu_do_on(FailPoints::backup_coordination_prepare_memory_limit_exceeded,
+    {
+        if (!LockMemoryExceptionInThread::isBlocked(VariableContext::Global, true) && !std::uncaught_exceptions())
+            throw Exception(ErrorCodes::MEMORY_LIMIT_EXCEEDED, "Injecting memory limit exceeded while preparing the file infos of a backup");
+    });
+
+    BackupUtils::checkMemoryLimitPeriodically(num_processed_infos);
+}
+
+    /// After a failure `prepare` runs again: the cleanup of the backup lists the files to remove through it
+    /// (see `BackupImpl::tryRemoveAllFiles`). So it starts from scratch, and every field of the infos it sets is
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    /// After a failed `prepare`, e.g. on the memory limit, the cleanup of the backup calls it again.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `827590be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `40e2002d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

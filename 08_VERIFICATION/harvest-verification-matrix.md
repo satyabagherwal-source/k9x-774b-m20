@@ -20243,3 +20243,7 @@
 | `CYCLE-20261219-93QI` | `2026-12-19T05:29:17.610Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14902` | Yes (`265c3615...`) |
 | `CYCLE-20261219-9ASR` | `2026-12-19T05:29:26.763Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14903` | Yes (`cf8a487b...`) |
 | `CYCLE-20261219-9D2N` | `2026-12-19T05:29:29.711Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14904` | Yes (`5f171b00...`) |
+| `CYCLE-20261219-MQ20` | `2026-12-19T05:39:53.064Z` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md` | Yes (`e9f83c59...`) |
+| `CYCLE-20261219-MS5B` | `2026-12-19T05:39:55.775Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14905` | Yes (`9cf72dfd...`) |
+| `CYCLE-20261219-N1ZX` | `2026-12-19T05:40:08.541Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14906` | Yes (`2c0ec7f3...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T05:40:43.173Z` | `clickhouse-clickhouse` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-2E1648BD` [Domain L] | Yes (`d0a802a8...`) |

@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T02:43:30.491Z",
+  "updated_at": "2026-12-19T05:40:43.169Z",
   "statistics": {
-    "total_nodes": 1088,
-    "total_edges": 385,
+    "total_nodes": 1089,
+    "total_edges": 387,
     "domain_distribution": {
       "D": 531,
       "M": 1,
       "H": 288,
       "J": 34,
       "K": 95,
-      "L": 29,
+      "L": 30,
       "G": 1,
       "F": 70,
       "B": 12,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 372,
+      "CONSTRAINED_BY_ARCHITECTURE": 374,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -24249,6 +24249,30 @@
       ],
       "created_at": "2026-12-19T02:43:30.490Z",
       "updated_at": "2026-12-19T02:43:30.490Z"
+    },
+    "DOM-L-2E1648BD": {
+      "id": "DOM-L-2E1648BD",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Empirical Invariant Guard in BackupCoordinationFileInfos.cpp",
+      "summary": "Prevents defects observed in production commit `40e2002d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and sile -> When implementing operations in `src/Backups/BackupCoordinationFileInfos.cpp`, engineers MUST enforce rigorous boundary validation, safe sta",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://clickhouse-clickhouse/clickhouse-clickhouse-learnings.md",
+        "source_version": "1f744884",
+        "observed_at": "2026-12-19T05:40:07.089Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (clickhouse-clickhouse)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G",
+        "D"
+      ],
+      "created_at": "2026-12-19T05:40:43.168Z",
+      "updated_at": "2026-12-19T05:40:43.168Z"
     }
   },
   "edges": [
@@ -28101,6 +28125,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-75738E4D [D] with Domain M",
       "created_at": "2026-12-19T02:43:30.491Z"
+    },
+    {
+      "id": "EDGE-491C0F22CE04",
+      "sourceId": "DOM-L-2E1648BD",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-2E1648BD [L] with Domain G",
+      "created_at": "2026-12-19T05:40:43.169Z"
+    },
+    {
+      "id": "EDGE-EE6A31164F88",
+      "sourceId": "DOM-L-2E1648BD",
+      "targetId": "NODE-D-domain-bridge-d",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-2E1648BD [L] with Domain D",
+      "created_at": "2026-12-19T05:40:43.169Z"
     }
   ]
 }

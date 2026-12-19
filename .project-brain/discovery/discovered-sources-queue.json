@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T05:29:40.457Z",
+  "updated_at": "2026-12-19T05:40:43.817Z",
   "stats": {
-    "total_discovered": 20330,
-    "approved_pending_harvest": 19343,
+    "total_discovered": 20335,
+    "approved_pending_harvest": 19348,
     "harvested_count": 0,
     "rejected_count": 987,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19306,
-      "OFFICIAL_DOCUMENTATION": 593,
+      "COMMUNITY_AND_EXPERT": 19310,
+      "OFFICIAL_DOCUMENTATION": 594,
       "STANDARDS_AND_SPECIFICATIONS": 241,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 156,
@@ -440381,6 +440381,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
         "fileName": "gravitl-netmaker-learnings.md"
+      }
+    },
+    "SRC-938900448DF2": {
+      "id": "SRC-938900448DF2",
+      "url": "https://github.com/oxc-project/oxc/pull/31650/artifacts/1",
+      "title": "https://github.com/oxc-project/oxc/pull/31650/artifacts/1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T05:40:12.784Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-8121D50A4348": {
+      "id": "SRC-8121D50A4348",
+      "url": "https://docs.github.com/en/pull-requests/reference/pull-request-artifacts",
+      "title": "https://docs.github.com/en/pull-requests/reference/pull-request-artifacts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T05:40:12.931Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-CB35B5533991": {
+      "id": "SRC-CB35B5533991",
+      "url": "https://claude.ai/code/project/chan_01W9AY21FEWcBbb9DtKdaJ2Y?thread=cmsg_01W9AY21FEWcBbb9DtKdaJ2YMCLxMepjcWDMpWMpkgiK4W",
+      "title": "https://claude.ai/code/project/chan_01W9AY21FEWcBbb9DtKdaJ2Y?thread=cmsg_01W9AY21FEWcBbb9DtKdaJ2YMCLxMepjcWDMpWMpkgiK4W",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T05:40:13.200Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-EFFD4BC79445": {
+      "id": "SRC-EFFD4BC79445",
+      "url": "https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=143394&sha=a392819cadc58dbcac313ab1113ab48b12165f56&name_0=PR&name_1=Fast+test+%28arm_darwin%29",
+      "title": "https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=143394&sha=a392819cadc58dbcac313ab1113ab48b12165f56&name_0=PR&name_1=Fast+test+%28arm_darwin%29",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T05:40:43.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-6D6E0B1E2348": {
+      "id": "SRC-6D6E0B1E2348",
+      "url": "https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=143071&sha=811a6ff1c375cbfa39f75b518814c991fc7fba60&name_0=PR&name_1=Fast+test+%28arm_darwin%29",
+      "title": "https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=143071&sha=811a6ff1c375cbfa39f75b518814c991fc7fba60&name_0=PR&name_1=Fast+test+%28arm_darwin%29",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T05:40:43.817Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
       }
     }
   }

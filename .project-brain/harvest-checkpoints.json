@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T05:29:29.730Z",
+  "last_updated": "2026-12-19T05:40:08.554Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -890,14 +890,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "content_hash": "33df3638cf621da97b572f78f4320050fd9e60b81badf36fb3531460f60f6ddb",
-      "verified_at": "2026-12-13T17:42:21.386Z",
+      "content_hash": "e9f83c594043f25519408593a8466e5b0fb1d1dc391132aabf17b69a40679951",
+      "verified_at": "2026-12-19T05:39:53.098Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T17:42:21.386Z"
+      "last_updated": "2026-12-19T05:39:53.098Z"
     },
     "google-bert/bert-base-uncased": {
       "repository": "google-bert/bert-base-uncased",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "c8fd48f39623d65076480c7a9ea0938430d202ceb8c694f72846bf93bdd71063",
-      "verified_at": "2026-12-17T23:30:29.944Z",
+      "content_hash": "2c0ec7f351a38935eb3f941f0effb55c814fff87baf0b4f3d358c665d72cdcac",
+      "verified_at": "2026-12-19T05:40:08.553Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T23:30:29.944Z"
+      "last_updated": "2026-12-19T05:40:08.553Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "fa7b06c9eb3baf9c772836a9af3ccc9a187cf54647d8bd35bb6a5387e3661e7e",
-      "verified_at": "2026-12-17T14:47:11.288Z",
+      "content_hash": "9cf72dfdb4913f27071aa71eee73f12e509c7a0e432796aaa7492c4d3131144b",
+      "verified_at": "2026-12-19T05:39:55.787Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T14:47:11.288Z"
+      "last_updated": "2026-12-19T05:39:55.787Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",
