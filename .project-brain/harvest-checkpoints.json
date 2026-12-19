@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T19:20:06.494Z",
+  "last_updated": "2026-12-19T19:35:07.696Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1625,14 +1625,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
-      "content_hash": "506724726d91149e2d88b6a481088af521a9f959c81c31377ae9d63de8f5ea85",
-      "verified_at": "2026-12-14T03:24:58.853Z",
+      "content_hash": "5f9ed425eff20278741dec83f55f55c86930bfabbc7163cc6f1578e3eb9c8ac4",
+      "verified_at": "2026-12-19T19:34:59.831Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T03:24:58.853Z"
+      "last_updated": "2026-12-19T19:34:59.831Z"
     },
     "google/gemma-4-31B-it": {
       "repository": "google/gemma-4-31B-it",
@@ -21201,14 +21201,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gee1k-upic",
-      "content_hash": "348ae31f9ece7613bb5967ea5233661646f7f1ad2785b298e60d0d1e8cefc2a9",
-      "verified_at": "2026-12-16T07:58:26.391Z",
+      "content_hash": "12e46ec9d1c262e0d3d5a4e981f662acda2150e3dcb8c544aa2ff265e4964f2c",
+      "verified_at": "2026-12-19T19:35:07.695Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:58:26.391Z"
+      "last_updated": "2026-12-19T19:35:07.695Z"
     },
     "openbmb/MiniCPM5-15B-A2.5B": {
       "repository": "openbmb/MiniCPM5-15B-A2.5B",

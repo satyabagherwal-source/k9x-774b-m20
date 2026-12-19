@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-CRZT",
-    "timestamp": "2026-12-17T22:44:34.361Z",
-    "repository": "MemTensor/MemT-1.0-Pro",
-    "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
-    "contentHash": "9e872f7d4d164e11a4e79989fe5b979c7e9a0b288b5a0cdfb9963b88fe82a1bf",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-D3A1",
-    "timestamp": "2026-12-17T22:44:48.985Z",
-    "repository": "RediSearch/RediSearch",
-    "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "1c487b34a1990fdd5007c198651ca0ff8c1016bac1f1553c4cec7ee726afc7de",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-TDWO",
     "timestamp": "2026-12-17T22:57:29.256Z",
     "repository": "lapce/lapce",
@@ -7490,6 +7460,36 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "e744831dcc8c0a272b648827723c945d89c15f1df46d0df611aca690252dad90",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-GOO0",
+    "timestamp": "2026-12-19T19:34:59.808Z",
+    "repository": "google/vit-base-patch16-224",
+    "learningId": "learn-huggingface-google-vit-base-patch16-224",
+    "contentHash": "5f9ed425eff20278741dec83f55f55c86930bfabbc7163cc6f1578e3eb9c8ac4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-GUQN",
+    "timestamp": "2026-12-19T19:35:07.679Z",
+    "repository": "gee1k/uPic",
+    "learningId": "learn-github-gee1k-upic",
+    "contentHash": "12e46ec9d1c262e0d3d5a4e981f662acda2150e3dcb8c544aa2ff265e4964f2c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

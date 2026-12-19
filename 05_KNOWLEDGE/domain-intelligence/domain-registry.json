@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T19:20:14.353Z",
+  "last_updated": "2026-12-19T19:35:15.379Z",
   "total_records": 4484,
   "domains": {
     "A": {
@@ -18109,8 +18109,8 @@
       "title": "Research & Knowledge Intelligence: google/vit-base-patch16-224 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-vit-base-patch16-224-research-knowledge-intelligence-google-vit-base-p.md",
       "repository": "google/vit-base-patch16-224",
-      "content_hash": "b2bb8bec89c628e15b9e021a91258cf6690553803ac479a3d01fd785897b2fa8",
-      "created_at": "2026-12-14T03:24:59.304Z"
+      "content_hash": "9836e6738f6a70116f1109762a50ba1286f5ea3514da0babc786bc2d9037d71e",
+      "created_at": "2026-12-19T19:35:00.201Z"
     },
     "DOM-D-D7AD2A79": {
       "record_id": "DOM-D-D7AD2A79",
@@ -18160,8 +18160,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-vit-base-patch16-224-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-vit-base-patch16-224-learnings-research-knowledge-intelligence-hf-goog.md",
       "repository": "hf-google-vit-base-patch16-224-learnings",
-      "content_hash": "fafe6de626ceb54e3e27609add38c5d3a76516510cc3383be7a30c3eb46032dd",
-      "created_at": "2026-12-14T03:25:10.740Z"
+      "content_hash": "1f49c5f47a071927dedf8f57599b8c5a1eeb0f9b00aeae19b89e4a00f0bc8b9f",
+      "created_at": "2026-12-19T19:35:12.118Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-learnings-core-invariants",
@@ -33580,8 +33580,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c30a85efd04b69f9279e31e29338098c6779fd2a898910bb25cb28cbdb4b84ee",
-      "created_at": "2026-12-19T18:25:53.542Z"
+      "content_hash": "a8a0d06b5fed70ab3725dd37ab671cb3d86b6353571215cd2aae13240e40d90e",
+      "created_at": "2026-12-19T19:35:15.379Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -74697,8 +74697,8 @@
       "title": "Architecture Intelligence: gee1k/uPic Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gee1k-upic-architecture-intelligence-gee1k-upic-core-invariants.md",
       "repository": "gee1k/uPic",
-      "content_hash": "2ee6599186776f5d4c3c376621c1759fbcc111d92e76fa4ee472f70d489d977d",
-      "created_at": "2026-12-16T07:58:27.287Z"
+      "content_hash": "227359bbc3ee0ed4a159d9efbb256923599f639827fe944524fd5217f913ac72",
+      "created_at": "2026-12-19T19:35:08.377Z"
     },
     "domain_intelligence-architecture-intelligence-gee1k-upic-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gee1k-upic-learnings-core-invariants",
@@ -74706,8 +74706,8 @@
       "title": "Architecture Intelligence: gee1k-upic-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gee1k-upic-learnings-architecture-intelligence-gee1k-upic-learnings-core-invaria.md",
       "repository": "gee1k-upic-learnings",
-      "content_hash": "c1242c8819aec6e2a4f6ebc49ad03256f399d5cdaeaaa3a7df53da56f198b804",
-      "created_at": "2026-12-16T07:58:38.255Z"
+      "content_hash": "a4dff3769f2f70156e2ac22c7debaedca7ef484f840369432504763ccaf3ac99",
+      "created_at": "2026-12-19T19:35:13.866Z"
     },
     "domain_intelligence-technical-construction-intelligence-uzairansaruzi-hermex-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-uzairansaruzi-hermex-core-invariants",

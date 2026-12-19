@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T19:07:04.535Z",
+  "updated_at": "2026-12-19T19:35:13.023Z",
   "stats": {
-    "total_discovered": 20515,
-    "approved_pending_harvest": 19520,
+    "total_discovered": 20518,
+    "approved_pending_harvest": 19523,
     "harvested_count": 0,
     "rejected_count": 995,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19482,
+      "COMMUNITY_AND_EXPERT": 19485,
       "OFFICIAL_DOCUMENTATION": 597,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -444395,6 +444395,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
         "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-E3BA3E068770": {
+      "id": "SRC-E3BA3E068770",
+      "url": "https://github.com/gee1k/uPic/actions/runs/50468583243",
+      "title": "https://github.com/gee1k/uPic/actions/runs/50468583243",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T19:35:12.708Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gee1k-upic-learnings.md",
+        "fileName": "gee1k-upic-learnings.md"
+      }
+    },
+    "SRC-B16E8EA0E0ED": {
+      "id": "SRC-B16E8EA0E0ED",
+      "url": "https://github.com/gee1k/uPic-Plugins/commit/cc415086d0f8b10e00653b45a9fd3c4d380bb6cc",
+      "title": "https://github.com/gee1k/uPic-Plugins/commit/cc415086d0f8b10e00653b45a9fd3c4d380bb6cc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T19:35:12.871Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gee1k-upic-learnings.md",
+        "fileName": "gee1k-upic-learnings.md"
+      }
+    },
+    "SRC-A392ADFC4EE5": {
+      "id": "SRC-A392ADFC4EE5",
+      "url": "https://plugins.upic.svend.cc/registry.json",
+      "title": "https://plugins.upic.svend.cc/registry.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T19:35:13.023Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gee1k-upic-learnings.md",
+        "fileName": "gee1k-upic-learnings.md"
       }
     }
   }

@@ -1235,8 +1235,8 @@
     "sourceUrl": "https://huggingface.co/google/vit-base-patch16-224",
     "sourceVersion": "hf-google-vit-base-patch16-224",
     "license": "Open-Source",
-    "contentHash": "506724726d91149e2d88b6a481088af521a9f959c81c31377ae9d63de8f5ea85",
-    "lastHarvestedAt": "2026-12-14T03:24:58.841Z",
+    "contentHash": "5f9ed425eff20278741dec83f55f55c86930bfabbc7163cc6f1578e3eb9c8ac4",
+    "lastHarvestedAt": "2026-12-19T19:34:59.814Z",
     "learningId": "learn-huggingface-google-vit-base-patch16-224"
   },
   "hf-google-gemma-4-31b-it": {
@@ -14023,10 +14023,10 @@
     "repository": "gee1k/uPic",
     "platform": "github",
     "sourceUrl": "https://github.com/gee1k/uPic",
-    "sourceVersion": "2bf53dd4",
+    "sourceVersion": "495b66b1",
     "license": "Apache-2.0",
-    "contentHash": "348ae31f9ece7613bb5967ea5233661646f7f1ad2785b298e60d0d1e8cefc2a9",
-    "lastHarvestedAt": "2026-12-16T07:58:26.379Z",
+    "contentHash": "12e46ec9d1c262e0d3d5a4e981f662acda2150e3dcb8c544aa2ff265e4964f2c",
+    "lastHarvestedAt": "2026-12-19T19:35:07.686Z",
     "learningId": "learn-github-gee1k-upic"
   },
   "hf-openbmb-minicpm5-15b-a2.5b": {

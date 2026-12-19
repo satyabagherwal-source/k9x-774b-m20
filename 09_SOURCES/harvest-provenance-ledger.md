@@ -20451,3 +20451,5 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `04f98ea6` | Multi-dimensional audit evidence | 2026-12-19T19:19:56.463Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `94c930eb` | Multi-dimensional audit evidence | 2026-12-19T19:20:04.610Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `79716625` | Multi-dimensional audit evidence | 2026-12-19T19:20:06.482Z |
+| `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-19T19:34:59.814Z |
+| `learn-github-gee1k-upic` | `https://github.com/gee1k/uPic` | `495b66b1` | Multi-dimensional audit evidence | 2026-12-19T19:35:07.686Z |

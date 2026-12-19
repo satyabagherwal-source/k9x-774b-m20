@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T19:20:06.489Z",
-  "total_cycles_completed": 19186,
-  "total_learnings_persisted": 19186,
-  "total_rules_promoted": 16262,
+  "last_updated": "2026-12-19T19:35:07.693Z",
+  "total_cycles_completed": 19188,
+  "total_learnings_persisted": 19188,
+  "total_rules_promoted": 16263,
   "history": [
-    {
-      "timestamp": "2026-12-19T02:03:25.975Z",
-      "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
-      "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T02:03:28.181Z",
-      "repository": "zvec-ai/zvec-grep",
-      "learningId": "learn-github-zvec-ai-zvec-grep",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T02:03:37.592Z",
       "repository": "sigstore/cosign",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-19T19:20:06.489Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T19:34:59.829Z",
+      "repository": "google/vit-base-patch16-224",
+      "learningId": "learn-huggingface-google-vit-base-patch16-224",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T19:35:07.693Z",
+      "repository": "gee1k/uPic",
+      "learningId": "learn-github-gee1k-upic",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

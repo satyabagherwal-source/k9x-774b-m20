@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T19:20:13.933Z",
+  "last_updated": "2026-12-19T19:35:15.073Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-ZSYU",
+      "id": "CD-H0G1",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZSYU-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-H0G1-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
@@ -168937,6 +168937,35 @@
       "source_repo": "ontos-ai-knowhere",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FCDF23-match-corpus-grep-off-the-event-loop-one.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-GZ9F",
+      "directive_title": "resolve full-app audit UX issues across upload, history, plugins, macOS, and iOS",
+      "source_repo": "gee1k-upic-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GZ9F-resolve-full-app-audit-ux-issues-across-upload-history-plugins-macos-and-ios.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-927584",
+      "directive_title": "resolve full-app audit UX issues across upload, history, plugins, macOS, and iOS",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gee1k-upic",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-927584-resolve-full-app-audit-ux-issues-across-.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-9D88C1",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9D88C1-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-19"
     }
   ]

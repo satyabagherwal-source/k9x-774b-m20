@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T19:20:15.272Z",
+  "last_updated": "2026-12-19T19:35:15.905Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-19T18:25:52.165Z",
+      "processed_at": "2026-12-19T19:35:14.452Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2593,7 +2593,7 @@
       "staged_for_review": 1
     },
     "hf-google-vit-base-patch16-224-learnings.md": {
-      "processed_at": "2026-12-14T03:25:10.228Z",
+      "processed_at": "2026-12-19T19:35:11.704Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4308,7 +4308,7 @@
       "staged_for_review": 1
     },
     "gee1k-upic-learnings.md": {
-      "processed_at": "2026-12-16T07:58:36.488Z",
+      "processed_at": "2026-12-19T19:35:12.461Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5108,7 +5108,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12195,
+  "total_dossiers_evaluated": 12198,
   "total_canonical_promoted": 1096,
-  "total_staged_for_review": 8987
+  "total_staged_for_review": 8989
 }

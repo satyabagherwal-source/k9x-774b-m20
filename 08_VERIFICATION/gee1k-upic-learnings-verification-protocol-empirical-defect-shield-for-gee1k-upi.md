@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T07:58:37.589Z",
+  "timestamp": "2026-12-19T19:35:13.347Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gee1k-upic-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gee1k-upic-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T07:58:37.589Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T19:35:13.347Z`  
 > **Learning ID**: `LEARN-EVO-gee1k-upic-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gee1k-upic-learnings.md`  
 > **Source**: github ([https://github.com/gee1k/uPic](https://github.com/gee1k/uPic))  
-> **Source Version**: `2bf53dd4`  
+> **Source Version**: `495b66b1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T07:58:24.151Z  
+> **Timestamp**: 2026-12-19T19:35:05.912Z  
 > **Learning ID**: `learn-github-gee1k-upic`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gee1k-upic-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gee1k/uPic](https://github.com/gee1k/uPic))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:58:24.143Z  
+> **Harvest Timestamp**: 2026-12-19T19:35:05.906Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -587,7 +587,7 @@ public enum PluginEndpointComposerEngine {
         case placeholder(String)
     }
 
-    /// Parses an HTTPS template such as `"https://{bucket}.oss-{region}.aliyuncs.com"`
+    /// Parses an HTTP or HTTPS template such as `"https://{bucket}.oss-{region}.aliyuncs.com"`
     /// into literal and `{placeholder}` segments. Returns `nil` if braces are malformed.
     public static func parseTemplate(_ template: String) -> [TemplateSegment]? {
         guard !template.isEmpty, template.utf8.count <= 512,
@@ -622,7 +622,7 @@ public enum PluginEndpointComposerEngine {
         }
         if !literal.isEmpty { segments.append(.literal(literal)) }
         guard case .literal(let first) = segments.first,
-              first.lowercased().hasPrefix("https://") else {
+              first.lowercased().hasPrefix("https://") || first.lowercased().hasPrefix("http://") else {
             return nil
         }
         return segments
@@ -682,14 +682,12 @@ public enum PluginEndpointComposerEngine {
     public static func previewURL(
         composer: PluginEndpointComposer,
         partValues: [String: String],
-        fieldValues: [String: String],
-        allowInsecureHTTP: Bool = false
+        fieldValues: [String: String]
     ) -> String? {
         try? compose(
             composer: composer,
             partValues: partValues,
-            fieldValues: fieldValues,
-            allowInsecureHTTP: allowInsecureHTTP
+            fieldValues: fieldValues
         )
     }
 
@@ -698,7 +696,7 @@ public enum PluginEndpointComposerEngine {
         composer: PluginEndpointComposer,
         partValues: [String: String],
         fieldValues: [String: String],
-        allowInsecureHTTP: Bool = false
+        fieldLabels: [String: String] = [:]
     ) throws -> String {
         switch composer.mode {
         case .appendPath:
@@ -708,7 +706,7 @@ public enum PluginEndpointComposerEngine {
             let basePart = parts[0]
             let segmentPart = parts[1]
             let rawBase = (partValues[basePart.id] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            let baseURL = try validateBaseURL(rawBase, part: basePart, allowInsecureHTTP: allowInsecureHTTP)
+            let baseURL = try validateBaseURL(rawBase, part: basePart)
             let rawSegment = (partValues[segmentPart.id] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             let segment = try validateValue(rawSegment, id: segmentPart.id, label: segmentPart.label, pattern: segmentPart.pattern)
             return baseURL.appendingPathComponent(segment).absoluteString
@@ -726,7 +724,7 @@ public enum PluginEndpointComposerEngine {
                 let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
                 let inferredPattern: PluginEndpointComposer.PartPattern? = part?.pattern
                     ?? (id == "bucket" ? .bucket : id == "region" ? .region : nil)
-                let label = part?.label ?? id
+                let label = part?.label ?? fieldLabels[id] ?? id
                 let normalized = try validateValue(trimmed, id: id, label: label, pattern: inferredPattern)
                 resolved[id] = normalized
             }
@@ -744,7 +742,7 @@ public enum PluginEndpointComposerEngine {
                 }
             }
             guard let url = URL(string: built),
-                  url.scheme?.lowercased() == "https",
+                  let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http",
                   let host = url.host, !host.isEmpty,
                   url.user == nil, url.password == nil, url.query == nil, url.fragment == nil else {
                 throw ValidationError(fieldID: composer.targetField, message: L10n.tr("请填写有效的地址。"))
@@ -769,7 +767,7 @@ public enum PluginEndpointComposerEngine {
                   var components = URLComponents(string: trimmed),
                   let url = components.url,
                   url.pathComponents.filter({ $0 != "/" }).count == 1,
-                  components.query == 
+                  components.query == nil, component
 ```
 
 ### Core Architecture Module: `Packages/UPicKit/Sources/UPicEngine/ContinuedUploadSession.swift`
@@ -984,6 +982,20 @@ enum EntitlementPolicy {
             && revocationDate == nil && expirationDate == nil
     }
 
+    static func directPurchase(ownership: Transaction.OwnershipType, environment: AppStore.Environment,
+                               now: Date = .now) -> SharedCommerceSnapshot.DirectPurchase? {
+        guard ownership == .purchased else { return nil }
+        return .init(verifiedAt: now, environment: environment.rawValue)
+    }
+
+    /// Retain matched evidence even after expiry so a restart can still
+    /// explain how to restore. Access always checks isFresh at the point of use.
+    static func matchingPurchase(in snapshot: SharedCommerceSnapshot?,
+                                 environment: AppStore.Environment?) -> SharedCommerceSnapshot.DirectPurchase? {
+        guard let purchase = snapshot?.directPurchase, purchase.environment == environment?.rawValue else { return nil }
+        return purchase
+    }
+
     /// Only the configured, verified non-consumable can establish a trial.
     /// Its original acquisition time is preserved on restore and repurchase.
     static func trialPurchaseDate(productID: String, expectedProductID: String,
@@ -1015,6 +1027,7 @@ enum EntitlementPolicy {
               previous.productID == candidate.productID,
               previous.trialProductID == candidate.trialProductID,
               previous.isPro == candidate.isPro,
+              previous.directPurchase == candidate.directPurchase,
               previous.trialStartedAt == candidate.trialStartedAt,
               previous.hasActiveTrialTransaction == candidate.hasActiveTrialTransaction else {
             return true
@@ -1041,12 +1054,48 @@ enum EntitlementPolicy {
     private let sharedCommerceStore: SharedCommerceStore
     private let publishSnapshotHandler: (SharedCommerceSnapshot) throws -> Void
     private let loadSnapshotHandler: (Date) throws -> SharedCommerceSnapshot?
+    private let appTransactionProvider: () async throws -> VerificationResult<AppTransaction>
     private let scanOverride: (() async -> Bool)?
     private var lastPublishedSnapshot: SharedCommerceSnapshot?
     private var lastCompletedScanAt: ContinuousClock.Instant?
     private var extensionSnapshot: SharedCommerceSnapshot?
+    private var shareSnapshotIsStale = false
     public var isExtensionReader: Bool { source == .sharedSnapshot }
-    public private(set) var isPro = false
+    private var directPurchase: SharedCommerceSnapshot.DirectPurchase?
+    private var verificationPending = false
+    public var isUsingPurchaseGrace: Bool {
+        !isExtensionReader && !verificationPending && !hasPermanentTransaction && !hasLegacyMacPro
+            && directPurchase?.isFresh(at: .now, latestSeen: latestSeen) == true
+    }
+    public var purchaseGraceEnd: Date? {
+        guard isUsingPurchaseGrace else { return nil }
+        return directPurchase?.verifiedAt.addingTimeInterval(SharedCommerceSnapshot.permanentFreshness)
+    }
+    public var purchaseNotice: String? {
+        guard !isExtensionReader && !isPro else { return nil }
+        if verificationPending { return L10n.tr("暂时无法验证购买，请稍后重新打开 uPic。") }
+        if directPurchase != nil {
+            return L10n.tr("请在“媒体与购买项目”中登录购买 Pro 时使用的 Apple 账户，然后恢复购买。")
+        }
+        return nil
+    }
+    public var shareAccessInstruction: String {
+        if shareSnapshotIsStale || extensionSnapshot?.isPro == true || extensionSnapshot?.directPurchase != nil {
+            return L10n.tr("请打开 uPic 更新购买状态，然后重新分享。")
+        }
+        if let snapshot = extensionSnapshot, let start = snapshot.trialStartedAt {
+            if !snapshot.hasActiveTrialTransaction ||
+                start.addingTimeInterval(SharedCommerceSnapshot.trialDuration) <= max(.now, snapshot.latestSeen) {
+                return L10n.tr("免费体验已结束。请打开 uPic 购买 Pro 或恢复购买，然后重新分享。")
+            }
+            return L10n.tr("请打开 uPic 更新购买状态，然后重新分享。")
+        }
+        return L10n.tr("请先在 uPic 中开始免费体验或恢复购买，然后重新分享。")
+    }
+    public var isPro: Bool {
+        if isExtensionReader { return extensionSnapshot?.hasPro() ?? false }
+        return hasPermanentTransaction || hasLegacyMacPro || isUsingPurchaseGrace
+    }
     public private(set) var trialStartedAt: Date?
     public private(set) var products: [Product] = []
     public private(set) var message: String?
@@ -1084,61 +1133,7 @@ enum EntitlementPolicy {
                   publishSnapshot: nil, loadSnapshot: nil, scanOverride: nil)
     }
 
-    init(vault: CredentialVault, productID: String, trialProductID: String, source: Source = .appStore,
-         publishSnapshot: ((SharedCommerceSnapshot) throws -> Void)?,
-         loadSnapshot: ((Date) throws -> SharedCommerceSnapshot?)?,
-         scanOverride: (() async -> Bool)?) {
-        self.productID = productID; self.trialProductID = trialProductID
-        self.source = source
-        #if os(macOS)
-        let platform = SharedCommerceSnapshot.Platform.macOS
-        #else
-        let platform = SharedCommerceSnapshot.Platform.iOS
-        #endif
-        let store = SharedCommerceStore(vault: vault, platform: platform,
-            productID: productID, trialProductID: trialProductID,
-            role: source == .appStore ? .publisher : .reader)
-        sharedCommerceStore = store
-        self.publishSnapshotHandler = publishSnapshot ?? { try store.publish($0) }
-        self.loadSnapshotHandler = loadSnapshot ?? { try store.load(now: $0) }
-        self.scanOverride = scanOverride
-        // This is a local clock-rollback guard, never evidence of ownership.
-        // The old development Keychain trial is deliberately not consulted.
-        clockDefaultsKey = vault.service + "." + trialProductID + ".lastSeen"
-    }
-    isolated deinit {
-        if !isExtensionReader { StoreKitTransactionHub.shared.unsubscribe(self) }
-        refreshTask?.cancel()
-    }
-    /// Begin observing at application launch, before lengthy store preparation.
-    /// The process-wide connection is reused; extensions read shared state only.
-    public func startObservingTransactions() {
-        guard !isExtensionReader, !Task.isCancelled else { return }
-        StoreKitTransactionHub.shared.subscribe(self)
-    }
-    /// Stop receiving new transaction events when this model's owner closes.
-    /// A later explicit refresh can start a new observation.
-    public func cancelTransactionObservation() {
-        refreshTask?.cancel()
-        if !isExtensionReader { StoreKitTransactionHub.shared.unsubscribe(self) }
-        lastCompletedScanAt = nil
-        entitlementRevision &+= 1
-    }
-    /// Wait for an already-delivered event to finish before releasing its
-    /// StoreKit environment. Cancellation alone does not drain `finish()`.
-    public func stopObservingTransactions() async {
-        let scan = refreshTask
-        cancelTransactionObservation()
-        scan?.cancel()
-        await scan?.value
-        if !isExtensionReader { await StoreKitTransactionHub.shared.drainFinishingTransactions() }
-    }
-    public func refresh() async {
-        await performRefresh(appTransaction: nil, force: true, cooldown: 0)
-    }
-
-    public func refresh(force: Bool, cooldown: TimeInterval = Entitlements.defaultRefreshCooldown) async {
-        await performRefresh(appTransaction: nil, force: force, cooldown: co
+    init(vault: CredentialVault, productID: String, trialProductID: Strin
 ```
 
 ### Core Architecture Module: `Packages/UPicKit/Sources/UPicEngine/NativeTransfer.swift`
@@ -1882,720 +1877,735 @@ import StoreKit
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2bf53dd4` (2026-12-13)
-**Commit Message**: Add in-app plugin update badges, streamlined official updates, and batch actions (2.1.2 Build 141)
+### Incident Patch 1: `2962f2b9` (2026-12-19)
+**Commit Message**: fix: resolve full-app audit UX issues across upload, history, plugins, macOS, and iOS
 
-**File**: `Packages/UPicKit/Sources/UPicLocalization/Resources/en.lproj/Localizable.strings` (modified, +29/-0)
+Consolidates five parallel audit fixes and post-merge review hardening:
+- Upload & Share: SVG pass-through, multipart filename escaping, automation clipboard isolation, retry copy tracking, drop/paste/queue polish, and iOS Share Extension modal/retry fixes.
+- History & Preview: macOS/iOS multi-select keyboard/table/context-menu polish, detail formatted output & delete action, preview zoom/pan/backdrop/navigation, and URL/remoteKey search.
+- Destinations, Plugins & Migration: destination editor validation/duplication/default failover, IPv6 authority and native Host header support, Qiniu regional delete host & ATS subdomains, Custom HTTP root array parsing, credential trimming, Imgur 1.1.3 & S.EE 1.0.4 bumps, and 1.x migration fixes.
+- macOS Integrations: quiet login launch, Finder directory filtering, menu bar remote URL upload & plugin drop, screenshot dedupe/multi-monitor/⌃⌘S default, MCP server lifecycle & truncated body rejection, and upic-upload.sh JSON/format fixes.
+- iOS, Widgets & Settings: widget snapshot/Live Activity batch race fixes, App Intents bilingual metadata, template persistence
+
+**File**: `Apps/Shared/DestinationEntity.swift` (modified, +8/-2)
 ```diff
-@@ -1313,3 +1313,32 @@
- "复制地址" = "Copy URL";
- "区域代码" = "Region ID";
- "自定义值" = "Custom Value";
-+"版本 %@ 已下载，请确认权限后升级" = "Version %@ downloaded. Review permissions to upgrade.";
-+"1 个插件有可用更新或待确认" = "1 plugin update or review needed";
-+"%@ 个插件有可用更新或待确认" = "%@ plugin updates or reviews needed";
-+"正在检查…" = "Checking…";
-+"关闭提示" = "Dismiss Notice";
-+"待确认更新" = "Review Update";
-+"有可用更新" = "Updates Available";
-+"全部确认（%@）" = "Approve All (%@)";
-+"全部更新（%@）" = "Update All (%@)";
-+"全部信任（%@）" = "Trust All (%@)";
-+"取消全选" = "Deselect All";
-+"核对权限与更新来源后点击信任即可启用。" = "Review permissions and update sources, then trust to enable.";
-+"核对权限与更新来源后点击信任即可启用。同一插件一次选择一个版本，未勾选的版本保持待确认。" = "Review permissions and update sources, then trust to enable. Select one version per plugin; unchecked versions remain pending.";
-+"可更新 v%@" = "Update v%@";
-+"已自动更新 1 个插件。" = "Automatically updated 1 plugin.";
-+"已自动更新 %@ 个插件。" = "Automatically updated %@ plugins.";
-+"已更新至版本 %@" = "Updated to version %@";
-+"已将 %@ 更新至 v%@。" = "Updated %@ to v%@.";
-+"已更新 1 个插件。" = "Updated 1 plugin.";
-+"已更新 %@ 个插件。" = "Updated %@ plugins.";
-+"已更新 1 个插件，另有 1 个插件需要确认权限。" = "Updated 1 plugin; 1 more needs permission approval.";
-+"已更新 1 个插件，另有 %@ 个插件需要确认权限。" = "Updated 1 plugin; %@ more need permission approval.";
-+"已更新 %@ 个插件，另有 1 个插件需要确认权限。" = "Updated %@ plugins; 1 more needs permission approval.";
-+"已更新 %@ 个插件，另有 %@ 个插件需要确认权限。" = "Updated %@ plugins; %@ more need permission approval.";
-+"已下载 1 个插件更新，请确认权限。" = "Downloaded 1 plugin update for permission review.";
-+"已下载 %@ 个插件更新，请确认权限。" = "Downloaded %@ plugin updates for permission review.";
-+"部分插件更新失败，请稍后重试。" = "Some plugin updates failed. Try again later.";
-+"全部插件已是最新版本。" = "All plugins are up to date.";
-+"部分插件检查更新失败，请稍后重试。" = "Could not check some plugins for updates. Try again later.";
+@@ -11,8 +11,14 @@ struct DestinationEntity: AppEntity {
+     static let defaultQuery = DestinationEntityQuery()
+ 
+     let id: UUID
+-    let name: String
+-    let serviceName: String
++    @Property(title: "目标名称") var name: String
++    @Property(title: "存储服务") var serviceName: String
++
++    init(id: UUID, name: String, serviceName: String) {
++        self.id = id
++        self.name = name
++        self.serviceName = serviceName
++    }
+ 
+     var displayRepresentation: DisplayRepresentation {
+         DisplayRepresentation(title: "\(name)", subtitle: "\(serviceName)")
 ```
 
-**File**: `Packages/UPicKit/Sources/UPicLocalization/Resources/zh-Hans.lproj/Localizable.strings` (modified, +29/-0)
+**File**: `Apps/Shared/UploadIntent.swift` (modified, +38/-23)
 ```diff
-@@ -1313,3 +1313,32 @@
- "复制地址" = "复制地址";
- "区域代码" = "区域代码";
- "自定义值" = "自定义值";
-+"版本 %@ 已下载，请确认权限后升级" = "版本 %@ 已下载，请确认权限后升级";
-+"1 个插件有可用更新或待确认" = "1 个插件有可用更新或待确认";
-+"%@ 个插件有可用更新或待确认" = "%@ 个插件有可用更新或待确认";
-+"正在检查…" = "正在检查…";
-+"关闭提示" = "关闭提示";
-+"待确认更新" = "待确认更新";
-+"有可用更新" = "有可用更新";
-+"全部确认（%@）" = "全部确认（%@）";
-+"全部更新（%@）" = "全部更新（%@）";
-+"全部信任（%@）" = "全部信任（%@）";
-+"取消全选" = "取消全选";
-+"核对权限与更新来源后点击信任即可启用。" = "核对权限与更新来源后点击信任即可启用。";
-+"核对权限与更新来源后点击信任即可启用。同一插件一次选择一个版本，未勾选的版本保持待确认。" = "核对权限与更新来源后点击信任即可启用。同一插件一次选择一个版本，未勾选的版本保持待确认。";
-+"可更新 v%@" = "可更新 v%@";
-+"已自动更新 1 个插件。" = "已自动更新 1 个插件。";
-+"已自动更新 %@ 个插件。" = "已自动更新 %@ 个插件。";
-+"已更新至版本 %@" = "已更新至版本 %@";
-+"已将 %@ 更新至 v%@。" = "已将 %@ 更新至 v%@。";
-+"已更新 1 个插件。" = "已更新 1 个插件。";
-+"已更新 %@ 个插件。" = "已更新 %@ 个插件。";
-+"已更新 1 个插件，另有 1 个插件需要确认权限。" = "已更新 1 个插件，另有 1 个插件需要确认权限。";
-+"已更新 1 个插件，另有 %@ 个插件需要确认权限。" = "已更新 1 个插件，另有 %@ 个插件需要确认权限。";
-+"已更新 %@ 个插件，另有 1 个插件需要确认权限。" = "已更新 %@ 个插件，另有 1 个插件需要确认权限。";
-+"已更新 %@ 个插件，另有 %@ 个插件需要确认权限。" = "已更新 %@ 个插件，另有 %@ 个插件需要确认权限。";
-+"已下载 1 个插件更新，请确认权限。" = "已下载 1 个插件更新，请确认权限。";
-+"已下载 %@ 个插件更新，请确认权限。" = "已下载 %@ 个插件更新，请确认权限。";
-+"部分插件更新失败，请稍后重试。" = "部分插件更新失败，请稍后重试。";
-+"全部插件已是最新版本。" = "全部插件已是最新版本。";
-+"部分插件检查更新失败，请稍后重试。" = "部分插件检查更新失败，请稍后重试。";
-```
-
-**File**: `Packages/UPicKit/Sources/UPicPlugins/PluginCatalog.swift` (modified, +237/-15)
-```diff
-@@ -23,6 +23,13 @@ public struct PluginUpdateSource: Codable, Equatable, Sendable {
+@@ -334,6 +334,9 @@ struct SetDefaultDestinationIntent: AppIntent {
+         }
+         try await model.store.updatePreferences(changes: [.defaultDestinationID(target.id)], expectedGeneration: generation)
+         await model.refresh()
++        #if os(iOS)
++        await UPicWidgetSnapshotPublisher.shared.publishAndWait(from: model, force: true)
++        #endif
+         return .result(value: target)
+     }
+ }
+@@ -434,11 +437,18 @@ struct UPicShortcuts: AppShortcutsProvider {
+             catalog: context.model.catalog,
+             checkpoints: UploadCheckpointStore(privateVault: context.model.vault)
+         )
+-        let rawLinks = try await invocation.upload(
+-            files: files,
+-            destination: context.destination,
+-            expectedGeneration: context.generation
+-        )
++        let rawLinks: [String]
++        do {
++            rawLinks = try await invocation.upload(
++                files: files,
++                destination: context.destination,
++                expectedGeneration: context.generation
++            )
++        } catch {
++            // A partial batch can already have committed records to history.
++            await refreshAfterUpload(context)
++            throw error
++        }
+         let formatted = zip(files, rawLinks).map { file, rawURL in
+             UPicIntentLinkFormatter.format(
+                 url: rawURL,
+@@ -454,11 +464,15 @@ struct UPicShortcuts: AppShortcutsProvider {
+                 _ = context.model.copy(combined)
+             }
+         }
++        await refreshAfterUpload(context)
++        return formatted
++    }
++
++    private static func refreshAfterUpload(_ context: Context) async {
+         await context.model.refresh()
+         #if os(iOS)
+-        UPicWidgetSnapshotPublisher.shared.publish(from: context.model, force: true)
++        await UPicWidgetSnapshotPublisher.shared.publishAndWait(from: context.model, force: true)
+         #endif
+-        return formatted
      }
  }
  
-+public enum PluginAutomaticUpdateOutcome: Equatable, Sendable {
-+    case upToDate
-+    case installed(PluginPackage)
-+    case approvalRequired(PluginPackage)
-+    case available(PluginUpdateOffer)
-+}
-+
- /// A package-local failure, suitable for display without raw paths or NSError
- /// diagnostics. An unreadable bundled manifest may have only a bundle name.
- public struct PluginCatalogIssue: Equatable, Sendable, Identifiable {
-@@ -486,6 +493,11 @@ public actor PluginCatalog {
+@@ -518,17 +532,17 @@ enum UPicIntentContentLoader {
+             return [file]
          }
-     }
  
-+    /// Security/compatibility boundary for third-party or general plugin upgrades.
-+    /// Adding optional non-secret, non-endpoint configuration fields or updating options/copy
-+    /// on non-endpoint fields stays eligible for silent automatic updates, whereas changing
-+    /// credentials, network hosts/endpoints, endpoint templates, capabilities, or update source
-+    /// requires explicit user approval.
-     public static func requiresUpgradeApproval(from old: PluginManifest, to new: PluginManifest) -> Bool {
-         old.id != new.id || old.publisher != new.publisher || old.updateURL != new.updateURL ||
-         old.sdkVersion != new.sdkVersion ||
-@@ -498,27 +510,68 @@ public actor PluginCatalog {
-         !Set(new.endpointFields).isSubset(of: Set(old.endpointFields))
-     }
- 
--    /// Structural/security field comparison: updating display-only copy or editable preset
--    /// `options` on a non-endpoint `.text` field (e.g. a cloud provider adding a new region)
--    /// stays eligible for silent automatic updates, whereas any change to IDs, types, secrets,
--    /// defaults, multiline/credentialRole, choice options, or endpointField options requires approval.
-+    /// Streamlined security boundary for official bundled plugins receiving verified updates
-+    /// from their original official update source: routine fixes, new configuration fields,
-+    /// presets, and host-supported capabilities auto-update silently, while host/endpoint
-+    /// escalation, publisher/updateURL changes, or secret credential changes still require review.
-+    public static func requiresOfficialBundledUpgradeApproval(from old: PluginManifest, to new: PluginManifest) -> Bool {
-+        old.id != new.id || old.publisher != new.publisher || old.updateURL != new.updateURL ||
-+        !secretFieldsAreUpgradeCompatible(from: old.fields, to: new.fields) ||
-+        !Set(new.allowedHosts).isSubset(of: Set(old.allowedHosts)) ||
-+        !Set(new.endpointFields).isSubset(of: Set(old.endpointFields))
-+    }
-+
-+    private static func secretFieldsAreUpgradeCompatible(from old: [PluginField], to new: [PluginField]) -> Bool {
-+        let oldSecrets = old.filter { $0.type == .secret }
-+        let newSecrets = new.filter { $0.type == .secret }
-+        guard oldSecrets.count == newSecrets.count else { return false }
-+        let newByID = Dictionary(uniqueKeysWithValues: newSecrets.map { ($0.id, $0) })
-+        for lhs in oldSecrets {
-+            guard let rhs = newByID[lhs.id],
-+                  lhs.type == rhs.type,
-+                  lhs.required == rhs.required,
-+                  lhs.defaultValue == rhs.defaultValue,
-+                  lhs.credentialRole == rhs.credentialRole,
-+                  lhs.multiline == rhs.multiline else {
-+                return false
-+            }
-+        }
-+        return true
-+    }
-+
-+    /// Structural/security field comparison: updating display copy, adding optional non-secret
-+    /// non-endpoint fields (e.g. an optional ACL selector), or updating options/defaults on
-+    /// non-endpoint fields stays eligible for silent automatic updates; any change to secrets,
-+    /// endpointFields, existing field types, field removals, or newly required fields requires approval.
-     private static func fieldsAreUpgradeCompatible(
-         from old: [PluginField],
-         to new: [PluginField],
-         endpointFields: Set<String>
-     ) -> Bool {
--        guard old.count == new.count else { return false }
--        for (lhs, rhs) in zip(old, new) {
--            guard lhs.id == rhs.id,
-+        let oldByID = Dictionary(uniqueKeysWithValues: old.map { ($0.id, $0) })
-+        let newByID = Dictionary(uniqueKeysWithValues: new.map { ($0.id, $0) })
-+        for lhs in old {
-+            guard let rhs = newByID[lhs.id],
-                   lhs.type == rhs.type,
--                  lhs.required == rhs.required,
--                  lhs.defaultValue == rhs.defaultValue,
-                   lhs.credentialRole == rhs.credentialRole,
-                   lhs.multiline == rhs.multiline else {
-                 return false
-             }
--            if lhs.type != .text || endpointFields.contains(lhs.id) {
--                if lhs.options != rhs.options { return false }
-+            if lhs.type == .secret || endpointFields.contains(lhs.id) {
-+                guard lhs.required == rhs.required,
-+                      lhs.defaultValu
-```
-
-**File**: `Packages/UPicKit/Sources/UPicUI/AppModel.swift` (modified, +105/-18)
-```diff
-@@ -124,8 +124,37 @@ public struct ExternalOpenResult {
-     public private(set) var trustedVersionKeys: Set<String> = []
-     public private(set) var automaticUpdatesEnabledIDs: Set<String> = []
-     public private(set) var updateSources: [String: PluginUpdateSource] = [:]
-+    public internal(set) var availablePluginUpdates: [String: PluginUpdateOffer] = [:]
-+    public private(set) var isCheckingPluginUpdates = false
-+    public private(set) var lastAutomaticPluginUpdateHadFailure = false
-+    @ObservationIgnored private var activePluginUpdateChecks = 0
-     public private(set) var hasLoadedPluginInventory = false
-     public private(set) var pluginInventoryError: String?
-+
-+    /// Returns an un-downloaded update offer for `plugin` when newer than its active
-+    /// version and not already staged for approval.
-+    public func availableUpdate(for plugin: PluginPackage) -> PluginUpdateOffer? {
-+        let id = plugin.manifest.id
-+        guard let offer = availablePluginUpdates[id],
-+              offer.version != plugin.manifest.version,
-+              !disabledPlugins.contains(where: { $0.manifest.id == id }),
-+              !pendingPlugins.contains(where: { $0.manifest.id == id && $0.manifest.version == offer.version }),
-+              !(installedPluginVersions[id] ?? []).contains(where: { $0.manifest.version == offer.version }) else {
-+            return nil
-+        }
-+        return offer
-+    }
-+
-+    /// Deduplicated count of plugins needing user attention (staged updates/untrusted
-+    /// versions awaiting approval, or newer versions available while auto-update is off).
-+    public var pluginUpdateAttentionCount: Int {
-+        var ids = Set(pendingPlugins.map(\.manifest.id))
-+        ids.formUnion(untrustedPluginIDs)
-+        for plugin in plugins where availableUpdate(for: plugin) != nil {
-+            ids.insert(plugin.manifest.id)
-+        }
-+        return ids.count
-+    }
-     public var selectedDestinationID: UUID?
-     public var error: String?
-     var modalErrorPresenterCount = 0
-@@ -833,6 +862,18 @@ public struct ExternalOpenResult {
-                 automaticUpdatesEnabledIDs = overview.automaticUpdatesEnabledIDs
-             }
-             if updateSources != overview.updateSources { updateSources = overview.updateSources }
-+            if !availablePluginUpdates.isEmpty {
-+                let disabledIDs = Set(overview.disabled.map(\.manifest.id))
-+                let activeVersions = Dictionary(uniqueKeysWithValues: overview.current.map { ($0.manifest.id, $0.manifest.version) })
-+                availablePluginUpdates = availablePluginUpdates.filter { id, offer in
-+                    guard !disabledIDs.contains(id), overview.updateSources[id] != nil else { return false }
-+                    if activeVersions[id] == offer.version { return false }
-+                    if (overview.installedVersions[id] ?? []).contains(where: { $0.manifest.version == offer.version }) {
-+                        return false
-+                    }
-+                    return true
-+                }
-+            }
-             if !hasLoadedPluginInventory { hasLoadedPluginInventory = true }
-             if pluginInventoryError != nil { pluginInventoryError = nil }
-         } catch is CancellationError {
-@@ -1246,37 +1287,83 @@ public struct ExternalOpenResult {
-         } catch { self.error = error.localizedDescription; await refresh() }
-     }
-     public func checkAutomaticPluginUpdates() async {
--        await checkAutomaticPluginUpdates { [catalog] id in
--            try await catalog.installVerifiedUpdate(for: id)
+-        if let file = try await readIOSFileFromPasteboard(pasteboard, shortID: shortID) {
+-            return [file]
 -        }
-+        await checkAutomaticPluginUpdates(check: { [catalog] id in
-+            try await catalog.checkAndApplyAutomaticUpdate(for: id)
-+        })
-     }
- 
--    /// The same orchestration accepts an already-downloaded, verified Catalog
--    /// operation for deterministic tests; the public path always downloads.
-+    /// Legacy test seam forwarding single-package install closures into the
-+    /// unified automatic update orchestrator.
-     func checkAutomaticPluginUpdates(install: @MainActor (String) async throws -> PluginPackage?) async {
-+        await checkAutomaticPluginUpdates(check: { [catalog] id in
-+            guard try await catalog.automaticUpdatesEnabled(for: id) else { return .upToDate }
-+            if let installed = try await install(id) {
-+                return .installed(installed)
-+            }
-+            return .upToDate
-+        })
-+    }
-+
-+    /// Checks every active plugin with a trusted update source. Compatible updates
-+    /// activate silently when automatic updates are enabled; permission-changing
-+    /// updates are staged untrusted for review; when automatic updates are off,
-+    /// available offers are surfaced via `availablePluginUpdates`.
-+    func checkAutomaticPluginUpdates(check: @MainActor (String) async throws -> PluginAutomaticUpdateOutcome) async {
-+        activePluginUpdateChecks += 1
-+        isCheckingPluginUpdates = tr
-```
-
-**File**: `Packages/UPicKit/Sources/UPicUI/PluginManagementModels.swift` (modified, +14/-0)
-```diff
-@@ -165,3 +165,17 @@ enum PluginReviewAuthorization {
-         try await catalog.trustUpdateSource(source)
-     }
- }
-+
-+enum PluginUpdateBadgeCopy {
-+    static func badgeText(for count: Int) -> String {
-+        count > 99 ? "99+" : "\(count)"
-+    }
-+
-+    static func attentionSummary(count: Int) -> String {
-+        guard count > 0 else { return "" }
-+        if count == 1 {
-+            return L10n.tr("1 个插件有可用更新或待确认")
-+        }
-+        return L10n.tr("\(count) 个插件有可用更新或待确认")
-+    }
-+}
-```
-
-**File**: `Packages/UPicKit/Sources/UPicUI/PluginsView+Sheets.swift` (modified, +28/-4)
-```diff
-@@ -318,7 +318,7 @@ extension PluginsView {
-                     HStack(alignment: .top, spacing: 14) {
-                         IOSTintedSymbolBadge(symbol: "exclamationmark.shield.fill", color: .orange, size: 44)
-                         VStack(alignment: .leading, spacing: 4) {
--                            Text(L10n.tr("请逐个核对权限与更新来源，勾选即表示信任对应版本。"))
-+                            Text(L10n.tr("核对权限与更新来源后点击信任即可启用。"))
-                                 .font(.subheadline)
-                                 .fixedSize(horizontal: false, vertical: true)
-                             Text(L10n.tr("同一插件一次选择一个版本，未勾选的版本保持待确认。"))
-@@ -328,6 +328,13 @@ extension PluginsView {
-                         }
-                     }
-                     .padding(.vertical, 4)
-+                    if batchReview.count >= 2 {
-+                        Button(allLatestBatchSelected ? L10n.tr("取消全选") : L10n.tr("全选")) {
-+                            toggleSelectAllBatchReview()
-+                        }
-+                        .disabled(approvingBatch)
-+                        .accessibilityIdentifier("plugin.batchReview.toggleAll")
-+                    }
-                 }
-                 ForEach(batchReview, id: \.directory) { plugin in
-                     Section {
-@@ -378,8 +385,13 @@ extension PluginsView {
-                     Button(L10n.tr("关闭")) { batchReview = [] }.disabled(approvingBatch)
-                 }
-                 ToolbarItem(placement: .confirmationAction) {
--                    Button(L10n.tr("信任已核对的 \(reviewedVersions.count) 项")) { trustReviewedPlugins() }
-+                    Button(
-+                        allLatestBatchSelected && reviewedVersions.count >= 2
-+                            ? L10n.tr("全部信任（\(reviewedVersions.count)）")
-+                            : L10n.tr("信任已核对的 \(reviewedVersions.count) 项")
-+                    ) { trustReviewedPlugins() }
-                         .disabled(reviewedVersions.isEmpty || approvingBatch)
-+                        .accessibilityIdentifier("plugin.batchReview.confirm")
-                 }
-             }
+-
+         if let directURL = pasteboard.url, isPublicHTTPURL(directURL) {
+             return [try await loadRemoteURLFile(from: directURL)]
          }
-@@ -621,7 +633,7 @@ extension PluginsView {
-             DesktopPanelHeader(title: L10n.tr("批量审核插件"), symbol: "checkmark.shield.fill", tint: .orange)
-             ScrollView {
-                 VStack(alignment: .leading, spacing: 14) {
--                    Text(L10n.tr("请逐个核对权限与更新来源。同一插件一次选择一个版本，未勾选的版本保持待确认。"))
-+                    Text(L10n.tr("核对权限与更新来源后点击信任即可启用。同一插件一次选择一个版本，未勾选的版本保持待确认。"))
-                         .font(.callout).foregroundStyle(.secondary)
-                     ForEach(batchReview, id: \.directory) { plugin in
-                         DesktopPanelGroup {
-@@ -657,10 +669,22 @@ extension PluginsView {
-             }
-             DesktopPanelFooter {
-                 Button(L10n.tr("关闭")) { batchReview = [] }.keyboardShortcut(.cancelAction).disabled(approvingBatch)
-+                if batchReview.count >= 2 {
-+                    Button(allLatestBatchSelected ? L10n.tr("取消全选") : L10n.tr("全选")) {
-+                        toggleSelectAllBatchReview()
-+                    }
-+                    .disabled(approvingBatch)
-+                    .accessibilityIdentifier("plugin.batchReview.toggleAll")
-+                }
-                 Spacer()
--                Button(L10n.tr("信任已核对的 \(reviewedVersions.count) 项")) { trustReviewedPlugins() }
-+                Button(
-+                    allLatestBatchSelected && reviewedVersions.count >= 2
-+                        ? L10n.tr("全部信任（\(reviewedVersions.count)）")
-+                        : L10n.tr("信任已核对的 \(reviewedVersions.count) 项")
-+                ) { trustReviewedPlugins() }
-                     .buttonStyle(.borderedProminent).tint(UPicTheme.brandAzure)
-                     .disabled(reviewedVersions.isEmpty || approvingBatch)
-+                    .accessibilityIdentifier("plugin.batchReview.confirm")
-             }
-         }.background(MacCanvasBackground()).frame(width: 560, height: 480)
-             .interactiveDismissDisabled(approvingBatch)
-```
-
-**File**: `Packages/UPicKit/Sources/UPicUI/PluginsView.swift` (modified, +428/-51)
-```diff
-@@ -26,6 +26,7 @@ struct PluginsView: View {
-     @State var pendingSelection: String?
-     @State var repairTarget: PluginRepairTarget?
-     @State var installationNotice: String?
-+    @State var updateCheckNotice: String?
-     @State var optimisticAutomaticUpdates: [String: Bool] = [:]
-     @State var busy: Set<String> = []
-     @State var authorizationLoadError: String?
-@@ -48,6 +49,7 @@ struct PluginsView: View {
-     @State var reviewErrors: [String: String] = [:]
-     @State var reviewNotices: [String: String] = [:]
-     @State var approvingBatch = false
-+    @State var updatingAllAvailable = false
-     @State var deactivating: PluginPackage?
-     @State var selectedPlugin: PluginPackage?
-     @State var showingURLInstall = false
-@@ -77,6 +79,61 @@ struct PluginsView: View {
-         })
+         if let remoteURL = extractHTTPURL(from: pasteboard.string) {
+             return [try await loadRemoteURLFile(from: remoteURL)]
+         }
+ 
++        if let file = try await readIOSFileFromPasteboard(pasteboard, shortID: shortID) {
++            return [file]
++        }
++
+         if let text = pasteboard.string,
+            !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+             let file = try await TemporaryUploadFiles.write(
+@@ -622,18 +636,18 @@ enum UPicIntentContentLoader {
      }
  
-+    private var availableUpdateEntries: [(plugin: PluginPackage, offer: PluginUpdateOffer)] {
-+        model.plugins.compactMap { plugin in
-+            guard let offer = model.availableUpdate(for: plugin) else { return nil }
-+            return (plugin, offer)
-+        }
-+    }
+     private static func resolvedScreenshotFilename(for asset: PHAsset, dataUTI: String?) -> String {
+-        let inferredExt = dataUTI.flatMap { UTType($0)?.preferredFilenameExtension } ?? "png"
+-        if let original = PHAssetResource.assetResources(for: asset).first?.originalFilename {
+-            let trimmed = original.trimmingCharacters(in: .whitespacesAndNewlines)
+-            if isSafeFilename(trimmed) {
+-                let currentExt = (trimmed as NSString).pathExtension
+-                if currentExt.isEmpty {
+-                    let candidate = "\(trimmed).\(inferredExt)"
+-                    if isSafeFilename(candidate) { return candidate }
+-                } else {
+-                    return trimmed
+-                }
++        let renderedType = dataUTI.flatMap { UTType($0) }
++        let inferredExt = renderedType == .jpeg ? "jpg" : renderedType?.preferredFilenameExtension ?? "png"
++        let resources = PHAssetResource.assetResources(for: asset)
++        let photo = resources.first { $0.type == .fullSizePhoto } ?? resources.first { $0.type == .photo }
++        if let name = photo?.originalFilename.trimmingCharacters(in: .whitespacesAndNewlines),
++           isSafeFilename(name) {
++            let currentExt = (name as NSString).pathExtension
++            if !currentExt.isEmpty, renderedType == nil || UTType(filenameExtension: currentExt) == renderedType {
++                return name
+             }
++            let candidate = "\((name as NSString).deletingPathExtension).\(inferredExt)"
++            if isSafeFilename(candidate) { return candidate }
+         }
+         let timestamp = Int((asset.creationDate ?? .now).timeIntervalSince1970)
+         return "screenshot-\(timestamp).\(inferredExt)"
+@@ -655,7 +669,8 @@ enum UPicIntentContentLoader {
+ 
+         let excluded: [UTType] = [.image, .text, .url, .propertyList, .utf8PlainText, .utf16PlainText, .rtf, .html]
+         for identifier in types {
+-            guard let type = UTType(identifier),
++            guard identifier != "com.apple.webarchive",
++                  let type = UTType(identifier),
+                
+```
+
+**File**: `Apps/Shared/UploadRecordEntity.swift` (modified, +12/-4)
+```diff
+@@ -11,10 +11,18 @@ struct UploadRecordEntity: AppEntity {
+     static let defaultQuery = UploadRecordEntityQuery()
+ 
+     let id: UUID
+-    let filename: String
+-    let url: String
+-    let destinationName: String
+-    let createdAt: Date
++    @Property(title: "文件名") var filename: String
++    @Property(title: "链接地址") var url: String
++    @Property(title: "目标名称") var destinationName: String
++    @Property(title: "上传时间") var createdAt: Date
 +
-+    func latestReviewCandidateKeys(from candidates: [PluginPackage]) -> Set<String> {
-+        var latestByID: [String: PluginPackage] = [:]
-+        for plugin in candidates where !unavailableVersions.contains(versionKey(plugin)) {
-+            let id = plugin.manifest.id
-+            if let existing = latestByID[id] {
-+                let isNewer = plugin.manifest.version.compare(existing.manifest.version, options: .numeric) == .orderedDescending
-+                if isNewer { latestByID[id] = plugin }
++    init(id: UUID, filename: String, url: String, destinationName: String, createdAt: Date) {
++        self.id = id
++        self.filename = filename
++        self.url = url
++        self.destinationName = destinationName
++        self.createdAt = createdAt
++    }
+ 
+     var displayRepresentation: DisplayRepresentation {
+         DisplayRepresentation(title: "\(filename)", subtitle: "\(destinationName)")
+```
+
+**File**: `Apps/iOS/UPicIOSApp.swift` (modified, +15/-8)
+```diff
+@@ -68,8 +68,11 @@ private struct IOSAppRootContainer: View {
+     @MainActor private final class ContinuedScope {
+         let token = UUID()
+         let generation: UUID
+-        var jobIDs: Set<UUID>
+-        init(ids: [UUID], generation: UUID) { jobIDs = Set(ids); self.generation = generation }
++        var batch = TrackedUploadBatch()
++        init(ids: [UUID], generation: UUID) {
++            batch.admit(ids)
++            self.generation = generation
++        }
+     }
+     private var continuedScope: ContinuedScope?
+     private var foregroundActivationTask: Task<Void, Never>?
+@@ -141,7 +144,7 @@ private struct IOSAppRootContainer: View {
+                 preferredDestination: model.lastAdmittedDestination ?? model.selectedDestination
+             )
+             if let scope = self.continuedScope, continued.isActive, scope.generation == generation {
+-                scope.jobIDs.formUnion(ids)
++                scope.batch.admit(ids)
+                 return
+             }
+             if self.continuedScope?.generation != generation, continued.isActive {
+@@ -155,7 +158,7 @@ private struct IOSAppRootContainer: View {
+                     // account or continued-processing request. Same-generation
+                     // admissions may join it until its runtime expires.
+                     guard self?.continuedScope?.token == scope.token else { return }
+-                    await AppEnvironment.model?.uploader.stopForExpiration(ids: scope.jobIDs,
++                    await AppEnvironment.model?.uploader.stopForExpiration(ids: scope.batch.jobIDs,
+                                                                          expectedGeneration: scope.generation)
+                     await AppEnvironment.model?.refresh(includePlugins: false)
+                     guard self?.continuedScope?.token == scope.token else { return }
+@@ -183,11 +186,15 @@ private struct IOSAppRootContainer: View {
+                 continued.finish(success: false)
+                 return
+             }
+-            let tracked = jobs.filter { scope.jobIDs.contains($0.id) }
+-            if tracked.allSatisfy(\.state.isTerminal) {
++            let tracked = scope.batch.observe(jobs)
++            guard !tracked.isEmpty else { return }
++            if scope.batch.isComplete {
+                 self.continuedScope = nil
+-                continued.finish(success: tracked.count == scope.jobIDs.count && tracked.allSatisfy { $0.state == .succeeded })
+-            } else { continued.update(completed: tracked.reduce(0) { $0 + ($1.state.isTerminal ? 1 : $1.progress) }, total: Double(scope.jobIDs.count)) }
++                continued.finish(success: tracked.allSatisfy { $0.state == .succeeded })
 +            } else {
-+                latestByID[id] = plugin
++                continued.update(completed: tracked.reduce(0) { $0 + ($1.state.isTerminal ? 1 : $1.progress) },
++                                 total: Double(scope.batch.jobIDs.count))
 +            }
+         }
+         Task {
+             AppEnvironment.model?.setForegroundActive(application.applicationState != .background)
+```
+
+**File**: `Apps/iOS/UPicIOSQuickActions.swift` (modified, +29/-35)
+```diff
+@@ -18,51 +18,44 @@ import UPicUI
+ 
+         switch host {
+         case "upload-clipboard":
+-            runExclusive {
++            runExclusive(model: model) {
+                 await uploadClipboard(model: model)
+             }
+         case "upload-latest-screenshot":
+-            runExclusive {
++            runExclusive(model: model) {
+                 await uploadLatestScreenshot(model: model)
+             }
+         case "history":
+             model.showHistory = true
+             Task { await model.prepareAutomaticSync() }
+         case "open":
++            model.showUploadTasks = true
+             Task { await model.prepareAutomaticSync() }
+         default:
+             break
+         }
+     }
+ 
+     static func performClipboardUpload(model: AppModel) async {
+-        activeActionTask?.cancel()
+-        let task = Task { @MainActor in
+-            await uploadClipboard(model: model)
+-        }
+-        activeActionTask = task
+-        await task.value
++        await runExclusive(model: model) { await uploadClipboard(model: model) }.value
+     }
+ 
+     static func performLatestScreenshotUpload(model: AppModel) async {
+-        activeActionTask?.cancel()
+-        let task = Task { @MainActor in
+-            await uploadLatestScreenshot(model: model)
+-        }
+-        activeActionTask = task
+-        await task.value
++        await runExclusive(model: model) { await uploadLatestScreenshot(model: model) }.value
+     }
+ 
+-    private static func runExclusive(_ work: @escaping @MainActor () async -> Void) {
++    @discardableResult
++    private static func runExclusive(model: AppModel, _ work: @escaping @MainActor () async -> Void) -> Task<Void, Never> {
++        model.showUploadTasks = true
+         activeActionTask?.cancel()
+-        activeActionTask = Task { @MainActor in
+-            await work()
+-        }
++        let task = Task { @MainActor in await work() }
++        activeActionTask = task
++        return task
+     }
+ 
+     private static func uploadClipboard(model: AppModel) async {
+         do {
+-            let prepared = try await prepareDestination(model: model)
++            guard let prepared = try await prepareDestination(model: model) else { return }
+             let urls = try await UPicIntentContentLoader.loadClipboardFiles()
+             defer { TemporaryUploadFiles.cleanUp(urls) }
+             try Task.checkCancellation()
+@@ -81,7 +74,7 @@ import UPicUI
+ 
+     private static func uploadLatestScreenshot(model: AppModel) async {
+         do {
+-            let prepared = try await prepareDestination(model: model)
++            guard let prepared = try await prepareDestination(model: model) else { return }
+             let url = try await UPicIntentContentLoader.loadLatestScreenshotFile()
+             defer { TemporaryUploadFiles.cleanUp([url]) }
+             try Task.checkCancellation()
+@@ -98,10 +91,19 @@ import UPicUI
+         }
+     }
+ 
+-    private static func prepareDestination(model: AppModel) async throws -> (destination: Destination, generation: UUID) {
++    private static func prepareDestination(model: AppModel) async throws -> (destination: Destination, generation: UUID)? {
+         await model.prepareAutomaticSync()
+         try Task.checkCancellation()
+-        guard let generation = model.snapshotGeneration else {
++        let generation = model.snapshotGeneration
++        if !model.entitlements.canUpload {
++            await model.entitlements.refresh()
++            try Task.checkCancellation()
 +        }
-+        return Set(latestByID.values.map { versionKey($0) })
-+    }
-+
-+    var allLatestBatchSelected: Bool {
-+        let latest = latestReviewCandidateKeys(from: batchReview)
-+        return !latest.isEmpty && latest.isSubset(of: reviewedVersions)
-+    }
-+
-+    func toggleSelectAllBatchReview() {
-+        let latest = latestReviewCandidateKeys(from: batchReview)
-+        reviewedVersions = allLatestBatchSelected ? [] : latest
-+    }
-+
-+    private func openBatchReview(preselectAll: Bool) {
-+        reviewErrors = [:]
-+        batchReview = reviewCandidates
-+        reviewedVersions = preselectAll ? latestReviewCandidateKeys(from: reviewCandidates) : []
-+    }
-+
-+    private func activeVersionBeforeUpgrade(for candidate: PluginPackage) -> String? {
-+        guard let active = model.plugins.first(where: { $0.manifest.id == candidate.manifest.id }),
-+              trusted.contains(versionKey(active)),
-+              active.manifest.version != candidate.manifest.version else {
++        guard model.entitlements.canUpload else {
++            model.showPro = true
 +            return nil
 +        }
-+        return active.manifest.version
++        guard let generation, model.snapshotGeneration == generation else {
+             throw UPicError.message(L10n.tr("资料库正在切换，请稍后重试。"))
+         }
+         let destination: Destination
+@@ -119,14 +121,6 @@ import UPicUI
+         guard state == .ready else {
+             throw UPicError.message(state.uploadIssue)
+         }
+-        if !model.entitlements.canUpload {
+-            await model.entitlements.refresh()
+-            try Task.checkCancellation()
+-        }
+-        guard model.entitlements.canUpload else {
+-            model.showPro = true
+-            throw UPicError.message(L10n.tr("请在 uPic 中开启免费体验或恢复 Pro。"))
+-        }
+         return (destination, generation)
+     }
+ 
+@@ -177,20 +171,20 @@ import UPicUI
+         let ids = await model.upload(urls, to: destination, expectedGeneration: generation)
+         guard !ids.isEmpty else { return }
+ 
+-        let tracked = Set(ids)
++        var batch = TrackedUploadBatch()
++        batch.admit(ids)
+         if !didCopy {
+             UPicUploadActivityManager.shared.registerCompletionCopyHandler(
+-                for: tracked,
++                for: batch.jobIDs,
+                 generation: generation,
+                 handler: performCopy
+             )
+         }
+ 
+         let checkTrackedCompletion: @MainActor () -> Bool = {
+             guard model.snapshotGeneration == generation else { re
+```
+
+**File**: `Apps/iOS/UPicUploadActivityManager.swift` (modified, +75/-51)
+```diff
+@@ -5,6 +5,41 @@ import UIKit
+ import UPicDomain
+ import UPicUI
+ 
++/// Admission can precede the first snapshot, and users can clear finished jobs
++/// while their siblings are still uploading. Keep results (including copy URLs)
++/// until every admitted ID has reached a terminal state.
++struct TrackedUploadBatch {
++    private(set) var jobIDs: Set<UUID> = []
++    private var results: [UUID: UploadJob] = [:]
++
++    var isComplete: Bool { !jobIDs.isEmpty && results.count == jobIDs.count }
++
++    mutating func admit(_ ids: [UUID]) {
++        jobIDs.formUnion(ids)
++        // A retry reuses its job ID.
++        for id in ids { results[id] = nil }
 +    }
 +
-+    private func pendingUpgradeVersion(for plugin: PluginPackage) -> String? {
-+        if let staged = reviewCandidates.first(where: {
-+            $0.manifest.id == plugin.manifest.id && $0.manifest.version != plugin.manifest.version
-+        }) {
-+            return staged.manifest.version
++    mutating func observe(_ jobs: [UploadJob]) -> [UploadJob] {
++        var tracked = jobs.filter { jobIDs.contains($0.id) }
++        for index in tracked.indices {
++            let job = tracked[index]
++            if !job.state.isTerminal, let result = results[job.id],
++               result.executionAttemptID == job.executionAttemptID {
++                // An older refresh cannot reopen the same completed attempt.
++                tracked[index] = result
++            } else {
++                results[job.id] = job.state.isTerminal ? job : nil
++            }
 +        }
-+        return model.availableUpdate(for: plugin)?.version
++        if !results.isEmpty {
++            let visible = Set(tracked.map(\.id))
++            tracked.append(contentsOf: results.values.filter { !visible.contains($0.id) })
++        }
++        return tracked
++    }
++}
++
+ /// Coordinates Dynamic Island & Lock Screen Live Activities for active iOS upload batches.
+ /// Works independently of `BGContinuedProcessingTask` so uploads always report live progress
+ /// and completion banners even when background continuation capacity is unavailable.
+@@ -35,7 +70,8 @@ import UPicUI
+     private var delayedEndTask: Task<Void, Never>?
+     private var completionBackgroundTaskID: UIBackgroundTaskIdentifier = .invalid
+     private var trackedGeneration: UUID?
+-    private var trackedJobIDs: Set<UUID> = []
++    private var batch = TrackedUploadBatch()
++    private var trackedJobIDs: Set<UUID> { batch.jobIDs }
+     private var completedBatchSignatures: Set<Set<UUID>> = []
+     private var lastState: UPicUploadActivityAttributes.ContentState?
+     private var pendingActivityLaunch: PendingActivityLaunch?
+@@ -113,20 +149,30 @@ import UPicUI
+         cancelDelayedEndAndDismissPreviousIfNeeded()
+ 
+         trackedGeneration = generation
+-        trackedJobIDs.formUnion(ids)
++        batch.admit(ids)
+         if let armed = armedCopyRegistration, armed.generation == generation {
+             armedCopyRegistration = nil
+             registerCompletionCopyHandler(for: Set(ids), generation: generation, handler: armed.handler)
+         }
+ 
+-        let trackedJobs = jobs.filter { trackedJobIDs.contains($0.id) }
++        let trackedJobs = batch.observe(jobs)
++        let state = buildState(from: trackedJobs, copiedLinkAvailable: false)
++        startOrUpdateActivity(jobs: trackedJobs, state: state, destinations: destinations,
++                              preferredDestination: preferredDestination)
 +    }
 +
-     var body: some View {
-         pageContent
-         .fileImporter(
-@@ -157,6 +214,23 @@ struct PluginsView: View {
-                 MacMetadataPill(text: L10n.tr("\(model.plugins.count + model.disabledPlugins.count) 个插件"))
-                     .fixedSize()
-                 Spacer()
-+                Button {
-+                    checkAllUpdates()
-+                } label: {
-+                    if model.isCheckingPluginUpdates {
-+                        HStack(spacing: 6) {
-+                            ProgressView().controlSize(.small)
-+                            Text(L10n.tr("正在检查…"))
-+                        }
-+                    } else {
-+                        Label(L10n.tr("检查更新"), systemImage: "arrow.clockwise")
-+                    }
-+                }
-+                .buttonStyle(.bordered)
-+                .controlSize(.regular)
-+                .fixedSize()
-+                .disabled(model.isCheckingPluginUpdates || updatingAllAvailable || installing)
-+                .accessibilityIdentifier("plugin.checkAllUpdates")
-                 installMenu
-                     .menuStyle(.button)
-                     .buttonStyle(.borderedProminent)
-@@ -209,7 +283,23 @@ struct PluginsView: View {
-             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-             .background(Color(uiColor: .systemGroupedBackground))
-             .navigationTitle(L10n.tr("插件"))
--            .toolbar { ToolbarItem(placement: .primaryAction) { installMenu } }
-+            .toolbar {
-+                ToolbarItemGroup(placement: .primaryAction) {
-+                    Button {
-+                        checkAllUpdates()
-+                    } label: {
-+                        if model.isCheckingPluginUpdates {
-+                            ProgressView()
-+                        } else {
-+                          
++    private func startOrUpdateActivity(
++        jobs trackedJobs: [UploadJob],
++        state: UPicUploadActivityAttributes.ContentState,
++        destinations: [Destination],
++        preferredDestination: Destination?
++    ) {
+         let destination = trackedJobs.first?.destination
+             ?? preferredDestination
+             ?? destinations.first
+         let rawName = destination?.name.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+         let destinationName = rawName.isEmpty ? "uPic" : rawName
+         let destinationPluginID = destination?.pluginID ?? ""
+-        let state = buildState(from: trackedJobs, totalExpected: trackedJobIDs.count, copiedLinkAvailable: false)
+ 
+         if let activityID = activeActivityID {
+             pushUpdate(state, activityID: activityID, force: true)
+@@ -182,15 +228,11 @@ import UPicUI
+             return
+         }
+ 
+-        let trackedJobs = jobs.filter { trackedJobIDs.contains($0.id) }
+-        if trackedJobs.isEmpty {
+-            endAllImmediately()
+-            return
+-        }
++        let trackedJobs = batch.observe(jobs)
++        guard !trackedJobs.isEmpty else { return }
+ 
+-        let allTerminal = trackedJobs.allSatisfy(\.state.isTerminal)
+         var effectiveCopied = copiedLinkAvailable
+-        if allTerminal, let generation {
++        if batch.isComplete, let generation {
+             let matchingIndices = pendingCopyRegistrations.indices.filter { index in
+                 let registration = pendingCopyRegistrations[index]
+                 return registration.generation == generation
+@@ -212,24 +254,16 @@ import UPicUI
+ 
+         let state = buildState(
+             from: trackedJobs,
+-            totalExpected: max(trackedJobIDs.count, trackedJobs.count),
+             copiedLinkAvailable: effectiveCopied
+         )
+ 
+         if activeActivityID == nil, !state.phase.isTerminal {
+        
 ```
 
-**File**: `Packages/UPicKit/Sources/UPicUI/PreferencesView.swift` (modified, +15/-1)
+**File**: `Apps/iOS/UPicWidgetSnapshotPublisher.swift` (modified, +10/-5)
 ```diff
-@@ -254,9 +254,23 @@ struct PreferencesView: View {
-                 NavigationLink {
-                     PluginsView(model: model).navigationTitle(L10n.tr("插件")).navigationBarTitleDisplayMode(.inline)
-                 } label: {
--                    settingsRowLabel(L10n.tr("插件"), symbol: "puzzlepiece.extension.fill", color: .indigo)
-+                    HStack(spacing: 8) {
-+                        settingsRowLabel(L10n.tr("插件"), symbol: "puzzlepiece.extension.fill", color: .indigo)
-+                        if model.pluginUpdateAttentionCount > 0 {
-+                            Spacer(minLength: 8)
-+                            Text(PluginUpdateBadgeCopy.badgeText(for: model.pluginUpdateAttentionCount))
-+                                .font(.caption2.weight(.bold).monospacedDigit())
-+                                .foregroundStyle(.white)
-+                                .padding(.horizontal, model.pluginUpdateAttentionCount > 9 ? 6 : 0)
-+                                .frame(minWidth: 20, minHeight: 20)
-+                                .background(Color.red, in: Capsule(style: .continuous))
-+                                .fixedSize()
-+                                .accessibilityHidden(true)
-+                        }
-+                    }
-                 }
-                 .accessibilityIdentifier("settings.plugins")
-+                .accessibilityValue(PluginUpdateBadgeCopy.attentionSummary(count: model.pluginUpdateAttentionCount))
+@@ -13,7 +13,7 @@ import UPicUI
+     static let shared = UPicWidgetSnapshotPublisher()
+ 
+     private struct Fingerprint: Equatable {
+-        let generation: UUID?
++        let generation: UUID
+         let defaultDestinationName: String?
+         let outputFormat: OutputFormat
+         let outputTemplate: String
+@@ -42,7 +42,11 @@ import UPicUI
+     private init() {}
+ 
+     func publish(from model: AppModel, force: Bool = false) {
+-        let generation = model.snapshotGeneration
++        guard let generation = model.snapshotGeneration else { return }
++        publish(from: model, generation: generation, force: force)
++    }
++
++    private func publish(from model: AppModel, generation: UUID, force: Bool) {
+         let snapshot = model.snapshot
+         let defaultDestinationName = snapshot.destinations
+             .first(where: { $0.id == snapshot.preferences.defaultDestinationID })?.name
+@@ -136,7 +140,8 @@ import UPicUI
+     }
+ 
+     func publishAndWait(from model: AppModel, force: Bool = false) async {
+-        publish(from: model, force: force)
++        guard let generation = model.snapshotGeneration else { return }
++        publish(from: model, generation: generation, force: force)
+         if let task = publishTask {
+             await withTaskCancellationHandler {
+                 await task.value
+@@ -162,7 +167,7 @@ import UPicUI
+         defaultDestinationName: String?,
+         outputFormatCode: String,
+         store: LibraryStore,
+-        generation: UUID?,
++        generation: UUID,
+         cachedSignatures: [String: ThumbnailSignature],
+         forceReload: Bool
+     ) async -> [String: ThumbnailSignature]? {
+@@ -175,7 +180,7 @@ import UPicUI
+             guard !Task.isCancelled else { return nil }
+             let record = entry.record
+             var widgetThumbName: String?
+-            if let sourceThumbName = record.thumbnailName, let generation {
++            if let sourceThumbName = record.thumbnailName {
+                 let candidateName = "\(record.id.uuidString.lowercased()).jpg"
+                 let signature = ThumbnailSignature(
+                     generation: generation,
+```
+
+**File**: `Apps/macOS/MacAppDelegate.swift` (modified, +66/-29)
+```diff
+@@ -1,5 +1,6 @@
+ import UPicLocalization
+ import AppKit
++import Combine
+ import CoreServices
+ @preconcurrency import ScreenCaptureKit
+ import ImageIO
+@@ -8,14 +9,17 @@ import Observation
+ import OSLog
+ import UPicUI
+ 
+-@MainActor final class MacAppDelegate: NSObject, NSApplicationDelegate, SCContentSharingPickerObserver {
++@MainActor final class MacAppDelegate: NSObject, NSApplicationDelegate, SCContentSharingPickerObserver, ObservableObject {
+     private enum ScreenshotState { case idle, authorizing, selecting, capturing, awaitingExternal }
+     private var screenshotState = ScreenshotState.idle
+     private var screenshotSelection: UploadSelection?
+     private var screenshotRequestID: UUID?
+     private var screenshotPreparationTask: Task<Void, Never>?
+     private var areaSelectionSession: MacAreaSelectionSession?
+     private var externalScreenshotWatchTask: Task<Void, Never>?
++    private var lastScreenshotChangeCount: Int?
++    private var choosingStandaloneFiles = false
++    @Published var showingRemoteURLSheet = false
+     private let finderAuthorization = FinderAuthorizationPresenter()
+     private var finderRequestTask: Task<Void, Never>?
+     private var pendingFinderRequests: [FinderUploadRequest] = []
+@@ -80,6 +84,8 @@ import UPicUI
+         }
+     }
+     func applicationDidFinishLaunching(_ notification: Notification) {
++        let isLoginItem = NSAppleEventManager.shared().currentAppleEvent?
++            .paramDescriptor(forKeyword: AEKeyword(keyAEPropData))?.enumCodeValue == OSType(keyAELaunchedAsLogInItem)
+         // Launch Services can cache a previous build's icon at this same app
+         // path. Load the compiled AppIcon directly from this bundle's asset
+         // catalog first so Liquid Glass / high-res artwork is preserved.
+@@ -113,7 +119,7 @@ import UPicUI
+         Logger(subsystem: "com.svend.uPic.macos", category: "FinderUpload")
+             .info("AppKit launch mode: has default flag=\(isDefaultLaunch != nil, privacy: .public); default=\(isDefaultLaunch == true, privacy: .public); background=\(self.launchedForBackgroundUpload, privacy: .public)")
+         DispatchQueue.main.async { [weak self] in
+-            guard let self, isDefaultLaunch != false, !launchedForBackgroundUpload,
++            guard let self, isDefaultLaunch != false, !isLoginItem, !launchedForBackgroundUpload,
+                   !receivedBackgroundUpload else { return }
+             showMainWindow()
+         }
+@@ -176,6 +182,10 @@ import UPicUI
+                     .warning("Ignored unsupported or invalid upic:// URL route (host=\(url.host ?? "", privacy: .public))")
              }
- 
-             #if os(iOS)
+         }
++        handleExternalFiles(urls)
++    }
++
++    func handleExternalFiles(_ urls: [URL]) {
+         let files = urls.filter(\.isFileURL)
+         guard !files.isEmpty else { return }
+         guard let model = AppEnvironment.model else { showMainWindow(); return }
+@@ -297,10 +307,39 @@ import UPicUI
+         else { pendingMainWindowRequest = true }
+     }
+     func chooseFiles() {
++        guard !choosingStandaloneFiles, let model = AppEnvironment.model,
++              let selection = readyUploadSelection(in: model) else { return }
++        if let window = mainWindow, window.isVisible, !window.isMiniaturized {
++            showMainWindow()
++            model.requestFileSelection()
++            return
++        }
++
++        // Keep a menu-only launch in accessory mode. Freeze the destination before
++        // authorization just as the main window's file picker does.
++        choosingStandaloneFiles = true
++        Task {
++            defer { choosingStandaloneFiles = false }
++            guard await model.authorizeFilePreparation(selection) else { revealPendingInteraction(); return }
++            let panel = NSOpenPanel()
++            panel.canChooseFiles = true
++            panel.canChooseDirectories = false
++            panel.allowsMultipleSelection = true
++            NSApp.activate(ignoringOtherApps: true)
++            guard await panel.begin() == .OK, selection.generation == model.snapshotGeneration else { return }
++            await model.upload(panel.urls, to: selection.destination, expectedGeneration: selection.generation)
++            revealPendingInteraction()
++        }
++    }
++
++    func uploadFromURL() {
++        guard let model = AppEnvironment.model, !model.isDownloadingRemoteURL,
++              readyUploadSelection(in: model) != nil else { return }
+         showMainWindow()
+-        guard let model = AppEnvironment.model, readyUploadSelection(in: model) != nil else { return }
+-        model.requestFileSelection()
++        guard mainWindow?.attachedSheet == nil else { return }
++        showingRemoteURLSheet = true
+     }
++
+     func pasteAndUpload() {
+         guard let model = AppEnvironment.model else { showMainWindow(); return }
+         guard let selection = readyUploadSelection(in: model) else { return }
+@@ -323,7 +362,7 @@ import UPicUI
+         showMainWindow()
+         return nil
+     }
+-    priv
 ```
 
 ---
 
-### Incident Patch 2: `a4456636` (2026-12-13)
-**Commit Message**: docs(release): record 2.1.2 (build 140) macOS and iOS App Review submission
+### Incident Patch 2: `495b66b1` (2026-12-19)
+**Commit Message**: docs(release): record iOS and macOS 2.1.3 build 146 review submissions
 
-**File**: `docs/STATUS.md` (modified, +4/-4)
-```diff
-@@ -1,6 +1,6 @@
- # uPic 工程与发行状态
- 
--更新日期：2026-12-11。
-+更新日期：2026-12-13。
- 
- ## 核心能力
- 
-@@ -12,7 +12,7 @@
- | 原生 AI、MCP 与 CLI（`UPicAutomation`） | 已完成 | macOS 主应用在“设置 → 集成”中融合原生纯 Swift 回环 Streamable HTTP MCP Server（`127.0.0.1` + Bearer 密钥 + Origin/Host 防护 + 授权目录白名单 + 敏感路径硬黑名单 + 三档权限控制 + 审计日志）、AI 客户端一键接入向导（Claude Code / Codex / Cursor / Claude Desktop / VS Code / Cherry Studio / WorkBuddy）与官方 `SKILL.md` 导出；生态仓配套单文件原生 `upic` CLI（Homebrew / Releases）与 `@upic/mcp`（npm 同时提供 `upic` CLI 与 `upic-mcp`），Obsidian / Raycast / Alfred / `upic-upload.sh` 均优先使用 `upic` CLI 或本地服务直传，Apple 快捷指令降为可选备用通道；设计见 [AI、MCP 与 CLI 架构设计](design/ai-mcp-and-cli.md) |
- | 系统入口与生态集成 | 已完成 | macOS 菜单栏拖拽与缩略图（`⌥ Option` 复制备用格式）、带缩略图与压缩统计的上传完成通知、内置与第三方截图接入、Finder 右键扩展、系统分享、全局快捷键、「设置 → 集成」引导页（一键导入快捷指令、内置/导出 `upic-upload.sh`，以及官方 Obsidian 插件、Raycast 扩展、Alfred 工作流、`upic` CLI 与 `@upic/mcp` [gee1k/uPic-Integrations](https://github.com/gee1k/uPic-Integrations)，[生态集成指南](integrations/README-cn.md)）；iOS / iPadOS 与 macOS 共享 8 项 App Intents（上传/转存/列目标/搜历史/取链接/切默认目标），适配 Siri、Apple Intelligence 与快捷指令 |
- | iCloud 同步 | 已完成 | 上传目标、偏好与历史跨设备自动同步；原文件与上传队列留在本机 |
--| 插件系统与 10 个官方插件 | 已完成 | 内置 S3 兼容（`1.1.0`）、OSS（`1.1.0`）、COS（`1.1.0`）、七牛云（`1.1.0`）、GitHub（`1.0.2`）、Imgur（`1.1.1`，支持 `upload.steps` OAuth2 Refresh Token 自动续期与按相册 ID/名称上传）、兰空图床（`1.0.2`）、S.EE（`1.0.2`）、WebDAV（`1.0.2`）、自定义 HTTP（`1.0.2`）（7 个支持远端删除），支持 `config.presets` 多变体与中英文地域下拉、`.upicplugin` 安装与 HTTPS + SHA-256 更新 |
-+| 插件系统与 10 个官方插件 | 已完成 | 内置 S3 兼容（`1.2.0`，支持可选对象 ACL 覆盖）、OSS（`1.1.1`）、COS（`1.1.1`）、七牛云（`1.1.1`）、GitHub（`1.0.3`）、Imgur（`1.1.2`，支持 `upload.steps` OAuth2 Refresh Token 自动续期与按相册 ID/名称上传）、兰空图床（`1.0.3`）、S.EE（`1.0.3`）、WebDAV（`1.0.3`）、自定义 HTTP（`1.0.3`）（7 个支持远端删除），支持 `config.presets` 多变体、中英文地域下拉、HTTP/HTTPS 公开访问地址、`.upicplugin` 安装与 HTTPS + SHA-256 更新 |
- | 中英文双语 | 已完成 | 主应用、全部系统扩展与 10 个官方插件均提供完整中英文资源（`Scripts/check-localization.py` 校验 0 错误） |
- | StoreKit 商业化 | 已完成 | 7 天免费试用（不自动续费）+ 按平台一次性永久 Pro 解锁；macOS 1.x 老用户自动继承永久 Pro |
- | 官网与品牌视觉 | 已完成 | 5 张跨平台宣传视觉图（`Brand/Promo/`）与双语官网、支持页、隐私政策（[upic.svend.cc](https://upic.svend.cc/)） |
-@@ -37,5 +37,5 @@ CI（`.github/workflows/ci.yml`）与本地发布前检查：
- - [x] 上线双语官网、支持页与隐私政策并接入应用内入口。
- - [x] 完成 TestFlight 构建（macOS Build 133 / iOS Build 134）上传与外部测试分发/提审。
- - [x] 2.0.0（macOS Build 133 / iOS Build 134）及四项内购商品均已通过审核并正式上架 App Store（`可分发`）。
--- [x] 完成 2.1.1（macOS Build 138 / iOS Build 138）全量验证、归档上传与商店资料更新：含原生 MCP / `upic` CLI / `upload.steps` 与 Imgur `1.1.1`、`config.presets` 多变体与四大云存储中英文地域下拉、全新 iOS 胶囊表单与双端字段顺序统一、全量 10 个官方插件文案精简与 S.EE 修复、全新品牌化 iOS 灵动岛，以及 macOS `com.apple.security.network.server` 沙盒审核说明与 iOS 4K 产品页创意素材；两端均已撤回未发布的 2.1.0 并提交 2.1.1（Build 138）至 App Review 审核（`WAITING_FOR_REVIEW`，手动发布 `MANUAL`）。
--- [ ] 等待 Apple App Review 审核通过后手动发布 2.1.1 正式版，随后同步发布 `1.1.0` / `1.0.2` / `1.1.1` 官方插件包至 R2 与 `uPic-Plugins/registry.json`。
-+- [x] 完成 2.1.2（macOS Build 140 / iOS Build 140）全量验证、归档上传与商店资料更新：在 2.1.1 全量升级（原生 MCP / `upic` CLI / `upload.steps`、`config.presets` 多变体与地域下拉、全新 iOS 表单、品牌化 iOS 灵动岛）基础上，新增 S3 兼容存储可选对象 ACL 覆盖（默认沿用存储桶权限，R2 预设默认隐藏）、放开各官方插件公开访问地址的 HTTP/HTTPS 支持、优化全部 10 个官方插件文案与 iOS 预览链接自然折行（S3 `1.2.0`、OSS/COS/七牛 `1.1.1`、Imgur `1.1.2`、GitHub/兰空/S.EE/WebDAV/自定义 HTTP `1.0.3`）；两端均已取消/撤回未发布的 2.1.1（Build 138）并同步提交 2.1.2（Build 140）至 App Review 审核（`WAITING_FOR_REVIEW`，手动发布 `MANUAL`）。
-+- [ ] 等待 Apple App Review 审核通过并手动发布双端 2.1.2 正式版，随后同步发布 `1.2.0` / `1.1.1` / `1.1.2` / `1.0.3` 官方插件包至 R2 与 `uPic-Plugins/registry.json`。
-```
+Co-authored-by: Codex <[REDACTED_EMAIL]>
 
-**File**: `docs/release/app-store-connect.md` (modified, +2/-2)
+**File**: `docs/STATUS.md` (modified, +3/-1)
 ```diff
-@@ -11,7 +11,7 @@
- | iOS `com.svend.uPic.ios.pro` | 非消耗型，美区 US$4.99／中国大陆 ¥28（国区定向定价），无家庭共享 |
- | macOS `com.svend.uPic.macos.pro` | 非消耗型，美区 US$7.99／中国大陆 ¥48（国区定向定价），无家庭共享 |
- 
--四个内购商品的双语元数据、价格计划、审核备注与未裁剪购买页截图均已随 2.0.0 通过审核并正式上线（macOS / iOS 2.0.0 均已 `可分发`）。当前 2.1.1（macOS Build `138` / iOS Build `138`）已提交 App Review 审核（`WAITING_FOR_REVIEW`，手动发布 `MANUAL`，已撤回未发布的 `2.1.0`）：包含原生 MCP / `upic` CLI、`config.presets` 多变体与中英文地域下拉、重做后的 iOS 表单与全量 10 个官方插件升级（S3/OSS/COS/七牛 `1.1.0`、Imgur `1.1.1`、GitHub/兰空/S.EE/WebDAV/自定义 HTTP `1.0.2`）、全新品牌化 iOS 灵动岛，macOS 保留 `com.apple.security.network.server` 审核备注与 App 沙盒说明，iOS 保留 4K `标题` 与 `搜索结果` 产品页创意素材；未改变现有线上价格。
-+四个内购商品的双语元数据、价格计划、审核备注与未裁剪购买页截图均已随 2.0.0 通过审核并正式上线（macOS / iOS 2.0.0 均已 `可分发`）。当前 2.1.2（macOS Build `140` / iOS Build `140`）已提交 App Review 审核（`WAITING_FOR_REVIEW`，手动发布 `MANUAL`，已取消/撤回未发布的 `2.1.1`）：包含原生 MCP / `upic` CLI、`config.presets` 多变体与中英文地域下拉、S3 可选对象 ACL 覆盖与 HTTP/HTTPS 公开访问地址支持、重做后的 iOS 表单与预览链接自然折行、全量 10 个官方插件升级（S3 `1.2.0`、OSS/COS/七牛 `1.1.1`、Imgur `1.1.2`、GitHub/兰空/S.EE/WebDAV/自定义 HTTP `1.0.3`）、全新品牌化 iOS 灵动岛，macOS 保留 `com.apple.security.network.server` 审核备注与 App 沙盒说明，iOS 保留 4K `标题` 与 `搜索结果` 产品页创意素材；未改变现有线上价格。
- 
- ## 1. 核对工程对应的 App 身份
- 
-@@ -22,7 +22,7 @@
- | Finder Sync 扩展 / 小组件扩展 | `com.svend.uPic.macos.FinderExtension` | `com.svend.uPic.ios.widgets` |
- | 永久 Pro 商品 ID | `com.svend.uPic.macos.pro` | `com.svend.uPic.ios.pro` |
- | 新增免费试用商品 ID | `com.svend.uPic.macos.trial7` | `com.svend.uPic.ios.trial7` |
--| 当前提交市场版本 / Build | `2.1.1` (`138`) | `2.1.1` (`138`) |
-+| 当前提交市场版本 / Build | `2.1.2` (`140`) | `2.1.2` (`140`) |
- | 最低系统 | macOS 26 | iOS / iPadOS 26 |
- 
- 项目团队为 `W863J6W8DZ`，两端共享 App Group `group.svend.uPic` 和 CloudKit 容器 `iCloud.com.svend.uPic.ios`。现有 Keychain access group 使用 `$(AppIdentifierPrefix)com.svend.uPic.shared`；发行 profile 中的实际 App ID Prefix 以开发者后台为准，不能只把 Team ID 拼进去。
+@@ -44,4 +44,6 @@ CI（`.github/workflows/ci.yml`）与本地发布前检查：
+ - [x] 2.1.3 Build 144 已在 iOS 和 macOS TestFlight 处理完成，均已关联内部测试组 `App Store Connect Users`。两端从此构建开始按 `minHostVersion` 选择兼容插件。两端主应用及分享扩展均内置 S3 `1.2.2`、OSS/COS/七牛 `1.1.3`、Imgur `1.1.4`、GitHub/兰空/S.EE/WebDAV/自定义 HTTP `1.0.5`。
+ - [x] [Publish Plugins](https://github.com/gee1k/uPic/actions/runs/50468583243) 已发布上述 10 个包和更新索引，最低宿主版本均为 `2.1.3`。[公开目录](https://github.com/gee1k/uPic-Plugins/commit/cc415086d0f8b10e00653b45a9fd3c4d380bb6cc)与 [R2 镜像](https://plugins.upic.svend.cc/registry.json) 内容一致。用 2.1.2 和 Build 142 / 143 的更新代码及归档内置插件复核，旧版读取保留的顶层索引，均未收到新包或发生降级。详见[发布手册](release/app-and-plugins.md)。
+ - [x] 2.1.3 Build 145 已上传两端 TestFlight，增加本机已验证永久购买的 30 天缓冲和原购买账户恢复入口。试用、家庭共享与 Mac 旧版资格规则不变。
+-- [ ] 2.1.3 Build 146 为双端送审候选，沿用 Build 144 内置插件。暂时无法验证应用信息时保留原购买期限并暂停该笔授权，重试成功后按原期限恢复。分享扩展分别提示更新购买状态、首次使用和试用结束。
++- [x] 2026-12-19，iOS 和 macOS 的 2.1.3（Build 146，`902b831`）均已提交 App Review。提交后两端均显示“等待审核”，保留手动发布。沿用 Build 144 内置插件。暂时无法验证应用信息时保留原购买期限并暂停该笔授权，重试成功后按原期限恢复。分享扩展分别提示更新购买状态、首次使用和试用结束。
++  - iOS 模拟器和 macOS 各通过 20 项 StoreKit 测试，覆盖购买记录暂缺、重试、过期、撤销和环境隔离。使用 StoreKit 测试环境模拟购买记录变化，未切换真实 Apple 账户。
++  - 已校验两端发行包的 6 个签名目标，并在 iPhone 16 Pro 上安装、启动 TestFlight 146。另用独立测试应用核对恢复购买入口、历史列表和大字模式分享结果。
 ```
 
 ---
 
-### Incident Patch 3: `8de29f97` (2026-12-13)
-**Commit Message**: chore(release): bump version to 2.1.2 (build 140)
+### Incident Patch 3: `902b8313` (2026-12-19)
+**Commit Message**: chore(release): prepare uPic 2.1.3 build 146
 
-**File**: `project.yml` (modified, +2/-2)
+Co-authored-by: Codex <[REDACTED_EMAIL]>
+
+**File**: `docs/STATUS.md` (modified, +2/-1)
 ```diff
-@@ -19,8 +19,8 @@ settings:
-     SWIFT_VERSION: '6.0'
+@@ -43,4 +43,5 @@ CI（`.github/workflows/ci.yml`）与本地发布前检查：
+ - [x] 2.1.3（macOS Build 142 / iOS Build 143）已上传至 TestFlight，记录该批构建的内置版本供核对。新增全应用 HTTP/HTTPS 自填服务地址支持（含 IPv6 与 ATS 审核说明）、历史记录批量删除、全应用 5 大模块体验排查修复、iOS 灵动岛展开时的图标和进度条裁切修复及全部 10 个官方插件版本升级（S3 `1.2.1`、OSS/COS/七牛 `1.1.2`、Imgur `1.1.3`、GitHub/兰空/S.EE/WebDAV/自定义 HTTP `1.0.4`）。
+ - [x] 2.1.3 Build 144 已在 iOS 和 macOS TestFlight 处理完成，均已关联内部测试组 `App Store Connect Users`。两端从此构建开始按 `minHostVersion` 选择兼容插件。两端主应用及分享扩展均内置 S3 `1.2.2`、OSS/COS/七牛 `1.1.3`、Imgur `1.1.4`、GitHub/兰空/S.EE/WebDAV/自定义 HTTP `1.0.5`。
+ - [x] [Publish Plugins](https://github.com/gee1k/uPic/actions/runs/50468583243) 已发布上述 10 个包和更新索引，最低宿主版本均为 `2.1.3`。[公开目录](https://github.com/gee1k/uPic-Plugins/commit/cc415086d0f8b10e00653b45a9fd3c4d380bb6cc)与 [R2 镜像](https://plugins.upic.svend.cc/registry.json) 内容一致。用 2.1.2 和 Build 142 / 143 的更新代码及归档内置插件复核，旧版读取保留的顶层索引，均未收到新包或发生降级。详见[发布手册](release/app-and-plugins.md)。
+-- [ ] 2.1.3 Build 145 为 iOS 和 macOS 的送审候选构建，沿用 Build 144 内置插件。增加本机已验证永久购买的 30 天缓冲和原购买账户恢复入口。试用、家庭共享与 Mac 旧版资格规则不变。
++- [x] 2.1.3 Build 145 已上传两端 TestFlight，增加本机已验证永久购买的 30 天缓冲和原购买账户恢复入口。试用、家庭共享与 Mac 旧版资格规则不变。
++- [ ] 2.1.3 Build 146 为双端送审候选，沿用 Build 144 内置插件。暂时无法验证应用信息时保留原购买期限并暂停该笔授权，重试成功后按原期限恢复。分享扩展分别提示更新购买状态、首次使用和试用结束。
+```
+
+**File**: `project.yml` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@ settings:
      DEVELOPMENT_TEAM: W863J6W8DZ
      CODE_SIGN_STYLE: Automatic
--    MARKETING_VERSION: 2.1.1
--    CURRENT_PROJECT_VERSION: 138
-+    MARKETING_VERSION: 2.1.2
-+    CURRENT_PROJECT_VERSION: 140
+     MARKETING_VERSION: 2.1.3
+-    CURRENT_PROJECT_VERSION: 145
++    CURRENT_PROJECT_VERSION: 146
      ENABLE_USER_SCRIPT_SANDBOXING: YES
      GENERATE_INFOPLIST_FILE: NO
  packages:
 ```
 
-**File**: `uPic.xcodeproj/project.pbxproj` (modified, +156/-156)
+**File**: `uPic.xcodeproj/project.pbxproj` (modified, +4/-4)
 ```diff
-@@ -476,240 +476,240 @@
- 		01F3A5F50A4F481B73A877C0 /* CopyFiles */ = {
- 			isa = PBXCopyFilesBuildPhase;
- 			buildActionMask = 2147483647;
--			dstPath = OfficialPlugins/oss;
-+			dstPath = OfficialPlugins/see;
- 			dstSubfolderSpec = 7;
- 			files = (
--				D4E9AEADEAC7FD8FDFFBDFA3 /* locales in CopyFiles */,
--				B8D4EEC8CB5258C0C6E70C6B /* manifest.json in CopyFiles */,
--				98FEC1A8FCFF91A8253921E9 /* plugin.js in CopyFiles */,
-+				7CC10153A5F43CCAB3435D78 /* locales in CopyFiles */,
-+				C4E127D28D39D514C2EA85B9 /* manifest.json in CopyFiles */,
-+				45F896E5575B42647FADC5DC /* plugin.js in CopyFiles */,
- 			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 		};
- 		06657F67CB113AA846D1A098 /* CopyFiles */ = {
- 			isa = PBXCopyFilesBuildPhase;
- 			buildActionMask = 2147483647;
--			dstPath = OfficialPlugins/oss;
-+			dstPath = OfficialPlugins/qiniu;
- 			dstSubfolderSpec = 7;
- 			files = (
--				4432887E4DF3E6BA3AABE511 /* locales in CopyFiles */,
--				671C8F202C2B9F23DA4AC97D /* manifest.json in CopyFiles */,
--				A273CBA90F92AD380EEB1EBF /* plugin.js in CopyFiles */,
-+				3C79C0201B4AD8DA294E99F1 /* locales in CopyFiles */,
-+				592594A29F6ED2799EF028C5 /* manifest.json in CopyFiles */,
-+				001C070A9057BD243B8BC6B2 /* plugin.js in CopyFiles */,
- 			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 		};
- 		18481F5CCDA956A0532EE4AD /* CopyFiles */ = {
- 			isa = PBXCopyFilesBuildPhase;
- 			buildActionMask = 2147483647;
--			dstPath = OfficialPlugins/lsky;
-+			dstPath = OfficialPlugins/github;
- 			dstSubfolderSpec = 7;
- 			files = (
--				13FE59A57B4B67987705C88F /* locales in CopyFiles */,
--				064670AB7AEFE57E0F33ABC7 /* manifest.json in CopyFiles */,
--				E29095EEC9140F354265E3A9 /* plugin.js in CopyFiles */,
-+				CFE85C787E3CBF1DB710CD80 /* locales in CopyFiles */,
-+				7FA1751D66396C2813972B25 /* manifest.json in CopyFiles */,
-+				EEA286D9B4B1B567FBAF3434 /* plugin.js in CopyFiles */,
- 			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 		};
- 		18E7FD547F417CD632DA3035 /* CopyFiles */ = {
- 			isa = PBXCopyFilesBuildPhase;
- 			buildActionMask = 2147483647;
--			dstPath = OfficialPlugins/github;
-+			dstPath = OfficialPlugins/webdav;
- 			dstSubfolderSpec = 7;
- 			files = (
--				31312176C0EA2603233B9E31 /* locales in CopyFiles */,
--				AE33D71B92A92361396DDA9C /* manifest.json in CopyFiles */,
--				E499F6682E44F19DC6EC91B1 /* plugin.js in CopyFiles */,
-+				069E139C4F8F5A4868D59CEB /* locales in CopyFiles */,
-+				10CA5DA15C14F54256317931 /* manifest.json in CopyFiles */,
-+				7401BDB3B914D36AF07916EC /* plugin.js in CopyFiles */,
- 			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 		};
- 		1B32CAD5F0C06035FDEDFE6B /* CopyFiles */ = {
- 			isa = PBXCopyFilesBuildPhase;
- 			buildActionMask = 2147483647;
--			dstPath = "OfficialPlugins/custom-http";
-+			dstPath = OfficialPlugins/oss;
- 			dstSubfolderSpec = 7;
- 			files = (
--				14A24A451A6F79C43E79A557 /* locales in CopyFiles */,
--				CCF24575CB9841638F0485A8 /* manifest.json in CopyFiles */,
--				EB2D88DDF1F6D154ECADF53C /* plugin.js in CopyFiles */,
-+				F2644F50DAB131F697F690C0 /* locales in CopyFiles */,
-+				9BD466CB6EF8033C4692D60F /* manifest.json in CopyFiles */,
-+				A2DDA33B2B426AF658D751C6 /* plugin.js in CopyFiles */,
- 			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 		};
- 		1BAB611AF302145B31138C13 /* CopyFiles */ = {
- 			isa = PBXCopyFilesBuildPhase;
- 			buildActionMask = 2147483647;
--			dstPath = OfficialPlugins/imgur;
-+			dstPath = OfficialPlugins/qiniu;
- 			dstSubfolderSpec = 7;
- 			files = (
--				22FFC0B22B96B0ECF362E707 /* locales in CopyFiles */,
--				572FBE9EEF6F0B977CCBB586 /* manifest.json in CopyFiles */,
--				906956FF6CB01F7332129A71 /* plugin.js in CopyFiles */,
-+				A1A126C4284403AEA106A49A /* locales in CopyFiles */,
-+				7160BD54534F7AFE6C80424B /* manifest.json in CopyFiles */,
-+				D6B041F9D943DB3F9E8464C7 /* plugin.js in CopyFiles */,
- 			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 		};
- 		2AD4F97F2EB8C1CBC1AEA146 /* CopyFiles */ = {
- 			isa = PBXCopyFilesBuildPhase;
- 			buildActionMask = 2147483647;
--			dstPath = OfficialPlugins/webdav;
-+			dstPath = OfficialPlugins/cos;
- 			dstSubfolderSpec = 7;
- 			files = (
--				ABDA90F4B8455CE00EDF9B3B /* locales in CopyFiles */,
--				5AC00F5986F53DC1505537DB /* manifest.json in CopyFiles */,
--				3B20063DE332B3F3409EDA61 /* plugin.js in CopyFiles */,
-+				67E0216BAC523380768E5E88 /* locales in CopyFiles */,
-+				4E961266E1488D39EF4C85DB /* manifest.json in CopyFiles */,
-+				8A9BA538763E79FD0B69F132 /* plugin.js in CopyFiles */,
- 			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 		};
- 		2B60D2538496970FBA016A6A /* CopyFiles */ = {
- 			isa = PBXCopyFilesBuildPhase;
- 			buildActionMask = 2147483647;
--			dstPath = OfficialPlugins/qiniu;
-+			dstPath = OfficialPlugins/github;
- 			dstSubfolderSpec = 7;
- 			files = (
--				A1A126C4284403AEA106A49A /* locales in CopyFiles */,
--				7160BD54534F7AFE6C80424B /* manifest.json in CopyFiles */,
--				D6B041F9D943DB3F9E8464C7 /* plugin.js in CopyFiles */,
-+				
+@@ -3833,7 +3833,7 @@
+ 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 145;
++				CURRENT_PROJECT_VERSION = 146;
+ 				DEBUG_INFORMATION_FORMAT = dwarf;
+ 				DEVELOPMENT_TEAM = W863J6W8DZ;
+ 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+@@ -4317,7 +4317,7 @@
+ 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 145;
++				CURRENT_PROJECT_VERSION = 146;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DEVELOPMENT_TEAM = W863J6W8DZ;
+ 				ENABLE_NS_ASSERTIONS = NO;
+@@ -4491,7 +4491,7 @@
+ 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 145;
++				CURRENT_PROJECT_VERSION = 146;
+ 				DEBUG_INFORMATION_FORMAT = dwarf;
+ 				DEVELOPMENT_TEAM = W863J6W8DZ;
+ 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+@@ -4840,7 +4840,7 @@
+ 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 145;
++				CURRENT_PROJECT_VERSION = 146;
+ 				DEBUG_INFORMATION_FORMAT = dwarf;
+ 				DEVELOPMENT_TEAM = W863J6W8DZ;
+ 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 ```
 
 #### Recent Merged Pull Requests:
@@ -2624,53 +2634,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add in-app plugin update badges, streamlined official updates, and batch actions
+## X. resolve full-app audit UX issues across upload, history, plugins, macOS, and iOS
 
 **RULE**:
-When implementing operations in `Packages/UPicKit/Sources/UPicLocalization/Resources/en.lproj/Localizable.strings`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gee1k/uPic. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Apps/Shared/DestinationEntity.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gee1k/uPic. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2bf53dd4`: Add in-app plugin update badges, streamlined official updates, and batch actions (2.1.2 Build 141). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2962f2b9`: resolve full-app audit UX issues across upload, history, plugins, macOS, and iOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Packages/UPicKit/Sources/UPicLocalization/Resources/en.lproj/Localizable.strings`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Apps/Shared/DestinationEntity.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-"版本 %@ 已下载，请确认权限后升级" = "Version %@ downloaded. Review permissions to upgrade.";
-"1 个插件有可用更新或待确认" = "1 plugin update or review needed";
-"%@ 个插件有可用更新或待确认" = "%@ plugin updates or reviews needed";
-"正在检查…" = "Checking…";
-"关闭提示" = "Dismiss Notice";
-"待确认更新" = "Review Update";
-"有可用更新" = "Updates Available";
-"全部确认（%@）" = "Approve All (%@)";
-"全部更新（%@）" = "Update All (%@)";
-"全部信任（%@）" = "Trust All (%@)";
-"取消全选" = "Deselect All";
-"核对权限与更新来源后点击信任即可启用。" = "Review permissions and update sources, then trust to enable.";
-"核对权限与更新来源后点击信任即可启用。同一插件一次选择一个版本，未勾选的版本保持待确认。" = "Review permissions and update sources, then trust to enable. Select one version per plugin; unchecked versions remain pending.";
-"可更新 v%@" = "Update v%@";
-"已自动更新 1 个插件。" = "Automatically updated 1 plugin.";
-"已自动更新 %@ 个插件。" = "Automatically updated %@ plugins.";
-"已更新至版本 %@" = "Updated to version %@";
-"已将 %@ 更新至 v%@。" = "Updated %@ to v%@.";
-"已更新 1 个插件。" = "Updated 1 plugin.";
-"已更新 %@ 个插件。" = "Updated %@ plugins.";
-"已更新 1 个插件，另有 1 个插件需要确认权限。" = "Updated 1 plugin; 1 more needs permission approval.";
-"已更新 1 个插件，另有 %@ 个插件需要确认权限。" = "Updated 1 plugin; %@ more need permission approval.";
-"已更新 %@ 个插件，另有 1 个插件需要确认权限。" = "Updated %@ plugins;
+    @Property(title: "目标名称") var name: String
+    @Property(title: "存储服务") var serviceName: String
+
+    init(id: UUID, name: String, serviceName: String) {
+        self.id = id
+        self.name = name
+        self.serviceName = serviceName
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    let name: String
+    let serviceName: String
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2bf53dd4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2962f2b9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
