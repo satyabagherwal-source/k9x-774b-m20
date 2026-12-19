@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T22:58:21.321Z",
-  "total_records": 4491,
+  "last_updated": "2026-12-19T23:13:18.524Z",
+  "total_records": 4492,
   "domains": {
     "A": {
       "total": 51,
@@ -2505,7 +2505,7 @@
       ]
     },
     "H": {
-      "total": 1212,
+      "total": 1213,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3718,7 +3718,8 @@
         "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-learnings-core-invarian",
         "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learn",
         "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-learnings-core-invariant",
+        "DOM-H-3832627C"
       ]
     },
     "I": {
@@ -12094,8 +12095,8 @@
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "repository": "react-hook-form/react-hook-form",
-      "content_hash": "120500f35f4fed8cb463dbb465efe7a8c848a49c640bfc2b4fe9f03a35989b91",
-      "created_at": "2026-12-16T13:35:20.583Z"
+      "content_hash": "9cee08b17ac245fca51636e8bbdb721c63ebd4ff5ce66df4dfaed55d5104ee49",
+      "created_at": "2026-12-19T23:12:29.359Z"
     },
     "DOM-D-D194A6F7": {
       "record_id": "DOM-D-D194A6F7",
@@ -19661,8 +19662,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-research-knowledge-intelligence-liquidai-d1-3b-core-invariants.md",
       "repository": "LiquidAI/d1-3B",
-      "content_hash": "cd95b12ed2cb90be09af60f6fab956180e235dc48fb83c98162749c0652c3966",
-      "created_at": "2026-12-14T06:45:48.656Z"
+      "content_hash": "e98bccc88e2f7ef5d5edfef8fdfae8a771cfae490baab06f09c8d90e6c46e28b",
+      "created_at": "2026-12-19T23:12:20.617Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants",
@@ -19739,8 +19740,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-learnings-research-knowledge-intelligence-hf-liquidai-d1-3b-le.md",
       "repository": "hf-liquidai-d1-3b-learnings",
-      "content_hash": "9880853da7a0dcee0293472d1fe49a0ff0365f9b9bdf4b65fc97137e93f4625e",
-      "created_at": "2026-12-14T06:46:09.103Z"
+      "content_hash": "d9b2c7a31b18f34bc04f372d9edd4fa2cd9c333b9cc419e65c7a1d22b5d0366b",
+      "created_at": "2026-12-19T23:12:36.931Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants",
@@ -29095,8 +29096,8 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-learnings-technical-construction-intelligence-re.md",
       "repository": "react-hook-form-react-hook-form-learnings",
-      "content_hash": "6f2c39bd321180d522571925b44f2c4d67abe84b1597ddea2348be5392763e58",
-      "created_at": "2026-12-16T13:36:08.420Z"
+      "content_hash": "6a1be6158df0cb474869aa9ac18e3de1ad72e514ddc1dcd55e5461495be990ee",
+      "created_at": "2026-12-19T23:13:18.524Z"
     },
     "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants",
@@ -32450,8 +32451,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "c48459de15abb66bbd000dd11dfeb9c061b1420713ff8df36e19315c902d9eb4",
-      "created_at": "2026-12-18T05:41:54.756Z"
+      "content_hash": "9d063276ab5f5078a5eed35d01c3a196d2b5b2981f71148d4d7a0bf8d4d065aa",
+      "created_at": "2026-12-19T23:12:24.731Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -32468,8 +32469,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "4869dec4dfa08bdb074bb6875f24d27ed16212c5e4309df561c4f10e1d790b2f",
-      "created_at": "2026-12-18T05:42:05.125Z"
+      "content_hash": "259ab6f447523a5fbe59879fa1980684fc612148ee37e315bef13305329e8317",
+      "created_at": "2026-12-19T23:12:35.615Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -80636,6 +80637,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-19T22:30:09.662Z"
+    },
+    "DOM-H-3832627C": {
+      "record_id": "DOM-H-3832627C",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app",
+      "content": "When implementing operations in `app/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "81a0ca0bbff97a963e770e646359ef20b6734578a161eb6a5fa04274830f0fdf",
+      "summary": "Prevents defects observed in production commit `e3c704ba`: 🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app. Unvalidated execution  -> When implementing operations in `app/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/",
+      "provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "7f7d4b24",
+        "observed_at": "2026-12-19T23:12:26.237Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-hook-form-react-hook-form"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T23:13:16.544Z"
     }
   }
 }

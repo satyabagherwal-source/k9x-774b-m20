@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T22:58:10.802Z",
-  "total_cycles_completed": 19234,
-  "total_learnings_persisted": 19234,
-  "total_rules_promoted": 16289,
+  "last_updated": "2026-12-19T23:12:28.439Z",
+  "total_cycles_completed": 19237,
+  "total_learnings_persisted": 19237,
+  "total_rules_promoted": 16291,
   "history": [
-    {
-      "timestamp": "2026-12-19T05:29:29.725Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T05:39:53.094Z",
-      "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T05:39:55.785Z",
-      "repository": "oxc-project/oxc",
-      "learningId": "learn-github-oxc-project-oxc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T05:40:08.551Z",
       "repository": "ClickHouse/ClickHouse",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-19T22:58:10.802Z",
       "repository": "dkhamsing/open-source-ios-apps",
       "learningId": "learn-github-dkhamsing-open-source-ios-apps",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T23:12:20.103Z",
+      "repository": "LiquidAI/d1-3B",
+      "learningId": "learn-huggingface-liquidai-d1-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T23:12:23.796Z",
+      "repository": "Orange-OpenSource/hurl",
+      "learningId": "learn-github-orange-opensource-hurl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T23:12:28.439Z",
+      "repository": "react-hook-form/react-hook-form",
+      "learningId": "learn-github-react-hook-form-react-hook-form",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

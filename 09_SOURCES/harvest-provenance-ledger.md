@@ -20502,3 +20502,7 @@ Every entry in this ledger must capture:
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `1dc46315` | Multi-dimensional audit evidence | 2026-12-19T22:45:09.258Z |
 | `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-19T22:58:04.755Z |
 | `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `b8cc3800` | Multi-dimensional audit evidence | 2026-12-19T22:58:10.795Z |
+| `learn-huggingface-liquidai-d1-3b` | `https://huggingface.co/LiquidAI/d1-3B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-19T23:12:20.085Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `20a2bfe4` | Multi-dimensional audit evidence | 2026-12-19T23:12:23.787Z |
+| `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `7f7d4b24` | Multi-dimensional audit evidence | 2026-12-19T23:12:28.429Z |
+| `learn-dom-h-3832627c` | `project://react-hook-form-react-hook-form` | `7f7d4b24` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-19T23:13:16.631Z |

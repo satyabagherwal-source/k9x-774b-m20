@@ -185,8 +185,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-3B",
     "sourceVersion": "hf-liquidai-d1-3b",
     "license": "Open-Source",
-    "contentHash": "53387733426a30231b39e2d7db93693a8960ddee42040fb31e3550bf2280de6f",
-    "lastHarvestedAt": "2026-12-14T06:45:48.320Z",
+    "contentHash": "6b8164617293f601d2636abf493d901afeda906f8441794ebcc79d175b611de1",
+    "lastHarvestedAt": "2026-12-19T23:12:20.085Z",
     "learningId": "learn-huggingface-liquidai-d1-3b"
   },
   "hf-cactus-compute-whistle": {
@@ -2193,10 +2193,10 @@
     "repository": "react-hook-form/react-hook-form",
     "platform": "github",
     "sourceUrl": "https://github.com/react-hook-form/react-hook-form",
-    "sourceVersion": "d27da762",
+    "sourceVersion": "7f7d4b24",
     "license": "MIT",
-    "contentHash": "c940f46435170f466f8d4957a95d19ff2dc62a5d3ab196343dca5d6f75be6095",
-    "lastHarvestedAt": "2026-12-16T13:35:19.870Z",
+    "contentHash": "7ad7c248bd51a737be5059e46daffaeb0da970c32583136d976d81c9f67b35b6",
+    "lastHarvestedAt": "2026-12-19T23:12:28.429Z",
     "learningId": "learn-github-react-hook-form-react-hook-form"
   },
   "higress-group-higress": {
@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "f0633d82",
+    "sourceVersion": "20a2bfe4",
     "license": "Apache-2.0",
-    "contentHash": "fbc51f801a381a0423444d77b9592963c8931beb4211fe48e467a96384c22a9b",
-    "lastHarvestedAt": "2026-12-18T05:41:54.144Z",
+    "contentHash": "72f233da8f5ba726f1e31409ed1f9f0e5a384d3750e5e8536266d9059df46430",
+    "lastHarvestedAt": "2026-12-19T23:12:23.787Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {

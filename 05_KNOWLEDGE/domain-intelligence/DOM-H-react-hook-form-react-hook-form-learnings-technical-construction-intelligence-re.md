@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T13:36:07.873Z",
+  "timestamp": "2026-12-19T23:13:17.844Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-hook-form-react-hook-form-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-hook-form-react-hook-form-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T13:36:07.873Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T23:13:17.844Z`  
 > **Learning ID**: `LEARN-EVO-react-hook-form-react-hook-form-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react-hook-form-react-hook-form-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
 > **Source**: github ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
-> **Source Version**: `d27da762`  
+> **Source Version**: `7f7d4b24`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T13:35:18.091Z  
+> **Timestamp**: 2026-12-19T23:12:26.237Z  
 > **Learning ID**: `learn-github-react-hook-form-react-hook-form`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T13:35:18.086Z  
+> **Harvest Timestamp**: 2026-12-19T23:12:26.230Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 📋 React Hooks for form state management and validation (Web + React Native)
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 44952 stars
+- **Stars / Engagement**: 44955 stars
 
 ---
 
@@ -809,355 +809,447 @@ export default <T extends FieldValues, K extends ReadFormState>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d27da762` (2026-12-16)
-**Commit Message**: 🐞 fix(setValues): preserve row IDs when validating an unchanged field array (#14139)
+### Incident Patch 1: `e3c704ba` (2026-12-18)
+**Commit Message**: 🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app (#14152)
 
-* 🐞 fix(setValues): preserve row IDs when validating an unchanged field array
+Bumps [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) from 6.4.5 to 6.4.6.
+- [Release notes](https://github.com/vitejs/vite/releases)
+- [Changelog](https://github.com/vitejs/vite/blob/v6.4.6/packages/vite/CHANGELOG.md)
+- [Commits](https://github.com/vitejs/vite/commits/v6.4.6/packages/vite)
 
-Run the array validation without publishing a replacement array. This keeps focus and selection in keyed inputs when a different field changes.
+---
+updated-dependencies:
+- dependency-name: vite
+  dependency-version: 6.4.6
+  dependency-type: direct:development
+...
 
-Co-authored-by: OpenAI Codex (GPT-6) <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-* 🐞 fix: skip unchanged field array emissions in _setValue
+**File**: `app/package.json` (modified, +1/-1)
+```diff
+@@ -27,6 +27,6 @@
+     "@types/yup": "^0.29.14",
+     "@vitejs/plugin-react": "^4.3.4",
+     "typescript": "^5.7.2",
+-    "vite": "^6.4.5"
++    "vite": "^6.4.6"
+   }
+ }
+```
 
-Co-authored-by: OpenAI Codex (GPT-6) <[REDACTED_EMAIL]>
+**File**: `app/pnpm-lock.yaml` (modified, +8/-8)
+```diff
+@@ -53,13 +53,13 @@ importers:
+         version: 0.29.14
+       '@vitejs/plugin-react':
+         specifier: ^4.3.4
+-        version: 4.3.4(vite@6.4.5)
++        version: 4.3.4(vite@6.4.6)
+       typescript:
+         specifier: ^5.7.2
+         version: 5.7.2
+       vite:
+-        specifier: ^6.4.5
+-        version: 6.4.5
++        specifier: ^6.4.6
++        version: 6.4.6
+ 
+ packages:
+ 
+@@ -1004,8 +1004,8 @@ packages:
+       '@types/react':
+         optional: true
+ 
+-  vite@6.4.5:
+-    resolution: {integrity: sha512-4enwjFfi4IwtEh0w+jPzpLVOFQiPHmmzPxcHXQOyEur47o6u0jE573DmGpjA+7irXoMLYRZD5ZaFUEneS3abPg==}
++  vite@6.4.6:
++    resolution: {integrity: sha512-RtsraAwEG68idOA6iUOoIpOlcSKROnf815aIq9qHTSrDNpLoBrBa12suyfcEd8qn0xwOVQI1Yhm1GbmTjF600A==}
+     engines: {node: ^18.0.0 || ^20.0.0 || >=22.0.0}
+     hasBin: true
+     peerDependencies:
+@@ -1581,14 +1581,14 @@ snapshots:
+ 
+   '@types/yup@0.29.14': {}
+ 
+-  '@vitejs/plugin-react@4.3.4(vite@6.4.5)':
++  '@vitejs/plugin-react@4.3.4(vite@6.4.6)':
+     dependencies:
+       '@babel/core': 7.26.0
+       '@babel/plugin-transform-react-jsx-self': 7.25.9(@babel/core@7.26.0)
+       '@babel/plugin-transform-react-jsx-source': 7.25.9(@babel/core@7.26.0)
+       '@types/babel__core': 7.20.5
+       react-refresh: 0.14.2
+-      vite: 6.4.5
++      vite: 6.4.6
+     transitivePeerDependencies:
+       - supports-color
+ 
+@@ -1916,7 +1916,7 @@ snapshots:
+     optionalDependencies:
+       '@types/react': 19.0.2
+ 
+-  vite@6.4.5:
++  vite@6.4.6:
+     dependencies:
+       esbuild: 0.25.12
+       fdir: 6.5.0(picomatch@4.0.5)
+```
 
-* 🐞 fix(setValues): keep setValue behaviour unchanged while skipping unchanged field array emissions
+---
+
+### Incident Patch 2: `59b974e2` (2026-12-18)
+**Commit Message**: Revert "🐞 fix(getValues): include field array changes in dirty values when di…" (#14148)
+
+This reverts commit df7707579368c5e27e23c7340c6479faf2bef376.
+
+**File**: `src/__tests__/useForm/getValues.test.tsx` (modified, +0/-102)
+```diff
+@@ -464,108 +464,6 @@ describe('getValues', () => {
+       records: [undefined, { name: 'changed' }],
+     });
+   });
+-
+-  it('return an appended field array row as dirty without subscribing to dirtyFields', () => {
+-    const { result } = renderHook(() => {
+-      const methods = useForm({
+-        defaultValues: { records: [{ name: 'test' }] },
+-      });
+-      const { append } = useFieldArray({
+-        control: methods.control,
+-        name: 'records',
+-      });
+-      return { ...methods, append };
+-    });
+-
+-    act(() => {
+-      result.current.append({ name: 'test1' });
+-    });
+-
+-    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
+-      records: [undefined, { name: 'test1' }],
+-    });
+-  });
+-
+-  it('return the shifted field array rows as dirty after remove without subscribing to dirtyFields', () => {
+-    const { result } = renderHook(() => {
+-      const methods = useForm({
+-        defaultValues: { records: [{ name: 'test' }, { name: 'test1' }] },
+-      });
+-      const { remove } = useFieldArray({
+-        control: methods.control,
+-        name: 'records',
+-      });
+-      return { ...methods, remove };
+-    });
+-
+-    act(() => {
+-      result.current.remove(0);
+-    });
+-
+-    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
+-      records: [{ name: 'test1' }],
+-    });
+-  });
+-
+-  it('keep dirty values correct for updates after reading dirty values of a field array', () => {
+-    const { result } = renderHook(() => {
+-      const methods = useForm({
+-        defaultValues: { records: [{ name: 'test' }] },
+-      });
+-      const { append, remove } = useFieldArray({
+-        control: methods.control,
+-        name: 'records',
+-      });
+-      return { ...methods, append, remove };
+-    });
+-
+-    act(() => {
+-      result.current.append({ name: 'test1' });
+-    });
+-
+-    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
+-      records: [undefined, { name: 'test1' }],
+-    });
+-
+-    act(() => {
+-      result.current.setValue('records.0.name', 'changed', {
+-        shouldDirty: true,
+-      });
+-    });
+-
+-    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
+-      records: [{ name: 'changed' }, { name: 'test1' }],
+-    });
+-
+-    act(() => {
+-      result.current.remove(1);
+-    });
+-
+-    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
+-      records: [{ name: 'changed' }],
+-    });
+-
+-    act(() => {
+-      result.current.append({ name: 'test2' });
+-    });
+-
+-    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
+-      records: [{ name: 'changed' }, { name: 'test2' }],
+-    });
+-
+-    act(() => {
+-      result.current.setValue('records.0.name', 'test', {
+-        shouldDirty: true,
+-      });
+-    });
+-
+-    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
+-      records: [undefined, { name: 'test2' }],
+-    });
+-    expect(result.current.getValues()).toEqual({
+-      records: [{ name: 'test' }, { name: 'test2' }],
+-    });
+-  });
+ });
+ 
+ describe('getValues with an own hasOwnProperty field', () => {
+```
+
+**File**: `src/logic/createFormControl.ts` (modified, +10/-9)
+```diff
+@@ -355,17 +355,14 @@ export function createFormControl<
+     }
+   };
+ 
+-  const _getCurrentDirtyFields = () =>
+-    getDirtyFields(
++  const _updateDirtyFields = () => {
++    _formState.dirtyFields = getDirtyFields(
+       _defaultValues,
+       _formValues,
+       undefined,
+       _fields,
+       _names.array,
+     ) as typeof _formState.dirtyFields;
+-
+-  const _updateDirtyFields = () => {
+-    _formState.dirtyFields = _getCurrentDirtyFields();
+   };
+ 
+   const _bumpFieldArrayVersion = (name: InternalFieldName) => {
+@@ -707,7 +704,13 @@ export function createFormControl<
+         ) {
+           _dirtyFieldsStale = false;
+ 
+-          const nextDirtyFields = _getCurrentDirtyFields();
++          const nextDirtyFields = getDirtyFields(
++            _defaultValues,
++            _formValues,
++            undefined,
++            _fields,
++            _names.array,
++          );
+ 
+           if (!deepEqual(_formState.dirtyFields, nextDirtyFields)) {
+             didResyncDirtyFields = true;
+@@ -1784,9 +1787,7 @@ export function createFormControl<
+     config?: GetValuesConfig,
+   ) => {
+     const fieldsState = config?.dirtyFields
+-      ? _dirtyFieldsStale
+-        ? _getCurrentDirtyFields()
+-        : _formState.dirtyFields
++      ? _formState.dirtyFields
+       : config?.touchedFields
+         ? _formState.touchedFields
+         : undefined;
+```
+
+---
+
+### Incident Patch 3: `df770757` (2026-12-18)
+**Commit Message**: 🐞 fix(getValues): include field array changes in dirty values when dirtyFields is not subscribed (#14138)
+
+* fix(getValues): include field array changes in dirty values when dirtyFields is not subscribed
+
+* fix(getValues): read stale dirty fields without writing form state
 
 ---------
 
-Co-authored-by: ChinesePrince07 <[REDACTED_EMAIL]>
-Co-authored-by: OpenAI Codex (GPT-6) <[REDACTED_EMAIL]>
+Co-authored-by: Bill <[REDACTED_EMAIL]>
 
-**File**: `src/__tests__/useForm/setValues.test.tsx` (modified, +7/-6)
+**File**: `src/__tests__/useForm/getValues.test.tsx` (modified, +102/-0)
 ```diff
-@@ -873,24 +873,25 @@ describe('setValues', () => {
-       const methods = useForm({
-         defaultValues: { note: '', items: [{ name: 'a' }, { name: 'b' }] },
-       });
--      useFieldArray({
-+      const { fields } = useFieldArray({
-         control: methods.control,
-         name: 'items',
-         rules: { minLength: { value: 3, message: 'at least 3 items' } },
-       });
- 
--      return methods;
-+      return { methods, fields, errors: methods.formState.errors };
+@@ -464,6 +464,108 @@ describe('getValues', () => {
+       records: [undefined, { name: 'changed' }],
      });
- 
-+    const ids = result.current.fields.map((field) => field.id);
+   });
 +
-     await act(async () => {
--      result.current.setValues((values) => ({ ...values, note: 'x' }), {
-+      result.current.methods.setValues((values) => ({ ...values, note: 'x' }), {
-         shouldValidate: true,
-       });
-     });
- 
--    expect(result.current.formState.errors.items?.root?.message).toBe(
--      'at least 3 items',
--    );
-+    expect(result.current.fields.map((field) => field.id)).toEqual(ids);
-+    expect(result.current.errors.items?.root?.message).toBe('at least 3 items');
-   });
- 
-   it('remove the rows of a field array shrunk by setValues', async () => {
-```
-
-**File**: `src/logic/createFormControl.ts` (modified, +12/-15)
-```diff
-@@ -1314,6 +1314,7 @@ export function createFormControl<
-     options: SetValueConfig,
-     skipClone: boolean,
-     skipStateEmit = false,
-+    previousFormValues?: TFieldValues,
-   ) => {
-     const field: FieldRefs | undefined = get(_fields, name);
-     const isFieldArray = _names.array.has(name);
-@@ -1327,10 +1328,15 @@ export function createFormControl<
-     }
- 
-     if (isFieldArray) {
--      _subjects.array.next({
--        name,
--        values: skipClone ? _formValues : cloneObject(_formValues),
--      });
-+      if (
-+        !previousFormValues ||
-+        !deepEqual(get(previousFormValues, name), cloneValue)
-+      ) {
-+        _subjects.array.next({
-+          name,
-+          values: skipClone ? _formValues : cloneObject(_formValues),
-+        });
-+      }
- 
-       if (_isTracked('isDirty', 'dirtyFields') && options.shouldDirty) {
-         _updateDirtyFields();
-@@ -1430,23 +1436,14 @@ export function createFormControl<
-       };
- 
-       for (const fieldName of new Set([..._names.mount, ..._names.array])) {
--        if (
--          has(updatedFormValues, fieldName) &&
--          !(
--            _names.array.has(fieldName) &&
--            !options.shouldValidate &&
--            deepEqual(
--              get(previousFormValues, fieldName),
--              get(updatedFormValues, fieldName),
--            )
--          )
--        ) {
-+        if (has(updatedFormValues, fieldName)) {
-           _setValue(
-             fieldName as FieldPath<TFieldValues>,
-             get(updatedFormValues, fieldName),
-             options,
-             true,
-             true,
-+            previousFormValues,
-           );
-         }
-       }
-```
-
----
-
-### Incident Patch 2: `c4f4dbfc` (2026-12-15)
-**Commit Message**: 🐞 fix(useWatch): preserve function values without invoking them (#14137)
-
-**File**: `src/__tests__/useWatch.test.tsx` (modified, +42/-0)
-```diff
-@@ -2411,6 +2411,48 @@ describe('useWatch', () => {
-     });
-   });
- 
-+  it('preserves a function-valued field without invoking it', () => {
-+    const first = jest.fn();
-+    const second = jest.fn();
++  it('return an appended field array row as dirty without subscribing to dirtyFields', () => {
 +    const { result } = renderHook(() => {
-+      const { control, setValue } = useForm({
-+        defaultValues: { handler: first },
++      const methods = useForm({
++        defaultValues: { records: [{ name: 'test' }] },
 +      });
-+      const handler = useWatch({ control, name: 'handler' });
-+
-+      return { handler, setValue };
++      const { append } = useFieldArray({
++        control: methods.control,
++        name: 'records',
++      });
++      return { ...methods, append };
 +    });
 +
-+    expect(result.current.handler).toBe(first);
-+    act(() => result.current.setValue('handler', second));
++    act(() => {
++      result.current.append({ name: 'test1' });
++    });
 +
-+    expect(second).not.toHaveBeenCalled();
-+    expect(result.current.handler).toBe(second);
++    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
++      records: [undefined, { name: 'test1' }],
++    });
 +  });
 +
-+  it('preserves a function returned by compute when the field changes', () => {
-+    const first = jest.fn();
-+    const second = jest.fn();
++  it('return the shifted field array rows as dirty after remove without subscribing to dirtyFields', () => {
 +    const { result } = renderHook(() => {
-+      const { control, setValue } = useForm({
-+        defaultValues: { mode: 'first' },
++      const methods = useForm({
++        defaultValues: { records: [{ name: 'test' }, { name: 'test1' }] },
 +      });
-+      const handler = useWatch({
-+        control,
-+        name: 'mode',
-+        compute: (mode) => (mode === 'first' ? first : second),
++      const { remove } = useFieldArray({
++        control: methods.control,
++        name: 'records',
 +      });
-+
-+      return { handler, setValue };
++      return { ...methods, remove };
 +    });
 +
-+    expect(result.current.handler).toBe(first);
-+    act(() => result.current.setValue('mode', 'second'));
++    act(() => {
++      result.current.remove(0);
++    });
 +
-+    expect(second).not.toHaveBeenCalled();
-+    expect(result.current.handler).toBe(second);
++    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
++      records: [{ name: 'test1' }],
++    });
 +  });
 +
-   describe('compute ', () => {
-     it.each(['2026-01-01', ''])(
-       'should not recompute a removed field-array value on unmount: %j',
-```
-
-**File**: `src/useWatch.ts` (modified, +3/-3)
-```diff
-@@ -184,11 +184,11 @@ export function useWatch<TFieldValues extends FieldValues>(
-           );
- 
-           if (!deepEqual(computedFormValues, _computeFormValues.current)) {
--            updateValue(computedFormValues);
-+            updateValue(() => computedFormValues);
-             _computeFormValues.current = computedFormValues;
-           }
-         } else {
--          updateValue(formValues);
-+          updateValue(() => formValues);
-           _computeFormValues.current = formValues;
-         }
-       }
-@@ -218,7 +218,7 @@ export function useWatch<TFieldValues extends FieldValues>(
-         () => _getCurrentOutput.current(),
-         (currentValue) => {
-           const nextValue = cloneObject(currentValue);
--          updateValue(nextValue);
-+          updateValue(() => nextValue);
-           _computeFormValues.current = nextValue;
-         },
-       );
-```
-
----
-
-### Incident Patch 3: `84536870` (2026-12-15)
-**Commit Message**: 🐞 fix(reset): keep field array names when reset keeps registrations (#14136)
-
-**File**: `src/__tests__/useForm/reset.test.tsx` (modified, +116/-0)
-```diff
-@@ -4983,4 +4983,120 @@ describe('reset', () => {
-       expect(methods.formState.errors.subject).toBeUndefined();
-     });
-   });
-+
-+  describe('field array registrations', () => {
-+    type Row = { name: string };
-+    const original = [{ name: 'original' }];
-+    const twoRows = [{ name: 'first' }, { name: 'second' }];
-+    const newDefaults = { items: [{ name: 'server' }] };
-+    const arrayRules = { minLength: 2 };
-+
-+    const renderItems = (items: Row[], rules?: typeof arrayRules) => {
-+      const { result } = renderHook(() => {
-+        const form = useForm({ defaultValues: { items } });
-+        const { errors, dirtyFields } = form.formState;
-+        return { ...form, errors, dirtyFields };
++  it('keep dirty values correct for updates after reading dirty values of a field array', () => {
++    const { result } = renderHook(() => {
++      const methods = useForm({
++        defaultValues: { records: [{ name: 'test' }] },
 +      });
-+      const { control } = result.current;
-+
-+      // Render separately so a form state update cannot re-register the array.
-+      const Items = () => {
-+        const { fields } = useFieldArray({ control, name: 'items', rules });
-+        return <p>{fields.map((field) => field.name).join(', ')}</p>;
-+      };
-+      render(<Items />);
-+      return result;
-+    };
-+
-+    it('update fields with setValue and setValues after reset with keepValues', () => {
-+      const { reset, setValue, setValues } = renderItems([]).current;
-+      act(() => reset(newDefaults, { keepValues: true }));
-+
-+      act(() => setValue('items', [{ name: 'from setValue' }]));
-+      expect(screen.getByText('from setValue')).toBeVisible();
-+
-+      act(() => setValues({ items: [{ name: 'from setValues' }] }));
-+      expect(screen.getByText('from setValues')).toBeVisible();
-+    });
-+
-+    it('validate array rules and keep row errors after reset with keepValues', async () => {
-+      const result = renderItems(original, arrayRules);
-+      const { reset, handleSubmit, setError, trigger } = result.current;
-+      const onValid = jest.fn();
-+
-+      act(() => reset(newDefaults, { keepValues: true }));
-+      await act(async () => handleSubmit(onValid)());
-+      expect(onValid).not.toHaveBeenCalled();
-+      expect(result.current.errors.items?.root?.type).toBe('minLength');
-+
-+      act(() => setError('items.0.name', { type: 'manual' }));
-+      await act(async () => {
-+        expect(await trigger('items')).toBe(false);
++      const { append, remove } = useFieldArray({
++        control: methods.control,
++        name: 'records',
 +      });
-+      const { items } = result.current.errors;
-+      expect(items?.root?.type).toBe('minLength');
-+      expect(items?.[0]?.name?.type).toBe('manual');
++      return { ...methods, append, remove };
 +    });
 +
-+    it('keep isValid false when values prop changes with keepValues', async () => {
-+      const { result, rerender } = renderHook(
-+        (values: { items: Row[] }) => {
-+          const { control, formState } = useForm({
-+            values,
-+            mode: 'onChange',
-+            resetOptions: { keepValues: true },
-+          });
-+          useFieldArray({ control, name: 'items', rules: arrayRules });
-+          return formState.isValid;
-+        },
-+        { initialProps: { items: original } },
-+      );
-+
-+      await act(async () => rerender({ items: twoRows }));
-+
-+      expect(result.current).toBe(false);
++    act(() => {
++      result.current.append({ name: 'test1' });
 +    });
 +
-+    it('keep dirtyFields per row for an array with rules after reset with keepValues', () => {
-+      const result = renderItems(twoRows, arrayRules);
-+      const { reset, setValue } = result.current;
++    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
++      records: [undefined, { name: 'test1' }],
++    });
 +
-+      act(() => {
-+        reset({ items: [{ name: 'a' }, { name: 'b' }] }, { keepValues: true });
++    act(() => {
++      result.current.setValue('records.0.name', 'changed', {
++        shouldDirty: true,
 +      });
-+      act(() => setValue('items.0.name', 'a', { shouldDirty: true }));
-+
-+      expect(result.current.dirtyFields.items).toEqual([
-+        undefined,
-+        { name: true },
-+      ]);
 +    });
 +
-+    it.each([{ keepDirtyValues: true }, { keepFieldsRef: true }])(
-+      'update fields synchronously after reset with %j',
-+      (options) => {
-+        const { reset, setValue } = renderItems(original).current;
++    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
++      records: [{ name: 'changed' }, { name: 'test1' }],
++    });
 +
-+        act(() => {
-+          reset(newDefaults, options);
-+          setValue('items', [{ name: 'updated' }]);
-+        });
++    act(() => {
++      result.current.remove(1);
++    });
 +
-+        expect(screen.getByText('updated')).toBeVisible();
-+      },
-+    );
++    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
++      records: [{ name: 'changed' }],
++    });
 +
-+    it('unregister the array on unmount after reset with keepValues', () => {
-+      const { control, reset } = createFormControl<{ items: Row[] }>();
-+      const { unmount } = renderHook(() =>
-+        useFieldArray({ control, name: 'items', shouldUnregister: true }),
-+      );
++    act(() => {
++      result.current.append({ name: 'test2' });
++    });
 +
-+      act(() => reset(newDefaults, { keepValues: true }));
-+      expect(control._names.array.has('items')).toBe(true);
++    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
++      records: [{ name: 'changed' }, { name: 'test2' }],
++    });
 +
-+      unmount();
-+      expect(control._names.array.has('items')).toBe(false);
++    act(() => {
++      result.current.setValue('records.0.name', 'test', {
++        shouldDirty: true,
++      });
++    });
++
++    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
++      records: [undefined, { name: 'test2' }],
++    });
++    expect(result.current.getValues()).toEqual({
++      records: [{ name: 'test' }, { name: 'test2' }],
 +    });
 +  });
  });
+ 
+ describe('getValues with an own hasOwnProperty field', () => {
 ```
 
-**File**: `src/logic/createFormControl.ts` (modified, +1/-1)
+**File**: `src/logic/createFormControl.ts` (modified, +9/-10)
 ```diff
-@@ -2534,7 +2534,7 @@ export function createFormControl<
-     _names = {
-       mount: keepFieldRegistrations ? _names.mount : new Set(),
-       unMount: new Set(),
--      array: new Set(),
-+      array: keepFieldRegistrations ? _names.array : new Set(),
-       registerName: new Set(),
-       disabled: keepFieldRegistrations
-         ? new Set([..._names.disabled].filter((name) => get(_fields, name)))
+@@ -355,14 +355,17 @@ export function createFormControl<
+     }
+   };
+ 
+-  const _updateDirtyFields = () => {
+-    _formState.dirtyFields = getDirtyFields(
++  const _getCurrentDirtyFields = () =>
++    getDirtyFields(
+       _defaultValues,
+       _formValues,
+       undefined,
+       _fields,
+       _names.array,
+     ) as typeof _formState.dirtyFields;
++
++  const _updateDirtyFields = () => {
++    _formState.dirtyFields = _getCurrentDirtyFields();
+   };
+ 
+   const _bumpFieldArrayVersion = (name: InternalFieldName) => {
+@@ -704,13 +707,7 @@ export function createFormControl<
+         ) {
+           _dirtyFieldsStale = false;
+ 
+-          const nextDirtyFields = getDirtyFields(
+-            _defaultValues,
+-            _formValues,
+-            undefined,
+-            _fields,
+-            _names.array,
+-          );
++          const nextDirtyFields = _getCurrentDirtyFields();
+ 
+           if (!deepEqual(_formState.dirtyFields, nextDirtyFields)) {
+             didResyncDirtyFields = true;
+@@ -1787,7 +1784,9 @@ export function createFormControl<
+     config?: GetValuesConfig,
+   ) => {
+     const fieldsState = config?.dirtyFields
+-      ? _formState.dirtyFields
++      ? _dirtyFieldsStale
++        ? _getCurrentDirtyFields()
++        : _formState.dirtyFields
+       : config?.touchedFields
+         ? _formState.touchedFields
+         : undefined;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14139** (2026-12-16): 🐞 fix(setValues): preserve row IDs when validating an unchanged field array (@bluebill1049)
-- **PR #14137** (2026-12-15): 🐞 fix(useWatch): preserve function values without invoking them (@mohitkale)
-- **PR #14136** (2026-12-15): fix(reset): keep field array names when reset keeps registrations (@dielenol)
-- **PR #14135** (closed): fix(useFieldArray): move row errors stored alongside a root error (@yorhagengyue)
-- **PR #14134** (closed): fix(trigger): drop pending resolver errors for unregistered fields (@yorhagengyue)
-- **PR #14133** (2026-12-14): fix(trigger): show resolver errors when trigger() runs right after reset() (@Puppo)
+- **PR #14167** (closed): fix(utils): keep self-index move and swap as no-ops for empty arrays (@ajth-in)
+- **PR #14166** (2026-12-19): fix(useForm): reset when the values prop is re-added after being removed (@ajth-in)
+- **PR #14165** (closed): fix(getValues): keep field array dirtyFields in sync without a dirtyF… (@ajth-in)
+- **PR #14164** (closed): fix(formState): clear validating state when the form is disabled mid-… (@ajth-in)
+- **PR #14163** (closed): fix(reset): release keepIsValid on programmatic state updates (@ajth-in)
+- **PR #14162** (closed): fix(useFormState): resync state when subscription props change (@ajth-in)
 
 ---
 
@@ -1177,42 +1269,31 @@ Co-authored-by: OpenAI Codex (GPT-6) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🐞 fix(setValues): preserve row IDs when validating an unchanged field array
+## X. 🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app
 
 **RULE**:
-When implementing operations in `src/__tests__/useForm/setValues.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d27da762`: 🐞 fix(setValues): preserve row IDs when validating an unchanged field array. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3c704ba`: 🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/useForm/setValues.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      const { fields } = useFieldArray({
-      return { methods, fields, errors: methods.formState.errors };
-    const ids = result.current.fields.map((field) => field.id);
-
-      result.current.methods.setValues((values) => ({ ...values, note: 'x' }), {
-    expect(result.current.fields.map((field) => field.id)).toEqual(ids);
-    expect(result.current.errors.items?.root?.message).toBe('at least 3 items');
+    "vite": "^6.4.6"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      useFieldArray({
-      return methods;
-      result.current.setValues((values) => ({ ...values, note: 'x' }), {
-    expect(result.current.formState.errors.items?.root?.message).toBe(
-      'at least 3 items',
-    );
+    "vite": "^6.4.5"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d27da762` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3c704ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

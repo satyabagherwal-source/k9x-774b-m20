@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T22:58:18.041Z",
+  "updated_at": "2026-12-19T23:13:17.388Z",
   "stats": {
-    "total_discovered": 20557,
-    "approved_pending_harvest": 19562,
+    "total_discovered": 20560,
+    "approved_pending_harvest": 19565,
     "harvested_count": 0,
     "rejected_count": 995,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19524,
+      "COMMUNITY_AND_EXPERT": 19527,
       "OFFICIAL_DOCUMENTATION": 597,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -445319,6 +445319,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
         "fileName": "dkhamsing-open-source-ios-apps-learnings.md"
+      }
+    },
+    "SRC-3095A2E285D3": {
+      "id": "SRC-3095A2E285D3",
+      "url": "https://github.com/Orange-OpenSource/hurl/releas",
+      "title": "https://github.com/Orange-OpenSource/hurl/releas",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T23:12:34.397Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
+        "fileName": "orange-opensource-hurl-learnings.md"
+      }
+    },
+    "SRC-9E172B257DE6": {
+      "id": "SRC-9E172B257DE6",
+      "url": "https://github.com/vitejs/vite/blob/v6.4.6/packages/vite/CHANGELOG.md",
+      "title": "https://github.com/vitejs/vite/blob/v6.4.6/packages/vite/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T23:13:17.132Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
+        "fileName": "react-hook-form-react-hook-form-learnings.md"
+      }
+    },
+    "SRC-FAD40CB1625B": {
+      "id": "SRC-FAD40CB1625B",
+      "url": "https://github.com/vitejs/vite/commits/v6.4.6/packages/vite",
+      "title": "https://github.com/vitejs/vite/commits/v6.4.6/packages/vite",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T23:13:17.388Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
+        "fileName": "react-hook-form-react-hook-form-learnings.md"
       }
     }
   }

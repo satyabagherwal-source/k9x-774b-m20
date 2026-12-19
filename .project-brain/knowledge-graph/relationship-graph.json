@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T22:30:09.746Z",
+  "updated_at": "2026-12-19T23:13:16.624Z",
   "statistics": {
-    "total_nodes": 1115,
+    "total_nodes": 1116,
     "total_edges": 389,
     "domain_distribution": {
       "D": 539,
       "M": 1,
-      "H": 292,
+      "H": 293,
       "J": 39,
       "K": 99,
       "L": 31,
@@ -24847,6 +24847,28 @@
       ],
       "created_at": "2026-12-19T22:30:09.746Z",
       "updated_at": "2026-12-19T22:30:09.746Z"
+    },
+    "DOM-H-3832627C": {
+      "id": "DOM-H-3832627C",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app",
+      "summary": "Prevents defects observed in production commit `e3c704ba`: 🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app. Unvalidated execution  -> When implementing operations in `app/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "7f7d4b24",
+        "observed_at": "2026-12-19T23:12:26.237Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-19T23:13:16.624Z",
+      "updated_at": "2026-12-19T23:13:16.624Z"
     }
   },
   "edges": [

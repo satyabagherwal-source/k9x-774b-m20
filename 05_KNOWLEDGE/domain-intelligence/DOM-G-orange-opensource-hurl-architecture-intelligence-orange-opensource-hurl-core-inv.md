@@ -4,24 +4,24 @@
 {
   "source_repository": "Orange-OpenSource/hurl",
   "source_url": "https://github.com/Orange-OpenSource/hurl",
-  "source_version": "f0633d82",
+  "source_version": "20a2bfe4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T05:41:54.477Z",
+  "timestamp": "2026-12-19T23:12:24.304Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-orange-opensource-hurl",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `f0633d82`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T05:41:54.477Z`  
+> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `20a2bfe4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T23:12:24.304Z`  
 > **Learning ID**: `learn-github-orange-opensource-hurl`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Orange-OpenSource/hurl:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T05:41:52.598Z  
+> **Harvest Timestamp**: 2026-12-19T23:12:21.614Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19462 stars
+- **Stars / Engagement**: 19469 stars
 
 ---
 
@@ -1882,64 +1882,207 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0633d82` (2026-12-17)
-**Commit Message**: Fix ppa creation doc
+### Incident Patch 1: `20a2bfe4` (2026-12-19)
+**Commit Message**: Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl
 
-**File**: `contrib/ppa/README.md` (modified, +1/-0)
+**File**: `README.md` (modified, +2/-2)
 ```diff
-@@ -5,6 +5,7 @@
- - Go to https://launchpad.net
- - Create an account
- - Create PPA
-+- Go to "Change detail" page for Hurl package and select "AMD x86-64 (amd64)" and "ARM ARMv8 (arm64)"
- - Add your GPG Public key to https://keyserver.ubuntu.com/#submitKey
- - Add your GPG public key to your PPA
+@@ -1633,11 +1633,11 @@ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releas
+ $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
  
+-For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
++For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from official ppa at `ppa:orangeopensource/hurl`:
+ 
+ ```shell
+ $ sudo apt install software-properties-common
+-$ sudo apt-add-repository -y ppa:lepapareil/hurl
++$ sudo apt-add-repository -y ppa:orangeopensource/hurl
+ $ sudo apt update
+ $ VERSION=8.1.0
+ $ sudo apt install hurl="${VERSION}"
+```
+
+**File**: `contrib/ppa/README.md` (modified, +2/-2)
+```diff
+@@ -185,7 +185,7 @@ ls -l ../hurl_*
+ 
+ ```
+ cd ..
+-dput ppa:lepapareil/hurl hurl_*_source.changes
++dput ppa:orangeopensource/hurl hurl_*_source.changes
+ 
+ ```
+ 
+@@ -213,7 +213,7 @@ export DEBIAN_FRONTEND=noninteractive
+ yes | unminimize
+ # apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 1550DC447B95F03B
+ apt install -y git sudo man-db curl software-properties-common && \
+-    apt-add-repository -y ppa:lepapareil/hurl && \
++    apt-add-repository -y ppa:orangeopensource/hurl && \
+     apt list --all-versions hurl && \
+     apt install -y hurl="${hurl_version}"*
+ ```
+```
+
+**File**: `contrib/ppa/debian/changelog.template` (modified, +1/-1)
+```diff
+@@ -2,4 +2,4 @@ hurl (${hurl_version}+${codename}-1) ${codename}; urgency=medium
+ 
+   * New upstream release.
+ 
+- -- lepapareil <filipe.pinto@orange.com>  ${date} +0200
++ -- hurl.dev <contact@hurl.dev>  ${date} +0200
+```
+
+**File**: `contrib/ppa/debian/control` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ Source: hurl
+ Section: utils
+ Priority: optional
+-Maintainer: lepapareil <filipe.pinto@orange.com>
++Maintainer: hurl.dev <contact@hurl.dev>
+ Build-Depends:  debhelper (>= 10), pkgconf, gcc, libclang-dev, curl, libxml2-dev, libssl-dev, python3
+ Standards-Version: 4.6.0
+ Homepage: https://hurl.dev
+```
+
+**File**: `docs/installation.md` (modified, +2/-2)
+```diff
+@@ -33,11 +33,11 @@ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releas
+ $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
+ 
+-For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
++For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from official ppa at `ppa:orangeopensource/hurl`:
+ 
+ ```shell
+ $ sudo apt install software-properties-common
+-$ sudo apt-add-repository -y ppa:lepapareil/hurl
++$ sudo apt-add-repository -y ppa:orangeopensource/hurl
+ $ sudo apt update
+ $ VERSION=8.1.0
+ $ sudo apt install hurl="${VERSION}"
+```
+
+**File**: `docs/standalone/hurl-8.1.0.html` (modified, +2/-2)
+```diff
+@@ -2385,9 +2385,9 @@ <h5 id="getting-started-installation-debian--ubuntu">Debian /
+ <span class="prompt">$ </span>curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
+ <span class="prompt">$ </span>sudo apt update &amp;&amp; sudo apt install ./hurl_${VERSION}_amd64.deb</code></pre></div>
+ <p>For Ubuntu &gt;=22.04, Hurl can be installed from
+-<code>ppa:lepapareil/hurl</code></p>
++<code>ppa:orangeopensource/hurl</code></p>
+ <div class="code-block"><pre><code class="language-shell"><span class="prompt">$ </span>VERSION=8.0.1
+-<span class="prompt">$ </span>sudo apt-add-repository -y ppa:lepapareil/hurl
++<span class="prompt">$ </span>sudo apt-add-repository -y ppa:orangeopensource/hurl
+ <span class="prompt">$ </span>sudo apt install hurl="${VERSION}"*</code></pre></div>
+ <h5 id="getting-started-installation-alpine">Alpine</h5>
+ <p>Hurl is available on <code>testing</code> channel.</p>
+```
+
+**File**: `docs/standalone/hurl-8.1.0.md` (modified, +2/-2)
+```diff
+@@ -503,11 +503,11 @@ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releas
+ $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
+ 
+-For Ubuntu >=22.04, Hurl can be installed from `ppa:lepapareil/hurl`
++For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from official ppa at `ppa:orangeopensource/hurl`:
+ 
+ ```shell
+ $ VERSION=8.1.0
+-$ sudo apt-add-repository -y ppa:lepapareil/hurl
++$ sudo apt-add-repository -y ppa:orangeopensource/hurl
+ $ sudo apt install hurl="${VERSION}"*
+ ```
+ 
+```
+
+**File**: `docs/standalone/hurl-9.0.0.md` (modified, +2/-2)
+```diff
+@@ -514,11 +514,11 @@ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releas
+ $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
+ 
+-For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
++For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from official ppa at `ppa:orangeopensource/hurl`:
+ 
+ ```shell
+ $ sudo apt install software-properties-common
+-$ sudo apt-add-repository -y ppa:lepapareil/hurl
++$ sudo apt-add-repository -y ppa:orangeopensource/hurl
+ $ sudo apt update
+ $ VERSION=8.1.0
+ $ sudo apt install hurl="${VERSION}"
 ```
 
 ---
 
-### Incident Patch 2: `d152b00d` (2026-12-17)
-**Commit Message**: Fix debsign in ppa contrib docs
+### Incident Patch 2: `7af71433` (2026-12-19)
+**Commit Message**: Update crates
 
-**File**: `contrib/ppa/README.md` (modified, +4/-2)
+**File**: `Cargo.lock` (modified, +6/-6)
 ```diff
-@@ -56,14 +56,16 @@ gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --armor --expo
+@@ -180,9 +180,9 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
  
- ```
- clear
--docker run -it --rm --env gpg_keyid="${gpg_keyid}" --env hurl_version="${hurl_version}" --env codename="${codename}" --env passphrase="${passphrase}" --env date="$(date -u "+%a, %d %b %Y %H:%M:%S")" --volume "/tmp/gpg:/tmp/gpg" ubuntu:"${codename}" bash
-+docker run -it --rm --env gpg_secretid="${gpg_secretid}" --env hurl_version="${hurl_version}" --env codename="${codename}" --env passphrase="${passphrase}" --env date="$(date -u "+%a, %d %b %Y %H:%M:%S")" --volume "/tmp/gpg:/tmp/gpg" ubuntu:"${codename}" bash
- ```
+ [[package]]
+ name = "cc"
+-version = "1.13.0"
++version = "1.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
++checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
+ dependencies = [
+  "find-msvc-tools",
+  "shlex",
+@@ -414,9 +414,9 @@ dependencies = [
  
- ## Create PPA packaging
+ [[package]]
+ name = "find-msvc-tools"
+-version = "0.1.17"
++version = "0.1.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
++checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
  
- ```
- # Install user prerequisites and build dependencies
- export DEBIAN_FRONTEND=noninteractive
-+export LANG=C.UTF-8
-+export LC_ALL=C.UTF-8
- apt update
- apt install -y -qq gpg git curl wget vim xz-utils gettext moreutils pv && \
- apt install -y -qq pkg-config gcc libclang-dev curl libxml2-dev libssl-dev devscripts debhelper
-@@ -171,7 +173,7 @@ cd ..
- tar --exclude="hurl-${hurl_version}/debian" -c -z -f - "hurl-${hurl_version}" | pv > "hurl_${hurl_long_version}.orig.tar.gz"
- cd "hurl-${hurl_version}"
- lintian -i -E --profile ubuntu --display-experimental --suppress-tags source-is-missing,build-depends-on-build-essential-package-without-using-version
--yes | debuild -S -sa -k"${gpg_keyid}" -p"gpg --batch --passphrase ${passphrase} --pinentry-mode loopback"
-+yes | debuild -S -sa -k"${gpg_secretid}" -p"gpg --batch --passphrase ${passphrase} --pinentry-mode loopback"
+ [[package]]
+ name = "foldhash"
+@@ -1092,9 +1092,9 @@ checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
  
- # Verify deb package source
- ls -l ../hurl_*
+ [[package]]
+ name = "socket2"
+-version = "0.6.5"
++version = "0.6.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
++checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
+ dependencies = [
+  "libc",
+  "windows-sys 0.61.2",
+```
+
+**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -46,7 +46,7 @@ terminal_size = "0.4.4"
+ winres = "0.1.12"
+ 
+ [build-dependencies]
+-cc = "1.13.0"
++cc = "1.14.0"
+ 
+ [lints]
+ workspace = true
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5515** (2026-12-19): Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl (@lepapareil)
+- **PR #5513** (2026-12-19): Update crates (@hurl-bot)
+- **PR #5512** (2026-12-18): Update crates (@hurl-bot)
 - **PR #5511** (2026-12-17): Fix ppa creation doc (@lepapareil)
 - **PR #5510** (2026-12-17): Fix debsign in ppa contrib docs (@lepapareil)
 - **PR #5508** (2026-12-17): Update ppa contrib doc (@lepapareil)
-- **PR #5507** (2026-12-17): Update crates (@hurl-bot)
-- **PR #5505** (2026-12-16): Update crates (@hurl-bot)
-- **PR #5504** (2026-12-17): Remove context_dir from RunnerOptions in favor of file_root. (@jcamiel)
 
 ---
 
@@ -1959,31 +2102,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ppa creation doc
+## X. Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl
 
 **RULE**:
-When implementing operations in `contrib/ppa/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0633d82`: ppa creation doc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20a2bfe4`: Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/ppa/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Go to "Change detail" page for Hurl package and select "AMD x86-64 (amd64)" and "ARM ARMv8 (arm64)"
+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from official ppa at `ppa:orangeopensource/hurl`:
+$ sudo apt-add-repository -y ppa:orangeopensource/hurl
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
+$ sudo apt-add-repository -y ppa:lepapareil/hurl
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0633d82` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20a2bfe4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

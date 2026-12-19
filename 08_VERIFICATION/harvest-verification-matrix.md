@@ -20469,3 +20469,7 @@
 | `CYCLE-20261219-988Z` | `2026-12-19T22:45:09.251Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15056` | Yes (`2c23c9eb...`) |
 | `CYCLE-20261219-PUML` | `2026-12-19T22:58:04.749Z` | `autotrust/GLM5.3-Flash-E224-DGX-Spark` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md` | Yes (`be7d9246...`) |
 | `CYCLE-20261219-PZAE` | `2026-12-19T22:58:10.790Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15057` | Yes (`a4a40e37...`) |
+| `CYCLE-20261219-86LR` | `2026-12-19T23:12:20.079Z` | `LiquidAI/d1-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | Yes (`6b816461...`) |
+| `CYCLE-20261219-89GK` | `2026-12-19T23:12:23.780Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15058` | Yes (`72f233da...`) |
+| `CYCLE-20261219-8D1I` | `2026-12-19T23:12:28.422Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15059` | Yes (`7ad7c248...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T23:13:16.631Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3832627C` [Domain H] | Yes (`81a0ca0b...`) |

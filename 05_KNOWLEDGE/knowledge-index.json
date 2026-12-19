@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T22:58:21.728Z",
+  "last_updated": "2026-12-19T23:13:18.960Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38549,
+  "total_items": 38553,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115094,10 +115094,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "repository": "react-hook-form/react-hook-form",
-      "source_version": "d27da762",
-      "content_hash": "120500f35f4fed8cb463dbb465efe7a8c848a49c640bfc2b4fe9f03a35989b91",
+      "source_version": "7f7d4b24",
+      "content_hash": "9cee08b17ac245fca51636e8bbdb721c63ebd4ff5ce66df4dfaed55d5104ee49",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T13:35:20.583Z"
+      "persisted_at": "2026-12-19T23:12:29.359Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-hook-form-react-hook-for": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-hook-form-react-hook-for",
@@ -115107,9 +115107,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-hook-form-react-hook-form-learnings",
       "repository": "react-hook-form-react-hook-form-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e924cfa1024938382fa71f0a9454b22c458051cbb51b66a58979c372bf3a946",
+      "content_hash": "e9cb5ebb6efc16198d5014299e258944545b09164858fc090dff56d311f51357",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T13:36:08.757Z"
+      "persisted_at": "2026-12-19T23:13:18.960Z"
     },
     "RULE-2": {
       "learning_id": "RULE-2",
@@ -247708,7 +247708,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/d1-3B",
       "source_version": "hf-liquidai-d1-3b",
-      "content_hash": "53387733426a30231b39e2d7db93693a8960ddee42040fb31e3550bf2280de6f",
+      "content_hash": "6b8164617293f601d2636abf493d901afeda906f8441794ebcc79d175b611de1",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md",
       "promoted_rules": [
@@ -247733,7 +247733,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T06:45:48.032Z",
+      "verified_at": "2026-12-19T23:12:19.612Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247750,9 +247750,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-3B Core Invariants",
       "repository": "LiquidAI/d1-3B",
       "source_version": "hf-liquidai-d1-3b",
-      "content_hash": "cd95b12ed2cb90be09af60f6fab956180e235dc48fb83c98162749c0652c3966",
+      "content_hash": "e98bccc88e2f7ef5d5edfef8fdfae8a771cfae490baab06f09c8d90e6c46e28b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T06:45:48.656Z"
+      "persisted_at": "2026-12-19T23:12:20.617Z"
     },
     "learn-github-google-tcmalloc": {
       "learning_id": "learn-github-google-tcmalloc",
@@ -248099,9 +248099,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
       "repository": "hf-liquidai-d1-3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "9880853da7a0dcee0293472d1fe49a0ff0365f9b9bdf4b65fc97137e93f4625e",
+      "content_hash": "d9b2c7a31b18f34bc04f372d9edd4fa2cd9c333b9cc419e65c7a1d22b5d0366b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T06:46:09.103Z"
+      "persisted_at": "2026-12-19T23:12:36.931Z"
     },
     "candidate_directive-player-prevent-ios-video-enhancement-menu-crash": {
       "item_id": "candidate_directive-player-prevent-ios-video-enhancement-menu-crash",
@@ -260244,8 +260244,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "f0633d82",
-      "content_hash": "fbc51f801a381a0423444d77b9592963c8931beb4211fe48e467a96384c22a9b",
+      "source_version": "20a2bfe4",
+      "content_hash": "72f233da8f5ba726f1e31409ed1f9f0e5a384d3750e5e8536266d9059df46430",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -260348,6 +260348,11 @@
           "number": 14736,
           "title": "ppa creation doc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15058,
+          "title": "Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260355,7 +260360,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T05:41:53.772Z",
+      "verified_at": "2026-12-19T23:12:23.296Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260409,10 +260414,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "f0633d82",
-      "content_hash": "58b7a21cfbc6d62e49e704a81d0aeadd30f4cb48d86ce1a5abbf331e933e64cc",
+      "source_version": "20a2bfe4",
+      "content_hash": "6d9f300706f15191fa9b82d80911dae570a7b7d46d8da6de42e48f1058bc95b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:41:55.129Z"
+      "persisted_at": "2026-12-19T23:12:25.198Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -260434,9 +260439,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "701895c2da9b12195277c25c6008aa87a9ff681fc8370f051cd45d0162be1c04",
+      "content_hash": "652c05d00d51ed71f9d8e871c63bc6da1aabae3dea2a0ea4c02971e93babc8d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:42:05.421Z"
+      "persisted_at": "2026-12-19T23:12:35.995Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -292778,8 +292783,8 @@
       "slug": "react-hook-form-react-hook-form",
       "platform": "github",
       "source_url": "https://github.com/react-hook-form/react-hook-form",
-      "source_version": "d27da762",
-      "content_hash": "c940f46435170f466f8d4957a95d19ff2dc62a5d3ab196343dca5d6f75be6095",
+      "source_version": "7f7d4b24",
+      "content_hash": "7ad7c248bd51a737be5059e46daffaeb0da970c32583136d976d81c9f67b35b6",
       "dossier_path": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "promoted_rules": [
@@ -292857,6 +292862,11 @@
           "number": 14423,
           "title": "🐞 fix(setValues): preserve row IDs when validating an unchanged field array",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15059,
+          "title": "🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -292864,7 +292874,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T13:35:19.439Z",
+      "verified_at": "2026-12-19T23:12:27.874Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293113,9 +293123,9 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "repository": "react-hook-form-react-hook-form-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f2c39bd321180d522571925b44f2c4d67abe84b1597ddea2348be5392763e58",
+      "content_hash": "6a1be6158df0cb474869aa9ac18e3de1ad72e514ddc1dcd55e5461495be990ee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T13:36:08.420Z"
+      "persisted_at": "2026-12-19T23:13:18.524Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-react-hook-form-react-hook-form-lea": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-react-hook-form-react-hook-form-lea",
@@ -308277,10 +308287,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "f0633d82",
-      "content_hash": "c48459de15abb66bbd000dd11dfeb9c061b1420713ff8df36e19315c902d9eb4",
+      "source_version": "20a2bfe4",
+      "content_hash": "9d063276ab5f5078a5eed35d01c3a196d2b5b2981f71148d4d7a0bf8d4d065aa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T05:41:54.756Z"
+      "persisted_at": "2026-12-19T23:12:24.731Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -308328,9 +308338,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "4869dec4dfa08bdb074bb6875f24d27ed16212c5e4309df561c4f10e1d790b2f",
+      "content_hash": "259ab6f447523a5fbe59879fa1980684fc612148ee37e315bef13305329e8317",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T05:42:05.125Z"
+      "persisted_at": "2026-12-19T23:12:35.615Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -541171,6 +541181,58 @@
       "content_hash": "9a465db714fbb2e6043a101e82803bf5c3d6eb32cce929112db40f3e9161a8fd",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T22:58:18.574Z"
+    },
+    "rule-15058": {
+      "learning_id": "rule-15058",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15058,
+      "title": "Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl",
+      "source_url": "https://github.com/Orange-OpenSource/hurl",
+      "source_version": "20a2bfe4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T23:12:23.296Z"
+    },
+    "candidate_directive-switch-ubuntu-ppa-install-to-official-ppa-repo-at-ppa-orangeopensource-hurl": {
+      "item_id": "candidate_directive-switch-ubuntu-ppa-install-to-official-ppa-repo-at-ppa-orangeopensource-hurl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8I9C-switch-ubuntu-ppa-install-to-official-ppa-repo-at-ppa-orangeopensource-hurl.md",
+      "title": "Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl",
+      "repository": "orange-opensource-hurl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6f72b765cd7f1ecc50f3b6bff74f97acefeb8c6b6b4f07e988ad135884b36f98",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T23:12:35.188Z"
+    },
+    "rule-15059": {
+      "learning_id": "rule-15059",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15059,
+      "title": "🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app",
+      "source_url": "https://github.com/react-hook-form/react-hook-form",
+      "source_version": "7f7d4b24",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T23:12:27.874Z"
+    },
+    "candidate_directive-build-deps-dev-bump-vite-from-6-4-5-to-6-4-6-in-app": {
+      "item_id": "candidate_directive-build-deps-dev-bump-vite-from-6-4-5-to-6-4-6-in-app",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9FC2-build-deps-dev-bump-vite-from-6-4-5-to-6-4-6-in-app.md",
+      "title": "🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app",
+      "repository": "react-hook-form-react-hook-form-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6a0be0f0fb2a9350ad321142a9d5fd5b3e51f5199727c7cfd02dea57466253da",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T23:13:18.050Z"
     }
   },
   "ai-builder-brain": {
