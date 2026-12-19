@@ -20318,3 +20318,8 @@
 | `CYCLE-20261219-MVYC` | `2026-12-19T10:47:56.484Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`1567ec98...`) |
 | `CYCLE-20261219-N34N` | `2026-12-19T10:48:05.783Z` | `tauri-apps/tauri` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14969` | Yes (`650c815a...`) |
 | `CYCLE-20261219-N9NS` | `2026-12-19T10:48:14.248Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`88493476...`) |
+| `CYCLE-20261219-CPYS` | `2026-12-19T11:08:01.780Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`80b33ac2...`) |
+| `CYCLE-20261219-CRW4` | `2026-12-19T11:08:04.276Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14970` | Yes (`17316fba...`) |
+| `CYCLE-20261219-CYFI` | `2026-12-19T11:08:12.750Z` | `electron/electron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14971` | Yes (`b208fb00...`) |
+| `CYCLE-20261219-D298` | `2026-12-19T11:08:17.708Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14972` | Yes (`d7ed2b28...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T11:08:51.356Z` | `erkamyaman-rust-anything` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-9DB94ED8` [Domain J] | Yes (`bcd0cb3c...`) |

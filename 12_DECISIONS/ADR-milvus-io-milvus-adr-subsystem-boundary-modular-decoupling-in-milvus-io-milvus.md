@@ -4,17 +4,17 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "20746425",
+  "source_version": "db05521d",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-19T11:08:11.776Z",
+  "timestamp": "2026-12-19T11:08:18.080Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `20746425`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-19T11:08:11.776Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `db05521d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T11:08:18.080Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
@@ -30,7 +30,7 @@ During deep inspection of milvus-io/milvus, modular boundaries, performance char
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T11:08:10.333Z  
+> **Harvest Timestamp**: 2026-12-19T11:08:16.058Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of milvus-io/milvus, modular boundaries, performance char
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46696 stars
+- **Stars / Engagement**: 46909 stars
 
 ---
 
@@ -748,6 +748,91 @@ func CleanSession(metaPath string, etcdEndpoints []string, sessionSuffix []strin
 
 ```
 
+### Core Architecture Module: `cmd/tools/index-advisor/engine.go`
+```
+// Licensed to the LF AI & Data foundation under one
+// or more contributor license agreements. See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership. The ASF licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License. You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package main
+
+// rule is one step of the recommendation chain. Each rule handles one concern
+// (the primary key, the AUTOINDEX baseline, BITMAP, ...): it reads the field
+// context, may add candidates or notes to the advice, and returns stop to end
+// the chain for the column.
+type rule interface {
+	apply(fc *fieldContext, adv *advice) verdict
+}
+
+// verdict tells the engine whether to pass the column to the next rule.
+type verdict int
+
+const (
+	proceed verdict = iota
+	stop
+)
+
+// ruleEngine runs its rules on each column in order, highest priority first,
+// until one returns stop, then decides the column's action.
+type ruleEngine struct {
+	rules []rule
+}
+
+// defaultRuleEngine returns the rules this tool applies, in priority order:
+// the rules that exclude a column or note a retired index, then the AUTOINDEX
+// baseline, then the evidence-gated alternatives, then the check against
+// existing indexes and the JSON shredding note.
+func defaultRuleEngine() *ruleEngine {
+	return &ruleEngine{rules: []rule{
+		primaryKeyRule{},
+		jsonFlatIndexRule{},
+		unfilteredColumnRule{},
+		jsonCastTypeRule{},
+		indexableOperatorRule{},
+		baselineAutoIndexRule{},
+		bitmapRule{},
+		ngramRule{},
+		jsonArrayRule{},
+		existingIndexRule{},
+		jsonShreddingRule{},
+	}}
+}
+
+// evaluate runs the chain on fc. A column with an existing index is always
+// reviewed, whatever the chain found, because its presence says nothing about
+// whether requests use it.
+func (e *ruleEngine) evaluate(fc *fieldContext) advice {
+	var adv advice
+	for _, r := range e.rules {
+		if r.apply(fc, &adv) == stop {
+			break
+		}
+	}
+	switch {
+	case len(fc.existing) > 0:
+		adv.action = actionReviewExisting
+	case len(adv.candidates) == 0:
+		adv.action = actionNoAction
+	default:
+		adv.action = actionValidate
+	}
+	return adv
+}
+
+```
+
 ### Core Architecture Module: `cmd/tools/migration/legacy/util.go`
 ```
 package legacy
@@ -837,10 +922,15 @@ import (
 	"hash"
 	"hash/fnv"
 	"math"
+	"strings"
 	"unsafe"
 
+	"google.golang.org/protobuf/proto"
+
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/proto/planpb"
 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
@@ -1177,182 +1267,231 @@ func (stringField *StringFieldAccessor) Hash(idx int) uint64 {
 
 func (stringField *StringFieldAccessor) SetVals(fieldData *schemapb.FieldData) {
 	stringField.vals = fieldData.GetScalars().GetStringData().GetData()
-	stringField.validData = typeutil.GetFieldDataValidData(fieldData)
-}
-
-func (stringField *StringFieldAccessor) RowCount() int {
-	return len(stringField.vals)
-}
-
-func (stringField *StringFieldAccessor) ValAt
+	stringField.validData = typeutil.GetFieldDataValidD
 ```
 
-### Core Architecture Module: `internal/cdc/util/util.go`
+### Core Architecture Module: `internal/agg/core.go`
 ```
-package util
+package agg
 
 import (
-	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
-	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
-	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-	"github.com/milvus-io/milvus/pkg/v3/util/replicateutil"
+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
-// IsStaleTopologyChange reports whether an AlterReplicateConfig message predates
-// the replication task it is being evaluated against.
-//
-// A replicator does not necessarily start reading at the live position: it
-// resumes from the checkpoint reported by the target cluster, which after a
-// `restore secondary` is the position the backup was taken at. Replaying from
-// there walks over every topology change made since — including ones that
-// removed this very edge before it was re-created — and those describe a past
-// state, not an instruction for the task replaying them.
-//
-// The initialized checkpoint carries the time tick of the AlterReplicateConfig
-// that created the task, so anything at or before it predates the task itself.
-// A zero value means the field is absent (task written by an older version), in
-// which case no ordering is enforced and the previous behavior is kept.
-func IsStaleTopologyChange(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) bool {
-	initTimeTick := replicateInfo.GetInitializedCheckpoint().GetTimeTick()
-	return initTimeTick != 0 && msg.TimeTick() <= initTimeTick
+// Core is immutable. All mutable state belongs to an individual reduction
+// buffer or Search level invocation.
+type Core struct {
+	plans       []aggregateStatePlan
+	width       int
+	merges      []compiledMerge
+	outputs     []aggregateOutputBinding
+	inputs      []int64
+	needsValues []bool
+	dependent   bool
 }
 
-// IsReplicationRemovedByAlterReplicateConfigMessage reports whether the given
-// AlterReplicateConfig message removes the replication task described by
-// replicateInfo, i.e. whether its topology still carries the task's
-// `current -> target` edge. A message that predates the task is not an
-// instruction for it and never removes it.
-func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) (replicationRemoved bool) {
-	prcMsg := message.MustAsImmutableAlterReplicateConfigMessageV2(msg)
-	header := prcMsg.Header()
+type executor struct {
+	core   *Core
+	states []columnState
+	seen   []int
+	epoch  int
+}
 
-	// Check ignore field - if true, this message should be ignored
-	// This is used for incomplete switchover messages that should be ignored after force promote
-	if header.Ignore {
-		return false
-	}
+// A state owns all groups of one physical operator. Its internal encoding
+// need not match its partial column.
+type columnState interface {
+	// Grow to n groups. A capacity hint never changes the number of live groups.
+	grow(n, capacity int)
+	update(BatchView) error
+	partial() (*schemapb.FieldData, error)
+}
 
-	if IsStaleTopologyChange(msg, replicateInfo) {
-		return false
-	}
-
-	replicateConfig := header.ReplicateConfiguration
-	currentClusterID := paramtable.Get().CommonCfg.ClusterPrefix.GetValue()
-	currentCluster := replicateutil.MustNewConfigHelper(currentClusterID, replicateConfig).GetCurrentCluster()
-	_, err := currentCluster.GetTargetChannel(replicateInfo.GetSourceChannelName(),
-		replicateInfo.GetTargetCluster().GetClusterId())
+func NewCore(operators []LogicalAggregate) (*Core, error) {
+	p, err := CompileAggregationPlan(operators)
 	if err != nil {
-		// Cannot find the target channel, it means that the `current->target` topology edge is removed,
-		// it means that the replication is removed.
-		return true
+		return nil, err
 	}
-	return false
+	c := p.executor
+	// Only Search consumes raw columns. Combine validity-only and value
+	// requirements for all operators reading the same input field.
+	positions := make(map[int64]uint32, len(p.Physical))
+	refs := make([]uint32, len(p.Physical))
+	for i, spec := range p.Physical {
+		index, ok := positions[spec.FieldId]
+		if !ok {
+			index = uint32(len(c.inputs))
+			positions[spec.FieldId] = index
+			c.inputs = append(c.inputs, spec.FieldId)
+			c.needsValues = append(c.needsValues, false)
+		}
+		refs[i] = index
+		c.plans[i].input = refs[i : i+1 : i+1]
+		if !c.plans[i].operator.validityOnly {
+			c.needsValues[index] = true
+		}
+	}
+	return c, nil
 }
 
-```
-
-### Core Architecture Module: `internal/core/benchmark/BitmapRangeBenchmark.cpp`
-```
-// Licensed to the LF AI & Data foundation under one
-// or more contributor license agreements. See the NOTICE file
-// distributed with this work for additional information
-// regarding copyright ownership. The ASF licenses this file
-// to you under the Apache License, Version 2.0 (the
-// "License"); you may not use this file except in compliance
-// with the License. You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-// Times BitmapIndexReader::Range over heap Roaring postings. Built with the
-// unit tests; run before and after a change to compare.
-#include <algorithm>
-#include <cstddef>
-#include <cstdint>
-#include <memory>
-#include <random>
-#include <utility>
-#include <vector>
-
-#include <benchmark/benchmark.h>
-#include <roaring/roaring.hh>
-
-#include "common/Types.h"
-#include "index/contracts/query/IScalarPredicateReader.h"
-#include "index/scalar/bitmap/BitmapIndexReader.h"
-
-namespace milvus::index {
-namespace {
-
-constexpr size_t kRows = 1'000'000;
-constexpr size_t kNullEvery = 10;
-
-struct Fixture {
-    std::unique_ptr<BitmapIndexReader<int64_t>> reader;
-    // Values of the valid rows, sorted, for selectivity thresholds.
-    std::vector<int64_t> sorted;
-};
-
-// distribution 0: uniform keys. 1: rows concentrated on the high keys, so
-// `<` ranges start in sparse postings and reach the heavy ones only when broad.
-Fixture
-MakeFixture(int64_t keys, int64_t distribution) {
-    std::mt19937_64 rng(42);
-    std::uniform_real_distribution<double> unit(0.0, 1.0);
-    BitmapRoaringPostingMap<int64_t> postings;
-    TargetBitmap valid(kRows, true);
-    Fixture fixture;
-    fixture.sorted.reserve(kRows);
-    for (size_t row = 0; row < kRows; ++row) {
-        if (row % kNullEvery == 0) {
-            valid.reset(row);
-            continue;
-        }
-        const double u = unit(rng);
-        const auto bucket =
-            std::min(static_cast<int64_t>((distribution == 0 ? u : u * u) *
-                                          static_cast<double>(keys)),
-                     keys - 1);
-        const auto key = distribution == 0 ? bucket : keys - 1 - bucket;
-        postings[key].add(static_cast<uint32_t>(row));
-        fixture.sorted.push_back(key);
-    }
-    std::sort(fixture.sorted.begin(), fixture.sorted.end());
-    fixture.reader = CreateBitmapIndexReader<int64_t>(
-        std::move(postings),
-        BitmapStorageOptions{.valid_bitset = std::move(valid),
-                             .total_num_rows = kRows});
-    return fixture;
+func (c *Core) executor(types []schemapb.DataType, raw bool) (*executor, error) {
+	if len(types) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("aggregate state width mismatch")
+	}
+	e := &executor{core: c, states: make([]columnState, c.width)}
+	for i, p := range c.plans {
+		s, err := p.operator.newState(types[i], raw)
+		if err != nil {
+			return nil, err
+		}
+		e.states[i] = s
+	}
+	return e, nil
 }
 
-// Arguments: distinct keys, distribution, percent of valid rows matched.
-void
-RangeLessThan(benchmark::State& state) {
-    const auto fixture = MakeFixture(state.range(0), state.range(1));
-    const auto percent = static_cast<size_t>(state.range(2));
-    const auto threshold =
-        fixture.sorted[fixture.sorted.size() * percent / 100];
-    state.counters["matched"] = static_cast<double>(
-        fixture.reader->Range(threshold, CompareOp::LessThan).count());
-    for (auto _ : state) {
-        auto result = fixture.reader->Range(threshold, CompareOp::LessThan);
-        benchmark::DoNotOptimize(result);
-    }
+func (e *executor) grow(n, capacity int) {
+	for _, s := range e.states {
+		s.grow(n, capacity)
+	}
 }
 
-}  // namespace
-}  // namespace milvus::index
+// Aggregate evaluates one selection of raw rows. Repeated group IDs are
+// expected on this path. The caller owns grouping and output ordering.
+func (c *Core) Aggregate(input BatchView, rows, groups []int, n int) ([]*schemapb.FieldData, error) {
+	if len(c.plans) == 0 {
+		return nil, nil
+	}
+	if (input.owner != nil && input.owner != c) || n < 0 || len(rows) != len(groups) || len(input.columns) != len(c.inputs) {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate input")
+	}
+	maxRow := -1
+	for i, g := range groups {
+		if uint(g) >= uint(n) || rows[i] < 0 {
+			return nil, merr.WrapErrServiceInternalMsg("invalid aggregate selection")
+		}
+		maxRow = max(maxRow, rows[i])
+	}
+	for _, col := range input.columns {
+		if valid := typeutil.GetFieldDataValidData(col); len(valid) > 0 && maxRow >= len(valid) {
+			return nil, merr.WrapErrDataIntegrityMsg("aggregate row exceeds validity mask")
+		}
+	}
+	types := make([]schemapb.DataType, c.width)
+	for i, p := range c.plans {
+		t, err := p.operator.resultType(input.columns[p.input[0]].GetType())
+		if err != nil {
+			return nil, err
+		}
+		types[i] = t
+	}
+	e, err := c.executor(types, true)
+	if err != nil {
+		return nil, err
+	}
+	e.grow(n, n)
+	input.rows, input.groups = rows, groups
+	if err = e.update(input); err != nil {
+		return nil, err
+	}
+	cols, err := e.writePartial(nil)
+	if err != nil {
+		return nil, err
+	}
+	return c.finalize(cols)
+}
 
-BENCHMARK(milvus::index::RangeLessThan)
-    ->ArgsProduct({{1000, 10000, 100000}, {0, 1}, {1, 10, 50, 90, 99}})
-    ->Unit(benchmark::kMicrosecond);
+func (e *executor) update(input BatchView) error {
+	for i, p := range e.core.plans {
+		if err := e.states[i].update(input.project(p.input)); err != nil {
+			return merr.Wrapf(err, "update aggregate %d", i)
+		}
+	}
+	return nil
+}
 
-BENCHMARK_MAIN();
+func (e *executor) merge(input BatchView, n, capacity int) error {
+	if len(input.columns) != e.core.width || input.refs != nil || len(input.rows) != len(input.groups) {
+		return merr.WrapErrServiceInternalMsg("invalid aggregate merge input")
+	}
+	e.grow(n, capacity)
+	if !e.core.dependent {
+		return e.apply(input)
+	}
+	// A later contribution to a group must see all earlier writes, including
+	// those scheduled after a joint reader. Split only at repeated IDs.
+	e.seen = growSlice(e.seen, n, capacity)
+	e.epoch++
+	start := 0
+	for i, g := range input.groups {
+		if e.seen[g] == e.epoch {
+			part := input
+			part.rows, part.groups = input.rows[start:i], input.groups[start:i]
+			if err := e.apply(part); err != nil {
+				return err
+			}
+			start = i
+			e.epoch++
+		}
+		e.seen[g] = e.epoch
+	}
+	input.rows, input.groups = input.rows[start:], input.groups[start:]
+	return e.apply(input)
+}
+
+func (e *executor) apply(input BatchView) error {
+	for i := range e.core.merges {
+		rule := &e.core.merges[i]
+		if err := rule.apply(stateWriter{e.states, rule}, input.project(rule.read)); err != nil {
+			return merr.Wrapf(err, "merge aggregate rule %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) writePartial(retain map[int]retainedColumn) ([]*schemapb.FieldData, error) {
+	cols := make([]*schemapb.FieldData, 0, len(e.states))
+	for i, s := range e.states {
+		if f := e.core.plans[i].operator.retain; retain != nil && f != nil {
+			retain[i] = f(s)
+			continue
+		}
+		col, err := s.partial()
+		if err != nil {
+			return nil, merr.Wrapf(err, "encode aggregate %d", i)
+		}
+		cols = append(cols, col)
+	}
+	return cols, nil
+}
+
+func (c *Core) finalize(cols []*schemapb.FieldData) ([]*schemapb.FieldData, error) {
+	if len(cols) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate finalization width")
+	}
+	v := BatchView{columns: cols}
+	out := make([]*schemapb.FieldData, len(c.outputs))
+	for i, b := range c.outputs {
+		col, err := b.operator.Finalize(v.project(b.columns))
+		if err != nil {
+			return nil, merr.Wrapf(err, "finalize aggregate %d", i)
+		}
+		out[i] = col
+	}
+	return out, nil
+}
+
+func growSlice[T any](s []T, n, capacity int) []T {
+	if n <= len(s) {
+		return s
+	}
+	if n > cap(s) && capacity > n {
+		out := make([]T, n, capacity)
+		copy(out, s)
+		return out
+	}
+	return append(s, make([]T, n-len(s))...)
+}
 
 ```
 
@@ -1362,14 +1501,14 @@ BENCHMARK_MAIN();
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #55695** (2026-11-19): **fix: restore the original QuerySlot protocol**
-  *Symptoms*: Remove the segment-rooted index capability from `QuerySlot` and the associated checks before v2 index builds and snapshot restores. Keep the four original response fields and reserve protobuf field number 5. Snapshot restore retains its existing shared-index negotiation.  Deployment must ensure that workers eligible for v2 tasks support segment-rooted paths. When upgrading from a DataCoord that checks the removed field, upgrade DataCoord before workers that omit it.  Regenerated the protobuf bindings and passed focused DataCoord session, index, and copysegment tests and DataNode slot tests in the Milvus development container. The rolling-upgrade behavior was traced in source.  issue: #53047  Related PR #54412
+- **Issue #57120** (2026-12-18): **fix: list clients again when they resume after the info TTL**
+  *Symptoms*: issue: #57117  ## Why  A client that resumes requests on its original connection after being idle longer than `proxy.connectionClientInfoTTLSeconds` never reappears in `GET /api/v1/_cluster/clients`, even though its requests succeed.  `removeLongInactiveClients` deleted the entry from the proxy connection manager. `ClientInfo` is only sent in `Connect`, and `KeepActive` only refreshes entries that still exist, so nothing could restore it until the client reconnected.  ## What changed  - `connectionManager.List()` now skips clients that have been inactive longer than the TTL, and `removeLongInactiveClients` is removed. The entry is kept, so the next request from that client refreshes `lastActiveTime` and the client is listed again with its original identifier and info. - The descriptions of `proxy.connectionCheckIntervalSeconds` and `proxy.connectionClientInfoTTLSeconds` in paramtable and `configs/milvus.yaml` match the new behavior. Keys and defaults are unchanged. - Added `TestConnectionManager_ResumeAfterTTL`.  ## Behavior changes and tradeoffs  - Inactive entries now stay in memory past the TTL. They are bounded by `proxy.maxConnectionNum` (10000 by default), checked every `proxy.connectionCheckIntervalSeconds`. That purge already removes the least recently active clients first. - The TTL is applied when the list is read, so an inactive client disappears at the TTL instead of at the next check after it. - The `client deregister` log on TTL expiry is gone. - The access log 
   **Post-Mortem & Fix Analysis**:
-  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
-  > <!-- ciloop-result-5824 --> ### :white_check_mark: CI Loop Results  `0ad34e9`  | Stage | Result | Duration | Tests | |-------|--------|----------|-------| | :white_check_mark: Build | SUCCESS | 8.4min | - | | :white_check_mark: Code-Check | SUCCESS | 5.4min | - | | :white_check_mark: UT-Integration | SUCCESS | 23.4min | - | | :white_check_mark: UT-GO | SUCCESS | 26.0min | - | | :white_check_mark: UT-CPP-Cov | SUCCESS | 28.1min | 23253 total, 23253 passed, 0 failed |  **Total:** 49min | [Pipeline](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/5824/pipeline-overview/) | [Artifacts](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/5824/artifact) **C++ coverage phases:** Compile 4.7min · UT 19.5min · LCOV 3.7min  **Overall Coverage:** 79.5% **Diff Coverage:** Go 100.0% (2 hit, 0 miss, 2 measurable lines, 2 unmeasured) **Diff Coverage HTML:** [view changed lines](ht
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please assign **foxspy** after the PR has been reviewed. You can assign the PR to them by writing `/assign @foxspy` in a comment when ready.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[configs/OWNERS](https://github.com/milvus-io/milvus/blob/master/configs/OWNERS)** - **[internal/proxy/OWNERS](https://github.com/milvus-io/milvus/blob/master/internal/proxy/OWNERS)** - **[pkg/util/OWNERS](https://github.com/milvus-io/milvus/blob/master/pkg/util/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"appr
+  > <!-- ci-author-gate-notice-v1 --> ### CI is waiting for authorization No merged PR by this author was found in milvus-io/milvus within the last 365 days.  No child CI was started by this run. A maintainer with repository **write / maintain / admin** access, other than the PR author, can review the changes and post one standalone command:  - `/ci-rerun-approve-pr-ci`: run CI now and authorize **all subsequent commits in this PR**. - `/ci-rerun-approve-commit-ci`: run CI for **the current head when the command is processed**, without authorizing future commits.  The bot records the exact SHA and approver. Ordinary `/approve`, `/lgtm`, copied comments or manually added labels do not grant this exemption. If GitHub verification is temporarily unavailable, retry after recovery; do not interpret an API failure as a trust judgment.
 
-- **Issue #55694** (2026-11-19): **test: fix exact-distance controls in Struct Array range search**
-  *Symptoms*: The Struct Array element range-search tests compare returned HNSW distances with distances computed from the original vectors. On Cardinal, default HNSW refinement can quantize those vectors. In the bounded L2 case, row 2852 at offset 1 returned 0.7787581086 for an expected 0.7777038217.  Set refine_quant_type to NONE on the HNSW index for the struct embedding used by this range-search fixture. This supplies an exact-distance control while preserving the existing range boundaries, recall thresholds and ground-truth assertions.  Validation on Cardinal server a0e4aa319a1 with PyMilvus 3.1.0rc106:  - Untouched test checkout d4fdc11768 reproduced both the bounded L2 and multiple-query failures. - The same two cases passed with the change. The complete TestMilvusClientStructArrayElementRangeSearch class passed all 12 cases. - Ruff 0.15.11 lint and formatting checks passed for the changed file. The repository's license-header checker selects internal Go files. 
+- **Issue #57111** (2026-12-18): **fix: read zilliz model client config case-insensitively and make its timeouts configurable**
+  *Symptoms*: issue: #57110  Depends on #57107. This branch includes its two commits; review only the last commit, e1bea8c323. I will rebase once #57107 merges.  ### Problem  `loadConfig` reads the `function.models.zilliz.*` group, but the config manager stores keys in lower case for both the file source and the etcd source. The map therefore holds `enabletls`, `certfile` and `servernameoverride`, and the camelCase lookups never match. Setting `function.models.zilliz.enableTLS: true` had no effect, and `certFile` and `serverNameOverride` were ignored. `endpoint` worked only because it is already lower case. The existing tests missed this because they call `loadConfig` with a hand-written camelCase map.  ### Changes  1. `loadConfig` lowercases the keys before reading them. 2. Three optional duration keys in the same group, in Go duration syntax such as `3s` or `500ms`:  | Key | Default | |---|---| | `function.models.zilliz.connectTimeout` | 3s | | `function.models.zilliz.keepAliveTime` | 30s | | `function.models.zilliz.keepAliveTimeout` | 10s |     A missing key keeps the default. An invalid or non-positive value also keeps the default and logs a rate-limited warning. The warning does not include the value, because the group is marked sensitive. Falling back instead of failing means a typo in operator config does not break every embedding, rerank and highlight call.  3. `GetConn` rebuilds the shared connection when any setting changes, not only the endpoint, so TLS and timeout changes take 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1386,1035 +1525,772 @@ BENCHMARK_MAIN();
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c51197b` (2026-11-18)
-**Commit Message**: enhance: release cold collections under QueryNode memory pressure (#55682)
+### Incident Patch 1: `d0bff87a` (2026-12-18)
+**Commit Message**: fix: zilliz model client connect timeout, TLS config keys and configurable timeouts (#57107)
+
+issue: #57085
+issue: #57110
+
+Supersedes #57086. The first commit is @LawrenceTL92's fix and test from
+that PR, unchanged.
+
+### Problems
+
+1. **Cold-start connect failure (#57085).** `GetConn` set
+`MinConnectTimeout` to `10ms` with a `100ms` backoff base delay. grpc-go
+gives each connection attempt `max(MinConnectTimeout,
+Backoff(attempt))`, and the first attempt's backoff is exactly
+`BaseDelay`, so a cold connection had 100ms for DNS, TCP, TLS and the
+HTTP/2 preface. When that took longer, grpc closed the connection and
+the subchannel went to TRANSIENT_FAILURE. Embedding, Rerank and
+Highlight calls do not set `WaitForReady`, so the first call failed at
+once with `Unavailable: error reading server preface: ... use of closed
+network connection`, even though the request had a 30s deadline.
+2. **TLS settings never read (#57110).** The config manager stores keys
+in lower case for both the file and the etcd source, so the
+`function.models.zilliz.*` group reaches `loadConfig` as `enabletls`,
+`certfile` and `servernameoverride`. `loadConfig` looked them up in
+camelCase, so `enableTLS: true` had no 
+
+**File**: `internal/util/function/models/zilliz/zilliz_client.go` (modified, +67/-21)
+```diff
+@@ -21,9 +21,11 @@ import (
+ 	"context"
+ 	"encoding/binary"
+ 	"strconv"
++	"strings"
+ 	"sync"
+ 	"time"
+ 
++	"golang.org/x/time/rate"
+ 	"google.golang.org/grpc"
+ 	"google.golang.org/grpc/backoff"
+ 	"google.golang.org/grpc/connectivity"
+@@ -37,15 +39,32 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ )
+ 
++const (
++	// defaultConnectTimeout bounds one connection attempt: DNS, TCP, TLS and the
++	// HTTP/2 preface exchange. The model service sits across the network behind
++	// TLS, so this is far above the 200ms the internal gRPC clients use, and
++	// matches the Go SDK.
++	defaultConnectTimeout = 3 * time.Second
++	// defaultKeepAliveTime is the idle interval between keepalive pings. It stays
++	// well below cloud load balancer idle timeouts, which are minutes long.
++	defaultKeepAliveTime = 30 * time.Second
++	// defaultKeepAliveTimeout is how long to wait for a ping ack before the
++	// connection is considered dead. It matches the Go SDK and the Milvus servers.
++	defaultKeepAliveTimeout = 10 * time.Second
++)
++
+ type clientConfig struct {
+ 	endpoint           string
+ 	enableTLS          bool
+ 	caPemPath          string
+ 	serverNameOverride string
+ 	MaxRecvMsgSize     int
+ 	MaxSendMsgSize     int
+-	Timeout            time.Duration
+-	KeepAliveTime      time.Duration
++	// ConnectTimeout bounds each connection attempt of the shared connection. It
++	// does not bound requests: each request keeps its own deadline.
++	ConnectTimeout   time.Duration
++	KeepAliveTime    time.Duration
++	KeepAliveTimeout time.Duration
+ }
+ 
+ func defaultClientConfig(endpoint string, enableTLS bool, caPemPath string, serverNameOverride string) *clientConfig {
+@@ -56,8 +75,9 @@ func defaultClientConfig(endpoint string, enableTLS bool, caPemPath string, serv
+ 		serverNameOverride: serverNameOverride,
+ 		MaxRecvMsgSize:     1024 * 1024 * 100, // 100MB
+ 		MaxSendMsgSize:     1024 * 1024 * 100, // 100MB
+-		Timeout:            10 * time.Second,
+-		KeepAliveTime:      30 * time.Second,
++		ConnectTimeout:     defaultConnectTimeout,
++		KeepAliveTime:      defaultKeepAliveTime,
++		KeepAliveTimeout:   defaultKeepAliveTimeout,
+ 	}
+ }
+ 
+@@ -67,33 +87,63 @@ type clientManager struct {
+ 	config *clientConfig
+ }
+ 
+-func loadConfig(config map[string]string) (*clientConfig, error) {
++// loadConfig builds the client config from the function.models.zilliz.* group.
++// The config manager lowercases keys, so keys are matched case-insensitively.
++func loadConfig(rawConfig map[string]string) (*clientConfig, error) {
++	config := make(map[string]string, len(rawConfig))
++	for k, v := range rawConfig {
++		config[strings.ToLower(k)] = v
++	}
+ 	endpoint := config["endpoint"]
+ 	if endpoint == "" {
+ 		return nil, merr.WrapErrParameterInvalidMsg("zilliz client config error, lost endpoint config")
+ 	}
+-	enableTLSStr := config["enableTLS"]
++	enableTLSStr := config["enabletls"]
+ 	enableTLS := false
+ 	if enableTLSStr != "" {
+ 		var err error
+ 		if enableTLS, err = strconv.ParseBool(enableTLSStr); err != nil {
+ 			return nil, merr.Wrapf(err, "zilliz client config err: enableTLS:%s is not bool", enableTLSStr)
+ 		}
+ 	}
++	var conf *clientConfig
+ 	if enableTLS {
+-		caPemPath := config["certFile"]
+-		serverNameOverride := config["serverNameOverride"]
+-		return defaultClientConfig(endpoint, enableTLS, caPemPath, serverNameOverride), nil
++		conf = defaultClientConfig(endpoint, enableTLS, config["certfile"], config["servernameoverride"])
++	} else {
++		conf = defaultClientConfig(endpoint, enableTLS, "", "")
+ 	}
+-	return defaultClientConfig(endpoint, enableTLS, "", ""), nil
++	conf.ConnectTimeout = parseDurationConfig(config, "connecttimeout", conf.ConnectTimeout)
++	conf.KeepAliveTime = parseDurationConfig(config, "keepalivetime", conf.KeepAliveTime)
++	conf.KeepAliveTimeout = parseDurationConfig(config, "keepalivetimeout", conf.KeepAliveTimeout)
++	return conf, nil
++}
++
++// parseDurationConfig reads an optional duration such as "3s" or "500ms". A
++// missing key keeps the default. An invalid or non-positive value also keeps
++// the default and logs a warning, so a typo in the operator config does not
++// fail every model call. The value is not logged: the whole group is sensitive.
++func parseDurationConfig(config map[string]string, key string, defaultValue time.Duration) time.Duration {
++	value := config[key]
++	if value == "" {
++		return defaultValue
++	}
++	d, err := time.ParseDuration(value)
++	if err != nil || d <= 0 {
++		mlog.RatedWarn(context.TODO(), rate.Every(time.Minute), "invalid zilliz model client duration config, using default",
++			mlog.String("key", key), mlog.Duration("default", defaultValue))
++		return defaultValue
++	}
++	return d
+ }
+ 
+ func (m *clientManager) GetConn(clientConf *clientConfig) (*grpc.ClientConn, error) {
+ 	m.mu.Lock()
+ 	defer m.mu.Unlock()
+ 
+ 	if m.conn != nil {
+-		if clientConf.endpoint != m.config.endpoint {
++		// Rebuild on any config change, not only the endpoint, so that TLS and
++		// timeout changes take effect. Requests still on the old connection 
+```
+
+**File**: `internal/util/function/models/zilliz/zilliz_client_test.go` (modified, +223/-4)
+```diff
+@@ -21,16 +21,23 @@ import (
+ 	"encoding/binary"
+ 	"fmt"
+ 	"net"
++	"os"
++	"path/filepath"
++	"sync"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"google.golang.org/grpc"
++	"google.golang.org/grpc/connectivity"
+ 	"google.golang.org/grpc/credentials/insecure"
++	_ "google.golang.org/grpc/encoding/gzip"
+ 	"google.golang.org/grpc/metadata"
+ 	"google.golang.org/grpc/test/bufconn"
+ 
++	"github.com/milvus-io/milvus/pkg/v3/config"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/modelservicepb"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ )
+@@ -97,8 +104,9 @@ func TestLoadConfig(t *testing.T) {
+ 				serverNameOverride: "",
+ 				MaxRecvMsgSize:     1024 * 1024 * 100,
+ 				MaxSendMsgSize:     1024 * 1024 * 100,
+-				Timeout:            10 * time.Second,
++				ConnectTimeout:     3 * time.Second,
+ 				KeepAliveTime:      30 * time.Second,
++				KeepAliveTimeout:   10 * time.Second,
+ 			},
+ 		},
+ 		{
+@@ -117,8 +125,9 @@ func TestLoadConfig(t *testing.T) {
+ 				serverNameOverride: "example.com",
+ 				MaxRecvMsgSize:     1024 * 1024 * 100,
+ 				MaxSendMsgSize:     1024 * 1024 * 100,
+-				Timeout:            10 * time.Second,
++				ConnectTimeout:     3 * time.Second,
+ 				KeepAliveTime:      30 * time.Second,
++				KeepAliveTimeout:   10 * time.Second,
+ 			},
+ 		},
+ 		{
+@@ -150,8 +159,67 @@ func TestLoadConfig(t *testing.T) {
+ 				serverNameOverride: "",
+ 				MaxRecvMsgSize:     1024 * 1024 * 100,
+ 				MaxSendMsgSize:     1024 * 1024 * 100,
+-				Timeout:            10 * time.Second,
++				ConnectTimeout:     3 * time.Second,
+ 				KeepAliveTime:      30 * time.Second,
++				KeepAliveTimeout:   10 * time.Second,
++			},
++		},
++		{
++			// The config manager delivers keys in lower case.
++			name: "lowercase keys",
++			config: map[string]string{
++				"endpoint":           "localhost:8080",
++				"enabletls":          "true",
++				"certfile":           "/path/to/cert.pem",
++				"servernameoverride": "example.com",
++			},
++			expectError: false,
++			expected: &clientConfig{
++				endpoint:           "localhost:8080",
++				enableTLS:          true,
++				caPemPath:          "/path/to/cert.pem",
++				serverNameOverride: "example.com",
++				MaxRecvMsgSize:     1024 * 1024 * 100,
++				MaxSendMsgSize:     1024 * 1024 * 100,
++				ConnectTimeout:     3 * time.Second,
++				KeepAliveTime:      30 * time.Second,
++				KeepAliveTimeout:   10 * time.Second,
++			},
++		},
++		{
++			name: "custom timeouts",
++			config: map[string]string{
++				"endpoint":         "localhost:8080",
++				"connectTimeout":   "500ms",
++				"keepAliveTime":    "1m",
++				"keepAliveTimeout": "5s",
++			},
++			expectError: false,
++			expected: &clientConfig{
++				endpoint:         "localhost:8080",
++				MaxRecvMsgSize:   1024 * 1024 * 100,
++				MaxSendMsgSize:   1024 * 1024 * 100,
++				ConnectTimeout:   500 * time.Millisecond,
++				KeepAliveTime:    time.Minute,
++				KeepAliveTimeout: 5 * time.Second,
++			},
++		},
++		{
++			name: "invalid timeouts keep defaults",
++			config: map[string]string{
++				"endpoint":         "localhost:8080",
++				"connectTimeout":   "abc",
++				"keepAliveTime":    "-1s",
++				"keepAliveTimeout": "0s",
++			},
++			expectError: false,
++			expected: &clientConfig{
++				endpoint:         "localhost:8080",
++				MaxRecvMsgSize:   1024 * 1024 * 100,
++				MaxSendMsgSize:   1024 * 1024 * 100,
++				ConnectTimeout:   3 * time.Second,
++				KeepAliveTime:    30 * time.Second,
++				KeepAliveTimeout: 10 * time.Second,
+ 			},
+ 		},
+ 	}
+@@ -169,6 +237,65 @@ func TestLoadConfig(t *testing.T) {
+ 	}
+ }
+ 
++// TestLoadConfig_FromConfigFile reads a milvus.yaml the way the
++// function.models.zilliz.* ParamGroup does. The config manager returns the
++// keys lowercased, so camelCase lookups would miss them.
++func TestLoadConfig_FromConfigFile(t *testing.T) {
++	yamlPath := filepath.Join(t.TempDir(), "milvus.yaml")
++	yaml := `function:
++  models:
++    zilliz:
++      endpoint: localhost:8080
++      enableTLS: true
++      certFile: /path/to/cert.pem
++      serverNameOverride: example.com
++      connectTimeout: 5s
++`
++	require.NoError(t, os.WriteFile(yamlPath, []byte(yaml), 0o600))
++	mgr := config.NewManager()
++	require.NoError(t, mgr.AddSource(config.NewFileSource(&config.FileInfo{Files: []string{yamlPath}})))
++
++	prefix := "function.models.zilliz."
++	conf, err := loadConfig(mgr.GetEffectiveBy(config.WithPrefix(prefix), config.RemovePrefix(prefix)))
++	require.NoError(t, err)
++	assert.True(t, conf.enableTLS)
++	assert.Equal(t, "/path/to/cert.pem", conf.caPemPath)
++	assert.Equal(t, "example.com", conf.serverNameOverride)
++	assert.Equal(t, 5*time.Second, conf.ConnectTimeout)
++	assert.Equal(t, defaultKeepAliveTime, conf.KeepAliveTime)
++	assert.Equal(t, defaultKeepAliveTimeout, conf.KeepAliveTimeout)
++}
++
++func TestClientManager_GetConn_RebuildOnConfigChange(t *testing.T) {
++	lis, err := net.Listen("tcp", "127.0.0.1:0")
++	require.NoError(t, err)
++	s := grpc.NewServer()
++	defer s.Stop()
++	go func() {
++		_ = s.Serve(lis
+```
+
+---
+
+### Incident Patch 2: `a5d4b282` (2026-12-18)
+**Commit Message**: enhance: Use system OpenSSL libraries and FIPS provider in Linux builds (#56805)
+
+Related to #55082 and the [image builder request on
+#56110](https://github.com/milvus-io/milvus/pull/56110#issuecomment-7207476759).
+
+Linux image builders can select their distribution's OpenSSL 3 libraries
+with `WITH_SSL=system`. With `MILVUS_FIPS_ENABLED=ON`, they also supply
+the OpenSSL provider and integrity configuration. This builds on #57065
+and keeps its separate s2n backend for S3 CRT.
+
+| Build options | Native OpenSSL | FIPS provider | S3 CRT |
+| --- | --- | --- | --- |
+| Defaults | Conan 3.3.2 | Off | Standard s2n |
+| `MILVUS_FIPS_ENABLED=ON` | Conan 3.3.2 | Bundled 3.1.2 | s2n with
+private AWS-LC FIPS 4.0.0 |
+| `WITH_SSL=system` | System 3.x | Off | Standard s2n |
+| Both | System 3.x | System provider | Prebuilt s2n with private AWS-LC
+FIPS |
+
+## Building a system FIPS image
+
+Start with a clean Linux build tree, `pkg-config` and the OpenSSL 3
+development package. Install a compatible FIPS s2n library and headers
+under `/usr` or specify a prefix as shown below.
+
+```sh
+make install WITH_SSL=system MILVUS_FIPS_ENABLED=ON \
+    CONAN_EXTRA="-c:h user.s2n:prebuilt=/opt/s2n-fips"
+```
+
+The [publi
+
+**File**: `DEVELOPMENT.md` (modified, +6/-0)
+```diff
+@@ -44,6 +44,12 @@ make
+ 
+ The compiled binary will be at `bin/milvus`.
+ 
++On Linux, use `make install WITH_SSL=system` in a fresh build tree to use
++the distribution's OpenSSL 3 development package and shared libraries.
++If you also set `MILVUS_FIPS_ENABLED=ON`, supply a prebuilt s2n with private
++AWS-LC FIPS and its headers on the build host, plus the OpenSSL FIPS provider
++in the runtime image. See [System OpenSSL on Linux](docs/design-docs/design_docs/20261126-openssl-fips-provider.md#system-openssl-on-linux).
++
+ ## Building Milvus with Docker
+ 
+ Our official Milvus versions are releases as Docker images. To build Milvus Docker on your own, please follow [these instructions](https://github.com/milvus-io/milvus/blob/master/build/README.md).
+```
+
+**File**: `Makefile` (modified, +35/-9)
+```diff
+@@ -179,24 +179,38 @@ ifneq ($(filter ON on TRUE True true 1,$(WITH_GPU)),)
+     endif
+ endif
+ 
++ifneq ($(WITH_SSL),)
++ifneq ($(WITH_SSL)/$(OS),system/Linux)
++$(error WITH_SSL accepts system on Linux or can be left unset)
++endif
++# cgo uses the same OpenSSL prefix as the native dependency graph.
++system_openssl_dir := $(PWD)/cmake_build/conan/system-openssl
++override CGO_CPPFLAGS := -DMILVUS_SYSTEM_OPENSSL -I$(system_openssl_dir)/include $(CGO_CPPFLAGS)
++override CGO_LDFLAGS := -L$(system_openssl_dir)/lib $(CGO_LDFLAGS)
++export CGO_CPPFLAGS CGO_LDFLAGS
++endif
++
+ # All Go artifacts loaded into the same process must use the same snapshot.
+ # Go 1.26.10 resolves v1.0.0 to the certified v1.0.0-c2097c7c (CMVP #5247).
+ override GO_FIPS_SNAPSHOT := v1.0.0
++override fips_build_tag := $(if $(filter ON,$(MILVUS_FIPS_ENABLED)),milvus_fips)
+ ifeq ($(MILVUS_FIPS_ENABLED),ON)
+ ifneq ($(filter rpm,$(MAKECMDGOALS)),)
+ $(error MILVUS_FIPS_ENABLED=ON requires the Milvus container layout and is not supported by make rpm)
+-endif
+-ifneq ($(findstring ',$(MILVUS_GO_BUILD_TAGS))$(findstring ",$(MILVUS_GO_BUILD_TAGS)),)
+-$(error FIPS build tags must not contain literal quote characters)
+ endif
+ 	override GOFIPS140 := $(GO_FIPS_SNAPSHOT)
+ 	export GOFIPS140
+-	# Normalize custom tags and use Conan's librdkafka in FIPS builds.
++endif
++ifneq ($(strip $(fips_build_tag) $(WITH_SSL)),)
++ifneq ($(findstring ',$(MILVUS_GO_BUILD_TAGS))$(findstring ",$(MILVUS_GO_BUILD_TAGS)),)
++$(error Go build tags must not contain literal quote characters)
++endif
++	# The static Kafka client embeds its own OpenSSL. Use the shared librdkafka.
+ 	empty :=
+ 	space := $(empty) $(empty)
+ 	comma := ,
+-	fips_go_tags := $(subst $(comma), ,$(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag))
+-	override MILVUS_GO_BUILD_TAGS := $(subst $(space),$(comma),$(strip dynamic $(filter-out dynamic milvus_fips,$(fips_go_tags)) milvus_fips))
++	native_go_tags := $(subst $(comma), ,$(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag))
++	override MILVUS_GO_BUILD_TAGS := $(subst $(space),$(comma),$(strip dynamic $(filter-out dynamic $(fips_build_tag),$(native_go_tags)) $(fips_build_tag)))
+ else
+ 	MILVUS_GO_BUILD_TAGS := $(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag)
+ endif
+@@ -227,7 +241,10 @@ ifeq (${ENABLE_AZURE}, false)
+ endif
+ 
+ milvus: build-cpp print-build-info build-go build-pyudf-runtime-wheel
+-ifeq ($(MILVUS_FIPS_ENABLED),ON)
++ifneq ($(MAKECMDGOALS),build-go)
++build-go: | $(if $(WITH_SSL),build-cpp)
++endif
++ifeq ($(MILVUS_FIPS_ENABLED)/$(WITH_SSL),ON/)
+ milvus: build-fips-provider
+ 
+ .PHONY: build-fips-provider
+@@ -241,8 +258,12 @@ print-fips-go-module:
+ 	@printf '%s\n' "$$GOFIPS140"
+ 
+ build-go:
++ifeq ($(WITH_SSL),system)
++	@test -f "$(system_openssl_dir)/lib/libssl.so" && test -f "$(system_openssl_dir)/lib/libcrypto.so" || \
++		{ echo "Run make build-cpp WITH_SSL=system with the OpenSSL 3 development package installed" >&2; exit 1; }
++endif
+ 	@echo "Building Milvus ..."
+-	@source $(PWD)/scripts/setenv.sh && \
++	@source $(PWD)/scripts/setenv.sh --build && \
+ 		mkdir -p $(INSTALL_PATH) && go env -w CGO_ENABLED="1" && \
+ 		CGO_LDFLAGS="$(CGO_LDFLAGS)" CGO_CFLAGS="$(CGO_CFLAGS)" CGO_CXXFLAGS="$(CGO_CXXFLAGS)" GO111MODULE=on $(GO) build $(SERVER_COVERAGE_GO_FLAGS) -pgo=$(PGO_PATH)/default.pgo -ldflags="$(TSAN_GO_LDFLAGS) $(SONIC_PLUGIN_SYNC_LDFLAG) -r $${RPATH} -X '$(OBJPREFIX).BuildTags=$(BUILD_TAGS)' -X '$(OBJPREFIX).BuildTime=$(BUILD_TIME)' -X '$(OBJPREFIX).GitCommit=$(GIT_COMMIT)' -X '$(OBJPREFIX).GoVersion=$(GO_VERSION)' -X '$(OBJPREFIX).MilvusVersion=$(MILVUS_VERSION)'" \
+ 		-tags "$(MILVUS_GO_BUILD_TAGS)" -o $(INSTALL_PATH)/milvus $(PWD)/cmd/main.go 1>/dev/null
+@@ -363,6 +384,11 @@ verifiers: build-cpp getdeps cppcheck rustcheck fmt static-check
+ ifeq ($(OS),Linux)
+ 	@echo "Compiling and linking the FIPS package tests"
+ 	@cd pkg && CGO_ENABLED=1 GOFIPS140=$(GO_FIPS_SNAPSHOT) $(GO) test -tags=milvus_fips -c -o /dev/null ./util/fips
++	@if pkg-config --exists 'libssl >= 3' 'libssl < 4'; then \
++		bash "$(PWD)/scripts/test_system_openssl_build.sh" && \
++		cd pkg && CGO_ENABLED=1 CGO_CPPFLAGS="-DMILVUS_SYSTEM_OPENSSL $(CGO_CPPFLAGS)" GOFIPS140=$(GO_FIPS_SNAPSHOT) \
++			$(GO) test -tags=milvus_fips -count=1 ./util/fips; \
++	else echo "Skipping system OpenSSL test: Linux OpenSSL 3 development package unavailable"; fi
+ endif
+ 
+ # Build various components locally.
+@@ -707,7 +733,7 @@ rpm: install
+ 	@cp -r lib ~/rpmbuild/BUILD/
+ 	@cp -r configs ~/rpmbuild/BUILD/
+ 	@cp -r build/rpm/services ~/rpmbuild/BUILD/
+-	@QA_RPATHS="$$[ 0x001|0x0002|0x0020 ]" rpmbuild $(if $(wildcard $(LIBRARY_PATH)/libsvs_runtime.so),--with,--without) svs -ba ./build/rpm/milvus.spec
++	@QA_RPATHS="$$[ 0x001|0x0002|0x0020 ]" rpmbuild $(if $(filter system,$(WITH_SSL)),--with system_openssl) $(if $(wildcard $(LIBRARY_PATH)/libsvs_runtime.so),--with,--without) svs -ba ./build/rpm/milvus.spec
+ 
+ generate-mockery-types: getdeps
+ 	# MixCoord
+```
+
+**File**: `build/deb/build_deb.sh` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ #!/bin/bash
+ 
+-if [[ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]]; then
++if [[ -e /milvus/configs/ssl/fipsmodule-validated.cnf || -e /milvus/lib/milvus-system-fips ]]; then
+     echo "FIPS requires the Milvus container layout and is unavailable for Debian packages" >&2
+     exit 1
+ fi
+```
+
+**File**: `build/docker/builder/cpu/amazonlinux2023/Dockerfile` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ ARG TARGETARCH
+ 
+ RUN dnf install -y wget g++ gcc gcc-gfortran gdb libatomic libstdc++-static ninja-build git make zip unzip tar which \
+     autoconf automake perl-FindBin texinfo \
+-    pkg-config libuuid-devel libaio perl-IPC-Cmd perl-Digest-SHA libasan tzdata && \
++    pkg-config openssl-devel libuuid-devel libaio perl-IPC-Cmd perl-Digest-SHA libasan tzdata && \
+     rm -rf /var/cache/yum/*
+ 
+ COPY --from=uv /uv /usr/local/bin/uv
+```
+
+**File**: `build/docker/builder/cpu/rockylinux9/Dockerfile` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ RUN dnf install -y dnf-plugins-core epel-release && \
+     dnf install -y \
+         wget g++ gcc gcc-gfortran gdb libatomic libstdc++-static ninja-build git make zip unzip tar which \
+         autoconf automake perl-FindBin texinfo ccache \
+-        pkg-config libuuid-devel libaio libaio-devel perl-IPC-Cmd perl-Digest-SHA \
++        pkg-config openssl-devel libuuid-devel libaio libaio-devel perl-IPC-Cmd perl-Digest-SHA \
+         libasan tzdata libtool && \
+     rm -rf /var/cache/dnf/*
+ 
+```
+
+**File**: `build/docker/milvus/amazonlinux2023/Dockerfile` (modified, +16/-8)
+```diff
+@@ -25,8 +25,8 @@ ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python
+ ENV UV_PYTHON_BIN_DIR=/usr/local/bin
+ ENV PYTHON=python3.12
+ 
+-RUN yum install -y wget libgomp libaio libatomic tzdata && \
+-    yum upgrade -y openssl openssl-libs curl tar zlib glibc && \
++RUN yum install -y wget libgomp libaio libatomic tzdata openssl shadow-utils && \
++    yum upgrade -y openssl-libs curl tar zlib glibc && \
+     rm -rf /var/cache/yum/*
+ 
+ RUN uv --no-cache python install 3.12.13 && \
+@@ -61,14 +61,22 @@ ENV MALLOC_CONF=background_thread:true
+ ENV OPENBLAS_NUM_THREADS=1
+ ENV OPENSSL_MODULES=/milvus/lib/ossl-modules
+ 
+-# FIPS builds ship a configuration generated by the matching OpenSSL tool.
+-# Generate fipsmodule.cnf here for ordinary builds.
+-# FIPS activation is handled programmatically at startup — no OPENSSL_CONF needed.
++# Use the distribution's module directory with system OpenSSL. Only bundled
++# builds ship providers, with a precomputed integrity file for FIPS builds.
+ USER milvus:milvus
+-RUN if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
+-        test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++RUN if [ -e /milvus/lib/libcrypto.so.3 ]; then \
++        test -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/milvus-system-fips && \
++        if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
++            test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++        else \
++            openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        fi; \
+     else \
+-        openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        test ! -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/ossl-modules && \
++        deps=$(LC_ALL=C ldd /milvus/bin/milvus 2>&1) && \
++        echo "$deps" | awk '/lib(ssl|crypto)\.so\.3 => \// {n++} /OPENSSL_.*not found/ {print; bad=1} END {exit n != 2 || bad}' && \
++        { test ! -e /milvus/lib/milvus-system-fips || echo "$deps" | grep -F 'libs2n.so.1 => /milvus/lib/libs2n.so.1 '; } && \
++        ln -s "$(openssl info -modulesdir)" /milvus/lib/ossl-modules; \
+     fi
+ 
+ # protobuf 5.x RepeatedField adds container annotations that trigger ASAN
+```
+
+**File**: `build/docker/milvus/gpu/ubuntu22.04/Dockerfile` (modified, +14/-6)
+```diff
+@@ -53,14 +53,22 @@ ENV MALLOC_CONF=background_thread:true
+ ENV OPENBLAS_NUM_THREADS=1
+ ENV OPENSSL_MODULES=/milvus/lib/ossl-modules
+ 
+-# FIPS builds ship a configuration generated by the matching OpenSSL tool.
+-# Generate fipsmodule.cnf here for ordinary builds.
+-# FIPS activation is handled programmatically at startup — no OPENSSL_CONF needed.
++# Use the distribution's module directory with system OpenSSL. Only bundled
++# builds ship providers, with a precomputed integrity file for FIPS builds.
+ USER milvus:milvus
+-RUN if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
+-        test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++RUN if [ -e /milvus/lib/libcrypto.so.3 ]; then \
++        test -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/milvus-system-fips && \
++        if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
++            test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++        else \
++            openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        fi; \
+     else \
+-        openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        test ! -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/ossl-modules && \
++        deps=$(LC_ALL=C ldd /milvus/bin/milvus 2>&1) && \
++        echo "$deps" | awk '/lib(ssl|crypto)\.so\.3 => \// {n++} /OPENSSL_.*not found/ {print; bad=1} END {exit n != 2 || bad}' && \
++        { test ! -e /milvus/lib/milvus-system-fips || echo "$deps" | grep -F 'libs2n.so.1 => /milvus/lib/libs2n.so.1 '; } && \
++        ln -s "$(openssl info -modulesdir)" /milvus/lib/ossl-modules; \
+     fi
+ 
+ # Run as milvus by default; downstream images may select another user at build time.
+```
+
+**File**: `build/docker/milvus/rockylinux9/Dockerfile` (modified, +14/-6)
+```diff
+@@ -63,14 +63,22 @@ ENV MALLOC_CONF=background_thread:true
+ ENV OPENBLAS_NUM_THREADS=1
+ ENV OPENSSL_MODULES=/milvus/lib/ossl-modules
+ 
+-# FIPS builds ship a configuration generated by the matching OpenSSL tool.
+-# Generate fipsmodule.cnf here for ordinary builds.
+-# FIPS activation is handled programmatically at startup — no OPENSSL_CONF needed.
++# Use the distribution's module directory with system OpenSSL. Only bundled
++# builds ship providers, with a precomputed integrity file for FIPS builds.
+ USER milvus:milvus
+-RUN if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
+-        test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++RUN if [ -e /milvus/lib/libcrypto.so.3 ]; then \
++        test -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/milvus-system-fips && \
++        if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
++            test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++        else \
++            openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        fi; \
+     else \
+-        openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        test ! -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/ossl-modules && \
++        deps=$(LC_ALL=C ldd /milvus/bin/milvus 2>&1) && \
++        echo "$deps" | awk '/lib(ssl|crypto)\.so\.3 => \// {n++} /OPENSSL_.*not found/ {print; bad=1} END {exit n != 2 || bad}' && \
++        { test ! -e /milvus/lib/milvus-system-fips || echo "$deps" | grep -F 'libs2n.so.1 => /milvus/lib/libs2n.so.1 '; } && \
++        ln -s "$(openssl info -modulesdir)" /milvus/lib/ossl-modules; \
+     fi
+ 
+ # protobuf 5.x RepeatedField adds container annotations that trigger ASAN
+```
+
+---
+
+### Incident Patch 3: `28516b6a` (2026-12-18)
+**Commit Message**: fix: fail fast when Flush response misses the collection map entries (#56731)
+
+issue: #56730
 
 ## Summary
 
-With automatic loading enabled, a burst of queries can leave many
-collections loaded until their idle timers expire. QueryCoord now
-releases cold collections under Worker QueryNode memory pressure in the
-existing background scan.
+`Client.Flush` builds the `FlushTask` with plain Go map lookups over the
+response maps:
 
-- Compute pressure per resource group from the sum of worker memory
-usage divided by the sum of worker capacity. If any eligible worker is
-missing a reading, skip pressure-based selection for that group for the
-scan.
-- Scan every 10 seconds by default. Start selecting at 85% and stop at
-80%. Each scan can select up to 64 least recently accessed collections
-across pressured groups. Only collections with all expected shards ready
-are eligible for pressure-based release. Expired idle collections are
-released independently. The scan interval, watermarks and LRU batch
-limit are runtime settings.
-- Log the collection ID, database name, collection name and reason for
-each successful automatic release. Operators can use these fields with
-Proxy access logs to measure return visits.
-
-## Scope and tradeoffs
-
-Memory-pressure LRU is a fallback for uncommon cases in multi-tenant
-dep
-
-**File**: `configs/milvus.yaml` (modified, +7/-4)
-```diff
-@@ -632,10 +632,13 @@ queryCoord:
-   heartbeatAvailableInterval: 10000 # 10s, Only QueryNodes which fetched heartbeats within the duration are available
-   loadTimeoutSeconds: 600
-   autoRelease:
--    enabled: false # whether QueryCoord releases collections after an idle TTL; effective only when proxy.enableAutoLoad is true
--    idleTTLSeconds: 600
--    checkIntervalSeconds: 30
--    releaseConcurrency: 16 # maximum concurrent automatic collection releases in one scan; changes apply to the next release batch
-+    enabled: false # whether QueryCoord releases collections after the configured time to idle (TTI) or under Worker QN memory pressure; effective only when proxy.enableAutoLoad is true
-+    ttiSeconds: 3600
-+    checkIntervalSeconds: 10
-+    releaseConcurrency: 16 # maximum concurrent automatic collection releases per scan; runtime updates take effect on the next scan
-+    lruHighWatermarkPercentage: 85 # Worker QueryNode pool anonymous resident memory percentage that starts collection LRU release; takes effect on the next scan
-+    lruLowWatermarkPercentage: 80 # Worker QueryNode pool anonymous resident memory percentage that stops selecting collection LRU releases; must be below the high watermark
-+    lruMaxEvictionsPerScan: 64 # maximum collection LRU releases selected per scan, independent of releaseConcurrency
-   distRequestTimeout: 5000 # the request timeout for querycoord fetching data distribution from querynodes, in milliseconds
-   heatbeatWarningLag: 5000 # the lag value for querycoord report warning when last heatbeat is too old, in milliseconds
-   enableDataDistributionDelta: true # whether querycoord requests delta data distribution reports from querynodes
+```go
+segmentIDs:   resp.GetCollSegIDs()[collectionName].GetData(),
+flusheSegIDs: resp.GetFlushCollSegIDs()[collectionName].GetData(),
+flushTs:      resp.GetCollFlushTs()[collectionName],
 ```
 
-**File**: `internal/coordinator/mix_coord_test.go` (modified, +1/-1)
+If a successful Flush response misses the requested collection in
+`CollSegIDs` / `FlushCollSegIDs` / `CollFlushTs`, the zero-value
+fallbacks silently produce empty segment IDs and `flushTs == 0`. `Await`
+then polls `GetFlushState` with nothing to watch; the server reports
+`flushed=true` immediately for empty segment IDs plus `flushTs 0`
+(`internal/datacoord/services.go` `GetFlushState`), so the caller
+receives a successful flush for data that was never flushed.
+
+## Change
+
+Before constructing the `FlushTask`, verify each map contains an entry
+for the requested collection; otherwise return an error naming the
+missing entry (fail fast instead of a fabricated flush guarantee).
+
+## Test
+
+New suite case `TestFlush/response missing collection map entries`:
+- feeds a healthy `FlushResponse` with empty respon
+
+**File**: `client/internal/merr/merr.go` (modified, +12/-0)
 ```diff
-@@ -84,7 +84,7 @@ func TestMixCoordGetCollectionProperties(t *testing.T) {
- 	mockey.PatchConvey("collection properties use the in-process metadata reader", t, func() {
- 		core := &rootcoord.Core{}
- 		ctx := context.Background()
--		properties := []*commonpb.KeyValuePair{{Key: "collection.autorelease.ttl.seconds", Value: "20"}}
-+		properties := []*commonpb.KeyValuePair{{Key: "collection.autorelease.tti.seconds", Value: "20"}}
- 		mockey.Mock((*rootcoord.Core).GetCollectionProperties).To(func(receiver *rootcoord.Core, actualCtx context.Context, id int64) ([]*commonpb.KeyValuePair, error) {
- 			require.Same(t, core, receiver)
- 			require.Equal(t, ctx, actualCtx)
+@@ -312,6 +312,18 @@ func WrapErrServiceInternal(reason string, messages ...string) error {
+ 	return cloneWithMessage(ErrServiceInternal, message)
+ }
+ 
++// WrapErrServiceInternalMsg formats the reason with fmt.Sprintf, unlike
++// WrapErrServiceInternal which appends the reason verbatim. With no args the
++// format is used verbatim, so a '%' in dynamic content is not misinterpreted
++// as a printf verb.
++func WrapErrServiceInternalMsg(format string, args ...any) error {
++	message := ErrServiceInternal.message + ": " + format
++	if len(args) > 0 {
++		message = fmt.Sprintf(message, args...)
++	}
++	return cloneWithMessage(ErrServiceInternal, message)
++}
++
+ func WrapErrServiceUnimplemented(reason string, messages ...string) error {
+ 	return withDetails(ErrServiceUnimplemented, "reason", reason, messages...)
+ }
 ```
 
-**File**: `internal/querycoordv2/collection_readiness.go` (modified, +1/-1)
+**File**: `client/milvusclient/maintenance.go` (modified, +16/-0)
 ```diff
-@@ -88,7 +88,7 @@ func (s *Server) ensureCollectionReady(ctx context.Context, req *querypb.EnsureC
- 			return context.Cause(ctx)
+@@ -376,6 +376,22 @@ func (c *Client) Flush(ctx context.Context, option FlushOption, callOptions ...g
+ 			return err
  		}
- 		if r.Err == nil {
--			// A long load gets a fresh idle TTL immediately before query execution.
-+			// A long load gets a fresh TTI interval immediately before query execution.
- 			s.collectionUsage.touch(collectionID)
- 		}
- 		return r.Err
-```
-
-**File**: `internal/querycoordv2/collection_readiness_test.go` (modified, +10/-2)
-```diff
-@@ -94,6 +94,13 @@ func newReadinessTestServerWithConfig(t *testing.T, info *querypb.CollectionLoad
- 	catalog.EXPECT().GetReplicas(mock.Anything).Return([]*querypb.Replica{{ID: 1000, CollectionID: 100}}, nil).Once()
- 	store, err := loadmgr.RecoverLoadConfigStore(ctx, loadmgrtest.FromLegacyCatalog(t, catalog))
- 	require.NoError(t, err)
-+	s, syncer := newReadinessTestServerWithStore(t, store, views...)
-+	return s, catalog, syncer
-+}
-+
-+func newReadinessTestServerWithStore(t *testing.T, store *loadmgr.LoadConfigStore, views ...*viewpb.QueryViewOfShard) (*Server, *readinessSyncer) {
-+	t.Helper()
-+	ctx := context.Background()
- 	// Seed Up views with the recovered configuration identity; an update below
- 	// must still wait for a new matching Up acknowledgement.
- 	for _, view := range views {
-@@ -107,10 +114,11 @@ func newReadinessTestServerWithConfig(t *testing.T, info *querypb.CollectionLoad
- 	s := &Server{ctx: ctx, qviewsRuntime: runtime}
- 	usageBroker := meta.NewMockBroker(t)
- 	usageBroker.EXPECT().GetCollectionProperties(mock.Anything, mock.Anything).Return(nil, nil).Maybe()
--	s.collectionUsage = newCollectionUsageManager(store, usageBroker, nil)
-+	s.broker = usageBroker
-+	s.collectionUsage = newCollectionUsageManager(s)
- 	t.Cleanup(s.collectionUsage.close)
- 	s.UpdateStateCode(commonpb.StateCode_Healthy)
--	return s, catalog, syncer
-+	return s, syncer
- }
  
- func readinessRequest(channels ...string) *querypb.EnsureCollectionReadyRequest {
-```
-
-**File**: `internal/querycoordv2/collection_usage.go` (modified, +242/-54)
-```diff
-@@ -24,65 +24,84 @@ import (
- 
- 	"golang.org/x/sync/errgroup"
- 
--	"github.com/milvus-io/milvus/internal/querycoordv2/meta"
-+	walbalance "github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/balance"
- 	"github.com/milvus-io/milvus/internal/views/coord/loadmgr"
-+	"github.com/milvus-io/milvus/internal/views/coord/loadstatus"
- 	"github.com/milvus-io/milvus/pkg/v3/common"
- 	"github.com/milvus-io/milvus/pkg/v3/config"
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/metricsinfo"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+	"github.com/milvus-io/milvus/pkg/v3/util/replicateutil"
-+	"github.com/milvus-io/milvus/pkg/v3/util/retry"
-+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
- )
- 
-+type collectionReleaseReason string
-+
-+const (
-+	releaseReasonTTI            collectionReleaseReason = "tti"
-+	releaseReasonMemoryPressure collectionReleaseReason = "memory_pressure"
-+)
-+
-+type releaseCandidate struct {
-+	collectionID int64
-+	lastActiveAt time.Time
-+	reason       collectionReleaseReason
-+}
-+
-+type collectionMemoryUsage struct {
-+	used, total uint64
-+}
-+
- type collectionUsageManager struct {
-+	s  *Server
- 	mu sync.Mutex
- 
- 	enabled       bool
- 	lastActiveAt  map[int64]time.Time
- 	configWatcher config.EventHandler
- 	configChanged chan struct{}
- 
--	loadConfigs *loadmgr.LoadConfigStore
--	broker      meta.Broker
--	release     func(context.Context, int64) error
-+	// Pressure is retained between the low and high watermarks, per pool.
-+	memoryPressure map[string]bool
- 
- 	stop context.CancelFunc
- 	wg   sync.WaitGroup
- }
- 
--func newCollectionUsageManager(
--	loadConfigs *loadmgr.LoadConfigStore,
--	broker meta.Broker,
--	release func(context.Context, int64) error,
--) *collectionUsageManager {
-+func newCollectionUsageManager(s *Server) *collectionUsageManager {
-+	params := paramtable.Get()
- 	m := &collectionUsageManager{
--		lastActiveAt:  make(map[int64]time.Time),
--		loadConfigs:   loadConfigs,
--		broker:        broker,
--		release:       release,
--		configChanged: make(chan struct{}, 1),
-+		s:              s,
-+		lastActiveAt:   make(map[int64]time.Time),
-+		memoryPressure: make(map[string]bool),
-+		configChanged:  make(chan struct{}, 1),
- 	}
--	loadConfigs.RegisterObserver(m.handleLoadConfigChange)
-+	s.qviewsRuntime.loadConfigStore.RegisterObserver(m.handleLoadConfigChange)
- 	m.configWatcher = config.NewHandler(fmt.Sprintf("collection-usage-config-%p", m), func(*config.Event) {
--		m.refreshEnabled()
-+		m.refreshConfig()
- 	})
--	params := paramtable.Get()
- 	params.Watch(params.QueryCoordCfg.AutoReleaseEnabled.Key, m.configWatcher)
- 	params.Watch(params.ProxyCfg.EnableAutoLoad.Key, m.configWatcher)
- 	// Read after subscribing so an update during construction cannot be missed.
--	m.refreshEnabled()
-+	m.refreshConfig()
- 	return m
- }
- 
--func (m *collectionUsageManager) refreshEnabled() {
-+func (m *collectionUsageManager) refreshConfig() {
- 	params := paramtable.Get()
-+	m.mu.Lock()
- 	autoReleaseEnabled := params.QueryCoordCfg.AutoReleaseEnabled.GetAsBool()
- 	autoLoadEnabled := params.ProxyCfg.EnableAutoLoad.GetAsBool()
- 	misconfigured := autoReleaseEnabled && !autoLoadEnabled
- 
--	m.mu.Lock()
- 	m.enabled = autoReleaseEnabled && autoLoadEnabled
- 	if !m.enabled {
- 		clear(m.lastActiveAt)
-+		clear(m.memoryPressure)
- 	}
- 	m.mu.Unlock()
- 	if misconfigured {
-@@ -158,6 +177,11 @@ func (m *collectionUsageManager) close() {
- 	params := paramtable.Get()
- 	params.Unwatch(params.QueryCoordCfg.AutoReleaseEnabled.Key, m.configWatcher)
- 	params.Unwatch(params.ProxyCfg.EnableAutoLoad.Key, m.configWatcher)
-+	m.mu.Lock()
-+	m.enabled = false
-+	clear(m.lastActiveAt)
-+	clear(m.memoryPressure)
-+	m.mu.Unlock()
- 	if m.stop != nil {
- 		m.stop()
- 	}
-@@ -166,7 +190,7 @@ func (m *collectionUsageManager) close() {
- 
- // touch records a DQL attempt once the scanner has initialized this load's
- // idle timer from its load config.
--// Requests are not tracked individually; even a running query can outlive TTL.
-+// Requests are not tracked individually; even a running query can outlive TTI.
- func (m *collectionUsageManager) touch(collectionID int64) {
- 	m.mu.Lock()
- 	defer m.mu.Unlock()
-@@ -195,55 +219,149 @@ func (m *collectionUsageManager) scan(ctx context.Context) {
- 		return
- 	}
- 
--	snapshot := m.loadConfigs.Snapshot()
--	candidates := make([]int64, 0)
--	for collectionID := range snapshot.ConfigsMap() {
-+	roleCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
-+	b, err := walbalance.GetWithContext(roleCtx)
-+	cancel()
-+	if err != nil {
-+		mlog.RatedWarn(ctx, 1.0, "failed to get cluster replication role, skip auto release scan", mlog.Err(err))
-+		return
-+	}
-+	if b.ReplicateRole() != replicateutil.RolePrimary {
-+		return
-+	}
-+
-+	snapshot := m.s.qviewsRuntime.loadConfigStore.Snapshot()
-+	pressure := m.pressuredPools(ctx)
-+	limit := paramtable.Get().QueryCoordCfg.AutoReleaseLRUMaxEvictions.GetAsInt()
-+	lr
-```
-
-**File**: `internal/querycoordv2/collection_usage_test.go` (modified, +638/-81)
-```diff
-@@ -18,52 +18,84 @@ package querycoordv2
- 
- import (
- 	"context"
-+	"fmt"
-+	"strings"
- 	"sync"
- 	"sync/atomic"
- 	"testing"
-+	"testing/synctest"
- 	"time"
- 
-+	"github.com/bytedance/mockey"
- 	"github.com/stretchr/testify/mock"
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-+	"github.com/milvus-io/milvus/internal/metacache"
- 	metastoremocks "github.com/milvus-io/milvus/internal/metastore/mocks"
-+	"github.com/milvus-io/milvus/internal/mocks/streamingcoord/server/mock_balancer"
-+	"github.com/milvus-io/milvus/internal/mocks/streamingcoord/server/mock_broadcaster"
- 	"github.com/milvus-io/milvus/internal/querycoordv2/meta"
-+	"github.com/milvus-io/milvus/internal/querycoordv2/session"
-+	walbalance "github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/balance"
-+	"github.com/milvus-io/milvus/internal/util/sessionutil"
-+	"github.com/milvus-io/milvus/internal/views/coord/loadmgr"
-+	"github.com/milvus-io/milvus/internal/views/coord/loadmgr/loadmgrtest"
- 	"github.com/milvus-io/milvus/internal/views/qviews"
- 	"github.com/milvus-io/milvus/pkg/v3/common"
-+	"github.com/milvus-io/milvus/pkg/v3/mlog"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/viewpb"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/metricsinfo"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+	"github.com/milvus-io/milvus/pkg/v3/util/replicateutil"
- )
- 
- const usageTestVChannel = "by-dev-rootcoord-dml_100v0"
- 
--func enableAutoReleaseForTest(t *testing.T) {
-+func enableAutoReleaseForTest(t *testing.T, scanRoles ...replicateutil.Role) {
- 	t.Helper()
-+	b := mock_balancer.NewMockBalancer(t)
-+	if len(scanRoles) == 0 {
-+		b.EXPECT().ReplicateRole().Return(replicateutil.RolePrimary).Maybe()
-+	}
-+	for _, role := range scanRoles {
-+		b.EXPECT().ReplicateRole().Return(role).Once()
-+	}
-+	getBalancer := mockey.Mock(walbalance.GetWithContext).Return(b, nil).Build()
-+	t.Cleanup(func() { getBalancer.UnPatch() })
-+
- 	params := paramtable.Get()
--	require.NoError(t, params.Save(params.QueryCoordCfg.AutoReleaseIdleTTLSeconds.Key, "10"))
-+	require.NoError(t, params.Save(params.QueryCoordCfg.AutoReleaseTTISeconds.Key, "10"))
- 	require.NoError(t, params.Save(params.ProxyCfg.EnableAutoLoad.Key, "true"))
- 	require.NoError(t, params.Save(params.QueryCoordCfg.AutoReleaseEnabled.Key, "true"))
- 	t.Cleanup(func() {
--		require.NoError(t, params.Reset(params.QueryCoordCfg.AutoReleaseIdleTTLSeconds.Key))
-+		require.NoError(t, params.Reset(params.QueryCoordCfg.AutoReleaseTTISeconds.Key))
- 		require.NoError(t, params.Reset(params.QueryCoordCfg.AutoReleaseEnabled.Key))
- 		require.NoError(t, params.Reset(params.ProxyCfg.EnableAutoLoad.Key))
- 	})
- }
- 
--func newUsageTestManager(t *testing.T) (*Server, *collectionUsageManager, *metastoremocks.QueryCoordCatalog, *int) {
-+func newUsageTestManager(t *testing.T) (*Server, *collectionUsageManager, *mockey.Mocker) {
- 	t.Helper()
--	s, catalog, _ := newReadinessTestServer(t, testPersistedQueryView(100, qviews.ShardID{
-+	s, _, _ := newReadinessTestServer(t, testPersistedQueryView(100, qviews.ShardID{
- 		ReplicaID: 1000,
- 		VChannel:  usageTestVChannel,
- 	}))
--	releaseCount := 0
- 	manager := s.collectionUsage
--	manager.release = func(context.Context, int64) error {
--		releaseCount++
--		return nil
--	}
--	return s, manager, catalog, &releaseCount
-+	return s, manager, mockAutoRelease(t, manager)
-+}
-+
-+func mockAutoRelease(t *testing.T, manager *collectionUsageManager) *mockey.Mocker {
-+	t.Helper()
-+	releaseMock := mockey.Mock((*collectionUsageManager).autoReleaseCollection).Return(nil).Build()
-+	t.Cleanup(func() {
-+		manager.close()
-+		releaseMock.UnPatch()
-+	})
-+	return releaseMock
- }
- 
- func activityTime(manager *collectionUsageManager, collectionID int64) (time.Time, bool) {
-@@ -79,9 +111,107 @@ func setActivityTime(manager *collectionUsageManager, collectionID int64, at tim
- 	manager.mu.Unlock()
- }
- 
-+// startReleaseBatch returns a channel closed when all releases finish.
-+func startReleaseBatch(manager *collectionUsageManager, collectionIDs ...int64) <-chan struct{} {
-+	candidates := make([]releaseCandidate, 0, len(collectionIDs))
-+	for _, collectionID := range collectionIDs {
-+		candidates = append(candidates, releaseCandidate{collectionID: collectionID, reason: releaseReasonTTI})
-+	}
-+	completed := make(chan struct{})
-+	go func() {
-+		manager.releaseCollections(context.Background(), candidates)
-+		close(completed)
-+	}()
-+	return completed
-+}
-+
-+func waitForReleaseBatch(t *testing.T, completed <-chan struct{}) {
-+	t.Helper()
-+	select {
-+	case <-completed:
-+	case <-time.After(time.Second):
-+		t.Fatal("release batch did not finish")
-+	}
-+}
-+
-+func setUsageParameter(t *testing.T, item *paramtable.ParamItem, value string) {
-+	t.Helper()
-+	params := paramtable.Get()
-+	require.NoError(t, params.Save(item.Key, value))
-+	t.Cleanup(func() {
-```
-
-**File**: `internal/querycoordv2/ddl_callbacks_load_config_qviews_test.go` (modified, +10/-10)
-```diff
-@@ -189,16 +189,16 @@ func newLoadConfigQViewsServer(t *testing.T, configure ...func(*loadmgr.LoadConf
- 	m.HandleNodeUp(context.Background(), 1)
- 
- 	broker := meta.NewMockBroker(t)
--	usage := newCollectionUsageManager(runtime.loadConfigStore, broker, nil)
--	t.Cleanup(usage.close)
--	return &Server{
--		meta:            m,
--		metaView:        store,
--		idAllocator:     allocateID,
--		broker:          broker,
--		qviewsRuntime:   runtime,
--		collectionUsage: usage,
--	}, catalog, broker
-+	s := &Server{
-+		meta:          m,
-+		metaView:      store,
-+		idAllocator:   allocateID,
-+		broker:        broker,
-+		qviewsRuntime: runtime,
-+	}
-+	s.collectionUsage = newCollectionUsageManager(s)
-+	t.Cleanup(s.collectionUsage.close)
-+	return s, catalog, broker
- }
- 
- func registerCaptureBroadcast(t *testing.T, capture func(message.BroadcastMutableMessage)) {
-```
-
-**File**: `internal/querycoordv2/meta/coordinator_broker_test.go` (modified, +1/-1)
-```diff
-@@ -56,7 +56,7 @@ func (m *collectionPropertiesMixCoord) GetCollectionProperties(ctx context.Conte
- 
- func TestCoordinatorBrokerGetCollectionProperties(t *testing.T) {
- 	ctx := context.Background()
--	properties := []*commonpb.KeyValuePair{{Key: common.CollectionAutoReleaseIdleTTLKey, Value: "20"}}
-+	properties := []*commonpb.KeyValuePair{{Key: common.CollectionAutoReleaseTTIKey, Value: "20"}}
- 	for _, tc := range []struct {
- 		name       string
- 		properties []*commonpb.KeyValuePair
-```
-
----
-
-### Incident Patch 2: `836301ac` (2026-11-18)
-**Commit Message**: fix: apply minElapsedMs without overflow and answer a repeated request id once (#55660)
-
-issue: #55640
-
-Two fixes to the running-request list and cancel calls (#54276).
-
-### 1. `minElapsedMs` overflowed (#55640)
-
-`ListLocalRunningRequests` built the filter with
-`time.Duration(request.GetMinElapsedMs()) * time.Millisecond`. A
-`time.Duration` counts nanoseconds in an int64, so any threshold above
-about 9.22e12 ms (292 years) overflowed:
-
-| `minElapsedMs` | as nanoseconds | effect |
-|---|---|---|
-| `9223372036854775807` | -1 ms | negative, read as "no filter": every
-request returned |
-| `9223372036855` (first value past the limit) | negative | same |
-| `18446744073710` | 0.45 ms | a wrong positive threshold: requests a
-millisecond old returned |
-
-The filter now stays in milliseconds (`Filter.MinElapsedMs`) and is
-compared with `now.Sub(start).Milliseconds()`. That is a division, so no
-value of the field overflows, and a threshold larger than any request's
-age returns an empty list.
-
-For thresholds that did not overflow the result is unchanged: for an
-integer threshold `T`, `floor(elapsed in ms) < T` and `elapsed < T ms`
-are the same condition. A negative threshold is still no constrai
-
-**File**: `internal/proxy/reqregistry/registry.go` (modified, +14/-3)
-```diff
-@@ -102,7 +102,11 @@ type Filter struct {
- 	DBName         string
- 	CollectionName string
- 	User           string
--	MinElapsed     time.Duration
-+	// MinElapsedMs keeps a request only if it has been running for at least
-+	// this many milliseconds. It is compared in milliseconds, the unit of the
-+	// API field: converting it to a time.Duration would overflow for values
-+	// above about 292 years and silently drop the filter.
-+	MinElapsedMs int64
- }
- 
- func (f Filter) matches(info *Info, now time.Time) bool {
-@@ -115,7 +119,7 @@ func (f Filter) matches(info *Info, now time.Time) bool {
- 	if f.User != "" && info.User != f.User {
- 		return false
- 	}
--	if f.MinElapsed > 0 && now.Sub(info.StartTime) < f.MinElapsed {
-+	if f.MinElapsedMs > 0 && now.Sub(info.StartTime).Milliseconds() < f.MinElapsedMs {
- 		return false
- 	}
- 	return true
-@@ -421,13 +425,20 @@ func (r *Registry) List(filter Filter, now time.Time) []Info {
- // registry does not hold, including ids issued by another proxy, strings
- // that are not ids at all and requests that finished before this call (see
- // Entry.Finish). The id in canceled and repeated is the one the
--// caller gave.
-+// caller gave. An id given more than once is handled once: without that, its
-+// request would come back both in canceled and, for every repetition, in
-+// repeated.
- //
- // A non-empty owner restricts the cancel to requests issued by that user: the
- // id of another user's request is reported as not held, so a caller limited
- // to their own requests learns nothing about anyone else's.
- func (r *Registry) Cancel(requestIDs []string, owner, operator, reason string, now time.Time) (canceled, repeated []Info, notFound []string) {
-+	seen := make(map[string]struct{}, len(requestIDs))
- 	for _, id := range requestIDs {
-+		if _, dup := seen[id]; dup {
-+			continue
++		// A successful Flush response must carry an entry per requested
++		// collection. If the collection is missing, the zero-value fallbacks
++		// (empty segment IDs, flushTs == 0) would make Await poll GetFlushState
++		// with nothing to watch; the server then reports flushed immediately,
++		// fabricating a flush guarantee for data that was never flushed. Fail
++		// fast instead of silently degrading the wait.
++		if _, ok := resp.GetCollSegIDs()[collectionName]; !ok {
++			return merr.WrapErrServiceInternalMsg("flush response missing segment IDs entry for collection %s", collectionName)
 +		}
-+		seen[id] = struct{}{}
- 		e := r.Get(id)
- 		if e == nil || (owner != "" && e.User() != owner) {
- 			notFound = append(notFound, id)
++		if _, ok := resp.GetFlushCollSegIDs()[collectionName]; !ok {
++			return merr.WrapErrServiceInternalMsg("flush response missing flushed segment IDs entry for collection %s", collectionName)
++		}
++		if _, ok := resp.GetCollFlushTs()[collectionName]; !ok {
++			return merr.WrapErrServiceInternalMsg("flush response missing flush timestamp entry for collection %s", collectionName)
++		}
++
+ 		task = &FlushTask{
+ 			client:             c,
+ 			collectionName:     collectionName,
 ```
 
-**File**: `internal/proxy/reqregistry/registry_test.go` (modified, +36/-2)
+**File**: `client/milvusclient/maintenance_test.go` (modified, +42/-0)
 ```diff
-@@ -18,6 +18,7 @@ package reqregistry
- 
- import (
- 	"context"
-+	"math"
- 	"strings"
- 	"sync"
- 	"testing"
-@@ -114,6 +115,30 @@ func TestCancel(t *testing.T) {
- 	assert.ErrorIs(t, CancelCause(ctx), merr.ErrRequestCanceled)
- }
- 
-+// An id given more than once in one call is answered once, in the result it
-+// belongs to, instead of once per repetition.
-+func TestCancelHandlesARepeatedIDOnce(t *testing.T) {
-+	r := New()
-+	_, e := r.Register(context.Background(), Info{Type: TypeSearch})
-+	defer r.Unregister(e)
-+	id, missing := e.RequestID(), e.RequestID()+"0"
-+	now := time.Now()
-+
-+	canceled, repeated, notFound := r.Cancel([]string{id, missing, id, id, missing}, "", "root", "", now)
-+	require.Len(t, canceled, 1)
-+	assert.Equal(t, id, canceled[0].RequestID)
-+	assert.Equal(t, StateQueued, canceled[0].State)
-+	assert.Empty(t, repeated)
-+	assert.Equal(t, []string{missing}, notFound)
-+
-+	// a later call still reports the request as already canceled, once
-+	canceled, repeated, notFound = r.Cancel([]string{id, id}, "", "root", "", now)
-+	assert.Empty(t, canceled)
-+	assert.Empty(t, notFound)
-+	require.Len(t, repeated, 1)
-+	assert.Equal(t, StateCanceling, repeated[0].State)
-+}
-+
- func TestCancelCauseIgnoresClientCancellation(t *testing.T) {
- 	r := New()
- 	parent, parentCancel := context.WithCancel(context.Background())
-@@ -151,11 +176,20 @@ func TestListFilters(t *testing.T) {
- 	assert.Empty(t, ids(r.List(Filter{DBName: "db2", User: "bob"}, now)))
- 
- 	// elapsed is measured against the time passed to List
--	assert.Empty(t, ids(r.List(Filter{MinElapsed: time.Hour}, now)))
--	assert.ElementsMatch(t, []string{id1, id2, id3}, ids(r.List(Filter{MinElapsed: time.Hour}, now.Add(2*time.Hour))))
-+	assert.Empty(t, ids(r.List(Filter{MinElapsedMs: time.Hour.Milliseconds()}, now)))
-+	assert.ElementsMatch(t, []string{id1, id2, id3}, ids(r.List(Filter{MinElapsedMs: time.Hour.Milliseconds()}, now.Add(2*time.Hour))))
- 	for _, info := range r.List(Filter{}, now.Add(time.Second)) {
- 		assert.GreaterOrEqual(t, info.ElapsedMS, int64(1000))
- 	}
-+
-+	// A threshold too large to be held in a time.Duration still filters. As
-+	// nanoseconds the first two wrap to a negative value and the third to
-+	// less than a millisecond, either of which would let every request through.
-+	for _, ms := range []int64{math.MaxInt64, math.MaxInt64/int64(time.Millisecond) + 1, 18446744073710} {
-+		assert.Empty(t, ids(r.List(Filter{MinElapsedMs: ms}, now.Add(2*time.Hour))), "minElapsedMs %d", ms)
-+	}
-+	// a negative threshold is no constraint, as before
-+	assert.Len(t, r.List(Filter{MinElapsedMs: -1}, now), 3)
- }
- 
- func TestExprPrefixIsBounded(t *testing.T) {
-```
-
-**File**: `internal/proxy/request_registry.go` (modified, +1/-1)
-```diff
-@@ -354,7 +354,7 @@ func (node *Proxy) ListLocalRunningRequests(ctx context.Context, request *milvus
- 		DBName:         request.GetDbName(),
- 		CollectionName: request.GetCollectionName(),
- 		User:           request.GetUser(),
--		MinElapsed:     time.Duration(request.GetMinElapsedMs()) * time.Millisecond,
-+		MinElapsedMs:   request.GetMinElapsedMs(),
- 	})
- 	return &milvuspb.ListRunningRequestsResponse{
- 		Status:   merr.Success(),
-```
-
-**File**: `internal/proxy/request_registry_test.go` (modified, +9/-1)
-```diff
-@@ -18,6 +18,7 @@ package proxy
- 
- import (
- 	"context"
-+	"math"
- 	"net"
- 	"strconv"
- 	"strings"
-@@ -305,6 +306,12 @@ func TestListLocalRunningRequests(t *testing.T) {
- 	resp, err = node.ListLocalRunningRequests(context.Background(), &milvuspb.ListRunningRequestsRequest{MinElapsedMs: 1 << 40})
- 	require.NoError(t, err)
- 	assert.Empty(t, resp.GetRequests())
-+
-+	// the largest threshold the field can carry excludes every request
-+	resp, err = node.ListLocalRunningRequests(context.Background(), &milvuspb.ListRunningRequestsRequest{MinElapsedMs: math.MaxInt64})
-+	require.NoError(t, err)
-+	require.True(t, merr.Ok(resp.GetStatus()))
-+	assert.Empty(t, resp.GetRequests())
- }
- 
- func TestCancelLocalRequests(t *testing.T) {
-@@ -315,7 +322,8 @@ func TestCancelLocalRequests(t *testing.T) {
- 	defer node.unregisterRequest(entry)
- 
- 	resp, err := node.CancelLocalRequests(context.Background(), &milvuspb.CancelRequestsRequest{
--		RequestIds: []string{testReqID(1), testReqID(2)},
-+		// a repeated id does not repeat its row in the answer
-+		RequestIds: []string{testReqID(1), testReqID(2), testReqID(1), testReqID(2)},
- 		Reason:     "too heavy",
- 	})
- 	require.NoError(t, err)
-```
-
----
-
-### Incident Patch 3: `222342c1` (2026-11-18)
-**Commit Message**: fix: stop external collection refresh from blocking the DataCoord task scheduler (#55381)
-
-issue: #55380
-
-### Problem
-
-When a refresh task reaches a terminal state, `QueryTaskOnWorker` runs
-the job processing synchronously on `globalTaskScheduler.check()`. That
-processing publishes the refreshed schema through `AlterCollection`,
-which waits for the broadcast resource locks.
-
-A schema-changing ALTER holds the database read lock in its ack callback
-while it waits for a schema-bump compaction. If a database-exclusive DDL
-such as `CreateAlias` is queued at that moment, the publish blocks
-behind it. `check()` waits for all of its futures, so it stops running,
-and the compaction it should observe can never complete. The ALTER then
-never releases the lock. Every DDL on that database and all DataCoord
-task polling hang until a restart. #55380 has the full analysis.
-
-### Fix
-
-Move the job processing off the scheduler. `processFinishedJob` is now
-wired to `requestJobProcessing`, which records the job ID and wakes the
-refresh checker's own goroutine without blocking. The checker runs the
-same `processJob` as before, so a publish can still wait for a lock, but
-it no longer stops the scheduler.
-
-**File**: `internal/datacoord/externalrefresh/checker.go` (modified, +62/-24)
-```diff
-@@ -19,6 +19,7 @@ package externalrefresh
- import (
- 	"context"
- 	"fmt"
-+	"sync"
- 	"time"
- 
- 	"github.com/samber/lo"
-@@ -68,8 +69,7 @@ type externalCollectionRefreshChecker struct {
- 	// onJobFinished is the manager-side callback that pushes the refreshed
- 	// schema (ExternalSource/ExternalSpec) into RootCoord via the WAL
- 	// broadcast. The manager holds a notifiedJobs dedup map so this callback
--	// is delivered exactly once per jobID even when called concurrently
--	// from the eager task path and the periodic checker tick.
-+	// is delivered exactly once per jobID, however many passes reach it.
- 	onJobFinished func(ctx context.Context, job *datapb.ExternalCollectionRefreshJob)
- 	// applyJobInfo is invoked exactly before a job is persisted as Finished.
- 	// It performs the collection-global segment update from all finished task
-@@ -80,8 +80,8 @@ type externalCollectionRefreshChecker struct {
- 	// transitions into Failed state (via aggregateJobState or tryTimeoutJob).
- 	// Used to reclaim per-job resources (e.g. the explore temp directory)
- 	// without waiting for the retention-gated GC path. The callback itself
--	// is idempotent — the manager dedups on its own cleanup key so concurrent
--	// eager and periodic paths only fire one cleanup per jobID. That key is
-+	// is idempotent — the manager dedups on its own cleanup key so repeated
-+	// passes only fire one cleanup per jobID. That key is
- 	// deliberately NOT the schema-publish key: a job that applied its
- 	// segments and then failed still owes the publish.
- 	onJobFailed func(jobID int64)
-@@ -98,6 +98,12 @@ type externalCollectionRefreshChecker struct {
- 	// MUST be non-blocking — the manager's implementation dedups concurrent
- 	// invocations and runs the actual work in a background goroutine.
- 	onInitJobPending func(jobID int64)
-+
-+	// requestedJobs holds the jobs handed over by requestJobProcessing until
-+	// the checker goroutine picks them up. requestNotify wakes that goroutine.
-+	requestedJobsMu sync.Mutex
-+	requestedJobs   map[int64]struct{}
-+	requestNotify   chan struct{}
- }
- 
- func NewRefreshChecker(
-@@ -123,14 +129,16 @@ func NewRefreshChecker(
- 		onJobFailed:      onJobFailed,
- 		onJobGC:          onJobGC,
- 		onInitJobPending: onInitJobPending,
-+		requestedJobs:    make(map[int64]struct{}),
-+		requestNotify:    make(chan struct{}, 1),
- 	}
- }
- 
- // run starts the checker loop. The checker periodically scans every refresh
--// job and runs the same per-job processing function (processJob) that the
--// eager task path invokes via processJobByID. The periodic pass acts as a
--// safety net for any state transition the eager path missed (e.g., DataCoord
--// restart between task completion and the eager call).
-+// job and runs the same per-job processing function (processJob) for the jobs
-+// the task path hands over through requestJobProcessing. The periodic pass
-+// acts as a safety net for any state transition the task path missed (e.g.,
-+// DataCoord restart between task completion and the request).
- func (c *externalCollectionRefreshChecker) run() {
- 	checkInterval := Params.DataCoordCfg.ExternalCollectionCheckInterval.GetAsDuration(time.Second)
- 	mlog.Info(c.ctx, "start external collection checker", mlog.Duration("checkInterval", checkInterval))
-@@ -144,6 +152,8 @@ func (c *externalCollectionRefreshChecker) run() {
- 			return
- 		case <-ticker.C:
- 			c.processJobs()
-+		case <-c.requestNotify:
-+			c.processRequestedJobs()
+@@ -265,6 +265,9 @@ func (s *MaintenanceSuite) TestFlush() {
+ 				CollSegIDs: map[string]*schemapb.LongArray{
+ 					collectionName: {Data: []int64{1, 2, 3}},
+ 				},
++				FlushCollSegIDs: map[string]*schemapb.LongArray{
++					collectionName: {Data: []int64{1}},
++				},
+ 				CollFlushTs: map[string]uint64{collectionName: 321},
+ 			}, nil
+ 		}).Once()
+@@ -304,6 +307,45 @@ func (s *MaintenanceSuite) TestFlush() {
  		}
- 	}
- }
-@@ -164,10 +174,10 @@ func (c *externalCollectionRefreshChecker) processJobs() {
- }
- 
- // processJob runs one inspection pass for a single job: state aggregation,
--// timeout check, finished-callback firing, and GC. Both the periodic loop
--// and the eager task path call this so the same code drives every job
--// state transition. Idempotent — repeated calls short-circuit on terminal
--// state and source/spec equality.
-+// timeout check, finished-callback firing, and GC. The periodic loop and the
-+// passes requested by the task path both call this, on the checker goroutine,
-+// so the same code drives every job state transition. Idempotent — repeated
-+// calls short-circuit on terminal state and source/spec equality.
- func (c *externalCollectionRefreshChecker) processJob(job *datapb.ExternalCollectionRefreshJob) {
- 	// Retry Phase B task creation for jobs that are still in Init with no
- 	// tasks (i.e. the async submission attempt did not land tasks yet).
-@@ -214,10 +224,7 @@ func (c *externalCollectionRefreshChecker) processJob(job *datapb.ExternalCollec
- }
- 
- // processJobByID looks up a job and runs one inspection pass for it
--// synchronously. Used by the eager task path after a task transitions to
--// a terminal state, so the schemaUpdater fires before the task call returns
--// and progress polls observe a consistent state. Returns silently if the
--// job is missing (e.g., already GC'd).
-+// synchronously. Returns silently if the job is missing (e.g., already GC'd).
- func (c *externalCollectionRefreshChecker) 
-```
-
-**File**: `internal/datacoord/externalrefresh/checker_test.go` (modified, +1/-1)
-```diff
-@@ -1816,7 +1816,7 @@ func TestExternalCollectionRefreshChecker_IndexWait(t *testing.T) {
  	})
  
- 	t.Run("a refresh whose segments are all already indexed finishes in the entry pass", func(t *testing.T) {
--		// The eager task path calls this synchronously when the last task
-+		// The task path requests this pass when the last task
- 		// finishes, so evaluating the debt only on the next periodic tick
- 		// would put a whole externalCollectionCheckInterval on every refresh -
- 		// including a re-scan that changed nothing, which is the case a
-```
-
-**File**: `internal/datacoord/externalrefresh/inspector.go` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ type externalCollectionRefreshInspector struct {
- 	scheduler   task.GlobalScheduler
- 	closeChan   chan struct{}
- 	// wrapTask builds a scheduler-facing task wrapper with all callbacks
--	// wired (processFinishedJob → checker.processJobByID). The manager owns
-+	// wired (processFinishedJob → checker.requestJobProcessing). The manager owns
- 	// the wiring logic and injects this factory so the inspector doesn't
- 	// need a direct reference to the checker (avoids construction-order
- 	// circular dependency).
-```
-
-**File**: `internal/datacoord/externalrefresh/manager.go` (modified, +19/-19)
-```diff
-@@ -187,11 +187,11 @@ type Manager struct {
- 	wg        sync.WaitGroup
- 
- 	// notifiedJobs tracks jobs whose schema-update callback has already been
--	// delivered. It guards against concurrent invocations of handleJobFinished
--	// from the eager task path and the periodic checker tick — both paths read
--	// collection.Schema before calling schemaUpdater, so without this dedup
--	// they could both observe a stale snapshot (before the WAL broadcast
--	// propagates back into the DataCoord cache) and both broadcast.
-+	// delivered. It guards against repeated invocations of handleJobFinished:
-+	// each pass reads collection.Schema before calling schemaUpdater, so
-+	// without this dedup a later pass could observe a stale snapshot (before
-+	// the WAL broadcast propagates back into the DataCoord cache) and
-+	// broadcast again.
- 	// forgetJob on GC prevents unbounded growth.
- 	//
- 	// cleanedJobs is the same shape for the OTHER one-time side effect, the
-@@ -256,11 +256,11 @@ func NewExternalCollectionRefreshManager(
- 
- 	// Create internal components with shared refreshMeta. The checker owns
- 	// the per-job processing function that drives state aggregation, finish
--	// notification, timeout, and GC. Tasks wired by the inspector call the
--	// checker's per-job entry point synchronously when they reach a terminal
--	// state, so the schema-update callback fires before the task method
--	// returns. The checker still runs the same per-job function periodically
--	// as a safety net for missed events (e.g., after a DataCoord restart).
-+	// notification, timeout, and GC. Tasks wired by the inspector ask the
-+	// checker to process their job when they reach a terminal state, and the
-+	// schema-update callback runs on the checker goroutine. The checker still
-+	// runs the same per-job function periodically as a safety net for missed
-+	// events (e.g., after a DataCoord restart).
- 	// forgetJob releases the per-job dedup entries when the checker GC's
- 	// a job, preventing unbounded growth.
- 	m.inspector = newRefreshInspector(ctx, refreshMeta, scheduler, closeChan)
-@@ -581,13 +581,13 @@ func (m *Manager) publishRefreshJob(ctx context.Context, job *datapb.ExternalCol
- }
- 
- // wrapTask builds a scheduler-facing task wrapper around a persisted proto
--// task, wiring the processFinishedJob callback so terminal transitions drive
--// per-job processing synchronously. Single source of truth for task wiring;
-+// task, wiring the processFinishedJob callback so terminal transitions wake
-+// the checker for that job. Single source of truth for task wiring;
- // used by both createTasksForJob (initial submission) and the inspector
- // (reload/re-enqueue paths).
- func (m *Manager) wrapTask(t *datapb.ExternalCollectionRefreshTask) *refreshExternalCollectionTask {
- 	taskWrapper := newRefreshExternalCollectionTask(t, m.refreshMeta, m.mt, m.allocator)
--	taskWrapper.processFinishedJob = m.checker.processJobByID
-+	taskWrapper.processFinishedJob = m.checker.requestJobProcessing
- 	return taskWrapper
- }
- 
-@@ -619,12 +619,12 @@ func (m *Manager) Stop() {
- }
- 
- // handleJobFinished publishes the refreshed external source/spec for a job
--// whose segments are applied. It is called both eagerly (synchronously from
--// the task path via processJobByID) and from the periodic checker tick. The
-+// whose segments are applied. It runs on the checker goroutine, both for jobs
-+// the task path requested and from the periodic checker tick. The
- // notifiedJobs dedup map below admits at most ONE schemaUpdater call in
--// flight per jobID, and none at all once one has delivered: concurrent calls
--// from the two paths race on the mutex, the loser sees the jobID already
--// present and short-circuits. The source/spec equality check is a cheap
-+// flight per jobID, and none at all once one has delivered: a later call
-+// sees the jobID already present and short-circuits. The source/spec
-+// equality check is a cheap
- // secondary guard (e.g., for jobs that finished with the same schema as the
- // current collection).
- //
-@@ -643,7 +643,7 @@ func (m *Manager) handleJobFinished(ctx context.Context, job *datapb.ExternalCol
- 		return
- 	}
- 
--	// Exactly-once dedup across concurrent eager + periodic paths.
-+	// Exactly-once dedup across the requested and periodic passes.
- 	m.notifiedMu.Lock()
- 	if _, already := m.notifiedJobs[job.GetJobId()]; already {
- 		m.notifiedMu.Unlock()
-```
-
-**File**: `internal/datacoord/externalrefresh/manager_test.go` (modified, +67/-0)
-```diff
-@@ -52,6 +52,73 @@ import (
- 
- // ==================== Helper Functions for Manager Tests ====================
- 
-+// A refresh task reports its terminal state from the global task scheduler,
-+// while the job processing publishes the schema through DDL. That DDL can wait
-+// for a broadcast lock held by an ack callback which is itself waiting for a
-+// compaction that only the scheduler can finish, so the task path must return
-+// while the publish is still blocked.
-+func TestRefreshTaskTerminalStateDoesNotWaitForJobProcessing(t *testing.T) {
-+	paramtable.Init()
-+	protoTask := &datapb.ExternalCollectionRefreshTask{
-+		TaskId:         1001,
-+		JobId:          1,
-+		CollectionId:   100,
-+		NodeId:         1,
-+		State:          indexpb.JobState_JobStateInProgress,
-+		ExternalSource: "s3://bucket/path",
-+		ExternalSpec:   "iceberg",
-+	}
-+	job := &datapb.ExternalCollectionRefreshJob{
-+		JobId:          1,
-+		CollectionId:   100,
-+		State:          indexpb.JobState_JobStateInProgress,
-+		ExternalSource: "s3://bucket/path",
-+		ExternalSpec:   "iceberg",
-+	}
-+	refreshMeta := createTestRefreshMetaWithJobs(t, []*datapb.ExternalCollectionRefreshJob{job}, []*datapb.ExternalCollectionRefreshTask{protoTask})
-+	mgr := NewExternalCollectionRefreshManager(t.Context(), nil, nil, newStubScheduler(), &stubAllocator{nextID: 1000},
-+		refreshMeta, nil, nil, nil, nil, nil).(*Manager)
++	// A healthy Flush response that is missing the collection keys in
++	// CollSegIDs/FlushCollSegIDs/CollFlushTs must not silently degrade to an
++	// empty watch list (no segment IDs, flushTs == 0): that would make Await
++	// poll GetFlushState with nothing to watch and the server would report
++	// flushed immediately, fabricating a flush guarantee for data that was
++	// never flushed. Flush must fail fast instead.
++	s.Run("response missing collection map entries", func() {
++		collectionName := fmt.Sprintf("coll_%s", s.randString(6))
 +
-+	publishing := make(chan struct{})
-+	release := make(chan struct{})
-+	var publishOnce, releaseOnce sync.Once
-+	unblock := func() { releaseOnce.Do(func() { close(release) }) }
-+	mgr.checker.applyJobInfo = nil
-+	mgr.checker.onJobFinished = func(context.Context, *datapb.ExternalCollectionRefreshJob) {
-+		publishOnce.Do(func() { close(publishing) })
-+		<-release
-+	}
++		s.mock.EXPECT().Flush(mock.Anything, mock.Anything).RunAndReturn(func(ctx context.Context, fr *milvuspb.FlushRequest) (*milvuspb.FlushResponse, error) {
++			return &milvuspb.FlushResponse{
++				Status: merr.Success(),
++				// healthy status, but maps do not contain the collection
++				CollSegIDs:      map[string]*schemapb.LongArray{},
++				FlushCollSegIDs: map[string]*schemapb.LongArray{},
++				CollFlushTs:     map[string]uint64{},
++			}, nil
++		}).Once()
 +
-+	checkerDone := make(chan struct{})
-+	go func() {
-+		defer close(checkerDone)
-+		mgr.checker.run()
-+	}()
-+	defer func() {
-+		unblock()
-+		mgr.Stop()
-+		<-checkerDone
-+	}()
++		// GetFlushState must never be reached: register an expectation that
++		// fails the test if Await polls it. The deferred Unset scopes the
++		// expectation to this subtest — s.mock is shared across the suite, so
++		// a lingering fail-if-invoked expectation would break later tests.
++		// Save the call and defer Unset on the saved instance: a deferred
++		// s.mock.EXPECT() chain would register a fresh bare expectation at
++		// defer-statement evaluation time, relying on Unset's remove-all
++		// matching semantics to clean it up.
++		getFlushStateCall := s.mock.EXPECT().GetFlushState(mock.Anything, mock.Anything).
++			RunAndReturn(func(ctx context.Context, gfsr *milvuspb.GetFlushStateRequest) (*milvuspb.GetFlushStateResponse, error) {
++				s.FailNow("GetFlushState should not be called when Flush response misses the collection map entries")
++				return nil, nil
++			}).Maybe()
++		defer getFlushStateCall.Unset()
 +
-+	returned := make(chan error, 1)
-+	go func() {
-+		returned <- mgr.wrapTask(protoTask).UpdateStateWithMeta(indexpb.JobState_JobStateFinished, "")
-+	}()
++		_, err := s.client.Flush(ctx, NewFlushOption(collectionName))
++		s.Error(err)
++		s.ErrorContains(err, collectionName)
++	})
 +
-+	select {
-+	case err := <-returned:
-+		assert.NoError(t, err)
-+	case <-time.After(10 * time.Second):
-+		t.Fatal("task path is blocked by the schema publish; the global task scheduler would stop")
-+	}
-+	select {
-+	case <-publishing:
-+	case <-time.After(10 * time.Second):
-+		t.Fatal("checker did not process the job after the task reached a terminal state")
-+	}
-+	assert.Equal(t, indexpb.JobState_JobStateFinished, refreshMeta.GetJob(1).GetState())
-+}
-+
- func createTestRefreshMeta(t *testing.T) *ExternalCollectionRefreshMeta {
- 	catalog := &StubCatalog{}
- 	mt, err := NewExternalCollectionRefreshMeta(context.Background(), catalog)
-```
-
-**File**: `internal/datacoord/externalrefresh/task.go` (modified, +10/-15)
-```diff
-@@ -50,13 +50,11 @@ type refreshExternalCollectionTask struct {
- 	refreshMeta *ExternalCollectionRefreshMeta
- 	mt          *meta.Meta
- 	allocator   allocator.Allocator
--	// processFinishedJob is the per-job entry point on the refresh checker.
--	// The task calls it synchronously after transitioning to a terminal state
--	// so the finished-callback (schema update + WAL broadcast) fires before
--	// the task method returns and progress polls observe a consistent state.
--	// The checker still runs the same logic on its periodic tick as a safety
--	// net for missed events. Set by the manager during task wrapping; nil in
--	// unit tests.
-+	// processFinishedJob tells the refresh checker that a task reached a
-+	// terminal state, so the job does not wait for the next periodic tick. It
-+	// must not block: the task methods run on the global task scheduler, and
-+	// the job processing publishes the schema through DDL. Set by the manager
-+	// during task wrapping; nil in unit tests.
- 	processFinishedJob func(jobID int64)
- }
+ 	s.Run("failure", func() {
+ 		collectionName := fmt.Sprintf("coll_%s", s.randString(6))
  
-@@ -153,14 +151,11 @@ func (t *refreshExternalCollectionTask) UpdateStateWithMeta(state indexpb.JobSta
- 	}
- 	t.SetState(state, failReason)
- 
--	// When the task reaches a terminal state, synchronously drive per-job
--	// processing on the checker. processJob is the single aggregation point
--	// — it re-reads tasks, transitions job state, and fires the finish
--	// callback + schema update + WAL broadcast before this method returns.
--	// This guarantees that callers polling GetRefreshExternalCollectionProgress
--	// observe a consistent state: when the job appears Finished, the schema
--	// update has already been applied. The checker's periodic tick runs the
--	// same logic as a safety net for missed events (e.g., DataCoord restart).
-+	// When the task reaches a terminal state, ask the checker to process the
-+	// job. processJob is the single aggregation point — it re-reads tasks,
-+	// transitions job state, and fires the finish callback + schema update +
-+	// WAL broadcast on the checker goroutine. The checker's periodic tick runs
-+	// the same logic as a safety net for missed events (e.g., DataCoord restart).
- 	if state == indexpb.JobState_JobStateFinished || state == indexpb.JobState_JobStateFailed {
- 		if t.processFinishedJob != nil {
- 			t.processFinishedJob(t.GetJobId())
-```
-
-**File**: `internal/datacoord/externalrefresh/task_test.go` (modified, +6/-6)
-```diff
-@@ -314,11 +314,11 @@ func TestRefreshExternalCollectionTask_UpdateStateWithMeta(t *testing.T) {
- 		assert.Error(t, err)
- 	})
- 
--	// Eager synchronous contract: when the task transitions to a terminal
--	// state, processFinishedJob must fire BEFORE UpdateStateWithMeta returns,
--	// with the correct jobID. This guarantees callers polling progress see a
--	// consistent state (schema update has already been applied).
--	t.Run("terminal_finished_fires_process_finished_job_synchronously", func(t *testing.T) {
-+	// When the task transitions to a terminal state, processFinishedJob must
-+	// fire with the correct jobID, so the checker processes the job without
-+	// waiting for its periodic tick. The callback itself must not block; see
-+	// TestRefreshTaskTerminalStateDoesNotWaitForJobProcessing.
-+	t.Run("terminal_finished_fires_process_finished_job", func(t *testing.T) {
- 		task, refreshMeta := createTestRefreshTaskWithStubs(t, 1001, 42, 100)
- 		err := refreshMeta.AddTask(task.ExternalCollectionRefreshTask)
- 		assert.NoError(t, err)
-@@ -333,7 +333,7 @@ func TestRefreshExternalCollectionTask_UpdateStateWithMeta(t *testing.T) {
- 		err = task.UpdateStateWithMeta(indexpb.JobState_JobStateFinished, "")
- 		assert.NoError(t, err)
- 
--		// Callback fired exactly once, with correct jobID, before return.
-+		// Callback fired exactly once, with correct jobID.
- 		assert.Equal(t, 1, callbackCount, "processFinishedJob must fire exactly once")
- 		assert.Equal(t, int64(42), callbackJobID, "processFinishedJob must receive the task's jobID")
- 	})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #55695** (2026-11-19): fix: restore the original QuerySlot protocol (@somfornot)
-- **PR #55694** (2026-11-19): test: fix exact-distance controls in Struct Array range search (@zhuwenxing)
-- **PR #55682** (2026-11-18): enhance: release cold collections under QueryNode memory pressure (@sijie-ni-0214)
-- **PR #55679** (2026-11-19): test: [cp3.0] Cover nullable struct-array DISKANN searches (@yanliang567)
-- **PR #55676** (2026-11-18): test: [3.0] fix depguard violation in FMINDEX e2e test (@huanghaoyuanhhy)
-- **PR #55675** (2026-11-19): enhance: [GoSDK] add DQL cluster session routing (@congqixia)
+- **PR #57120** (closed): fix: list clients again when they resume after the info TTL (@AyusK4)
+- **PR #57111** (closed): fix: read zilliz model client config case-insensitively and make its timeouts configurable (@xiaofan-luan)
+- **PR #57107** (2026-12-18): fix: zilliz model client connect timeout, TLS config keys and configurable timeouts (@xiaofan-luan)
+- **PR #57104** (2026-12-18): enhance: [cp3.0] replace shared CGO Future cancellation monitoring with context callbacks (@sijie-ni-0214)
+- **PR #57101** (2026-12-18): enhance: use merr.Combine in import v3 failedHandler and gate CMEK import test stages (@xaxys)
+- **PR #57097** (2026-12-18): enhance: [3.0] parallelize import v3 checker and add event-driven dispatch (@xaxys)
 
 ---
 
@@ -2434,40 +2310,66 @@ it no longer stops the scheduler.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. enhance: release cold collections under QueryNode memory pressure
+## X. zilliz model client connect timeout, TLS config keys and configurable timeouts
 
 **RULE**:
-When implementing operations in `configs/milvus.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/util/function/models/zilliz/zilliz_client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c51197b`: enhance: release cold collections under QueryNode memory pressure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d0bff87a`: zilliz model client connect timeout, TLS config keys and configurable timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `configs/milvus.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/util/function/models/zilliz/zilliz_client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    enabled: false # whether QueryCoord releases collections after the configured time to idle (TTI) or under Worker QN memory pressure; effective only when proxy.enableAutoLoad is true
-    ttiSeconds: 3600
-    checkIntervalSeconds: 10
-    releaseConcurrency: 16 # maximum concurrent automatic collection releases per scan; runtime updates take effect on the next scan
-    lruHighWatermarkPercentage: 85 # Worker QueryNode pool anonymous resident memory percentage that starts collection LRU release; takes effect on the next scan
-    lruLowWatermarkPercentage: 80 # Worker QueryNode pool anonymous resident memory percentage that stops selecting collection LRU releases; must be below the high watermark
-    lruMaxEvictionsPerScan: 64 # maximum collection LRU releases selected per scan, independent of releaseConcurrency
+	"strings"
+	"golang.org/x/time/rate"
+const (
+	// defaultConnectTimeout bounds one connection attempt: DNS, TCP, TLS and the
+	// HTTP/2 preface exchange. The model service sits across the network behind
+	// TLS, so this is far above the 200ms the internal gRPC clients use, and
+	// matches the Go SDK.
+	defaultConnectTimeout = 3 * time.Second
+	// defaultKeepAliveTime is the idle interval between keepalive pings. It stays
+	// well below cloud load balancer idle timeouts, which are minutes long.
+	defaultKeepAliveTime = 30 * time.Second
+	// defaultKeepAliveTimeout is how long to wait for a ping ack before the
+	// connection is considered dead. It matches the Go SDK and the Milvus servers.
+	defaultKeepAliveTimeout = 10 * time.Second
+)
+
+	// ConnectTimeout bounds each connection attempt of the shared connection. It
+	// does not bound requests: each request keeps its own deadline.
+	ConnectTimeout   time.Duration
+	KeepAliveTime    time.Duration
+	KeepAliveTimeout time.Duration
+		ConnectTimeout:     defaultConnectTimeout,
+		KeepAliveTime:      defaultKeepAliveTime,
+		KeepAliveTimeout:   defaultKeepAliveTimeout,
+// loadConfig builds the client config from the function.models.zilliz.* group.
+// T
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    enabled: false # whether QueryCoord releases collections after an idle TTL; effective only when proxy.enableAutoLoad is true
-    idleTTLSeconds: 600
-    checkIntervalSeconds: 30
-    releaseConcurrency: 16 # maximum concurrent automatic collection releases in one scan; changes apply to the next release batch
+	Timeout            time.Duration
+	KeepAliveTime      time.Duration
+		Timeout:            10 * time.Second,
+		KeepAliveTime:      30 * time.Second,
+func loadConfig(config map[string]string) (*clientConfig, error) {
+	enableTLSStr := config["enableTLS"]
+		caPemPath := config["certFile"]
+		serverNameOverride := config["serverNameOverride"]
+		return defaultClientConfig(endpoint, enableTLS, caPemPath, serverNameOverride), nil
+	return defaultClientConfig(endpoint, enableTLS, "", ""), nil
+		if clientConf.endpoint != m.config.endpoint {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c51197b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d0bff87a` are properly handled with clean fallback behavior.
 
 
 ## Consequences

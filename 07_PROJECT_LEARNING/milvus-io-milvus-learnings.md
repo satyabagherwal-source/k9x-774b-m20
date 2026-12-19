@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `25d4e224`  
+> **Source Version**: `db05521d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T04:14:28.893Z  
+> **Timestamp**: 2026-12-19T11:08:16.064Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:14:28.888Z  
+> **Harvest Timestamp**: 2026-12-19T11:08:16.058Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46902 stars
+- **Stars / Engagement**: 46909 stars
 
 ---
 
@@ -912,8 +912,12 @@ import (
 	"strings"
 	"unsafe"
 
+	"google.golang.org/protobuf/proto"
+
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/proto/planpb"
 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
@@ -1250,76 +1254,230 @@ func (stringField *StringFieldAccessor) Hash(idx int) uint64 {
 
 func (stringField *StringFieldAccessor) SetVals(fieldData *schemapb.FieldData) {
 	stringField.vals = fieldData.GetScalars().GetStringData().GetData()
-	stringField.validData = typeutil.GetFieldDataValidData(fieldData)
-}
-
-func (stringField *StringFieldAccessor) RowCount() int {
-	return len(stringField.vals)
-}
-
-func (stringField *StringFieldAcce
+	stringField.validData = typeutil.GetFieldDataValidD
 ```
 
-### Core Architecture Module: `internal/cdc/util/util.go`
+### Core Architecture Module: `internal/agg/core.go`
 ```
-package util
+package agg
 
 import (
-	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
-	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
-	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-	"github.com/milvus-io/milvus/pkg/v3/util/replicateutil"
+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
-// IsStaleTopologyChange reports whether an AlterReplicateConfig message predates
-// the replication task it is being evaluated against.
-//
-// A replicator does not necessarily start reading at the live position: it
-// resumes from the checkpoint reported by the target cluster, which after a
-// `restore secondary` is the position the backup was taken at. Replaying from
-// there walks over every topology change made since — including ones that
-// removed this very edge before it was re-created — and those describe a past
-// state, not an instruction for the task replaying them.
-//
-// The initialized checkpoint carries the time tick of the AlterReplicateConfig
-// that created the task, so anything at or before it predates the task itself.
-// A zero value means the field is absent (task written by an older version), in
-// which case no ordering is enforced and the previous behavior is kept.
-func IsStaleTopologyChange(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) bool {
-	initTimeTick := replicateInfo.GetInitializedCheckpoint().GetTimeTick()
-	return initTimeTick != 0 && msg.TimeTick() <= initTimeTick
+// Core is immutable. All mutable state belongs to an individual reduction
+// buffer or Search level invocation.
+type Core struct {
+	plans       []aggregateStatePlan
+	width       int
+	merges      []compiledMerge
+	outputs     []aggregateOutputBinding
+	inputs      []int64
+	needsValues []bool
+	dependent   bool
 }
 
-// IsReplicationRemovedByAlterReplicateConfigMessage reports whether the given
-// AlterReplicateConfig message removes the replication task described by
-// replicateInfo, i.e. whether its topology still carries the task's
-// `current -> target` edge. A message that predates the task is not an
-// instruction for it and never removes it.
-func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) (replicationRemoved bool) {
-	prcMsg := message.MustAsImmutableAlterReplicateConfigMessageV2(msg)
-	header := prcMsg.Header()
+type executor struct {
+	core   *Core
+	states []columnState
+	seen   []int
+	epoch  int
+}
 
-	// Check ignore field - if true, this message should be ignored
-	// This is used for incomplete switchover messages that should be ignored after force promote
-	if header.Ignore {
-		return false
-	}
+// A state owns all groups of one physical operator. Its internal encoding
+// need not match its partial column.
+type columnState interface {
+	// Grow to n groups. A capacity hint never changes the number of live groups.
+	grow(n, capacity int)
+	update(BatchView) error
+	partial() (*schemapb.FieldData, error)
+}
 
-	if IsStaleTopologyChange(msg, replicateInfo) {
-		return false
-	}
-
-	replicateConfig := header.ReplicateConfiguration
-	currentClusterID := paramtable.Get().CommonCfg.ClusterPrefix.GetValue()
-	currentCluster := replicateutil.MustNewConfigHelper(currentClusterID, replicateConfig).GetCurrentCluster()
-	_, err := currentCluster.GetTargetChannel(replicateInfo.GetSourceChannelName(),
-		replicateInfo.GetTargetCluster().GetClusterId())
+func NewCore(operators []LogicalAggregate) (*Core, error) {
+	p, err := CompileAggregationPlan(operators)
 	if err != nil {
-		// Cannot find the target channel, it means that the `current->target` topology edge is removed,
-		// it means that the replication is removed.
-		return true
+		return nil, err
 	}
-	return false
+	c := p.executor
+	// Only Search consumes raw columns. Combine validity-only and value
+	// requirements for all operators reading the same input field.
+	positions := make(map[int64]uint32, len(p.Physical))
+	refs := make([]uint32, len(p.Physical))
+	for i, spec := range p.Physical {
+		index, ok := positions[spec.FieldId]
+		if !ok {
+			index = uint32(len(c.inputs))
+			positions[spec.FieldId] = index
+			c.inputs = append(c.inputs, spec.FieldId)
+			c.needsValues = append(c.needsValues, false)
+		}
+		refs[i] = index
+		c.plans[i].input = refs[i : i+1 : i+1]
+		if !c.plans[i].operator.validityOnly {
+			c.needsValues[index] = true
+		}
+	}
+	return c, nil
+}
+
+func (c *Core) executor(types []schemapb.DataType, raw bool) (*executor, error) {
+	if len(types) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("aggregate state width mismatch")
+	}
+	e := &executor{core: c, states: make([]columnState, c.width)}
+	for i, p := range c.plans {
+		s, err := p.operator.newState(types[i], raw)
+		if err != nil {
+			return nil, err
+		}
+		e.states[i] = s
+	}
+	return e, nil
+}
+
+func (e *executor) grow(n, capacity int) {
+	for _, s := range e.states {
+		s.grow(n, capacity)
+	}
+}
+
+// Aggregate evaluates one selection of raw rows. Repeated group IDs are
+// expected on this path. The caller owns grouping and output ordering.
+func (c *Core) Aggregate(input BatchView, rows, groups []int, n int) ([]*schemapb.FieldData, error) {
+	if len(c.plans) == 0 {
+		return nil, nil
+	}
+	if (input.owner != nil && input.owner != c) || n < 0 || len(rows) != len(groups) || len(input.columns) != len(c.inputs) {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate input")
+	}
+	maxRow := -1
+	for i, g := range groups {
+		if uint(g) >= uint(n) || rows[i] < 0 {
+			return nil, merr.WrapErrServiceInternalMsg("invalid aggregate selection")
+		}
+		maxRow = max(maxRow, rows[i])
+	}
+	for _, col := range input.columns {
+		if valid := typeutil.GetFieldDataValidData(col); len(valid) > 0 && maxRow >= len(valid) {
+			return nil, merr.WrapErrDataIntegrityMsg("aggregate row exceeds validity mask")
+		}
+	}
+	types := make([]schemapb.DataType, c.width)
+	for i, p := range c.plans {
+		t, err := p.operator.resultType(input.columns[p.input[0]].GetType())
+		if err != nil {
+			return nil, err
+		}
+		types[i] = t
+	}
+	e, err := c.executor(types, true)
+	if err != nil {
+		return nil, err
+	}
+	e.grow(n, n)
+	input.rows, input.groups = rows, groups
+	if err = e.update(input); err != nil {
+		return nil, err
+	}
+	cols, err := e.writePartial(nil)
+	if err != nil {
+		return nil, err
+	}
+	return c.finalize(cols)
+}
+
+func (e *executor) update(input BatchView) error {
+	for i, p := range e.core.plans {
+		if err := e.states[i].update(input.project(p.input)); err != nil {
+			return merr.Wrapf(err, "update aggregate %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) merge(input BatchView, n, capacity int) error {
+	if len(input.columns) != e.core.width || input.refs != nil || len(input.rows) != len(input.groups) {
+		return merr.WrapErrServiceInternalMsg("invalid aggregate merge input")
+	}
+	e.grow(n, capacity)
+	if !e.core.dependent {
+		return e.apply(input)
+	}
+	// A later contribution to a group must see all earlier writes, including
+	// those scheduled after a joint reader. Split only at repeated IDs.
+	e.seen = growSlice(e.seen, n, capacity)
+	e.epoch++
+	start := 0
+	for i, g := range input.groups {
+		if e.seen[g] == e.epoch {
+			part := input
+			part.rows, part.groups = input.rows[start:i], input.groups[start:i]
+			if err := e.apply(part); err != nil {
+				return err
+			}
+			start = i
+			e.epoch++
+		}
+		e.seen[g] = e.epoch
+	}
+	input.rows, input.groups = input.rows[start:], input.groups[start:]
+	return e.apply(input)
+}
+
+func (e *executor) apply(input BatchView) error {
+	for i := range e.core.merges {
+		rule := &e.core.merges[i]
+		if err := rule.apply(stateWriter{e.states, rule}, input.project(rule.read)); err != nil {
+			return merr.Wrapf(err, "merge aggregate rule %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) writePartial(retain map[int]retainedColumn) ([]*schemapb.FieldData, error) {
+	cols := make([]*schemapb.FieldData, 0, len(e.states))
+	for i, s := range e.states {
+		if f := e.core.plans[i].operator.retain; retain != nil && f != nil {
+			retain[i] = f(s)
+			continue
+		}
+		col, err := s.partial()
+		if err != nil {
+			return nil, merr.Wrapf(err, "encode aggregate %d", i)
+		}
+		cols = append(cols, col)
+	}
+	return cols, nil
+}
+
+func (c *Core) finalize(cols []*schemapb.FieldData) ([]*schemapb.FieldData, error) {
+	if len(cols) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate finalization width")
+	}
+	v := BatchView{columns: cols}
+	out := make([]*schemapb.FieldData, len(c.outputs))
+	for i, b := range c.outputs {
+		col, err := b.operator.Finalize(v.project(b.columns))
+		if err != nil {
+			return nil, merr.Wrapf(err, "finalize aggregate %d", i)
+		}
+		out[i] = col
+	}
+	return out, nil
+}
+
+func growSlice[T any](s []T, n, capacity int) []T {
+	if n <= len(s) {
+		return s
+	}
+	if n > cap(s) && capacity > n {
+		out := make([]T, n, capacity)
+		copy(out, s)
+		return out
+	}
+	return append(s, make([]T, n-len(s))...)
 }
 
 ```
@@ -1330,11 +1488,14 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57093** (2026-12-18): **enhance: [hotfix-2.6.28] relax read queue wait limit for single-live-replica channels**
-  *Symptoms*: pr: #56999 issue: #56989  ### What this PR does  Backports the complete read queue-wait protection stack from `2.6` onto `hotfix-2.6.28` in 3 ordered cherry-pick commits so `hotfix-2.6.28` stays aligned with `2.6` and `hotfix-3.0.8` (#57092):  1. **#56621 (`dd25c74c0ac`)**: Shed read load only at enqueue (4x `admittedWaitFactor` dequeue backstop + `QueueBudget`) and cancel sibling shard sub-requests on failure. 2. **#56785 (`38e3a12d500`)**: Add CoDel-style `queryNode.scheduler.queueWaitSustainWindow` (default `100ms`) and exempt Stage-2 `ReQueryLabel` from `maxQueueWaitRatio`. 3. **#56999 (`f9fb2848d9`)**: Unify `queryNode.scheduler.maxQueueWaitRatio` (default `0.2`, 10% effective enqueue admission ratio), add independent `queryNode.scheduler.singleReplicaMaxQueueWait` (default `15s`) alongside `maxQueueWait` (`1s`), and propagate the single-live-replica marker via context + gRPC metadata (`milvus-single-replica: "1"`) from Proxy → Delegator → QueryNode workers with no proto changes.  ### Diff check vs `2.6`  - Commits 1 & 2 (`#56621`, `#56785`): clean cherry-picks, byte-for-byte identical to `upstream/2.6`. - Commit 3 (`#56999`): all production code & `configs/milvus.yaml` byte-for-byte identical to `f9fb2848d9`; the only adaptation is inlining the self-contained mock delegator test helper inside `internal/querynodev2/delegator/single_replica_test.go` because `hotfix-2.6.28` predates #56678's test helper in `delegator_test.go`.  ### Verification  - `go test -race -tags dyna
+- **Issue #57120** (2026-12-18): **fix: list clients again when they resume after the info TTL**
+  *Symptoms*: issue: #57117  ## Why  A client that resumes requests on its original connection after being idle longer than `proxy.connectionClientInfoTTLSeconds` never reappears in `GET /api/v1/_cluster/clients`, even though its requests succeed.  `removeLongInactiveClients` deleted the entry from the proxy connection manager. `ClientInfo` is only sent in `Connect`, and `KeepActive` only refreshes entries that still exist, so nothing could restore it until the client reconnected.  ## What changed  - `connectionManager.List()` now skips clients that have been inactive longer than the TTL, and `removeLongInactiveClients` is removed. The entry is kept, so the next request from that client refreshes `lastActiveTime` and the client is listed again with its original identifier and info. - The descriptions of `proxy.connectionCheckIntervalSeconds` and `proxy.connectionClientInfoTTLSeconds` in paramtable and `configs/milvus.yaml` match the new behavior. Keys and defaults are unchanged. - Added `TestConnectionManager_ResumeAfterTTL`.  ## Behavior changes and tradeoffs  - Inactive entries now stay in memory past the TTL. They are bounded by `proxy.maxConnectionNum` (10000 by default), checked every `proxy.connectionCheckIntervalSeconds`. That purge already removes the least recently active clients first. - The TTL is applied when the list is read, so an inactive client disappears at the TTL instead of at the next check after it. - The `client deregister` log on TTL expiry is gone. - The access log 
+  **Post-Mortem & Fix Analysis**:
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please assign **foxspy** after the PR has been reviewed. You can assign the PR to them by writing `/assign @foxspy` in a comment when ready.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[configs/OWNERS](https://github.com/milvus-io/milvus/blob/master/configs/OWNERS)** - **[internal/proxy/OWNERS](https://github.com/milvus-io/milvus/blob/master/internal/proxy/OWNERS)** - **[pkg/util/OWNERS](https://github.com/milvus-io/milvus/blob/master/pkg/util/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"appr
+  > <!-- ci-author-gate-notice-v1 --> ### CI is waiting for authorization No merged PR by this author was found in milvus-io/milvus within the last 365 days.  No child CI was started by this run. A maintainer with repository **write / maintain / admin** access, other than the PR author, can review the changes and post one standalone command:  - `/ci-rerun-approve-pr-ci`: run CI now and authorize **all subsequent commits in this PR**. - `/ci-rerun-approve-commit-ci`: run CI for **the current head when the command is processed**, without authorizing future commits.  The bot records the exact SHA and approver. Ordinary `/approve`, `/lgtm`, copied comments or manually added labels do not grant this exemption. If GitHub verification is temporarily unavailable, retry after recovery; do not interpret an API failure as a trust judgment.
 
-- **Issue #57092** (2026-12-18): **enhance: [hotfix-3.0.8] relax read queue wait limit for single-live-replica channels**
-  *Symptoms*: pr: #56990 issue: #56989  ### What this PR does  Clean cherry-pick of #56990 (`acd4288b7d`) onto `hotfix-3.0.8` (zero conflicts, zero diff vs #56990):  - Relaxes QueryNode read queue-wait shedding for channels served by at most one live replica while preserving multi-replica fast-failover limits. - Unifies the budget ratio under `queryNode.scheduler.maxQueueWaitRatio` (default `0.2`, i.e. 10% effective enqueue admission ratio with the existing `0.5` factor). - Keeps both budget caps independently configurable under `queryNode.scheduler`: `maxQueueWait` (default `1s`) for multi-replica channels and `singleReplicaMaxQueueWait` (default `15s`) for single-live-replica channels. - Propagates the single-live-replica marker via in-process context + gRPC metadata (`milvus-single-replica: "1"`) from Proxy → Delegator → QueryNode workers with no proto changes.  ### Verification  - Diff check vs #56990 merge commit (`acd4288b7d`): 15 files (`+862/-59`), byte-for-byte identical. - `go test -race -tags dynamic,test -gcflags="all=-N -l" -count=1`:   - `cmd/tools/config` (`TestYamlFile`) — PASS   - `pkg/v3/util/contextutil`, `pkg/v3/util/merr`, `pkg/v3/util/paramtable` — PASS   - `internal/util/searchutil/scheduler` — PASS   - `internal/proxy/shardclient` — PASS   - `internal/querynodev2/delegator` & `deletebuffer` — PASS - `golangci-lint v2.11.3` (`--build-tags dynamic,test`) on all modified `pkg` and `internal` packages — `0 issues`. 
+- **Issue #57111** (2026-12-18): **fix: read zilliz model client config case-insensitively and make its timeouts configurable**
+  *Symptoms*: issue: #57110  Depends on #57107. This branch includes its two commits; review only the last commit, e1bea8c323. I will rebase once #57107 merges.  ### Problem  `loadConfig` reads the `function.models.zilliz.*` group, but the config manager stores keys in lower case for both the file source and the etcd source. The map therefore holds `enabletls`, `certfile` and `servernameoverride`, and the camelCase lookups never match. Setting `function.models.zilliz.enableTLS: true` had no effect, and `certFile` and `serverNameOverride` were ignored. `endpoint` worked only because it is already lower case. The existing tests missed this because they call `loadConfig` with a hand-written camelCase map.  ### Changes  1. `loadConfig` lowercases the keys before reading them. 2. Three optional duration keys in the same group, in Go duration syntax such as `3s` or `500ms`:  | Key | Default | |---|---| | `function.models.zilliz.connectTimeout` | 3s | | `function.models.zilliz.keepAliveTime` | 30s | | `function.models.zilliz.keepAliveTimeout` | 10s |     A missing key keeps the default. An invalid or non-positive value also keeps the default and logs a rate-limited warning. The warning does not include the value, because the group is marked sensitive. Falling back instead of failing means a typo in operator config does not break every embedding, rerank and highlight call.  3. `GetConn` rebuilds the shared connection when any setting changes, not only the endpoint, so TLS and timeout changes take 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1351,1204 +1512,772 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `53395fb1` (2026-12-17)
-**Commit Message**: fix: accept only remote storage_type and gate server identity for External Tables (#56736)
+### Incident Patch 1: `d0bff87a` (2026-12-18)
+**Commit Message**: fix: zilliz model client connect timeout, TLS config keys and configurable timeouts (#57107)
 
-issue: #56735
+issue: #57085
+issue: #57110
 
-### What changes
+Supersedes #57086. The first commit is @LawrenceTL92's fix and test from
+that PR, unchanged.
 
-**`extfs.storage_type`.** External Tables support object storage only.
-`ValidateExtfsComplete` (create, refresh) and native
-`InjectExternalSpecProperties` now accept it only when empty or
-`remote`; other values fail with `extfs.storage_type must be "remote"`.
-Native injection runs whenever a reader is built, so it also checks
-collections created before the upgrade. The Talon special case for
-`storage_type=local` in native injection is removed, since that value no
-longer reaches it.
+### Problems
 
-**Server identity.** Without a credential Broker, `extfs.use_iam=true`,
-`extfs.role_arn` and `extfs.gcp_target_service_account` read with the
-cloud identity of the Milvus component that opens the files. New startup
-setting `common.security.allowExternalTableServerIdentity` (next to
-`credentialBrokerAllowedEndpoints`, default `false`, restart to change):
-- `BrokerPolicy` carries it with the Broker allowlist.
-`BrokerPolicy.Validate` rejects the three fields without a Broker
-endpoint unless it is true. With a Broker endpoint they keep their
-meaning and only the allowlist applies, as 
+1. **Cold-start connect failure (#57085).** `GetConn` set
+`MinConnectTimeout` to `10ms` with a `100ms` backoff base delay. grpc-go
+gives each connection attempt `max(MinConnectTimeout,
+Backoff(attempt))`, and the first attempt's backoff is exactly
+`BaseDelay`, so a cold connection had 100ms for DNS, TCP, TLS and the
+HTTP/2 preface. When that took longer, grpc closed the connection and
+the subchannel went to TRANSIENT_FAILURE. Embedding, Rerank and
+Highlight calls do not set `WaitForReady`, so the first call failed at
+once with `Unavailable: error reading server preface: ... use of closed
+network connection`, even though the request had a 30s deadline.
+2. **TLS settings never read (#57110).** The config manager stores keys
+in lower case for both the file and the etcd source, so the
+`function.models.zilliz.*` group reaches `loadConfig` as `enabletls`,
+`certfile` and `servernameoverride`. `loadConfig` looked them up in
+camelCase, so `enableTLS: true` had no 
 
-**File**: `configs/milvus.yaml` (modified, +5/-0)
+**File**: `internal/util/function/models/zilliz/zilliz_client.go` (modified, +67/-21)
 ```diff
-@@ -1505,6 +1505,11 @@ common:
-     # Example: '["https://broker.example.com/token?scope=a,b"]'
-     # Empty or [] denies all Brokers. Restart all components after changing this value.
-     credentialBrokerAllowedEndpoints: "[]"
-+    # Whether External Tables may read with the cloud identity of the Milvus components that open their files:
-+    # extfs.use_iam=true, extfs.role_arn or extfs.gcp_target_service_account without a credential Broker.
-+    # When false, an External Table uses access keys or a Broker listed in credentialBrokerAllowedEndpoints.
-+    # Restart all components after changing this value. It cannot be changed through the management API.
-+    allowExternalTableServerIdentity: false
-     internaltlsEnabled: false
-     tlsMode: 0
-   featureUsage:
-```
-
-**File**: `docs/design-docs/design_docs/20261110-external-collection-broker-iam.md` (modified, +7/-4)
-```diff
-@@ -77,13 +77,16 @@ value that is not a JSON string (null counts as unset) instead of skipping the
- field, because `credential_endpoint` and `use_iam` select the credential
- source.
- 
--Without a Broker endpoint, existing direct node IAM and AssumeRole behavior
--is preserved. For GCP target impersonation, use `gcp_target_service_account`.
-+Without a Broker endpoint, direct node IAM, AssumeRole and GCP target
-+impersonation read with the cloud identity of the Milvus component that opens
-+the files. They are rejected at admission and in native injection unless
-+`common.security.allowExternalTableServerIdentity` is true (default false,
-+startup only). For GCP target impersonation, use `gcp_target_service_account`.
- It also accepts `use_iam=true`. Admission rejects `role_arn` on GCP. On Azure,
- [#55318](https://github.com/milvus-io/milvus/pull/55318) admits the node's
- workload identity as `use_iam=true` with the account name and no endpoint, so
--removing the endpoint from an Azure Broker IAM spec selects the node identity
--instead of failing admission.
-+removing the endpoint from an Azure Broker IAM spec selects the node identity,
-+which the same setting gates.
- 
- Native injection writes empty `access_key_id` and `access_key_value` for every
- external filesystem before applying the spec. milvus-storage builds an
-```
-
-**File**: `docs/design-docs/design_docs/external-table-credential-broker.md` (modified, +5/-1)
-```diff
-@@ -56,7 +56,11 @@ seconds. Request timeout remains the storage default.
- Milvus Table snapshot metadata and its data files use the same Broker extfs
- configuration. `milvus-table` is accepted alongside file formats.
- 
--Without a Broker endpoint, native authentication selection is unchanged.
-+Without a Broker endpoint, `use_iam=true`, `role_arn` and
-+`gcp_target_service_account` select the identity of the Milvus component that
-+opens the files. Admission and native injection reject them unless
-+`common.security.allowExternalTableServerIdentity` is true (default false,
-+startup only).
- Other cloud providers cannot use the new endpoint in this release.
- 
- ## Azure compatibility
-```
-
-**File**: `internal/coordinator/config_write_compatibility_test.go` (modified, +2/-0)
-```diff
-@@ -196,6 +196,8 @@ func TestHandleAlterConfigLegacyValidation(t *testing.T) {
- 		{"MQ_TYPE", "mqtype configuration cannot be modified"},
- 		{"common.security.credentialBrokerAllowedEndpoints", "cannot be modified through this endpoint"},
- 		{"COMMON_SECURITY_CREDENTIALBROKERALLOWEDENDPOINTS", "cannot be modified through this endpoint"},
-+		{"common.security.allowExternalTableServerIdentity", "allowExternalTableServerIdentity cannot be modified through this endpoint"},
-+		{"COMMON_SECURITY_ALLOWEXTERNALTABLESERVERIDENTITY", "allowExternalTableServerIdentity cannot be modified through this endpoint"},
- 		{"common.security.adminAuthEnabled", "cannot be modified through this endpoint; set it in the configuration file"},
- 		{"common_security_adminAuthEnabled", "cannot be modified through this endpoint; set it in the configuration file"},
- 		{"common/security/adminAuthEnabled", "cannot be modified through this endpoint; set it in the configuration file"},
-```
-
-**File**: `internal/coordinator/restful_mgr_routes.go` (modified, +4/-0)
-```diff
-@@ -1073,6 +1073,10 @@ func (s *mixCoordImpl) HandleAlterConfig(writer http.ResponseWriter, request *ht
- 			writeJSONError(writer, "credentialBrokerAllowedEndpoints cannot be modified through this endpoint; set it in the configuration file and restart", http.StatusBadRequest)
- 			return
- 		}
-+		if normalizedKey == pkgconfig.FormatKey(paramtable.Get().CommonCfg.AllowExternalTableServerIdentity.Key) {
-+			writeJSONError(writer, "allowExternalTableServerIdentity cannot be modified through this endpoint; set it in the configuration file and restart", http.StatusBadRequest)
-+			return
-+		}
- 
- 		// The management-plane auth gate is not settable here. This endpoint is
- 		// itself behind that gate, so allowing it would mean: while the gate is
-```
-
-**File**: `internal/core/src/storage/loon_ffi/util.cpp` (modified, +24/-4)
-```diff
-@@ -12,6 +12,7 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+#include <atomic>
- #include <mutex>
- #include <regex>
- #include <cctype>
-@@ -62,6 +63,7 @@ using json = nlohmann::json;
- namespace {
- std::mutex broker_policy_mutex;
- std::optional<std::unordered_set<std::string>> broker_allowed_endpoints;
-+std::atomic<bool> server_identity_allowed{false};
- }  // namespace
- 
- std::optional<int64_t>
-@@ -459,6 +461,11 @@ CheckCredentialBrokerEndpoint(const std::string& endpoint) {
-     return arrow::Status::OK();
- }
- 
-+void
-+SetExternalServerIdentityAllowed(bool allowed) {
-+    server_identity_allowed.store(allowed);
-+}
-+
- bool
- IsCredentialBrokerEndpoint(const std::string& endpoint) {
-     auto normalized = NormalizeBrokerEndpoint(endpoint);
-@@ -1013,6 +1020,12 @@ InjectExternalSpecProperties(
-                         if (val.empty()) {
-                             continue;
-                         }
-+                        // External Tables read object storage only. Layer 1
-+                        // already selected it.
-+                        if (key == "storage_type" && val != "remote") {
-+                            return arrow::Status::Invalid(
-+                                "extfs.storage_type must be \"remote\"");
-+                        }
-                         if (key == "credential_endpoint" ||
-                             key == "azure_credential_endpoint") {
-                             ARROW_ASSIGN_OR_RAISE(auto endpoint,
-@@ -1079,6 +1092,16 @@ InjectExternalSpecProperties(
-     const bool use_iam =
-         arrow::internal::AsciiEqualsCaseInsensitive(value("use_iam"), "true");
-     const bool has_target = !value("gcp_target_service_account").empty();
-+    // Without a Broker, use_iam, role_arn and a GCP target all read with this
-+    // process's own cloud identity. Keep in sync with Go BrokerPolicy.Validate.
-+    if (broker_endpoint.empty() &&
-+        (use_iam || has_target || !value("role_arn").empty()) &&
-+        !server_identity_allowed.load()) {
-+        return arrow::Status::Invalid(
-+            "extfs.use_iam=true, extfs.role_arn and "
-+            "extfs.gcp_target_service_account require a credential broker "
-+            "unless common.security.allowExternalTableServerIdentity is true");
-+    }
-     const auto validate_token_lifetime = [&](const char* mode) {
-         const auto lifetime = value("load_frequency");
-         if (lifetime.empty()) {
-@@ -1362,7 +1385,6 @@ InjectExternalSpecProperties(
-         ARROW_RETURN_NOT_OK(validate_token_lifetime("GCP Bearer credentials"));
-     }
- 
--    const bool origin_only = value("storage_type") == "local";
-     for (const auto* key : {PROPERTY_FS_TALON_MODE,
-                             PROPERTY_FS_TALON_OPEN_ONLY,
-                             PROPERTY_FS_TALON_SMALL_READ_THRESHOLD,
-@@ -1375,9 +1397,7 @@ InjectExternalSpecProperties(
-                                      : key;
-         const auto value = PropertyValueAsString(properties, source_key);
-         const auto extfs_key = ExternalFsPropertyKey(extfs_prefix, key);
--        if (origin_only) {
--            properties.erase(extfs_key);
--        } else if (value.has_value()) {
-+        if (value.has_value()) {
-             properties[extfs_key] = *value;
-         }
-     }
-```
-
-**File**: `internal/core/src/storage/loon_ffi/util.h` (modified, +5/-0)
-```diff
-@@ -245,3 +245,8 @@ arrow::Status
- InitCredentialBrokerPolicy(const std::string& endpoints_json);
- arrow::Status
- CheckCredentialBrokerEndpoint(const std::string& endpoint);
-+// Server-owned startup policy for External Table specs that read with this
-+// process's own cloud identity (use_iam, role_arn or gcp_target_service_account
-+// without a Broker). Denied until set to true.
-+void
-+SetExternalServerIdentityAllowed(bool allowed);
-```
-
-**File**: `internal/core/src/storage/storage_c.cpp` (modified, +6/-0)
-```diff
-@@ -420,3 +420,9 @@ InitCredentialBrokerPolicy(const char* endpoints_json) {
-         return milvus::FailureCStatus(&e);
-     }
- }
-+
-+CStatus
-+InitExternalServerIdentityPolicy(bool allowed) {
-+    ::SetExternalServerIdentityAllowed(allowed);
-+    return milvus::SuccessCStatus();
-+}
-```
-
----
-
-### Incident Patch 2: `edd4509b` (2026-12-18)
-**Commit Message**: enhance: optimize data-plane network IO concurrency and memory lifecycle (#56357)
-
-### Overview
-
-DataNode processes one batch while fetching the next. DataCoord sends
-the read basis separately from the memory reservation, so increasing a
-scheduling factor leaves the working buffers unchanged.
-
-Related issue: #56355
-
-### What changed
-
-- **Reads and index builds.** Concurrent readers share each read round.
-Non-nullable dense vectors can fill the final tensor directly. Nullable
-vectors and vector arrays use field metadata for the initial allocation.
-The builder transfers a full buffer or copies the valid prefix once when
-the allocation is larger than the payload.
-- **Compaction and statistics.** Sort and sorted merge reuse compatible
-output columns for inline indexing after the writer finishes. L0
-accounts for the input deletes and the target Bloom filters. L0
-compaction writes one deltalog per matched target across batches,
-including legacy targets. Standalone text and JSON statistics apply a
-512 MiB minimum to the selected input before multiplying by the task's
-memory factor.
-- **Import.** PreImport distinguishes metadata checks from data scans.
-Parquet reads coalesce adjacent range
-
-**File**: `configs/milvus.yaml` (modified, +34/-11)
-```diff
-@@ -1141,12 +1141,9 @@ dataCoord:
-     # raise this for files written with small row groups, many columns, or untruncated string statistics.
-     parquetFooterMaxSize: 67108864
-     fileNumPerSlot: 4 # The files number per slot for pre-import/import task.
--    memoryLimitPerSlot: 160 # The memory limit (in MB) of buffer size per slot for pre-import/import task.
--    fragmentSizeInMB: 128 # Target logical size in MiB for one sorted ImportTaskV3 fragment.
-+    memoryLimitPerSlot: 160 # Memory per legacy slot in MiB for snapshot and L0 pre-import/import tasks.
-+    fragmentSizeInMB: 128 # Target size in MiB for sorted Import V3 fragments.
-     fragmentMergeFanIn: 128 # Maximum direct merge fan-in used by ImportTaskV3. Values must be in [2,1024].
--    reshardResidentBucketCap: 16 # Number of (vchannel, partition) buckets whose full in-flight working set (cap x fragmentSizeInMB) the ImportTaskV3 reshard slot estimate keeps memory-resident as a ceiling, so a job with at most this many buckets can reshard without local spill on an idle node. Beyond the cap the task keeps the SAME whole-task resident budget (cap x fragmentSizeInMB) and, when the total in-memory bytes exceed it, spills the largest bucket first into the DataNode's shared spill log, so a skewed partition hash spends the spill on the hot buckets while cold buckets stay resident. The DataNode's dynamic memory probe may still spill below this ceiling when the real process memory is tight. The cap also bounds per-task slot demand so the task stays schedulable on small nodes.
--    reshardFlushConcurrency: 2 # Number of fragment writes one ImportTaskV3 reshard task keeps detached and in flight. A full bucket's sort/encode/upload runs on its own goroutine so it overlaps reading and hashing the next batches instead of stalling them. Every detached write holds its fragment input plus one sort copy, so the reshard slot estimate charges this many of them: raising it trades node task concurrency for per-task latency.
--    reshardMemoryExpansionFactor: 1.65 # Expansion factor applied to an ImportTaskV3 reshard task's whole per-task heap footprint when estimating its memory charge: WorkingSet charges factor x (fixed IO + pipeline + resident buckets + detached fragment inputs + their structural overhead + one sort copy per detached write). It covers the Go runtime headroom and the other growth between the source/flush boundaries the run returns memory at. Must be at least 1.
-     maxSegmentsPerCopyTask: 100 # Maximum segments per snapshot export or restore copy task, including TEXT snapshots; must be positive.
-   gracefulStopTimeout: 5 # seconds. force stop node without graceful stop
-   slot:
-@@ -1159,6 +1156,29 @@ dataCoord:
-     scalarIndexTaskSlotUsage: 16 # slot usage of scalar index task per 512mb
-     statsTaskSlotUsage: 8 # slot usage of stats task per 512mb
-     analyzeTaskSlotUsage: 65535 # slot usage of analyze task
-+  taskResource:
-+    indexMemoryFactor: 2 # Vector index field size memory multiplier for task admission.
-+    scalarIndexMemoryFactor: 2 # Scalar index field size memory multiplier for task admission.
-+    fmIndexMemoryFactor: 1 # FM index modeled peak memory multiplier for task admission.
-+    statsMemoryFactor: 2 # BM25 statistics input memory multiplier for task admission.
-+    textStatsMemoryFactor: 2 # Standalone text statistics input (512 MiB minimum before scaling) memory multiplier for task admission.
-+    jsonKeyStatsMemoryFactor: 2 # Standalone JSON key statistics input (512 MiB minimum before scaling) memory multiplier for task admission.
-+    sortMemoryFactor: 2 # Whole-segment sorting, including inline dictionaries memory multiplier for task admission.
-+    mergeSortMemoryFactor: 2 # Sorted merge memory multiplier for task admission.
-+    mergeSplitMemoryFactor: 2 # Merge split memory multiplier for task admission.
-+    bumpSchemaVersionMemoryFactor: 2 # Schema append or rewrite memory multiplier for task admission.
-+    l0CompactionMemoryFactor: 2 # L0 deltas and target filters memory multiplier for task admission.
-+    scalarClusteringMemoryFactor: 2 # Scalar clustering over the full input memory multiplier for task admission.
-+    vectorClusteringMemoryFactor: 2 # Vector clustering memory multiplier for task admission.
-+    analyzeMemoryFactor: 2 # Analyze training input memory multiplier for task admission.
-+    preImportV2MemoryFactor: 2 # PreImport V2 scan memory multiplier for task admission.
-+    importV2MemoryFactor: 3 # Import V2 memory multiplier for task admission.
-+    preImportV3MemoryFactor: 2 # PreImport V3 scan memory multiplier for task admission.
-+    preImportV3MetadataMemoryFactor: 2 # PreImport V3 Parquet footer memory multiplier for task admission.
-+    reshardMemoryFactor: 3 # Reshard memory multiplier for task admission.
-+    importV3MemoryFactor: 2 # Import V3 fragment merge memory multiplier for task admission.
-+    copySegmentMemoryFactor: 1 # Segment copy reservation memory multiplier for task admissi
-```
-
-**File**: `docs/agent_guides/storage/path_contract.md` (modified, +4/-0)
-```diff
-@@ -42,6 +42,10 @@ Explore is a separate layout: local temporary manifests live under
-   TEXT stats results contain complete keys; JSON stats results contain names
-   relative to their field's stats directory. Resolve those names once at the
-   consuming boundary.
-+- Reshard, Import V2, L0 import and L0 compaction share the scratch root
-+  `localStorage.path/import_v3_spill/` with Import V3 merge runs. Each task
-+  removes its own temporary files. Startup cleanup removes abandoned files
-+  there and preserves durable `import_v3/` fragments and manifests.
- - Cleanup uses the same layout as the producer. Preserve remote keys exactly:
-   `.`, `..`, and repeated separators are literal object-key components.
- - Vortex local mmap files under `<mmap root>/vortex/` are ephemeral caches. The
-```
-
-**File**: `docs/design-docs/design_docs/20260827-datanode-cpu-memory-slots.md` (modified, +19/-33)
-```diff
-@@ -76,12 +76,11 @@ If no placement is possible,
- worker dispatch stops at that task. Later tasks that can finish on the coordinator
- may still complete locally. Tasks in failure backoff give way.
- 
--Import tasks backed by the shared import allocator implement NodeMemoryBounded.
-+Typed snapshot tasks backed by the snapshot allocator implement NodeMemoryBounded.
- Their selected price is min(estimate, machine memory x task share). Cluster
- workers expose the full machine capacity; standalone derives the machine size
- locally because coordinator and worker share a process. Plain preimport and L0
--import are not allocator-bounded. The bound includes importMemoryFactor for
--import's buffers and asynchronous copies; it remains an estimate.
-+import are not allocator-bounded. Snapshot import accounts for both reader buffers and hashed copies.
- 
- ## Coordinator-only completion
- 
-@@ -128,26 +127,14 @@ and releases the booking when execution exits or the pool rejects submission.
- 
- ## Estimation
- 
--Every normal task price has positive CPU and a configured memory floor.
-+See [DataNode I/O budgets](20261209-datanode-io-optimization.md#task-estimates)
-+for the task estimates, admission factors and worker buffer sizes.
-+
- Missing inputs that can still resolve use a conservative estimate without
- caching. Obsolete index/stats work can complete on the coordinator. When recorded
- segment size is absent, the existing average-row schema estimate is used;
- variable-width distributions are not a strict bound.
- 
--| Task | Memory model |
--|---|---|
--| Vector/scalar index | Estimated field size x indexMemoryFactor; FM index uses its existing peak-memory model |
--| Text/JSON/BM25 stats | Known logical field bytes plus estimates for unknown fields x statsMemoryFactor |
--| Sort compaction | Whole segment x statsMemoryFactor; sorting retains its input |
--| Mix / schema-bump compaction | Streaming writer budget + concurrently live reader budgets + delete maps |
--| L0 compaction | Deltalog bytes x l0CompactionMemoryFactor + target bloom-filter stats |
--| Clustering / analyze | Input sizes, with analyzeMemoryFactor for analyze |
--| Import / preimport | File reader buffers and snapshot delete budgets; import includes importMemoryFactor |
--| Import V3 reshard / merge | Existing reshardmem working-set model |
--| Preimport V3 | Number of files x base buffer |
--| Snapshot export / restore copy | copySegmentMemory |
--| External refresh | externalRefreshMemory |
--
- Field-width helpers live under internal/datacoord/fieldsize. Metadata size
- estimation reuses FixedFieldWidth, but legacy scalar-slot estimates remain in the
- index/stats inspectors and use meta.EstimateFieldsReadSize with
-@@ -174,7 +161,7 @@ assumed average, not a schema bound: TEXT writes do not enforce
- that cannot measure reused LOB references without reading manifests, footers, or
- LOB bodies. Stats prices these unknown TEXT fields before applying encoded group
- caps to other unknown fields. Exact totals, including known zero, take precedence
--for all field types and index families. Ordinary indexes apply indexMemoryFactor;
-+for all field types and index families. Ordinary indexes apply the vector or scalar index factor;
- FMINDEX applies its own peak-memory model to the same field input.
- 
- For 100,000 unknown TEXT rows, the input estimate is 6,553,600,000 bytes
-@@ -199,22 +186,21 @@ shared groups among the remaining unknown fields; parallel field readers and ind
- allocations are additional overhead represented by the stats factor, not a
- proven upper bound on RSS.
- 
--Coordinator and worker share CanMergeSort, including namespace sort order and
--fan-in limits. The worker uses parameters serialized into the plan by DataCoord.
--Merge sort keeps all input readers and delete maps alive; mergeSplit keeps only
--the current input's delete map. V1 reader budgets use the largest encoded plus
--decoded binlog chunk per field. Packed readers use the existing nominal read-buffer working-set estimate,
--bounded by the recorded input size. They no longer charge twice every entire
--segment. Backend row-group/chunk sizes are not a hard byte bound.
--Oversized row groups, retained FFI backing chunks, skewed variable-width rows
--and TEXT LOBs can exceed this estimate and require measurement-based tuning.
--
- ## Configuration and validation
- 
--The existing refreshable `dataCoord.taskResource.*` settings remain: vectorIndexCPU
--8, analyzeCPU 8, clusteringCompactionCPU 8, defaultCPU 1; indexMemoryFactor,
--statsMemoryFactor, l0CompactionMemoryFactor, analyzeMemoryFactor and
--importMemoryFactor each 2; minTaskMemory 64MB; copySegmentMemory and externalRefreshMemory each 1GB.
-+DataCoord reads one CPU request per task from `dataCoord.taskResource`.
-+Standalone text and JSON jobs have separate requests. Building dictionaries
-+inside a sort or merge uses the parent task's request. PreImport V3 selects
-+the metadata request only when every file can skip the data scan.
-+
-+| Default cores | Configuration keys |
-+
-```
-
-**File**: `docs/design-docs/design_docs/20260902-snapshot-sourced-storagev3-backup-import.md` (modified, +2/-2)
-```diff
-@@ -890,8 +890,8 @@ Unbounded channel-wide maps are not acceptable. Reuse the single existing
- `dataNode.import.readDeleteBufferSizeInMB` parameter as the accounted delete-map
- budget for the new typed snapshot reader, increasing its default from 16 to
- 128 MiB. Do not add a snapshot-specific capacity parameter. The existing legacy
--L0 slot estimate also consumes this parameter; legacy L0 readers continue to
--use `readBufferSizeInMB` for their row/delete batches.
-+L0 slot estimate also consumes this parameter; legacy L0 readers share
-+the [task I/O basis](20261209-datanode-io-optimization.md) across files.
- Account unique PK storage, owned VarChar bytes, timestamps, and a conservative
- map overhead before admitting a new key. Replacing an existing timestamp does
- not charge another key. Version 5-8 tasks flush a full batch before inserting
-```
-
-**File**: `docs/design-docs/design_docs/20260921-import-v3-reshard-design.md` (modified, +23/-58)
-```diff
-@@ -50,11 +50,11 @@ Goals:
- 
- - Parse each source exactly once; make the first read directly consumable.
- - Materialize bucket ownership into temporary data before task boundaries.
--- Bound task memory by a slot budget, spilling overflow to local disk.
-+- Share one task budget across readers and output buckets.
- - Produce the final sorted segment in one pass, reusing Storage V2/V3,
-   TEXT/LOB, BM25 and stats paths.
- - Cover JSON/CSV/Parquet/NumPy, backup/binlog, AutoID, explicit PK, partition
--  key, namespace, functions, and existing 2PC Import visibility.
-+  key, functions, and existing 2PC Import visibility.
- - Define retry, recovery, cancellation and rolling upgrade.
- 
- Non-goals:
-@@ -158,11 +158,12 @@ retains its schema validation, time-range and deltalog filtering.
- 
- Every import runs the count-only preimport: `importV3PreImportStage` groups
- not-yet-covered files (`FilesPerPreImportTask`) into count-only `PreImportTaskV3`
--tasks. An ordinary worker computes exact per-file rows and decoded size:
-+tasks. An ordinary worker counts rows exactly and estimates decoded size.
- 
--- Parquet/numpy read the exact count from file metadata (footer/header) bounded
--  by `dataCoord.import.parquetFooterMaxSize` (default 64 MiB);
--- JSON/CSV fall back to a scan.
-+- Parquet reads the footer, bounded by `dataCoord.import.parquetFooterMaxSize`
-+  (default 64 MiB).
-+- NumPy reads the header.
-+- JSON and CSV require a scan.
- 
- A backup worker runs the same stage in a size-only mode: it expands each source's
- insert+delta object list and sums the object bytes, reading no content and
-@@ -207,25 +208,18 @@ re-derives the per-file reader type, the backup flag and every reader option
- path and the options, so no per-file source spec travels in the plan. The
- fragment schema (`importutilv2.FragmentSchema`), the segment schema
- (`typeutil.AppendSystemFields`) and the sort order (`importutilv2.SortFieldIDs`)
--are all derived on the DataNode; DataCoord calls the same helpers for slot
--sizing. Namespace collections in `partition_key` mode (the default) sort by
--`[partition key, PK]`. All other collections, including `namespace.mode=partition`,
--sort by `[PK]`. Int64 keys sort in ascending order, VarChar keys in ascending
--byte-lexicographic order, with no hidden tie-breakers.
--
--The task's slot is re-derived at dispatch (`reshardSlot`/`importSlot`), not
--persisted on the task record, from `reshardmem.Model.WorkingSet` at
--`reshardmem.MemoryPerSlot(dataNode.workerSlotUnit)`; the DataNode derives its
--runtime budget from the same model, so charge and enforcement cannot drift.
-+are all derived on the DataNode. Fragments sort by primary key. Int64 keys
-+sort in ascending order and VarChar keys in ascending byte-lexicographic
-+order, with no hidden tie-breakers.
- 
- ### Execution pipeline
- 
- ```text
- source queue → single reader, sequential
-  → prepare stage: parse / normalize / materialize RowID·AutoID / functions
-  → route to BucketKey (vchannel, partition)
-- → bounded per-bucket buffers
-- → storage.Sort → one packed Parquet fragment (detached write pool)
-+ → bounded per-bucket buffers, with local replay for overflowing buckets
-+ → storage.Sort → one packed Parquet fragment (detached upload)
-  → manifest-last
- ```
- 
-@@ -246,32 +240,8 @@ TEXT is stored as raw UTF-8 in fragments/intermediates; only the final writer
- produces manifest LOB references. The fragment schema and the segment schema
- (`typeutil.AppendSystemFields(collection_schema)`) are kept distinct on purpose.
- 
--### Memory model and spill
--
--`importutilv2/reshardmem` is the single source of truth for the reshard memory
--contract. A run's peak = fixed IO overhead + pipeline copies + resident buckets
--+ detached fragment inputs + their structural overhead + one sort copy per
--in-flight write, scaled by `reshardMemoryExpansionFactor`. Key knobs:
--
--- `dataCoord.import.fragmentSizeInMB` (128) — per-bucket flush trigger and
--  fragment soft target.
--- `dataCoord.import.reshardResidentBucketCap` (16) — how many buckets' worth of
--  bytes stay resident; the run's resident ceiling is `min(buckets, cap) × F` and,
--  when it is crossed, the largest bucket streams to disk instead.
--- `dataCoord.import.reshardFlushConcurrency` (2) — detached fragment writes in
--  flight.
--- `dataCoord.import.reshardMemoryExpansionFactor` (1.65) — scales the whole live
--  footprint (GC headroom).
--
--A run never blocks on a global allocator. When a bucket reaches the fragment
--target it is detached to the flush pool (sort + encode + upload). Otherwise, if
--the run's resident ceiling is crossed, or if real free memory drops below the
--dynamic `CheckpointFloor` (flush spike + 10% system reserve), the largest
--bucket is appended to a run-local, fixed-shard **Arrow IPC spill log**
--(`dataNode.import.reshardSpillMaxStreams`, 128; buckets hash to one stream so a
--bucket's ranges stay in one file). The spill root is node-local under
--`import_v3_spill`, deliberately outside the durable `import_v3` prefix; startu
-```
-
-**File**: `docs/design-docs/design_docs/20261209-datanode-io-optimization.md` (added, +507/-0)
-```diff
-@@ -0,0 +1,507 @@
-+# DataNode I/O budgets
-+
-+## Goals
-+
-+DataNode overlaps network I/O with decoding, routing and encoding.
-+At a fixed task size, adding input files or output partitions should
-+divide the same batch budget among more readers or writers. A slow
-+upload should eventually stop its producer from reading more data.
-+
-+DataCoord estimates the memory needed to run tasks together. Reserving
-+space for an entire streaming scan can leave workers idle. Reserving one
-+read batch for a sort misses the input retained for reordering. The choice
-+depends on which data survives the next batch. DataNode sizes I/O from
-+the work to be done. With the same readers and destinations, changing
-+the admission factor leaves their byte shares unchanged.
-+
-+## From a plan to a batch
-+
-+For a segment-bounded scan, the I/O basis `t` is the smaller of the
-+estimated decoded input and the task's target segment size. If an input
-+size is missing, the scan uses its target because a partial sum can
-+underestimate the work. When the plan lacks a target, the configured
-+segment size supplies the bound. The [task estimates](#task-estimates)
-+below describe tasks that size their work by a field, a whole segment
-+or state retained across batches.
-+
-+[DataCoord](../../../internal/datacoord/taskresource/resource.go) sends the
-+original basis `t` separately from the memory grant. Older import requests
-+that omit `read_basis_bytes` can recover an approximate basis from half
-+the grant under the old 2× model.
-+
-+[DataNode](../../../internal/datanode/taskcost/read.go) applies
-+`dataCoord.taskResource.minTaskMemory` once to the task before dividing
-+the read budget. Let `b = max(t, minTaskMemory)`, `n` be the number of
-+simultaneous input streams and `k` the number of destinations accumulating
-+rows independently. The admission factor `f` affects scheduling alone.
-+
-+| Quantity | Bytes |
-+| --- | --- |
-+| Base streaming reservation | `max(minTaskMemory, f * b)` |
-+| Read batch per stream | `b / readBatchCount / n` |
-+| Write buffer per destination | `2 * t / writeBufferCoefficient / k` |
-+
-+A small field can span many row groups when it shares a file with wider
-+columns. Storage charges the whole row group against the read window even
-+when it fetches only the selected column. Using the task minimum lets a
-+reader fetch more groups together without increasing the reservation.
-+
-+For example, an 8 MB scalar field with the defaults reserves 128 MiB and
-+gets a 16 MiB read window. A 48 MiB Import V2 task reserves 192 MiB.
-+With two streams and three destinations, each stream gets an 8 MiB read
-+window and each destination gets an 8 MiB write buffer. The write share
-+and replay concurrency still use the original 48 MiB.
-+
-+Each byte share rounds down with a minimum of one byte because zero can
-+mean unlimited. The fixed `2 * t` in the write formula represents one
-+input and one output working set. It stays fixed even when `f` changes.
-+A segment or file boundary can end a write early without changing the
-+buffer size.
-+
-+## What stays live at the peak
-+
-+### Why both divisors default to four
-+
-+Consider a routing stage with one batch in use and one being prepared.
-+Each destination can fill its next buffer while the previous write
-+finishes. The two settings under `common.storage` control different
-+parts of this overlap.
-+
-+| Owner | Logical payload across the task | At `t = 1 GiB` with defaults |
-+| --- | --- | ---: |
-+| Readers, current and next round | `2 * b / readBatchCount` | 512 MiB |
-+| Producers, one buffer per destination | `2 * t / writeBufferCoefficient` | 512 MiB |
-+| Writers, one pending handoff per destination | `2 * t / writeBufferCoefficient` | 512 MiB |
-+
-+A read divisor of four lets two rounds overlap using half an input
-+working set. The divisor sizes a round. A scan spanning many segments
-+can take more than four rounds. A write divisor of four lets two sets
-+of output buffers overlap using one output working set.
-+
-+With four readers, each gets 64 MiB per round.
-+With sixteen destinations, each gets 32 MiB per buffer. Changing either
-+count divides the same total among more owners, up to rounding.
-+
-+With the defaults the three sets hold `0.5 * b + t` when full and distinct.
-+In this example `b = t`, so their logical payload is `1.5 * t`. A `2 * t`
-+reservation leaves `0.5 * t` for temporary work and differences between
-+logical and allocated sizes. Changing only the read divisor to two would
-+use that entire margin. Changing only the write divisor to two would
-+bring the total to `2.5 * t`.
-+Larger divisors shrink each transfer and can increase request overhead.
-+These are logical targets. Process RSS also depends on the allocator,
-+shared buffers and other tasks.
-+
-+### Accounting for allocations
-+
-+The table describes one streaming stage. To estimate a task peak, trace
-+each allocation from its first use to its last owner. Count a buffer once
-+when ownership moves. A slice can keep the whole allocation live. Durin
-```
-
-**File**: `internal/compaction/common.go` (modified, +62/-60)
-```diff
-@@ -18,9 +18,6 @@ package compaction
- 
- import (
+@@ -21,9 +21,11 @@ import (
  	"context"
--	"io"
--
--	"github.com/apache/arrow/go/v17/arrow/array"
+ 	"encoding/binary"
+ 	"strconv"
++	"strings"
+ 	"sync"
+ 	"time"
  
- 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
- 	"github.com/milvus-io/milvus/internal/storage"
-@@ -30,35 +27,6 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
++	"golang.org/x/time/rate"
+ 	"google.golang.org/grpc"
+ 	"google.golang.org/grpc/backoff"
+ 	"google.golang.org/grpc/connectivity"
+@@ -37,15 +39,32 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
  )
  
--// readFromReader reads all records from a deltalog reader and extracts pk/ts pairs.
--func readFromReader(reader storage.RecordReader, pkType schemapb.DataType) ([]storage.PrimaryKey, []typeutil.Timestamp, error) {
--	var pks []storage.PrimaryKey
--	var tss []typeutil.Timestamp
--
--	for {
--		rec, err := reader.Next()
--		if err == io.EOF {
--			break
--		}
--		if err != nil {
--			return nil, nil, err
--		}
--
--		for i := 0; i < rec.Len(); i++ {
--			var pk storage.PrimaryKey
--			if pkType == schemapb.DataType_Int64 {
--				pk = storage.NewInt64PrimaryKey(rec.Column(0).(*array.Int64).Value(i))
--			} else {
--				pk = storage.NewVarCharPrimaryKey(rec.Column(0).(*array.String).Value(i))
--			}
--			ts := typeutil.Timestamp(rec.Column(1).(*array.Int64).Value(i))
--			pks = append(pks, pk)
--			tss = append(tss, ts)
--		}
--	}
--	return pks, tss, nil
--}
--
- // readFromSegment reads deltalogs from a segment, auto-detecting V1/V2 format.
- func readFromSegment(
- 	ctx context.Context,
-@@ -88,27 +56,39 @@ func readDeltalogsV1(
- 	deltalogs []*datapb.FieldBinlog,
- 	option ...storage.RwOption,
- ) ([]storage.PrimaryKey, []typeutil.Timestamp, error) {
--	var allPks []storage.PrimaryKey
--	var allTss []typeutil.Timestamp
-+	data := &storage.DeleteData{}
-+	if err := visitLegacyDeletes(ctx, pkType, deltalogs, collectDeletes(data), option...); err != nil {
-+		return nil, nil, err
-+	}
-+	return data.Pks, data.Tss, nil
-+}
- 
--	for _, deltalog := range deltalogs {
--		for _, binlog := range deltalog.Binlogs {
-+func collectDeletes(data *storage.DeleteData) func(*storage.DeleteBatch) error {
-+	return func(batch *storage.DeleteBatch) error {
-+		batch.AppendBatchTo(data)
-+		return nil
-+	}
-+}
++const (
++	// defaultConnectTimeout bounds one connection attempt: DNS, TCP, TLS and the
++	// HTTP/2 preface exchange. The model service sits across the network behind
++	// TLS, so this is far above the 200ms the internal gRPC clients use, and
++	// matches the Go SDK.
++	defaultConnectTimeout = 3 * time.Second
++	// defaultKeepAliveTime is the idle interval between keepalive pings. It stays
++	// well below cloud load balancer idle timeouts, which are minutes long.
++	defaultKeepAliveTime = 30 * time.Second
++	// defaultKeepAliveTimeout is how long to wait for a ping ack before the
++	// connection is considered dead. It matches the Go SDK and the Milvus servers.
++	defaultKeepAliveTimeout = 10 * time.Second
++)
 +
-+func visitLegacyDeletes(ctx context.Context, pkType schemapb.DataType, deltalogs []*datapb.FieldBinlog, visit func(*storage.DeleteBatch) error, option ...storage.RwOption) error {
-+	for _, field := range deltalogs {
-+		for _, binlog := range field.GetBinlogs() {
-+			if err := ctx.Err(); err != nil {
-+				return err
-+			}
- 			reader, err := storage.NewDeltalogReader(ctx, pkType, []string{binlog.GetLogPath()}, option...)
- 			if err != nil {
--				return nil, nil, err
-+				return err
- 			}
--			pks, tss, err := readFromReader(reader, pkType)
-+			err = storage.VisitDeltalog(ctx, reader, pkType, visit)
- 			reader.Close()
- 			if err != nil {
--				return nil, nil, err
-+				return err
- 			}
--			allPks = append(allPks, pks...)
--			allTss = append(allTss, tss...)
+ type clientConfig struct {
+ 	endpoint           string
+ 	enableTLS          bool
+ 	caPemPath          string
+ 	serverNameOverride string
+ 	MaxRecvMsgSize     int
+ 	MaxSendMsgSize     int
+-	Timeout            time.Duration
+-	KeepAliveTime      time.Duration
++	// ConnectTimeout bounds each connection attempt of the shared connection. It
++	// does not bound requests: each request keeps its own deadline.
++	ConnectTimeout   time.Duration
++	KeepAliveTime    time.Duration
++	KeepAliveTimeout time.Duration
+ }
+ 
+ func defaultClientConfig(endpoint string, enableTLS bool, caPemPath string, serverNameOverride string) *clientConfig {
+@@ -56,8 +75,9 @@ func defaultClientConfig(endpoint string, enableTLS bool, caPemPath string, serv
+ 		serverNameOverride: serverNameOverride,
+ 		MaxRecvMsgSize:     1024 * 1024 * 100, // 100MB
+ 		MaxSendMsgSize:     1024 * 1024 * 100, // 100MB
+-		Timeout:            10 * time.Second,
+-		KeepAliveTime:      30 * time.Second,
++		ConnectTimeout:     defaultConnectTimeout,
++		KeepAliveTime:      defaultKeepAliveTime,
++		KeepAliveTimeout:   defaultKeepAliveTimeout,
+ 	}
+ }
+ 
+@@ -67,33 +87,63 @@ type clientManager struct {
+ 	config *clientConfig
+ }
+ 
+-func loadConfig(config map[string]string) (*clientConfig, error) {
++// loadConfig builds the client config from the function.models.zilliz.* group.
++// The config manager lowercases keys, so keys are matched case-insensitively.
++func loadConfig(rawConfig map[string]string) (*clientConfig, error) {
++	config := make(map[string]string, len(rawConfig))
++	for k, v := range rawConfig {
++		config[strings.ToLower(k)] = v
++	}
+ 	endpoint := config["endpoint"]
+ 	if endpoint == "" {
+ 		return nil, merr.WrapErrParameterInvalidMsg("zilliz client config error, lost endpoint config")
+ 	}
+-	enableTLSStr := config["enableTLS"]
++	enableTLSStr := config["enabletls"]
+ 	enableTLS := false
+ 	if enableTLSStr != "" {
+ 		var err error
+ 		if enableTLS, err = strconv.ParseBool(enableTLSStr); err != nil {
+ 			return nil, merr.Wrapf(err, "zilliz client config err: enableTLS:%s is not bool", enableTLSStr)
  		}
  	}
- 
--	mlog.Info(ctx, "read V1 deltalogs", mlog.Int("entries", len(allPks)))
--	return allPks, allTss, nil
-+	return nil
- }
- 
- // readDeltalogsV2 reads deltalogs from V2 format (parquet files at given paths).
-@@ -125,13 +105,13 @@ func readDeltalogsV2(
++	var conf *clientConfig
+ 	if enableTLS {
+-		caPemPath := config["certFile"]
+-		serverNameOverride := config["serverNameOverride"]
+-		return defaultClientConfig(endpoint, enableTLS, caPemPath, serverNameOverride), nil
++		conf = defaultClientConfig(endpoint, enableTLS, config["certfile"], config["servernameoverride"])
++	} else {
++		conf = defaultClientConfig(endpoint, enableTLS, "", "")
  	}
- 	defer reader.Close()
- 
--	pks, tss, err := readFromReader(reader, pkType)
--	if err != nil {
-+	data := &storage.DeleteData{}
-+	if err := storage.VisitDeltalog(ctx, reader, pkType, collectDeletes(data)); err != nil {
- 		return nil, nil, err
- 	}
- 
--	mlog.Info(ctx, "read V2 deltalogs", mlog.Int("entries", len(pks)))
--	return pks, tss, nil
-+	mlog.Info(ctx, "read V2 deltalogs", mlog.Int64("entries", data.RowCount))
-+	return data.Pks, data.Tss, nil
- }
- 
- // ComposeDeleteFromDeltalogs reads deltalogs from segment and returns a map of pk to timestamp.
-@@ -164,27 +144,49 @@ func ComposeDeleteDataFromDeltalogs(
- 	return storage.NewDeleteData(pks, tss), nil
- }
- 
--// ComposeDeleteDataFromSegments reads deltalogs from multiple segments and returns aggregated DeleteData.
--// Used for L0 compaction where deltalogs are collected from multiple L0 segments.
--func ComposeDeleteDataFromSegments(
-+// VisitDeleteBatches shares a packed reader across manifests and opens one
-+// legacy log at a time. Each batch is borrowed only for the duration of visit.
-+func VisitDeleteBatches(
- 	ctx context.Context,
- 	pkType schemapb.DataType,
- 	segments []*datapb.CompactionSegmentBinlogs,
-+	visit func(*storage.DeleteBatch) error,
- 	option ...storage.RwOption,
--) (*storage.DeleteData, error) {
--	var allPks []storage.PrimaryKey
--	var allTss []typeutil.Timestamp
--
-+) error {
-+	var files []*datapb.Binlog
-+	var legacy []*datapb.FieldBinlog
- 	for _, segment := range segments {
--		pks, tss, err := readFromSegment(ctx, pkType, segment, option...)
-+		if err := ctx.Err(); err != nil {
-+			return err
-+		}
-+		if segment.GetManifest() == "" {
-+			legacy = append(legacy, segment.GetDeltalogs()...)
-+			continue
-+		}
-+		fields, err := packed.GetDeltaLogsFromManifestWithExtfs(segment.GetManifest(), storage.GetStorageConfig(option...), packed.ExternalSpecContext{})
- 		if err != nil {
--			return nil, err
-+			return err
-+		}
-+		for _, field := range fields {
-+			for _, file := range field.GetBinlogs() {
-+				if fil
-```
-
-**File**: `internal/compaction/common_test.go` (modified, +113/-4)
-```diff
-@@ -24,6 +24,7 @@ import (
- 	"github.com/apache/arrow/go/v17/arrow"
- 	"github.com/apache/arrow/go/v17/arrow/array"
- 	"github.com/apache/arrow/go/v17/arrow/memory"
-+	"github.com/cockroachdb/errors"
- 	"github.com/stretchr/testify/require"
- 	"github.com/stretchr/testify/suite"
- 
-@@ -412,9 +413,7 @@ func (s *CommonSuite) createBaseManifest(basePath string, storageConfig *indexpb
- 	return manifestPath
- }
- 
--func (s *CommonSuite) TestComposeDeleteFromDeltalogsV2() {
--	ctx := context.Background()
--
-+func (s *CommonSuite) localDeltaStorage() *indexpb.StorageConfig {
- 	pt := paramtable.Get()
- 	pt.Save(pt.CommonCfg.StorageType.Key, "local")
- 	dir := s.T().TempDir()
-@@ -424,10 +423,16 @@ func (s *CommonSuite) TestComposeDeleteFromDeltalogsV2() {
- 		pt.Reset(pt.LocalStorageCfg.Path.Key)
- 	})
- 
--	storageConfig := &indexpb.StorageConfig{
-+	return &indexpb.StorageConfig{
- 		RootPath:    dir,
- 		StorageType: "local",
- 	}
+-	return defaultClientConfig(endpoint, enableTLS, "", ""), nil
++	conf.ConnectTimeout = parseDurationConfig(config, "connecttimeout", conf.ConnectTimeout)
++	conf.KeepAliveTime = parseDurationConfig(config, "keepalivetime", conf.KeepAliveTime)
++	conf.KeepAliveTimeout = parseDurationConfig(config, "keepalivetimeout", conf.KeepAliveTimeout)
++	return conf, nil
 +}
 +
-+func (s *CommonSuite) TestComposeDeleteFromDeltalogsV2() {
-+	ctx := context.Background()
-+	storageConfig := s.localDeltaStorage()
-+	dir := storageConfig.GetRootPath()
- 
- 	// Options that match production callers: downloader (for V1 validate) + storageConfig (for V2 ops)
- 	options := []storage.RwOption{
-@@ -515,3 +520,107 @@ func (s *CommonSuite) TestComposeDeleteFromDeltalogsV2() {
- 		s.NoError(err)
- 	})
++// parseDurationConfig reads an optional duration such as "3s" or "500ms". A
++// missing key keeps the default. An invalid or non-positive value also keeps
++// the default and logs a warning, so a typo in the operator config does not
++// fail every model call. The value is not logged: the whole group is sensitive.
++func parseDurationConfig(config map[string]string, key string, defaultValue time.Duration) time.Duration {
++	value := config[key]
++	if value == "" {
++		return defaultValue
++	}
++	d, err := time.ParseDuration(value)
++	if err != nil || d <= 0 {
++		mlog.RatedWarn(context.TODO(), rate.Every(time.Minute), "invalid zilliz model client duration config, using default",
++			mlog.String("key", key), mlog.Duration("default", defaultValue))
++		return defaultValue
++	}
++	return d
  }
+ 
+ func (m *clientManager) GetConn(clientConf *clientConfig) (*grpc.ClientConn, error) {
+ 	m.mu.Lock()
+ 	defer m.mu.Unlock()
+ 
+ 	if m.conn != nil {
+-		if clientConf.endpoint != m.config.endpoint {
++		// Rebuild on any config change, not only the endpoint, so that TLS and
++		// timeout changes take effect. Requests still on the old connection 
+```
+
+**File**: `internal/util/function/models/zilliz/zilliz_client_test.go` (modified, +223/-4)
+```diff
+@@ -21,16 +21,23 @@ import (
+ 	"encoding/binary"
+ 	"fmt"
+ 	"net"
++	"os"
++	"path/filepath"
++	"sync"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"google.golang.org/grpc"
++	"google.golang.org/grpc/connectivity"
+ 	"google.golang.org/grpc/credentials/insecure"
++	_ "google.golang.org/grpc/encoding/gzip"
+ 	"google.golang.org/grpc/metadata"
+ 	"google.golang.org/grpc/test/bufconn"
+ 
++	"github.com/milvus-io/milvus/pkg/v3/config"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/modelservicepb"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ )
+@@ -97,8 +104,9 @@ func TestLoadConfig(t *testing.T) {
+ 				serverNameOverride: "",
+ 				MaxRecvMsgSize:     1024 * 1024 * 100,
+ 				MaxSendMsgSize:     1024 * 1024 * 100,
+-				Timeout:            10 * time.Second,
++				ConnectTimeout:     3 * time.Second,
+ 				KeepAliveTime:      30 * time.Second,
++				KeepAliveTimeout:   10 * time.Second,
+ 			},
+ 		},
+ 		{
+@@ -117,8 +125,9 @@ func TestLoadConfig(t *testing.T) {
+ 				serverNameOverride: "example.com",
+ 				MaxRecvMsgSize:     1024 * 1024 * 100,
+ 				MaxSendMsgSize:     1024 * 1024 * 100,
+-				Timeout:            10 * time.Second,
++				ConnectTimeout:     3 * time.Second,
+ 				KeepAliveTime:      30 * time.Second,
++				KeepAliveTimeout:   10 * time.Second,
+ 			},
+ 		},
+ 		{
+@@ -150,8 +159,67 @@ func TestLoadConfig(t *testing.T) {
+ 				serverNameOverride: "",
+ 				MaxRecvMsgSize:     1024 * 1024 * 100,
+ 				MaxSendMsgSize:     1024 * 1024 * 100,
+-				Timeout:            10 * time.Second,
++				ConnectTimeout:     3 * time.Second,
+ 				KeepAliveTime:      30 * time.Second,
++				KeepAliveTimeout:   10 * time.Second,
++			},
++		},
++		{
++			// The config manager delivers keys in lower case.
++			name: "lowercase keys",
++			config: map[string]string{
++				"endpoint":           "localhost:8080",
++				"enabletls":          "true",
++				"certfile":           "/path/to/cert.pem",
++				"servernameoverride": "example.com",
++			},
++			expectError: false,
++			expected: &clientConfig{
++				endpoint:           "localhost:8080",
++				enableTLS:          true,
++				caPemPath:          "/path/to/cert.pem",
++				serverNameOverride: "example.com",
++				MaxRecvMsgSize:     1024 * 1024 * 100,
++				MaxSendMsgSize:     1024 * 1024 * 100,
++				ConnectTimeout:     3 * time.Second,
++				KeepAliveTime:      30 * time.Second,
++				KeepAliveTimeout:   10 * time.Second,
++			},
++		},
++		{
++			name: "custom timeouts",
++			config: map[string]string{
++				"endpoint":         "localhost:8080",
++				"connectTimeout":   "500ms",
++				"keepAliveTime":    "1m",
++				"keepAliveTimeout": "5s",
++			},
++			expectError: false,
++			expected: &clientConfig{
++				endpoint:         "localhost:8080",
++				MaxRecvMsgSize:   1024 * 1024 * 100,
++				MaxSendMsgSize:   1024 * 1024 * 100,
++				ConnectTimeout:   500 * time.Millisecond,
++				KeepAliveTime:    time.Minute,
++				KeepAliveTimeout: 5 * time.Second,
++			},
++		},
++		{
++			name: "invalid timeouts keep defaults",
++			config: map[string]string{
++				"endpoint":         "localhost:8080",
++				"connectTimeout":   "abc",
++				"keepAliveTime":    "-1s",
++				"keepAliveTimeout": "0s",
++			},
++			expectError: false,
++			expected: &clientConfig{
++				endpoint:         "localhost:8080",
++				MaxRecvMsgSize:   1024 * 1024 * 100,
++				MaxSendMsgSize:   1024 * 1024 * 100,
++				ConnectTimeout:   3 * time.Second,
++				KeepAliveTime:    30 * time.Second,
++				KeepAliveTimeout: 10 * time.Second,
+ 			},
+ 		},
+ 	}
+@@ -169,6 +237,65 @@ func TestLoadConfig(t *testing.T) {
+ 	}
+ }
+ 
++// TestLoadConfig_FromConfigFile reads a milvus.yaml the way the
++// function.models.zilliz.* ParamGroup does. The config manager returns the
++// keys lowercased, so camelCase lookups would miss them.
++func TestLoadConfig_FromConfigFile(t *testing.T) {
++	yamlPath := filepath.Join(t.TempDir(), "milvus.yaml")
++	yaml := `function:
++  models:
++    zilliz:
++      endpoint: localhost:8080
++      enableTLS: true
++      certFile: /path/to/cert.pem
++      serverNameOverride: example.com
++      connectTimeout: 5s
++`
++	require.NoError(t, os.WriteFile(yamlPath, []byte(yaml), 0o600))
++	mgr := config.NewManager()
++	require.NoError(t, mgr.AddSource(config.NewFileSource(&config.FileInfo{Files: []string{yamlPath}})))
 +
-+func (s *CommonSuite) TestVisitDeleteBatchesMixedVersions() {
-+	ctx := context.Background()
-+	const pkType = schemapb.DataType_Int64
-+	cfg := s.localDeltaStorage()
-+	blob := s.createTestDeltaLog(pkType, []int64{10, 20}, []int64{100, 200})
-+	legacy := &datapb.CompactionSegmentBinlogs{
-+		Deltalogs: []*datapb.FieldBinlog{{
-+			Binlogs: []*datapb.Binlog{{LogPath: blob.Key, EntriesNum: 2}},
-+		}},
-+	}
-+	download := storage.WithDownloader(func(_ context.Context, paths []string) ([][]byte, error) {
-+		s.Require().Equal([]string{blob.Key}, paths)
-+		return [][]byte{blob.Value}, nil
-+	})
-+	config := storage.WithStorageConfig(cfg)
-+	manifestSegment := func(id string, pks, tss []int64) *datapb.CompactionSegmentBinlogs {
-+		base := s.createBaseManifest(filepath.Join(cfg.RootPath, "insert_log/1/2", id), cfg)
-+		path := filepath.Join(cfg.RootPath, "delta_log/1/2", id, "101")
-+		if len(pks) > 0 {
-+			s.writeV2DeltaLog(ctx, pkType, pks, tss, path, cfg)
-+		}
-+		manifest, err := packed.AddDeltaLogsToManifest(base, cfg, []packed.DeltaLogEntry{
-+			{Path: path, NumEntries: int64(len(pks))},
-+		})
-+		s.Require().NoError(err)
-+		return &datapb.CompactionSegmentBinlogs{Manifest: manifest}
-+	}
-+	first := manifestSegment("3", []int64{10, 30}, []int64{101, 300})
-+	second := manifestSegment("4", []int64{40, 50}, []int64{400, 500})
-+	empty := manifestSegment("5", nil, nil)
-+	collect := func(ctx context.Context, segments []*datapb.CompactionSegmentBinlogs, opts ...storage.RwOption) (*storage.DeleteData, error) {
-+		data := &storage.DeleteData{}
-+		if err := VisitDeleteBatches(ctx, pkType, segments, collectDeletes(data), opts...); err != nil {
-+			return nil, err
-+		}
-+		return data, nil
-+	}
-+	segments := []*datapb.CompactionSegmentBinlogs{first, legacy, empty, second}
++	prefix := "function.models.zilliz."
++	conf, err := loadConfig(mgr.GetEffectiveBy(config.WithPrefix(prefix), config.RemovePrefix(prefix)))
++	require.NoError(t, err)
++	assert.True(t, conf.enableTLS)
++	assert.Equal(t, "/path/to/cert.pem", conf.caPemPath)
++	assert.Equal(t, "example.com", conf.serverNameOverride)
++	assert.Equal(t, 5*time.Second, conf.ConnectTimeout)
++	assert.Equal(t, defaultKeepAliveTime, conf.KeepAliveTime)
++	assert.Equal(t, defaultKeepAliveTimeout, conf.KeepAliveTimeout)
++}
 +
-+	s.Run("preserves every PK and timestamp across formats", func() {
-+		data, err := collect(ctx, segments, config, download)
-+		s.Require().NoError(err)
-+		s.Require().EqualValues(6, data.RowCount)
-+		s.Require().Len(data.Pks, 6)
-+		s.Require().Len(data.Tss, 6)
-+		type deletion struct {
-+			pk int64
-+			ts typeutil.Timestamp
-+		}
-+		got := make([]deletion, len(data.Pks))
-+		for i, pk := range data.Pks {
-+			got[i] = deletion{pk.GetValue().(int64), data.Tss[i]}
-+		}
-+		s.ElementsMatch([]deletion{
-+			{10, 100}, {10, 101}, {20, 200}, {30, 300}, {40, 400}, {50, 500},
-+		}, got)
-+	})
-+
-+	s.Run("skips zero-entry files without opening them", func() {
-+		data, err := collect(ctx, []*datapb.CompactionSegmentBinlogs{empty, {}}, config, download)
-+		s.Require().NoError(err)
-+		s.Zero(data.RowCount)
-+		s.Empty(data.Pks)
-+		s.Empty(data.Tss)
-+	})
-+
-+	s.Run("V1 failure discards V3 rows", func() {
-+		failure := errors.New("legacy download failed")
-+		failDownload := storage.WithDownloader(func(context.Context, []string) ([][]byte, error) {
-+			return nil, failure
-+		})
-+		data, err := collect(ctx, segments, config, failDownload)
-+		s.ErrorIs(err, failure)
-+		s.Nil(data)
-+	})
-+
-+	s.Run("missing V3 file fails the whole batch", func() {
-+		base := s.createBaseManifest(filepath.Join(cfg.RootPath, "insert_log/1/2/6"), cfg)
-+		manifest, err := packed.AddDeltaLogsToManifest(base, cfg, []packed.DeltaLogEntry{
-+			{Path: filepath.Join(cfg.RootPath, "delta_log/1/2/6/101"), NumEntries: 1},
-+		})
-+		s.Require().NoError(err)
-+		broken := []*datapb.CompactionSegmentBinlogs{legacy, first, {Manifest: manifest}}
-+		data, err := collect(ctx, broken, config, download)
-+		s.Error(err)
-+		s.Nil(data)
-+	})
-+
-+	s.Run("invalid V3 manifest fails the whole batch", func() {
-+		broken := []*datapb.CompactionSegmentBinlogs{legacy, first, {Manifest: "invalid"}}
-+		data, err := collect(ctx, broken, c
++func TestClientManager_GetConn_RebuildOnConfigChange(t *testing.T) {
++	lis, err := net.Listen("tcp", "127.0.0.1:0")
++	require.NoError(t, err)
++	s := grpc.NewServer()
++	defer s.Stop()
++	go func() {
++		_ = s.Serve(lis
 ```
 
 ---
 
-### Incident Patch 3: `1b825f65` (2026-12-17)
-**Commit Message**: fix: size compaction Bloom filters from surviving rows (#56584)
+### Incident Patch 2: `a5d4b282` (2026-12-18)
+**Commit Message**: enhance: Use system OpenSSL libraries and FIPS provider in Linux builds (#56805)
 
-issue: #56344
+Related to #55082 and the [image builder request on
+#56110](https://github.com/milvus-io/milvus/pull/56110#issuecomment-7207476759).
 
-## What changes
+Linux image builders can select their distribution's OpenSSL 3 libraries
+with `WITH_SSL=system`. With `MILVUS_FIPS_ENABLED=ON`, they also supply
+the OpenSSL provider and integrity configuration. This builds on #57065
+and keeps its separate s2n backend for S3 CRT.
 
-Mix previously deferred Blocked Bloom filter sizing only when it
-expected multiple outputs. A high-delete compaction can leave a small
-single output, and an underestimated plan can still split. In either
-case a writer could size its filter for every input row.
+| Build options | Native OpenSSL | FIPS provider | S3 CRT |
+| --- | --- | --- | --- |
+| Defaults | Conan 3.3.2 | Off | Standard s2n |
+| `MILVUS_FIPS_ENABLED=ON` | Conan 3.3.2 | Bundled 3.1.2 | s2n with
+private AWS-LC FIPS 4.0.0 |
+| `WITH_SSL=system` | System 3.x | Off | Standard s2n |
+| Both | System 3.x | System provider | Prebuilt s2n with private AWS-LC
+FIPS |
 
-DataCoord now enables `dataNode.compaction.enableDeferredBloomFilter` by
-default and passes the setting in `plan.JsonParams`. For V2 and V3, each
-enabled writer collects one hash per surviving key and sizes its Blocked
-Bloom filter when it serializes the segment's PK stats.
+## Building a system FIPS image
 
-- Mix uses the plan flag for both merge paths, including ForceMerge,
-regardless of the output estimate.
-- Sort and full BumpSchemaVersion rewrites honor the same flag. A V2
-writer closed without any writes skips stats generation.
-- Rotating a writer keeps uploader and storage version options local to
-that output.
+Start with a clean Linux build tree, `pkg-config` and the OpenSSL 3
+development package. Install a compatible FIPS s2n library and headers
+under `/usr` or specify a prefix as shown below.
 
-## Compatibility and cost
-
-The protobuf schema, output estimate, TEXT LOB policy and persisted
-stats format are unchanged. Basic Bloom filters retain input-based
-sizing. An omitted JSON flag decodes to false. Setting the flag to false
-on DataCoord d
-
-**File**: `configs/milvus.yaml` (modified, +1/-1)
-```diff
-@@ -1234,7 +1234,7 @@ dataNode:
-     useMergeSort: true # Whether to enable mergeSort mode when performing mixCompaction.
-     maxSegmentMergeSort: 30 # The maximum number of segments to be merged in mergeSort mode.
-     lobHoleRatioThreshold: 0.3 # The hole ratio threshold for TEXT column compaction. If hole_ratio >= threshold, rewrite LOB files; otherwise reuse existing LOB files.
--    enableDeferredBloomFilter: false # Enable deferred Bloom filter sizing for mix compactions estimated to produce multiple output segments. Read by DataCoord and passed to DataNode in the compaction plan. Single-output estimates use the existing path.
-+    enableDeferredBloomFilter: true # DataCoord reads this flag and passes it to DataNode via plan.JsonParams to size blocked Bloom filters from the rows written by Mix, Sort, and BumpSchemaVersion compactions.
-   text:
-     inlineThreshold: 65536 # TEXT values smaller than this threshold (in bytes) are stored inline instead of in LOB files.
-     maxLobFileBytes: 67108864 # Maximum size of a single LOB file for TEXT column storage (in bytes).
+```sh
+make install WITH_SSL=system MILVUS_FIPS_ENABLED=ON \
+    CONAN_EXTRA="-c:h user.s2n:prebuilt=/opt/s2n-fips"
 ```
 
-**File**: `internal/compaction/params.go` (modified, +1/-0)
+The [publi
+
+**File**: `DEVELOPMENT.md` (modified, +6/-0)
 ```diff
-@@ -55,6 +55,7 @@ func (p Params) MarshalLogObject(enc mlog.ObjectEncoder) error {
+@@ -44,6 +44,12 @@ make
+ 
+ The compiled binary will be at `bin/milvus`.
+ 
++On Linux, use `make install WITH_SSL=system` in a fresh build tree to use
++the distribution's OpenSSL 3 development package and shared libraries.
++If you also set `MILVUS_FIPS_ENABLED=ON`, supply a prebuilt s2n with private
++AWS-LC FIPS and its headers on the build host, plus the OpenSSL FIPS provider
++in the runtime image. See [System OpenSSL on Linux](docs/design-docs/design_docs/20261126-openssl-fips-provider.md#system-openssl-on-linux).
++
+ ## Building Milvus with Docker
+ 
+ Our official Milvus versions are releases as Docker images. To build Milvus Docker on your own, please follow [these instructions](https://github.com/milvus-io/milvus/blob/master/build/README.md).
+```
+
+**File**: `Makefile` (modified, +35/-9)
+```diff
+@@ -179,24 +179,38 @@ ifneq ($(filter ON on TRUE True true 1,$(WITH_GPU)),)
+     endif
+ endif
+ 
++ifneq ($(WITH_SSL),)
++ifneq ($(WITH_SSL)/$(OS),system/Linux)
++$(error WITH_SSL accepts system on Linux or can be left unset)
++endif
++# cgo uses the same OpenSSL prefix as the native dependency graph.
++system_openssl_dir := $(PWD)/cmake_build/conan/system-openssl
++override CGO_CPPFLAGS := -DMILVUS_SYSTEM_OPENSSL -I$(system_openssl_dir)/include $(CGO_CPPFLAGS)
++override CGO_LDFLAGS := -L$(system_openssl_dir)/lib $(CGO_LDFLAGS)
++export CGO_CPPFLAGS CGO_LDFLAGS
++endif
++
+ # All Go artifacts loaded into the same process must use the same snapshot.
+ # Go 1.26.10 resolves v1.0.0 to the certified v1.0.0-c2097c7c (CMVP #5247).
+ override GO_FIPS_SNAPSHOT := v1.0.0
++override fips_build_tag := $(if $(filter ON,$(MILVUS_FIPS_ENABLED)),milvus_fips)
+ ifeq ($(MILVUS_FIPS_ENABLED),ON)
+ ifneq ($(filter rpm,$(MAKECMDGOALS)),)
+ $(error MILVUS_FIPS_ENABLED=ON requires the Milvus container layout and is not supported by make rpm)
+-endif
+-ifneq ($(findstring ',$(MILVUS_GO_BUILD_TAGS))$(findstring ",$(MILVUS_GO_BUILD_TAGS)),)
+-$(error FIPS build tags must not contain literal quote characters)
+ endif
+ 	override GOFIPS140 := $(GO_FIPS_SNAPSHOT)
+ 	export GOFIPS140
+-	# Normalize custom tags and use Conan's librdkafka in FIPS builds.
++endif
++ifneq ($(strip $(fips_build_tag) $(WITH_SSL)),)
++ifneq ($(findstring ',$(MILVUS_GO_BUILD_TAGS))$(findstring ",$(MILVUS_GO_BUILD_TAGS)),)
++$(error Go build tags must not contain literal quote characters)
++endif
++	# The static Kafka client embeds its own OpenSSL. Use the shared librdkafka.
+ 	empty :=
+ 	space := $(empty) $(empty)
+ 	comma := ,
+-	fips_go_tags := $(subst $(comma), ,$(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag))
+-	override MILVUS_GO_BUILD_TAGS := $(subst $(space),$(comma),$(strip dynamic $(filter-out dynamic milvus_fips,$(fips_go_tags)) milvus_fips))
++	native_go_tags := $(subst $(comma), ,$(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag))
++	override MILVUS_GO_BUILD_TAGS := $(subst $(space),$(comma),$(strip dynamic $(filter-out dynamic $(fips_build_tag),$(native_go_tags)) $(fips_build_tag)))
+ else
+ 	MILVUS_GO_BUILD_TAGS := $(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag)
+ endif
+@@ -227,7 +241,10 @@ ifeq (${ENABLE_AZURE}, false)
+ endif
+ 
+ milvus: build-cpp print-build-info build-go build-pyudf-runtime-wheel
+-ifeq ($(MILVUS_FIPS_ENABLED),ON)
++ifneq ($(MAKECMDGOALS),build-go)
++build-go: | $(if $(WITH_SSL),build-cpp)
++endif
++ifeq ($(MILVUS_FIPS_ENABLED)/$(WITH_SSL),ON/)
+ milvus: build-fips-provider
+ 
+ .PHONY: build-fips-provider
+@@ -241,8 +258,12 @@ print-fips-go-module:
+ 	@printf '%s\n' "$$GOFIPS140"
+ 
+ build-go:
++ifeq ($(WITH_SSL),system)
++	@test -f "$(system_openssl_dir)/lib/libssl.so" && test -f "$(system_openssl_dir)/lib/libcrypto.so" || \
++		{ echo "Run make build-cpp WITH_SSL=system with the OpenSSL 3 development package installed" >&2; exit 1; }
++endif
+ 	@echo "Building Milvus ..."
+-	@source $(PWD)/scripts/setenv.sh && \
++	@source $(PWD)/scripts/setenv.sh --build && \
+ 		mkdir -p $(INSTALL_PATH) && go env -w CGO_ENABLED="1" && \
+ 		CGO_LDFLAGS="$(CGO_LDFLAGS)" CGO_CFLAGS="$(CGO_CFLAGS)" CGO_CXXFLAGS="$(CGO_CXXFLAGS)" GO111MODULE=on $(GO) build $(SERVER_COVERAGE_GO_FLAGS) -pgo=$(PGO_PATH)/default.pgo -ldflags="$(TSAN_GO_LDFLAGS) $(SONIC_PLUGIN_SYNC_LDFLAG) -r $${RPATH} -X '$(OBJPREFIX).BuildTags=$(BUILD_TAGS)' -X '$(OBJPREFIX).BuildTime=$(BUILD_TIME)' -X '$(OBJPREFIX).GitCommit=$(GIT_COMMIT)' -X '$(OBJPREFIX).GoVersion=$(GO_VERSION)' -X '$(OBJPREFIX).MilvusVersion=$(MILVUS_VERSION)'" \
+ 		-tags "$(MILVUS_GO_BUILD_TAGS)" -o $(INSTALL_PATH)/milvus $(PWD)/cmd/main.go 1>/dev/null
+@@ -363,6 +384,11 @@ verifiers: build-cpp getdeps cppcheck rustcheck fmt static-check
+ ifeq ($(OS),Linux)
+ 	@echo "Compiling and linking the FIPS package tests"
+ 	@cd pkg && CGO_ENABLED=1 GOFIPS140=$(GO_FIPS_SNAPSHOT) $(GO) test -tags=milvus_fips -c -o /dev/null ./util/fips
++	@if pkg-config --exists 'libssl >= 3' 'libssl < 4'; then \
++		bash "$(PWD)/scripts/test_system_openssl_build.sh" && \
++		cd pkg && CGO_ENABLED=1 CGO_CPPFLAGS="-DMILVUS_SYSTEM_OPENSSL $(CGO_CPPFLAGS)" GOFIPS140=$(GO_FIPS_SNAPSHOT) \
++			$(GO) test -tags=milvus_fips -count=1 ./util/fips; \
++	else echo "Skipping system OpenSSL test: Linux OpenSSL 3 development package unavailable"; fi
+ endif
+ 
+ # Build various components locally.
+@@ -707,7 +733,7 @@ rpm: install
+ 	@cp -r lib ~/rpmbuild/BUILD/
+ 	@cp -r configs ~/rpmbuild/BUILD/
+ 	@cp -r build/rpm/services ~/rpmbuild/BUILD/
+-	@QA_RPATHS="$$[ 0x001|0x0002|0x0020 ]" rpmbuild $(if $(wildcard $(LIBRARY_PATH)/libsvs_runtime.so),--with,--without) svs -ba ./build/rpm/milvus.spec
++	@QA_RPATHS="$$[ 0x001|0x0002|0x0020 ]" rpmbuild $(if $(filter system,$(WITH_SSL)),--with system_openssl) $(if $(wildcard $(LIBRARY_PATH)/libsvs_runtime.so),--with,--without) svs -ba ./build/rpm/milvus.spec
+ 
+ generate-mockery-types: getdeps
+ 	# MixCoord
+```
+
+**File**: `build/deb/build_deb.sh` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ #!/bin/bash
+ 
+-if [[ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]]; then
++if [[ -e /milvus/configs/ssl/fipsmodule-validated.cnf || -e /milvus/lib/milvus-system-fips ]]; then
+     echo "FIPS requires the Milvus container layout and is unavailable for Debian packages" >&2
+     exit 1
+ fi
+```
+
+**File**: `build/docker/builder/cpu/amazonlinux2023/Dockerfile` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ ARG TARGETARCH
+ 
+ RUN dnf install -y wget g++ gcc gcc-gfortran gdb libatomic libstdc++-static ninja-build git make zip unzip tar which \
+     autoconf automake perl-FindBin texinfo \
+-    pkg-config libuuid-devel libaio perl-IPC-Cmd perl-Digest-SHA libasan tzdata && \
++    pkg-config openssl-devel libuuid-devel libaio perl-IPC-Cmd perl-Digest-SHA libasan tzdata && \
+     rm -rf /var/cache/yum/*
+ 
+ COPY --from=uv /uv /usr/local/bin/uv
+```
+
+**File**: `build/docker/builder/cpu/rockylinux9/Dockerfile` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ RUN dnf install -y dnf-plugins-core epel-release && \
+     dnf install -y \
+         wget g++ gcc gcc-gfortran gdb libatomic libstdc++-static ninja-build git make zip unzip tar which \
+         autoconf automake perl-FindBin texinfo ccache \
+-        pkg-config libuuid-devel libaio libaio-devel perl-IPC-Cmd perl-Digest-SHA \
++        pkg-config openssl-devel libuuid-devel libaio libaio-devel perl-IPC-Cmd perl-Digest-SHA \
+         libasan tzdata libtool && \
+     rm -rf /var/cache/dnf/*
+ 
+```
+
+**File**: `build/docker/milvus/amazonlinux2023/Dockerfile` (modified, +16/-8)
+```diff
+@@ -25,8 +25,8 @@ ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python
+ ENV UV_PYTHON_BIN_DIR=/usr/local/bin
+ ENV PYTHON=python3.12
+ 
+-RUN yum install -y wget libgomp libaio libatomic tzdata && \
+-    yum upgrade -y openssl openssl-libs curl tar zlib glibc && \
++RUN yum install -y wget libgomp libaio libatomic tzdata openssl shadow-utils && \
++    yum upgrade -y openssl-libs curl tar zlib glibc && \
+     rm -rf /var/cache/yum/*
+ 
+ RUN uv --no-cache python install 3.12.13 && \
+@@ -61,14 +61,22 @@ ENV MALLOC_CONF=background_thread:true
+ ENV OPENBLAS_NUM_THREADS=1
+ ENV OPENSSL_MODULES=/milvus/lib/ossl-modules
+ 
+-# FIPS builds ship a configuration generated by the matching OpenSSL tool.
+-# Generate fipsmodule.cnf here for ordinary builds.
+-# FIPS activation is handled programmatically at startup — no OPENSSL_CONF needed.
++# Use the distribution's module directory with system OpenSSL. Only bundled
++# builds ship providers, with a precomputed integrity file for FIPS builds.
+ USER milvus:milvus
+-RUN if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
+-        test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++RUN if [ -e /milvus/lib/libcrypto.so.3 ]; then \
++        test -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/milvus-system-fips && \
++        if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
++            test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++        else \
++            openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        fi; \
+     else \
+-        openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        test ! -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/ossl-modules && \
++        deps=$(LC_ALL=C ldd /milvus/bin/milvus 2>&1) && \
++        echo "$deps" | awk '/lib(ssl|crypto)\.so\.3 => \// {n++} /OPENSSL_.*not found/ {print; bad=1} END {exit n != 2 || bad}' && \
++        { test ! -e /milvus/lib/milvus-system-fips || echo "$deps" | grep -F 'libs2n.so.1 => /milvus/lib/libs2n.so.1 '; } && \
++        ln -s "$(openssl info -modulesdir)" /milvus/lib/ossl-modules; \
+     fi
+ 
+ # protobuf 5.x RepeatedField adds container annotations that trigger ASAN
+```
+
+**File**: `build/docker/milvus/gpu/ubuntu22.04/Dockerfile` (modified, +14/-6)
+```diff
+@@ -53,14 +53,22 @@ ENV MALLOC_CONF=background_thread:true
+ ENV OPENBLAS_NUM_THREADS=1
+ ENV OPENSSL_MODULES=/milvus/lib/ossl-modules
+ 
+-# FIPS builds ship a configuration generated by the matching OpenSSL tool.
+-# Generate fipsmodule.cnf here for ordinary builds.
+-# FIPS activation is handled programmatically at startup — no OPENSSL_CONF needed.
++# Use the distribution's module directory with system OpenSSL. Only bundled
++# builds ship providers, with a precomputed integrity file for FIPS builds.
+ USER milvus:milvus
+-RUN if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
+-        test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++RUN if [ -e /milvus/lib/libcrypto.so.3 ]; then \
++        test -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/milvus-system-fips && \
++        if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
++            test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++        else \
++            openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        fi; \
+     else \
+-        openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        test ! -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/ossl-modules && \
++        deps=$(LC_ALL=C ldd /milvus/bin/milvus 2>&1) && \
++        echo "$deps" | awk '/lib(ssl|crypto)\.so\.3 => \// {n++} /OPENSSL_.*not found/ {print; bad=1} END {exit n != 2 || bad}' && \
++        { test ! -e /milvus/lib/milvus-system-fips || echo "$deps" | grep -F 'libs2n.so.1 => /milvus/lib/libs2n.so.1 '; } && \
++        ln -s "$(openssl info -modulesdir)" /milvus/lib/ossl-modules; \
+     fi
+ 
+ # Run as milvus by default; downstream images may select another user at build time.
+```
+
+**File**: `build/docker/milvus/rockylinux9/Dockerfile` (modified, +14/-6)
+```diff
+@@ -63,14 +63,22 @@ ENV MALLOC_CONF=background_thread:true
+ ENV OPENBLAS_NUM_THREADS=1
+ ENV OPENSSL_MODULES=/milvus/lib/ossl-modules
+ 
+-# FIPS builds ship a configuration generated by the matching OpenSSL tool.
+-# Generate fipsmodule.cnf here for ordinary builds.
+-# FIPS activation is handled programmatically at startup — no OPENSSL_CONF needed.
++# Use the distribution's module directory with system OpenSSL. Only bundled
++# builds ship providers, with a precomputed integrity file for FIPS builds.
+ USER milvus:milvus
+-RUN if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
+-        test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++RUN if [ -e /milvus/lib/libcrypto.so.3 ]; then \
++        test -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/milvus-system-fips && \
++        if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
++            test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
++        else \
++            openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        fi; \
+     else \
+-        openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
++        test ! -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/ossl-modules && \
++        deps=$(LC_ALL=C ldd /milvus/bin/milvus 2>&1) && \
++        echo "$deps" | awk '/lib(ssl|crypto)\.so\.3 => \// {n++} /OPENSSL_.*not found/ {print; bad=1} END {exit n != 2 || bad}' && \
++        { test ! -e /milvus/lib/milvus-system-fips || echo "$deps" | grep -F 'libs2n.so.1 => /milvus/lib/libs2n.so.1 '; } && \
++        ln -s "$(openssl info -modulesdir)" /milvus/lib/ossl-modules; \
+     fi
+ 
+ # protobuf 5.x RepeatedField adds container annotations that trigger ASAN
+```
+
+---
+
+### Incident Patch 3: `28516b6a` (2026-12-18)
+**Commit Message**: fix: fail fast when Flush response misses the collection map entries (#56731)
+
+issue: #56730
+
+## Summary
+
+`Client.Flush` builds the `FlushTask` with plain Go map lookups over the
+response maps:
+
+```go
+segmentIDs:   resp.GetCollSegIDs()[collectionName].GetData(),
+flusheSegIDs: resp.GetFlushCollSegIDs()[collectionName].GetData(),
+flushTs:      resp.GetCollFlushTs()[collectionName],
+```
+
+If a successful Flush response misses the requested collection in
+`CollSegIDs` / `FlushCollSegIDs` / `CollFlushTs`, the zero-value
+fallbacks silently produce empty segment IDs and `flushTs == 0`. `Await`
+then polls `GetFlushState` with nothing to watch; the server reports
+`flushed=true` immediately for empty segment IDs plus `flushTs 0`
+(`internal/datacoord/services.go` `GetFlushState`), so the caller
+receives a successful flush for data that was never flushed.
+
+## Change
+
+Before constructing the `FlushTask`, verify each map contains an entry
+for the requested collection; otherwise return an error naming the
+missing entry (fail fast instead of a fabricated flush guarantee).
+
+## Test
+
+New suite case `TestFlush/response missing collection map entries`:
+- feeds a healthy `FlushResponse` with empty respon
+
+**File**: `client/internal/merr/merr.go` (modified, +12/-0)
+```diff
+@@ -312,6 +312,18 @@ func WrapErrServiceInternal(reason string, messages ...string) error {
+ 	return cloneWithMessage(ErrServiceInternal, message)
  }
  
- type Params struct {
-+	// DataCoord snapshots this flag for Mix, Sort, and BumpSchemaVersion writers. An omitted field decodes to false.
- 	EnableDeferredBloomFilter bool                   `json:"enable_deferred_bloom_filter,omitempty"`
- 	StorageVersion            int64                  `json:"storage_version,omitempty"`
- 	StorageFormat             string                 `json:"storage_format,omitempty"`
-```
-
-**File**: `internal/compaction/params_test.go` (modified, +12/-0)
-```diff
-@@ -201,11 +201,23 @@ func TestDeferredBloomFilterPlanParams(t *testing.T) {
- 	pt := paramtable.Get()
- 	key := pt.DataNodeCfg.EnableDeferredBloomFilter.Key
- 	defer pt.Reset(key)
-+	pt.Reset(key)
-+	defaultPlan, err := GenerateJSONParams(nil)
-+	require.NoError(t, err)
-+	assert.Contains(t, defaultPlan, `"enable_deferred_bloom_filter":true`)
-+	var legacy struct {
-+		StorageVersion int64 `json:"storage_version"`
++// WrapErrServiceInternalMsg formats the reason with fmt.Sprintf, unlike
++// WrapErrServiceInternal which appends the reason verbatim. With no args the
++// format is used verbatim, so a '%' in dynamic content is not misinterpreted
++// as a printf verb.
++func WrapErrServiceInternalMsg(format string, args ...any) error {
++	message := ErrServiceInternal.message + ": " + format
++	if len(args) > 0 {
++		message = fmt.Sprintf(message, args...)
 +	}
-+	require.NoError(t, json.Unmarshal([]byte(defaultPlan), &legacy))
-+	assert.Equal(t, GenParams().StorageVersion, legacy.StorageVersion)
- 	for _, enabled := range []bool{false, true} {
- 		t.Run(strconv.FormatBool(enabled), func(t *testing.T) {
- 			require.NoError(t, pt.Save(key, strconv.FormatBool(enabled)))
- 			payload, err := GenerateJSONParams(nil)
- 			require.NoError(t, err)
-+			if !enabled {
-+				assert.NotContains(t, payload, "enable_deferred_bloom_filter")
-+			}
- 			require.NoError(t, pt.Save(key, strconv.FormatBool(!enabled)))
- 			params, err := ParseParamsFromJSON(payload)
- 			require.NoError(t, err)
-```
-
-**File**: `internal/datanode/compactor/bump_schema_version_compactor.go` (modified, +1/-0)
-```diff
-@@ -719,6 +719,7 @@ func (t *bumpSchemaVersionCompactionTask) runFullSchemaRewrite(existingFields ma
- 		storage.WithCollectionID(collectionID),
- 		storage.WithUseLoonFFI(t.compactionParams.UseLoonFFI),
- 	}
-+	writerOpts = withDeferredBloomFilter(writerOpts, t.compactionParams.EnableDeferredBloomFilter, t.plan.GetTotalRows())
- 	if t.lobContext != nil && t.lobContext.ShouldRewriteAnyField() {
- 		lobBasePath := storage.SegmentPartitionBasePath(
- 			t.compactionParams.StorageConfig.GetRootPath(), collectionID, segment.GetPartitionID())
-```
-
-**File**: `internal/datanode/compactor/bump_schema_version_compactor_test.go` (modified, +31/-14)
-```diff
-@@ -191,7 +191,8 @@ func (s *BumpSchemaVersionCompactionTaskSuite) setupTest() {
- 	if err != nil {
- 		panic(err)
- 	}
--	compactionParams := compaction.GenParams()
-+	compactionParams, err := compaction.ParseParamsFromJSON(plan.GetJsonParams())
-+	s.Require().NoError(err)
- 	compactionParams.StorageVersion = storage.StorageV3
- 	s.task = NewBumpSchemaVersionCompactionTask(context.Background(), cm, plan, compactionParams)
- }
-@@ -1179,6 +1180,30 @@ func (s *BumpSchemaVersionCompactionTaskSuite) TestFullRewriteNormalizesCommitTi
- 	s.Equal([]int64{5000, 5000, 5000}, writer.writtenTimestamp)
- }
- 
-+func (s *BumpSchemaVersionCompactionTaskSuite) TestFullRewriteDeferredBloomFilterAfterTTL() {
-+	s.testFullRewriteBloomFilterAfterTTL(true)
++	return cloneWithMessage(ErrServiceInternal, message)
 +}
 +
-+func (s *BumpSchemaVersionCompactionTaskSuite) TestFullRewriteDisabledDeferredBloomFilterAfterTTL() {
-+	setupPlanWithDeferredBloomFilterDisabled(s.T(), s.setupTest)
-+	s.testFullRewriteBloomFilterAfterTTL(false)
-+}
-+
-+func (s *BumpSchemaVersionCompactionTaskSuite) testFullRewriteBloomFilterAfterTTL(enabled bool) {
-+	s.prepareBumpSchemaVersionCompactionWithDroppedField()
-+	s.Require().Equal(enabled, s.task.compactionParams.EnableDeferredBloomFilter)
-+	s.task.plan.CollectionTtl = int64(time.Hour)
-+	s.task.currentTime = getMilvusBirthday().Add(2 * time.Hour)
-+	expectPkStatsCollector(s.T(), s.task.plan.GetTotalRows(), enabled)
-+	result, err := s.task.Compact()
-+	s.Require().NoError(err)
-+	s.Require().Len(result.GetSegments(), 1)
-+	segment := result.GetSegments()[0]
-+	s.Zero(segment.GetNumOfRows())
-+	s.Empty(segment.GetManifest())
-+	s.Zero(segment.GetStats().GetStatsBinlogSize())
-+}
-+
- func (s *BumpSchemaVersionCompactionTaskSuite) TestFullRewriteAddsWriterStatsToManifest() {
- 	s.prepareBumpSchemaVersionCompactionWithDroppedField()
- 	newSegmentID := s.task.plan.GetPreAllocatedSegmentIDs().GetBegin()
-@@ -1860,20 +1885,12 @@ func (s *BumpSchemaVersionCompactionTaskSuite) TestBumpSchemaVersionCompactionEm
- func (s *BumpSchemaVersionCompactionTaskSuite) TestBumpSchemaVersionCompactionRejectsNonV3Segment() {
- 	s.prepareBumpSchemaVersionCompaction()
- 
--	s.task.plan.SegmentBinlogs = []*datapb.CompactionSegmentBinlogs{
--		{
--			CollectionID:   1,
--			PartitionID:    1,
--			SegmentID:      100,
--			FieldBinlogs:   []*datapb.FieldBinlog{}, // Empty field binlogs
--			InsertChannel:  "test_channel",
--			StorageVersion: storage.StorageV2,
--		},
--	}
-+	s.Require().NoError(s.task.preCompact())
-+	s.task.plan.SegmentBinlogs[0].StorageVersion = storage.StorageV2
- 
--	_, err := s.task.Compact()
--	s.Error(err)
--	s.Contains(err.Error(), "requires a StorageV3 segment with manifest")
-+	err := s.task.preCompact()
-+	s.Require().ErrorIs(err, merr.ErrServiceInternal)
-+	s.ErrorContains(err, "requires a StorageV3 segment with manifest")
+ func WrapErrServiceUnimplemented(reason string, messages ...string) error {
+ 	return withDetails(ErrServiceUnimplemented, "reason", reason, messages...)
  }
- 
- func (s *BumpSchemaVersionCompactionTaskSuite) TestBumpSchemaVersionCompactionMultipleSegments() {
 ```
 
-**File**: `internal/datanode/compactor/mix_compactor.go` (modified, +1/-7)
+**File**: `client/milvusclient/maintenance.go` (modified, +16/-0)
 ```diff
-@@ -176,13 +176,7 @@ func (t *mixCompactionTask) buildWriterOptions(ctx context.Context) []storage.Rw
- 		storage.WithUseLoonFFI(t.compactionParams.UseLoonFFI),
- 		storage.WithWriterFormat(t.compactionParams.GetStorageFormat()),
- 	}
--	// Enable deferred sizing only when multiple outputs are expected to avoid hash caching overhead for single-output compactions.
--	// An inaccurate estimate affects memory usage, not correctness.
--	if t.compactionParams.EnableDeferredBloomFilter && t.estimatedOutputSegmentCount > 1 {
--		pkStatsConfig := storage.DefaultPkStatsConfig(t.maxRows)
--		pkStatsConfig.UseDeferredBloomFilter = true
--		writerOpts = append(writerOpts, storage.WithPkStatsConfig(pkStatsConfig))
--	}
-+	writerOpts = withDeferredBloomFilter(writerOpts, t.compactionParams.EnableDeferredBloomFilter, t.maxRows)
- 
- 	if t.lobContext != nil && t.lobContext.ShouldRewriteAnyField() {
- 		// LOB base path at partition level, sharing the manifest root rule so
-```
-
-**File**: `internal/datanode/compactor/mix_compactor_bench_test.go` (modified, +1/-1)
-```diff
-@@ -223,7 +223,7 @@ func benchmarkMixBloomSizing(b *testing.B, config bloomSizingBenchConfig) {
- 	} else {
- 		require.Greater(b, len(result.GetSegments()), 1, "fixture must exercise output rotation")
- 	}
--	deferred := params.EnableDeferredBloomFilter && task.estimatedOutputSegmentCount > 1
-+	deferred := params.EnableDeferredBloomFilter
- 	fp := pt.CommonCfg.MaxBloomFalsePositive.GetAsFloat()
- 	var outputRows, bfBytes, idealBytes int64
- 	for _, seg := range result.GetSegments() {
-```
-
-**File**: `internal/datanode/compactor/mix_compactor_storage_v2_test.go` (modified, +22/-15)
-```diff
-@@ -210,26 +210,31 @@ func (s *MixCompactionTaskStorageV2Suite) TestCompactDupPK_V2ToV2Format() {
- 	s.Empty(segment.Deltalogs)
- }
- 
--// TestCompactKeepsInputSizedBloomFilterForSingleOutput deletes most input rows, so the output segment has far fewer rows than
--// the input. A single-output estimate must retain the existing BF sizing even when deferred sizing is enabled.
--func (s *MixCompactionTaskStorageV2Suite) TestCompactKeepsInputSizedBloomFilterForSingleOutput() {
--	s.testCompactSingleOutputBloomFilter(storage.StorageV2, false)
-+// After high deletes, a single blocked Bloom filter is sized to the surviving rows.
-+func (s *MixCompactionTaskStorageV2Suite) TestCompactSizesBloomFilterForSingleOutput() {
-+	s.testCompactSingleOutputBloomFilter(storage.StorageV2, false, bloomfilter.BlockedBF)
- }
- 
--func (s *MixCompactionTaskStorageV2Suite) TestCompactKeepsInputSizedBloomFilterForSingleOutputV3() {
--	s.testCompactSingleOutputBloomFilter(storage.StorageV3, false)
-+func (s *MixCompactionTaskStorageV2Suite) TestCompactSizesBloomFilterForSingleOutputV3() {
-+	s.testCompactSingleOutputBloomFilter(storage.StorageV3, false, bloomfilter.BlockedBF)
-+}
-+
-+func (s *MixCompactionTaskStorageV2Suite) TestCompactKeepsInputSizedBasicBloomFilter() {
-+	s.testCompactSingleOutputBloomFilter(storage.StorageV2, false, bloomfilter.BasicBF)
- }
- 
- func (s *MixCompactionTaskStorageV2Suite) TestCompactOverestimatedBloomFilterOutputs() {
--	s.testCompactSingleOutputBloomFilter(storage.StorageV2, true)
-+	s.testCompactSingleOutputBloomFilter(storage.StorageV2, true, bloomfilter.BlockedBF)
- }
- 
- func (s *MixCompactionTaskStorageV2Suite) TestCompactOverestimatedBloomFilterOutputsV3() {
--	s.testCompactSingleOutputBloomFilter(storage.StorageV3, true)
-+	s.testCompactSingleOutputBloomFilter(storage.StorageV3, true, bloomfilter.BlockedBF)
- }
- 
--func (s *MixCompactionTaskStorageV2Suite) testCompactSingleOutputBloomFilter(version int64, overestimate bool) {
-+func (s *MixCompactionTaskStorageV2Suite) testCompactSingleOutputBloomFilter(version int64, overestimate bool, bfType bloomfilter.BFType) {
- 	pt := paramtable.Get()
-+	s.Require().NoError(pt.Save(pt.CommonCfg.BloomFilterType.Key, bfType.String()))
-+	defer pt.Reset(pt.CommonCfg.BloomFilterType.Key)
- 	// Deliberately disagree with the plan to verify the local setting is ignored.
- 	s.Require().NoError(pt.Save(pt.DataNodeCfg.EnableDeferredBloomFilter.Key, "false"))
- 	defer pt.Reset(pt.DataNodeCfg.EnableDeferredBloomFilter.Key)
-@@ -308,15 +313,17 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSingleOutputBloomFilter(ver
- 	}
- 	stats := s.readOutputPkStats(result.GetSegments()[0], statsBlobs, version)
- 	fp := paramtable.Get().CommonCfg.MaxBloomFalsePositive.GetAsFloat()
--	inputRows := int64(len(segments) * rowsPerSegment)
--	expectedRows := inputRows
- 	if overestimate {
- 		s.Greater(s.task.estimatedOutputSegmentCount, int64(1))
--		expectedRows = outputRows
- 	} else {
- 		s.LessOrEqual(s.task.estimatedOutputSegmentCount, int64(1))
- 	}
--	s.Equal(bloomfilter.NewBloomFilterWithType(uint(expectedRows), fp, bloomfilter.BlockBFName).Cap(), stats.BF.Cap())
-+	expectedRows := uint(outputRows)
-+	if bfType == bloomfilter.BasicBF {
-+		expectedRows = uint(len(segments) * rowsPerSegment)
-+	}
-+	s.Equal(bfType, stats.BFType)
-+	s.Equal(bloomfilter.NewBloomFilterWithType(expectedRows, fp, bfType.String()).Cap(), stats.BF.Cap())
- 	for _, segID := range segments {
- 		for i := int64(deletedPerSegment); i < rowsPerSegment; i++ {
- 			var key [8]byte
-@@ -421,8 +428,9 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSizesBloomFilterPerOutputSe
- 		s.Require().Equal(rows[i], segment.GetNumOfRows())
- 		totalRows += segment.GetNumOfRows()
- 		stats := s.readOutputPkStats(segment, statsBlobs, version)
-+		s.Equal(bloomfilter.BlockedBF, stats.BFType)
- 		expectedRows := uint(inputRows)
--		if enabled && !underestimate {
-+		if enabled {
- 			expectedRows = uint(rows[i])
- 			s.Less(stats.BF.Cap(), bloomfilter.NewBloomFilterWithType(inputRows, fp, bloomfilter.BlockBFName).Cap())
+@@ -376,6 +376,22 @@ func (c *Client) Flush(ctx context.Context, option FlushOption, callOptions ...g
+ 			return err
  		}
-@@ -476,7 +484,6 @@ func (s *MixCompactionTaskStorageV2Suite) readOutputPkStats(
- 	stats, err := storage.DeserializeStats([]*storage.Blob{{Value: blob}})
- 	s.Require().NoError(err)
- 	s.Require().Len(stats, 1)
--	s.Equal(bloomfilter.BlockedBF, stats[0].BFType)
- 	return stats[0]
- }
+ 
++		// A successful Flush response must carry an entry per requested
++		// collection. If the collection is missing, the zero-value fallbacks
++		// (empty segment IDs, flushTs == 0) would make Await poll GetFlushState
++		// with nothing to watch; the server then reports flushed immediately,
++		// fabricating a flush guarantee for data that was never flushed. Fail
++		// fast instead of silently degrading the wait.
++		if _, ok := resp.GetCollSegIDs()[collectionName]; !ok {
++			return merr.WrapErrServiceInternalMsg("flush response missing segment IDs entry for collection %s", collectionName)
++		}
++		if _, ok := resp.GetFlushCollSegIDs()[collectionName]; !ok {
++			return merr.WrapErrServiceInternalMsg("flush response missing flushed segment IDs entry for collection %s", collectionName)
++		}
++		if _, ok := resp.GetCollFlushTs()[collectionName]; !ok {
++			return merr.WrapErrServiceInternalMsg("flush response missing flush timestamp entry for collection %s", collectionName)
++		}
++
+ 		task = &FlushTask{
+ 			client:             c,
+ 			collectionName:     collectionName,
+```
+
+**File**: `client/milvusclient/maintenance_test.go` (modified, +42/-0)
+```diff
+@@ -265,6 +265,9 @@ func (s *MaintenanceSuite) TestFlush() {
+ 				CollSegIDs: map[string]*schemapb.LongArray{
+ 					collectionName: {Data: []int64{1, 2, 3}},
+ 				},
++				FlushCollSegIDs: map[string]*schemapb.LongArray{
++					collectionName: {Data: []int64{1}},
++				},
+ 				CollFlushTs: map[string]uint64{collectionName: 321},
+ 			}, nil
+ 		}).Once()
+@@ -304,6 +307,45 @@ func (s *MaintenanceSuite) TestFlush() {
+ 		}
+ 	})
+ 
++	// A healthy Flush response that is missing the collection keys in
++	// CollSegIDs/FlushCollSegIDs/CollFlushTs must not silently degrade to an
++	// empty watch list (no segment IDs, flushTs == 0): that would make Await
++	// poll GetFlushState with nothing to watch and the server would report
++	// flushed immediately, fabricating a flush guarantee for data that was
++	// never flushed. Flush must fail fast instead.
++	s.Run("response missing collection map entries", func() {
++		collectionName := fmt.Sprintf("coll_%s", s.randString(6))
++
++		s.mock.EXPECT().Flush(mock.Anything, mock.Anything).RunAndReturn(func(ctx context.Context, fr *milvuspb.FlushRequest) (*milvuspb.FlushResponse, error) {
++			return &milvuspb.FlushResponse{
++				Status: merr.Success(),
++				// healthy status, but maps do not contain the collection
++				CollSegIDs:      map[string]*schemapb.LongArray{},
++				FlushCollSegIDs: map[string]*schemapb.LongArray{},
++				CollFlushTs:     map[string]uint64{},
++			}, nil
++		}).Once()
++
++		// GetFlushState must never be reached: register an expectation that
++		// fails the test if Await polls it. The deferred Unset scopes the
++		// expectation to this subtest — s.mock is shared across the suite, so
++		// a lingering fail-if-invoked expectation would break later tests.
++		// Save the call and defer Unset on the saved instance: a deferred
++		// s.mock.EXPECT() chain would register a fresh bare expectation at
++		// defer-statement evaluation time, relying on Unset's remove-all
++		// matching semantics to clean it up.
++		getFlushStateCall := s.mock.EXPECT().GetFlushState(mock.Anything, mock.Anything).
++			RunAndReturn(func(ctx context.Context, gfsr *milvuspb.GetFlushStateRequest) (*milvuspb.GetFlushStateResponse, error) {
++				s.FailNow("GetFlushState should not be called when Flush response misses the collection map entries")
++				return nil, nil
++			}).Maybe()
++		defer getFlushStateCall.Unset()
++
++		_, err := s.client.Flush(ctx, NewFlushOption(collectionName))
++		s.Error(err)
++		s.ErrorContains(err, collectionName)
++	})
++
+ 	s.Run("failure", func() {
+ 		collectionName := fmt.Sprintf("coll_%s", s.randString(6))
  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57093** (2026-12-18): enhance: [hotfix-2.6.28] relax read queue wait limit for single-live-replica channels (@bigsheeper)
-- **PR #57092** (2026-12-18): enhance: [hotfix-3.0.8] relax read queue wait limit for single-live-replica channels (@bigsheeper)
-- **PR #57091** (closed): test: fix Storage V3 segment ID assertion after drop_collection_field (@zhuwenxing)
-- **PR #57084** (2026-12-18): test: reuse the PyMilvus connection per pytest worker in REST suites (@zhikunyao)
-- **PR #57078** (closed): feat: store PartitionID in PKEntry and verify single-partition deletes on write path (@bigsheeper)
-- **PR #57046** (2026-12-17): test: Pass request usage in the slow query test (@congqixia)
+- **PR #57120** (closed): fix: list clients again when they resume after the info TTL (@AyusK4)
+- **PR #57111** (closed): fix: read zilliz model client config case-insensitively and make its timeouts configurable (@xiaofan-luan)
+- **PR #57107** (2026-12-18): fix: zilliz model client connect timeout, TLS config keys and configurable timeouts (@xiaofan-luan)
+- **PR #57104** (2026-12-18): enhance: [cp3.0] replace shared CGO Future cancellation monitoring with context callbacks (@sijie-ni-0214)
+- **PR #57101** (2026-12-18): enhance: use merr.Combine in import v3 failedHandler and gate CMEK import test stages (@xaxys)
+- **PR #57097** (2026-12-18): enhance: [3.0] parallelize import v3 checker and add event-driven dispatch (@xaxys)
 
 ---
 
@@ -2568,32 +2297,63 @@ on DataCoord d
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. accept only remote storage_type and gate server identity for External Tables
+## X. zilliz model client connect timeout, TLS config keys and configurable timeouts
 
 **RULE**:
-When implementing operations in `configs/milvus.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/util/function/models/zilliz/zilliz_client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `53395fb1`: accept only remote storage_type and gate server identity for External Tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d0bff87a`: zilliz model client connect timeout, TLS config keys and configurable timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `configs/milvus.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/util/function/models/zilliz/zilliz_client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    # Whether External Tables may read with the cloud identity of the Milvus components that open their files:
-    # extfs.use_iam=true, extfs.role_arn or extfs.gcp_target_service_account without a credential Broker.
-    # When false, an External Table uses access keys or a Broker listed in credentialBrokerAllowedEndpoints.
-    # Restart all components after changing this value. It cannot be changed through the management API.
-    allowExternalTableServerIdentity: false
+	"strings"
+	"golang.org/x/time/rate"
+const (
+	// defaultConnectTimeout bounds one connection attempt: DNS, TCP, TLS and the
+	// HTTP/2 preface exchange. The model service sits across the network behind
+	// TLS, so this is far above the 200ms the internal gRPC clients use, and
+	// matches the Go SDK.
+	defaultConnectTimeout = 3 * time.Second
+	// defaultKeepAliveTime is the idle interval between keepalive pings. It stays
+	// well below cloud load balancer idle timeouts, which are minutes long.
+	defaultKeepAliveTime = 30 * time.Second
+	// defaultKeepAliveTimeout is how long to wait for a ping ack before the
+	// connection is considered dead. It matches the Go SDK and the Milvus servers.
+	defaultKeepAliveTimeout = 10 * time.Second
+)
+
+	// ConnectTimeout bounds each connection attempt of the shared connection. It
+	// does not bound requests: each request keeps its own deadline.
+	ConnectTimeout   time.Duration
+	KeepAliveTime    time.Duration
+	KeepAliveTimeout time.Duration
+		ConnectTimeout:     defaultConnectTimeout,
+		KeepAliveTime:      defaultKeepAliveTime,
+		KeepAliveTimeout:   defaultKeepAliveTimeout,
+// loadConfig builds the client config from the function.models.zilliz.* group.
+// T
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	Timeout            time.Duration
+	KeepAliveTime      time.Duration
+		Timeout:            10 * time.Second,
+		KeepAliveTime:      30 * time.Second,
+func loadConfig(config map[string]string) (*clientConfig, error) {
+	enableTLSStr := config["enableTLS"]
+		caPemPath := config["certFile"]
+		serverNameOverride := config["serverNameOverride"]
+		return defaultClientConfig(endpoint, enableTLS, caPemPath, serverNameOverride), nil
+	return defaultClientConfig(endpoint, enableTLS, "", ""), nil
+		if clientConf.endpoint != m.config.endpoint {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `53395fb1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d0bff87a` are properly handled with clean fallback behavior.

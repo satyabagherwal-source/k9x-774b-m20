@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T10:48:25.996Z",
-  "total_records": 4453,
+  "last_updated": "2026-12-19T11:08:56.917Z",
+  "total_records": 4454,
   "domains": {
     "A": {
       "total": 51,
@@ -3959,7 +3959,7 @@
       ]
     },
     "J": {
-      "total": 97,
+      "total": 98,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4057,7 +4057,8 @@
         "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-learnings-core-invariants",
         "DOM-J-5F427B09",
         "DOM-J-F4F39A13",
-        "DOM-J-73C9EE62"
+        "DOM-J-73C9EE62",
+        "DOM-J-9DB94ED8"
       ]
     },
     "K": {
@@ -14858,8 +14859,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-research-knowledge-intelligence-openai-gpt-oss-120b-core-.md",
       "repository": "openai/gpt-oss-120b",
-      "content_hash": "52de19625dfb638fccbde7b46357b6d23aa64ae262ff57438a18c78500c85a39",
-      "created_at": "2026-12-13T21:35:17.890Z"
+      "content_hash": "9f3776d88d9a26abade5f499fac039283aa1718418871e6fdfad366476977995",
+      "created_at": "2026-12-19T11:08:02.149Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants",
@@ -14969,8 +14970,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-learnings-research-knowledge-intelligence-hf-openai-gpt-o.md",
       "repository": "hf-openai-gpt-oss-120b-learnings",
-      "content_hash": "ccf4d49f644897c2e3ae9a1bb21b213b0492c51d16b29ebfa20e760d4b273358",
-      "created_at": "2026-12-13T21:35:31.947Z"
+      "content_hash": "80663fa572f27f7d9d16b9bf9eb2856b5e22c9695fd6e5ba53652efffa19b3cc",
+      "created_at": "2026-12-19T11:08:54.735Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",
@@ -28186,8 +28187,8 @@
       "title": "Technical Construction Intelligence: electron/electron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-electron-electron-technical-construction-intelligence-electron-electron-core-inv.md",
       "repository": "electron/electron",
-      "content_hash": "426eb47af005943559fd47ad5e68c8a6520ce39f697ae5b731b2aef7c9418fd0",
-      "created_at": "2026-12-06T02:00:56.106Z"
+      "content_hash": "05ee0964804a50d4340e3ef14b42debfcf762b89435ec6963969f555593229f5",
+      "created_at": "2026-12-19T11:08:13.434Z"
     },
     "DOM-D-2B088993": {
       "record_id": "DOM-D-2B088993",
@@ -28246,8 +28247,8 @@
       "title": "Technical Construction Intelligence: electron-electron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-electron-electron-learnings-technical-construction-intelligence-electron-electro.md",
       "repository": "electron-electron-learnings",
-      "content_hash": "aaa9ad74e485a6042d8cf98bc7e908031b091985669d4f34b93c5f9a5bb39700",
-      "created_at": "2026-12-06T02:01:01.153Z"
+      "content_hash": "4a426044460e2b568f6d87a0aec0fbaeebd7428c80409de243a48b4bc7b0b8f7",
+      "created_at": "2026-12-19T11:08:56.917Z"
     },
     "domain_intelligence-technical-construction-intelligence-rollup-rollup-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rollup-rollup-core-invariants",
@@ -30433,8 +30434,8 @@
       "title": "Quality & Verification Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-milvus-io-milvus-quality-verification-intelligence-milvus-io-milvus-core-invaria.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "cfa1c6b2772d953bfb055c57e6d459592f98a5208be702895ab50ca54b2ed360",
-      "created_at": "2026-11-17T16:31:05.698Z"
+      "content_hash": "8e4fb91ed5dcf0ec0ff53f5af92ad2e9d4bce489ed7e34b72da71e4a179823c2",
+      "created_at": "2026-12-19T11:08:18.386Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-recursivesi-flint-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-recursivesi-flint-learnings-core-invariants",
@@ -42334,8 +42335,8 @@
       "title": "Architecture Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-architecture-intelligence-erkamyaman-rust-anything-core.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "91e8462915a7b0227f4ff41c8f80ce15a9ca5fc315459d58d7c686ebf19bacc3",
-      "created_at": "2026-12-17T20:12:40.371Z"
+      "content_hash": "223cfbc1045d8c6a3bf05c0638e4885e0e0ce3806e575ffe7a0e83cc0ffea579",
+      "created_at": "2026-12-19T11:08:04.964Z"
     },
     "domain_intelligence-architecture-intelligence-erkamyaman-rust-anything-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-erkamyaman-rust-anything-learnings-core-invariants",
@@ -42343,8 +42344,8 @@
       "title": "Architecture Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-learnings-architecture-intelligence-erkamyaman-rust-any.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "33238e95c0d62fc699cadc03f33149dce8a770b18bd16bfbb1ea2ed21937bb30",
-      "created_at": "2026-12-17T20:12:54.072Z"
+      "content_hash": "b79000019f59060c212c36afc125ed0ef282918616582d2508d02a539cf84305",
+      "created_at": "2026-12-19T11:08:52.555Z"
     },
     "domain_intelligence-architecture-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xerj-org-xerj-core-invariants",
@@ -79903,6 +79904,54 @@
       "repository": "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
       "content_hash": "1a3bc3611ca9ece778216bedb573ea2ebbd418cb46170c85ed5f90cc21d95a50",
       "created_at": "2026-12-19T10:26:25.399Z"
+    },
+    "DOM-J-9DB94ED8": {
+      "record_id": "DOM-J-9DB94ED8",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "L",
+          "id": "deployment_operations",
+          "name": "Deployment & Operations Intelligence"
+        }
+      ],
+      "title": "website): keep sitemap dates on shallow builds and submit changed pages to Index",
+      "content": "When implementing operations in `website/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "bcd0cb3ca0118f5a87cab73f1a26ece2a90b93654606d6b86e6c08f3a4ff98e1",
+      "summary": "Prevents defects observed in production commit `6ea50394`: website): keep sitemap dates on shallow builds and submit changed pages to IndexN -> When implementing operations in `website/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and mem",
+      "provenance": {
+        "source_uri": "project://erkamyaman-rust-anything/erkamyaman-rust-anything-learnings.md",
+        "source_version": "533b1888",
+        "observed_at": "2026-12-19T11:08:02.526Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (erkamyaman-rust-anything)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of erkamyaman-rust-anything"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "L"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.81,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T11:08:51.291Z"
     }
   }
 }

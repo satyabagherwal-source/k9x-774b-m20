@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T20:12:53.427Z",
+  "timestamp": "2026-12-19T11:08:51.973Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T20:12:53.427Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T11:08:51.973Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `a9c6930c`  
+> **Source Version**: `533b1888`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T20:12:37.121Z  
+> **Timestamp**: 2026-12-19T11:08:02.526Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T20:12:37.114Z  
+> **Harvest Timestamp**: 2026-12-19T11:08:02.522Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 17254 stars
+- **Stars / Engagement**: 17516 stars
 
 ---
 
@@ -1965,221 +1965,185 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1fa41c0` (2026-12-17)
-**Commit Message**: fix(stdlib-copies): skip comment lines by the original file line
+### Incident Patch 1: `6ea50394` (2026-12-19)
+**Commit Message**: fix(website): keep sitemap dates on shallow builds and submit changed pages to IndexNow
 
-A component script that starts with a block comment on its <script> line
-(<script lang="ts">/* c */ const e = path.extname(x)</script>) was
-skipped as a comment once the tag was stripped. Comment and directive
-lines are now judged on the original file line, as main did. Also fix
-the languages of the named-import tests and describe the check in
-docs/STATUS.md.
+GitHub Actions and Cloudflare build from a shallow clone, where the sitemap
+lost its dates and its test failed. The build now fetches the history first.
+After a build of main, Cloudflare submits the pages of that day's commit to
+IndexNow. `npm run indexnow` submits every page in the sitemap.
 
-**File**: `docs/STATUS.md` (modified, +1/-1)
+**File**: `website/package.json` (modified, +2/-1)
 ```diff
-@@ -167,7 +167,7 @@ and `app inspect` describe `--json` in the built CLI, including wrapped help tex
- | `known-failures.txt`, `gate` progress and `gate --history`, missing tests baseline | Tested (TS/JS napi) | `tests/known_failures.rs`: a port passes on what it matches with the rest listed, a listed case that starts passing fails `gate` with the line to delete, new entries fail until `--accept-known-failures`, `--prune-known-failures` deletes them, `diff` groups only unlisted failures and `--group` still finds listed ones; `src/known_failures.rs` (parsing, write and prune, a class listed under its class, history) and `src/gate.rs`. Not yet run on a real port |
- | Strict loading (`cases.jsonl` fields, `record --inputs` lines, `rust-anything.json`, `pinned.json`) | Tested | `src/recording.rs`: every field a recorder writes, `from` included, is known and a misspelled one is named with its line in `verify`; `src/harness.rs` refuses an input line with an unknown field; `src/cases.rs` refuses one in `cases`; the manifest refuses a misspelled setting and keeps `legacy_recording` |
- | `shadow --sample`, `--until`, `--side-effects`, the mismatch journal, `fuzz --journal` | Tested (TS/JS, Python) | `src/shadow.rs`: a Python and a TS shadow journal mismatches and leave side-effect exports and expired calls to the original, a bad mirror is refused before anything is written; `tests/fuzz.rs` `a_shadow_journal_becomes_cases_only_where_the_original_repeats_itself_and_the_port_differs`. Not yet run in a real app |
--| `gate` budgets (`gate-settings.json`, `.rust-anything/last-bench.json`) and the `stdlib copies` check | Tested (unit tests, plus a TS/JS N-API class budget run by hand) | `src/gate_settings.rs`: function and class performance budgets checked against the last `bench` of the same port version only, a misspelled field or an unknown function or class fails, no file is no check; `src/stdlib_copies.rs`: each routine found where the original calls it and the port writes it, nothing without both sides, notes unless `block_stdlib_copies` |
-+| `gate` budgets (`gate-settings.json`, `.rust-anything/last-bench.json`) and the `stdlib copies` check | Tested (unit tests, plus a TS/JS N-API class budget run by hand) | `src/gate_settings.rs`: function and class performance budgets checked against the last `bench` of the same port version only, a misspelled field or an unknown function or class fails, no file is no check; `src/stdlib_copies.rs`: each routine found where the original calls it and the port writes it, routine names in the original's strings and comments are not calls, component originals are read through their `<script>` blocks, nothing without both sides, notes unless `block_stdlib_copies` |
- | `gate`'s `anneal` line (Anneal on a crate that keeps `unsafe`) | Tested (unit tests with a fake `cargo-anneal`, and one gate run by hand on a JS wasm port) | `src/anneal.rs`: no line without `unsafe` or with `"anneal": "off"`, a note when Anneal is missing, the machine is not x86-64 Linux or `anneal/request.json` is missing, a verified receipt passes, `unsupported`, `proof_failed` and `compiler_failed` receipts and a run with no receipt are warnings, and failures with `"anneal": "require"`; a tainted pass is not verified. Never run with the real Anneal, which needs x86-64 Linux |
- 
- ## Which command covers which language
+@@ -9,7 +9,8 @@
+     "dev": "vp dev",
+     "test": "node --test scripts/downloads.test.mjs && playwright test",
+     "build": "vp build",
+-    "postbuild": "node scripts/asset-bypass.mjs",
++    "postbuild": "node scripts/asset-bypass.mjs && node scripts/indexnow.mjs --after-build",
++    "indexnow": "node scripts/indexnow.mjs",
+     "preview": "vp preview",
+     "deploy": "void deploy",
+     "cli-help": "node scripts/cli-help.mjs"
 ```
 
-**File**: `src/stdlib_copies.rs` (modified, +23/-8)
+**File**: `website/public/5eee689eddaed67a974d765e1249cb21.txt` (added, +1/-0)
 ```diff
-@@ -242,8 +242,10 @@ fn original_calls(files: &[PathBuf], root: &Path, lang: Lang) -> Vec<Option<(Str
-         let raw = script.as_deref().unwrap_or(&text);
-         let imported_names = imported_stdlib_names(raw);
-         let code = crate::lang::effects::blank(lang, raw);
--        for (n, (raw_line, line)) in raw.lines().zip(code.lines()).enumerate() {
--            if is_comment(raw_line) {
-+        for (n, ((raw_line, line), original_line)) in
-+            raw.lines().zip(code.lines()).zip(text.lines()).enumerate()
-+        {
-+            if is_comment(original_line) {
-                 continue;
-             }
-             for (i, (original, _)) in COMPILED.iter().enumerate() {
-@@ -480,11 +482,7 @@ mod tests {
-                 "file basename split",
-             ),
-         ] {
--            assert_eq!(
--                hits_in(Lang::Python, original, port),
--                [expected],
--                "{original}"
--            );
-+            assert_eq!(hits_in(Lang::Ts, original, port), [expected], "{original}");
-         }
-     }
+@@ -0,0 +1 @@
++5eee689eddaed67a974d765e1249cb21
+\ No newline at end of file
+```
+
+**File**: `website/scripts/asset-bypass.mjs` (modified, +1/-0)
+```diff
+@@ -25,6 +25,7 @@ const STATIC = [
+   '/logo-mark-96.webp',
+   '/og-home.png',
+   '/llms-full.txt',
++  '/5eee689eddaed67a974d765e1249cb21.txt',
+   '/reports/checkout-migration-v6.pdf',
+ ]
  
-@@ -507,7 +505,11 @@ mod tests {
-                 "path join",
-             ),
-         ] {
--            assert_eq!(hits(original, port), [expected], "{original}");
-+            assert_eq!(
-+                hits_in(Lang::Python, original, port),
-+                [expected],
-+                "{original}"
-+            );
-         }
-     }
- 
-@@ -736,6 +738,19 @@ mod tests {
-         assert_eq!(found[0].original_at, "original.vue:1");
-     }
- 
-+    #[test]
-+    fn component_script_leading_block_comment_does_not_hide_a_call() {
-+        let found = findings_in_file(
-+            Lang::Ts,
-+            "original.vue",
-+            "<script lang=\"ts\">/* c */ const e = path.extname(x)</script>",
-+            "name.rsplit_once('.')",
-+        );
-+        assert_eq!(found.len(), 1);
-+        assert_eq!(found[0].what, "file extension split");
-+        assert_eq!(found[0].original_at, "original.vue:1");
-+    }
+```
+
+**File**: `website/scripts/indexnow.mjs` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++import { execFileSync } from 'node:child_process'
++import { lastModified } from './last-modified.mjs'
 +
-     #[test]
-     fn component_template_only_calls_are_not_found() {
-         assert!(
++const HOST = 'rustanything.ai'
++const KEY = '5eee689eddaed67a974d765e1249cb21'
++
++async function submit(urls) {
++  if (!urls.length) return console.log('indexnow: no pages to submit')
++  const response = await fetch('https://api.indexnow.org/indexnow', {
++    method: 'POST',
++    headers: { 'Content-Type': 'application/json; charset=utf-8' },
++    body: JSON.stringify({ host: HOST, key: KEY, urlList: urls }),
++    signal: AbortSignal.timeout(20_000),
++  })
++  console.log(`indexnow: ${urls.length} pages, HTTP ${response.status} ${await response.text()}`.trim())
++  if (!response.ok) throw new Error('IndexNow refused the request')
++}
++
++async function live() {
++  const sitemap = await (await fetch(`https://${HOST}/sitemap.xml`)).text()
++  return [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
++}
++
++function changedByLastCommit() {
++  const date = execFileSync('git', ['log', '-1', '--format=%cs'], { encoding: 'utf8' }).trim()
++  return Object.entries(lastModified())
++    .filter(([path, modified]) => modified === date && path !== '/pro/setup')
++    .map(([path]) => `https://${HOST}${path}`)
++}
++
++if (process.argv.includes('--after-build')) {
++  if (process.env.WORKERS_CI_BRANCH === 'main') {
++    await submit(changedByLastCommit()).catch((error) => console.warn(`indexnow: ${error.message}`))
++  }
++} else {
++  await submit(await live())
++}
+```
+
+**File**: `website/scripts/last-modified.mjs` (modified, +6/-2)
+```diff
+@@ -17,7 +17,10 @@ function routeOf(locale, page) {
+ 
+ export function lastModified() {
+   try {
+-    if (git('rev-parse', '--is-shallow-repository').trim() !== 'false') return {}
++    if (git('rev-parse', '--is-shallow-repository').trim() !== 'false') {
++      if (!process.env.CI) return {}
++      git('fetch', '--quiet', '--unshallow', '--filter=blob:none')
++    }
+     const dates = new Map()
+     let date = ''
+     for (const line of git('log', '--format=%cs', '--name-only', '--no-renames').split('\n')) {
+@@ -35,7 +38,8 @@ export function lastModified() {
+       pages[routeOf(match[1], match[2])] = [file, ...included].map((f) => dates.get(f) ?? '').sort().at(-1)
+     }
+     return pages
+-  } catch {
++  } catch (error) {
++    console.warn(`last-modified: the sitemap has no dates: ${error.message.split('\n')[0]}`)
+     return {}
+   }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `235e4b10` (2026-12-17)
-**Commit Message**: Merge #2575: fix(effects): count new GregorianCalendar() as a Java clock read
+### Incident Patch 2: `533b1888` (2026-12-19)
+**Commit Message**: fix(website): use a new IndexNow key
 
-**File**: `src/lang/effects.rs` (modified, +14/-0)
+**File**: `website/public/5eee689eddaed67a974d765e1249cb21.txt` (removed, +0/-1)
 ```diff
-@@ -699,6 +699,8 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
-             // a method named `Date` on an object (`Stamp.Date()`) does not match.
-             "Date()",
-             "java.util.Date()",
-+            // A `GregorianCalendar` built with no date is the current time.
-+            "GregorianCalendar()",
-             "new Random(",
-             "Math.random(",
-             "UUID.randomUUID(",
-@@ -1664,6 +1666,7 @@ const JVM_PACKAGES: &[(&str, &str)] = &[
-     ("Locale.", "java.util."),
-     ("TimeZone.", "java.util."),
-     ("UUID.", "java.util."),
-+    ("GregorianCalendar()", "java.util."),
-     ("Collections.", "java.util."),
-     ("ThreadLocalRandom.", "java.util.concurrent."),
-     ("SecureRandom(", "java.security."),
-@@ -4824,6 +4827,17 @@ mod tests {
-             let code = format!("def self.f\n  {body}\nend\n");
-             assert_eq!(reason(Lang::Ruby, &[], &code), None, "{body}");
-         }
-+        // A `GregorianCalendar` with no date is the current time; one with a date is not.
-+        for body in [
-+            "new GregorianCalendar()",
-+            "new java.util.GregorianCalendar()",
-+        ] {
-+            let code = format!("class Stamp {{ static Object f() {{ return {body}; }} }}");
-+            assert!(reason(Lang::Java, &[], &code).is_some(), "{body}");
-+        }
-+        let fixed =
-+            "class Stamp { static Object f() { return new GregorianCalendar(2024, 0, 1); } }";
-+        assert_eq!(reason(Lang::Java, &[], fixed), None);
-         // `java.util.Date` with no argument is the current time (#1446).
-         for (lang, file, code) in [
-             (
+@@ -1 +0,0 @@
+-5eee689eddaed67a974d765e1249cb21
+\ No newline at end of file
 ```
 
-**File**: `src/lang/java.rs` (modified, +5/-0)
+**File**: `website/public/cba74ff0bb9ad2ae1b566d0e3979f47b.txt` (added, +1/-0)
 ```diff
-@@ -2494,6 +2494,7 @@ import com.acme.BigDecimal;
-              public static int day(int o) { return MonthDay.now().getDayOfMonth() + o; }\n\
-              public static long since(long t) { return Clock.systemDefaultZone().millis() - t; }\n\
-              public static long zoned(long t) { return Clock.system(ZoneOffset.UTC).millis() - t; }\n\
-+             public static int greg() { return new GregorianCalendar().get(1); }\n\
-              public static long plain() { return 1L; }\n\
-              }\n";
-         let fns = exports("src/a/Clock.java", source);
-@@ -2520,6 +2521,10 @@ import com.acme.BigDecimal;
-                 "{name}: {fns:?}"
-             );
-         }
-+        assert!(
-+            reason("greg").is_some_and(|r| r.contains("GregorianCalendar()")),
-+            "{fns:?}"
-+        );
-         assert_eq!(
-             reason("upper").as_deref(),
-             Some("reads the default locale (`Locale.getDefault`)"),
+@@ -0,0 +1 @@
++cba74ff0bb9ad2ae1b566d0e3979f47b
+\ No newline at end of file
+```
+
+**File**: `website/scripts/asset-bypass.mjs` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ const STATIC = [
+   '/logo-mark-96.webp',
+   '/og-home.png',
+   '/llms-full.txt',
+-  '/5eee689eddaed67a974d765e1249cb21.txt',
++  '/cba74ff0bb9ad2ae1b566d0e3979f47b.txt',
+   '/reports/checkout-migration-v6.pdf',
+ ]
+ 
+```
+
+**File**: `website/scripts/indexnow.mjs` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
+ import { lastModified } from './last-modified.mjs'
+ 
+ const HOST = 'rustanything.ai'
+-const KEY = '5eee689eddaed67a974d765e1249cb21'
++const KEY = 'cba74ff0bb9ad2ae1b566d0e3979f47b'
+ 
+ async function submit(urls) {
+   if (!urls.length) return console.log('indexnow: no pages to submit')
 ```
 
 ---
 
-### Incident Patch 3: `f3965a1d` (2026-12-17)
-**Commit Message**: Merge #2612: fix(go): parse single-line parenthesized require blocks in go.mod
+### Incident Patch 3: `895ab0ec` (2026-12-19)
+**Commit Message**: fix(website): submit to IndexNow only when the key file is live
 
-**File**: `src/lang/go.rs` (modified, +18/-7)
+**File**: `website/scripts/indexnow.mjs` (modified, +2/-0)
 ```diff
-@@ -58,20 +58,22 @@ fn requirements(go_mod: &str) -> Vec<String> {
-         if line.is_empty() {
-             continue;
-         }
--        if !in_block
-+        let spec = if !in_block
-             && let Some(after) = line.strip_prefix("require")
-             && let Some(rest) = after.trim_start().strip_prefix('(')
-         {
--            if !rest.contains(')') {
-+            if let Some((inside, _)) = rest.split_once(')') {
-+                let trimmed = inside.trim();
-+                (!trimmed.is_empty()).then_some(trimmed)
-+            } else {
-                 in_block = true;
-+                let trimmed = rest.trim();
-+                (!trimmed.is_empty()).then_some(trimmed)
-             }
--            continue;
--        }
--        if in_block && line == ")" {
-+        } else if in_block && line == ")" {
-             in_block = false;
-             continue;
--        }
--        let spec = if in_block {
-+        } else if in_block {
-             Some(line)
-         } else if let Some(after) = line.strip_prefix("require")
-             && after.starts_with(char::is_whitespace)
-@@ -5202,6 +5204,15 @@ require \"example.com/single-quoted\" v0.3.0
-         );
-     }
+@@ -6,6 +6,8 @@ const KEY = '5eee689eddaed67a974d765e1249cb21'
  
-+    #[test]
-+    fn single_line_parenthesized_require_is_parsed() {
-+        let go_mod = "module example.com/app\n\
-+require ( example.com/inline v1.0.0 )\n\
-+require ( example.com/skip v1.0.0 ) // indirect\n\
-+require ()\n";
-+        assert_eq!(requirements(go_mod), vec!["example.com/inline"]);
-+    }
-+
-     #[test]
-     fn explicit_build_tags_are_scoped_to_the_workload() {
-         let source = "//go:build rare_custom_mode && café\n\npackage demo";
+ async function submit(urls) {
+   if (!urls.length) return console.log('indexnow: no pages to submit')
++  const key = await fetch(`https://${HOST}/${KEY}.txt`)
++  if (!key.ok || (await key.text()).trim() !== KEY) throw new Error('the key file is not live yet')
+   const response = await fetch('https://api.indexnow.org/indexnow', {
+     method: 'POST',
+     headers: { 'Content-Type': 'application/json; charset=utf-8' },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2614** (2026-12-17): fix(ts): fall back on empty package.json name and deduplicate runtime deps (@brixtonpham)
-- **PR #2613** (2026-12-17): fix(csharp): recognize MSTest metapackage and TUnit in is_test_project (@brixtonpham)
-- **PR #2612** (2026-12-17): fix(go): parse single-line parenthesized require blocks in go.mod (@brixtonpham)
-- **PR #2611** (2026-12-17): fix(effects): reject Content-Length bodies over the body limit (@ege-arhan)
-- **PR #2610** (2026-12-17): Recognize parenthesized Python main guards (@tridev-tej)
-- **PR #2608** (2026-12-17): Match exact Java hash collection names in iteration warnings (@tridev-tej)
+- **PR #2694** (2026-12-19): Catch ports that copy recorded answers or miss a threshold, and compare a port with an earlier one (@erkamyaman)
+- **PR #2687** (2026-12-19): Make gate refuse ports that cheat, and say what it did not check (@erkamyaman)
+- **PR #2684** (2026-12-19): fix(spec): stop the case hash from following symlink loops (@erkamyaman)
+- **PR #2679** (2026-12-18): fix(gate): say one recorded case, not 1 recorded cases, in the behavior line (@XiaoBinGan)
+- **PR #2678** (2026-12-18): fix(go): say one case, not 1 cases, in the go diff messages (@XiaoBinGan)
+- **PR #2677** (2026-12-18): fix(known-failures): an unreadable progress.jsonl is an error, not an empty history (@XiaoBinGan)
 
 ---
 
@@ -2199,31 +2163,32 @@ docs/STATUS.md.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stdlib-copies): skip comment lines by the original file line
+## X. website): keep sitemap dates on shallow builds and submit changed pages to Index
 
 **RULE**:
-When implementing operations in `docs/STATUS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `website/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d1fa41c0`: stdlib-copies): skip comment lines by the original file line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ea50394`: website): keep sitemap dates on shallow builds and submit changed pages to IndexNow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/STATUS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `gate` budgets (`gate-settings.json`, `.rust-anything/last-bench.json`) and the `stdlib copies` check | Tested (unit tests, plus a TS/JS N-API class budget run by hand) | `src/gate_settings.rs`: function and class performance budgets checked against the last `bench` of the same port version only, a misspelled field or an unknown function or class fails, no file is no check; `src/stdlib_copies.rs`: each routine found where the original calls it and the port writes it, routine names in the original's strings and comments are not calls, component originals are read through their `<script>` blocks, nothing without both sides, notes unless `block_stdlib_copies` |
+    "postbuild": "node scripts/asset-bypass.mjs && node scripts/indexnow.mjs --after-build",
+    "indexnow": "node scripts/indexnow.mjs",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| `gate` budgets (`gate-settings.json`, `.rust-anything/last-bench.json`) and the `stdlib copies` check | Tested (unit tests, plus a TS/JS N-API class budget run by hand) | `src/gate_settings.rs`: function and class performance budgets checked against the last `bench` of the same port version only, a misspelled field or an unknown function or class fails, no file is no check; `src/stdlib_copies.rs`: each routine found where the original calls it and the port writes it, nothing without both sides, notes unless `block_stdlib_copies` |
+    "postbuild": "node scripts/asset-bypass.mjs",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1fa41c0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ea50394` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

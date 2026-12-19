@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T10:48:24.976Z",
+  "updated_at": "2026-12-19T11:08:56.084Z",
   "stats": {
-    "total_discovered": 20396,
-    "approved_pending_harvest": 19407,
+    "total_discovered": 20401,
+    "approved_pending_harvest": 19412,
     "harvested_count": 0,
     "rejected_count": 989,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19367,
+      "COMMUNITY_AND_EXPERT": 19372,
       "OFFICIAL_DOCUMENTATION": 595,
       "STANDARDS_AND_SPECIFICATIONS": 243,
       "ENGINEERING_BLOGS": 12,
@@ -441819,6 +441819,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-8A8CFF649D38": {
+      "id": "SRC-8A8CFF649D38",
+      "url": "https://api.indexnow.org/indexnow",
+      "title": "https://api.indexnow.org/indexnow",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T11:08:51.527Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
+        "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-E906218F5EB1": {
+      "id": "SRC-E906218F5EB1",
+      "url": "https://electronhq.slack.com/archives/C0CJ40E3NGL/p1797627764810699?thread_ts=1797627764.810699&cid=C0CJ40E3NGL",
+      "title": "https://electronhq.slack.com/archives/C0CJ40E3NGL/p1797627764810699?thread_ts=1797627764.810699&cid=C0CJ40E3NGL",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T11:08:55.283Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
+        "fileName": "electron-electron-learnings.md"
+      }
+    },
+    "SRC-9D3AD9D44552": {
+      "id": "SRC-9D3AD9D44552",
+      "url": "https://github.com/electron/clerk/blob/main/README.md",
+      "title": "https://github.com/electron/clerk/blob/main/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T11:08:55.626Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
+        "fileName": "electron-electron-learnings.md"
+      }
+    },
+    "SRC-1373B32E9449": {
+      "id": "SRC-1373B32E9449",
+      "url": "https://github.com/nodejs/node/compare/v26.15.0...v26.15.1",
+      "title": "https://github.com/nodejs/node/compare/v26.15.0...v26.15.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T11:08:55.893Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
+        "fileName": "electron-electron-learnings.md"
+      }
+    },
+    "SRC-A7A083B07193": {
+      "id": "SRC-A7A083B07193",
+      "url": "https://claude.ai/code/session_01KX1hkNEGA6f5gXPmLnMYWv",
+      "title": "https://claude.ai/code/session_01KX1hkNEGA6f5gXPmLnMYWv",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T11:08:56.084Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
+        "fileName": "electron-electron-learnings.md"
       }
     }
   }

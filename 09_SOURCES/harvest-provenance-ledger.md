@@ -20351,3 +20351,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-19T10:47:56.491Z |
 | `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `acbafd45` | Multi-dimensional audit evidence | 2026-12-19T10:48:05.789Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `17cdb27e` | Multi-dimensional audit evidence | 2026-12-19T10:48:14.255Z |
+| `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-19T11:08:01.786Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `533b1888` | Multi-dimensional audit evidence | 2026-12-19T11:08:04.283Z |
+| `learn-github-electron-electron` | `https://github.com/electron/electron` | `c2fa0af3` | Multi-dimensional audit evidence | 2026-12-19T11:08:12.757Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `db05521d` | Multi-dimensional audit evidence | 2026-12-19T11:08:17.714Z |
+| `learn-dom-j-9db94ed8` | `project://erkamyaman-rust-anything` | `533b1888` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md` | 2026-12-19T11:08:51.356Z |

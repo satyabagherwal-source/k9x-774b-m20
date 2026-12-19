@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-ZMBP",
-    "timestamp": "2026-12-17T16:58:25.093Z",
-    "repository": "apache/arrow",
-    "learningId": "learn-github-apache-arrow",
-    "contentHash": "fbb3e2c0642b5107825178b4b15c3a350ca1bd181d9ec797f5993497a3ee4f36",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-ZR03",
-    "timestamp": "2026-12-17T16:58:31.155Z",
-    "repository": "NativeScript/NativeScript",
-    "learningId": "learn-github-nativescript-nativescript",
-    "contentHash": "14f3f649e0d5299736b2a5f7c58c2813a532f19ff006f8085adb2c65eed4265b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-ZVUT",
-    "timestamp": "2026-12-17T16:58:37.445Z",
-    "repository": "etcd-io/etcd",
-    "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "5e0cb76f2e1ebe3a06ffa54ff93d62af70c08b5872a3717ca596949622ae1c20",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-DRUC",
-    "timestamp": "2026-12-17T17:09:25.428Z",
-    "repository": "microsoft/Aion-1.0-Instruct-2.3B",
-    "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
-    "contentHash": "3549b17bda108fc9371172aace27d6640dafd69a714ec0d753e04e31fa7b5eed",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-DV46",
     "timestamp": "2026-12-17T17:09:29.670Z",
     "repository": "meta/folly",
@@ -7492,6 +7432,66 @@
     "contentHash": "884934762694f28068f18e8f954ce71d5d2a5418cfa0860baf827ebe85340ad1",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-CPYS",
+    "timestamp": "2026-12-19T11:08:01.780Z",
+    "repository": "openai/gpt-oss-120b",
+    "learningId": "learn-huggingface-openai-gpt-oss-120b",
+    "contentHash": "80b33ac24edeac73d0a5c6f9c4fb5559d043e91a4c90b8a0586ecb8e494ab564",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-CRW4",
+    "timestamp": "2026-12-19T11:08:04.276Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "17316fbae58a37a00cb4772a1f049931d6ecec22c357841a1f8ffffe1eee44f6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-CYFI",
+    "timestamp": "2026-12-19T11:08:12.750Z",
+    "repository": "electron/electron",
+    "learningId": "learn-github-electron-electron",
+    "contentHash": "b208fb005aef0503ca3e05e7f736684fef855cfdc05147868d3a3cc1115580da",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-D298",
+    "timestamp": "2026-12-19T11:08:17.708Z",
+    "repository": "milvus-io/milvus",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "d7ed2b28170d5afbe536874adf840ac187d7d15864e0fabb96f7dc2713f6aeea",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

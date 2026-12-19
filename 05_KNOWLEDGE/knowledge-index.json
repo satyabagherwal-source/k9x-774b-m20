@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T10:48:26.380Z",
+  "last_updated": "2026-12-19T11:08:57.244Z",
   "total_verified_learnings": 9362,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38293,
+  "total_items": 38300,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112346,10 +112346,10 @@
       "relative_path": "08_VERIFICATION/electron-electron-verification-protocol-empirical-defect-shield-for-electron-ele.md",
       "title": "Verification Protocol: Empirical Defect Shield for electron/electron",
       "repository": "electron/electron",
-      "source_version": "fb5aa93d",
-      "content_hash": "37d540a4f5762cadbf0582b6fe530ff543deb4fccadff5c62fdba19bb60919ab",
+      "source_version": "c2fa0af3",
+      "content_hash": "54ef1cb6609a827bc181b2c9061b12b6f0dca2b9d1dfe359948c29dd2610a36f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:40:42.937Z"
+      "persisted_at": "2026-12-19T11:08:13.727Z"
     },
     "candidate_directive-runtimes-finish-internal-call-request-on-validation-error": {
       "item_id": "candidate_directive-runtimes-finish-internal-call-request-on-validation-error",
@@ -112503,9 +112503,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for electron-electron-learnings",
       "repository": "electron-electron-learnings",
       "source_version": "HEAD",
-      "content_hash": "d65837ea4fa2e3b6554affae4a5900e3b9fb841f8af8fc1f8043840a801dedef",
+      "content_hash": "de13341c20a5a359030d50c96059c8f096e6e6fbfd6a2af210f86024660be676",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:41:33.906Z"
+      "persisted_at": "2026-12-19T11:08:57.244Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants",
@@ -114194,10 +114194,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "25d4e224",
-      "content_hash": "d9218b20e84f9a3d86161cabf9519f03797dc71b32010f045bffb91d38b8044c",
+      "source_version": "db05521d",
+      "content_hash": "7c8445b335cc7f8e35e057e274f66aa343d8fad3f0ad909e65a80fbb8f1c919d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T04:14:31.369Z"
+      "persisted_at": "2026-12-19T11:08:18.947Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -227448,7 +227448,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-120b",
       "source_version": "hf-openai-gpt-oss-120b",
-      "content_hash": "ad27c844474adce4ed2a573ec8b73057100495cc0046190c38585f5c5ad7ff09",
+      "content_hash": "80b33ac24edeac73d0a5c6f9c4fb5559d043e91a4c90b8a0586ecb8e494ab564",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md",
       "promoted_rules": [],
@@ -227457,7 +227457,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T21:35:16.937Z",
+      "verified_at": "2026-12-19T11:08:01.424Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227474,9 +227474,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "repository": "openai/gpt-oss-120b",
       "source_version": "hf-openai-gpt-oss-120b",
-      "content_hash": "52de19625dfb638fccbde7b46357b6d23aa64ae262ff57438a18c78500c85a39",
+      "content_hash": "9f3776d88d9a26abade5f499fac039283aa1718418871e6fdfad366476977995",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T21:35:17.890Z"
+      "persisted_at": "2026-12-19T11:08:02.149Z"
     },
     "learn-github-nats-io-nats-server": {
       "learning_id": "learn-github-nats-io-nats-server",
@@ -227696,9 +227696,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-120b-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccf4d49f644897c2e3ae9a1bb21b213b0492c51d16b29ebfa20e760d4b273358",
+      "content_hash": "80663fa572f27f7d9d16b9bf9eb2856b5e22c9695fd6e5ba53652efffa19b3cc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T21:35:31.947Z"
+      "persisted_at": "2026-12-19T11:08:54.735Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",
@@ -256594,8 +256594,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "e361b9e9",
-      "content_hash": "6ca53f1d3f4b24591b4cd91cf0914e5b9d7770487c0a77a4dbbe6f23d160fb70",
+      "source_version": "db05521d",
+      "content_hash": "d7ed2b28170d5afbe536874adf840ac187d7d15864e0fabb96f7dc2713f6aeea",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -256763,6 +256763,11 @@
           "number": 14489,
           "title": "Drop stale counts on column replacement",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14972,
+          "title": "zilliz model client connect timeout, TLS config keys and configurable timeouts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256770,7 +256775,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T22:28:44.406Z",
+      "verified_at": "2026-12-19T11:08:17.357Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287754,8 +287759,8 @@
       "slug": "electron-electron",
       "platform": "github",
       "source_url": "https://github.com/electron/electron",
-      "source_version": "6e002f82",
-      "content_hash": "ebda28e4dba841d989aab4ee0604359440d6c31aaf113d1e76c547aae7a2cab7",
+      "source_version": "c2fa0af3",
+      "content_hash": "b208fb005aef0503ca3e05e7f736684fef855cfdc05147868d3a3cc1115580da",
       "dossier_path": "07_PROJECT_LEARNING/electron-electron-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/electron-electron-learnings.md",
       "promoted_rules": [
@@ -287793,6 +287798,11 @@
           "number": 13036,
           "title": "crash when calling a removed subframe's process.activateUvLoop or getCPUUsage",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14971,
+          "title": "detach guest WebContents on dispose to prevent crash after window.close()",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287800,7 +287810,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T03:08:08.004Z",
+      "verified_at": "2026-12-19T11:08:12.324Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287842,10 +287852,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-electron-electron-technical-construction-intelligence-electron-electron-core-inv.md",
       "title": "Technical Construction Intelligence: electron/electron Core Invariants",
       "repository": "electron/electron",
-      "source_version": "ec6e0494",
-      "content_hash": "426eb47af005943559fd47ad5e68c8a6520ce39f697ae5b731b2aef7c9418fd0",
+      "source_version": "c2fa0af3",
+      "content_hash": "05ee0964804a50d4340e3ef14b42debfcf762b89435ec6963969f555593229f5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T02:00:56.106Z"
+      "persisted_at": "2026-12-19T11:08:13.434Z"
     },
     "candidate_directive-test-hold-syntax-fixtures-to-scaling-async-and-module-behavior-mangling-resi": {
       "item_id": "candidate_directive-test-hold-syntax-fixtures-to-scaling-async-and-module-behavior-mangling-resi",
@@ -287903,9 +287913,9 @@
       "title": "Technical Construction Intelligence: electron-electron-learnings Core Invariants",
       "repository": "electron-electron-learnings",
       "source_version": "HEAD",
-      "content_hash": "aaa9ad74e485a6042d8cf98bc7e908031b091985669d4f34b93c5f9a5bb39700",
+      "content_hash": "4a426044460e2b568f6d87a0aec0fbaeebd7428c80409de243a48b4bc7b0b8f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T02:01:01.153Z"
+      "persisted_at": "2026-12-19T11:08:56.917Z"
     },
     "learn-github-rollup-rollup": {
       "learning_id": "learn-github-rollup-rollup",
@@ -297946,10 +297956,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-milvus-io-milvus-quality-verification-intelligence-milvus-io-milvus-core-invaria.md",
       "title": "Quality & Verification Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "f266503a",
-      "content_hash": "cfa1c6b2772d953bfb055c57e6d459592f98a5208be702895ab50ca54b2ed360",
+      "source_version": "db05521d",
+      "content_hash": "8e4fb91ed5dcf0ec0ff53f5af92ad2e9d4bce489ed7e34b72da71e4a179823c2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-17T16:31:05.698Z"
+      "persisted_at": "2026-12-19T11:08:18.386Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-recursivesi-flint-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-recursivesi-flint-learnings-core-invariants",
@@ -313986,8 +313996,8 @@
       "slug": "erkamyaman-rust-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/rust-anything",
-      "source_version": "a9c6930c",
-      "content_hash": "aa7fe2964c95c2a6179f9c3eaab8331be0609ee32502947689fc3e4ad92c88d4",
+      "source_version": "533b1888",
+      "content_hash": "17316fbae58a37a00cb4772a1f049931d6ecec22c357841a1f8ffffe1eee44f6",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "promoted_rules": [
@@ -314095,6 +314105,11 @@
           "number": 14303,
           "title": "Take #2418’s updated argument checks and clean up unique MCP fixtures on failure",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14970,
+          "title": "keep sitemap dates on shallow builds and submit changed pages to Index",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -314102,7 +314117,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T20:12:38.440Z",
+      "verified_at": "2026-12-19T11:08:03.914Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -314156,10 +314171,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-rust-anything-verification-protocol-empirical-defect-shield-for-erkam.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/rust-anything",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "a9c6930c",
-      "content_hash": "17ad8dfe915c3b75bf4c59d8aa9409c9ee801650199dc77ba66ac4c4fe062aa3",
+      "source_version": "533b1888",
+      "content_hash": "b8b4f084e5a486c6afc2d0fa1d4f42e4ed848c41112397911fa0fe5febc63bf2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T20:12:40.788Z"
+      "persisted_at": "2026-12-19T11:08:05.316Z"
     },
     "rule-9273": {
       "learning_id": "rule-9273",
@@ -314207,9 +314222,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-rust-anything-learnings",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "14c4e596e786410a5923a6cf94955249bee6bc86a6fe5e3b2fa2903177183d86",
+      "content_hash": "45a295b440c94a818d24222d0c0ccd7138c2040bbc5901790fb7870466a15b78",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T20:12:54.457Z"
+      "persisted_at": "2026-12-19T11:08:53.968Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-",
@@ -318720,10 +318735,10 @@
       "relative_path": "12_DECISIONS/ADR-milvus-io-milvus-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "20746425",
-      "content_hash": "3497164f8acfeb128a6e6a623765c3f9f5520d2c20c58c054e61915c5c476e9b",
-      "domain_letter": "G",
-      "persisted_at": "2026-11-19T11:08:12.144Z"
+      "source_version": "db05521d",
+      "content_hash": "604e2c9d225930aaa3fa40674e95651aedf344c4a547c942a5ea4ea5ba8e00e0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T11:08:18.707Z"
     },
     "candidate_directive-docs-rename-alert-inhibition-graph-to-kebab-case": {
       "item_id": "candidate_directive-docs-rename-alert-inhibition-graph-to-kebab-case",
@@ -348083,10 +348098,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-architecture-intelligence-erkamyaman-rust-anything-core.md",
       "title": "Architecture Intelligence: erkamyaman/rust-anything Core Invariants",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "a9c6930c",
-      "content_hash": "91e8462915a7b0227f4ff41c8f80ce15a9ca5fc315459d58d7c686ebf19bacc3",
+      "source_version": "533b1888",
+      "content_hash": "223cfbc1045d8c6a3bf05c0638e4885e0e0ce3806e575ffe7a0e83cc0ffea579",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T20:12:40.371Z"
+      "persisted_at": "2026-12-19T11:08:04.964Z"
     },
     "rule-10031": {
       "learning_id": "rule-10031",
@@ -348160,9 +348175,9 @@
       "title": "Architecture Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "33238e95c0d62fc699cadc03f33149dce8a770b18bd16bfbb1ea2ed21937bb30",
+      "content_hash": "b79000019f59060c212c36afc125ed0ef282918616582d2508d02a539cf84305",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T20:12:54.072Z"
+      "persisted_at": "2026-12-19T11:08:52.555Z"
     },
     "candidate_directive-deps-bump-github-com-containerd-containerd-v2-from-2-3-6-to-2-3-7": {
       "item_id": "candidate_directive-deps-bump-github-com-containerd-containerd-v2-from-2-3-6-to-2-3-7",
@@ -537374,6 +537389,96 @@
       "content_hash": "ae444b258bc159e537b37ffa0a663bd81947f0c744671ae657c1e12ad73b57bd",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T10:48:25.554Z"
+    },
+    "rule-14970": {
+      "learning_id": "rule-14970",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14970,
+      "title": "keep sitemap dates on shallow builds and submit changed pages to Index",
+      "source_url": "https://github.com/erkamyaman/rust-anything",
+      "source_version": "533b1888",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T11:08:03.914Z"
+    },
+    "candidate_directive-keep-sitemap-dates-on-shallow-builds-and-submit-changed-pages-to-index": {
+      "item_id": "candidate_directive-keep-sitemap-dates-on-shallow-builds-and-submit-changed-pages-to-index",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CS6G-keep-sitemap-dates-on-shallow-builds-and-submit-changed-pages-to-index.md",
+      "title": "keep sitemap dates on shallow builds and submit changed pages to Index",
+      "repository": "erkamyaman/rust-anything",
+      "source_version": "533b1888",
+      "content_hash": "8bb45f55e0faf3b8e978d24c90cf16d92c3d0ca16737df0a80126c93296da149",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-19T11:08:04.649Z"
+    },
+    "rule-14971": {
+      "learning_id": "rule-14971",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14971,
+      "title": "detach guest WebContents on dispose to prevent crash after window.close()",
+      "source_url": "https://github.com/electron/electron",
+      "source_version": "c2fa0af3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T11:08:12.324Z"
+    },
+    "candidate_directive-detach-guest-webcontents-on-dispose-to-prevent-crash-after-window-close": {
+      "item_id": "candidate_directive-detach-guest-webcontents-on-dispose-to-prevent-crash-after-window-close",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DW8D-detach-guest-webcontents-on-dispose-to-prevent-crash-after-window-close.md",
+      "title": "detach guest WebContents on dispose to prevent crash after window.close()",
+      "repository": "electron-electron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b1739b07cabf2ac3597b5dc392333a61c7e15a3873f7338379d84de85627468",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T11:08:56.558Z"
+    },
+    "rule-14972": {
+      "learning_id": "rule-14972",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14972,
+      "title": "zilliz model client connect timeout, TLS config keys and configurable timeouts",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "db05521d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T11:08:17.357Z"
+    },
+    "candidate_directive-zilliz-model-client-connect-timeout-tls-config-keys-and-configurable-timeouts": {
+      "item_id": "candidate_directive-zilliz-model-client-connect-timeout-tls-config-keys-and-configurable-timeouts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D2JK-zilliz-model-client-connect-timeout-tls-config-keys-and-configurable-timeouts.md",
+      "title": "zilliz model client connect timeout, TLS config keys and configurable timeouts",
+      "repository": "milvus-io/milvus",
+      "source_version": "db05521d",
+      "content_hash": "c4cca58ba663b26047940569c8d0465a8d094aff59ddfd4d2817989535db63d8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T11:08:18.081Z"
+    },
+    "candidate_directive-website-keep-sitemap-dates-on-shallow-builds-and-submit-changed-pages-to-index": {
+      "item_id": "candidate_directive-website-keep-sitemap-dates-on-shallow-builds-and-submit-changed-pages-to-index",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DSUY-website-keep-sitemap-dates-on-shallow-builds-and-submit-changed-pages-to-index.md",
+      "title": "website): keep sitemap dates on shallow builds and submit changed pages to Index",
+      "repository": "erkamyaman-rust-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a891d26d62e98389a853ef620d4f1da4115a8d16b60603fb41cc22eea33905a5",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-19T11:08:52.188Z"
     }
   },
   "ai-builder-brain": {
