@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T20:41:08.935Z",
+  "timestamp": "2026-12-19T11:46:40.103Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-xevrion-hatchzip-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [xevrion-hatchzip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T20:41:08.935Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T11:46:40.103Z`  
 > **Learning ID**: `LEARN-EVO-xevrion-hatchzip-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xevrion-hatchzip-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source**: github ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
-> **Source Version**: `d1bf0a25`  
+> **Source Version**: `e268dc21`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T20:40:51.433Z  
+> **Timestamp**: 2026-12-19T11:46:30.089Z  
 > **Learning ID**: `learn-github-xevrion-hatchzip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T20:40:51.425Z  
+> **Harvest Timestamp**: 2026-12-19T11:46:30.079Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3823 stars
+- **Stars / Engagement**: 3855 stars
 
 ---
 
@@ -1751,817 +1751,503 @@ fn drive() -> Result<&'static str> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e0f169a` (2026-12-16)
-**Commit Message**: fix(vendor): refuse zstd snapshot counters a decoder would overflow (#755)
+### Incident Patch 1: `6a7b50ec` (2026-12-18)
+**Commit Message**: feat(gui): opt-in update checks and Update now through the update helper (#766)
 
-The zstd_restore fuzz target (run 49824016190) restored a snapshot whose input counter was 256 short of u64::MAX, and the next block header's += panicked. A snapshot file may be damaged or planted, so restore now holds every counter to what its blocks could have made: at most 2^40 blocks, the input read no more than those blocks and the frame header, the output no more than those blocks and no more than the header's content size when it names one. A repeat offset past the window is refused too. The finding is kept as a fuzz seed and a unit test, with one for each counter.
+* feat(gui): opt-in update checks and Update now through the update helper
 
-**File**: `crates/core/src/archive/zstd_snapshot_tests.rs` (modified, +59/-0)
-```diff
-@@ -466,3 +466,62 @@ fn refuses_tables_no_block_could_leave() {
-         assert!(why.contains("Huffman"), "{why}");
-     }
- }
-+
-+/// Counters a snapshot from a damaged or planted file names are held to
-+/// what its blocks could have made, so a restored decoder never overflows
-+/// one: the fuzz finding had an input counter 256 short of `u64::MAX`,
-+/// which the next block header pushed past it.
-+#[test]
-+fn refuses_counters_a_decoder_would_overflow() {
-+    let (snap, rest) = one_point();
-+    let header = usize::from(snap[4]);
-+    let counters = 5 + header;
-+    let refused = |at: usize, value: u64| {
-+        let mut bad = snap.clone();
-+        bad[at..at + 8].copy_from_slice(&value.to_le_bytes());
-+        FrameDecoder::restore(&bad, 1 << 27)
-+            .err()
-+            .map(|e| e.to_string())
-+    };
-+    // Blocks, input read and output, each near the top of its range.
-+    for (at, value) in [
-+        (counters, u64::MAX),
-+        (counters, 1 << 41),
-+        (counters + 8, u64::MAX - 0xff),
-+        (counters + 8, 1 << 50),
-+        (counters + 16, u64::MAX),
-+    ] {
-+        let why = refused(at, value).unwrap_or_else(|| panic!("{at}: {value} restored"));
-+        assert!(why.contains("counters"), "{why}");
-+    }
-+    // A repeat offset past the frame's window.
-+    let mut bad = snap.clone();
-+    bad[counters + 24..counters + 28].copy_from_slice(&u32::MAX.to_le_bytes());
-+    let why = FrameDecoder::restore(&bad, 1 << 27)
-+        .err()
-+        .unwrap()
-+        .to_string();
-+    assert!(why.contains("past its window"), "{why}");
-+    // The snapshot itself still restores and decodes on.
-+    let mut d = FrameDecoder::restore(&snap, 1 << 27).unwrap();
-+    decode_rest(&mut d, &mut &rest[..]);
-+}
-+
-+/// The fuzz target's finding, run as the target runs it: the snapshot is
-+/// refused, or the decoder restored from it fails, and nothing panics.
-+#[test]
-+fn the_overflowing_fuzz_input_is_refused() {
-+    let data = include_bytes!("../../../../fuzz/corpus/zstd_restore/overflowing-input-counter");
-+    let len = u32::from_le_bytes(data[..4].try_into().unwrap()) as usize;
-+    let (snapshot, mut stream) = data[4..].split_at(len);
-+    if let Ok(mut d) = FrameDecoder::restore(snapshot, 1 << 20) {
-+        while !d.is_finished()
-+            && d.decode_blocks(&mut stream, BlockDecodingStrategy::UptoBlocks(1))
-+                .is_ok()
-+        {
-+            let mut sink = Vec::new();
-+            read_out(&mut d, &mut sink);
-+        }
-+    }
-+    assert!(FrameDecoder::restore(snapshot, 1 << 20).is_err());
-+}
-```
+On the first start of an install that carries hatchzip-updater, the app
+asks once whether to check for updates automatically; it stays off
+unless the person says yes, and Settings changes it. When on, the
+helper is asked at most once a day, never while an extraction or a pack
+runs, and a newer version opens a window with its notes as plain text
+and Update now, Later and Skip this version. Update now is refused
+while a job runs; otherwise the helper downloads and checks the update,
+the app reads its output only up to ready and quits, and the helper
+installs it. A failed install is reported on the next start. With
+checks on, the 60-day reminder is not shown.
 
-**File**: `fuzz/README.md` (modified, +1/-1)
-```diff
-@@ -68,4 +68,4 @@ These keep the fuzzer from reporting a slow or large archive as a finding:
- 
- The seeds in `corpus/` are small archives of 16 KiB at most. The codec samples come from `crates/cli/tests/fixtures/codecs`, and the RAR seeds are single volumes from `crates/cli/tests/fixtures/rar`. The rest were written by Python 3.14's `zipfile`, `tarfile` and `zlib` modules, Info-ZIP 3.0, 7-Zip 25.01 (with uncompressed headers, so mutations reach the header parser rather than an LZMA stream around it), GNU tar 1.35 and pigz 2.8. `sevenz/lzma2-resets.7z` is from 7-Zip 26.05 (`-mhc=off -m0=lzma2:d=64k:c=64k -mmt=4`), which makes its one block restart the dictionary every 64 KiB of output.
- 
--The `tarxz`, `tarzst` and `tarbz2` seeds all hold `tar/gnutar.tar`, whole or cut in two at byte 3584, compressed by xz 5.8.4, zstd and pzstd 1.6.0 and bzip2 1.0.8. The xz seeds cover one block (`-T1`), 2 KiB blocks with and without sizes in their headers (`-T2` and `-T1` with `--block-size=2048`), each check type, the x86 BCJ and delta filters, and two streams with and without padding. The zstd seeds cover one frame, two frames, frames without a checksum, frames compressed from a pipe so the header names a window instead of a content size, `pzstd`'s skippable frame and a skippable frame at the end. `tarbz2/streams.tar.bz2` is an empty stream and one stream per half; the two `false-magic` seeds come from `crates/cli/tests/fixtures/tarbz2`. The `salvage` seeds, from Python 3.15's `zipfile`, are a whole ZIP with a folder, a stored and two deflated entries, the same ZIP cut at two thirds before its central directory, entries with ZIP64 local headers, and entries written with data descriptors. `sniff` has one seed of each under a name without an extension. The `names` seeds are names written in each encoding detection chooses from, CP437 names with accented letters, and a mix of those. The `journal` seeds were left by `hatchzip extract` stopped at a crash point (`HATCHZIP_CRASH_AT`, two entries a batch) on a small ZIP from Python 3.15's `zipfile`: after a batch was journaled, with and without `--keep-archive`, once every entry was out and only the folders were left, and after a batch of a ZIP whose names are CP932. The `xz` seeds, from xz 5.8.4 over the output of `seq 1 2000`, are one block (`-T1`), 2 KiB blocks (`--block-size=2048`), those two as streams each followed by stream padding, and the one-block file with a byte of its CRC-64 flipped. The `lzma2_restore` seeds were written by lzma-rust2 0.26.0's `Lzma2Writer` (4 KiB dictionary): two streams of word-like text joined where the first one's end byte was, each with a snapshot taken at the join, once with `lc=0 lp=0 pb=0` and once with `lc=1 lp=1 pb=2` and enough text before the join for the dictionary to wrap; and `continued`, 2 MiB of zeros and a short tail, with the snapshot taken where the first chunk ends at LZMA2's 2 MiB limit, so the next chunk (`0x80`) decodes with the restored probabilities and dictionary rather than resetting them. The `zstd_restore` seeds are frames from the zstd crate (libzstd 1.5) with a 1 KiB window, so every block is 1 KiB at most, each with a snapshot taken by the patched ruzstd a few blocks in: 12 KB of word-like text at levels 1 and 19, whose blocks reuse the previous block's Huffman table and sequence tables, and 40 KB of text, random bytes and zeros at level 3, with an RLE block.
-+The `tarxz`, `tarzst` and `tarbz2` seeds all hold `tar/gnutar.tar`, whole or cut in two at byte 3584, compressed by xz 5.8.4, zstd and pzstd 1.6.0 and bzip2 1.0.8. The xz seeds cover one block (`-T1`), 2 KiB blocks with and without sizes in their headers (`-T2` and `-T1` with `--block-size=2048`), each check type, the x86 BCJ and delta filters, and two streams with and without padding. The zstd seeds cover one frame, two frames, frames without a checksum, frames compressed from a pipe so the header names a window instead of a content size, `pzstd`'s skippable frame and a skippable frame at the end. `tarbz2/streams.tar.bz2` is an empty stream and one stream per half; the two `false-magic` seeds come from `crates/cli/tests/fixtures/tarbz2`. The `salvage` seeds, from Python 3.15's `zipfile`, are a whole ZIP with a folder, a stored and two deflated entries, the same ZIP cut at two thirds before its central directory, entries with ZIP64 local headers, and entries written with data descriptors. `sniff` has one seed of each under a name without an extension. The `names` seeds are names written in each encoding detection chooses from, CP437 names with accented letters, and a mix of those. The `journal` seeds were left by `hatchzip extract` stopped at a crash point (`HATCHZIP_CRASH_AT`, two entries a batch) on a small ZIP from Python 3.15's `zipfile`: after a batch was journaled, with and without `--keep-archive`, once every entry was out and only the folders were left, and after a batch of a ZIP whose names are CP932. The `xz` seeds, from xz 5.8.4 over the output of `se
-```
+README, SECURITY.md, the site and llms.txt say what the helper sends and
+that the extractor itself still never connects.
 
-**File**: `vendor/ruzstd/HATCHZIP.md` (modified, +7/-5)
-```diff
-@@ -23,11 +23,13 @@ zstd frame") has the design and the measurements.
-   A snapshot is taken only once everything past the window is read out, so
-   the window held is the output not yet handed out. `restore` checks
-   everything it reads (the header parses and names no dictionary, the window
--  is within the limit it is given, the counters fit together, no repeat
--  offset is 0, each FSE table has an accuracy log from 5 to its maximum and
--  probabilities of -1 or more that sum to its size, the Huffman table has at
--  most 255 weights and builds, RLE symbols are in range, the window held is
--  no larger than the window) and returns an error, never panics.
-+  is within the limit it is given, the counters fit together and stay far
-+  from overflowing (at most 2^40 blocks, the input and output no more than
-+  those blocks could hold, the output no more than the header's content
-+  size), no repeat offset is 0 or past the window, each FSE table has an
-+  accuracy log from 5 to its maximum and probabilities of -1 or more that
-+  sum to its size, the Huffman table has at most 255 weights and builds, RLE
-+  symbols are in range, the window held is no larger than the window) and returns an error, never panics.
- - `src/decoding/frame_decoder.rs`: a `failed` flag, set when `reset`,
-   `decode_blocks` or `decode_from_to` returns an error, so no snapshot is
-   taken from a decoder left part way into a block. Those three moved
-```
+* fix(gui): never quit for an update while a job runs, and hold offers until idle
 
-**File**: `vendor/ruzstd/hatchzip.patch` (modified, +40/-20)
-```diff
-@@ -1,5 +1,5 @@
- diff --git a/Cargo.toml b/Cargo.toml
--index ab3290d9..015374ee 100644
-+index ab3290d..015374e 100644
- --- a/Cargo.toml
- +++ b/Cargo.toml
- @@ -15,7 +15,10 @@ rust-version = "1.87"
-@@ -16,7 +16,7 @@ index ab3290d9..015374ee 100644
-      "dict_tests/*",
- diff --git a/build.rs b/build.rs
- new file mode 100644
--index 00000000..db79df03
-+index 0000000..db79df0
- --- /dev/null
- +++ b/build.rs
- @@ -0,0 +1,7 @@
-@@ -28,7 +28,7 @@ index 00000000..db79df03
- +    println!("cargo::metadata=api=1");
- +}
- diff --git a/src/decoding/decode_buffer.rs b/src/decoding/decode_buffer.rs
--index 0b70aecb..08185a70 100644
-+index 0b70aec..08185a7 100644
- --- a/src/decoding/decode_buffer.rs
- +++ b/src/decoding/decode_buffer.rs
- @@ -461,3 +461,23 @@ mod tests {
-@@ -56,7 +56,7 @@ index 0b70aecb..08185a70 100644
- +    }
- +}
- diff --git a/src/decoding/frame_decoder.rs b/src/decoding/frame_decoder.rs
--index a39adea5..a064af96 100644
-+index a39adea..a064af9 100644
- --- a/src/decoding/frame_decoder.rs
- +++ b/src/decoding/frame_decoder.rs
- @@ -14,6 +14,9 @@ use alloc::collections::BTreeMap;
-@@ -179,10 +179,10 @@ index a39adea5..a064af96 100644
-          let bytes_read_at_start = match &self.state {
- diff --git a/src/decoding/frame_decoder/snapshot.rs b/src/decoding/frame_decoder/snapshot.rs
- new file mode 100644
--index 00000000..b2deca82
-+index 0000000..1f855ab
- --- /dev/null
- +++ b/src/decoding/frame_decoder/snapshot.rs
--@@ -0,0 +1,253 @@
-+@@ -0,0 +1,273 @@
- +//! HatchZip: saving a frame decoder between two blocks and restoring it.
- +//!
- +//! Between two blocks, everything the rest of a frame needs is the frame
-@@ -380,29 +380,49 @@ index 00000000..b2deca82
- +        let blocks = src.u64().ok_or(SHORT)?;
- +        let bytes_read = src.u64().ok_or(SHORT)?;
- +        let total = src.u64().ok_or(SHORT)?;
--+        // What every block adds: a 3-byte header, at most a full block of
--+        // output.
--+        let consistent = usize::try_from(blocks).is_ok()
--+            && blocks
--+                .checked_mul(3)
--+                .and_then(|h| h.checked_add(header_len as u64))
--+                .is_some_and(|least| bytes_read >= least)
--+            && blocks
--+                .checked_mul(u64::from(MAX_BLOCK_SIZE))
--+                .is_some_and(|most| total <= most);
-++        // The snapshot is read from a file that may be damaged or planted,
-++        // and the decoder adds to these counters with plain `+=`: each is
-++        // held to what the blocks before the point could have made, and the
-++        // blocks to far fewer than would let any of them overflow (2^40
-++        // blocks are 128 PiB of output), so a restored decoder fails on bad
-++        // data instead of panicking or wrapping.
-++        //
-++        // What every block adds: a 3-byte header and at most a full block of
-++        // input (a raw block's bytes, or a compressed block's), and at most
-++        // a full block of output.
-++        let max_blocks = (1u64 << 40).min(usize::MAX as u64 / 2);
-++        let block_in = 3 + u64::from(MAX_BLOCK_SIZE);
-++        let consistent = blocks <= max_blocks
-++            && bytes_read >= blocks * 3 + header_len as u64
-++            && bytes_read <= blocks * block_in + header_len as u64
-++            && total <= blocks * u64::from(MAX_BLOCK_SIZE);
- +        if !consistent {
- +            return Err(bad("holds counters that do not fit together"));
- +        }
-++        // Nor more output than the header says the frame holds, when it says.
-++        let fcs_named = state
-++            .frame_header
-++            .descriptor
-++            .frame_content_size_bytes()
-++            .is_ok_and(|n| n > 0);
-++        if fcs_named && total > state.frame_header.frame_content_size() {
-++            return Err(bad("holds more output than its frame header allows"));
-++        }
- +        state.block_counter = blocks as usize;
- +        state.bytes_read_counter = bytes_read;
- +
- +        let sc = &mut state.decoder_scratch;
- +        for o in sc.offset_hist.iter_mut() {
- +            *o = src.u32().ok_or(SHORT)?;
--+            // Offsets are never 0: a sequence that makes one fails.
-++            // Offsets are never 0: a sequence that makes one fails. Nor
-++            // past the window, which the format forbids (the starting 1, 4
-++            // and 8 aside, for a frame with a window smaller than 8).
- +            if *o == 0 {
- +                return Err(bad("holds a repeat offset of 0"));
- +            }
-++            if u64::from(*o) > window.max(8) {
-++                return Err(bad("holds a repeat offset past its window"));
-++            }
- +        }
- +        sc.huf
- +            .table
-@@ -437,7 +457,7 @@ index 00000000..b2deca82
- +    }
- +}
- diff --git a/src/decoding/mod.rs b/src/decoding/mod.rs
--index 80de77af..14016721 100644
-+index 80de77a..1401672 100644
- --- a/src/decoding/mod.rs
- +++ b/src/decoding/mod.rs
- @@ -1,11 +1,13 @@
-@@ -456,7 +476,7 @@ index 80de77af..14016721 100644
-  
-  pub(crate) mod block_deco
-```
-
-**File**: `vendor/ruzstd/src/decoding/frame_decoder/snapshot.rs` (modified, +31/-11)
-```diff
-@@ -195,29 +195,49 @@ impl FrameDecoder {
-         let blocks = src.u64().ok_or(SHORT)?;
-         let bytes_read = src.u64().ok_or(SHORT)?;
-         let total = src.u64().ok_or(SHORT)?;
--        // What every block adds: a 3-byte header, at most a full block of
--        // output.
--        let consistent = usize::try_from(blocks).is_ok()
--            && blocks
--                .checked_mul(3)
--                .and_then(|h| h.checked_add(header_len as u64))
--                .is_some_and(|least| bytes_read >= least)
--            && blocks
--                .checked_mul(u64::from(MAX_BLOCK_SIZE))
--                .is_some_and(|most| total <= most);
-+        // The snapshot is read from a file that may be damaged or planted,
-+        // and the decoder adds to these counters with plain `+=`: each is
-+        // held to what the blocks before the point could have made, and the
-+        // blocks to far fewer than would let any of them overflow (2^40
-+        // blocks are 128 PiB of output), so a restored decoder fails on bad
-+        // data instead of panicking or wrapping.
-+        //
-+        // What every block adds: a 3-byte header and at most a full block of
-+        // input (a raw block's bytes, or a compressed block's), and at most
-+        // a full block of output.
-+        let max_blocks = (1u64 << 40).min(usize::MAX as u64 / 2);
-+        let block_in = 3 + u64::from(MAX_BLOCK_SIZE);
-+        let consistent = blocks <= max_blocks
-+            && bytes_read >= blocks * 3 + header_len as u64
-+            && bytes_read <= blocks * block_in + header_len as u64
-+            && total <= blocks * u64::from(MAX_BLOCK_SIZE);
-         if !consistent {
-             return Err(bad("holds counters that do not fit together"));
-         }
-+        // Nor more output than the header says the frame holds, when it says.
-+        let fcs_named = state
-+            .frame_header
-+            .descriptor
-+            .frame_content_size_bytes()
-+            .is_ok_and(|n| n > 0);
-+        if fcs_named && total > state.frame_header.frame_content_size() {
-+            return Err(bad("holds more output than its frame header allows"));
-+        }
-         state.block_counter = blocks as usize;
-         state.bytes_read_counter = bytes_read;
- 
-         let sc = &mut state.decoder_scratch;
-         for o in sc.offset_hist.iter_mut() {
-             *o = src.u32().ok_or(SHORT)?;
--            // Offsets are never 0: a sequence that makes one fails.
-+            // Offsets are never 0: a sequence that makes one fails. Nor
-+            // past the window, which the format forbids (the starting 1, 4
-+            // and 8 aside, for a frame with a window smaller than 8).
-             if *o == 0 {
-                 return Err(bad("holds a repeat offset of 0"));
-             }
-+            if u64::from(*o) > window.max(8) {
-+                return Err(bad("holds a repeat offset past its window"));
-+            }
-         }
-         sc.huf
-             .table
-```
-
----
-
-### Incident Patch 2: `4d9da52d` (2026-12-17)
-**Commit Message**: feat(gui): show what's new after an update and remind when the version is old (#744)
-
-* feat(gui): show what's new after an update and remind when the version is old
-
-The first start of a newer version opens a small window with that
-version's highlights, taken from CHANGELOG.md at build time, and a button
-for the full release notes. A first install shows nothing.
-
-A build 60 days past its source date (SOURCE_DATE_EPOCH or the last
-commit, never the build clock) shows one line on the start screen, at
-most once every 14 days, with Check for updates. Microsoft Store, Flatpak
-and Snap installs update themselves and never show it.
-
-Check for updates shows the update command, with a copy button, for
-Chocolatey, Homebrew cask, Flatpak and Snap installs. winget can't be told
-from a manual setup install and still opens the setup.
-
-Both notices have a switch in Settings > General. Nothing is fetched.
-
-* fix(gui): tighten update notice detection and docs
-
-Flatpak and Snap now need their own app id and snap name, not just the
-variables, which another sandboxed app's terminal passes on. The source
-date only comes from HatchZip's own checkout. A reminder time saved in the
-future counts as never 
+No extraction, test, restore or pack starts while Update now downloads,
+and when the helper says ready the app checks again and stays open if a
+job runs; the helper then gi
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -22,6 +22,7 @@ When a version is tagged, the release workflow publishes its section below as th
- - **Site: a `security.txt`** at `/.well-known/security.txt`. (#688)
+@@ -23,6 +23,7 @@ When a version is tagged, the release workflow publishes its section below as th
  - **Android: extract RAR archives,** single files and volume sets, with passwords. (#677)
  - **Android: extract several archives in a queue,** picked together or shared together. (#699, #717)
-+- **App: What's new after an update, and a reminder when the version is old.** The first start of a newer version shows its highlights from the release notes built into the app, never on a first install. A build 60 days old or more says so on the start screen at most once every 14 days, except in Microsoft Store, Flatpak and Snap installs, which update themselves. Help > Check for updates shows the update command for Chocolatey, Homebrew cask, Flatpak and Snap installs. Nothing is fetched; Settings turns both notices off.
+ - **App: What's new after an update, and a reminder when the version is old.** The first start of a newer version shows its highlights from the release notes built into the app, never on a first install. A build 60 days old or more says so on the start screen at most once every 14 days, except in Microsoft Store, Flatpak and Snap installs, which update themselves. Help > Check for updates shows the update command for Chocolatey, Homebrew cask, Flatpak and Snap installs. Nothing is fetched; Settings turns both notices off.
++- **App: opt-in update checks and one-click updates on Windows and macOS.** The first start asks once whether to check for updates automatically (off unless you say yes). When on, a separate program, `hatchzip-updater`, fetches one signed file from GitHub at most once a day and the app shows the new version's notes with Update now, Later and Skip this version. Update now downloads and verifies the setup, the MSI or the dmg, installs it once the app has quit and no other HatchZip program runs, and opens the app again. The extractor itself still makes no network connections. (#745, #746, #764)
  
  ### Changed
  
 ```
 
-**File**: `README.md` (modified, +3/-1)
+**File**: `README.md` (modified, +5/-3)
 ```diff
-@@ -202,7 +202,9 @@ brew upgrade xevrion/tap/hatchzip        # command line
- brew upgrade --cask xevrion/tap/hatchzip # app
- ```
+@@ -73,11 +73,11 @@ To keep the archive when there is room for both, choose **Extract here (keep arc
  
--winget and Chocolatey install the same setup as a manual install, so the app cannot tell them apart and opens the setup too.
-+winget and Chocolatey install the same setup as a manual install. The app recognizes a Chocolatey install by the package folder Chocolatey keeps, and a Homebrew cask by its Caskroom folder; for those, and for Flatpak and Snap installs, **Check for updates** shows the command that updates it, with a button that copies it. A winget install leaves nothing the app can see, so it opens the setup like a manual install.
+ Open them with **File > Settings…** (Ctrl+, or Cmd+, on macOS), or the gear at the top right of the window. Every change applies at once and is saved; the main window's own controls and the right-click menu's windows use the same settings.
+ 
+-The app is in English, Arabic, Spanish, Hindi, Indonesian, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language until another is chosen under **Language**. In Arabic the windows are laid out right to left.
++The app is in English, Arabic, Spanish, Hindi, Indonesian, Korean, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language until another is chosen under **Language**. In Arabic the windows are laid out right to left.
+ 
+ | Section | Setting | Default |
+ |---|---|---|
+-| General | **Language**: the system's, or English, Arabic, Spanish, Hindi, Indonesian, Russian, Simplified Chinese, Swedish or Turkish | The system language |
++| General | **Language**: the system's, or English, Arabic, Spanish, Hindi, Indonesian, Korean, Russian, Simplified Chinese, Swedish or Turkish | The system language |
+ | General | **Appearance**: System, Light or Dark | System |
+ | General | **After extracting**: do nothing, or open the destination folder | Do nothing |
+ | General | **Close the progress window when extraction completes**, for the window the right-click menu opens | On |
+@@ -206,6 +206,8 @@ winget and Chocolatey install the same setup as a manual install. The app recogn
+ 
+ After an update, the first start shows a short **What's new** window with the main changes of the new version, from the release notes built into the app, and a button for the full release notes. It does not appear on a first install. When the version running is 60 days old or more, the start screen shows one line saying how old it is, with **Check for updates**, at most once every 14 days. Installs from the Microsoft Store, Flatpak and Snap update themselves and never show it. Both are worked out from the version and the date of the source built into the app; nothing is fetched. Settings > General turns each off.
+ 
++**Automatic update checks** are off unless you turn them on. The setup, the MSI, the portable zip, the dmg and the AppImage come with a small separate program, `hatchzip-updater`; on its first start the desktop app asks once whether to check for updates automatically, and Settings > General changes the answer. When on, the helper downloads one file from GitHub at most once a day, never while an extraction or a pack runs, signed with HatchZip's release key, and the app shows **HatchZip X is available** with the release notes as plain text and **Update now**, **Later** and **Skip this version**. On Windows and macOS, **Update now** downloads the setup, the MSI or the dmg for the install and checks its signature (on macOS also the app's Developer ID signature and Gatekeeper's verdict), waits for the app to quit and for no other HatchZip program to run (so an extraction is never interrupted), installs it (the dmg's app replaces the old one in a single rename) and opens the app again. No extraction or pack can start while the update downloads. The portable zip and the AppImage open the download for now. Installs from a store or a package manager leave updates to it, and the app shows none of this. With checks on, the 60-day reminder is not shown. [updater/README.md](updater/README.md) lists exactly what the helper sends and checks.
 +
-+After an update, the first start shows a short **What's new** window with the main changes of the new version, from the release notes built into the app, and a button for the full release notes. It does not appear on a first install. When the version running is 60 days old or more, the start screen shows one line saying how old it is, with **Check for updates**, at most once every 14 days. Installs from the Microsoft Store, Flatpak and Snap update themselves and never show it. Both are worked out from the version and the date of the source built into the app; nothing is fetched. Settings > General turns each off.
- 
  ### With Cargo
  
+ ```sh
+@@ -861,7 +863,7 @@ What it cannot protect against: if the download itself is damaged, the files bef
+ 
+ ### Antivirus warnings
+ 
+-HatchZip does not connect to the network. It has no networking code and no networking library, and CI fails if an HTTP, TLS or socket crate enters the dependency tree ([deny.toml](deny.toml)). It collects nothing and sends nothing.
++HatchZip does not connect to the network to extract, pack or restore. The engine, the `hatchzip` command and the desktop app have no networking code and no networking library, and CI fails if an HTTP, TLS or socket crate enters their dependency tree ([deny.toml](deny.toml)). The one exception is opt-in: with **Check for updates automatically** on, a separate program, `hatchzip-updater`, fetches one signed file from GitHub once a day, and the installer when you click **Update now**. Both are plain HTTPS requests with no ID, no cookie and no query string. HatchZip collects nothing and sends nothing about you.
+ 
+ The Windows release files are not code-signed yet, and some antivirus engines that score files by machine learning or behaviour flag new, unsigned programs. From 0.1.12 the macOS downloads are signed with a Developer ID and notarized by Apple. On VirusTotal, the v0.1.3 Windows setup is flagged by 4 of 70 engines, all heuristic or machine-learning scores; Microsoft Defender reports it clean. What sandboxes list is what any installer d
 ```
 
-**File**: `SECURITY.md` (modified, +2/-2)
+**File**: `SECURITY.md` (modified, +4/-3)
 ```diff
 @@ -22,8 +22,8 @@ Findings from automated scanners are accepted only when they have been confirmed
  ## What HatchZip does and does not do
  
  - It works only with local files: it reads the archive it is given, writes the extracted files, and shrinks or deletes the archive as it goes.
--- It makes no network connections of its own. It has no HTTP, TLS or DNS code; CI runs `cargo deny` against a ban list of HTTP, TLS and socket crates ([deny.toml](deny.toml)), so one entering the dependency tree fails the build. The one connection it opens is on Linux, to the D-Bus session bus, through zbus: the desktop app for accessibility, and both programs for the Secret Service when saved passwords are used. That is a local socket at the address the desktop session puts in `DBUS_SESSION_BUS_ADDRESS`; zbus would also follow a `tcp:` or `unixexec:` address put there, which no desktop sets by default. The desktop app's two links, to the GitHub repository in the About window and to the latest release page under Help, Check for updates, are handed to your web browser when you click them.
--- It has no telemetry and no accounts, and it never checks for updates itself. It collects nothing and sends nothing.
-+- It makes no network connections of its own. It has no HTTP, TLS or DNS code; CI runs `cargo deny` against a ban list of HTTP, TLS and socket crates ([deny.toml](deny.toml)), so one entering the dependency tree fails the build. The one connection it opens is on Linux, to the D-Bus session bus, through zbus: the desktop app for accessibility, and both programs for the Secret Service when saved passwords are used. That is a local socket at the address the desktop session puts in `DBUS_SESSION_BUS_ADDRESS`; zbus would also follow a `tcp:` or `unixexec:` address put there, which no desktop sets by default. The desktop app's links, such as the GitHub repository in the About window, the latest release under Help, Check for updates, and the full release notes in the What's new window, are handed to your web browser only when you click them.
-+- It has no telemetry and no accounts, and it never checks for updates itself. It collects nothing and sends nothing. The desktop app's "What's new" window and its reminder that a version is old use only the release notes and the source date built into the program.
+-- It makes no network connections of its own. It has no HTTP, TLS or DNS code; CI runs `cargo deny` against a ban list of HTTP, TLS and socket crates ([deny.toml](deny.toml)), so one entering the dependency tree fails the build. The one connection it opens is on Linux, to the D-Bus session bus, through zbus: the desktop app for accessibility, and both programs for the Secret Service when saved passwords are used. That is a local socket at the address the desktop session puts in `DBUS_SESSION_BUS_ADDRESS`; zbus would also follow a `tcp:` or `unixexec:` address put there, which no desktop sets by default. The desktop app's links, such as the GitHub repository in the About window, the latest release under Help, Check for updates, and the full release notes in the What's new window, are handed to your web browser only when you click them.
+-- It has no telemetry and no accounts, and it never checks for updates itself. It collects nothing and sends nothing. The desktop app's "What's new" window and its reminder that a version is old use only the release notes and the source date built into the program.
++- The extractor (the engine, the `hatchzip` command and the desktop app) makes no network connections of its own. It has no HTTP, TLS or DNS code; CI runs `cargo deny` against a ban list of HTTP, TLS and socket crates ([deny.toml](deny.toml)), so one entering the dependency tree fails the build. The one connection it opens is on Linux, to the D-Bus session bus, through zbus: the desktop app for accessibility, and both programs for the Secret Service when saved passwords are used. That is a local socket at the address the desktop session puts in `DBUS_SESSION_BUS_ADDRESS`; zbus would also follow a `tcp:` or `unixexec:` address put there, which no desktop sets by default. The desktop app's links, such as the GitHub repository in the About window, the latest release under Help, Check for updates, and the full release notes in the What's new window, are handed to your web browser only when you click them.
++- It has no telemetry and no accounts. Update checks are opt-in and made by a separate program: if you turn on Check for updates automatically (the desktop app asks once, and it is off unless you say yes), `hatchzip-updater` fetches one file from GitHub at most once a day. The file is signed with HatchZip's release key (Ed25519, minisign), and the helper refuses it unless the signature checks out, it names a version newer than the one running, and it is not older than the last one accepted. When you click Update now, the helper downloads the one installer for your install and checks its size, SHA-256 and release-key signature, plus its Authenticode or Developer ID signature, before it runs. Both requests are plain HTTPS GETs with no ID, cookie or query string. The extractor itself never connects. It collects nothing and sends nothing about you. The desktop app's "What's new" window and its reminder that a version is old use only the release notes and the source date built into the program.
  - It never saves archive passwords, unless you turn on saved passwords (`hatchzip passwords add`, or Settings, Passwords in the app). They are then kept only in the system's password store: the login keychain on macOS, Credential Manager on Windows (on this computer only, not roaming) and the Secret Service on Linux, reached over the D-Bus session bus as above. They are never written to a file or a log, and nothing prints them.
  - It decrypts, and encrypts in one place only: `hatchzip restore` on a RAR with encrypted file names writes the archive's end header back encrypted like the rest, with the password given, as the format requires (AES-256-CBC for RAR 5, AES-128-CBC for RAR 4). The IV (RAR 5) or salt (RAR 4) in front of that header comes fresh from the operating system's random source; the key is derived as the format specifies, for RAR 5 with the archive's own salt and iteration count. The password is never stored. `pack` writes no encrypted archives. An encrypted archive uses the cipher its creator chose. ZIP's legacy ZipCrypto is broken: with about 12 known bytes of one file, tools such as bkcrack recover the contents without the password. HatchZip opens ZipCrypto archives so that old archives stay usable; do not count on one to keep data private, and use ZIP AES-256 or 7z AES-256 instead. RAR 4 derives its key with SHA-1 and ZIP AES with PBKDF2-HMAC-SHA1, as those formats specify. An `.sfv` check uses CRC32 and detects damage, not tampering; use `--sha256` for that.
- - The Windows setup installs per user, without administrator rights, and its changes (program files, right-click menu, "Open with" entries, `PATH`) are removed by the uninstaller.
+ - The Windows setup installs per user, without administrator rights, and its changes (program files, right-click menu, "Open with" entries, `PATH`) are removed by the uninstalle
 ```
 
-**File**: `crates/gui/README.md` (modified, +2/-2)
+**File**: `crates/gui/README.md` (modified, +1/-1)
 ```diff
-@@ -23,13 +23,13 @@ The task forms are what file manager menus call, and installers run the two shel
+@@ -23,7 +23,7 @@ The task forms are what file manager menus call, and installers run the two shel
  | Passwords | Asked in the window when an archive needs one, and again after a wrong one. Kept in memory for this process only; a run continued later asks again. |
  | RAR volumes in separate folders | Open the first volume to pick missing volumes from other folders or drives. For following volumes, HatchZip also checks the last folder you picked from. When in-place extraction is available, the space plan counts only space freed on the destination drive. Clear "Remove the archive during extraction" to keep every volume. To resume, reopen the first volume. Reconnect disconnected drives or pick the new locations of volumes still needed. |
  | Existing files | When files the archive would write already exist in the destination, the main window and the task window ask once, with the number of files, whether to replace them, before anything is touched. "Replace" extracts as `hatchzip extract --replace` does; "Cancel" stops with nothing modified. Settings, "When a file already exists" can answer for every file instead: Replace as `--replace`, Skip as `--skip-existing`. A resumed run follows its journal and does not ask again. |
--| Updates | Help > "Check for updates" opens the download for the install it is running: the setup, the MSI or the portable zip on Windows, the dmg for this Mac's architecture on macOS, and the AppImage when it was started from one. Anywhere else it opens the latest release page. The app makes no network connections itself. |
-+| Updates | Help > "Check for updates" opens the download for the install it is running: the setup, the MSI or the portable zip on Windows, the dmg for this Mac's architecture on macOS, and the AppImage when it was started from one. Anywhere else it opens the latest release page. A Chocolatey, Homebrew cask, Flatpak or Snap install shows its update command in a small window instead (`platform::update_channel`). After an update, a What's new window lists the version's highlights, which `build.rs` takes from CHANGELOG.md; once the build is 60 days old (from SOURCE_DATE_EPOCH or the last commit's date, never the build clock), the start screen shows a reminder at most once every 14 days, except where the install updates itself (`src/updates.rs`). The app makes no network connections itself. |
+-| Updates | Help > "Check for updates" opens the download for the install it is running: the setup, the MSI or the portable zip on Windows, the dmg for this Mac's architecture on macOS, and the AppImage when it was started from one. Anywhere else it opens the latest release page. A Chocolatey, Homebrew cask, Flatpak or Snap install shows its update command in a small window instead (`platform::update_channel`). After an update, a What's new window lists the version's highlights, which `build.rs` takes from CHANGELOG.md; once the build is 60 days old (from SOURCE_DATE_EPOCH or the last commit's date, never the build clock), the start screen shows a reminder at most once every 14 days, except where the install updates itself (`src/updates.rs`). The app makes no network connections itself. |
++| Updates | Help > "Check for updates" opens the download for the install it is running: the setup, the MSI or the portable zip on Windows, the dmg for this Mac's architecture on macOS, and the AppImage when it was started from one. Anywhere else it opens the latest release page. A Chocolatey, Homebrew cask, Flatpak or Snap install shows its update command in a small window instead (`platform::update_channel`). After an update, a What's new window lists the version's highlights, which `build.rs` takes from CHANGELOG.md; once the build is 60 days old (from SOURCE_DATE_EPOCH or the last commit's date, never the build clock), the start screen shows a reminder at most once every 14 days, except where the install updates itself (`src/updates.rs`). With the update helper next to it (`platform::updater`), the app asks once whether to check automatically; when on, it runs `hatchzip-updater check` once a day while no job runs, shows the offer (`UpdateWindow`), and on Update now runs `hatchzip-updater install`, reads its output up to `ready` and quits (`src/updater.rs`); the 60-day reminder is then not shown. The app makes no network connections itself. |
  | Giving up | A paused or partially extracted archive offers "Restore archive", which runs `hatchzip_core::restore` on a worker thread. Not for an extraction that keeps its archive, which was never changed. |
- | Dragging out | Rows of the contents tree dragged into Explorer, the Finder or a Linux file manager are extracted there, with the archive kept, through the engine as for "Extract selected…" (`src/drag.rs`). A drag starts once a press moves 5 px; a selected row takes the selection, another row goes alone, and the dragged rows are dimmed until the drop. Only for an archive nothing was extracted from, while nothing runs; a run that changes the archive waits for a drop still being written. Windows (`platform/windows.rs`): OLE `DoDragDrop` with a CF_HDROP of paths under `%TEMP%\hatchzip-drag-<pid>`, extracted when the button is released over a folder that accepts the files, before Explorer copies them; the window waits for that, so a drag is limited to 1 GB, and the folder is removed when the app closes (or a day later, after a crash). macOS (`platform/macos.rs`): one `NSFilePromiseProvider` per row; the Finder asks for each once it knows the folder, and it is extracted next to it, on a thread of its own, and moved into place. Linux (`platform/linux/`): winit has no drag source, so the app starts the drag itself and offers a `text/uri-list` of paths under `/tmp/hatchzip-drag-<pid>` (the app's cache folder in a Flatpak or a Snap, whose `/tmp` the file manager can't read), removed as on Windows, with the same 1 GB limit. On X11 (`drag_x11.rs`) the window hands its pointer grab to an XDND source on an X connection of its own, and the entries are extracted when the button is released over a window that takes files, before it hears of the drop. On Wayland (`drag_wayland.rs`) the drag goes through `wl_data_device` on winit's own connection, with the press serial from a pointer of the app's own, all dispatched on the UI thread; the compositor doesn't report the release, and Qt gives the list a second, so extraction starts with the drag and is stopped and removed when it ends without a drop. |
- | Keeping the archive | "Remove the archive during extraction", on by default. Cleared, the space plan is for every file, in bold next to what removing the archive would need, and the panel says when only removing it fits. A half-extracted archive continues the way it started. |
- | Packing a folder | File > "Pack a folder…", the start screen's "Pack a folder…" button, or a folder dropped on the window opens the Pack screen (`ui/pack.slint`, `src/pack.rs`): the folder's size, where the ZIP goes (`<f
+ | Dragging out | Rows of the contents tree dragged into Explorer, the Finder or a Linux file manager are extracted there, with the archive kept, through the engine as for "Extract selected…" (`src/drag.rs`). A drag starts once a press moves 5 px; a selected row takes the selection, another row goes alone, and the dragged rows are dimmed until the drop. Only for an archive nothing was extracted from, while nothing runs; a run that changes the archive waits for a drop still being written. Windows (`platform/windows.rs`): OLE `DoDragDrop` with a CF_HDROP of paths under `%TEMP%\hatchzip-drag-<pid>`, extracted when the button is released over a folder that accepts the files, before Explorer copies them; the window waits for that, so a drag is limited to 1 GB, and the folder is removed when the app closes (or a day later, after a crash). macOS (`platform/macos.rs`): one `NSFilePromiseProvider` per row; the Finder asks for each once it knows the folder, and it is extracted next to it, on a thread of its own, and moved into place. Linux (`platform/linux/`): winit has no drag source, so the app starts the drag itself and offers a `text/uri-list` of paths under `/tmp/hatchzip-drag-<pid>` (the app's cache folder in a Flatpak or a Snap, whose `/tmp` the file manager can't read), removed as on Windows, with the same 1 GB limit. On X11 (`drag_x11.rs`) the window hands its pointer grab to an XDND source on an X connection of its own, and the entries are extracted when the button is released over a window that takes files, before it hears of the drop. On Wayland (`drag_wayla
 ```
 
-**File**: `crates/gui/build.rs` (modified, +86/-1)
+**File**: `crates/gui/src/lib.rs` (modified, +1/-0)
 ```diff
-@@ -1,9 +1,28 @@
- //! Compiles the `.slint` files with the built-in style that looks most at
- //! home on the target system, and on Windows embeds the icon and version
- //! into the executable. Both depend on the target, not the build machine,
--//! so this reads the target from Cargo instead of `cfg`.
-+//! so this reads the target from Cargo instead of `cfg`. It also embeds this
-+//! version's highlights from CHANGELOG.md and the date of the source it is
-+//! built from, for the notices in `src/updates.rs`.
-+
-+use std::path::{Path, PathBuf};
-+use std::process::Command;
-+
-+#[path = "src/changelog.rs"]
-+mod changelog;
-+
-+/// How many of the release's changes the What's new window lists.
-+const HIGHLIGHTS: usize = 8;
-+
-+/// Nothing of HatchZip is older than this (2025-01-01). An earlier date is
-+/// a placeholder, such as the 1980 that Nix sets SOURCE_DATE_EPOCH to, and
-+/// would make every build look years old.
-+const EARLIEST: u64 = 1_735_689_600;
- 
- fn main() {
-+    embed_highlights();
-+    embed_source_date();
-+
-     let target_os = std::env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
-     let style = match target_os.as_str() {
-         "windows" => "fluent",
-@@ -39,3 +58,69 @@ fn main() {
-             .expect("embedding the Windows icon and version");
-     }
- }
-+
-+fn embed_highlights() {
-+    let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
-+    let path = manifest.join("../../CHANGELOG.md");
-+    // A missing path would rerun this script on every build.
-+    if path.exists() {
-+        println!("cargo:rerun-if-changed={}", path.display());
-+    }
-+    let version = std::env::var("CARGO_PKG_VERSION").unwrap();
-+    // A source tree without the file builds, with nothing to show.
-+    let text = std::fs::read_to_string(&path).unwrap_or_default();
-+    let lines = changelog::highlights(&text, &version, HIGHLIGHTS);
-+    let out = PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("highlights.txt");
-+    std::fs::write(out, lines.join("\n")).expect("writing the release highlights");
-+}
-+
-+/// The date of the source, not of the build machine's clock, so the same
-+/// commit always builds the same binary: SOURCE_DATE_EPOCH when the builder
-+/// sets it, otherwise the last commit's date. Left out when neither is
-+/// known, which turns the reminder off for that build.
-+fn embed_source_date() {
-+    println!("cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH");
-+    let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
-+    let date = std::env::var("SOURCE_DATE_EPOCH")
-+        .ok()
-+        .and_then(|v| v.trim().parse::<u64>().ok())
-+        .filter(|&d| d >= EARLIEST)
-+        .or_else(|| commit_date(&manifest));
-+    if let Some(date) = date {
-+        println!("cargo:rustc-env=HATCHZIP_SOURCE_DATE={date}");
-+    }
-+}
-+
-+fn commit_date(dir: &Path) -> Option<u64> {
-+    let git = |args: &[&str]| {
-+        let out = Command::new("git")
-+            .args(args)
-+            .current_dir(dir)
-+            .output()
-+            .ok()?;
-+        out.status
-+            .success()
-+            .then(|| String::from_utf8_lossy(&out.stdout).trim().to_string())
-+    };
-+    // A source tarball unpacked inside some other repository would get that
-+    // repository's date; only HatchZip's own checkout counts.
-+    let root = std::fs::canonicalize(dir.join("../..")).ok()?;
-+    let top = std::fs::canonicalize(git(&["rev-parse", "--show-toplevel"])?).ok()?;
-+    if top != root {
-+        return None;
-+    }
-+    // HEAD's log changes with every commit and checkout, in a worktree too.
-+    if let Some(log) = git(&[
-+        "rev-parse",
-+        "--path-format=absolute",
-+        "--git-path",
-+        "logs/HEAD",
-+    ]) && Path::new(&log).exists()
-+    {
-+        println!("cargo:rerun-if-changed={log}");
-+    }
-+    git(&["log", "-1", "--format=%ct"])?
-+        .parse()
-+        .ok()
-+        .filter(|&d| d >= EARLIEST)
-+}
-```
-
-**File**: `crates/gui/src/changelog.rs` (added, +171/-0)
-```diff
-@@ -0,0 +1,171 @@
-+//! Picks a release's highlights out of CHANGELOG.md. `build.rs` runs this
-+//! to embed only the running version's, so the app carries a few lines
-+//! instead of the whole file; the unit tests run it on samples.
-+
-+/// The lead of each bullet under `## [version]`, in order, at most `max`,
-+/// as plain text. Empty when the file has no section for that version.
-+pub fn highlights(changelog: &str, version: &str, max: usize) -> Vec<String> {
-+    let heading = format!("## [{version}]");
-+    let mut lines = changelog.lines();
-+    // `## [0.2.0] - 2026-12-15`, never `## [0.2.0-rc.1]`.
-+    if !lines.any(|l| {
-+        l.strip_prefix(&heading)
-+            .is_some_and(|rest| rest.is_empty() || rest.starts_with(' '))
-+    }) {
-+        return Vec::new();
-+    }
-+    lines
-+        .take_while(|l| !l.starts_with("## "))
-+        // Only top-level bullets: an indented line continues the one above.
-+        .filter_map(|l| l.strip_prefix("- "))
-+        .map(lead)
-+        .filter(|l| !l.is_empty())
-+        .take(max)
-+        .collect()
-+}
-+
-+/// A bullet's bold lead, which the changelog writes as its summary, or
-+/// its first sentence when the lead is only a name such as a flag.
-+fn lead(bullet: &str) -> String {
-+    let bold = bullet
-+        .strip_prefix("**")
-+        .and_then(|rest| rest.split_once("**"))
-+        .map(|(lead, _)| lead)
-+        .filter(|lead| lead.split_whitespace().count() >= 3);
-+    let text = match bold {
-+        Some(lead) => lead.to_string(),
-+        None => first_sentence(&bullet.replace("**", "")).to_string(),
-+    };
-+    let text = without_pull_requests(&plain(&text));
-+    let text = text.trim_end_matches([',', ':', ';', ' ']);
-+    if text.is_empty() || text.ends_with(['.', '!', '?']) {
-+        text.to_string()
-+    } else {
-+        format!("{text}.")
-+    }
-+}
-+
-+fn first_sentence(text: &str) -> &str {
-+    match text.find(". ") {
-+        Some(end) => &text[..=end],
-+        None => text.trim_end(),
-+    }
-+}
-+
-+/// Without backticks, and links as their text.
-+fn plain(text: &str) -> String {
-+    let mut out = String::with_capacity(text.len());
-+    let mut rest = text;
-+    while let Some(c) = rest.chars().next() {
-+        if c == '['
-+            && let Some(close) = rest.find("](")
-+            && let Some(end) = rest[close..].find(')')
-+        {
-+            out.push_str(&rest[1..close]);
-+            rest = &rest[close + end + 1..];
-+            continue;
-+        }
-+        if c != '`' {
-+            out.push(c);
-+        }
-+        rest = &rest[c.len_utf8()..];
-+    }
-+    out
-+}
-+
-+/// Drops a trailing `(#123)` or `(#1, #2, thanks @name)`.
-+fn without_pull_requests(text: &str) -> String {
-+    let trimmed = text.trim_end();
-+    if trimmed.ends_with(')')
-+        && let Some(open) = trimmed.rfind(" (#")
-+    {
-+        return trimmed[..open].to_string();
-+    }
-+    trimmed.to_string()
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    const SAMPLE: &str = "# Changelog
-+
-+## [Unreleased]
-+
-+### Added
-+
-+- **Not released yet.** (#9)
-+
-+## [0.3.0-rc.1] - 2027-01-02
-+
-+- **A release candidate.**
-+
-+## [0.3.0] - 2027-01-10
-+
-+### Added
-+
-+- **Extract ar, .deb and ISO images in place**, with resume. (#607, thanks @someone)
-+- **`--progress-json`** (with `--yes`) writes one JSON object per line. More follows.
-+- **Ask for support, once in a while.** After an extraction that frees 5 GB.
-+  This line continues the bullet above.
-+- **Each release carries [CycloneDX](https://cyclonedx.org) SBOMs** for the tools. (#691)
-+
-+### Fixed
-+
-+- A plain bullet without a bold lead. And a second sentence.
-+
-+## [0.2.0] - 2026-12-15
-+
-+- **Older.**
-+";
-+
-+    #[test]
-+    fn takes_the_leads_of_one_version_only() {
-+        assert_eq!(
-+            highlights(SAMPLE, "0.3.0", 10),
-+            [
-+                "Extract ar, .deb and ISO images in place.",
-+                "--progress-json (with --yes) writes one JSON object per line.",
-+                "Ask for support, once in a while.",
-+                "Each release carries CycloneDX SBOMs.",
-+                "A plain bullet without a bold lead.",
-+            ]
-+        );
-+    }
-+
-+    #[test]
-+    fn stops_at_the_limit() {
-+        assert_eq!(highlights(SAMPLE, "0.3.0", 2).len(), 2);
-+    }
-+
-+    #[test]
-+    fn a_version_without_a_section_has_none() {
-+        assert!(highlights(SAMPLE, "0.4.0", 10).is_empty());
-+        // A prefix of another version's heading is not its section.
-+        assert!(highlights(SAMPLE, "0.3", 10).is_empty());
-+        assert_eq!(
-+            highlights(SAMPLE, "0.3.0-rc.1", 10),
-+            ["A release candidate."]
-+        );
-+    }
-+
-+    #[test]
-+    fn the_newest_release_reads_as_plain_text() {
-+        // The newest released section, whatever the version: between a
-+        // version bump and its section being written, the running version
-+        // has none, and the app then shows no window for it.
-+        let text = include_str!("../../../CHANGELOG.md
-```
-
-**File**: `crates/gui/src/lib.rs` (modified, +4/-0)
-```diff
-@@ -4,6 +4,9 @@
- 
- pub mod args;
- pub mod backend;
-+// build.rs uses it to embed the release notes; here it is only tested.
-+#[cfg(test)]
-+mod changelog;
- mod drag;
- mod entries;
- pub mod gather;
-@@ -23,6 +26,7 @@ pub mod shell;
+@@ -26,6 +26,7 @@ pub mod shell;
  mod task;
  pub mod task_window;
  mod text;
-+pub mod updates;
++pub mod updater;
+ pub mod updates;
  mod work;
  
- slint::include_modules!();
 ```
 
-**File**: `crates/gui/src/main_window.rs` (modified, +171/-7)
+**File**: `crates/gui/src/main_window.rs` (modified, +604/-6)
 ```diff
-@@ -31,7 +31,8 @@ use crate::text::{self, gb_text, parse_gb, plan_view};
+@@ -31,8 +31,8 @@ use crate::text::{self, gb_text, parse_gb, plan_view};
  use crate::work::{Request, sentence};
  use crate::{
      AboutWindow, MainWindow, Messages, Mode, PackPhase, PackView, Palette, Phase, PlanView, Screen,
--    SettingsWindow, TaskView, Theme, locale, pack, platform, shell,
-+    SettingsWindow, TaskView, Theme, UpdateCommandWindow, WhatsNewWindow, locale, pack, platform,
-+    shell, updates,
+-    SettingsWindow, TaskView, Theme, UpdateCommandWindow, WhatsNewWindow, locale, pack, platform,
+-    shell, updates,
++    SettingsWindow, TaskView, Theme, UpdateAskWindow, UpdateCommandWindow, UpdateWindow,
++    WhatsNewWindow, locale, pack, platform, shell, updater, updates,
  };
  
  const REPO: &str = "https://github.com/xevrion/hatchzip";
-@@ -344,6 +345,11 @@ struct App {
-     /// for a plan, and that must not throw the load away.
-     plan_generation: Cell<u64>,
+@@ -347,6 +347,22 @@ struct App {
      about: RefCell<Option<AboutWindow>>,
-+    whats_new: RefCell<Option<WhatsNewWindow>>,
-+    update_command: RefCell<Option<UpdateCommandWindow>>,
-+    /// How old this build is in months while the start screen's reminder
-+    /// shows, to word it again in another language.
-+    old_version_months: Cell<Option<u64>>,
-     settings_window: RefCell<Option<SettingsWindow>>,
-     /// The password that opened the current archive, for this process only.
-     password: RefCell<Option<String>>,
-@@ -502,8 +508,10 @@ fn post(f: impl FnOnce(&Rc<App>) + Send + 'static) {
- /// With `pick_pack`, the window opens asking for a folder to pack.
- pub fn run(archive: Option<PathBuf>, pick_pack: bool, drops: Rc<Drops>) -> Result<()> {
-     let file = settings::file();
-+    let had_settings = file.as_deref().is_some_and(Path::exists);
+     whats_new: RefCell<Option<WhatsNewWindow>>,
+     update_command: RefCell<Option<UpdateCommandWindow>>,
++    update_ask: RefCell<Option<UpdateAskWindow>>,
++    update_window: RefCell<Option<UpdateWindow>>,
++    /// The release the update window offers.
++    update_release: RefCell<Option<updater::Release>>,
++    /// A check or a download by the update helper is under way.
++    update_busy: Cell<bool>,
++    /// Update now is downloading; no job may start until it ends.
++    update_installing: Cell<bool>,
++    /// Help > Check for updates was chosen while a check ran, so that
++    /// check's answer is shown as the manual one's would be.
++    update_manual_pending: Cell<bool>,
++    /// What waits for the update window: an offer while a job runs, or
++    /// anything while the window shows something else.
++    update_queue: RefCell<std::collections::VecDeque<UpdateShown>>,
++    update_timer: Timer,
++    update_hold_timer: Timer,
+     /// How old this build is in months while the start screen's reminder
+     /// shows, to word it again in another language.
+     old_version_months: Cell<Option<u64>>,
+@@ -512,6 +528,7 @@ pub fn run(archive: Option<PathBuf>, pick_pack: bool, drops: Rc<Drops>) -> Resul
      let saved = file.as_deref().map(Settings::load_from).unwrap_or_default();
      let ui = build(archive, &drops, saved, file)?;
-+    startup_notices(had_settings, updates::source_date(), updates::now());
+     startup_notices(had_settings, updates::source_date(), updates::now());
++    update_checks(updates::now());
      if pick_pack {
          Timer::single_shot(Duration::ZERO, || {
              with_app(|app| app.pick_pack_folder());
-@@ -593,6 +601,9 @@ pub fn build(
-         generation: Cell::new(0),
-         plan_generation: Cell::new(0),
+@@ -603,6 +620,15 @@ pub fn build(
          about: RefCell::new(None),
-+        whats_new: RefCell::new(None),
-+        update_command: RefCell::new(None),
-+        old_version_months: Cell::new(None),
+         whats_new: RefCell::new(None),
+         update_command: RefCell::new(None),
++        update_ask: RefCell::new(None),
++        update_window: RefCell::new(None),
++        update_release: RefCell::new(None),
++        update_busy: Cell::new(false),
++        update_installing: Cell::new(false),
++        update_manual_pending: Cell::new(false),
++        update_queue: RefCell::default(),
++        update_timer: Timer::default(),
++        update_hold_timer: Timer::default(),
+         old_version_months: Cell::new(None),
          settings_window: RefCell::new(None),
          password: RefCell::new(None),
-         names: Cell::new(None),
-@@ -680,6 +691,24 @@ pub fn build(
-     Ok(ui)
+@@ -700,6 +726,110 @@ pub fn startup_notices(had_settings: bool, source_date: Option<u64>, now: u64) {
+     with_app(|app| app.startup_notices(had_settings, source_date, now));
  }
  
-+/// After the window is built: the What's new window when this version is
-+/// newer than the last one that ran, and the reminder on the start screen
-+/// when this build, from `source_date`, is old at `now`. `had_settings`
-+/// tells an update from a version that didn't save its own number yet
-+/// apart from a first install.
-+pub fn startup_notices(had_settings: bool, source_date: Option<u64>, now: u64) {
-+    with_app(|app| app.startup_notices(had_settings, source_date, now));
++/// The update helper's part at startup: how the last install ended, the
++/// question whether to check for updates, asked once, and the daily check
++/// when that was answered yes.
++pub fn update_checks(now: u64) {
++    with_app(|app| app.start_update_checks(now));
 +}
 +
-+/// The What's new window, once it has been opened.
-+pub fn whats_new_window() -> Option<WhatsNewWindow> {
++/// Help > Check for updates, as the menu runs it.
++pub fn check_for_updates() {
++    with_app(|app| app.check_for_updates());
++}
++
++/// The question whether to check for updates, once it has been asked.
++pub fn update_ask_window() -> Option<UpdateAskWindow> {
 +    APP.with(|a| {
 +        a.borrow()
 +            .as_ref()
-+            .and_then(|app| app.whats_new.borrow().as_ref().map(|w| w.clone_strong()))
++            .and_then(|app| app.update_ask.borrow().as_ref().map(|w| w.clone_strong()))
 +    })
 +}
 +
- /// The About window, once it has been opened.
- pub fn about_window() -> Option<AboutWindow> {
-     APP.with(|a| {
-@@ -802,11 +831,10 @@ fn wire(ui: &MainWindow, app: &Rc<App>) {
-     ui.on_back(move || a.back());
-     let a = app.clone();
-     ui.on_about(move || a.show_about());
--    // The latest release carries the newer build; the app itself never
--    // connects to the network.
--    ui.on_check_for_updates(|| {
--        let _ = open::that_detached(platform::update_url());
--    });
-+    let a = app.clone();
-+    ui.on_check_for_updates(move || a.check_for_updates());
-+    let a = app.clone();
-+    ui.on_hide_old_version(move || a.show_old_version(None));
-     let a = app.clone();
-     ui.on_verify_first_toggled(move || {
-         let on = a.ui().get_verify_first();
-@@ -1377,6 +1405,13 @@ impl App {
-         if let Some(w) = self.about.borrow().as_ref() {
-             locale::style(w.global::<Theme>());
-         }
-+        if let Some(w) = self.whats_new.borrow().as_ref() {
-+            locale::style(w.global::<Theme>());
-+        }
-+        if let Some(w) = self.update_command.borrow().as_ref() {
-+            locale::style(w.global::<Theme>());
-+        }
-+        self.show_old_version(self.old_version_months.get());
-         // Text bound to @tr in the .slint files follows by itself; these were
-         // worded once from Rust and would stay in the old language.
-         show_shell_menu_label(&ui);
-@@ -1545,6 +1580,12 @@ impl App {
-         if let Some(w) = self.about.borrow().as_ref() {
-             w.global::<Palette>().set_color_scheme(scheme);
-         }
-+        if let Some(w) = self.whats_new.borrow().as_ref() {
-+            w.global::<Palette>().set_color_scheme(scheme);
-+        }
-+        if let Some(w) = self.update_command.borrow().as_ref() {
-+            w.global::<Palette>().set_color_scheme(scheme);
-+        }
-         self.show_choices();
-     }
++/// The window offering a newer version, once it has been opened.
++pub fn update_window() -> Option<UpdateWindow> {
++    APP.with(|a| {
++        a.borrow().as_ref().and_then(|app| {
++            app.update_window
++                .borrow()
++                .as_ref()
++                .map(|w| w.clone_strong())
++        })
++    })
++}
++
++/// Shows what waited for the update window, as the app does once a job
++/// ends or the window closes.
++pub fn update_idle() {
++    with_app(|app| app.show_next_update());
++}
++
++/// Update now is downloading.
++pub fn update_downloading() -> bool {
++    APP.with(|a| {
++        a.borrow()
++            .as_ref()
++            .is_some_and(|app| app.update_installing.get())
++    })
++}
++
++/// The settings as they stand, for tests.
++pub fn current_settings() -> Option<Settings> {
++    APP.with(|a| a.borrow().as_ref().map(|app| app.settings.borrow().clone()))
++}
++
++type SharedHelper = Arc<dyn updater::Helper>;
++
++thread_local! {
++    /// Answers for the update helper in tests, on this thread.
++    static FAKE_UPDATER: RefCell<Option<SharedHelper>> = const { RefCell::new(None) };
++    /// Makes the app see a job running, for tests.
++    static FAKE_JOB: Cell<boo
+```
+
+**File**: `crates/gui/src/platform/linux.rs` (modified, +3/-0)
+```diff
+@@ -333,6 +333,9 @@ fn uri_list(paths: impl IntoIterator<Item = PathBuf>) -> Vec<u8> {
+ /// their own D-Bus interface. The end of a run still marks the window urgent.
+ pub fn show_progress(_window: &slint::Window, _shown: crate::progress::Indicator) {}
  
-@@ -1643,7 +1684,15 @@ impl App {
-     /// setting, so it stays as it is.
-     fn reset_settings(&self) {
-         self.p
++/// Only Windows opens a console window for a program the app starts.
++pub fn hide_console(_command: &mut std::process::Command) {}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+```
+
+**File**: `crates/gui/src/platform/macos.rs` (modified, +3/-0)
+```diff
+@@ -488,6 +488,9 @@ pub fn show_progress(_window: &slint::Window, shown: crate::progress::Indicator)
+         .setBadgeLabel(label.as_deref());
+ }
+ 
++/// Only Windows opens a console window for a program the app starts.
++pub fn hide_console(_command: &mut std::process::Command) {}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
 ```
 
 ---
 
-### Incident Patch 3: `1eb85a50` (2026-12-16)
-**Commit Message**: fix(core): clamp write_at part room in u64 before casting to usize (#751)
+### Incident Patch 2: `abe2fe60` (2026-12-19)
+**Commit Message**: fix(archive): prevent integer overflows in tar resume, scan, and rar5 (#778)
 
-**File**: `crates/core/src/archive/storage.rs` (modified, +1/-1)
+**File**: `crates/core/src/archive/mod.rs` (modified, +6/-5)
 ```diff
-@@ -1273,7 +1273,7 @@ impl Storage {
-             let room = if i == last {
-                 rest.len()
-             } else {
--                ((p.start + p.len - at) as usize).min(rest.len())
-+                (p.start + p.len - at).min(rest.len() as u64) as usize
+@@ -1078,28 +1078,29 @@ fn walk_scan(solid: &dyn SolidStream, from: Option<&Resume>) -> Result<(Vec<Item
+                 items.push(item);
+             }
+             Event::Data(d) => {
+-                out += d.len() as u64;
+-                seen += d.len() as u64;
++                out = out.saturating_add(d.len() as u64);
++                seen = seen.saturating_add(d.len() as u64);
+             }
+             Event::FileEnd => {
+                 if let Some(file) = items.last_mut() {
+                     file.size = seen;
+                 }
+-                out += seen.next_multiple_of(4096) - seen;
++                let pad = seen.checked_next_multiple_of(4096).unwrap_or(u64::MAX) - seen;
++                out = out.saturating_add(pad);
+             }
+             Event::Point => {
+                 let consumed = w
+                     .point_byte()
+                     .unwrap_or(from_byte)
+                     .saturating_sub(from_byte);
+                 p.lead = p.lead.max(out as i128 - consumed as i128);
+-                p.gap = p.gap.max(out - last);
++                p.gap = p.gap.max(out.saturating_sub(last));
+                 last = out;
+             }
+             Event::End => break,
+         }
+     }
+-    p.gap = p.gap.max(out - last);
++    p.gap = p.gap.max(out.saturating_sub(last));
+     p.files = out;
+     size_links(&mut items);
+     p.links = items
+```
+
+**File**: `crates/core/src/archive/rar.rs` (modified, +3/-3)
+```diff
+@@ -239,7 +239,7 @@ impl Parsed {
+                     v,
+                     format!(
+                         "volume {} {} encrypted file names, and the first volume {}",
+-                        v + 1,
++                        v.saturating_add(1),
+                         if encrypted { "has" } else { "does not have" },
+                         if first { "does" } else { "does not" }
+                     ),
+@@ -788,7 +788,7 @@ fn files(headers: &[Header], resuming: bool) -> Result<Vec<File>> {
+                     format!(
+                         "volume {} starts with the rest of '{}', but the volume before it does \
+                          not end with its start",
+-                        h.volume + 1,
++                        h.volume.saturating_add(1),
+                         h.name
+                     ),
+                 ));
+@@ -1079,7 +1079,7 @@ fn parse5(vol: &mut Volume, v: usize, password: Option<&str>, out: &mut Parsed)
+                         format!(
+                             "this is volume {} of its set, found in position {}",
+                             u128::from(number) + 1,
+-                            v + 1
++                            v.saturating_add(1)
+                         ),
+                     ));
+                 }
+```
+
+**File**: `crates/core/src/archive/targz.rs` (modified, +49/-0)
+```diff
+@@ -723,6 +723,12 @@ pub(super) fn resumed_state(s: &StreamPoint, written: u64) -> Result<(State, Opt
+                 mode: *mode,
+                 mtime: mtime.and_then(fsutil::from_epoch_secs),
              };
-             let (now, later) = rest.split_at(room);
-             self.write_part(i, at - p.start, now)
++            if size.checked_next_multiple_of(4096).is_none() {
++                bail!(
++                    "the journal's resume point names a file too large to pad; the \
++                         archive will not be modified"
++                );
++            }
+             let state = State::File {
+                 item: item.clone(),
+                 data_start: *data_start,
+@@ -1215,4 +1221,47 @@ mod tests {
+             "combined_crc is new and stays out"
+         );
+     }
++
++    #[test]
++    fn resumed_file_size_overflowing_4096_rounding_returns_error() {
++        let overflow_size = u64::MAX - 511;
++        let point = StreamPoint {
++            kind: CodecKind::Gzip,
++            member_start: true,
++            member_crc: 0,
++            member_len: 0,
++            window: Vec::new(),
++            block: 0,
++            level: None,
++            combined_crc: None,
++            tar_pos: overflow_size,
++            at: TarAt::File {
++                path: PathBuf::from("huge.bin"),
++                size: overflow_size,
++                mode: None,
++                mtime: None,
++                data_start: 0,
++            },
++            inside: None,
++        };
++        let err = match resumed_state(&point, overflow_size) {
++            Ok(_) => panic!("expected error for size = u64::MAX - 511"),
++            Err(e) => e,
++        };
++        assert!(format!("{err:#}").contains("too large to pad"), "{err:#}");
++
++        let max_valid = u64::MAX - 4095;
++        let valid_point = StreamPoint {
++            tar_pos: max_valid,
++            at: TarAt::File {
++                path: PathBuf::from("max_aligned.bin"),
++                size: max_valid,
++                mode: None,
++                mtime: None,
++                data_start: 0,
++            },
++            ..point
++        };
++        assert!(resumed_state(&valid_point, max_valid).is_ok());
++    }
+ }
+```
+
+**File**: `crates/core/src/engine.rs` (modified, +10/-4)
+```diff
+@@ -2647,13 +2647,17 @@ impl Job {
+         // entry under its `.damaged` name; in any other, a file there is not
+         // the run's.
+         let damaged = self.skipped.then(|| damaged_path(&dest));
+-        let kept = r.written.next_multiple_of(4096);
++        let kept = r.written.checked_next_multiple_of(4096).unwrap_or(u64::MAX);
+         [Some(part_path(&dest)), damaged, Some(dest)]
+             .iter()
+             .flatten()
+             .find_map(|p| Some((p, fs::metadata(p).ok()?)))
+             .map_or(0, |(p, m)| {
+-                let past = m.len().next_multiple_of(4096).saturating_sub(kept);
++                let past = m
++                    .len()
++                    .checked_next_multiple_of(4096)
++                    .unwrap_or(u64::MAX)
++                    .saturating_sub(kept);
+                 // Only what the file occupies is given back when it is cut:
+                 // a tail with holes in it holds less than its length says.
+                 let occupied = platform::allocated_bytes(p).map_or(0, |a| a.saturating_sub(kept));
+@@ -4463,7 +4467,7 @@ impl Run<'_> {
+             self.journal.done = before.done;
+             self.job.resume = before.job_resume;
+             let what = describe(batch);
+-            let more = more.next_multiple_of(4096);
++            let more = more.checked_next_multiple_of(4096).unwrap_or(u64::MAX);
+             crash_point("journal-not-saved");
+             return Err(e.context(NoRoom {
+                 message: format!(
+@@ -5470,7 +5474,9 @@ impl Run<'_> {
+             .saturating_add(credit)
+             .saturating_sub(self.keep_free)
+             .saturating_sub(self.journal_room(out));
+-        let left = left.next_multiple_of(fsutil::allocation_unit(out));
++        let left = left
++            .checked_next_multiple_of(fsutil::allocation_unit(out))
++            .unwrap_or(u64::MAX);
+         // `kept` is what a punch may leave allocated, `None` when nothing
+         // is punched.
+         let need = match kept {
+```
+
+---
+
+### Incident Patch 3: `d9e37997` (2026-12-18)
+**Commit Message**: fix(core): drop fetch_update, deprecated from Rust 1.99, in tar.xz resume (#771)
+
+Rust 1.99 deprecates the atomics' `fetch_update` as renamed to
+`try_update`, so `clippy -D warnings` fails on the one call once the
+pinned toolchain moves past it. `try_update` is stable only from 1.95,
+past the 1.93 the crates support, so the call becomes the same
+compare-exchange loop `fetch_update` ran, which every version has.
+
+**File**: `crates/core/src/archive/tarxz.rs` (modified, +12/-7)
+```diff
+@@ -1059,13 +1059,18 @@ impl XzFeed {
+         let b = &self.blocks[self.block];
+         let len = b.uncomp_len as usize;
+         let counted = b.comp_len * at as u64 / len as u64;
+-        let _ = self
+-            .storage
+-            .reads()
+-            .done
+-            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |d| {
+-                Some(d.saturating_sub(counted))
+-            });
++        // `fetch_update` is deprecated from Rust 1.99, and `try_update`, its
++        // new name, needs 1.95, past the 1.93 this crate supports.
++        let reads = self.storage.reads();
++        let mut d = reads.done.load(Ordering::Relaxed);
++        while let Err(now) = reads.done.compare_exchange_weak(
++            d,
++            d.saturating_sub(counted),
++            Ordering::Relaxed,
++            Ordering::Relaxed,
++        ) {
++            d = now;
++        }
+         let mut stage = Stage::build(b, self.storage.reader(None), None)?;
+         self.running = Running::new(self.check);
+         let mut skip = vec![0u8; AHEAD_PIECE.min(at.max(1))];
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #778** (2026-12-19): fix(archive): prevent integer overflows in tar resume, scan, and rar5 (@652036)
+- **PR #775** (2026-12-19): fix(shell): escape % and key-file sequences in Linux exec_quote (@samyyy2311)
+- **PR #774** (2026-12-19): fix(core): find split ZIP last-segment checksums and strip .\\ prefix (@samyyy2311)
+- **PR #773** (2026-12-19): fix(core): bound SFV file reads and drop duplicate candidate (@samyyy2311)
+- **PR #771** (2026-12-18): fix(core): drop fetch_update, deprecated from Rust 1.99, in tar.xz resume (@Xnick417x)
 - **PR #770** (2026-12-17): test(updater): find a program in a folder of its own on macOS (@xevrion)
-- **PR #769** (2026-12-17): test(packaging): use the native path in the unmatched checksum assertion (@garvrao80)
-- **PR #768** (2026-12-17): fix(aur): omit RAR from source package metadata and keywords (@garvrao80)
-- **PR #767** (2026-12-17): feat(gui): add Korean translation (@baejungsim591)
-- **PR #765** (2026-12-17): fix(site): reject incomplete tar entries in the space calculator (@AbhikRao)
-- **PR #764** (2026-12-17): feat(updater): install updates on macOS from the dmg (@xevrion)
 
 ---
 
@@ -2581,51 +2267,21 @@ future counts as never
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. vendor): refuse zstd snapshot counters a decoder would overflow
+## X. gui): opt-in update checks and Update now through the update helper
 
 **RULE**:
-When implementing operations in `crates/core/src/archive/zstd_snapshot_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e0f169a`: vendor): refuse zstd snapshot counters a decoder would overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a7b50ec`: gui): opt-in update checks and Update now through the update helper. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/archive/zstd_snapshot_tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-/// Counters a snapshot from a damaged or planted file names are held to
-/// what its blocks could have made, so a restored decoder never overflows
-/// one: the fuzz finding had an input counter 256 short of `u64::MAX`,
-/// which the next block header pushed past it.
-#[test]
-fn refuses_counters_a_decoder_would_overflow() {
-    let (snap, rest) = one_point();
-    let header = usize::from(snap[4]);
-    let counters = 5 + header;
-    let refused = |at: usize, value: u64| {
-        let mut bad = snap.clone();
-        bad[at..at + 8].copy_from_slice(&value.to_le_bytes());
-        FrameDecoder::restore(&bad, 1 << 27)
-            .err()
-            .map(|e| e.to_string())
-    };
-    // Blocks, input read and output, each near the top of its range.
-    for (at, value) in [
-        (counters, u64::MAX),
-        (counters, 1 << 41),
-        (counters + 8, u64::MAX - 0xff),
-        (counters + 8, 1 << 50),
-        (counters + 16, u64::MAX),
-    ] {
-        let why = refused(at, value).unwrap_or_else(|| panic!("{at}: {value} restored"));
-        assert!(why.contains("counters"), "{why}");
-    }
-    // A repeat offset past the frame's window.
-    let mut bad = snap.clone();
-    bad[counters + 
+- **App: opt-in update checks and one-click updates on Windows and macOS.** The first start asks once whether to check for updates automatically (off unless you say yes). When on, a separate program, `hatchzip-updater`, fetches one signed file from GitHub at most once a day and the app shows the new version's notes with Update now, Later and Skip this version. Update now downloads and verifies the setup, the MSI or the dmg, installs it once the app has quit and no other HatchZip program runs, and opens the app again. The extractor itself still makes no network connections. (#745, #746, #764)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2635,7 +2291,7 @@ fn refuses_counters_a_decoder_would_overflow() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e0f169a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a7b50ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

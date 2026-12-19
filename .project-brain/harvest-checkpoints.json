@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T11:29:16.336Z",
+  "last_updated": "2026-12-19T11:46:32.520Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1205,14 +1205,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-2",
-      "content_hash": "ad2e5c23a51f6321afa4622026aaa50a60871bcee7ed518e0a2014e015055d05",
-      "verified_at": "2026-12-13T22:03:06.734Z",
+      "content_hash": "da296fa9c32faad010ca8e594a723b2de77fca93ba6b9a3ed11eac032ee50a0a",
+      "verified_at": "2026-12-19T11:46:28.287Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T22:03:06.734Z"
+      "last_updated": "2026-12-19T11:46:28.287Z"
     },
     "stabilityai/stable-diffusion-3-medium": {
       "repository": "stabilityai/stable-diffusion-3-medium",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "73aded7d53784ba7c707db7a1f2a7d9f144edaaae3ac0295e4b53aba1fa32e21",
-      "verified_at": "2026-12-17T20:40:53.743Z",
+      "content_hash": "3287ed4a85baced394aeab4853252c260dae9c83bd36bb986e11e7e76cec6e2a",
+      "verified_at": "2026-12-19T11:46:32.519Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T20:40:53.743Z"
+      "last_updated": "2026-12-19T11:46:32.519Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",

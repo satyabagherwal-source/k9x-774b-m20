@@ -20358,3 +20358,5 @@ Every entry in this ledger must capture:
 | `learn-dom-j-9db94ed8` | `project://erkamyaman-rust-anything` | `533b1888` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md` | 2026-12-19T11:08:51.356Z |
 | `learn-github-clipy-recorder-clipy` | `https://github.com/clipy-recorder/clipy` | `db7cee28` | Multi-dimensional audit evidence | 2026-12-19T11:28:16.899Z |
 | `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-19T11:29:16.326Z |
+| `learn-huggingface-zai-org-glm-5-2` | `https://huggingface.co/zai-org/GLM-5.2` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-19T11:46:28.265Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `e268dc21` | Multi-dimensional audit evidence | 2026-12-19T11:46:32.505Z |

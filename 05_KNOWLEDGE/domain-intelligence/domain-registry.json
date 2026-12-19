@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T11:29:26.246Z",
+  "last_updated": "2026-12-19T11:46:43.832Z",
   "total_records": 4458,
   "domains": {
     "A": {
@@ -15058,8 +15058,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-2-research-knowledge-intelligence-zai-org-glm-5-2-core-invarian.md",
       "repository": "zai-org/GLM-5.2",
-      "content_hash": "5d989ffb4d5dae4467e4e5a2e42f458da0be8375b274d722d637497a30d86eab",
-      "created_at": "2026-12-13T22:03:07.161Z"
+      "content_hash": "692ab99b8fa08817a163196b24c7f56f5fb4716313439a7ebc7105546298c41b",
+      "created_at": "2026-12-19T11:46:28.798Z"
     },
     "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-core-invariants",
@@ -15127,8 +15127,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-2-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-2-.md",
       "repository": "hf-zai-org-glm-5.2-learnings",
-      "content_hash": "a375c4dee258ac993d8847b80e29354e511746dfd943e6f72ae2a2dab4bee895",
-      "created_at": "2026-12-13T22:03:23.630Z"
+      "content_hash": "61d64313adf7f1037aefff3ec4e12e2257ce14ca83eb8bbab07da5efab2dd863",
+      "created_at": "2026-12-19T11:46:42.098Z"
     },
     "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-learnings-core-invariants",
@@ -33554,8 +33554,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "198f6c8d24f7b0ef3850270ad0cec550af163691edf2a108af523f9aebda661c",
-      "created_at": "2026-12-19T08:35:25.620Z"
+      "content_hash": "99eec37c002398e030715bc2042e05381129bfea99097f37556d2cf0dae82c46",
+      "created_at": "2026-12-19T11:46:43.832Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -41649,8 +41649,8 @@
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "c2565f3e9a45e0b2234763d1712f555e2d1f820d0b59d170c062765bffbae899",
-      "created_at": "2026-12-17T20:40:54.708Z"
+      "content_hash": "7512ceeae2b1fd703bca5a8006073e2428d25f1809a78aa662587150d7c979ed",
+      "created_at": "2026-12-19T11:46:33.479Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -41658,8 +41658,8 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-learnings-architecture-intelligence-xevrion-hatchzip-learnings-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "85db53134e5a7cc8b80470683f03a4c3cdca0cbf1597e9610e801e2adc082f73",
-      "created_at": "2026-12-17T20:41:09.654Z"
+      "content_hash": "b07ae4fcd52cc663700bde49848ad3f396a55892a3cdd29ab2ee5b4fda6917a0",
+      "created_at": "2026-12-19T11:46:40.775Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants",

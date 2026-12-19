@@ -20325,3 +20325,5 @@
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T11:08:51.356Z` | `erkamyaman-rust-anything` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-9DB94ED8` [Domain J] | Yes (`bcd0cb3c...`) |
 | `CYCLE-20261219-2RJW` | `2026-12-19T11:28:16.892Z` | `clipy-recorder/clipy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14973, Rule 14974, Rule null` | Yes (`16b4fbb8...`) |
 | `CYCLE-20261219-41EO` | `2026-12-19T11:29:16.320Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14975, Rule 14976, Rule 14977` | Yes (`b68fbb09...`) |
+| `CYCLE-20261219-Q5NM` | `2026-12-19T11:46:28.258Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`da296fa9...`) |
+| `CYCLE-20261219-Q8XE` | `2026-12-19T11:46:32.498Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14978` | Yes (`3287ed4a...`) |

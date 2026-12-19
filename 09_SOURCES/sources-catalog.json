@@ -925,8 +925,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.2",
     "sourceVersion": "hf-zai-org-glm-5.2",
     "license": "Open-Source",
-    "contentHash": "ad2e5c23a51f6321afa4622026aaa50a60871bcee7ed518e0a2014e015055d05",
-    "lastHarvestedAt": "2026-12-13T22:03:06.722Z",
+    "contentHash": "da296fa9c32faad010ca8e594a723b2de77fca93ba6b9a3ed11eac032ee50a0a",
+    "lastHarvestedAt": "2026-12-19T11:46:28.265Z",
     "learningId": "learn-huggingface-zai-org-glm-5-2"
   },
   "hf-stabilityai-stable-diffusion-3-medium": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "d1bf0a25",
+    "sourceVersion": "e268dc21",
     "license": "Apache-2.0",
-    "contentHash": "73aded7d53784ba7c707db7a1f2a7d9f144edaaae3ac0295e4b53aba1fa32e21",
-    "lastHarvestedAt": "2026-12-17T20:40:53.730Z",
+    "contentHash": "3287ed4a85baced394aeab4853252c260dae9c83bd36bb986e11e7e76cec6e2a",
+    "lastHarvestedAt": "2026-12-19T11:46:32.505Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T11:29:20.630Z",
-    "lastVerified": "2026-12-19T11:29:20.630Z",
+    "lastChecked": "2026-12-19T11:46:39.409Z",
+    "lastVerified": "2026-12-19T11:46:39.409Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -243,9 +243,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T10:25:42.194Z",
+    "lastChecked": "2026-12-19T11:46:39.396Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T10:25:42.194Z"
+    "lastVerified": "2026-12-19T11:46:39.396Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -310,8 +310,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-19T04:02:28.087Z",
-    "lastVerified": "2026-12-19T04:02:28.087Z",
+    "lastChecked": "2026-12-19T11:46:35.179Z",
+    "lastVerified": "2026-12-19T11:46:35.179Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -602,12 +602,12 @@
     "revisionIdentifier": "2568fb93"
   },
   "vectifyai-pageindex": {
-    "name": "VectifyAI/PageIndex",
+    "name": "PageIndex",
     "officialUrl": "https://github.com/VectifyAI/PageIndex",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-18T04:42:40.948Z",
-    "lastVerified": "2026-12-18T04:42:40.948Z",
+    "lastChecked": "2026-12-19T11:46:36.970Z",
+    "lastVerified": "2026-12-19T11:46:36.970Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vectifyai-pageindex",
@@ -616,7 +616,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "75804be8"
   },
   "iii-hq-iii": {
     "name": "iii-hq/iii",
@@ -4550,9 +4551,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-18T06:53:53.589Z",
+    "lastChecked": "2026-12-19T11:46:32.083Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-18T06:53:53.589Z"
+    "lastVerified": "2026-12-19T11:46:32.083Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -4846,12 +4847,12 @@
     "officialUrl": "https://huggingface.co/zai-org/GLM-5.2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T22:03:05.540Z",
-    "lastVerified": "2026-12-13T22:03:05.540Z",
+    "lastChecked": "2026-12-19T11:46:27.051Z",
+    "lastVerified": "2026-12-19T11:46:27.051Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-zai-org-glm-5-2",
-    "contentHash": "ad2e5c23a51f6321afa4622026aaa50a60871bcee7ed518e0a2014e015055d05",
+    "contentHash": "da296fa9c32faad010ca8e594a723b2de77fca93ba6b9a3ed11eac032ee50a0a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -9094,14 +9095,14 @@
     "officialUrl": "https://github.com/xevrion/hatchzip",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T20:40:51.425Z",
-    "lastVerified": "2026-12-17T20:40:51.425Z",
+    "lastChecked": "2026-12-19T11:46:30.079Z",
+    "lastVerified": "2026-12-19T11:46:30.079Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "73aded7d53784ba7c707db7a1f2a7d9f144edaaae3ac0295e4b53aba1fa32e21",
+    "contentHash": "3287ed4a85baced394aeab4853252c260dae9c83bd36bb986e11e7e76cec6e2a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12101,12 +12102,12 @@
     "lastVerified": "2026-12-16T02:05:51.721Z"
   },
   "iliyami-macsai": {
-    "name": "iliyami/MacSai",
+    "name": "MacSai",
     "officialUrl": "https://github.com/iliyami/MacSai",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-16T02:05:57.756Z",
-    "lastVerified": "2026-12-16T02:05:57.756Z",
+    "lastChecked": "2026-12-19T11:46:29.875Z",
+    "lastVerified": "2026-12-19T11:46:29.875Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-iliyami-macsai",
@@ -12115,7 +12116,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8f6b2852"
   },
   "scrapinghub-scrapy-poet": {
     "name": "scrapy-poet",

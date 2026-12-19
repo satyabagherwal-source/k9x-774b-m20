@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T11:29:16.332Z",
-  "total_cycles_completed": 19100,
-  "total_learnings_persisted": 19100,
-  "total_rules_promoted": 16202,
+  "last_updated": "2026-12-19T11:46:32.513Z",
+  "total_cycles_completed": 19102,
+  "total_learnings_persisted": 19102,
+  "total_rules_promoted": 16203,
   "history": [
-    {
-      "timestamp": "2026-12-18T19:28:48.813Z",
-      "repository": "k3s-io/k3s",
-      "learningId": "learn-github-k3s-io-k3s",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T19:28:49.321Z",
-      "repository": "sigstore/cosign",
-      "learningId": "learn-github-sigstore-cosign",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T19:28:54.342Z",
       "repository": "MaterializeInc/materialize",
@@ -1403,6 +1389,20 @@
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
       "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T11:46:28.283Z",
+      "repository": "zai-org/GLM-5.2",
+      "learningId": "learn-huggingface-zai-org-glm-5-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T11:46:32.513Z",
+      "repository": "xevrion/hatchzip",
+      "learningId": "learn-github-xevrion-hatchzip",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
