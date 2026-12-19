@@ -95,8 +95,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-27B-VL",
     "sourceVersion": "hf-autotrust-jev-27b-vl",
     "license": "Open-Source",
-    "contentHash": "bc623b1931a59e2543817c6aa7646316c27088193845ec55ada1800f2af6ad31",
-    "lastHarvestedAt": "2026-12-14T05:26:56.048Z",
+    "contentHash": "7f6aa97250d914fb2e3479c98b1a1b497c48499f015c6db7cd9a4f0c14c75cde",
+    "lastHarvestedAt": "2026-12-19T21:46:05.134Z",
     "learningId": "learn-huggingface-autotrust-jev-27b-vl"
   },
   "hf-autotrust-gev-26b-decide": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "dec53774",
+    "sourceVersion": "7326a006",
     "license": "Apache-2.0",
-    "contentHash": "28757b28d4bdb501117d76f51d24365600be9fbfd98c4bd4ba9930d5635cfc10",
-    "lastHarvestedAt": "2026-12-19T20:01:01.429Z",
+    "contentHash": "e00af35e13fd296b192b9c9451cd4f70d7cc769a607f6676b7b65cd3ce8a09c3",
+    "lastHarvestedAt": "2026-12-19T21:46:21.936Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "dbf11276",
+    "sourceVersion": "c751788a",
     "license": "GPL-3.0",
-    "contentHash": "ae5b6cef71c2b30ad1784ceeefbdc976469687d142da2191f0c71ae03ae44c1a",
-    "lastHarvestedAt": "2026-12-18T04:28:24.504Z",
+    "contentHash": "0f7ccaff070a45f7e683bcf6c333e13dc510c1e4ccbefa8ba5bc97ea736225d4",
+    "lastHarvestedAt": "2026-12-19T21:46:06.701Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -6213,10 +6213,10 @@
     "repository": "linkerd/linkerd2",
     "platform": "github",
     "sourceUrl": "https://github.com/linkerd/linkerd2",
-    "sourceVersion": "6d41dfc9",
+    "sourceVersion": "31388d49",
     "license": "Apache-2.0",
-    "contentHash": "9ad361ca02a87cd1254233d3233b041228ad7764ed9b490e19416a1d5ce03d4c",
-    "lastHarvestedAt": "2026-12-18T18:19:42.918Z",
+    "contentHash": "820da866c9540f8f1a9b7c52a8e69806504c33e466532f5891a04823ce3753aa",
+    "lastHarvestedAt": "2026-12-19T21:46:14.767Z",
     "learningId": "learn-github-linkerd-linkerd2"
   },
   "libsql-libsql": {
@@ -10293,10 +10293,10 @@
     "repository": "storybookjs/storybook",
     "platform": "github",
     "sourceUrl": "https://github.com/storybookjs/storybook",
-    "sourceVersion": "ad3ad365",
+    "sourceVersion": "3318858d",
     "license": "MIT",
-    "contentHash": "103af3559e85e96ef654b03c156aa53b7d2573fc1cbda2fb508fe94bb9db8b6a",
-    "lastHarvestedAt": "2026-12-16T11:13:05.226Z",
+    "contentHash": "f8acccb55542e8c8a6f2a924409e05a8fe19c77834498996c1bf310deaec67d9",
+    "lastHarvestedAt": "2026-12-19T21:46:12.690Z",
     "learningId": "learn-github-storybookjs-storybook"
   },
   "enaqx-awesome-react": {

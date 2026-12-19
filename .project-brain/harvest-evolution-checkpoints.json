@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T21:33:43.596Z",
+  "last_updated": "2026-12-19T21:47:06.166Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T20:42:45.050Z",
@@ -488,7 +488,7 @@
       "staged_for_review": 1
     },
     "kuddev-pebrel-learnings.md": {
-      "processed_at": "2026-12-18T04:28:32.550Z",
+      "processed_at": "2026-12-19T21:46:26.645Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2033,7 +2033,7 @@
       "staged_for_review": 0
     },
     "storybookjs-storybook-learnings.md": {
-      "processed_at": "2026-12-16T11:13:49.878Z",
+      "processed_at": "2026-12-19T21:47:04.032Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -2663,7 +2663,7 @@
       "staged_for_review": 1
     },
     "hf-autotrust-jev-27b-vl-learnings.md": {
-      "processed_at": "2026-12-14T05:27:07.552Z",
+      "processed_at": "2026-12-19T21:46:28.368Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5108,7 +5108,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12225,
-  "total_canonical_promoted": 1097,
-  "total_staged_for_review": 9005
+  "total_dossiers_evaluated": 12228,
+  "total_canonical_promoted": 1098,
+  "total_staged_for_review": 9006
 }

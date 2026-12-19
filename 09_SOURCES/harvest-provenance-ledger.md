@@ -20479,3 +20479,9 @@ Every entry in this ledger must capture:
 | `learn-github-react-react-native` | `https://github.com/react/react-native` | `5ada800f` | Multi-dimensional audit evidence | 2026-12-19T21:21:26.849Z |
 | `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-19T21:33:25.612Z |
 | `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `47e110e4` | Multi-dimensional audit evidence | 2026-12-19T21:33:34.506Z |
+| `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-19T21:46:05.134Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `c751788a` | Multi-dimensional audit evidence | 2026-12-19T21:46:06.701Z |
+| `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `3318858d` | Multi-dimensional audit evidence | 2026-12-19T21:46:12.690Z |
+| `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `31388d49` | Multi-dimensional audit evidence | 2026-12-19T21:46:14.767Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7326a006` | Multi-dimensional audit evidence | 2026-12-19T21:46:21.936Z |
+| `learn-dom-d-cf85e41f` | `project://storybookjs-storybook` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md` | 2026-12-19T21:47:04.032Z |

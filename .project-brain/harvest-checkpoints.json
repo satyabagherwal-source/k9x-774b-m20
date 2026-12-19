@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T21:33:34.517Z",
+  "last_updated": "2026-12-19T21:46:21.947Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "28757b28d4bdb501117d76f51d24365600be9fbfd98c4bd4ba9930d5635cfc10",
-      "verified_at": "2026-12-19T20:01:01.438Z",
+      "content_hash": "e00af35e13fd296b192b9c9451cd4f70d7cc769a607f6676b7b65cd3ce8a09c3",
+      "verified_at": "2026-12-19T21:46:21.947Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T20:01:01.438Z"
+      "last_updated": "2026-12-19T21:46:21.947Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5181,14 +5181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "ae5b6cef71c2b30ad1784ceeefbdc976469687d142da2191f0c71ae03ae44c1a",
-      "verified_at": "2026-12-18T04:28:24.526Z",
+      "content_hash": "0f7ccaff070a45f7e683bcf6c333e13dc510c1e4ccbefa8ba5bc97ea736225d4",
+      "verified_at": "2026-12-19T21:46:06.873Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:28:24.526Z"
+      "last_updated": "2026-12-19T21:46:06.873Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",
@@ -9441,14 +9441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-linkerd-linkerd2",
-      "content_hash": "9ad361ca02a87cd1254233d3233b041228ad7764ed9b490e19416a1d5ce03d4c",
-      "verified_at": "2026-12-18T18:19:42.932Z",
+      "content_hash": "820da866c9540f8f1a9b7c52a8e69806504c33e466532f5891a04823ce3753aa",
+      "verified_at": "2026-12-19T21:46:14.777Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T18:19:42.932Z"
+      "last_updated": "2026-12-19T21:46:14.777Z"
     },
     "tursodatabase/libsql": {
       "repository": "tursodatabase/libsql",
@@ -15456,14 +15456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-storybookjs-storybook",
-      "content_hash": "103af3559e85e96ef654b03c156aa53b7d2573fc1cbda2fb508fe94bb9db8b6a",
-      "verified_at": "2026-12-16T11:13:05.235Z",
+      "content_hash": "f8acccb55542e8c8a6f2a924409e05a8fe19c77834498996c1bf310deaec67d9",
+      "verified_at": "2026-12-19T21:46:12.700Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T11:13:05.235Z"
+      "last_updated": "2026-12-19T21:46:12.700Z"
     },
     "enaqx/awesome-react": {
       "repository": "enaqx/awesome-react",
@@ -18950,15 +18950,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
-      "content_hash": "cc9dd3dd728b79d2033ccd1ed04a3fe050f067ec43b8f46d6237ab5fc0593a6a",
-      "verified_at": "2026-12-17T09:15:33.430Z",
+      "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
+      "content_hash": "7f6aa97250d914fb2e3479c98b1a1b497c48499f015c6db7cd9a4f0c14c75cde",
+      "verified_at": "2026-12-19T21:46:05.155Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T09:15:33.430Z"
+      "last_updated": "2026-12-19T21:46:05.155Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",

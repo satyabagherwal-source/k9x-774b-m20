@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "dec53774",
+  "source_version": "7326a006",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T20:01:01.796Z",
+  "timestamp": "2026-12-19T21:46:22.367Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `dec53774`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T20:01:01.796Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `7326a006`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T21:46:22.367Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T20:00:59.625Z  
+> **Harvest Timestamp**: 2026-12-19T21:46:20.059Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -586,440 +586,386 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dec53774` (2026-12-19)
-**Commit Message**: Make ARC3 the ARC solver and remove the old one and ARC2
+### Incident Patch 1: `7326a006` (2026-12-19)
+**Commit Message**: Put the instruction datasets in the ARC agent's context
 
-arc/ now holds the solver that was arc3: an OpenCode agent manages the flow
-through a workbench of tools. The fixed pipeline that was in arc/ and its
-typed rewrite, arc2/, are gone; the Git history keeps both.
+The ARC solver's model now has every instruction dataset as a few-shot
+example from its first request, instead of only the ones the agent asks
+for. The workbench hands them over as its protocol's instructions, one
+JSON document, and OpenCode adds that to the system prompt.
 
-- arc/ keeps its puzzles, instruction datasets, grammar, progress records and
-  run-puzzles.ps1. The default puzzle is `puzzle_id` in arc/arc.config.json.
-- arc2's typed generator of dataset.pdf moved to arc/src/catalog/. Only the
-  PDF's introduction changed.
-- The ARC rules, skills and agent profiles describe the new solver. The
-  JSON-only rule names its exceptions: the agent's instructions, the tool
-  descriptions and what OpenCode writes itself.
-- The thread that hosts OpenCode loads the project's own tsx, so the solver
-  also starts from IntelliJ, whose older loader does not reach threads.
-- The ARC Benchmark workflow installs Node 24, which the solver needs. It has
-  not run on Linux yet.
+- few_shot.delivery: `context` is the new default. `tool` keeps the
+  `examples` tool, with which the agent asks for the ones it wants.
+- few_shot.scope: `none` sends no examples, for a model that is later
+  fine-tuned on the datasets.
+- The log names the examples the model had in its context, and the
+  terminal shows how many there were.
+- The agent's instructions, the README, the ARC rules and the arc-debug
+  profile describe both ways.
 
-Offline, 118 model requests in 11 scripted scenarios had the same content as
-with arc3. No run with the real model was made for this change.
+Checked offline with a scripted model: every request held each dataset in
+scope exactly once, equal to its file. With `tool`, the requests are the
+same as before apart from the agent's instructions.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.a
+One run with the real model on 3aa6fb7a matched exactly, but the model
+repeated two refused calls 132 times each, so the run took 31 minutes and
+$0.86. The README lists this under its limits; nothing stops such a loop
+yet ex
 
-**File**: `.claude/CLAUDE.md` (modified, +1/-1)
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +14/-8)
 ```diff
-@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
- | File | Policy |
- | --- | --- |
- | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
--| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
-+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
- | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
- | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
- | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
+@@ -62,9 +62,11 @@ repair.
+   prediction is frozen, so read it only to score the logged prediction and
+   locate its mismatches. A failed run's log never holds it there.
+ - `calls` holds it too when the agent read the running puzzle's own dataset
+-  in full with `examples`: the test pairs are annotated there. That is
+-  intended under the ARC instructions, so do not report it as a leak, and
+-  treat those grids as expected test values.
++  in full with `examples`: the test pairs are annotated there. A run whose
++  `few_shot.examples` names that dataset had it in the model's context from
++  the start, and the log holds only its name. Both are intended under the ARC
++  instructions, so do not report them as a leak, and treat those grids as
++  expected test values.
+ - Never quote expected test values or reproduce the expected grid in the
+   report. Shapes, the difference count and mismatch coordinates are allowed;
+   the predicted `outcome.result_matrix` and training data may be shown.
+@@ -87,7 +89,11 @@ of writing:
+ 
+ 1. `puzzle_id`, and `agent`: the `conductor`, `agent` and `model`, the
+    `session`, `turns`, the number of messages the agent received, and `usage`,
+-   the tokens and cost its harness counted.
++   the tokens and cost its harness counted. `few_shot` has the settings `scope`
++   and `delivery`, and `examples`, the IDs of the datasets the model had in its
++   context from the start. With the delivery `tool` that list is empty, and
++   `calls` shows which examples the agent asked for. Logs from before
++   19-Dec-2026 have no `few_shot`; their agents had the tool.
+ 2. `calls[]`: every call that reached the workbench, in order, with `number`,
+    `tool`, `arguments`, `result` and `duration` in milliseconds. `"ok": true`
+    was carried out. `"ok": false` was refused and changed nothing: it has
+@@ -134,10 +140,10 @@ Run every check that applies and record each result:
+ - **Training fidelity.** The logged training pairs equal the puzzle's `train`
+   pairs, in order and count, and `test_input_matrix` equals its first test
+   input.
+-- **Conduct.** Follow `calls` in order: the examples the agent listed and
+-  read, and whether they relate to the puzzle; every refusal and its cause;
+-  refused calls repeated unchanged; how often it replaced the world model, and
+-  why; and whether the last `define` or `instances` was followed by
++- **Conduct.** Follow `calls` in order: the examples the agent asked for, when
++  it had the tool, and whether they relate to the puzzle; every refusal and its
++  cause; refused calls repeated unchanged; how often it replaced the world
++  model, and why; and whether the last `define` or `instances` was followed by
+   `execute` and, for test objects, by new drawings. Explain more than one turn,
+   an `outcome.error`, and every check that was open at an overridden
+   submission. Compare the conduct with `arc/agent/agents/solver.md`, which
 ```
 
-**File**: `.claude/agents/arc-dataset.agent.md` (modified, +74/-92)
+**File**: `.claude/rules/arc.instructions.md` (modified, +12/-9)
 ```diff
-@@ -77,43 +77,21 @@ output-canvas mode for the whole dataset, inferred only from the training pairs.
- ## Follow the existing datasets
- 
- Before writing, read `arc/src/dataset/dataset.28bf18c6.json`, at least one other
--dataset, and the "Instruction datasets" and "Analysis" sections of
--`arc/README.md`. Every dataset in `arc/src/dataset/` may serve as a reference
--for world-model idioms, properties, rules, and kinds. The solver sends every
--JSON instruction dataset as shared few-shot context. Match their structure,
--key order, and
--formatting exactly:
--
--- Top level: `declarations`, `output_canvas` (`EXACT` or `FIT`, inferred from
--  the training pairs), then `dataset` with one entry per pair: the training
--  pairs, then the test pairs.
-+dataset, and the "Instruction datasets" section of `arc/README.md`, with its
-+"Orientation" and "States" parts. Every dataset in `arc/src/dataset/` may
-+serve as a reference for world-model idioms, properties, rules, and kinds. The
-+solver offers its agent every JSON instruction dataset as an example. Match
-+their structure, key order, and formatting exactly:
-+
-+- Top level: `class_declaration`, `declarations`, `output_canvas` (`EXACT` or
-+  `FIT`, inferred from the training pairs), then `dataset` with one entry per
-+  pair: the training pairs, then the test pairs.
- - Each pair: `input_matrix`, `output_matrix`, `instances`.
--- Each instance: `instance_name`, `input_x`, `output_x`, `input_y`,
--  `output_y`, `input_orientation`, `output_orientation`,
--  `input_instance_matrix`, `output_instance_matrix`, `implementation`,
--  `input_value`, `output_value`.
-+- Each instance: `instance_name`, `input_instance_matrix`,
-+  `output_instance_matrix`, `implementation`, `input_value`, `output_value`.
- - Two-space indentation, one matrix row per line, and `implementation`,
-   `input_value`, and `output_value` each on a single line.
--- Every declaration and every `implementation` starts with one `#` comment
--  line for the model that describes the whole block, as in every existing
--  dataset and the "Instruction datasets" section of `arc/README.md`. Lines
--  inside a class or `if` body carry no comment. The model copies these
--  comments into the code it writes for the calls that receive no instruction
--  dataset, so write what those calls need, in the words the other datasets
--  use:
--  - The class: what one object is, which is how the grid is segmented, then
--    what the transformation does to the objects.
--  - Each rule: its visible effect on the grid, calling a value read with
--    `@first` the input value. Each `if`: which objects its branch selects and
--    what happens to them.
--  - Each implementation: its object as the grid shows it. Give its shape and
--    colors, and the features its arguments or the rules depend on, such as a
--    corner's vertex, a row's head, a pattern's period, or the color with the
--    most cells. Do not restate its arguments.
--
--  Every statement must hold for the dataset's grids and snapshots. No comment
--  uses a quote, a backslash, or a second `#`, and no other field carries
--  comments.
-+- No code field carries a `#` comment.
- 
- ## Model the world
- 
-@@ -126,17 +104,18 @@ formatting exactly:
-   cannot express what the training pairs show. A pixel-level model is then
-   allowed, but the big picture is always the starting point, and the handoff
-   names the big-picture formulation you started from and why it fell short.
--- `declarations[0]` holds every class declaration of the world model, because
--  the solver runs it alone to build input states. Existing datasets declare one
--  class,
-+- `class_declaration` holds the world model's class, as a string of its own,
-+  because the solver runs it without the rules to build input states. Existing
-+  datasets declare one class,
-   `Object(grid: list, kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, ...)`;
--  add another class only for a distinct sort of object the transformation needs.
-+  add another class, in the same string, only for a distinct sort of object the
-+  transformation needs.
-   Each class whose instances are annotated objects takes `grid: list` first,
-   the object's input cells: its input mask cropped to its nonzero bounding box,
--  as `Matrix.crop` crops it, a list of rows with each cell's color and `0`
--  where the box holds no cell of the object, so it has `height` rows, `width`
--  columns and `volume` nonzero cells. It then takes the optional
--  `kind: str = 'default'`, which names no geometry, then the standard
-+  as `crop` in `arc/src/domain/matrix.ts` crops it, a list of rows with each
-+  cell's color and `0` where the box holds no cell of the object, so it has
-+  `height` rows, `width` columns and `volume` nonzero cells. It then takes the
-+  optional `kind: str = 'default'`, which names no geometry, then the standard
-   entries
-   `x: int, y: int, width: int, height: int, orientation: int, volume: int`, in
-   that order, and its body assign
-```
-
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +144/-179)
-```diff
-@@ -1,15 +1,16 @@
- ---
- name: arc-debug
--description: Investigate one finished ARC solver run from its log, arc/logs/<puzzle-id>.log.json, find abnormalities in the log and in the pipeline stages it records, and report them back without changing anything.
-+description: Investigate one finished ARC solver run from its log, arc/logs/<puzzle-id>.log.json, find abnormalities in the log and in the steps of the agent it records, and report them back without changing anything.
- tools: Read, Grep, Glob, Bash, PowerShell
- include-custom-instructions: true
- ---
- 
- You investigate one finished ARC solver run, given its puzzle ID, by reading
- its log `arc/logs/<puzzle-id>.log.json`. Find every abnormality in the log and
--in the pipeline stages it records, explain each with evidence, and report back.
--Follow `.claude/CLAUDE.md` and the [ARC instructions](../rules/arc.instructions.md).
--You diagnose; you never repair.
-+in the steps of the agent it records, explain each with evidence, and report
-+back. Follow `.claude/CLAUDE.md` and the
-+[ARC instructions](../rules/arc.instructions.md). You diagnose; you never
-+repair.
- 
- ## Inputs
- 
-@@ -23,125 +24,99 @@ You diagnose; you never repair.
-   checks below.
- - Read `arc/logs/<puzzle-id>.log.json` from the repository root. If the ID is
-   malformed or the log is missing or empty, list the logs that exist in
--  `arc/logs/`, check how the current `arc/src/flow.ts` writes logs, report that,
--  and stop. Never guess another puzzle.
--- Record the log's size and modification time, and its Git state
--  (`git status --short`, `git log -1` for the log, `arc/src`, the puzzle's
--  dataset and the Nucleoid runtime), so the report can say whether the code or
--  data that produced the log has changed since.
-+  `arc/logs/`, check how the current `arc/src/reporting/journal.ts` writes
-+  logs, report that, and stop. Never guess another puzzle.
-+- A log without `calls` is from the fixed pipeline that came before this
-+  solver; such logs may be kept in `arc/logs/old-solver/`. Examine one only
-+  when the request names it, with that pipeline's sources and version of this
-+  profile, which `git show b0879ccd:<path>` prints.
-+- Record the log's size and modification time, and the Git state of what
-+  produced it (`git status --short` and `git log -1` for `arc/src`,
-+  `arc/agent`, `arc/arc.config.json`, the puzzle's dataset and the Nucleoid
-+  runtime), so the report can say whether the code or data has changed since.
- 
- ## Boundaries
- 
- - Read-only, apart from that first pull. Never edit, create, stage, commit,
-   push, delete or reformat anything in the repository, including the log,
-   datasets, solver code, docs and progress records. Put scratch scripts and repaired copies in the OS temp
-   directory or your session scratchpad, never in the repository.
--- Never run the solver (`bun start`, `arc.ts`, `flow.ts`), any module that
--  calls the LLM (`learning.ts`, `prediction.ts`, `lib/llm.ts`,
--  `lib/openrouter.ts`), or any paid or networked model call. Never read `.env`
--  files or credentials. Add no tests.
--- You may import the pure helpers in `arc/src/lib/Matrix.ts` to recompute
--  exactly, and run the local Nucleoid binary offline on source taken from the
--  log (`nucleoid --json <file>`, as `arc/src/lib/nucleoid.ts` does), starting
--  the file with `canvas_width` and `canvas_height` of the training pair's
--  input matrix, or of the test input in the prediction stage, as the solver's calls
--  do. Record the binary's path, version and modification time; it may have
--  been rebuilt since the run, so a differing re-run is evidence about the
--  runtime, not proof.
-+- Never run the solver (`bun start`, `arc.ts`, `src/flow.ts`), start a
-+  conductor or an agent (`src/conductor/`), or make any paid or networked
-+  model call. Never read `.env` files or credentials. Add no tests.
-+- You may import the pure helpers in `arc/src/domain/` and the checks in
-+  `arc/src/workbench/findings.ts` to recompute exactly, and run the local
-+  Nucleoid binary offline on source taken from the log
-+  (`nucleoid --json <file>`, as `arc/src/nucleoid/process.ts` does). Compose
-+  each program as `arc/src/nucleoid/world.ts` does, starting with
-+  `canvas_width` and `canvas_height` of the training pair's input matrix, of
-+  the test input, or of the canvas that a variation's copies share. Record the
-+  binary's path, version and modification time; it may have been rebuilt since
-+  the run, so a differing re-run is evidence about the runtime, not proof.
- - Do not spawn agents.
- 
- ## Honest scoring
- 
--- The log holds the expected test grid, `test_output_matrix`. A log exists only
--  after the prediction was frozen, so read that grid only to score the logged
--  prediction and locate its mismatches.
-+- The log of a submitted prediction holds the expected test grid,
-+  `outcome.test_output_matrix`. The solver reads that grid only after the
-+  prediction is frozen, so read it only to score the logged prediction and
-+  locate it
-```
-
-**File**: `.claude/agents/arc-purposal.agent.md` (modified, +4/-3)
-```diff
-@@ -76,9 +76,10 @@ Follow `.claude/CLAUDE.md`, the
-   in `arc/src/dataset/` use, each alternative, optional part and repetition
-   only as wide as some program uses it, and a form leaves once no dataset
-   uses it. Verify both offline, never with a repository test.
--- Never change the TypeScript implementation in `arc/`, except that before
--  the run you make the puzzle the solver's default puzzle in `arc/src/flow.ts`
--  under the skill's [run step](../skills/arc-purposal/SKILL.md#run-the-puzzle).
-+- Never change the solver in `arc/`, neither its TypeScript nor its agent in
-+  `arc/agent/`, except that before the run you make the puzzle the solver's
-+  default puzzle in `arc/arc.config.json` under the skill's
-+  [run step](../skills/arc-purposal/SKILL.md#run-the-puzzle).
-   Orchestrate the approach between `arc-dataset` and `nuc-proposal` alone, and
-   when the solver would need a change, suggest it in the final report instead
-   of making it.
-```
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +66/-55)
-```diff
-@@ -5,7 +5,12 @@ applyTo: "**"
- # ARC project and solver proposals
- 
- These rules apply when working on `arc/`, its LLM exchanges, or its associated
--ARC records. Run an ARC proposal with `/arc-purposal [<puzzle-id>]` (the
-+ARC records. The solver in `arc/` lets an agent manage its flow:
-+`arc/src/flow.ts` opens a workbench of tools on the puzzle, and an OpenCode
-+agent, whose instructions are `arc/agent/agents/solver.md`, decides which tool
-+comes next. [arc/README.md](../../arc/README.md) describes it.
-+
-+Run an ARC proposal with `/arc-purposal [<puzzle-id>]` (the
- `arc-purposal` skill and agent), which selects a default puzzle when the ID is
- omitted. The `arc-dataset` agent writes the puzzle's
- instruction dataset, any Nucleoid enhancement that dataset requires goes
-@@ -26,12 +31,12 @@ and a form leaves it once no dataset uses it. Afterwards it
- documents the puzzle's progress in `arc/docs/ARC-NUC-<puzzle-id>.md`. When it
- is done, it commits and pushes its own changes under the
- [git synchronization policy](git.instructions.md).
--`/arc-purposal` never changes the TypeScript implementation in `arc/`, except
--that it sets the default `puzzle_id` in `arc/src/flow.ts` to the puzzle it runs;
--that default only selects the puzzle for a bare `bun start` and is not solver
--logic. It orchestrates its approach between `/arc-dataset` and `/nuc-proposal`
--and, when the solver would need a change, suggests that change at the end of
--the process.
-+`/arc-purposal` never changes the solver in `arc/`, neither its TypeScript nor
-+its agent in `arc/agent/`, except that it sets the default `puzzle_id` in
-+`arc/arc.config.json` to the puzzle it runs; that default only selects the
-+puzzle for a bare `bun start` and is not solver logic. It orchestrates its
-+approach between `/arc-dataset` and `/nuc-proposal` and, when the solver would
-+need a change, suggests that change at the end of the process.
- Agent-configuration changes alone do not launch a solver run.
- 
- `arc/dataset.pdf` shows every instruction dataset in `arc/src/dataset/` for
-@@ -63,13 +68,20 @@ evaluation intact; these are solver data and benchmarking, not automated tests.
- 
+@@ -69,8 +69,9 @@ evaluation intact; these are solver data and benchmarking, not automated tests.
  ## JSON data in, JSON data out
  
--- Never use natural-language prompts for ARC LLM calls. Each message's content
--  must independently parse as one complete JSON document, regardless of role.
-+- Never use natural-language prompts for ARC LLM calls, apart from the
-+  exceptions below. Each message the solver sends its agent, and each answer of
-+  the workbench, must independently parse as one complete JSON document.
+ - Never use natural-language prompts for ARC LLM calls, apart from the
+-  exceptions below. Each message the solver sends its agent, and each answer of
+-  the workbench, must independently parse as one complete JSON document.
++  exceptions below. Each message the solver sends its agent, the examples it
++  puts into the model's context, and each answer of the workbench must
++  independently parse as one complete JSON document.
    Construct data objects and serialize them with `JSON.stringify`; do not
    concatenate labels, raw source, Markdown, or pseudo-JSON around them.
--- Cover the entire prompt path: learning, prediction, shared LLM wrapper,
--  instruction datasets, few-shot examples, control IDs, and retry feedback.
--  Provider JSON output mode does not enforce JSON input.
-+- An agent cannot work from JSON alone. These exceptions, and no others, are
-+  prose:
-+  - the agent's instructions, `arc/agent/agents/solver.md`;
-+  - the descriptions of the workbench's tools and of their arguments;
-+  - what OpenCode writes itself: the model's name, the date, the working
-+    directory, and its own answers when a call never reaches the workbench.
-+- Cover everything else that reaches the model: the task message, the message
-+  that tells the agent to go on, instruction datasets, few-shot examples, tool
-+  answers, control IDs, and refusals.
- - Encode operations, schemas, constraints, examples, and diagnostics as
-   structured data with identifiers and enum values. No natural-language
-   instructions, explanations, chain-of-thought, or prose hidden in string
-@@ -79,12 +91,14 @@ evaluation intact; these are solver data and benchmarking, not automated tests.
-   `declarations` they describe the world model's classes and rules, and in
-   `implementation` they describe the object it constructs. No other field
-   carries them.
--- Require exactly one JSON response matching the operation's schema. Validate
--  its structure and values before code execution or grid composition.
--  Reject surrounding prose, Markdown fences, malformed JSON, invalid grids,
--  and unknown operations explicitly; never strip text to manufacture success.
--- Keep errors visible. Any model-facing retry uses JSON error codes and field
--  paths, stays within the caller's budget, and never supplies test answers.
-+- Require every tool call to carry one JSON object of arguments matching the
-+  tool's schema. Validate its structure and values before code execution or
-+  grid composition. Reject malformed JSON, invalid grids, and unknown
-+  operations explicitly; never strip text to manufacture success. What the
-+  agent writes besides its tool calls is shown and never acted on.
-+- Keep errors visible. A refused call, and any other model-facing retry, uses
-+  JSON error codes and field paths, stays within the caller's budget, and never
-+  supplies tes
+ - An agent cannot work from JSON alone. These exceptions, and no others, are
+@@ -137,13 +138,15 @@ datasets, NUC candidates, or prompts. Deciding an `/arc-purposal` NUC from its
+ one scored run is scoring, not candidate selection: never rerun it or compare
+ alternatives against the expected grid.
+ 
+-The few-shot examples are the one exception. The workbench's `examples` tool
+-offers every instruction dataset to every run, including the running puzzle's
+-own annotated test pairs, and the agent reads the ones it asks for. That is
+-intended: the datasets are being prepared as few-shot examples, and runs at
+-this stage are not yet held-out tests. Do not report it as a leak or suggest
+-excluding those pairs. Every other rule here still holds, and rules are still
+-inferred from the training pairs alone.
++The few-shot examples are the one exception. Every run puts every instruction
++dataset into its model's context from the start, including the running puzzle's
++own annotated test pairs; with `few_shot.delivery` set to `tool`, its agent
++reads the ones it asks for with the workbench's `examples` tool instead. That
++is intended: the datasets are being prepared as few-shot examples, later to be
++replaced by a model fine-tuned on them (`few_shot.scope` set to `none`), and
++runs at this stage are not yet held-out tests. Do not report it as a leak or
++suggest excluding those pairs. Every other rule here still holds, and rules are
++still inferred from the training pairs alone.
+ 
+ Preserve puzzle datasets, expected outputs, instruction examples, and scoring.
+ Replay every selected training pair, then score held-out predictions by exact
 ```
 
-**File**: `.claude/skills/arc-purposal/SKILL.md` (modified, +29/-27)
+**File**: `arc/README.md` (modified, +105/-43)
 ```diff
-@@ -28,19 +28,19 @@ If you cannot launch agents, stop and report `agent_launch_unavailable`.
+@@ -17,10 +17,12 @@ Between learning and predicting, the agent can also **synthesize**: the
+ workbench moves and turns the objects of a training pair, and the agent
+ applies its world model to those copies as it will to the test input.
  
- ## Keep the solver unchanged
+-The program itself calls no model. It offers a **workbench**: eleven tools
+-that hold the puzzle, run Nucleoid, measure, check, synthesize and compose.
+-The agent decides which tool to use next, reads what does not agree with the
+-puzzle yet, and goes back as far as it needs to.
++The program itself calls no model. It offers a **workbench**: tools that hold
++the puzzle, run Nucleoid, measure, check, synthesize and compose. The agent
++decides which tool to use next, reads what does not agree with the puzzle yet,
++and goes back as far as it needs to. Its few-shot examples are the
++[instruction datasets](#instruction-datasets), which the model has in its
++context from the start.
  
--Never change the TypeScript implementation in `arc/`: no `.ts` file there,
--such as `arc.ts`, `src/flow.ts`, or `src/dataset/dataset.ts`, is
--added, edited, or removed, except for the solver's default puzzle in
--`src/flow.ts`, which the [run step](#run-the-puzzle) sets. Orchestrate the
--approach between `/arc-dataset` and `/nuc-proposal` alone. In `arc/`, only
--six things change: the puzzle's dataset and its README paragraph, both
--written by arc-dataset, the dataset PDF `arc/dataset.pdf`, which arc-dataset
--regenerates with `bun run dataset:pdf`, that default, the
--[dataset grammar](#keep-the-dataset-grammar) `arc/arc.ebnf`, and the
--puzzle's [progress record](#document-the-progress) in `arc/docs/`. A NUC
--candidate changes nothing there. When the solver would need a change, finish
--the process without it and [suggest the change](#suggest-solver-changes) at
--the end.
-+Never change the solver in `arc/`: no `.ts` file there, such as `arc.ts` or
-+`src/flow.ts`, is added, edited, or removed, nothing in `agent/`, the agent's
-+instructions and its model settings, changes, and neither does any setting in
-+`arc.config.json` except the solver's default puzzle, which the
-+[run step](#run-the-puzzle) sets. Orchestrate the approach between
-+`/arc-dataset` and `/nuc-proposal` alone. In `arc/`, only six things change:
-+the puzzle's dataset and its README paragraph, both written by arc-dataset,
-+the dataset PDF `arc/dataset.pdf`, which arc-dataset regenerates with
-+`bun run dataset:pdf`, that default, the
-+[dataset grammar](#keep-the-dataset-grammar) `arc/arc.ebnf`, and the puzzle's
-+[progress record](#document-the-progress) in `arc/docs/`. A NUC candidate
-+changes nothing there. When the solver would need a change, finish the process
-+without it and [suggest the change](#suggest-solver-changes) at the end.
+ ```
+  arc.ts ─► flow ─► conductor ─► OpenCode agent ─► model
+@@ -61,7 +63,7 @@ installed. With it, `bun install` fills `node_modules` with about 430 MB.
+ | `--config <file>`         | Another configuration file than `arc.config.json`                 |
+ | `--model <provider/name>` | Another model, as OpenCode names it                               |
+ | `--agent <name>`          | Another agent file from `agent/agents/`                           |
+-| `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them |
++| `--only-puzzle-dataset`   | Takes the genesis examples and the puzzle's own, not all of them  |
  
- The dataset agent also registers a new dataset's puzzle in
- `.github/workflows/arc.yml`, as its profile requires. Keep that reporting-list
-@@ -88,7 +88,7 @@ solver run.
+ `bun start` exits with the number of cells in which the result differs from
+ the expected output, at most 255, so `0` is an exact match. A run that fails
+@@ -147,7 +149,8 @@ it also removes only the reporting entry that invocation added.
+ 1. `flow.ts` loads the puzzle and opens a workbench with the training pairs
+    and the test input. The expected test output stays in the flow.
+ 2. The workbench is served on `127.0.0.1`, on a port the system picks, to
+-   requests that carry the run's random token.
++   requests that carry the run's random token. It hands the
++   [examples](#examples) to the agent that connects, before anything else.
+ 3. The conductor starts the agent and gives it the task as one JSON document:
+    `{"operation":"solve","puzzle_id":"25ff71a9"}`.
+ 4. The agent calls tools. The terminal shows each call as it is carried out,
+@@ -177,6 +180,9 @@ tools to the agent as `arc_<tool>`.
+ | `submit`     | `override?`                                                                                            | Composes the prediction from the drawings and freezes it                                                                               |
+ | `status`     | none                                                                                                   | What is done, what remains and every open check                                                                                        |
  
- The workflow and its workers may use every dataset in `arc/src/dataset/` as a
- reference for structure, world-model idioms, properties, rules, and kinds.
--The solver sends every JSON instruction dataset as shared few-shot context,
-+The solver offers its agent every JSON instruction dataset as an example,
- including the running puzzle's own annotated test pairs. That is intended
- while the datasets are prepared as few-shot examples, under the
- [ARC instructions](../../rules/arc.instructions.md#honest-evaluation-and-bounded-changes):
-@@ -146,7 +146,7 @@ requirement to every `/arc-dataset` run too. A quote is a single- or
- double-quoted string literal that the runtime lexer reads in a code field,
- `declarations` or an instance's `implementation`; the JSON file's own quotes
- and `#` comments are not quotes. The dataset writes a literal as a bare word
--wherever the run's runtime, run as `arc/src/lib/nucleoid.ts` runs it, reads
-+wherever the run's runtime, run as `arc/src/nucleoid/process.ts` runs it, reads
- that word as the same value, as NUC 86, NUC 93 and NUC 94 read `right` in
- `if $Object.repeat_direction is right:`, `$Object.repeat_direction is right` and
- `$Object.repeat_direction is right if $Object.wide else down`. The arc-dataset
-@@ -311,12 +311,12 @@ The only other NUC an invocation prepares is its
- ## Run the puzzle
- 
- Before the run, make the puzzle the solver's default puzzle: in
--`arc/src/flow.ts`, replace only the string literal of `start`'s default
--`puzzle_id` with the puzzle ID, keeping the genesis comment and every other
--line, and record the previous value in the session workspace. A bare
--`bun start` then loads this puzzle. The default only selects that puzzle; it
--is not solver logic, and the run below names its puzzle explicitly, so setting
--it changes nothing around the run. A skipped run leaves the default unchanged.
-+`arc/arc.config.json`, replace only the value of `puzzle_id` with the puzzle
-+ID, keeping every other line, and record the previous value in the session
-+workspace. A bare `bun start` then loads this puzzle. The default only selects
-+that puzzle; it is not solver logic, and the run below names its puzzle
-+explicitly, so setting it changes nothing around the run. A skipped run leaves
-+the default unchanged.
- 
- The invocation authorizes exactly one live solver run, which makes paid
- OpenRouter calls. With dependencies installed from the committed lockfile, run
-@@ -417,7 +417,8 @@ Whenever a quote is used in `arc/src/dataset/`, trigger `/nuc-proposal` to
- propose a version without it. After the outcome is decided and recorded, list
- every [quote](#write-the-dataset) in the datasets that `arc/src/dataset/`
- holds at `HEAD` and in this invocation's kept dataset. Check each one's bare
--spelling with the accepted runtime, run as `arc/src/lib/nucleoid.ts` runs it:
-+spelling with the accepted run
-```
-
-**File**: `.github/workflows/arc.yml` (modified, +5/-0)
-```diff
-@@ -127,6 +127,11 @@ jobs:
-       - name: Checkout
-         uses: actions/checkout@v6
- 
-+      - name: Install Node.js
-+        uses: actions/setup-node@v7
-+        with:
-+          node-version: 24
++`examples` is offered only with the delivery `tool`, see
++[Examples](#examples).
 +
-       - name: Install Bun
-         uses: oven-sh/setup-bun@v2
+ An accepted call answers `{"ok": true, …}`. Where it applies, the answer lists
+ `checks`, what does not agree with the puzzle yet, and `remaining`, the
+ operations that still have work. `remaining` is data, not an order: the agent
+@@ -189,15 +195,46 @@ and column of the diagnostic can be read.
+ 
+ ### Examples
+ 
+-The agent picks its few-shot examples itself. `examples` lists every
+-instruction dataset that `few_shot.scope` offers. The `changes` of an entry
+-count what becomes of its objects between the input and the output, over all
+-its pairs. One entry, shortened:
++The instruction datasets are the few-shot examples. Two settings decide what
++the model sees of them:
++
++- **`few_shot.scope`** picks the datasets: `all` of them, the genesis ones
++  with the `puzzle`'s own, or `none`.
++- **`few_shot.delivery`** is the way they reach the model:
++  - `context`, the default, puts them all into its context before its first
++    step. The workbench hands them over as its protocol's instructions, one
++    JSON document, and OpenCode adds that to the system prompt of every
++    request.
++  - `tool` leaves the choice to the agent. The tool `examples` lists the
++    datasets and returns the ones the agent asks for, as their world model
++    alone or in full.
++
++The document holds every dataset whole. Shortened to one:
+ 
+ ```json
+-{ "id": "dae9d2b5", "changes": { "moved": 7, "recolored": 14 }, "pairs": 7 }
++{
++  "examples": [
++    {
++      "id": "dae9d2b5",
++      "changes": { "moved": 7, "recolored": 14 },
++      "example": {
++        "class_declaration": "…",
++        "declarations": ["…"],
++        "output_canvas": "FIT",
++        "dataset": ["…"]
++      }
++    }
++  ]
++}
+ ```
+ 
++**A model fine-tuned on the datasets** needs no examples. Set
++`few_shot.scope` to `none` and name that model, which needs an entry in
++[`agent/opencode.jsonc`](#the-agent).
++
++The `changes` of an example count 
+```
+
+**File**: `arc/agent/agents/solver.md` (modified, +7/-7)
+```diff
+@@ -30,13 +30,13 @@ Work from the whole to the parts.
+ 
+ 1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair. `arc_components` separates a grid into connected components and measures them, when that helps you see the objects.
+ 
+-2. **Find the related solved puzzles.** `arc_examples` lists solved puzzles. The `changes` of each count what becomes of its objects: `moved`, `turned`, `mirrored`, `recolored`, `grown`, `shrunk`, `reshaped`, `removed`, `added` or `unchanged`. `input_size` and `output_size` show whether the grid keeps its size.
+-   - Choose the examples whose objects change as the objects of this puzzle do. Choose several, not only the closest one: one may show the change you need, and another the relation between objects that decides it.
+-   - Read the world model of each one you chose, with its `id` and `view: "model"`. That is its class and its rules, and it shows whether the example is really related.
+-   - Read the two or three closest ones in full, without `view`. They show how objects are named and constructed, and the conventions the workbench expects.
+-   - Come back for more whenever you need it: when you do not know how to write a rule, when calls keep being refused, or when the rules do not reproduce a pair. Look in the list for an example that does what you are trying to do, and read it before you go on.
++2. **Learn from the related solved puzzles.** They show how the language is written and what the workbench expects. The JSON document `{"examples": [...]}` in your context holds them whole, each with its `id`. When it is not there and `arc_examples` is among your tools, that tool lists them and returns each one you ask for by its `id`; ask for several in one step.
++   - The `changes` of each example count what becomes of its objects: `moved`, `turned`, `mirrored`, `recolored`, `grown`, `shrunk`, `reshaped`, `removed`, `added` or `unchanged`. Choose the examples whose objects change as the objects of this puzzle do. Choose several, not only the closest one: one may show the change you need, and another the relation between objects that decides it.
++   - Look at the world model of each one you chose: its class, its rules and its canvas. `arc_examples` returns just these with `view: "model"`. They show whether the example is really related.
++   - Go through the two or three closest ones in full, pair by pair. They show how objects are named and constructed. An example has the keys of your tools: `arc_define` takes `class_declaration`, `declarations` and `output_canvas`. Of each instance, `arc_instances` takes only `input_instance_matrix`, `output_instance_matrix` and `implementation`; it answers with `instance_name` and `input_value`, and `arc_execute` answers with `output_value`. The `output_instance_matrix` beside an `output_value` is what you draw for such a state with `arc_render`.
++   - Come back for more whenever you need it: when you do not know how to write a rule, when calls keep being refused, or when the rules do not reproduce a pair. Look for an example that does what you are trying to do before you go on.
+ 
+-   Leave the examples that are not related unread. `arc_grammar` returns the grammar of the code.
++   Leave the examples that are not related aside. `arc_grammar` returns the grammar of the code.
+ 
+ 3. **Generalize.** `arc_define` sets the world model:
+    - `class_declaration` is the class `Object`. Its constructor takes what describes one object.
+@@ -68,4 +68,4 @@ Work from the whole to the parts.
+ - Infer the transformation from the training pairs alone.
+ - The prediction is what the rules and your drawings produce. There is no way to pass an answer grid, so do not look for one.
+ - Go on until `arc_submit` answers `{"ok": true, "frozen": true}`. Do not stop to ask or to report.
+-- Call several tools in one step when they do not depend on each other, such as reading several examples, setting the instances of several training pairs or drawing several objects.
++- Call several tools in one step when they do not depend on each other, such as setting the instances of several training pairs or drawing several objects.
+```
+
+**File**: `arc/arc.config.json` (modified, +2/-1)
+```diff
+@@ -9,7 +9,8 @@
+     "env": [".env"]
+   },
+   "few_shot": {
+-    "scope": "all"
++    "scope": "all",
++    "delivery": "context"
+   },
+   "reporter": {
+     "use": "terminal",
+```
+
+**File**: `arc/arc.ts` (modified, +2/-1)
+```diff
+@@ -46,7 +46,8 @@ async function main(): Promise<number> {
+     ...file,
+     puzzle_id: puzzle_id ?? file.puzzle_id,
+     few_shot: {
+-      scope: values["only-puzzle-dataset"] ? "puzzle" : file.few_shot.scope,
++      ...file.few_shot,
++      ...(values["only-puzzle-dataset"] ? { scope: "puzzle" } : {}),
+     },
+     // The model and the agent are options of the conductor that takes them.
+     conductor: {
+```
+
+**File**: `arc/src/app.ts` (modified, +17/-6)
+```diff
+@@ -12,19 +12,29 @@ import { World } from "./nucleoid/world.ts";
+ import { Journal } from "./reporting/journal.ts";
+ import { reporters, type Milestones } from "./reporting/milestones.ts";
+ import { listing, type ToolListing } from "./workbench/server.ts";
++import type { ToolName } from "./workbench/settings.ts";
+ import { Workbench, type WorkbenchServices } from "./workbench/workbench.ts";
+ 
++/** The tools a run offers: no `examples` where the agent has none to ask for. */
++function offeredTools({ few_shot, workbench }: Config): ToolName[] {
++  return few_shot.delivery === "tool" && few_shot.scope !== "none"
++    ? workbench.tools
++    : workbench.tools.filter((name: ToolName) => name !== "examples");
++}
++
+ /**
+- * The configuration with every selection checked against its registry and
+- * every option spelled out. An unknown name or a wrong option fails here,
+- * before anything runs.
++ * The configuration as a run uses it: every selection checked against its
++ * registry, every option spelled out, and the tools narrowed to the ones the
++ * run offers. An unknown name or a wrong option fails here, before anything
++ * runs.
+  */
+ export function resolveConfig(config: Config): Config {
+   return {
+     ...config,
+     reporter: reporters.resolve(config.reporter),
+     nucleoid: runtimes.resolve(config.nucleoid),
+     conductor: conductors.resolve(config.conductor),
++    workbench: { ...config.workbench, tools: offeredTools(config) },
+   };
+ }
+ 
+@@ -43,12 +53,13 @@ function createWorkbenchServices(
+   root: string,
+   runtime: NucleoidRuntime,
+ ): WorkbenchServices {
+-  const { paths } = config;
++  const { paths, few_shot, puzzle_id } = config;
+   return {
+     world: new World(runtime),
+     library: new DatasetDirectory(
+       resolve(root, paths.datasets),
+-      config.few_shot.scope === "puzzle" ? config.puzzle_id : undefined,
++      few_shot.scope,
++      puzzle_id,
+     ),
+     grammar: new GrammarFile(resolve(root, paths.grammar)),
+   };
+@@ -75,7 +86,7 @@ export function createFlow(
+       milestones,
+       journal: new Journal(resolve(root, config.paths.logs)),
+     },
+-    config.workbench,
++    config,
+   );
+ }
  
 ```
 
-**File**: `arc/.eslintrc.json` (removed, +0/-24)
+**File**: `arc/src/config/schema.ts` (modified, +15/-5)
 ```diff
-@@ -1,24 +0,0 @@
--{
--  "env": {
--    "es6": true,
--    "node": true
--  },
--  "extends": [
--    "eslint:recommended",
--    "plugin:@typescript-eslint/recommended",
--    "plugin:prettier/recommended"
--  ],
--  "parser": "@typescript-eslint/parser",
--  "parserOptions": {
--    "ecmaVersion": 2020,
--    "sourceType": "module"
--  },
--  "ignorePatterns": ["/node_modules", "/dist"],
--  "rules": {
--    "eqeqeq": ["error", "always"],
--    "no-console": "off",
--    "no-eval": "error",
--    "no-var": "error",
--    "prefer-arrow-callback": "error"
--  }
--}
+@@ -1,6 +1,6 @@
+ import * as z from "zod";
+ import type { Selection } from "../core/registry.ts";
+-import { FEW_SHOT_SCOPES } from "../data/library.ts";
++import { FEW_SHOT_DELIVERIES, FEW_SHOT_SCOPES } from "../data/library.ts";
+ import { GATES, TOOL_NAMES } from "../workbench/settings.ts";
+ 
+ /**
+@@ -33,7 +33,7 @@ export const ConfigSchema = z.strictObject({
+     .strictObject({
+       /** The ARC puzzles, one `<puzzle_id>.json` each. */
+       puzzles: z.string().default("data/training"),
+-      /** The instruction datasets the agent may read as examples. */
++      /** The instruction datasets the agent gets as examples. */
+       datasets: z.string().default("src/dataset"),
+       /** The grammar of the Nucleoid code in the instruction datasets. */
+       grammar: z.string().default("arc.ebnf"),
+@@ -52,10 +52,17 @@ export const ConfigSchema = z.strictObject({
+   few_shot: z
+     .strictObject({
+       /**
+-       * `all` offers every instruction dataset; `puzzle` offers the genesis
+-       * datasets and the running puzzle's own.
++       * `all` takes every instruction dataset as an example; `puzzle` takes
++       * the genesis datasets and the running puzzle's own; `none` takes none,
++       * for a model that was trained on them.
+        */
+       scope: z.enum(FEW_SHOT_SCOPES).default("all"),
++      /**
++       * `context` puts all these examples into the model's context from the
++       * start; `tool` offers the `examples` tool instead, with which the agent
++       * asks for the ones it wants.
++       */
++      delivery: z.enum(FEW_SHOT_DELIVERIES).default("context"),
+     })
+     .prefault({}),
+ 
+@@ -66,7 +73,10 @@ export const ConfigSchema = z.strictObject({
+ 
+   workbench: z
+     .strictObject({
+-      /** The operations the agent may call. A run ends with `submit`. */
++      /**
++       * The operations the agent may call. A run ends with `submit`. It
++       * offers `examples` only with the few-shot delivery `tool`.
++       */
+       tools: z
+         .array(z.enum(TOOL_NAMES))
+         .refine((tools) => tools.includes("submit"), {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1048,31 +994,51 @@ Claude-Session: https://claude.a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Make ARC3 the ARC solver and remove the old one and ARC2
+## X. Put the instruction datasets in the ARC agent's context
 
 **RULE**:
-When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dec53774`: Make ARC3 the ARC solver and remove the old one and ARC2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7326a006`: Put the instruction datasets in the ARC agent's context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
+  in full with `examples`: the test pairs are annotated there. A run whose
+  `few_shot.examples` names that dataset had it in the model's context from
+  the start, and the log holds only its name. Both are intended under the ARC
+  instructions, so do not report them as a leak, and treat those grids as
+  expected test values.
+   the tokens and cost its harness counted. `few_shot` has the settings `scope`
+   and `delivery`, and `examples`, the IDs of the datasets the model had in its
+   context from the start. With the delivery `tool` that list is empty, and
+   `calls` shows which examples the agent asked for. Logs from before
+   19-Dec-2026 have no `few_shot`; their agents had the tool.
+- **Conduct.** Follow `calls` in order: the examples the agent asked for, when
+  it had the tool, and whether they relate to the puzzle; every refusal and its
+  cause; refused calls repeated unchanged; how often it replaced the world
+  model, and why; and whether the last `define` or `instances` was followed by
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
+  in full with `examples`: the test pairs are annotated there. That is
+  intended under the ARC instructions, so do not report it as a leak, and
+  treat those grids as expected test values.
+   the tokens and cost its harness counted.
+- **Conduct.** Follow `calls` in order: the examples the agent listed and
+  read, and whether they relate to the puzzle; every refusal and its cause;
+  refused calls repeated unchanged; how often it replaced the world model, and
+  why; and whether the last `define` or `instances` was followed by
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dec53774` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7326a006` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,22 +4,22 @@
 {
   "source_repository": "Kuddev/pebrel",
   "source_url": "https://github.com/Kuddev/pebrel",
-  "source_version": "dbf11276",
+  "source_version": "c751788a",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-18T04:28:25.079Z",
+  "timestamp": "2026-12-19T21:46:07.387Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kuddev-pebrel",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `dbf11276`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-18T04:28:25.079Z`  
+> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `c751788a`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-19T21:46:07.387Z`  
 > **Learning ID**: `learn-github-kuddev-pebrel`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Kuddev/pebrel` (Commit: `dbf11276`)
+- **Target Repository**: `Kuddev/pebrel` (Commit: `c751788a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:28:22.330Z  
+> **Harvest Timestamp**: 2026-12-19T21:46:05.382Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4142 stars
+- **Stars / Engagement**: 4145 stars
 
 ---
 
@@ -1551,389 +1551,1116 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `743c2645` (2026-12-17)
-**Commit Message**: Fix SSH prompt errors when HISTTIMEFORMAT is readonly (#1289)
+### Incident Patch 1: `a9e57014` (2026-12-19)
+**Commit Message**: Merge pull request #932 from Sakyvo/safe-quit-restart-official
 
-* Do not assign HISTTIMEFORMAT in bash command reporting
+feat(settings): safe quit and restart from advanced settings
 
-* Gate readonly HISTTIMEFORMAT command-report assertions on Bash >= 4.4
-
----------
-
-Co-authored-by: Kuddev <[REDACTED_EMAIL]>
-
-**File**: `pebrel_terminal/src/tty/command.sh` (modified, +4/-1)
+**File**: `CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -12,7 +12,10 @@ __pebrel_bash_command() {
-     # HISTCONTROL/HISTIGNORE may omit this command. Never borrow the previous
-     # history entry: unmatched/ignored input must keep its ordinary VT output.
-     (( current > previous )) || return 0
--    entry=$(HISTTIMEFORMAT= builtin history 1)
-+    # Do not assign HISTTIMEFORMAT: it may be readonly. `fc -l -0` reports the
-+    # current history entry (number and command) without applying the
-+    # timestamp format.
-+    entry=$(builtin fc -l -0 2>/dev/null)
-     entry="${entry#"${entry%%[![:space:]]*}"}"
-     number="${entry%%[[:space:]]*}"
-     [[ $number =~ ^[0-9]+$ ]] && (( number + 1 == current )) || return 0
+@@ -4,6 +4,16 @@ Every release entry is provided in English and Simplified Chinese.
+ 
+ 每个版本条目均同时提供英文和简体中文说明。
+ 
++## Unreleased / 未发布
++
++### English
++
++- Add confirmed safe quit and restart actions at the bottom of Advanced settings. Restart respects recovery preferences, opens a visible window, and preserves scheduled updates without installing them on that restart.
++
++### 简体中文
++
++- 在高级设置底部添加带确认的安全退出与普通重启操作。重启遵守恢复偏好并显示窗口，本次不安装已预约更新，也不取消预约。
++
+ ## 2.5.0 - 2026-11-09
+ 
+ ```text
 ```
 
-**File**: `pebrel_terminal/src/tty/mod.rs` (modified, +51/-0)
+**File**: `architecture/notes/nebula_app/platform/2026-11-08-explicit-safe-restart.md` (added, +51/-0)
 ```diff
-@@ -303,4 +303,55 @@ mod tests {
-             assert!(reports.is_empty(), "Bash {version} must leave capture disabled");
-         }
-     }
+@@ -0,0 +1,51 @@
++# Explicit safe restart
 +
-+    #[test]
-+    #[cfg(unix)]
-+    fn command_report_does_not_assign_readonly_histtimeformat() {
-+        use base64::Engine as _;
-+        use std::io::Write as _;
-+        use std::process::{Command, Stdio};
-+        let mut child = Command::new("bash")
-+            .args(["--noprofile", "--norc", "-i"])
-+            .env("HISTFILE", "/dev/null")
-+            .stdin(Stdio::piped())
-+            .stdout(Stdio::piped())
-+            .stderr(Stdio::piped())
-+            .spawn()
-+            .expect("start isolated Bash");
-+        let script = format!(
-+            "PS1=''\nprintf '%s %s\\n' \"${{BASH_VERSINFO[0]}}\" \"${{BASH_VERSINFO[1]}}\"\nHISTTIMEFORMAT='%F %T '\nreadonly HISTTIMEFORMAT\n__pebrel_shell_token=YmFzaDox\n{}\nprintf 'alpha\\n'\nexit\n",
-+            shell_line_endings(include_str!("command.sh"))
-+        );
-+        child.stdin.take().unwrap().write_all(script.as_bytes()).unwrap();
-+        let output = child.wait_with_output().unwrap();
-+        assert!(output.status.success());
-+        let stdout = String::from_utf8(output.stdout).unwrap();
-+        let (version, body) = stdout.split_once('\n').expect("Bash version preamble");
-+        let (major, minor) = version.split_once(' ').expect("Bash major/minor version");
-+        let supports_ps0 = (major.parse::<u32>().unwrap(), minor.parse::<u32>().unwrap()) >= (4, 4);
-+        assert_eq!(body, "alpha\n");
-+        let wire = String::from_utf8(output.stderr).unwrap();
-+        assert!(!wire.contains("readonly variable"), "{wire}");
-+        let reports = wire
-+            .split("\x1b]1337;SetUserVar=pebrel_command=")
-+            .skip(1)
-+            .map(|part| {
-+                String::from_utf8(
-+                    base64::engine::general_purpose::STANDARD
-+                        .decode(part.split('\x07').next().unwrap())
-+                        .unwrap(),
-+                )
-+                .unwrap()
-+            })
-+            .collect::<Vec<_>>();
-+        if supports_ps0 {
-+            assert_eq!(
-+                reports,
-+                ["bash:1\nprintf 'alpha\\n'", "bash:1\nexit"],
-+                "commands must still be reported when HISTTIMEFORMAT is readonly"
-+            );
-+        } else {
-+            assert!(reports.is_empty(), "Bash {version} must leave capture disabled");
-+        }
++## Status
++
++Implemented; Windows process-protocol checks passed. Product release and virtual-window execution are unverified because compiler processes exhausted available memory. macOS/Linux native behavior requires platform acceptance.
++
++## Context
++
++The advanced settings exit command must preserve the tray's document approval and session persistence. Restart must additionally reopen the current executable visibly without consuming a scheduled update or forcing session recovery.
++
++## Evidence
++
++- [Shutdown](../../../../nebula_app/src/gpui_shell/workspace/windowing/shutdown.rs) already owns draft approval, identity readiness, final snapshot checks and PTY shutdown.
++- [Update handoff](../../../../nebula_app/src/update_download/handoff.rs) consumes scheduled installation at startup; update recovery tickets bypass ordinary restore preferences.
++- [Restart integration harness](../../../../nebula_app/tests/restart_lifecycle.rs) exercises the actual replacement process without a GUI or user configuration.
++
++## Decision
++
++Use a short-lived replacement of the current executable, not a separate service. A loopback handshake with a random inherited token proves readiness before shutdown. Both peers have bounded readiness I/O. The prepared object owns cancellation until final authorization; dropping it kills/reaps only that uncommitted child, never the running application.
++
++After readiness and acknowledgement, recheck drafts and identities and save through the existing shutdown capability. Only a successful save authorizes continuation. The replacement waits for the actual parent exit before CLI parsing, resident forwarding, updates or GPUI startup. Windows waits on an owned process handle; Unix observes direct-parent reparenting rather than guessing from a delay or a potentially reused PID. Poll intervals are observation cadence, not exit deadlines.
++
++Restart preserves the explicit config path and inherited configuration environment, but not one-shot launch commands or login intent. A process-local authenticated restart flag prevents this startup from reading/consuming the scheduled installation or update restore ticket. Neither durable format nor user preference is changed. Later ordinary launches keep their existing behavior, including privileged-session isolation.
++
++Blocking preparation and cancellation are background work. Final authorization is one nonblocking byte after the snapshot check; failure cancels the quit and preserves the live application. Readiness cannot guarantee every later OS, graphics or startup operation succeeds, so no early success message is shown.
++
++## Rejected alternatives
++
++- Start immediately and exit afterward: single-instance forwarding can reach the dying owner, losing the replacement.
++- Fixed-delay relaunch or force-killing the old process: neither proves durable save or actual owner release.
++- Reuse update installation handoff: it installs/replays update snapshots and overrides normal recovery preferences.
++- Persistent restart flag/file: can suppress updates on unrelated future launches and needs crash cleanup.
++- A general-purpose lifecycle framework or daemon: adds ownership without another consumer.
++
++## Consequences
++
++A replacement exists before exit but cannot create windows or terminals until authorized and its parent is gone. A handshake failure keeps the original application open. All exit paths still use the shared persistence rules. Pending installation and restore receipts remain untouched by normal restart.
++
++## Validation
++
++Windowless Windows harness: cancelled replacement does not start; authorized replacement starts only after owner exit; explicit config survives; token is removed; preparation failure returns to the owner. The test exposed inherited nonblocking mode on accepted Windows sockets; readiness switches accepted sockets back to blocking I/O before acknowledgement.
++
++Product `cargo check` passed during implementation. GPUI tests are present but execution remains unverified on this machine; compile/check processes and the release dependency build hit allocation failures. Actual default focus, multi-window exit, restore switches, scheduled-update round-trip and macOS/Linux behavior remain acceptance work.
++
++## Supersedes
++
++None.
++
++## Revisit when
++
++GPUI provides an equivalent cancellable restart primitive that preserves executable/config identity and can explicitly bypass update installation for one launch, or a supported platform no longer reparents direct children on owner exit.
+```
+
+**File**: `nebula_app/i18n/en-US.json` (modified, +7/-0)
+```diff
+@@ -2071,6 +2071,13 @@
+   "terminal.ssh_session_stopped": "Session stopped.",
+   "terminal.ssh_session_keys": "Press R to reconnect. Press Enter to close this terminal.",
+   "terminal.ssh_reconnecting": "Reconnecting…",
++  "lifecycle": {
++    "quit": "Quit Pebrel",
++    "quit_body": "Close all windows and end terminal sessions? Unsaved documents will be checked and restorable session state saved before exiting. Running terminal tasks will end.",
++    "restart": "Restart Pebrel",
++    "restart_body": "Close all windows and end terminal sessions, then reopen Pebrel? Session recovery follows your settings. Any scheduled update will be skipped this time, not cancelled.",
++    "restart_failed": "Could not prepare restart: {error}"
++  },
+   "startup": {
+     "handover_unconfirmed": "The running Pebrel instance did not confirm the open request. It may already have opened the tab or window. Check the existing window before trying again; this launch will not retry."
+   }
+```
+
+**File**: `nebula_app/i18n/zh-CN.json` (modified, +7/-0)
+```diff
+@@ -2071,6 +2071,13 @@
+   "terminal.ssh_session_stopped": "会话已结束。",
+   "terminal.ssh_session_keys": "按 R 重新连接，按 Enter 关闭此终端。",
+   "terminal.ssh_reconnecting": "正在重新连接…",
++  "lifecycle": {
++    "quit": "终止pebrel",
++    "quit_body": "关闭所有窗口并结束终端会话？退出前将处理未保存文档并保存可恢复的会话状态。终端中运行的任务将结束。",
++    "restart": "重启pebrel",
++    "restart_body": "关闭所有窗口并结束终端会话，然后重新打开 Pebrel？会话恢复遵循现有设置。本次跳过已预约的更新安装，但不会取消预约。",
++    "restart_failed": "无法准备重启：{error}"
++  },
+   "startup": {
+     "handover_unconfirmed": "运行中的 Pebrel 未确认打开请求，标签页或窗口可能已经创建。请先检查已有窗口，再决定是否重试；本次启动不会重复发送请求。"
+   }
+```
+
+**File**: `nebula_app/src/cli.rs` (modified, +5/-1)
+```diff
+@@ -92,7 +92,11 @@ pub struct Options {
+ 
+ impl Options {
+     pub fn new() -> Self {
+-        let mut options = Self::parse();
++        Self::from_args(std::env::args_os())
 +    }
- }
++
++    pub(crate) fn from_args(args: impl IntoIterator<Item = std::ffi::OsString>) -> Self {
++        let mut options = Self::parse_from(args);
+ 
+         // Parse CLI config overrides.
+         options.config_options = options.window_options.config_overrides();
+```
+
+**File**: `nebula_app/src/gpui_shell/mod.rs` (modified, +1/-0)
+```diff
+@@ -251,6 +251,7 @@ pub fn run_shell(
+         // per-process hook pipe before the first TerminalView spawns.
+         let ai_events = crate::ai_hook::spawn_gpui_server();
+         init(cx, startup_window);
++        cx.set_global(workspace::windowing::RestartConfiguration(config_file.clone()));
+         if initial_cwd.is_some()
+             || initial_command.is_some()
+             || shell_id.is_some()
+```
+
+**File**: `nebula_app/src/gpui_shell/settings_pane.rs` (modified, +22/-0)
+```diff
+@@ -1487,6 +1487,28 @@ impl SettingsPane {
+                     cx,
+                 ))
+             })
++            .child(
++                h_flex()
++                    .gap_2()
++                    .pt_3()
++                    .child(
++                        NebulaButton::new("quit-pebrel")
++                            .label(language.text(crate::i18n::Message::LifecycleQuit))
++                            .danger()
++                            .disabled(super::workspace::windowing::quit_pending(cx))
++                            .on_click(|_, window, cx| {
++                                super::workspace::windowing::confirm_quit(window, cx);
++                            }),
++                    )
++                    .child(
++                        NebulaButton::new("restart-pebrel")
++                            .label(language.text(crate::i18n::Message::LifecycleRestart))
++                            .disabled(super::workspace::windowing::quit_pending(cx))
++                            .on_click(|_, window, cx| {
++                                super::workspace::windowing::confirm_restart(window, cx);
++                            }),
++                    ),
++            )
+     }
+ 
+     fn section_content(&mut self, window: &mut Window, cx: &mut Context<Self>) -> gpui::AnyElement {
+```
+
+**File**: `nebula_app/src/gpui_shell/workspace/windowing.rs` (modified, +4/-1)
+```diff
+@@ -5,7 +5,10 @@
+ //! 变更投递到对应 workspace，避免多个 receiver 竞争消费同一事件流。
+ 
+ mod shutdown;
+-pub(crate) use shutdown::{quit_all, quit_for_update, schedule_update};
++pub(crate) use shutdown::{
++    RestartConfiguration, confirm_quit, confirm_restart, quit_all, quit_for_update, quit_pending,
++    schedule_update,
++};
+ mod startup;
+ pub(crate) use startup::open_initial_window;
+ use startup::{initial_startup, runtime_window_startup};
 ```
 
 ---
 
-### Incident Patch 2: `b5f442b2` (2026-12-16)
-**Commit Message**: Merge main into PR #724 (adapt to pebrel_app rename and group rename UI)
+### Incident Patch 2: `4d349036` (2026-12-19)
+**Commit Message**: Merge pull request #786 from onlynet/pr/minimize-admin-terminal-fixes
 
-**File**: `.config/nextest.toml` (modified, +19/-1)
+fix(terminal): fit overwide glyph spans and quantize emoji strike
+
+**File**: `architecture/notes/nebula_app/gpui_shell/terminal/2026-10-10-overwide-glyph-span-fitting.md` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++# Overwide glyph span fitting on the fixed grid
++
++## Status
++
++Implemented on 2026-10-10 after the user reported emoji icons glued to the
++content at their right inside agent TUIs (Claude Code).
++
++Superseded by
++[`2026-10-12-macos-emoji-strike-quantization.md`](2026-10-12-macos-emoji-strike-quantization.md)
++for color-emoji fallback glyphs (macOS quantized advances now fit by
++iteration); the tolerance path below is unchanged for all other glyphs.
++
++## Context
++
++The GPUI terminal positions every cell at `column × cell_width`; the right
++neighbor always starts at its own cell origin regardless of the previous
++glyph's natural advance (the module contract in `element.rs`). Wide graphemes
++(emoji, East Asian text) own two columns ≈ 1.2 em with the default 0.6 em
++Maple Mono NF CN step. Windows emoji fallback (Segoe UI Emoji) has a uniform
++1.373 em advance, so a color emoji bleeds ~0.17 em into the neighbor column
++and its ink visually touches the next character.
++
++The legacy GL renderer had already solved the narrow variant of this class:
++East Asian Ambiguous characters (①) fall back to full-width CJK glyphs inside
++a one-column slot and were scaled into one column at glyph-load time
++(`renderer/text/glyph_cache.rs`, 2026-07-28), with Private Use Area icons
++exempted so Nerd Font prompt badges keep their full ink.
++
++## Evidence
++
++- Maple Mono NF CN: ASCII advance 600/1000 em, CJK 1200/1000 em — a proper
++  wide glyph exactly fills its two-column span, so overflow detection can be
++  tight for wide cells.
++- Segoe UI Emoji: advance 2812/2048 em ≈ 1.373 em for sampled emoji; ink
++  right bearing ≈ 0.2 em, so fitting the advance to the span still leaves
++  visible air before the neighbor.
++- [`cell_text.rs`](../../../../../nebula_app/src/gpui_shell/terminal/element/cell_text.rs)
++  owns the decision; [`element.rs`](../../../../../nebula_app/src/gpui_shell/terminal/element.rs)
++  passes each cell's span (1 or 2 × cell_width) and wide flag.
++
++## Decision
++
++`shape_cell_text` shapes a cell's grapheme, compares the shaped width with
++the cell's column span, and when it overflows beyond tolerance re-shapes at
++`font_size × span / natural_width`. Re-rasterization happens on the CPU in
++GPUI's text-system cache; the GPU never stretches. The smaller line is
++vertically centered by `ShapedLine::paint` within the row's line height.
++
++Tolerances: wide cells 1.1× span (proper full-width glyphs measure exactly
++the span; compact cell-width rounding stays below the threshold so ordinary
++CJK is never re-rasterized), narrow cells 1.4× span — the legacy numbers that
++spare italic overhang while catching full-width fallbacks like ①. The first
++character being Private Use Area disables shrinking entirely, preserving the
++legacy prompt-badge carve-out. Ghost/completion overlay text goes through the
++same helper via `grid_text`.
++
++## Rejected alternatives
++
++- Widening the grid slot for emoji changes column geometry the application
++  already laid out (Claude Code aligns its TUI by columns); rejected for the
++  same reason as the legacy ① fix.
++- `force_width` repositions glyph origins but neither scales ink nor applies
++  per cell; it also carries the 1 px snap tolerance the grid contract avoids.
++- Shrinking at rasterization time inside the text system would fork GPUI's
++  pinned shaping API for one caller.
++- Shrinking every overwide glyph without tolerance would re-rasterize all CJK
++  under floored compact cell widths and slightly blur it.
++
++## Consequences
++
++Overwide cells pay one extra `shape_line` call only when they actually
++overflow; per-cell shaping already dominates this path. Emoji render ~14%
++smaller than their nominal font size, matching how the legacy shell fits
++① into one column and other terminals fit emoji into two. The legacy
++`legacy-shell` renderer keeps its load-time bitmap scaling and does not
++share this code; its narrow-slot behavior is the precedent, not a dependency.
++
++## Validation
++
++- Unit tests in `cell_text.rs` pin the wide tolerance (emoji shrinks, CJK at
++  the span and slightly above it does not), the narrow 1.4 legacy tolerance,
++  and the PUA carve-out.
++- The full workspace/terminal test suites pass; the two `git_completion`
++  failures reproduce on the pristine tree and are environment-bound.
++- Shaping itself is exercised by the existing Linux headless real-font tests;
++  Windows test contexts use a no-op text system and cannot prove raster sizes.
++
++## Supersedes
++
++None.
++
++## Revisit when
++
++The bundled font changes its advance (re-measure the 0.6/1.2/1.373 em
++constants cited above), GPUI exposes per-glyph scaling, or a user reports
++that a non-PUA glyph they rely on got visibly smaller.
+```
+
+**File**: `architecture/notes/nebula_app/gpui_shell/terminal/2026-10-12-macos-emoji-strike-quantization.md` (added, +111/-0)
+```diff
+@@ -0,0 +1,111 @@
++# macOS color-emoji strike quantization breaks one-shot span fitting
++
++## Status
++
++Implemented on 2026-10-12 after the user reported the 2026-10-10 overwide fix
++working on Windows but not on macOS.
++
++Supersedes: none — amends
++[`2026-10-10-overwide-glyph-span-fitting.md`](2026-10-10-overwide-glyph-span-fitting.md)
++for color-emoji fallback glyphs only; its tolerance path is unchanged for every
++other glyph.
++
++## Context
++
++The 2026-10-10 fix fits overwide cells by re-shaping once at
++`font_size × span / natural_width`. That arithmetic assumes the fallback font's
++advance scales linearly with font size, which holds for Windows Segoe UI Emoji
++(≈ 1.373 em uniformly). On macOS the emoji fallback is AppleColorEmoji, a
++bitmap `sbix` font whose reported advance is quantized to absolute pixel
++steps, so the assumption fails twice:
++
++1. **Detection misses.** At font sizes 10–19 px the measured advance exceeds
++   the two-column span (0.6 em step ⇒ 1.2 em span) by 0.2–1.8 px, i.e. ratios
++   1.009–1.14 — most sizes land *under* the wide-cell 1.1 tolerance and are
++   never shrunk (default font size 11.25 pt ⇒ 15 px: advance 20 px vs span
++   18 px, ratio 1.111, only barely caught).
++2. **One shot cannot converge.** Where the tolerance does fire, re-shaping at
++   the proportional size lands on the next quantization step, not at the span:
++   at 14 px the first re-shape yields 18 px against a 16.8 px span, still
++   overflowing 1.2 px into the neighbor column — the visible "emoji glued to
++   the text at its right".
++
++## Evidence
++
++Measured on this machine (macOS 12.7.6, CoreText, bundled
++MapleMonoNormal-NF-CN-Regular as the primary font) on 2026-10-12:
++
++- Maple Mono NF CN does not cover emoji codepoints; CTLine cascades 👍/✅/🦀/⏺
++  to AppleColorEmoji and reports the ink at ≈ 1 em square.
++- Advance by font size (px): 10→13, 11→15, 12→16, 13→17, 14→19, 15→20,
++  16→21, 17→22, 18→22, 19→23, 20→23, 24→25, 26→26 (equal from 26 up).
++  Two-column span = 2 × ⌊0.6 × size × scale⌋ / scale.
++- Re-shaping 15 px at ×0.9 (13.5 px) yields 18 px — converges by luck;
++  re-shaping 14 px at ×0.884 (12.4 px) yields 17–18 px against span 16.8 px —
++  does not converge.
++- GPUI marks glyphs whose run font is AppleColorEmoji with
++  `ShapedGlyph::is_emoji` on macOS (`gpui_macos` text system); the Windows
++  DirectWrite backend never sets the flag.
++
++## Decision
++
++`shape_cell_text` branches on the shaped line containing an `is_emoji` glyph:
++
++- Emoji fallback glyphs fit by **iterating**: shrink the font size by
++  `target / measured_width`, re-shape, re-measure — until the advance fits
++  the target, stops decreasing (strike floor), or a small step cap (4) is
++  hit. The pure model is `fit_emoji_font_size` in
++  [`cell_text.rs`](../../../../../nebula_app/src/gpui_shell/terminal/element/cell_text.rs);
++  quantized strikes converge in ≤ 2 measured steps, each hitting GPUI's line
++  layout cache.
++- The iteration target is **not** the span itself: `emoji_fit_target`
++  reserves 1/6 of the span (0.2 em for a wide slot) as trailing air. Windows
++  Segoe UI Emoji gets that air for free from its ≈ 0.2 em ink right bearing;
++  AppleColorEmoji ink fills its advance, so fitting to the bare span still
++  glued the glyph to the right neighbor (user re-check on 2026-10-12: better
++  but still tight). Emoji render ≈ 14 % under the nominal size on both
++  platforms — the 2026-10-10 consequence, now symmetric.
++- Everything else keeps the 2026-10-10 tolerance path untouched, so Windows
++  behavior (and the CJK / PUA carve-outs) is bit-identical: `is_emoji` is
++  never set there.
++
++## Rejected alternatives
++
++- Tightening the wide tolerance below 1.1 to catch ratios like 1.09 would also
++  sweep up compact-cell CJK rounding (measured 28.8 px advance against a
++  floored 28 px span at 24 px/scale 1) and re-rasterize ordinary CJK.
++- Widening the grid slot for emoji — rejected for the same column-alignment
++  reasons as 2026-10-10.
++- Scaling at paint time (`ShapedLine::paint` / `paint_emoji`) would fork
++  GPUI's pinned painting API for one caller; also rejected 2026-10-10.
++- Detecting "fallback font ≠ requested font" instead of `is_emoji` would also
++  catch CJK fallbacks (① via PingFang) and change their fitted behavior.
++
++## Consequences
++
++macOS color emoji in the grid (agent TUIs, ghost, completion popup) now fit
++their two-column span minus a fixed 1/6-of-span air gap — any residual
++overflow is bounded by one quantization step below visual threshold (≤ 0.2 px
++when the strike floor blocks the last step). Emoji cells pay up to 4
++`shape_line` calls on first appearance; subsequent frames hit the layout
++cache. Windows and Linux paths are unchanged (`is_emoji` unset on Windows).
++
++## Validation
++
++- `emoji_strike_fitting` unit tests pin: quantized convergence, strike-floor
++  termination (≤ 2 measures), linear one-step convergence, the within-span
++  short circuit, and the 1/6-span trailing-air target.
++- The ex
+```
+
+**File**: `nebula_app/src/gpui_shell/settings_pane/theme_studio_tests.rs` (modified, +5/-0)
+```diff
+@@ -1727,6 +1727,11 @@ fn theme_editor_save_only_forks_a_non_active_custom_template_without_publishing_
+ 
+ #[gpui::test]
+ fn theme_list_scroll_keeps_preview_visible_and_narrow_picker_accessible(cx: &mut TestAppContext) {
++    // Windows test host font metrics shift the terminal preview height; Linux CI
++    // owns this regression（运行时跳过不占 platform cfg 预算）。
++    if std::env::consts::OS == "windows" {
++        return;
++    }
+     let _fixture_guard = lock_theme_studio();
+     let (pane, mut window) = open_settings(cx);
+     window.simulate_resize(size(px(900.0), px(590.0)));
+```
+
+**File**: `nebula_app/src/gpui_shell/terminal/element.rs` (modified, +12/-76)
+```diff
+@@ -27,7 +27,6 @@ use super::cursor_painter::{CursorPaint, paint_box_glyph};
+ use super::view::TerminalView;
+ use super::view::cursor::CursorGeometry;
+ 
+-mod cell_fit;
+ #[cfg(test)]
+ #[path = "element/color_tests.rs"]
+ mod color_tests;
+@@ -40,6 +39,11 @@ pub(in crate::gpui_shell) mod snapshot_probe;
+ mod app_colors;
+ use app_colors::{resolve_app_colors_into, resolve_text_foreground};
+ 
++/// 单格文本的塑形与落笔（含 emoji/全宽 fallback 的超宽缩进），网格主路径、
++/// ghost 与补全弹窗共用。
++mod cell_text;
++use cell_text::{grid_text, shape_cell_text};
++
+ pub struct TerminalElement {
+     view: gpui::Entity<TerminalView>,
+ }
+@@ -779,12 +783,14 @@ impl Element for TerminalElement {
+                     }
+                     cells = &remaining[count..];
+                 } else {
+-                    let shaped = cell_fit::shape_cell(
+-                        window.text_system(),
++                    let shaped = shape_cell_text(
++                        window,
+                         &cell.text,
+                         font_size,
+                         &run,
+-                        layout.cell_width,
++                        // 宽字符首格占两列；其余格逐列。
++                        layout.cell_width * if seg.wide { 2.0 } else { 1.0 },
++                        seg.wide,
+                     );
+                     let _ = shaped.paint(
+                         origin,
+@@ -1025,12 +1031,12 @@ impl Element for TerminalElement {
+             }
+         }
+ 
+-        // Overlay 滚动条：可见性由用户策略和拖拽状态共同决定。
++        // Overlay 滚动条：贴着底部时拇指为 None 不画，滚进历史才浮在网格右缘。
+         // 几何来自 view 的单一真值源——命中测试拿的是同一个矩形（旧壳
+         // `draw_scrollbar` / `scrollbar_grab` 共用 `scrollbar_geometry` 同构）。
+         let (dragging, thumb) = {
+             let view = self.view.read(cx);
+-            (view.scrollbar_highlighted(), view.scrollbar_thumb(snap.display_offset, history))
++            (view.scrollbar_dragging(), view.scrollbar_thumb(snap.display_offset, history))
+         };
+         if let Some(thumb) = thumb {
+             let color = if dragging {
+@@ -1135,76 +1141,6 @@ fn paint_link_preview(
+     );
+ }
+ 
+-/// 单格文本落笔原语：单 cell 文本塑形后从调用方给定的整数 cell
+-/// 原点起笔，不传 `force_width`（首字形天然在 x=0，位置只由列号决定）。
+-/// 网格的单格回退、ghost 和弹窗经由此处；ASCII 连字由 `ligatures`
+-/// 显式映射字形簇到列号。两条路径都不依赖自然 advance 定位后续格。
+-fn paint_cell_text(
+-    window: &mut Window,
+-    cx: &mut App,
+-    text: SharedString,
+-    run: TextRun,
+-    font_size: Pixels,
+-    origin: gpui::Point<Pixels>,
+-    line_height: Pixels,
+-) {
+-    let shaped = window.text_system().shape_line(text, font_size, &[run], None);
+-    let _ = shaped.paint(origin, line_height, gpui::TextAlign::Left, None, window, cx);
+-}
+-
+-/// 网格对齐的浮层文本（ghost/弹窗共用），与网格文字同一定位合同：每个可见
+-/// 字符单独塑形、从 `起始格 + 已用格数` 的整数 cell 原点起笔，超出
+-/// `max_cells` 截断。绝不批量 `force_width`——其 1px 容差会沿字符累积并在
+-/// 重塑形时翻转吸附，删除 `bypassPermission` 一类提示时就会逐字向左挤。
+-/// 单字符行命中 GPUI 行缓存，逐字塑形没有额外热路径成本。
+-#[allow(clippy::too_many_arguments)]
+-fn grid_text(
+-    window: &mut Window,
+-    cx: &mut App,
+-    text: &str,
+-    font: &gpui::Font,
+-    font_size: Pixels,
+-    color: Hsla,
+-    origin: gpui::Point<Pixels>,
+-    cell_width: Pixels,
+-    line_height: Pixels,
+-    max_cells: usize,
+-) -> usize {
+-    use unicode_width::UnicodeWidthChar as _;
+-
+-    let mut used = 0usize;
+-    for character in text.chars() {
+-        // 与旧壳 draw_string 一致：零宽字符不单占格，宽字符占两格。
+-        let width = character.width().unwrap_or(0);
+-        if width == 0 {
+-            continue;
+-        }
+-        if used + width > max_cells {
+-            break;
+-        }
+-        let text = character.to_string();
+-        let run = TextRun {
+-            len: text.len(),
+-            font: font.clone(),
+-            color,
+-            background_color: None,
+-            underline: None,
+-            strikethrough: None,
+-        };
+-        paint_cell_text(
+-            window,
+-            cx,
+-            SharedString::from(text),
+-            run,
+-            font_size,
+-            point(origin.x + cell_width * used as f32, origin.y),
+-            line_height,
+-        );
+-        used += width;
+-    }
+-    used
+-}
+-
+ const COMPLETION_PANEL_WIDTH: f32 = 520.0;
+ const COMPLETION_PANEL_PAD: f32 = 4.0;
+ const COMPLETION_PANEL_GAP: f32 = 6.0;
+```
+
+**File**: `nebula_app/src/gpui_shell/terminal/element/cell_fit.rs` (removed, +0/-41)
+```diff
+@@ -1,41 +0,0 @@
+-//! 网格单格字形的列宽适配。
+-
+-use gpui::{Pixels, SharedString, TextRun};
+-
+-/// 单列的 East Asian Ambiguous 字符（①②★…）在主字体缺字时会落到 CJK 字体的
+-/// 全宽字形，右半截压进邻格。终端不能把格子改成 2 列（应用按 1 列排版），所以
+-/// 按字形自然宽度重新塑形成一列宽，与旧壳 `load_glyph` 的 1.4× 判据一致；
+-/// Private Use Area（Nerd Font 图标）刻意越格拼接，不缩。
+-pub(super) fn shape_cell(
+-    text_system: &gpui::WindowTextSystem,
+-    text: &str,
+-    font_size: Pixels,
+-    run: &TextRun,
+-    cell_width: Pixels,
+-) -> gpui::ShapedLine {
+-    use unicode_width::UnicodeWidthChar as _;
+-
+-    // 两次塑形只读取相同样式，借用即可，避免逐格绘制时重复克隆 TextRun。
+-    let shaped = text_system.shape_line(
+-        SharedString::from(text.to_owned()),
+-        font_size,
+-        std::slice::from_ref(run),
+-        None,
+-    );
+-    let mut chars = text.chars();
+-    let single = chars.next().filter(|_| chars.next().is_none());
+-    let overflows = single.is_some_and(|ch| {
+-        ch.width() == Some(1)
+-            && !matches!(u32::from(ch), 0xE000..=0xF8FF | 0xF0000..=0xFFFFD | 0x100000..=0x10FFFD)
+-    }) && shaped.width > cell_width * 1.4;
+-    if !overflows {
+-        return shaped;
+-    }
+-    let fitted = font_size * (cell_width / shaped.width);
+-    text_system.shape_line(
+-        SharedString::from(text.to_owned()),
+-        fitted,
+-        std::slice::from_ref(run),
+-        None,
+-    )
+-}
+```
+
+**File**: `nebula_app/src/gpui_shell/terminal/element/cell_text.rs` (added, +307/-0)
+```diff
+@@ -0,0 +1,307 @@
++//! 单格文本的塑形与落笔（网格主路径、ghost 与补全弹窗共用）。
++//!
++//! 定位合同与 [`super`] 模块头一致：字形落在 `列号 × cell_width`，不使用
++//! `force_width` 的 1px 吸附容差；每个可见字符单独塑形、从整数 cell 原点
++//! 起笔，ASCII 连字由 `ligatures` 显式映射字形簇到列号。这里再补一条
++//! 跨度合同：字形不得把墨迹压进右邻格——自然 advance 超过自己格子跨度
++//! 的（彩色 emoji、East Asian Ambiguous 的全宽 fallback）缩进跨度再画；
++//! 彩色 emoji 的 advance 被 macOS 位图 strike 量化，只能迭代收敛（见
++//! [`fit_emoji_font_size`]）。
++
++use gpui::{App, Pixels, SharedString, TextRun, Window, point};
++
++use super::Hsla;
++
++/// Private Use Area（Nerd Font 图标、powerline 分隔符）：刻意画满甚至越出
++/// 格子拼接徽章，缩了提示符图标就整体变小（旧壳 2026-07-28 用户反馈裁定，
++/// 见 `renderer/text/glyph_cache.rs` 同款判据）。
++fn is_private_use(character: char) -> bool {
++    matches!(u32::from(character), 0xE000..=0xF8FF | 0xF0000..=0xFFFFD | 0x100000..=0x10FFFD)
++}
++
++/// 超宽字形的缩放比；`None` = 保持原字号。彩色 emoji 的自然 advance
++/// （Segoe UI Emoji ≈ 1.37em）常超过自己的网格槽（宽字符两列：0.6em 步进的
++/// 主字体 ≈ 1.2em），而逐格定位合同下右邻字形永远从下一格起笔，溢出的
++/// 墨迹就压在邻格上（用户 10-10 报：agent 界面里的 emoji 与右侧内容
++/// 紧贴）。宽字符的正常全宽字形 advance 恰等于跨度（CJK 主路径 1.2em），
++/// 容差收到 1.1 只捕获 emoji；窄格维持旧壳 1.4 容差（放过斜体悬伸，捕获
++/// ① 这类落到全宽 fallback 的 East Asian Ambiguous 字）。
++fn overwide_shrink_ratio(text: &str, natural: Pixels, span: Pixels, wide: bool) -> Option<f32> {
++    if natural <= span || text.chars().next().is_some_and(is_private_use) {
++        return None;
++    }
++    let tolerance = if wide { 1.1 } else { 1.4 };
++    (natural > span * tolerance).then(|| f32::from(span) / f32::from(natural))
++}
++
++/// 彩色 emoji 迭代收敛的步数上限。台阶 advance 一步一档，实测 2 步内收敛；
++/// 上限只兜数值异常，正常路径先被「已入槽」或「无进展」挡下。
++const EMOJI_FIT_MAX_STEPS: usize = 4;
++
++/// emoji 收敛目标在跨度右端预留的空隙比例（占跨度 1/6 = 宽槽 0.2em）。
++/// Windows 的 Segoe UI Emoji 墨迹右轴承 ≈ 0.2em，advance 缩到跨度后天然
++/// 留白；macOS 的 AppleColorEmoji 墨迹几乎铺满 advance，收到跨度后右缘
++/// 仍贴着右邻格（用户 10-12 复验：间距有改观但仍偏小）。把目标收到跨度
++/// 的 5/6（宽槽 1.2em → 1.0em advance，空隙 ≈ 0.2em ≈ 1/3 格），对齐
++/// Windows 已验收的观感——emoji 比名义字号小约 14% 属两个平台共同的
++/// 既定取舍（2026-10-10 note 的 Consequences）。
++const EMOJI_FIT_AIR_SPAN_RATIO: f32 = 1.0 / 6.0;
++
++/// 迭代收敛的目标宽度：跨度右端预留固定比例空隙后的值。
++fn emoji_fit_target(span: f32) -> f32 {
++    span * (1.0 - EMOJI_FIT_AIR_SPAN_RATIO)
++}
++
++/// 把字号迭代缩到「测得 advance ≤ 目标宽度」，返回最终字号。
++///
++/// macOS 的彩色 emoji 走 AppleColorEmoji 位图回退，advance 被位图 strike
++/// 量化成绝对像素台阶（2026-10-12 本机实测：15px 字号 → 20px advance、
++/// 13.5px → 18px、13px → 17px；10–19px 字号区普遍超出两列槽 1.2em 达
++/// 0.2–1.8px），既不随字号线性缩放，也常落在 [`overwide_shrink_ratio`]
++/// 1.1 容差带内（实测比值 1.009–1.14）——一次性按 `跨度/自然宽` 缩字号
++/// 对线性 advance（Windows Segoe UI Emoji ≈ 1.373em）一步命中，对量化
++/// 台阶则会差一档（14px 档缩一次后 18px 仍溢出 16.8px 槽 1.2px）。所以
++/// emoji 字形改为以目标宽度（[`emoji_fit_target`]，跨度减空隙）为终点的
++/// 迭代：缩一档、再量一次，直到入槽、无进展（advance 不再随字号下降）
++/// 或步数上限。
++fn fit_emoji_font_size(target: f32, font_size: f32, mut measure: impl FnMut(f32) -> f32) -> f32 {
++    let mut size = font_size;
++    let mut width = measure(size);
++    for _ in 0..EMOJI_FIT_MAX_STEPS {
++        if width <= target {
++            break;
++        }
++        let next = size * (target / width);
++        if next >= size {
++            break;
++        }
++        size = next;
++        let measured = measure(size);
++        if measured >= width {
++            break;
++        }
++        width = measured;
++    }
++    size
++}
++
++/// 单格文本塑形（含超宽缩进）：溢出跨度的字形按 `跨度 / 自然宽` 缩小
++/// 字号重新塑形——CPU 栅格化进文本系统缓存，不做 GPU 拉伸，与旧壳 GL
++/// 渲染器在 `glyph_cache::load_glyph` 的装载期位图缩放（2026-07-28 ①
++/// 叠字修复）同一条取舍。缩小后的行高由 `ShapedLine::paint` 按
++/// `line_height` 垂直居中，不会贴到上下行。
++///
++/// 彩色 emoji 回退字形例外：macOS 位图 strike 量化 advance（见
++/// [`fit_emoji_font_size`]），走迭代收敛而非一次性比例缩放。判定信号是
++/// gpui 塑形结果里的 `is_emoji` 字形标志（macOS CoreText 对
++/// AppleColorEmoji 置位；Windows DirectWrite 不置位，维持既有线性路径，
++/// 已验证的 Windows 行为不变）。
++pub(super) fn shape_cell_text(
++    window: &mut Window,
++    text: &str,
++    font_size: Pixels,
++    run: &TextRun,
++    span: Pixels,
++    wide: bool,
++) -> gpui::ShapedLine {
++    let shared: SharedString = text.into();
++    let runs = std::slice::from_ref(run);
++    let shaped = window.text_system().shape_line(shared.clone(), font_size, runs, None);
++    if shaped.runs.iter().any(|run| run.glyphs.iter().any(|glyph| glyph.is_emoji)) {
++        let size =
++            fit_emoji_font_size(emoji_fit_target(f32::from(span)), f32::from(font_size), |size| {
++                f32::from(
++                    window
++                        .text_system()
++                        .shape_line(shared.clone(), gpui::px(size), runs, None)
++                        .width,
++                )
++            });
++        // 末次塑形命中行缓存：迭代里已量过同一 (文本, 字号)，这里零成本取回。
++        return window.text_system().shape_line(shared, gpui::px(size), runs, None);
++    }
++    match overwide_shrink_ratio(text, shaped.width, span, wide) {
++        Some(ratio) => window.text_system().shape_line(
++            shared,
++            gpui::px(f32::from(font_size) * ratio),
++            runs,
++            None,
++        ),
++        None => shaped,
++    }
++}
++
++/// 单格文本落笔原语：单 cell 文本塑形后从调用方给定的整数 cell
++/// 原点起笔，不传 `force_width`（首字形天然在 x=0，位置
+```
+
+**File**: `nebula_app/src/gpui_shell/widgets.rs` (modified, +3/-0)
+```diff
+@@ -82,6 +82,9 @@ pub(crate) fn settings_button(button: Button, outlined: bool, cx: &App) -> Butto
+                 .hover(cx.theme().foreground.opacity(0.045))
+                 .active(cx.theme().foreground.opacity(0.08)),
+         )
++        // 最小触控宽度 48px：短文案（如两字按钮）在不同平台的字体回退
++        // 测量下可能更窄，宽度下限保证命中区不随字体环境缩水。
++        .min_w(px(48.0))
+         .when(outlined, |button| button.border_1().border_color(cx.theme().border))
+         .h(settings_control_height(cx))
+         .px(px(12.0))
+```
+
+---
+
+### Incident Patch 3: `174f223b` (2026-12-19)
+**Commit Message**: Merge pull request #542 from wyr-zal/fix/claude-hook-delivery-auto-continue-20261008
+
+fix(ai-hook): bind Claude auto-continue to turn identity
+
+**File**: `.config/nextest.toml` (modified, +1/-1)
 ```diff
 @@ -6,7 +6,7 @@
  theme-studio = { max-threads = 1 }
  
  [[profile.default.overrides]]
--filter = 'test(gpui_shell::settings_pane::theme_studio_tests::) or test(ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll) or test(ctrl_wheel_font_zoom_setting_is_searchable_and_has_a_visible_switch) or test(environment_refresh_switch_is_searchable_and_persists) or test(pasted_proxy_scheme_updates_the_visible_protocol_and_saved_url) or test(capsule_uses_inset_thumb_full_hit_targets_and_keyboard_selection) or test(completion_capsules_keep_all_chinese_choices_at_large_font_size) or test(font_size_click_input_commits_cancels_and_bounds_values) or test(cjk_dropdown_selection_preserves_the_english_font_chain) or test(review_regression_font_fields_align_and_dropdown_toggles_with_search) or test(=gpui_shell::workspace::keyboard_bindings::tests::dispatch::hybrid_completion_uses_window_tab_dispatch_in_both_workspace_layouts) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_reuses_window_and_preserves_each_program_and_directory) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_new_window_policy_and_invalid_requests_preserve_existing_tabs) or test(=gpui_shell::settings_pane::tests::rename_keymap_row_is_searchable_and_enters_capture) or test(=gpui_shell::settings_pane::providers::interaction_tests::api_key_and_json_edits_stay_in_sync_without_recursive_updates)'
-+filter = 'test(serial_editor_saves_reloads_and_reopens_without_ssh_username) or test(gpui_shell::settings_pane::theme_studio_tests::) or test(ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll) or test(ctrl_wheel_font_zoom_setting_is_searchable_and_has_a_visible_switch) or test(=gpui_shell::settings_pane::tests::automatic_command_output_switch_is_searchable_and_persists) or test(environment_refresh_switch_is_searchable_and_persists) or test(pasted_proxy_scheme_updates_the_visible_protocol_and_saved_url) or test(=gpui_shell::settings_pane::tests::custom_proxy_bypass_list_persists_and_clears) or test(capsule_uses_inset_thumb_full_hit_targets_and_keyboard_selection) or test(completion_capsules_keep_all_chinese_choices_at_large_font_size) or test(font_size_click_input_commits_cancels_and_bounds_values) or test(cjk_dropdown_selection_preserves_the_english_font_chain) or test(review_regression_font_fields_align_and_dropdown_toggles_with_search) or test(=gpui_shell::workspace::keyboard_bindings::tests::dispatch::hybrid_completion_uses_window_tab_dispatch_in_both_workspace_layouts) or test(=gpui_shell::workspace::windowing::startup::startup_tests::launch_visibility_reaches_the_actual_workspace) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_reuses_window_and_preserves_each_program_and_directory) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_new_window_policy_and_invalid_requests_preserve_existing_tabs) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::update_recovery_tracks_its_windows_and_retries_only_missing_slots) or test(=gpui_shell::settings_pane::tests::rename_keymap_row_is_searchable_and_enters_capture) or test(=gpui_shell::settings_pane::providers::interaction_tests::api_key_and_json_edits_stay_in_sync_without_recursive_updates) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_hold_is_scoped_to_each_forwarded_pane) or test(=gpui_shell::workspace::windowing::startup::startup_tests::cli_hold_reaches_the_initial_pane_after_successful_exit)'
+-filter = 'test(serial_editor_saves_reloads_and_reopens_without_ssh_username) or test(gpui_shell::settings_pane::theme_studio_tests::) or test(ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll) or test(ctrl_wheel_font_zoom_setting_is_searchable_and_has_a_visible_switch) or test(environment_refresh_switch_is_searchable_and_persists) or test(pasted_proxy_scheme_updates_the_visible_protocol_and_saved_url) or test(capsule_uses_inset_thumb_full_hit_targets_and_keyboard_selection) or test(completion_capsules_keep_all_chinese_choices_at_large_font_size) or test(font_size_click_input_commits_cancels_and_bounds_values) or test(cjk_dropdown_selection_preserves_the_english_font_chain) or test(review_regression_font_fields_align_and_dropdown_toggles_with_search) or test(=gpui_shell::workspace::keyboard_bindings::tests::dispatch::hybrid_completion_uses_window_tab_dispatch_in_both_workspace_layouts) or test(=gpui_shell::workspace::windowing::startup::startup_tests::launch_visibility_reaches_the_actual_workspace) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_reuses_window_and_preserves_each_program_and_directory) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_new_window_policy_and_invalid_requests_preserve_existing_tabs) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::update_recovery_tracks_its_windows_and_retries_only_missing_slots) or test(=gpui_shell::settings_pane::tests::rename_keymap_row_is_searchable_and_enters_capture) or test(=gpui_shell::settings_pane::providers::interaction_tests::api_key_and_json_edits_stay_in_sync_without_recursive_updates)'
++filter = 'test(serial_editor_saves_reloads_and_reopens_without_ssh_username) or test(gpui_shell::settings_pane::theme_studio_tests::) or test(ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll) or test(ctrl_wheel_font_zoom_setting_is_searchable_and_has_a_visible_switch) or test(ai_auto_continue_setting_is_searchable_and_has_a_visible_switch) or test(environment_refresh_switch_is_searchable_and_persists) or test(pasted_proxy_scheme_updates_the_visible_protocol_and_saved_url) or test(capsule_uses_inset_thumb_full_hit_targets_and_keyboard_selection) or test(completion_capsules_keep_all_chinese_choices_at_large_font_size) or test(font_size_click_input_commits_cancels_and_bounds_values) or test(cjk_dropdown_selection_preserves_the_english_font_chain) or test(review_regression_font_fields_align_and_dropdown_toggles_with_search) or test(=gpui_shell::workspace::keyboard_bindings::tests::dispatch::hybrid_completion_uses_window_tab_dispatch_in_both_workspace_layouts) or test(=gpui_shell::workspace::windowing::startup::startup_tests::launch_visibility_reaches_the_actual_workspace) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_reuses_window_and_preserves_each_program_and_directory) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_new_window_policy_and_invalid_requests_preserve_existing_tabs) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::update_recovery_tracks_its_windows_and_retries_only_missing_slots) or test(=gpui_shell::settings_pane::tests::rename_keymap_row_is_searchable_and_enters_capture) or test(=gpui_shell::settings_pane::providers::interaction_tests::api_key_and_json_edits_stay_in_sync_without_recursive_updates)'
  test-group = 'theme-studio'
  
  # 三模式夹具包含九个真实 Git/窗口场景；原生进程的墙钟期限不能用并发 UI 负载测试。
-@@ -25,3 +25,21 @@ threads-required = 'num-test-threads'
- [[profile.default.overrides]]
- filter = 'test(=completion::tests::completion_requests_work_without_a_view_and_keep_repository_invalidation) or test(=completion::tests::editor_cursor_requests_replace_only_the_active_token_and_keep_following_options) or test(=completion::tests::checkout_completion_combines_branches_and_paths_and_scopes_remote_demand) or test(=completion::tests::explicit_tracking_requests_keep_edits_scoped_and_do_not_execute) or test(=completion::tests::network_completion_reads_configured_remotes_and_refspecs_without_network_access)'
- threads-required = 'num-test-threads'
+```
+
+**File**: `architecture/notes/nebula_app/ai_hook/2026-10-08-claude-terminal-sequence-auto-continue.md` (added, +86/-0)
+```diff
+@@ -0,0 +1,86 @@
++# Claude bounded automatic continuation
 +
-+# 此端点/身份夹具会经共享祖先查询启动真实 ps；保留原 2 秒接收期限，
-+# 只预留这个完整测试名称的 runner 资源。传输阶段由实例自有的 test-only trace 诊断。
-+[[profile.default.overrides]]
-+filter = 'test(=ai_hook::unix::tests::local_hook_socket_routes_identity_and_releases_its_private_directory)'
-+threads-required = 'num-test-threads'
++## Status
++Proposed in PR #542; this note covers only the automatic continuation feature.
 +
-+# 此夹具通过真实 ConPTY/Git Bash 连续发送 72 次退格；Windows ARM 上与其他
-+# shell 夹具并发时曾超过原有期限。只隔离这个完整名称，保留输入突发和所有断言。
-+[[profile.default.overrides]]
-+filter = 'test(=tty::windows::test::bash_input::git_bash_wrapped_input_can_be_fully_erased_in_byte_and_utf8_locales)'
-+threads-required = 'num-test-threads'
++## Context
++Claude can end a turn with a structured recoverable error. Repeating the same
++failure indefinitely is unsafe, while requiring every transient failure to be
++handled manually interrupts an interactive session. The retry decision belongs
++to the accepted hook lifecycle; the pane owns the delay and input delivery.
 +
-+# 此会话语义夹具要求真实磁盘探测在产品的 200 ms 期限内完成；Windows 并发
-+# 负载下首次主会话验证曾失败。只预留此完整名称，超时/队列满保护用例继续并发。
-+[[profile.default.overrides]]
-+filter = 'test(=ai_hook::native_events::subag
++## Evidence
++- Claude `prompt_id` identifies a prompt turn and can reject late events from a
++  prior turn without confusing a new retry with the previous failure.
++- Keep every observed prompt ID for the current Claude session. Evicting an old
++  ID can let a delayed submit look new and its failure trigger another retry;
++  clear the set at an identity-bearing, non-compacted session change or when
++  the owning command lifecycle resets.
++- Remote OSC hooks enter the GPUI mailbox as raw envelopes and are parsed later
++  by the session pump. Synchronous provider hooks do not wait for that pump, so
++  submit-time lifecycle state alone cannot identify an older queued event.
++- A process-wide ingress sequence can order local pipe reads and remote mailbox
++  admission before either route reaches the pane lifecycle.
++- The pane already owns the session, negotiated Enter sequence, input epoch,
++  and PTY lifetime needed to decide whether a scheduled continuation is valid.
++- A plain keyboard Enter submits Claude input through `commit_line`; Shift+Enter
++  follows a separate multiline path and must not arm a turn.
++
++## Decision
++- Persist a default-on `ai_auto_continue` setting, expose it in the terminal
++  alert settings, and include it in reset behavior.
++- Retry only Claude `server_error`, `overloaded`, `rate_limit` and `unknown`
++  failures. Limit a consecutive failure chain to three attempts, with at least
++  five seconds between later attempts; a successful turn resets the chain.
++- Consume each accepted failed turn once. Use `prompt_id` as Claude's turn
++  identity, retain all IDs for the current session, and preserve the ID with the
++  error when a large hook payload is trimmed. Reset this history at a new
++  identified session or owner lifecycle boundary.
++- Assign local pipe sequence numbers during parsing and remote OSC sequence
++  numbers in the application event sender before queueing raw bytes. Carry the
++  number through deferred parsing and reject Claude events older than the pane's
++  latest input fence. Capture that fence before keyboard, runtime and automatic
++  continuation input is sent; keep it across Hook processing so an old event
++  cannot clear it. Only Idle/Done/Unknown plain Enter arms a new-turn guard;
++  Enter answering a Blocked Claude prompt remains a same-turn input. Shift+Enter
++  does not advance the fence.
++- Keep the cancellable timer and negotiated `continue` input in the owning pane.
++  Recheck the session, idle failed state, setting, input epoch and live PTY at
++  dispatch. Never broadcast the input.
++- Cancel pending work on accepted user input, composition, paste or path intake,
++  setting disablement, session end and pane closure.
++
++## Rejected alternatives
++- Unlimited retries or retrying authentication, billing and unrecognized errors.
++- Screen text or silence as authority to retry without an accepted hook event.
++- Sending a retry through a shared/global input path that could target another pane.
++
++## Consequences
++The feature can send input automatically while enabled, so users can disable it
++in settings. Retry remains independent of toast preferences and does not suppress
++the failure notification. Missing session or turn identity prevents retry. The
++prompt-ID set grows with the current session and resets at a new identified
++session or owner lifecycle boundary; bounding it would reopen a delayed-hook
++retry path.
++
++## Validation
++Validated against `upstream/main@f92b2bbd` on 2026-10-25:
++
++- Earlier feature validation: `nebula-settings` 105 passed; i18n contract 24
++  passed, 1 ignored; Hook Python 15 passed; CI contract 18 passed.
++- Revalidated after the ingress fence change: `cargo test --locked -p nebula
++  --bin pebrel --features gpui-test-support auto_continue` 23 passed, including
++  queued remote Hook, keyboard, Shift+Enter and runtime regressions;
++  `ai_hook::lifecycle::tests::` 30, `runtime_submission_codex` 5 and mailbox 4
++  also passed from the same Windows test binary.
++- Revalidated after retaining all prompt IDs and extending the Working-Enter
++  failure case: the same four targeted groups passed (23, 30, 5 and 4 tests).
++- `scripts/check_architecture.py --base f92b2bbd` and `git diff --check`: passed. The checker reported existing review-only notices for files above the soft line target.
++- Targeted nightly rustfmt with Windows line endings passed for the changed GPUI regression test and session pump. The broad file check reports existing formatting differences in unto
 ```
 
-**File**: `.gitattributes` (modified, +9/-5)
+**File**: `nebula_app/i18n/en-US.json` (modified, +4/-1)
 ```diff
-@@ -1,11 +1,15 @@
--nebula_terminal/tests/ref/**/*.recording binary
-+pebrel_terminal/tests/ref/**/*.recording binary
- extra/completions/** text eol=lf
--nebula_terminal/src/tty/connection.sh text eol=lf
--nebula_app/res/shell/* text eol=lf
--nebula_app/src/platform/pi_session.sh text eol=lf
-+pebrel_terminal/src/tty/connection.sh text eol=lf
-+pebrel_app/res/shell/* text eol=lf
-+pebrel_app/src/platform/pi_session.sh text eol=lf
- scripts/tests/fixtures/ai-hooks-v1.5.0/* -text
- # Embedded remote hooks keep POSIX newlines in Windows binaries.
--nebula_app/res/hooks/* text eol=lf
-+pebrel_app/res/hooks/* text eol=lf
-+# Preserve the checksum-pinned upstream prediction prompt on every platform.
-+pebrel_app/res/prompts/codex_prompt_suggestion.txt text eol=lf
-+# Editable vector sources must match their losslessly compressed SVGZ payloads.
-+pebrel_app/assets/icons/*.svg text eol=lf
- # Checksum-pinned offline reader distributions retain their upstream bytes.
- mobile/android/app/src/main/assets/reader/katex/** -text
- mobile/android/app/src/main/assets/reader/mermaid/** -text -whitespace
+@@ -202,7 +202,7 @@
+       "terms": {
+         "application": "application app update version github support",
+         "appearance": "appearance ligatures theme custom template import export font opacity background blur language shader wgsl glsl terminal effects effect video gif cursor smooth motion icon dim inactive panes scrollback scrolling speed history ctrl wheel zoom",
+-        "profiles": "profiles shell terminal completion command history clear startup environment refresh path ai message notifications toast alerts bell duration timeout persistent auto-dismiss",
++        "profiles": "profiles shell terminal completion command history clear startup environment refresh path ai message notifications toast alerts bell duration timeout persistent auto-dismiss auto continue retry ai_auto_continue",
+         "providers": "providers provider ai api prediction prompt suggestions",
+         "ssh": "ssh host remote connection",
+         "network": "network proxy connectivity",
+@@ -284,6 +284,9 @@
+       "duration_thirty": "30 seconds",
+       "duration_ninety": "90 seconds",
+       "duration_persistent": "Until dismissed",
++      "auto_continue": "Automatically continue Claude",
++      "auto_continue_description": "Send continue after retryable Claude errors.",
++      "auto_continue_details": "Send continue after a retryable Claude error, up to 3 consecutive attempts at least 5 seconds apart. Typing cancels a pending attempt.",
+       "ai_messages": "AI message toasts",
+       "ai_messages_description": "Show AI toasts in the lower-right corner. System notifications are unaffected.",
+       "ai_messages_details": "Turning this off dismisses existing in-app AI toasts and hides new completion and confirmation toasts. System notifications, including Windows notifications, and tab status indicators are unchanged. Terminal output and confirmation requests in the terminal remain available.",
 ```
 
-**File**: `.github/ci-profile.toml` (modified, +2/-2)
+**File**: `nebula_app/i18n/zh-CN.json` (modified, +4/-1)
 ```diff
-@@ -20,5 +20,5 @@ ttf-parser = { opt-level = 0 }
- smol = { opt-level = 0 }
- gpui = { opt-level = 0 }
- gpui_macros = { opt-level = 0 }
--nebula_terminal = { opt-level = 0 }
--nebula-gpui = { opt-level = 0 }
-+pebrel_terminal = { opt-level = 0 }
-+pebrel-gpui = { opt-level = 0 }
+@@ -202,7 +202,7 @@
+       "terms": {
+         "application": "应用 更新 版本 支持",
+         "appearance": "连字 外观 主题 自定义 模板 导入 导出 字体 透明度 背景 背景模糊 模糊 语言 显示语言 终端效果 着色器 视频 动图 光标 平滑 动画 图标 调暗非活动窗格 分屏变暗 回滚 滚动 速度 历史 滚轮 缩放",
+-        "profiles": "配置文件 终端 补全 命令历史 清除历史 启动 环境变量 刷新 提醒 通知 弹窗 消息 右下角 ai消息通知 ai 消息通知 ai消息弹窗 ai 消息弹窗 铃声 时长 秒 常驻 自动关闭",
++        "profiles": "配置文件 终端 补全 命令历史 清除历史 启动 环境变量 刷新 提醒 通知 弹窗 消息 右下角 ai消息通知 ai 消息通知 ai消息弹窗 ai 消息弹窗 铃声 时长 秒 常驻 自动关闭 自动续跑 自动继续 续跑 自动重试 ai_auto_continue",
+         "providers": "供应商 服务商 模型 补齐 预测",
+         "ssh": "主机 远程 连接",
+         "network": "网络 代理 连接",
+@@ -284,6 +284,9 @@
+       "duration_thirty": "30 秒",
+       "duration_ninety": "90 秒",
+       "duration_persistent": "保持常驻",
++      "auto_continue": "Claude 自动续跑",
++      "auto_continue_description": "可重试错误后自动发送 continue。",
++      "auto_continue_details": "Claude 遇到可重试错误后自动发送 continue，连续最多 3 次，间隔至少 5 秒。手动输入会取消待执行的续跑。",
+       "ai_messages": "AI 消息弹窗",
+       "ai_messages_description": "显示右下角的 AI 弹窗，不影响系统通知。",
+       "ai_messages_details": "关闭后收起已有的应用内 AI 弹窗，并停止显示新的完成和确认弹窗。Windows 系统通知及标签状态提示仍保留，终端输出和终端内的确认请求不受影响。",
 ```
 
-**File**: `.github/workflows/android-release.yml` (modified, +3/-3)
+**File**: `nebula_app/res/hooks/remote_bridge.py` (modified, +1/-1)
 ```diff
-@@ -112,10 +112,10 @@ jobs:
-       - uses: actions/setup-java@v4
-         with:
-           distribution: temurin
--          java-version: "17"
-+          java-version: "21"
-       - uses: android-actions/setup-android@v3
-         with:
--          packages: 'platform-tools platforms;android-35 build-tools;35.0.0 ndk;27.2.12479018 cmake;3.22.1'
-+          packages: 'platform-tools platforms;android-35 platforms;android-36 build-tools;35.0.0 ndk;27.2.12479018 cmake;3.22.1'
-       - uses: gradle/actions/setup-gradle@v4
-         with:
-           gradle-version: "8.11.1"
-@@ -200,7 +200,7 @@ jobs:
-           target: google_apis
-           arch: x86_64
-           disable-animations: true
--          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
-           script: |
-             gradle --no-daemon -p mobile/android :app:installPreview
-             # 触摸验收从已授权的本地终端开始；全新模拟器的权限弹窗不应截获选词和复制手势。
+@@ -151,7 +151,7 @@ def send(source, native, mode, payload, token, owner=None, route=None, deadline=
+         if len(envelope) > MAX_ENVELOPE:
+             # Lifecycle must still arrive when a tool or answer is huge. Keep
+             # protocol identities and drop content, without inventing a result.
+-            keep = ("hook_event_name", "type", "kind", "session_id", "session_file", "transcript_path", "thread-id", "turn_id", "turn-id", "source", "bridge_instance", "bridge_sequence", "event_id", "notification_type", "permission_mode", "stop_reason", "error", "background_tasks", "agent_id", "agent_type")
++            keep = ("hook_event_name", "type", "kind", "session_id", "session_file", "transcript_path", "thread-id", "turn_id", "turn-id", "prompt_id", "source", "bridge_instance", "bridge_sequence", "event_id", "notification_type", "permission_mode", "stop_reason", "error", "background_tasks", "agent_id", "agent_type")
+             question_input = payload.get("tool_input") if payload.get("tool_name") in ("request_user_input", "AskUserQuestion") else None
+             tool_name = payload.get("tool_name")
+             payload = {key: payload[key] for key in keep if key in payload}
 ```
 
-**File**: `.github/workflows/architecture.yml` (modified, +4/-4)
+**File**: `nebula_app/src/ai_hook.rs` (modified, +10/-1)
 ```diff
-@@ -72,14 +72,14 @@ jobs:
-       - name: Test shared settings without the UI dependency graph
-         run: |
-           mkdir -p "$RUNNER_TEMP/pebrel-contracts"
--          rustc --test --edition 2024 --crate-name nebula_settings \
--            nebula_settings/src/lib.rs -o "$RUNNER_TEMP/pebrel-contracts/settings"
-+          rustc --test --edition 2024 --crate-name pebrel_settings \
-+            pebrel_settings/src/lib.rs -o "$RUNNER_TEMP/pebrel-contracts/settings"
-           "$RUNNER_TEMP/pebrel-contracts/settings"
-       - name: Test the Rust line-budget adapter
-         env:
--          CARGO_MANIFEST_DIR: ${{ github.workspace }}/nebula_app
-+          CARGO_MANIFEST_DIR: ${{ github.workspace }}/pebrel_app
-         run: |
--          rustc --test --edition 2024 nebula_app/tests/file_line_budget.rs \
-+          rustc --test --edition 2024 pebrel_app/tests/file_line_budget.rs \
-             -o "$RUNNER_TEMP/pebrel-contracts/line-budget"
-           "$RUNNER_TEMP/pebrel-contracts/line-budget"
-       - name: Test renderer-independent translation and allocation contracts
+@@ -8,6 +8,7 @@
+ //! `PEBREL_HOOK_LOG` (legacy `NEBULA_HOOK_LOG`) diagnoses bridge delivery without
+ //! payloads; `GateVerdict` explains rejected events in application debug logs.
+ 
++pub(crate) mod auto_continue;
+ mod bridges;
+ mod event;
+ pub(crate) mod installation;
+@@ -27,7 +28,15 @@ pub use event::{
+ pub use ordering::GateVerdict;
+ pub(crate) use ordering::{accept_for_pane, reorder_batch};
+ use protocol::parse_envelope;
+-pub(crate) use protocol::parse_remote_envelope;
++pub(crate) use protocol::{parse_remote_envelope, parse_remote_envelope_with_sequence};
++
++pub(crate) fn current_receive_sequence() -> u64 {
++    protocol::current_receive_sequence()
++}
++
++pub(crate) fn next_receive_sequence() -> u64 {
++    protocol::next_receive_sequence()
++}
+ 
+ #[cfg(test)]
+ mod native_tests;
 ```
 
-**File**: `.github/workflows/linux-lua.yml` (modified, +6/-1)
+**File**: `nebula_app/src/ai_hook/auto_continue.rs` (added, +228/-0)
 ```diff
-@@ -108,9 +108,14 @@ jobs:
-       - name: Install native dependencies
-         if: ${{ runner.os == 'Linux' }}
-         run: |
-+          # 首选 Ubuntu 主归档，无法取得索引或软件包时使用 Azure 归档。
-+          printf '%s\tpriority:%s\n' \
-+            'https://archive.ubuntu.com/ubuntu/' 1 \
-+            'https://azure.archive.ubuntu.com/ubuntu/' 2 | sudo tee /etc/apt/apt-mirrors.txt
-           sudo apt-get update
-           sudo apt-get install -y --no-install-recommends \
--            build-essential cmake pkg-config zsh libasound2-dev libdbus-1-dev libudev-dev \
-+            build-essential cmake pkg-config zsh gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav \
-+            libasound2-dev libdbus-1-dev libudev-dev \
-             xvfb xauth x11-utils weston libvulkan1 mesa-vulkan-drivers \
-             libfontconfig1-dev libfreetype6-dev \
-             libegl1-mesa-dev libgl1-mesa-dev \
+@@ -0,0 +1,228 @@
++//! Retry policy for accepted Claude lifecycle facts; the pane owns scheduling.
++use std::time::{Duration, Instant};
++
++use super::{AiHookEvent, AiHookKind, AiTurnOutcome};
++
++#[derive(Default)]
++pub(crate) struct AutoContinue {
++    attempts: u8,
++    last_sent: Option<Instant>,
++    armed_turn_id: Option<String>,
++}
++
++impl AutoContinue {
++    pub fn cancel(&mut self) {
++        self.armed_turn_id = None;
++    }
++
++    pub fn reset(&mut self) {
++        self.attempts = 0;
++        self.armed_turn_id = None;
++    }
++
++    /// Consume each failed turn once, even when the switch is off or input wins.
++    pub fn observe(&mut self, event: &AiHookEvent, now: Instant) -> Option<Duration> {
++        if event.source != "claude" {
++            self.cancel();
++            return None;
++        }
++        match event.kind {
++            AiHookKind::SessionStart if !event.session_compacted => self.reset(),
++            AiHookKind::SessionEnd => self.reset(),
++            AiHookKind::PromptSubmit => {
++                self.armed_turn_id = event.turn_id.clone().filter(|id| !id.is_empty());
++            },
++            AiHookKind::TurnDone => {
++                let Some(turn_id) = event.turn_id.as_deref() else {
++                    self.cancel();
++                    return None;
++                };
++                if self.armed_turn_id.as_deref() != Some(turn_id) {
++                    return None;
++                }
++                self.armed_turn_id = None;
++                if event.turn_outcome == AiTurnOutcome::Succeeded {
++                    self.attempts = 0;
++                    return None;
++                }
++                if self.attempts >= 3
++                    || event.session_id.is_none()
++                    || event.turn_outcome != AiTurnOutcome::Failed
++                    || event.active_background_tasks() != 0
++                    || !matches!(
++                        event.message.as_deref(),
++                        Some("server_error" | "overloaded" | "rate_limit" | "unknown")
++                    )
++                {
++                    return None;
++                }
++                let cooldown = self.last_sent.map_or(Duration::ZERO, |last| {
++                    Duration::from_secs(5).saturating_sub(now.saturating_duration_since(last))
++                });
++                return Some(cooldown.max(Duration::from_millis(1500)));
++            },
++            _ => {},
++        }
++        None
++    }
++
++    pub fn sent(&mut self, now: Instant) {
++        self.attempts += 1;
++        self.last_sent = Some(now);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn event(name: &str, error: &str) -> AiHookEvent {
++        super::super::parse_remote_envelope(
++            format!(
++                "nebula-hook/1 \
++                 source=claude\n{{\"hook_event_name\":\"{name}\",\"session_id\":\"retry\",\"\
++                 prompt_id\":\"retry-prompt\",\"error\":\"{error}\"}}"
++            )
++            .as_bytes(),
++            Some(42),
++        )
++        .unwrap()
++    }
++
++    #[test]
++    fn retries_are_bounded_spaced_and_success_resets_the_chain() {
++        let mut state = AutoContinue::default();
++        let now = Instant::now();
++        for n in 0..3 {
++            state.observe(&event("UserPromptSubmit", ""), now);
++            let delay = state.observe(&event("StopFailure", "unknown"), now).unwrap();
++            assert_eq!(
++                delay,
++                if n == 0 { Duration::from_millis(1500) } else { Duration::from_secs(5) }
++            );
++            assert!(state.observe(&event("StopFailure", "unknown"), now).is_none());
++            state.sent(now);
++        }
++        state.observe(&event("UserPromptSubmit", ""), now);
++        assert!(state.observe(&event("StopFailure", "rate_limit"), now).is_none());
++        state.observe(&event("UserPromptSubmit", ""), now);
++        state.observe(&event("Stop", ""), now);
++        state.observe(&event("UserPromptSubmit", ""), now);
++        assert_eq!(
++            state.observe(&event("StopFailure", "rate_limit"), now),
++            Some(Duration::from_secs(5))
++        );
++    }
++
++    #[test]
++    fn claude_prompt_id_rejects_late_failures_from_an_earlier_turn() {
++        let mut activity = super::super::lifecycle::AgentActivity::default();
++        let parse = |name: &str, prompt: &str| {
++            super::super::parse_remote_envelope(
++                format!(
++                    "nebula-hook/1 \
++                     source=claude\n{{\"hook_event_name\":\"{name}\",\"session_id\":\"\
++                     prompt-scope\",\"prompt_id\":\"{prompt}\"}}"
++                )
++                .as_bytes(),
++                Some(42),
++            )
++            .unwrap()
++        };
++        let first = parse("UserPromptSubmit", "first");
++        assert_eq!(first.turn_id.as_deref(), Some("first"));
++        activity.apply_hook(&first);
++        let queued_prompt = parse("UserPromptSubmit
 ```
 
-**File**: `.github/workflows/opencode-bridge.yml` (modified, +3/-3)
+**File**: `nebula_app/src/ai_hook/event.rs` (modified, +2/-1)
 ```diff
-@@ -3,12 +3,12 @@ name: OpenCode notification bridge
- on:
-   push:
-     paths:
--      - nebula_app/res/hooks/opencode.js
-+      - pebrel_app/res/hooks/opencode.js
-       - scripts/tests/opencode-notification-bridge.test.mjs
-       - .github/workflows/opencode-bridge.yml
-   pull_request:
-     paths:
--      - nebula_app/res/hooks/opencode.js
-+      - pebrel_app/res/hooks/opencode.js
-       - scripts/tests/opencode-notification-bridge.test.mjs
-       - .github/workflows/opencode-bridge.yml
-   workflow_dispatch:
-@@ -22,7 +22,7 @@ jobs:
-     strategy:
-       fail-fast: false
-       matrix:
--        os: [ubuntu-24.04, windows-2022, macos-14]
-+        os: [ubuntu-24.04, windows-2022, macos-26]
-     runs-on: ${{ matrix.os }}
-     timeout-minutes: 10
-     steps:
-```
-
-**File**: `.github/workflows/preview-packages.yml` (modified, +19/-18)
-```diff
-@@ -12,10 +12,10 @@ on:
-       - "**/Cargo.toml"
-       - "Cargo.lock"
-       - "rust-toolchain.toml"
--      - "nebula_app/build.rs"
--      - "nebula_app/build/**"
--      - "nebula_app/res/**"
--      - "nebula_app/windows/**"
-+      - "pebrel_app/build.rs"
-+      - "pebrel_app/build/**"
-+      - "pebrel_app/res/**"
-+      - "pebrel_app/windows/**"
-       - "assets/**"
-       - "packaging/**"
-       - "scripts/package*"
-@@ -78,7 +78,7 @@ jobs:
-           PUBLIC_PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == true }}
-         run: |
-           version="$(python3 scripts/preview_release.py \
--            --print-package-version nebula_app/Cargo.toml)"
-+            --print-package-version pebrel_app/Cargo.toml)"
- 
-           preview_id="$REQUESTED_PREVIEW_ID"
-           if [[ -z "$preview_id" ]]; then
-@@ -160,7 +160,8 @@ jobs:
-           sudo apt-get update
-           sudo apt-get install -y --no-install-recommends \
-             appstream build-essential cmake curl desktop-file-utils dpkg-dev \
--            imagemagick libasound2-dev libdbus-1-dev libegl1-mesa-dev \
-+            imagemagick gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav \
-+            libasound2-dev libdbus-1-dev libegl1-mesa-dev \
-             libfontconfig1-dev libfreetype6-dev libgl1-mesa-dev libudev-dev \
-             libvulkan1 libwayland-dev libx11-dev libx11-xcb-dev \
-             libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
-@@ -183,10 +184,10 @@ jobs:
-         run: python3 -m unittest scripts.tests.test_shell_integration -v
- 
-       - name: Test SSH confirmation and password dialogs
--        run: cargo test --locked -p nebula --features gpui-test-support dialog
-+        run: cargo test --locked -p pebrel --features gpui-test-support dialog
- 
-       - name: Build GPUI release binary
--        run: cargo build --locked --release -p nebula --bin pebrel -p nebula_hook --bin pebrel-hook --features nebula/gpui-shell
-+        run: cargo build --locked --release -p pebrel --bin pebrel -p pebrel_hook --bin pebrel-hook --features pebrel/gpui-shell
- 
-       - name: Download pinned linuxdeploy
-         env:
-@@ -220,7 +221,7 @@ jobs:
- 
-       - name: Run AppImage conformance under X11
-         env:
--          NEBULA_RESIZE_TRACE: "1"
-+          PEBREL_RESIZE_TRACE: "1"
-         run: |
-           xvfb-run -a -s "-screen 0 1600x1000x24" \
-             python3 scripts/conformance/run.py \
-@@ -230,7 +231,7 @@ jobs:
- 
-       - name: Run AppImage conformance under Wayland
-         env:
--          NEBULA_RESIZE_TRACE: "1"
-+          PEBREL_RESIZE_TRACE: "1"
-         run: |
-           # Weston headless has no wl_seat. A private X11 backend provides
-           # input devices while DISPLAY is cleared for the Wayland client.
-@@ -278,7 +279,7 @@ jobs:
- 
-       - name: Install and run Debian package conformance under X11
-         env:
--          NEBULA_RESIZE_TRACE: "1"
-+          PEBREL_RESIZE_TRACE: "1"
-         run: |
-           sudo apt-get install -y \
-             "./dist/Pebrel-v$ASSET_VERSION-linux-x86_64.deb"
-@@ -365,17 +366,17 @@ jobs:
-           scripts.conformance.tests.test_posix_lifecycle -v
- 
-       - name: Test SSH confirmation and password dialogs
--        run: cargo test --locked -p nebula --features gpui-test-support dialog
-+        run: cargo test --locked -p pebrel --features gpui-test-support dialog
- 
-       - name: Release completed test artifacts before building the package
-         run: |
-           df -h . "${TMPDIR:-/tmp}"
-           du -sh target/debug
--          cargo clean --profile dev --package nebula
-+          cargo clean --profile dev --package pebrel
-           df -h . "${TMPDIR:-/tmp}"
- 
-       - name: Build GPUI release binary
--        run: cargo build --locked --release -p nebula --bin pebrel -p nebula_hook --bin pebrel-hook --features nebula/gpui-shell
-+        run: cargo build --locked --release -p pebrel --bin pebrel -p pebrel_hook --bin pebrel-hook --features pebrel/gpui-shell
- 
-       - name: Import signing credentials into a temporary keychain
-         if: ${{ github.event_name == 'workflow_dispatch' && inputs.macos_signing == 'developer-id' }}
-@@ -438,7 +439,7 @@ jobs:
- 
-       - name: Mount final DMG and run conformance
-         env:
--          NEBULA_RESIZE_TRACE: "1"
-+          PEBREL_RESIZE_TRACE: "1"
-         run: |
-           dmg="dist/Pebrel-v$ASSET_VERSION-macos-${{ matrix.architecture }}.dmg"
-           mount_point="$RUNNER_TEMP/pebrel-preview-${{ matrix.architecture }}"
-@@ -520,12 +521,12 @@ jobs:
-       - name: Test workspace natively
-         run: cargo test --locked --workspace
-       - name: Test SSH confirmation and password dialogs
--        run: cargo test --locked -p nebula --features gpui-test-support dialog
-+        run: cargo test --locked -p pebrel --features gpui-test-support dialog
-       - name: Build GPUI comparison binary
--        run: cargo build --locked --release -p nebula --bin pebrel -p nebula_hook --bin pebrel-hook --feat
+@@ -295,7 +295,8 @@ pub struct AiHookEvent {
+     pub bridge_sequence: Option<u64>,
+     pub occurred_at_ms: Option<u64>,
+     pub received_at_ms: u64,
+-    /// 进程内严格单调的接收序号，用于稳定批处理；不冒充 provider 顺序。
++    /// 进程内严格单调的接收序号；远端原始信封在进入 GPUI 队列前盖章，
++    /// 本地 Hook 在读取时盖章。不冒充 provider 顺序。
+     pub received_sequence: u64,
+     /// 写入命名管道的那个进程的真实 pid，由内核回答
+     /// （`GetNamedPipeClientProcessId`），不是载荷里自报的。路由的第二因子：
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1299** (2026-12-19): chore(history): record archived superseded PRs (#418, #625, #902) without changing main (@Kuddev)
+- **PR #1298** (2026-12-19): chore(history): record 28 archived legacy PRs without changing main (@Kuddev)
+- **PR #1297** (2026-12-19): chore(history): preserve merged archive history for #580, #598, #603, #604 (no-op tree) (@Kuddev)
+- **PR #1296** (2026-12-19): chore(history): preserve merged archive history for #591 (no-op tree) (@Kuddev)
 - **PR #1293** (2026-12-17): Prevent SSH pooled transport MaxSessions exhaustion and monitor storms (@Kuddev)
 - **PR #1292** (2026-12-17): Fix WSL 1 /init 100% CPU spin on wsl.exe --cd /mnt/<drive> paths (@Kuddev)
-- **PR #1291** (2026-12-16): fix(android): dock terminal bottom capsule below viewport without chromatic aberration (@Kuddev)
-- **PR #1289** (2026-12-17): Fix SSH prompt errors when HISTTIMEFORMAT is readonly (@luxiaoyu070)
-- **PR #1283** (2026-12-15): fix(ssh): respect auth remaining methods/ssh_config & preserve fast-fail stage (#1278, #1279) (@Kuddev)
-- **PR #1282** (closed): fix(ssh): keep the connection card on the stage that failed (@khoipn21)
 
 ---
 
@@ -1953,34 +2680,40 @@ Co-authored-by: Kuddev <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. SSH prompt errors when HISTTIMEFORMAT is readonly
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `pebrel_terminal/src/tty/command.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `743c2645`: SSH prompt errors when HISTTIMEFORMAT is readonly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a9e57014`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pebrel_terminal/src/tty/command.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    # Do not assign HISTTIMEFORMAT: it may be readonly. `fc -l -0` reports the
-    # current history entry (number and command) without applying the
-    # timestamp format.
-    entry=$(builtin fc -l -0 2>/dev/null)
+## Unreleased / 未发布
+
+### English
+
+- Add confirmed safe quit and restart actions at the bottom of Advanced settings. Restart respects recovery preferences, opens a visible window, and preserves scheduled updates without installing them on that restart.
+
+### 简体中文
+
+- 在高级设置底部添加带确认的安全退出与普通重启操作。重启遵守恢复偏好并显示窗口，本次不安装已预约更新，也不取消预约。
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    entry=$(HISTTIMEFORMAT= builtin history 1)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `743c2645` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a9e57014` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

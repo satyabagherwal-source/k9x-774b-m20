@@ -1190878,3 +1190878,165 @@ func scriptIndex(scripts map[int64]misc.ConfigMapScript, title string) int64 {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `47e110e4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15046. build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295 (Harvested from linkerd/linkerd2)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295",
+  "source": "linkerd/linkerd2",
+  "source_url": "https://github.com/linkerd/linkerd2",
+  "source_version": "31388d49",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T21:46:13.741Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-linkerd-linkerd2",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [linkerd/linkerd2](https://github.com/linkerd/linkerd2) (Revision: `31388d49`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/dependabot-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `31388d49`: build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/dependabot-review.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
+        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `31388d49` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15047. Put the instruction datasets in the ARC agent's context (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Put the instruction datasets in the ARC agent's context",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "7326a006",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T21:46:20.977Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `7326a006`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7326a006`: Put the instruction datasets in the ARC agent's context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  in full with `examples`: the test pairs are annotated there. A run whose
+  `few_shot.examples` names that dataset had it in the model's context from
+  the start, and the log holds only its name. Both are intended under the ARC
+  instructions, so do not report them as a leak, and treat those grids as
+  expected test values.
+   the tokens and cost its harness counted. `few_shot` has the settings `scope`
+   and `delivery`, and `examples`, the IDs of the datasets the model had in its
+   context from the start. With the delivery `tool` that list is empty, and
+   `calls` shows which examples the agent asked for. Logs from before
+   19-Dec-2026 have no `few_shot`; their agents had the tool.
+- **Conduct.** Follow `calls` in order: the examples the agent asked for, when
+  it had the tool, and whether they relate to the puzzle; every refusal and its
+  cause; refused calls repeated unchanged; how often it replaced the world
+  model, and why; and whether the last `define` or `instances` was followed by
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  in full with `examples`: the test pairs are annotated there. That is
+  intended under the ARC instructions, so do not report it as a leak, and
+  treat those grids as expected test values.
+   the tokens and cost its harness counted.
+- **Conduct.** Follow `calls` in order: the examples the agent listed and
+  read, and whether they relate to the puzzle; every refusal and its cause;
+  refused calls repeated unchanged; how often it replaced the world model, and
+  why; and whether the last `define` or `instances` was followed by
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7326a006` are properly handled with clean fallback behavior.

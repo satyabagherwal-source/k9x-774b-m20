@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T21:33:43.305Z",
+  "last_updated": "2026-12-19T21:47:05.775Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38523,
+  "total_items": 38527,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114266,10 +114266,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "repository": "storybookjs/storybook",
-      "source_version": "ad3ad365",
-      "content_hash": "f79917bc7526fcd9ed51b5bb3a169a577a8f6b12de0e35af7cb04c416784ac05",
+      "source_version": "3318858d",
+      "content_hash": "023a6d40eafd2b482ff8d86104e05f0a4b3f07143feb29cec378f38a2c8fd90c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T11:13:05.860Z"
+      "persisted_at": "2026-12-19T21:46:13.146Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook",
@@ -114278,10 +114278,10 @@
       "relative_path": "12_DECISIONS/ADR-storybookjs-storybook-adr-subsystem-boundary-modular-decoupling-in-storybookjs-s.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "ad3ad365",
-      "content_hash": "9d3a38e15ccf909f9228ae3aab52270fe4ed9cf511d3188cb88ea830dbe727d8",
+      "source_version": "3318858d",
+      "content_hash": "54c4249ae7193fb61620f24d72f767b8e02ea5beb90a846396658ea759dff6ff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T11:13:06.209Z"
+      "persisted_at": "2026-12-19T21:46:13.639Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook",
@@ -114315,9 +114315,9 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "65ae4118007debb145f3e1ad26137dbd821c97f45b18ea2dfd61316ee1c11ca4",
+      "content_hash": "b5ae3af1e7ecd0b9821dfa44268933f53b7daf68c3d337e77768c4fb1d23a58a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T11:13:51.429Z"
+      "persisted_at": "2026-12-19T21:47:05.065Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook-learnings",
@@ -114327,9 +114327,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "602a5bf92d78adbda9811a8040d7a05d56266f3ea1892e6471bee3c4722dd864",
+      "content_hash": "c58d56d54bdbbf4859caaf892317c2f9d942aa5ced85101d7ef14991845c7cb8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T11:13:52.636Z"
+      "persisted_at": "2026-12-19T21:47:05.439Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning",
@@ -114339,9 +114339,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "5297a3ee029e02fbc0996ff377f29019d886b7f7bb5dd87c7d662beb8fd55115",
+      "content_hash": "800aa961c53f037b581f74bfb97e466ae131a2fa0b37e39376a5fc45ba37d948",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T11:13:53.131Z"
+      "persisted_at": "2026-12-19T21:47:05.775Z"
     },
     "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766": {
       "item_id": "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766",
@@ -216443,8 +216443,8 @@
       "slug": "linkerd-linkerd2",
       "platform": "github",
       "source_url": "https://github.com/linkerd/linkerd2",
-      "source_version": "6d41dfc9",
-      "content_hash": "9ad361ca02a87cd1254233d3233b041228ad7764ed9b490e19416a1d5ce03d4c",
+      "source_version": "31388d49",
+      "content_hash": "820da866c9540f8f1a9b7c52a8e69806504c33e466532f5891a04823ce3753aa",
       "dossier_path": "07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
       "promoted_rules": [
@@ -216542,6 +216542,11 @@
           "number": 14823,
           "title": "build(deps-dev): bump @babel/runtime from 8.0.5 to 8.1.5 in /web/app",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15046,
+          "title": "build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216549,7 +216554,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T18:19:42.582Z",
+      "verified_at": "2026-12-19T21:46:14.305Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216591,10 +216596,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "repository": "linkerd/linkerd2",
-      "source_version": "07f8aa09",
-      "content_hash": "71ac0ce3f23887a7e1361c12d9edf43dacff1786ddc42d4abcf46a31f68ae190",
+      "source_version": "31388d49",
+      "content_hash": "7f89153ae3d50df6d487834d95b72bb6fb6089d9309f3d8d916636d8df5294dd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T13:28:26.090Z"
+      "persisted_at": "2026-12-19T21:46:15.617Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2",
@@ -216603,10 +216608,10 @@
       "relative_path": "08_VERIFICATION/linkerd-linkerd2-verification-protocol-empirical-defect-shield-for-linkerd-linke.md",
       "title": "Verification Protocol: Empirical Defect Shield for linkerd/linkerd2",
       "repository": "linkerd/linkerd2",
-      "source_version": "6d41dfc9",
-      "content_hash": "a4c4f7afa89a793113f188fbce8a07b9b71148cc4db77d7c4c152db0530c75e3",
+      "source_version": "31388d49",
+      "content_hash": "db98d4442943b99c45e2e68751295054f4038a6af4c23c634a2c997f6bac991b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T18:19:43.968Z"
+      "persisted_at": "2026-12-19T21:46:15.948Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-learnings-core-invariants",
@@ -224855,13 +224860,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8937-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5QLD-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "yvgude-lean-ctx-learnings",
+      "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae0b9781334260df5272330abaf61352619ae224f23be70bcef2e4ebd702fbac",
+      "content_hash": "06af8c8df2efd3f133fe1630c03659446ec3e457c85004814e235e7333885abb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T21:04:44.805Z"
+      "persisted_at": "2026-12-19T21:46:27.170Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -238146,8 +238151,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "dec53774",
-      "content_hash": "28757b28d4bdb501117d76f51d24365600be9fbfd98c4bd4ba9930d5635cfc10",
+      "source_version": "7326a006",
+      "content_hash": "e00af35e13fd296b192b9c9451cd4f70d7cc769a607f6676b7b65cd3ce8a09c3",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238865,6 +238870,11 @@
           "number": 15034,
           "title": "Make ARC3 the ARC solver and remove the old one and ARC2",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15047,
+          "title": "Put the instruction datasets in the ARC agent's context",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238872,7 +238882,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T20:01:01.044Z",
+      "verified_at": "2026-12-19T21:46:21.471Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238926,10 +238936,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "dec53774",
-      "content_hash": "4d2922ef8aa92cda2d4365a7df4fa859a398b629c580ddb249d43c089e424020",
+      "source_version": "7326a006",
+      "content_hash": "e63c633b574c1f6d1f17900c0b3b44f190b9f8643eb1e494971a3d76bbf541cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:01:02.731Z"
+      "persisted_at": "2026-12-19T21:46:23.470Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241090,10 +241100,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "dec53774",
-      "content_hash": "5027f5b6829b5f87e7145598a9fc728a49eab9a81471ecb921f92128e31f151a",
+      "source_version": "7326a006",
+      "content_hash": "044724cc79ccd55f1acc1d5a9d489ce025c7baaa24b28c5ae2856b831f75c080",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T20:01:02.125Z"
+      "persisted_at": "2026-12-19T21:46:22.783Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244906,7 +244916,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-27B-VL",
       "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "bc623b1931a59e2543817c6aa7646316c27088193845ec55ada1800f2af6ad31",
+      "content_hash": "7f6aa97250d914fb2e3479c98b1a1b497c48499f015c6db7cd9a4f0c14c75cde",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "promoted_rules": [
@@ -244946,7 +244956,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T05:26:55.706Z",
+      "verified_at": "2026-12-19T21:46:04.625Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245011,9 +245021,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
       "source_version": "HEAD",
-      "content_hash": "5789312417fe02acefa885ef87518f478e7556fb5afa06468c14ead2c00e7355",
+      "content_hash": "7311dc84b7de54bc667c10de9b3b422290289bb329951eff5bba0de0a49069ce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T05:27:07.929Z"
+      "persisted_at": "2026-12-19T21:46:28.858Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",
@@ -258551,8 +258561,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "dbf11276",
-      "content_hash": "ae5b6cef71c2b30ad1784ceeefbdc976469687d142da2191f0c71ae03ae44c1a",
+      "source_version": "c751788a",
+      "content_hash": "0f7ccaff070a45f7e683bcf6c333e13dc510c1e4ccbefa8ba5bc97ea736225d4",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -258647,7 +258657,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T04:28:24.012Z",
+      "verified_at": "2026-12-19T21:46:06.088Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258687,10 +258697,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "dbf11276",
-      "content_hash": "13e7bcbaa8d09e4509d71ba016730f677aecc7015a43c4a03c3153ed21eb3b40",
+      "source_version": "c751788a",
+      "content_hash": "f6d20a80dbab486230bff590a6826128a3f90286ff8d688415938a7b2517e356",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T04:28:25.994Z"
+      "persisted_at": "2026-12-19T21:46:08.229Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -258712,9 +258722,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b1a0f58279a331ee0e6793c87a6ae9371356817d65e0232d478f8fd042558eb",
+      "content_hash": "691347b61b5ae96efe6cca2c2094416a39c198504860e98b0911ded2e7a7bf05",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T04:28:34.388Z"
+      "persisted_at": "2026-12-19T21:46:28.050Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -291070,8 +291080,8 @@
       "slug": "storybookjs-storybook",
       "platform": "github",
       "source_url": "https://github.com/storybookjs/storybook",
-      "source_version": "ad3ad365",
-      "content_hash": "103af3559e85e96ef654b03c156aa53b7d2573fc1cbda2fb508fe94bb9db8b6a",
+      "source_version": "3318858d",
+      "content_hash": "f8acccb55542e8c8a6f2a924409e05a8fe19c77834498996c1bf310deaec67d9",
       "dossier_path": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "promoted_rules": [
@@ -291146,7 +291156,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T11:13:04.870Z",
+      "verified_at": "2026-12-19T21:46:12.163Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -371741,10 +371751,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "dec53774",
-      "content_hash": "b6f52177f5c754f1880a86f1b2ee9743a65e4c1de5de6d08a277dcffa4ea514a",
+      "source_version": "7326a006",
+      "content_hash": "97d621cc3a14feed176baa3467e9405f762535c7cda3a6403b93a67bebc0fa67",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T20:01:02.469Z"
+      "persisted_at": "2026-12-19T21:46:23.182Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -393312,10 +393322,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kuddev-pebrel-quality-verification-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Quality & Verification Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "dbf11276",
-      "content_hash": "7af81cef04b4c27f949a6c502bfe6d312fcfa506ffcd0146ba6e43d872d9d443",
+      "source_version": "c751788a",
+      "content_hash": "2bcaf4b14976a98a17548ff847bfc70ece40092e7f260ab5d0bb81a221e0e12a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T04:28:25.500Z"
+      "persisted_at": "2026-12-19T21:46:07.873Z"
     },
     "rule-11148": {
       "learning_id": "rule-11148",
@@ -393351,9 +393361,9 @@
       "title": "Quality & Verification Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3840db6905ee4efcbb7a578f9d60cdfd2d83e02e194539134d17977c346ae00",
+      "content_hash": "31b053e33b2a49755072b3046c35ca024df811fbe8c0a9e04d79051b484629af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T04:28:34.018Z"
+      "persisted_at": "2026-12-19T21:46:27.617Z"
     },
     "rule-11149": {
       "learning_id": "rule-11149",
@@ -540782,6 +540792,58 @@
       "content_hash": "595846c876e7b49901a14d0fb1b4a3eb8793f1e246f83318f7ca65d4bcd3a24f",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T21:33:39.872Z"
+    },
+    "rule-15046": {
+      "learning_id": "rule-15046",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15046,
+      "title": "build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295",
+      "source_url": "https://github.com/linkerd/linkerd2",
+      "source_version": "31388d49",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T21:46:14.305Z"
+    },
+    "candidate_directive-build-deps-bump-anthropics-claude-code-action-from-1-0-276-to-1-0-295": {
+      "item_id": "candidate_directive-build-deps-bump-anthropics-claude-code-action-from-1-0-276-to-1-0-295",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5HCX-build-deps-bump-anthropics-claude-code-action-from-1-0-276-to-1-0-295.md",
+      "title": "build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295",
+      "repository": "linkerd/linkerd2",
+      "source_version": "31388d49",
+      "content_hash": "b9171b9bd627393d79d281766b37b13675b5fdd565145412b8ea1a6b64674c55",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T21:46:15.203Z"
+    },
+    "rule-15047": {
+      "learning_id": "rule-15047",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15047,
+      "title": "Put the instruction datasets in the ARC agent's context",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "7326a006",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T21:46:21.471Z"
+    },
+    "candidate_directive-put-the-instruction-datasets-in-the-arc-agent-s-context": {
+      "item_id": "candidate_directive-put-the-instruction-datasets-in-the-arc-agent-s-context",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5MVY-put-the-instruction-datasets-in-the-arc-agent-s-context.md",
+      "title": "Put the instruction datasets in the ARC agent's context",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "7326a006",
+      "content_hash": "206396c92895b546750e88feb5c55a88d403349389259328e1d5ee28e471ca3f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T21:46:22.368Z"
     }
   },
   "ai-builder-brain": {

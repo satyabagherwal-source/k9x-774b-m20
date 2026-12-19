@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T21:33:42.745Z",
-  "total_records": 4489,
+  "last_updated": "2026-12-19T21:47:05.065Z",
+  "total_records": 4490,
   "domains": {
     "A": {
       "total": 51,
@@ -133,7 +133,7 @@
       ]
     },
     "D": {
-      "total": 1455,
+      "total": 1456,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1589,7 +1589,8 @@
         "domain_intelligence-research-knowledge-intelligence-generalreasoning-relic-y2k-20b-chat-core-invaria",
         "DOM-D-5271DD03",
         "domain_intelligence-research-knowledge-intelligence-hf-generalreasoning-relic-y2k-20b-chat-learnings",
-        "DOM-D-4B35CCBC"
+        "DOM-D-4B35CCBC",
+        "DOM-D-CF85E41F"
       ]
     },
     "E": {
@@ -11594,8 +11595,8 @@
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "f79917bc7526fcd9ed51b5bb3a169a577a8f6b12de0e35af7cb04c416784ac05",
-      "created_at": "2026-12-16T11:13:05.860Z"
+      "content_hash": "023a6d40eafd2b482ff8d86104e05f0a4b3f07143feb29cec378f38a2c8fd90c",
+      "created_at": "2026-12-19T21:46:13.146Z"
     },
     "DOM-D-33D763C2": {
       "record_id": "DOM-D-33D763C2",
@@ -11654,8 +11655,8 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-learnings-technical-construction-intelligence-storybookjs-.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "65ae4118007debb145f3e1ad26137dbd821c97f45b18ea2dfd61316ee1c11ca4",
-      "created_at": "2026-12-16T11:13:51.429Z"
+      "content_hash": "b5ae3af1e7ecd0b9821dfa44268933f53b7daf68c3d337e77768c4fb1d23a58a",
+      "created_at": "2026-12-19T21:47:05.065Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -12653,8 +12654,8 @@
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "71ac0ce3f23887a7e1361c12d9edf43dacff1786ddc42d4abcf46a31f68ae190",
-      "created_at": "2026-12-10T13:28:26.090Z"
+      "content_hash": "7f89153ae3d50df6d487834d95b72bb6fb6089d9309f3d8d916636d8df5294dd",
+      "created_at": "2026-12-19T21:46:15.617Z"
     },
     "DOM-D-43004423": {
       "record_id": "DOM-D-43004423",
@@ -18252,8 +18253,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "5027f5b6829b5f87e7145598a9fc728a49eab9a81471ecb921f92128e31f151a",
-      "created_at": "2026-12-19T20:01:02.125Z"
+      "content_hash": "044724cc79ccd55f1acc1d5a9d489ce025c7baaa24b28c5ae2856b831f75c080",
+      "created_at": "2026-12-19T21:46:22.783Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19057,10 +19058,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "e814e3bc58b0cf690493660241f4308d3ee6f6e356fdcbe21efd69d06c63ca97",
-      "created_at": "2026-12-17T09:15:34.073Z"
+      "content_hash": "e5557dbd6a886e5d12f9bfb3b749d21f7820eefe749813902ed05c2f41f1964a",
+      "created_at": "2026-12-19T21:46:05.700Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants",
@@ -19119,8 +19120,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-learnings-research-knowledge-intelligence-hf-autotrust-j.md",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
-      "content_hash": "5789312417fe02acefa885ef87518f478e7556fb5afa06468c14ead2c00e7355",
-      "created_at": "2026-12-14T05:27:07.929Z"
+      "content_hash": "7311dc84b7de54bc667c10de9b3b422290289bb329951eff5bba0de0a49069ce",
+      "created_at": "2026-12-19T21:46:28.858Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",
@@ -51280,8 +51281,8 @@
       "title": "Quality & Verification Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kuddev-pebrel-quality-verification-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "7af81cef04b4c27f949a6c502bfe6d312fcfa506ffcd0146ba6e43d872d9d443",
-      "created_at": "2026-12-18T04:28:25.500Z"
+      "content_hash": "2bcaf4b14976a98a17548ff847bfc70ece40092e7f260ab5d0bb81a221e0e12a",
+      "created_at": "2026-12-19T21:46:07.873Z"
     },
     "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -51289,8 +51290,8 @@
       "title": "Quality & Verification Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kuddev-pebrel-learnings-quality-verification-intelligence-kuddev-pebrel-learning.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "d3840db6905ee4efcbb7a578f9d60cdfd2d83e02e194539134d17977c346ae00",
-      "created_at": "2026-12-18T04:28:34.018Z"
+      "content_hash": "31b053e33b2a49755072b3046c35ca024df811fbe8c0a9e04d79051b484629af",
+      "created_at": "2026-12-19T21:46:27.617Z"
     },
     "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants",
@@ -80550,6 +80551,48 @@
       "repository": "pinecone-io-examples-learnings",
       "content_hash": "5ba76d39f06bf78b650cc75659124ac9c2cc8fe407c4bf737d51da1935b3dd4a",
       "created_at": "2026-12-19T20:01:43.079Z"
+    },
+    "DOM-D-CF85E41F": {
+      "record_id": "DOM-D-CF85E41F",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): storybookjs/storybook",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  \n> **Source**: github ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  \n> **Source Version**: `3318858d`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structu",
+      "content_hash": "ae939cdd73e65b4cd97b11869a869f060789f8cc678eab780d3276aeeb722729",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  \n> **Source**: github ([https://github.com/stor -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  \n> **Source**: github ([https://github.com/stor",
+      "provenance": {
+        "source_uri": "project://storybookjs-storybook/storybookjs-storybook-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T21:46:29.192Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (storybookjs-storybook)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of storybookjs-storybook"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T21:47:03.952Z"
     }
   }
 }

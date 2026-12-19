@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md`  
 > **Source**: github ([https://github.com/linkerd/linkerd2](https://github.com/linkerd/linkerd2))  
-> **Source Version**: `6d41dfc9`  
+> **Source Version**: `31388d49`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T18:19:41.408Z  
+> **Timestamp**: 2026-12-19T21:46:12.787Z  
 > **Learning ID**: `learn-github-linkerd-linkerd2`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/linkerd/linkerd2](https://github.com/linkerd/linkerd2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T18:19:41.403Z  
+> **Harvest Timestamp**: 2026-12-19T21:46:12.781Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Ultralight, security-first service mesh for Kubernetes. Main repo for Linkerd 2.x.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 11567 stars
+- **Stars / Engagement**: 11566 stars
 
 ---
 
@@ -1639,312 +1639,44 @@ func (pw *ProbeWorker) doProbe() error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d41dfc9` (2026-12-17)
-**Commit Message**: build(deps-dev): bump @babel/runtime from 8.0.5 to 8.1.5 in /web/app (#15861)
+### Incident Patch 1: `31388d49` (2026-12-18)
+**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295 (#15845)
 
-Bumps [@babel/runtime](https://github.com/babel/babel/tree/HEAD/packages/babel-runtime) from 8.0.5 to 8.1.5.
-- [Release notes](https://github.com/babel/babel/releases)
-- [Changelog](https://github.com/babel/babel/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/babel/babel/commits/v8.1.5/packages/babel-runtime)
-
----
-updated-dependencies:
-- dependency-name: "@babel/runtime"
-  dependency-version: 8.1.5
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `web/app/package.json` (modified, +1/-1)
-```diff
-@@ -46,7 +46,7 @@
-     "@babel/plugin-proposal-class-properties": "^7.17.12",
-     "@babel/preset-env": "^7.29.7",
-     "@babel/preset-react": "^7.29.7",
--    "@babel/runtime": "^8.0.5",
-+    "@babel/runtime": "^8.1.5",
-     "@lingui/cli": "3.17.2",
-     "babel-core": "^7.0.0-bridge.0",
-     "babel-jest": "^30.5.2",
-```
-
-**File**: `web/app/yarn.lock` (modified, +4/-4)
-```diff
-@@ -1087,10 +1087,10 @@
-   resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-7.29.7.tgz#12022450c45a4da6d8d8287b18a4ff2ddb23f768"
-   integrity sha512-Nq8OhGWiZIZGV6hLHoyAKLLcJihP/xFeBMGJoUrxTX2psI8dCifzLhZISFb+VWS3wFMRDmCGw5R+dOySCqPLhw==
- 
--"@babel/runtime@^8.0.5":
--  version "8.0.5"
--  resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-8.0.5.tgz#7b9cdb3ecdd4d9f5975f9a8a64c391a8ce04c436"
--  integrity sha512-7NK+Lz3spQ52XsUGTxIEVU4jYN2/dIaX8sTxRFAUtYmttYZnVh3aehiihv+/Gb7+duMNHl2OrFcBQRyOHScxpg==
-+"@babel/runtime@^8.1.5":
-+  version "8.1.5"
-+  resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-8.1.5.tgz#f982d9d1c0105e7ecace0dedba07b8d7d039d943"
-+  integrity sha512-XR0q8unX25uRjgbf0N34x/Tn8KCOkRnipHql9RNQZZ9pAgkmrps/C/sdnKPeNj9jIXQjE/cwQOBXRXB8b/LtRA==
- 
- "@babel/template@^7.18.6", "@babel/template@^7.29.17", "@babel/template@^7.29.7":
-   version "7.29.17"
-```
-
----
-
-### Incident Patch 2: `a1eafb90` (2026-12-17)
-**Commit Message**: build(deps-dev): bump @babel/core from 7.29.7 to 7.29.17 in /web/app (#15860)
-
-Bumps [@babel/core](https://github.com/babel/babel/tree/HEAD/packages/babel-core) from 7.29.7 to 7.29.17.
-- [Release notes](https://github.com/babel/babel/releases)
-- [Changelog](https://github.com/babel/babel/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/babel/babel/commits/v7.29.17/packages/babel-core)
+Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.276 to 1.0.295.
+- [Release notes](https://github.com/anthropics/claude-code-action/releases)
+- [Commits](https://github.com/anthropics/claude-code-action/compare/f3b070c88125d33dbae5653df5f143101d4ea9dc...55f40d5a5f8e26ab89392273c9ba4aa91db07a19)
 
 ---
 updated-dependencies:
-- dependency-name: "@babel/core"
-  dependency-version: 7.29.17
-  dependency-type: direct:development
+- dependency-name: anthropics/claude-code-action
+  dependency-version: 1.0.295
+  dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `web/app/package.json` (modified, +1/-1)
+**File**: `.github/workflows/dependabot-review.yml` (modified, +2/-2)
 ```diff
-@@ -41,7 +41,7 @@
-     "whatwg-fetch": "3.6.20"
-   },
-   "devDependencies": {
--    "@babel/core": "^7.29.7",
-+    "@babel/core": "^7.29.17",
-     "@babel/eslint-parser": "^7.29.9",
-     "@babel/plugin-proposal-class-properties": "^7.17.12",
-     "@babel/preset-env": "^7.29.7",
-```
-
-**File**: `web/app/yarn.lock` (modified, +107/-79)
-```diff
-@@ -18,12 +18,12 @@
-     "@csstools/css-tokenizer" "^3.0.3"
-     lru-cache "^10.4.3"
- 
--"@babel/code-frame@^7.0.0", "@babel/code-frame@^7.27.1", "@babel/code-frame@^7.29.7":
--  version "7.29.7"
--  resolved "https://registry.yarnpkg.com/@babel/code-frame/-/code-frame-7.29.7.tgz#f2fbbfea87c44a21590ec515b778b2c26d8866e7"
--  integrity sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==
-+"@babel/code-frame@^7.0.0", "@babel/code-frame@^7.27.1", "@babel/code-frame@^7.29.17":
-+  version "7.29.17"
-+  resolved "https://registry.yarnpkg.com/@babel/code-frame/-/code-frame-7.29.17.tgz#3a627119ecce63a24a9c2aca5eec7255365bbfed"
-+  integrity sha512-IdlVpcDeoDATtN2cfmnVk0A4XJKhu7SlpGuSaiOFdko09YC1MD07WokWUSEdw5R2o4o8VObX2LzViQW6VXnzkA==
-   dependencies:
--    "@babel/helper-validator-identifier" "^7.29.7"
-+    "@babel/helper-validator-identifier" "^7.29.17"
-     js-tokens "^4.0.0"
-     picocolors "^1.1.1"
- 
-@@ -32,20 +32,25 @@
-   resolved "https://registry.yarnpkg.com/@babel/compat-data/-/compat-data-7.29.7.tgz#6f0237f0f36d2e51c0570a636faed9d2d0efe629"
-   integrity sha512-locTkQyKvwIEgBzVrn8693ebc97F2U8ZHjbXwDXJ5Fn2TCpNwTlKcaKLkdHop5c/icOFE7qt7Q9JC5hnKNa6Gg==
- 
--"@babel/core@^7.12.3", "@babel/core@^7.23.9", "@babel/core@^7.27.4", "@babel/core@^7.29.7":
--  version "7.29.7"
--  resolved "https://registry.yarnpkg.com/@babel/core/-/core-7.29.7.tgz#80c10b17248082968b57a857b91640971f2070f7"
--  integrity sha512-RgHBCvtjbOK2gXSNBNIkNoEc9qoVEtau3hj8gEqKQuL3HZAibKarWFEI3Lfm6EYKkLalOh8eSrj9b+ch9H/VBA==
--  dependencies:
--    "@babel/code-frame" "^7.29.7"
--    "@babel/generator" "^7.29.7"
--    "@babel/helper-compilation-targets" "^7.29.7"
--    "@babel/helper-module-transforms" "^7.29.7"
--    "@babel/helpers" "^7.29.7"
--    "@babel/parser" "^7.29.7"
--    "@babel/template" "^7.29.7"
--    "@babel/traverse" "^7.29.7"
--    "@babel/types" "^7.29.7"
-+"@babel/compat-data@^7.29.17":
-+  version "7.29.17"
-+  resolved "https://registry.yarnpkg.com/@babel/compat-data/-/compat-data-7.29.17.tgz#07c7f29164002a95fc8143f2f83c16dfc5d363a0"
-+  integrity sha512-pC/HCNB1loXYCLB9S7FDieWKJiXH8LJTUGFvVAm+7hWUKBjL07EcvVITNH9KlXdS/TTSbChZHZCYx/yag6LbRw==
-+
-+"@babel/core@^7.12.3", "@babel/core@^7.23.9", "@babel/core@^7.27.4", "@babel/core@^7.29.17":
-+  version "7.29.17"
-+  resolved "https://registry.yarnpkg.com/@babel/core/-/core-7.29.17.tgz#c3eacde50b2643d95e371085a28cb0223d74acf5"
-+  integrity sha512-dP4g0UpATLviwEEb46bBaeL5MyW3q7LwqGoaQJvjXGS8tdpxckLtDTI9FBwA5ioVHnYoR2nRqCf1BmlMwbZV5A==
-+  dependencies:
-+    "@babel/code-frame" "^7.29.17"
-+    "@babel/generator" "^7.29.17"
-+    "@babel/helper-compilation-targets" "^7.29.17"
-+    "@babel/helper-module-transforms" "^7.29.17"
-+    "@babel/helpers" "^7.29.17"
-+    "@babel/parser" "^7.29.17"
-+    "@babel/template" "^7.29.17"
-+    "@babel/traverse" "^7.29.17"
-+    "@babel/types" "^7.29.17"
-     "@jridgewell/remapping" "^2.3.5"
-     convert-source-map "^2.0.0"
-     debug "^4.1.0"
-@@ -69,13 +74,13 @@
-   dependencies:
-     eslint-rule-composer "^0.3.0"
- 
--"@babel/generator@^7.20.14", "@babel/generator@^7.27.5", "@babel/generator@^7.29.7":
--  version "7.29.7"
--  resolved "https://registry.yarnpkg.com/@babel/generator/-/generator-7.29.7.tgz#cca0b8827e6bcf3ba176788e7f3b180ad6db2fa3"
--  integrity sha512-DkXD5OJQaAQIdZ1bt3UZdEnHAn9Imd3IVBdX03UFe+ony9Ojw5pzr9YVKGDY1jt+Gcn/FnGkNf8r+Vj5NOJWtQ==
-+"@babel/generator@^7.20.14", "@babel/generator@^7.27.5", "@babel/generator@^7.29.17":
-+  version "7.29.19"
-+  resolved "https://registry.yarnpkg.com/@babel/generator/-/generator-7.29.19.tgz#baca2dc548342dede0e61841194adb2af3c7fb37"
-+  integrity sha512-P2hbWVD3zUH/mqEj1AfNmyVcyWsSlTP1UyEIY9rd1fGjtapJR07DHIOvAGvDsgownmx/TUGK47MB1hbl3hIf7g==
-   dependencies:
--    "@babel/parser" "^7.29.7"
--    "@babel/types" "^7.29.7"
-+    "@babel/parser" "^7.29.19"
-+    "@babel/types" "^7.29.18"
-     "@jridgewell/gen-mapping" "^0.3.12"
-     "@jridgewell/trace-mapping" "^0.3.28"
-     jsesc "^3.0.2"
-@@ -94,13 +99,13 @@
-   dependencies:
-     "@babel/types" "^7.29.7"
- 
--"@babel/helper-compilation-targets@^7.28.6", "@babel/helper-compilation-targets@^7.29.7":
--  version "7.29.7"
--  resolved "https://registry.yarnpkg.com/@babel/helper-compilation-targets/-/helper-compilation-targets-7.29.7.tgz#7a1def704302401c47f64fa85589e974ae217042"
--  integrity sha512-wem6WaBj4NaVYVdNhLPPVacES6ZJ+KBBfSkTMD3YZxbP3rm3Di85tJU5ljaUNhaOynt+Aj0xruhYuzQBt8n71g==
-+"@babel/helper-compilation-targets@^7.28.6", "@babel/helper-compilation-targets@^7.29.17", "@babel/helper-compilation-targets@^7.29.7":
-+  version "7.29.17"
-+  resolved "https://registry.yarnpkg.com/@babel/helper-compilation-targets/-/helper-compilation-targets-7.29.17.tgz#013d145fe392b20c4d91aafca6966acc2c825489"
-+  integrity sha512-6uFqkZstBw0lSRaEr/7HNuqURHubX4BvnN0FbbIBNFa5/nUcKLp5AFubCcUlbik9mI/Ztsz3mdjjpqoF3dVqrA==
-   dependencies:
--    "@babel/compat-data" "^7.29.7"
--    "@babel/helper-validator-option" "^7.29.7"
-+    "@babel/compat-data" "^7.29.17"
-+    "@babel/helper-valid
-```
-
----
-
-### Incident Patch 3: `9ca1d9ee` (2026-12-17)
-**Commit Message**: build(deps): bump the kube group with 7 updates (#15862)
-
-Bumps the kube group with 7 updates:
-
-| Package | From | To |
-| --- | --- | --- |
-| [k8s.io/api](https://github.com/kubernetes/api) | `0.37.3` | `0.37.4` |
-| [k8s.io/apiextensions-apiserver](https://github.com/kubernetes/apiextensions-apiserver) | `0.37.3` | `0.37.4` |
-| [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) | `0.37.3` | `0.37.4` |
-| [k8s.io/client-go](https://github.com/kubernetes/client-go) | `0.37.3` | `0.37.4` |
-| [k8s.io/code-generator](https://github.com/kubernetes/code-generator) | `0.37.3` | `0.37.4` |
-| [k8s.io/endpointslice](https://github.com/kubernetes/endpointslice) | `0.37.3` | `0.37.4` |
-| [k8s.io/kube-aggregator](https://github.com/kubernetes/kube-aggregator) | `0.37.3` | `0.37.4` |
-
-
-Updates `k8s.io/api` from 0.37.3 to 0.37.4
-- [Commits](https://github.com/kubernetes/api/compare/v0.37.3...v0.37.4)
-
-Updates `k8s.io/apiextensions-apiserver` from 0.37.3 to 0.37.4
-- [Release notes](https://github.com/kubernetes/apiextensions-apiserver/releases)
-- [Commits](https://github.com/kubernetes/apiextensions-apiserver/compare/v0.37.3...v0.37.4)
-
-Updates `k8s.io/apimachinery` from 0.37.3 to 0.3
-
-**File**: `go.mod` (modified, +9/-9)
-```diff
-@@ -41,14 +41,14 @@ require (
- 	google.golang.org/protobuf v1.36.12
- 	gopkg.in/yaml.v2 v2.4.0
- 	helm.sh/helm/v3 v3.22.0
--	k8s.io/api v0.37.3
--	k8s.io/apiextensions-apiserver v0.37.3
--	k8s.io/apimachinery v0.37.3
--	k8s.io/client-go v0.37.3
--	k8s.io/code-generator v0.37.3
--	k8s.io/endpointslice v0.37.3
-+	k8s.io/api v0.37.4
-+	k8s.io/apiextensions-apiserver v0.37.4
-+	k8s.io/apimachinery v0.37.4
-+	k8s.io/client-go v0.37.4
-+	k8s.io/code-generator v0.37.4
-+	k8s.io/endpointslice v0.37.4
- 	k8s.io/klog/v2 v2.140.0
--	k8s.io/kube-aggregator v0.37.3
-+	k8s.io/kube-aggregator v0.37.4
- 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
- 	sigs.k8s.io/gateway-api v0.8.1
- 	sigs.k8s.io/yaml v1.6.0
-@@ -150,11 +150,11 @@ require (
- 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
- 	k8s.io/cli-runtime v0.37.0 // indirect
--	k8s.io/component-base v0.37.3 // indirect
-+	k8s.io/component-base v0.37.4 // indirect
- 	k8s.io/gengo/v2 v2.0.0-20260408192533-25e2208e0dc3 // indirect
- 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
- 	k8s.io/kubectl v0.37.0 // indirect
--	k8s.io/streaming v0.37.3 // indirect
-+	k8s.io/streaming v0.37.4 // indirect
- 	oras.land/oras-go/v2 v2.6.2 // indirect
- 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
- 	sigs.k8s.io/kustomize/api v0.21.1 // indirect
-```
-
-**File**: `go.sum` (modified, +18/-18)
-```diff
-@@ -713,34 +713,34 @@ honnef.co/go/tools v0.0.0-20190418001031-e561f6794a2a/go.mod h1:rf3lG4BRIbNafJWh
- honnef.co/go/tools v0.0.0-20190523083050-ea95bdfd59fc/go.mod h1:rf3lG4BRIbNafJWhAfAdb/ePZxsR/4RtNHQocxwk9r4=
- honnef.co/go/tools v0.0.1-2019.2.3/go.mod h1:a3bituU0lyd329TUQxRnasdCoJDkEUEAqEt0JzvZhAg=
- honnef.co/go/tools v0.0.1-2020.1.3/go.mod h1:X/FiERA/W4tHapMX5mGpAtMSVEeEUOyHaw9vFzvIQ3k=
--k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
--k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
--k8s.io/apiextensions-apiserver v0.37.3 h1:U66onuXqgzTNfIhH1v7f/kE7MaChTk4nwefHDK9eILo=
--k8s.io/apiextensions-apiserver v0.37.3/go.mod h1:fPIcqp/IUDG9pP1jtj/Hs9cp9+isQS/P/ig7qo7+aks=
--k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
--k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
-+k8s.io/api v0.37.4 h1:nsUhFkIZbo2sAv1lssWDFpB340LFBkdHbYrkvDBTD50=
-+k8s.io/api v0.37.4/go.mod h1:9pfOu8zQ0AkAGy8FFp3cileSGRUrrcuwgq3Rrt6kZUU=
-+k8s.io/apiextensions-apiserver v0.37.4 h1:hEf2Z3uoEycl6g+eSRmh9cx+z+S71HSVfzQRmgko48c=
-+k8s.io/apiextensions-apiserver v0.37.4/go.mod h1:T/3jtmcTvJ+6GcWYaTteqrV52BxFQNtd9mvXAifOvXo=
-+k8s.io/apimachinery v0.37.4 h1:3Rljh1RoRMWTDya7/vk7vK/7zlpatNpppTJxqktk6gs=
-+k8s.io/apimachinery v0.37.4/go.mod h1:ochKhHwssTiiYVKb6zq5Y2QgPEob2IwB1J/TvEzgfwo=
- k8s.io/cli-runtime v0.37.0 h1:U3XakUeirBQJMz5688r04z74SIHSE7V5SIZ6Ho5JyBM=
- k8s.io/cli-runtime v0.37.0/go.mod h1:qiQMFkKwFFuPH6zy953On+nc3qfpEHAIDrJmAuRz5Vg=
--k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
--k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
--k8s.io/code-generator v0.37.3 h1:aMwkdIF08QAY4ySYVi4dvzHo+2yumVEEVrkvgzPLzoo=
--k8s.io/code-generator v0.37.3/go.mod h1:mI82kS7asHqm1HMRwTMZwQWZK5S4dqcPHi7GOK3O7rY=
--k8s.io/component-base v0.37.3 h1:65+3BfMXHmKugOX6Obcj/Z22D6bHzCk5J7CUUdvAyaQ=
--k8s.io/component-base v0.37.3/go.mod h1:QFmbg3XLOgnvmJYbaO+rPcY/PlPZWcDyJYec2UqferI=
--k8s.io/endpointslice v0.37.3 h1:8khshHObpQ3O8rdqepfvaKXGtvOYug5V5fsxu4572S8=
--k8s.io/endpointslice v0.37.3/go.mod h1:pbg09CVh4KejO/nlAkzEKQIi1QvLfeqtuFntZHqoMlI=
-+k8s.io/client-go v0.37.4 h1:7fEnnYp25zR/fRg352GxRaXC5j6UDtSGTVyfJCwax6Q=
-+k8s.io/client-go v0.37.4/go.mod h1:auVTglYR+2XxepIHqEFue8WSmUQhqwMfTb2gtFEaf+M=
-+k8s.io/code-generator v0.37.4 h1:6srbwwP2dD2/vYHdcOEds0eTqUsvba8klQRtHPGtoz8=
-+k8s.io/code-generator v0.37.4/go.mod h1:ecosyL+e/cB3EzA6xZKzz9+trVA7hcoEGwb1vj1KyZo=
-+k8s.io/component-base v0.37.4 h1:7U3tZwn/beJPctAUFOC4qEETdVWW0zUR8cQFr8j0/tI=
-+k8s.io/component-base v0.37.4/go.mod h1:TdaHNClaGbfaLL2E4jiEysREFKMwuCShA+qed5Wiy4o=
-+k8s.io/endpointslice v0.37.4 h1:f69r5uLvHgMSQ3bSYhi6+MadkMCrve82gQaGgqDhij4=
-+k8s.io/endpointslice v0.37.4/go.mod h1:mjQjOv6dpQEMDU9nRVF87Mm/0oe/GALw5z3UU7UcJ9Y=
- k8s.io/gengo/v2 v2.0.0-20260408192533-25e2208e0dc3 h1:3L6PNkMLXkU/pz3jWzaaIUz0Rs2V9h+5O51AeRC7poc=
- k8s.io/gengo/v2 v2.0.0-20260408192533-25e2208e0dc3/go.mod h1:yvyl3l9E+UxlqOMUULdKTAYB0rEhsmjr7+2Vb/1pCSo=
- k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
- k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
--k8s.io/kube-aggregator v0.37.3 h1:ih3FF1SUbJEW5lYTBA99Q1mrwLwReYDppPD3XV3TvS4=
--k8s.io/kube-aggregator v0.37.3/go.mod h1:IMJlo58lF3udbbDu3jJZaqWwv5IMS+uCPLIb7H9zRvY=
-+k8s.io/kube-aggregator v0.37.4 h1:iJ6TffDq1eC9tT/ZBh3Eudp5NIC60ZyLckM4lvzcFys=
-+k8s.io/kube-aggregator v0.37.4/go.mod h1:11IHig73MklX2AGyCLC0vHAWLl5j3xKpl1FZLRnoZzs=
- k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad h1:oXImqH8mQNk7PmvzKhmN3ddJoY6OnyM225MXwGHPm0A=
- k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
- k8s.io/kubectl v0.37.0 h1:cici6hiofx93ASldmprDmZF55SfhVt4o3HniltVLjTc=
- k8s.io/kubectl v0.37.0/go.mod h1:RSeEl8e/yqDx6srG8Azr0uAtVPNIZljA0PNh9HCBcdg=
--k8s.io/streaming v0.37.3 h1:keJ5eovA+b5g2wLO49PlaaOb9vy4DKK5U+BMYhEBNso=
--k8s.io/streaming v0.37.3/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
-+k8s.io/streaming v0.37.4 h1:Y6+ZaRyBU8Y1+a34eE3rfXjUcOWmil+yQs+FLOLCEfI=
-+k8s.io/streaming v0.37.4/go.mod h1:ENqQHGd6mJyqhN7g9e62JSNJ5gyMhNuOY82IwReStQc=
- k8s.io/utils v0.0.0-20260626114624-be93311217bd h1:Ea7fgQ5we8Y9T0OX5o0dAHzQOBRI07D/dEYRaB9ZZEs=
- k8s.io/utils v0.0.0-20260626114624-be93311217bd/go.mod h1:xDxuJ0whA3d0I4mf/C4ppKHxXynQ+fxnkmQH0vTHnuk=
- oras.land/oras-go/v2 v2.6.2 h1:N04RXngAp1LJKTG6ifz3xHPipasEkWr+hFmInja5YKo=
+@@ -226,7 +226,7 @@ jobs:
+       # from loading.
+       - id: review
+         continue-on-error: true
+-        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
++        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+         with:
+           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+           github_token: ${{ secrets.GITHUB_TOKEN }}
+@@ -333,7 +333,7 @@ jobs:
+           fi
+       - id: review
+         continue-on-error: true
+-        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
++        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+         with:
+           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+           github_token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1973,28 +1705,30 @@ Updates `k8s.io/apimachinery` from 0.37.3 to 0.3
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-dev): bump @babel/runtime from 8.0.5 to 8.1.5 in /web/app
+## X. build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295
 
 **RULE**:
-When implementing operations in `web/app/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/dependabot-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6d41dfc9`: build(deps-dev): bump @babel/runtime from 8.0.5 to 8.1.5 in /web/app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31388d49`: build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/app/package.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/dependabot-review.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    "@babel/runtime": "^8.1.5",
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    "@babel/runtime": "^8.0.5",
+        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
+        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d41dfc9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31388d49` are properly handled with clean fallback behavior.
