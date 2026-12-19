@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T20:54:07.861Z",
+  "last_updated": "2026-12-19T21:09:21.563Z",
   "total_records": 4489,
   "domains": {
     "A": {
@@ -14747,8 +14747,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "0b1de9de0ee8302c7d9c91f34abb7a66ec55d0ada5b0c4d50bdd67d5844fec76",
-      "created_at": "2026-12-18T14:13:49.119Z"
+      "content_hash": "0e4c9b4681bd07287fa507715c3a138ae143c38c3bad0c7b85dcaf2456899106",
+      "created_at": "2026-12-19T21:09:12.526Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -18720,8 +18720,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-research-knowledge-intelligence-zai-org-glm-5-3-core-invarian.md",
       "repository": "zai-org/GLM-5.3",
-      "content_hash": "d0f2dc622f0e7663cb92e4e2ca465a13ebfcfa0f888de96384870cd8ec42b441",
-      "created_at": "2026-12-14T04:50:58.997Z"
+      "content_hash": "abf52fef07e8a57f08248a29a4e4e27d3e53b24b3553aa20a4f28e7efc104b89",
+      "created_at": "2026-12-19T21:08:55.383Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants",
@@ -18807,8 +18807,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-3-.md",
       "repository": "hf-zai-org-glm-5.3-learnings",
-      "content_hash": "6412a86e2983dc3638db7f5de8f6baf4b86ec2685fdf5f3a6475de6e10d74af4",
-      "created_at": "2026-12-14T04:51:17.622Z"
+      "content_hash": "96084537c573cad8e3812d54660fa51be9c7c3b8858321e774fc2fa135ccbabd",
+      "created_at": "2026-12-19T21:09:17.891Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari",
@@ -20767,8 +20767,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "d75d59c6a5ff0f4906da49052c6f6e231196c8cc7064786879f707e49de46cb5",
-      "created_at": "2026-12-19T19:20:07.306Z"
+      "content_hash": "6671a1f37e75f4ce2ac94ed06fa56b05317bbae6852cbb3def428f5fd8b72bd3",
+      "created_at": "2026-12-19T21:09:13.729Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -23867,8 +23867,8 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-learnings-technical-construction-intelligence-lioensky-vcpto.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "e2c084bc63fee649f8b9cb1805be43d163d9b3f593eb3c090e7fe57b98e4ecd6",
-      "created_at": "2026-12-17T06:31:42.097Z"
+      "content_hash": "ff112d33b8ccf7725f60b7f22f76fadb5aaabc4a576170a3c93ff161978ca743",
+      "created_at": "2026-12-19T21:09:21.563Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i",
@@ -68956,8 +68956,8 @@
       "title": "Technical Construction Intelligence: pierridotite/mobile-agent-testers Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pierridotite-mobile-agent-testers-technical-construction-intelligence-pierridoti.md",
       "repository": "pierridotite/mobile-agent-testers",
-      "content_hash": "de7e8285a88eca85b0c5daf28c3d21bf7918d4f87d6997b94a5f9f87ff19540f",
-      "created_at": "2026-12-16T10:21:58.933Z"
+      "content_hash": "f19ef7d68a54f8c9dc8d0a608c418f7db1baf642db203b9e781ea957215ec91a",
+      "created_at": "2026-12-19T21:09:02.953Z"
     },
     "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-core-invariants",
@@ -68974,8 +68974,8 @@
       "title": "Technical Construction Intelligence: pierridotite-mobile-agent-testers-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pierridotite-mobile-agent-testers-learnings-technical-construction-intelligence-.md",
       "repository": "pierridotite-mobile-agent-testers-learnings",
-      "content_hash": "be6ee9cbda78d451fd3cd47bcf182b937eed837510e91438b1a994252d8aa546",
-      "created_at": "2026-12-16T10:22:46.558Z"
+      "content_hash": "c1eacf10e6c8b503d7c26046c19debd50bf20534623b375f6ab67efef554430f",
+      "created_at": "2026-12-19T21:09:19.634Z"
     },
     "DOM-D-DA30AD9E": {
       "record_id": "DOM-D-DA30AD9E",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T20:54:00.205Z",
+  "last_updated": "2026-12-19T21:09:12.777Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1730,14 +1730,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
-      "content_hash": "c081695ce7d691300b67cb535abaebfbd4ea2ab99c913124381c21550eaeda1f",
-      "verified_at": "2026-12-14T04:50:58.582Z",
+      "content_hash": "6d18a752568dc6a6ace562aa0747305c04a48718e208ecd6841106af9a821ee1",
+      "verified_at": "2026-12-19T21:08:54.892Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T04:50:58.582Z"
+      "last_updated": "2026-12-19T21:08:54.892Z"
     },
     "mudler/locate-anything.cpp-gguf": {
       "repository": "mudler/locate-anything.cpp-gguf",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "e744831dcc8c0a272b648827723c945d89c15f1df46d0df611aca690252dad90",
-      "verified_at": "2026-12-19T19:20:06.493Z",
+      "content_hash": "8f75b3f03744b27acc0b104454e5b1b26d643e17a919d7458361fa91d63dd8ed",
+      "verified_at": "2026-12-19T21:09:12.776Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T19:20:06.493Z"
+      "last_updated": "2026-12-19T21:09:12.776Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "6c8bb1a30eb62eb6c5c132bb764f62ec9d935f213685b7496f93d6468d78fc3c",
-      "verified_at": "2026-12-18T14:13:48.222Z",
+      "content_hash": "2824520771d2a8abd2ef24a59051f4c689b860a73c1bce701c44f58028d6b217",
+      "verified_at": "2026-12-19T21:09:11.553Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T14:13:48.222Z"
+      "last_updated": "2026-12-19T21:09:11.553Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -22296,14 +22296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pierridotite-mobile-agent-testers",
-      "content_hash": "cd9253964105dd3ba2e4c95d38ac16e6f22c4342cda67bc89a6f58538ba72a23",
-      "verified_at": "2026-12-16T10:21:57.243Z",
+      "content_hash": "34f9e7192cd60fd9893f12aed003f553321f9a8f075d3e94fd15cc060c56906c",
+      "verified_at": "2026-12-19T21:09:02.020Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:21:57.243Z"
+      "last_updated": "2026-12-19T21:09:02.020Z"
     },
     "kuratlielia/uiarc": {
       "repository": "kuratlielia/uiarc",

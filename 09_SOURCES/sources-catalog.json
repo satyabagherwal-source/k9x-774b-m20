@@ -65,8 +65,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3",
     "sourceVersion": "hf-zai-org-glm-5.3",
     "license": "Open-Source",
-    "contentHash": "c081695ce7d691300b67cb535abaebfbd4ea2ab99c913124381c21550eaeda1f",
-    "lastHarvestedAt": "2026-12-14T04:50:58.570Z",
+    "contentHash": "6d18a752568dc6a6ace562aa0747305c04a48718e208ecd6841106af9a821ee1",
+    "lastHarvestedAt": "2026-12-19T21:08:54.870Z",
     "learningId": "learn-huggingface-zai-org-glm-5-3"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "79716625",
+    "sourceVersion": "becd0428",
     "license": "MIT",
-    "contentHash": "e744831dcc8c0a272b648827723c945d89c15f1df46d0df611aca690252dad90",
-    "lastHarvestedAt": "2026-12-19T19:20:06.482Z",
+    "contentHash": "8f75b3f03744b27acc0b104454e5b1b26d643e17a919d7458361fa91d63dd8ed",
+    "lastHarvestedAt": "2026-12-19T21:09:12.764Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "eb1b90dd",
+    "sourceVersion": "12d0fd89",
     "license": "NOASSERTION",
-    "contentHash": "6c8bb1a30eb62eb6c5c132bb764f62ec9d935f213685b7496f93d6468d78fc3c",
-    "lastHarvestedAt": "2026-12-18T14:13:48.212Z",
+    "contentHash": "2824520771d2a8abd2ef24a59051f4c689b860a73c1bce701c44f58028d6b217",
+    "lastHarvestedAt": "2026-12-19T21:09:11.540Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -14723,10 +14723,10 @@
     "repository": "pierridotite/mobile-agent-testers",
     "platform": "github",
     "sourceUrl": "https://github.com/pierridotite/mobile-agent-testers",
-    "sourceVersion": "9c921cbf",
+    "sourceVersion": "ad04f686",
     "license": "MIT",
-    "contentHash": "cd9253964105dd3ba2e4c95d38ac16e6f22c4342cda67bc89a6f58538ba72a23",
-    "lastHarvestedAt": "2026-12-16T10:21:57.121Z",
+    "contentHash": "34f9e7192cd60fd9893f12aed003f553321f9a8f075d3e94fd15cc060c56906c",
+    "lastHarvestedAt": "2026-12-19T21:09:02.008Z",
     "learningId": "learn-github-pierridotite-mobile-agent-testers"
   },
   "kuratlielia-uiarc": {

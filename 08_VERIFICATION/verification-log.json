@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-0TZ0",
-    "timestamp": "2026-12-17T23:59:15.900Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "f7ea069bd43d0db9aae32762bf565a31cafe868db1840fe356f59fab44de5c94",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-I1F8",
-    "timestamp": "2026-12-18T00:12:38.708Z",
-    "repository": "llamaindex/OCRia-1",
-    "learningId": "learn-huggingface-llamaindex-ocria-1",
-    "contentHash": "976f91ad6cf6c1c3c531b6a2c7a9d0b6793f913c86806505163d8cdec07a3a2d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-I89I",
-    "timestamp": "2026-12-18T00:12:47.574Z",
-    "repository": "easegress-io/easegress",
-    "learningId": "learn-github-easegress-io-easegress",
-    "contentHash": "f75d6f85a524d49e8e064f08b8d9832b4060d834b397c44e3be597738d9687b1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-IERA",
-    "timestamp": "2026-12-18T00:12:55.990Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "54e085f09f90ae91deae21c06da0b02d53ccefdc1fd8fa91d020dac7ee2d3ba1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-XNJG",
     "timestamp": "2026-12-18T00:24:47.212Z",
     "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
@@ -7492,6 +7432,66 @@
     "contentHash": "9c5688f5dc7557354d46dcfd3a9bfa33e775cdf8d38fa54ec789497613424f5c",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-TGPC",
+    "timestamp": "2026-12-19T21:08:54.864Z",
+    "repository": "zai-org/GLM-5.3",
+    "learningId": "learn-huggingface-zai-org-glm-5-3",
+    "contentHash": "6d18a752568dc6a6ace562aa0747305c04a48718e208ecd6841106af9a821ee1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-TM7M",
+    "timestamp": "2026-12-19T21:09:02.002Z",
+    "repository": "pierridotite/mobile-agent-testers",
+    "learningId": "learn-github-pierridotite-mobile-agent-testers",
+    "contentHash": "34f9e7192cd60fd9893f12aed003f553321f9a8f075d3e94fd15cc060c56906c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-TTKD",
+    "timestamp": "2026-12-19T21:09:11.533Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "2824520771d2a8abd2ef24a59051f4c689b860a73c1bce701c44f58028d6b217",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-TUIE",
+    "timestamp": "2026-12-19T21:09:12.758Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "8f75b3f03744b27acc0b104454e5b1b26d643e17a919d7458361fa91d63dd8ed",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

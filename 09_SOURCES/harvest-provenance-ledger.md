@@ -20470,3 +20470,7 @@ Every entry in this ledger must capture:
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `002e2964` | Multi-dimensional audit evidence | 2026-12-19T20:53:53.529Z |
 | `learn-github-anshpay-simbox` | `https://github.com/anshpay/simbox` | `865458ad` | Multi-dimensional audit evidence | 2026-12-19T20:53:58.318Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `ac55ba18` | Multi-dimensional audit evidence | 2026-12-19T20:54:00.111Z |
+| `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-19T21:08:54.870Z |
+| `learn-github-pierridotite-mobile-agent-testers` | `https://github.com/pierridotite/mobile-agent-testers` | `ad04f686` | Multi-dimensional audit evidence | 2026-12-19T21:09:02.008Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `12d0fd89` | Multi-dimensional audit evidence | 2026-12-19T21:09:11.540Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `becd0428` | Multi-dimensional audit evidence | 2026-12-19T21:09:12.764Z |

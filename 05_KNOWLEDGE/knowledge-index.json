@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T20:54:08.118Z",
+  "last_updated": "2026-12-19T21:09:21.955Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38509,
+  "total_items": 38515,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222251,8 +222251,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "4d9003ad",
-      "content_hash": "e83db7834db56cb3fe775a2bb862c8e2a2857ebe194b5bdbb01d151d48833ac1",
+      "source_version": "becd0428",
+      "content_hash": "8f75b3f03744b27acc0b104454e5b1b26d643e17a919d7458361fa91d63dd8ed",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -222420,6 +222420,11 @@
           "number": 15022,
           "title": "open the Computer pane when the agent makes a preview",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15042,
+          "title": "Empirical Invariant Guard in e2e-nightly.yml",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222427,7 +222432,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T18:25:43.362Z",
+      "verified_at": "2026-12-19T21:09:12.201Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222481,10 +222486,10 @@
       "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
       "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "79716625",
-      "content_hash": "fd992989c99237d853fa5a5244db5968822367fde4dc117fe9a1be705db08fa5",
+      "source_version": "becd0428",
+      "content_hash": "f1a9e4c2af32fb1515c62a2f9f2677de6a75602a80e8f76b8c47c27df8964eb3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:20:07.709Z"
+      "persisted_at": "2026-12-19T21:09:14.134Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -227104,8 +227109,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "eb1b90dd",
-      "content_hash": "6c8bb1a30eb62eb6c5c132bb764f62ec9d935f213685b7496f93d6468d78fc3c",
+      "source_version": "12d0fd89",
+      "content_hash": "2824520771d2a8abd2ef24a59051f4c689b860a73c1bce701c44f58028d6b217",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -227248,6 +227253,11 @@
           "number": 14802,
           "title": "按评审对齐 ToolExecutor 的结果读法，补停机落盘和调用权限检查",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15041,
+          "title": "Loop Compaction 请求入口阻塞等待期间提前建立 SSE 并持续保活",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227255,7 +227265,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T14:13:47.731Z",
+      "verified_at": "2026-12-19T21:09:10.962Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227297,10 +227307,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "eb1b90dd",
-      "content_hash": "0b1de9de0ee8302c7d9c91f34abb7a66ec55d0ada5b0c4d50bdd67d5844fec76",
+      "source_version": "12d0fd89",
+      "content_hash": "0e4c9b4681bd07287fa507715c3a138ae143c38c3bad0c7b85dcaf2456899106",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T14:13:49.119Z"
+      "persisted_at": "2026-12-19T21:09:12.526Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -243072,7 +243082,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/zai-org/GLM-5.3",
       "source_version": "hf-zai-org-glm-5.3",
-      "content_hash": "c081695ce7d691300b67cb535abaebfbd4ea2ab99c913124381c21550eaeda1f",
+      "content_hash": "6d18a752568dc6a6ace562aa0747305c04a48718e208ecd6841106af9a821ee1",
       "dossier_path": "07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md",
       "promoted_rules": [],
@@ -243081,7 +243091,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T04:50:58.060Z",
+      "verified_at": "2026-12-19T21:08:54.405Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243098,9 +243108,9 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.3 Core Invariants",
       "repository": "zai-org/GLM-5.3",
       "source_version": "hf-zai-org-glm-5.3",
-      "content_hash": "d0f2dc622f0e7663cb92e4e2ca465a13ebfcfa0f888de96384870cd8ec42b441",
+      "content_hash": "abf52fef07e8a57f08248a29a4e4e27d3e53b24b3553aa20a4f28e7efc104b89",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T04:50:58.997Z"
+      "persisted_at": "2026-12-19T21:08:55.383Z"
     },
     "learn-github-oxc-project-oxc": {
       "learning_id": "learn-github-oxc-project-oxc",
@@ -243730,9 +243740,9 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.3-learnings Core Invariants",
       "repository": "hf-zai-org-glm-5.3-learnings",
       "source_version": "HEAD",
-      "content_hash": "6412a86e2983dc3638db7f5de8f6baf4b86ec2685fdf5f3a6475de6e10d74af4",
+      "content_hash": "96084537c573cad8e3812d54660fa51be9c7c3b8858321e774fc2fa135ccbabd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T04:51:17.622Z"
+      "persisted_at": "2026-12-19T21:09:17.891Z"
     },
     "candidate_directive-python-finish-harness-cleanup-before-propagating-cancellation": {
       "item_id": "candidate_directive-python-finish-harness-cleanup-before-propagating-cancellation",
@@ -253628,10 +253638,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "79716625",
-      "content_hash": "d75d59c6a5ff0f4906da49052c6f6e231196c8cc7064786879f707e49de46cb5",
+      "source_version": "becd0428",
+      "content_hash": "6671a1f37e75f4ce2ac94ed06fa56b05317bbae6852cbb3def428f5fd8b72bd3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T19:20:07.306Z"
+      "persisted_at": "2026-12-19T21:09:13.729Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -264986,9 +264996,9 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2c084bc63fee649f8b9cb1805be43d163d9b3f593eb3c090e7fe57b98e4ecd6",
+      "content_hash": "ff112d33b8ccf7725f60b7f22f76fadb5aaabc4a576170a3c93ff161978ca743",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T06:31:42.097Z"
+      "persisted_at": "2026-12-19T21:09:21.563Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings",
@@ -264998,9 +265008,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8a28ba67271c070fde0727855afdcc28069b818e0e07fc27a36d87bc3fcb2b6",
+      "content_hash": "590b92a1e899c2adcc70392703c7c9971ce7d8d819899296c7ed50bc1bb3129e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T06:31:42.379Z"
+      "persisted_at": "2026-12-19T21:09:21.955Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -486931,8 +486941,8 @@
       "slug": "pierridotite-mobile-agent-testers",
       "platform": "github",
       "source_url": "https://github.com/pierridotite/mobile-agent-testers",
-      "source_version": "9c921cbf",
-      "content_hash": "cd9253964105dd3ba2e4c95d38ac16e6f22c4342cda67bc89a6f58538ba72a23",
+      "source_version": "ad04f686",
+      "content_hash": "34f9e7192cd60fd9893f12aed003f553321f9a8f075d3e94fd15cc060c56906c",
       "dossier_path": "07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
       "promoted_rules": [
@@ -486955,6 +486965,11 @@
           "number": 14390,
           "title": "Asymmetric Text Deletion Normalization",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15040,
+          "title": "Empirical Invariant Guard in draft_issues.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -486962,7 +486977,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T10:21:56.675Z",
+      "verified_at": "2026-12-19T21:09:01.534Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -487004,10 +487019,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pierridotite-mobile-agent-testers-technical-construction-intelligence-pierridoti.md",
       "title": "Technical Construction Intelligence: pierridotite/mobile-agent-testers Core Invariants",
       "repository": "pierridotite/mobile-agent-testers",
-      "source_version": "9c921cbf",
-      "content_hash": "de7e8285a88eca85b0c5daf28c3d21bf7918d4f87d6997b94a5f9f87ff19540f",
+      "source_version": "ad04f686",
+      "content_hash": "f19ef7d68a54f8c9dc8d0a608c418f7db1baf642db203b9e781ea957215ec91a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T10:21:58.933Z"
+      "persisted_at": "2026-12-19T21:09:02.953Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pierridotite-mobile-agent-test": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pierridotite-mobile-agent-test",
@@ -487017,9 +487032,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pierridotite-mobile-agent-testers-learnings",
       "repository": "pierridotite-mobile-agent-testers-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c4095085b8bf310a66ea91c414acc5e9074a85be291e0e92db9d90258521c8b",
+      "content_hash": "0b3dc896b1a1650956de8c8b68ebbf21b6fe3651dc8c9ece11b31480792ad5ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:22:47.700Z"
+      "persisted_at": "2026-12-19T21:09:20.027Z"
     },
     "learn-github-someengineering-fixinventory": {
       "learning_id": "learn-github-someengineering-fixinventory",
@@ -487080,9 +487095,9 @@
       "title": "Technical Construction Intelligence: pierridotite-mobile-agent-testers-learnings Core Invariants",
       "repository": "pierridotite-mobile-agent-testers-learnings",
       "source_version": "HEAD",
-      "content_hash": "be6ee9cbda78d451fd3cd47bcf182b937eed837510e91438b1a994252d8aa546",
+      "content_hash": "c1eacf10e6c8b503d7c26046c19debd50bf20534623b375f6ab67efef554430f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T10:22:46.558Z"
+      "persisted_at": "2026-12-19T21:09:19.634Z"
     },
     "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-": {
       "item_id": "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-",
@@ -540572,6 +540587,84 @@
       "content_hash": "e2745bd78b5681cc52b9fd91b9ed9b46bc975f8b5c32eb2e0753418a2a193bd3",
       "domain_letter": "K",
       "persisted_at": "2026-12-19T20:54:05.253Z"
+    },
+    "rule-15040": {
+      "learning_id": "rule-15040",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15040,
+      "title": "Empirical Invariant Guard in draft_issues.py",
+      "source_url": "https://github.com/pierridotite/mobile-agent-testers",
+      "source_version": "ad04f686",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T21:09:01.534Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-draft_issues-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-draft_issues-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TZGL-empirical-invariant-guard-in-draft_issues-py.md",
+      "title": "Empirical Invariant Guard in draft_issues.py",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e9fa35173e2a5206688f111b649f9c87d19cd49644cfef1277ca78e91db2dce0",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T21:09:19.174Z"
+    },
+    "rule-15041": {
+      "learning_id": "rule-15041",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15041,
+      "title": "Loop Compaction 请求入口阻塞等待期间提前建立 SSE 并持续保活",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "12d0fd89",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T21:09:10.962Z"
+    },
+    "rule-15042": {
+      "learning_id": "rule-15042",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15042,
+      "title": "Empirical Invariant Guard in e2e-nightly.yml",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "becd0428",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T21:09:12.201Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-e2e-nightly-yml": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-e2e-nightly-yml",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TUXJ-empirical-invariant-guard-in-e2e-nightly-yml.md",
+      "title": "Empirical Invariant Guard in e2e-nightly.yml",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "becd0428",
+      "content_hash": "e944fa385014bd7ec2a1188058e26abcd3ef2bc3f656c39cbedb3f062765e522",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T21:09:13.305Z"
+    },
+    "candidate_directive-loop-compaction-sse": {
+      "item_id": "candidate_directive-loop-compaction-sse",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U0YR-loop-compaction-sse.md",
+      "title": "Loop Compaction 请求入口阻塞等待期间提前建立 SSE 并持续保活",
+      "repository": "lioensky-vcptoolbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "088b57099a1b921a969ef0ff89f6c622386b2889e996982de7170bdc5050ae89",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T21:09:21.124Z"
     }
   },
   "ai-builder-brain": {

@@ -20437,3 +20437,7 @@
 | `CYCLE-20261219-A585` | `2026-12-19T20:53:53.525Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15038` | Yes (`c73a50e3...`) |
 | `CYCLE-20261219-A8X2` | `2026-12-19T20:53:58.310Z` | `anshpay/simbox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15039` | Yes (`9767ae6e...`) |
 | `CYCLE-20261219-AAAZ` | `2026-12-19T20:54:00.107Z` | `rook/rook` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rook-rook-learnings.md` | Yes (`9c5688f5...`) |
+| `CYCLE-20261219-TGPC` | `2026-12-19T21:08:54.864Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`6d18a752...`) |
+| `CYCLE-20261219-TM7M` | `2026-12-19T21:09:02.002Z` | `pierridotite/mobile-agent-testers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15040` | Yes (`34f9e719...`) |
+| `CYCLE-20261219-TTKD` | `2026-12-19T21:09:11.533Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15041` | Yes (`28245207...`) |
+| `CYCLE-20261219-TUIE` | `2026-12-19T21:09:12.758Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15042` | Yes (`8f75b3f0...`) |
