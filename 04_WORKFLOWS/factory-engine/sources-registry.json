@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T02:56:11.180Z",
-    "lastVerified": "2026-12-19T02:56:11.180Z",
+    "lastChecked": "2026-12-19T03:10:21.924Z",
+    "lastVerified": "2026-12-19T03:10:21.924Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -242,9 +242,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T02:18:04.569Z",
+    "lastChecked": "2026-12-19T03:10:11.309Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T02:18:04.569Z"
+    "lastVerified": "2026-12-19T03:10:11.309Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2278,12 +2278,12 @@
     "lastVerified": "2026-12-19T02:30:14.054Z"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy/mitmproxy",
+    "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-18T20:35:31.084Z",
-    "lastVerified": "2026-12-18T20:35:31.084Z",
+    "lastChecked": "2026-12-19T03:10:06.042Z",
+    "lastVerified": "2026-12-19T03:10:06.042Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2292,7 +2292,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "484d8a5b"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -2509,22 +2510,21 @@
     "lastVerified": "2026-12-16T19:20:48.677Z"
   },
   "nats-io-nats.go": {
-    "name": "nats.go",
+    "name": "nats-io/nats.go",
     "officialUrl": "https://github.com/nats-io/nats.go",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T23:30:16.987Z",
-    "lastVerified": "2026-12-17T23:30:16.987Z",
+    "lastChecked": "2026-12-19T03:10:08.193Z",
+    "lastVerified": "2026-12-19T03:10:08.193Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nats-io-nats-go",
-    "contentHash": "dfce4c480a27ca9b73ef85f21b870092f8b992f1bf4cd4cdf27ca4d472ae974e",
+    "contentHash": "f93ae6e5ecadff87fd851853f43f370e553837707312ee24a5dce96965b66352",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b4857d05"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "infiniflow-infinity": {
     "name": "infiniflow/infinity",
@@ -2903,12 +2903,12 @@
     "officialUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T15:01:54.703Z",
-    "lastVerified": "2026-12-13T15:01:54.703Z",
+    "lastChecked": "2026-12-19T03:09:59.000Z",
+    "lastVerified": "2026-12-19T03:09:59.000Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
-    "contentHash": "1370d3a35fdacd2538ea0c2e757a7513cf52cad6f9a41f2bcea370a8b2555a35",
+    "contentHash": "f26dffb1a1090437c810255e5344edab2362d11ea029828919f5ffe5ecb5ef12",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6433,14 +6433,14 @@
     "officialUrl": "https://github.com/ytsaurus/ytsaurus",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-17T20:53:19.259Z",
-    "lastVerified": "2026-12-17T20:53:19.259Z",
+    "lastChecked": "2026-12-19T03:10:16.480Z",
+    "lastVerified": "2026-12-19T03:10:16.480Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "821fb2714e2054dc456201f1579ff7e4227027905026e6979355164ac08bcbd8",
+    "contentHash": "447aa356b5829040662f8639286b62a6ebb60ed1e40199c43e87713057dc2104",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7557,9 +7557,9 @@
   "railwayapp-nixpacks": {
     "name": "nixpacks",
     "officialUrl": "https://github.com/railwayapp/nixpacks",
-    "lastChecked": "2026-12-17T11:23:54.759Z",
+    "lastChecked": "2026-12-19T03:09:56.047Z",
     "revisionIdentifier": "144b4f9a",
-    "lastVerified": "2026-12-17T11:23:54.759Z"
+    "lastVerified": "2026-12-19T03:09:56.047Z"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
     "name": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
@@ -11280,14 +11280,14 @@
     "officialUrl": "https://github.com/iPlug2/iPlug2",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-15T18:57:51.798Z",
-    "lastVerified": "2026-12-15T18:57:51.798Z",
+    "lastChecked": "2026-12-19T03:10:06.516Z",
+    "lastVerified": "2026-12-19T03:10:06.516Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-iplug2-iplug2",
-    "contentHash": "74379f13bfa8fb8677ece93a95732ecc3f03f1f1f555a94453bf864f87b1dd87",
+    "contentHash": "15388d7a8287c4083253032f0ee133154bbc163afd5853bca85d39173c2abf18",
     "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

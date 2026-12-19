@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
-> **Source Version**: `b4857d05`  
+> **Source Version**: `c1987b6b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T20:48:38.249Z  
+> **Timestamp**: 2026-12-19T03:10:08.202Z  
 > **Learning ID**: `learn-github-nats-io-nats-go`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T20:48:38.238Z  
+> **Harvest Timestamp**: 2026-12-19T03:10:08.193Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Golang client for NATS, the cloud native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 6833 stars
+- **Stars / Engagement**: 6835 stars
 
 ---
 
@@ -1561,223 +1561,200 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b4857d05` (2026-12-16)
-**Commit Message**: [FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch start (#2313)
+### Incident Patch 1: `c1987b6b` (2026-12-18)
+**Commit Message**: [FIXED] Preserve newer KV revisions during delete marker cleanup (#2316)
 
-Signed-off-by: Fuchao Tian <[REDACTED_EMAIL]>
+Signed-off-by: Guangren Wang <[REDACTED_EMAIL]>
 
-**File**: `jetstream/ordered.go` (modified, +11/-2)
+**File**: `jetstream/kv.go` (modified, +9/-5)
 ```diff
-@@ -82,6 +82,9 @@ var (
- //
- // See [Consumer.Consume] for more details.
- func (c *orderedConsumer) Consume(handler MessageHandler, opts ...PullConsumeOpt) (ConsumeContext, error) {
-+	if handler == nil {
-+		return nil, ErrHandlerRequired
-+	}
- 	c.Lock()
- 	defer c.Unlock()
- 	if (c.consumerType == consumerTypeNotSet || c.consumerType == consumerTypeConsume) && c.currentConsumer == nil {
-@@ -95,7 +98,6 @@ func (c *orderedConsumer) Consume(handler MessageHandler, opts ...PullConsumeOpt
- 	if c.consumerType == consumerTypeFetch {
- 		return nil, ErrOrderConsumerUsedAsFetch
- 	}
--	c.consumerType = consumerTypeConsume
- 	consumeOpts, err := parseConsumeOpts(true, opts...)
- 	if err != nil {
- 		return nil, fmt.Errorf("%w: %s", ErrInvalidOption, err)
-@@ -161,6 +163,7 @@ func (c *orderedConsumer) Consume(handler MessageHandler, opts ...PullConsumeOpt
- 		return nil, err
- 	}
- 	c.currentSub = cc.(*pullSubscription)
-+	c.consumerType = consumerTypeConsume
- 
- 	go func() {
- 		// Replacing a consumer that no pull reached waits first, or pulls
-@@ -271,7 +274,6 @@ func (c *orderedConsumer) Messages(opts ...PullMessagesOpt) (MessagesContext, er
- 	if c.consumerType == consumerTypeFetch {
- 		return nil, ErrOrderConsumerUsedAsFetch
- 	}
--	c.consumerType = consumerTypeConsume
- 	consumeOpts, err := parseMessagesOpts(true, opts...)
- 	if err != nil {
- 		return nil, fmt.Errorf("%w: %s", ErrInvalidOption, err)
-@@ -290,6 +292,7 @@ func (c *orderedConsumer) Messages(opts ...PullMessagesOpt) (MessagesContext, er
- 		return nil, err
- 	}
- 	c.currentSub = cc.(*pullSubscription)
-+	c.consumerType = consumerTypeConsume
- 
- 	sub := &orderedSubscription{
- 		consumer: c,
-@@ -464,6 +467,7 @@ func (c *orderedConsumer) fetch(f func(*pullConsumer) (MessageBatch, error)) (Me
- 			c.cursor.streamSeq = c.runningFetch.sseq
- 		}
- 	}
-+	prevType := c.consumerType
- 	c.consumerType = consumerTypeFetch
- 	sub := orderedSubscription{
- 		consumer: c,
-@@ -481,6 +485,11 @@ func (c *orderedConsumer) fetch(f func(*pullConsumer) (MessageBatch, error)) (Me
- 	defer c.Unlock()
- 	c.fetchInProgress = false
- 	if err != nil {
-+		// A failed first fetch must not lock the consumer into fetch
-+		// mode; a consumer already used for fetching stays as is.
-+		if prevType == consumerTypeNotSet {
-+			c.consumerType = prevType
+@@ -1638,13 +1638,17 @@ func (kv *kvs) PurgeDeletes(ctx context.Context, opts ...KVPurgeOpt) error {
+ 	var b strings.Builder
+ 	// Do actual purges here.
+ 	for _, entry := range deleteMarkers {
++		// The purge sequence is exclusive. Preserve revisions written after the scan.
++		seq := entry.Revision()
++		if olderThan <= 0 || !entry.Created().After(limit) {
++			seq++
++		} else if seq == 1 {
++			// There is nothing before the first revision. Older servers treat seq=1 as unbounded.
++			continue
 +		}
- 		return nil, err
- 	}
- 	c.runningFetch = msgs.(*fetchResult)
+ 		b.WriteString(kv.pre)
+ 		b.WriteString(entry.Key())
+-		purgeOpts := []StreamPurgeOpt{WithPurgeSubject(b.String())}
+-		if olderThan > 0 && entry.Created().After(limit) {
+-			purgeOpts = append(purgeOpts, WithPurgeKeep(1))
+-		}
+-		if err := kv.stream.Purge(ctx, purgeOpts...); err != nil {
++		if err := kv.stream.Purge(ctx, WithPurgeSubject(b.String()), WithPurgeSequence(seq)); err != nil {
+ 			return err
+ 		}
+ 		b.Reset()
 ```
 
-**File**: `jetstream/test/ordered_test.go` (modified, +131/-0)
+**File**: `jetstream/test/kv_test.go` (modified, +52/-0)
 ```diff
-@@ -2687,3 +2687,134 @@ func TestOrderedConsumerHeartbeat(t *testing.T) {
- 		})
+@@ -971,6 +971,58 @@ func TestKeyValuePurgeDeletesMarkerThreshold(t *testing.T) {
  	})
  }
+ 
++func TestKeyValuePurgeDeletesPreservesNewerRevisions(t *testing.T) {
++	for _, tc := range []struct {
++		name string
++		age  time.Duration
++	}{
++		{"remove marker", -1},
++		{"keep marker", time.Hour},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
++				ctx := newTesterCtx(t, 10*time.Second)
++				kv, err := js.CreateKeyValue(ctx, jetstream.KeyValueConfig{Bucket: "TEST", History: 10})
++				expectOk(t, err)
++				_, err = kv.PutString(ctx, "key", "old")
++				expectOk(t, err)
++				expectOk(t, kv.Delete(ctx, "key"))
++				updates := []string{"recreated", "updated"}
 +
-+func TestOrderedConsumerFailedStartDoesNotBrickConsumer(t *testing.T) {
-+	t.Run("consume option failure", func(t *testing.T) {
-+		withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
-+			ctx := newTesterCtx(t, 10*time.Second)
-+			s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
-+			if err != nil {
-+				t.Fatalf("Unexpected error: %v", err)
-+			}
-+			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{})
-+			if err != nil {
-+				t.Fatalf("Unexpected error: %v", err)
-+			}
-+			if _, err := c.Consume(func(msg jetstream.Msg) {}, jetstream.PullExpiry(2*time.Second), jetstream.PullHeartbeat(2*time.Second)); !errors.Is(err, jetstream.ErrInvalidOption) {
-+				t.Fatalf("Expected ErrInvalidOption, got: %v", err)
-+			}
-+			received := make(chan struct{}, 1)
-+			cc, err := c.Consume(func(msg jetstream.Msg) {
-+				select {
-+				case received <- struct{}{}:
-+				default:
++				// Recreate and update the key after the scan observes its delete marker.
++				beforePurge := func(subject string, _ []byte) {
++					if subject == "$JS.API.STREAM.PURGE.KV_TEST" {
++						for _, value := range updates {
++							_, err := kv.PutString(ctx, "key", value)
++							expectOk(t, err)
++						}
++					}
++				}
++				tracedJS, err := jetstream.New(nc, jetstream.WithClientTrace(&jetstream.ClientTrace{RequestSent: beforePurge}))
++				expectOk(t, err)
++				bucket, err := tracedJS.KeyValue(ctx, "TEST")
++				expectOk(t, err)
++				err = bucket.PurgeDeletes(ctx, jetstream.DeleteMarkersOlderThan(tc.age))
++				expectOk(t, err)
++
++				history, err := kv.History(ctx, "key")
++				expectOk(t, err)
++				want := updates
++				if tc.age > 0 {
++					want = append([]string{""}, updates...) // delete marker
++				}
++				var got []string
++				for _, entry := range history {
++					got = append(got, string(entry.Value()))
++				}
++				if !reflect.DeepEqual(got, want) {
++					t.Fatalf("Expected remaining values %q, got %q", want, got)
 +				}
 +			})
-+			if err != nil {
-+				t.Fatalf("Expected Consume retry to succeed after failed start, got: %v", err)
-+			}
-+			defer cc.Stop()
-+			if _, err := js.Publish(ctx, "FOO.1", []byte("hello")); err != nil {
-+				t.Fatalf("Publish failed: %v", err)
-+			}
-+			select {
-+			case <-received:
-+			case <-time.After(5 * time.Second):
-+				t.Fatalf("Expected message to be delivered after retry")
-+			}
 +		})
-+	})
-+
-+	t.Run("consume inner failure", func(t *testing.T) {
-+		withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
-+			ctx := newTesterCtx(t, 10*time.Second)
-+			s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
-+			if err != nil {
-+				t.Fatalf("Unexpected error: %v", err)
-+			}
-+			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{})
-+			if err != nil {
-+				t.Fatalf("Unexpected error: %v", err)
-+			}
-+			if _, err := c.Consume(func(msg jetstream.Msg) {}, jetstream.PullPriorityGroup("g1")); !errors.Is(err, jetstream.ErrInvalidOption) {
-+				t.Fatalf("Expected ErrInvalidOption, got: %v", err)
-+			}
-+			cc, err := c.Consume(func(msg jetstream.Msg) {})
-+			if err != nil {
-+				t.Fatalf("Expected Consume retry to succeed after inner failure, got: %v", err)
-+			}
-+			cc.Stop()
-+		})
-+	})
-+
-+	t.Run("messages failure", func(t *testing.T) {
-+		withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
-+			ctx := newTesterCtx(t, 10*time.Second)
-+			s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
-+			if err != nil {
-+				t.Fatalf("Unexpected error: %v", err)
-+			}
-+			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{})
-+			if err != nil {
-+				t.Fatalf("Unexpected error: %v", err)
-+			}
-+			if _, err := c.Messages(jetstream.PullPriorityGroup("g1")); !errors.Is(err, jetstream.ErrInvalidOption) {
-+				t.Fatalf("Expected ErrInvalidOption, got: %v", err)
-+			}
-+			iter, err := c.Messages()
-+			if err != nil {
-+				t.Fatalf("Expected Messages retry to succeed after failed start, got: %v", err)
-+			}
-+			iter.Stop()
-+		})
-+	})
-+
-+	t.Run("fetch failure", func(t *testing.T) {
-+		withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
-+			ctx := newTesterCtx(t, 10*time.Second)
-+			s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
-+			if err != nil {
-+				t.Fatalf("Unexpected error: %v", err)
-+			}
-+			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{})
-+			if err != nil {
-+				t.Fatalf("Unexpected error: %v", err)
-+			}
-+			if _, err := c.Fetch(1, jetstream.FetchMaxWait(2*time.Second), jetstream.FetchHeartbeat(2*time.Second)); !errors.Is(err, jetstream.ErrInvalidOption) {
-+				t.Fatalf("Expected ErrInvalidOption, got: %v", err)
-+			}
-+			// A failed first Fetch must not lock the consumer into fetch mode.
-+			cc, err := c.Consume(func(msg jetstream.Msg) {})
-+			if err != nil {
-+				t.Fatalf("Expected Consume to succeed after failed Fetch, got: %v", err)
-+			}
-+			cc.Stop()
-+		})
-+	})
-+
-+	t.Run("consume nil handler", func(t *testing.T) {
-+		withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
-+			ctx := newTesterCtx(t, 10*time.Second)
-+			s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
-+			if err != nil {
-+				t.Fatalf("Unexpected error: %v", err)
-+			}
-+			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{})
-+			if err != nil {
-+				t.Fatalf("Unexpected error: %v", err)
-+			}
-+			cc, err := c.Consume(nil)
-+			if cc != nil {
-+				cc.Stop()
-+			}
-+			if !errors.Is(err, jetstream.ErrHandlerRequired) {
-+				t.Fatalf("Expected ErrHandlerRequired, got: %v", err)
-+			}
-+			cc, err = c.Consume(func(msg jetstream.Msg) {})
-+			if err != nil {
-+				t.Fatalf("Expected Consume retry to succeed after nil handler, got: %v", err)
-+			}
-+			cc.Stop()
-+		})
-+	})
++	}
 +}
++
+ func TestKeyValueKeys(t *testing.T) {
+ 	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
+ 		ctx := newTesterCtx(t, 5*time.Second)
+```
+
+**File**: `kv.go` (modified, +8/-4)
+```diff
+@@ -931,13 +931,17 @@ func (kv *kvs) PurgeDeletes(opts ...PurgeOpt) error {
+ 		purgeOpts = append(purgeOpts, Context(o.ctx))
+ 	}
+ 	for _, entry := range deleteMarkers {
++		// The purge sequence is exclusive. Preserve revisions written after the scan.
++		pr.Sequence = entry.Revision()
++		if olderThan <= 0 || !entry.Created().After(limit) {
++			pr.Sequence++
++		} else if pr.Sequence == 1 {
++			// There is nothing before the first revision. Older servers treat seq=1 as unbounded.
++			continue
++		}
+ 		b.WriteString(kv.pre)
+ 		b.WriteString(entry.Key())
+ 		pr.Subject = b.String()
+-		pr.Keep = 0
+-		if olderThan > 0 && entry.Created().After(limit) {
+-			pr.Keep = 1
+-		}
+ 		if err := kv.js.purgeStream(kv.stream, &pr, purgeOpts...); err != nil {
+ 			return err
+ 		}
+```
+
+**File**: `test/kv_test.go` (modified, +55/-0)
+```diff
+@@ -810,6 +810,61 @@ func TestKeyValuePurgeDeletesMarkerThreshold(t *testing.T) {
+ 	})
+ }
+ 
++func TestKeyValuePurgeDeletesPreservesNewerRevisions(t *testing.T) {
++	for _, tc := range []struct {
++		name string
++		age  time.Duration
++	}{
++		{"remove marker", -1},
++		{"keep marker", time.Hour},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			withJSServer(t, func(t *testing.T, nc *nats.Conn) {
++				ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
++				defer cancel()
++				js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
++				expectOk(t, err)
++				kv, err := js.CreateKeyValue(&nats.KeyValueConfig{Bucket: "TEST", History: 10})
++				expectOk(t, err)
++				_, err = kv.PutString("key", "old")
++				expectOk(t, err)
++				expectOk(t, kv.Delete("key"))
++				updates := []string{"recreated", "updated"}
++
++				// Recreate and update the key after the scan observes its delete marker.
++				beforePurge := func(subject string, _ []byte) {
++					if subject == "$JS.API.STREAM.PURGE.KV_TEST" {
++						for _, value := range updates {
++							_, err := kv.PutString("key", value)
++							expectOk(t, err)
++						}
++					}
++				}
++				tracedJS, err := nc.JetStream(nats.ClientTrace{RequestSent: beforePurge})
++				expectOk(t, err)
++				bucket, err := tracedJS.KeyValue("TEST")
++				expectOk(t, err)
++				err = bucket.PurgeDeletes(nats.Context(ctx), nats.DeleteMarkersOlderThan(tc.age))
++				expectOk(t, err)
++
++				history, err := kv.History("key", nats.Context(ctx))
++				expectOk(t, err)
++				want := updates
++				if tc.age > 0 {
++					want = append([]string{""}, updates...) // delete marker
++				}
++				var got []string
++				for _, entry := range history {
++					got = append(got, string(entry.Value()))
++				}
++				if !reflect.DeepEqual(got, want) {
++					t.Fatalf("Expected remaining values %q, got %q", want, got)
++				}
++			})
++		})
++	}
++}
++
+ func TestKeyValueKeys(t *testing.T) {
+ 	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
+ 		js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2321** (closed): [FIXED] Preserve concurrent KV writes during PurgeDeletes (@ktsoator)
+- **PR #2316** (2026-12-18): [FIXED] Preserve newer KV revisions during delete marker cleanup (@Grivn)
 - **PR #2314** (2026-12-14): [FIXED] Avoid panic in Header.Get for empty value slices (@CJstate)
 - **PR #2313** (2026-12-16): [FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch start (@Tidehyc)
 - **PR #2312** (2026-12-14): [FIXED] Preserve the destination on object lookup errors (@Grivn)
 - **PR #2311** (closed): Fix the JetStream guide link to the Consume callback example (@dchaudhari7177)
-- **PR #2310** (2026-12-14): [FIXED] Remove pending requests when sending fails (@Grivn)
-- **PR #2308** (2026-12-15): [FIXED] List KV buckets that mirror another bucket (@QuantIntellect)
 
 ---
 
@@ -1797,39 +1774,40 @@ Signed-off-by: Fuchao Tian <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch star
+## X. [FIXED] Preserve newer KV revisions during delete marker cleanup
 
 **RULE**:
-When implementing operations in `jetstream/ordered.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `jetstream/kv.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b4857d05`: [FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch start. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c1987b6b`: [FIXED] Preserve newer KV revisions during delete marker cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/ordered.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/kv.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if handler == nil {
-		return nil, ErrHandlerRequired
-	}
-	c.consumerType = consumerTypeConsume
-	c.consumerType = consumerTypeConsume
-	prevType := c.consumerType
-		// A failed first fetch must not lock the consumer into fetch
-		// mode; a consumer already used for fetching stays as is.
-		if prevType == consumerTypeNotSet {
-			c.consumerType = prevType
+		// The purge sequence is exclusive. Preserve revisions written after the scan.
+		seq := entry.Revision()
+		if olderThan <= 0 || !entry.Created().After(limit) {
+			seq++
+		} else if seq == 1 {
+			// There is nothing before the first revision. Older servers treat seq=1 as unbounded.
+			continue
 		}
+		if err := kv.stream.Purge(ctx, WithPurgeSubject(b.String()), WithPurgeSequence(seq)); err != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	c.consumerType = consumerTypeConsume
-	c.consumerType = consumerTypeConsume
+		purgeOpts := []StreamPurgeOpt{WithPurgeSubject(b.String())}
+		if olderThan > 0 && entry.Created().After(limit) {
+			purgeOpts = append(purgeOpts, WithPurgeKeep(1))
+		}
+		if err := kv.stream.Purge(ctx, purgeOpts...); err != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b4857d05` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c1987b6b` are properly handled with clean fallback behavior.

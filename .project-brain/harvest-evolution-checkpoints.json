@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T02:56:15.217Z",
+  "last_updated": "2026-12-19T03:10:26.008Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T22:44:33.123Z",
@@ -1558,7 +1558,7 @@
       "staged_for_review": 2
     },
     "nats-io-nats.go-learnings.md": {
-      "processed_at": "2026-12-16T20:48:54.985Z",
+      "processed_at": "2026-12-19T03:10:24.486Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1653,7 +1653,7 @@
       "staged_for_review": 0
     },
     "iplug2-iplug2-learnings.md": {
-      "processed_at": "2026-12-15T18:58:06.320Z",
+      "processed_at": "2026-12-19T03:10:22.886Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2048,7 +2048,7 @@
       "staged_for_review": 0
     },
     "hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md": {
-      "processed_at": "2026-12-13T15:02:07.199Z",
+      "processed_at": "2026-12-19T03:10:22.139Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5073,7 +5073,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12021,
+  "total_dossiers_evaluated": 12024,
   "total_canonical_promoted": 1075,
-  "total_staged_for_review": 8875
+  "total_staged_for_review": 8877
 }

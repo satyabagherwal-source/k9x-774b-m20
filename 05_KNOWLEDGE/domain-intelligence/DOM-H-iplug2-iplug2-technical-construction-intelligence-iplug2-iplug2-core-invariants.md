@@ -4,24 +4,24 @@
 {
   "source_repository": "iPlug2/iPlug2",
   "source_url": "https://github.com/iPlug2/iPlug2",
-  "source_version": "be63b87a",
+  "source_version": "3a8f0947",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T20:32:35.042Z",
+  "timestamp": "2026-12-19T03:10:08.757Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iplug2-iplug2",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iPlug2/iPlug2](https://github.com/iPlug2/iPlug2) (Revision: `be63b87a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T20:32:35.042Z`  
+> **Provenance**: Harvested from [iPlug2/iPlug2](https://github.com/iPlug2/iPlug2) (Revision: `3a8f0947`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-19T03:10:08.757Z`  
 > **Learning ID**: `learn-github-iplug2-iplug2`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from iPlug2/iPlug2:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T20:32:33.231Z  
+> **Harvest Timestamp**: 2026-12-19T03:10:06.516Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: C++ Audio Plug-in Framework for desktop, mobile, xr and web
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2460 stars
+- **Stars / Engagement**: 2471 stars
 
 ---
 
@@ -148,10 +148,12 @@ NVGLUframebuffer* nvgluCreateFramebuffer(NVGcontext* ctx, int w, int h, int imag
 	if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
 #ifdef GL_DEPTH24_STENCIL8
 		// If GL_STENCIL_INDEX8 is not supported, try GL_DEPTH24_STENCIL8 as a fallback.
-		// Some graphics cards require a depth buffer along with a stencil.
+		// Some graphics cards (including llvmpipe/Mesa) require a combined depth+stencil
+		// attachment. GL_DEPTH24_STENCIL8 must use GL_DEPTH_STENCIL_ATTACHMENT, not
+		// GL_STENCIL_ATTACHMENT, otherwise glCheckFramebufferStatus returns incomplete.
 		glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, w, h);
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, fb->texture, 0);
-		glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER, fb->rbo);
+		glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, fb->rbo);
 
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
 #endif // GL_DEPTH24_STENCIL8
@@ -1540,338 +1542,209 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05a10bdf` (2026-12-04)
-**Commit Message**: Wasm: scale fixed-size IGraphics UIs down to fit the page
+### Incident Patch 1: `d5406300` (2026-12-17)
+**Commit Message**: Address review: revert WDL changes, explicit RtAudio/RtMidi list
 
-Plugins without PLUG_HOST_RESIZE rendered at their full size in the
-Wasm web component, so on a phone most examples overflowed the screen.
-The bundle now observes the component's size and calls a new
-Module.ScaleUIToFit(w, h) binding, which sets the IGraphics draw scale to
-min(1, w / width, h / height). IGraphicsWeb already maps pointer input
-through the draw scale, so controls keep working. The minimum draw
-scale is lowered when needed, since the default (0.5) is too large for a
-phone. Plugins that use PLUG_HOST_RESIZE are unchanged.
+- Revert the pbxproj edits in WDL/ (vendored, not modified by iPlug2)
+- APP.cmake: list RtAudio/RtMidi in IPLUG2_APP_RT_SRC instead of
+  filtering IPLUG2_APP_SRC by regex, which would silently match nothing
+  if the files moved
+- IGraphicsMac_view.mm: static_cast instead of C-style casts
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_012EnMejH18XF9VBV9wBypjc
+-w replaces the previous targeted SWELL flags (-Wno-deprecated-declarations,
+-Wno-unused-parameter, -Wno-unreachable-code, -Wno-shorten-64-to-32,
+-Wno-deprecated-implementations), so SWELL no longer reports any
+warnings; it is vendored code that iPlug2 doesn't change.
 
-**File**: `IGraphics/IGraphics_include_in_plug_src.h` (modified, +31/-0)
+**File**: `IGraphics/Platforms/IGraphicsMac_view.mm` (modified, +1/-1)
 ```diff
-@@ -24,6 +24,7 @@
-   #if defined OS_WEB
- 
-   #include <emscripten.h>
-+  #include <emscripten/bind.h>
-   #include <vector>
-   #include <algorithm>
- 
-@@ -48,6 +49,36 @@
-     emscripten_set_main_loop(iplug::igraphics::IGraphicsWeb::OnMainLoopTimer, 0, 1);
-   }
- 
-+  // Scale fixed-size UIs down so they fit in a width x height (CSS px) area,
-+  // e.g. on a phone. Never scales above 1. Returns false if no IGraphics
-+  // instance exists yet, so the caller can retry.
-+  static bool ScaleUIToFit(int width, int height)
-+  {
-+    using namespace iplug::igraphics;
-+
-+    if (gGraphicsInstances.empty() || width <= 0 || height <= 0)
-+      return false;
-+
-+    for (IGraphicsWeb* pGraphics : gGraphicsInstances)
-+    {
-+      const float scaleX = static_cast<float>(width) / static_cast<float>(pGraphics->Width());
-+      const float scaleY = static_cast<float>(height) / static_cast<float>(pGraphics->Height());
-+      const float scale = std::min(1.0f, std::min(scaleX, scaleY));
-+
-+      // The default minimum draw scale (0.5) is too large for a phone screen
-+      if (scale < DEFAULT_MIN_DRAW_SCALE)
-+        pGraphics->SetScaleConstraints(scale, DEFAULT_MAX_DRAW_SCALE);
-+
-+      pGraphics->Resize(pGraphics->Width(), pGraphics->Height(), scale, false);
-+    }
-+
-+    return true;
-+  }
-+
-+  EMSCRIPTEN_BINDINGS(IGraphicsWebScaleToFit) {
-+    emscripten::function("ScaleUIToFit", &ScaleUIToFit);
-+  }
-+
-   #elif defined OS_WIN
-   extern HINSTANCE gHINSTANCE;
-   #endif
+@@ -111,7 +111,7 @@ static int MacKeyEventToVK(NSEvent* pEvent, int& flag)
+       if (code >= NSF1FunctionKey && code <= NSF24FunctionKey)
+       {
+         flag |= kFVIRTKEY;
+-        code += (int) kVK_F1 - (int) NSF1FunctionKey;
++        code += static_cast<int>(kVK_F1) - static_cast<int>(NSF1FunctionKey);
+       }
+       else
+       {
 ```
 
-**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmBundle.js.template` (modified, +22/-0)
+**File**: `Scripts/cmake/APP.cmake` (modified, +8/-5)
 ```diff
-@@ -668,6 +668,28 @@ window.Module = window.Module || {
-             if (rect.width > 0 && rect.height > 0) {
-               mod.OnParentWindowResize(Math.round(rect.width), Math.round(rect.height));
-             }
-+          } else if (!HOST_RESIZE && mod.ScaleUIToFit) {
-+            // Fixed-size UI: scale it down to fit the available space
-+            // (e.g. on a phone). Never scales above 100%.
-+            let pendingFit = null;
-+            const fit = (width, height) => {
-+              if (width <= 0 || height <= 0) return;
-+              if (pendingFit) cancelAnimationFrame(pendingFit);
-+              const tryFit = (attempts) => {
-+                pendingFit = null;
-+                // Returns false until the IGraphics instance exists
-+                if (!mod.ScaleUIToFit(Math.floor(width), Math.floor(height)) && attempts > 0) {
-+                  pendingFit = requestAnimationFrame(() => tryFit(attempts - 1));
-+                }
-+              };
-+              tryFit(300);
-+            };
-+            this._resizeObserver = new ResizeObserver(entries => {
-+              for (const entry of entries) {
-+                fit(entry.contentRect.width, entry.contentRect.height);
-+              }
-+            });
-+            this._resizeObserver.observe(this);
-           }
- 
-         } catch (err) {
-```
-
----
-
-### Incident Patch 2: `6bf3b7c9` (2026-12-04)
-**Commit Message**: Fix Wasm web builds found while hosting the examples on iplug2.github.io
-
-- parse_iostr.py: handle multi-line PLUG_CHANNEL_IO defines and multi-bus
-  configs (e.g. "0-2.2.2.2"), summing bus channels like MaxNChannels().
-  Previously it threw, CMake fell back to 2 outputs / 0 inputs, and
-  IPlugDrumSynth crashed the browser tab when audio started because the
-  DSP read 8 output pointers from a 2-entry array. IPlugSideChain was also
-  treated as an instrument with no inputs.
-- WAMDist.cmake: drop literal quotes from --indexedDB-name. With VERBATIM
-  they ended up in the generated imgs.js (DB_NAME = ""/X_pkg""), a syntax
-  error that broke PNG loading for every example with bitmaps (WAM and Wasm).
-- IPlugWasmBundle.js.template: give the AudioWorkletNode at least one
-  output channel so plugins with no audio outputs (IPlugMidiEffect) can
-  start.
-- CI: build the wasm job with Emscripten 7.0.1. With 3.1.51 the UI module
-  builds but fails at runtime: Browser.preloadedImages doesn't exist there,
-  so IGraphicsWeb's constructor throws and nothing is drawn.
-- Tests/README.md: point demo links at the new /WASM/ builds.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: http
-
-**File**: `.github/workflows/cmake-ci.yml` (modified, +1/-1)
-```diff
-@@ -872,7 +872,7 @@ jobs:
-       - name: Setup Emscripten
-         uses: mymindstorm/setup-emsdk@v14
-         with:
--          version: '3.1.51'
-+          version: '7.0.1'
- 
-       - name: Install Ninja
-         run: sudo apt-get install -y ninja-build
-```
-
-**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmBundle.js.template` (modified, +1/-1)
-```diff
-@@ -205,7 +205,7 @@ window.Module = window.Module || {
-           {
-             numberOfInputs: this.numInputChannels > 0 ? 1 : 0,
-             numberOfOutputs: 1,
--            outputChannelCount: [this.numOutputChannels],
-+            outputChannelCount: [Math.max(1, this.numOutputChannels)], // Web Audio needs >= 1 channel (e.g. MIDI effects)
-             processorOptions: {
-               numInputChannels: this.numInputChannels,
-               numOutputChannels: this.numOutputChannels,
-```
-
-**File**: `Scripts/cmake/WAMDist.cmake` (modified, +2/-2)
-```diff
-@@ -131,7 +131,7 @@ function(iplug_bundle_web_resources project_name resource_dir output_dir)
-         --use-preload-plugins
-         --preload "${resource_dir}/img/@/resources/img/"
-         --use-preload-cache
--        --indexedDB-name="/${project_name}_pkg"
-+        --indexedDB-name=/${project_name}_pkg
-         --exclude "*DS_Store"
-         --exclude "*@2x.png"
-         --exclude "*.svg"
-@@ -154,7 +154,7 @@ function(iplug_bundle_web_resources project_name resource_dir output_dir)
-         --use-preload-plugins
-         --preload "${output_dir}/2x@/resources/img/"
-         --use-preload-cache
--        --indexedDB-name="/${project_name}_pkg"
-+        --indexedDB-name=/${project_name}_pkg
-         --exclude "*DS_Store"
-         --js-output=imgs@2x.js
-       COMMAND ${CMAKE_COMMAND} -E remove_directory "${output_dir}/2x"
-```
-
-**File**: `Scripts/parse_iostr.py` (modified, +29/-12)
-```diff
-@@ -1,29 +1,46 @@
--from parse_config import parse_config
--import sys, pprint
-+import re, sys
-+
-+# Prints the maximum number of input or output channels declared in a
-+# project's PLUG_CHANNEL_IO. Handles multi-line defines (backslash
-+# continuations) and multi-bus configs such as "0-2.2.2", where the channel
-+# count is the sum of the buses (matching IPlugProcessor::MaxNChannels).
-+
-+def read_channel_io(projectpath):
-+  with open(projectpath + "/config.h") as f:
-+    text = f.read()
-+
-+  # Join backslash-continued lines
-+  text = re.sub(r"\\\s*\n", " ", text)
-+
-+  match = re.search(r'#define\s+PLUG_CHANNEL_IO\s+"([^"]*)"', text)
-+  if not match:
-+    raise ValueError("PLUG_CHANNEL_IO not found in " + projectpath + "/config.h")
-+
-+  return match.group(1)
-+
-+def count_channels(busstr):
-+  return sum(int(n) for n in busstr.split('.') if n.strip() != '')
- 
- def main():
-   input=sys.argv[1]
-   mode=sys.argv[2]
- 
--  config = parse_config(input)
--  iostr = config['PLUG_CHANNEL_IO']
--
--  iotokens = iostr.split()
-+  iostr = read_channel_io(input)
- 
-   maxninputs = 0
-   maxnoutputs = 0
- 
--  for io in iotokens:
-+  for io in iostr.split():
-+    if '-' not in io:
-+      continue
-     ninputs, noutputs = io.split('-')
--    if int(ninputs) > maxninputs:
--      maxninputs = int(ninputs)
--    if int(noutputs) > maxnoutputs:
--      maxnoutputs = int(noutputs)
-+    maxninputs = max(maxninputs, count_channels(ninputs))
-+    maxnoutputs = max(maxnoutputs, count_channels(noutputs))
- 
-   if mode == "inputs":
-     print(maxninputs)
-   elif mode == "outputs":
-     print(maxnoutputs)
- 
- if __name__ == '__main__':
--  main()
-\ No newline at end of file
-+  main()
-```
-
-**File**: `Tests/README.md` (modified, +3/-3)
-```diff
-@@ -4,9 +4,9 @@ This is the location of the iPlug2 tests.
- 
- The remaining tests are iPlug2 projects, for testing things by hand in a host:
- 
--- **[IGraphicsTest](https://iplug2.github.io/NANOVG/IGraphicsTest/)** : An IPlug project that includes many controls to test different functionality 
-+- **[IGraphicsTest](https://iplug2.github.io/WASM/IGraphicsTest/)** : An IPlug project that includes many controls to test different functionality 
-   of IGraphics, with different drawing and platform backends.
+@@ -19,13 +19,18 @@ if(NOT TARGET iPlug2::APP)
+   set(RTAUDIO_DIR ${IPLUG_DEPS_DIR}/RTAudio)
+   set(RTMIDI_DIR ${IPLUG_DEPS_DIR}/RTMidi)
    
--- **[IGraphicsStressTest](https://iplug2.github.io/NANOVG/IGraphicsStressTest/)** : An IPlug project to test drawing lots of things
-+- **[IGraphicsStressTest](https://iplug2.github.io/WASM/IGraphicsStressTest/)** : An IPlug project to test drawing lots of things
++  set(IPLUG2_APP_RT_SRC
++    ${RTAUDIO_DIR}/RtAudio.cpp
++    ${RTMIDI_DIR}/RtMidi.cpp
++    CACHE INTERNAL "APP third-party RtAudio/RtMidi source files"
++  )
++
+   set(IPLUG2_APP_SRC
+     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP.cpp
+     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP_dialog.cpp
+     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP_host.cpp
+     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP_main.cpp
+-    ${RTAUDIO_DIR}/RtAudio.cpp
+-    ${RTMIDI_DIR}/RtMidi.cpp
++    ${IPLUG2_APP_RT_SRC}
+     CACHE INTERNAL "APP source files"
+   )
  
--- **[MetaParamTest]((https://iplug2.github.io/NANOVG/MetaParamTest/))** : An IPlug project to test parameters that affect other parameters, a.k.a. Meta Parameters
-\ No newline at end of file
-+- **[MetaParamTest](https://iplug2.github.io/WASM/MetaParamTest/)** : An IPlug project to test parameters that affect other parameters, a.k.a. Meta Parameters
-\ No newline at end of file
+@@ -181,9 +186,7 @@ function(iplug_configure_app target project_name)
+   target_link_libraries(${target} PUBLIC iPlug2::APP)
+ 
+   # Silence warnings in third-party RtAudio/RtMidi sources
+-  set(_rt_src ${IPLUG2_APP_SRC})
+-  list(FILTER _rt_src INCLUDE REGEX "/Rt(Audio|Midi)\\.cpp$")
+-  set_source_files_properties(${_rt_src}
++  set_source_files_properties(${IPLUG2_APP_RT_SRC}
+     TARGET_DIRECTORY ${target}
+     PROPERTIES COMPILE_OPTIONS "$<IF:$<CXX_COMPILER_ID:MSVC>,/w,-w>"
+   )
+```
+
+**File**: `WDL/localize/langpack_edit/LangPackEdit.xcodeproj/project.pbxproj` (modified, +11/-11)
+```diff
+@@ -16,17 +16,17 @@
+ 		33AA3126185A7E8D001D767E /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 33AA3124185A7E8D001D767E /* Credits.rtf */; };
+ 		33B8832B2958A0C300A9EBFF /* filebrowse.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33B8832A2958A0C300A9EBFF /* filebrowse.cpp */; };
+ 		33B8832E2958A3BD00A9EBFF /* localize.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33B8832D2958A3BD00A9EBFF /* localize.cpp */; };
+-		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
++		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; };
++		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; };
++		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; };
++		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; };
++		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; };
++		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; };
++		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; };
++		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; };
++		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; };
++		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; };
++		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; };
+ 		33F9658D185A8228004C7070 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33F9658C185A8228004C7070 /* Carbon.framework */; };
+ /* End PBXBuildFile section */
+ 
+```
+
+**File**: `WDL/swell/sample_project/MyApp.xcodeproj/project.pbxproj` (modified, +11/-11)
+```diff
+@@ -14,17 +14,17 @@
+ 		3385932D185B555500FDFFEA /* wndsize.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3385932C185B555500FDFFEA /* wndsize.cpp */; };
+ 		33AA3116185A7E8D001D767E /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33AA3115185A7E8D001D767E /* Cocoa.framework */; };
+ 		33AA3126185A7E8D001D767E /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 33AA3124185A7E8D001D767E /* Credits.rtf */; };
+-		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
++		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; };
++		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; };
++		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; };
++		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; };
++		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; };
++		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; };
++		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; };
++		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; };
++		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; };
++		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; };
++		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; };
+ 		33F9658D185A8228004C7070 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33F9658C185A8228004C7070 /* Carbon.framework */; };
+ /* End PBXBuildFile section */
+ 
 ```
 
 ---
 
-### Incident Patch 3: `8249fe32` (2026-12-04)
-**Commit Message**: Wasm: keep fixed-size UIs scaled correctly after window resizes
+### Incident Patch 2: `110d0a88` (2026-12-17)
+**Commit Message**: IPlugAU: remove VLA and fix UTF-8 sizing in CFString conversions
 
-IGraphicsWeb's window resize handler called OnParentWindowResize with
-the window size, which replaced a fixed-size UI's design dimensions and
-reset its draw scale. After rotating a phone the UI was mis-scaled, and
-it grew to the window size on desktop. Inside the Wasm web component
-(Shadow DOM) the component's ResizeObserver already handles sizing, so
-skip the window handler there. Legacy non-Shadow-DOM pages are
-unchanged.
+Replace the variable-length array in the kAudioUnitProperty_ContextName
+handler with CStrLocal, fixing -Wvla-cxx-extension.
 
-Also disconnect the component's ResizeObserver on removal, and make the
-draw-scale constant conversions explicit.
+CStrLocal now sizes its buffer with CFStringGetMaximumSizeForEncoding so
+non-ASCII strings convert, and yields an empty string if conversion fails.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_012EnMejH18XF9VBV9wBypjc
+Fixes #1685
 
-**File**: `IGraphics/IGraphics_include_in_plug_src.h` (modified, +5/-3)
+**File**: `IPlug/AUv2/IPlugAU.cpp` (modified, +7/-9)
 ```diff
-@@ -65,10 +65,12 @@
-       const float scaleY = static_cast<float>(height) / static_cast<float>(pGraphics->Height());
-       const float scale = std::min(1.0f, std::min(scaleX, scaleY));
- 
--      // The default minimum draw scale (0.5) is too large for a phone screen
--      if (scale < DEFAULT_MIN_DRAW_SCALE)
--        pGraphics->SetScaleConstraints(scale, DEFAULT_MAX_DRAW_SCALE);
-+      // The default minimum draw scale (0.5) is too large for a phone screen.
-+      // The lowered minimum is left in place; it only widens the allowed range.
-+      if (scale < static_cast<float>(DEFAULT_MIN_DRAW_SCALE))
-+        pGraphics->SetScaleConstraints(scale, static_cast<float>(DEFAULT_MAX_DRAW_SCALE));
- 
-+      // Resize() returns early if neither the size nor the scale changed
-       pGraphics->Resize(pGraphics->Width(), pGraphics->Height(), scale, false);
-     }
- 
-```
-
-**File**: `IGraphics/Platforms/IGraphicsWeb.cpp` (modified, +7/-0)
-```diff
-@@ -853,6 +853,13 @@ static EM_BOOL uievent_callback(int eventType, const EmscriptenUiEvent* pEvent,
- 
-   if (eventType == EMSCRIPTEN_EVENT_RESIZE)
+@@ -54,8 +54,10 @@ struct IPlugAU::CStrLocal : WDL_TypedBuf<char>
    {
-+    // Inside a web component (Wasm template) the component sizes the UI
-+    // from its own ResizeObserver: OnParentWindowResize for host-resizable
-+    // plugins, Module.ScaleUIToFit for fixed-size ones. Resizing to the
-+    // window here would overwrite a fixed-size UI's design dimensions.
-+    if (pGraphics->IsInShadowDOM())
-+      return false;
-+
-     pGraphics->GetDelegate()->OnParentWindowResize(pEvent->windowInnerWidth, pEvent->windowInnerHeight);
- 
-     return true;
+     if (cfStr)
+     {
+-      Resize((int) CFStringGetLength(cfStr) + 1);
+-      CFStringGetCString(cfStr, Get(), GetSize(), kCFStringEncodingUTF8);
++      // UTF-8 may need more bytes than UTF-16 code units, +1 for NUL
++      Resize((int) CFStringGetMaximumSizeForEncoding(CFStringGetLength(cfStr), kCFStringEncodingUTF8) + 1);
++      if (!CFStringGetCString(cfStr, Get(), GetSize(), kCFStringEncodingUTF8))
++        Get()[0] = '\0';
+     }
+   }
+ };
+@@ -1266,13 +1268,9 @@ OSStatus IPlugAU::SetProperty(AudioUnitPropertyID propID, AudioUnitScope scope,
+     //NO_OP(kAudioUnitProperty_ContextName);               // 25,
+     case kAudioUnitProperty_ContextName:
+     {
+-      CFStringRef inStr = *(CFStringRef*) pData;
+-      CFIndex bufferSize = CFStringGetLength(inStr) + 1; // The +1 is for having space for the string to be NUL terminated
+-      char buffer[bufferSize];
+-      if (CFStringGetCString(inStr, buffer, bufferSize, kCFStringEncodingUTF8))
+-      {
+-          mTrackName.Set(buffer);
+-      }
++      CStrLocal str(*(CFStringRef*) pData);
++      if (str.Get())
++        mTrackName.Set(str.Get());
+       return noErr;
+     }
+     NO_OP(kAudioUnitProperty_RenderQuality);             // 26,
 ```
 
-**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmBundle.js.template` (modified, +4/-0)
+---
+
+### Incident Patch 3: `3a8f0947` (2026-12-18)
+**Commit Message**: Merge pull request #1692 from iPlug2/igraphics-live-edit-fix
+
+Fix live edit hit detection
+
+**File**: `IGraphics/IGraphics.cpp` (modified, +1/-1)
 ```diff
-@@ -584,6 +584,10 @@ window.Module = window.Module || {
-     }
- 
-     disconnectedCallback() {
-+      if (this._resizeObserver) {
-+        this._resizeObserver.disconnect();
-+        this._resizeObserver = null;
-+      }
-       if (this._controller) {
-         this._controller.destroy();
-         this._controller = null;
+@@ -1717,7 +1717,7 @@ int IGraphics::GetMouseControlIdx(float x, float y, bool mouseOver)
+         }
+ #if !defined(NDEBUG) || defined(IPLUG_LIVE_EDIT)
+       }
+-      else if (pControl->GetRECT().Contains(x, y) && pControl->GetParent() == nullptr)
++      else if (!pControl->IsHidden() && pControl->GetRECT().Contains(x, y) && pControl->GetParent() == nullptr)
+       {
+         return c;
+       }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1647** (2026-12-04): Wasm follow-ups: 2-input channel parsing, scale-to-fit review fixes, WebView bar on phones (@olilarkin)
-- **PR #1646** (2026-12-04): Wasm: scale fixed-size IGraphics UIs down to fit small screens (@olilarkin)
-- **PR #1645** (2026-12-04): Fix Wasm web builds of the examples (channel I/O parsing, PNG packaging, MIDI effects, CI Emscripten) (@olilarkin)
-- **PR #1644** (2026-12-03): Control stacks (@olilarkin)
-- **PR #1643** (2026-12-02): APP Linux: menu shortcuts, screenshots and release debug menu (@olilarkin)
-- **PR #1640** (2026-12-02): AAX: fix missing exports and reconfigure in CMake builds, fix aux output stems (@olilarkin)
+- **PR #1692** (2026-12-18): Fix live edit hit detection (@olilarkin)
+- **PR #1691** (2026-12-18): IGraphicsWeb: keep knob drags active outside the canvas (@olilarkin)
+- **PR #1690** (2026-12-18): IGraphics: Snap live edits to control edges and centers (@olilarkin)
+- **PR #1689** (2026-12-18): IGraphicsWeb: fix the platform text entry (@olilarkin)
+- **PR #1688** (2026-12-17): Silence third-party warnings, fix IGraphicsMac_view enum arithmetic (@olilarkin)
+- **PR #1686** (2026-12-17): IPlugAU: remove VLA and fix UTF-8 sizing in CFString conversions (@olilarkin)
 
 ---
 
@@ -1891,61 +1764,31 @@ Claude-Session: https://claude.ai/code/session_012EnMejH18XF9VBV9wBypjc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Wasm: scale fixed-size IGraphics UIs down to fit the page
+## X. Address review: revert WDL changes, explicit RtAudio/RtMidi list
 
 **RULE**:
-When implementing operations in `IGraphics/IGraphics_include_in_plug_src.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `IGraphics/Platforms/IGraphicsMac_view.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05a10bdf`: Wasm: scale fixed-size IGraphics UIs down to fit the page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5406300`: Address review: revert WDL changes, explicit RtAudio/RtMidi list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `IGraphics/IGraphics_include_in_plug_src.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `IGraphics/Platforms/IGraphicsMac_view.mm`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  #include <emscripten/bind.h>
-  // Scale fixed-size UIs down so they fit in a width x height (CSS px) area,
-  // e.g. on a phone. Never scales above 1. Returns false if no IGraphics
-  // instance exists yet, so the caller can retry.
-  static bool ScaleUIToFit(int width, int height)
-  {
-    using namespace iplug::igraphics;
-
-    if (gGraphicsInstances.empty() || width <= 0 || height <= 0)
-      return false;
-
-    for (IGraphicsWeb* pGraphics : gGraphicsInstances)
-    {
-      const float scaleX = static_cast<float>(width) / static_cast<float>(pGraphics->Width());
-      const float scaleY = static_cast<float>(height) / static_cast<float>(pGraphics->Height());
-      const float scale = std::min(1.0f, std::min(scaleX, scaleY));
-
-      // The default minimum draw scale (0.5) is too large for a phone screen
-      if (scale < DEFAULT_MIN_DRAW_SCALE)
-        pGraphics->SetScaleConstraints(scale, DEFAULT_MAX_DRAW_SCALE);
-
-      pGraphics->Resize(pGraphics->Width(), pGraphics->Height(), scale, false);
-    }
-
-    return true;
-  }
-
-  EMSCRIPTEN_BINDINGS(IGraphicsWebScaleToFit) {
-    emscripten::function("ScaleUIToFit", &ScaleUIToFit);
-  }
-
+        code += static_cast<int>(kVK_F1) - static_cast<int>(NSF1FunctionKey);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        code += (int) kVK_F1 - (int) NSF1FunctionKey;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05a10bdf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5406300` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

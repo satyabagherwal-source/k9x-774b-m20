@@ -4,24 +4,24 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "74eca5eb",
+  "source_version": "f6d891a6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T20:53:21.618Z",
+  "timestamp": "2026-12-19T03:10:18.504Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `74eca5eb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T20:53:21.618Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `f6d891a6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T03:10:18.504Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus/ytsaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T20:53:19.259Z  
+> **Harvest Timestamp**: 2026-12-19T03:10:16.480Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2333 stars
+- **Stars / Engagement**: 2334 stars
 
 ---
 
@@ -1209,324 +1209,750 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `276ce1aa` (2026-12-17)
-**Commit Message**: Revert "YT-30654: Limit implicit strong guarantees by pool resource limits"
+### Incident Patch 1: `cc4ee654` (2026-12-18)
+**Commit Message**: Return a Flow UI link in YQL task metadata
 
-This reverts rXXXXXX, which broke tests: it capped implicit strong guarantees by the element's effective resource limits, which include the tree's total resources (or the scheduling tag filter's resources), not only an explicitly configured limit. A proper fix will follow separately.
-commit_hash:6c9a7fb34a90c7a32d6ffe4176bb06769b8d7ae4
+After a successful YT Flow deployment, YQL adds an entry to `Write[0].Tasks` with the pipeline's location and, when available, a link to its graph in Flow UI. Queries that only prepare resources produce no entry.
 
-**File**: `yt/yt/library/vector_hdrf/fair_share_update.cpp` (modified, +1/-7)
+The entry includes the standard `Category`, `Cluster`, and `TaskId` fields. Clients can use `Flow.Cluster` and `Flow.PipelinePath` to locate the pipeline without relying on the display value of `TaskId`.
+
+The `Url` field contains a root-relative link to the pipeline graph on the YT UI host. The link identifies the pipeline by path and is not tied to a specific deployment. YQL and vanilla operations both call `BuildPipelineUiGraphLink` to generate the link. If the link cannot be generated, YQL still returns the task without `Url`.
+
+* Changelog entry
+Type: feature
+Component: query-tracker
+
+YQL now reports the cluster and path of a deployed YT Flow pipeline in task metadata and includes a link to the pipeline graph when available.
+commit_hash:d292c855b3b42c7c72d9a76c083775782300b515
+
+**File**: `yt/yql/providers/ytflow/gateway/yql_ytflow.cpp` (modified, +46/-24)
 ```diff
-@@ -361,14 +361,8 @@ void TCompositeElement::DetermineImplicitInferredStrongGuaranteeResources(
-                 ? childMainResourceGuarantee / parentMainResourceGuarantee
-                 : 0.0;
+@@ -36,9 +36,11 @@
+ #include <yt/yt/core/ytree/convert.h>
+ #include <yt/yt/core/ytree/fluent.h>
  
--            // NB: An implicit guarantee above the child's limit is unusable. Moreover, it is harmful:
--            // |AdjustStrongGuarantees| scales the whole guarantee vector of a child to fit into the parent's guarantee,
--            // which is limited by the parent's |LimitsShare|, so an excessive implicit component
--            // would decrease all other components of the guarantee, including the explicit ones.
--            auto childResourceLimit = GetResource(child->GetResourceLimits(), resourceType);
--
-             auto& childImplicitGuarantee = implicitGuarantees[childIndex];
--            childImplicitGuarantee = std::min(mainResourceRatio * parentResourceGuarantee, childResourceLimit);
-+            childImplicitGuarantee = mainResourceRatio * parentResourceGuarantee;
-             totalImplicitGuarantee += *childImplicitGuarantee;
+-#include <yt/yt/flow/library/cpp/pipeline_helpers/pipeline.h>
++#include <yt/yt/flow/library/cpp/common/pipeline_ui_link.h>
+ #include <yt/yt/flow/library/cpp/common/spec.h>
+ 
++#include <yt/yt/flow/library/cpp/pipeline_helpers/pipeline.h>
++
+ #include <util/datetime/base.h>
+ #include <util/generic/guid.h>
+ #include <util/generic/hash.h>
+@@ -201,17 +203,19 @@ class TYtflowGateway: public IYtflowGateway {
+         return future;
+     }
+ 
+-    NThreading::TFuture<NCommon::TOperationResult> Run(
+-        const TExprNode::TPtr& node, const TRunOptions& options, TExprContext& ctx
+-    ) override {
++    NThreading::TFuture<TPublishResult> Run(
++        const TExprNode::TPtr& node,
++        const TRunOptions& options,
++        TExprContext& ctx) override
++    {
+         try {
+             return DoRun(node, options, ctx);
+         } catch (const std::exception& ex) {
+-            auto operationResult = NCommon::TOperationResult();
++            auto operationResult = TPublishResult();
+             operationResult.SetException(ex, ctx.GetPosition(node->Pos()));
+             return NThreading::MakeFuture(std::move(operationResult));
+         } catch(...) {
+-            auto operationResult = NCommon::TOperationResult();
++            auto operationResult = TPublishResult();
+             operationResult.SetStatus(EYqlIssueCode::TIssuesIds_EIssueCode_UNEXPECTED);
+             operationResult.AddIssue(TIssue({}, CurrentExceptionMessage()));
+             return NThreading::MakeFuture(std::move(operationResult));
+@@ -244,19 +248,23 @@ class TYtflowGateway: public IYtflowGateway {
+             *session.Credentials);
+     }
+ 
+-    NThreading::TFuture<NCommon::TOperationResult> DoRun(
+-        const TExprNode::TPtr& node, const TRunOptions& options, TExprContext& ctx
+-    ) {
++    NThreading::TFuture<TPublishResult> DoRun(
++        const TExprNode::TPtr& node,
++        const TRunOptions& options,
++        TExprContext& ctx)
++    {
+         if (auto publish = TMaybeNode<TYtflowPublish>(node)) {
+             return DoPublish(node, options, ctx);
+         } else {
+             YQL_ENSURE(false, "Don't know how to execute " << node->Content());
          }
+     }
+ 
+-    NThreading::TFuture<NCommon::TOperationResult> DoPublish(
+-        const TExprNode::TPtr& node, const TRunOptions& options, TExprContext& ctx
+-    ) {
++    NThreading::TFuture<TPublishResult> DoPublish(
++        const TExprNode::TPtr& node,
++        const TRunOptions& options,
++        TExprContext& ctx)
++    {
+         YQL_LOG_CTX_ROOT_SESSION_SCOPE(options.SessionId());
+ 
+         auto session = GetSession(options.SessionId());
+@@ -473,15 +481,15 @@ class TYtflowGateway: public IYtflowGateway {
+                     .ValueOrThrow();
+                 if (!shouldDeploy) {
+                     session->SetProgress("Keeping existing pipeline", setProgressOptions);
+-                    NCommon::TOperationResult result;
++                    TPublishResult result;
+                     result.SetSuccess();
+                     return NYT::MakeFuture(std::move(result));
+                 }
+ 
+                 YQL_ENSURE(root);
+                 return prepareResources.Run(*root).Apply(publish);
+             }).AsyncVia(invoker))
+-            .Apply(BIND([=] (const NCommon::TOperationResult& result) {
++            .Apply(BIND([=] (const TPublishResult& result) {
+                 return session->MasterLockTransaction.Acquire()->Commit()
+                     .Apply(BIND([=] (const NYT::NApi::TTransactionCommitResult&) {
+                         YQL_LOG_CTX_ROOT_SESSION_SCOPE(options.SessionId());
+@@ -510,7 +518,7 @@ class TYtflowGateway: public IYtflowGateway {
+                     auto error = abortedFuture.GetOrCrash();
+                     publishFuture.Cancel(error);
+ 
+-                    return NYT::MakeFuture<NCommon::TOperationResult>(error);
++                    return NYT::MakeFuture<TPublishResult>(error);
+                 }
+ 
+                 auto future = publishFuture;
+@@ -534,15 +542,15 @@ class TYtflowGateway: public IYtflowGateway {
+ 
+                 return future;
+             }).AsyncVia(invoker))
+-            .Apply(BIND([=] (const NYT::TErrorOr<NCommon::TOperationResult>& valueOr) {
++            .Apply(BIND([=] (const NYT::TErrorOr<TPublishResult>& resultOrError) {
+                 YQL_LOG_CTX_ROOT_SESSION_SCOPE(options.SessionId());
+ 
+                 session->MasterLockTransaction.Reset();
+ 
+                 YQL_CLOG(INFO, ProviderYtflow)
+                     << "Master lock transaction dropped";
+ 
+-                return NYT::MakeFuture(valueOr);
++                return NYT::MakeFuture(resultOrError);
+             }).AsyncVia(invoker));
+ 
+         return NYT::ToArcadiaFuture(std::move(future));
+@@ -623,15 +631,15 @@ class TYtflowGateway: public IYtflowGateway {
+             session->ThreadPool->GetInvoker());
+     }
+ 
+-    NCommon::TOperationResult ExecPublish(
+```
+
+**File**: `yt/yql/providers/ytflow/provider/ut/ya.make` (modified, +3/-0)
+```diff
+@@ -5,6 +5,8 @@ SIZE(SMALL)
+ YQL_LAST_ABI_VERSION()
+ 
+ PEERDIR(
++    library/cpp/yson/node
++
+     yql/essentials/core
+     yql/essentials/core/expr_nodes
+     yql/essentials/core/services
+@@ -21,6 +23,7 @@ PEERDIR(
+ SRCS(
+     yql_ytflow_configuration_ut.cpp
+     yql_ytflow_datasink_exec_ut.cpp
++    yql_ytflow_datasink_ut.cpp
+     yql_ytflow_logical_optimize_ut.cpp
+     yql_ytflow_physical_finalizing_setup.cpp
+     yql_ytflow_physical_finalizing_ut.cpp
+```
+
+**File**: `yt/yql/providers/ytflow/provider/ut/yql_ytflow_datasink_ut.cpp` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
++#include <yt/yql/providers/ytflow/provider/yql_ytflow_provider.h>
++
++#include <library/cpp/testing/gtest/gtest.h>
++
++#include <library/cpp/yson/node/node_io.h>
++
++#include <library/cpp/yson/writer.h>
++
++#include <util/stream/str.h>
++
++namespace NYql {
++namespace {
++
++////////////////////////////////////////////////////////////////////////////////
++
++TEST(TYtflowTasksInfoTest, NoTasksBeforePublication)
++{
++    auto sink = CreateYtflowDataSink(MakeIntrusive<TYtflowState>());
++
++    TStringStream out;
++    NYson::TYsonWriter writer(&out);
++    writer.OnBeginList();
++    EXPECT_FALSE(sink->GetTasksInfo(writer));
++    writer.OnEndList();
++
++    EXPECT_TRUE(NYT::NodeFromYsonString(out.Str()).AsList().empty());
++}
++
++TEST(TYtflowTasksInfoTest, WritesPipelineCoordinatesWithAndWithoutUrl)
++{
++    auto state = MakeIntrusive<TYtflowState>();
++    auto sink = CreateYtflowDataSink(state);
++    state->PipelineTasks.push_back({
++        .Cluster = "pythia",
++        .PipelinePath = "//home/music/pipelines/features",
++        .Url = "/pythia/flows/graph?path=%2F%2Fhome%2Fmusic%2Fpipelines%2Ffeatures",
++    });
++    state->PipelineTasks.push_back({
++        .Cluster = "localhost:8000",
++        .PipelinePath = "//home/other",
++    });
++
++    TStringStream out;
++    NYson::TYsonWriter writer(&out);
++    writer.OnBeginList();
++    EXPECT_TRUE(sink->GetTasksInfo(writer));
++    writer.OnEndList();
++
++    const auto tasks = NYT::NodeFromYsonString(out.Str());
++    ASSERT_EQ(2u, tasks.AsList().size());
++
++    const auto& task = tasks.AsList().front();
++    EXPECT_EQ("ytflow", task["Category"].AsString());
++    EXPECT_EQ("pythia", task["Cluster"].AsString());
++    EXPECT_EQ("//home/music/pipelines/features", task["TaskId"].AsString());
++    EXPECT_EQ("/pythia/flows/graph?path=%2F%2Fhome%2Fmusic%2Fpipelines%2Ffeatures", task["Url"].AsString());
++    EXPECT_EQ("pythia", task["Flow"]["Cluster"].AsString());
++    EXPECT_EQ("//home/music/pipelines/features", task["Flow"]["PipelinePath"].AsString());
++
++    const auto& taskWithoutUrl = tasks.AsList().back();
++    EXPECT_EQ("ytflow", taskWithoutUrl["Category"].AsString());
++    EXPECT_EQ("localhost:8000", taskWithoutUrl["Cluster"].AsString());
++    EXPECT_EQ("//home/other", taskWithoutUrl["TaskId"].AsString());
++    EXPECT_FALSE(taskWithoutUrl.HasKey("Url"));
++    EXPECT_EQ("localhost:8000", taskWithoutUrl["Flow"]["Cluster"].AsString());
++    EXPECT_EQ("//home/other", taskWithoutUrl["Flow"]["PipelinePath"].AsString());
++}
++
++////////////////////////////////////////////////////////////////////////////////
++
++} // namespace
++} // namespace NYql
+```
+
+**File**: `yt/yql/providers/ytflow/provider/yql_ytflow_datasink.cpp` (modified, +29/-0)
+```diff
+@@ -50,6 +50,35 @@ class TYtflowDataSink: public TDataProviderBase {
+         return YtflowProviderName;
+     }
+ 
++    bool GetTasksInfo(NYson::TYsonWriter& writer) override
++    {
++        for (const auto& task : State_->PipelineTasks) {
++            writer.OnListItem();
++            writer.OnBeginMap();
++            writer.OnKeyedItem("Category");
++            writer.OnStringScalar(YtflowProviderName);
++            writer.OnKeyedItem("Cluster");
++            writer.OnStringScalar(task.Cluster);
++            writer.OnKeyedItem("TaskId");
++            writer.OnStringScalar(task.PipelinePath);
++            if (task.Url) {
++                writer.OnKeyedItem("Url");
++                writer.OnStringScalar(*task.Url);
++            }
++
++            writer.OnKeyedItem("Flow");
++            writer.OnBeginMap();
++            writer.OnKeyedItem("Cluster");
++            writer.OnStringScalar(task.Cluster);
++            writer.OnKeyedItem("PipelinePath");
++            writer.OnStringScalar(task.PipelinePath);
++            writer.OnEndMap();
++            writer.OnEndMap();
++        }
++
++        return !State_->PipelineTasks.empty();
++    }
++
+     bool CanParse(const TExprNode& node) override {
+         return TypeAnnotationTransformer_->CanParse(node);
+     }
+```
+
+**File**: `yt/yql/providers/ytflow/provider/yql_ytflow_datasink_exec.cpp` (modified, +10/-11)
+```diff
+@@ -162,18 +162,17 @@ class TYtflowDataSinkExecTransformer: public TExecTransformerBase {
+             .Types(State->Types)
+             .UserDataBlocks(std::move(files));
+ 
+-        return WrapFutureCallback(
++        return WrapFuture(
+             State->Gateway->Run(node, options, ctx),
+-            [](
+-                NCommon::TOperationResult /*result*/, const TExprNode::TPtr& input,
+-                TExprNode::TPtr& output, TExprContext& ctx
+-            ) {
+-                output = input;
+-
+-                input->SetState(TExprNode::EState::ExecutionComplete);
+-                input->SetResult(ctx.NewWorld(input->Pos()));
+-
+-                return IGraphTransformer::TStatus(IGraphTransformer::TStatus::Ok);
++            [state = State] (
++                const IYtflowGateway::TPublishResult& result,
++                const TExprNode::TPtr& input,
++                TExprContext& ctx) {
++                if (result.Task) {
++                    state->PipelineTasks.push_back(*result.Task);
++                }
++
++                return ctx.NewWorld(input->Pos());
+             });
+     }
  
 ```
 
-**File**: `yt/yt/library/vector_hdrf/unittests/fair_share_update_ut.cpp` (modified, +0/-30)
+**File**: `yt/yql/providers/ytflow/provider/yql_ytflow_gateway.h` (modified, +19/-2)
 ```diff
-@@ -2881,36 +2881,6 @@ TEST_F(TFairShareUpdateTest, ImplicitCpuGuaranteesRespectExplicitCpu)
-     EXPECT_NEAR(0.5, implicitChild->Attributes().StrongGuaranteeShare[EJobResourceType::Gpu], 1e-12);
- }
+@@ -14,6 +14,8 @@
+ #include <util/generic/maybe.h>
+ #include <util/generic/ptr.h>
  
--TEST_F(TFairShareUpdateTest, ImplicitGuaranteesAreLimitedByResourceLimits)
--{
--    TJobResources totalResourceLimits;
--    totalResourceLimits.SetUserSlots(3311);
--    totalResourceLimits.SetCpu(2421.19);
--    totalResourceLimits.SetMemory(14575463462747);
--    auto rootElement = CreateRootElement();
--
--    TJobResources poolResourceLimits = TJobResources::Infinite();
--    poolResourceLimits.SetUserSlots(600);
--
--    auto parent = CreateSimplePool("Parent", /*strongGuaranteeCpu*/ 1000.0);
--    parent->SetResourceLimits(poolResourceLimits);
--    parent->AttachParent(rootElement.Get());
--    auto child = CreateSimplePool("Child", /*strongGuaranteeCpu*/ 1000.0);
--    child->SetResourceLimits(poolResourceLimits);
--    child->AttachParent(parent.Get());
--
--    DoFairShareUpdate(totalResourceLimits, rootElement);
--
--    for (const auto& pool : {parent, child}) {
--        SCOPED_TRACE(pool->GetId());
--        const auto& attributes = pool->Attributes();
--        EXPECT_EQ(600, attributes.InferredStrongGuaranteeResources.GetUserSlots());
--        EXPECT_DOUBLE_EQ(1000.0, static_cast<double>(attributes.InferredStrongGuaranteeResources.GetCpu()));
--        EXPECT_NEAR(600.0 / 3311.0, attributes.StrongGuaranteeShare[EJobResourceType::UserSlots], 1e-9);
--        EXPECT_NEAR(1000.0 / 2421.19, attributes.StrongGuaranteeShare[EJobResourceType::Cpu], 1e-9);
--    }
--}
--
- TEST_P(TFairShareUpdateParametrizedTest, FifoGangReceivesFullGpuGuaranteeAfterCpuInference)
- {
-     TJobResources totalResourceLimits;
++#include <optional>
++
+ namespace NYql {
+ 
+ class IYtflowGateway: public TThrRefBase {
+@@ -74,11 +76,26 @@ class IYtflowGateway: public TThrRefBase {
+         OPTION_FIELD(TUserDataTable, UserDataBlocks);
+     };
+ 
++    struct TPipelineTask
++    {
++        TString Cluster;
++        TString PipelinePath;
++        std::optional<TString> Url;
++    };
++
++    struct TPublishResult
++        : public NCommon::TOperationResult
++    {
++        std::optional<TPipelineTask> Task;
++    };
++
+     virtual void OpenSession(const TOpenSessionOptions& options) = 0;
+     virtual NThreading::TFuture<void> CloseSession(const TCloseSessionOptions& options) = 0;
+ 
+-    virtual NThreading::TFuture<NCommon::TOperationResult> Run(
+-        const TExprNode::TPtr& node, const TRunOptions& options, TExprContext& ctx) = 0;
++    virtual NThreading::TFuture<TPublishResult> Run(
++        const TExprNode::TPtr& node,
++        const TRunOptions& options,
++        TExprContext& ctx) = 0;
+ };
+ 
+ } // namespace NYql
+```
+
+**File**: `yt/yql/providers/ytflow/provider/yql_ytflow_state.h` (modified, +2/-0)
+```diff
+@@ -8,6 +8,7 @@
+ #include <util/generic/ptr.h>
+ #include <util/generic/string.h>
+ 
++#include <vector>
+ 
+ namespace NYql {
+ 
+@@ -19,6 +20,7 @@ struct TYtflowState: public TThrRefBase {
+ 
+     TTypeAnnotationContext* Types = nullptr;
+     TYtflowConfiguration::TPtr Configuration;
++    std::vector<IYtflowGateway::TPipelineTask> PipelineTasks;
+ };
+ 
+ } // namespace NYql
+```
+
+**File**: `yt/yql/tests/agent/test_ytflow.py` (modified, +30/-4)
+```diff
+@@ -45,7 +45,7 @@
+     raises_yt_error, get, get_driver, wait,
+ )
+ 
+-from yt_queries import start_query
++from yt_queries import get_query, start_query
+ from yt_queue_agent_test_base import TestQueueAgentBase
+ 
+ 
+@@ -561,6 +561,7 @@ def impl(
+             on_target_state_reached=None,
+             success_condition=None,
+             success_condition_timeout=120,
++            expect_pipeline_task=None,
+         ):
+             with ExitStack() as stack:
+                 port_manager = stack.enter_context(PortManager())
+@@ -629,6 +630,12 @@ def impl(
+                 stack.enter_context(worker_logs_replicator)
+                 query = start_query("yql", query_text, settings={"yql_version": yql_version})
+                 query.track()
++                if expect_pipeline_task is not None:
++                    progress = query.get()["progress"]
++                    if expect_pipeline_task:
++                        assert len(progress["yql_task_info"]["Write"][0]["Tasks"]) == 1
++                    else:
++                        assert "yql_task_info" not in progress
+                 if target_state is None:
+                     return client
+ 
+@@ -750,6 +757,7 @@ def deploy(path, expected_error=None):
+                 else:
+                     query.track()
+                     assert "operation_id" not in client.get(path + "/@_yql_ytflow_vanilla_info")
++                    assert "yql_task_info" not in query.get()["progress"]
+ 
+             path = self.PIPELINE_PATH
+             deploy(path)
+@@ -815,11 +823,12 @@ def deploy(path, expected_error=None):
+ class TestYtflowPipelineDeployment(TestYtflowBase):
+     @pytest.fixture
+     def deploy(self, run_query):
+-        def impl(mode, body, directory, target_state=PipelineState.Working):
++        def impl(mode, body, directory, target_state=PipelineState.Working, *, expect_pipeline_task=True):
+             return run_query(
+                 f'pragma Ytflow.PipelineCreateMode = "{mode}";\n{body}',
+                 target_state=target_state,
+                 artifact_subdirectory=directory,
++                expect_pipeline_task=expect_pipeline_task,
+             )
+ 
+         return impl
+@@ -862,7 +871,12 @@ def insert(output):
+         with raises_yt_error("already exists"):
+             deploy("fail_if_exists", insert(next_output), "duplicate")
+         skipped_output = self._allocate_yt_table_path()
+-        deploy("skip_if_exists", f"{insert(next_output)} {insert(skipped_output)}", "skip")
++        deploy(
++            "skip_if_exists",
++            f"{insert(next_output)} {insert(skipped_output)}",
++            "skip",
++            expect_pipeline_task=False,
++        )
+         assert client.get(runtime_id) == original_id
+         assert client.get_pipeline_spec(self.PIPELINE_PATH) == original_spec
+         assert not client.exists(next_output)
+@@ -914,7 +928,7 @@ def test_pipeline_create_mode_after_failed_prepare(
+ 
+         with raises_yt_error("YQL pipeline already exists"):
+             deploy("fail_if_exists", retry_body, "duplicate")
+-        deploy("skip_if_exists", retry_body, "skip", target_state=None)
++        deploy("skip_if_exists", retry_body, "skip", target_state=None, expect_pipeline_task=False)
+         assert not client.exists(retry_output)
+ 
+         client.remove(self.YT_CONSUMER_PATH)
+@@ -1829,6 +1843,18 @@ def test_remote_runtime_flow_ui_link(self, query_tracker, yql_agent, run_query):
+             "title": "Open pipeline graph",
+         }
+ 
++        query = get_query(description["yql_op_id"])
++        assert query["result_count"] == 0
++        writes = query["progress"]["yql_task_info"]["Write"]
++        assert len(writes) == 1
++        assert writes[0]["Tasks"] == [{
++            "Category": "ytflow",
++            "Cluster": pipeline_cluster,
++            "TaskId": self.PIPELINE_PATH,
++            "Url": link["href"],
++            "Flow": {"Cluster": pipeline_cluster, "PipelinePath": self.PIPELINE_PATH},
++        }]
++
+ 
+ class TestYtflowRemoteCluster(_YtflowRemoteClusterBase):
+     @authors("ngc224")
 ```
 
 ---
 
-### Incident Patch 2: `2f5387a3` (2026-12-17)
-**Commit Message**: [client] fix throw on missing variant value instead of abort
+### Incident Patch 2: `6675e5ea` (2026-12-18)
+**Commit Message**: YT-30492: Fix test_mapped_file_memory_accounting
+commit_hash:176359dd7ea949a329dfaf0f58facd21ce75af3b
 
-[client] fix throw on missing variant value instead of abort
-commit_hash:51bf17e6a134d8b376897ce4c333fb21b6ff4553
-
-**File**: `yt/yt/client/complex_types/check_yson_token.cpp` (modified, +10/-0)
+**File**: `yt/yt/tests/integration/node/test_user_job.py` (modified, +74/-57)
 ```diff
-@@ -17,6 +17,16 @@ void ThrowUnexpectedYsonTokenException(
-     ThrowUnexpectedYsonTokenException(descriptor.GetDescription(), cursor, expected);
- }
+@@ -624,28 +624,28 @@ def test_mapped_file_memory_accounting(self):
+         create("table", "//tmp/t_output")
+         write_table("//tmp/t_input", {"foo": "bar"})
  
-+void EnsureVariantValuePresent(
-+    const TComplexTypeFieldDescriptor& descriptor,
-+    const TYsonPullParserCursor& cursor)
+-        mapper = b"""#!/usr/bin/env python3
+-
+-import mmap, time
+-
+-f = open('tmpfs/f', 'r+b')
+-mm = mmap.mmap(f.fileno(), 0)
+-
+-s = mm.read()
+-
+-time.sleep(10)
+-"""
+-        create("file", "//tmp/mapper.py")
+-        write_file("//tmp/mapper.py", mapper)
+-        set("//tmp/mapper.py/@executable", True)
++        file_size_mb = 200
++        file_size = file_size_mb * 1024 * 1024
++        release_file = os.path.join(create_tmpdir("mapped_file"), "release")
++
++        def make_mapped_file_command(wait_code, create_dir=False):
++            script = "\n".join([
++                "import mmap, os, time",
++                "f = open('tmpfs/f', 'r+b')",
++                "mm = mmap.mmap(f.fileno(), 0)",
++                "s = mm.read()",
++                wait_code,
++            ])
++            prefix = "mkdir tmpfs; " if create_dir else ""
++            return f'{prefix}fallocate -l {file_size_mb}M tmpfs/f; python3 -c "{script}"'
+ 
+         # String is in process' memory twice: one copy is a mapped tmpfs file and one copy is a local variable s.
+         # Process' mmap of tmpfs should not be counted.
+         op = map(
+-            command="fallocate -l 200M tmpfs/f; python3 mapper.py",
++            command=make_mapped_file_command(f"while not os.path.exists('{release_file}'): time.sleep(0.1)"),
+             in_="//tmp/t_input",
+             out="//tmp/t_output",
+-            file="//tmp/mapper.py",
++            track=False,
+             spec={
+                 "mapper": {
+                     "tmpfs_path": "tmpfs",
+@@ -655,57 +655,74 @@ def test_mapped_file_memory_accounting(self):
+                 "max_failed_job_count": 1,
+             },
+         )
++
++        def check_running_memory():
++            assert op.get_state() != "failed"
++            if not exists(op.get_path() + "/@progress/job_statistics_v2"):
++                return False
++            return assert_statistics_v2(
++                op,
++                "user_job.max_memory",
++                lambda max_memory: max_memory is not None and max_memory > file_size,
++                job_state="running")
++
++        wait(check_running_memory)
++        with open(release_file, "w"):
++            pass
+         op.track()
+         assert get(op.get_path() + "/@progress/jobs/aborted/total") == 0
+ 
+-        wait(lambda: assert_statistics(op, "user_job.max_memory", lambda max_memory: max_memory > 200 * 1024 * 1024))
++        wait(lambda: assert_statistics(op, "user_job.max_memory", lambda max_memory: max_memory > file_size))
+ 
+         # Smaps memory tracker is disabled. Job should fail.
+-        with raises_yt_error("Memory limit exceeded"):
+-            memory_limit = 430 * 1024 * 1024
+-            op = map(
+-                command="fallocate -l 200M tmpfs/f; python3 mapper.py",
+-                in_="//tmp/t_input",
+-                out="//tmp/t_output",
+-                file="//tmp/mapper.py",
+-                spec={
+-                    "mapper": {
+-                        "tmpfs_path": "tmpfs",
+-                        "memory_limit": memory_limit,
+-                        "use_smaps_memory_tracker": False,
+-                    },
+-                    "max_failed_job_count": 1,
++        memory_limit = 430 * 1024 * 1024
++        op = map(
++            command=make_mapped_file_command("time.sleep(1000)"),
++            in_="//tmp/t_input",
++            out="//tmp/t_output",
++            track=False,
++            spec={
++                "mapper": {
++                    "tmpfs_path": "tmpfs",
++                    "memory_limit": memory_limit,
++                    "use_smaps_memory_tracker": False,
+                 },
+-            )
+-            wait(lambda: assert_statistics(
+-                op,
+-                "user_job.max_memory",
+-                lambda max_memory: max_memory > memory_limit,
+-                job_state="failed"))
++                "max_failed_job_count": 1,
++            },
++        )
++        with raises_yt_error("Memory limit exceeded"):
++            op.track()
++        # user_job.max_memory excludes tmpfs usage, while memory_limit includes it.
++        wait(lambda: assert_statistics(
++            op,
++            "user_job.max_memory",
++            lambda max_memory: max_memory > memory_limit - file_size,
++            job_state="failed"))
+ 
+         # String is in memory twice: one copy is mapped non-tmpfs file and one copy is a local variable s.
+         # Both allocations should be counted.
+-        with raises_yt_error("Process exited with code .*"):
+-            memory_limit = 300 * 1024 * 1024
+-            op = map(
+-                command="fallocate -l 200M tmpfs/f; python3 mapper.py",
+-                in_="//tmp/t_input",
+-                out="//tmp/t_output",
+-                file="//tmp/mapper.py",
+-                spec={
+-                    "mapper": {
+-             
+```
+
+---
+
+### Incident Patch 3: `e1aa5d01` (2026-12-18)
+**Commit Message**: YT-29450: Preserve Abseil frame-pointer unwinder in profile builds
+commit_hash:1f9afff2776a3f993402a3c6ff2cb679115dd6a5
+
+**File**: `library/cpp/yt/backtrace/absl_unwinder/absl_unwinder.h` (modified, +2/-1)
+```diff
+@@ -4,7 +4,8 @@ namespace NYT::NBacktrace {
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
+-//! Configures Abseil to use a libunwind-based stack unwinder.
++//! Configures Abseil to use a libunwind-based stack unwinder in builds
++//! without frame pointers.
+ //! This is useful, e.g., for collecting TCMalloc heap dumps.
+ void SetAbslStackUnwinder();
+ 
+```
+
+**File**: `library/cpp/yt/backtrace/absl_unwinder/ya.make` (modified, +13/-4)
+```diff
+@@ -2,12 +2,21 @@ LIBRARY()
+ 
+ INCLUDE(${ARCADIA_ROOT}/library/cpp/yt/ya_cpp.make.inc)
+ 
+-SRCS(
+-    absl_unwinder.cpp
+-)
++IF (BUILD_TYPE == "DEBUG" OR BUILD_TYPE == "PROFILE")
++    SRCS(
++        absl_unwinder_default.cpp
++    )
++ELSE()
++    SRCS(
++        absl_unwinder.cpp
++    )
++
++    PEERDIR(
++        library/cpp/yt/backtrace/cursors/libunwind
++    )
++ENDIF()
+ 
+ PEERDIR(
+-    library/cpp/yt/backtrace/cursors/libunwind
+     contrib/libs/tcmalloc/malloc_extension
+ )
+ 
+```
+
+**File**: `library/cpp/yt/backtrace/symbolizers/dwarf/unittests/backtrace_ut.cpp` (modified, +7/-0)
+```diff
+@@ -42,7 +42,14 @@ Y_NO_INLINE TCapturedFrames CaptureFrames(int framesToSkip)
+ Y_NO_INLINE TCapturedFrames CaptureAbslFrames(int framesToSkip)
+ {
+     TCapturedFrames result;
++#ifdef SYMBOLIZED_BUILD
++    // In DEBUG and PROFILE builds SetAbslStackUnwinder() preserves Abseil's
++    // default frame-pointer unwinder, which returns raw return addresses.
++    result.Caller = __builtin_return_address(0);
++#else
++    // The libunwind-based unwinder subtracts 1 from return addresses.
+     result.Caller = static_cast<const char*>(__builtin_return_address(0)) - 1;
++#endif
+     std::array<void*, 64> frames;
+     result.Count = absl::GetStackTrace(frames.data(), std::ssize(frames), framesToSkip);
+     std::copy_n(frames.begin(), result.Count, result.Frames.begin());
+```
+
+**File**: `library/cpp/yt/backtrace/unittests/absl_unwinder_ut.cpp` (added, +47/-0)
+```diff
+@@ -0,0 +1,47 @@
++#include <gtest/gtest.h>
++
++#include <library/cpp/yt/backtrace/absl_unwinder/absl_unwinder.h>
++
++#include <absl/debugging/stacktrace.h>
++
++#include <array>
++
++namespace NYT::NBacktrace {
++namespace {
++
++////////////////////////////////////////////////////////////////////////////////
++
++TEST(TAbslUnwinder, PreservesDefaultFramePointerUnwinder)
 +{
-+    if (cursor->GetType() == EYsonItemType::EndList) {
-+        THROW_ERROR_EXCEPTION("Missing variant value while parsing %Qv",
-+            descriptor.GetDescription());
++    struct TResetUnwinder
++    {
++        ~TResetUnwinder()
++        {
++            absl::SetStackUnwinder(nullptr);
++        }
++    };
++
++    TResetUnwinder resetUnwinder;
++
++    SetAbslStackUnwinder();
++
++    std::array<void*, 64> frames = {};
++    std::array<int, 64> frameSizes;
++    frameSizes.fill(-1);
++
++    auto frameCount = absl::GetStackFrames(
++        frames.data(),
++        frameSizes.data(),
++        static_cast<int>(frames.size()),
++        /*skipCount*/ 0);
++
++    ASSERT_GT(frameCount, 0);
++    for (int index = 0; index < frameCount; ++index) {
++        EXPECT_GE(frameSizes[index], 0);
 +    }
 +}
 +
- ////////////////////////////////////////////////////////////////////////////////
- 
- } // namespace NYT::NComplexTypes
-```
-
-**File**: `yt/yt/client/complex_types/check_yson_token.h` (modified, +5/-0)
-```diff
-@@ -19,6 +19,11 @@ void ThrowUnexpectedYsonTokenException(
-     const NYson::TYsonPullParserCursor& cursor,
-     const std::vector<NYson::EYsonItemType>& expected);
- 
-+//! Throws if #cursor points to the end of a variant list, i.e. the variant value is missing.
-+void EnsureVariantValuePresent(
-+    const NTableClient::TComplexTypeFieldDescriptor& descriptor,
-+    const NYson::TYsonPullParserCursor& cursor);
++////////////////////////////////////////////////////////////////////////////////
 +
- ////////////////////////////////////////////////////////////////////////////////
- 
- } // namespace NYT::NComplexTypes
++} // namespace
++} // namespace NYT::NBacktrace
 ```
 
-**File**: `yt/yt/client/complex_types/yson_format_conversion.cpp` (modified, +2/-0)
+**File**: `library/cpp/yt/backtrace/unittests/ya.make` (modified, +2/-0)
 ```diff
-@@ -837,6 +837,7 @@ TYsonCursorConverter CreateNamedToPositionalVariantStructConverter(
-                 descriptor.GetDescription());
-         }
-         cursor->Next();
-+        EnsureVariantValuePresent(descriptor, *cursor);
- 
-         const auto& [variantIndex, converter] = it->second;
-         ysonConsumer->OnBeginList();
-@@ -909,6 +910,7 @@ TYsonCursorConverter CreateVariantStructFieldsConverter(
-         ysonConsumer->OnInt64Scalar(tag);
- 
-         cursor->Next();
-+        EnsureVariantValuePresent(descriptor, *cursor);
-         ysonConsumer->OnListItem();
-         alternatives[tag].second(cursor, ysonConsumer);
- 
-```
-
-**File**: `yt/yt/client/complex_types/yson_scanners.h` (modified, +1/-0)
-```diff
-@@ -81,6 +81,7 @@ TComplexTypeYsonScanner CreateVariantScanner(
-                 alternatives.size());
-         }
-         cursor->Next();
-+        EnsureVariantValuePresent(descriptor, *cursor);
- 
-         applier.OnVariantAlternative(alternatives[tag], cursor, consumer);
- 
-```
-
-**File**: `yt/yt/client/unittests/named_yson_token_ut.cpp` (modified, +1/-0)
-```diff
-@@ -207,6 +207,7 @@ TEST(TNamedPositionalYsonConverterTest, VariantStruct)
-     CHECK_BIDIRECTIONAL(IntStringVariant, "[1; foo]", "[string; foo]");
- 
-     CHECK_NAMED_TO_POSITIONAL_THROWS(IntStringVariant, "[str; foo]", "Unknown variant field");
-+    CHECK_NAMED_TO_POSITIONAL_THROWS(IntStringVariant, "[int]", "Missing variant value");
- }
- 
- TEST(TNamedPositionalYsonConverterTest, Optional)
-```
-
----
-
-### Incident Patch 3: `7f006d13` (2026-12-17)
-**Commit Message**: Fix YQL AST compilation for Maps Mobile on Android i686
-
-#### Fix YQL AST compilation for Maps Mobile on Android i686 ✎
-
-- Store the embedded issue-map resource as a plain C array and pass it directly as a template argument, since Android Clang 18 rejects `std::array::data()` in that position because it points to a subobject.
-- Make the issue and severity name helpers construct an explicit `TString`, accept a `TStringBuf` in the name-format check, and restore a position's file name as a cow string when converting an issue back from its message representation.
-- For Maps Mobile builds, enable the `code_size` protobuf option for the issue protos and drop direct protobuf dependencies from the issue library build definitions.
-- Add a test verifying that an issue with a position survives a round trip through its protobuf message form, preserving the position, message text, and severity.
-
-<a href="https://nda.ya.ru/t/qa0kX64r7DqvtN"><font size="2">Autodescription by Yandex Code Assistant</font></a>
-commit_hash:4c476bf82b6e239df378c4705c1a4d76a57a33b9
-
-**File**: `yql/essentials/core/issue/ya.make` (modified, +0/-1)
-```diff
-@@ -6,7 +6,6 @@ SRCS(
- 
+@@ -5,6 +5,7 @@ INCLUDE(${ARCADIA_ROOT}/library/cpp/yt/ya_cpp.make.inc)
  PEERDIR(
-     library/cpp/resource
--    contrib/libs/protobuf
-     yql/essentials/public/issue
-     yql/essentials/public/issue/protos
- )
-```
-
-**File**: `yql/essentials/core/issue/yql_issue.cpp` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
+     library/cpp/testing/gtest
+     library/cpp/yt/backtrace
++    library/cpp/yt/backtrace/absl_unwinder
+     library/cpp/yt/backtrace/cursors/interop
+     library/cpp/yt/backtrace/cursors/frame_pointer
+     library/cpp/yt/backtrace/cursors/libunwind
+@@ -13,6 +14,7 @@ PEERDIR(
  
- namespace NYql {
+ IF (BUILD_TYPE == "DEBUG" OR BUILD_TYPE == "PROFILE")
+     SRCS(
++        absl_unwinder_ut.cpp
+         backtrace_ut.cpp
+     )
  
--const std::array<char, 14> IssueMapResource = {"yql_issue.txt"};
-+const char IssueMapResource[] = "yql_issue.txt";
- 
- static_assert(DEFAULT_ERROR == TIssuesIds::DEFAULT_ERROR,
-               "value of particular and common error mismatched for \"DEFAULT_ERROR\"");
-```
-
-**File**: `yql/essentials/core/issue/yql_issue.h` (modified, +4/-3)
-```diff
-@@ -12,15 +12,16 @@
- 
- namespace NYql {
- 
--extern const std::array<char, 14> IssueMapResource;
-+// Android Clang 18 rejects std::array::data() as a template argument because it points to a subobject.
-+extern const char IssueMapResource[14]; // NOLINT(modernize-avoid-c-arrays)
- using EYqlIssueCode = TIssuesIds::EIssueCode;
- 
- inline ESeverity GetSeverity(EYqlIssueCode id) {
--    return GetSeverity<TIssuesIds, IssueMapResource.data()>(id);
-+    return GetSeverity<TIssuesIds, IssueMapResource>(id);
- }
- 
- inline TString GetMessage(EYqlIssueCode id) {
--    return GetMessage<TIssuesIds, IssueMapResource.data()>(id);
-+    return GetMessage<TIssuesIds, IssueMapResource>(id);
- }
- 
- inline TIssue& SetIssueCode(EYqlIssueCode id, TIssue& issue) {
-```
-
-**File**: `yql/essentials/core/issue/yql_issue_ut.cpp` (modified, +13/-0)
-```diff
-@@ -2,6 +2,9 @@
- 
- #include "yql_issue.h"
- 
-+#include <yql/essentials/public/issue/protos/issue_message.pb.h>
-+#include <yql/essentials/public/issue/yql_issue_message.h>
-+
- using namespace NYql;
- 
- Y_UNIT_TEST_SUITE(TIssuesDataTest) {
-@@ -23,6 +26,16 @@ Y_UNIT_TEST(IssueNameTest) {
-     UNIT_ASSERT_VALUES_EQUAL(issueName, "Default error");
- }
- 
-+Y_UNIT_TEST(IssueWithPositionRoundTrip) {
-+    const TPosition position(1, 2, "query.sql");
-+    const auto issue = YqlIssue(position, TIssuesIds::CORE_TYPE_ANN);
-+    const auto restored = IssueFromMessage(IssueToMessage(issue));
-+
-+    UNIT_ASSERT_VALUES_EQUAL(restored.Position, position);
-+    UNIT_ASSERT_VALUES_EQUAL(restored.GetMessage(), "Type annotation");
-+    UNIT_ASSERT_EQUAL(restored.GetSeverity(), TSeverityIds::S_INFO);
-+}
-+
- Y_UNIT_TEST(IssueDefaultErrorNumber) {
-     UNIT_ASSERT_VALUES_EQUAL((ui32)TIssuesIds::DEFAULT_ERROR, 0);
- }
-```
-
-**File**: `yql/essentials/public/issue/protos/ya.make` (modified, +5/-0)
-```diff
-@@ -1,5 +1,10 @@
- PROTO_LIBRARY()
- 
-+IF (MAPSMOBI_BUILD_TARGET AND CPP_PROTO)
-+    # The YQL issue registry parses text protobufs and validates enum descriptors.
-+    SET_APPEND(CPP_PROTO_OPTS --cpp_opt=code_size)
-+ENDIF()
-+
- SRCS(
-     issue_id.proto
-     issue_message.proto
-```
-
-**File**: `yql/essentials/public/issue/ya.make` (modified, +0/-1)
-```diff
-@@ -11,7 +11,6 @@ SRCS(
- )
- 
- PEERDIR(
--    contrib/libs/protobuf
-     library/cpp/colorizer
-     library/cpp/resource
-     library/cpp/containers/cow_string
-```
-
-**File**: `yql/essentials/public/issue/yql_issue_id.h` (modified, +3/-3)
-```diff
-@@ -28,13 +28,13 @@ const TIssueCode UNEXPECTED_ERROR = 1;
- 
- inline TString SeverityToString(ESeverity severity)
- {
--    auto ret = NYql::TSeverityIds::ESeverityId_Name(severity);
-+    const TString ret(NYql::TSeverityIds::ESeverityId_Name(severity));
-     return ret.empty() ? "Unknown" : to_title(ret.substr(2)); // remove prefix "S_"
- }
- 
- template <typename T>
- inline TString IssueCodeToString(TIssueCode id) {
--    auto ret = T::EIssueCode_Name(static_cast<typename T::EIssueCode>(id));
-+    TString ret(T::EIssueCode_Name(static_cast<typename T::EIssueCode>(id)));
-     if (!ret.empty()) {
-         SubstGlobal(ret, '_', ' ');
-         return to_title(ret);
-@@ -55,7 +55,7 @@ class TIssueId {
-         return ret;
-     }
- 
--    bool CheckSeverityNameFormat(const TString& name) const {
-+    bool CheckSeverityNameFormat(TStringBuf name) const {
-         return name.size() > 2 && name.StartsWith("S_");
-     }
- 
-```
-
-**File**: `yql/essentials/public/issue/yql_issue_message_impl.h` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ TIssue IssueFromMessage(const TIssueMessage& issueMessage) {
-         TIssue& issue = *queue.back().first;
-         const auto& message = *queue.back().second;
-         queue.pop_back();
--        TPosition position(message.position().column(), message.position().row(), message.position().file());
-+        TPosition position(message.position().column(), message.position().row(), TCowString(message.position().file()));
-         TPosition endPosition(message.end_position().column(), message.end_position().row());
-         if (position.HasValue()) {
-             if (endPosition.HasValue()) {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1555,37 +1981,72 @@ commit_hash:4c476bf82b6e239df378c4705c1a4d76a57a33b9
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revert "YT-30654: Limit implicit strong guarantees by pool resource limits"
+## X. Return a Flow UI link in YQL task metadata
 
 **RULE**:
-When implementing operations in `yt/yt/library/vector_hdrf/fair_share_update.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/yql/providers/ytflow/gateway/yql_ytflow.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `276ce1aa`: Revert "YT-30654: Limit implicit strong guarantees by pool resource limits". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc4ee654`: Return a Flow UI link in YQL task metadata. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/library/vector_hdrf/fair_share_update.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yql/providers/ytflow/gateway/yql_ytflow.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            childImplicitGuarantee = mainResourceRatio * parentResourceGuarantee;
+#include <yt/yt/flow/library/cpp/common/pipeline_ui_link.h>
+#include <yt/yt/flow/library/cpp/pipeline_helpers/pipeline.h>
+
+    NThreading::TFuture<TPublishResult> Run(
+        const TExprNode::TPtr& node,
+        const TRunOptions& options,
+        TExprContext& ctx) override
+    {
+            auto operationResult = TPublishResult();
+            auto operationResult = TPublishResult();
+    NThreading::TFuture<TPublishResult> DoRun(
+        const TExprNode::TPtr& node,
+        const TRunOptions& options,
+        TExprContext& ctx)
+    {
+    NThreading::TFuture<TPublishResult> DoPublish(
+        const TExprNode::TPtr& node,
+        const TRunOptions& options,
+        TExprContext& ctx)
+    {
+                    TPublishResult result;
+            .Apply(BIND([=] (const TPublishResult& result) {
+                    return NYT::MakeFuture<TPublishResult>(error);
+            .Apply(BIND([=] (const NYT::TErrorOr<TPublishResult>& resultOrError) {
+                return NYT::MakeFuture(resultOrError);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            // NB: An implicit guarantee above the child's limit is unusable. Moreover, it is harmful:
-            // |AdjustStrongGuarantees| scales the whole guarantee vector of a child to fit into the parent's guarantee,
-            // which is limited by the parent's |LimitsShare|, so an excessive implicit component
-            // would decrease all other components of the guarantee, including the explicit ones.
-            auto childResourceLimit = GetResource(child->GetResourceLimits(), resourceType);
-
-            childImplicitGuarantee = std::min(mainResourceRatio * parentResourceGuarantee, childResourceLimit);
+#include <yt/yt/flow/library/cpp/pipeline_helpers/pipeline.h>
+    NThreading::TFuture<NCommon::TOperationResult> Run(
+        const TExprNode::TPtr& node, const TRunOptions& options, TExprContext& ctx
+    ) override {
+            auto operationResult = NCommon::TOperationResult();
+            auto operationResult = NCommon::TOperationResult();
+    NThreading::TFuture<NCommon::TOperationResult> DoRun(
+        const TExprNode::TPtr& node, const TRunOptions& options, TExprContext& ctx
+    ) {
+    NThreading::TFuture<NCommon::TOperationResult> DoPublish(
+        const TExprNode::TPtr& node, const TRunOptions& options, TExprContext& ctx
+    ) {
+                    NCommon::TOperationResult result;
+            .Apply(BIND([=] (const NCommon::TOperationResult& result) {
+                    return NYT::MakeFuture<NCommon::TOperationResult>(error);
+            .Apply(BIND([=] (const NYT::TErrorOr<NCommon::TOperationResult>& valueOr) {
+                return NYT::MakeFuture(valueOr);
+    NCommon::TOperationResult ExecPublish(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `276ce1aa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc4ee654` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

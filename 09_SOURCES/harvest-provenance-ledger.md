@@ -20244,3 +20244,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-75738e4d` | `project://hf-naklecha-caramel-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md` | 2026-12-19T02:43:30.499Z |
 | `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-19T02:55:55.423Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `6f3a7a0d` | Multi-dimensional audit evidence | 2026-12-19T02:56:07.455Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-19T03:09:59.981Z |
+| `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `3a8f0947` | Multi-dimensional audit evidence | 2026-12-19T03:10:08.322Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `c1987b6b` | Multi-dimensional audit evidence | 2026-12-19T03:10:10.082Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `f6d891a6` | Multi-dimensional audit evidence | 2026-12-19T03:10:18.146Z |

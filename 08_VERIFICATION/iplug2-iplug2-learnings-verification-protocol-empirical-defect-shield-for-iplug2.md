@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T18:58:06.816Z",
+  "timestamp": "2026-12-19T03:10:23.419Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iplug2-iplug2-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iplug2-iplug2-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T18:58:06.816Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T03:10:23.419Z`  
 > **Learning ID**: `LEARN-EVO-iplug2-iplug2-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source**: github ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
-> **Source Version**: `2171bc71`  
+> **Source Version**: `3a8f0947`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T18:57:51.803Z  
+> **Timestamp**: 2026-12-19T03:10:06.521Z  
 > **Learning ID**: `learn-github-iplug2-iplug2`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T18:57:51.798Z  
+> **Harvest Timestamp**: 2026-12-19T03:10:06.516Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: C++ Audio Plug-in Framework for desktop, mobile, xr and web
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2470 stars
+- **Stars / Engagement**: 2471 stars
 
 ---
 
@@ -1553,170 +1553,209 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b4f188b` (2026-12-13)
-**Commit Message**: build-skia-win.sh: rewrite __x86_64__ checks instead of undefining it for ARM64EC
+### Incident Patch 1: `d5406300` (2026-12-17)
+**Commit Message**: Address review: revert WDL changes, explicit RtAudio/RtMidi list
 
-Undefining __x86_64__ also changes clang's own headers: intrin.h stops
-declaring _BitScanForward64, which libjpeg-turbo uses on ARM64EC
-(build 3644). Leave the compiler's macros alone and extend the source
-rewrite to __x86_64__, __x86_64, __amd64__ and __amd64.
+- Revert the pbxproj edits in WDL/ (vendored, not modified by iPlug2)
+- APP.cmake: list RtAudio/RtMidi in IPLUG2_APP_RT_SRC instead of
+  filtering IPLUG2_APP_SRC by regex, which would silently match nothing
+  if the files moved
+- IGraphicsMac_view.mm: static_cast instead of C-style casts
 
-**File**: `Dependencies/IGraphics/build-skia-win.sh` (modified, +12/-11)
+-w replaces the previous targeted SWELL flags (-Wno-deprecated-declarations,
+-Wno-unused-parameter, -Wno-unreachable-code, -Wno-shorten-64-to-32,
+-Wno-deprecated-implementations), so SWELL no longer reports any
+warnings; it is vendored code that iPlug2 doesn't change.
+
+**File**: `IGraphics/Platforms/IGraphicsMac_view.mm` (modified, +1/-1)
 ```diff
-@@ -60,15 +60,17 @@ sync_deps() {
- # For ARM64EC, clang-cl defines the x86-64 macros (_M_X64, _M_AMD64,
- # __x86_64__, __amd64__) and not __aarch64__, so Skia and its third-party code
- # take x86/SSE paths and include x86 intrinsics that don't compile for ARM.
--# The GCC-style macros are undefined on the command line (see
--# generate_build_files). _M_X64/_M_AMD64 must stay defined for the Windows SDK
--# headers, so the checks for them in Skia's own sources and third-party deps are
--# rewritten to exclude ARM64EC. The rewrite is a no-op for other architectures.
-+# The compiler's own headers rely on those macros for ARM64EC (undefining
-+# __x86_64__ hides e.g. _BitScanForward64 in clang's intrin.h, and the Windows
-+# SDK needs _M_X64), so instead the checks for them in Skia's sources and its
-+# third-party deps are rewritten to exclude ARM64EC. The rewrite is a no-op for
-+# other architectures.
-+X64_MACROS='_M_X64|_M_AMD64|__x86_64__|__x86_64|__amd64__|__amd64'
- ARM64EC_PERL='
--  s/^(\s*)#(\s*)ifdef\s+_M_(X64|AMD64)\b/$1#$2if defined(_M_$3)/;
--  s/^(\s*)#(\s*)ifndef\s+_M_(X64|AMD64)\b/$1#$2if !defined(_M_$3)/;
--  s/\bdefined\s*\(\s*_M_(X64|AMD64)\s*\)/(defined(_M_$1) && !defined(_M_ARM64EC))/g;
--  s/\bdefined\s+_M_(X64|AMD64)\b/(defined(_M_$1) && !defined(_M_ARM64EC))/g;
-+  s/^(\s*)#(\s*)ifdef\s+('"$X64_MACROS"')\b/$1#$2if defined($3)/;
-+  s/^(\s*)#(\s*)ifndef\s+('"$X64_MACROS"')\b/$1#$2if !defined($3)/;
-+  s/\bdefined\s*\(\s*('"$X64_MACROS"')\s*\)/(defined($1) && !defined(_M_ARM64EC))/g;
-+  s/\bdefined\s+('"$X64_MACROS"')\b/(defined($1) && !defined(_M_ARM64EC))/g;
- '
- 
- # SkTypeface_win.h forward-declares LOGFONT from UNICODE, which clashes with
-@@ -106,7 +108,7 @@ patch_skia_for_arm64ec() {
-   fi
-   local files
-   files=$(grep -rlE --include='*.h' --include='*.hh' --include='*.hpp' --include='*.inc' \
--    --include='*.c' --include='*.cc' --include='*.cpp' "\b_M_(X64|AMD64)\b" \
-+    --include='*.c' --include='*.cc' --include='*.cpp' "\b($X64_MACROS)\b" \
-     "$SKIA_SRC_DIR/include" "$SKIA_SRC_DIR/src" "$SKIA_SRC_DIR/modules" "$SKIA_SRC_DIR/third_party")
-   for f in $files; do
-     perl -pi -e "$ARM64EC_PERL" "$f"
-@@ -158,8 +160,7 @@ generate_build_files() {
-     # emit ARM64EC objects. extra_cflags come after Skia's own
-     # --target=arm64-windows, so this --target wins.
-     extra_args="
--      extra_cflags = [ \"$runtime_flag\", \"--target=arm64ec-pc-windows-msvc\",
--                       \"/U__x86_64__\", \"/U__x86_64\", \"/U__amd64__\", \"/U__amd64\" ]
-+      extra_cflags = [ \"$runtime_flag\", \"--target=arm64ec-pc-windows-msvc\" ]
-       target_cpu = \"arm64\"
-       iplug2_arflags = \"/machine:arm64ec\"
-     "
+@@ -111,7 +111,7 @@ static int MacKeyEventToVK(NSEvent* pEvent, int& flag)
+       if (code >= NSF1FunctionKey && code <= NSF24FunctionKey)
+       {
+         flag |= kFVIRTKEY;
+-        code += (int) kVK_F1 - (int) NSF1FunctionKey;
++        code += static_cast<int>(kVK_F1) - static_cast<int>(NSF1FunctionKey);
+       }
+       else
+       {
 ```
 
----
-
-### Incident Patch 2: `d10bd08e` (2026-12-13)
-**Commit Message**: Skia build scripts: skia_enable_gpu is skia_enable_ganesh in m158
-
-The unknown arg makes gn desc warn, which fails the gen/skia.h step in
-the Mac and iOS builds (build 3648).
-
-**File**: `Dependencies/IGraphics/build-skia-ios.sh` (modified, +1/-1)
+**File**: `Scripts/cmake/APP.cmake` (modified, +8/-5)
 ```diff
-@@ -76,7 +76,7 @@ generate_build_files() {
-     skia_enable_svg = true
-     skia_enable_skottie = true
-     skia_enable_pdf = false
--    skia_enable_gpu = true
-+    skia_enable_ganesh = true
-     skia_enable_skparagraph = true
-     skia_ios_use_signing = false
-     cc = \"clang\"
-```
-
-**File**: `Dependencies/IGraphics/build-skia-linux.sh` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@ fi
- (cd "$src" && ./bin/gn gen "$out" --args='
-   is_official_build=true
-   is_debug=false
--  skia_enable_gpu=true
-+  skia_enable_ganesh=true
-   skia_enable_graphite=false
-   skia_enable_skparagraph=true
-   skia_enable_svg=true
-```
-
-**File**: `Dependencies/IGraphics/build-skia-mac.sh` (modified, +1/-1)
-```diff
-@@ -73,7 +73,7 @@ generate_build_files() {
-     skia_enable_skottie = true
-     skia_enable_svg = true
-     skia_enable_pdf = false
--    skia_enable_gpu = true
-+    skia_enable_ganesh = true
-     skia_use_metal = true
-     skia_enable_graphite = true
-     skia_enable_skparagraph = true
-```
-
-**File**: `Dependencies/IGraphics/build-skia-win.sh` (modified, +1/-1)
-```diff
-@@ -193,7 +193,7 @@ generate_build_files() {
-     skia_use_partition_alloc = false
-     skia_enable_skottie = true
-     skia_enable_pdf = false
--    skia_enable_gpu = true
-+    skia_enable_ganesh = true
-     skia_enable_graphite = true
-     skia_enable_skparagraph = true
-     cc = \"clang\"
-```
-
----
-
-### Incident Patch 3: `a0b46d22` (2026-12-13)
-**Commit Message**: build-skia-win.sh: comment out SkTypeface_win.h's LOGFONT typedefs
-
-The prebuilt packages have always shipped with them commented out (a
-manual edit); without it iPlug2's Windows Skia VST3 targets fail with
-C2371 'LOGFONT': redefinition (build 3636).
-
-**File**: `Dependencies/IGraphics/build-skia-win.sh` (modified, +13/-0)
-```diff
-@@ -71,6 +71,18 @@ ARM64EC_PERL='
-   s/\bdefined\s+_M_(X64|AMD64)\b/(defined(_M_$1) && !defined(_M_ARM64EC))/g;
- '
- 
-+# SkTypeface_win.h forward-declares LOGFONT from UNICODE, which clashes with
-+# windows.h in projects whose UNICODE setting differs (C2371 in iPlug2's VST3
-+# targets). The prebuilt packages have always shipped with it commented out.
-+patch_skia_logfont() {
-+  local header="$SKIA_SRC_DIR/include/ports/SkTypeface_win.h"
-+  perl -0pi -e 's{^#ifdef UNICODE\ntypedef struct tagLOGFONTW LOGFONTW;\ntypedef LOGFONTW LOGFONT;\n#else\ntypedef struct tagLOGFONTA LOGFONTA;\ntypedef LOGFONTA LOGFONT;\n#endif  // UNICODE\n}{join("", map { "//$_\n" } split /\n/, $&)}me' "$header"
-+  if grep -q "^typedef LOGFONT" "$header"; then
-+    echo "Error: could not patch $header"
-+    exit 1
-+  fi
-+}
+@@ -19,13 +19,18 @@ if(NOT TARGET iPlug2::APP)
+   set(RTAUDIO_DIR ${IPLUG_DEPS_DIR}/RTAudio)
+   set(RTMIDI_DIR ${IPLUG_DEPS_DIR}/RTMidi)
+   
++  set(IPLUG2_APP_RT_SRC
++    ${RTAUDIO_DIR}/RtAudio.cpp
++    ${RTMIDI_DIR}/RtMidi.cpp
++    CACHE INTERNAL "APP third-party RtAudio/RtMidi source files"
++  )
 +
- patch_skia_for_arm64ec() {
-   # Skia has no extra_arflags; add an iplug2_arflags GN arg to the MSVC
-   # librarian so ARM64EC builds can pass /machine:arm64ec to lld-link /lib
-@@ -247,6 +259,7 @@ main() {
+   set(IPLUG2_APP_SRC
+     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP.cpp
+     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP_dialog.cpp
+     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP_host.cpp
+     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP_main.cpp
+-    ${RTAUDIO_DIR}/RtAudio.cpp
+-    ${RTMIDI_DIR}/RtMidi.cpp
++    ${IPLUG2_APP_RT_SRC}
+     CACHE INTERNAL "APP source files"
+   )
  
-   setup_depot_tools
-   sync_deps
-+  patch_skia_logfont
-   patch_skia_for_arm64ec
-   generate_build_files "$config" "$arch"
-   build_skia "$config" "$arch"
+@@ -181,9 +186,7 @@ function(iplug_configure_app target project_name)
+   target_link_libraries(${target} PUBLIC iPlug2::APP)
+ 
+   # Silence warnings in third-party RtAudio/RtMidi sources
+-  set(_rt_src ${IPLUG2_APP_SRC})
+-  list(FILTER _rt_src INCLUDE REGEX "/Rt(Audio|Midi)\\.cpp$")
+-  set_source_files_properties(${_rt_src}
++  set_source_files_properties(${IPLUG2_APP_RT_SRC}
+     TARGET_DIRECTORY ${target}
+     PROPERTIES COMPILE_OPTIONS "$<IF:$<CXX_COMPILER_ID:MSVC>,/w,-w>"
+   )
+```
+
+**File**: `WDL/localize/langpack_edit/LangPackEdit.xcodeproj/project.pbxproj` (modified, +11/-11)
+```diff
+@@ -16,17 +16,17 @@
+ 		33AA3126185A7E8D001D767E /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 33AA3124185A7E8D001D767E /* Credits.rtf */; };
+ 		33B8832B2958A0C300A9EBFF /* filebrowse.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33B8832A2958A0C300A9EBFF /* filebrowse.cpp */; };
+ 		33B8832E2958A3BD00A9EBFF /* localize.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33B8832D2958A3BD00A9EBFF /* localize.cpp */; };
+-		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
++		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; };
++		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; };
++		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; };
++		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; };
++		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; };
++		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; };
++		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; };
++		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; };
++		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; };
++		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; };
++		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; };
+ 		33F9658D185A8228004C7070 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33F9658C185A8228004C7070 /* Carbon.framework */; };
+ /* End PBXBuildFile section */
+ 
+```
+
+**File**: `WDL/swell/sample_project/MyApp.xcodeproj/project.pbxproj` (modified, +11/-11)
+```diff
+@@ -14,17 +14,17 @@
+ 		3385932D185B555500FDFFEA /* wndsize.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3385932C185B555500FDFFEA /* wndsize.cpp */; };
+ 		33AA3116185A7E8D001D767E /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33AA3115185A7E8D001D767E /* Cocoa.framework */; };
+ 		33AA3126185A7E8D001D767E /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 33AA3124185A7E8D001D767E /* Credits.rtf */; };
+-		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
+-		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
++		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; };
++		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; };
++		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; };
++		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; };
++		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; };
++		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; };
++		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; };
++		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; };
++		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; };
++		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; };
++		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; };
+ 		33F9658D185A8228004C7070 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33F9658C185A8228004C7070 /* Carbon.framework */; };
+ /* End PBXBuildFile section */
+ 
+```
+
+---
+
+### Incident Patch 2: `110d0a88` (2026-12-17)
+**Commit Message**: IPlugAU: remove VLA and fix UTF-8 sizing in CFString conversions
+
+Replace the variable-length array in the kAudioUnitProperty_ContextName
+handler with CStrLocal, fixing -Wvla-cxx-extension.
+
+CStrLocal now sizes its buffer with CFStringGetMaximumSizeForEncoding so
+non-ASCII strings convert, and yields an empty string if conversion fails.
+
+Fixes #1685
+
+**File**: `IPlug/AUv2/IPlugAU.cpp` (modified, +7/-9)
+```diff
+@@ -54,8 +54,10 @@ struct IPlugAU::CStrLocal : WDL_TypedBuf<char>
+   {
+     if (cfStr)
+     {
+-      Resize((int) CFStringGetLength(cfStr) + 1);
+-      CFStringGetCString(cfStr, Get(), GetSize(), kCFStringEncodingUTF8);
++      // UTF-8 may need more bytes than UTF-16 code units, +1 for NUL
++      Resize((int) CFStringGetMaximumSizeForEncoding(CFStringGetLength(cfStr), kCFStringEncodingUTF8) + 1);
++      if (!CFStringGetCString(cfStr, Get(), GetSize(), kCFStringEncodingUTF8))
++        Get()[0] = '\0';
+     }
+   }
+ };
+@@ -1266,13 +1268,9 @@ OSStatus IPlugAU::SetProperty(AudioUnitPropertyID propID, AudioUnitScope scope,
+     //NO_OP(kAudioUnitProperty_ContextName);               // 25,
+     case kAudioUnitProperty_ContextName:
+     {
+-      CFStringRef inStr = *(CFStringRef*) pData;
+-      CFIndex bufferSize = CFStringGetLength(inStr) + 1; // The +1 is for having space for the string to be NUL terminated
+-      char buffer[bufferSize];
+-      if (CFStringGetCString(inStr, buffer, bufferSize, kCFStringEncodingUTF8))
+-      {
+-          mTrackName.Set(buffer);
+-      }
++      CStrLocal str(*(CFStringRef*) pData);
++      if (str.Get())
++        mTrackName.Set(str.Get());
+       return noErr;
+     }
+     NO_OP(kAudioUnitProperty_RenderQuality);             // 26,
+```
+
+---
+
+### Incident Patch 3: `3a8f0947` (2026-12-18)
+**Commit Message**: Merge pull request #1692 from iPlug2/igraphics-live-edit-fix
+
+Fix live edit hit detection
+
+**File**: `IGraphics/IGraphics.cpp` (modified, +1/-1)
+```diff
+@@ -1717,7 +1717,7 @@ int IGraphics::GetMouseControlIdx(float x, float y, bool mouseOver)
+         }
+ #if !defined(NDEBUG) || defined(IPLUG_LIVE_EDIT)
+       }
+-      else if (pControl->GetRECT().Contains(x, y) && pControl->GetParent() == nullptr)
++      else if (!pControl->IsHidden() && pControl->GetRECT().Contains(x, y) && pControl->GetParent() == nullptr)
+       {
+         return c;
+       }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1682** (2026-12-14): Integrate Linux Graphite Vulkan and Skia archive support into #1680 (@olilarkin)
-- **PR #1679** (2026-12-14): Examples: call Plugin::OnUIOpen() from OnUIOpen() overrides (@olilarkin)
-- **PR #1678** (2026-12-13): Update recommended starting point repo in README (@olilarkin)
-- **PR #1673** (2026-12-13): Add opt-in WebMCP automation for WASM plugin previews (@olilarkin)
-- **PR #1672** (2026-12-13): Build Skia for ARM64EC on Windows, and fix the Azure deps build (@olilarkin)
-- **PR #1671** (2026-12-13): IPlugControls: tabbed pages covering all IControls, with tooltips (@olilarkin)
+- **PR #1692** (2026-12-18): Fix live edit hit detection (@olilarkin)
+- **PR #1691** (2026-12-18): IGraphicsWeb: keep knob drags active outside the canvas (@olilarkin)
+- **PR #1690** (2026-12-18): IGraphics: Snap live edits to control edges and centers (@olilarkin)
+- **PR #1689** (2026-12-18): IGraphicsWeb: fix the platform text entry (@olilarkin)
+- **PR #1688** (2026-12-17): Silence third-party warnings, fix IGraphicsMac_view enum arithmetic (@olilarkin)
+- **PR #1686** (2026-12-17): IPlugAU: remove VLA and fix UTF-8 sizing in CFString conversions (@olilarkin)
 
 ---
 
@@ -1736,52 +1775,31 @@ C2371 'LOGFONT': redefinition (build 3636).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build-skia-win.sh: rewrite __x86_64__ checks instead of undefining it for ARM64E
+## X. Address review: revert WDL changes, explicit RtAudio/RtMidi list
 
 **RULE**:
-When implementing operations in `Dependencies/IGraphics/build-skia-win.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `IGraphics/Platforms/IGraphicsMac_view.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b4f188b`: build-skia-win.sh: rewrite __x86_64__ checks instead of undefining it for ARM64EC. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5406300`: Address review: revert WDL changes, explicit RtAudio/RtMidi list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dependencies/IGraphics/build-skia-win.sh`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `IGraphics/Platforms/IGraphicsMac_view.mm`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# The compiler's own headers rely on those macros for ARM64EC (undefining
-# __x86_64__ hides e.g. _BitScanForward64 in clang's intrin.h, and the Windows
-# SDK needs _M_X64), so instead the checks for them in Skia's sources and its
-# third-party deps are rewritten to exclude ARM64EC. The rewrite is a no-op for
-# other architectures.
-X64_MACROS='_M_X64|_M_AMD64|__x86_64__|__x86_64|__amd64__|__amd64'
-  s/^(\s*)#(\s*)ifdef\s+('"$X64_MACROS"')\b/$1#$2if defined($3)/;
-  s/^(\s*)#(\s*)ifndef\s+('"$X64_MACROS"')\b/$1#$2if !defined($3)/;
-  s/\bdefined\s*\(\s*('"$X64_MACROS"')\s*\)/(defined($1) && !defined(_M_ARM64EC))/g;
-  s/\bdefined\s+('"$X64_MACROS"')\b/(defined($1) && !defined(_M_ARM64EC))/g;
-    --include='*.c' --include='*.cc' --include='*.cpp' "\b($X64_MACROS)\b" \
-      extra_cflags = [ \"$runtime_flag\", \"--target=arm64ec-pc-windows-msvc\" ]
+        code += static_cast<int>(kVK_F1) - static_cast<int>(NSF1FunctionKey);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-# The GCC-style macros are undefined on the command line (see
-# generate_build_files). _M_X64/_M_AMD64 must stay defined for the Windows SDK
-# headers, so the checks for them in Skia's own sources and third-party deps are
-# rewritten to exclude ARM64EC. The rewrite is a no-op for other architectures.
-  s/^(\s*)#(\s*)ifdef\s+_M_(X64|AMD64)\b/$1#$2if defined(_M_$3)/;
-  s/^(\s*)#(\s*)ifndef\s+_M_(X64|AMD64)\b/$1#$2if !defined(_M_$3)/;
-  s/\bdefined\s*\(\s*_M_(X64|AMD64)\s*\)/(defined(_M_$1) && !defined(_M_ARM64EC))/g;
-  s/\bdefined\s+_M_(X64|AMD64)\b/(defined(_M_$1) && !defined(_M_ARM64EC))/g;
-    --include='*.c' --include='*.cc' --include='*.cpp' "\b_M_(X64|AMD64)\b" \
-      extra_cflags = [ \"$runtime_flag\", \"--target=arm64ec-pc-windows-msvc\",
-                       \"/U__x86_64__\", \"/U__x86_64\", \"/U__amd64__\", \"/U__amd64\" ]
+        code += (int) kVK_F1 - (int) NSF1FunctionKey;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b4f188b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5406300` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

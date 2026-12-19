@@ -20211,3 +20211,7 @@
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T02:43:30.499Z` | `hf-naklecha-caramel-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-75738E4D` [Domain D] | Yes (`18852993...`) |
 | `CYCLE-20261219-RVA3` | `2026-12-19T02:55:55.419Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`656a78ca...`) |
 | `CYCLE-20261219-S4KA` | `2026-12-19T02:56:07.450Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14884` | Yes (`809d19ea...`) |
+| `CYCLE-20261219-9YXZ` | `2026-12-19T03:09:59.975Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`f26dffb1...`) |
+| `CYCLE-20261219-A5DN` | `2026-12-19T03:10:08.315Z` | `iPlug2/iPlug2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14885` | Yes (`15388d7a...`) |
+| `CYCLE-20261219-A6QK` | `2026-12-19T03:10:10.076Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14886` | Yes (`f93ae6e5...`) |
+| `CYCLE-20261219-ACYK` | `2026-12-19T03:10:18.140Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14887` | Yes (`447aa356...`) |
