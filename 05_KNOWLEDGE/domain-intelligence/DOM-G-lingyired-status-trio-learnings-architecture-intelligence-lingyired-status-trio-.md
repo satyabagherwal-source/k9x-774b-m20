@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T05:03:53.875Z",
+  "timestamp": "2026-12-19T16:26:01.933Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lingyired-status-trio-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lingyired-status-trio-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T05:03:53.875Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T16:26:01.933Z`  
 > **Learning ID**: `LEARN-EVO-lingyired-status-trio-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lingyired-status-trio-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source**: github ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
-> **Source Version**: `cc99c129`  
+> **Source Version**: `9b19c7c7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T05:01:19.131Z  
+> **Timestamp**: 2026-12-19T16:25:25.220Z  
 > **Learning ID**: `learn-github-lingyired-status-trio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:01:18.936Z  
+> **Harvest Timestamp**: 2026-12-19T16:25:25.217Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Status Trio — a native macOS app that combines Wi-Fi, battery, and volume into one compact, configurable status icon for the menu bar, the Dock, or both, inspired by the iPhone Duo combined status bar.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2280 stars
+- **Stars / Engagement**: 2486 stars
 
 ---
 
@@ -512,6 +512,7 @@ final class AppEnvironment {
     let dockChargingAnimationPresenter: (any DockChargingAnimationPresenting)?
     let dockVisibilityMonitor: (any DockVisibilityMonitoring)?
     let telemetryReporter: any TelemetryReporting
+    let legacyChargeLimit: LegacyChargeLimitController?
     let bluetoothAudioIconOverrideSynchronizer = BluetoothAudioIconOverrideSynchronizer()
     private let bluetoothProfilerCache: BluetoothProfilerReportCache
     private let bluetoothNearbyBatteryOptOutSynchronizer = BluetoothNearbyBatteryOptOutSynchronizer()
@@ -563,7 +564,8 @@ final class AppEnvironment {
         bluetoothProfilerCache: BluetoothProfilerReportCache = .shared,
         previewResourceLifecycle: PreviewResourceLifecycle? = nil,
         backgroundUITesting: BackgroundUITestingConfiguration = .disabled,
-        localIconPluginRuntime: LocalIconPluginRuntime = LocalIconPluginRuntime(directories: { [] })
+        localIconPluginRuntime: LocalIconPluginRuntime = LocalIconPluginRuntime(directories: { [] }),
+        legacyChargeLimit: LegacyChargeLimitController? = nil
     ) {
         self.store = store
         self.settings = settings
@@ -582,6 +584,7 @@ final class AppEnvironment {
         self.dockChargingAnimationPresenter = dockChargingAnimationPresenter
         self.dockVisibilityMonitor = dockVisibilityMonitor
         self.telemetryReporter = telemetryReporter
+        self.legacyChargeLimit = legacyChargeLimit
         self.memoryPressureMonitor = memoryPressureMonitor ?? MemoryPressureMonitor()
         self.bluetoothProfilerCache = bluetoothProfilerCache
         self.previewResourceLifecycle = previewResourceLifecycle ?? PreviewResourceLifecycle()
@@ -593,6 +596,7 @@ final class AppEnvironment {
     }
 
     func start() {
+        installIconInstanceEnvironment()
         startPreviewResourceLifecycleIfNeeded()
         memoryPressureMonitor.onPressure = { [weak self] in
             self?.releaseRebuildableResources()
@@ -667,35 +671,26 @@ final class AppEnvironment {
         store.bindExternalVolumeSettings(settings)
         store.bindExternalBrightnessSettings(settings)
         store.start()
+        legacyChargeLimit?.onHelperDemandChanged = { required in
+            if required {
+                PrivilegedHelperManager.shared.ensureSharedHelperRegistered()
+            } else {
+                PrivilegedHelperManager.shared.releaseSharedHelperDemand()
+            }
+        }
+        // A legacy charge command can change the charging state without an IOPS
+        // notification; refresh the battery snapshot so the panel subtitle
+        // (charging vs "已连接电源") updates promptly.
+        legacyChargeLimit?.onCommandCompleted = { [weak self] in
+            self?.store.refreshBatteryBurst()
+        }
+        legacyChargeLimit?.start(
+            batteries: store.$snapshot.dropFirst().map { $0.battery }
+                .removeDuplicates().eraseToAnyPublisher()
+        )
         let menuBarRuntime = MenuBarInstancesRuntime(
             store: store,
-            settings: settings,
-            statusBarController: statusBarController,
-            localization: localization,
-            openSettings: { [weak self] in
-                self?.settingsWindowController.show()
-            },
-            openMenuBarInstanceSettings: { [weak self] id in
-                self?.settingsWindowController.show(section: .menuBarInstances, menuBarInstanceID: id)
-            }
-        )
-        menuBarRuntime.start()
-        menuBarInstancesRuntime = menuBarRuntime
-        telemetryReporter.start()
-    }
-
-    func stop() {
-        menuBarInstancesRuntime?.stop()
-        settings.flushPendingPersists()
-        memoryPressureMonitor.stop()
-        memoryPressureMonitor.onPressure = nil
-        telemetryReporter.stop()
-        globalShortcutController?.stop()
-        chargingEffectClock.stop()
-        statusBarController.visibilityDidChange = nil
-        stopPreviewResourceLifecycle()
-        appIconController.dockChargingAnimationEligibilityDidChange = nil
-        appIconContr
+            settings: se
 ```
 
 ### Core Architecture Module: `Sources/StatusTrioCore/App/AppIconController.swift`
@@ -1402,16 +1397,17 @@ final class CarbonHotKeyBackend: GlobalShortcutRegistering {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #404** (2026-11-30): **[Bug] 未授予定位权限时「显示内网 IP」失效，内网 IP 应不依赖定位并与「已连接」一起显示**
-  *Symptoms*: ## 现象 用户勾选了「显示内网 IP」，但没有给定位权限；结果 Wi‑Fi 行的内网 IP 不显示（旧版本会显示）。  ## 结论：内网 IP 不依赖定位权限 - 内网 IP 来自 `Sources/StatusTrioCore/Monitoring/LocalIPController.swift`：`getifaddrs` + SystemConfiguration，读取本机接口地址，**不需要 CoreLocation**。 - 只有 Wi‑Fi **SSID / 名称**需要定位权限（`WiFiSummaryPresentation` / `wifi.nameAccess`）。 - 因此把内网 IP 一起藏起来是回归，应该解耦。  ## 根因（代码已核对） `Sources/StatusTrioCore/Presentation/Panel/PanelPresentationMapper.swift:501-536` 的 `wifiSummary`：  ```swift let permissionHidesName = connection == .wifi     && wifi.state.isNetworkAssociated     && (wifi.ssid?.isEmpty ?? true)     && wifi.nameAccess != .authorized  if permissionHidesName {     title = wifiSubtitle(wifi, localization: localization)   // "已连接"     subtitle = localization.string(.wifiSummaryNameAccessHint) // 邀请授权     measurements = nil     intent = ... .locationSettings / .requestWiFiNameAccess } else {     // 正常分支：subtitle/measurements 会把 localIPAddress 拼进去 } ```  - 进入 `permissionHidesName` 分支后，`localIPAddress` 参数**完全没有被使用**； - 即便 `StatusPanelViewModel` 已经传入了 `settings.showsLocalIPAddress ? store.localIP.details.address : nil`（`StatusPanelViewModel.swift:334`、1555、1621），也会被丢掉； - 旧版本没有这个“无权限就整行替换”的分支，所以 IP 还在。  ## 建议修复 1. `permissionHidesName` 分支保留内网 IP：    - 用户要求：把 IP 加在**「已连接」标题后面**，例如 `已连接 · 192.168.1.23`（英文 `Connected · 192.168.1.23`）；    - 如果 `localIPAddress == nil`（未开启显示/IP 不可用），保持现有标题不变；    - 副标题仍然是定位权限提示，不变。 2. 注意分隔符和本地化：用中间点或空格，避免影响现有标题的 `lineLimit`/截断；IP 部分建议 `monospacedDigit()` 并允许 `minimumScaleFactor` 或换行策略，英文/长 IPv6
+- **Issue #445** (2026-12-16): **[Bug] 内存占用与活动监视器不一致（新反馈）**
+  *Symptoms*: ## 现象 用户反馈 Status Trio 显示的内存占用与 macOS「活动监视器」不一致。  ## 期望 内存占用数值/百分比应与活动监视器口径一致，或在界面上说明统计口径差异。  ## 需要补充的信息 - 两边分别显示多少（最好截图对比）； - 不一致的是内存占用百分比，还是已用/应用内存的具体数值； - 是状态面板卡片、内存详情页还是菜单栏实例； - Status Trio 版本与 macOS 版本； - 是否在升级后出现（之前正常吗）。  ## 备注 此前 #363 修过一次「应用内存」的口径问题，这次需要确认是同一问题回归，还是另一个统计项不一致。  ## 影响 用户无法用 App 的数据判断真实内存占用。
   **Post-Mortem & Fix Analysis**:
-  > 已确认：标题格式用 **`已连接 · IP`**（英文 `Connected · IP`），IP 追加在「已连接」后面；副标题继续显示定位授权提示。  本次只处理 IPv4（`LocalIPResolver` 当前只读 IPv4）；IPv6 内网地址不显示，后续如果需要再单独加。
-  > 已修复并在 v1.10.6（构建 74）中发布：未授权定位时仍显示内网 IP。感谢反馈。
+  > 已验收通过，合并并推送到 `main`（commit `04567fb4`）。  **修复内容** - 「已使用内存」改为活动监视器实际口径：物理内存 − 空闲 − 非 speculative 文件缓存（90 秒内 6 组配对，残差 ≤0.2 GB）。 - 明细项（应用内存/联动/压缩/缓存文件）保持与活动监视器一致。 - 内存详情页「已用」优先使用实时采样，不再显示恢复的缓存值。 - 新增「已用内存包含可清除内存」开关（默认关闭），开启后与活动监视器口径一致。  **验证**：全量 1470 个测试通过（`verify-local full`）。  按流程标 `status: pending-release`，等正式发布版本包含该修复后再关闭。
+  > 已随 **Status Trio v1.13.0（Build 132）** 正式发布：已使用内存的口径已与活动监视器对齐，并在内存详情页新增「已用内存包含可清除内存」开关。请升级后确认；如仍有差异，欢迎带上对比截图重新打开。感谢反馈！
 
-- **Issue #400** (2026-11-30): **[Bug] 滑杆左右滚动方向不应跟随「自然滚动」，应固定右侧增大、左侧减小**
-  *Symptoms*: ## 现象 在滑杆上左右滚动（水平方向）调节音量/亮度时，方向会随系统「自然滚动」设置改变；用户期望左右方向固定：**往右 = 增大，往左 = 减小**，与滑杆本身的方向一致。  ## 现有实现（已核对） `Sources/StatusTrioCore/UI/PopupVolumeScrollAdjustment.swift:53-62`：  ```swift guard let (delta, axis) = Self.dominantDelta(deltaX: deltaX, deltaY: deltaY) else { return nil } // Both axes share one convention: positive is "right"/"up" and raises // the level, so the same natural-scrolling handling applies to each. let scrollUpDelta = usesNaturalScrolling     ? (isDirectionInverted ? -delta : delta)     : delta ```  - 水平和垂直共用同一套 `usesNaturalScrolling`（应用设置）+ `isDirectionInvertedFromDevice`（系统自然滚动）翻转逻辑； - 系统开了自然滚动（`isDirectionInverted == true`）而应用里「自然滚动」开关关着时，横向 delta 不翻转，左右方向就反了； - 传参处：`StatusBarController.swift:1736-1806` 对 volume/brightness/audioInput 都传 `event.scrollingDeltaX` 与 `isDirectionInvertedFromDevice`。  ## 期望行为 - **水平轴**：物理往右 = 增大，物理往左 = 减小，**不受系统自然滚动、也不受应用内自然滚动设置影响**。 - **垂直轴**：维持现有逻辑（由应用内「自然滚动」设置决定向上/向下谁增大），本次不改。  ### 建议映射 ```swift let physicalDeltaX = isDirectionInverted ? -deltaX : deltaX  // 物理右为正 let physicalDeltaY = isDirectionInverted ? -deltaY : deltaY  // 垂直再按 usesNaturalScrolling 处理 ``` - 水平：直接用 `physicalDeltaX`，正值增大； - 垂直：沿用现在的 `usesNaturalScrolling ? physicalDeltaY : deltaY`； - 触摸板双指横滑、鼠标横向滚轮（含倾斜滚轮）都按同一物理方向； - 触控板惯性滚动（momentum）保持现有降噪/合并逻辑不变。  ## 需要同步修改的测试 `Tests/StatusTrioCoreTests/PopupHorizontalScrollTests.swift` 目前**明确按旧行为断言**：  ```swift // Natural scrolling follows physical direction; otherwise the // system-reported sign decides, exactly like th
+- **Issue #434** (2026-12-16): **[Bug] AirPods 聆听模式有概率不显示**
+  *Symptoms*: ## 现象 用户反馈 AirPods 的聆听模式（Noise Cancellation / Transparency / Adaptive 这一组）有概率不出现；有时正常，有时整组不见了。  ## 期望 AirPods 连接后聆听模式应稳定显示，不应随机消失。  ## 需要补充的信息 - AirPods 型号（Pro 2 / AirPods 4 等）； - Status Trio 版本与 macOS 版本； - 出现频率（偶尔/经常/特定操作后）； - 不显示时：整组消失，还是只显示「聆听模式不可用」？ - 关闭再打开面板、重新连接 AirPods、切换输出设备后能否恢复； - 是否同时连接了多副 AirPods 或其它蓝牙耳机； - 截图或录屏。  ## 影响 用户无法切换降噪/通透模式，功能随机不可用。
   **Post-Mortem & Fix Analysis**:
-  > 已修复并在 v1.10.6（构建 74）中发布：滑杆横向滚动固定为右增左减。感谢反馈。
+  > 初步排查（代码层面）：聆听模式整组消失，说明 `lstm`/`lsms` 没能在发现窗口内就绪，或端点身份没解析出来。最可疑的是时序问题：CoreAudio 经常在蓝牙连接之后才公开这两个属性，而且之后不再有通知触发重新发现；原来 150ms/450ms/1s 三次重试用完后就会放弃，只能重新打开面板才会再发现，表现就是「有时正常、有时整组不见」。  已在分支 `dsh-5872f3b8-894b` 上做有界恢复（本地 full 验证通过）： - 占位布局在 1.6 秒后释放，行回落到「不可用/内联」布局，不再一直撑骨架； - 之后 2 秒、4 秒再做两次探测，控制一旦出现就恢复显示，无需重开面板； - 关面板、切预览、新的刷新都会立即取消；不写入模式、不轮询、不放宽端点匹配。  要确认是否命中同一个原因，还缺：AirPods 型号、macOS 版本、出现频率、不显示时是整组消失还是显示「不可用」，以及重开面板能否恢复。
+  > 按 review 计划补了一轮调整（分支 `dsh-5872f3b8-894b`，最新 `4c7b6337`，已推送）：  - `.settled` 现在只表示 UI 占位释放：不再因为「硬件可能支持聆听模式」保留灰色骨架胶囊或空披露箭头；有空间音频/对话感知时回退为内联显示，没有时显示不可用说明。 - 行高估算跟随同一判断，settled 回退不再预留胶囊高度。 - 补了 Fake HAL 的 `lstm` / `lsms` 晚就绪、读取失败后恢复的测试，并断言发现阶段零写入、恢复成功后停止探测。 - 补了 View 级测试：settled 回退没有空 chevron，快速发现阶段才保留占位箭头。 - `verify-local.sh full` 本地通过。  真实硬件验证仍是 **NOT RUN**：Fake HAL 只能证明状态机、重试、取消和 UI 映射，不能证明真实 CoreAudio 一定会在 2s / 4s 内公开属性。等连接真 AirPods 后再确认。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1428,625 +1424,861 @@ final class CarbonHotKeyBackend: GlobalShortcutRegistering {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `db13cc70` (2026-12-03)
-**Commit Message**: fix(quick-actions): sync appearance switches and rename the tile to Dark Mode
+### Incident Patch 1: `869da0fb` (2026-12-18)
+**Commit Message**: fix(settings): disable state colours when state colouring is off
 
-- re-broadcast AppleInterfaceThemeChangedNotification after a write and
-  re-read once before reporting a failure, so a slow system settle no
-  longer rolls the tile back while the system has already moved
-- draw the appearance tile with a neutral contrast wash instead of indigo
-- rename the action to Dark Mode, with On / Off / Automatic in its
-  context menu, across all 12 languages
+When the master state-colouring switch is off, every per-state colour row is now disabled and dimmed like the monochrome-locked rows, and the reuse note is shown under the colour list on both the shared card and the bottom-indicator page. The critical/colour rows stay saved so re-enabling restores them.
 
-**File**: `Sources/StatusTrioCore/Monitoring/SystemAppearanceController.swift` (modified, +46/-8)
+**File**: `Sources/StatusTrioCore/UI/Settings/BatteryStatusColorsView.swift` (modified, +11/-10)
 ```diff
-@@ -13,6 +13,11 @@ enum SystemAppearanceMode: String, CaseIterable, Identifiable, Sendable {
-     case automatic
+@@ -1,15 +1,15 @@
+ import AppKit
+ import SwiftUI
  
-     var id: Self { self }
-+
-+    /// Right-click menu order: the on/off switch first, then the policy. The
-+    /// tile presents the action as "Dark Mode", so Dark reads as On and Light
-+    /// as Off; Automatic only changes what happens over time.
-+    static let menuOrder: [SystemAppearanceMode] = [.dark, .light, .automatic]
- }
+-/// Per-state choices stay editable when state colouring is off, so switching it
+-/// off never discards a saved palette.
++/// Per-state choices are disabled while state colouring is off, with a note that
++/// the saved palette is reused once state colouring is turned back on.
+ struct BatteryStatusColorsView: View {
+     /// Per-role colours are layered fields; the box resolves the icon being
+     /// edited (the main icon, or one instance).
+     @ObservedObject var context: IconEditorContextBox
+     /// Effective value of the shared "black & white when charging or on power"
+-    /// option. While it is on, charging and connected draw the foreground colour,
+-    /// so their per-role pickers are disabled and the reason is shown beneath them.
++    /// option. While state colouring is on and this is on, charging and connected
++    /// draw the foreground colour, so those rows are disabled and explained.
+     let monochromeCharging: Bool
+     /// See `BatteryStatusColorsGroup.showsReferenceDetails`.
+     var showsReferenceDetails: Bool = true
+@@ -20,8 +20,10 @@ struct BatteryStatusColorsView: View {
+     @EnvironmentObject private var localization: Localization
  
- struct SystemAppearanceSnapshot: Equatable, Sendable {
-@@ -94,13 +99,31 @@ final class SkyLightAppearanceAccess: SystemAppearanceAccessing {
-         // manual choice first pins the policy to manual.
-         setAutomaticFunction(false)
-         setDarkFunction(dark)
--        return read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
-+        let applied = read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
-+        Self.reannounceThemeChange()
-+        return applied
-     }
+     var body: some View {
++        let statusColorsEnabled = context.context.usesBatteryStatusColors
+         ForEach(BatteryStatusColorRole.allCases, id: \.self) { role in
+-            let isDimmed = monochromeCharging && role.isCoveredByMonochromeCharging
++            let isDimmed = !statusColorsEnabled
++                || (monochromeCharging && role.isCoveredByMonochromeCharging)
+             SettingsDivider()
+             BatteryStatusColorRow(
+                 role: role,
+@@ -30,18 +32,17 @@ struct BatteryStatusColorsView: View {
+                 isDimmed: isDimmed
+             )
+             .disabled(isDimmed)
+-            if monochromeCharging && role == .connected {
++            if statusColorsEnabled && monochromeCharging && role == .connected {
+                 SettingsHintRow(text: localization.string(.settingsBatteryColorsMonochromeOverride))
+             }
+         }
++        if !statusColorsEnabled {
++            SettingsHintRow(text: localization.string(.settingsBatteryColorsInactive))
++        }
  
-     func setAutomatic(_ automatic: Bool) -> Bool {
-         guard isAvailable, let setAutomaticFunction else { return false }
-         setAutomaticFunction(automatic)
--        return read()?.isAutomatic == automatic
-+        let applied = read()?.isAutomatic == automatic
-+        Self.reannounceThemeChange()
-+        return applied
-+    }
-+
-+    /// Re-broadcasts the system's appearance-change notification after a write.
-+    ///
-+    /// SkyLight does post `AppleInterfaceThemeChangedNotification` itself, but a
-+    /// receiving app that reads `effectiveAppearance` while the bridge is still
-+    /// settling keeps painting the old theme until the *next* change. Posting
-+    /// once more makes those apps re-read the settled value, which is what the
-+    /// Appearance settings pane's own switch effectively does.
-+    private static func reannounceThemeChange() {
-+        DistributedNotificationCenter.default().post(
-+            name: Notification.Name("AppleInterfaceThemeChangedNotification"),
-+            object: nil
+         if showsFooter {
+         SettingsDivider()
+         VStack(alignment: .leading, spacing: 8) {
+-            if !context.context.usesBatteryStatusColors {
+-                Text(localization.string(.settingsBatteryColorsInactive))
+-                    .foregroundStyle(.secondary)
+-            }
+             Text(localization.string(.settingsBatteryColorsReferenceDescription))
+                 .foregroundStyle(.secondary)
+             Button(localization.string(.settingsBatteryColorsResetAll)) {
+```
+
+**File**: `Tests/StatusTrioCoreTests/BatterySectionSharedGroupsTests.swift` (modified, +98/-2)
+```diff
+@@ -46,6 +46,16 @@ final class BatterySectionSharedGroupsTests: XCTestCase {
+             "every per-state colour keeps its picker in the store-backed mirror"
+         )
+         XCTAssertEqual(storeRendered.colorWellCount, instanceRendered.colorWellCount)
++        XCTAssertEqual(
++            storeRendered.disabledColorWellCount,
++            BatteryStatusColorRole.allCases.count,
++            "every state colour is disabled while the edited context has state colouring off"
++        )
++        XCTAssertEqual(
++            instanceRendered.disabledColorWellCount,
++            0,
++            "the instance has state colouring on, so its copy stays editable"
++        )
+ 
+         // Flip both sides: the rendering follows the context each one edits.
+         store.usesBatteryStatusColors = true
+@@ -73,6 +83,16 @@ final class BatterySectionSharedGroupsTests: XCTestCase {
+             IconLayerFields(settings: store), storedBefore,
+             "rendering must not write any layered field back to the store"
+         )
++        XCTAssertEqual(
++            flippedStore.disabledColorWellCount,
++            0,
++            "the store copy becomes editable once its state colouring is on"
++        )
++        XCTAssertEqual(
++            flippedInstance.disabledColorWellCount,
++            BatteryStatusColorRole.allCases.count,
++            "the instance copy disables every state colour once its state colouring is off"
 +        )
      }
  
-     private static func resolve<T>(_ handle: UnsafeMutableRawPointer, _ name: String) -> T? {
-@@ -119,6 +142,8 @@ final class SystemAppearanceController: ObservableObject {
-     @Published private(set) var lastError: String?
- 
-     private let access: any SystemAppearanceAccessing
-+    /// A re-read that is still waiting for the system to settle after a write.
-+    private var pendingConfirmation: DispatchWorkItem?
- 
-     init(access: any SystemAppearanceAccessing = SkyLightAppearanceAccess()) {
-         self.access = access
-@@ -154,6 +179,8 @@ final class SystemAppearanceController: ObservableObject {
-             refresh()
-             return
-         }
-+        pendingConfirmation?.cancel()
-+        pendingConfirmation = nil
-         isApplying = true
-         lastError = nil
-         let applied: Bool
-@@ -164,12 +191,23 @@ final class SystemAppearanceController: ObservableObject {
-             applied = access.setDark(mode == .dark)
-         }
-         snapshot = access.read()
--        if !applied || snapshot?.mode != mode {
--            // Never leave a fabricated switch state: re-read whichever theme the
--            // system actually settled on and surface the failure.
--            snapshot = access.read()
--            lastError = "The system appearance did not change."
-+        guard !applied || snapshot?.mode != mode else {
-+            isApplying = false
-+            return
-+        }
-+        // The system can apply the write a beat after the bridge reads it back.
-+        // Re-read once before reporting a failure, otherwise the tile rolls
-+        // back to the old theme while the system has already moved on.
-+        let work = DispatchWorkItem { [weak self] in
-+            guard let self else { return }
-+            self.pendingConfirmation = nil
-+            self.snapshot = self.access.read()
-+            if self.snapshot?.mode != mode {
-+                self.lastError = "The system appearance did not change."
-+            }
-+            self.isApplying = false
-         }
--        isApplying = false
-+        pendingConfirmation = work
-+        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(150), execute: work)
-     }
- }
-```
-
-**File**: `Sources/StatusTrioCore/Resources/ar.lproj/Localizable.strings` (modified, +6/-6)
-```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "قائمة الإجراءات السريعة";
- "settings.quickActions.listHint" = "حدّد إجراءً لإظهاره في لوحة الحالة. اسحب لإعادة الترتيب.";
- "quickActions.category.system" = "النظام";
--"quickActions.action.appearanceMode" = "المظهر";
--"quickActions.action.appearanceMode.short" = "المظهر";
--"quickActions.action.appearanceMode.description" = "يبدّل النظام بين الفاتح والداكن. انقر بالزر الأيمن لاختيار تلقائي.";
-+"quickActions.action.appearanceMode" = "الوضع الداكن";
-+"quickActions.action.appearanceMode.short" = "الوضع الداكن";
-+"quickActions.action.appearanceMode.description" = "يشغّل وضع النظام الداكن أو يوقفه. انقر بالزر الأيمن لاختيار تلقائي.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "يقلّل الضوء الأزرق. يتحكم بمفتاح Night Shift في النظام.";
--"quickActions.appearance.light" = "فاتح";
--"quickActions.appearance.dark" = "داكن";
-+"quickActions.appearance.light" = "إيقاف";
-+"quickActions.appearance.dark" = "تشغيل";
- "quickActions.appearance.automatic" = "تلقائي";
--"quickActions.tile.helpAppearance" = "النقر الأيسر يبدّل الفاتح/الداكن · النقر الأيمن يختار تلقائي";
-+"quickActions.tile.helpAppearance" = "النقر الأيسر يبدّل الوضع الداكن · النقر الأيمن يختار تلقائي";
- "quickActions.tile.helpNightShift" = "النقر الأيسر يشغّل/يوقف Night Shift.";
- "quickActions.action.lockScreen" = "قفل الشاشة";
- "quickActions.action.lockScreen.short" = "قفل";
-```
-
-**File**: `Sources/StatusTrioCore/Resources/de.lproj/Localizable.strings` (modified, +6/-6)
-```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "Liste der Schnellaktionen";
- "settings.quickActions.listHint" = "Häkchen setzen, um die Aktion im Statusfenster anzuzeigen. Zum Sortieren ziehen.";
- "quickActions.category.system" = "System";
--"quickActions.action.appearanceMode" = "Erscheinungsbild";
--"quickActions.action.appearanceMode.short" = "Erscheinungsbild";
--"quickActions.action.appearanceMode.description" = "Wechselt das System zwischen Hell und Dunkel. Rechtsklick wählt Automatisch.";
-+"quickActions.action.appearanceMode" = "Dunkelmodus";
-+"quickActions.action.appearanceMode.short" = "Dunkelmodus";
-+"quickActions.action.appearanceMode.description" = "Schaltet den Dunkelmodus des Systems ein oder aus. Rechtsklick wählt Automatisch.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "Reduziert blaues Licht. Steuert den System-Schalter „Night Shift“.";
--"quickActions.appearance.light" = "Hell";
--"quickActions.appearance.dark" = "Dunkel";
-+"quickActions.appearance.light" = "Aus";
-+"quickActions.appearance.dark" = "Ein";
- "quickActions.appearance.automatic" = "Automatisch";
--"quickActions.tile.helpAppearance" = "Linksklick wechselt Hell/Dunkel · Rechtsklick wählt Automatisch";
-+"quickActions.tile.helpAppearance" = "Linksklick schaltet den Dunkelmodus · Rechtsklick wählt Automatisch";
- "quickActions.tile.helpNightShift" = "Linksklick schaltet Night Shift um.";
- "quickActions.action.lockScreen" = "Bildschirm sperren";
- "quickActions.action.lockScreen.short" = "Sperren";
-```
-
-**File**: `Sources/StatusTrioCore/Resources/en.lproj/Localizable.strings` (modified, +6/-6)
-```diff
-@@ -1727,16 +1727,16 @@
- "settings.quickActions.list" = "Quick action list";
- "settings.quickActions.listHint" = "Tick an action to show it in the status panel. Drag to reorder.";
- "quickActions.category.system" = "System";
--"quickActions.action.appearanceMode" = "Appearance";
--"quickActions.action.appearanceMode.short" = "Appearance";
--"quickActions.action.appearanceMode.description" = "Switch the system between Light and Dark. Right-click to choose Automatic.";
-+"quickActions.action.appearanceMode" = "Dark Mode";
-+"quickActions.action.appearanceMode.short" = "Dark Mode";
-+"quickActions.action.appearanceMode.description" = "Turn the system dark mode on or off. Right-click to choose Automatic.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "Reduce blue light. Controls the system Night Shift switch.";
--"quickActions.appearance.light" = "Light";
--"quickActions.appearance.dark" = "Dark";
-+"quickActions.appearance.light" = "Off";
-+"quickActions.appearance.dark" = "On";
- "quickActions.appearance.automatic" = "Automatic";
--"quickActions.tile.helpAppearance" = "Left-click toggles Light/Dark · Right-click chooses Automatic";
-+"quickActions.tile.helpAppearance" = "Left-click toggles Dark Mode · Right-click chooses Automatic";
- "quickActions.tile.helpNightShift" = "Left-click toggles Night Shift.";
- "quickActions.action.lockScreen" = "Lock Screen";
- "quickActions.action.lockScreen.short" = "Lock";
-```
-
-**File**: `Sources/StatusTrioCore/Resources/es.lproj/Localizable.strings` (modified, +6/-6)
-```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "Lista de acciones rápidas";
- "settings.quickActions.listHint" = "Marca una acción para mostrarla en el panel de estado. Arrastra para reordenar.";
- "quickActions.category.system" = "Sistema";
--"quickActions.action.appearanceMode" = "Apariencia";
--"quickActions.action.appearanceMode.short" = "Apariencia";
--"quickActions.action.appearanceMode.description" = "Cambia el sistema entre claro y oscuro. Clic derecho para elegir Automático.";
-+"quickActions.action.appearanceMode" = "Modo oscuro";
-+"quickActions.action.appearanceMode.short" = "Modo oscuro";
-+"quickActions.action.appearanceMode.description" = "Activa o desactiva el modo oscuro del sistema. Clic derecho para elegir Automático.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "Reduce la luz azul. Controla el interruptor Night Shift del sistema.";
--"quickActions.appearance.light" = "Claro";
--"quickActions.appearance.dark" = "Oscuro";
-+"quickActions.appearance.light" = "Desactivado";
-+"quickActions.appearance.dark" = "Activado";
- "quickActions.appearance.automatic" = "Automático";
--"quickActions.tile.helpAppearance" = "Clic izquierdo alterna claro/oscuro · Clic derecho elige Automático";
-+"quickActions.tile.helpAppearance" = "Clic izquierdo alterna el modo oscuro · Clic derecho elige Automático";
- "quickActions.tile.helpNightShift" = "Clic izquierdo activa/desactiva Night Shift.";
- "quickActions.action.lockScreen" = "Bloquear pantalla";
- "quickActions.action.lockScreen.short" = "Bloquear";
-```
-
-**File**: `Sources/StatusTrioCore/Resources/fr.lproj/Localizable.strings` (modified, +6/-6)
-```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "Liste des actions rapides";
- "settings.quickActions.listHint" = "Cochez une action pour l’afficher dans le panneau d’état. Faites glisser pour réordonner.";
- "quickActions.category.system" = "Système";
--"quickActions.action.appearanceMode" = "Apparence";
--"quickActions.action.appearanceMode.short" = "Apparence";
--"quickActions.action.appearanceMode.description" = "Bascule le système entre clair et sombre. Clic droit pour choisir Automatique.";
-+"quickActions.action.appearanceMode" = "Mode sombre";
-+"quickActions.action.appearanceMode.short" = "Mode sombre";
-+"quickActions.action.appearanceMode.description" = "Active ou désactive le mode sombre du système. Clic droit pour choisir Automatique.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "Réduit la lumière bleue. Contrôle l’interrupteur Night Shift du système.";
--"quickActions.appearance.light" = "Clair";
--"quickActions.appearance.dark" = "Sombre";
-+"quickActions.appearance.light" = "Désactivé";
-+"quickActions.appearance.dark" = "Activé";
- "quickActions.appearance.automatic" = "Automatique";
--"quickActions.tile.helpAppearance" = "Clic gauche bascule clair/sombre · Clic droit choisit Automatique";
-+"quickActions.tile.helpAppearance" = "Clic gauche bascule le mode sombre · Clic droit choisit Automatique";
- "quickActions.tile.helpNightShift" = "Clic gauche active/désactive Night Shift.";
- "quickActions.action.lockScreen" = "Verrouiller l’écran";
- "quickActions.action.lockScreen.short" = "Verrouiller";
-```
-
-**File**: `Sources/StatusTrioCore/Resources/it.lproj/Localizable.strings` (modified, +6/-6)
-```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "Elenco azioni rapide";
- "settings.quickActions.listHint" = "Seleziona un’azione per mostrarla nel pannello di stato. Trascina per riordinare.";
- "quickActions.category.system" = "Sistema";
--"quickActions.action.appearanceMode" = "Aspetto";
--"quickActions.action.appearanceMode.short" = "Aspetto";
--"quickActions.action.appearanceMode.description" = "Passa il sistema tra chiaro e scuro. Clic destro per scegliere Automatico.";
-+"quickActions.action.appearanceMode" = "Modalità scura";
-+"quickActions.action.appearanceMode.short" = "Modalità scura";
-+"quickActions.action.appearanceMode.description" = "Attiva o disattiva la modalità scura del sistema. Clic destro per scegliere Automatico.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "Riduce la luce blu. Controlla l’interruttore Night Shift di sistema.";
--"quickActions.appearance.light" = "Chiaro";
--"quickActions.appearance.dark" = "Scuro";
-+"quickActions.appearance.light" = "Disattivata";
-+"quickActions.appearance.dark" = "Attivata";
- "quickActions.appearance.automatic" = "Automatico";
--"quickActions.tile.helpAppearance" = "Clic sinistro alterna chiaro/scuro · Clic destro sceglie Automatico";
-+"quickActions.tile.helpAppearance" = "Clic sinistro attiva la modalità scura · Clic destro sceglie Automatico";
- "quickActions.tile.helpNightShift" = "Clic sinistro attiva/disattiva Night Shift.";
- "quickActions.action.lockScreen" = "Blocca schermo";
- "quickActions.action.lockScreen.short" = "Blocca";
-```
-
-**File**: `Sources/StatusTrioCore/Resources/ja.lproj/Localizable.strings` (modified, +6/-6)
-```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "クイック操作一覧";
- "settings.quickActions.listHint" = "チェックした項目がステータスパネルに表示されます。ドラッグで並べ替えできます。";
- "quickActions.category.system" = "システム";
--"quickActions.action.appearanceMode" = "外観モード";
--"quickActions.action.appearanceMode.short" = "外観";
--"quickActions.action.appearanceMode.description" = "システムのライト/ダーク外観を切り替えます。右クリックで自動を選択。";
-+"quickActions.action.appearanceMode" = "ダークモード";
-+"quickActions.action.appearanceMode.short" = "ダークモード";
-+"quickActions.action.appearanceMode.description" = "システムのダークモードを切り替えます。右クリックで自動を選択。";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "ブルーライトを抑えます。システムの Night Shift スイッチを操作します。";
--"quickActions.appearance.light" = "ライト";
--"quickActions.appearance.dark" = "ダーク";
-+"quickActions.appearance.light" = "オフ";
-+"quickActions.appearance.dark" = "オン";
- "quickActions.appearance.automatic" = "自動";
--"quickActions.tile.helpAppearance" = "左クリックでライト/ダーク切替 · 右クリックで自動を選択";
-+"quickActions.tile.helpAppearance" = "左クリックでダークモード切替 · 右クリックで自動を選択";
- "quickActions.tile.helpNightShift" = "左クリックで Night Shift を切替。";
- "quickActions.action.lockScreen" = "画面をロック";
- "quickActions.action.lockScreen.short" = "ロック";
-```
-
----
-
-### Incident Patch 2: `4f2bfb2b` (2026-12-04)
-**Commit Message**: fix(panel): 厂商耳机读取结束后不再保留空胶囊占位
-
-- 音量输出行的胶囊骨架只在厂商控制"还在读"时显示：HUAWEI / Redmi /
-  OPPO 的首次读取一旦结束（成功或失败），对应地址标记为已结束，
-  不再声称控制即将出现。
-- OPPO Enco Air4（新声版）读不到控制时，行下原本永久保留三颗空胶囊；
-  现在读取结束后直接收起。
-- 设备断开重连时清除该标记，重连后仍有一次占位，布局不跳。
-
-**File**: `Sources/StatusTrioCore/Audio/BluetoothListeningModeController.swift` (modified, +24/-3)
-```diff
-@@ -184,6 +184,16 @@ final class BluetoothListeningModeController: ObservableObject {
-     private var oppoRefreshTasks: [String: Task<Void, Never>] = [:]
-     private var oppoReadTokens: [String: DeviceOperationToken] = [:]
- 
-+    /// Vendor addresses (HUAWEI / Redmi / OPPO) whose discovery attempt has
-+    /// finished at least once since the device connected. The volume row draws a
-+    /// one-line capsule skeleton only while the first read can still produce a
-+    /// control; once a read settles without one (no profile, no answer, or a
-+    /// model we cannot drive), the row must stop claiming a control is coming.
-+    /// Without this a headset that never answers keeps three empty capsules
-+    /// forever. Cleared when the device leaves the eligible set, so a reconnect
-+    /// gets one fresh placeholder.
-+    private var settledVendorAddresses: Set<String> = []
-+
-     init(
-         hal: BluetoothListeningModeHAL = BluetoothListeningModeHAL(),
-         endpointProvider: any CoreAudioBluetoothEndpointProviding = CoreAudioBluetoothListeningModeEndpointProvider(),
-@@ -355,6 +365,7 @@ final class BluetoothListeningModeController: ObservableObject {
-             retireChangeToken(for: address)
-             presentations[address] = nil
-             resolvedEndpoints[address] = nil
-+            settledVendorAddresses.remove(address)
-         }
-         huaweiAddresses = addresses
- 
-@@ -377,6 +388,7 @@ final class BluetoothListeningModeController: ObservableObject {
-                     if self.huaweiReadTokens[address] == token {
-                         self.huaweiRefreshTasks[address] = nil
-                         self.huaweiReadTokens[address] = nil
-+                        self.settledVendorAddresses.insert(address)
-                     }
-                 }
-                 let delays = self.presentations[address] == nil
-@@ -438,6 +450,7 @@ final class BluetoothListeningModeController: ObservableObject {
-             retireChangeToken(for: address)
-             presentations[address] = nil
-             resolvedEndpoints[address] = nil
-+            settledVendorAddresses.remove(address)
-             // Drop the persistent RFCOMM session for a device that disconnected
-             // or left the eligible set.
-             redmiTransport.close(address: address)
-@@ -465,6 +478,7 @@ final class BluetoothListeningModeController: ObservableObject {
-                     if self.redmiReadTokens[address] == token {
-                         self.redmiRefreshTasks[address] = nil
-                         self.redmiReadTokens[address] = nil
-+                        self.settledVendorAddresses.insert(address)
-                     }
-                 }
-                 do {
-@@ -512,6 +526,7 @@ final class BluetoothListeningModeController: ObservableObject {
-             retireChangeToken(for: address)
-             presentations[address] = nil
-             resolvedEndpoints[address] = nil
-+            settledVendorAddresses.remove(address)
-             oppoTransport.close(address: address)
-         }
-         oppoAddresses = addresses
-@@ -532,6 +547,7 @@ final class BluetoothListeningModeController: ObservableObject {
-                     if self.oppoReadTokens[address] == token {
-                         self.oppoRefreshTasks[address] = nil
-                         self.oppoReadTokens[address] = nil
-+                        self.settledVendorAddresses.insert(address)
-                     }
-                 }
-                 do {
-@@ -817,10 +833,14 @@ final class BluetoothListeningModeController: ObservableObject {
- 
- 
-     /// Whether this endpoint belongs to a vendor headset (HUAWEI / Redmi / OPPO)
--    /// whose listening-mode control is still being read. The volume row holds a
--    /// one-line placeholder instead of growing a row when the read settles.
-+    /// whose listening-mode control is still being read for the first time. The
-+    /// volume row holds a one-line placeholder instead of growing a row when the
-+    /// read settles. A read that has already settled without a control (or with
-+    /// one we cannot drive) is not "still being read": the row must draw nothing
-+    /// instead of holding three empty capsules forever.
-     func expectsVendorControl(forEndpoint endpoint: AudioDeviceID) -> Bool {
--        guard let address = address(forEndpoint: endpoint) else { return false }
-+        guard let address = address(forEndpoint: endpoint),
-+              !settledVendorAddresses.contains(address) else { return false }
-         return huaweiAddresses.contains(address)
-             || redmiAddresses.contains(address)
-             || oppoAddresses.contains(address)
-@@ -946,6 +966,7 @@ final class BluetoothListeningModeController: ObservableObject {
-         redmiAddresses.removeAll()
-         oppoTransport.closeAll()
-         oppoAddresses.removeAll()
-+        settledVendorAddresses.removeAll()
-     }
- 
-     // MARK: - External `lstm` changes
-```
-
-**File**: `Tests/StatusTrioCoreTests/HuaweiListeningModeTests.swift` (modified, +58/-0)
-```diff
-@@ -551,6 +551,64 @@ final class HuaweiListeningModeControllerTests: XCTestCase {
+     /// With the black-and-white charging option on, only the Charging and
+@@ -123,6 +143,80 @@ final class BatterySectionSharedGroupsTests: XCTestCase {
          )
      }
  
-+    /// A vendor read that settles without a control must stop claiming one is
-+    /// coming. The reported OPPO Enco Air4 (新声版) keeps three empty capsules
-+    /// forever because the placeholder was keyed on the address alone, not on
-+    /// the read still being in flight.
-+    func testVendorPlaceholderStopsAfterReadSettlesWithoutControl() async throws {
-+        let transport = FakeTransport()
-+        transport.failure = .timeout
-+        let controller = makeController(transport)
-+        defer { controller.stop() }
-+        controller.refresh(devices: [device()])
-+        XCTAssertTrue(controller.expectsVendorControl(forEndpoint: endpointID))
-+
-+        await waitUntil { transport.stateCallsFinished > 0 }
-+        await waitUntil { !controller.expectsVendorControl(forEndpoint: endpointID) }
-+        XCTAssertNil(controller.control(forEndpoint: endpointID))
-+
-+        let suiteName = "HuaweiListeningModeControllerTests.\(UUID().uuidString)"
-+        let defaults = UserDefaults(suiteName: suiteName)!
-+        addTeardownBlock { TestUserDefaults.removeSuite(named: suiteName) }
++    /// Turning the master state-colouring switch off disables all six per-state
++    /// rows, shows the reuse note on every page that renders them, and keeps the
++    /// saved palette for when the switch comes back on.
++    func testStateColouringOffDisablesEveryColourRowAndExplainsWhy() {
++        let suite = "BatterySectionSharedGroupsTests.stateColoursOff.\(UUID().uuidString)"
++        let defaults = UserDefaults(suiteName: suite)!
++        addTeardownBlock { TestUserDefaults.removeSuite(named: suite) }
 +        let localization = Localization(defaults: defaults, preferredLanguages: ["en"])
-+        let output = AudioOutputDevice(
-+            id: endpointID, name: "HUAWEI FreeBuds 6i", uid: "A8-37-59-F1-77-3D:output",
-+            isCurrent: true, transport: .bluetooth
++        let store = SettingsStore(defaults: defaults)
++        store.usesBatteryStatusColors = true
++        store.monochromeChargingRing = false
++        store.batteryStatusColors = BatteryStatusColors(
++            charging: .preset(.rose),
++            connected: .preset(.mint)
 +        )
-+        let status = VolumeStatus(
-+            scalar: 0.5, isMuted: false, deviceName: "HUAWEI FreeBuds 6i",
-+            currentDevice: output, outputDevices: [output], canSetVolume: true, canMute: true
++        let context = IconEditorContextBox(SettingsIconEditorContext(store: store))
++        let saved = store.batteryStatusColors
++
++        let on = renderColourControls(
++            context,
++            localization: localization,
++            showsFooter: false
 +        )
-+        let row = try XCTUnwrap(
-+            AudioPanelMapper.volume(
-+                status, controllerAvailable: true, listeningModes: controller,
-+                localization: localization
-+            ).rows.first
++        XCTAssertEqual(on.colorWellCount, BatteryStatusColorRole.allCases.count)
++        XCTAssertEqual(on.disabledColorWellCount, 0)
++
++        store.usesBatteryStatusColors = false
++        let off = renderColourControls(
++            context,
++            localization: localization,
++            showsFooter: false
 +        )
-+        XCTAssertNil(row.listeningMode)
-+        XCTAssertFalse(row.expectsBluetoothListeningControl)
++        XCTAssertEqual(off.colorWellCount, BatteryStatusColorRole.allCases.count)
 +        XCTAssertEqual(
-+            VolumeDeviceRowMetrics.estimatedHeight(for: row),
-+            VolumeDeviceRowMetrics.singleLineHeight
++            off.disabledColorWellCount,
++            BatteryStatusColorRole.allCases.count,
++            "all six state colours are inert and disabled when the master switch is off"
++        )
++        XCTAssertGreaterThan(
++            off.height, on.height,
++            "the shared rows show the inactive note without relying on the standalone footer"
++        )
++        XCTAssertEqual(
++            store.batteryStatusColors, saved,
++            "turning state colouring off must not discard the saved palette"
++        )
++
++        // The master switch dominates: monochrome charging cannot make the two
++        // state rows editable while state colouring itself is off.
++        let offWithMonochrome = renderColourControls(
++            context,
++            localization: localization,
++            monochromeCharging: true,
++            showsFooter: false
++        )
++        XCTAssertEqual(
++            offWithMonochrome.disabledColorWellCount,
++            BatteryStatusColorRole.allCases.count
++        )
++
++        store.monochromeChargingRing = true
++        let sharedOff = renderGroup(
++            context,
++            localization: localization,
++            hasBattery: true
++        )
++        XCTAssertEqual(sharedOff.colorWellCount, BatteryStatusColorRole.allCases.count)
++        XCTAssertEqual(
++            sharedOff.disabledColorWellCount,
++            BatteryStatusColorRole.allCases.count,
++            "the shared card also disables every state colour while the master switch is off"
 +        )
 +    }
 +
-+    /// A device that reconnects is discovered again, so it gets one fresh
-+    /// placeholder while the new read is in flight.
-+    func testVendorPlaceholderReturnsAfterReconnect() async throws {
-+        let transport = FakeTransport()
-+        transport.failure = .timeout
-+        let controller = makeController(transport)
-+        defer { controller.stop() }
-+        controller.refresh(devices: [device()])
-+        await waitUntil { transport.stateCallsFinished > 0 }
-+        await waitUntil { !controller.expectsVendorControl(forEndpoint: endpointID) }
-+
-+        controller.refresh(devices: [])
-+        controller.refresh(devices: [device()])
-+        XCTAssertTrue(controller.expectsVendorControl(forEndpoint: endpointID))
-+    }
-+
-     private func waitUntil(
-         timeout: Duration = .seconds(2),
-         _ condition: () -> Bool
+     /// The shared card resolves the optional stored value the same way it draws
+     /// the toggle: nil means on for a battery-less Mac and off otherwise, while
+     /// an explicit value wins.
+@@ -206,13 +300,15 
 ```
 
-**File**: `Tests/StatusTrioCoreTests/OppoListeningModeTests.swift` (modified, +17/-0)
+**File**: `Tests/StatusTrioCoreTests/SettingsViewTests+IconEditorPages.swift` (modified, +11/-0)
 ```diff
-@@ -435,6 +435,23 @@ final class OppoControllerTests: XCTestCase {
-         XCTAssertTrue(controller.huaweiBluetoothRowPresentations.isEmpty)
+@@ -513,6 +513,17 @@ extension SettingsViewTests {
+             monochrome.colorWells.filter { !$0.isEnabled }.count, 2,
+             "only the Charging and Connected colour wells are disabled"
+         )
++
++        // The master state-colouring switch dominates the monochrome option:
++        // when it is off every per-state colour well is inactive and disabled.
++        store.usesBatteryStatusColors = false
++        let statusColoursOff = render()
++        XCTAssertEqual(statusColoursOff.colorWellCount, BatteryStatusColorRole.allCases.count)
++        XCTAssertEqual(
++            statusColoursOff.colorWells.filter { !$0.isEnabled }.count,
++            BatteryStatusColorRole.allCases.count,
++            "turning off state colouring disables every colour well, including charging and connected"
++        )
      }
+ }
  
-+    /// The reported OPPO Enco Air4 (新声版) case: the vendor read settles with no
-+    /// drivable control, so the volume row must drop its capsule skeleton
-+    /// instead of holding three empty slots forever.
-+    func testOppoPlaceholderStopsAfterReadSettlesWithoutControl() async {
-+        let transport = FakeOppoTransport()
-+        transport.stateError = OppoListeningModeError.unsupportedModel
-+        let controller = makeController(transport, endpoint: 77)
-+        defer { controller.stop() }
-+        controller.refresh(devices: [device(name: "OPPO Enco Air4 (新声版)")])
-+        XCTAssertTrue(controller.expectsVendorControl(forEndpoint: 77))
-+
-+        await waitUntil { !transport.stateCalls.isEmpty }
-+        await waitUntil { !controller.expectsVendorControl(forEndpoint: 77) }
-+
-+        XCTAssertNil(controller.control(forEndpoint: 77))
-+    }
-+
-     func testOppoSetModeRoutesThroughTransportAndConfirms() async {
-         let transport = FakeOppoTransport()
-         transport.setModeResult = OppoNoiseState(listeningMode: .transparency)
 ```
 
 ---
 
-### Incident Patch 3: `830de5c4` (2026-12-04)
-**Commit Message**: fix(settings): keep the menu-bar instance switch reachable at any width
+### Incident Patch 2: `280a0102` (2026-12-17)
+**Commit Message**: fix(quick-actions): block function keys while cleaning the keyboard (#449)
 
-- Clamp an existing Settings window to the minimum content size on every
-  show, not only when it is created, so a frame restored or resized by any
-  path still shows the instance list.
-- Put the per-instance on/off checkbox in the compact chooser bar used when
-  the detail column is narrow; previously only the master list carried it.
-- Cover the size clamp with a headless unit test.
+- Consume NX_SYSDEFINED media/function-key events (F1-F12) during keyboard cleaning, leaving power/sleep/restart/shutdown untouched.
+- Add the cleanKeyboardBlocksPointer setting, exposed in Settings > Quick actions, transferable, and localized in every shipped language.
+- Keep the exit shortcut visible while pointer input is blocked, and cover the new paths with tests.
 
-**File**: `Sources/StatusTrioCore/UI/Settings/MenuBarInstancesSectionView.swift` (modified, +16/-0)
+**File**: `.agents/skills/status-trio-settings/references/modules/battery.md` (modified, +1/-0)
 ```diff
-@@ -163,6 +163,22 @@ struct MenuBarInstancesSectionView: View {
-                     .font(.system(size: 11.5))
-                     .foregroundStyle(.secondary)
-             } else {
-+                // The master list is what normally carries the per-instance
-+                // on/off switch. Keep that control here too: a narrow window
-+                // must not make it impossible to put an instance in the menu
-+                // bar.
-+                if let selected = listModel.instances.first(where: { $0.id == selectedID }) {
-+                    Toggle("", isOn: Binding(
-+                        get: { selected.isEnabled },
-+                        set: { listModel.setEnabled($0, id: selected.id) }
-+                    ))
-+                    .toggleStyle(.checkbox)
-+                    .controlSize(.small)
-+                    .labelsHidden()
-+                    .help(L(.menuBarEditorShowInMenuBar))
-+                    .accessibilityLabel(L(.menuBarEditorShowInMenuBar))
-+                }
-+
-                 Picker("", selection: $selectedID) {
-                     ForEach(listModel.instances) { instance in
-                         Text(MenuBarInstanceNaming.displayName(
+@@ -47,6 +47,7 @@ Generated from `SettingsSemanticCatalog`. Do not edit by hand.
+ | `keepAwake.lidControl` | 显示“盒盖不睡眠”快捷操作 | `boolean` | — | — |
+ | `keepAwake.turnOffBuiltinDisplayOnLidClose` | 合盖时关闭内建显示器 | `boolean` | — | turnsOffBuiltinDisplayOnLidClose |
+ | `quickActions.appearanceKeepsAutomatic` | 切换深色模式时保留「自动」外观 | `boolean` | false | appearanceToggleKeepsAutomatic |
++| `quickActions.cleanKeyboardBlocksPointer` | 清理键盘时同时屏蔽触控板 | `boolean` | false | cleanKeyboardBlocksPointer |
+ | `quickActions.columns` | 每行快捷操作数量 | `enumeration` | `four` | quickActionColumns |
+ | `quickActions.enabledIDs` | 显示的快捷操作 | `orderedList` | — | quickActionIDs |
+ | `quickActions.order` | 快捷操作列表顺序 | `orderedList` | — | quickActionOrder |
 ```
 
-**File**: `Sources/StatusTrioCore/UI/Settings/SettingsWindowController.swift` (modified, +19/-4)
+**File**: `.agents/skills/status-trio-settings/references/settings-schema.json` (modified, +21/-0)
 ```diff
-@@ -162,6 +162,13 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
-         dockActivationLogger.notice("Settings.show existing=\(self.window != nil)")
-         let window = window ?? makeWindow()
-         self.window = window
-+        // A window restored or resized by any path other than creation (state
-+        // restoration, a stale frame from a previous version, or an external
-+        // resize) must still respect the minimum that keeps the menu-bar
-+        // instance switches visible.
-+        if !backgroundUITesting.isEnabled {
-+            Self.enforceMinimumContentSize(on: window)
-+        }
-         // A freshly created window has not seen the subscription yet.
-         appAppearance?.applyCurrent()
-         statusStore.setSettingsVisible(true)
-@@ -262,10 +269,18 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
-     /// window's current size when it is already large enough.
-     static func enforceMinimumContentSize(on window: NSWindow) {
-         let current = window.contentRect(forFrameRect: window.frame).size
--        let width = max(current.width, SettingsView.minimumWidth)
--        let height = max(current.height, SettingsView.minimumHeight)
--        guard width != current.width || height != current.height else { return }
--        window.setContentSize(NSSize(width: width, height: height))
-+        let clamped = contentSizeClampedToMinimum(current)
-+        guard clamped != current else { return }
-+        window.setContentSize(clamped)
-+    }
-+
-+    /// Pure size policy behind `enforceMinimumContentSize`, so the clamp can be
-+    /// verified without creating a window.
-+    static func contentSizeClampedToMinimum(_ size: NSSize) -> NSSize {
-+        NSSize(
-+            width: max(size.width, SettingsView.minimumWidth),
-+            height: max(size.height, SettingsView.minimumHeight)
-+        )
+@@ -4645,6 +4645,27 @@
+       "type" : "boolean",
+       "uiPath" : "设置 › 快捷操作 › 面板"
+     },
++    {
++      "accessPolicy" : {
++        "containsSensitiveInfo" : false,
++        "developmentProfile" : true,
++        "externalRead" : true,
++        "externalWrite" : false,
++        "requiresConfirmation" : false,
++        "systemSideEffect" : false,
++        "transferable" : true,
++        "uiAccessible" : true
++      },
++      "category" : "battery",
++      "defaultValue" : false,
++      "description" : "开启后，清洁键盘期间会忽略触控板与鼠标的点击、拖动和滚动，避免擦拭时误触；按 ⌃⌥⇧⌘ + Return 仍可退出清洁。CGEvent 无法区分触控板与鼠标，因此两者会一起被屏蔽。",
++      "id" : "quickActions.cleanKeyboardBlocksPointer",
++      "provider" : "core",
++      "storageKey" : "cleanKeyboardBlocksPointer",
++      "title" : "清理键盘时同时屏蔽触控板",
++      "type" : "boolean",
++      "uiPath" : "设置 › 快捷操作 › 键盘清洁"
++    },
+     {
+       "accessPolicy" : {
+         "containsSensitiveInfo" : false,
+```
+
+**File**: `Sources/StatusTrioCore/Localization/LocalizationKey.swift` (modified, +5/-0)
+```diff
+@@ -621,6 +621,7 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
+     case personalCleaningExitHint = "quickActions.personal.cleaningExitHint"
+     case personalCleaningKeyboardExitHint = "quickActions.personal.cleaningKeyboardExitHint"
+     case personalKeyboardCleaningHint = "quickActions.personal.keyboardCleaningHint"
++    case personalKeyboardCleaningPointerHint = "quickActions.personal.keyboardCleaningPointerHint"
+     case personalCleaningLyricsTitle = "quickActions.personal.cleaningLyricsTitle"
+     case personalCleaningLyricsBody = "quickActions.personal.cleaningLyricsBody"
+     case personalUnavailable = "quickActions.personal.unavailable"
+@@ -657,6 +658,10 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
+     case settingsQuickActionsHeightLoose = "settings.quickActions.height.loose"
+     case settingsQuickActionsAppearanceKeepsAutomatic = "settings.quickActions.appearance.keepsAutomatic"
+     case settingsQuickActionsAppearanceKeepsAutomaticDescription = "settings.quickActions.appearance.keepsAutomatic.description"
++    case settingsQuickActionsKeyboardCleaning = "settings.quickActions.keyboardCleaning"
++    case settingsQuickActionsKeyboardCleaningBlocksPointer = "settings.quickActions.keyboardCleaning.blocksPointer"
++    case settingsQuickActionsKeyboardCleaningBlocksPointerDescription = "settings.quickActions.keyboardCleaning.blocksPointer.description"
++    case settingsQuickActionsKeyboardCleaningFootnote = "settings.quickActions.keyboardCleaning.footnote"
+     case settingsQuickActionsList = "settings.quickActions.list"
+     case settingsQuickActionsListHint = "settings.quickActions.listHint"
+     case settingsPanelBackgroundTitle = "settings.panel.background.title"
+```
+
+**File**: `Sources/StatusTrioCore/PersonalActions/CleaningKeyboardHint.swift` (modified, +3/-1)
+```diff
+@@ -29,7 +29,7 @@ final class CleaningKeyboardHint {
+         )
      }
  
-     private func makeWindow() -> NSWindow {
+-    func show(text: String) {
++    func show(text: String, sticky: Bool = false) {
+         guard let screen else { return }
+         let panel = panel ?? makePanel()
+         let host = NSHostingView(rootView: CleaningKeyboardHintView(text: text))
+@@ -40,6 +40,8 @@ final class CleaningKeyboardHint {
+         panel.orderFrontRegardless()
+ 
+         hideTask?.cancel()
++        hideTask = nil
++        guard !sticky else { return }
+         hideTask = Task { [weak self] in
+             try? await Task.sleep(for: Self.displayDuration)
+             guard !Task.isCancelled else { return }
 ```
 
-**File**: `Tests/StatusTrioCoreTests/SettingsWindowMinimumSizeTests.swift` (added, +26/-0)
+**File**: `Sources/StatusTrioCore/PersonalActions/DesktopInput.swift` (modified, +41/-0)
 ```diff
-@@ -0,0 +1,26 @@
-+import AppKit
-+import XCTest
-+@testable import StatusTrioCore
+@@ -85,6 +85,47 @@ extension CGEventFlags {
+     static let shortcutModifiers: Self = [.maskControl, .maskAlternate, .maskShift, .maskCommand]
+ }
+ 
++extension CGEventType {
++    /// `NX_SYSDEFINED` (14). CoreGraphics does not export a named constant for
++    /// it, but the event tap can still subscribe to and consume it.
++    static let systemDefined = CGEventType(rawValue: 14)!
 +
-+@MainActor
-+final class SettingsWindowMinimumSizeTests: XCTestCase {
-+    func testContentSizeBelowTheMinimumIsRaised() {
-+        XCTAssertEqual(
-+            SettingsWindowController.contentSizeClampedToMinimum(NSSize(width: 700, height: 520)),
-+            NSSize(width: SettingsView.minimumWidth, height: SettingsView.minimumHeight)
-+        )
++    /// What a keyboard-cleaning session consumes. Modifier keys arrive as
++    /// `flagsChanged`; F1–F12 and the media keys arrive as `systemDefined`
++    /// (`NX_SYSDEFINED`), not as ordinary key events.
++    static let keyboardCleaning: [CGEventType] = [
++        .keyDown, .keyUp, .flagsChanged, .systemDefined
++    ]
++
++    /// Pointer input. CGEvent does not expose a public way to tell a trackpad
++    /// event from a mouse event, so the optional "block the trackpad too"
++    /// setting has to block every pointing device.
++    static let pointerInput: [CGEventType] = [
++        .mouseMoved,
++        .leftMouseDown, .leftMouseUp, .leftMouseDragged,
++        .rightMouseDown, .rightMouseUp, .rightMouseDragged,
++        .otherMouseDown, .otherMouseUp, .otherMouseDragged,
++        .scrollWheel, .tabletPointer, .tabletProximity
++    ]
++
++    var isPointerInput: Bool { Self.pointerInput.contains(self) }
++}
++
++/// The system-defined event family carries the function-row keys. Only
++/// `NX_SUBTYPE_AUX_CONTROL_BUTTONS` (8) is a media/function key; the same
++/// event type also carries the power, sleep, restart and shutdown events,
++/// which cleaning must never swallow.
++enum SystemDefinedEvent {
++    static let mediaKeySubtype: Int16 = 8
++
++    static func isMediaKey(_ event: CGEvent) -> Bool {
++        guard let event = NSEvent(cgEvent: event), event.type == .systemDefined else {
++            return false
++        }
++        return event.subtype.rawValue == mediaKeySubtype
++    }
++}
++
+ /// The Accessibility grant the keyboard filter needs. Kept here so the panel,
+ /// Settings and the tests share one check and one System Settings route.
+ enum AccessibilityPermission {
+```
+
+**File**: `Sources/StatusTrioCore/PersonalActions/PersonalActions.swift` (modified, +29/-5)
+```diff
+@@ -14,7 +14,9 @@ protocol CleaningScreenControlling: AnyObject {
+ 
+ @MainActor
+ protocol CleaningKeyboardHinting: AnyObject {
+-    func show(text: String)
++    /// `sticky` keeps the notice up until `hide()`: needed when pointer input
++    /// is blocked, because the notice is the only visible way back out.
++    func show(text: String, sticky: Bool)
+     func hide()
+ }
+ 
+@@ -114,7 +116,7 @@ final class PersonalActions: NSObject, ObservableObject {
+         active.remove(action)
+     }
+ 
+-    func toggle(_ action: QuickActionID, localization: Localization) {
++    func toggle(_ action: QuickActionID, localization: Localization, blocksPointer: Bool = false) {
+         clearMessage()
+         if isOn(action) { stop(action); return }
+         if action == .cleanKeyboard, !accessibilityGranted {
+@@ -140,9 +142,23 @@ final class PersonalActions: NSObject, ObservableObject {
+             keyboardSession &+= 1
+             let session = keyboardSession
+             let hint = localization.format(.personalKeyboardCleaningHint, ScreenExitHotKey.label)
+-            started = keyboard.start(events: [.keyDown, .keyUp, .flagsChanged], filtering: true,
+-                                     interrupted: interrupted) { [weak self] type, event in
++            let pointerHint = localization.format(
++                .personalKeyboardCleaningPointerHint, ScreenExitHotKey.label
++            )
++            started = keyboard.start(
++                events: CGEventType.keyboardCleaning
++                    + (blocksPointer ? CGEventType.pointerInput : []),
++                filtering: true,
++                interrupted: interrupted
++            ) { [weak self] type, event in
+                 guard let self, self.isOn(.cleanKeyboard), self.keyboardSession == session else { return false }
++                if type == .systemDefined {
++                    // F1–F12: brightness, volume, playback, Mission Control…
++                    // Power/sleep/restart events share the event type but use
++                    // other subtypes and stay untouched.
++                    return SystemDefinedEvent.isMediaKey(event)
++                }
++                if type.isPointerInput { return blocksPointer }
+                 if type == .keyDown {
+                     let isExit = ScreenExitHotKey.isExitKey(event)
+                         && event.getIntegerValueField(.keyboardEventAutorepeat) == 0
+@@ -161,12 +177,20 @@ final class PersonalActions: NSObject, ObservableObject {
+                         DispatchQueue.main.async { [weak self] in
+                             guard let self, self.isOn(.cleanKeyboard),
+                                   self.keyboardSession == session else { return }
+-                            self.keyboardHint.show(text: hint)
++                            self.keyboardHint.show(
++                                text: blocksPointer ? pointerHint : hint,
++                                sticky: blocksPointer
++                            )
+                         }
+                     }
+                 }
+                 return true
+             }
++            // The pointer cannot click anything while it is blocked, so the
++            // exit shortcut has to be visible before the first key press.
++            if started, blocksPointer {
++                keyboardHint.show(text: pointerHint, sticky: true)
++            }
+         default:
+             return
+         }
+```
+
+**File**: `Sources/StatusTrioCore/Resources/ar.lproj/Localizable.strings` (modified, +6/-1)
+```diff
+@@ -1903,7 +1903,7 @@
+ "settings.colors.primaryHint" = "اللون الأساسي: يتبع مظهر النظام — أبيض في الداكن وأسود في الفاتح.";
+ 
+ "quickActions.personal.cleanKeyboard" = "تنظيف لوحة المفاتيح";
+-"quickActions.personal.cleanKeyboardHelp" = "احجب الكتابة. اضغط %@ أو انقر على المربع مرة أخرى لإلغاء الحجب.";
++"quickActions.personal.cleanKeyboardHelp" = "احجب إدخال لوحة المفاتيح، بما في ذلك مفاتيح F1–F12. اضغط %@ لإلغاء الحجب.";
+ "quickActions.personal.permission" = "امنح إذن الوصول الشامل في إعدادات النظام ثم أعد المحاولة.";
+ "quickActions.personal.interrupted" = "قاطع النظام هذا الإجراء.";
+ "quickActions.personal.cleaningKeyboardExitHint" = "تنظيف لوحة المفاتيح قيد التشغيل. اضغط %@ لإنهاء التنظيف.";
+@@ -1915,3 +1915,8 @@
+ "menubar.iconPreset.batteryPower" = "البطارية والطاقة";
+ "menubar.iconPreset.fanTemperature" = "المروحة ودرجة الحرارة";
+ "menubar.iconPreset.airPodsInputSource" = "AirPods ومصدر الإدخال";
++"settings.quickActions.keyboardCleaning" = "تنظيف لوحة المفاتيح";
++"settings.quickActions.keyboardCleaning.blocksPointer" = "حجب لوحة التتبع والفأرة أيضًا";
++"settings.quickActions.keyboardCleaning.blocksPointer.description" = "أثناء تنظيف لوحة المفاتيح، يتم تجاهل النقر والسحب والتمرير من لوحة التتبع والفأرة لتجنب التشغيل العرضي عند المسح. اضغط %@ للخروج.";
++"settings.quickActions.keyboardCleaning.footnote" = "يُطبَّق فقط عندما يكون «تنظيف لوحة المفاتيح» مفعّلًا في لوحة الحالة.";
++"quickActions.personal.keyboardCleaningPointerHint" = "تنظيف لوحة المفاتيح قيد التشغيل؛ لوحة التتبع والفأرة محجوبتان. اضغط %@ للخروج.";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/de.lproj/Localizable.strings` (modified, +6/-1)
+```diff
+@@ -1903,7 +1903,7 @@
+ "settings.colors.primaryHint" = "Primärfarbe: folgt dem Systemerscheinungsbild – weiß im Dunkeln, schwarz im Hellen.";
+ 
+ "quickActions.personal.cleanKeyboard" = "Tastatur reinigen";
+-"quickActions.personal.cleanKeyboardHelp" = "Tastatureingaben blockieren. %@ drücken oder erneut auf die Kachel klicken zum Entsperren.";
++"quickActions.personal.cleanKeyboardHelp" = "Blockiert Tastatureingaben einschließlich F1–F12. %@ drücken zum Entsperren.";
+ "quickActions.personal.permission" = "Bitte in den Systemeinstellungen den Bedienungshilfen-Zugriff erlauben und erneut versuchen.";
+ "quickActions.personal.interrupted" = "Das System hat die Aktion unterbrochen.";
+ "quickActions.personal.cleaningKeyboardExitHint" = "Tastaturreinigung ist aktiv. Zum Beenden der Reinigung %@ drücken.";
+@@ -1915,3 +1915,8 @@
+ "menubar.iconPreset.batteryPower" = "Akku & Energie";
+ "menubar.iconPreset.fanTemperature" = "Lüfter & Temperatur";
+ "menubar.iconPreset.airPodsInputSource" = "AirPods & Eingabequelle";
++"settings.quickActions.keyboardCleaning" = "Tastaturreinigung";
++"settings.quickActions.keyboardCleaning.blocksPointer" = "Trackpad und Maus ebenfalls blockieren";
++"settings.quickActions.keyboardCleaning.blocksPointer.description" = "Während der Tastaturreinigung werden Klicks, Ziehen und Scrollen von Trackpad und Maus ignoriert, damit beim Abwischen nichts ausgelöst wird. %@ drücken zum Beenden.";
++"settings.quickActions.keyboardCleaning.footnote" = "Gilt nur, wenn „Tastatur reinigen“ im Statuspanel aktiviert ist.";
++"quickActions.personal.keyboardCleaningPointerHint" = "Tastaturreinigung ist aktiv; Trackpad und Maus sind blockiert. %@ drücken zum Beenden.";
+```
+
+---
+
+### Incident Patch 3: `82c4bea4` (2026-12-17)
+**Commit Message**: fix(menubar): keep instance text on the pixel grid and add row spacing
+
+Text instances were rasterized at a fractional width, then composited by a
+CALayer whose frame used that same unrounded width, so every glyph was
+resampled by a fraction of a device pixel and read soft no matter the weight.
+Two more contributors: NSImage.lockFocus applied AppKit font smoothing (extra
+grey fringe on every stem) and the system ink resolved to labelColor, whose
+0.847 alpha dims the previews against the menu bar.
+
+- rasterize into an explicit bitmap context at the display's backing scale,
+  with widths, row heights and text origins snapped to device pixels
+- present through a pixel-aligned content frame (both presenters) so the
+  bitmap maps 1:1 instead of being stretched
+- keep system ink opaque while staying a dynamic label colour
+- add a persisted two-row 行距 (0-8pt) with a settings slider, migration-safe
+  decoding, merge support and 12 language strings
+
+Local verification: verify-local.sh full passed.
+
+**File**: `Sources/StatusTrioCore/App/MenuBarInstancesRuntime.swift` (modified, +20/-7)
+```diff
+@@ -687,13 +687,21 @@ final class MenuBarInstancesRuntime: NSObject {
+                 isHighPowerMode: store.highPowerMode.isHighPowerMode,
+                 options: settings.batteryIconOptions
+             )
++            // The raster must match the display the item actually sits on:
++            // a 2x bitmap stretched onto a 1x menu bar is resampled, and a 1x
++            // bitmap on a Retina bar loses every sub-pixel edge. The fallback
++            // covers the first pass of a freshly shown item, whose button has
++            // no window yet.
++            let backingScale = item.button?.window?.backingScaleFactor
++                ?? NSScreen.main?.backingScaleFactor
++                ?? MenuBarInstanceRenderer.rasterScale
+             let fingerprint = RenderFingerprint.lines(.init(
+                 instance: instance,
+                 readingText: readings.mapValues(\.text),
+                 batteryContext: batteryContext,
+                 colors: settings.hardwareMonitorMetricColors,
+                 appearance: appearance.name.rawValue,
+-                scale: 2
++                scale: backingScale
+             ))
+             if renderedFingerprints[instance.id] == fingerprint { continue }
+             let input = MenuBarRenderInput(
+@@ -702,11 +710,15 @@ final class MenuBarInstancesRuntime: NSObject {
+                 colorOverrides: settings.hardwareMonitorMetricColors,
+                 batteryContext: batteryContext
+             )
+-            let measurement = MenuBarInstanceRenderer.measure(input, appearance: appearance)
++            let measurement = MenuBarInstanceRenderer.measure(
++                input,
++                appearance: appearance,
++                scale: backingScale
++            )
+             let layers = MenuBarInstanceRenderer.renderLayers(
+                 input,
+                 appearance: appearance,
+-                scale: 2,
++                scale: backingScale,
+                 measurement: measurement
+             )
+             let footprint: NSImage?
+@@ -719,7 +731,7 @@ final class MenuBarInstancesRuntime: NSObject {
+                 id: instance.id,
+                 renderState: MenuBarRenderState(image: footprint, width: CGFloat(measurement.totalWidth))
+             )
+-            presentLayerImages(layers, in: item.button, id: instance.id)
++            presentLayerImages(layers, in: item.button, id: instance.id, scale: backingScale)
+             renderedFingerprints[instance.id] = fingerprint
+         }
+         refreshChargingClockClaim()
+@@ -1191,7 +1203,8 @@ final class MenuBarInstancesRuntime: NSObject {
+     private func presentLayerImages(
+         _ layers: MenuBarRenderedLayers,
+         in button: NSStatusBarButton?,
+-        id: UUID
++        id: UUID,
++        scale: CGFloat
+     ) {
+         guard let button else { return }
+         // Ring ink lives in its own overlaid layer. Switching an instance back
+@@ -1214,7 +1227,7 @@ final class MenuBarInstancesRuntime: NSObject {
+                 cgImage,
+                 in: button,
+                 contentSize: system.size,
+-                backingScale: 2,
++                backingScale: scale,
+                 zPosition: 0
+             )
+         } else {
+@@ -1232,7 +1245,7 @@ final class MenuBarInstancesRuntime: NSObject {
+                 cgImage,
+                 in: button,
+                 contentSize: custom.size,
+-                backingScale: 2
++                backingScale: scale
+             )
+         } else {
+             overlayPresenters[id]?.clear()
+```
+
+**File**: `Sources/StatusTrioCore/Localization/LocalizationKey.swift` (modified, +1/-0)
+```diff
+@@ -474,6 +474,7 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
+     case menuBarEditorFixedGreen = "menubar.editor.fixedGreen"
+     case menuBarEditorFixedRed = "menubar.editor.fixedRed"
+     case menuBarEditorSpacing = "menubar.editor.spacing"
++    case menuBarEditorLineSpacing = "menubar.editor.lineSpacing"
+     case menuBarEditorInnerPadding = "menubar.editor.innerPadding"
+     case menuBarEditorOuterMargin = "menubar.editor.outerMargin"
+     case menuBarEditorRightClick = "menubar.editor.rightClick"
+```
+
+**File**: `Sources/StatusTrioCore/MenuBar/MenuBarInstanceModels.swift` (modified, +50/-2)
+```diff
+@@ -499,6 +499,12 @@ struct MenuBarLineContent: Equatable, Sendable {
+     var top: MenuBarLine?
+     var bottom: MenuBarLine?
+     var leadingIcon: MenuBarIconSpec?
++    /// Extra space between the two text rows, in points.
++    ///
++    /// The rows keep their own heights; this value only opens the gap between
++    /// them, so a two-line item can be told apart at a glance and the user can
++    /// trade menu-bar height for legibility. `0` is the historical tight stack.
++    var lineSpacing: Double
+     var innerPadding: Double
+     var outerMargin: Double
+     var minimumWidth: Double?
+@@ -508,6 +514,7 @@ struct MenuBarLineContent: Equatable, Sendable {
+         top: MenuBarLine? = nil,
+         bottom: MenuBarLine? = nil,
+         leadingIcon: MenuBarIconSpec? = nil,
++        lineSpacing: Double = 0,
+         innerPadding: Double = 0,
+         outerMargin: Double = 4,
+         minimumWidth: Double? = nil
+@@ -516,13 +523,48 @@ struct MenuBarLineContent: Equatable, Sendable {
+         self.top = top
+         self.bottom = bottom
+         self.leadingIcon = leadingIcon
++        self.lineSpacing = lineSpacing
+         self.innerPadding = innerPadding
+         self.outerMargin = outerMargin
+         self.minimumWidth = minimumWidth
+     }
+ }
+ 
+-extension MenuBarLineContent: Codable {}
++extension MenuBarLineContent: Codable {
++    /// `lineSpacing` arrived after the first `.lines` payloads were stored, so a
++    /// missing key means the historical tight stack rather than a decode
++    /// failure. The synthesized decoder would reject every stored instance.
++    private enum CodingKeys: String, CodingKey {
++        case layoutMode, top, bottom, leadingIcon, lineSpacing, innerPadding, outerMargin, minimumWidth
 +    }
 +
-+    func testContentSizeAtOrAboveTheMinimumIsUnchanged() {
-+        XCTAssertEqual(
-+            SettingsWindowController.contentSizeClampedToMinimum(NSSize(width: 1200, height: 800)),
-+            NSSize(width: 1200, height: 800)
-+        )
-+        XCTAssertEqual(
-+            SettingsWindowController.contentSizeClampedToMinimum(
-+                NSSize(width: SettingsView.minimumWidth, height: SettingsView.minimumHeight)
-+            ),
-+            NSSize(width: SettingsView.minimumWidth, height: SettingsView.minimumHeight)
++    init(from decoder: Decoder) throws {
++        let container = try decoder.container(keyedBy: CodingKeys.self)
++        self.init(
++            layoutMode: try container.decodeIfPresent(MenuBarLayoutMode.self, forKey: .layoutMode) ?? .doubleLine,
++            top: try container.decodeIfPresent(MenuBarLine.self, forKey: .top),
++            bottom: try container.decodeIfPresent(MenuBarLine.self, forKey: .bottom),
++            leadingIcon: try container.decodeIfPresent(MenuBarIconSpec.self, forKey: .leadingIcon),
++            lineSpacing: try container.decodeIfPresent(Double.self, forKey: .lineSpacing) ?? 0,
++            innerPadding: try container.decodeIfPresent(Double.self, forKey: .innerPadding) ?? 0,
++            outerMargin: try container.decodeIfPresent(Double.self, forKey: .outerMargin) ?? 4,
++            minimumWidth: try container.decodeIfPresent(Double.self, forKey: .minimumWidth)
 +        )
 +    }
 +}
++
++extension MenuBarLineContent {
++    /// The editable range of `lineSpacing`, shared by the editor, the store's
++    /// validation and the renderer's clamps.
++    static let lineSpacingRange: ClosedRange<Double> = 0...8
++
++    /// Clamps one spacing value into `lineSpacingRange`; a non-finite stored
++    /// value falls back to the tight stack.
++    static func clampedLineSpacing(_ value: Double) -> Double {
++        guard value.isFinite else { return lineSpacingRange.lowerBound }
++        return min(lineSpacingRange.upperBound, max(lineSpacingRange.lowerBound, value))
++    }
++}
+ 
+ extension MenuBarLineContent {
+     var legacyReadableProjection: MenuBarLineContent {
+@@ -531,6 +573,7 @@ extension MenuBarLineContent {
+             top: top?.legacyReadableProjection,
+             bottom: bottom?.legacyReadableProjection,
+             leadingIcon: leadingIcon,
++            lineSpacing: lineSpacing,
+             innerPadding: innerPadding,
+             outerMargin: outerMargin,
+             minimumWidth: minimumWidth
+@@ -650,6 +693,7 @@ struct MenuBarInstance: Equatable, Identifiable, Sendable {
+         top: MenuBarLine? = nil,
+         bottom: MenuBarLine? = nil,
+         leadingIcon: MenuBarIconSpec? = nil,
++        lineSpacing: Double = 0,
+         innerPadding: Double = 0,
+         outerMargin: Double = 4,
+         minimumWidth: Double? = nil,
+@@ -669,6 +713,7 @@ struct MenuBarInstance: Equatable, Identifiable, Sendable {
+                 top: top,
+                 bottom: bottom,
+                 leadingIcon: leadingIcon,
++                lineSpacing: lineSpacing,
+                 innerPadding: innerPadding,
+                 outerMargin: outerMargin,
+                 minimumWidth: minimumWidth
+@@ -772,7 +817,7 @@ extension MenuBarInstance: Codable {
+         case id, name, isEnabled, content
+         // Schema v2 kept the line fields at this level. Decoding still accepts
+         // them when `content` is absent; encoding writes both shapes.
+-        case layoutMode, top, bottom, leadingIcon, innerPadding, outerMargin, minimumWidth
++        case layoutMode, top, bottom, leadingIcon, lineSpacing, innerPadding, outerMargin, minimumWidth
+         case clickAction, hoverAction, rightClick, detailPresentation, presetID, nameOverride
+     }
+ 
+@@ -815,6 +860,7 @@ extension MenuBarInstance
+```
+
+**File**: `Sources/StatusTrioCore/MenuBar/MenuBarInstanceRenderer.swift` (modified, +109/-26)
+```diff
+@@ -74,12 +74,28 @@ private enum MenuBarInkLayer {
+ enum MenuBarInstanceRenderer {
+     static let columnGap: CGFloat = 3
+     static let elementIconGap: CGFloat = 2
++    /// The scale used when no caller resolves the display's own scale.
++    ///
++    /// The runtime passes the status button's backing scale, and the presenter
++    /// writes that same value to the layer, so a raster maps onto the display's
++    /// device pixels 1:1 instead of being resampled by the compositor.
++    static let rasterScale: CGFloat = 2
+ 
+     struct LineStyle: Equatable {
+         var font: NSFont
+         var height: CGFloat
+     }
+ 
++    /// Rounds a length up to the next device pixel.
++    ///
++    /// A raster whose width is a whole number of device pixels can be shown
++    /// without the compositor stretching it by a fraction of a pixel, which is
++    /// what made every glyph look soft before it reached the menu bar.
++    static func pixelAligned(_ value: CGFloat, scale: CGFloat) -> CGFloat {
++        guard value.isFinite, scale.isFinite, scale > 0 else { return value }
++        return (value * scale).rounded(.up) / scale
++    }
++
+     static func style(for line: MenuBarLine?, twoLine: Bool) -> LineStyle {
+         style(for: line, baseSize: twoLine ? 9 : 12)
+     }
+@@ -98,7 +114,11 @@ enum MenuBarInstanceRenderer {
+ 
+     // MARK: - Measurement
+ 
+-    static func measure(_ input: MenuBarRenderInput, appearance: NSAppearance) -> MenuBarInstanceMeasurement {
++    static func measure(
++        _ input: MenuBarRenderInput,
++        appearance: NSAppearance,
++        scale: CGFloat = rasterScale
++    ) -> MenuBarInstanceMeasurement {
+         let instance = input.instance
+         guard let lineContent = instance.content.lines else {
+             // This renderer draws `.lines` instances only; a ring instance is
+@@ -142,7 +162,9 @@ enum MenuBarInstanceRenderer {
+             ).reduce(0, +)
+             lineWidths.append(Double(elementsWidth))
+             let textHeight = fonts.map(height(of:)).max() ?? style.height
+-            lineHeights.append(Double(max(max(style.height, textHeight), iconHeight)))
++            // Row heights and the raster width stay on the device pixel grid so
++            // the item's height, its rows and its bitmap all share one grid.
++            lineHeights.append(Double(pixelAligned(max(max(style.height, textHeight), iconHeight), scale: scale)))
+         }
+ 
+         let columnWidth = leadingColumnWidth(for: lines)
+@@ -155,8 +177,14 @@ enum MenuBarInstanceRenderer {
+         let minimumWidth = lineContent.minimumWidth.map { CGFloat($0) } ?? 0
+         // A configured width is a lower bound: longer readings grow the item
+         // instead of being clipped.
+-        let totalWidth = max(naturalWidth, minimumWidth)
+-        let totalHeight = max(1, lineHeights.reduce(0, +))
++        let totalWidth = pixelAligned(max(naturalWidth, minimumWidth), scale: scale)
++        let spacing = pixelAligned(
++            CGFloat(MenuBarLineContent.clampedLineSpacing(lineContent.lineSpacing)),
++            scale: scale
++        )
++        let visibleRows = lineHeights.filter { $0 > 0 }.count
++        let gaps = spacing * CGFloat(max(0, visibleRows - 1))
++        let totalHeight = max(1, pixelAligned(lineHeights.reduce(0, +) + gaps, scale: scale))
+         return MenuBarInstanceMeasurement(
+             lineWidths: lineWidths,
+             contentWidth: Double(contentWidth),
+@@ -299,7 +327,7 @@ enum MenuBarInstanceRenderer {
+         scale: CGFloat,
+         measurement measurementOverride: MenuBarInstanceMeasurement? = nil
+     ) -> MenuBarRenderedLayers {
+-        let measurement = measurementOverride ?? measure(input, appearance: appearance)
++        let measurement = measurementOverride ?? measure(input, appearance: appearance, scale: scale)
+         let size = NSSize(
+             width: CGFloat(measurement.totalWidth),
+             height: CGFloat(measurement.totalHeight)
+@@ -329,28 +357,54 @@ enum MenuBarInstanceRenderer {
+         layer: MenuBarInkLayer,
+         measurement measurementOverride: MenuBarInstanceMeasurement?
+     ) -> NSImage? {
+-        let measurement = measurementOverride ?? measure(input, appearance: appearance)
++        let measurement = measurementOverride ?? measure(input, appearance: appearance, scale: scale)
+         let size = NSSize(width: CGFloat(measurement.totalWidth), height: CGFloat(measurement.totalHeight))
+-        guard size.width > 0, size.height > 0 else { return nil }
++        guard size.width > 0, size.height > 0, scale.isFinite, scale > 0 else { return nil }
+         let instance = input.instance
+         guard let lineContent = instance.content.lines else { return nil }
+         let twoLine = lineContent.layoutMode.isDoubleLine && lineContent.top != nil && lineContent.bottom != nil
+         let lines: [MenuBarLine?] = twoLine ? [lineContent.top, lineContent.bottom] : [lineContent.top, nil]
+ 
+-        let image = NSImage(size: size)
+-        image.lockFocusFlippe
+```
+
+**File**: `Sources/StatusTrioCore/MenuBar/MenuBarInstancesPersistence.swift` (modified, +5/-0)
+```diff
+@@ -462,6 +462,11 @@ enum MenuBarInstancesPersistence {
+                 legacy.leadingIcon,
+                 baselineKnown: baselineKnown
+             ),
++            lineSpacing: mergedValue(
++                full.lineSpacing,
++                baseline?.lineSpacing,
++                legacy.lineSpacing
++            ),
+             innerPadding: mergedValue(
+                 full.innerPadding,
+                 baseline?.innerPadding,
+```
+
+**File**: `Sources/StatusTrioCore/Resources/ar.lproj/Localizable.strings` (modified, +1/-0)
+```diff
+@@ -1696,6 +1696,7 @@
+ "menubar.editor.fixedRed" = "أحمر ثابت";
+ "menubar.editor.spacing" = "التباعد والتفاعل";
+ "menubar.editor.innerPadding" = "الحشو الداخلي";
++"menubar.editor.lineSpacing" = "المسافة بين السطور";
+ "menubar.editor.outerMargin" = "الهامش الخارجي";
+ "menubar.editor.click" = "نقر";
+ "menubar.editor.hover" = "تمرير المؤشر";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/de.lproj/Localizable.strings` (modified, +1/-0)
+```diff
+@@ -1696,6 +1696,7 @@
+ "menubar.editor.fixedRed" = "Festes Rot";
+ "menubar.editor.spacing" = "Abstand & Interaktion";
+ "menubar.editor.innerPadding" = "Innenabstand";
++"menubar.editor.lineSpacing" = "Zeilenabstand";
+ "menubar.editor.outerMargin" = "Außenabstand";
+ "menubar.editor.click" = "Klicken";
+ "menubar.editor.hover" = "Darauf zeigen";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/en.lproj/Localizable.strings` (modified, +1/-0)
+```diff
+@@ -1695,6 +1695,7 @@
+ "menubar.editor.fixedRed" = "Fixed red";
+ "menubar.editor.spacing" = "Spacing & interaction";
+ "menubar.editor.innerPadding" = "Inner padding";
++"menubar.editor.lineSpacing" = "Line spacing";
+ "menubar.editor.outerMargin" = "Outer margin";
+ "menubar.editor.click" = "Click";
+ "menubar.editor.hover" = "Hover";
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #407** (closed): feat(airpods): redesign listening controls as tracks and harden spatial confirmation (@KryptonGao)
-- **PR #399** (2026-11-26): fix(settings): 补齐 CoreSettingsProvider 映射并加固开发 Profile (@lingyired)
-- **PR #394** (2026-11-25): feat(settings): 设置语义基础设施（Settings Semantic Infrastructure） (@lingyired)
-- **PR #386** (2026-11-24): feat: add memory pressure to the bottom indicator / 底部指示器新增内存压力 (@kongyuna)
-- **PR #382** (2026-11-24): 精简设置文案并修复音频、强退和发布验证 (@lingyired)
-- **PR #373** (2026-11-22): fix(release): verify the public appcast through the GitHub API first (@lingyired)
+- **PR #456** (2026-12-18): fix(menu): keep status-item menus below the menu bar on macOS 26+ (@JimMoen)
+- **PR #447** (2026-12-15): fix(hardware): keep CPU frequency visible and weight it by core count (@lingyired)
+- **PR #444** (closed): Place new menu-bar instances near the main icon on first show (@lingyired)
+- **PR #442** (2026-12-14): Reduce disk sampling, menu bar rebuilds, and settings writes (@lingyired)
+- **PR #441** (2026-12-14): Fix search verification and resume menu-bar sampling on display wake (@lingyired)
+- **PR #440** (2026-12-14): Improve Settings search relevance and metric navigation (@lingyired)
 
 ---
 
@@ -2066,60 +2298,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. quick-actions): sync appearance switches and rename the tile to Dark Mode
+## X. settings): disable state colours when state colouring is off
 
 **RULE**:
-When implementing operations in `Sources/StatusTrioCore/Monitoring/SystemAppearanceController.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/StatusTrioCore/UI/Settings/BatteryStatusColorsView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `db13cc70`: quick-actions): sync appearance switches and rename the tile to Dark Mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `869da0fb`: settings): disable state colours when state colouring is off. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/Monitoring/SystemAppearanceController.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/UI/Settings/BatteryStatusColorsView.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-
-    /// Right-click menu order: the on/off switch first, then the policy. The
-    /// tile presents the action as "Dark Mode", so Dark reads as On and Light
-    /// as Off; Automatic only changes what happens over time.
-    static let menuOrder: [SystemAppearanceMode] = [.dark, .light, .automatic]
-        let applied = read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
-        Self.reannounceThemeChange()
-        return applied
-        let applied = read()?.isAutomatic == automatic
-        Self.reannounceThemeChange()
-        return applied
-    }
-
-    /// Re-broadcasts the system's appearance-change notification after a write.
-    ///
-    /// SkyLight does post `AppleInterfaceThemeChangedNotification` itself, but a
-    /// receiving app that reads `effectiveAppearance` while the bridge is still
-    /// settling keeps painting the old theme until the *next* change. Posting
-    /// once more makes those apps re-read the settled value, which is what the
-    /// Appearance settings pane's own switch effectively does.
-    private static func reannounceThemeChange() {
-        DistributedNotificationCenter.default().post(
-            name: Notification.Name("AppleInterf
+/// Per-state choices are disabled while state colouring is off, with a note that
+/// the saved palette is reused once state colouring is turned back on.
+    /// option. While state colouring is on and this is on, charging and connected
+    /// draw the foreground colour, so those rows are disabled and explained.
+        let statusColorsEnabled = context.context.usesBatteryStatusColors
+            let isDimmed = !statusColorsEnabled
+                || (monochromeCharging && role.isCoveredByMonochromeCharging)
+            if statusColorsEnabled && monochromeCharging && role == .connected {
+        if !statusColorsEnabled {
+            SettingsHintRow(text: localization.string(.settingsBatteryColorsInactive))
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        return read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
-        return read()?.isAutomatic == automatic
-        if !applied || snapshot?.mode != mode {
-            // Never leave a fabricated switch state: re-read whichever theme the
-            // system actually settled on and surface the failure.
-            snapshot = access.read()
-            lastError = "The system appearance did not change."
-        isApplying = false
+/// Per-state choices stay editable when state colouring is off, so switching it
+/// off never discards a saved palette.
+    /// option. While it is on, charging and connected draw the foreground colour,
+    /// so their per-role pickers are disabled and the reason is shown beneath them.
+            let isDimmed = monochromeCharging && role.isCoveredByMonochromeCharging
+            if monochromeCharging && role == .connected {
+            if !context.context.usesBatteryStatusColors {
+                Text(localization.string(.settingsBatteryColorsInactive))
+                    .foregroundStyle(.secondary)
+            }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `db13cc70` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `869da0fb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

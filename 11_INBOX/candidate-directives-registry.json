@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T16:12:03.401Z",
+  "last_updated": "2026-12-19T16:26:02.080Z",
   "directives": [
     {
       "id": "CD-001",
@@ -168414,6 +168414,39 @@
       "source_repo": "sceneview-sceneview-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-7PAG-ar-changing-depthmode-on-a-running-session-no-longer-crashes-arcore.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-OXDD",
+      "directive_title": "disable state colours when state colouring is off",
+      "source_repo": "lingyired/status-trio",
+      "source_commit": "9b19c7c7",
+      "staged_file": "11_INBOX/candidate-directives/CD-OXDD-disable-state-colours-when-state-colouring-is-off.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-P009",
+      "directive_title": "budget KMeans and enable paged coarse training for BufferPool inputs",
+      "source_repo": "alibaba/zvec",
+      "source_commit": "bb835928",
+      "staged_file": "11_INBOX/candidate-directives/CD-P009-budget-kmeans-and-enable-paged-coarse-training-for-bufferpool-inputs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-POF3",
+      "directive_title": "settings): disable state colours when state colouring is off",
+      "source_repo": "lingyired-status-trio-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-POF3-settings-disable-state-colours-when-state-colouring-is-off.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",

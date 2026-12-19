@@ -1085,8 +1085,8 @@
     "sourceUrl": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
     "sourceVersion": "hf-naiveai-naive-n0.5-flash",
     "license": "Open-Source",
-    "contentHash": "68c8ff8751610a7eef6f0ef15269263d44b56c7de67a8a71d35c48c9a71375dd",
-    "lastHarvestedAt": "2026-12-14T00:47:25.507Z",
+    "contentHash": "346b4d2962e6a8371872843cfe364d27bfb3433f73db75979c10d77359782601",
+    "lastHarvestedAt": "2026-12-19T16:25:14.662Z",
     "learningId": "learn-huggingface-naiveai-naive-n0-5-flash"
   },
   "hf-openai-clip-vit-base-patch32": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "625dc73f",
+    "sourceVersion": "bb835928",
     "license": "Apache-2.0",
-    "contentHash": "9d1b984bcbf10f09b034863a70474e6757fa3f193d911bd429a4e9836fc037fd",
-    "lastHarvestedAt": "2026-12-18T07:34:25.565Z",
+    "contentHash": "c69addf2523723c51d10fc8260a579dced03a46bd44064154f0c7fbc4b41bb0a",
+    "lastHarvestedAt": "2026-12-19T16:25:30.110Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -12513,10 +12513,10 @@
     "repository": "lingyired/status-trio",
     "platform": "github",
     "sourceUrl": "https://github.com/lingyired/status-trio",
-    "sourceVersion": "066c15c4",
+    "sourceVersion": "9b19c7c7",
     "license": "Apache-2.0",
-    "contentHash": "37c21509ecd31edba870d6a612a3e9162a23345999a33adda6bcc602015a5d30",
-    "lastHarvestedAt": "2026-12-16T05:05:36.499Z",
+    "contentHash": "59b7c9441d996ec70048d45b917b9561c71f27c87b95e4efd40cd3c9485276c5",
+    "lastHarvestedAt": "2026-12-19T16:25:26.678Z",
     "learningId": "learn-github-lingyired-status-trio"
   },
   "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf": {
@@ -15138,5 +15138,15 @@
     "contentHash": "bcb2eba0253e4cecbfca383b73e2bca990cfb581243600dac64aa1521fe738ab",
     "lastHarvestedAt": "2026-12-19T16:11:39.062Z",
     "learningId": "learn-github-mahmud0808-teledrive"
+  },
+  "hf-nvidia-nemotron-labs-cascade-3-30b-a3b": {
+    "repository": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "sourceVersion": "hf-nvidia-nemotron-labs-cascade-3-30b-a3b",
+    "license": "Open-Source",
+    "contentHash": "84c128567682949e3fa51d0cdcbdc1e1655b1c22e518fdc1908509d5f9d41f79",
+    "lastHarvestedAt": "2026-12-19T16:25:12.096Z",
+    "learningId": "learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b"
   }
 }

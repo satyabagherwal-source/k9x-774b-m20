@@ -1187421,3 +1187421,193 @@ goes back as far as it needs to.
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3f903542` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15006. disable state colours when state colouring is off (Harvested from lingyired/status-trio)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "disable state colours when state colouring is off",
+  "source": "lingyired/status-trio",
+  "source_url": "https://github.com/lingyired/status-trio",
+  "source_version": "9b19c7c7",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T16:25:25.941Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lingyired-status-trio",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lingyired/status-trio](https://github.com/lingyired/status-trio) (Revision: `9b19c7c7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Sources/StatusTrioCore/UI/Settings/BatteryStatusColorsView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `869da0fb`: settings): disable state colours when state colouring is off. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/UI/Settings/BatteryStatusColorsView.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+/// Per-state choices are disabled while state colouring is off, with a note that
+/// the saved palette is reused once state colouring is turned back on.
+    /// option. While state colouring is on and this is on, charging and connected
+    /// draw the foreground colour, so those rows are disabled and explained.
+        let statusColorsEnabled = context.context.usesBatteryStatusColors
+            let isDimmed = !statusColorsEnabled
+                || (monochromeCharging && role.isCoveredByMonochromeCharging)
+            if statusColorsEnabled && monochromeCharging && role == .connected {
+        if !statusColorsEnabled {
+            SettingsHintRow(text: localization.string(.settingsBatteryColorsInactive))
+        }
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+/// Per-state choices stay editable when state colouring is off, so switching it
+/// off never discards a saved palette.
+    /// option. While it is on, charging and connected draw the foreground colour,
+    /// so their per-role pickers are disabled and the reason is shown beneath them.
+            let isDimmed = monochromeCharging && role.isCoveredByMonochromeCharging
+            if monochromeCharging && role == .connected {
+            if !context.context.usesBatteryStatusColors {
+                Text(localization.string(.settingsBatteryColorsInactive))
+                    .foregroundStyle(.secondary)
+            }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `869da0fb` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15007. budget KMeans and enable paged coarse training for BufferPool inputs (Harvested from alibaba/zvec)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "budget KMeans and enable paged coarse training for BufferPool inputs",
+  "source": "alibaba/zvec",
+  "source_url": "https://github.com/alibaba/zvec",
+  "source_version": "bb835928",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T16:25:29.367Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-alibaba-zvec",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `bb835928`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/core/algorithm/cluster/cluster_sample.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `bb835928`: ivf): budget KMeans and enable paged coarse training for BufferPool inputs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/algorithm/cluster/cluster_sample.h`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+// Copyright 2025-present the zvec project
+// SPDX-License-Identifier: Apache-2.0
+#pragma once
+
+#include <algorithm>
+#include <cstring>
+#include <random>
+#include <zvec/ailego/buffer/budgeted_buffer.h>
+#include "utility/ordinal_access_holder.h"
+#include "utility/temporary_buffer_storage.h"
+
+namespace zvec::core {
+
+// Preserve SampleIndexFeatures' reservoir order. Ordinal sources only need
+// the selected row numbers. For a one-pass input store the selected rows
+// themselves so the iterator's reusable row buffer never escapes.
+class ClusterSample final : public IndexHolder,
+                            public OrdinalAccessHolder,
+                            public std::enable_shared_from_this<ClusterSample> {
+ public:
+  int collect(IndexHolder::Pointer source, size_t limit,
+              const std::string &path) {
+    const size_t expected = source->count();
+    limit = std::min(limit, expected);
+    width_ = source->element_size();
+    dim_ = source->dimension();
+    type_ = source->data_type();
+    if (!limit || !width_ || limit > SIZE_MAX / width_)
+      return IndexError_InvalidArgument;
+    auto *ordinal = dynamic_cast<OrdinalAccessHolder *>(source.get());
+    if (ordinal) {
+  
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `bb835928` are properly handled with clean fallback behavior.

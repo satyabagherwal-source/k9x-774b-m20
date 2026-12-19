@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T16:11:54.515Z",
+  "last_updated": "2026-12-19T16:25:30.121Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1430,14 +1430,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-naiveai-naive-n0-5-flash",
-      "content_hash": "68c8ff8751610a7eef6f0ef15269263d44b56c7de67a8a71d35c48c9a71375dd",
-      "verified_at": "2026-12-14T00:47:25.516Z",
+      "content_hash": "346b4d2962e6a8371872843cfe364d27bfb3433f73db75979c10d77359782601",
+      "verified_at": "2026-12-19T16:25:14.677Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T00:47:25.516Z"
+      "last_updated": "2026-12-19T16:25:14.677Z"
     },
     "openai/clip-vit-base-patch32": {
       "repository": "openai/clip-vit-base-patch32",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "9d1b984bcbf10f09b034863a70474e6757fa3f193d911bd429a4e9836fc037fd",
-      "verified_at": "2026-12-18T07:34:25.577Z",
+      "content_hash": "c69addf2523723c51d10fc8260a579dced03a46bd44064154f0c7fbc4b41bb0a",
+      "verified_at": "2026-12-19T16:25:30.121Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T07:34:25.577Z"
+      "last_updated": "2026-12-19T16:25:30.121Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -18831,14 +18831,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lingyired-status-trio",
-      "content_hash": "37c21509ecd31edba870d6a612a3e9162a23345999a33adda6bcc602015a5d30",
-      "verified_at": "2026-12-16T05:05:36.509Z",
+      "content_hash": "59b7c9441d996ec70048d45b917b9561c71f27c87b95e4efd40cd3c9485276c5",
+      "verified_at": "2026-12-19T16:25:26.686Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T05:05:36.509Z"
+      "last_updated": "2026-12-19T16:25:26.686Z"
     },
     "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF": {
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
@@ -22919,6 +22919,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-19T16:11:39.071Z"
+    },
+    "nvidia/Nemotron-Labs-Cascade-3-30B-A3B": {
+      "repository": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b",
+      "content_hash": "84c128567682949e3fa51d0cdcbdc1e1655b1c22e518fdc1908509d5f9d41f79",
+      "verified_at": "2026-12-19T16:25:12.104Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-19T16:25:12.104Z"
     }
   },
   "repos": {

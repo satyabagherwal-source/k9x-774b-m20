@@ -24529,5 +24529,17 @@
     "qualityScore": 891,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-19T16:09:42.148Z"
+  },
+  {
+    "name": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "fullName": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: nvidia/Nemotron-Labs-Cascade-3-30B-A3B (191 likes, 1392 downloads)",
+    "likes": 191,
+    "downloads": 1392,
+    "qualityScore": 3302,
+    "discoveredAt": "2026-12-19T16:22:57.532Z"
   }
 ]

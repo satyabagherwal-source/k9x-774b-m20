@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T16:12:03.004Z",
+  "updated_at": "2026-12-19T16:25:58.711Z",
   "stats": {
-    "total_discovered": 20480,
-    "approved_pending_harvest": 19487,
+    "total_discovered": 20481,
+    "approved_pending_harvest": 19488,
     "harvested_count": 0,
     "rejected_count": 993,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19448,
+      "COMMUNITY_AND_EXPERT": 19449,
       "OFFICIAL_DOCUMENTATION": 596,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -443639,6 +443639,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
         "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-28AE8FEE7971": {
+      "id": "SRC-28AE8FEE7971",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "title": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T16:25:58.711Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings.md",
+        "fileName": "hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings.md"
       }
     }
   }

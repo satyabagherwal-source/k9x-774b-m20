@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T16:12:03.677Z",
-  "total_records": 4470,
+  "last_updated": "2026-12-19T16:26:02.407Z",
+  "total_records": 4473,
   "domains": {
     "A": {
       "total": 51,
@@ -131,7 +131,7 @@
       ]
     },
     "D": {
-      "total": 1445,
+      "total": 1448,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1577,7 +1577,10 @@
         "DOM-D-B45EB658",
         "domain_intelligence-research-knowledge-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-c",
         "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-learnings-core-invaria"
+        "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-learnings-core-invaria",
+        "domain_intelligence-research-knowledge-intelligence-nvidia-nemotron-labs-cascade-3-30b-a3b-core-inva",
+        "DOM-D-87EE8740",
+        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learni"
       ]
     },
     "E": {
@@ -26845,8 +26848,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "4620ff4efd83848d5ba3c85fd5b211cf1b75779e06dd8db8ecd4aaf5aefbb573",
-      "created_at": "2026-12-17T02:05:01.482Z"
+      "content_hash": "650e3fe217eb1f3ecf67061fb312729051c0b386e72a49408eea443ba94c3f98",
+      "created_at": "2026-12-19T16:25:30.709Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -34697,8 +34700,8 @@
       "title": "Research & Knowledge Intelligence: NaiveAI/Naive-N0.5-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naiveai-naive-n0-5-flash-research-knowledge-intelligence-naiveai-naive-n0-5-f.md",
       "repository": "NaiveAI/Naive-N0.5-Flash",
-      "content_hash": "8267879e218334aae49512858b86ee7f7e4b7812cc70ec5ba5a0e31e8215a871",
-      "created_at": "2026-12-14T00:47:25.831Z"
+      "content_hash": "a2163124d52c0f6845abccd1e5e056d64a591f19d4ebf55f298807ded6f04683",
+      "created_at": "2026-12-19T16:25:15.019Z"
     },
     "DOM-D-0BC48FAB": {
       "record_id": "DOM-D-0BC48FAB",
@@ -34748,8 +34751,8 @@
       "title": "Research & Knowledge Intelligence: hf-naiveai-naive-n0.5-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naiveai-naive-n0-5-flash-learnings-research-knowledge-intelligence-hf-naiveai.md",
       "repository": "hf-naiveai-naive-n0.5-flash-learnings",
-      "content_hash": "bc78f3e15933b82328b5ff43182a61d56e9e1ffcfedc99334882b9cbb0762e93",
-      "created_at": "2026-12-14T00:47:37.342Z"
+      "content_hash": "bb6da34ca625021e5f3767aa31d10fe1610e210492c1532b65d3088db4723dac",
+      "created_at": "2026-12-19T16:26:00.156Z"
     },
     "DOM-H-6F9CB66B": {
       "record_id": "DOM-H-6F9CB66B",
@@ -56907,8 +56910,8 @@
       "title": "Architecture Intelligence: lingyired/status-trio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingyired-status-trio-architecture-intelligence-lingyired-status-trio-core-invar.md",
       "repository": "lingyired/status-trio",
-      "content_hash": "6756ae0530693fa4b103c249c95c462aa97a50a68b063eef8651ce3cd5d80335",
-      "created_at": "2026-12-06T05:01:21.252Z"
+      "content_hash": "e261791dffc182a92b99ec1ec771ff56686045f2d773cccf03c5a2ad6d030906",
+      "created_at": "2026-12-19T16:25:27.296Z"
     },
     "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants",
@@ -56916,8 +56919,8 @@
       "title": "Architecture Intelligence: lingyired-status-trio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingyired-status-trio-learnings-architecture-intelligence-lingyired-status-trio-.md",
       "repository": "lingyired-status-trio-learnings",
-      "content_hash": "4da03df1020afdf1a679a5f173e13d5cafaa1c26d7bc19f0b5fc22cf9ebe029b",
-      "created_at": "2026-12-06T05:03:54.355Z"
+      "content_hash": "dc324dd26d2b4a177712db07695d4b3121321cabf3df0ad0cf84148214baeff0",
+      "created_at": "2026-12-19T16:26:02.407Z"
     },
     "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-core-invariants",
@@ -80228,6 +80231,66 @@
       "repository": "mahmud0808-teledrive-learnings",
       "content_hash": "3f933100f24f797dfbd0330fa0a7ee44aa2c2f21db58af600808b26a3c04af65",
       "created_at": "2026-12-19T16:11:59.974Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-nvidia-nemotron-labs-cascade-3-30b-a3b-core-inva": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nemotron-labs-cascade-3-30b-a3b-core-inva",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: nvidia/Nemotron-Labs-Cascade-3-30B-A3B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-labs-cascade-3-30b-a3b-research-knowledge-intelligence-nvidia.md",
+      "repository": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "content_hash": "962cd4268681acff26f45e3bb3aa1a9ba06f4cffac5c57c32a1ffb7e6720d4cf",
+      "created_at": "2026-12-19T16:25:12.426Z"
+    },
+    "DOM-D-87EE8740": {
+      "record_id": "DOM-D-87EE8740",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B))  \n> **Source Version**: `hf-nvi",
+      "content_hash": "a75834f4d941f92c4c2aa390b240aa6a2bee8f52721808a59ce817378587f641",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings.md`  \n> **Source**: huggingface  -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings.md`  \n> **Source**: huggingface ",
+      "provenance": {
+        "source_uri": "project://hf-nvidia-nemotron-labs-cascade-3-30b-a3b/hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T16:25:33.987Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nvidia-nemotron-labs-cascade-3-30b-a3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-nvidia-nemotron-labs-cascade-3-30b-a3b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T16:25:58.587Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learni": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learni",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings-research-knowledge-intellige.md",
+      "repository": "hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings",
+      "content_hash": "4373952b530e4d029c6b755cf623a1da5e837f006b798ee50835514f69427cde",
+      "created_at": "2026-12-19T16:25:59.189Z"
     }
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "lingyired/status-trio",
   "source_url": "https://github.com/lingyired/status-trio",
-  "source_version": "066c15c4",
+  "source_version": "9b19c7c7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T05:05:36.876Z",
+  "timestamp": "2026-12-19T16:25:27.025Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lingyired-status-trio",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lingyired/status-trio](https://github.com/lingyired/status-trio) (Revision: `066c15c4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T05:05:36.876Z`  
+> **Provenance**: Harvested from [lingyired/status-trio](https://github.com/lingyired/status-trio) (Revision: `9b19c7c7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:25:27.025Z`  
 > **Learning ID**: `learn-github-lingyired-status-trio`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lingyired/status-trio` (Commit: `066c15c4`)
+- **Target Repository**: `lingyired/status-trio` (Commit: `9b19c7c7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T05:05:34.816Z  
+> **Harvest Timestamp**: 2026-12-19T16:25:25.217Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Status Trio — a native macOS app that combines Wi-Fi, battery, and volume into one compact, configurable status icon for the menu bar, the Dock, or both, inspired by the iPhone Duo combined status bar.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2424 stars
+- **Stars / Engagement**: 2486 stars
 
 ---
 
@@ -1380,17 +1380,17 @@ final class CarbonHotKeyBackend: GlobalShortcutRegistering {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #429** (2026-12-10): **[Bug] 系统监控设置里的下拉框点击没反应（CPU/GPU 圆环中间、内存占用、SSD）**
-  *Symptoms*: ## 现象 用户反馈：系统监控设置页里，图示的几个下拉框（CPU 圆环中间、GPU 圆环中间、内存占用、SSD）点击后没有反应，无法展开选择。  ## 期望 点击下拉框能正常展开并切换选项，设置即时生效。  ## 需要补充的信息 - 四个下拉框都点不动，还是只有某一个？ - Status Trio 版本与 macOS 版本； - 是鼠标点击无反应，还是键盘/空格可以操作？ - 窗口滚动、调整大小或重新打开设置后是否恢复； - 截图或录屏。  ## 影响 用户无法修改圆环中间显示内容和内存/SSD 的已占用/剩余显示方式。
+- **Issue #445** (2026-12-16): **[Bug] 内存占用与活动监视器不一致（新反馈）**
+  *Symptoms*: ## 现象 用户反馈 Status Trio 显示的内存占用与 macOS「活动监视器」不一致。  ## 期望 内存占用数值/百分比应与活动监视器口径一致，或在界面上说明统计口径差异。  ## 需要补充的信息 - 两边分别显示多少（最好截图对比）； - 不一致的是内存占用百分比，还是已用/应用内存的具体数值； - 是状态面板卡片、内存详情页还是菜单栏实例； - Status Trio 版本与 macOS 版本； - 是否在升级后出现（之前正常吗）。  ## 备注 此前 #363 修过一次「应用内存」的口径问题，这次需要确认是同一问题回归，还是另一个统计项不一致。  ## 影响 用户无法用 App 的数据判断真实内存占用。
   **Post-Mortem & Fix Analysis**:
-  > 补充确认：**四个下拉框全部点不动**，点击后完全不会弹出选项菜单。  还需要用户提供： - Status Trio 版本 + macOS 版本； - 是否从升级某个版本后开始出现（之前正常吗）； - 用键盘（Tab 聚焦后空格/回车）能否打开； - 是否只在「系统监控」页出现，其它页面的下拉（如设置里的选择框）正常吗。
-  > 补充环境：macOS **27.3 RC**，四个下拉框均点击无反应、不弹出菜单。
+  > 已验收通过，合并并推送到 `main`（commit `04567fb4`）。  **修复内容** - 「已使用内存」改为活动监视器实际口径：物理内存 − 空闲 − 非 speculative 文件缓存（90 秒内 6 组配对，残差 ≤0.2 GB）。 - 明细项（应用内存/联动/压缩/缓存文件）保持与活动监视器一致。 - 内存详情页「已用」优先使用实时采样，不再显示恢复的缓存值。 - 新增「已用内存包含可清除内存」开关（默认关闭），开启后与活动监视器口径一致。  **验证**：全量 1470 个测试通过（`verify-local full`）。  按流程标 `status: pending-release`，等正式发布版本包含该修复后再关闭。
+  > 已随 **Status Trio v1.13.0（Build 132）** 正式发布：已使用内存的口径已与活动监视器对齐，并在内存详情页新增「已用内存包含可清除内存」开关。请升级后确认；如仍有差异，欢迎带上对比截图重新打开。感谢反馈！
 
-- **Issue #427** (2026-12-10): **[Bug] 打开 Status Trio 时偶发外接显示器黑屏并从系统中消失**
-  *Symptoms*: ## [Bug] 打开 Status Trio 时偶发外接显示器黑屏并从系统中消失  ### 设备及使用环境  - **设备型号：** MacBook Air M4（24GB RAM + 512GB SSD） - **操作系统：** macOS 27 - **使用模式：** 合盖模式（Clamshell Mode） - **外接显示器：** 两台 24 英寸 1080P 显示器，其中一台为华为 SSN-24BZ - **连接方式：** 通过两个 USB-C 接口分别转 HDMI 连接显示器  ### 问题描述  在使用 Status Trio 的过程中，遇到了一个比较奇怪的偶发性问题。  在上述双外接显示器的使用环境下，有时打开 Status Trio 后，华为 SSN-24BZ 显示器会突然黑屏，同时 macOS 也完全无法检测到该显示器，而不仅仅是画面无法正常显示。  ### 已尝试的排查方式  - 更换 USB-C 转 HDMI 转接头 - 更换扩展坞（Hub） - 重启 MacBook  以上操作均未能解决问题，目前也尚未找到明确的触发条件及有效的恢复方式。  ### 补充说明  由于双显示器是日常办公的刚需，出于对工作环境稳定性的考虑，目前已暂时卸载 Status Trio。  暂时无法确认该问题是否由 Status Trio 直接引起，也不排除是 macOS、显示器或其他兼容性问题，因此先提交此 Issue 作为记录。  如果后续有其他用户反馈类似现象，希望开发者可以将这一情况纳入排查范围，关注软件与 macOS 合盖模式及多显示器环境之间是否存在潜在的兼容性问题。  感谢开发者的付出，希望这条反馈能够为后续的问题排查提供一些参考。
+- **Issue #434** (2026-12-16): **[Bug] AirPods 聆听模式有概率不显示**
+  *Symptoms*: ## 现象 用户反馈 AirPods 的聆听模式（Noise Cancellation / Transparency / Adaptive 这一组）有概率不出现；有时正常，有时整组不见了。  ## 期望 AirPods 连接后聆听模式应稳定显示，不应随机消失。  ## 需要补充的信息 - AirPods 型号（Pro 2 / AirPods 4 等）； - Status Trio 版本与 macOS 版本； - 出现频率（偶尔/经常/特定操作后）； - 不显示时：整组消失，还是只显示「聆听模式不可用」？ - 关闭再打开面板、重新连接 AirPods、切换输出设备后能否恢复； - 是否同时连接了多副 AirPods 或其它蓝牙耳机； - 截图或录屏。  ## 影响 用户无法切换降噪/通透模式，功能随机不可用。
   **Post-Mortem & Fix Analysis**:
-  > 仅在打开 Status Trio 的时候会吗？我后续会排查一下
-  > 感谢反馈，也谢谢你把设备和使用环境写得很清楚。  我们先把显示相关代码过了一遍：Status Trio 不会改分辨率、镜像、输入源或显示模式，唯一会碰外接显示器链路的是 DDC/CI（亮度 VCP `0x10`、音量 VCP `0x62`）。另外合盖时有一个 `pmset displaysleepnow`，但它只在「合盖 + 合盖不睡眠已激活 + 系统确认只有内建屏在线」时才执行，两台外接屏在线时不会跑。  目前有两个可能自动发 DDC 的路径：  1. 当前默认音频输出是外接显示器时，音量会从启动起每 10 秒轮询一次 DDC（面板关着也轮询）。 2. 面板里启用了「亮度」区，或打开设置里的亮度页时，会对每台外接屏每 2 秒读一次亮度。  DDC 探测在部分显示器、转接器上确实可能造成反复断连（例如 OnlySwitch 就因此把 DDC 改成了默认关闭）。所以想请你帮忙抓一份日志，确认黑屏前后有没有我们的 DDC 操作。  请在 Terminal 里运行下面这段，会导出最近 7 天到桌面一个 txt 文件（跑完 Finder 会选中它），然后把 txt 拖进这个 issue：  ```bash OUT="$HOME/Desktop/StatusTrio-display-$(date +%Y%m%d-%H%M).txt" {   echo "===== 导出时间 ====="; date   echo; echo "===== macOS ====="; sw_vers   echo; echo "===== 显示器 ====="; system_profiler SPDisplaysDataType 2>/dev/null   echo; echo "===== 默认音频输出 ====="; system_profiler SPAudioDataType 2>/dev/null | sed -n '1,25p'   echo; echo "===== Status Trio DDC / 显示相关日志（最近 7 天）====="   log show --last 7d --info --style compact --predicate 'subsystem == "com.lingsmbp.StatusTrio" AND (category == "DDCTa
+  > 初步排查（代码层面）：聆听模式整组消失，说明 `lstm`/`lsms` 没能在发现窗口内就绪，或端点身份没解析出来。最可疑的是时序问题：CoreAudio 经常在蓝牙连接之后才公开这两个属性，而且之后不再有通知触发重新发现；原来 150ms/450ms/1s 三次重试用完后就会放弃，只能重新打开面板才会再发现，表现就是「有时正常、有时整组不见」。  已在分支 `dsh-5872f3b8-894b` 上做有界恢复（本地 full 验证通过）： - 占位布局在 1.6 秒后释放，行回落到「不可用/内联」布局，不再一直撑骨架； - 之后 2 秒、4 秒再做两次探测，控制一旦出现就恢复显示，无需重开面板； - 关面板、切预览、新的刷新都会立即取消；不写入模式、不轮询、不放宽端点匹配。  要确认是否命中同一个原因，还缺：AirPods 型号、macOS 版本、出现频率、不显示时是整组消失还是显示「不可用」，以及重开面板能否恢复。
+  > 按 review 计划补了一轮调整（分支 `dsh-5872f3b8-894b`，最新 `4c7b6337`，已推送）：  - `.settled` 现在只表示 UI 占位释放：不再因为「硬件可能支持聆听模式」保留灰色骨架胶囊或空披露箭头；有空间音频/对话感知时回退为内联显示，没有时显示不可用说明。 - 行高估算跟随同一判断，settled 回退不再预留胶囊高度。 - 补了 Fake HAL 的 `lstm` / `lsms` 晚就绪、读取失败后恢复的测试，并断言发现阶段零写入、恢复成功后停止探测。 - 补了 View 级测试：settled 回退没有空 chevron，快速发现阶段才保留占位箭头。 - `verify-local.sh full` 本地通过。  真实硬件验证仍是 **NOT RUN**：Fake HAL 只能证明状态机、重试、取消和 UI 映射，不能证明真实 CoreAudio 一定会在 2s / 4s 内公开属性。等连接真 AirPods 后再确认。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1407,684 +1407,861 @@ final class CarbonHotKeyBackend: GlobalShortcutRegistering {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `368d3682` (2026-12-15)
-**Commit Message**: fix(battery): bound blocking reads after timeouts
+### Incident Patch 1: `869da0fb` (2026-12-18)
+**Commit Message**: fix(settings): disable state colours when state colouring is off
 
-**File**: `Sources/StatusTrioCore/Monitoring/BatteryMonitor.swift` (modified, +70/-26)
+When the master state-colouring switch is off, every per-state colour row is now disabled and dimmed like the monochrome-locked rows, and the reuse note is shown under the colour list on both the shared card and the bottom-indicator page. The critical/colour rows stay saved so re-enabling restores them.
+
+**File**: `Sources/StatusTrioCore/UI/Settings/BatteryStatusColorsView.swift` (modified, +11/-10)
 ```diff
-@@ -43,6 +43,14 @@ private final class BatteryCallbackContext: @unchecked Sendable {
+@@ -1,15 +1,15 @@
+ import AppKit
+ import SwiftUI
+ 
+-/// Per-state choices stay editable when state colouring is off, so switching it
+-/// off never discards a saved palette.
++/// Per-state choices are disabled while state colouring is off, with a note that
++/// the saved palette is reused once state colouring is turned back on.
+ struct BatteryStatusColorsView: View {
+     /// Per-role colours are layered fields; the box resolves the icon being
+     /// edited (the main icon, or one instance).
+     @ObservedObject var context: IconEditorContextBox
+     /// Effective value of the shared "black & white when charging or on power"
+-    /// option. While it is on, charging and connected draw the foreground colour,
+-    /// so their per-role pickers are disabled and the reason is shown beneath them.
++    /// option. While state colouring is on and this is on, charging and connected
++    /// draw the foreground colour, so those rows are disabled and explained.
+     let monochromeCharging: Bool
+     /// See `BatteryStatusColorsGroup.showsReferenceDetails`.
+     var showsReferenceDetails: Bool = true
+@@ -20,8 +20,10 @@ struct BatteryStatusColorsView: View {
+     @EnvironmentObject private var localization: Localization
+ 
+     var body: some View {
++        let statusColorsEnabled = context.context.usesBatteryStatusColors
+         ForEach(BatteryStatusColorRole.allCases, id: \.self) { role in
+-            let isDimmed = monochromeCharging && role.isCoveredByMonochromeCharging
++            let isDimmed = !statusColorsEnabled
++                || (monochromeCharging && role.isCoveredByMonochromeCharging)
+             SettingsDivider()
+             BatteryStatusColorRow(
+                 role: role,
+@@ -30,18 +32,17 @@ struct BatteryStatusColorsView: View {
+                 isDimmed: isDimmed
+             )
+             .disabled(isDimmed)
+-            if monochromeCharging && role == .connected {
++            if statusColorsEnabled && monochromeCharging && role == .connected {
+                 SettingsHintRow(text: localization.string(.settingsBatteryColorsMonochromeOverride))
+             }
+         }
++        if !statusColorsEnabled {
++            SettingsHintRow(text: localization.string(.settingsBatteryColorsInactive))
++        }
+ 
+         if showsFooter {
+         SettingsDivider()
+         VStack(alignment: .leading, spacing: 8) {
+-            if !context.context.usesBatteryStatusColors {
+-                Text(localization.string(.settingsBatteryColorsInactive))
+-                    .foregroundStyle(.secondary)
+-            }
+             Text(localization.string(.settingsBatteryColorsReferenceDescription))
+                 .foregroundStyle(.secondary)
+             Button(localization.string(.settingsBatteryColorsResetAll)) {
+```
+
+**File**: `Tests/StatusTrioCoreTests/BatterySectionSharedGroupsTests.swift` (modified, +98/-2)
+```diff
+@@ -46,6 +46,16 @@ final class BatterySectionSharedGroupsTests: XCTestCase {
+             "every per-state colour keeps its picker in the store-backed mirror"
+         )
+         XCTAssertEqual(storeRendered.colorWellCount, instanceRendered.colorWellCount)
++        XCTAssertEqual(
++            storeRendered.disabledColorWellCount,
++            BatteryStatusColorRole.allCases.count,
++            "every state colour is disabled while the edited context has state colouring off"
++        )
++        XCTAssertEqual(
++            instanceRendered.disabledColorWellCount,
++            0,
++            "the instance has state colouring on, so its copy stays editable"
++        )
+ 
+         // Flip both sides: the rendering follows the context each one edits.
+         store.usesBatteryStatusColors = true
+@@ -73,6 +83,16 @@ final class BatterySectionSharedGroupsTests: XCTestCase {
+             IconLayerFields(settings: store), storedBefore,
+             "rendering must not write any layered field back to the store"
+         )
++        XCTAssertEqual(
++            flippedStore.disabledColorWellCount,
++            0,
++            "the store copy becomes editable once its state colouring is on"
++        )
++        XCTAssertEqual(
++            flippedInstance.disabledColorWellCount,
++            BatteryStatusColorRole.allCases.count,
++            "the instance copy disables every state colour once its state colouring is off"
++        )
+     }
+ 
+     /// With the black-and-white charging option on, only the Charging and
+@@ -123,6 +143,80 @@ final class BatterySectionSharedGroupsTests: XCTestCase {
+         )
+     }
+ 
++    /// Turning the master state-colouring switch off disables all six per-state
++    /// rows, shows the reuse note on every page that renders them, and keeps the
++    /// saved palette for when the switch comes back on.
++    func testStateColouringOffDisablesEveryColourRowAndExplainsWhy() {
++        let suite = "BatterySectionSharedGroupsTests.stateColoursOff.\(UUID().uuidString)"
++        let defaults = UserDefaults(suiteName: suite)!
++        addTeardownBlock { TestUserDefaults.removeSuite(named: suite) }
++        let localization = Localization(defaults: defaults, preferredLanguages: ["en"])
++        let store = SettingsStore(defaults: defaults)
++        store.usesBatteryStatusColors = true
++        store.monochromeChargingRing = false
++        store.batteryStatusColors = BatteryStatusColors(
++            charging: .preset(.rose),
++            connected: .preset(.mint)
++        )
++        let context = IconEditorContextBox(SettingsIconEditorContext(store: store))
++        let saved = store.batteryStatusColors
++
++        let on = renderColourControls(
++            context,
++            localization: localization,
++            showsFooter: false
++        )
++        XCTAssertEqual(on.colorWellCount, BatteryStatusColorRole.allCases.count)
++        XCTAssertEqual(on.disabledColorWellCount, 0)
++
++        store.usesBatteryStatusColors = false
++        let off = renderColourControls(
++            context,
++            localization: localization,
++            showsFooter: false
++        )
++        XCTAssertEqual(off.colorWellCount, BatteryStatusColorRole.allCases.count)
++        XCTAssertEqual(
++            off.disabledColorWellCount,
++            BatteryStatusColorRole.allCases.count,
++            "all six state colours are inert and disabled when the master switch is off"
++        )
++        XCTAssertGreaterThan(
++            off.height, on.height,
++            "the shared rows show the inactive note without relying on the standalone footer"
++        )
++        XCTAssertEqual(
++            store.batteryStatusColors, saved,
++            "turning state colouring off must not discard the saved palette"
++        )
++
++        // The master switch dominates: monochrome charging cannot make the two
++        // state rows editable while state colouring itself is off.
++        let offWithMonochrome = renderColourControls(
++            context,
++            localization: localization,
++            monochromeCharging: true,
++            showsFooter: false
++        )
++        XCTAssertEqual(
++            offWithMonochrome.disabledColorWellCount,
++            BatteryStatusColorRole.allCases.count
++        )
++
++        store.monochromeChargingRing = true
++        let sharedOff = renderGroup(
++            context,
++            localization: localization,
++            hasBattery: true
++        )
++        XCTAssertEqual(sharedOff.colorWellCount, BatteryStatusColorRole.allCases.count)
++        XCTAssertEqual(
++            sharedOff.disabledColorWellCount,
++            BatteryStatusColorRole.allCases.count,
++            "the shared card also disables every state colour while the master switch is off"
++        )
++    }
++
+     /// The shared card resolves the optional stored value the same way it draws
+     /// the toggle: nil means on for a battery-less Mac and off otherwise, while
+     /// an explicit value wins.
+@@ -206,13 +300,15 
+```
+
+**File**: `Tests/StatusTrioCoreTests/SettingsViewTests+IconEditorPages.swift` (modified, +11/-0)
+```diff
+@@ -513,6 +513,17 @@ extension SettingsViewTests {
+             monochrome.colorWells.filter { !$0.isEnabled }.count, 2,
+             "only the Charging and Connected colour wells are disabled"
+         )
++
++        // The master state-colouring switch dominates the monochrome option:
++        // when it is off every per-state colour well is inactive and disabled.
++        store.usesBatteryStatusColors = false
++        let statusColoursOff = render()
++        XCTAssertEqual(statusColoursOff.colorWellCount, BatteryStatusColorRole.allCases.count)
++        XCTAssertEqual(
++            statusColoursOff.colorWells.filter { !$0.isEnabled }.count,
++            BatteryStatusColorRole.allCases.count,
++            "turning off state colouring disables every colour well, including charging and connected"
++        )
      }
  }
  
-+private final class BatteryReadResources: @unchecked Sendable {
-+    let reader: any BatteryReadingProviding
-+
-+    init(reader: any BatteryReadingProviding) {
-+        self.reader = reader
-+    }
-+}
-+
- final class IOPSBatteryReader: BatteryReadingProviding {
-     /// `IOPSCopyPowerSourcesInfo` is synchronous IPC to `powerd`; a wedged
-     /// powerd after sleep must not freeze the menu-bar process's main thread.
-@@ -133,7 +141,14 @@ final class BatteryMonitor: BatteryMonitoring {
-     /// block cannot be cancelled.
-     private var readQueue = DispatchQueue(label: "StatusTrio.Battery.read", qos: .utility)
-     private let readWatchdog: ReadWatchdog
--    private var readInFlight = false
-+    private static let maxOutstandingReads = 2
-+    /// The number of blocking reads whose threads have not returned yet.
-+    /// Timing a read out does not release its slot: the abandoned call may
-+    /// still be alive inside the system API.
-+    private var outstandingReadCount = 0
-+    /// The token whose result may still be published. A timed-out read clears
-+    /// this without freeing its slot, so its late result is dropped.
-+    private var currentReadToken: UInt64?
-     private var refreshPending = false
-     private var readToken: UInt64 = 0
-     nonisolated(unsafe) private var runLoopSource: CFRunLoopSource?
-@@ -237,6 +252,8 @@ final class BatteryMonitor: BatteryMonitoring {
-         guard lifecycle != .stopped else { return }
-         lifecycle = .stopped
-         readWatchdog.cancel()
-+        currentReadToken = nil
-+        refreshPending = false
-         teardownNotifications()
-         continuation.finish()
-     }
-@@ -248,40 +265,61 @@ final class BatteryMonitor: BatteryMonitoring {
-             return
-         }
-         // A wedged `powerd` makes `IOPSCopyPowerSourcesInfo` block forever.
--        // Coalesce bursts, keep one read in flight, and let the watchdog
--        // abandon a stuck read instead of freezing the main actor.
--        guard !readInFlight else {
-+        // Coalesce bursts and keep at most one current read plus one
-+        // replacement whose predecessor timed out. A slot stays occupied until
-+        // its blocking call actually returns, so repeated timeouts cannot grow
-+        // an unbounded number of stuck driver threads.
-+        guard currentReadToken == nil, outstandingReadCount < Self.maxOutstandingReads else {
-             refreshPending = true
-             return
-         }
--        readInFlight = true
-+        startBlockingRead()
-+    }
-+
-+    private func startBlockingRead() {
-+        guard lifecycle != .stopped, currentReadToken == nil,
-+              outstandingReadCount < Self.maxOutstandingReads else {
-+            if lifecycle != .stopped { refreshPending = true }
-+            return
-+        }
-         readToken &+= 1
-         let token = readToken
-+        currentReadToken = token
-+        outstandingReadCount += 1
-         let readQueue = self.readQueue
-+        let resources = BatteryReadResources(reader: reader)
-         readWatchdog.arm { [weak self] in
-             self?.abandonTimedOutRead(token: token)
-         }
--        readQueue.async { [weak self] in
--            guard let self else { return }
--            let reading = self.reader.read()
-+        readQueue.async { [weak self, resources] in
-+            let reading = resources.reader.read()
-             Task { @MainActor [weak self] in
--                // A completion that arrives after the read was declared stuck
--                // belongs to a retired token and must not release the latch of
--                // the read that replaced it.
--                guard let self, token == self.readToken else { return }
--                self.readWatchdog.cancel()
--                guard self.lifecycle != .stopped else { return }
--                self.readWatchdog.recordSuccess()
--                self.readInFlight = false
--                self.apply(reading)
--                if self.refreshPending {
--                    self.refreshPending = false
--                    self.refresh()
--                }
-+                self?.completeBlockingRead(token: token, reading: reading)
-             }
-         }
-     }
- 
-+    private func completeBlockingRead(token: UInt64, reading: BatteryReading?) {
-+        outstandingReadCount = max(0, outstandingReadCount - 1)
-+        guard token == currentReadToken else {
-+            drainPendingRefreshIfPossible()
-+            return
-+        }
-+        currentReadToken = nil
-+        readWatchdog.cancel()
-+        guard lifecycle != .stopped else { return }
-+        readWatchdog.recordSuccess()
-+        apply(reading)
-+        drainPendingRefreshIfPossible()
-+    }
-+
-+    private func drainPendingRefreshIfPossible() {
-+        guard lifecycle != .stopped, refreshPending else { return }
-+        guard currentReadToken == nil, outstandingReadCount < Self.maxOutstandingReads else { ret
-```
-
-**File**: `Tests/StatusTrioCoreTests/BatteryMonitorTests.swift` (modified, +258/-0)
-```diff
-@@ -564,6 +564,138 @@ final class BatteryMonitorTests: XCTestCase {
-         XCTAssertEqual(value?.chargeLimitPercent, 90)
-     }
- 
-+    // MARK: - Bounded concurrent reads
-+
-+    func testTimedOutReadsCapOutstandingThreadsAndCoalesceRefreshes() async {
-+        let reader = ControlledBlockingBatteryReader()
-+        let sleeper = ManualReadTimeoutSleep()
-+        let monitor = BatteryMonitor(
-+            reader: reader,
-+            lowPowerModeProvider: { false },
-+            iopsRunLoopSourceFactory: { _, _ in nil },
-+            readTimeout: .seconds(1),
-+            readTimeoutSleep: { try await sleeper.sleep($0) }
-+        )
-+        defer {
-+            monitor.stop()
-+            sleeper.cancelAll()
-+            reader.releaseAll()
-+        }
-+
-+        monitor.start()
-+        await waitUntil { reader.started == 1 && sleeper.armed == 1 }
-+
-+        sleeper.fireNext()
-+        await waitUntil { reader.started == 2 && sleeper.armed == 2 }
-+        XCTAssertEqual(reader.peak, 2)
-+
-+        monitor.refresh()
-+        monitor.refresh()
-+        NotificationCenter.default.post(name: .NSProcessInfoPowerStateDidChange, object: nil)
-+        try? await Task.sleep(for: .milliseconds(15))
-+
-+        sleeper.fireNext()
-+        await waitUntil { sleeper.armed == 2 }
-+        monitor.refresh()
-+        monitor.recover()
-+        NotificationCenter.default.post(name: .NSProcessInfoPowerStateDidChange, object: nil)
-+        try? await Task.sleep(for: .milliseconds(25))
-+
-+        XCTAssertEqual(
-+            reader.started,
-+            2,
-+            "two timed-out reads must saturate the cap instead of starting a third"
-+        )
-+        XCTAssertEqual(reader.peak, 2)
-+
-+        reader.release(at: 0, with: makeReading(percentage: 10))
-+        await waitUntil { reader.started == 3 && sleeper.armed == 3 }
-+        XCTAssertEqual(reader.peak, 2)
-+
-+        reader.release(at: 0, with: makeReading(percentage: 11))
-+        try? await Task.sleep(for: .milliseconds(25))
-+        XCTAssertEqual(
-+            reader.started,
-+            3,
-+            "one freed slot must serve only one coalesced pending refresh"
-+        )
-+
-+        reader.releaseAll(with: makeReading(percentage: 70))
-+        await waitUntil { reader.active == 0 }
-+        monitor.stop()
-+    }
-+
-+    func testNewerReadingIsNotOverwrittenByLateOlderRead() async {
-+        let reader = ControlledBlockingBatteryReader()
-+        let sleeper = ManualReadTimeoutSleep()
-+        let monitor = BatteryMonitor(
-+            reader: reader,
-+            lowPowerModeProvider: { false },
-+            iopsRunLoopSourceFactory: { _, _ in nil },
-+            readTimeout: .seconds(1),
-+            readTimeoutSleep: { try await sleeper.sleep($0) }
-+        )
-+        let collector = BatteryUpdateCollector(monitor.updates)
-+        defer {
-+            monitor.stop()
-+            collector.stop()
-+            sleeper.cancelAll()
-+            reader.releaseAll()
-+        }
-+
-+        monitor.start()
-+        await waitUntil { reader.started == 1 && sleeper.armed == 1 }
-+        sleeper.fireNext()
-+        await waitUntil { reader.started == 2 && sleeper.armed == 2 }
-+
-+        reader.release(at: 1, with: makeReading(percentage: 80))
-+        await waitUntil { collector.values.last?.percentage == 80 }
-+
-+        reader.release(at: 0, with: makeReading(percentage: 20))
-+        try? await Task.sleep(for: .milliseconds(30))
-+        await drainMainActorTasks()
-+
-+        XCTAssertEqual(collector.values.map(\.percentage), [80])
-+        XCTAssertEqual(reader.started, 2)
-+    }
-+
-+    func testStopPreventsNewReadsAndDropsLateResults() async {
-+        let reader = ControlledBlockingBatteryReader()
-+        let sleeper = ManualReadTimeoutSleep()
-+        let monitor = BatteryMonitor(
-+            reader: reader,
-+            lowPowerModeProvider: { false },
-+            iopsRunLoopSourceFactory: { _, _ in nil },
-+            readTimeout: .seconds(1),
-+            readTimeoutSleep: { try await sleeper.sleep($0) }
-+        )
-+        let collector = BatteryUpdateCollector(monitor.updates)
-+        defer {
-+            monitor.stop()
-+            collector.stop()
-+            sleeper.cancelAll()
-+            reader.releaseAll()
-+        }
-+
-+        monitor.start()
-+        await waitUntil { reader.started == 1 && sleeper.armed == 1 }
-+        sleeper.fireNext()
-+        await waitUntil { reader.started == 2 && sleeper.armed == 2 }
-+
-+        monitor.refresh()
-+        monitor.stop()
-+        monitor.refresh()
-+        sleeper.fireNext()
-+
-+        reader.release(at: 0, with: makeReading(percentage: 20))
-+        reader.releaseAll(with: makeReading(percentage: 80))
-+        try? await Task.sleep(for: .milliseconds(30))
-+        await drainMainActorTasks()
-+
-+        XCTAssertEqual(reader.started, 2)
-+        XCTAssertTrue(collector.values.isEmpty)
-+    }
-+
-     private func makeReading(percentage: Int) -> BatteryReading {
-         BatteryReading(
-             currentCa
 ```
 
 ---
 
-### Incident Patch 2: `1ccdb87c` (2026-12-15)
-**Commit Message**: fix(hardware): keep CPU frequency visible and weight it by core count
+### Incident Patch 2: `280a0102` (2026-12-17)
+**Commit Message**: fix(quick-actions): block function keys while cleaning the keyboard (#449)
 
-Show the cached estimate while a frequency read is missing or stale instead of flashing a dash, and derive the single displayed clock from the E/P/S core counts so it matches the chip-wide figure (about 3.5 GHz on a 12P+4E M3 Max) rather than the P-cluster peak.
+- Consume NX_SYSDEFINED media/function-key events (F1-F12) during keyboard cleaning, leaving power/sleep/restart/shutdown untouched.
+- Add the cleanKeyboardBlocksPointer setting, exposed in Settings > Quick actions, transferable, and localized in every shipped language.
+- Keep the exit shortcut visible while pointer input is blocked, and cover the new paths with tests.
 
-**File**: `Sources/StatusTrioCore/MenuBar/MenuBarMetricValueProvider.swift` (modified, +7/-1)
+**File**: `.agents/skills/status-trio-settings/references/modules/battery.md` (modified, +1/-0)
 ```diff
-@@ -200,7 +200,13 @@ struct MenuBarMetricValueProvider: MenuBarMetricValueProviding {
-             }
-             let sample = hardware.samples[hardwareID]
-             let availability = sample?.availability ?? .collecting
--            guard availability == .measured, let value = sample?.value else {
-+            // A CPU frequency estimate stays readable as a cached value: the
-+            // next 5 s read may be late or reset, and "--" in between is worse
-+            // than the last estimate. Everything else still requires a fresh read.
-+            let cachedFrequency = hardwareID == .cpuFrequency
-+                && availability == .stale
-+                && (sample.map { Date().timeIntervalSince($0.sampledAt) <= HardwareMetricSample.cacheLifetime } ?? false)
-+            guard availability == .measured || cachedFrequency, let value = sample?.value else {
-                 return MenuBarMetricReading(text: Self.dash, value: nil, availability: availability)
-             }
-             return MenuBarMetricReading(
+@@ -47,6 +47,7 @@ Generated from `SettingsSemanticCatalog`. Do not edit by hand.
+ | `keepAwake.lidControl` | 显示“盒盖不睡眠”快捷操作 | `boolean` | — | — |
+ | `keepAwake.turnOffBuiltinDisplayOnLidClose` | 合盖时关闭内建显示器 | `boolean` | — | turnsOffBuiltinDisplayOnLidClose |
+ | `quickActions.appearanceKeepsAutomatic` | 切换深色模式时保留「自动」外观 | `boolean` | false | appearanceToggleKeepsAutomatic |
++| `quickActions.cleanKeyboardBlocksPointer` | 清理键盘时同时屏蔽触控板 | `boolean` | false | cleanKeyboardBlocksPointer |
+ | `quickActions.columns` | 每行快捷操作数量 | `enumeration` | `four` | quickActionColumns |
+ | `quickActions.enabledIDs` | 显示的快捷操作 | `orderedList` | — | quickActionIDs |
+ | `quickActions.order` | 快捷操作列表顺序 | `orderedList` | — | quickActionOrder |
 ```
 
-**File**: `Sources/StatusTrioCore/Monitoring/CPUFrequencyReader.swift` (modified, +81/-4)
+**File**: `.agents/skills/status-trio-settings/references/settings-schema.json` (modified, +21/-0)
 ```diff
-@@ -1,4 +1,5 @@
- import CoreFoundation
-+import Darwin
- import Foundation
- import IOKit
+@@ -4645,6 +4645,27 @@
+       "type" : "boolean",
+       "uiPath" : "设置 › 快捷操作 › 面板"
+     },
++    {
++      "accessPolicy" : {
++        "containsSensitiveInfo" : false,
++        "developmentProfile" : true,
++        "externalRead" : true,
++        "externalWrite" : false,
++        "requiresConfirmation" : false,
++        "systemSideEffect" : false,
++        "transferable" : true,
++        "uiAccessible" : true
++      },
++      "category" : "battery",
++      "defaultValue" : false,
++      "description" : "开启后，清洁键盘期间会忽略触控板与鼠标的点击、拖动和滚动，避免擦拭时误触；按 ⌃⌥⇧⌘ + Return 仍可退出清洁。CGEvent 无法区分触控板与鼠标，因此两者会一起被屏蔽。",
++      "id" : "quickActions.cleanKeyboardBlocksPointer",
++      "provider" : "core",
++      "storageKey" : "cleanKeyboardBlocksPointer",
++      "title" : "清理键盘时同时屏蔽触控板",
++      "type" : "boolean",
++      "uiPath" : "设置 › 快捷操作 › 键盘清洁"
++    },
+     {
+       "accessPolicy" : {
+         "containsSensitiveInfo" : false,
+```
+
+**File**: `Sources/StatusTrioCore/Localization/LocalizationKey.swift` (modified, +5/-0)
+```diff
+@@ -621,6 +621,7 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
+     case personalCleaningExitHint = "quickActions.personal.cleaningExitHint"
+     case personalCleaningKeyboardExitHint = "quickActions.personal.cleaningKeyboardExitHint"
+     case personalKeyboardCleaningHint = "quickActions.personal.keyboardCleaningHint"
++    case personalKeyboardCleaningPointerHint = "quickActions.personal.keyboardCleaningPointerHint"
+     case personalCleaningLyricsTitle = "quickActions.personal.cleaningLyricsTitle"
+     case personalCleaningLyricsBody = "quickActions.personal.cleaningLyricsBody"
+     case personalUnavailable = "quickActions.personal.unavailable"
+@@ -657,6 +658,10 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
+     case settingsQuickActionsHeightLoose = "settings.quickActions.height.loose"
+     case settingsQuickActionsAppearanceKeepsAutomatic = "settings.quickActions.appearance.keepsAutomatic"
+     case settingsQuickActionsAppearanceKeepsAutomaticDescription = "settings.quickActions.appearance.keepsAutomatic.description"
++    case settingsQuickActionsKeyboardCleaning = "settings.quickActions.keyboardCleaning"
++    case settingsQuickActionsKeyboardCleaningBlocksPointer = "settings.quickActions.keyboardCleaning.blocksPointer"
++    case settingsQuickActionsKeyboardCleaningBlocksPointerDescription = "settings.quickActions.keyboardCleaning.blocksPointer.description"
++    case settingsQuickActionsKeyboardCleaningFootnote = "settings.quickActions.keyboardCleaning.footnote"
+     case settingsQuickActionsList = "settings.quickActions.list"
+     case settingsQuickActionsListHint = "settings.quickActions.listHint"
+     case settingsPanelBackgroundTitle = "settings.panel.background.title"
+```
+
+**File**: `Sources/StatusTrioCore/PersonalActions/CleaningKeyboardHint.swift` (modified, +3/-1)
+```diff
+@@ -29,7 +29,7 @@ final class CleaningKeyboardHint {
+         )
+     }
  
-@@ -44,12 +45,23 @@ struct CPUFrequencyReading: Equatable, Sendable {
-     var efficiencyGHz: Double?
-     var performanceGHz: Double?
-     var superGHz: Double?
-+    /// Core-count-weighted average across every readable cluster, i.e. the one
-+    /// number the menu bar shows. Detail views keep the per-cluster fields.
-+    var overallGHz: Double? = nil
-     var sampledAt: Date
+-    func show(text: String) {
++    func show(text: String, sticky: Bool = false) {
+         guard let screen else { return }
+         let panel = panel ?? makePanel()
+         let host = NSHostingView(rootView: CleaningKeyboardHintView(text: text))
+@@ -40,6 +40,8 @@ final class CleaningKeyboardHint {
+         panel.orderFrontRegardless()
  
-     /// IOReport residency is always an estimate, recorded so the UI can label it.
-     var isEstimated: Bool { true }
+         hideTask?.cancel()
++        hideTask = nil
++        guard !sticky else { return }
+         hideTask = Task { [weak self] in
+             try? await Task.sleep(for: Self.displayDuration)
+             guard !Task.isCancelled else { return }
+```
+
+**File**: `Sources/StatusTrioCore/PersonalActions/DesktopInput.swift` (modified, +41/-0)
+```diff
+@@ -85,6 +85,47 @@ extension CGEventFlags {
+     static let shortcutModifiers: Self = [.maskControl, .maskAlternate, .maskShift, .maskCommand]
  }
  
-+/// Physical core counts per cluster type, used to weight the per-cluster
-+/// averages into one chip-wide estimate (the same shape Stats reports).
-+struct CPUClusterCoreCounts: Equatable, Sendable {
-+    var efficiency: Double = 0
-+    var performance: Double = 0
-+    var superCluster: Double = 0
++extension CGEventType {
++    /// `NX_SYSDEFINED` (14). CoreGraphics does not export a named constant for
++    /// it, but the event tap can still subscribe to and consume it.
++    static let systemDefined = CGEventType(rawValue: 14)!
++
++    /// What a keyboard-cleaning session consumes. Modifier keys arrive as
++    /// `flagsChanged`; F1–F12 and the media keys arrive as `systemDefined`
++    /// (`NX_SYSDEFINED`), not as ordinary key events.
++    static let keyboardCleaning: [CGEventType] = [
++        .keyDown, .keyUp, .flagsChanged, .systemDefined
++    ]
++
++    /// Pointer input. CGEvent does not expose a public way to tell a trackpad
++    /// event from a mouse event, so the optional "block the trackpad too"
++    /// setting has to block every pointing device.
++    static let pointerInput: [CGEventType] = [
++        .mouseMoved,
++        .leftMouseDown, .leftMouseUp, .leftMouseDragged,
++        .rightMouseDown, .rightMouseUp, .rightMouseDragged,
++        .otherMouseDown, .otherMouseUp, .otherMouseDragged,
++        .scrollWheel, .tabletPointer, .tabletProximity
++    ]
++
++    var isPointerInput: Bool { Self.pointerInput.contains(self) }
 +}
 +
- /// Owns the IOReport subscription for CPU complex performance states. Lives on
- /// the sampler's utility queue; nothing here blocks (no fixed sleep) — each read
- /// diffs against the previous tick's sample, so a 2–5 s cadence costs one cheap
-@@ -267,10 +279,75 @@ final class CPUFrequencyReader: @unchecked Sendable {
-         let superFrequency = Self.averageFrequency(for: grouped[.superCluster] ?? [],
-                                                    tables: frequencyTables,
-                                                    preferHighestPeak: true)
--        return CPUFrequencyReading(efficiencyGHz: efficiency,
--                                   performanceGHz: performance,
--                                   superGHz: superFrequency,
--                                   sampledAt: date)
-+        return CPUFrequencyReading(
-+            efficiencyGHz: efficiency,
-+            performanceGHz: performance,
-+            superGHz: superFrequency,
-+            overallGHz: Self.overallFrequency(efficiency: efficiency,
-+                                             performance: performance,
-+                                             superCluster: superFrequency,
-+                                             coreCounts: Self.hardwareCoreCounts),
-+            sampledAt: date)
-+    }
++/// The system-defined event family carries the function-row keys. Only
++/// `NX_SUBTYPE_AUX_CONTROL_BUTTONS` (8) is a media/function key; the same
++/// event type also carries the power, sleep, restart and shutdown events,
++/// which cleaning must never swallow.
++enum SystemDefinedEvent {
++    static let mediaKeySubtype: Int16 = 8
 +
-+    /// Core-count-weighted mean of the cluster averages. E and P cores do not
-+    /// share a clock domain, so a plain P-first pick overstates the chip: on a
-+    /// 12P+4E M3 Max it reports the P clock (~4 GHz) while the whole chip sits
-+    /// around 3.5 GHz. Counts come from `hw.perflevel*`, which macOS exposes per
-+    /// core type; when no count is known the old P-first fallback is kept.
-+    static func overallFrequency(efficiency: Double?, performance: Double?,
-+                                 superCluster: Double?,
-+                                 coreCounts: CPUClusterCoreCounts) -> Double? {
-+        let entries: [(value: Double?, count: Double)] = [
-+            (efficiency, coreCounts.efficiency),
-+            (performance, coreCounts.performance),
-+            (superCluster, coreCounts.superCluster)
-+        ]
-+        var weighted = 0.0
-+        var total = 0.0
-+        for entry in entries {
-+            guard let value = entry.value, value.isFinite, value > 0, entry.count > 0 else {
-+                continue
-+            }
-+            weighted += value * entry.count
-+            total += entry.count
++    static func isMediaKey(_ event: CGEvent) -> Bool {
++        guard let event = NSEvent(cgEvent: event), event.type == .systemDefined else {
++            return false
 +        }
-+        if total > 0 { return weighted / total }
-+        return performance ?? efficiency ?? superCluster
++        return event.subtype.rawValue == mediaKeySubtype
 +    }
++}
 +
-+    /// Resolved once: core topology does not change while the app runs.
-+    private static let hardwareCoreCounts: CPUClusterCoreCounts = {
-+        var counts = CPUClusterCoreCounts()
-+        for index in 0..<8 {
-+            guard let name = sysctlString("hw.perflevel\(index).name"),
-+                  let cores = sysctlInt("hw.perflevel\(index).physicalcpu"),
-+                  cores > 0 else { break }
-+            let count = Double(cores)
-+            if name.localizedCaseInsensitiveContains("Efficiency") {
-+                counts.efficiency += count
-+            } else if name.localizedCaseInsensitiveContains("Super") {
-+                counts.superCluster += count
-+            } else if name.localizedCaseInsensitiveContains("Performance") {
-+                counts.performance += count
-+            }
-+        }
-+        return counts
-+    }()
-+
-+    private static func sysctlString(_ name: String) -> String? {
-+        var size = 0
-+        guard sysctlbyname(name, nil, &size, nil, 0) == 0, size > 0 else { return nil }
-+        var buffer = [CChar](repeating: 0, count: size)
-+        guard sysctlbyname(name, &buffer, &size, nil, 0) == 0 else { return nil }
-+        return String(cString: buffer)
-+    }
-+
-+    private static func sysctlInt(_ name: String) -> Int? {
-+        var value: Int32 = 0
-+        var size = MemoryLayout<Int32>.size
-+        guard sysctlbyname(name, &value, &size, nil, 0) == 0 else { return nil }
-+        return Int(value)
+ /// The Accessibility grant the keyboard filter needs. Kept here so the panel,
+ /// Settings and the tests share one check and one System Settings route.
+ enum AccessibilityPermission {
+```
+
+**File**: `Sources/StatusTrioCore/PersonalActions/PersonalActions.swift` (modified, +29/-5)
+```diff
+@@ -14,7 +14,9 @@ protocol CleaningScreenControlling: AnyObject {
+ 
+ @MainActor
+ protocol CleaningKeyboardHinting: AnyObject {
+-    func show(text: String)
++    /// `sticky` keeps the notice up until `hide()`: needed when pointer input
++    /// is blocked, because the notice is the only visible way back out.
++    func show(text: String, sticky: Bool)
+     func hide()
+ }
+ 
+@@ -114,7 +116,7 @@ final class PersonalActions: NSObject, ObservableObject {
+         active.remove(action)
      }
  
-     private static func resolvedT
-```
-
-**File**: `Sources/StatusTrioCore/Monitoring/HardwareMetricsModels.swift` (modified, +5/-2)
-```diff
-@@ -356,8 +356,11 @@ struct HardwareMetricsSnapshot: Equatable, Sendable {
-             copy.memoryPressure = nil
-         }
-         if let frequency = cpuFrequency {
-+            // Frequency is a cached estimate shown until a new read lands; the
-+            // sample carries its own freshness, so the raw value may survive the
-+            // short freshness window without being presented as live telemetry.
-             let age = now.timeIntervalSince(frequency.sampledAt)
--            if age < -HardwareMetricSample.freshRange.upperBound || age > HardwareMetricSample.freshRange.upperBound {
-+            if age < -HardwareMetricSample.cacheLifetime || age > HardwareMetricSample.cacheLifetime {
-                 copy.cpuFrequency = nil
-             }
-         }
-@@ -404,4 +407,4 @@ enum HardwareMetricFamily: Hashable, Sendable, CaseIterable {
-         }
-         return result
-     }
--}
-\ No newline at end of file
-+}
-```
-
-**File**: `Sources/StatusTrioCore/Monitoring/HardwareMetricsService.swift` (modified, +11/-0)
-```diff
-@@ -856,6 +856,14 @@ final class HardwareMetricsService: ObservableObject {
-             }
-             for (id, sample) in snapshot.samples where self.isRequested(id) {
-                 if !memoryIsCurrent, Self.memoryUsageMetricIDs.contains(id) { continue }
-+                if id == .cpuFrequency, sample.value == nil,
-+                   let existing = merged.samples[id], existing.value != nil,
-+                   date.timeIntervalSince(existing.sampledAt) <= HardwareMetricSample.cacheLifetime {
-+                    // A frequency read that produced no value (baseline after a
-+                    // reset, or a transient IOReport miss) must not blank the
-+                    // last estimate; keep it until the cache lifetime ends.
-+                    continue
+-    func toggle(_ action: QuickActionID, localization: Localization) {
++    func toggle(_ action: QuickActionID, localization: Localization, blocksPointer: Bool = false) {
+         clearMessage()
+         if isOn(action) { stop(action); return }
+         if action == .cleanKeyboard, !accessibilityGranted {
+@@ -140,9 +142,23 @@ final class PersonalActions: NSObject, ObservableObject {
+             keyboardSession &+= 1
+             let session = keyboardSession
+             let hint = localization.format(.personalKeyboardCleaningHint, ScreenExitHotKey.label)
+-            started = keyboard.start(events: [.keyDown, .keyUp, .flagsChanged], filtering: true,
+-                                     interrupted: interrupted) { [weak self] type, event in
++            let pointerHint = localization.format(
++                .personalKeyboardCleaningPointerHint, ScreenExitHotKey.label
++            )
++            started = keyboard.start(
++                events: CGEventType.keyboardCleaning
++                    + (blocksPointer ? CGEventType.pointerInput : []),
++                filtering: true,
++                interrupted: interrupted
++            ) { [weak self] type, event in
+                 guard let self, self.isOn(.cleanKeyboard), self.keyboardSession == session else { return false }
++                if type == .systemDefined {
++                    // F1–F12: brightness, volume, playback, Mission Control…
++                    // Power/sleep/restart events share the event type but use
++                    // other subtypes and stay untouched.
++                    return SystemDefinedEvent.isMediaKey(event)
 +                }
-                 if sample.availability == .collecting, sample.value == nil,
-                    let existing = merged.samples[id],
-                    existing.availability == .measured
-@@ -886,6 +894,9 @@ final class HardwareMetricsService: ObservableObject {
-                         detail.frequency = frequency
-                         merged.cpuDetail = detail
++                if type.isPointerInput { return blocksPointer }
+                 if type == .keyDown {
+                     let isExit = ScreenExitHotKey.isExitKey(event)
+                         && event.getIntegerValueField(.keyboardEventAutorepeat) == 0
+@@ -161,12 +177,20 @@ final class PersonalActions: NSObject, ObservableObject {
+                         DispatchQueue.main.async { [weak self] in
+                             guard let self, self.isOn(.cleanKeyboard),
+                                   self.keyboardSession == session else { return }
+-                            self.keyboardHint.show(text: hint)
++                            self.keyboardHint.show(
++                                text: blocksPointer ? pointerHint : hint,
++                                sticky: blocksPointer
++                            )
+                         }
                      }
-+                } else if let existing = merged.cpuFrequency,
-+                          date.timeIntervalSince(existing.sampledAt) <= HardwareMetricSample.cacheLifetime {
-+                    // Keep the last estimate instead of flashing "--".
-                 } else {
-                     merged.cpuFrequency = nil
-                     if var detail = merged.cpuDetail {
-```
-
-**File**: `Sources/StatusTrioCore/Monitoring/HardwareSampler.swift` (modified, +6/-3)
-```diff
-@@ -418,10 +418,13 @@ final class HardwareSampler: @unchecked Sendable {
-                     value: value, unit: .percent, sampledAt: cpu?.sampledAt ?? date, source: .mach,
-                     availability: value != nil ? .measured : (isFirstCPURead ? .collecting : .temporarilyUnavailable))
-             case .cpuFrequency:
-+                // One chip-wide number: the core-count-weighted average when the
-+                // reader could compute it, otherwise the old P-first fallback.
-                 let value = cpuFrequency.flatMap { reading in
--                    [reading.performanceGHz, reading.efficiencyGHz, reading.superGHz]
--                        .compactMap { $0 }
--                        .first
-+                    reading.overallGHz
-+                        ?? [reading.performanceGHz, reading.efficiencyGHz, reading.superGHz]
-+                            .compactMap { $0 }
-+                            .first
                  }
-                 snapshot.samples[id] = HardwareMetricSample(
-                     value: value, unit: .none, sampledAt: cpuFrequency?.sampledAt ?? date,
-```
-
-**File**: `Sources/StatusTrioCore/Presentation/Icon/Behavior/HardwareRingMapper.swift` (modified, +18/-6)
-```diff
-@@ -331,8 +331,7 @@ enum HardwareRingMapper {
-             let scale = topValueTextScale(for: sample.unit) * configuration.topMarkerScale
-             let color = topMarkerColor(for: metric, configuration: configuration,
-                                        metricColors: metricColors)
--            if sample.availability == .measured, sample.isFresh(at: now),
--               let value = sample.value, value.isFinite {
-+            if let value = displayValue(for: metric, sample: sample, at: now) {
-                 return .text(IconTextState(text: formattedValue(value, unit: sample.unit,
-                                                                 temperatureUnitStyle: configuration.temperatureUnitStyle),
-                                            color: color, scale: scale))
-@@ -517,14 +516,12 @@ enum HardwareRingMapper {
-         let text: String
-         if metric == .cpuFrequency {
-             // Same compact estimated clock as the CPU ring centre ("3.5G").
--            if sample.availability == .measured, sample.isFresh(at: now),
--               let value = sample.value, value.isFinite, value > 0 {
-+            if let value = displayValue(for: metric, sample: sample, at: now), value > 0 {
-                 text = String(format: "%.1fG", value)
-             } else {
-                 text = "--"
+                 return true
              }
--        } else if sample.availability == .measured, sample.isFresh(at: now),
--           let value = sample.value, value.isFinite {
-+        } else if let value = displayValue(for: metric, sample: sample, at: now) {
-             text = formattedValue(value, unit: sample.unit,
-                                   temperatureUnitStyle: configuration.temperatureUnitStyle)
-         } else {
-@@ -551,6 +548,21 @@ enum HardwareRingMapper {
- 
-     // MARK: - Helpers
- 
-+    /// The value a surface may draw right now. A fresh measured sample qualifies
-+    /// for every metric; a CPU frequency estimate also stays visible while it is
-+    /// a cached (stale) reading, because dropping it between two 5 s reads only
-+    /// flashes "--" without any new information.
-+    static func displayValue(for metric: HardwareMonitorMetric,
-+                             sample: HardwareMetricSample, at now: Date) -> Double? {
-+        guard let value = sample.value, value.isFinite else { return nil }
-+        if sample.availability == .measured, sample.isFresh(at: now) { return value }
-+        guard metric == .cpuFrequency, sample.availability == .stale,
-+              now.timeIntervalSince(sample.sampledAt) <= HardwareMetricSample.cacheLifetime else {
-+            return nil
-+        }
-+        return value
-+    }
-+
-     static func sample(for metric: HardwareMonitorMetric, in snapshot: HardwareMetricsSnapshot,
-                        auxiliary: [HardwareMonitorMetric: HardwareMetricSample] = [:]) -> HardwareMetricSample {
-         if let extra = auxiliary[metric] { return extra }
++            // The pointer cannot click anything while it is blocked, so the
++            // exit shortcut has to be visible before the first key press.
++            if started, blocksPointer {
++                keyboardHint.show(text: pointerHint, sticky: true)
++            }
+         default:
+             return
+         }
 ```
 
-**File**: `Sources/StatusTrioCore/UI/MenuBarIconPreviewGrid.swift` (modified, +2/-1)
+**File**: `Sources/StatusTrioCore/Resources/ar.lproj/Localizable.strings` (modified, +6/-1)
 ```diff
-@@ -326,7 +326,8 @@ struct HardwareRingStrip: View {
-     /// Compact estimated CPU clock for the ring center, e.g. "3.2G".
-     private func frequencyText() -> String {
-         guard let frequency = hardware.snapshot.cpuFrequency else { return "--" }
--        let value = frequency.performanceGHz ?? frequency.efficiencyGHz ?? frequency.superGHz
-+        let value = frequency.overallGHz
-+            ?? frequency.performanceGHz ?? frequency.efficiencyGHz ?? frequency.superGHz
-         guard let value, value.isFinite, value > 0 else { return "--" }
-         return String(format: "%.1fG", value)
-     }
+@@ -1903,7 +1903,7 @@
+ "settings.colors.primaryHint" = "اللون الأساسي: يتبع مظهر النظام — أبيض في الداكن وأسود في الفاتح.";
+ 
+ "quickActions.personal.cleanKeyboard" = "تنظيف لوحة المفاتيح";
+-"quickActions.personal.cleanKeyboardHelp" = "احجب الكتابة. اضغط %@ أو انقر على المربع مرة أخرى لإلغاء الحجب.";
++"quickActions.personal.cleanKeyboardHelp" = "احجب إدخال لوحة المفاتيح، بما في ذلك مفاتيح F1–F12. اضغط %@ لإلغاء الحجب.";
+ "quickActions.personal.permission" = "امنح إذن الوصول الشامل في إعدادات النظام ثم أعد المحاولة.";
+ "quickActions.personal.interrupted" = "قاطع النظام هذا الإجراء.";
+ "quickActions.personal.cleaningKeyboardExitHint" = "تنظيف لوحة المفاتيح قيد التشغيل. اضغط %@ لإنهاء التنظيف.";
+@@ -1915,3 +1915,8 @@
+ "menubar.iconPreset.batteryPower" = "البطارية والطاقة";
+ "menubar.iconPreset.fanTemperature" = "المروحة ودرجة الحرارة";
+ "menubar.iconPreset.airPodsInputSource" = "AirPods ومصدر الإدخال";
++"settings.quickActions.keyboardCleaning" = "تنظيف لوحة المفاتيح";
++"settings.quickActions.keyboardCleaning.blocksPointer" = "حجب لوحة التتبع والفأرة أيضًا";
++"settings.quickActions.keyboardCleaning.blocksPointer.description" = "أثناء تنظيف لوحة المفاتيح، يتم تجاهل النقر والسحب والتمرير من لوحة التتبع والفأرة لتجنب التشغيل العرضي عند المسح. اضغط %@ للخروج.";
++"settings.quickActions.keyboardCleaning.footnote" = "يُطبَّق فقط عندما يكون «تنظيف لوحة المفاتيح» مفعّلًا في لوحة الحالة.";
++"quickActions.personal.keyboardCleaningPointerHint" = "تنظيف لوحة المفاتيح قيد التشغيل؛ لوحة التتبع والفأرة محجوبتان. اضغط %@ للخروج.";
 ```
 
-**File**: `Tests/StatusTrioCoreTests/CPUFrequencyReaderTests.swift` (modified, +17/-0)
+**File**: `Sources/StatusTrioCore/Resources/de.lproj/Localizable.strings` (modified, +6/-1)
 ```diff
-@@ -28,6 +28,23 @@ struct CPUFrequencyReaderTests {
-         #expect(decoded == [1_020, 1_320, 1_704, 2_088, 2_484, 2_568])
-     }
+@@ -1903,7 +1903,7 @@
+ "settings.colors.primaryHint" = "Primärfarbe: folgt dem Systemerscheinungsbild – weiß im Dunkeln, schwarz im Hellen.";
  
-+    @Test func weightsClusterAveragesByPhysicalCoreCount() {
-+        let counts = CPUClusterCoreCounts(efficiency: 4, performance: 12, superCluster: 0)
-+        let overall = CPUFrequencyReader.overallFrequency(efficiency: 2.0,
-+                                                         performance: 4.0,
-+                                                         superCluster: nil,
-+                                                         coreCounts: counts)
-+        #expect(overall == 3.5)
-+    }
-+
-+    @Test func keepsPerformanceFallbackWhenCoreCountsAreUnknown() {
-+        let overall = CPUFrequencyReader.overallFrequency(efficiency: 2.0,
-+                                                         performance: 3.5,
-+                                                         superCluster: nil,
-+                                                         coreCounts: CPUClusterCoreCounts())
-+        #expect(overall == 3.5)
-+    }
-+
-     @Test func decodesKilohertzEncodedTablesFromM4AndM5() throws {
-         let m4Efficiency = try #require(CPUFrequencyReader.decodeFrequencyTable(
-             voltageTable([912_000, 1_044_000, 1_200_000, 1_476_000,
+ "quickActions.personal.cleanKeyboard" = "Tastatur reinigen";
+-"quickActions.personal.cleanKeyboardHelp" = "Tastatureingaben blockieren. %@ drücken oder erneut auf die Kachel klicken zum Entsperren.";
++"quickActions.personal.cleanKeyboardHelp" = "Blockiert Tastatureingaben einschließlich F1–F12. %@ drücken zum Entsperren.";
+ "quickActions.personal.permission" = "Bitte in den Systemeinstellungen den Bedienungshilfen-Zugriff erlauben und erneut versuchen.";
+ "quickActions.personal.interrupted" = "Das System hat die Aktion unterbrochen.";
+ "quickActions.personal.cleaningKeyboardExitHint" = "Tastaturreinigung ist aktiv. Zum Beenden der Reinigung %@ drücken.";
+@@ -1915,3 +1915,8 @@
+ "menubar.iconPreset.batteryPower" = "Akku & Energie";
+ "menubar.iconPreset.fanTemperature" = "Lüfter & Temperatur";
+ "menubar.iconPreset.airPodsInputSource" = "AirPods & Eingabequelle";
++"settings.quickActions.keyboardCleaning" = "Tastaturreinigung";
++"settings.quickActions.keyboardCleaning.blocksPointer" = "Trackpad und Maus ebenfalls blockieren";
++"settings.quickActions.keyboardCleaning.blocksPointer.description" = "Während der Tastaturreinigung werden Klicks, Ziehen und Scrollen von Trackpad und Maus ignoriert, damit beim Abwischen nichts ausgelöst wird. %@ drücken zum Beenden.";
++"settings.quickActions.keyboardCleaning.footnote" = "Gilt nur, wenn „Tastatur reinigen“ im Statuspanel aktiviert ist.";
++"quickActions.personal.keyboardCleaningPointerHint" = "Tastaturreinigung ist aktiv; Trackpad und Maus sind blockiert. %@ drücken zum Beenden.";
 ```
 
 ---
 
-### Incident Patch 3: `ce1366d1` (2026-12-15)
-**Commit Message**: fix(sleep-control): keep lost-protection notice after cleanup
+### Incident Patch 3: `82c4bea4` (2026-12-17)
+**Commit Message**: fix(menubar): keep instance text on the pixel grid and add row spacing
 
-**File**: `Sources/StatusTrioCore/Monitoring/SleepControlController.swift` (modified, +0/-1)
+Text instances were rasterized at a fractional width, then composited by a
+CALayer whose frame used that same unrounded width, so every glyph was
+resampled by a fraction of a device pixel and read soft no matter the weight.
+Two more contributors: NSImage.lockFocus applied AppKit font smoothing (extra
+grey fringe on every stem) and the system ink resolved to labelColor, whose
+0.847 alpha dims the previews against the menu bar.
+
+- rasterize into an explicit bitmap context at the display's backing scale,
+  with widths, row heights and text origins snapped to device pixels
+- present through a pixel-aligned content frame (both presenters) so the
+  bitmap maps 1:1 instead of being stretched
+- keep system ink opaque while staying a dynamic label colour
+- add a persisted two-row 行距 (0-8pt) with a settings slider, migration-safe
+  decoding, merge support and 12 language strings
+
+Local verification: verify-local.sh full passed.
+
+**File**: `Sources/StatusTrioCore/App/MenuBarInstancesRuntime.swift` (modified, +20/-7)
 ```diff
-@@ -1125,7 +1125,6 @@ final class SleepControlController: ObservableObject {
-             lidExternalOwnerNames = []
-             lidPendingRecovery = false
-             lidDisableAttempts = 0
--            lidProtectionLost = false
-             cancelLidReassertState()
-             cancelLidTimer()
-             clearLidErrorMessageIfOwned()
+@@ -687,13 +687,21 @@ final class MenuBarInstancesRuntime: NSObject {
+                 isHighPowerMode: store.highPowerMode.isHighPowerMode,
+                 options: settings.batteryIconOptions
+             )
++            // The raster must match the display the item actually sits on:
++            // a 2x bitmap stretched onto a 1x menu bar is resampled, and a 1x
++            // bitmap on a Retina bar loses every sub-pixel edge. The fallback
++            // covers the first pass of a freshly shown item, whose button has
++            // no window yet.
++            let backingScale = item.button?.window?.backingScaleFactor
++                ?? NSScreen.main?.backingScaleFactor
++                ?? MenuBarInstanceRenderer.rasterScale
+             let fingerprint = RenderFingerprint.lines(.init(
+                 instance: instance,
+                 readingText: readings.mapValues(\.text),
+                 batteryContext: batteryContext,
+                 colors: settings.hardwareMonitorMetricColors,
+                 appearance: appearance.name.rawValue,
+-                scale: 2
++                scale: backingScale
+             ))
+             if renderedFingerprints[instance.id] == fingerprint { continue }
+             let input = MenuBarRenderInput(
+@@ -702,11 +710,15 @@ final class MenuBarInstancesRuntime: NSObject {
+                 colorOverrides: settings.hardwareMonitorMetricColors,
+                 batteryContext: batteryContext
+             )
+-            let measurement = MenuBarInstanceRenderer.measure(input, appearance: appearance)
++            let measurement = MenuBarInstanceRenderer.measure(
++                input,
++                appearance: appearance,
++                scale: backingScale
++            )
+             let layers = MenuBarInstanceRenderer.renderLayers(
+                 input,
+                 appearance: appearance,
+-                scale: 2,
++                scale: backingScale,
+                 measurement: measurement
+             )
+             let footprint: NSImage?
+@@ -719,7 +731,7 @@ final class MenuBarInstancesRuntime: NSObject {
+                 id: instance.id,
+                 renderState: MenuBarRenderState(image: footprint, width: CGFloat(measurement.totalWidth))
+             )
+-            presentLayerImages(layers, in: item.button, id: instance.id)
++            presentLayerImages(layers, in: item.button, id: instance.id, scale: backingScale)
+             renderedFingerprints[instance.id] = fingerprint
+         }
+         refreshChargingClockClaim()
+@@ -1191,7 +1203,8 @@ final class MenuBarInstancesRuntime: NSObject {
+     private func presentLayerImages(
+         _ layers: MenuBarRenderedLayers,
+         in button: NSStatusBarButton?,
+-        id: UUID
++        id: UUID,
++        scale: CGFloat
+     ) {
+         guard let button else { return }
+         // Ring ink lives in its own overlaid layer. Switching an instance back
+@@ -1214,7 +1227,7 @@ final class MenuBarInstancesRuntime: NSObject {
+                 cgImage,
+                 in: button,
+                 contentSize: system.size,
+-                backingScale: 2,
++                backingScale: scale,
+                 zPosition: 0
+             )
+         } else {
+@@ -1232,7 +1245,7 @@ final class MenuBarInstancesRuntime: NSObject {
+                 cgImage,
+                 in: button,
+                 contentSize: custom.size,
+-                backingScale: 2
++                backingScale: scale
+             )
+         } else {
+             overlayPresenters[id]?.clear()
 ```
 
-**File**: `Tests/StatusTrioCoreTests/SleepControlExternalResetTests.swift` (modified, +71/-0)
+**File**: `Sources/StatusTrioCore/Localization/LocalizationKey.swift` (modified, +1/-0)
 ```diff
-@@ -1039,4 +1039,75 @@ final class SleepControlExternalResetTests: XCTestCase {
-         XCTAssertNil(control.notice)
-         control.stop()
+@@ -474,6 +474,7 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
+     case menuBarEditorFixedGreen = "menubar.editor.fixedGreen"
+     case menuBarEditorFixedRed = "menubar.editor.fixedRed"
+     case menuBarEditorSpacing = "menubar.editor.spacing"
++    case menuBarEditorLineSpacing = "menubar.editor.lineSpacing"
+     case menuBarEditorInnerPadding = "menubar.editor.innerPadding"
+     case menuBarEditorOuterMargin = "menubar.editor.outerMargin"
+     case menuBarEditorRightClick = "menubar.editor.rightClick"
+```
+
+**File**: `Sources/StatusTrioCore/MenuBar/MenuBarInstanceModels.swift` (modified, +50/-2)
+```diff
+@@ -499,6 +499,12 @@ struct MenuBarLineContent: Equatable, Sendable {
+     var top: MenuBarLine?
+     var bottom: MenuBarLine?
+     var leadingIcon: MenuBarIconSpec?
++    /// Extra space between the two text rows, in points.
++    ///
++    /// The rows keep their own heights; this value only opens the gap between
++    /// them, so a two-line item can be told apart at a glance and the user can
++    /// trade menu-bar height for legibility. `0` is the historical tight stack.
++    var lineSpacing: Double
+     var innerPadding: Double
+     var outerMargin: Double
+     var minimumWidth: Double?
+@@ -508,6 +514,7 @@ struct MenuBarLineContent: Equatable, Sendable {
+         top: MenuBarLine? = nil,
+         bottom: MenuBarLine? = nil,
+         leadingIcon: MenuBarIconSpec? = nil,
++        lineSpacing: Double = 0,
+         innerPadding: Double = 0,
+         outerMargin: Double = 4,
+         minimumWidth: Double? = nil
+@@ -516,13 +523,48 @@ struct MenuBarLineContent: Equatable, Sendable {
+         self.top = top
+         self.bottom = bottom
+         self.leadingIcon = leadingIcon
++        self.lineSpacing = lineSpacing
+         self.innerPadding = innerPadding
+         self.outerMargin = outerMargin
+         self.minimumWidth = minimumWidth
      }
-+
-+    // MARK: - Task 7: cleanup must not clear a lost-protection notice
-+
-+    func testAutoCleanupAfterLostReassertKeepsProtectionLostUntilReenabled() async {
-+        let client = ExternalResetClient()
-+        let owner = ExternalResetOwnership()
-+        let control = make(
-+            client: client,
-+            owner: owner,
-+            notifications: ManualPowerManagementNotifications(),
-+            wakeCenter: NotificationCenter(),
-+            clock: ExternalResetClock(Date(timeIntervalSince1970: 1_000_000)),
-+            recoveryRetryDelay: 0
-+        )
-+        await startOwnedLidSleep(control)
-+
-+        client.setLandSetAndThrowOnce()
-+        client.setFailReadOnCall(5)
-+        client.setSuspendSetOnCall(3)
-+        client.externalSet(false)
-+        control.updatePowerState(battery: battery(connected: false, percentage: 99))
-+
-+        await waitUntil { client.pendingSetCount == 1 }
-+        XCTAssertTrue(control.lidProtectionLost)
-+        XCTAssertTrue(owner.ownsDisableSleep)
-+        client.resumeSet(false)
-+
-+        await waitUntil { !owner.ownsDisableSleep && !control.isApplyingLidSleep }
-+        XCTAssertFalse(client.disableSleep)
-+        XCTAssertFalse(owner.ownsDisableSleep)
-+        XCTAssertTrue(control.lidProtectionLost)
-+        XCTAssertFalse(control.needsTerminationCleanup)
-+
-+        control.setLidSleep(true)
-+        await waitUntil { control.isPreventingLidSleep && !control.isApplyingLidSleep }
-+        XCTAssertTrue(control.isPreventingLidSleep)
-+        XCTAssertFalse(control.lidProtectionLost)
-+        XCTAssertTrue(client.disableSleep)
-+        control.stop()
-+    }
-+
-+    func testNormalDisableAndTimerEndNeverMarkProtectionLost() async {
-+        let client = ExternalResetClient()
-+        let owner = ExternalResetOwnership()
-+        let control = make(
-+            client: client,
-+            owner: owner,
-+            notifications: ManualPowerManagementNotifications(),
-+            wakeCenter: NotificationCenter(),
-+            clock: ExternalResetClock(Date(timeIntervalSince1970: 1_000_000))
-+        )
-+        await startOwnedLidSleep(control)
-+
-+        control.setLidSleep(false)
-+        await waitUntil { !control.isPreventingLidSleep && !control.isApplyingLidSleep }
-+        XCTAssertFalse(client.disableSleep)
-+        XCTAssertFalse(owner.ownsDisableSleep)
-+        XCTAssertFalse(control.lidProtectionLost)
-+
-+        control.setLidSleep(true)
-+        await waitUntil { control.isPreventingLidSleep && !control.isApplyingLidSleep }
-+        XCTAssertFalse(control.lidProtectionLost)
-+
-+        control.lidTimerFired()
-+        await waitUntil { !control.isPreventingLidSleep && !control.isApplyingLidSleep }
-+        XCTAssertFalse(client.disableSleep)
-+        XCTAssertFalse(owner.ownsDisableSleep)
-+        XCTAssertFalse(control.lidProtectionLost)
-+        XCTAssertEqual(control.notice, .timerEnded)
-+        control.stop()
-+    }
  }
+ 
+-extension MenuBarLineContent: Codable {}
++extension MenuBarLineContent: Codable {
++    /// `lineSpacing` arrived after the first `.lines` payloads were stored, so a
++    /// missing key means the historical tight stack rather than a decode
++    /// failure. The synthesized decoder would reject every stored instance.
++    private enum CodingKeys: String, CodingKey {
++        case layoutMode, top, bottom, leadingIcon, lineSpacing, innerPadding, outerMargin, minimumWidth
++    }
++
++    init(from decoder: Decoder) throws {
++        let container = try decoder.container(keyedBy: CodingKeys.self)
++        self.init(
++            layoutMode: try container.decodeIfPresent(MenuBarLayoutMode.self, forKey: .layoutMode) ?? .doubleLine,
++            top: try container.decodeIfPresent(MenuBarLine.self, forKey: .top),
++            bottom: try container.decodeIfPresent(MenuBarLine.self, forKey: .bottom),
++            leadingIcon: try container.decodeIfPresent(MenuBarIconSpec.self, forKey: .leadingIcon),
++            lineSpacing: try container.decodeIfPresent(Double.self, forKey: .lineSpacing) ?? 0,
++            innerPadding: try container.decodeIfPresent(Double.self, forKey: .innerPadding) ?? 0,
++            outerMargin: try container.decodeIfPresent(Double.self, forKey: .outerMargin) ?? 4,
++            minimumWidth: try container.decodeIfPresent(Double.self, forKey: .minimumWidth)
++        )
++    }
++}
++
++extension MenuBarLineContent {
++    /// The editable range of `lineSpacing`, shared by the editor, the store's
++    /// validation and the renderer's clamps.
++    static let lineSpacingRange: ClosedRange<Double> = 0...8
++
++    /// Clamps one spacing value into `lineSpacingRange`; a non-finite stored
++    /// value falls back to the tight stack.
++    static func clampedLineSpacing(_ value: Double) -> Double {
++        guard value.isFinite else { return lineSpacingRange.lowerBound }
++        return min(lineSpacingRange.upperBound, max(lineSpacingRange.lowerBound, value))
++    }
++}
+ 
+ extension MenuBarLineContent {
+     var legacyReadableProjection: MenuBarLineContent {
+@@ -531,6 +573,7 @@ extension MenuBarLineContent {
+             top: top?.legacyReadableProjection,
+             bottom: bottom?.legacyReadableProjection,
+             leadingIcon: leadingIcon,
++            lineSpacing: lineSpacing,
+             innerPadding: innerPadding,
+             outerMargin: outerMargin,
+             minimumWidth: minimumWidth
+@@ -650,6 +693,7 @@ struct MenuBarInstance: Equatable, Identifiable, Sendable {
+         top: MenuBarLine? = nil,
+         bottom: MenuBarLine? = nil,
+         leadingIcon: MenuBarIconSpec? = nil,
++        lineSpacing: Double = 0,
+         innerPadding: Double = 0,
+         outerMargin: Double = 4,
+         minimumWidth: Double? = nil,
+@@ -669,6 +713,7 @@ struct MenuBarInstance: Equatable, Identifiable, Sendable {
+                 top: top,
+                 bottom: bottom,
+                 leadingIcon: leadingIcon,
++                lineSpacing: lineSpacing,
+                 innerPadding: innerPadding,
+                 outerMargin: outerMargin,
+                 minimumWidth: minimumWidth
+@@ -772,7 +817,7 @@ extension MenuBarInstance: Codable {
+         case id, name, isEnabled, content
+         // Schema v2 kept the line fields at this level. Decoding still accepts
+         // them when `content` is absent; encoding writes both shapes.
+-        case layoutMode, top, bottom, leadingIcon, innerPadding, outerMargin, minimumWidth
++        case layoutMode, top, bottom, leadingIcon, lineSpacing, innerPadding, outerMargin, minimumWidth
+         case clickAction, hoverAction, rightClick, detailPresentation, presetID, nameOverride
+     }
+ 
+@@ -815,6 +860,7 @@ extension MenuBarInstance
+```
+
+**File**: `Sources/StatusTrioCore/MenuBar/MenuBarInstanceRenderer.swift` (modified, +109/-26)
+```diff
+@@ -74,12 +74,28 @@ private enum MenuBarInkLayer {
+ enum MenuBarInstanceRenderer {
+     static let columnGap: CGFloat = 3
+     static let elementIconGap: CGFloat = 2
++    /// The scale used when no caller resolves the display's own scale.
++    ///
++    /// The runtime passes the status button's backing scale, and the presenter
++    /// writes that same value to the layer, so a raster maps onto the display's
++    /// device pixels 1:1 instead of being resampled by the compositor.
++    static let rasterScale: CGFloat = 2
+ 
+     struct LineStyle: Equatable {
+         var font: NSFont
+         var height: CGFloat
+     }
+ 
++    /// Rounds a length up to the next device pixel.
++    ///
++    /// A raster whose width is a whole number of device pixels can be shown
++    /// without the compositor stretching it by a fraction of a pixel, which is
++    /// what made every glyph look soft before it reached the menu bar.
++    static func pixelAligned(_ value: CGFloat, scale: CGFloat) -> CGFloat {
++        guard value.isFinite, scale.isFinite, scale > 0 else { return value }
++        return (value * scale).rounded(.up) / scale
++    }
++
+     static func style(for line: MenuBarLine?, twoLine: Bool) -> LineStyle {
+         style(for: line, baseSize: twoLine ? 9 : 12)
+     }
+@@ -98,7 +114,11 @@ enum MenuBarInstanceRenderer {
+ 
+     // MARK: - Measurement
+ 
+-    static func measure(_ input: MenuBarRenderInput, appearance: NSAppearance) -> MenuBarInstanceMeasurement {
++    static func measure(
++        _ input: MenuBarRenderInput,
++        appearance: NSAppearance,
++        scale: CGFloat = rasterScale
++    ) -> MenuBarInstanceMeasurement {
+         let instance = input.instance
+         guard let lineContent = instance.content.lines else {
+             // This renderer draws `.lines` instances only; a ring instance is
+@@ -142,7 +162,9 @@ enum MenuBarInstanceRenderer {
+             ).reduce(0, +)
+             lineWidths.append(Double(elementsWidth))
+             let textHeight = fonts.map(height(of:)).max() ?? style.height
+-            lineHeights.append(Double(max(max(style.height, textHeight), iconHeight)))
++            // Row heights and the raster width stay on the device pixel grid so
++            // the item's height, its rows and its bitmap all share one grid.
++            lineHeights.append(Double(pixelAligned(max(max(style.height, textHeight), iconHeight), scale: scale)))
+         }
+ 
+         let columnWidth = leadingColumnWidth(for: lines)
+@@ -155,8 +177,14 @@ enum MenuBarInstanceRenderer {
+         let minimumWidth = lineContent.minimumWidth.map { CGFloat($0) } ?? 0
+         // A configured width is a lower bound: longer readings grow the item
+         // instead of being clipped.
+-        let totalWidth = max(naturalWidth, minimumWidth)
+-        let totalHeight = max(1, lineHeights.reduce(0, +))
++        let totalWidth = pixelAligned(max(naturalWidth, minimumWidth), scale: scale)
++        let spacing = pixelAligned(
++            CGFloat(MenuBarLineContent.clampedLineSpacing(lineContent.lineSpacing)),
++            scale: scale
++        )
++        let visibleRows = lineHeights.filter { $0 > 0 }.count
++        let gaps = spacing * CGFloat(max(0, visibleRows - 1))
++        let totalHeight = max(1, pixelAligned(lineHeights.reduce(0, +) + gaps, scale: scale))
+         return MenuBarInstanceMeasurement(
+             lineWidths: lineWidths,
+             contentWidth: Double(contentWidth),
+@@ -299,7 +327,7 @@ enum MenuBarInstanceRenderer {
+         scale: CGFloat,
+         measurement measurementOverride: MenuBarInstanceMeasurement? = nil
+     ) -> MenuBarRenderedLayers {
+-        let measurement = measurementOverride ?? measure(input, appearance: appearance)
++        let measurement = measurementOverride ?? measure(input, appearance: appearance, scale: scale)
+         let size = NSSize(
+             width: CGFloat(measurement.totalWidth),
+             height: CGFloat(measurement.totalHeight)
+@@ -329,28 +357,54 @@ enum MenuBarInstanceRenderer {
+         layer: MenuBarInkLayer,
+         measurement measurementOverride: MenuBarInstanceMeasurement?
+     ) -> NSImage? {
+-        let measurement = measurementOverride ?? measure(input, appearance: appearance)
++        let measurement = measurementOverride ?? measure(input, appearance: appearance, scale: scale)
+         let size = NSSize(width: CGFloat(measurement.totalWidth), height: CGFloat(measurement.totalHeight))
+-        guard size.width > 0, size.height > 0 else { return nil }
++        guard size.width > 0, size.height > 0, scale.isFinite, scale > 0 else { return nil }
+         let instance = input.instance
+         guard let lineContent = instance.content.lines else { return nil }
+         let twoLine = lineContent.layoutMode.isDoubleLine && lineContent.top != nil && lineContent.bottom != nil
+         let lines: [MenuBarLine?] = twoLine ? [lineContent.top, lineContent.bottom] : [lineContent.top, nil]
+ 
+-        let image = NSImage(size: size)
+-        image.lockFocusFlippe
+```
+
+**File**: `Sources/StatusTrioCore/MenuBar/MenuBarInstancesPersistence.swift` (modified, +5/-0)
+```diff
+@@ -462,6 +462,11 @@ enum MenuBarInstancesPersistence {
+                 legacy.leadingIcon,
+                 baselineKnown: baselineKnown
+             ),
++            lineSpacing: mergedValue(
++                full.lineSpacing,
++                baseline?.lineSpacing,
++                legacy.lineSpacing
++            ),
+             innerPadding: mergedValue(
+                 full.innerPadding,
+                 baseline?.innerPadding,
+```
+
+**File**: `Sources/StatusTrioCore/Resources/ar.lproj/Localizable.strings` (modified, +1/-0)
+```diff
+@@ -1696,6 +1696,7 @@
+ "menubar.editor.fixedRed" = "أحمر ثابت";
+ "menubar.editor.spacing" = "التباعد والتفاعل";
+ "menubar.editor.innerPadding" = "الحشو الداخلي";
++"menubar.editor.lineSpacing" = "المسافة بين السطور";
+ "menubar.editor.outerMargin" = "الهامش الخارجي";
+ "menubar.editor.click" = "نقر";
+ "menubar.editor.hover" = "تمرير المؤشر";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/de.lproj/Localizable.strings` (modified, +1/-0)
+```diff
+@@ -1696,6 +1696,7 @@
+ "menubar.editor.fixedRed" = "Festes Rot";
+ "menubar.editor.spacing" = "Abstand & Interaktion";
+ "menubar.editor.innerPadding" = "Innenabstand";
++"menubar.editor.lineSpacing" = "Zeilenabstand";
+ "menubar.editor.outerMargin" = "Außenabstand";
+ "menubar.editor.click" = "Klicken";
+ "menubar.editor.hover" = "Darauf zeigen";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/en.lproj/Localizable.strings` (modified, +1/-0)
+```diff
+@@ -1695,6 +1695,7 @@
+ "menubar.editor.fixedRed" = "Fixed red";
+ "menubar.editor.spacing" = "Spacing & interaction";
+ "menubar.editor.innerPadding" = "Inner padding";
++"menubar.editor.lineSpacing" = "Line spacing";
+ "menubar.editor.outerMargin" = "Outer margin";
+ "menubar.editor.click" = "Click";
+ "menubar.editor.hover" = "Hover";
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #456** (2026-12-18): fix(menu): keep status-item menus below the menu bar on macOS 26+ (@JimMoen)
 - **PR #447** (2026-12-15): fix(hardware): keep CPU frequency visible and weight it by core count (@lingyired)
 - **PR #444** (closed): Place new menu-bar instances near the main icon on first show (@lingyired)
 - **PR #442** (2026-12-14): Reduce disk sampling, menu bar rebuilds, and settings writes (@lingyired)
 - **PR #441** (2026-12-14): Fix search verification and resume menu-bar sampling on display wake (@lingyired)
 - **PR #440** (2026-12-14): Improve Settings search relevance and metric navigation (@lingyired)
-- **PR #425** (2026-12-09): feat(battery): auto-disable Low Power Mode at a charge threshold (#423) (@lingyired)
 
 ---
 
@@ -2104,78 +2281,50 @@ Show the cached estimate while a frequency read is missing or stale instead of f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. battery): bound blocking reads after timeouts
+## X. settings): disable state colours when state colouring is off
 
 **RULE**:
-When implementing operations in `Sources/StatusTrioCore/Monitoring/BatteryMonitor.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/StatusTrioCore/UI/Settings/BatteryStatusColorsView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `368d3682`: battery): bound blocking reads after timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `869da0fb`: settings): disable state colours when state colouring is off. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/Monitoring/BatteryMonitor.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/UI/Settings/BatteryStatusColorsView.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-private final class BatteryReadResources: @unchecked Sendable {
-    let reader: any BatteryReadingProviding
-
-    init(reader: any BatteryReadingProviding) {
-        self.reader = reader
-    }
-}
-
-    private static let maxOutstandingReads = 2
-    /// The number of blocking reads whose threads have not returned yet.
-    /// Timing a read out does not release its slot: the abandoned call may
-    /// still be alive inside the system API.
-    private var outstandingReadCount = 0
-    /// The token whose result may still be published. A timed-out read clears
-    /// this without freeing its slot, so its late result is dropped.
-    private var currentReadToken: UInt64?
-        currentReadToken = nil
-        refreshPending = false
-        // Coalesce bursts and keep at most one current read plus one
-        // replacement whose predecessor timed out. A slot stays occupied until
-        // its blocking call actually returns, so repeated timeouts cannot grow
-        // an unbounded number of stuck driver threads.
-        guard currentReadToken == nil, outstandingReadCount < Self.maxOutstandingReads else {
-        startBlockingRead()
-    }
-
-    private func startBlockingRead() {
-        guard 
+/// Per-state choices are disabled while state colouring is off, with a note that
+/// the saved palette is reused once state colouring is turned back on.
+    /// option. While state colouring is on and this is on, charging and connected
+    /// draw the foreground colour, so those rows are disabled and explained.
+        let statusColorsEnabled = context.context.usesBatteryStatusColors
+            let isDimmed = !statusColorsEnabled
+                || (monochromeCharging && role.isCoveredByMonochromeCharging)
+            if statusColorsEnabled && monochromeCharging && role == .connected {
+        if !statusColorsEnabled {
+            SettingsHintRow(text: localization.string(.settingsBatteryColorsInactive))
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    private var readInFlight = false
-        // Coalesce bursts, keep one read in flight, and let the watchdog
-        // abandon a stuck read instead of freezing the main actor.
-        guard !readInFlight else {
-        readInFlight = true
-        readQueue.async { [weak self] in
-            guard let self else { return }
-            let reading = self.reader.read()
-                // A completion that arrives after the read was declared stuck
-                // belongs to a retired token and must not release the latch of
-                // the read that replaced it.
-                guard let self, token == self.readToken else { return }
-                self.readWatchdog.cancel()
-                guard self.lifecycle != .stopped else { return }
-                self.readWatchdog.recordSuccess()
-                self.readInFlight = false
-                self.apply(reading)
-                if self.refreshPending {
-                    self.refreshPending = false
-                    self.refresh()
-                }
+/// Per-state choices stay editable when state colouring is off, so switching it
+/// off never discards a saved palette.
+    /// option. While it is on, charging and connected draw the foreground colour,
+    /// so their per-role pickers are disabled and the reason is shown beneath them.
+            let isDimmed = monochromeCharging && role.isCoveredByMonochromeCharging
+            if monochromeCharging && role == .connected {
+            if !context.context.usesBatteryStatusColors {
+                Text(localization.string(.settingsBatteryColorsInactive))
+                    .foregroundStyle(.secondary)
+            }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `368d3682` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `869da0fb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

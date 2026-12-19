@@ -20371,3 +20371,8 @@
 | `CYCLE-20261219-7BD7` | `2026-12-19T16:11:45.355Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15003` | Yes (`5a314509...`) |
 | `CYCLE-20261219-7DBT` | `2026-12-19T16:11:47.897Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15004` | Yes (`36720a71...`) |
 | `CYCLE-20261219-7IFA` | `2026-12-19T16:11:54.502Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15005` | Yes (`2c24048d...`) |
+| `CYCLE-20261219-OLUK` | `2026-12-19T16:25:12.092Z` | `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings.md` | Yes (`84c12856...`) |
+| `CYCLE-20261219-ONTU` | `2026-12-19T16:25:14.658Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`346b4d29...`) |
+| `CYCLE-20261219-OX3M` | `2026-12-19T16:25:26.674Z` | `lingyired/status-trio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15006` | Yes (`59b7c944...`) |
+| `CYCLE-20261219-OZQY` | `2026-12-19T16:25:30.106Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15007` | Yes (`c69addf2...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T16:25:58.643Z` | `hf-nvidia-nemotron-labs-cascade-3-30b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-87EE8740` [Domain D] | Yes (`a75834f4...`) |

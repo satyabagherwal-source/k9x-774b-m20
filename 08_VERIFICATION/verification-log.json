@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-F4GD",
-    "timestamp": "2026-12-17T19:58:26.125Z",
-    "repository": "pingcap/tidb",
-    "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "66942ec1d19ba3cc5a8e3cd7fc1a145466a66fae8223f0bb6987ced13eab1693",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-F8K6",
-    "timestamp": "2026-12-17T19:58:31.446Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "56fd7bddf734d479972e941182ad1a25f755da19366a29256422af67a88fc366",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-XDBA",
-    "timestamp": "2026-12-17T20:12:37.414Z",
-    "repository": "inclusionAI/LingSante-3.1-flash",
-    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash",
-    "contentHash": "1f9861de838fe8cc97dc868be572f02a87a635f77204ce4cc0b23c300e22a38c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-XEN1",
-    "timestamp": "2026-12-17T20:12:39.133Z",
-    "repository": "erkamyaman/rust-anything",
-    "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "aa7fe2964c95c2a6179f9c3eaab8331be0609ee32502947689fc3e4ad92c88d4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-XIQK",
     "timestamp": "2026-12-17T20:12:44.444Z",
     "repository": "SimonSchubert/LinuxCommandLibrary",
@@ -7490,6 +7430,66 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "2c24048d127d6c6cb6c70bf97e2ab66726ef3196a04d37f1c538c3cc658b8052",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-OLUK",
+    "timestamp": "2026-12-19T16:25:12.092Z",
+    "repository": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "learningId": "learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b",
+    "contentHash": "84c128567682949e3fa51d0cdcbdc1e1655b1c22e518fdc1908509d5f9d41f79",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-ONTU",
+    "timestamp": "2026-12-19T16:25:14.658Z",
+    "repository": "NaiveAI/Naive-N0.5-Flash",
+    "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
+    "contentHash": "346b4d2962e6a8371872843cfe364d27bfb3433f73db75979c10d77359782601",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-OX3M",
+    "timestamp": "2026-12-19T16:25:26.674Z",
+    "repository": "lingyired/status-trio",
+    "learningId": "learn-github-lingyired-status-trio",
+    "contentHash": "59b7c9441d996ec70048d45b917b9561c71f27c87b95e4efd40cd3c9485276c5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-OZQY",
+    "timestamp": "2026-12-19T16:25:30.106Z",
+    "repository": "alibaba/zvec",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "c69addf2523723c51d10fc8260a579dced03a46bd44064154f0c7fbc4b41bb0a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

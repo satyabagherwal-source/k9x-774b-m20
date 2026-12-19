@@ -20404,3 +20404,8 @@ Every entry in this ledger must capture:
 | `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `c540ee6b` | Multi-dimensional audit evidence | 2026-12-19T16:11:45.360Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `9eaa195c` | Multi-dimensional audit evidence | 2026-12-19T16:11:47.901Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3f903542` | Multi-dimensional audit evidence | 2026-12-19T16:11:54.507Z |
+| `learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b` | `https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-19T16:25:12.096Z |
+| `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-12-19T16:25:14.662Z |
+| `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `9b19c7c7` | Multi-dimensional audit evidence | 2026-12-19T16:25:26.678Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `bb835928` | Multi-dimensional audit evidence | 2026-12-19T16:25:30.110Z |
+| `learn-dom-d-87ee8740` | `project://hf-nvidia-nemotron-labs-cascade-3-30b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings.md` | 2026-12-19T16:25:58.643Z |
