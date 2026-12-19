@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T09:01:35.825Z",
+  "last_updated": "2026-12-19T09:18:25.677Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38229,
+  "total_items": 38259,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225940,16 +225940,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
       "source_version": "hf-minimaxai-minimax-h3",
-      "content_hash": "84d55d95470cc15b0f546f5d88752566e6a097b228c8832f305dad42d0fca218",
+      "content_hash": "a807b75ede2eba8f2110a95f5e33e90173055fc7f60d0fbe0eca1590865dce8f",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14952,
+          "title": "Dual-Grid Temporal Cross-Attention Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14953,
+          "title": "Guarded Asynchronous Polling with Monotonic Time & Jittered Backoff",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14954,
+          "title": "Spatial-Temporal Latent Tensor Dimension Non-Permutation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T20:43:20.707Z",
+      "verified_at": "2026-12-19T09:16:49.522Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239847,8 +239863,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "d524b1aa",
-      "content_hash": "4098bcd434cdd2d897b08cf0f65ec03fcad408bd5a027fb98d77f50f5c799512",
+      "source_version": "54543f75",
+      "content_hash": "7b8db2cb4827aaf86ace28efb047cd72964c25fae02fb735a77406faf9d651b3",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -240096,6 +240112,21 @@
           "number": 14882,
           "title": "return context error when trace lookup deadline expires",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14955,
+          "title": "Hierarchical Recursive Worker Slot Yielding",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14956,
+          "title": "Stream-Bounded Zero-Disk Decompression Pipeline",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14957,
+          "title": "Cross-Platform Atomicity Invariant for State Persistence",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240103,7 +240134,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:30:21.071Z",
+      "verified_at": "2026-12-19T09:17:02.691Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240145,10 +240176,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "d524b1aa",
-      "content_hash": "c7f97cf60f05748ae4cf92ef1205c33f6ebe142092e6a8c0835b5421c53318a6",
+      "source_version": "54543f75",
+      "content_hash": "299c8fb5b3538519589a1be1606907d9eaabca33ead80aca66ae0f5e521e9dbc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T02:30:22.182Z"
+      "persisted_at": "2026-12-19T09:17:04.509Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -240157,10 +240188,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "d524b1aa",
-      "content_hash": "d5fe7ee12f494ec9c6d6ba86599fdcced66453ec015badeeb1419a27a4256476",
+      "source_version": "54543f75",
+      "content_hash": "85468d3f1db19d0f0d4f9826d624cf686f075ecd2796075b5e0eb303e681b2f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:30:22.533Z"
+      "persisted_at": "2026-12-19T09:17:05.029Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -244459,8 +244490,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "37bf4b34",
-      "content_hash": "c2d91b3df086858135d3044dcdf78b1b830dc9282197137d7524b4680c6ecd6a",
+      "source_version": "ad8eb220",
+      "content_hash": "0b7b4cdb3fa0cf3ef8ba8d9fde2d982dba7454af742321552c859673a57e06d5",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -244633,6 +244664,21 @@
           "number": 14717,
           "title": "[UT] Fix test_lake_prepared_split_skew_gate on multi-CN clusters and restore BE",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14949,
+          "title": "Vectorized Column Variant Unwrapping Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14950,
+          "title": "Disjoint Range-Coalesced Prefetching for Remote Cold Lookups",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14951,
+          "title": "Deferral and Callback-Synchronized Secondary Index Memory Accounting",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244640,7 +244686,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T03:08:45.515Z",
+      "verified_at": "2026-12-19T09:16:12.230Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244682,10 +244728,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "37bf4b34",
-      "content_hash": "a62a81d970bf1ea075e7bc23af90ecb113708ed55bc4c62bb96238b3b5cc0e3a",
+      "source_version": "ad8eb220",
+      "content_hash": "96b97f717de64cc1a5e9b51266ff1bf106b622dffcea63ee1ffe1e80f81a69ec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T03:08:46.775Z"
+      "persisted_at": "2026-12-19T09:16:13.988Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -244694,10 +244740,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "37bf4b34",
-      "content_hash": "7e18d8b1d003158fcfff3357f2c523d9d9c18843a13dc52fabbc98c83f254dfc",
+      "source_version": "ad8eb220",
+      "content_hash": "9e89d127e093fbcf50b187c5fe6ffa3a359b7714e4aea722760b113f5338e6f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T03:08:47.267Z"
+      "persisted_at": "2026-12-19T09:16:14.558Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -244825,9 +244871,9 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "63c2500e5f3be26dd03fe2b3ee4151a54f435fd8e332f68176d102825b7a1f06",
+      "content_hash": "2e7069ba4f299aaf0675f5707783502427b9c26df2aaa4d71082c75bd2a0e4b2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T21:22:34.062Z"
+      "persisted_at": "2026-12-19T09:18:22.935Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings",
@@ -244837,9 +244883,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for starrocks-starrocks-learnings",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "b70a681d3d28b54eabf2634855dd720011d33ec387560cebe5a6f696cec23602",
+      "content_hash": "47253f8ac0a92cc55f0661bf14adf49471e2a00ae517a1cee66fac3b3f8d69b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T21:22:34.320Z"
+      "persisted_at": "2026-12-19T09:18:25.677Z"
     },
     "learn-github-oven-sh-bun": {
       "learning_id": "learn-github-oven-sh-bun",
@@ -259883,9 +259929,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "8926b2b0c84f3682dea36ae2e1296fe6feabb9d3b489f1b64c3a9319dc688f8e",
+      "content_hash": "155c92aae67c2ef00a03b6861ab079d5075aafc7f6e580fbc32853a39122cc47",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T02:30:32.890Z"
+      "persisted_at": "2026-12-19T09:18:20.197Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -259895,9 +259941,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "9316aaa474adf9e7b57c69fa3b9796a46144a4c79dda0a91a21e56c5df3816b7",
+      "content_hash": "e394eb623470c664261273c0af55cf24400e3bcdb37aeedf11a92c0637c13c10",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:30:33.216Z"
+      "persisted_at": "2026-12-19T09:18:20.904Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -536442,6 +536488,384 @@
       "content_hash": "327bbce4299bb21d5376666087cafe60e46f1c06babf2b6f331fc0d6117cb107",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T09:01:35.454Z"
+    },
+    "rule-14949": {
+      "learning_id": "rule-14949",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14949,
+      "title": "Vectorized Column Variant Unwrapping Invariant",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "ad8eb220",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:16:12.230Z"
+    },
+    "rule-14950": {
+      "learning_id": "rule-14950",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14950,
+      "title": "Disjoint Range-Coalesced Prefetching for Remote Cold Lookups",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "ad8eb220",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:16:12.230Z"
+    },
+    "rule-14951": {
+      "learning_id": "rule-14951",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14951,
+      "title": "Deferral and Callback-Synchronized Secondary Index Memory Accounting",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "ad8eb220",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:16:12.230Z"
+    },
+    "candidate_directive-vectorized-column-variant-unwrapping-invariant": {
+      "item_id": "candidate_directive-vectorized-column-variant-unwrapping-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FOSS-vectorized-column-variant-unwrapping-invariant.md",
+      "title": "Vectorized Column Variant Unwrapping Invariant",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "74897a917293f1259382d9b9b5ff401fe95d73a0a93a618a26d539d30d78dccb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T09:18:21.773Z"
+    },
+    "candidate_directive-disjoint-range-coalesced-prefetching-for-remote-cold-lookups": {
+      "item_id": "candidate_directive-disjoint-range-coalesced-prefetching-for-remote-cold-lookups",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FOSS-disjoint-range-coalesced-prefetching-for-remote-cold-lookups.md",
+      "title": "Disjoint Range-Coalesced Prefetching for Remote Cold Lookups",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da5c801fb4ae655edf77bccaf1d54b21a87b11816431ccd73288bb8d16d16f7e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:18:22.206Z"
+    },
+    "candidate_directive-deferral-and-callback-synchronized-secondary-index-memory-accounting": {
+      "item_id": "candidate_directive-deferral-and-callback-synchronized-secondary-index-memory-accounting",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FOST-deferral-and-callback-synchronized-secondary-index-memory-accounting.md",
+      "title": "Deferral and Callback-Synchronized Secondary Index Memory Accounting",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "219a25a0e27c50abfb9e9596c82d446bbe210c80d9ef86de7f17c031e7e7f286",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:18:22.574Z"
+    },
+    "agent_contract-agent-contract-starrocks-starrocks-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-starrocks-starrocks-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/starrocks-starrocks-agent-contract-starrocks-starrocks-autonomous-specialist-per.md",
+      "title": "Agent Contract: StarRocks/starrocks Autonomous Specialist Persona",
+      "repository": "StarRocks/starrocks",
+      "source_version": "ad8eb220",
+      "content_hash": "0b6c48e3f4f10ac087bb9d3d9feb47aca140d25c42de52deb07c685cdce817c2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:16:14.249Z"
+    },
+    "rule-14952": {
+      "learning_id": "rule-14952",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14952,
+      "title": "Dual-Grid Temporal Cross-Attention Invariant",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "source_version": "hf-minimaxai-minimax-h3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:16:49.522Z"
+    },
+    "rule-14953": {
+      "learning_id": "rule-14953",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14953,
+      "title": "Guarded Asynchronous Polling with Monotonic Time & Jittered Backoff",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "source_version": "hf-minimaxai-minimax-h3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:16:49.522Z"
+    },
+    "rule-14954": {
+      "learning_id": "rule-14954",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14954,
+      "title": "Spatial-Temporal Latent Tensor Dimension Non-Permutation Invariant",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "source_version": "hf-minimaxai-minimax-h3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:16:49.522Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-minimaxai-minimax-h3-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-minimaxai-minimax-h3-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-minimaxai-minimax-h3-technical-construction-intelligence-minimaxai-minimax-h3.md",
+      "title": "Technical Construction Intelligence: MiniMaxAI/MiniMax-H3 Core Invariants",
+      "repository": "MiniMaxAI/MiniMax-H3",
+      "source_version": "hf-minimaxai-minimax-h3",
+      "content_hash": "9bd070d7ebd1b4781b2c330959ecf7a89f3d030edd65d3f7736a1b94cdf615d8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:16:50.685Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-minimaxai-minimax-h3": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-minimaxai-minimax-h3",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hf-minimaxai-minimax-h3-skill-operational-integration-playbook-for-minimaxai-min.md",
+      "title": "Skill: Operational & Integration Playbook for MiniMaxAI/MiniMax-H3",
+      "repository": "MiniMaxAI/MiniMax-H3",
+      "source_version": "hf-minimaxai-minimax-h3",
+      "content_hash": "df9e3768dbb5064066c191f50f875644032c8cb2b36f878be69c561a311b7977",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:16:51.068Z"
+    },
+    "agent_contract-agent-contract-minimaxai-minimax-h3-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-minimaxai-minimax-h3-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-minimaxai-minimax-h3-agent-contract-minimaxai-minimax-h3-autonomous-specialis.md",
+      "title": "Agent Contract: MiniMaxAI/MiniMax-H3 Autonomous Specialist Persona",
+      "repository": "MiniMaxAI/MiniMax-H3",
+      "source_version": "hf-minimaxai-minimax-h3",
+      "content_hash": "f2019f6f96498ecf37771181d8a1c022136201e970ce8e58078fa598a8897026",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:16:51.363Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-minimaxai-minimax-h3": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-minimaxai-minimax-h3",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-minimaxai-minimax-h3-verification-protocol-empirical-defect-shield-for-minima.md",
+      "title": "Verification Protocol: Empirical Defect Shield for MiniMaxAI/MiniMax-H3",
+      "repository": "MiniMaxAI/MiniMax-H3",
+      "source_version": "hf-minimaxai-minimax-h3",
+      "content_hash": "7b8310660cf09c66b97e968e4db230fc0bf4db8c764f552ece62b279eddd3065",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T09:16:51.606Z"
+    },
+    "rule-14955": {
+      "learning_id": "rule-14955",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14955,
+      "title": "Hierarchical Recursive Worker Slot Yielding",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "54543f75",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:17:02.691Z"
+    },
+    "rule-14956": {
+      "learning_id": "rule-14956",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14956,
+      "title": "Stream-Bounded Zero-Disk Decompression Pipeline",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "54543f75",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:17:02.691Z"
+    },
+    "rule-14957": {
+      "learning_id": "rule-14957",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14957,
+      "title": "Cross-Platform Atomicity Invariant for State Persistence",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "54543f75",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:17:02.691Z"
+    },
+    "candidate_directive-hierarchical-recursive-worker-slot-yielding": {
+      "item_id": "candidate_directive-hierarchical-recursive-worker-slot-yielding",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FML2-hierarchical-recursive-worker-slot-yielding.md",
+      "title": "Hierarchical Recursive Worker Slot Yielding",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a5af15cc2d017145b2f2dbc8e9b0b430c2ea8ef98b77c02e79f8303ccccd09cb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T09:18:18.904Z"
+    },
+    "candidate_directive-stream-bounded-zero-disk-decompression-pipeline": {
+      "item_id": "candidate_directive-stream-bounded-zero-disk-decompression-pipeline",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FML3-stream-bounded-zero-disk-decompression-pipeline.md",
+      "title": "Stream-Bounded Zero-Disk Decompression Pipeline",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2d16372ee0369c58c44d90c47b3d9602e0976ea896f36b390038ca3d4974a773",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:18:19.381Z"
+    },
+    "candidate_directive-cross-platform-atomicity-invariant-for-state-persistence": {
+      "item_id": "candidate_directive-cross-platform-atomicity-invariant-for-state-persistence",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FML3-cross-platform-atomicity-invariant-for-state-persistence.md",
+      "title": "Cross-Platform Atomicity Invariant for State Persistence",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "599c5aa29cd9be9ad398e56a6c7eeab79f9e5f0cdaba637401d1e073dba1c49d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T09:18:19.817Z"
+    },
+    "agent_contract-agent-contract-projectdiscovery-nuclei-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-projectdiscovery-nuclei-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/projectdiscovery-nuclei-agent-contract-projectdiscovery-nuclei-autonomous-specia.md",
+      "title": "Agent Contract: projectdiscovery/nuclei Autonomous Specialist Persona",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "54543f75",
+      "content_hash": "2ceb3bb555ee2fe067d9db7f2a3e9c902fdfd48e8fc703a29900d24c00b11a65",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T09:17:04.771Z"
+    },
+    "candidate_directive-dual-grid-temporal-cross-attention-invariant": {
+      "item_id": "candidate_directive-dual-grid-temporal-cross-attention-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EPWU-dual-grid-temporal-cross-attention-invariant.md",
+      "title": "Dual-Grid Temporal Cross-Attention Invariant",
+      "repository": "hf-minimaxai-minimax-h3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a27c436a07f0d34354387e9f1f6be1c910ea3a3b24cf5de890c695879363a969",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T09:17:36.560Z"
+    },
+    "candidate_directive-guarded-asynchronous-polling-with-monotonic-time-jittered-backoff": {
+      "item_id": "candidate_directive-guarded-asynchronous-polling-with-monotonic-time-jittered-backoff",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EPWU-guarded-asynchronous-polling-with-monotonic-time-jittered-backoff.md",
+      "title": "Guarded Asynchronous Polling with Monotonic Time & Jittered Backoff",
+      "repository": "hf-minimaxai-minimax-h3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1890dfbbe74031b29b3b23f046bcce0d2e757311579fb5ad6ee5537b68a0535e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:17:36.950Z"
+    },
+    "candidate_directive-spatial-temporal-latent-tensor-dimension-non-permutation-invariant": {
+      "item_id": "candidate_directive-spatial-temporal-latent-tensor-dimension-non-permutation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EPWV-spatial-temporal-latent-tensor-dimension-non-permutation-invariant.md",
+      "title": "Spatial-Temporal Latent Tensor Dimension Non-Permutation Invariant",
+      "repository": "hf-minimaxai-minimax-h3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b974540a55e719fb8cccc96bd333b3565756290e93777fc0d4870a561d16ab7a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T09:17:38.570Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-learnings-core-invar": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-learnings-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-minimaxai-minimax-h3-learnings-technical-construction-intelligence-hf-minimax.md",
+      "title": "Technical Construction Intelligence: hf-minimaxai-minimax-h3-learnings Core Invariants",
+      "repository": "hf-minimaxai-minimax-h3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1ecbb14beeaeb108b8a15b0b9a3280da33bd4a79e22d20ce8fc30155112d4c58",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:17:38.920Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-hf-minimaxai-minimax-h3-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-hf-minimaxai-minimax-h3-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hf-minimaxai-minimax-h3-learnings-skill-operational-integration-playbook-for-hf-.md",
+      "title": "Skill: Operational & Integration Playbook for hf-minimaxai-minimax-h3-learnings",
+      "repository": "hf-minimaxai-minimax-h3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "647cd5858c8c0707e54ab317ab558268bcc916b02e8c8299a3756375d95a7da9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:17:39.209Z"
+    },
+    "agent_contract-agent-contract-hf-minimaxai-minimax-h3-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-hf-minimaxai-minimax-h3-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-minimaxai-minimax-h3-learnings-agent-contract-hf-minimaxai-minimax-h3-learnin.md",
+      "title": "Agent Contract: hf-minimaxai-minimax-h3-learnings Autonomous Specialist Persona",
+      "repository": "hf-minimaxai-minimax-h3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2fa153ad41036e4d0cc8feeffe51810e424d814fd7b784b59dfefbe6750356fb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:17:39.482Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-minimaxai-minimax-h3-learni": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-minimaxai-minimax-h3-learni",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-minimaxai-minimax-h3-learnings-verification-protocol-empirical-defect-shield-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-minimaxai-minimax-h3-learnings",
+      "repository": "hf-minimaxai-minimax-h3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2a143722ca84375384284156828d186d9bf0e2be94b1ab06ae03511a7e001d51",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T09:17:39.752Z"
+    },
+    "agent_contract-agent-contract-projectdiscovery-nuclei-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-projectdiscovery-nuclei-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/projectdiscovery-nuclei-learnings-agent-contract-projectdiscovery-nuclei-learnin.md",
+      "title": "Agent Contract: projectdiscovery-nuclei-learnings Autonomous Specialist Persona",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ffd4d94958f427d8d78574ebc4899f019473c7f71c83e94f6d00d9f20f2cf470",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T09:18:20.538Z"
+    },
+    "agent_contract-agent-contract-starrocks-starrocks-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-starrocks-starrocks-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/starrocks-starrocks-learnings-agent-contract-starrocks-starrocks-learnings-auton.md",
+      "title": "Agent Contract: starrocks-starrocks-learnings Autonomous Specialist Persona",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e2954365bfa03edaf0adcca0b7fc7e5d62217dc7807a24b0ec9346d83956447f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:18:23.319Z"
     }
   },
   "ai-builder-brain": {

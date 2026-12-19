@@ -1181668,3 +1181668,1198 @@ def test_pack_unpack_identity():
 ```
 
 ---
+
+
+---
+
+## 14949. Vectorized Column Variant Unwrapping Invariant (Harvested from StarRocks/starrocks)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Vectorized Column Variant Unwrapping Invariant",
+  "source": "StarRocks/starrocks",
+  "source_url": "https://github.com/StarRocks/starrocks",
+  "source_version": "ad8eb220",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T09:16:10.261Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-starrocks-starrocks",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `ad8eb220`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When validating or downcasting a polymorphic column destination (`Column*`) in vectorized readers or storage iterators, code MUST NOT assume non-nullability or query-side nullable wrappers directly via direct downcast; it MUST peel the container layers using canonical wrapper inspectors (`ColumnHelper::get_data_column`) while explicitly validating nullability parity and constant constraints.
+
+**WHY**:
+In vectorized execution engines, columns frequently transition between `NullableColumn`, `ConstColumn`, and bare concrete types (e.g., `GeoColumn`, `BinaryColumn`, `Int32Column`) depending on schema definition, projection pushes, and SIMD batch materialization. Assuming that a target column is wrapped inside a `NullableColumn` causes a `dynamic_cast` to return `nullptr` when the table column is defined as `NOT NULL`. This leads to silent destination descriptor mismatches, unhandled fatal branch assertions, or segment scan aborts.
+
+**WHEN TO APPLY**:
+Apply in any vectorized columnar storage engine (C++, Rust) during block iteration, iterator binding, and type-check phases where physical storage column schemas intersect with projection batch buffers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```cpp
+// Verified pattern from be/src/storage/rowset/scalar_column_iterator.cpp
+bool ScalarColumnIterator::_geo_destination_matches(const Column* dst) const {
+    if (descriptor == nullptr) {
+        return true;
+    }
+    // 1. Guard against constant columns and nullability violations
+    if (dst->is_constant() || (_reader->is_nullable() && !dst->is_nullable())) {
+        return false;
+    }
+    // 2. Unpack underlying concrete data column regardless of whether dst is wrapped in NullableColumn
+    const auto* geo = dynamic_cast<const GeoColumn*>(ColumnHelper::get_data_column(dst));
+    
+    // 3. Match logical spatial/geometric descriptor contracts
+    return geo != nullptr && geo->descriptor().type == *descriptor;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```cpp
+// ANTI-PATTERN: Blindly assumes destination column is wrapped in NullableColumn!
+// Fails completely when reading a schema where the column is NOT NULL.
+bool ScalarColumnIterator::_geo_destination_matches_bad(const Column* dst) const {
+    if (descriptor == nullptr) return true;
+    const auto* nullable = dynamic_cast<const NullableColumn*>(dst);
+    // BUG: If dst is a non-nullable GeoColumn, nullable is nullptr, and geo becomes nullptr!
+    const auto* geo = nullable == nullptr ? nullptr : dynamic_cast<const GeoColumn*>(nullable->data_column_raw_ptr());
+    return geo != nullptr && geo->descriptor().type == *descriptor;
+}
+```
+
+**VERIFICATION METHOD**:
+Enforce dynamic analysis via unit test suites compiling with undefined behavior sanitizers (`UBSan`) and Google Test Death Tests checking for descriptor matching when reading non-nullable tables:
+```cpp
+TEST_F(SegmentReaderWriterTest, non_nullable_geo_plain_v2_scan_and_rowids) {
+    // Assert non-nullable column read does not trip descriptor mismatch assertions
+    auto bare_dst = GeoColumn::create(GeoColumnDescriptor{descriptor});
+    ASSERT_OK(col->seek_to_first());
+    size_t bare_count = 1;
+    ASSERT_OK(col->next_batch(&bare_count, bare_dst.get()));
+}
+```
+
+---
+
+
+---
+
+## 14950. Disjoint Range-Coalesced Prefetching for Remote Cold Lookups (Harvested from StarRocks/starrocks)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Disjoint Range-Coalesced Prefetching for Remote Cold Lookups",
+  "source": "StarRocks/starrocks",
+  "source_url": "https://github.com/StarRocks/starrocks",
+  "source_version": "ad8eb220",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T09:16:10.997Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-starrocks-starrocks",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `ad8eb220`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When issuing read-ahead or prefetch requests for remote/cold block storage (e.g., S3, Lake storage, object stores) over a set of discrete identifiers or dictionary ordinals, the system MUST sort the ordinals, collapse adjacent or overlapping indices into continuous runs (`SparseRange`), and execute batched block fetches in ascending ordinal order.
+
+**WHY**:
+Individual random lookups against object store-backed storage incur tens to hundreds of milliseconds of HTTP handshake/roundtrip latency. Issuing un-coalesced or unordered prefetch calls saturates thread pools, causes redundant page-level cache eviction thrashing, and forces the underlying I/O layers to perform repeated small network fetches rather than single vector block reads.
+
+**WHEN TO APPLY**:
+All secondary index readers, GIN / inverted index readers, and bitmap index traversals running on remote/shared-data lake storage backends.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```cpp
+// Verified pattern from be/src/storage/index/inverted/builtin/builtin_inverted_index_iterator.cpp
+void BuiltinInvertedIndexIterator::_prefetch_bitmaps(const Buffer<rowid_t>& ordinals) {
+    if (ordinals.size() <= 1 || !_bitmap_itr->prefetch_enabled()) {
+        return;
+    }
+
+    // 1. Sort ordinals to ensure linear SparseRange insertion
+    std::vector<rowid_t> sorted(ordinals.begin(), ordinals.end());
+    if (!std::is_sorted(sorted.begin(), sorted.end())) {
+        std::sort(sorted.begin(), sorted.end());
+    }
+
+    // 2. Coalesce contiguous runs of ordinals into discrete Ranges
+    SparseRange<> ranges;
+    rowid_t begin = sorted[0];
+    rowid_t end = begin + 1;
+    for (size_t i = 1; i < sorted.size(); i++) {
+        if (sorted[i] < end) {
+            continue; // Skip duplicate ordinals
+        }
+        if (sorted[i] == end) {
+            end++;    // Expand existing contiguous run
+        } else {
+            ranges.add(Range<>(begin, end));
+            begin = sorted[i];
+            end = begin + 1;
+        }
+    }
+    ranges.add(Range<>(begin, end));
+
+    // 3. Issue single coalesced batch I/O to storage engine
+    _bitmap_itr->prefetch_bitmap_pages(ranges);
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```cpp
+// ANTI-PATTERN: Issuing individual un-coalesced page reads across an unsorted collection.
+// Causes O(N) network round-trips to remote object storage instead of O(K) coalesced reads.
+void BadPrefetch(const Buffer<rowid_t>& ordinals, BitmapIterator* iter) {
+    for (rowid_t ord : ordinals) {
+        // Synchronously or independently triggers single page reads
+        iter->prefetch_single_page(ord);
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Monitor I/O metrics using OlapReaderStatistics:
+`stats->gin_predicate_dict_filtered` and network call counters. Assert that `ranges.size() <= ordinals.size()` and that the number of dispatched remote storage RPC requests matches `ranges.size()`.
+
+---
+
+
+---
+
+## 14951. Deferral and Callback-Synchronized Secondary Index Memory Accounting (Harvested from StarRocks/starrocks)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Deferral and Callback-Synchronized Secondary Index Memory Accounting",
+  "source": "StarRocks/starrocks",
+  "source_url": "https://github.com/StarRocks/starrocks",
+  "source_version": "ad8eb220",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T09:16:11.692Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-starrocks-starrocks",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `ad8eb220`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+Auxiliary multi-stage index sub-readers (such as n-gram models, phrase indexes, or wildcard maps) MUST defer their disk loading until the first explicit predicate evaluation that requires them, and MUST synchronize newly allocated bytes with both local memory trackers and parent container memory trackers via atomic callbacks.
+
+**WHY**:
+Pre-loading complex index components (e.g., n-gram dictionaries and n-gram bitmaps) during basic segment open operations leads to memory exhaustion (OOM) on high-cardinality tables, even when incoming queries only require standard equality/range scans. If lazy loading does not invoke memory consumption tracking on the parent reader, the memory tracker becomes stale, leading to runaway processes that evade process memory limits.
+
+**WHEN TO APPLY**:
+Sub-indexing systems, inverted indices, full-text tokenizers, and multi-component caching wrappers in database storage engines.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```cpp
+// Verified pattern from be/src/storage/rowset/bitmap_index_reader.cpp & column_reader.cpp
+Status BitmapIndexReader::load_ngram(const IndexReadOptions& opts) {
+    if (_ngram_dict_meta == nullptr) {
+        return Status::OK();
+    }
+    // Thread-safe one-time load invocation
+    return success_once(_ngram_load_once, [&]() { return _do_load_ngram(opts); }).status();
+}
+
+Status BitmapIndexReader::_do_load_ngram(const IndexReadOptions& opts) {
+    auto dict_reader = std::make_unique<IndexedColumnReader>(*_ngram_dict_meta);
+    auto bitmap_reader = std::make_unique<IndexedColumnReader>(*_ngram_bitmap_meta);
+    RETURN_IF_ERROR(dict_reader->load(opts));
+    RETURN_IF_ERROR(bitmap_reader->load(opts));
+    _ngram_dict_column_reader = std::move(dict_reader);
+    _ngram_bitmap_column_reader = std::move(bitmap_reader);
+
+    const size_t bytes = _ngram_dict_column_reader->mem_usage() + _ngram_bitmap_column_reader->mem_usage();
+    if (_owned_mem_tracker) {
+        MEM_TRACKER_SAFE_CONSUME(RuntimeEnv::GetInstance()->bitmap_index_mem_tracker(), bytes);
+    } else {
+        MEM_TRACKER_SAFE_CONSUME(RuntimeEnv::GetInstance()->builtin_inverted_index_mem_tracker(), bytes);
+    }
+    // Propagate memory growth to parent reader via callback
+    if (_on_ngram_load) {
+        _on_ngram_load(bytes);
+    }
+    return Status::OK();
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```cpp
+// ANTI-PATTERN: Eagerly loading auxiliary index readers during initial index load,
+// and failing to notify parent memory-accounting hierarchies.
+Status BadBitmapIndexReader::_do_load(const IndexReadOptions& opts, const BitmapIndexPB& meta) {
+    // Eagerly loading ngram reader even if the query is a simple equality match!
+    if (meta.has_ngram_dict_column()) {
+        _ngram_dict_column_reader = std::make_unique<IndexedColumnReader>(meta.ngram_dict_column());
+        RETURN_IF_ERROR(_ngram_dict_column_reader->load(opts)); // WASTES MEMORY
+    }
+    return Status::OK();
+}
+```
+
+**VERIFICATION METHOD**:
+Unit testing memory footprint tracking before and after invoking wildcard lookups:
+```cpp
+ASSERT_EQ(initial_mem, reader->mem_usage());
+ASSERT_OK(iter->seek_dict_by_ngram("target", &bitmap));
+ASSERT_GT(reader->mem_usage(), initial_mem);
+ASSERT_TRUE(reader->ngram_loaded());
+```
+
+---
+
+
+---
+
+## 14952. Dual-Grid Temporal Cross-Attention Invariant (Harvested from MiniMaxAI/MiniMax-H3)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Grid Temporal Cross-Attention Invariant",
+  "source": "MiniMaxAI/MiniMax-H3",
+  "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+  "source_version": "hf-minimaxai-minimax-h3",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T09:16:47.533Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-minimaxai-minimax-h3",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) (Revision: `hf-minimax`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When synthesizing multimodal outputs across differing intrinsic sampling frequencies (e.g., video frames at $24\,\text{fps}$ and audio frames at $48\,\text{kHz}$ downsampled to $100\,\text{tokens/sec}$), the generative model MUST parameterize temporal positional encodings using absolute continuous timestamps ($t \in \mathbb{R}^+$ in seconds), and MUST NOT rely on discrete sequence index positions (`torch.arange(seq_len)`).
+
+**WHY**:
+Binding discrete sequence indices directly to attention heads across two different modalities creates an inherent temporal aliasing trap. If video is downsampled by factor $S_v$ and audio by $S_a$, an integer offset in the attention matrix represents radically different real-world physical times:
+$$\Delta t_{\text{video}} = \frac{\Delta k_v}{\text{fps}_v} \neq \Delta t_{\text{audio}} = \frac{\Delta k_a}{\text{fps}_a}$$
+This mismatch causes phase de-synchronization (lip-flap errors, out-of-sync audio transients) whenever input video frame rates vary or dynamic sequence chunking (tiling) is applied.
+
+**WHEN TO APPLY**:
+Applies to any multimodal diffusion transformer, multi-stream encoder-decoder, or omni-modal model operating over synchronized temporal signals (video, audio, telemetry, sensor streams).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+import math
+
+class ContinuousTimeRotaryEmbedding(nn.Module):
+    """
+    Enforces dual-grid temporal cross-attention alignment using continuous time.
+    Calculates RoPE frequencies based on absolute temporal coordinates (in seconds)
+    rather than discrete integer indices.
+    """
+    def __init__(self, dim: int, max_period: float = 10000.0):
+        super().__init__()
+        assert dim % 2 == 0, f"Dimension {dim} must be even for RoPE."
+        self.dim = dim
+        self.max_period = max_period
+        half_dim = dim // 2
+        freqs = torch.exp(
+            -math.log(max_period) * torch.arange(0, half_dim, dtype=torch.float32) / half_dim
+        )
+        self.register_buffer("freqs", freqs, persistent=True)
+
+    def forward(self, timestamps: torch.Tensor) -> torch.Tensor:
+        """
+        Args:
+            timestamps: Tensor of shape (Batch, Seq_Len) containing real physical seconds (float32).
+        Returns:
+            sin_cos: Complex or interleaved sin/cos embeddings for rotary transformation.
+        """
+        # timestamps: [B, S] -> [B, S, 1] * [1, 1, half_dim] -> [B, S, half_dim]
+        time_expanded = timestamps.unsqueeze(-1).to(self.freqs.device)
+        args = time_expanded * self.freqs.unsqueeze(0).unsqueeze(0)
+        sin = torch.sin(args)
+        cos = torch.cos(args)
+        return torch.cat([cos, sin], dim=-1)
+
+def apply_continuous_rope(q: torch.Tensor, k: torch.Tensor, timestamps_q: torch.Tensor, timestamps_k: torch.Tensor, rope_module: ContinuousTimeRotaryEmbedding) -> tuple[torch.Tensor, torch.Tensor]:
+    emb_q = rope_module(timestamps_q)
+    emb_k = rope_module(timestamps_k)
+    
+    def _rotate_half(x: torch.Tensor) -> torch.Tensor:
+        x1, x2 = x[..., :x.shape[-1] // 2], x[..., x.shape[-1] // 2:]
+        return torch.cat([-x2, x1], dim=-1)
+
+    def _apply(x: torch.Tensor, emb: torch.Tensor) -> torch.Tensor:
+        cos, sin = emb[..., :emb.shape[-1] // 2], emb[..., emb.shape[-1] // 2:]
+        cos = cos.unsqueeze(1)  # broadcast over heads [B, 1, S, D//2]
+        sin = sin.unsqueeze(1)
+        x_rot = _rotate_half(x)
+        return (x * torch.cat([cos, cos], dim=-1)) + (x_rot * torch.cat([sin, sin], dim=-1))
+
+    return _apply(q, emb_q), _apply(k, emb_k)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Using discrete arange indices for multi-stream modalities
+# Video seq_len = 30 (representing 5 sec @ 6 latent fps)
+# Audio seq_len = 120 (representing 5 sec @ 24 latent fps)
+video_pos = torch.arange(video_tokens.shape[1], device=device) # [0, 1, ..., 29]
+audio_pos = torch.arange(audio_tokens.shape[1], device=device) # [0, 1, ..., 119]
+
+# FAILS: Cross-attention maps video index 10 (t=1.66s) with audio index 10 (t=0.41s)!
+# Severe temporal desynchronization occurs during joint fusion.
+video_embed = standard_learned_embed(video_pos)
+audio_embed = standard_learned_embed(audio_pos)
+```
+
+**VERIFICATION METHOD**:
+Verify with property testing: Initialize video tokens at $t \in [0.0, 5.0]$ and audio tokens at $t \in [0.0, 5.0]$. Assert that cross-attention inner products $\langle q_v(t_i), k_a(t_j) \rangle$ achieve maximum value if and only if $|t_i - t_j| < \epsilon$, irrespective of sequence index disparities.
+
+---
+
+
+---
+
+## 14953. Guarded Asynchronous Polling with Monotonic Time & Jittered Backoff (Harvested from MiniMaxAI/MiniMax-H3)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Guarded Asynchronous Polling with Monotonic Time & Jittered Backoff",
+  "source": "MiniMaxAI/MiniMax-H3",
+  "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+  "source_version": "hf-minimaxai-minimax-h3",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T09:16:48.302Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-minimaxai-minimax-h3",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) (Revision: `hf-minimax`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Client and bridge integrations consuming long-running multimodal synthesis tasks (video/audio generation) MUST NOT execute unconstrained `while True` sleep loops or rely on system clock diffs (`time.time()`). They MUST utilize monotonic clocks (`time.monotonic()`), exponential backoff with full jitter, an unyielding absolute ceiling deadline, and an explicit terminal state assertion.
+
+**WHY**:
+Generative video inference tasks range from 30 seconds to over 10 minutes depending on queue depth, latent resolution (e.g., 2K), and sequence length (15s). Fixed-interval polling causes server-side DDOS / connection starvation during GPU queue spikes, and standard system time (`time.time()`) is subject to NTP clock skew or leap seconds, which can trigger infinite loops or premature timeout aborts while tasks are completing.
+
+**WHEN TO APPLY**:
+All client SDKs, model-serving orchestration proxies, and microservice workers interacting with asynchronous diffusion/generative APIs (e.g., MiniMax Video Generation API v2).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import time
+import random
+import requests
+from typing import Dict, Any, Optional
+
+class SynthesisTaskTimeout(TimeoutError):
+    pass
+
+class SynthesisTaskFailed(RuntimeError):
+    pass
+
+def poll_generation_result(
+    task_id: str,
+    api_url: str,
+    api_key: str,
+    timeout_seconds: float = 900.0,
+    initial_interval: float = 2.0,
+    max_interval: float = 30.0,
+    backoff_multiplier: float = 1.5
+) -> Dict[str, Any]:
+    """
+    Polls an asynchronous generation endpoint with monotonic deadline enforcement,
+    jittered exponential backoff, and strict payload validation.
+    """
+    deadline = time.monotonic() + timeout_seconds
+    interval = initial_interval
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json"
+    }
+
+    while True:
+        current_time = time.monotonic()
+        if current_time >= deadline:
+            raise SynthesisTaskTimeout(
+                f"Task {task_id} failed to complete within {timeout_seconds} seconds."
+            )
+
+        try:
+            response = requests.get(
+                f"{api_url}/v2/tasks/{task_id}",
+                headers=headers,
+                timeout=(5.0, 15.0)  # (connect_timeout, read_timeout)
+            )
+            response.raise_for_status()
+            payload = response.json()
+        except (requests.RequestException, ValueError) as err:
+            # Ephemeral network or JSON decode error; do not abort prematurely, backoff
+            payload = {"status": "NETWORK_RETRY", "error": str(err)}
+
+        status = payload.get("status")
+        
+        if status == "SUCCESS":
+            if "output" not in payload:
+                raise SynthesisTaskFailed(f"Malformed success payload for {task_id}: missing 'output'")
+            return payload["output"]
+            
+        elif status in ("FAILED", "CANCELLED", "REJECTED"):
+            error_msg = payload.get("error_message", "Unknown generative failure.")
+            raise SynthesisTaskFailed(f"Task {task_id} terminated with status '{status}': {error_msg}")
+
+        # Task is still processing: calculate jittered backoff
+        # Full jitter: random sleep between 0 and min(max_interval, interval)
+        sleep_dur = random.uniform(0.5 * interval, interval)
+        # Ensure we never sleep past the deadline
+        time_remaining = deadline - time.monotonic()
+        if time_remaining <= 0:
+            raise SynthesisTaskTimeout(f"Task {task_id} exceeded deadline during wait phase.")
+            
+        actual_sleep = min(sleep_dur, time_remaining)
+        time.sleep(actual_sleep)
+        
+        # Grow interval exponentially capped at max_interval
+        interval = min(max_interval, interval * backoff_multiplier)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Naive busy-waiting polling loop
+def bad_poll(task_id):
+    start = time.time()
+    while time.time() - start < 600:  # Trap: NTP adjustment causes loop anomalies
+        res = requests.get(f"https://api.minimax.io/v2/tasks/{task_id}").json() # Unhandled HTTP error!
+        if res["status"] == "SUCCESS": # KeyError if status missing
+            return res["video_url"]
+        time.sleep(2) # Synchronized hammering of server; no jitter; no backoff
+    raise Exception("Timeout")
+```
+
+**VERIFICATION METHOD**:
+Mock the external HTTP endpoint using a mock server. Inject:
+1. HTTP 502 Bad Gateway responses for the first 3 calls.
+2. System wall-clock jumps backwards by 60 seconds (verify monotonic clock immune).
+3. Verify that request timestamps show increasing delta intervals with non-zero randomness.
+
+---
+
+
+---
+
+## 14954. Spatial-Temporal Latent Tensor Dimension Non-Permutation Invariant (Harvested from MiniMaxAI/MiniMax-H3)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Spatial-Temporal Latent Tensor Dimension Non-Permutation Invariant",
+  "source": "MiniMaxAI/MiniMax-H3",
+  "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+  "source_version": "hf-minimaxai-minimax-h3",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T09:16:49.023Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-minimaxai-minimax-h3",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) (Revision: `hf-minimax`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+In 3D video-audio latent diffusion codebases, tensor layouts MUST explicitly declare and enforce memory formats via type wrappers or explicit dimension asserts at every module interface. Operations MUST NOT rely on implicit multi-dimensional reshaping or flattening (`x.view(B, -1)`) that assumes spatial or temporal continuity without explicit contiguous transposition.
+
+**WHY**:
+In 5D video latents $[B, C, T, H, W]$ and audio spectrogram latents $[B, C, F, T]$, flattening temporal vs spatial dimensions into sequence lengths for Transformer attention blocks requires permuting to $[B, T, H, W, C]$ before flattening to $[B, (T \cdot H \cdot W), C]$. If `contiguous()` is omitted or if dimensions are swapped incorrectly:
+- PyTorch does not fail at runtime if the total element count matches.
+- Frames silently blend spatial rows with temporal steps, generating video outputs that manifest as horizontal static noise, scrambled geometric textures, or scrambled high-frequency audio squeals that evade automated unit-testing pipelines without numerical shape assertions.
+
+**WHEN TO APPLY**:
+All tensor manipulation layers, VAE spatial-temporal encoders/decoders, and DiT patch embedding layers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def patchify_video_latents(
+    latents: torch.Tensor,
+    patch_size_t: int = 1,
+    patch_size_h: int = 2,
+    patch_size_w: int = 2
+) -> tuple[torch.Tensor, tuple[int, int, int]]:
+    """
+    Packs a 5D video latent tensor [B, C, T, H, W] into a sequence of flattened patches
+    [B, N_tokens, Patch_Dim] with explicit shape validation and memory contiguity.
+    """
+    assert latents.ndim == 5, f"Expected 5D tensor (B, C, T, H, W), got {latents.shape}"
+    B, C, T, H, W = latents.shape
+    
+    assert T % patch_size_t == 0, f"Temporal dimension {T} not divisible by patch_size_t {patch_size_t}"
+    assert H % patch_size_h == 0, f"Height {H} not divisible by patch_size_h {patch_size_h}"
+    assert W % patch_size_w == 0, f"Width {W} not divisible by patch_size_w {patch_size_w}"
+
+    num_patches_t = T // patch_size_t
+    num_patches_h = H // patch_size_h
+    num_patches_w = W // patch_size_w
+    patch_dim = C * patch_size_t * patch_size_h * patch_size_w
+
+    # Step-by-step unflattening with strictly named structural coordinates
+    x = latents.view(
+        B, C, 
+        num_patches_t, patch_size_t, 
+        num_patches_h, patch_size_h, 
+        num_patches_w, patch_size_w
+    )
+    
+    # Permute to isolate tokens: [B, num_patches_t, num_patches_h, num_patches_w, C, patch_t, patch_h, patch_w]
+    x = x.permute(0, 2, 4, 6, 1, 3, 5, 7).contiguous()
+    
+    # Flatten sequence and patch dimensions separately
+    num_tokens = num_patches_t * num_patches_h * num_patches_w
+    tokens = x.view(B, num_tokens, patch_dim)
+    
+    return tokens, (num_patches_t, num_patches_h, num_patches_w)
+
+def unpatchify_video_latents(
+    tokens: torch.Tensor,
+    grid_coords: tuple[int, int, int],
+    C: int,
+    patch_size_t: int = 1,
+    patch_size_h: int = 2,
+    patch_size_w: int = 2
+) -> torch.Tensor:
+    """
+    Invert patchification exactly preserving spatial-temporal structural invariants.
+    """
+    B, N, D = tokens.shape
+    nT, nH, nW = grid_coords
+    assert N == nT * nH * nW, f"Token length {N} does not match grid dimensions {nT}x{nH}x{nW}"
+    expected_dim = C * patch_size_t * patch_size_h * patch_size_w
+    assert D == expected_dim, f"Token dimension {D} does not match expected {expected_dim}"
+
+    # Reshape back to intermediate permuted layout
+    x = tokens.view(B, nT, nH, nW, C, patch_size_t, patch_size_h, patch_size_w)
+    # Invert permutation: [B, C, nT, patch_t, nH, patch_h, nW, patch_w]
+    x = x.permute(0, 4, 1, 5, 2, 6, 3, 7).contiguous()
+    # Restore original 5D tensor
+    latents = x.view(B, C, nT * patch_size_t, nH * patch_size_h, nW * patch_size_w)
+    return latents
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Naive reshaping assuming flatten order preserves 5D structure
+def bad_patchify(latents):
+    B, C, T, H, W = latents.shape
+    # SILENT CORRUPTION: Collapses C, T, H, W without grouping patches!
+    # Reconstructing from this yields scrambled static frames.
+    return latents.reshape(B, T * (H // 2) * (W // 2), -1)
+```
+
+**VERIFICATION METHOD**:
+Generate a structured coordinate meshgrid tensor where element $(c, t, y, x) = 1000t + 100y + x$. Run `patchify` followed by `unpatchify`. Assert `torch.equal(latents, reconstructed)` with exact bitwise matching (`torch.all(latents == reconstructed)`).
+
+---
+
+
+---
+
+## 14955. Hierarchical Recursive Worker Slot Yielding (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Hierarchical Recursive Worker Slot Yielding",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "54543f75",
+  "license": "MIT",
+  "extracted_at": "2026-12-19T09:17:00.736Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `54543f75`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an orchestration engine executes nested, hierarchical, or recursive workflows bound by a finite thread pool or bounded worker budget, a parent worker **MUST** release its allocated pool concurrency slot or yield its execution token *before* issuing blocking acquisition calls (`AddWithContext` / `Acquire`) for child tasks. The parent **MUST NOT** hold an active concurrency budget lease while synchronously waiting for its child goroutines to finish.
+
+**WHY**:
+If the concurrency limit is $N$ and a workflow tree spawns sub-tasks when matching conditions are met, having $N$ concurrent parent steps block while waiting to acquire slots for their subtemplates depletes the entire worker pool. The children can never acquire a slot because the parents are holding them all while waiting on the children. This causes an unrecoverable engine-wide deadlock (Issue #8074).
+
+**WHEN TO APPLY**:
+Any language (Go, Rust, Java, C#) implementing recursive or nested DAG execution, task tree processing, or sub-pipeline orchestration bounded by a semaphore, channel bucket, or `AdaptiveWaitGroup`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package worker
+
+import (
+	"context"
+	"sync"
+	"sync/atomic"
+)
+
+type Limiter interface {
+	AddWithContext(ctx context.Context) error
+	Done()
+}
+
+type Step struct {
+	Children []*Step
+	Action   func(ctx context.Context) (bool, error)
+}
+
+// slotRelease wraps Limiter.Done with sync.Once to guarantee idempotent release
+func slotRelease(limiter Limiter) func() {
+	var once sync.Once
+	return func() {
+		once.Do(limiter.Done)
+	}
+}
+
+func ExecuteStep(
+	ctx context.Context,
+	step *Step,
+	limiter Limiter,
+	treeWg *sync.WaitGroup,
+	releaseParentSlot func(),
+) error {
+	matched, err := step.Action(ctx)
+	if err != nil {
+		return err
+	}
+
+	if matched && len(step.Children) > 0 {
+		// CRITICAL INVARIANT: Release parent worker slot BEFORE child acquisition
+		// This prevents pool exhaustion deadlocks when tree depth >= pool size.
+		if releaseParentSlot != nil {
+			releaseParentSlot()
+		}
+
+		for _, child := range step.Children {
+			if err := limiter.AddWithContext(ctx); err != nil {
+				return err
+			}
+			treeWg.Add(1)
+
+			go func(c *Step) {
+				defer treeWg.Done()
+				childRelease := slotRelease(limiter)
+				defer childRelease()
+
+				_ = ExecuteStep(ctx, c, limiter, treeWg, childRelease)
+			}(child)
+		}
+	}
+	return nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Holding parent slot while blocking on child slot acquisition
+func BadExecuteStep(ctx context.Context, step *Step, limiter Limiter, wg *sync.WaitGroup) {
+	matched, _ := step.Action(ctx)
+	if matched {
+		for _, child := range step.Children {
+			// DEADLOCK HAZARD: If all limiter slots are consumed by parent tasks,
+			// this call blocks forever. The children never start, and parents never finish.
+			limiter.AddWithContext(ctx) 
+			go func(c *Step) {
+				defer limiter.Done()
+				BadExecuteStep(ctx, c, limiter, wg)
+			}(child)
+		}
+	}
+}
+```
+
+**VERIFICATION METHOD**:
+Execute an integration test with `limiter.Size = 2` and a 3-tier deep workflow chain where each step triggers at least 2 children. The test must complete within a strict timeout (e.g., 5 seconds) without hanging:
+```go
+func TestWorkflowNestedDeadlock(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	// Initialize tree depth 5 with concurrency pool size 2
+	// Verify ExecuteStep finishes cleanly without timeout expiration
+}
+```
+
+---
+
+
+---
+
+## 14956. Stream-Bounded Zero-Disk Decompression Pipeline (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Stream-Bounded Zero-Disk Decompression Pipeline",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "54543f75",
+  "license": "MIT",
+  "extracted_at": "2026-12-19T09:17:01.494Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `54543f75`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When parsing, inspecting, or matching untrusted compressed archive streams (ZIP, TAR, GZ, BZ2, XZ), the engine **MUST NOT** buffer the uncompressed stream to a temporary file or consume it using unbounded readers (`io.Copy`, `io.ReadAll`). The engine **MUST** wrap the raw decompression reader in an `io.LimitReader` directly streaming into pattern matchers, and **MUST** capture and report partial matches even if the trailing archive stream terminates with an `io.ErrUnexpectedEOF` or corrupted checksum footer.
+
+**WHY**:
+Writing decompressed content to temporary files exposes the application to:
+1. Decompression bombs (Zip Bombs) that exhaust disk capacity or inode pools.
+2. Inability to execute in read-only filesystems or environments with missing/invalid `TMPDIR` allocations.
+3. Leaked file descriptors and uncleaned temporary files on unhandled error paths or panics.
+4. Total loss of valid security findings when an archive has a malformed or corrupted trailer (e.g., CRC32/ISIZE mismatch) positioned after the payload matches.
+
+**WHEN TO APPLY**:
+Any static/file analysis protocol, DAST engine, or payload parser inspecting archives uploaded by untrusted sources or stored across remote endpoints.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package fileutils
+
+import (
+	"errors"
+	"io"
+)
+
+type CountingReader struct {
+	Reader io.Reader
+	BytesRead int64
+}
+
+func (c *CountingReader) Read(p []byte) (int, error) {
+	n, err := c.Reader.Read(p)
+	c.BytesRead += int64(n)
+	return n, err
+}
+
+type ScanResult struct {
+	Matches []string
+	BytesProcessed int64
+}
+
+// StreamAndMatchBounded directly streams decompressed bytes under strict limits
+func StreamAndMatchBounded(
+	decompressor io.ReadCloser,
+	maxSizeBytes int64,
+	matchFn func(r io.Reader) ([]string, error),
+) (*ScanResult, error, error) {
+	defer decompressor.Close()
+
+	var streamReader io.Reader = decompressor
+	if maxSizeBytes >= 0 {
+		streamReader = io.LimitReader(decompressor, maxSizeBytes)
+	}
+
+	counter := &CountingReader{Reader: streamReader}
+	matches, evalErr := matchFn(counter)
+
+	// Distinguish between critical matching errors and partial read terminations
+	var readErr error
+	if evalErr != nil && !errors.Is(evalErr, io.EOF) {
+		readErr = evalErr
+	}
+
+	result := &ScanResult{
+		Matches: matches,
+		BytesProcessed: counter.BytesRead,
+	}
+
+	// Invariant: Return partial matches even if readErr is non-nil,
+	// but bubble readErr so caller can increment failure metrics.
+	return result, readErr, nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Decompressing to temporary disk without bounding before scanning
+func BadDecompressAndScan(rawReader io.Reader) error {
+	tmp, err := os.CreateTemp("", "scan-*")
+	if err != nil { return err }
+	defer os.Remove(tmp.Name()) // PANIC or LEAK risk on failure
+
+	// VULNERABILITY: Unbounded copy decompresses Zip Bombs to completion!
+	// Will fill entire disk volume and crash the host process.
+	_, err = io.Copy(tmp, rawReader)
+	if err != nil {
+		return err // Discards partial data, exits on trailer error
+	}
+	tmp.Seek(0, 0)
+	return evaluate(tmp)
+}
+```
+
+**VERIFICATION METHOD**:
+Construct an automated test that appends 128KB of padding and a deliberately corrupted gzip footer (`footer[len-1] ^= 0xff`) after a known search token. Point `TMPDIR` to a non-existent path. Assert that the scanner successfully identifies the target token without invoking filesystem operations or aborting due to the bad footer.
+
+---
+
+
+---
+
+## 14957. Cross-Platform Atomicity Invariant for State Persistence (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Cross-Platform Atomicity Invariant for State Persistence",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "54543f75",
+  "license": "MIT",
+  "extracted_at": "2026-12-19T09:17:02.200Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `54543f75`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When persisting critical application state or configuration to disk across operating systems, state updates **MUST** use the temporary-file-write-sync-close-rename pattern inside the exact same filesystem directory as the target file. On Windows platforms, the enclosing process **MUST** hold an active mutual exclusion lock across both the state-file read and replace-rename operations to prevent file sharing violations (`ERROR_SHARING_VIOLATION`).
+
+**WHY**:
+Windows does not permit an atomic `os.Rename` or file overwrite if any other handle in the current process (or a concurrent goroutine) holds an open reader on the destination file. Furthermore, moving across different filesystem boundaries or temp directories breaks atomic directory renames on POSIX. Failing to synchronize readers and writers leads to corrupted JSON state files or unhandled OS permission errors during parallel version updates.
+
+**WHEN TO APPLY**:
+Configuration persistence, template metadata tracking, and CLI cache synchronization on multi-threaded, cross-platform environments.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package state
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sync"
+)
+
+type ConfigManager struct {
+	lock sync.Mutex
+	path string
+}
+
+func (cm *ConfigManager) AtomicUpdate(updateFn func(data []byte) ([]byte, error)) error {
+	cm.lock.Lock()
+	defer cm.lock.Unlock()
+
+	// 1. Read under lock so Windows cannot fail concurrent rename
+	data, err := os.ReadFile(cm.path)
+	if err != nil && !os.IsNotExist(err) {
+		return fmt.Errorf("read failed: %w", err)
+	}
+
+	newData, err := updateFn(data)
+	if err != nil {
+		return err
+	}
+
+	dir := filepath.Dir(cm.path)
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return fmt.Errorf("mkdir failed: %w", err)
+	}
+
+	// 2. Write temp file in the SAME directory to ensure same filesystem mount
+	temp, err := os.CreateTemp(dir, "."+filepath.Base(cm.path)+"-*")
+	if err != nil {
+		return fmt.Errorf("create temp failed: %w", err)
+	}
+	tempPath := temp.Name()
+
+	cleanup := true
+	defer func() {
+		if cleanup {
+			_ = temp.Close()
+			_ = os.Remove(tempPath)
+		}
+	}()
+
+	if err := temp.Chmod(0o600); err != nil {
+		return err
+	}
+	if _, err := temp.Write(newData); err != nil {
+		return err
+	}
+	if err := temp.Sync(); err != nil {
+		return err
+	}
+	// 3. Must CLOSE handle before renaming on Windows
+	if err := temp.Close(); err != nil {
+		return err
+	}
+
+	// 4. Atomic replacement
+	if err := os.Rename(tempPath, cm.path); err != nil {
+		return fmt.Errorf("atomic rename failed: %w", err)
+	}
+
+	cleanup = false
+	return nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Creating temp file in default os.TempDir and direct rename
+func BadSaveState(targetPath string, data []byte) error {
+	// FAILS across volume boundaries (e.g. /tmp on tmpfs vs /home on ext4)
+	tmp, _ := os.CreateTemp("", "state-*") 
+	tmp.Write(data)
+	// FAILS ON WINDOWS: Target may be held open by concurrent ReadFile
+	return os.Rename(tmp.Name(), targetPath) 
+}
+```
+
+**VERIFICATION METHOD**:
+Run high-concurrency race tests on a Windows CI runner (`windows-latest`) spawning 50 goroutines simultaneously reading and writing to the state file:
+```bash
+go test -v -race -run TestConcurrentStatePersistence ./pkg/catalog/config/...
+```
+
+---

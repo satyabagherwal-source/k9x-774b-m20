@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T09:01:27.223Z",
+  "updated_at": "2026-12-19T09:17:35.998Z",
   "stats": {
-    "total_discovered": 20385,
-    "approved_pending_harvest": 19396,
+    "total_discovered": 20386,
+    "approved_pending_harvest": 19397,
     "harvested_count": 0,
     "rejected_count": 989,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19357,
+      "COMMUNITY_AND_EXPERT": 19358,
       "OFFICIAL_DOCUMENTATION": 595,
       "STANDARDS_AND_SPECIFICATIONS": 243,
       "ENGINEERING_BLOGS": 12,
@@ -441577,6 +441577,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
         "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-A33937E5750A": {
+      "id": "SRC-A33937E5750A",
+      "url": "https://api.minimax.io/v2/tasks/%7Btask_id",
+      "title": "https://api.minimax.io/v2/tasks/%7Btask_id",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T09:17:35.998Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
+        "fileName": "hf-minimaxai-minimax-h3-learnings.md"
       }
     }
   }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T09:01:26.726Z",
+  "updated_at": "2026-12-19T09:18:18.223Z",
   "statistics": {
-    "total_nodes": 1098,
+    "total_nodes": 1100,
     "total_edges": 387,
     "domain_distribution": {
       "D": 532,
       "M": 1,
-      "H": 289,
+      "H": 291,
       "J": 36,
       "K": 96,
       "L": 31,
@@ -24471,6 +24471,50 @@
       ],
       "created_at": "2026-12-19T09:01:26.726Z",
       "updated_at": "2026-12-19T09:01:26.726Z"
+    },
+    "DOM-H-5FA09476": {
+      "id": "DOM-H-5FA09476",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "VRAM Exhaustion via Temporal VAE Decoding Memory Spike (BUG-H3-02)",
+      "summary": "Attempting monolithic 3D convolution over large temporal frame sequences instead of causal overlapping temporal slice tiling with linear ble -> High-resolution temporal 3D VAE decoders must enforce temporal and spatial window tiling with overlapping blend weights to ensure $\\mathcal{",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-minimaxai-minimax-h3/hf-minimaxai-minimax-h3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T09:17:08.002Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-minimaxai-minimax-h3)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-19T09:17:35.844Z",
+      "updated_at": "2026-12-19T09:17:35.844Z"
+    },
+    "DOM-H-D16A2EBA": {
+      "id": "DOM-H-D16A2EBA",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Archive Decompressor Unbounded Temp-File Exhaustion (BUG-FILE-01)",
+      "summary": "Unbounded staging to disk instead of direct bounded memory streaming, coupled with inappropriate panic calls on non-critical cleanup paths a -> Streaming pipelines must handle data inline using `io.LimitReader`. When an uncompressed stream fails at the boundary, partial findings must",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://projectdiscovery-nuclei/projectdiscovery-nuclei-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T09:17:40.025Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (projectdiscovery-nuclei)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-19T09:18:18.223Z",
+      "updated_at": "2026-12-19T09:18:18.223Z"
     }
   },
   "edges": [

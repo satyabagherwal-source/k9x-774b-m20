@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-QJ4G",
-    "timestamp": "2026-12-17T15:27:22.192Z",
-    "repository": "k3s-io/k3s",
-    "learningId": "learn-github-k3s-io-k3s",
-    "contentHash": "fd571d47cdafe6da79ccc8ee9096be7a8b35f00d3a3a748012e87697a6238616",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-9FAU",
-    "timestamp": "2026-12-17T15:42:03.702Z",
-    "repository": "Reson8/Rumble-2-Flash",
-    "learningId": "learn-huggingface-reson8-rumble-2-flash",
-    "contentHash": "c2106ff5c6f42b36c65e22bcc0ae017766588526298b8e05bce6cde1abb5b20e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-9Q1L",
-    "timestamp": "2026-12-17T15:42:17.625Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "ef6f1f260ca6615b2568b3b172d23228730327b8cf1d713bcca17f610cb12085",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-UH9U",
     "timestamp": "2026-12-17T15:58:26.034Z",
     "repository": "RadixArk/DaisyRose-27B",
@@ -7490,6 +7445,51 @@
     "repository": "black-forest-labs/FLUX.1-schnell",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
     "contentHash": "9a03fbd5ed0214d571f72e036d1a45c570c6da54f7dda39fea22bb1157b9818f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-CX6G",
+    "timestamp": "2026-12-19T09:16:12.664Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "0b7b4cdb3fa0cf3ef8ba8d9fde2d982dba7454af742321552c859673a57e06d5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-DPY7",
+    "timestamp": "2026-12-19T09:16:49.951Z",
+    "repository": "MiniMaxAI/MiniMax-H3",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3",
+    "contentHash": "a807b75ede2eba8f2110a95f5e33e90173055fc7f60d0fbe0eca1590865dce8f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-E032",
+    "timestamp": "2026-12-19T09:17:03.086Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "7b8db2cb4827aaf86ace28efb047cd72964c25fae02fb735a77406faf9d651b3",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

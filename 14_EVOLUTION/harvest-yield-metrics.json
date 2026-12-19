@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T08:59:03.136Z",
-  "total_cycles_completed": 19079,
-  "total_learnings_persisted": 19079,
-  "total_rules_promoted": 16172,
+  "last_updated": "2026-12-19T09:17:03.096Z",
+  "total_cycles_completed": 19082,
+  "total_learnings_persisted": 19082,
+  "total_rules_promoted": 16181,
   "history": [
-    {
-      "timestamp": "2026-12-18T17:40:20.549Z",
-      "repository": "open-policy-agent/opa",
-      "learningId": "learn-github-open-policy-agent-opa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T17:43:24.186Z",
-      "repository": "ukisai/Swift-Qwen4-35B-A3B",
-      "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T18:05:08.911Z",
-      "repository": "thinkingmachines/Inkling-2-Mini-Base",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T18:05:19.797Z",
       "repository": "kubeshark/kubeshark",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-19T08:59:03.136Z",
       "repository": "black-forest-labs/FLUX.1-schnell",
       "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T09:16:12.674Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T09:16:49.960Z",
+      "repository": "MiniMaxAI/MiniMax-H3",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T09:17:03.096Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

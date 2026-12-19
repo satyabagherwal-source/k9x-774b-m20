@@ -20330,3 +20330,8 @@ Every entry in this ledger must capture:
 | `learn-dom-b-c359a14d` | `project://hf-black-forest-labs-flux.1-schnell` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | 2026-12-19T08:59:41.796Z |
 | `learn-dom-k-9386cdbd` | `project://argoproj-argo-events` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md` | 2026-12-19T09:00:28.808Z |
 | `learn-dom-l-b784f369` | `project://argoproj-argo-events` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md` | 2026-12-19T09:01:26.731Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `ad8eb220` | Multi-dimensional audit evidence | 2026-12-19T09:16:12.669Z |
+| `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-19T09:16:49.955Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `54543f75` | Multi-dimensional audit evidence | 2026-12-19T09:17:03.091Z |
+| `learn-dom-h-5fa09476` | `project://hf-minimaxai-minimax-h3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | 2026-12-19T09:17:35.851Z |
+| `learn-dom-h-d16a2eba` | `project://projectdiscovery-nuclei` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-19T09:18:18.227Z |

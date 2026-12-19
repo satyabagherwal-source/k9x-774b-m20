@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T09:01:35.044Z",
+  "last_updated": "2026-12-19T09:18:22.574Z",
   "directives": [
     {
       "id": "CD-001",
@@ -167438,6 +167438,92 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D919CC-engineering-pattern-unix-fd-remapping-bo.md",
       "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-FOSS",
+      "directive_title": "Disjoint Range-Coalesced Prefetching for Remote Cold Lookups",
+      "source_repo": "starrocks-starrocks-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FOSS-disjoint-range-coalesced-prefetching-for-remote-cold-lookups.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FOST",
+      "directive_title": "Deferral and Callback-Synchronized Secondary Index Memory Accounting",
+      "source_repo": "starrocks-starrocks-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FOST-deferral-and-callback-synchronized-secondary-index-memory-accounting.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FML2",
+      "directive_title": "Hierarchical Recursive Worker Slot Yielding",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FML2-hierarchical-recursive-worker-slot-yielding.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FML3",
+      "directive_title": "Cross-Platform Atomicity Invariant for State Persistence",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FML3-cross-platform-atomicity-invariant-for-state-persistence.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-EPWU",
+      "directive_title": "Guarded Asynchronous Polling with Monotonic Time & Jittered Backoff",
+      "source_repo": "hf-minimaxai-minimax-h3-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EPWU-guarded-asynchronous-polling-with-monotonic-time-jittered-backoff.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EPWV",
+      "directive_title": "Spatial-Temporal Latent Tensor Dimension Non-Permutation Invariant",
+      "source_repo": "hf-minimaxai-minimax-h3-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EPWV-spatial-temporal-latent-tensor-dimension-non-permutation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-993922",
+      "directive_title": "Workflow Subtemplate Execution Pool Starvation (BUG-WORKFLOW-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "projectdiscovery-nuclei",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-993922-workflow-subtemplate-execution-pool-star.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-FML3",
+      "directive_title": "Stream-Bounded Zero-Disk Decompression Pipeline",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FML3-stream-bounded-zero-disk-decompression-pipeline.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
     }
   ]
 }

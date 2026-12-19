@@ -20297,3 +20297,8 @@
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T08:59:41.796Z` | `hf-black-forest-labs-flux.1-schnell` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-C359A14D` [Domain B] | Yes (`895511f3...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T09:00:28.808Z` | `argoproj-argo-events` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-9386CDBD` [Domain K] | Yes (`da7017f3...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T09:01:26.731Z` | `argoproj-argo-events` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-B784F369` [Domain L] | Yes (`1e209603...`) |
+| `CYCLE-20261219-CX6G` | `2026-12-19T09:16:12.664Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14949, Rule 14950, Rule 14951` | Yes (`0b7b4cdb...`) |
+| `CYCLE-20261219-DPY7` | `2026-12-19T09:16:49.951Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14952, Rule 14953, Rule 14954` | Yes (`a807b75e...`) |
+| `CYCLE-20261219-E032` | `2026-12-19T09:17:03.086Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14955, Rule 14956, Rule 14957` | Yes (`7b8db2cb...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T09:17:35.851Z` | `hf-minimaxai-minimax-h3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5FA09476` [Domain H] | Yes (`e5f15b1e...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T09:18:18.227Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D16A2EBA` [Domain H] | Yes (`3914eeda...`) |
