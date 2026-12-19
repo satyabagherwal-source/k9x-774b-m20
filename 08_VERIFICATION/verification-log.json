@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-L9WR",
-    "timestamp": "2026-12-17T08:51:22.347Z",
-    "repository": "crate-ci/typos",
-    "learningId": "learn-github-crate-ci-typos",
-    "contentHash": "b28edab7c5e09366dfcf36a1b6fdf33b348771d6e417c1f40c0233f626f00e8b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-GDJG",
-    "timestamp": "2026-12-17T09:15:33.388Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-    "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
-    "contentHash": "cc9dd3dd728b79d2033ccd1ed04a3fe050f067ec43b8f46d6237ab5fc0593a6a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-GEFX",
     "timestamp": "2026-12-17T09:15:34.557Z",
     "repository": "Sandflow/dust-research-v1-9b",
@@ -7490,6 +7460,36 @@
     "repository": "vespa-engine/vespa",
     "learningId": "learn-github-vespa-engine-vespa",
     "contentHash": "2457b4c9e488607a394f487a101d09b54193c2b9ea69360433bf5b9c005276ac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-6O8U",
+    "timestamp": "2026-12-19T04:31:24.990Z",
+    "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+    "contentHash": "5b3d49b4af7187e680941d25b9905682552c8e42a517c000ca5d829a1124de68",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-6PUG",
+    "timestamp": "2026-12-19T04:31:27.064Z",
+    "repository": "atanunq/viu",
+    "learningId": "learn-github-atanunq-viu",
+    "contentHash": "9ecc882abd5861c5be94b743ce5bac2062252a8996ca47399d8f20f801c0bc4f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

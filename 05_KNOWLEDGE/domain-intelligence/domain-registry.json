@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T04:17:08.131Z",
-  "total_records": 4421,
+  "last_updated": "2026-12-19T04:31:40.751Z",
+  "total_records": 4423,
   "domains": {
     "A": {
       "total": 51,
@@ -1792,7 +1792,7 @@
       ]
     },
     "G": {
-      "total": 673,
+      "total": 675,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2466,7 +2466,9 @@
         "domain_intelligence-architecture-intelligence-sliderforthewin-looped-qwen4-35b-a3b-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learnings-core",
         "domain_intelligence-architecture-intelligence-blackfrost-ai-cyber-frost-35b-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-core-invari"
+        "domain_intelligence-architecture-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-core-invari",
+        "domain_intelligence-architecture-intelligence-atanunq-viu-core-invariants",
+        "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants"
       ]
     },
     "H": {
@@ -12243,8 +12245,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-research-knowledge-intelligence-i.md",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-      "content_hash": "33c45ce3847f62b449dd65c7550226c448af97167142bb3789d9e4fab07b1f8e",
-      "created_at": "2026-12-13T16:38:11.978Z"
+      "content_hash": "921ce544853fca59af4ced6d9e54022fad42eb8645fa68cc405fd8920c84f3ec",
+      "created_at": "2026-12-19T04:31:25.487Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants",
@@ -12330,8 +12332,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-learnings-research-knowledge-inte.md",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings",
-      "content_hash": "181a7ba80708a27f5e64d6a8f2d35257fe57f207f867f590c6b092ede1c7ada1",
-      "created_at": "2026-12-13T16:38:27.672Z"
+      "content_hash": "e0a6558c3d54df1bf4ab7e8a546b78f819d7a821b33cdd6ffaadec7f9ef98a2c",
+      "created_at": "2026-12-19T04:31:38.850Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants",
@@ -33517,8 +33519,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c0d0f42e61fbbf9f546f31a0aeeaa0f5df27bca2598d0da92e576deac5799329",
-      "created_at": "2026-12-19T03:34:51.671Z"
+      "content_hash": "3243949c6e66bdebd5d44a0be2479bee47efe85c747a9d8433348a633f01a431",
+      "created_at": "2026-12-19T04:31:40.751Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -79153,6 +79155,24 @@
       "repository": "mariadb-server-learnings",
       "content_hash": "828145128480f74ab4f6b11ba728d5afba95354861985b98948618d8d8c52fd1",
       "created_at": "2026-12-19T04:02:44.798Z"
+    },
+    "domain_intelligence-architecture-intelligence-atanunq-viu-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-atanunq-viu-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: atanunq/viu Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-atanunq-viu-architecture-intelligence-atanunq-viu-core-invariants.md",
+      "repository": "atanunq/viu",
+      "content_hash": "c33fa6f49fdf095e4851c98749d2e907437f1e7767fb9daf3b9d59ee4c3bddb9",
+      "created_at": "2026-12-19T04:31:28.015Z"
+    },
+    "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: atanunq-viu-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-atanunq-viu-learnings-architecture-intelligence-atanunq-viu-learnings-core-invar.md",
+      "repository": "atanunq-viu-learnings",
+      "content_hash": "998e73632e2ee2c76df0dacf8052c7c44a319effa59fbf21ea010742e764b3ec",
+      "created_at": "2026-12-19T04:31:37.539Z"
     }
   }
 }

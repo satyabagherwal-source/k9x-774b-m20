@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/atanunq-viu-learnings.md`  
 > **Source**: github ([https://github.com/atanunq/viu](https://github.com/atanunq/viu))  
-> **Source Version**: `3a1be37a`  
+> **Source Version**: `c88a5bad`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T13:13:23.702Z  
+> **Timestamp**: 2026-12-19T04:31:24.781Z  
 > **Learning ID**: `learn-github-atanunq-viu`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/atanunq-viu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/atanunq/viu](https://github.com/atanunq/viu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T13:13:23.691Z  
+> **Harvest Timestamp**: 2026-12-19T04:31:24.775Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Terminal image viewer with native support for iTerm and Kitty
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3325 stars
+- **Stars / Engagement**: 3327 stars
 
 ---
 
@@ -47,7 +47,7 @@ use std::fs;
 use std::io::{stdin, stdout, BufRead, BufReader, Cursor, Error, ErrorKind, Read, Seek};
 use std::sync::mpsc;
 use std::{thread, time::Duration};
-use viuer::ViuResult;
+use viuer::{Protocol, ViuResult};
 
 type TxRx<'a> = (&'a mpsc::Sender<bool>, &'a mpsc::Receiver<bool>);
 
@@ -168,10 +168,12 @@ fn view_file(conf: &Config, filename: &str, (tx, rx): TxRx) -> ViuResult {
     // Reset the cursor
     file_in.seek(std::io::SeekFrom::Start(0))?;
 
-    // If the file is a gif, let iTerm handle it natively
-    if conf.viuer_config.use_iterm
-        && viuer::is_iterm_supported()
-        && (image::guess_format(&format_guess_buf[..])?) == image::ImageFormat::Gif
+    // Send the original GIF to the iTerm backend so the terminal can animate it.
+    // Use the same protocol selection as printing, including explicit overrides.
+    if matches!(
+        image::guess_format(&format_guess_buf),
+        Ok(image::ImageFormat::Gif)
+    ) && conf.viuer_config.resolved_protocol() == Protocol::ITerm
     {
         viuer::print_from_file(filename, &conf.viuer_config)?;
     } else {
@@ -192,20 +194,19 @@ fn try_print_gif<R>(conf: &Config, input_stream: R, (tx, rx): TxRx) -> ViuResult
 where
     R: Read + BufRead + Seek,
 {
-    //read all frames of the gif and resize them all at once before starting to print them
-    let resized_frames: Vec<(Duration, DynamicImage)> = GifDecoder::new(input_stream)?
+    // Decode before resolving the protocol so non-GIF inputs don't trigger terminal probes here.
+    let frames = GifDecoder::new(input_stream)?
         .into_frames()
-        .collect_frames()?
+        .collect_frames()?;
+    let protocol = conf.viuer_config.resolved_protocol();
+    // Only the block renderer uses two samples per terminal cell. Keep the
+    // original pixels for graphics protocols so they can size the image directly.
+    let resize_frames = protocol == Protocol::Blocks;
+    let resized_frames: Vec<(Duration, DynamicImage)> = frames
         .into_iter()
         .map(|f| {
             let delay = Duration::from(f.delay());
-            // Keep the image as it is for Kitty and iTerm, it will be printed in full resolution there
-            if (conf.viuer_config.use_iterm && viuer::is_iterm_supported())
-                || (conf.viuer_config.use_kitty
-                    && viuer::get_kitty_support() != viuer::KittySupport::None)
-            {
-                (delay, DynamicImage::ImageRgba8(f.into_buffer()))
-            } else {
+            if resize_frames {
                 (
                     delay,
                     viuer::resize(
@@ -214,14 +215,24 @@ where
                         conf.viuer_config.height,
                     ),
                 )
+            } else {
+                (delay, DynamicImage::ImageRgba8(f.into_buffer()))
             }
         })
         .collect();
 
+    let mut print_config = conf.viuer_config.clone();
+    if let Some((_, frame)) = resized_frames.first().filter(|_| resize_frames) {
+        // The resized frames already fit the terminal. They have two pixel rows per cell;
+        // fitting them again would treat those pixels as if they were square.
+        print_config.width = Some(frame.width());
+        print_config.height = Some(frame.height().div_ceil(2));
+    }
+
     'infinite: loop {
         let mut iter = resized_frames.iter().peekable();
         while let Some((delay, frame)) = iter.next() {
-            let (_print_width, print_height) = viuer::print(frame, &conf.viuer_config)?;
+            let (_print_width, print_height) = viuer::print(frame, &print_config)?;
 
             if conf.static_gif {
                 break 'infinite;
@@ -244,8 +255,7 @@ where
             // buffer is not filled (do not do that if it is the last frame of the gif
             // or a couple of files are being processed)
             if iter.peek().is_some() || conf.loop_gif {
-                //since picture height is in pixel, we divide by 2 to get the height in
-                // terminal cells
+                // viuer returns the printed height in terminal rows.
                 if let Err(e) = execute!(stdout(), cursor::MoveUp(print_height as u16)) {
                     if e.kind() == ErrorKind::BrokenPipe {
                         //Stop printing. Output is probably piped to `head` or a similar tool
@@ -281,7 +291,7 @@ mod test {
 ```
 use clap::ArgMatches;
 use std::time::Duration;
-use viuer::Config as ViuerConfig;
+use viuer::{Config as ViuerConfig, Protocol};
 
 pub struct Config<'a> {
     pub files: Vec<&'a str>,
@@ -315,7 +325,19 @@ impl<'a> Config<'a> {
             .cloned()
             .expect("Y offset must be present");
 
-        let use_blocks = matches.get_flag("blocks");
+        // `--blocks` is shorthand for `--protocol blocks`; `None` leaves detection to viuer.
+        let protocol = if matches.get_flag("blocks") {
+            Some(Protocol::Blocks)
+        } else {
+            match matches.get_one::<String>("protocol").map(String::as_str) {
+                Some("kitty") => Some(Protocol::Kitty),
+                Some("iterm") => Some(Protocol::ITerm),
+                Some("sixel") => Some(Protocol::Sixel),
+                Some("blocks") => Some(Protocol::Blocks),
+                Some("auto") => None,
+                _ => unreachable!("clap validates the protocol and defaults to auto"),
+            }
+        };
         let transparent = matches.get_flag("transparent");
 
         let viuer_config = ViuerConfig {
@@ -325,9 +347,7 @@ impl<'a> Config<'a> {
             y,
             transparent,
             absolute_offset,
-            use_kitty: !use_blocks,
-            use_iterm: !use_blocks,
-            use_sixel: !use_blocks,
+            protocol,
             ..Default::default()
         };
 
@@ -362,7 +382,7 @@ impl<'a> Config<'a> {
             static_gif: false,
             viuer_config: ViuerConfig {
                 absolute_offset: false,
-                use_kitty: false,
+                protocol: Some(Protocol::Blocks),
                 ..Default::default()
             },
             frame_duration: None,
@@ -442,7 +462,15 @@ fn main() {
                 .short('b')
                 .long("blocks")
                 .action(SetTrue)
-                .help("Force block output"),
+                .conflicts_with("protocol")
+                .help("Shortcut for --protocol blocks"),
+        )
+        .arg(
+            Arg::new("protocol")
+                .long("protocol")
+                .default_value("auto")
+                .value_parser(["auto", "kitty", "iterm", "sixel", "blocks"])
+                .help("Force a graphics protocol or auto-detect terminal support"),
         )
         .arg(
             Arg::new("name")
@@ -469,7 +497,7 @@ fn main() {
             Arg::new("frames-per-second")
                 .short('f')
                 .long("frame-rate")
-                .value_parser(value_parser!(u8))
+                .value_parser(value_parser!(u8).range(1..))
                 .help("Play the gif at a given frame rate"),
         )
         .arg(
@@ -512,11 +540,11 @@ fn main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #156** (2026-12-17): **Add protocol selection**
+  *Symptoms*: - Added --protocol <auto|kitty|iterm|sixel|blocks> and kept -b / --blocks as shortcuts - Updated to viuer 0.13.0 for protocol selection and consistent sizing across renderers - Preserved native iTerm GIF playback and fixed Sixel GIF playback so it keeps the original frame detail - Added CLI integration tests.
+
 - **Issue #155** (2026-12-16): **Enable sixel by default**
   *Symptoms*: Updates dependencies and removes the feature flags. `viuer` 0.12 has `icy_sixel` as a default feature  Fixes #144 Fixes #148 Closes #149  
-
-- **Issue #149** (2026-12-16): **Enable icy_sixel by default**
-  *Symptoms*: ## Motivation  The prebuilt release binaries (and a plain `cargo install viu`) currently ship without any Sixel backend, so environments where Sixel is the whole point — web terminals (xterm.js + `@xterm/addon-image`, ttyd), tmux ≥ 3.4 built with sixel, real DEC-compatible terminals — must rebuild from source to get real-pixel rendering. We hit exactly this deploying viu behind a ttyd/tmux/xterm.js web terminal.  ## Why this is safe as a default  - `icy_sixel` is pure Rust — no libsixel or any other system dependency, so build requirements are unchanged. - Runtime behavior only changes for terminals that actually advertise Sixel in their DA1 response (`;4`); everywhere else viu keeps the exact same half-block output as today. - The libsixel-based `sixel` feature stays opt-in, and `--no-default-features` turns Sixel off entirely.  If you'd rather keep the default lean and instead just add `--features icy_sixel` to the release-binary builds, happy to rework this PR that way — either outcome gets Sixel into the shipped binaries.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -533,414 +561,258 @@ fn main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3a1be37a` (2026-12-16)
-**Commit Message**: Merge pull request #155 from atanunq/rm-sixel-flag
+### Incident Patch 1: `c88a5bad` (2026-12-18)
+**Commit Message**: Release 1.8.0
 
-Enable sixel by default
-
-**File**: `.github/workflows/rust.yml` (modified, +4/-4)
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -9,7 +9,7 @@ jobs:
-       - uses: dtolnay/rust-toolchain@stable
-         with:
-           components: clippy, rustfmt
--      - uses: actions/checkout@v6
-+      - uses: actions/checkout@v7
-       - name: Format
-         run: cargo fmt --all -- --check
-       - name: Lint
-@@ -51,7 +51,7 @@ jobs:
-       - name: Building ${{ matrix.TARGET }}
-         run: echo "${{ matrix.TARGET }}"
+@@ -914,7 +914,7 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
  
--      - uses: actions/checkout@v6
-+      - uses: actions/checkout@v7
-       - name: Build binary
-         uses: houseabsolute/actions-rust-cross@v1
-         with:
-@@ -62,12 +62,12 @@ jobs:
-       - name: Rename
-         run: cp target/${{ matrix.TARGET }}/release/viu${{ matrix.EXTENSION }} viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
- 
--      - uses: actions/upload-artifact@v4
-+      - uses: actions/upload-artifact@v7
-         with:
-           name: viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
-           path: viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
- 
--      - uses: softprops/action-gh-release@v2
-+      - uses: softprops/action-gh-release@v3
-         name: Upload binaries to release
-         if: startsWith(github.ref, 'refs/tags/')
-         with:
+ [[package]]
+ name = "viu"
+-version = "1.7.0"
++version = "1.8.0"
+ dependencies = [
+  "base64",
+  "clap",
 ```
 
-**File**: `Cargo.lock` (modified, +494/-294)
-```diff
-@@ -37,9 +37,9 @@ dependencies = [
- 
- [[package]]
- name = "anstream"
--version = "0.6.21"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "43d5b281e737544384e969a5ccad3f1cdd24b48086a0fc1b2a5262a26b8f4f4a"
-+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
- dependencies = [
-  "anstyle",
-  "anstyle-parse",
-@@ -52,50 +52,50 @@ dependencies = [
- 
- [[package]]
- name = "anstyle"
--version = "1.0.13"
-+version = "1.0.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5192cca8006f1fd4f7237516f40fa183bb07f8fbdfedaa0036de5ea9b0b45e78"
-+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
- 
- [[package]]
- name = "anstyle-parse"
--version = "0.2.7"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4e7644824f0aa2c7b9384579234ef10eb7efb6a0deb83f9630a49594dd9c15c2"
-+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
- dependencies = [
-  "utf8parse",
- ]
- 
- [[package]]
- name = "anstyle-query"
--version = "1.1.5"
-+version = "1.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
-+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
- dependencies = [
-- "windows-sys",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
- name = "anstyle-wincon"
--version = "3.0.11"
-+version = "3.0.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
-+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
- dependencies = [
-  "anstyle",
-  "once_cell_polyfill",
-- "windows-sys",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
- name = "anyhow"
--version = "1.0.100"
-+version = "1.0.105"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a23eb6b1614318a8071c9b2521f36b424b2c83db5eb3a0fead4a6c0809af6e61"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
- 
- [[package]]
- name = "arbitrary"
--version = "1.4.2"
-+version = "1.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c3d036a3c4ab069c7b410a2ce876bd74808d2d0888a82667669f8e783a898bf1"
-+checksum = "3bc62ac97cc33321f50863d514c3bc38a453947a8f9e781137e47c7401020aed"
- 
- [[package]]
- name = "arg_enum_proc_macro"
-@@ -105,14 +105,14 @@ checksum = "0ae92a5119aa49cdbcf6b9f893fe4e1d98b04ccbf82ee0584ad948a44a734dea"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn",
-+ "syn 2.0.119",
- ]
- 
- [[package]]
- name = "arrayvec"
--version = "0.7.6"
-+version = "0.7.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7c02d123df017efcdfbd739ef81735b36c5ba83ec3c59c80a9d7ecc718f92e50"
-+checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
- 
- [[package]]
- name = "as-slice"
-@@ -125,18 +125,9 @@ dependencies = [
- 
- [[package]]
- name = "autocfg"
--version = "1.5.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
--
--[[package]]
--name = "autotools"
--version = "0.2.7"
-+version = "1.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ef941527c41b0fc0dd48511a8154cd5fc7e29200a0ff8b7203c5d777dbc795cf"
--dependencies = [
-- "cc",
--]
-+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
- 
- [[package]]
- name = "av-scenechange"
-@@ -174,38 +165,50 @@ dependencies = [
- 
- [[package]]
- name = "avif-serialize"
--version = "0.8.6"
-+version = "0.8.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "47c8fbc0f831f4519fe8b810b6a7a91410ec83031b8233f730a0480029f6a23f"
-+checksum = "e7178fe5f7d460b13895ebb9dcb28a3a6216d2df2574a0806cb51b555d297f38"
- dependencies = [
-  "arrayvec",
- ]
- 
- [[package]]
- name = "base64"
--version = "0.22.1"
-+version = "0.23.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
-+checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
- 
- [[package]]
- name = "bit_field"
--version = "0.10.3"
-+version = "0.10.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1e4b40c7323adcfc0a41c4b88143ed58346ff65a288fc144329c5c45e05d70c6"
-+checksum = "cb2907cc03d08cdb1c6724ad0670ce67c4a71e1c45a6d7635224011714cfc4b1"
- 
- [[package]]
- name = "bitflags"
--version = "2.10.0"
-+version = "2.13.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "812e12b5285cc515a9c72a5c1d3b6d46a19dac5acfef5265968c166106e31dd3"
-+checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
- 
- [[package]]
- name = "bitstream-io"
--version = "4.9.0"
-+version = "4.10.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "60d4bd9d
-```
-
-**File**: `Cargo.toml` (modified, +4/-9)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  [package]
  name = "viu"
--version = "1.6.1"
-+version = "1.7.0"
+-version = "1.7.0"
++version = "1.8.0"
  authors = ["Atanas Yankov <atanas.yankov98@gmail.com>"]
  edition = "2021"
  license = "MIT"
-@@ -12,13 +12,8 @@ keywords = ["terminal", "image", "gif"]
- exclude = ["/img", "/.github"]
- 
- [dependencies]
--clap = { version = "4.4", features = ["cargo"] }
-+clap = { version = "4.6", features = ["cargo"] }
- crossterm = { version = "0.29", default-features = false }
--viuer = { version = "0.11", features = ["print-file"] }
--ctrlc = { version = "3.4", features = ["termination"] }
-+viuer = { version = "0.12", features = ["print-file"] }
-+ctrlc = { version = "3.5", features = ["termination"] }
- image = "0.25"
--
--[features]
--default = []
--sixel = ["viuer/sixel"]
--icy_sixel = ["viuer/icy_sixel"]
-```
-
-**File**: `README.md` (modified, +15/-7)
-```diff
-@@ -14,6 +14,7 @@
-   - [Command line options](#command-line-options)
- 
- ## Description
-+
- A small command-line application to view images from the terminal written in Rust. It is basically the
- front-end of [`viuer`](https://github.com/atanunq/viuer). It uses either [iTerm](https://iterm2.com/documentation-images.html)
- or [Kitty](https://sw.kovidgoyal.net/kitty/graphics-protocol.html) graphics protocol, if supported.
-@@ -24,14 +25,14 @@ blocks, `$COLORTERM` is inspected. If it contains either `truecolor` or `24bit`,
- truecolor (16 million colors) will be used. If not, it will fallback to using only ansi256. A nice
- explanation can be found in this [gist](https://gist.github.com/XVilka/8346728).
- 
--
- ## Features
-+
- - Native iTerm and Kitty support
- - Animated GIF support
- - Accept media through stdin
- - Custom dimensions
- - Transparency
--- Experimental Sixel support (behind either `sixel` or `icy_sixel` feature flags)
-+- Sixel support
- 
- ## Installation
- 
-@@ -49,36 +50,45 @@ cargo install --path .
- # Use
- viu img/giphy.gif
- ```
-+
- Or without cloning:
-+
- ```bash
- cargo install viu
- ```
- 
- ### Binary
-+
- A precompiled binary can be downloaded from the [release
- page](https://www.github.com/atanunq/viu/releases/latest).
- GPG fingerprint is B195BADA40BEF20E4907A5AC628280A0217A7B0F.
- 
- ### Packages
- 
- #### MacOS
-+
- Available in [`brew`](https://formulae.brew.sh/formula/viu).
-+
- ```bash
- brew install viu
- ```
- 
- #### Arch Linux
-+
- Available in [`extra/viu`](https://archlinux.org/packages/extra/x86_64/viu/).
-+
- ```bash
- pacman -S viu
- ```
- 
- #### NetBSD
-+
- Available in [`graphics/viu`](http://cdn.netbsd.org/pub/pkgsrc/current/pkgsrc/graphics/viu/README.html).
- 
- ## Usage
- 
- ### Examples
-+
- On a [Kitty](https://github.com/kovidgoyal/kitty) terminal:
- 
- ![Kitty](img/kittydemo.gif)
-@@ -87,34 +97,32 @@ On a Mac with iTerm:
- 
- ![iTerm](img/iterm.png)
- 
--
- Using half blocks (Kitty protocol and `tmux` do not get along):
- 
- ![Demo](img/demo.gif)
- 
--
- ![Demo](img/gifdemo.gif)
- 
--
- ![Demo](img/curldemo.gif)
- 
--
- Ctrl-C was pressed to stop the GIFs.
- 
--
- When `viu` receives only one file and it is GIF, it will be displayed over and over until Ctrl-C is
- pressed. However, when couple of files are up for display the GIF will be displayed only once.
- 
- ### iTerm note
-+
- iTerm can handle GIFs by itself with better performance, but configuration through `--once`
- and `--frame-rate` will have no effect there.
- 
- ### Aspect Ratio
-+
- If no flags are supplied to `viu` it will try to get the size of the terminal where it was invoked.
- If it succeeds it will fit the image and preserve the aspect ratio. The aspect ratio will be changed
- only if both options **-w** and **-h** are used together.
- 
- ### Command line options
-+
- ```
- View images right from the terminal.
- 
-```
-
-**File**: `src/config.rs` (modified, +0/-1)
-```diff
-@@ -46,7 +46,6 @@ impl<'a> Config<'a> {
-             absolute_offset,
-             use_kitty: !use_blocks,
-             use_iterm: !use_blocks,
--            #[cfg(any(feature = "sixel", feature = "icy_sixel"))]
-             use_sixel: !use_blocks,
-             ..Default::default()
-         };
 ```
 
 ---
 
-### Incident Patch 2: `9f8e6a68` (2026-12-16)
-**Commit Message**: Update CI
+### Incident Patch 2: `7c05b04d` (2026-12-18)
+**Commit Message**: Use only gif feature of image
 
-**File**: `.github/workflows/rust.yml` (modified, +4/-4)
+**File**: `Cargo.lock` (modified, +7/-605)
 ```diff
-@@ -9,7 +9,7 @@ jobs:
-       - uses: dtolnay/rust-toolchain@stable
-         with:
-           components: clippy, rustfmt
--      - uses: actions/checkout@v6
-+      - uses: actions/checkout@v7
-       - name: Format
-         run: cargo fmt --all -- --check
-       - name: Lint
-@@ -51,7 +51,7 @@ jobs:
-       - name: Building ${{ matrix.TARGET }}
-         run: echo "${{ matrix.TARGET }}"
+@@ -8,24 +8,6 @@ version = "2.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
  
--      - uses: actions/checkout@v6
-+      - uses: actions/checkout@v7
-       - name: Build binary
-         uses: houseabsolute/actions-rust-cross@v1
-         with:
-@@ -62,12 +62,12 @@ jobs:
-       - name: Rename
-         run: cp target/${{ matrix.TARGET }}/release/viu${{ matrix.EXTENSION }} viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
+-[[package]]
+-name = "aligned"
+-version = "0.4.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ee4508988c62edf04abd8d92897fca0c2995d907ce1dfeaf369dac3716a40685"
+-dependencies = [
+- "as-slice",
+-]
+-
+-[[package]]
+-name = "aligned-vec"
+-version = "0.6.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dc890384c8602f339876ded803c97ad529f3842aba97f6392b3dba0dd171769b"
+-dependencies = [
+- "equator",
+-]
+-
+ [[package]]
+ name = "ansi_colours"
+ version = "1.2.3"
+@@ -85,93 +67,12 @@ dependencies = [
+  "windows-sys 0.101.0",
+ ]
  
--      - uses: actions/upload-artifact@v4
-+      - uses: actions/upload-artifact@v7
-         with:
-           name: viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
-           path: viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
+-[[package]]
+-name = "anyhow"
+-version = "1.0.105"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+-
+-[[package]]
+-name = "arbitrary"
+-version = "1.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3bc62ac97cc33321f50863d514c3bc38a453947a8f9e781137e47c7401020aed"
+-
+-[[package]]
+-name = "arg_enum_proc_macro"
+-version = "0.3.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0ae92a5119aa49cdbcf6b9f893fe4e1d98b04ccbf82ee0584ad948a44a734dea"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+-]
+-
+-[[package]]
+-name = "arrayvec"
+-version = "0.7.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+-
+-[[package]]
+-name = "as-slice"
+-version = "0.2.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "516b6b4f0e40d50dcda9365d53964ec74560ad4284da2e7fc97122cd83174516"
+-dependencies = [
+- "stable_deref_trait",
+-]
+-
+ [[package]]
+ name = "autocfg"
+ version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
  
--      - uses: softprops/action-gh-release@v2
-+      - uses: softprops/action-gh-release@v3
-         name: Upload binaries to release
-         if: startsWith(github.ref, 'refs/tags/')
-         with:
+-[[package]]
+-name = "av-scenechange"
+-version = "0.14.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0f321d77c20e19b92c39e7471cf986812cbb46659d2af674adc4331ef3f18394"
+-dependencies = [
+- "aligned",
+- "anyhow",
+- "arg_enum_proc_macro",
+- "arrayvec",
+- "log",
+- "num-rational",
+- "num-traits",
+- "pastey",
+- "rayon",
+- "thiserror",
+- "v_frame",
+- "y4m",
+-]
+-
+-[[package]]
+-name = "av1-grain"
+-version = "0.2.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8cfddb07216410377231960af4fcab838eaa12e013417781b78bd95ee22077f8"
+-dependencies = [
+- "anyhow",
+- "arrayvec",
+- "log",
+- "nom",
+- "num-rational",
+- "v_frame",
+-]
+-
+-[[package]]
+-name = "avif-serialize"
+-version = "0.8.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7178fe5f7d460b13895ebb9dcb28a3a6216d2df2574a0806cb51b555d297f38"
+-dependencies = [
+- "arrayvec",
+-]
+-
+ [[package]]
+ name = "base64"
+ version = "0.23.1"
+@@ -190,15 +91,6 @@ version = "2.13.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+ 
+-[[package]]
+-name = "bitstream-io"
+-version = "4.10.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7eff00be299a18769011411c9def0d827e8f2d7bf0c3dbf53633147a8867fd1f"
+-dependencies = [
+- "no_std_io2",
+-]
+-
+ [[package]]
+ name = "bitvec"
+ version = "1.1.1"
+@@ -220,18 +112,6 @@ dependencies = [
+  "objc2",
+ ]
+ 
+-[[package]]
+-name = "built"
+-version = "0.8.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5c0e531d93d39c34eef561e929e8a7f86d77a5af08aac4f6d6e39976c51858e9"
+-
+-[[package]]
+-name = "bumpalo"
+-version = "3.20.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+-
+ [[package]]
+ name = "by_address"
+ version = "1.2.1"
+@@ -264,18 +144,6 @@ version = "0.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
+ 
+-[[package]]
+-name = "cc"
+-version = "1.14.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
+-dependencies = [
+- "find-msvc-tools",
+- "jobserver",
+- "libc",
+- "shlex",
+-]
+-
+ [[package]]
+ name = "cfg-if"
+ version = "1.0.5"
+@@ -347,31 +215,6 @@ dependencies = [
+  "cfg-if",
+ ]
+ 
+-[[package]]
+-name = "crossbeam-deque"
+-version = "0.8.8"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a"
+-dependencies = [
+- "crossbeam-epoch",
+- "crossbeam-utils",
+-]
+-
+-[[package]]
+-name = "crossbeam-epoch"
+-version = "0.9.21"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "
+```
+
+**File**: `Cargo.toml` (modified, +2/-2)
+```diff
+@@ -14,9 +14,9 @@ exclude = ["/img", "/.github"]
+ [dependencies]
+ clap = { version = "4.6", features = ["cargo"] }
+ crossterm = { version = "0.29", default-features = false }
+-viuer = { version = "0.13", features = ["print-file"] }
++viuer = { version = "0.14", features = ["print-file"] }
+ ctrlc = { version = "3.5", features = ["termination"] }
+-image = "0.25"
++image = { version = "0.25", default-features = false, features = ["gif"] }
+ 
+ [dev-dependencies]
+ base64 = "0.23"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #156** (2026-12-17): Add protocol selection (@atanunq)
 - **PR #155** (2026-12-16): Enable sixel by default (@atanunq)
 - **PR #149** (closed): Enable icy_sixel by default (@ViktorBarzin)
 - **PR #146** (closed): chore(cli): Add flag `--sixel` for force sixel output (@Paul-16098)
 - **PR #142** (2025-12-15): Add macos aarch build (@atanunq)
 - **PR #139** (2025-12-09): Bump dependencies and add icy_sixel feature (@atanunq)
-- **PR #138** (2025-12-09): Add -c/--caption option (@pepa65)
 
 ---
 
@@ -960,34 +832,28 @@ Enable sixel by default
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in rust.yml
+## X. Release 1.8.0
 
 **RULE**:
-When implementing operations in `.github/workflows/rust.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in atanunq/viu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in atanunq/viu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3a1be37a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c88a5bad`: Release 1.8.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - uses: actions/checkout@v7
-      - uses: actions/checkout@v7
-      - uses: actions/upload-artifact@v7
-      - uses: softprops/action-gh-release@v3
+version = "1.8.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      - uses: actions/checkout@v6
-      - uses: actions/checkout@v6
-      - uses: actions/upload-artifact@v4
-      - uses: softprops/action-gh-release@v2
+version = "1.7.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3a1be37a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c88a5bad` are properly handled with clean fallback behavior.

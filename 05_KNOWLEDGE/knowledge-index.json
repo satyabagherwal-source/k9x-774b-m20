@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T04:17:08.503Z",
+  "last_updated": "2026-12-19T04:31:41.182Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38097,
+  "total_items": 38101,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "178cbe1f8979cb9d44a1069e45d8856bb34e1251a937dc7cc544edf1809fe49f",
+      "content_hash": "eaa69f0c2099070624012ae4e6b03912c84c590cb2d89ba71571f77c2f205003",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T03:34:51.955Z"
+      "persisted_at": "2026-12-19T04:31:41.182Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -213725,7 +213725,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
-      "content_hash": "b0c3ccd0b1bcc22c051902117ecefd6a63df3c30deaa935c416223082e3d265b",
+      "content_hash": "5b3d49b4af7187e680941d25b9905682552c8e42a517c000ca5d829a1124de68",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md",
       "promoted_rules": [
@@ -213745,7 +213745,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T16:38:11.321Z",
+      "verified_at": "2026-12-19T04:31:24.403Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213762,9 +213762,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
-      "content_hash": "33c45ce3847f62b449dd65c7550226c448af97167142bb3789d9e4fab07b1f8e",
+      "content_hash": "921ce544853fca59af4ced6d9e54022fad42eb8645fa68cc405fd8920c84f3ec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T16:38:11.978Z"
+      "persisted_at": "2026-12-19T04:31:25.487Z"
     },
     "learn-github-nervjs-taro": {
       "learning_id": "learn-github-nervjs-taro",
@@ -214788,9 +214788,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "181a7ba80708a27f5e64d6a8f2d35257fe57f207f867f590c6b092ede1c7ada1",
+      "content_hash": "e0a6558c3d54df1bf4ab7e8a546b78f819d7a821b33cdd6ffaadec7f9ef98a2c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T16:38:27.672Z"
+      "persisted_at": "2026-12-19T04:31:38.850Z"
     },
     "candidate_directive-taro-components-advanced-avoid-updating-state-while-virtualwaterfall-virtualli": {
       "item_id": "candidate_directive-taro-components-advanced-avoid-updating-state-while-virtualwaterfall-virtualli",
@@ -311137,9 +311137,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0d0f42e61fbbf9f546f31a0aeeaa0f5df27bca2598d0da92e576deac5799329",
+      "content_hash": "3243949c6e66bdebd5d44a0be2479bee47efe85c747a9d8433348a633f01a431",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T03:34:51.671Z"
+      "persisted_at": "2026-12-19T04:31:40.751Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -517188,13 +517188,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5XP7-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-700E-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e17d8bd99eb22b9257b8232acc0b2a1f749f6de65c53a2c852f805e2bdc9968b",
+      "content_hash": "25b4dc5909a3f3185d4729a9219c1147628eaa1104d505841ba735e48632c639",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T03:34:51.355Z"
+      "persisted_at": "2026-12-19T04:31:40.239Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -523389,14 +523389,19 @@
       "slug": "atanunq-viu",
       "platform": "github",
       "source_url": "https://github.com/atanunq/viu",
-      "source_version": "3a1be37a",
-      "content_hash": "1b06fe3644f06d517e742ce55f6521f32cd329f97a5c6539e447f27a3f514bd2",
+      "source_version": "c88a5bad",
+      "content_hash": "9ecc882abd5861c5be94b743ce5bac2062252a8996ca47399d8f20f801c0bc4f",
       "dossier_path": "07_PROJECT_LEARNING/atanunq-viu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/atanunq-viu-learnings.md",
       "promoted_rules": [
         {
           "number": 14601,
           "title": "Empirical Invariant Guard in rust.yml",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14895,
+          "title": "Release 1.8.0",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -523405,7 +523410,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T13:13:25.533Z",
+      "verified_at": "2026-12-19T04:31:26.552Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -523459,10 +523464,10 @@
       "relative_path": "08_VERIFICATION/atanunq-viu-verification-protocol-empirical-defect-shield-for-atanunq-viu.md",
       "title": "Verification Protocol: Empirical Defect Shield for atanunq/viu",
       "repository": "atanunq/viu",
-      "source_version": "3a1be37a",
-      "content_hash": "b6c37f9f40daf937b4db90138d9955e8a1f0956545d185ec6ae6db78adae87fc",
+      "source_version": "c88a5bad",
+      "content_hash": "5b558c31b914a841033fdf87a604100472370680b73aac7c33027c1b71da5f2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T13:13:27.674Z"
+      "persisted_at": "2026-12-19T04:31:28.584Z"
     },
     "rule-14602": {
       "learning_id": "rule-14602",
@@ -523510,9 +523515,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for atanunq-viu-learnings",
       "repository": "atanunq-viu-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b9203eeff82f3a8139385554fb0786fb0b1016aa58df4b264536e4c81c0ca46",
+      "content_hash": "a02db3589dab587a01c4e5002a67e7f4c601100a2e76ae216242ff4bc4af6840",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T13:13:44.538Z"
+      "persisted_at": "2026-12-19T04:31:37.953Z"
     },
     "candidate_directive-gpu-correctly-rounded-fft16x16x4-twiddles": {
       "item_id": "candidate_directive-gpu-correctly-rounded-fft16x16x4-twiddles",
@@ -534479,6 +534484,56 @@
       "content_hash": "624416a3c0e0c8492ee72e4847453ae7b4122b9e982118febf0b9fd2bbd50d3c",
       "domain_letter": "K",
       "persisted_at": "2026-12-19T04:17:07.673Z"
+    },
+    "rule-14895": {
+      "learning_id": "rule-14895",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14895,
+      "title": "Release 1.8.0",
+      "source_url": "https://github.com/atanunq/viu",
+      "source_version": "c88a5bad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T04:31:26.552Z"
+    },
+    "candidate_directive-release-1-8-0": {
+      "item_id": "candidate_directive-release-1-8-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6XKE-release-1-8-0.md",
+      "title": "Release 1.8.0",
+      "repository": "atanunq-viu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "de96320265a831374d36bb19cdbf56db9d37796646d5e28dc43f7c52c6109d94",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T04:31:37.071Z"
+    },
+    "domain_intelligence-architecture-intelligence-atanunq-viu-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-atanunq-viu-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-atanunq-viu-architecture-intelligence-atanunq-viu-core-invariants.md",
+      "title": "Architecture Intelligence: atanunq/viu Core Invariants",
+      "repository": "atanunq/viu",
+      "source_version": "c88a5bad",
+      "content_hash": "c33fa6f49fdf095e4851c98749d2e907437f1e7767fb9daf3b9d59ee4c3bddb9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T04:31:28.015Z"
+    },
+    "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-atanunq-viu-learnings-architecture-intelligence-atanunq-viu-learnings-core-invar.md",
+      "title": "Architecture Intelligence: atanunq-viu-learnings Core Invariants",
+      "repository": "atanunq-viu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "998e73632e2ee2c76df0dacf8052c7c44a319effa59fbf21ea010742e764b3ec",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T04:31:37.539Z"
     }
   },
   "ai-builder-brain": {

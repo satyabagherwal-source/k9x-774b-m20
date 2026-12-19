@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T04:16:59.205Z",
+  "last_updated": "2026-12-19T04:31:27.083Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -770,14 +770,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
-      "content_hash": "b0c3ccd0b1bcc22c051902117ecefd6a63df3c30deaa935c416223082e3d265b",
-      "verified_at": "2026-12-13T16:38:11.663Z",
+      "content_hash": "5b3d49b4af7187e680941d25b9905682552c8e42a517c000ca5d829a1124de68",
+      "verified_at": "2026-12-19T04:31:25.020Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T16:38:11.663Z"
+      "last_updated": "2026-12-19T04:31:25.020Z"
     },
     "unsloth/Qwen3.8-27B-GGUF": {
       "repository": "unsloth/Qwen3.8-27B-GGUF",
@@ -11301,14 +11301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-atanunq-viu",
-      "content_hash": "1b06fe3644f06d517e742ce55f6521f32cd329f97a5c6539e447f27a3f514bd2",
-      "verified_at": "2026-12-17T13:13:26.114Z",
+      "content_hash": "9ecc882abd5861c5be94b743ce5bac2062252a8996ca47399d8f20f801c0bc4f",
+      "verified_at": "2026-12-19T04:31:27.082Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T13:13:26.114Z"
+      "last_updated": "2026-12-19T04:31:27.082Z"
     },
     "oblador/react-native-vector-icons": {
       "repository": "oblador/react-native-vector-icons",

@@ -20261,3 +20261,5 @@ Every entry in this ledger must capture:
 | `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `91bb2888` | Multi-dimensional audit evidence | 2026-12-19T04:16:45.243Z |
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `9565d2d8` | Multi-dimensional audit evidence | 2026-12-19T04:16:53.518Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `ea2259a4` | Multi-dimensional audit evidence | 2026-12-19T04:16:59.193Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-19T04:31:24.999Z |
+| `learn-github-atanunq-viu` | `https://github.com/atanunq/viu` | `c88a5bad` | Multi-dimensional audit evidence | 2026-12-19T04:31:27.071Z |

@@ -20228,3 +20228,5 @@
 | `CYCLE-20261219-NTF9` | `2026-12-19T04:16:45.237Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14892` | Yes (`5bb0e216...`) |
 | `CYCLE-20261219-NZT4` | `2026-12-19T04:16:53.512Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14893` | Yes (`07c565fb...`) |
 | `CYCLE-20261219-O46R` | `2026-12-19T04:16:59.187Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14894` | Yes (`2457b4c9...`) |
+| `CYCLE-20261219-6O8U` | `2026-12-19T04:31:24.990Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`5b3d49b4...`) |
+| `CYCLE-20261219-6PUG` | `2026-12-19T04:31:27.064Z` | `atanunq/viu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14895` | Yes (`9ecc882a...`) |

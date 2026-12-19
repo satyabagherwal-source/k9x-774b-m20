@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T04:16:59.201Z",
-  "total_cycles_completed": 19020,
-  "total_learnings_persisted": 19020,
-  "total_rules_promoted": 16118,
+  "last_updated": "2026-12-19T04:31:27.078Z",
+  "total_cycles_completed": 19022,
+  "total_learnings_persisted": 19022,
+  "total_rules_promoted": 16119,
   "history": [
-    {
-      "timestamp": "2026-12-18T10:02:35.998Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T10:18:19.742Z",
-      "repository": "strata-engine/Qwen4-35B-A3B-Strata",
-      "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T10:18:23.777Z",
       "repository": "rainbow-me/rainbow",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-19T04:16:59.201Z",
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T04:31:25.016Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T04:31:27.078Z",
+      "repository": "atanunq/viu",
+      "learningId": "learn-github-atanunq-viu",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

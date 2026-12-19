@@ -615,8 +615,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "b0c3ccd0b1bcc22c051902117ecefd6a63df3c30deaa935c416223082e3d265b",
-    "lastHarvestedAt": "2026-12-13T16:38:11.655Z",
+    "contentHash": "5b3d49b4af7187e680941d25b9905682552c8e42a517c000ca5d829a1124de68",
+    "lastHarvestedAt": "2026-12-19T04:31:24.999Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf"
   },
   "hf-facebook-sam3": {
@@ -7503,10 +7503,10 @@
     "repository": "atanunq/viu",
     "platform": "github",
     "sourceUrl": "https://github.com/atanunq/viu",
-    "sourceVersion": "3a1be37a",
+    "sourceVersion": "c88a5bad",
     "license": "MIT",
-    "contentHash": "1b06fe3644f06d517e742ce55f6521f32cd329f97a5c6539e447f27a3f514bd2",
-    "lastHarvestedAt": "2026-12-17T13:13:26.102Z",
+    "contentHash": "9ecc882abd5861c5be94b743ce5bac2062252a8996ca47399d8f20f801c0bc4f",
+    "lastHarvestedAt": "2026-12-19T04:31:27.071Z",
     "learningId": "learn-github-atanunq-viu"
   },
   "oblador-react-native-vector-icons": {
