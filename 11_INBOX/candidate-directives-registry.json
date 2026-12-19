@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T16:59:06.060Z",
+  "last_updated": "2026-12-19T17:12:42.317Z",
   "directives": [
     {
       "id": "CD-001",
@@ -168533,6 +168533,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D35CC9-empirical-invariant-guard-in-project-pbx.md",
       "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-CTGI",
+      "directive_title": "keep CDN DNS failures from blocking recovery",
+      "source_repo": "MetrolistGroup/Metrolist",
+      "source_commit": "9a4b4f62",
+      "staged_file": "11_INBOX/candidate-directives/CD-CTGI-keep-cdn-dns-failures-from-blocking-recovery.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CZ59",
+      "directive_title": "update Arrow timestamps outside the datetime range",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "8a64fdd5",
+      "staged_file": "11_INBOX/candidate-directives/CD-CZ59-update-arrow-timestamps-outside-the-datetime-range.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-D0VE",
+      "directive_title": "Draft NUC 240 Member Compound Assignment",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "ad3831f0",
+      "staged_file": "11_INBOX/candidate-directives/CD-D0VE-draft-nuc-240-member-compound-assignment.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-DP3H",
+      "directive_title": "playback): keep CDN DNS failures from blocking recovery",
+      "source_repo": "metrolistgroup-metrolist-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DP3H-playback-keep-cdn-dns-failures-from-blocking-recovery.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
     }
   ]
 }

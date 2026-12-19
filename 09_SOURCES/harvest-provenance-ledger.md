@@ -20416,3 +20416,9 @@ Every entry in this ledger must capture:
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `2d242eb1` | Multi-dimensional audit evidence | 2026-12-19T16:58:47.640Z |
 | `learn-github-chocoford-excalidrawz` | `https://github.com/chocoford/ExcalidrawZ` | `60edc547` | Multi-dimensional audit evidence | 2026-12-19T16:58:53.790Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `fa8e0798` | Multi-dimensional audit evidence | 2026-12-19T16:58:56.923Z |
+| `learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf` | `https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-19T17:11:50.562Z |
+| `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-19T17:11:53.064Z |
+| `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `9a4b4f62` | Multi-dimensional audit evidence | 2026-12-19T17:12:00.980Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `8a64fdd5` | Multi-dimensional audit evidence | 2026-12-19T17:12:08.351Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ad3831f0` | Multi-dimensional audit evidence | 2026-12-19T17:12:10.600Z |
+| `learn-dom-d-a54b6e65` | `project://hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md` | 2026-12-19T17:12:38.689Z |

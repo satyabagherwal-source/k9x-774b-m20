@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T16:58:56.936Z",
+  "last_updated": "2026-12-19T17:12:10.608Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1475,14 +1475,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "content_hash": "852d3fa20c34f16551d47c518a88f57ba156fd53851902a2b3fe16ff51134821",
-      "verified_at": "2026-12-14T01:24:32.582Z",
+      "content_hash": "be0dc9b13c287988381c5e7f8a40fc64509764af7992319b0580a6172b99d616",
+      "verified_at": "2026-12-19T17:11:53.079Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T01:24:32.582Z"
+      "last_updated": "2026-12-19T17:11:53.079Z"
     },
     "jonatasgrosman/wav2vec2-large-xlsr-53-japanese": {
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "2c24048d127d6c6cb6c70bf97e2ab66726ef3196a04d37f1c538c3cc658b8052",
-      "verified_at": "2026-12-19T16:11:54.515Z",
+      "content_hash": "820d73aa7ec4b8f4155cd569f3f359df81105e52be02508f9c6e660b24ca7b94",
+      "verified_at": "2026-12-19T17:12:10.608Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T16:11:54.515Z"
+      "last_updated": "2026-12-19T17:12:10.608Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "6e263f7ffab2af2b48cacb5898b6270f8f2208e8aef00fef198a456faa124375",
-      "verified_at": "2026-12-18T08:31:29.588Z",
+      "content_hash": "e52eaeafc985d3d90f4c7c664f45c6946c9f2d5b34b67ce8642a1b494a02e1eb",
+      "verified_at": "2026-12-19T17:12:08.358Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T08:31:29.588Z"
+      "last_updated": "2026-12-19T17:12:08.358Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
@@ -19086,14 +19086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metrolistgroup-metrolist",
-      "content_hash": "94c719e9e0a340ccbaa01f495968f0e8a982bf30286509b3b4ed38c20d72638d",
-      "verified_at": "2026-12-16T05:44:39.776Z",
+      "content_hash": "9794cbcef6ecc22b44abacee0d9235cf775e18e4cd8b55b79c0d974fc501d09e",
+      "verified_at": "2026-12-19T17:12:00.991Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T05:44:39.776Z"
+      "last_updated": "2026-12-19T17:12:00.991Z"
     },
     "GanymedeNil/document.ai": {
       "repository": "GanymedeNil/document.ai",
@@ -22934,6 +22934,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-19T16:25:12.104Z"
+    },
+    "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF": {
+      "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
+      "content_hash": "57eb78ebd93a5affd9801649c9448c4101849b5fb6f1b5ba0f4f9826eaa129ef",
+      "verified_at": "2026-12-19T17:11:50.577Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-19T17:11:50.577Z"
     }
   },
   "repos": {

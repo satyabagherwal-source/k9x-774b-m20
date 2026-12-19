@@ -20383,3 +20383,9 @@
 | `CYCLE-20261219-VT1U` | `2026-12-19T16:58:47.634Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15010` | Yes (`22b5ad2d...`) |
 | `CYCLE-20261219-VXSN` | `2026-12-19T16:58:53.784Z` | `chocoford/ExcalidrawZ` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7852` | Yes (`99459d82...`) |
 | `CYCLE-20261219-W07O` | `2026-12-19T16:58:56.916Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15011` | Yes (`5d644508...`) |
+| `CYCLE-20261219-CL5Q` | `2026-12-19T17:11:50.558Z` | `unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md` | Yes (`57eb78eb...`) |
+| `CYCLE-20261219-CN38` | `2026-12-19T17:11:53.060Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`be0dc9b1...`) |
+| `CYCLE-20261219-CT73` | `2026-12-19T17:12:00.975Z` | `MetrolistGroup/Metrolist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15012` | Yes (`9794cbce...`) |
+| `CYCLE-20261219-CYVV` | `2026-12-19T17:12:08.347Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15013` | Yes (`e52eaeaf...`) |
+| `CYCLE-20261219-D0MC` | `2026-12-19T17:12:10.596Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15014` | Yes (`820d73aa...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T17:12:38.689Z` | `hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A54B6E65` [Domain D] | Yes (`c3e30c15...`) |

@@ -24541,5 +24541,17 @@
     "downloads": 1392,
     "qualityScore": 3302,
     "discoveredAt": "2026-12-19T16:22:57.532Z"
+  },
+  {
+    "name": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+    "fullName": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+    "url": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF (223 likes, 480233 downloads)",
+    "likes": 223,
+    "downloads": 480233,
+    "qualityScore": 4230,
+    "discoveredAt": "2026-12-19T17:09:36.006Z"
   }
 ]

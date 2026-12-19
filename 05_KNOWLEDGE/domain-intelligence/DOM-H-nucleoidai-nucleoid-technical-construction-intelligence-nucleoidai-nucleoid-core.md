@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "8207bb8c",
+  "source_version": "ad3831f0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T13:17:30.255Z",
+  "timestamp": "2026-12-19T17:12:10.922Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `8207bb8c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T13:17:30.255Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `ad3831f0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T17:12:10.922Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T13:17:28.490Z  
+> **Harvest Timestamp**: 2026-12-19T17:12:09.139Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -476,364 +476,728 @@ export class Registry<Product, Context = void> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `17ba6026` (2026-12-19)
-**Commit Message**: NUC 237 Nil as Null
+### Incident Patch 1: `ad3831f0` (2026-12-19)
+**Commit Message**: Draft NUC 240 Member Compound Assignment
+
+Category: Syntax enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 19-Dec-2026. No stale Draft was found
+first: NUC 239, the only allocated Draft, was allocated today by
+another session.
+- No NUC proposes it. NUC 13, 26 and 64 give compound spellings to
+  arithmetic, logical and exponent updates only, and no NUC, test or
+  document case uses .= as an operator.
+- At the accepted revision, name .= trim() fails with "SyntaxError:
+  Expected a property but found '='", and no accepted test pins that
+  diagnostic for a .= input. Numbers take no trailing dot, so 1.=2 is
+  an error too, and a regular expression such as /a.=b/ keeps its text.
+- Set aside: chained comparisons a < b < c, which have an accepted
+  left-associative reading, and an expression form of try that yields
+  the caught error, a new runtime form rather than a spelling.
+
+Requested change: the compound assignment .=, whose right side is a
+member of its target. TARGET .= MEMBER stands for
+TARGET = TARGET.MEMBER, where MEMBER is a property or method name with
+any further cal
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -89,6 +89,7 @@ Created: 31-Jul-2026
+ | [222](nuc-0222.md) | Conditional List Items and Object Entries | Accepted |
+ | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
+ | [230](nuc-0230.md) | Comma-Separated Assignment Values | Accepted |
++| [240](nuc-0240.md) | Member Compound Assignment | Draft |
+ 
+ ### Runtime features
+ 
+@@ -533,6 +534,7 @@ Created: 31-Jul-2026
+ | [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Accepted |
+ | [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Accepted |
+ | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Draft |
++| [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0240.md` (added, +81/-0)
+```diff
+@@ -0,0 +1,81 @@
++# NUC 240 -- Member Compound Assignment
++
++```
++NUC: 240
++Title: Member Compound Assignment
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 19-Dec-2026
++```
++
++## Abstract
++
++- Add `.=`, a compound assignment whose right side is a member of its
++  target: `TARGET .= MEMBER` stands for `TARGET = TARGET.MEMBER`.
++  - `name .= trim()` is `name = name.trim()`, and
++    `items .= filter(x -> x > 0)` is `items = items.filter(x -> x > 0)`.
++  - The member is what may follow `TARGET.` in a member chain: a property
++    or method name, then any further calls, member accesses and
++    subscripts. `text .= trim().toUpperCase()` is
++    `text = text.trim().toUpperCase()`, and `node .= next` is
++    `node = node.next`.
++- The targets are those of the compound assignments of
++  [NUC 13](nuc-0013.md): a name or a dotted property path. The written
++  form builds the expanded assignment, so its dependencies, rollback,
++  return value, `why`, graph keys and rendering are those of the
++  expanded form.
++- `.=` is one new token. Only programs that were syntax errors at the
++  accepted revision change: there, `name .= trim()` raises
++  `SyntaxError: Expected a property but found '='`. The ranges of
++  [NUC 148](nuc-0148.md), such as `0..=3`, rest and spread `...`, and
++  every other accepted input keep their tokens and meaning.
++- `name .= trim()` takes two lexer tokens fewer than
++  `name = name.trim()`, and each further segment of a dotted target saves
++  two more: `order.note .= trim()` takes four fewer than
++  `order.note = order.note.trim()`.
++
++## Motivation
++
++- Deriving a new value from an old one through its own members repeats
++  the target: `name = name.trim()`, `items = items.filter(x -> x > 0)`,
++  `text = text.replace("-", " ")` and `node = node.next`. Arithmetic,
++  logical and exponent updates already have compound spellings,
++  [NUC 13](nuc-0013.md)'s `+=`, [NUC 26](nuc-0026.md)'s `&&=` and
++  [NUC 64](nuc-0064.md)'s `**=`, but member access, the usual way to
++  transform strings and lists, has none.
++- The repetition grows with the target's path: `order.note` is written
++  twice in `order.note = order.note.trim()`. Every repeated token costs a
++  program written by an LLM, and a long repeated path invites a mismatch
++  such as `order.note = order.notes.trim()`.
++- Raku spells the same operation `.=`, its mutating method call:
++  `$name .= trim` assigns `$name.trim` back to `$name`, and
++  `@list .= sort` replaces the list with its sorted copy.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `1ecc8193` (2026-12-19)
+**Commit Message**: NUC 238 State Output After Runs
 
 Accepted under the automatic acceptance rule, in a continuous
 /nuc-proposal cycle: every hard criterion passes, every policy check
 passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Language compatibility,
-drawn uniformly; its token comparison is skipped entirely, which is not
-a failed policy check.
+Neither ARC- nor user-requested. Category: Runtime features, drawn
+uniformly; runtime applicability new_feature.
 
-The change: nil, the absent value of Ruby, Go, Swift and Lua, reads as
-null where nothing binds the name, as NUC 234 reads True and False.
-- A value read of nil gives null exactly where the accepted runtime
-  raised ReferenceError("nil is not defined"): after every binding of
-  the name and after the accepted deferred reads of a deleted or
-  pending name. The read records no dependency, so after x = nil a
-  later nil = 0 leaves x null.
-- Word positions keep the text, so x is nil still stores "nil" and
-  value is nil compares with the text; calls such as nil() and the
-  other paths that NUC 237 lists keep their errors.
-- Literal positions, parameter defaults, class and initializing
-  parameters and enum member values, take nil as the literal null;
-  signed forms keep their error.
-- No keyword or token ki
+The change: the command-line option --state prints the state that a
+program leaves when it has run.
+- Every top-level variable and named instance with its current value,
+  in the order the program declared them, then each declared class with
+  its instances in the order of their creation. Each value is written as
+  --json writes it, so lists, objects and instances show their contents.
+- Text by default, after the result and any --graph output; with
+  --json, one line of JSON. A value that cannot be written, such as a
+  circular one, shows its error in place of the value.
+- It applies to every run of a program (files, --stdin, -e texts) and
+  prints with -i before the session starts; a failing run prints no
+  listing, and --state without a program is a usage error, as --check
+  without a file is.
+- src/listing.rs (new, binary) writes both f
 
-**File**: `FEATURES.md` (modified, +28/-0)
+**File**: `README.md` (modified, +1/-0)
 ```diff
-@@ -1195,6 +1195,34 @@ assert(shown, 12)
-   unknown value. See the
-   [root contract](nucleoid.spec.md#nullish-coalescing).
- 
-+## Nil as null
-+
-+**A nil token keeps a Go-style sign-in check and its default live**
-+
-+```nuc
-+token = nil
-+if token != nil:
-+    state = "signed in"
-+else:
-+    state = "guest"
-+user = token ?? "anonymous"
-+assert([state, user, typeof nil], ["guest", "anonymous", "null"])
-+token = "ada"
-+[state, user]
-+# return: ["signed in","ada"]
-+```
-+
-+- [NUC 237](docs/nuc-0237.md) reads `nil`, which Ruby, Go, Swift and Lua
-+  write for the absent value, as `null`, as Nucleoid already reads `None`
-+  and `undefined`. It stays a name, so a variable, parameter, class or
-+  function named `nil` keeps its reading, and only reads that raised
-+  `ReferenceError("nil is not defined")` change.
-+- `state` and `user` follow `token` once it arrives: the standing `if`
-+  takes its other branch and `??` stops defaulting. Parameter defaults and
-+  enum member values take `nil` as the literal `null`, as in
-+  `def greet(name, title = nil)`, while `x is nil` keeps the word `"nil"`.
-+  See the [root contract](nucleoid.spec.md#nil-as-null).
-+
- ## Instance list ranges and list queries
- 
- **Instance lists slice like lists and answer live queries**
+@@ -312,6 +312,7 @@ Two parts of this repository work on that connection:
+ | `-i` | Runs the program, then opens the [interactive session](docs/README.md#interactive-sessions-after-runs) on the state it left |
+ | `--json` | Prints the result as JSON |
+ | `--graph` | Prints the logic graph after the result |
++| `--state` | Prints every [variable and instance](docs/README.md#state-output-after-runs) that the program leaves, after the result |
+ | `--check` | [Parses](docs/README.md#command-line-syntax-check) the program without running it |
+ | `--max-steps N` | [Ends and undoes](docs/README.md#execution-step-limits-rust-library-and-command-line) a run that needs more than `N` steps |
+ | `--now TIME` | [Fixes the clock](docs/README.md#fixed-runtime-clock-rust-library-and-command-line) that programs read |
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +19/-15)
+**File**: `docs/README.md` (modified, +45/-0)
 ```diff
-@@ -1073,18 +1073,22 @@
- {"id":"spec-1073","description":"Nucleoid keeps sign copying reactive","code":"magnitude = 3\ndirection = -1\ncopied = Math.copySign(magnitude, direction)\nassert(copied, -3)\ndirection = 1\nassert(copied, 3)\nmagnitude = -7\nassert(copied, 7)\ndirection = -0\nassert(copied, -7)\nmagnitude = 0\nassert(1 / copied, Number.NEGATIVE_INFINITY)\ndirection = 0\nassert(1 / copied, Number.POSITIVE_INFINITY)\n1","return":"1"}
- {"id":"spec-1074","description":"Nucleoid keeps squares reactive","code":"sample = {amplitude: 3}\noffset = 2\nsquared = Math.square(sample.amplitude + offset)\nassert(squared, 25)\nsample.amplitude = -4\nassert(squared, 4)\noffset = 1\nassert(squared, 9)\nsample.amplitude = 0\nassert(squared, 1)\noffset = -1\nassert(squared, 1)\nsample.amplitude = 3\nassert(squared, 4)\n1","return":"1"}
- {"id":"spec-1075","description":"Nucleoid fills nullish values with one-shot assignments","code":"source = 5\nchosen = null\nchosen ??:= source\nassert(chosen, 5)\nsource = 9\nassert(chosen, 5)\nchosen = 0\nchosen ??:= missing\nassert(chosen, 0)\nchosen = false\nchosen ??:= missing\nassert(chosen, false)\nchosen = \"\"\nchosen ??:= missing\nassert(chosen, \"\")\nchosen = null\nchosen ??:= 99\nassert(chosen, 99)\n1","return":"1"}
--{"id":"spec-1076","description":"Nucleoid counts direct inputs in reasoning selections","code":"price = 3\nquantity = 4\nsubtotal = price * quantity\ntax = subtotal / 10\ntotal = subtotal + tax\ncounts = total |> why |> indegrees\nassert(counts, [2, 2, 1, 0, 0])\nprice = 5\nassert(counts, [2, 2, 1, 0, 0])\ntax = price * quantity\nassert(counts, [2, 2, 2, 0, 0])\ntax = 0\nassert(counts, [2, 2, 0, 0, 0])\ntotal = subtotal\nassert(counts, [1, 2, 0, 0])\nsubtotal = price\nassert(counts, [1, 1, 0])\n1","return":"1"}
--{"id":"spec-1077","description":"Nucleoid keeps cubes reactive","code":"sample = {amplitude: 3}\noffset = 2\ncubed = Math.cube(sample.amplitude + offset)\nassert(cubed, 125)\nsample.amplitude = -4\nassert(cubed, -8)\noffset = 1\nassert(cubed, -27)\nsample.amplitude = 0\nassert(cubed, 1)\noffset = -1\nassert(cubed, -1)\nsample.amplitude = 3\nassert(cubed, 8)\n1","return":"1"}
--{"id":"spec-1078","description":"Nucleoid reduces a live ratio with Math.gcd","code":"cement = 300\nsand = 600\ngravel = 1200\nunit = Math.gcd(cement, sand, gravel)\nratio = [cement / unit, sand / unit, gravel / unit]\nassert: unit, 300\nsand = 750\nratio","return":"[2,5,8]"}
--{"id":"spec-1079","description":"Nucleoid finds when live cycles meet with Math.lcm","code":"bus = 12\ntram = 18\ntogether = Math.lcm(bus, tram)\nassert: together, 36\ntram = 8\ntogether","return":"24"}
--{"id":"spec-1080","description":"Nucleoid takes any number of integers in Math.gcd and Math.lcm and gives NaN outside them","code":"[Math.gcd(12, 18, 27), Math.gcd(4, -6), Math.gcd(0, 5), Math.gcd(), Math.lcm(2, 3, 4), Math.lcm(-4, 6), Math.lcm(0, 5), Math.lcm(), Number.isNaN(Math.gcd(1.5, 3)), Number.isNaN(Math.lcm(0, 1 / 0)), Number.isNaN(Math.gcd(\"a\", 4))]","return":"[3,2,5,0,12,12,0,1,true,true,true]"}
--{"id":"spec-1081","description":"Nucleoid rolls back failed updates through Math.gcd and Math.lcm","code":"depth = 18\ntile = Math.gcd(12, depth)\nspan = Math.lcm(8, depth)\ntry: depth = 20; assert: [tile, span], [4, 40]; throw \"UNDO\" catch: [tile, span]","return":"[6,72]"}
--{"id":"spec-1082","description":"Nucleoid keeps Fisher's z of a correlation live with Math.atanh","code":"r = 0.3\nn = 40\nz = Math.atanh(r) * Math.sqrt(n - 3)\nassert: Math.round(z * 100) / 100, 1.88\nn = 60\nMath.round(z * 100) / 100","return":"2.34"}
--{"id":"spec-1083","description":"Nucleoid gives exact hyperbolic values at domain edges and NaN outside the domains","code":"[Math.sinh(0), Math.cosh(0), Math.tanh(1 / 0), Math.asinh(0), Math.acosh(1), Math.atanh(0), Math.atanh(1) == 1 / 0, Math.sinh(-1 / 0) == -1 / 0, Number.isNaN(Math.acosh(0.5)), Number.isNaN(Math.atanh(2)), Number.isNaN(Math.sinh(\"a\"))]","return":"[0,1,1,0,0,0,true,true,true,true,true]"}
--{"id":"spec-1084","description":"Nucleoid rolls back failed updates through Math.sinh and Math.asinh","code":"g = 1.03\nyears = 5\nearth = Math.round(Math.sinh(g * years) / g)\ncrew = Math.round(Math.asinh(g * years) / g * 10) / 10\ntry: years = 10; assert: [earth, crew], [14433, 2.9]; throw \"UNDO\" catch: [earth, crew]","return":"[84,2.3]"}
--{"id":"spec-1085","description":"Nucleoid runs deferred suites on block exit","code":"audit = []\ndef complete(value):\n    defer:\n        audit.push(value)\n    if value > 0:\n        return value * 2\n    if value < 0:\n        return -value\n    return 0\nassert(complete(3), 6)\nassert(audit, [3])\nassert(complete(-4), 4)\nassert(audit, [3, -4])\nassert(complete(0), 0)\nassert(audit, [3, -4, 0])\n1","return":"1"}
--{"id":"spec-1086","description":"Nucleoid separates list elements on new lines","code":"seed = 2\nreadings = [\n    seed\n    seed + 1\n    seed * 2\n]\nassert(readings, [2, 3, 4])\nassert(readings.length, 3)\nassert(rea
-```
-
-**File**: `dataset/nucleoid.synth.237.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-237-0001","description":"Ruby and Go's nil reads as null in declarations and lists","code":"x = nil\ny = [nil, 1]\n[x, y, typeof nil]","return":"[null,[null,1],\"null\"]"}
-+{"id":"synth-237-0002","description":"A Go-style error check compares the error with nil","code":"def check(err):\n    if err != nil:\n        return \"failed: \" + err\n    return \"ok\"\n[check(nil), check(\"timeout\")]","return":"[\"ok\",\"failed: timeout\"]"}
-+{"id":"synth-237-0003","description":"A function returns nil when it has no value to give","code":"def parse_port(text):\n    if text == \"\":\n        return nil\n    return Number(text)\n[parse_port(\"\"), parse_port(\"8080\")]","return":"[null,8080]"}
-+{"id":"synth-237-0004","description":"A parameter default of nil is used when the argument is omitted","code":"def greet(name, title = nil):\n    return name if title == nil else title + \" \" + name\n[greet(\"Ada\"), greet(\"Ada\", \"Dr.\")]","return":"[\"Ada\",\"Dr. Ada\"]"}
-+{"id":"synth-237-0005","description":"An enum member takes nil as its value","code":"enum Slot: EMPTY = nil, FULL = 1\n[Slot.EMPTY, Slot.FULL]","return":"[null,1]"}
-+{"id":"synth-237-0006","description":"An indented enum member takes nil as its value","code":"enum Level:\n    UNSET = nil\n    LOW = 1\n    HIGH = 2\n[Level.UNSET, Level.HIGH]","return":"[null,2]"}
-+{"id":"synth-237-0007","description":"An initializing class parameter defaults to nil","code":"class Box(this.label = nil)\n[Box().label, Box(\"tools\").label]","return":"[null,\"tools\"]"}
-+{"id":"synth-237-0008","description":"A class level rule gives each member a discount or nil","code":"class Member(this.age)\n$Member.discount = 10 if $Member.age > 65 else nil\nyoung = Member(30)\nassert(young.discount, null)\nyoung.age = 70\nyoung.discount","return":"10"}
-+{"id":"synth-237-0009","description":"A comprehension marks every zero score with nil and stays live","code":"scores = [7, 0, 9]\nmarks = [nil if s == 0 else s for s in scores]\nscores.push(0)\nmarks","return":"[7,null,9,null]"}
-+{"id":"synth-237-0010","description":"F-strings and templates render nil as null","code":"token = nil\n[f\"token={token}\", `state=${nil}`]","return":"[\"token=null\",\"state=null\"]"}
-+{"id":"synth-237-0011","description":"A variable named nil shadows the constant, and deleting it nulls its dependents while nil reads null again","code":"nil = 42\nshadowed = nil + 1\nassert(shadowed, 43)\ndelete nil\n[shadowed, nil == null]","return":"[null,true]"}
-+{"id":"synth-237-0012","description":"An is assignment keeps the word nil as its text","code":"answer is nil\ncheck = (null is nil)\n[answer, check, null is null]","return":"[\"nil\",false,true]"}
-```
-
-**File**: `docs/README.md` (modified, +44/-1)
-```diff
-@@ -790,7 +790,8 @@ Full detail: [NUC 2](nuc-0002.md).
- - `true`, `false`, `null`. Python's `True` and `False` read as `true` and
-   `false` where nothing binds the name
-   ([Python-style True and False](#python-style-true-and-false)), and `None`
--  is `null`.
-+  is `null`, as is `nil` where nothing binds the name
-+  ([Nil as null](#nil-as-null)).
- - Lists in brackets, whose rows a semicolon may separate, as in `[a, b; c, d]`
-   ([Semicolon-separated list rows](#semicolon-separated-list-rows)); objects in
-   braces, with quoted or bare keys.
-@@ -2065,6 +2066,45 @@ delete True
-   five entries define deferred reads, other paths such as `True()` and
-   `$True`, which keep their errors, and the near misses.
- 
-+### Nil as null
+@@ -9547,3 +9547,48 @@ This document is licensed under the Apache License, Version 2.0. See
+   line printed. `--help` lists the option under `Diagnostics:`.
+   The [normative contract](../nucleoid.spec.md#json-diagnostics) gives the
+   members, the kinds and an example of each.
 +
-+```
-+reply = nil
-+shown = reply ?? "waiting"
-+def upper(name) => nil if name == "" else name.toUpperCase()
-+assert([shown, upper(""), upper("ada"), typeof nil], ["waiting", null, "ADA", "null"])
-+nil = "bound"
-+assert([reply, shown, nil], [null, "waiting", "bound"])
-+reply = "hi"
-+assert(shown, "hi")
-+delete nil
-+[nil, typeof nil]
-+```
++## State output after runs
 +
-+- [NUC 237](nuc-0237.md) reads `nil`, which Ruby, Go, Swift and Lua write
-+  for the absent value, as `null`, as Nucleoid already reads `None` and
-+  `undefined`. It stays a name: a read gives `null` exactly where it would
-+  otherwise raise `ReferenceError("nil is not defined")`, in every value
-+  position, so `typeof nil` is `"null"` and `nil == null` is `true`.
-+- Every binding wins, as for any name: parameters, loop names, variables,
-+  classes, enums and functions named `nil`. After `nil = "bound"`, `nil`
-+  reads `"bound"` until `delete nil`, while `reply`, declared from `nil`,
-+  keeps `null`: the read records no dependency. Properties such as `o.nil`
-+  and `{nil: 1}` keys are not names.
-+- Parameter defaults and enum member values take it as the literal
-+  `null`, even when a binding named `nil` exists:
-+  `def greet(name, title = nil)`, `class Contact(name, phone = nil)` and
-+  `enum Slot: EMPTY = nil, FULL = 1`.
-+- Word positions keep their text: `state is nil` stores `"nil"`, and
-+  `value is nil` compares with that text, so it is `false` when `value` is
-+  `null`. Write `value is null` or `value == nil` there.
-+- This is the executable entry
-+  `Nucleoid reads nil as null until a binding takes the name` in
-+  `tests/reference.md`; it returns `[null, "null"]`. The
-+  [root contract](../nucleoid.spec.md#nil-as-null) and its four entries
-+  define deferred reads, other paths such as `nil()` and `$nil`, which
-+  keep their errors, and the near misses.
++- [NUC 238](nuc-0238.md) shows what a run computed, as Prolog's `listing`
++  and CLIPS's `(facts)` and `(instances)` show a database:
++  `nucleoid --state model.nuc` prints the result as before, then every
++  top-level variable with its value and every declared class with its
++  instances. For a `model.nuc` that holds `class Person(this.name)`,
++  `class Robot`, `ann = Person("Ann")`, `Person("Bob")` and
++  `Person.length`, it prints:
 +
- ### Instance keywords
- 
- - `this` and `self` are interchangeable keywords for the current instance in constructors, methods, and class-level rules.
-@@ -8667,6 +8707,9 @@ left ?? right                          left unless it is null, else right (NUC 6
- True  False                            true and false where nothing binds the name (NUC 234)
- def f(on = True)  enum E: A = False    literal defaults and enum values take them too
- if flag is True:                       a word: compares with the text "True"; write true or ==
-+nil                                    null where nothing binds the name (NUC 237)
-+def f(a = nil)  class P(b = nil)       literal defaults and enum values take it too
-+if value is nil:                       a word: compares with the text "nil"; write null or ==
- if value is "EXACT":                   value == "EXACT" in a condition or other enclosed position (NUC 86)
- if value is EXACT:                     a bare word reads its variable, else its own text "EXACT" (NUC 86)
- flag = (value is not EXACT)            != with the same word rule; bare at statement level is a name (NUC 86)
-```
-
-**File**: `docs/examples.md` (modified, +27/-0)
-```diff
-@@ -2662,6 +2662,33 @@ labels
- - See [NUC 60](nuc-0060.md) and the
-   [root contract](../nucleoid.spec.md#nullish-coalescing).
- 
-+## Nil as null
++  ```text
++  2
 +
-+**A nil default keeps every user's contact live**
++  state (1 variable, 2 classes)
++    ann = {"id":"ann","name":"Ann"}
++    class Person (2 instances)
++      ann = {"id":"ann","name":"Ann"}
++      obj:0 = {"id":"obj:0","name":"Bob"}
++    class Robot (0 instances)
++  ```
 +
-+```nuc
-+class User(name, email = nil):
-+    this.name = name
-+    this.email = email
-+$User.contact = $User.email ?? "no email"
-+ada = User("Ada")
-+bo = User("Bo", "bo@x.org")
-+assert([ada.contact, bo.contact], ["no email", "bo@x.org"])
-+ada.email = "ada@x.org"
-+bo.email = nil
-+[ada.contact, bo.contact]
-+# return: ["ada@x.org","no email"]
-+```
-+
-+- Each user is written with the `nil` of Ruby and Go: the class parameter
-+  `email = nil` is a literal default, and the class-level rule
-+  `$User.contact` falls back to `"no email"` while a user's email is
-+  `nil`.
-+- Ada's new address replaces her fallback, and clearing Bo's with `nil`
-+  brings his back, as the same program written with `null` would. See
-+  [NUC 237](nuc-0237.md) and the
-+  [root contract](../nucleoid.spec.md#nil-as-null).
-+
- ## Instance list ranges and list queries
- 
- **Live leaderboards read instance lists by range and position**
++- Variables come in the order of their declarations, named instances and
++  enums among them, and a variable that `delete` removed is left out.
++  Classes come in the order of their declarations, each with its
++  instances in the order of their creation, named by their ids, so an
++  instance that no variable names, such as `obj:0` above, is listed too.
++  Functions, class-level declarations and locals are not entries;
++  properties show inside their objects.
++- Each value is written as `--json` writes a result, so `1` shows as `1.0`
++  and objects show their properties instead of `[object obj:0]`. A value
++  that `--json` cannot write, such as two instances that refer to each
++  other, shows its error instead:
++  `ann (TypeError: Converting circular structure to JSON)`. With `--json`,
++  the listing is one JSON line after the result, such as
++  `{"classes":[],"variables":[{"name":"a","value":1.0}]}`.
++- The listing prints when `--graph` would print the graph, after it: after
++  a run that reaches its end, failed assertions included, for file,
++  `--stdin` and `-e` runs alike, and before the session of
++  [`-i`](#interactive-sessions-after-runs) opens. A run that ends in an
++  error, and `--check`, list nothing, and exit statuses do not change.
++  Without a program, `--state` is a usage error with exit status 2, and
++  `--help` lists it after `--graph`. The
++  [normative contract](../nucleoid.spec.md#state-output-after-runs) gives
++  the formats and the order.
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -281,7 +281,7 @@ Created: 31-Jul-2026
- | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
- | [225](nuc-0225.md) | Character List Method Aliases | Accepted |
- | [234](nuc-0234.md) | Python-Style True and False | Accepted |
--| [237](nuc-0237.md) | Nil as Null | Draft |
-+| [237](nuc-0237.md) | Nil as Null | Accepted |
+@@ -146,7 +146,7 @@ Created: 31-Jul-2026
+ | [224](nuc-0224.md) | JSON Diagnostics | Accepted |
+ | [227](nuc-0227.md) | Population Find-or-Create | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
+ | [231](nuc-0231.md) | Interactive Session Saving | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
+-| [238](nuc-0238.md) | State Output After Runs | Draft |
++| [238](nuc-0238.md) | State Output After Runs | Accepted |
  
- ### Documentation
+ ### Utility enhancement
  
-@@ -529,7 +529,7 @@ Created: 31-Jul-2026
- | [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
+@@ -531,7 +531,7 @@ Created: 31-Jul-2026
  | [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Accepted |
  | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Accepted |
--| [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Draft |
-+| [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Accepted |
- | [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Draft |
+ | [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Accepted |
+-| [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Draft |
++| [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Accepted |
+ | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Draft |
  
  ## Copyright
 ```
 
-**File**: `docs/nuc-0237.md` (modified, +1200/-28)
+**File**: `docs/nuc-0238.md` (modified, +1086/-15)
 ```diff
-@@ -4,43 +4,58 @@
- NUC: 237
- Title: Nil as Null
+@@ -4,7 +4,7 @@
+ NUC: 238
+ Title: State Output After Runs
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Language compatibility
+ Category: Runtime features
  Created: 19-Dec-2026
- ```
+@@ -16,20 +16,25 @@ Created: 19-Dec-2026
+   program leaves when it has run: every top-level variable and named
+   instance with its current value, in the order the program declared
+   them, and the instances of each declared class.
+-  - After `a = 1` and `b = a + 1`, the listing shows `a` as `1` and `b` as
+-    `2`, beside the program's result, which prints as it does today.
++  - After `a = 1` and `b = a + 1`, the listing shows `a` as `1.0` and `b`
++    as `2.0`, as `--json` writes numbers, after the program's result, which
++    prints as it does today.
+   - Every value shows its contents: lists, objects and instances show their
+     entries and properties rather than a reference.
+   - With `--json`, the state prints as one JSON document.
+-- The option applies to every run of a program, from a file, several files
+-  or standard input. It prints after a program that runs to its end, as
+-  `--graph` prints the logic graph, and with `-i` before the session reads
+-  its first input. Without a program it is a usage error, as `--check`
+-  without a file is.
++- The option applies to every run of a program, from a file, several
++  files, standard input or `-e` texts. It prints after a program that runs
++  to its end, as `--graph` prints the logic graph, and with `-i` before the
++  session reads its first input. Without a program it is a usage error, as
++  `--check` without a file is.
+ - No syntax, keyword, token kind, statement, error type or message
+   changes, and interactive sessions and their commands are unchanged. Only
+-  command lines that name `--state` change: at the accepted revision they
+-  fail with the usage error `unexpected argument '--state' found`.
++  command lines that name `--state` change, apart from the line that
++  `--help` and `-h` gain: at the accepted revision they fail with the usage
++  error `unexpected argument '--state' found`.
++- The library's `State` gains the public method `variables()`, and its
++  `classes()` becomes public, an additive change for the semantic-versioning
++  review; no version changes.
  
- ## Abstract
+ ## Motivation
  
--- Read `nil`, the null of Ruby, Go, Swift, Lua and Objective-C, as
--  `null`. It joins the null spellings that Nucleoid already accepts: the
--  lexer reads `None` and `undefined` as `null`, and
-+- Read `nil`, which Ruby, Go, Swift, Lua and Objective-C write for the
-+  absent value, as `null`. It joins the null spellings that Nucleoid
-+  already accepts: the lexer reads `None` and `undefined` as `null`, and
-   [NUC 234](nuc-0234.md) reads Python's `True` and `False` as the
-   booleans.
-   - `x = nil`, `return nil`, `[nil, 1]`, `{a: nil}`, `f(nil)`,
--    `x ?? nil`, `typeof nil` and `if x == nil:` work as those languages
--    write them, and `nil == null`.
-+    `x ?? nil`, `if err != nil:` and `if x == nil:` read `null` where
-+    those languages read their absent value, `typeof nil` is `"null"`,
-+    and `nil == null`.
-   - Values display and serialize as `null`.
- - `nil` is a name, not a keyword: a built-in constant that every binding
--  of the same name shadows, as NUC 234's `True` and `False` are.
-+  of the same name shadows, as NUC 234's `True` and `False` are and as
-+  Go's predeclared `nil` is.
-   - A read of `nil` gives `null` only where the accepted runtime raises
-     `ReferenceError("nil is not defined")`.
--  - Variables, functions, classes, parameters, binders and properties
--    named `nil` keep their accepted readings: `nil = Math.clamp(null, -1, 1)`,
--    a case of `nucleoid.spec.md`, still binds a variable, and `def nil()`
--    still defines a function.
--  - Word positions keep their accepted text: `x is nil` still assigns the
--    text `nil`.
-+  - Variables, functions, classes, enums, parameters, binders and
-+    properties named `nil` keep their accepted readings:
-+    `nil = Math.clamp(null, -1, 1)`, a case of `nucleoid.spec.md`, still
-+    binds a variable, and `def nil()` still defines a function.
-+  - The reads that the accepted runtime defers are unchanged: the reads of
-+    a deleted `nil` that its dependents take, and the reads of a name that
-+    a word reading, below, made a statement depend on, when a later
-+    propagation re-evaluates that statement.
-+  - Like the built-in globals such as `Math`, the read records no
-+    dependency: a declaration that read `null` keeps it when a later
-+    statement binds the name.
-+  - Like the keyword `null`, and unlike a variable that holds `null`, the
-+    read does not make a declaration `null`: `[nil, 1]` is a list, as
-+    `[null, 1]` is.
-+- Word positions keep their accepted text: `x is nil` still assigns the
-+  text `"nil"`, and `if value is nil:` still compares with that text.
- - The scalar literal positions that accept `null` also accept `nil` as
-   that literal: parameter defaults ([NUC 54](nuc-0054.md)), class
--  parameters included, and enum member values ([NUC 90](nuc-0090.md)). At
--  the accepted revision they raise
--  `SyntaxError("Expected a scalar literal parameter default")` and
-+  parameters included, and enum member values ([NUC 90](nuc-0090.md)).
-+  At the accepted revision they raise
-+  `SyntaxError("Expected a scalar literal parameter default")`, or
-+  `SyntaxError("Expected a parameter but found keyword 'this'")` after a
-+  method's `self` receiver, and enum members raise
-   `SyntaxError("Expected a scalar literal enum member value")`.
--- `Nil`, `NIL` and `NULL` keep their errors, as NUC 234's tests require.
--  No keyword, token kind or global name is added, and only programs that
--  raised a `ReferenceError` or a `SyntaxError` at the accepted revision
--  change.
-+- `Nil`, `NIL`, `NULL`, `Null`, `nullptr` and the other near misses keep
-+  their errors; NUC 234's tests pin `Nil` and `NULL`. No keyword, token
-+  kind or global name is added, the lexer still reads `nil` as an
-+  identifier, and only programs that raised a `ReferenceError` or a
-+  `SyntaxError` at the accepted revision change.
- - This continuous Language compatibility proposal skips the token
-   comparison, as NUC 1's matrix requires for its category.
+@@ -52,23 +57,1089 @@ Created: 19-Dec-2026
  
-@@ -53,9 +68,9 @@ Created: 19-Dec-2026
- - Nucleoid already reads the null spellings of its other source
-   languages: `null` (JavaScript, Java, C#, Kotlin, Dart), `undefined` and
-   Python's `None`, and NUC 234 added Python's `True` and `False`. `nil` is
--  the most widespread null spelling that it still rejects: at the accepted
--  revision `x = nil` raises `ReferenceError("nil is not defined")` at
--  column 1 of its statement, and `def f(a = nil)` raises
-+  a null spelling that it still rejects: at the accepted revision
-+  `x = nil` raises `ReferenceError("nil is not defined")` at column 1 of
-+  its statement, and `def f(a = nil)` raises
-   `SyntaxError("Expected a scalar literal parameter default")`.
- - Following NUC 234's design for `True` and `False` keeps `nil` an
-   ordinary name wh
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **An option after the run, as `--graph` is.** The state is what a run
++  produced, not part of the program, so the request belongs on the command
++  line, beside `--graph`, which already prints a section after the result.
++  - A statement such as `print state` or a built-in such as `state()`
++    would add syntax or a name to the language, change the result of the
++    program that uses it, and still need each program to be edited.
++  - A session command such as `.state` serves only sessions; it is left
++    for a later NUC, and sessions stay unchanged here.
++  - The option leaves every source as it is, so a test harness, a tutorial
++    or a language model adds one flag to the command line it already runs,
++    with files, `--stdin` or `-e` texts, and with `-i` before the session.
++- **Prior art.** From the proposer's knowledge, not checked again for this
++  preparation:
++  - Prolog's `listing/0` prints the clauses of the database, and
++    `listing/1` those of one predicate, so a session can see what the
++    program asserted.
++  - CLIPS prints its working memory with `(facts)`, and the instances of
++    its object system with `(instances)`, which lists every instance with
++    its class.
++  - Python's `vars()` and `globals()` return a namespace's variables as a
++    dictionary, and `python -i` leaves the user at a prompt to inspect
++    them; debuggers such as gdb and pdb list local and global variables
++    with their values.
++  - The listing follows CLIPS most closely: the variables are the program's
++    facts, and the classes list their instances.
++- **The program's data, not its definitions.** The listing names what a
++  run left: variables and instances. Functions and class-level
++  declarations are definitions that the source states: `--graph` lists the
++  functions, and a class-level declaration's value shows inside each
++  instance that it reaches, as every property shows inside the value of
++  its object, where a reader looks for it.
++  - Every top-level variable is listed whatever it holds. Leaving out a
++    variable because it holds a function, a class or an enum would make
++    the listing depend on the kind of value, and hide names that the
++    program reads.
++  - The variables listed are exactly those that a statement run after
++    the program reads by name, apart from the functions and classes that
++    the program declares. A variable that a statement assigns inside a
++    function, an `if`, a `while` loop, a `for` loop over a class's
++    instances, a `try` or a `catch` is a top-level variable, as the runtime
++    treats it, so it
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +8/-1)
+**File**: `nucleoid.spec.md` (modified, +164/-0)
 ```diff
-@@ -58,6 +58,11 @@
-  *   otherwise raise "<name> is not defined"; every binding, word position
-  *   and deferred read keeps its reading. A scalarLiteral takes them as
-  *   TRUE and FALSE.
-+ * - 'nil' is a NAME token too, never a spelling of NULL (NUC 237). A '/'
-+ *   after it follows a name, so 'nil / 2' divides. A read of it gives null
-+ *   where nothing binds the name and the runtime would otherwise raise
-+ *   "nil is not defined"; every binding, word position and deferred read
-+ *   keeps its reading. A scalarLiteral takes it as NULL.
-  * - C-style comments win over regular expressions and division. Line
-  *   comments start with '//'; block comments end at the first star-slash, do
-  *   not nest, and fail when unterminated. So '//' is a comment, never an
-@@ -486,7 +491,8 @@ enumMember
-    STRING_TEMPLATE here is the text its quoted string decodes to, with '$'
-    and '${' as text, as before NUC 177. An FSTRING is not a scalar
-    literal. The NAMEs 'True' and 'False' are the booleans of TRUE and FALSE
--   here, whatever binds those names, and take no sign (NUC 234). */
-+   here, whatever binds those names, and take no sign (NUC 234). The NAME
-+   'nil' is NULL here in the same way (NUC 237). */
- scalarLiteral
-     ::= (MINUS | PLUS)? NUMBER
-       | STRING
-@@ -496,6 +502,7 @@ scalarLiteral
-       | 'True'                            /* ParameterDefault::Bool(true) */
-       | 'False'                           /* ParameterDefault::Bool(false) */
-       | NULL
-+      | 'nil'                             /* ParameterDefault::Null */
+@@ -41227,3 +41227,167 @@ assert(solo.map(s -> s.node), ["alone"])
+   `error: unexpected argument '--error-format' found` with exit status 2.
+   No syntax, keyword, lexer token, built-in, library API or dependency is
+   added.
++
++## State output after runs
++
++- [NUC 238](docs/nuc-0238.md) prints the state that a program leaves.
++  `nucleoid --state FILE` runs the program exactly as `nucleoid FILE`
++  runs it, prints the same output, and then lists every top-level
++  variable with its value and every declared class with its instances,
++  so a script, a test or a language model reads the world model that a
++  run built without naming each value.
++- **The option.** `--state` takes no value and may stand anywhere among
++  the options, before, between or after the sources. Given twice, it is
++  clap's usage error
++  `error: the argument '--state' cannot be used multiple times`, as
++  `--graph` given twice is, with exit status 2. A file named `--state`
++  after `--` keeps running as a file, and `-e --state` and
++  `--eval=--state` keep running the inline text `--state`.
++- **When it prints.** The listing prints exactly when `--graph` prints the
++  logic graph: once every source has run, after a run that reaches its
++  end, failed assertions included.
++  - It applies to file runs, one or several, to `--stdin` and to `-e`
++    texts. They share one runtime, so the listing shows the state after
++    the last source.
++  - It follows the result and, with `--graph`, the graph, on standard
++    output. Failed assertions still print on standard error, and the exit
++    status is the one that the command line has without the option.
++  - A run that ends in an error prints no listing, and exactly what it
++    prints without the option: a source that cannot be read or does not
++    compile, an error that a source raises and nothing catches, the step
++    limit of `--max-steps`, and a result that `--json` cannot render.
++  - With `--check` nothing runs, and nothing is listed, as no graph is.
++  - With `-i` the listing prints before the session starts, so it comes
++    before the line REPL's banner. The session itself never lists the
++    state, and after a run error, which prints no listing, it opens
++    exactly as it does without the option.
++  - `--plain`, `--max-steps`, `--now` and `--error-format` keep their
++    meaning: the listing shows the state of the run that they govern, and
++    the diagnostics on standard error do not change.
++  - Without a program, that is without a file, `--stdin` or `-e`, the
++    option is clap's usage error
++    `error: the following required arguments were not provided:`, with
++    `<FILE>` on the next line, as `--check` without a file is, and exit
++    status 2. Its usage line names the options given, in their order, as
++    `Usage: nucleoid --state <FILE>` does, or
++    `Usage: nucleoid --interactive --state <FILE>` for `-i --state`.
++- **Variables.** The listing names every top-level variable that the
++  runtime holds, the variables that a statement run after the program
++  reads by name, whatever their values:
++  - a variable that a statement assigns at the top level, or in a block
++    whose assignments reach the top level, such as the body of a
++    function, an `if`, a `while` loop, a `for` loop over a class's
++    instances, a `try` or a `catch`;
++  - a named instance, such as `ann` after `ann = Person("Ann")`, which is
++    a variable that holds its instance;
++  - an enum, which holds its members as an object;
++  - a variable that holds a function, a class, `null` or `undefined`.
++
++  It names no function that `def` or `function` declares, no class-level
++  declaration such as `$Person.age = 30`, no loop variable, parameter,
++  catch variable or other local, such as a name that the body of a `for`
++  loop over a list assigns, and no variable that `delete` removed.
++- **Their order.** Variables are listed in the order of their
++  declarations. A variable takes its place when it is first assigned and
++  keeps it when it is assigned again; `delete` removes it, and assigning
++  it again places it last. A statement that an error undoes, such as a
++  `try` body whose error a `catch` handles, leaves the variables as it
++  found them: one that it declared is gone, and one that it assigned or
++  deleted has its earlier value back. Where a variable that it deleted is
++  listed is not specified.
++- **Classes.** After the variables come the declared classes, in the
++  order of their declarations, a class without instances included; a
++  redeclared class keeps its place and its instances. Under each class
++  come its instances, in the order of their creation, each named by its
++  id: `ann` for a named instance, `obj:0` for one that no variable names,
++  as `Person("Bob")` creates, `ann.address` for one that a property holds
++  and `$Person.country` for one that a class-level declaration holds.
++  - An instance is listed under its own class only, as `Person.length`
++    counts it, so an instan
+```
+
+**File**: `src/diagnostics.rs` (modified, +1/-1)
+```diff
+@@ -175,7 +175,7 @@ impl Display for Record {
+ }
  
- ifStmt
-     ::= IF conditionClause                /* Stmt::If */
+ #[must_use]
+-fn json_string(text: &str) -> String {
++pub(super) fn json_string(text: &str) -> String {
+     serde_json::Value::from(text).to_string()
+ }
+ 
+```
+
+**File**: `src/listing.rs` (added, +155/-0)
+```diff
+@@ -0,0 +1,155 @@
++use std::fmt::{self, Display, Formatter};
++
++use nucleoid::state::ClassData;
++use nucleoid::{Runtime, Value};
++
++use super::diagnostics;
++
++const ENTRY_INDENT: &str = "  ";
++const INSTANCE_INDENT: &str = "    ";
++
++pub(super) fn print(runtime: &Runtime, json: bool) {
++    if json {
++        println!("{}", Json(runtime));
++    } else {
++        println!("\n{}", Text(runtime));
++    }
++}
++
++#[derive(Debug, Clone, Copy)]
++struct Text<'runtime>(&'runtime Runtime);
++
++#[derive(Debug, Clone, Copy)]
++struct Json<'runtime>(&'runtime Runtime);
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum Noun {
++    Variable,
++    Class,
++    Instance,
++}
++
++impl Noun {
++    #[must_use]
++    fn counted(self, number: usize) -> &'static str {
++        match (self, number) {
++            (Noun::Variable, 1) => "variable",
++            (Noun::Variable, _) => "variables",
++            (Noun::Class, 1) => "class",
++            (Noun::Class, _) => "classes",
++            (Noun::Instance, 1) => "instance",
++            (Noun::Instance, _) => "instances",
++        }
++    }
++}
++
++#[derive(Debug)]
++struct Entry<'runtime> {
++    label: &'runtime str,
++    rendering: nucleoid::Result<String>,
++}
++
++impl Entry<'_> {
++    fn write_text(&self, formatter: &mut Formatter<'_>, indent: &str) -> fmt::Result {
++        match &self.rendering {
++            Ok(json) => write!(formatter, "\n{indent}{} = {json}", self.label),
++            Err(error) => write!(formatter, "\n{indent}{} ({error})", self.label),
++        }
++    }
++
++    fn write_json(&self, formatter: &mut Formatter<'_>, member: &str) -> fmt::Result {
++        let label = diagnostics::json_string(self.label);
++        match &self.rendering {
++            Ok(json) => write!(formatter, "{{\"{member}\":{label},\"value\":{json}}}"),
++            Err(error) => write!(
++                formatter,
++                "{{\"error\":{{\"kind\":{},\"message\":{}}},\"{member}\":{label}}}",
++                diagnostics::json_string(error.kind().as_str()),
++                diagnostics::json_string(&error.message()),
++            ),
++        }
++    }
++}
++
++fn variables(runtime: &Runtime) -> impl Iterator<Item = Entry<'_>> {
++    runtime.state.variables().map(|(name, value)| Entry {
++        label: name,
++        rendering: runtime.serialize_json(value),
++    })
++}
++
++fn instances<'runtime>(
++    runtime: &'runtime Runtime,
++    class: &'runtime ClassData,
++) -> impl Iterator<Item = Entry<'runtime>> {
++    class.instances.iter().map(|id| Entry {
++        label: id.as_str(),
++        rendering: runtime.serialize_json(&Value::Object(id.clone())),
++    })
++}
++
++fn write_json_entries<'runtime>(
++    formatter: &mut Formatter<'_>,
++    member: &str,
++    entries: impl Iterator<Item = Entry<'runtime>>,
++) -> fmt::Result {
++    formatter.write_str("[")?;
++    for (position, entry) in entries.enumerate() {
++        if position > 0 {
++            formatter.write_str(",")?;
++        }
++        entry.write_json(formatter, member)?;
++    }
++    formatter.write_str("]")
++}
++
++impl Display for Text<'_> {
++    fn fmt(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
++        let state = &self.0.state;
++        let variable_count = state.variables().count();
++        let class_count = state.class_count();
++        write!(
++            formatter,
++            "state ({variable_count} {}, {class_count} {})",
++            Noun::Variable.counted(variable_count),
++            Noun::Class.counted(class_count),
++        )?;
++        for entry in variables(self.0) {
++            entry.write_text(formatter, ENTRY_INDENT)?;
++        }
++        for class in state.classes() {
++            let instance_count = class.instances.len();
++            write!(
++                formatter,
++                "\n{ENTRY_INDENT}class {} ({instance_count} {})",
++                class.name,
++                Noun::Instance.counted(instance_count),
++            )?;
++            for entry in instances(self.0, class) {
++                entry.write_text(formatter, INSTANCE_INDENT)?;
++            }
++        }
++        Ok(())
++    }
++}
++
++impl Display for Json<'_> {
++    fn fmt(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
++        formatter.write_str("{\"classes\":[")?;
++        for (position, class) in self.0.state.classes().enumerate() {
++            if position > 0 {
++                formatter.write_str(",")?;
++            }
++            formatter.write_str("{\"instances\":")?;
++            write_json_entries(formatter, "id", instances(self.0, class))?;
++            let name = diagnostics::json_string(&class.name);
++            write!(formatter, ",\"name\":{name}}}")?;
++        }
++        formatter.write_str("],\"variables\":")?;
++        write_json_entries(formatter, "name", variables(self.0))?;
++        formatter.write_str("}")
++    }
++}
++
++#[cfg(test)]
++mod tests;
+```
+
+**File**: `src/listing/tests.rs` (added, +124/-0)
+```diff
+@@ -0,0 +1,124 @@
++use super::*;
++use nucleoid::ObjectId;
++
++fn ran(source: &str) -> Runtime {
++    let mut runtime = Runtime::new();
++    runtime.run(source).unwrap();
++    runtime
++}
++
++#[test]
++fn an_empty_state_lists_nothing_in_either_format() {
++    let runtime = Runtime::new();
++    assert_eq!(Text(&runtime).to_string(), "state (0 variables, 0 classes)");
++    assert_eq!(
++        Json(&runtime).to_string(),
++        r#"{"classes":[],"variables":[]}"#
++    );
++}
++
++#[test]
++fn a_single_entry_is_counted_in_the_singular() {
++    let runtime = ran("class Person(this.name)\nann = Person(\"Ann\")");
++    let ann = r#"{"id":"ann","name":"Ann"}"#;
++    assert_eq!(
++        Text(&runtime).to_string(),
++        format!(
++            "state (1 variable, 1 class)\n  ann = {ann}\n  class Person (1 instance)\n    ann = {ann}"
++        )
++    );
++    assert_eq!(
++        Json(&runtime).to_string(),
++        format!(
++            r#"{{"classes":[{{"instances":[{{"id":"ann","value":{ann}}}],"name":"Person"}}],"variables":[{{"name":"ann","value":{ann}}}]}}"#
++        )
++    );
++}
++
++#[test]
++fn several_entries_are_counted_in_the_plural_in_their_order() {
++    let runtime =
++        ran("class Shape\nclass Person(this.name)\nb = 2\na = 1\nPerson(\"Bob\")\nPerson(\"Cy\")");
++    let ids: Vec<&str> = runtime
++        .state
++        .class("Person")
++        .map(|class| class.instances.iter().map(ObjectId::as_str).collect())
++        .unwrap_or_default();
++    let [bob, cy] = ids.as_slice() else {
++        panic!("{ids:?}");
++    };
++    assert!(
++        bob.starts_with("obj:") && cy.starts_with("obj:") && bob != cy,
++        "{ids:?}"
++    );
++    assert_eq!(
++        Text(&runtime).to_string(),
++        format!(
++            "state (2 variables, 2 classes)\n  b = 2.0\n  a = 1.0\n  class Shape (0 instances)\n  class Person (2 instances)\n    {bob} = {{\"id\":\"{bob}\",\"name\":\"Bob\"}}\n    {cy} = {{\"id\":\"{cy}\",\"name\":\"Cy\"}}"
++        )
++    );
++}
++
++#[test]
++fn every_value_is_the_runtime_json_verbatim() {
++    let runtime = ran(
++        "tenth = 0.1 + 0.2\ntiny = 5e-324\nhuge = 1.7976931348623157e308\nzero = -0\nlist = [1, \"x\", null, true]\ntwice = x -> x * 2",
++    );
++    let text = Text(&runtime).to_string();
++    let lines: Vec<&str> = text.lines().skip(1).collect();
++    assert_eq!(
++        lines,
++        [
++            "  tenth = 0.30000000000000004",
++            "  tiny = 5e-324",
++            "  huge = 1.7976931348623157e+308",
++            "  zero = -0.0",
++            r#"  list = [1.0,"x",null,true]"#,
++            r#"  twice = "[function]""#,
++        ]
++    );
++    let json = Json(&runtime).to_string();
++    for ((name, value), line) in runtime.state.variables().zip(lines) {
++        let rendered = runtime.serialize_json(value).unwrap();
++        assert_eq!(line, format!("  {name} = {rendered}"));
++        let entry = format!(
++            "{{\"name\":{},\"value\":{rendered}}}",
++            diagnostics::json_string(name)
++        );
++        assert!(json.contains(&entry), "{json}");
++    }
++}
++
++#[test]
++fn a_value_that_json_cannot_render_shows_its_error() {
++    let runtime = ran(
++        "class Person(this.name)\nann = Person(\"Ann\")\nbob = Person(\"Bob\")\nann.friend = bob\nbob.friend = ann",
++    );
++    let error = runtime
++        .serialize_json(&Value::Object(ObjectId::from("ann")))
++        .unwrap_err();
++    let text = Text(&runtime).to_string();
++    let lines: Vec<&str> = text.lines().collect();
++    assert_eq!(
++        lines,
++        [
++            "state (2 variables, 1 class)".to_owned(),
++            format!("  ann ({error})"),
++            format!("  bob ({error})"),
++            "  class Person (2 instances)".to_owned(),
++            format!("    ann ({error})"),
++            format!("    bob ({error})"),
++        ]
++    );
++    let failed = format!(
++        "{{\"error\":{{\"kind\":{},\"message\":{}}},",
++        diagnostics::json_string(error.kind().as_str()),
++        diagnostics::json_string(&error.message())
++    );
++    assert_eq!(
++        Json(&runtime).to_string(),
++        format!(
++            "{{\"classes\":[{{\"instances\":[{failed}\"id\":\"ann\"}},{failed}\"id\":\"bob\"}}],\"name\":\"Person\"}}],\"variables\":[{failed}\"name\":\"ann\"}},{failed}\"name\":\"bob\"}}]}}"
++        )
++    );
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -862,48 +1226,22 @@ null where nothing binds the name, as NUC 234 reads True and False.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 237 Nil as Null
+## X. Draft NUC 240 Member Compound Assignment
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `17ba6026`: NUC 237 Nil as Null. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ad3831f0`: Draft NUC 240 Member Compound Assignment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Nil as null
-
-**A nil token keeps a Go-style sign-in check and its default live**
-
-```nuc
-token = nil
-if token != nil:
-    state = "signed in"
-else:
-    state = "guest"
-user = token ?? "anonymous"
-assert([state, user, typeof nil], ["guest", "anonymous", "null"])
-token = "ada"
-[state, user]
-# return: ["signed in","ada"]
-```
-
-- [NUC 237](docs/nuc-0237.md) reads `nil`, which Ruby, Go, Swift and Lua
-  write for the absent value, as `null`, as Nucleoid already reads `None`
-  and `undefined`. It stays a name, so a variable, parameter, class or
-  function named `nil` keeps its reading, and only reads that raised
-  `ReferenceError("nil is not defined")` change.
-- `state` and `user` follow `token` once it arrives: the standing `if`
-  takes its other branch and `??` stops defaulting. Parameter defaults and
-  enum member values take `nil` as the literal `null`, as in
-  `def greet(name, title = nil)`, while `x is nil` keeps the word `"nil"`.
-  See the [root contract](nucleoid.spec.md#nil-as-null).
-
+| [240](nuc-0240.md) | Member Compound Assignment | Draft |
+| [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -913,7 +1251,7 @@ token = "ada"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `17ba6026` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ad3831f0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

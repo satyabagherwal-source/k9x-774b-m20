@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T16:59:06.511Z",
-  "total_records": 4473,
+  "last_updated": "2026-12-19T17:12:42.640Z",
+  "total_records": 4476,
   "domains": {
     "A": {
       "total": 51,
@@ -131,7 +131,7 @@
       ]
     },
     "D": {
-      "total": 1448,
+      "total": 1451,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1580,7 +1580,10 @@
         "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-learnings-core-invaria",
         "domain_intelligence-research-knowledge-intelligence-nvidia-nemotron-labs-cascade-3-30b-a3b-core-inva",
         "DOM-D-87EE8740",
-        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learni"
+        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learni",
+        "domain_intelligence-research-knowledge-intelligence-unsloth-nemochonk-nano-95b-a7b-preview-gguf-core",
+        "DOM-D-A54B6E65",
+        "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-l"
       ]
     },
     "E": {
@@ -18236,8 +18239,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "0d39586e30208fd1fa42edc475b42804a43a30cfb22036979fbc0c806cc244d7",
-      "created_at": "2026-12-19T13:17:30.700Z"
+      "content_hash": "989592997fa077277a4a4fcf72f619d29045899a42c40f7d780fbc9abf5a039a",
+      "created_at": "2026-12-19T17:12:11.189Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -22967,8 +22970,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "e187f235e4261336252343b518e9488b147023ead414f2a57c55ecef1ac02dc8",
-      "created_at": "2026-12-18T08:31:31.369Z"
+      "content_hash": "6b8f8883d80fb0c90333a4a89579e8692e477eec38bca741396d81b506a2d5ef",
+      "created_at": "2026-12-19T17:12:09.011Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -25218,8 +25221,8 @@
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "repository": "MetrolistGroup/Metrolist",
-      "content_hash": "e6c675127a20ccbeaf6131f63afcf1441cf3435b9d9911b510cbb0a984e4d521",
-      "created_at": "2026-12-16T05:44:40.553Z"
+      "content_hash": "9d7c570723db255b6fa4832ad8f5c9bace1558a25ccd03e61eabd95abe06d68a",
+      "created_at": "2026-12-19T17:12:01.642Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants",
@@ -25245,8 +25248,8 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-learnings-architecture-intelligence-metrolistgroup-metr.md",
       "repository": "metrolistgroup-metrolist-learnings",
-      "content_hash": "9cfe0aad31e4537a0c8bf28113f680cbf32113c1862cce46229fbf50338056d3",
-      "created_at": "2026-12-16T05:44:54.542Z"
+      "content_hash": "460ff36251c6f553ad57890b36386424f193573c5850c9cdc4f49c04451657a7",
+      "created_at": "2026-12-19T17:12:42.640Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -34811,8 +34814,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-research-knowledge-intelligence-baai-bge-reranker-v2-.md",
       "repository": "BAAI/bge-reranker-v2-m3",
-      "content_hash": "07bf075cee6ad63be30d2975bf35494113a573d812d0b101cf4cd89911401548",
-      "created_at": "2026-12-14T01:24:33.008Z"
+      "content_hash": "084a778a839580d50c44ff5f5a1b84ed5dcd0506f923df464efe47b4dc0dde97",
+      "created_at": "2026-12-19T17:11:53.424Z"
     },
     "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants",
@@ -34871,8 +34874,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-learnings-research-knowledge-intelligence-hf-baai-bge.md",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
-      "content_hash": "c0a17a2e568b2316faedbaf76868ee5239c1d0359fadef862bf6d786066d3bf5",
-      "created_at": "2026-12-14T01:24:46.916Z"
+      "content_hash": "c5b35acd2b01a27c5c62fc97c7e5291b352cc129fb069b41a7c4538da19bb03b",
+      "created_at": "2026-12-19T17:12:41.293Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants",
@@ -80291,6 +80294,66 @@
       "repository": "hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings",
       "content_hash": "4373952b530e4d029c6b755cf623a1da5e837f006b798ee50835514f69427cde",
       "created_at": "2026-12-19T16:25:59.189Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-unsloth-nemochonk-nano-95b-a7b-preview-gguf-core": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-nemochonk-nano-95b-a7b-preview-gguf-core",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-research-knowledge-intelligence-u.md",
+      "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "content_hash": "29462fd280ac90949d6eb03e7bc3643223daa5476a69cbb397a88e8de94594b4",
+      "created_at": "2026-12-19T17:11:50.913Z"
+    },
+    "DOM-D-A54B6E65": {
+      "record_id": "DOM-D-A54B6E65",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF))  \n> **Source Ver",
+      "content_hash": "c3e30c15384a2e90484ce8308af8c042f0bbf80f0195daa7f3dd2ce5dd20eb8a",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md`  \n> **Source**: hugging -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md`  \n> **Source**: hugging",
+      "provenance": {
+        "source_uri": "project://hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T17:12:14.462Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T17:12:38.623Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-l": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-l",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings-research-knowledge-inte.md",
+      "repository": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings",
+      "content_hash": "aabb7d7e8391e229b5b59be56cd1e12294eb850f6618b68e952ae06a53633757",
+      "created_at": "2026-12-19T17:12:39.270Z"
     }
   }
 }

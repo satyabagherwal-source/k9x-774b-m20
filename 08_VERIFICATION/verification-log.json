@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-XUG6",
-    "timestamp": "2026-12-17T20:40:59.238Z",
-    "repository": "meshtastic/Meshtastic-Android",
-    "learningId": "learn-github-meshtastic-meshtastic-android",
-    "contentHash": "49c92c6f2f99f14c4b85d045b3cd7d7a14f3114c803fa7c4835913ab15ac17d2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-XXT1",
-    "timestamp": "2026-12-17T20:41:03.589Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "1844040b5d3bc1b5eee78d96274858f18fbd1cf0aa253c9bda91f432087b56e3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-DDPG",
-    "timestamp": "2026-12-17T20:53:04.036Z",
-    "repository": "strata-engine/Inkling-2-Mini-Strata",
-    "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata",
-    "contentHash": "1abbbcfc006871320bb183584d0c7dc67f4018d32702e1f08d638dc5c1ed8ac9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-DGGE",
-    "timestamp": "2026-12-17T20:53:07.598Z",
-    "repository": "apache/maka",
-    "learningId": "learn-github-apache-maka",
-    "contentHash": "53386487d3633748cb4c19047041c24bfa7e2ec6643292bb047fa4b66f9093b9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-DK74",
-    "timestamp": "2026-12-17T20:53:12.448Z",
-    "repository": "thaw-app/Thaw",
-    "learningId": "learn-github-thaw-app-thaw",
-    "contentHash": "9750e72010cfcc2693cbf93d2e7a3e5e689884190278456abddb32b5d9648db5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-DLYS",
     "timestamp": "2026-12-17T20:53:14.740Z",
     "repository": "nats-io/nats-server",
@@ -7490,6 +7415,81 @@
     "repository": "gocd/gocd",
     "learningId": "learn-github-gocd-gocd",
     "contentHash": "5d64450806904f9c1542d6fa703954834c67852fe85a65c92a6174ae77f55c9e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-CL5Q",
+    "timestamp": "2026-12-19T17:11:50.558Z",
+    "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+    "learningId": "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
+    "contentHash": "57eb78ebd93a5affd9801649c9448c4101849b5fb6f1b5ba0f4f9826eaa129ef",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-CN38",
+    "timestamp": "2026-12-19T17:11:53.060Z",
+    "repository": "BAAI/bge-reranker-v2-m3",
+    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
+    "contentHash": "be0dc9b13c287988381c5e7f8a40fc64509764af7992319b0580a6172b99d616",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-CT73",
+    "timestamp": "2026-12-19T17:12:00.975Z",
+    "repository": "MetrolistGroup/Metrolist",
+    "learningId": "learn-github-metrolistgroup-metrolist",
+    "contentHash": "9794cbcef6ecc22b44abacee0d9235cf775e18e4cd8b55b79c0d974fc501d09e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-CYVV",
+    "timestamp": "2026-12-19T17:12:08.347Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "e52eaeafc985d3d90f4c7c664f45c6946c9f2d5b34b67ce8642a1b494a02e1eb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-D0MC",
+    "timestamp": "2026-12-19T17:12:10.596Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "820d73aa7ec4b8f4155cd569f3f359df81105e52be02508f9c6e660b24ca7b94",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

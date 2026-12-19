@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T16:59:06.908Z",
-  "total_verified_learnings": 9366,
+  "last_updated": "2026-12-19T17:12:42.975Z",
+  "total_verified_learnings": 9367,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38426,
+  "total_items": 38436,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219653,8 +219653,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "92e68bc8",
-      "content_hash": "6e263f7ffab2af2b48cacb5898b6270f8f2208e8aef00fef198a456faa124375",
+      "source_version": "8a64fdd5",
+      "content_hash": "e52eaeafc985d3d90f4c7c664f45c6946c9f2d5b34b67ce8642a1b494a02e1eb",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -219842,6 +219842,11 @@
           "number": 14761,
           "title": "Subclass Hierarchy Guarding on Coercive Primitive Type Dispatch",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15013,
+          "title": "update Arrow timestamps outside the datetime range",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219849,7 +219854,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T08:31:29.114Z",
+      "verified_at": "2026-12-19T17:12:08.031Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219903,10 +219908,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "92e68bc8",
-      "content_hash": "2767f3f34313eecb915c33b9513882819bfd04a3e2cc7aa8d0b04ffbacc717b7",
+      "source_version": "8a64fdd5",
+      "content_hash": "bf19fb7db0c15e3d0badd04d00b05a09aa4c3c5c0469b535a7ecfa01de20e36b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T08:31:31.742Z"
+      "persisted_at": "2026-12-19T17:12:09.389Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -236201,7 +236206,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
       "source_version": "hf-baai-bge-reranker-v2-m3",
-      "content_hash": "852d3fa20c34f16551d47c518a88f57ba156fd53851902a2b3fe16ff51134821",
+      "content_hash": "be0dc9b13c287988381c5e7f8a40fc64509764af7992319b0580a6172b99d616",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md",
       "promoted_rules": [
@@ -236221,7 +236226,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T01:24:32.058Z",
+      "verified_at": "2026-12-19T17:11:52.645Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238091,8 +238096,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "3f903542",
-      "content_hash": "2c24048d127d6c6cb6c70bf97e2ab66726ef3196a04d37f1c538c3cc658b8052",
+      "source_version": "ad3831f0",
+      "content_hash": "820d73aa7ec4b8f4155cd569f3f359df81105e52be02508f9c6e660b24ca7b94",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238800,6 +238805,11 @@
           "number": 15005,
           "title": "Add training pair synthesis to ARC3 workbench",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15014,
+          "title": "Draft NUC 240 Member Compound Assignment",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238807,7 +238817,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T16:11:54.108Z",
+      "verified_at": "2026-12-19T17:12:10.242Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238861,10 +238871,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "3f903542",
-      "content_hash": "19b396915f680f9be9aab1e385f5f1caf9f51b2e64e81a806412449e0956a030",
+      "source_version": "ad3831f0",
+      "content_hash": "d457d8bd4f501fcbac07e12cfaa5c2d55aeb39cce4856229063e07a3225dc918",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T16:11:55.456Z"
+      "persisted_at": "2026-12-19T17:12:11.554Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241025,10 +241035,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "8207bb8c",
-      "content_hash": "0d39586e30208fd1fa42edc475b42804a43a30cfb22036979fbc0c806cc244d7",
+      "source_version": "ad3831f0",
+      "content_hash": "989592997fa077277a4a4fcf72f619d29045899a42c40f7d780fbc9abf5a039a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T13:17:30.700Z"
+      "persisted_at": "2026-12-19T17:12:11.189Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -262361,10 +262371,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "92e68bc8",
-      "content_hash": "e187f235e4261336252343b518e9488b147023ead414f2a57c55ecef1ac02dc8",
+      "source_version": "8a64fdd5",
+      "content_hash": "6b8f8883d80fb0c90333a4a89579e8692e477eec38bca741396d81b506a2d5ef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T08:31:31.369Z"
+      "persisted_at": "2026-12-19T17:12:09.011Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -269890,8 +269900,8 @@
       "slug": "metrolistgroup-metrolist",
       "platform": "github",
       "source_url": "https://github.com/MetrolistGroup/Metrolist",
-      "source_version": "1f125f4d",
-      "content_hash": "94c719e9e0a340ccbaa01f495968f0e8a982bf30286509b3b4ed38c20d72638d",
+      "source_version": "9a4b4f62",
+      "content_hash": "9794cbcef6ecc22b44abacee0d9235cf775e18e4cd8b55b79c0d974fc501d09e",
       "dossier_path": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "promoted_rules": [
@@ -269939,6 +269949,11 @@
           "number": 14323,
           "title": "fall back to the PO token sidecar when the WebView minter fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15012,
+          "title": "keep CDN DNS failures from blocking recovery",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269946,7 +269961,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:44:39.343Z",
+      "verified_at": "2026-12-19T17:12:00.564Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269988,10 +270003,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "repository": "MetrolistGroup/Metrolist",
-      "source_version": "1f125f4d",
-      "content_hash": "e6c675127a20ccbeaf6131f63afcf1441cf3435b9d9911b510cbb0a984e4d521",
+      "source_version": "9a4b4f62",
+      "content_hash": "9d7c570723db255b6fa4832ad8f5c9bace1558a25ccd03e61eabd95abe06d68a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T05:44:40.553Z"
+      "persisted_at": "2026-12-19T17:12:01.642Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist",
@@ -270000,10 +270015,10 @@
       "relative_path": "08_VERIFICATION/metrolistgroup-metrolist-verification-protocol-empirical-defect-shield-for-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for MetrolistGroup/Metrolist",
       "repository": "MetrolistGroup/Metrolist",
-      "source_version": "1f125f4d",
-      "content_hash": "e74f365a5abc327a853813b06cf676f5cd0a947754ce01f6f928a1965685d0bf",
+      "source_version": "9a4b4f62",
+      "content_hash": "68d72651740d0241cc906383477f85c9169b9dd1f5de05d743a9172eb9a47495",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:44:40.957Z"
+      "persisted_at": "2026-12-19T17:12:02.036Z"
     },
     "learn-github-ehpanda-team-ehpanda": {
       "learning_id": "learn-github-ehpanda-team-ehpanda",
@@ -270351,9 +270366,9 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "9cfe0aad31e4537a0c8bf28113f680cbf32113c1862cce46229fbf50338056d3",
+      "content_hash": "460ff36251c6f553ad57890b36386424f193573c5850c9cdc4f49c04451657a7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T05:44:54.542Z"
+      "persisted_at": "2026-12-19T17:12:42.640Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn",
@@ -270363,9 +270378,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metrolistgroup-metrolist-learnings",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac77bbd2d82bd78aa33e95e01d486e4b47cf0ad59380cecde5ca187174ee9441",
+      "content_hash": "7eea6cc15b0b028e11d10cb9f40da9fcaa58b449a88ce21a46455c51f58ecc90",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:44:54.864Z"
+      "persisted_at": "2026-12-19T17:12:42.975Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -315963,9 +315978,9 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "repository": "BAAI/bge-reranker-v2-m3",
       "source_version": "hf-baai-bge-reranker-v2-m3",
-      "content_hash": "07bf075cee6ad63be30d2975bf35494113a573d812d0b101cf4cd89911401548",
+      "content_hash": "084a778a839580d50c44ff5f5a1b84ed5dcd0506f923df464efe47b4dc0dde97",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T01:24:33.008Z"
+      "persisted_at": "2026-12-19T17:11:53.424Z"
     },
     "rule-9310": {
       "learning_id": "rule-9310",
@@ -316185,9 +316200,9 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0a17a2e568b2316faedbaf76868ee5239c1d0359fadef862bf6d786066d3bf5",
+      "content_hash": "c5b35acd2b01a27c5c62fc97c7e5291b352cc129fb069b41a7c4538da19bb03b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T01:24:46.916Z"
+      "persisted_at": "2026-12-19T17:12:41.293Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-callstack-agent-device-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-callstack-agent-device-learnings",
@@ -539358,6 +539373,147 @@
       "content_hash": "d718bf1c7dabf3ffc60e6806d534c12f27f8ba77074f4c77c8e59315f5cf7e64",
       "domain_letter": "D",
       "persisted_at": "2026-12-19T16:59:02.533Z"
+    },
+    "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf": {
+      "learning_id": "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "slug": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "source_version": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
+      "content_hash": "57eb78ebd93a5affd9801649c9448c4101849b5fb6f1b5ba0f4f9826eaa129ef",
+      "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-19T17:11:50.198Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-unsloth-nemochonk-nano-95b-a7b-preview-gguf-core": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-unsloth-nemochonk-nano-95b-a7b-preview-gguf-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-research-knowledge-intelligence-u.md",
+      "title": "Research & Knowledge Intelligence: unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF Core Invariants",
+      "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "source_version": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
+      "content_hash": "29462fd280ac90949d6eb03e7bc3643223daa5476a69cbb397a88e8de94594b4",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T17:11:50.913Z"
+    },
+    "rule-15012": {
+      "learning_id": "rule-15012",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15012,
+      "title": "keep CDN DNS failures from blocking recovery",
+      "source_url": "https://github.com/MetrolistGroup/Metrolist",
+      "source_version": "9a4b4f62",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T17:12:00.564Z"
+    },
+    "candidate_directive-keep-cdn-dns-failures-from-blocking-recovery": {
+      "item_id": "candidate_directive-keep-cdn-dns-failures-from-blocking-recovery",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CTGI-keep-cdn-dns-failures-from-blocking-recovery.md",
+      "title": "keep CDN DNS failures from blocking recovery",
+      "repository": "MetrolistGroup/Metrolist",
+      "source_version": "9a4b4f62",
+      "content_hash": "6e7314ea273faf8e1ba847b41c0f17cc391d1a645c62f0e75ba8f25947267a32",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T17:12:01.315Z"
+    },
+    "rule-15013": {
+      "learning_id": "rule-15013",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15013,
+      "title": "update Arrow timestamps outside the datetime range",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "8a64fdd5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T17:12:08.031Z"
+    },
+    "candidate_directive-update-arrow-timestamps-outside-the-datetime-range": {
+      "item_id": "candidate_directive-update-arrow-timestamps-outside-the-datetime-range",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CZ59-update-arrow-timestamps-outside-the-datetime-range.md",
+      "title": "update Arrow timestamps outside the datetime range",
+      "repository": "lancedb/lancedb",
+      "source_version": "8a64fdd5",
+      "content_hash": "443643fa63cf1d64d2ab7472df29fe4760b40fd45cab611fa56d8e914bb4e2e1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T17:12:08.686Z"
+    },
+    "rule-15014": {
+      "learning_id": "rule-15014",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15014,
+      "title": "Draft NUC 240 Member Compound Assignment",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "ad3831f0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T17:12:10.242Z"
+    },
+    "candidate_directive-draft-nuc-240-member-compound-assignment": {
+      "item_id": "candidate_directive-draft-nuc-240-member-compound-assignment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D0VE-draft-nuc-240-member-compound-assignment.md",
+      "title": "Draft NUC 240 Member Compound Assignment",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "ad3831f0",
+      "content_hash": "b289150136a8e73f20b19a472e80e7bc0e7a53faf315fd33923f7a7af08c37b2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T17:12:10.923Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-l": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-l",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings-research-knowledge-inte.md",
+      "title": "Research & Knowledge Intelligence: hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings Core Invariants",
+      "repository": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aabb7d7e8391e229b5b59be56cd1e12294eb850f6618b68e952ae06a53633757",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T17:12:39.270Z"
+    },
+    "candidate_directive-playback-keep-cdn-dns-failures-from-blocking-recovery": {
+      "item_id": "candidate_directive-playback-keep-cdn-dns-failures-from-blocking-recovery",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DP3H-playback-keep-cdn-dns-failures-from-blocking-recovery.md",
+      "title": "playback): keep CDN DNS failures from blocking recovery",
+      "repository": "metrolistgroup-metrolist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8a2cbd852b34d37442f06fe34777f1a090bb7a778963cc02ba20e6cae0ff7bb8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T17:12:42.317Z"
     }
   },
   "ai-builder-brain": {
