@@ -24553,5 +24553,17 @@
     "downloads": 480233,
     "qualityScore": 4230,
     "discoveredAt": "2026-12-19T17:09:36.006Z"
+  },
+  {
+    "name": "GeneralReasoning/Relic-Y2K-20B-Chat",
+    "fullName": "GeneralReasoning/Relic-Y2K-20B-Chat",
+    "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: GeneralReasoning/Relic-Y2K-20B-Chat (213 likes, 1153 downloads)",
+    "likes": 213,
+    "downloads": 1153,
+    "qualityScore": 3283,
+    "discoveredAt": "2026-12-19T18:37:11.810Z"
   }
 ]

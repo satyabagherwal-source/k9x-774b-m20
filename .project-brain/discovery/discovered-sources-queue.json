@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T17:54:51.902Z",
+  "updated_at": "2026-12-19T18:40:15.866Z",
   "stats": {
-    "total_discovered": 20496,
-    "approved_pending_harvest": 19501,
+    "total_discovered": 20497,
+    "approved_pending_harvest": 19502,
     "harvested_count": 0,
     "rejected_count": 995,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19464,
+      "COMMUNITY_AND_EXPERT": 19465,
       "OFFICIAL_DOCUMENTATION": 596,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -443977,6 +443977,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
         "fileName": "databendlabs-databend-learnings.md"
+      }
+    },
+    "SRC-5AEDD2E12F57": {
+      "id": "SRC-5AEDD2E12F57",
+      "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+      "title": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:40:15.866Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md",
+        "fileName": "hf-generalreasoning-relic-y2k-20b-chat-learnings.md"
       }
     }
   }

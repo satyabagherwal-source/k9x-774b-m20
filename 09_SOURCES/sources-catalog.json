@@ -1185,8 +1185,8 @@
     "sourceUrl": "https://huggingface.co/google/gemma-4-26B-A4B-it",
     "sourceVersion": "hf-google-gemma-4-26b-a4b-it",
     "license": "Open-Source",
-    "contentHash": "948f7afe784eb357bda2a49de5e9f406de9aeb09044300decc2fbc4f2a31eae3",
-    "lastHarvestedAt": "2026-12-14T02:37:47.105Z",
+    "contentHash": "c785dac0eeff212a2ea558af52dcdacd58150ceedd9b5756e35116a854aa8eb8",
+    "lastHarvestedAt": "2026-12-19T18:39:28.536Z",
     "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it"
   },
   "infisical-infisical": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "25d9b5ee",
+    "sourceVersion": "73851134",
     "license": "Apache-2.0",
-    "contentHash": "bebd683c40382cdc30bcad46bbfbc3c5d0ec8493350e81f2a185fc996419f559",
-    "lastHarvestedAt": "2026-12-18T10:18:30.299Z",
+    "contentHash": "a411d6f2a25d7826175ca3743f978813d3bdf18604b4d41bea574f59c76bb465",
+    "lastHarvestedAt": "2026-12-19T18:39:43.151Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -13433,10 +13433,10 @@
     "repository": "alejandrobujan/tendedero",
     "platform": "github",
     "sourceUrl": "https://github.com/alejandrobujan/tendedero",
-    "sourceVersion": "30dcee2e",
+    "sourceVersion": "e22a63f7",
     "license": "NOASSERTION",
-    "contentHash": "4b7c58f85967d6d861257beac1514f21e059ec4ed0efb7f26b40fbb7432c2582",
-    "lastHarvestedAt": "2026-12-16T07:02:05.206Z",
+    "contentHash": "9de4b01e703ba025be20e88baf88328956bfcd013fd99f973cf5f6e66a38b6d5",
+    "lastHarvestedAt": "2026-12-19T18:39:35.100Z",
     "learningId": "learn-github-alejandrobujan-tendedero"
   },
   "hf-inclusionai-lingsante-3.1-air-vl": {
@@ -15158,5 +15158,15 @@
     "contentHash": "57eb78ebd93a5affd9801649c9448c4101849b5fb6f1b5ba0f4f9826eaa129ef",
     "lastHarvestedAt": "2026-12-19T17:11:50.562Z",
     "learningId": "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf"
+  },
+  "hf-generalreasoning-relic-y2k-20b-chat": {
+    "repository": "GeneralReasoning/Relic-Y2K-20B-Chat",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+    "sourceVersion": "hf-generalreasoning-relic-y2k-20b-chat",
+    "license": "Open-Source",
+    "contentHash": "3a76209e791046788dc358f2afa050783a8285d28faaca788d355fae21eeb48a",
+    "lastHarvestedAt": "2026-12-19T18:39:25.992Z",
+    "learningId": "learn-huggingface-generalreasoning-relic-y2k-20b-chat"
   }
 }

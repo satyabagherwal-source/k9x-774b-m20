@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T18:25:44.011Z",
+  "last_updated": "2026-12-19T18:39:43.160Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1565,14 +1565,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-gemma-4-26b-a4b-it",
-      "content_hash": "948f7afe784eb357bda2a49de5e9f406de9aeb09044300decc2fbc4f2a31eae3",
-      "verified_at": "2026-12-14T02:37:47.114Z",
+      "content_hash": "c785dac0eeff212a2ea558af52dcdacd58150ceedd9b5756e35116a854aa8eb8",
+      "verified_at": "2026-12-19T18:39:28.551Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T02:37:47.114Z"
+      "last_updated": "2026-12-19T18:39:28.551Z"
     },
     "intfloat/multilingual-e5-small": {
       "repository": "intfloat/multilingual-e5-small",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "bebd683c40382cdc30bcad46bbfbc3c5d0ec8493350e81f2a185fc996419f559",
-      "verified_at": "2026-12-18T10:18:30.312Z",
+      "content_hash": "a411d6f2a25d7826175ca3743f978813d3bdf18604b4d41bea574f59c76bb465",
+      "verified_at": "2026-12-19T18:39:43.159Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T10:18:30.312Z"
+      "last_updated": "2026-12-19T18:39:43.159Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",
@@ -20271,14 +20271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alejandrobujan-tendedero",
-      "content_hash": "4b7c58f85967d6d861257beac1514f21e059ec4ed0efb7f26b40fbb7432c2582",
-      "verified_at": "2026-12-16T07:02:05.218Z",
+      "content_hash": "9de4b01e703ba025be20e88baf88328956bfcd013fd99f973cf5f6e66a38b6d5",
+      "verified_at": "2026-12-19T18:39:35.110Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:02:05.218Z"
+      "last_updated": "2026-12-19T18:39:35.110Z"
     },
     "inclusionAI/LingSante-3.1-air-VL": {
       "repository": "inclusionAI/LingSante-3.1-air-VL",
@@ -22949,6 +22949,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-19T17:11:50.577Z"
+    },
+    "GeneralReasoning/Relic-Y2K-20B-Chat": {
+      "repository": "GeneralReasoning/Relic-Y2K-20B-Chat",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-generalreasoning-relic-y2k-20b-chat",
+      "content_hash": "3a76209e791046788dc358f2afa050783a8285d28faaca788d355fae21eeb48a",
+      "verified_at": "2026-12-19T18:39:26.008Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-19T18:39:26.008Z"
     }
   },
   "repos": {

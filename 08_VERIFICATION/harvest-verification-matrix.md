@@ -20402,3 +20402,8 @@
 | `CYCLE-20261219-EYL4` | `2026-12-19T18:09:40.504Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15021` | Yes (`b0cff3c6...`) |
 | `CYCLE-20261219-Z86Z` | `2026-12-19T18:25:26.075Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`8789559f...`) |
 | `CYCLE-20261219-ZM0K` | `2026-12-19T18:25:43.988Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15022` | Yes (`e83db783...`) |
+| `CYCLE-20261219-H89U` | `2026-12-19T18:39:25.986Z` | `GeneralReasoning/Relic-Y2K-20B-Chat` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md` | Yes (`3a76209e...`) |
+| `CYCLE-20261219-HA8I` | `2026-12-19T18:39:28.530Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`c785dac0...`) |
+| `CYCLE-20261219-HFAV` | `2026-12-19T18:39:35.095Z` | `alejandrobujan/tendedero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15023` | Yes (`9de4b01e...`) |
+| `CYCLE-20261219-HLIH` | `2026-12-19T18:39:43.145Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15024` | Yes (`a411d6f2...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T18:40:15.784Z` | `hf-generalreasoning-relic-y2k-20b-chat` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-5271DD03` [Domain D] | Yes (`9f5adce4...`) |

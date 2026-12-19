@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T18:25:52.998Z",
+  "last_updated": "2026-12-19T18:40:19.073Z",
   "directives": [
     {
       "id": "CD-001",
@@ -168771,6 +168771,37 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CBF414-email-mirror-fix-the-text-of-attached-em.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-ID8H",
+      "directive_title": "Tendedero 2.3.0",
+      "source_repo": "alejandrobujan-tendedero-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ID8H-tendedero-2-3-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-HLSC",
+      "directive_title": "short-circuit vector search when the filter admits no rows",
+      "source_repo": "infiniflow/infinity",
+      "source_commit": "73851134",
+      "staged_file": "11_INBOX/candidate-directives/CD-HLSC-short-circuit-vector-search-when-the-filter-admits-no-rows.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-REV-BC2E42",
+      "directive_title": "Tendedero 2.3.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "alejandrobujan-tendedero",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BC2E42-tendedero-2-3-0.md",
       "staged_date": "2026-12-19"
     }
   ]

@@ -4,22 +4,22 @@
 {
   "source_repository": "infiniflow/infinity",
   "source_url": "https://github.com/infiniflow/infinity",
-  "source_version": "25d9b5ee",
+  "source_version": "73851134",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T10:18:30.758Z",
+  "timestamp": "2026-12-19T18:39:43.500Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-infiniflow-infinity",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `25d9b5ee`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T10:18:30.758Z`  
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `73851134`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T18:39:43.500Z`  
 > **Learning ID**: `learn-github-infiniflow-infinity`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `infiniflow/infinity` (Commit: `25d9b5ee`)
+- **Target Repository**: `infiniflow/infinity` (Commit: `73851134`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T10:18:28.104Z  
+> **Harvest Timestamp**: 2026-12-19T18:39:41.469Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4798 stars
+- **Stars / Engagement**: 4801 stars
 
 ---
 
@@ -1392,403 +1392,1087 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `25d9b5ee` (2026-12-17)
-**Commit Message**: fix(rust-engine): restore nightly Loom and fix slow test failures (#3670)
+### Incident Patch 1: `a694d291` (2026-12-18)
+**Commit Message**: fix(rust-engine): short-circuit vector search when the filter admits no rows (#3674)
 
-**File**: `.github/workflows/rust_engine.yml` (modified, +10/-5)
+**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +82/-2)
 ```diff
-@@ -51,9 +51,8 @@ env:
-   # These are the *target-scoped* variables, not `RUSTFLAGS`: cargo appends them
-   # to the section's list, so the `link-arg=-fuse-ld=mold` in `config.toml`
-   # survives and the later `-C target-cpu=` wins. `RUSTFLAGS` would replace the
--  # list wholesale and drop mold. The loom and sanitizer steps set `RUSTFLAGS`
--  # deliberately - they want a clean slate - and pass the linker flag themselves
--  # where it matters.
-+  # list wholesale and drop mold. The sanitizer step sets `RUSTFLAGS`
-+  # deliberately to instrument the target build.
-   #
-   # AVX2 baseline (Haswell, 2013). The binary carries no AVX-512: `crc32fast`
-   # was the only source of it, and it is patched to a slicing-by-8 stand-in
-@@ -337,6 +336,11 @@ jobs:
-             -config rust_engine/tla/WalRecovery/WalRecovery.cfg \
-             -metadir .scratch/tla/WalRecovery/state -workers 4 \
-             rust_engine/tla/WalRecovery/WalRecovery.tla
-+          run_tlc .scratch/tla/WalRecovery/tlc-import.log \
-+            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-+            -config rust_engine/tla/WalRecovery/WalRecoveryImport.cfg \
-+            -metadir .scratch/tla/WalRecovery/state-import -workers 4 \
-+            rust_engine/tla/WalRecovery/WalRecovery.tla
-           run_tlc .scratch/tla/WalRecovery/tlc-nonpackable.log \
-             -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-             -config rust_engine/tla/WalRecovery/WalRecoveryNonPackable.cfg \
-@@ -1258,8 +1262,9 @@ jobs:
-         working-directory: rust_engine
-         # Exhaustive interleavings of the `prepare_commit_ts_ += 2` protocol
-         # `TxnManager::reserve_commit_ts` / `turn_done` implement, including the
--        # "smallest unfinished ts never runs ahead" rule. Takes ~15 s.
--        run: RUSTFLAGS="--cfg loom" cargo test -p txn --lib loom
-+        # "smallest unfinished ts never runs ahead" rule. Scope Loom to txn
-+        # because a global --cfg loom disables tokio::fs in storage.
-+        run: cargo test -p txn --features loom --lib loom_model
-       - name: Miri (pure-Rust front end)
-         working-directory: rust_engine
-         run: |
+@@ -177,6 +177,31 @@ pub(crate) fn recovery_budget() -> Option<RecoveryBudget> {
+     RECOVER_BUDGET.try_with(|budget| budget.clone()).ok()
+ }
+ 
++/// Whether an integer bound can be answered by the ordered key exactly the way
++/// the row predicate compares it. The predicate converts both sides to `f64`,
++/// so integer keys at or above `2^53` can round onto the same `f64` as a
++/// neighbouring key and must be left to predicate evaluation; narrow integer
++/// columns also cannot hold values outside their own key width without
++/// wrapping the cast `integer_secondary_key` performs.
++fn integer_key_matches_predicate(declared: &str, value: i64) -> bool {
++    if value.unsigned_abs() >= (1u64 << 53) {
++        return false;
++    }
++    match secondary_key_kind(declared) {
++        KeyKind::I8 => i8::try_from(value).is_ok(),
++        KeyKind::I16 => i16::try_from(value).is_ok(),
++        KeyKind::I32 => i32::try_from(value).is_ok(),
++        _ => true,
++    }
++}
++
++/// A hashed text column stores the literal's own text as its key. Only text
++/// (and bool, which the predicate renders as text) bounds compare that way;
++/// numeric literals are coerced against the cell by the predicate.
++fn text_index_bound_matches_predicate(value: &Value) -> bool {
++    matches!(value, Value::Str(_) | Value::Bool(_))
++}
++
+ impl Engine {
+     /// Invalidates the vector caches before reading their mirrors again.
+     pub(crate) fn invalidate_index_caches(&self, table: Option<&str>) {
+@@ -4894,6 +4919,33 @@ impl Engine {
+             declared,
+             sealing,
+         } = self.secondary_snapshot(table, &tkey, column)?;
++        let schema = self.table_schema(table).unwrap_or_default();
++        let col = schema.iter().position(|c| c == column);
++        let column_type = declared.clone().unwrap_or_else(|| {
++            col.and_then(|ci| {
++                self.column_types(table)
++                    .ok()
++                    .and_then(|t| t.get(ci).cloned())
++            })
++            .unwrap_or_default()
++        });
++        // A lookup whose key comparison is not guaranteed to agree with the
++        // predicate must fall back to predicate evaluation instead of reporting
++        // a complete (often empty) index answer. The predicate compares numbers
++        // as `f64` (so integers at/above 2^53 can round together, and a numeric
++        // literal against a VARCHAR cell is parsed from text), while the index
++        // probes the exact ordered/hashed key.
++        let domain = key_domain(&column_type);
++        if domain == KeyDomain::Integer {
++            let Ok(integer) = want.trim().parse::<i64>() else {
++                return None;
++            };
++            if !integer_key_matches_predicate(&column_type, integer) {
++                return None;
++            }
++        } else if domain == KeyDomain::Hashed && !matches!(value, Literal::Str(_)) {
++            return None;
++        }
+         // The tail holds the column's ordered key encoding, so the probe is the
+         // same `text_to_key` the writer used, not the literal's text. A tail a
+         // dump has just frozen is still authoritative for the rows its chunk
+@@ -4913,8 +4965,6 @@ impl Engine {
+             }
+             out
+         };
+-        let schema = self.table_schema(table).unwrap_or_default();
+-        let col = schema.iter().position(|c| c == column);
+         // Candidate ids from the sealed chunks and the memory tail. The
+         // liveness/`want` re-check runs afterwards, over one pass of row
+         // texts: asking for a row inside these loops built a block cursor and
+@@ -5013,6 +5063,12 @@ impl Engine {
+                                     Err(_) => continue,
+                                 }
+                             }
++                            (KeyKind::I8 | KeyKind::I16, KeyDomain::Integer) => {
++                                match want.trim().parse::<i64>() {
++                                    Ok(v) => integer_secondary_key(&column_type, v),
++                                    Err(_) => continue,
++                                }
++                            }
+                             (KeyKind::I64, KeyDomain::Integer) => {
+                                 match want.trim().parse::<i64>() {
+                                     Ok(v) => Key::I64(v),
+@@ -5194,6 +5250,30 @@ impl Engine {
+         // (`index_filter_evaluators_impl.cpp:770-772`), and a `<>` range is left
+         // to the residual filter.
+         let hashed = kind == KeyKind::U64 && key_domain(&column_type) == KeyDomain::Hashed;
++        if hashed
++            && ranges.iter().any(|(lo, hi)| {
++                !text_index_bound_matches_predicate(lo) || !text_index_bound_matches_predicate(hi)
++            })
++        {
++            return None;
++        }
++        if !hashed && key_domain(&column_type) == KeyDomain::Integer {
++            // `Value::Int(i64::MIN/MAX)` are the open ends of integer ranges;
++            // every other bound mus
 ```
 
-**File**: `rust_engine/crates/common/src/log.rs` (modified, +6/-1)
+**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +5/-0)
 ```diff
-@@ -383,7 +383,12 @@ pub fn set_level(level: Level) {
- /// [`FieldValue::string`] (quoted) or [`FieldValue::raw`] (already JSON, e.g.
- /// [`json_array`]):
+@@ -12566,6 +12566,11 @@ impl Engine {
+             }
+             (false, _) => None,
+         };
++        // An empty filter can match no row; return before index probing or the
++        // exact scan decodes every row only to reject it.
++        if allowed.as_ref().is_some_and(|mask| mask.is_empty()) {
++            return Ok((Vec::new(), hidden));
++        }
+         // Sparse: answer from the write-time BMP index when there is no
+         // filter or `allowed` covers every predicate (C++ `BMPAlgBase::SearchKnn`
+         // with `BitmaskFilter`).
+```
+
+**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +341/-0)
+```diff
+@@ -20083,6 +20083,347 @@ mod tests {
+         );
+     }
+ 
++    /// Empty scalar/full-text filters must return no rows without scanning the
++    /// table, and the index probe must return an answered empty result, not `None`.
++    #[tokio::test]
++    async fn empty_filter_short_circuits_vector_search() {
++        let n = 64usize;
++        let vector = |i: usize| -> String { format!("[{i}.0,{}.0,{}.0,0.0]", i + 1, i + 2) };
++        let dir = tempdir().unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        e.execute("CREATE TABLE ev (id INT, tag INT, body VARCHAR, v EMBEDDING(FLOAT,4));")
++            .await
++            .unwrap();
++        let mut sql = String::from("INSERT INTO ev VALUES ");
++        for i in 0..n {
++            sql.push_str(&format!(
++                "({i}, {}, 'alpha document {i}', {})",
++                i % 8,
++                vector(i)
++            ));
++            if i + 1 < n {
++                sql.push(',');
++            }
++        }
++        sql.push(';');
++        e.execute(&sql).await.unwrap();
++        e.execute("CREATE INDEX ev_ft ON ev (body) USING FULLTEXT;")
++            .await
++            .unwrap();
++        e.execute("CREATE INDEX ev_i ON ev (v) USING HNSW WITH (metric='l2');")
++            .await
++            .unwrap();
++        e.flush().await.unwrap();
++
++        let q = format!(
++            "SELECT id FROM ev SEARCH MATCH VECTOR (v, {}, 'float', 'l2', 3) WHERE tag = 999;",
++            vector(10)
++        );
++        assert!(rows(&e, &q).await.is_empty());
++        let q = format!(
++            "SELECT id FROM ev SEARCH MATCH VECTOR (v, {}, 'float', 'l2', 3) \
++             WHERE filter_fulltext('body','zzzzzz');",
++            vector(10)
++        );
++        assert!(rows(&e, &q).await.is_empty());
++        let q = format!(
++            "SELECT id FROM ev SEARCH MATCH VECTOR (v, {}, 'float', 'l2', 3) \
++             WHERE filter_fulltext('body','alpha');",
++            vector(10)
++        );
++        assert_eq!(rows(&e, &q).await.len(), 3);
++
++        let index_id = e.test_index_id("default_db.ev", "v", "HNSW");
++        assert_ne!(index_id, 0, "the HNSW index is registered");
++        let qv: Vec<f32> = vec![10.0, 11.0, 12.0, 0.0];
++        let empty = common::RowMask::none();
++        let probe = e
++            .knn_candidates(&crate::knn_scan::KnnCandidateScan {
++                table: "ev",
++                index_id: Some(index_id),
++                query: &qv,
++                rows: &[],
++                live_rows: None,
++                live_count: Some(n),
++                topn: 3,
++                metric: "l2",
++                options: &Default::default(),
++                allowed: Some(&empty),
++                beam: None,
++                elem_is_f32: true,
++            })
++            .await
++            .expect("an empty allowed mask is a complete answer");
++        assert!(probe.candidates.is_empty());
++        assert!(probe.uncovered.is_empty());
++        assert!(probe.scored.as_ref().is_none_or(Vec::is_empty));
++    }
++
++    /// An indexed INT column must not turn a numeric-string literal the
++    /// predicate matches into an empty, complete index answer. Both the exact
++    /// scan (no ANN index) and the filtered HNSW probe must keep the row
++    /// instead of short-circuiting on the false empty mask.
++    #[tokio::test]
++    async fn numeric_string_filter_keeps_matching_row_with_and_without_ann_index() {
++        for with_ann in [false, true] {
++            let dir = tempdir().unwrap();
++            let e = Engine::open_async(dir.path(), Default::default())
++                .await
++                .unwrap();
++            e.execute("CREATE TABLE ns (id INT, tag INT, v EMBEDDING(FLOAT,4));")
++                .await
++                .unwrap();
++            e.execute(
++                "INSERT INTO ns VALUES \
++                 (1, 1, [0.0,1.0,2.0,3.0]), (2, 2, [1.0,2.0,3.0,4.0]);",
++            )
++            .await
++            .unwrap();
++            e.execute("CREATE INDEX ns_tag ON ns (tag);").await.unwrap();
++            if with_ann {
++                e.execute("CREATE INDEX ns_v ON ns (v) USING HNSW WITH (metric='l2');")
++                    .await
++                    .unwrap();
++            }
++            e.flush().await.unwrap();
++
++            let q = "SELECT id FROM ns SEARCH MATCH VECTOR \
++                     (v, [0.0,1.0,2.0,3.0], 'float', 'l2', 3) WHERE tag = '1.0';";
++            assert_eq!(
++                rows(&e, q).await,
++                vec![vec!["1".to_string()]],
++                "the numeric string filter must keep the matching row (ann={with_ann})"
++            );
++
++            // The same predicate against the memory tail after the dump.
++            e.execute("INSERT INTO ns VALUES (3, 1, [0.0,1.0,2.0,3.0]);")
++                .await
++                .unwrap();
++            let mut got: Vec<String> = rows(&e, q)
++                .await
++        
+```
+
+**File**: `rust_engine/crates/executor/src/knn_scan.rs` (modified, +10/-0)
+```diff
+@@ -312,6 +312,16 @@ impl Engine {
+         // `IVF_Index_Storage::SearchIndex`). Candidates are scored exactly
+         // below, so ranking matches an exhaustive scan whenever the probe
+         // covers the true top-k.
++        // An empty mask admits no row, so answer directly rather than returning
++        // None and falling back to the exact scan. Do this before index lookup
++        // or lazy load so every index type behaves the same.
++        if q.allowed.is_some_and(|mask| mask.is_empty()) {
++            return Some(KnnProbe {
++                candidates: HashSet::new(),
++                uncovered: Vec::new(),
++                scored: None,
++            });
++        }
+         let index_id = q.index_id?;
+         // spann: one tree per index id, held in memory (`TableEntry::spann`).
+         // The tree already speaks row ids, and the caller re-scores every
+```
+
+---
+
+### Incident Patch 2: `b5680946` (2026-12-18)
+**Commit Message**: fix(rust-engine): preserve ARRAY element types in DDL WAL records (#3672)
+
+**File**: `rust_engine/crates/executor/src/wal_bridge.rs` (modified, +107/-0)
+```diff
+@@ -157,6 +157,15 @@ pub fn data_type_from_json(doc: Option<&Json>) -> DataType {
+             precision: info("precision").unwrap_or(0),
+             scale: info("scale").unwrap_or(0),
+         },
++        // An ARRAY's catalog `type_info` is the element's whole DataType
++        // object (`catalog::value_format::array_type_info`), so the element
++        // has to be converted recursively to keep nested arrays and any
++        // element type parameters. A missing or unknown element type stays
++        // `Invalid` through the same discriminant fallback as every other
++        // type instead of being defaulted to a concrete type.
++        LogicalType::Array => {
++            TypeInfo::Array(Box::new(data_type_from_json(extract(&doc, ".type_info"))))
++        }
+         _ => TypeInfo::None,
+     };
+     DataType {
+@@ -1461,6 +1470,104 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn array_type_conversion_preserves_nested_and_parameterized_elements() {
++        let cases = [
++            (
++                "ARRAY(INT)",
++                DataType {
++                    logical_type: LogicalType::Array,
++                    type_info: TypeInfo::Array(Box::new(DataType::new(LogicalType::Integer))),
++                },
++            ),
++            (
++                "ARRAY(ARRAY(INT))",
++                DataType {
++                    logical_type: LogicalType::Array,
++                    type_info: TypeInfo::Array(Box::new(DataType {
++                        logical_type: LogicalType::Array,
++                        type_info: TypeInfo::Array(Box::new(DataType::new(LogicalType::Integer))),
++                    })),
++                },
++            ),
++            (
++                "ARRAY(DECIMAL(10,2))",
++                DataType {
++                    logical_type: LogicalType::Array,
++                    type_info: TypeInfo::Array(Box::new(DataType {
++                        logical_type: LogicalType::Decimal,
++                        type_info: TypeInfo::Decimal {
++                            precision: 10,
++                            scale: 2,
++                        },
++                    })),
++                },
++            ),
++            (
++                "ARRAY(EMBEDDING(FLOAT,4))",
++                DataType {
++                    logical_type: LogicalType::Array,
++                    type_info: TypeInfo::Array(Box::new(DataType {
++                        logical_type: LogicalType::Embedding,
++                        type_info: TypeInfo::Embedding {
++                            element_type: EmbeddingDataType::Float,
++                            dimension: 4,
++                        },
++                    })),
++                },
++            ),
++        ];
++        for (text, expected) in cases {
++            let dt = data_type_of_text(text).unwrap_or_else(|| panic!("catalog type for {text}"));
++            assert_eq!(dt, expected, "catalog -> WAL type for {text}");
++        }
++    }
++
++    #[test]
++    fn array_create_table_wal_roundtrips_element_types() {
++        let records = [
++            r#"{"column_id":0,"column_name":"a0","column_type":{"data_type":15,"type_info":{"data_type":3}},"default":{"type":4}}"#,
++            r#"{"column_id":1,"column_name":"a1","column_type":{"data_type":15,"type_info":{"data_type":15,"type_info":{"data_type":3}}},"default":{"type":4}}"#,
++            r#"{"column_id":2,"column_name":"a2","column_type":{"data_type":15,"type_info":{"data_type":6,"type_info":{"precision":10,"scale":2}}},"default":{"type":4}}"#,
++            r#"{"column_id":3,"column_name":"a3","column_type":{"data_type":15,"type_info":{"data_type":23,"type_info":{"dimension":4,"embedding_type":5}}},"default":{"type":4}}"#,
++        ];
++        let cols: Vec<ColumnRecord> = records
++            .iter()
++            .map(|s| ColumnRecord::from_json(s).unwrap())
++            .collect();
++        let td = table_def_from_columns("default_db", "arr", &cols);
++        let cmd = WalCmd::CreateTable {
++            db_name: "default_db".into(),
++            db_id: "1".into(),
++            table_id: "0".into(),
++            table_def: td,
++        };
++        let entry = storage::WalEntry::new(1, 8, vec![cmd]);
++        let mut bytes = Vec::new();
++        entry.write_adv(&mut bytes);
++        let (decoded, used) =
++            storage::WalEntry::read_adv(&bytes).expect("ARRAY CreateTable WAL decodes");
++        assert_eq!(used, bytes.len());
++        assert_eq!(decoded, entry);
++    }
++
++    #[test]
++    fn array_type_with_missing_or_invalid_element_is_not_defaulted() {
++        for text in [
++            r#"{"data_type":15}"#,
++            r#"{"data_type":15,"type_info":{"data_type":999}}"#,
++        ] {
++            let doc = parse(text).unwrap();
++            let dt = data_type_from_json(Some(&doc));
++            assert_eq!(dt.logical_type, LogicalType::Array);
++            assert_eq!(
++                dt.type_info,
++                TypeInfo::Array(Box::new(DataType::new(LogicalType::Invalid
+```
+
+---
+
+### Incident Patch 3: `cbdf6363` (2026-12-18)
+**Commit Message**: fix(rust-engine): preserve complete INSERT and UPDATE rows in typed WAL (#3667)
+
+**File**: `rust_engine/crates/common/src/error.rs` (modified, +43/-0)
+```diff
+@@ -20,6 +20,15 @@ pub type Result<T> = std::result::Result<T, Error>;
+ 
+ #[derive(Debug, thiserror::Error)]
+ pub enum Error {
++    /// Earlier batches succeeded, but the failed operation may have applied
++    /// additional rows. Preserve its wire status and avoid a resume offset.
++    #[error("{source}; {completed} of {total} request rows completed successfully before this operation; the failed operation may also have applied rows; reconcile the request before retrying")]
++    WriteProgress {
++        completed: usize,
++        total: usize,
++        #[source]
++        source: Box<Error>,
++    },
+     #[error("storage error: {0}")]
+     Storage(String),
+ 
+@@ -134,6 +143,17 @@ pub enum Error {
+ }
+ 
+ impl Error {
++    pub fn with_write_progress(self, completed: usize, total: usize) -> Self {
++        if completed == 0 {
++            return self;
++        }
++        Self::WriteProgress {
++            completed,
++            total,
++            source: Box::new(self),
++        }
++    }
++
+     pub fn io(path: impl Into<PathBuf>, source: std::io::Error) -> Self {
+         Error::Io {
+             path: path.into(),
+@@ -146,6 +166,7 @@ impl Error {
+     /// `InfinityException(code, msg)`, so the numbers must match the reference.
+     pub fn status_code(&self) -> i64 {
+         match self {
++            Error::WriteProgress { source, .. } => source.status_code(),
+             // 7012 PARSER_ERROR: data that does not parse for the column type.
+             Error::Invalid(m) if m.starts_with("parser:") => 7012,
+             // 3048 NO_COLUMN_DEFINED.
+@@ -346,3 +367,25 @@ mod tests {
+         assert_eq!(error.status_code(), 3009);
+     }
+ }
++
++#[cfg(test)]
++mod write_progress_tests {
++    use super::*;
++
++    #[test]
++    fn write_progress_preserves_status_without_claiming_a_resume_position() {
++        for error in [
++            Error::TxnConflict("conflict".into()),
++            Error::Invalid("parser: bad value".into()),
++            Error::Wal("sync failed".into()),
++        ] {
++            let code = error.status_code();
++            let wrapped = error.with_write_progress(10, 30);
++            assert_eq!(wrapped.status_code(), code);
++            let message = wrapped.to_string();
++            assert!(message.contains("10 of 30 request rows completed successfully"));
++            assert!(message.contains("may also have applied rows"));
++            assert!(!message.contains("resubmit from row"));
++        }
++    }
++}
+```
+
+**File**: `rust_engine/crates/common/src/json.rs` (modified, +26/-1)
+```diff
+@@ -97,10 +97,18 @@ impl Json {
+ }
+ 
+ fn fmt_json_float(f: f64) -> String {
+-    if f.fract() == 0.0 && f.abs() < 1e15 {
++    let text = if f.fract() == 0.0 && f.abs() < 1e15 {
+         format!("{f:.1}")
+     } else {
+         format!("{f}")
++    };
++    // A float must still parse as a float: an integral rendering such as
++    // 10000000000000000000 would otherwise be re-read as an unsigned integer,
++    // which BSON cannot represent.
++    if text.contains(['.', 'e', 'E']) {
++        text
++    } else {
++        format!("{text}.0")
+     }
+ }
+ 
+@@ -1063,6 +1071,23 @@ mod tests {
+         assert_eq!(parse(&json.compact()), Some(Json::Str(text)));
+     }
+ 
++    #[test]
++    fn compact_keeps_float_numbers_as_floats() {
++        for value in [1e19_f64, -1e19_f64, 1e100_f64, 1e-20_f64] {
++            let json = Json::Float(value);
++            let compact = json.compact();
++            assert!(
++                compact.contains(['.', 'e', 'E']),
++                "a float rendering needs a float marker: {compact}"
++            );
++            match parse(&compact) {
++                Some(Json::Float(got)) => assert_eq!(got, value, "roundtrip: {compact}"),
++                other => panic!("{compact} reparsed as {other:?}"),
++            }
++            assert!(json.to_bson().is_some(), "BSON double for {compact}");
++        }
++    }
++
+     fn get<'a>(value: &'a Json, key: &str) -> Option<&'a Json> {
+         match value {
+             Json::Obj(entries) => entries.iter().find(|(k, _)| k == key).map(|(_, v)| v),
+```
+
+**File**: `rust_engine/crates/executor/src/blocks/column.rs` (modified, +21/-4)
+```diff
+@@ -369,6 +369,19 @@ pub(crate) fn encode_embedding_f32(dim: usize, elem: i32, vector: &[f32]) -> Vec
+     bytes
+ }
+ 
++/// Encodes a non-NULL JSON cell. Unlike scalar columns, the JSON text
++/// `null` is a JSON null value, not SQL NULL; the caller has already told
++/// them apart (SQL NULL has no cell text).
++pub(crate) fn encode_json_cell(value: &str) -> Result<Option<Vec<u8>>> {
++    let bad = || Error::Invalid(format!("value '{value}' is not valid JSON"));
++    Ok(Some(
++        ::common::json::parse(value)
++            .ok_or_else(bad)?
++            .to_bson()
++            .ok_or_else(bad)?,
++    ))
++}
++
+ /// [`encode_value`] with the column's embedding shape already resolved.
  ///
--/// ```ignore
-+/// ```
-+/// use common::log::{json_array, FieldValue};
-+/// use common::log_info;
-+///
-+/// let rows = [r#"{"id":1}"#, r#"{"id":2}"#];
-+/// let n = rows.len();
- /// log_info!("reclaim plan: {} table(s)", n; tables = n, total_mib = 476u64);
- /// log_info!("reclaim plan"; tables = FieldValue::raw(&json_array(rows)));
- /// ```
+ /// `embedding_shape` upper-cases the whole type string, so calling it per cell
+@@ -812,15 +825,16 @@ pub(crate) fn parse_owned_value(cell: String) -> Value {
+     }
+ }
+ 
+-/// Whether a column stores its value as text (`VARCHAR(255)`), so a stored cell
+-/// has to be read back verbatim instead of being re-typed.
++/// Whether a column stores its value as text (`VARCHAR(255)` or a JSON
++/// document), so a stored cell has to be read back verbatim instead of being
++/// re-typed.
+ pub(crate) fn keeps_cell_text(type_text: &str) -> bool {
+     let head = type_text
+         .trim()
+         .split(|c: char| !c.is_ascii_alphabetic())
+         .next()
+         .unwrap_or("");
+-    head.eq_ignore_ascii_case("varchar")
++    head.eq_ignore_ascii_case("varchar") || head.eq_ignore_ascii_case("json")
+ }
+ 
+ /// [`parse_owned_value`] for a cell that was decoded out of a `VARCHAR` column.
+@@ -834,7 +848,10 @@ pub(crate) fn decoded_text_value(text: Option<String>, column_type: i32) -> Valu
+     use catalog::value_format::logical;
+     match text {
+         None => Value::Null,
+-        Some(text) if column_type as i64 == logical::VARCHAR => Value::Str(text),
++        // 22 is the block format's JSON column code (see `column_type_of`).
++        Some(text) if column_type as i64 == logical::VARCHAR || column_type == 22 => {
++            Value::Str(text)
++        }
+         Some(text) => parse_owned_value(text),
+     }
+ }
 ```
 
-**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +63/-16)
+**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +30/-4)
 ```diff
-@@ -1243,7 +1243,8 @@ impl Engine {
-         // not produce - otherwise a checkpoint that started before an import
-         // committed deleted the block the import had just written, and the
-         // segment was left with rows and no file.
--        let known_segments: Vec<u32> = counts.iter().map(|(segment, _)| *segment).collect();
-+        let mut known_segments: Vec<u32> = counts.iter().map(|(segment, _)| *segment).collect();
-+        known_segments.extend_from_slice(self.deferred_import_segments(db_id, meta.id));
-         // `NewTxn::Checkpoint` writes the rows of the transactions that had
-         // finished by `bound_ts`: a block holds the rows whose append was
-         // stamped at or before it (`GetRowCnt1` -> `GetRowCount(begin_ts)`).
-@@ -3670,9 +3671,16 @@ impl Engine {
-     /// them - a tail of B lost at every reopen that raced a checkpoint
-     /// (`ix_08: 238 rows after restart, expected 325`).
-     pub fn recover_block_floors(&self) -> Result<std::collections::HashMap<String, u64>> {
-+        self.replay_block_floors(|_, _| true)
-+    }
-+
-+    pub(crate) fn replay_block_floors(
-+        &self,
-+        mirrored: impl Fn(BlockId, u64) -> bool,
-+    ) -> Result<std::collections::HashMap<String, u64>> {
-         let mut floors = std::collections::HashMap::new();
-         for meta in self.storage.catalog.list_tables()? {
--            let floor = self.restore_blocks(&meta.name)?;
-+            let floor = self.block_replay_floor(&meta.name, &mirrored)?;
-             // The replay names a table the way the WAL does (`default_db.t`), so
-             // the key has to be that form even when the catalog lists a bare one.
-             floors.insert(self.qualified_table(&meta.name), floor);
-@@ -3692,6 +3700,14 @@ impl Engine {
-     /// bytes, and it is why `appends:`/`append_ts:`/`deletes:` do not have to be
-     /// persisted anywhere the reference would not have them.
-     pub(crate) fn restore_blocks(&self, table: &str) -> Result<u64> {
-+        self.block_replay_floor(table, &|_, _| true)
-+    }
-+
-+    fn block_replay_floor(
-+        &self,
-+        table: &str,
-+        mirrored: &impl Fn(BlockId, u64) -> bool,
-+    ) -> Result<u64> {
-         let table = self.qualified_table(table);
-         let Ok(Some(meta)) = self.storage.catalog.get_table_by_name(&table) else {
-             return Ok(0);
-@@ -3738,7 +3754,13 @@ impl Engine {
-                 appends.push(total);
-                 append_ts.push(create.create_ts);
-                 appends_copy.push(0);
--                newest = newest.max(create.create_ts);
-+                // An import proves only that its own segment is durable. Its
-+                // timestamp cannot cover earlier buffered rows in other segments.
-+                if mirrored(*id, create.create_ts) {
-+                    newest = newest.max(create.create_ts);
-+                } else {
-+                    self.txn.observe_recovered_ts(create.create_ts);
-+                }
-                 segment_first_ts
-                     .entry(id.segment_id)
-                     .or_insert(create.create_ts);
-@@ -3784,11 +3806,10 @@ impl Engine {
-         let mut order: Vec<String> = Vec::new();
-         let mut rows: std::collections::HashMap<String, Vec<(usize, Vec<Value>)>> =
-             Default::default();
--        // The block files do not change while this replay runs (it only fills
--        // the append buffer), so the ids they already hold are computed once
--        // per table. Re-reading them per frame made a directory with a few
--        // hundred import frames quadratic: the 100k-row insert suite never got
--        // past its restart.
-+        // Keep physical row order for the journal. COPY can put a later
-+        // segment on disk while earlier INSERTs still live only in the WAL.
-+        let mut recovered_batches: std::collections::HashMap<String, Vec<(usize, u64, u64)>> =
-+            Default::default();
-         let mut on_disk_by_table: std::collections::HashMap<
-             String,
-             std::collections::HashSet<usize>,
-@@ -3964,9 +3985,14 @@ impl Engine {
+@@ -1957,6 +1957,14 @@ impl Engine {
+                         continue;
                      }
                  }
-             }
--            // One `create` per append transaction, stamped with its commit ts.
--            let record = self.note_append(&table, attributed.len(), false, None);
--            self.settle_append_at(&table, record, append.commit_ts);
-+            let Some((first, _)) = attributed.first() else {
-+                continue;
-+            };
-+            recovered_batches.entry(table.clone()).or_default().push((
-+                *first,
-+                attributed.len() as u64,
-+                append.commit_ts,
-+            ));
-             // Straight into the columnar buffer, with the attribution the frame
-             // gave: the live schema only supplies the defaults a row's own
-             // schema could not.
-@@ -3996,6 +4022,9 @@ impl Engine {
-                 order.push(table.clone());
-             }
-         }
-+        for (table, batc
-```
-
-**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +5/-0)
-```diff
-@@ -680,6 +680,11 @@ impl Engine {
-         // Compaction rewrites segments, so both the manual and the periodic
-         // task require `kWritable` (`compaction_process_impl.cpp:270-295`).
-         self.ensure_writable()?;
-+        // INSERT and UPDATE reserve row IDs before joining the batch gate.
-+        // Exclude those reservations while choosing and publishing the merged
-+        // segment, in the same lock order as COPY (import, batch, bottom).
-+        let allocation = self.import_gate(table);
-+        let _exclusive = allocation.write().await;
-         // One write batch at a time per table: a compaction moves every row it
-         // merges and drops the buffer entries of the segments it consumed, so
-         // it must not interleave with an import's commit or with its block
-```
-
-**File**: `rust_engine/crates/executor/src/engine/cleanup.rs` (modified, +5/-0)
-```diff
-@@ -200,6 +200,11 @@ impl Engine {
-             let Ok(segment) = segment.parse::<u32>() else {
-                 continue;
-             };
-+            if let (Ok(db), Ok(table)) = (db.parse(), table.parse()) {
-+                if self.deferred_import_segments(db, table).contains(&segment) {
-+                    continue;
++                if *column_type == 22 {
++                    if let Some(value) = rows.varchar(row, col) {
++                        // JSON has the same ambiguity: the JSON scalar `null`
++                        // is a value, only a missing cell is SQL NULL.
++                        slots.push(crate::blocks::encode_json_cell(value)?);
++                        continue;
++                    }
 +                }
-+            }
-             self.reclaim_segment(db, table, segment).await?;
-         }
-         // Include markers whose name record has already disappeared.
+                 // An embedding the append buffer kept typed: written from the
+                 // `f32`s, so the checkpoint pays neither the render nor the
+                 // parse the text route would.
+@@ -3923,12 +3931,13 @@ impl Engine {
+                         // store). A `f32` narrowed by the decoder must not be
+                         // re-widened into `EMBEDDING(DOUBLE, …)` or a
+                         // `FLOAT16`/`BFLOAT16` variant.
+-                        let columns: Vec<(u64, bool, bool)> = frame_ids
++                        let columns: Vec<(u64, bool, bool, bool)> = frame_ids
+                             .iter()
+                             .enumerate()
+                             .take(block.column_count())
+                             .map(|(at_wal, id)| {
+                                 let declared = declared_of(id);
++                                let is_json = crate::engine::types::is_json_type(declared.trim());
+                                 let wal_float32 = matches!(
+                                     wal_columns[at_wal].data_type.type_info,
+                                     storage::wal::ddl_def::TypeInfo::Embedding {
+@@ -3944,6 +3953,7 @@ impl Engine {
+                                         .map(|(_, code)| code == 6)
+                                         .unwrap_or(false)
+                                         && wal_float32,
++                                    is_json,
+                                 )
+                             })
+                             .collect();
+@@ -3961,7 +3971,9 @@ impl Engine {
+                                 }
+                                 let mut placed: std::collections::BTreeMap<u64, Value> =
+                                     Default::default();
+-                                for (at, (id, keeps, float32)) in columns.iter().enumerate() {
++                                for (at, (id, keeps, float32, is_json)) in
++                                    columns.iter().enumerate()
++                                {
+                                     let cell = block.get_value(at, at_row);
+                                     let embedding_fast = *float32
+                                         && matches!(
+@@ -3977,7 +3989,10 @@ impl Engine {
+                                         }
+                                         continue;
+                                     }
+-                                    placed.insert(*id, Self::replay_cell_value(cell, *keeps));
++                                    placed.insert(
++                                        *id,
++                                        Self::replay_cell_value(cell, *keeps, *is_json),
++                                    );
+                                 }
+                                 attributed.push((seq as usize, placed));
+                             }
+@@ -4053,11 +4068,22 @@ impl Engine {
+     /// Every arm has to be **exactly** what the old render-to-text-and-split
+     /// round trip produced: the buffer is what a query sees before the next
+     /// checkpoint, and what the checkpoint encodes back into the block.
+-    fn replay_cell_value(value: Option<storage::data_block::BlockValue>, keeps: bool) -> Value {
++    fn replay_cell_value(
++        value: Option<storage::data_block::BlockValue>,
++        keeps: bool,
++        is_json: bool,
++    ) -> Value {
+         use storage::data_block::BlockValue;
+         let Some(value) = value else {
+             return Value::Null;
+         };
++        if is_json {
++            return match value {
++                BlockValue::Null => Value::Null,
++                BlockValue::Str(text) => Value::Str(text),
++                other => Value::Str(txn::cell_text(&other)),
++            };
++        }
+         match value {
+             BlockValue::Null => Value::Null,
+             // The typed frame distinguishes SQL NULL from a stored VARCHAR.
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +8/-4)
+**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +176/-72)
 ```diff
-@@ -3435,7 +3435,7 @@ impl Engine {
-             .await
+@@ -151,6 +151,38 @@ struct TextIndexJob<'a> {
+     prepared: Option<&'a PreparedText>,
+ }
+ 
++/// Rows handed to the index pass: canonical values when the table is
++/// canonicalized, or the original literals otherwise. Legacy rows stay
++/// literals until an index actually reads the indexed column.
++pub(crate) enum IndexRows {
++    Values(Arc<Vec<Vec<Value>>>),
++    Literals(Arc<Vec<Vec<Literal>>>),
++}
++
++impl IndexRows {
++    fn is_empty(&self) -> bool {
++        self.len() == 0
++    }
++
++    fn len(&self) -> usize {
++        match self {
++            Self::Values(rows) => rows.len(),
++            Self::Literals(rows) => rows.len(),
++        }
++    }
++
++    fn with_value<T>(&self, row: usize, pos: usize, f: impl FnOnce(&Value) -> T) -> Option<T> {
++        match self {
++            Self::Values(rows) => rows.get(row)?.get(pos).map(f),
++            Self::Literals(rows) => {
++                let lit = rows.get(row)?.get(pos)?;
++                let value = Value::from_literal(lit);
++                Some(f(&value))
++            }
++        }
++    }
++}
++
+ impl Engine {
+     /// Writes one `keys + offsets + PGM` chunk per `ROW_ID` segment and returns
+     /// the readers (the reference's high-cardinality `SaveIndexInner`).
+@@ -601,17 +633,7 @@ impl Engine {
+                 let result =
+                     match Box::pin(self.insert_literals_retrying(table, columns, batch)).await {
+                         Ok(result) => result,
+-                        // A refusal after some batches committed has to say so:
+-                        // the committed prefix is durable, and a caller that
+-                        // resubmitted the whole request would duplicate it.
+-                        Err(error) if inserted > 0 && Self::is_admission_refusal(&error) => {
+-                            return Err(Error::Invalid(format!(
+-                                "{error}; {inserted} of {total} rows are committed - resubmit \
+-                                 from row {}",
+-                                inserted + 1
+-                            )));
+-                        }
+-                        Err(error) => return Err(error),
++                        Err(error) => return Err(Self::batched_error(error, inserted, total)),
+                     };
+                 match result {
+                     QueryResult::Inserted { count } => inserted += count,
+@@ -651,6 +673,12 @@ impl Engine {
+         )))
      }
  
--    async fn remove_import_segments(
-+    pub(super) async fn remove_import_segments(
-         &self,
-         table: &str,
-         segments: &[u32],
-@@ -3446,7 +3446,11 @@ impl Engine {
++    /// Report only the batches that returned success. A failing batch can
++    /// already be visible when its durability error is returned.
++    fn batched_error(error: Error, inserted: usize, total: usize) -> Error {
++        error.with_write_progress(inserted, total)
++    }
++
+     /// Inserts literal rows into `table`. Every front end calls this directly -
+     /// the Thrift `Insert` RPC and the HTTP `POST …/docs` handler included:
+     /// rebuilding SQL text for a 1000-row batch and re-parsing it cost more
+@@ -703,18 +731,7 @@ impl Engine {
+             match result {
+                 Ok(QueryResult::Inserted { count }) => inserted += count,
+                 Ok(other) => return Ok(other),
+-                // The memory governor refuses per batch, so the batches before
+-                // this one are durable: a plain refusal here would leave the
+-                // caller unable to tell that from "nothing was written", and a
+-                // retry of the whole request would duplicate them.
+-                Err(error) if inserted > 0 && Self::is_admission_refusal(&error) => {
+-                    return Err(Error::Invalid(format!(
+-                        "{error}; {inserted} of {total} rows are committed - resubmit \
+-                         from row {}",
+-                        inserted + 1
+-                    )));
+-                }
+-                Err(error) => return Err(error),
++                Err(error) => return Err(Self::batched_error(error, inserted, total)),
+             }
          }
-         let table = table.to_owned();
-         let segments = segments.to_vec();
--        self.flush_leaf(move |engine| {
-+        let engine = self.clone_owned();
-+        // Startup has no installed engine handle. The chunk store can also own
-+        // persistent mappings. Keep its directory sync and the synchronous
-+        // catalog batch off the runtime worker.
-+        let cleanup = move || {
-             let Some((db, id, _)) = engine.storage.catalog.table_record_cached(&table)? else {
-                 return Ok(());
-             };
-@@ -3519,8 +3523,8 @@ impl Engine {
-             store.flush()?;
-             engine.drop_block_maps(id);
-             failed.map_or(Ok(()), Err)
--        })
--        .await
+         Ok(QueryResult::Inserted { count: inserted })
+@@ -893,6 +910,22 @@ impl Engine {
+                 }
+             }
+         }
++        // Canonicalize rows once for the declaration-covered column set, before
++        // the commit: the typed WAL and the append buffer must see the same
++        // values (including VARCHAR 'null' vs SQL NULL). Other schemas keep the
++        // legacy literal path unchanged.
++        let canonical_values: Option<Arc<Vec<Vec<Value>>>> =
++            if crate::engine::state::typed_wal_canonical_types(&types) {
++                Some(Arc::new(crate::engine::state::literal_rows_to_values(
++                    &rows,
++                    &cells,
++                    &types,
++                    &meta.defaults,
++                )))
++            } else {
++                None
++            };
++        let row_count = rows.len();
+         // A commit changes visible rows, so cached `SELECT` results and
+         // timestamp-keyed `plan_cache` entries must not accumulate stale ro
+```
+
+**File**: `rust_engine/crates/executor/src/engine/query.rs` (modified, +21/-1)
+```diff
+@@ -3143,6 +3143,7 @@ impl Engine {
+         };
+         let schema = self.table_schema(table)?;
+         let types = self.column_types(table)?;
++        let canonical_wal = crate::engine::state::typed_wal_canonical_types(&types);
+         validate_update_layout(&schema, &types)?;
+         let not_nulls = self
+             .storage
+@@ -3224,12 +3225,17 @@ impl Engine {
+                 let mut nr = row.clone();
+                 for (position, (idx, expr)) in asg.iter().enumerate() {
+                     if *idx < nr.len() {
+-                        nr[*idx] =
++                        let raw =
+                             match crate::engine::pg_compat::update_assignment_value(position, &row)
+                             {
+                                 Some(value) => value?,
+                                 None => expr.eval(&row),
+                             };
++                        nr[*idx] = if canonical_wal {
++                            crate::engine::state::normalize_value_for_column(&raw, types.get(*idx))
++                        } else {
++                            raw
++                        };
+                     }
+                 }
+                 to_del.push(seq);
+@@ -3263,6 +3269,20 @@ impl Engine {
+             let delete_ids = to_del.clone();
+             let types = types.clone();
+             let block = typed_append_block(&literals, &types);
++            #[cfg(test)]
++            let block = if self
++                .force_typed_wal_failure
++                .swap(false, std::sync::atomic::Ordering::SeqCst)
++            {
++                None
++            } else {
++                block
++            };
++            if canonical_wal && block.is_none() {
++                return Err(Error::Invalid(format!(
++                    "typed WAL encoder cannot encode rewritten row(s) for table '{table}'"
++                )));
++            }
+             let table_name = table.to_string();
+             let table_ident = self.table_ident(table)?;
+             let updated_count = to_del.len();
+```
+
+**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +199/-1)
+```diff
+@@ -513,6 +513,7 @@ pub(crate) fn fulltext_index_call(p: &Predicate) -> Option<(String, String, Stri
+ pub(crate) fn literal_to_block_value(
+     lit: &Literal,
+     lt: &::common::LogicalType,
++    declared: &storage::wal::ddl_def::DataType,
+ ) -> Option<storage::data_block::BlockValue> {
+     use ::common::LogicalType as LT;
+     use storage::data_block::BlockValue;
+@@ -553,6 +554,29 @@ pub(crate) fn literal_to_block_value(
+                 .map(|x| x.trim().parse::<f32>().ok())
+                 .collect::<Option<Vec<_>>>()?,
+         ),
++        // An UPDATE rewrites a stored row: the stored text of an EMBEDDING
++        // cell comes back as `Value::Str` and therefore `Literal::Str`.
++        // Only EMBEDDING(FLOAT) is represented losslessly by
++        // `BlockValue::Embedding(Vec<f32>)`; other declared element types
++        // (DOUBLE, Float16, integers, …) return `None` rather than silently
++        // rounding to f32.
++        (LT::Embedding(_), Literal::Str(s)) => match declared.type_info {
++            storage::wal::ddl_def::TypeInfo::Embedding {
++                element_type: storage::wal::ddl_def::EmbeddingDataType::Float,
++                ..
++            } => {
++                let mut values = Vec::new();
++                for token in s.split(['[', ']', ',']) {
++                    let token = token.trim();
++                    if token.is_empty() {
++                        continue;
++                    }
++                    values.push(token.parse::<f32>().ok()?);
++                }
++                BlockValue::Embedding(values)
++            }
++            _ => return None,
++        },
+         _ => return None,
+     })
+ }
+@@ -608,7 +632,10 @@ pub(crate) fn typed_append_block(
+         for row in rows {
+             for (slot, &i) in port_indexes.iter().enumerate() {
+                 block
+-                    .append_value(slot, literal_to_block_value(&row[i], &logical_types[slot])?)
++                    .append_value(
++                        slot,
++                        literal_to_block_value(&row[i], &logical_types[slot], &port_types[slot])?,
++                    )
+                     .ok()?;
+             }
+         }
+@@ -1040,6 +1067,171 @@ pub(crate) fn stored_text_is_display(ty: &str) -> bool {
+     true
+ }
+ 
++/// The stored value one INSERT cell becomes, applying the declaration's
++/// conversion exactly as the append path already does before it enters the
++/// Block buffer. Shared by the bottom-half publish and the typed-WAL input so
++/// both see the same canonical value (and the same VARCHAR NULL / 'null'
++/// distinction).
++pub(crate) fn literal_cell_value(lit: &Literal, ren_str: &str, ty: Option<&String>) -> Value {
++    if let Some(t) = ty {
++        // JSON cells are stored and rendered as compact JSON text. Running
++        // them through `parse_value` would turn `123` into an integer and
++        // `null` into SQL NULL; only a real NULL literal is SQL NULL.
++        if is_json_type(t) {
++            return match lit {
++                Literal::Null => Value::Null,
++                _ => Value::Str(encode_cell_stored(lit, Some(t))),
++            };
++        }
++        // Integer columns truncate to i64 first; narrow columns then wrap
++        // to their declared width. BIGINT keeps the i64 unchanged. Normalize
++        // before both storage and WAL so neither retains a fractional value.
++        let integer_cast: Option<fn(i64) -> i64> = match crate::blocks::engine::coercion_of(t) {
++            crate::blocks::engine::Coercion::Narrow(narrow) => Some(narrow),
++            _ if t.trim().eq_ignore_ascii_case("BIGINT")
++                || t.trim().eq_ignore_ascii_case("INT64") =>
++            {
++                Some(|v| v)
++            }
++            _ => None,
 +        };
-+        crate::scheduler::scheduler().spawn_blocking(cleanup).await
++        if let Some(integer_cast) = integer_cast {
++            let parsed = match lit {
++                Literal::Null => return Value::Null,
++                Literal::Int(v) => Some(*v),
++                Literal::Float(v) => Some(*v as i64),
++                Literal::Str(s) => {
++                    let s = s.trim();
++                    s.parse::<i64>()
++                        .ok()
++                        .or_else(|| s.parse::<f64>().ok().map(|f| f as i64))
++                }
++                Literal::Array(_) | Literal::Vector(_) => None,
++            };
++            if let Some(v) = parsed {
++                return Value::Int(integer_cast(v));
++            }
++        }
++    }
++    let keeps_text = ty.is_some_and(|t| crate::blocks::keeps_cell_text(t));
++    match lit {
++        Literal::Null => Value::Null,
++        Literal::Int(v) => {
++            if keeps_text {
++                Value::Str(ren_str.to_string())
++            } else if ty.is_some_and(|t| is_float_type(t)) {
++                Value::Float(*v as f64)
++            } else {
++                Value::Int(*v)
++            }
++        }
++        Literal::Float(v) => {
++            if keeps_text {
++                Value::Str(ren_str.to_st
+```
+
+**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +48/-50)
+```diff
+@@ -906,6 +906,10 @@ impl Engine {
+                 profile_enabled: std::sync::atomic::AtomicBool::new(false),
+                 #[cfg(feature = "testing")]
+                 armed_panic: std::sync::atomic::AtomicBool::new(false),
++                #[cfg(test)]
++                force_typed_wal_failure: std::sync::atomic::AtomicBool::new(false),
++                #[cfg(test)]
++                fail_insert_after_publish: std::sync::atomic::AtomicUsize::new(0),
+             }),
+             self_weak: Arc::new(Mutex::new(std::sync::Weak::new())),
+         };
+@@ -3124,43 +3128,7 @@ impl Engine {
+             for (i, lit) in row.iter().enumerate() {
+                 let ty = types.get(i);
+                 let ren_str = ren.get(i).map(|s| s.as_str()).unwrap_or("");
+-                let keeps_text = ty.is_some_and(|t| crate::blocks::keeps_cell_text(t));
+-                let val = match lit {
+-                    Literal::Null => Value::Null,
+-                    Literal::Int(v) => {
+-                        if keeps_text {
+-                            Value::Str(ren_str.to_string())
+-                        } else if ty.is_some_and(|t| is_float_type(t)) {
+-                            Value::Float(*v as f64)
+-                        } else {
+-                            Value::Int(*v)
+-                        }
+-                    }
+-                    Literal::Float(v) => {
+-                        if keeps_text {
+-                            Value::Str(ren_str.to_string())
+-                        } else {
+-                            Value::Float(*v)
+-                        }
+-                    }
+-                    Literal::Str(s) => {
+-                        if keeps_text {
+-                            Value::Str(s.clone())
+-                        } else if ty.is_some_and(|t| !stored_text_is_display(t)) {
+-                            parse_value(&encode_cell_stored(lit, ty))
+-                        } else {
+-                            parse_value(s)
+-                        }
+-                    }
+-                    Literal::Array(_) | Literal::Vector(_) => {
+-                        if ty.is_some_and(|t| !stored_text_is_display(t)) {
+-                            Value::Str(encode_cell_stored(lit, ty))
+-                        } else {
+-                            Value::Str(ren_str.to_string())
+-                        }
+-                    }
+-                };
+-                values.push(val);
++                values.push(crate::engine::state::literal_cell_value(lit, ren_str, ty));
+             }
+             while values.len() < defaults.len() {
+                 let i = values.len();
+@@ -3183,6 +3151,41 @@ impl Engine {
+         Ok(())
      }
  
-     /// Commits the extents named by COPY. Its columns are already staged, so
-```
-
-**File**: `rust_engine/crates/executor/src/engine/import.rs` (modified, +367/-9)
-```diff
-@@ -18,7 +18,339 @@
- 
- use super::*;
- 
-+/// Enumerate canonical import or segment directories left by interrupted COPY.
-+async fn numbered_directories(root: &std::path::Path, prefix: &str) -> Result<Vec<u64>> {
-+    let mut entries = match tokio::fs::read_dir(root).await {
-+        Ok(entries) => entries,
-+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
-+        Err(err) => return Err(Error::io(root, err)),
-+    };
-+    let mut ids = Vec::new();
-+    while let Some(entry) = entries.next_entry().await.map_err(|e| Error::io(root, e))? {
-+        let name = entry.file_name();
-+        let Some(id) = name
-+            .to_str()
-+            .and_then(|s| s.strip_prefix(prefix))
-+            .and_then(|s| s.parse::<u64>().ok())
-+        else {
-+            continue;
-+        };
-+        if name == format!("{prefix}{id}").as_str()
-+            && entry
-+                .file_type()
-+                .await
-+                .map_err(|e| Error::io(root, e))?
-+                .is_dir()
-+        {
-+            ids.push(id);
++    /// Publishes already-converted canonical row values into the append buffer.
++    ///
++    /// The INSERT path converts each row once before the commit so the typed WAL
++    /// and the block mirror see the same values; this only chunks and forwards
++    /// them, matching `publish_literal_rows_with`'s chunked publish.
++    pub(crate) fn publish_values_with<F>(
++        &self,
++        table: &str,
++        rows: &[Vec<Value>],
++        seq_at: impl Fn(usize) -> usize,
++        mut also: F,
++    ) -> Result<()>
++    where
++        F: FnMut(&str, &[(usize, Vec<Value>)]) -> Result<()>,
++    {
++        if rows.is_empty() {
++            return Ok(());
 +        }
-+    }
-+    Ok(ids)
-+}
-+
-+type SegmentKey = (u64, u64, u32);
-+
-+/// A commit stamp is evidence only for the segment that the command created.
-+/// A crash before WAL append can leave the same stamp available to a later writer.
-+#[derive(Default)]
-+pub(super) struct BlockStamps {
-+    oldest: Option<u64>,
-+    mirrored: std::collections::HashSet<(SegmentKey, u64)>,
-+    creations: HashMap<SegmentKey, u64>,
-+}
-+
-+impl BlockStamps {
-+    pub(super) fn record(&mut self, cmd: &storage::WalCmd, ts: u64) {
-+        self.oldest = Some(self.oldest.map_or(ts, |oldest| oldest.min(ts)));
-+        let mut record = |db: &str, table: &str, segment, first: bool| {
-+            let (Ok(db), Ok(table)) = (db.parse(), table.parse()) else {
-+                return;
-+            };
-+            let key = (db, table, segment);
-+            if first {
-+                self.creations.insert(key, ts);
++        const CHUNK: usize = 8192;
++        let mut published: Vec<(usize, Vec<Value>)> = Vec::with_capacity(CHUNK.min(rows.len()));
++        for (k, row) in rows.iter().enumerate() {
++            published.push((seq_at(k), row.clone()));
++            if published.len() >= CHUNK {
++                also(table, &published)?;
++                self.refresh_block_mirror_extra(table, &published)?;
++                published.clear();
 +            }
-+            if !matches!(cmd, storage::WalCmd::Import { .. }) {
-+                self.mirrored.insert((key, ts));
-+            }
-+        };
-+        match cmd {
-+            storage::WalCmd::Import {
-+                db_id,
-+                table_id,
-+                segment_info,
-+                ..
-+            } => {
-+                record(db_id, table_id, segment_info.segment_id, true);
-+            }
-+            storage::WalCmd::Append {
-+                db_id,
-+                table_id,
-+                row_ranges,
-+                ..
-+            } => {
-+                for (row, _) in row_ranges {
-+                    record(db_id, table_id, row.segment_id, row.segment_offset == 0);
-+                }
-+            }
-+            storage::WalCmd::Compact {
-+                db_id,
-+                table_id,
-+                new_segment_infos,
-+                ..
-+            } => {
-+                for info in new_segment_infos {
-+                    record(db_id, table_id, info.segment_id, true);
-+                }
-+            }
-+            _ => {}
 +        }
-+    }
-+
-+    pub(super) fn mirrored(&self, id: storage::format::BlockId, ts: u64) -> bool {
-+        self.oldest.is_none_or(|oldest| ts < oldest)
-+            || self
-+                .mirrored
-+                .contains(&((id.db_id, id.table_id, id.segment_id), ts))
-+    }
-+}
-+
-+/// Freeze the evidence from the first open. Later checkpoints can cover
-+/// unrelated writes and cleanup may prune the original COPY frame.
-+#[derive(Clone, Copy, PartialEq, Eq)]
-+struct CopyEvidence {
-+    checkpoint: u64,
-+    creation: Option<u64>,
-+}
-+
-+impl CopyEvidence {
-+    fn covers(self, ts: u64) -> bool {
-+        ts <= self.checkpoint || self.creation == Some(ts)
-+    }
-+
-+    async fn read(path: &Path) -> Result<HashMap<SegmentKey, Self>> {
-+        let contents = match tokio::fs::read_to_string(path).await {
-+            Ok(contents) => contents,
-+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(HashMap::new()),
-+            Err(err) => return Err(Error::io(path, err)),
-+        };
-+        let invalid = || Error::Storage(format!("invalid COPY recovery file {}", path.display()));
-+        let (header, body) = contents.split_once('\n').ok_or_else(invalid)?;
-+        if header != format!("COPY1 {:08x}", storage::crc32_ieee(body.as_bytes())) {
-+            return Err(invalid());
++        if !published.is_empty() {
++            also(table, &published)?;
++            self.refresh_block_mirror_extra(table, &published)?;
 +        }
-+        let mut records = HashMap::new();
-+        for line in body.lines() {
-+            let mut fields = line.split_ascii_whitespace();
-+            let mut number = || {
-+                fields
-+                    .next()
-+                    .and_then(|field| field.parse::<u64>().ok())
-+                    .ok_or_else(invalid)
-+            };
-+            let key = (
-+                number()?,
-+                number()?,
-+                u32::try_from(number()?).map_err(|_| invalid())?,
-+            );
-+            let checkpoint = number()?;
-+            let creation = match num
-```
-
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +3/-0)
-```diff
-@@ -7495,6 +7495,9 @@ impl EngineRef {
- 
- #[doc(hidden)]
- pub struct EngineInner {
-+    /// Physical IDs withheld from reads, allocation and cleanup until the
-+    /// next startup can resolve an interrupted COPY. A rename keeps the IDs.
-+    pub(crate) deferred_imports: std::sync::OnceLock<HashMap<(u64, u64), Vec<u32>>>,
-     /// Catalog + KV store (the reference's `Storage`).
-     pub(crate) storage: Storage,
-     pub(crate) txn: TxnManager,
++        Ok(())
++    }
++
+     /// The `(db_id, table_id, table_key)` of a table from its catalog key.
+     pub(crate) fn table_ident(&self, table: &str) -> Result<Option<(String, String, String)>> {
+         let bare = table.rsplit('.').next().unwrap_or(table);
+@@ -8382,7 +8385,6 @@ impl Engine {
+         if idxs.is_empty() {
+             return Ok(Vec::new());
+         }
+-        let types = self.column_types(table).unwrap_or_default();
+         let width = idxs.iter().copied().max().map(|i| i + 1).unwrap_or(0);
+         let project = |cells: &[Value]| -> Vec<Value> {
+             let mut out = vec![Value::Null; width];
+@@ -8394,18 +8396,14 @@ impl Engine {
+             out
+         };
+         if !self.mirror_dirty(table) {
+-            if let Ok((_, rows)) = self.read_blocks_pruned(table, idxs, &[]).await {
+-                let mut out = Vec::with_capacity(rows.len());
+-                for (seq, cells) in rows {
+-                    let mut row = vec![Value::Null; width];
+-                    fo
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3676** (2026-12-19): feat(rust-engine): harden SPANN chunk chains, coverage and filtering (@yingfeng)
+- **PR #3674** (2026-12-18): fix(rust-engine): short-circuit vector search when the filter admits no rows (@qinling0210)
+- **PR #3672** (2026-12-18): fix(rust-engine): preserve ARRAY element types in DDL WAL records (@zzy1017-crypto)
+- **PR #3671** (2026-12-18): feat(rust-engine): add column-level sparse patch for UPDATE (@yingfeng)
 - **PR #3670** (2026-12-17): fix(rust-engine): restore nightly Loom and fix slow test failures (@yuzhichang)
 - **PR #3668** (2026-12-16): test(rust-engine): add TLA+ protocol models and fix concurrency findings (@yuzhichang)
-- **PR #3666** (2026-12-15): docs: align PR and issue templates and workflows with RAGFlow (@yuzhichang)
-- **PR #3665** (2026-12-17): test(loadtest): resume interrupted phases and add row-triggered kill (@zzy1017-crypto)
-- **PR #3664** (2026-12-15): fix(rust-engine): accept bare json_contains() and json_exists_path() as filter predicates (@qinling0210)
-- **PR #3663** (2026-12-15): fix(rust-engine): query each column's full-text index for cross-column filter_fulltext (@qinling0210)
 
 ---
 
@@ -1808,44 +2492,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust-engine): restore nightly Loom and fix slow test failures
+## X. rust-engine): short-circuit vector search when the filter admits no rows
 
 **RULE**:
-When implementing operations in `.github/workflows/rust_engine.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/executor/src/engine/index_build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `25d9b5ee`: rust-engine): restore nightly Loom and fix slow test failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a694d291`: rust-engine): short-circuit vector search when the filter admits no rows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust_engine.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/engine/index_build.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  # list wholesale and drop mold. The sanitizer step sets `RUSTFLAGS`
-  # deliberately to instrument the target build.
-          run_tlc .scratch/tla/WalRecovery/tlc-import.log \
-            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-            -config rust_engine/tla/WalRecovery/WalRecoveryImport.cfg \
-            -metadir .scratch/tla/WalRecovery/state-import -workers 4 \
-            rust_engine/tla/WalRecovery/WalRecovery.tla
-        # "smallest unfinished ts never runs ahead" rule. Scope Loom to txn
-        # because a global --cfg loom disables tokio::fs in storage.
-        run: cargo test -p txn --features loom --lib loom_model
+/// Whether an integer bound can be answered by the ordered key exactly the way
+/// the row predicate compares it. The predicate converts both sides to `f64`,
+/// so integer keys at or above `2^53` can round onto the same `f64` as a
+/// neighbouring key and must be left to predicate evaluation; narrow integer
+/// columns also cannot hold values outside their own key width without
+/// wrapping the cast `integer_secondary_key` performs.
+fn integer_key_matches_predicate(declared: &str, value: i64) -> bool {
+    if value.unsigned_abs() >= (1u64 << 53) {
+        return false;
+    }
+    match secondary_key_kind(declared) {
+        KeyKind::I8 => i8::try_from(value).is_ok(),
+        KeyKind::I16 => i16::try_from(value).is_ok(),
+        KeyKind::I32 => i32::try_from(value).is_ok(),
+        _ => true,
+    }
+}
+
+/// A hashed text column stores the literal's own text as its key. Only text
+/// (and bool, which the predicate renders as text) bounds compare that way;
+/// numeric literals are coerced against the cell by the predicate.
+fn text_index_bound_matches_predicate(value: &Value) -> bool {
+    matches!(value, Value::Str(_) | Value::Bool(_))
+}
+
+        let schema = self.table_schema(table).u
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  # list wholesale and drop mold. The loom and sanitizer steps set `RUSTFLAGS`
-  # deliberately - they want a clean slate - and pass the linker flag themselves
-  # where it matters.
-        # "smallest unfinished ts never runs ahead" rule. Takes ~15 s.
-        run: RUSTFLAGS="--cfg loom" cargo test -p txn --lib loom
+        let schema = self.table_schema(table).unwrap_or_default();
+        let col = schema.iter().position(|c| c == column);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `25d9b5ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a694d291` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

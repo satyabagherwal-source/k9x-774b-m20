@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T18:25:44.006Z",
-  "total_cycles_completed": 19171,
-  "total_learnings_persisted": 19171,
-  "total_rules_promoted": 16252,
+  "last_updated": "2026-12-19T18:39:43.157Z",
+  "total_cycles_completed": 19175,
+  "total_learnings_persisted": 19175,
+  "total_rules_promoted": 16254,
   "history": [
-    {
-      "timestamp": "2026-12-19T00:55:32.198Z",
-      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T00:55:38.126Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T00:55:48.798Z",
-      "repository": "trinodb/trino",
-      "learningId": "learn-github-trinodb-trino",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T00:55:50.415Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T01:09:51.443Z",
       "repository": "orcarouter/OrcaSAQ-2-27B",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-19T18:25:44.006Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T18:39:26.006Z",
+      "repository": "GeneralReasoning/Relic-Y2K-20B-Chat",
+      "learningId": "learn-huggingface-generalreasoning-relic-y2k-20b-chat",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T18:39:28.548Z",
+      "repository": "google/gemma-4-26B-A4B-it",
+      "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T18:39:35.107Z",
+      "repository": "alejandrobujan/tendedero",
+      "learningId": "learn-github-alejandrobujan-tendedero",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T18:39:43.157Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

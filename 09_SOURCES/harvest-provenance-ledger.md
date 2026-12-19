@@ -20435,3 +20435,8 @@ Every entry in this ledger must capture:
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `3efd6f7b` | Multi-dimensional audit evidence | 2026-12-19T18:09:40.509Z |
 | `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-19T18:25:26.083Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `4d9003ad` | Multi-dimensional audit evidence | 2026-12-19T18:25:43.995Z |
+| `learn-huggingface-generalreasoning-relic-y2k-20b-chat` | `https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat` | `hf-general` | Multi-dimensional audit evidence | 2026-12-19T18:39:25.992Z |
+| `learn-huggingface-google-gemma-4-26b-a4b-it` | `https://huggingface.co/google/gemma-4-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-19T18:39:28.536Z |
+| `learn-github-alejandrobujan-tendedero` | `https://github.com/alejandrobujan/tendedero` | `e22a63f7` | Multi-dimensional audit evidence | 2026-12-19T18:39:35.100Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `73851134` | Multi-dimensional audit evidence | 2026-12-19T18:39:43.151Z |
+| `learn-dom-d-5271dd03` | `project://hf-generalreasoning-relic-y2k-20b-chat` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md` | 2026-12-19T18:40:15.784Z |

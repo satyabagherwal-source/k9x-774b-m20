@@ -6076,3 +6076,7 @@ https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
 # --- Automatically Discovered by AI Scout Engine [2026-12-19T17:11:43.956Z] ---
 # [HUGGINGFACE-AI-MODELS] unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF (4230 score) - Verified Hugging Face Model: unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF (223 li
 https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-19T18:39:19.567Z] ---
+# [HUGGINGFACE-AI-MODELS] GeneralReasoning/Relic-Y2K-20B-Chat (3283 score) - Verified Hugging Face Model: GeneralReasoning/Relic-Y2K-20B-Chat (213 likes, 115
+https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat

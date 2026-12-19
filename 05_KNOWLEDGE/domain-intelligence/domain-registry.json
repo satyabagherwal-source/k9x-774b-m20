@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T18:25:53.542Z",
-  "total_records": 4479,
+  "last_updated": "2026-12-19T18:40:19.434Z",
+  "total_records": 4482,
   "domains": {
     "A": {
       "total": 51,
@@ -131,7 +131,7 @@
       ]
     },
     "D": {
-      "total": 1451,
+      "total": 1454,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1583,7 +1583,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learni",
         "domain_intelligence-research-knowledge-intelligence-unsloth-nemochonk-nano-95b-a7b-preview-gguf-core",
         "DOM-D-A54B6E65",
-        "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-l"
+        "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-l",
+        "domain_intelligence-research-knowledge-intelligence-generalreasoning-relic-y2k-20b-chat-core-invaria",
+        "DOM-D-5271DD03",
+        "domain_intelligence-research-knowledge-intelligence-hf-generalreasoning-relic-y2k-20b-chat-learnings"
       ]
     },
     "E": {
@@ -17696,8 +17699,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-26B-A4B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-26b-a4b-it-research-knowledge-intelligence-google-gemma-4-26b-.md",
       "repository": "google/gemma-4-26B-A4B-it",
-      "content_hash": "0dd87a9e145987d9911833c10fb4df6c9e056d8400e70bc3a7e742582b54b40a",
-      "created_at": "2026-12-14T02:37:47.435Z"
+      "content_hash": "688e72a654ccf1c12b85a2ac16cb0ff45318835a80c9521bb22b43345c63a1c4",
+      "created_at": "2026-12-19T18:39:28.904Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-core-invariants",
@@ -17783,8 +17786,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-26b-a4b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-26b-a4b-it-learnings-research-knowledge-intelligence-hf-google.md",
       "repository": "hf-google-gemma-4-26b-a4b-it-learnings",
-      "content_hash": "4d7442fc4bc6079914df4fb1cb37c5940fedcff367da88ee2141f491780acc23",
-      "created_at": "2026-12-14T02:37:58.952Z"
+      "content_hash": "82c219c368beb3d16105d37ec7d3b4f230812caf27f93d3460300b40eaa5e285",
+      "created_at": "2026-12-19T18:40:17.309Z"
     },
     "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -36200,8 +36203,8 @@
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "f02863df2d1a4f83bdca036ad514cebc08064ed0f9725d8d0f506690f74490f9",
-      "created_at": "2026-12-15T22:54:18.551Z"
+      "content_hash": "8ce1cc810703bbec2544b0e4f0ab337e59905fb7191f49aa2899f965b0a2cca9",
+      "created_at": "2026-12-19T18:39:43.793Z"
     },
     "DOM-D-2BF9F19D": {
       "record_id": "DOM-D-2BF9F19D",
@@ -46263,8 +46266,8 @@
       "title": "Content & Information Intelligence: alejandrobujan/tendedero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-alejandrobujan-tendedero-content-information-intelligence-alejandrobujan-tendede.md",
       "repository": "alejandrobujan/tendedero",
-      "content_hash": "1f29f5afd623a702fad941dbe98d9f202222c30806ea6890c8b412fe5739c064",
-      "created_at": "2026-12-16T07:02:06.066Z"
+      "content_hash": "226a4c711605790976993139db2b63c18c4b7fc63087b739815fd3e1909dc214",
+      "created_at": "2026-12-19T18:39:35.756Z"
     },
     "domain_intelligence-content-information-intelligence-alejandrobujan-tendedero-learnings-core-invaria": {
       "record_id": "domain_intelligence-content-information-intelligence-alejandrobujan-tendedero-learnings-core-invaria",
@@ -46272,8 +46275,8 @@
       "title": "Content & Information Intelligence: alejandrobujan-tendedero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-alejandrobujan-tendedero-learnings-content-information-intelligence-alejandrobuj.md",
       "repository": "alejandrobujan-tendedero-learnings",
-      "content_hash": "92361c5a99920f8a30e1cd0443bf92a8610d85ac64836e54ebb4bbe34907ca22",
-      "created_at": "2026-12-16T07:02:13.312Z"
+      "content_hash": "a8c67335170ff87c759daec8be18f53584c432b9a41f37062d2d0d6c51aca8e0",
+      "created_at": "2026-12-19T18:40:19.434Z"
     },
     "DOM-D-D8C77758": {
       "record_id": "DOM-D-D8C77758",
@@ -80384,6 +80387,66 @@
       "repository": "databendlabs-databend-learnings",
       "content_hash": "0c0886a594c2fcd0f1cc0d9f930d42906f1483ec7b4203c880978d0288f510d6",
       "created_at": "2026-12-19T17:54:52.865Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-generalreasoning-relic-y2k-20b-chat-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-generalreasoning-relic-y2k-20b-chat-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: GeneralReasoning/Relic-Y2K-20B-Chat Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-generalreasoning-relic-y2k-20b-chat-research-knowledge-intelligence-generalre.md",
+      "repository": "GeneralReasoning/Relic-Y2K-20B-Chat",
+      "content_hash": "4bb1774021651299d56cc21d4868e202d141d948a5e92959f7f974c7b7cf1da0",
+      "created_at": "2026-12-19T18:39:26.371Z"
+    },
+    "DOM-D-5271DD03": {
+      "record_id": "DOM-D-5271DD03",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): GeneralReasoning/Relic-Y2K-20B-Chat",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat](https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat))  \n> **Source Version**: `hf-generalre`",
+      "content_hash": "9f5adce4f2a73f0b1e274b53aaffa7539f217818d343e9ab86e414202947479f",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md`  \n> **Source**: huggingface ([h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md`  \n> **Source**: huggingface ([h",
+      "provenance": {
+        "source_uri": "project://hf-generalreasoning-relic-y2k-20b-chat/hf-generalreasoning-relic-y2k-20b-chat-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T18:39:47.030Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-generalreasoning-relic-y2k-20b-chat)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-generalreasoning-relic-y2k-20b-chat"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T18:40:15.720Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-generalreasoning-relic-y2k-20b-chat-learnings": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-generalreasoning-relic-y2k-20b-chat-learnings",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-generalreasoning-relic-y2k-20b-chat-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-generalreasoning-relic-y2k-20b-chat-learnings-research-knowledge-intelligence.md",
+      "repository": "hf-generalreasoning-relic-y2k-20b-chat-learnings",
+      "content_hash": "9e701a04517321e11ae1e6c801fbb5ea976d7cc6112362bcf05adc5a43cba012",
+      "created_at": "2026-12-19T18:40:16.363Z"
     }
   }
 }
