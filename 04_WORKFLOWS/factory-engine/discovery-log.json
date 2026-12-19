@@ -24448,5 +24448,17 @@
     "downloads": 3,
     "qualityScore": 1753,
     "discoveredAt": "2026-12-18T23:53:52.131Z"
+  },
+  {
+    "name": "Comfy-Org/Direct3D-v3",
+    "fullName": "Comfy-Org/Direct3D-v3",
+    "url": "https://huggingface.co/Comfy-Org/Direct3D-v3",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Comfy-Org/Direct3D-v3 (358 likes, 62918 downloads)",
+    "likes": 358,
+    "downloads": 62918,
+    "qualityScore": 5580,
+    "discoveredAt": "2026-12-19T01:22:22.731Z"
   }
 ]

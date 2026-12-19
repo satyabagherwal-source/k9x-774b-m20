@@ -20218,3 +20218,7 @@ Every entry in this ledger must capture:
 | `learn-github-stikdebug-stikdebug` | `https://github.com/StikDebug/StikDebug` | `a70698fb` | Multi-dimensional audit evidence | 2026-12-19T01:09:59.776Z |
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `273317f9` | Multi-dimensional audit evidence | 2026-12-19T01:10:01.630Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e7f79a11` | Multi-dimensional audit evidence | 2026-12-19T01:10:09.079Z |
+| `learn-huggingface-comfy-org-direct3d-v3` | `https://huggingface.co/Comfy-Org/Direct3D-v3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-19T01:24:37.968Z |
+| `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-19T01:24:40.867Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `5e08d894` | Multi-dimensional audit evidence | 2026-12-19T01:24:51.084Z |
+| `learn-dom-d-3ba60b5d` | `project://hf-comfy-org-direct3d-v3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-comfy-org-direct3d-v3-learnings.md` | 2026-12-19T01:25:34.948Z |

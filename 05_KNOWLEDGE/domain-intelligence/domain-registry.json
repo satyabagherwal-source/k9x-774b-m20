@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T01:10:17.962Z",
-  "total_records": 4413,
+  "last_updated": "2026-12-19T01:25:40.012Z",
+  "total_records": 4416,
   "domains": {
     "A": {
       "total": 49,
@@ -126,7 +126,7 @@
       ]
     },
     "D": {
-      "total": 1433,
+      "total": 1436,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1560,7 +1560,10 @@
         "DOM-D-E9C0B8FA",
         "DOM-D-BD4F54CE",
         "domain_intelligence-research-knowledge-intelligence-meta-models-muse-glimmer-1-5-30b-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-glimmer-1-5-30b-learnings-co"
+        "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-glimmer-1-5-30b-learnings-co",
+        "domain_intelligence-research-knowledge-intelligence-comfy-org-direct3d-v3-core-invariants",
+        "DOM-D-3BA60B5D",
+        "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-direct3d-v3-learnings-core-invarian"
       ]
     },
     "E": {
@@ -10894,8 +10897,8 @@
       "title": "Research & Knowledge Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-taichuai-zdtaichu5-0-9b-research-knowledge-intelligence-taichuai-zdtaichu5-0-.md",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
-      "content_hash": "2aec58e37f39757bcc37d964d6e499ebde5cd6b642500815b87aa5902dd1380d",
-      "created_at": "2026-12-13T13:06:40.974Z"
+      "content_hash": "839df1e7f285e4ca88cf1f45fd3477d2e1c60da7d8d1ebb30710d72ef04a934b",
+      "created_at": "2026-12-19T01:24:41.329Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-core-invariants",
@@ -10954,8 +10957,8 @@
       "title": "Research & Knowledge Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-taichuai-zdtaichu5-0-9b-learnings-research-knowledge-intelligence-hf-taichuai.md",
       "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
-      "content_hash": "48febaf748a13d3a55d5fa0f338a5abb0dbd14ef4eeb4b0418c656d507cf90aa",
-      "created_at": "2026-12-13T13:06:52.468Z"
+      "content_hash": "c240783faac6814354af2fa19c52b5e366e16fb1ac62aaec9f874dd0f2e8ecd5",
+      "created_at": "2026-12-19T01:25:38.139Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva",
@@ -15118,8 +15121,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "0bba0d31f1478a3e1a320c79143d1edc6373213817e4baca28093f76419d7601",
-      "created_at": "2026-12-17T21:35:38.008Z"
+      "content_hash": "a648bd476a3860c1d7c0dd32e0aeb70ca6d09a557b7915f1be6537cb6fedd5a8",
+      "created_at": "2026-12-19T01:24:52.028Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -15240,8 +15243,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "331518638111daac66d4a7fc9d63f8f6c8ecedd27d97b87a29d6e10f975e5f43",
-      "created_at": "2026-12-16T18:56:09.615Z"
+      "content_hash": "96832b531a65bf06e29bcf10ae265bc7ad5969cb4ec0566cfe25629e4878edb1",
+      "created_at": "2026-12-19T01:25:40.012Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -79007,6 +79010,66 @@
       "repository": "goharbor-harbor-learnings",
       "content_hash": "5aa650a3d86fe9af80a3bc65c87bc1d160bf2622fd53fad32cef185d8a322b20",
       "created_at": "2026-12-19T00:14:14.785Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-comfy-org-direct3d-v3-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-direct3d-v3-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Comfy-Org/Direct3D-v3 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-direct3d-v3-research-knowledge-intelligence-comfy-org-direct3d-v3-c.md",
+      "repository": "Comfy-Org/Direct3D-v3",
+      "content_hash": "665c641cc8adc74c34db7e7a758245ea824477cdc0e9714d16b2a5bb304aa7d7",
+      "created_at": "2026-12-19T01:24:38.420Z"
+    },
+    "DOM-D-3BA60B5D": {
+      "record_id": "DOM-D-3BA60B5D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Comfy-Org/Direct3D-v3",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-direct3d-v3-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Comfy-Org/Direct3D-v3](https://huggingface.co/Comfy-Org/Direct3D-v3))  \n> **Source Version**: `hf-comfy-org`  \n> **License**: Open-Source  \n> **Synthesi",
+      "content_hash": "c6c2fbb5c59fe0fb14852ba3cbeb128f7e2863d1bfbca6461fa1c54a1a79bac4",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-direct3d-v3-learnings.md`  \n> **Source**: huggingface ([https://hugging -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-direct3d-v3-learnings.md`  \n> **Source**: huggingface ([https://hugging",
+      "provenance": {
+        "source_uri": "project://hf-comfy-org-direct3d-v3/hf-comfy-org-direct3d-v3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T01:24:55.744Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-comfy-org-direct3d-v3)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-comfy-org-direct3d-v3"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T01:25:34.857Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-direct3d-v3-learnings-core-invarian": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-direct3d-v3-learnings-core-invarian",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-comfy-org-direct3d-v3-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-direct3d-v3-learnings-research-knowledge-intelligence-hf-comfy-org-.md",
+      "repository": "hf-comfy-org-direct3d-v3-learnings",
+      "content_hash": "b39ca73e8d31fb7364e486498363ca47445a0583925c007ecc0dc3b5d040704f",
+      "created_at": "2026-12-19T01:25:35.755Z"
     }
   }
 }

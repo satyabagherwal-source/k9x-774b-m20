@@ -455,8 +455,8 @@
     "sourceUrl": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
     "sourceVersion": "hf-taichuai-zdtaichu5.0-9b",
     "license": "Open-Source",
-    "contentHash": "a8a75f04110e672e57323e92e7da1b24eaa86f8eaec880d73c088a498dd240b1",
-    "lastHarvestedAt": "2026-12-13T13:06:40.645Z",
+    "contentHash": "b28db0dbdd0078cccb2a25e9196a28366a70f9fc9613baaa613a6f3ca59550c0",
+    "lastHarvestedAt": "2026-12-19T01:24:40.867Z",
     "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b"
   },
   "hf-phocinae-phocinae-largha-150m-v1": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "c0f65e43",
+    "sourceVersion": "5e08d894",
     "license": "MPL-2.0",
-    "contentHash": "4c4940a5142ed8d7cf4991c147be119ea2753c0fbdb938c0405007be7926ed9f",
-    "lastHarvestedAt": "2026-12-17T21:35:37.081Z",
+    "contentHash": "520cae559506c0ee685cf36c3492aa415ae89a544796f75d1d631a81b5388b7b",
+    "lastHarvestedAt": "2026-12-19T01:24:51.084Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -15078,5 +15078,15 @@
     "contentHash": "8b4308e6ed32abad932f9c9c6ebd965a3c8678d7c9eeb9f139259dbf27d59785",
     "lastHarvestedAt": "2026-12-18T23:56:06.868Z",
     "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b"
+  },
+  "hf-comfy-org-direct3d-v3": {
+    "repository": "Comfy-Org/Direct3D-v3",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Comfy-Org/Direct3D-v3",
+    "sourceVersion": "hf-comfy-org-direct3d-v3",
+    "license": "Open-Source",
+    "contentHash": "61a63236df1e3cfa2306cde2cf4213cce34c01137de64864912e07f077f180a6",
+    "lastHarvestedAt": "2026-12-19T01:24:37.968Z",
+    "learningId": "learn-huggingface-comfy-org-direct3d-v3"
   }
 }

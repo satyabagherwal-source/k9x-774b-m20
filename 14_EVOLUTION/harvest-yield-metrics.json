@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T01:10:09.087Z",
-  "total_cycles_completed": 18979,
-  "total_learnings_persisted": 18979,
-  "total_rules_promoted": 16095,
+  "last_updated": "2026-12-19T01:24:51.092Z",
+  "total_cycles_completed": 18982,
+  "total_learnings_persisted": 18982,
+  "total_rules_promoted": 16096,
   "history": [
-    {
-      "timestamp": "2026-12-18T05:53:07.065Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T06:05:14.255Z",
-      "repository": "caveman-so/caveling-2-mini",
-      "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T06:05:28.961Z",
-      "repository": "clockworklabs/SpacetimeDB",
-      "learningId": "learn-github-clockworklabs-spacetimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T06:19:57.559Z",
       "repository": "apple/FLiTo",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-19T01:10:09.087Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T01:24:37.985Z",
+      "repository": "Comfy-Org/Direct3D-v3",
+      "learningId": "learn-huggingface-comfy-org-direct3d-v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T01:24:40.885Z",
+      "repository": "TaichuAI/ZDTaichu5.0-9B",
+      "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T01:24:51.092Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

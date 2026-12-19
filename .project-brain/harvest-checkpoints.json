@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T01:10:09.092Z",
+  "last_updated": "2026-12-19T01:24:51.097Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -560,14 +560,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-      "content_hash": "a8a75f04110e672e57323e92e7da1b24eaa86f8eaec880d73c088a498dd240b1",
-      "verified_at": "2026-12-13T13:06:40.654Z",
+      "content_hash": "b28db0dbdd0078cccb2a25e9196a28366a70f9fc9613baaa613a6f3ca59550c0",
+      "verified_at": "2026-12-19T01:24:40.889Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T13:06:40.654Z"
+      "last_updated": "2026-12-19T01:24:40.889Z"
     },
     "Comfy-Org/Qwen-Image-2.1": {
       "repository": "Comfy-Org/Qwen-Image-2.1",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "4c4940a5142ed8d7cf4991c147be119ea2753c0fbdb938c0405007be7926ed9f",
-      "verified_at": "2026-12-17T21:35:37.093Z",
+      "content_hash": "520cae559506c0ee685cf36c3492aa415ae89a544796f75d1d631a81b5388b7b",
+      "verified_at": "2026-12-19T01:24:51.096Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:35:37.093Z"
+      "last_updated": "2026-12-19T01:24:51.096Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -22829,6 +22829,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-18T23:56:06.883Z"
+    },
+    "Comfy-Org/Direct3D-v3": {
+      "repository": "Comfy-Org/Direct3D-v3",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-comfy-org-direct3d-v3",
+      "content_hash": "61a63236df1e3cfa2306cde2cf4213cce34c01137de64864912e07f077f180a6",
+      "verified_at": "2026-12-19T01:24:37.989Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-19T01:24:37.989Z"
     }
   },
   "repos": {

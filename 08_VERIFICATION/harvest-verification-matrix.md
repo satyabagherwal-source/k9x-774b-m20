@@ -20185,3 +20185,7 @@
 | `CYCLE-20261219-ZN8A` | `2026-12-19T01:09:59.770Z` | `StikDebug/StikDebug` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14871` | Yes (`8d8a1ade...`) |
 | `CYCLE-20261219-ZONS` | `2026-12-19T01:10:01.624Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`93ea3046...`) |
 | `CYCLE-20261219-ZUEP` | `2026-12-19T01:10:09.073Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14872` | Yes (`6724e229...`) |
+| `CYCLE-20261219-IGUH` | `2026-12-19T01:24:37.961Z` | `Comfy-Org/Direct3D-v3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-direct3d-v3-learnings.md` | Yes (`61a63236...`) |
+| `CYCLE-20261219-IJ30` | `2026-12-19T01:24:40.860Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`b28db0db...`) |
+| `CYCLE-20261219-IQYT` | `2026-12-19T01:24:51.077Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14873` | Yes (`520cae55...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T01:25:34.948Z` | `hf-comfy-org-direct3d-v3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3BA60B5D` [Domain D] | Yes (`c6c2fbb5...`) |

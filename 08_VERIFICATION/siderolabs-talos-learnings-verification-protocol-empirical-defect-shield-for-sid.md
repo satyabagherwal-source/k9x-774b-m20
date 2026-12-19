@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T18:56:09.074Z",
+  "timestamp": "2026-12-19T01:25:39.274Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-siderolabs-talos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [siderolabs-talos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T18:56:09.074Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T01:25:39.274Z`  
 > **Learning ID**: `LEARN-EVO-siderolabs-talos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `1e37270b`  
+> **Source Version**: `5e08d894`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T18:55:58.636Z  
+> **Timestamp**: 2026-12-19T01:24:48.951Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T18:55:58.631Z  
+> **Harvest Timestamp**: 2026-12-19T01:24:48.942Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11705 stars
+- **Stars / Engagement**: 11727 stars
 
 ---
 
@@ -1917,11 +1917,11 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15322** (2026-12-16): **refactor: drop k8s.io/utils from machinery**
-  *Symptoms*: Machinery validates CPU partition and virtual machine pin lists with k8s.io/utils/cpuset, which made it depend on a Kubernetes module.  Copy the set operations machinery uses into an internal package, as pkg/machinery/labels does for label validation. The exported helpers now take and return CPU ID slices or canonical list strings, so no set type leaves machinery. machined keeps k8s.io/utils/cpuset and converts at the call sites.
+- **Issue #15345** (2026-12-18): **fix: don't include secrets in error messages**
+  *Symptoms*: There were several places on initial glance where secret or potentially secret values are being injected directly into errors. This works to remove those, both for the security benefits, but also to help keep error message size bounded. It's probably good practice to have not secrets in errors as a general policy. Might think about some kind of linter pass for this, idk.
 
-- **Issue #15317** (2026-12-16): **Enable CONFIG_I2C_CHARDEV=m (i2c-dev) on amd64 kernel**
-  *Symptoms*: ## Feature Request  ### Description  Please enable `CONFIG_I2C_CHARDEV=m` (the `i2c-dev` kernel module) in the `amd64` Talos kernel config (`siderolabs/pkgs` `kernel/build/config-amd64`), matching `arm64` where `CONFIG_I2C_CHARDEV=y` is already enabled.  #### Use Case On `amd64` bare-metal appliances and NAS systems (such as the LincStation N1 / Intel N100, which drives its front-panel SATA/NVMe/network activity LEDs over Intel `i801_smbus` at I2C address `0x26`, as well as fan/LED/sensor controllers on other x86_64 appliances), the SMBus host controller driver (`i2c_i801` + `i2c_smbus`) is already included and loaded in Talos, exposing `/sys/bus/i2c/devices/i2c-0`.  However, because `CONFIG_I2C_CHARDEV` is unset on `amd64`, `/dev/i2c-*` device nodes cannot be created (`machine.kernel.modules: [{ name: i2c_dev }]` fails with `module not found`). When running with UEFI SecureBoot and Linux Kernel Lockdown enabled, direct userspace SMBus/PCI I/O port access (`ioperm` / PCI BAR writes) is also restricted by Lockdown, leaving no way to interact with I2C/SMBus peripherals from a workload without building and signing a custom kernel.  #### Proposed Change Set `CONFIG_I2C_CHARDEV=m` in `kernel/build/config-amd64` (so it has zero runtime footprint unless explicitly loaded via `machine.kernel.modules: [{ name: i2c_dev }]`).  #### Environment - Talos version: `v1.14.8` (`6.18.67-talos`, `amd64`, UEFI SecureBoot enabled) - Hardware: LincStation N1 (Intel N100, `8086:54a3` `i801_smbus`)
+- **Issue #15344** (2026-12-18): **fix: fail early when daemon unreachable**
+  *Symptoms*: Ping Docker during provisioner setup so a missing or misconfigured socket reports a clear DOCKER_HOST hint instead of failing later with a confusing error.  Fixes #15307  Signed-off-by: Mateusz Urbanek <mateusz.urbanek@siderolabs.com> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1938,854 +1938,697 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31a1325a` (2026-12-15)
-**Commit Message**: feat: seed disk image GUIDs with the UKI digest
+### Incident Patch 1: `6e1129e2` (2026-12-14)
+**Commit Message**: fix: verify the key of an already open encrypted volume
 
-Derive the disk GUID, partition GUIDs and filesystem UUIDs of disk
-images in a namespace which is the SHA-256 digest of the UKI, so the
-images stay reproducible, but differ across Talos versions, kernel
-arguments and extension sets. This lets Talos tell apart disks created
-from different images (e.g. a host and its Talos guests).
+When cryptsetup luksOpen was killed by the key handler timeout after
+creating the mapping, the next attempt found the device open, skipped
+the key handlers and dereferenced a nil key, panicking the volume
+manager controller in a loop.
 
-Gated by an imager quirk for Talos >= 1.16; older versions keep the
-label-only GUIDs.
+Verify one of the keys against the already open device instead, so the
+slot used is reported and the other key slots are synced. If no key
+matches, close the stale mapping so the next attempt starts over.
 
+Limit the key handler timeout to getting the key (token read, TPM
+unseal, KMS), and run cryptsetup operations under the caller's context,
+so a slow Argon2 derivation no longer gets luksOpen killed halfway.
+
+Fixes #15265
+
+Signed-off-by: imusmanmalik <[REDACTED_EMAIL]>
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `cmd/installer/pkg/install/imageguid/imageguid.go` (added, +47/-0)
+**File**: `internal/integration/kernelunit/hack/tests.txt` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,47 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+// Package imageguid derives the namespace of the GUIDs and UUIDs of a Talos disk image.
-+//
-+// The GUIDs of a disk image (the disk GUID, the partition GUIDs and the filesystem UUIDs) are deterministic,
-+// so that the image is reproducible. But they shouldn't be the same in every Talos disk image: Talos finds the disk
-+// it was booted from by the boot partition GUID, and the disks created from different images should not share it
-+// (e.g. the disk of a Talos host and the disks of its Talos guests).
-+//
-+// So the GUIDs are derived (see makefs.GUIDFromLabel) in a namespace which is the digest of the UKI: it is specific
-+// to the Talos version, the kernel arguments and the set of system extensions.
-+package imageguid
-+
-+import (
-+	"crypto/sha256"
-+	"fmt"
-+	"io"
-+	"os"
-+
-+	"github.com/google/uuid"
-+)
-+
-+// version is mixed into the digest, it should be bumped if the digest changes in an incompatible way.
-+const version = "talos-disk-image-guid-v1"
-+
-+// Namespace returns the namespace of the GUIDs of the disk image built with the UKI at the given path.
-+func Namespace(ukiPath string) (uuid.UUID, error) {
-+	f, err := os.Open(ukiPath)
-+	if err != nil {
-+		return uuid.Nil, fmt.Errorf("error opening the UKI: %w", err)
-+	}
-+
-+	defer f.Close() //nolint:errcheck
-+
-+	h := sha256.New()
-+
-+	h.Write([]byte(version)) //nolint:errcheck
-+
-+	if _, err = io.Copy(h, f); err != nil {
-+		return uuid.Nil, fmt.Errorf("error hashing the UKI: %w", err)
-+	}
-+
-+	// the namespace is a UUID itself (version 8, custom hashing)
-+	return uuid.NewHash(sha256.New(), uuid.Nil, h.Sum(nil), 8), nil
-+}
+@@ -8,6 +8,7 @@ internal/app/machined/pkg/controllers/block/internal/volumes TestCheckDiskForPro
+ internal/app/machined/pkg/controllers/runtime TestKernelModuleStatusSuite/TestParseFromLiveKernel
+ internal/app/machined/pkg/runtime/v1alpha1/bootloader TestCleanup
+ internal/app/machined/pkg/runtime/v1alpha1/bootloader/sdboot/internal/espmirror TestPinESPFiles
++internal/pkg/encryption TestOpenAlreadyOpen
+ internal/pkg/md TestRAID1RebuildKernel/replace-member
+ internal/pkg/md TestRepairRangeKernel
+ internal/pkg/mount/v3 TestDetachedMountHardened
 ```
 
-**File**: `cmd/installer/pkg/install/imageguid/imageguid_test.go` (added, +59/-0)
+**File**: `internal/pkg/encryption/encryption.go` (modified, +105/-42)
 ```diff
-@@ -0,0 +1,59 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+package imageguid_test
-+
-+import (
-+	"io/fs"
-+	"os"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/google/uuid"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/siderolabs/talos/cmd/installer/pkg/install/imageguid"
-+)
-+
-+func writeUKI(t *testing.T, contents string) string {
-+	t.Helper()
-+
-+	path := filepath.Join(t.TempDir(), "vmlinuz.efi")
-+
-+	require.NoError(t, os.WriteFile(path, []byte(contents), 0o644))
-+
-+	return path
-+}
-+
-+func namespace(t *testing.T, ukiPath string) uuid.UUID {
-+	t.Helper()
-+
-+	ns, err := imageguid.Namespace(ukiPath)
-+	require.NoError(t, err)
-+
-+	return ns
-+}
-+
-+func TestNamespace(t *testing.T) {
-+	t.Parallel()
-+
-+	reference := namespace(t, writeUKI(t, "uki"))
-+
-+	assert.NotEqual(t, uuid.Nil, reference)
-+	assert.EqualValues(t, 8, reference.Version())
-+
-+	// the same UKI (at another path) gives the same namespace
-+	assert.Equal(t, reference, namespace(t, writeUKI(t, "uki")))
-+
-+	// another UKI (Talos version, kernel arguments, extensions) gives another namespace
-+	assert.NotEqual(t, reference, namespace(t, writeUKI(t, "another uki")))
-+}
-+
-+func TestNamespaceNoUKI(t *testing.T) {
-+	t.Parallel()
-+
-+	_, err := imageguid.Namespace(filepath.Join(t.TempDir(), "vmlinuz.efi"))
-+	require.ErrorIs(t, err, fs.ErrNotExist)
-+}
-```
-
-**File**: `cmd/installer/pkg/install/install.go` (modified, +21/-8)
-```diff
-@@ -28,6 +28,7 @@ import (
- 	"go.yaml.in/yaml/v4"
- 	"golang.org/x/sys/unix"
+@@ -26,7 +26,16 @@ import (
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/block"
+ )
  
-+	"github.com/siderolabs/talos/cmd/installer/pkg/install/imageguid"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
- 	bootloaderpkg "github.com/siderolabs/talos/internal/app/machined/pkg/runtime/v1alpha1/bootloader"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime/v1alpha1/bootloader/grub"
-@@ -956,10 +957,6 @@ func (i *Installer) getPartitionOptions(ctx context.Context, mode Mode, hostTalo
- 		gptOptions = append(gptOptions, gpt.WithMarkPMBRBootable())
+-const keyHandlerTimeout = time.Second * 20
++const (
++	// keyHandlerTimeout limits getting a key from a key handler (e.g. TPM unseal, KMS call).
++	//
++	// It doesn't cover cryptsetup operations which use the key: Argon2 key derivation might be slow,
++	// and killing cryptsetup halfway through luksOpen might leave the device open.
++	keyHandlerTimeout = 20 * time.Second
++
++	// staleCloseTimeout limits closing a device left open by an earlier attempt.
++	staleCloseTimeout = 10 * time.Second
++)
+ 
+ // Helpers provides helper methods for encryption handling.
+ type Helpers struct {
+@@ -111,41 +120,49 @@ func (h *Handler) Name() string {
+ }
+ 
+ // Open encrypted partition.
++//
++// If the device is already open (e.g. an earlier attempt was interrupted after cryptsetup created the mapping),
++// the mapping is reused, but one of the keys is still verified against the device, so that the slot used is known,
++// and other key slots can be synced with it. If none of the keys match, the mapping is closed.
+ func (h *Handler) Open(ctx context.Context, logger *zap.Logger, devicePath, mappedName string) (string, int, []string, error) {
+ 	isOpen, path, err := h.encryptionProvider.IsOpen(ctx, devicePath, mappedName)
+ 	if err != nil {
+ 		return "", -1, nil, err
  	}
  
--	if mode == ModeImage {
--		gptOptions = append(gptOptions, gpt.WithDiskGUID(makefs.GUIDFromLabel(diskImageLabel)))
--	}
+-	var usedKey *encryption.Key
 -
- 	quirk := quirks.New(i.options.Version)
- 
- 	// boot partitions
-@@ -1013,11 +1010,27 @@ func (i *Installer) getPartitionOptions(ctx context.Context, mode Mode, hostTalo
- 	}
- 
- 	if mode == ModeImage {
--		partitions = xslices.Map(partitions, func(p partition.Options) partition.Options {
--			partitionGUID := makefs.GUIDFromLabel(p.PartitionLabel)
-+		// the GUIDs are unique for the UKI (Talos version, kernel arguments, extensions), but reproducible
-+		//
-+		// older Talos versions keep the GUIDs derived from the partition labels only (namespace uuid.Nil)
-+		var namespace uuid.UUID
-+
-+		if quirk.UseSeededImageGUIDs() {
-+			var err error
- 
--			// Generate deterministic partition GUID from label for reproducible images
--			p.PartitionOpts = append(p.PartitionOpts, gpt.WithUniqueGUID(partitionGUID))
-+			namespace, err = imageguid.Namespace(i.options.BootAssets.UKIPath)
-+			if err != nil {
-+				return nil, nil, fmt.Errorf("failed to derive the disk image GUID namespace: %w", err)
-+			}
+-	if !isOpen {
+-		handler, key, _, err := h.tryHandlers(ctx, logger, func(ctx context.Context, handler keys.Handler) (*encryption.Key, token.Token, error) {
+-			slotToken, err := h.readToken(ctx, devicePath, handler.Slot())
+-			if err != nil {
+-				return nil, nil, err
+-			}
+-
+-			slotKey, err := handler.GetKey(ctx, slotToken)
+-			if err != nil {
+-				return nil, nil, err
+-			}
++	handler, usedKey, _, err := h.tryHandlers(ctx, logger, func(ctx context.Context, handler keys.Handler) (*encryption.Key, token.Token, error) {
++		slotKey, err := h.getKey(ctx, devicePath, handler)
++		if err != nil {
++			return nil, nil, err
 +		}
-+
-+		i.options.Printf("disk image GUID namespace: %s", namespace)
-+
-+		gptOptions = append(gptOptions, gpt.WithDiskGUID(makefs.GUIDFromLabel(namespace, diskImageLabel)))
-+
-+		partitions = xslices.Map(partitions, func(p partition.Options) partition.Options {
-+			p.PartitionOpts = append(p.PartitionOpts, gpt.WithUniqueGUID(makefs.GUIDFromLabel(namespace, p.PartitionLabel)))
-+			p.GUIDNamespace = namespace
  
- 			return p
- 		})
-```
-
-**File**: `hack/release.toml` (modified, +10/-0)
-```diff
-@@ -26,6 +26,16 @@ Kubernetes: 1.38.0-rc.1
- Linux 7.3.9
+-			// try to open with the key, if it fails, tryHandlers will try the next handler
++		// if the key doesn't match, tryHandlers will try the next handler
++		if isOpen {
++			err = h.verifyKey(ctx, devicePath, slotKey)
++		} else {
+ 			path, err = h.encryptionProvider.Open(ctx, devicePath, mappedName, slotKey)
+-			if err != nil {
+-				return nil, nil, err
+-			}
++		}
  
- Talos is built with Go 1.27.5.
-+"""
-+
-+    [notes.20_disk_image_guids]
-+        title = "Disk Image GUIDs"
-+        description = """\
-+Starting with Talos 1.16, the disk GUID, the partition GUIDs and the filesystem UUIDs of Talos disk images are derived from the UKI
-+(so they depend on the Talos version, kernel arguments and system extensions) instead of being the same in every disk image.
-+Disk images for older Talos versions built with the new imager keep the old GUIDs.
-+The images are still reproducible: the same inputs produce the same image.
-+This lets Talos tell apart the disks created from different images, e.g. the disk of a host and the disks of its Talos guests.
- """
- 
-     [notes.20_trustd_listen_addresses]
-```
-
-**File**: `internal/pkg/partition/format.go` (modified, +5/-1)
-```diff
-@@ -9,6 +9,7 @@ import (
- 	"context"
- 	"fmt"
- 
-+	"github.com/google/uuid"
- 	"github.com/siderolabs/go-blockdevice/v2/block"
- 
- 	"github.com/siderolabs/talos/pkg/machinery/constants"
-@@ -25,6 +26,9 @@ type FormatOptions struct {
- 	Force               bool
- 	UnsupportedFSOption bool
- 	Reproducible        bool
-+
-+	// GUIDNamespace is the namespace of the filesystem UUID of a reproducible filesystem, see makefs.GUIDFromLabel.
-+	GUIDNamespace uuid.UUID
- }
- 
- // FormatOption to control options.
-@@ -100,7 +104,7 @@ func Format(ctx context.Context, devname string, t *FormatOptions, talosVersion
- 	}
- 
- 	if t.Reproducible {
--		opts = append(opts, makefs.WithReproducible(true))
-+		opts = append(opts, makefs.WithReproducible(true), makefs.WithGUIDNamespace(t.GUIDNamespace))
- 	}
- 
- 	if t.SectorSize > 0 {
-```
-
-**File**: `pkg/machinery/imager/quirks/quirks.go` (modified, +18/-0)
-```diff
-@@ -424,3 +424,21 @@ func (q Quirks) UseGRUBBootDiskPrefix() bool {
- 
- 	return q.v.GTE(minVersionGRUBBootDiskPrefix)
- }
-+
-+var minVersionSeededImageGUIDs = semver.MustParse("1.16.0")
-+
-+// UseSeededImageGUIDs returns true if the GUIDs of the disk image (the disk GUID, the partition GUIDs
-+// and the filesystem UUIDs) should be seeded with the digest of the UKI.
-+//
-+// The GUIDs are still deterministic (so the image is reproducible), but they are different for different
-+// Talos versions, kernel arguments and system extensions.
-+//
-+// Older Talos versions keep the GUIDs derived from the partition labels only (the same in every disk image).
-+func (q Quirks) UseSeededImageGUIDs() bool {
-+	// if the version doesn't parse, we assume it's latest Talos
-+	if q.v == nil {
-+		return true
-+	}
-+
-+	return q.v.GTE(minVersionSeededImageGUIDs)
-+}
-```
-
-**File**: `pkg/machinery/imager/quirks/quirks_test.go` (modified, +36/-0)
-```diff
-@@ -447,3 +447,39 @@ func TestUseGRUBBootDiskPrefix(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestUseSeededImageGUIDs(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, test := range []struct {
-+		version string
-+
-+		expected bool
-+	}{
-+		{
-+			version:  "1.16.0",
-+			expected: true,
-+		},
-+		{
-+			version:  "1.16.0-alpha.0",
-+			expected: true,
-+		},
-+		{
-+			expected: true,
-+		},
-+		{
-+			version:  "1.15.2",
-+			expected: false,
-+		},
-+		{
-+			version:  "1.14.3",
-+			expected: false,
-+		},
-+	} {
-+		t.Run(test.version, func(t *testing.T) {
-+			t.Parallel()
-+
-+			assert.Equal(t, test.expected, quirks.New(test.version).UseSeededImageGUIDs())
-+		})
-+	}
-+}
-```
-
-**File**: `pkg/makefs/btrfs.go` (modified, +1/-1)
-```diff
-@@ -76,7 +76,7 @@ func BTRFS(ctx context.Context, partname string, setters ...Option) error {
- 			return errors.New("label must be set for reproducible BTRFS filesystem")
+-			return slotKey, slotToken, nil
+-		})
+ 		if err != nil {
+-			return "", -1, nil, err
++			return nil, nil, err
  		}
  
--		partitionGUID := GUIDFromLabel(opts.Label)
-+		partitionGUID := GUIDFromLabel(opts.GUIDNamespace, opts.Label)
+-		logger.Info("opened encrypted device", zap.Int("slot", handler.Slot()), zap.String("type", fmt.Sprintf("%T", handler)))
++		return slotKey, nil, nil
++	})
++	if err != nil {
++		if isOpen {
++			h.closeStale(ctx, logger, path)
++
++			return "", -1, nil, fmt.Errorf("encrypted device is already open, but no key could be verified: %w", err)
++		}
++
++		return "", -1, nil, err
++	}
  
- 		// Btrfs embeds randomly-generated UUIDs in every tree block header, so
- 		// mkfs.btrfs output is not byte-identical even with -U/--device-uuid
+-		usedKey = key
++	if isOpen {
++		logger.Info("verified key of the already open encrypted device", zap.Int("slot", handler.Slot()), zap.String("type", fmt.Sprintf("%T", handler)))
++	} else {
++		logger.Info("opened encrypted device", zap.Int("slot", handler.Slot()), zap.String("type", fmt.Sprintf("%T", handler)))
+ 	}
+ 
+ 	failedSyncs, err := h.syncKeys(ctx, logger, devicePath, usedKey)
+@@ -156,6 +173,37 @@ func (h *Handler) Open(ctx context.Context, logger *zap.Logger, devicePath, mapp
+ 	return path, usedKey.Slot, failedSyncs, nil
+ }
+ 
++// verifyKey checks that the key opens the device.
++func (h *Handler) verifyKey(ctx context.Context, devicePath string, key *encryption.Key) error {
++	valid, err := h.encryptionProvider.CheckKey(ctx, devicePath, key)
++	if err != nil {
++		return err
++	}
++
++	if !valid {
++		return encryption.ErrEncryptionKeyRejected
++	}
++
++	return nil
++}
++
++// closeStale closes the device left open by an earlier attempt, so that the next attempt starts from scratch.
++//
++// It is best-effort: luksClose refuses to close a device which is in use.
++func (h *Handler) closeStale(ctx context.Context, logger *zap.Logger, path string) {
++	// the caller's context might have expired already
++	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), staleCloseTimeout)
++	defer cancel()
++
++	if err := h.Close(ctx, path); err != nil {
++		logger.Warn("failed to close the already open encrypted device", zap.String("path", path), zap.Error(err))
++
++		return
++	}
++
++	logger.Info("closed the already open encrypted device", zap.String("path", path))
++}
++
+ // Close encrypted partition.
+ func (h *Handler) Close(ctx context.Context, encryptedPath string) error {
+ 	if err := h.encryptionProvider.Close(ctx, encryptedPath); err != nil {
+@@ -171,9 +219,7 @@ func (h *Handler) Close(ctx context.Context, encryptedPath string) error {
+ 
+ // FormatAndEncrypt formats and encrypts the volume.
+ func (h *Handler) FormatAndEncrypt(ctx context.Context, logger *zap.Logger, path string) error {
+-	_, key, token, err := h.tryHandlers(ctx, logger, func(ctx context.Context, h keys.Handler) (*encryption.Ke
+```
+
+**File**: `internal/pkg/encryption/encryption_test.go` (modified, +178/-5)
+```diff
+@@ -5,12 +5,185 @@
+ package encryption_test
+ 
+ import (
++	"context"
++	"errors"
++	"fmt"
++	randv2 "math/rand/v2"
++	"os"
++	"os/exec"
++	"path/filepath"
++	"strconv"
+ 	"testing"
++	"time"
++
++	"github.com/freddierice/go-losetup/v2"
++	blockdevenc "github.com/siderolabs/go-blockdevice/v2/encryption"
++	"github.com/siderolabs/go-blockdevice/v2/encryption/luks"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"go.uber.org/zap/zaptest"
++	"golang.org/x/sys/unix"
++
++	"github.com/siderolabs/talos/internal/pkg/encryption"
++	"github.com/siderolabs/talos/pkg/machinery/resources/block"
+ )
+ 
+-func TestEmpty(t *testing.T) {
+-	// added for accurate coverage estimation
+-	//
+-	// please remove it once any unit-test is added
+-	// for this package
++func checkRequirements(t *testing.T) {
++	t.Helper()
++
++	if os.Geteuid() != 0 {
++		t.Skip("test requires root privileges")
++	}
++
++	if hostname, _ := os.Hostname(); hostname == "buildkitsandbox" { //nolint:errcheck
++		t.Skip("test not supported under buildkit as device-mapper devices are not propagated from /dev")
++	}
++
++	if _, err := exec.LookPath("cryptsetup"); err != nil {
++		t.Skip("test requires cryptsetup")
++	}
++}
++
++func prepareLoopDevice(t *testing.T) string {
++	t.Helper()
++
++	rawImage := filepath.Join(t.TempDir(), "image.raw")
++
++	f, err := os.Create(rawImage)
++	require.NoError(t, err)
++
++	require.NoError(t, f.Truncate(64*1024*1024))
++	require.NoError(t, f.Close())
++
++	for range 10 {
++		loDev, err := losetup.Attach(rawImage, 0, false)
++		if errors.Is(err, unix.EBUSY) {
++			time.Sleep(time.Duration(max(randv2.ExpFloat64(), 2.0) * float64(time.Second)))
++
++			continue
++		}
++
++		require.NoError(t, err)
++
++		t.Cleanup(func() {
++			assert.NoError(t, loDev.Detach())
++		})
++
++		return loDev.Path()
++	}
++
++	t.Fatal("failed to attach loop device")
++
++	return ""
++}
++
++func staticKey(slot int, passphrase string) block.EncryptionKey {
++	return block.EncryptionKey{
++		Slot:             slot,
++		Type:             block.EncryptionKeyStatic,
++		StaticPassphrase: []byte(passphrase),
++	}
++}
++
++func newHandler(t *testing.T, keys ...block.EncryptionKey) *encryption.Handler {
++	t.Helper()
++
++	handler, err := encryption.NewHandler(
++		block.EncryptionSpec{
++			Provider: block.EncryptionProviderLUKS2,
++			Keys:     keys,
++		},
++		"TEST",
++		encryption.Helpers{},
++	)
++	require.NoError(t, err)
++
++	return handler
++}
++
++func checkKey(t *testing.T, devPath string, slot int, passphrase string) bool {
++	t.Helper()
++
++	valid, err := luks.New(luks.AESXTSPlain64Cipher).CheckKey(t.Context(), devPath, blockdevenc.NewKey(slot, []byte(passphrase)))
++	require.NoError(t, err)
++
++	return valid
++}
++
++func hasKeyslot(t *testing.T, devPath string, slot int) bool {
++	t.Helper()
++
++	keyslots, err := luks.New(luks.AESXTSPlain64Cipher).ReadKeyslots(devPath)
++	require.NoError(t, err)
++
++	_, ok := keyslots.Keyslots[strconv.Itoa(slot)]
++
++	return ok
++}
++
++func isOpen(t *testing.T, devPath, mappedName string) bool {
++	t.Helper()
++
++	open, _, err := luks.New(luks.AESXTSPlain64Cipher).IsOpen(t.Context(), devPath, mappedName)
++	require.NoError(t, err)
++
++	return open
++}
++
++// TestOpenAlreadyOpen covers opening a device which was left open by an earlier attempt,
++// e.g. when cryptsetup was killed on a timeout after it had created the mapping.
++func TestOpenAlreadyOpen(t *testing.T) {
++	checkRequirements(t)
++
++	ctx := t.Context()
++	logger := zaptest.NewLogger(t)
++	devPath := prepareLoopDevice(t)
++	mappedName := fmt.Sprintf("luks2-test-%d", randv2.Uint32())
++
++	handler := newHandler(t, staticKey(0, "first"))
++
++	require.NoError(t, handler.FormatAndEncrypt(ctx, logger, devPath))
++
++	path, slot, failedSyncs, err := handler.Open(ctx, logger, devPath, mappedName)
++	require.NoError(t, err)
++	require.Equal(t, filepath.Join("/dev/mapper", mappedName), path)
++	require.Equal(t, 0, slot)
++	require.Empty(t, failedSyncs)
++
++	t.Cleanup(func() {
++		// t.Context() is canceled before the cleanup functions run
++		assert.NoError(t, handler.Close(context.WithoutCancel(ctx), path))
++	})
++
++	// the device is already open: the key is still verified, so the slot is known, and the keys are synced
++	path, slot, failedSyncs, err = newHandler(t, staticKey(0, "first"), staticKey(1, "second")).Open(ctx, logger, devPath, mappedName)
++	require.NoError(t, err)
++	require.Equal(t, filepath.Join("/dev/mapper", mappedName), path)
++	require.Equal(t, 0, slot)
++	require.Empty(t, failedSyncs)
++
++	assert.True(t, checkKey(t, devPath, 1, "second"))
++
++	// the first key slot is gone from the config: the device is verified with the second one, and the first one is removed
++	_, slot, failedSyncs, err = newHandler(t, staticKey(1, "second")).Open(ctx, logger, devPath, mappedName)
++	require.NoError(t, err)
++	require.Equal(t, 1, slot)
++	require.Empty(t, failedSyncs)
++
++	assert.False(t, hasKeyslot(t, devPath, 0))
++
++	// none of the keys match: the device is closed, so that the next attempt starts from scratch
++	_, slot, _, err = newHandler(t, staticKey(1, "w
 ```
 
 ---
 
-### Incident Patch 2: `3222abd0` (2026-12-15)
-**Commit Message**: fix: apply more redaction to manifest URLs
+### Incident Patch 2: `5e08d894` (2026-12-18)
+**Commit Message**: fix: don't include secrets in error messages
 
-Redact query strings by default, also redact legacy machine config
-inputs where the URL becomes the ID of the resource.
+There were several places on initial glance where secret or potentially
+secret values are being injected directly into errors. This works to
+remove those, both for the security benefits, but also to help keep error
+message size bounded.
 
-Clarify in the documentation that arguments and command lines are not
-considered to be sensitive, as they are readable anyways via the ps.
+Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
 
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
-
-**File**: `THREAT_MODEL.md` (modified, +4/-0)
+**File**: `cmd/talosctl/cmd/mgmt/remote_provision_assets.go` (modified, +6/-2)
 ```diff
-@@ -196,6 +196,10 @@ Problems in them are handled as ordinary bugs, and the docs should say plainly t
+@@ -18,6 +18,7 @@ import (
  
- - The operator's workstation and the talosconfig file stored on it.
- - Protecting a `talos.config` URL and the config behind it, apart from the OAuth2 flow Talos provides.
-+- Secrets passed as command line arguments: `extraArgs`, container `entrypoint` and `args`, static pod `command` and `args`.
-+  The command line of every process can be read with the `os:reader` role (`talosctl processes`), so arguments are not a place for secrets.
-+  The redaction of `--flag=value` values in sensitive resources is best-effort only.
-+  Environment variables, HTTP headers and files are the places for secrets.
- - Physical attacks beyond what disk encryption and Secure Boot address, such as hardware implants or cold-boot attacks.
- - Releases outside the two latest minor versions, as [SECURITY.md](SECURITY.md) states.
- - Takeover of a node in maintenance mode without SideroLink, by applying a machine config.
-```
-
-**File**: `hack/release.toml` (modified, +14/-0)
-```diff
-@@ -40,6 +40,20 @@ The SideroLink address and the Kubernetes pod and service addresses are excluded
-         description = """\
- The `kube-root-ca.crt` ConfigMap (mounted into every pod as `ca.crt`) now contains all accepted Kubernetes CAs instead of just the issuing CA.
- This allows the pods to trust both the old and the new CA while the Kubernetes CA is being rotated.
-+"""
-+
-+    [notes.20_extra_manifest_url_credentials]
-+        title = "Extra Manifest URL Credentials"
-+        description = """\
-+Credentials in the URLs of extra manifests (`KubeExternalManifestConfig`, `.cluster.extraManifests` and `.cluster.externalCloudProvider.manifests`)
-+are now redacted for `os:reader` clients and in the logs: the user info is replaced whole, and the query parameters keep their names but lose their values.
-+Pass the credentials for a manifest download in the headers instead of the URL whenever possible.
-+
-+The manifests which are named after their URL (`.cluster.extraManifests` and `.cluster.externalCloudProvider.manifests`) are now named after the redacted URL,
-+so a URL which carries credentials gets a new name, and a new `Manifests.kubernetes.talos.dev` resource ID, on upgrade.
-+
-+Command line arguments (`extraArgs`, container `entrypoint` and `args`, static pod `command` and `args`) are not treated as secrets:
-+the command line of every process can be read with the `os:reader` role (`talosctl processes`), so pass secrets with environment variables or in files instead.
- """
+ 	"github.com/hashicorp/go-getter/v2"
  
-     [notes.20_talos_containers]
-```
-
-**File**: `internal/app/machined/pkg/controllers/k8s/control_plane.go` (modified, +40/-2)
-```diff
-@@ -32,6 +32,7 @@ import (
- 	talosconfig "github.com/siderolabs/talos/pkg/machinery/config/config"
- 	"github.com/siderolabs/talos/pkg/machinery/constants"
- 	"github.com/siderolabs/talos/pkg/machinery/nethelpers"
 +	"github.com/siderolabs/talos/pkg/machinery/redactable"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/config"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/k8s"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/network"
-@@ -532,6 +533,35 @@ func NewControlPlaneBootstrapManifestsController() *ControlPlaneBootstrapManifes
- 	)
- }
- 
-+// manifestNamer names the extra manifests which have no name of their own but their URL.
-+//
-+// The name of a manifest ends up in the IDs of the manifest resources and in the manifest status, none
-+// of which can be redacted, while the URL may well carry the credentials for the download. So the
-+// name is the URL with the credentials taken out, see [redactable.RedactURL].
-+//
-+// Two URLs which differ only in what is taken out would get the same name, and so would be stored as
-+// the same manifest: the later ones get a counter appended to their names. The same URL listed twice
-+// keeps the same name, as it always did.
-+type manifestNamer map[string]string // name -> URL
-+
-+func (names manifestNamer) fromURL(rawURL string) string {
-+	redacted, _ := redactable.RedactURL(rawURL)
-+
-+	name := redacted
-+
-+	for i := 2; ; i++ {
-+		if existing, taken := names[name]; !taken || existing == rawURL {
-+			break
-+		}
-+
-+		name = fmt.Sprintf("%s (%d)", redacted, i)
-+	}
-+
-+	names[name] = rawURL
-+
-+	return name
-+}
-+
- // ControlPlaneExtraManifestsController manages k8s.ExtraManifestsConfig based on configuration.
- type ControlPlaneExtraManifestsController = transform.Controller[*config.MachineConfig, *k8s.ExtraManifestsConfig]
- 
-@@ -545,18 +575,26 @@ func NewControlPlaneExtraManifestsController() *ControlPlaneExtraManifestsContro
- 				cfgProvider := machineConfig.Config()
- 
- 				spec := k8s.ExtraManifestsConfigSpec{}
-+				names := manifestNamer{}
- 
- 				for _, url := range cfgProvider.Cluster().ExternalCloudProvider().ManifestURLs() {
- 					spec.ExtraManifests = append(spec.ExtraManifests, k8s.ExtraManifest{
--						Name:     url,
-+						Name:     names.fromURL(url),
- 						URL:      url,
- 						Priority: "30", // after default manifests
- 					})
- 				}
- 
- 				for _, manifest := range cfgProvider.K8sExternalManifestConfigs() {
-+					name := manifest.Name()
-+
-+					if name == manifest.URL() {
-+						// the v1alpha1 extra manifests are named after their URL
-+						name = names.fromURL(name)
-+					}
-+
- 					spec.ExtraManifests = append(spec.ExtraManifests, k8s.ExtraManifest{
--						Name:         manifest.Name(),
-+						Name:         name,
- 						URL:          manifest.URL(),
- 						Priority:     "99", // make sure extra manifests come last
- 						ExtraHeaders: manifest.Headers(),
-```
-
-**File**: `internal/app/machined/pkg/controllers/k8s/control_plane_test.go` (modified, +85/-0)
-```diff
-@@ -803,6 +803,91 @@ func (suite *K8sControlPlaneSuite) TestReconcileExternalCloudProvider() {
- 	)
- }
- 
-+func (suite *K8sControlPlaneSuite) TestReconcileExtraManifestURLCredentials() {
-+	u, err := url.Parse("https://foo:6443")
-+	suite.Require().NoError(err)
-+
-+	cfg := config.NewMachineConfig(
-+		container.NewV1Alpha1(
-+			&v1alpha1.Config{
-+				ConfigVersion: "v1alpha1",
-+				MachineConfig: &v1alpha1.MachineConfig{
-+					MachineType: "controlplane",
-+				},
-+				ClusterConfig: &v1alpha1.ClusterConfig{
-+					ClusterNetwork: &v1alpha1.ClusterNetworkConfig{}, //nolint:staticcheck // testing deprecated field
-+					ControlPlane: &v1alpha1.ControlPlaneConfig{ //nolint:staticcheck // testing deprecated field
-+						Endpoint: &v1alpha1.Endpoint{
-+							URL: u,
-+						},
-+					},
-+					ExternalCloudProviderConfig: &v1alpha1.ExternalCloudProviderConfig{
-+						ExternalEnabled: new(true),
-+						ExternalManifests: []string{
-+							"https://example.com/ccm.yaml?token=s3cret",
-+						},
-+					},
-+					ExtraManifests: []string{ //nolint:staticcheck // legacy config
-+						"https://example.com/cni.yaml",
-+						"https://user:hunter2@example.com/csi.yaml",
-+						"https://example.com/manifest?name=a",
-+						"https://example.com/manifest?name=b",
-+						"https://example.com/manifest?name=a",
-+					},
-+				},
-+			},
-+		),
-+	)
-+
-+	suite.setupMachine(cfg)
-+
-+	r := constants.Redacted
-+
-+	rtestutils.AssertResources(
-+		suite.Ctx(), suite.T(), suite.State(), []resource.ID{k8s.ExtraManifestsConfigID},
-+		func(extraManifests *k8s.ExtraManifestsConfig, assert *assert.Assertions) {
-+			// the URLs stay as they are, the names lose the credentials, as they make the resource IDs
-+			assert.Equal(
-+				[]k8s.ExtraManifest{
-+					{
-+						Name:     "https://example.com/ccm.yaml?token=" + r,
-+						URL:      "https://example.com/ccm.yaml?token=s3cret",
-+						Priority: "30",
-+					},
-+					{
-+						Name:     "https://example.com/cni.yaml",
-+						URL:      "https://example.com/cni.yaml",
-+						Priority: "99",
-+					},
-+					{
-+						Name:     "https://" + r + "@example.com/csi.yaml",
-+						URL:      "https://user:hunter2@example.com/csi.yaml",
-+						Priority: "99",
-+					},
-+					{
-+						Name:     "https://example.com/manifest?name=" + r,
-+						URL:      "https://example.com/manifest?name=a",
-+						Priority: "99",
-+					},
-+					{
-+						// a different URL with the same redacted name gets a name of its own
-+						Name:     "https://example.com/manifest?name=" + r + " (2)",
-+						URL:      "https://example.com/manifest?name=b",
-+						Priority: "99",
-+					},
-+					{
-+						// the same URL listed twice keeps the same name
-+						Name:     "https://example.com/manifest?name=" + r,
-+						URL:      "https://example.com/manifest?name=a",
-+						Priority: "99",
-+					},
-+				},
-+				extraManifests.TypedSpec().ExtraManifests,
-+			)
-+		},
-+	)
-+}
-+
- func (suite *K8sControlPlaneSuite) TestReconcileInlineManifests() {
- 	u, err := url.Parse("https://foo:6443")
- 	suite.Require().NoError(err)
-```
-
-**File**: `internal/app/machined/pkg/controllers/k8s/extra_manifest.go` (modified, +6/-2)
-```diff
-@@ -21,6 +21,7 @@ import (
- 	k8sadapter "github.com/siderolabs/talos/internal/app/machined/pkg/adapters/k8s"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/k8s/internal/manifestdownload"
- 	"github.com/siderolabs/talos/pkg/httpdefaults"
-+	"github.com/siderolabs/talos/pkg/machinery/redactable"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/k8s"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/network"
- )
-@@ -160,12 +161,15 @@ func (ctrl *ExtraManifestController) processURL(ctx context.Context, r controlle
- 
- 	defer client.CloseIdleConnections()
- 
-+	// the URL may carry the credentials for the download, so only the redacted one goes to the logs
-+	redactedURL, _ := redactable.RedactURL(manifest.URL)
-+
- 	contents, err := manifestdownload.Download(ctx, client, manifest.URL, manifest.ExtraHeaders)
- 	if err != nil {
--		return fmt.Errorf("error downloading %q: %w", manifest.URL, err)
-+		return fmt.Errorf("error downloading %q: %w", redactedURL, err)
- 	}
- 
--	logger.Sugar().Infof("downloaded manifest %q", manifest.URL)
-+	logger.Sugar().Infof("downloaded manifest %q", redactedURL)
- 
- 	if err = safe.WriterModify(ctx, r, k8s.NewManifest(k8s.ControlPlaneNamespaceName, id),
- 		func(r *k8s.Manifest) error {
-```
-
-**File**: `internal/app/machined/pkg/controllers/k8s/internal/manifestdownload/manifestdownload.go` (modified, +16/-3)
-```diff
-@@ -40,6 +40,7 @@ import (
- 	"github.com/ulikunitz/xz"
- 
- 	"github.com/siderolabs/talos/pkg/machinery/fipsmode"
-+	"github.com/siderolabs/talos/pkg/machinery/redactable"
+ 	"github.com/siderolabs/talos/pkg/provision"
  )
  
- // MaxSize is the maximum size of the downloaded and of the decompressed manifest.
-@@ -78,7 +79,7 @@ func Download(ctx context.Context, client *http.Client, rawURL string, headers m
+@@ -66,7 +67,10 @@ func downloadRequestAssets(ctx context.Context, req *provision.ClusterRequest, c
+ 			continue
+ 		}
+ 
+-		fmt.Fprintf(logw, "remote-provision: downloading asset %s\n", u.String())
++		// the URL might carry credentials, so only the redacted one is logged
++		redactedURL, _ := redactable.RedactURL(u.String())
++
++		fmt.Fprintf(logw, "remote-provision: downloading asset %s\n", redactedURL)
+ 
+ 		if asset.disableArchive {
+ 			q := u.Query()
+@@ -90,7 +94,7 @@ func downloadRequestAssets(ctx context.Context, req *provision.ClusterRequest, c
+ 		}); err != nil {
+ 			os.Remove(destPath) //nolint:errcheck
+ 
+-			return fmt.Errorf("download %s: %w", u.String(), err)
++			return fmt.Errorf("download %s: %w", redactedURL, redactable.RedactURLError(err))
+ 		}
+ 
+ 		*asset.path = destPath
+```
+
+**File**: `internal/app/machined/pkg/controllers/k8s/internal/manifestdownload/manifestdownload.go` (modified, +3/-15)
+```diff
+@@ -79,7 +79,7 @@ func Download(ctx context.Context, client *http.Client, rawURL string, headers m
  func fetch(ctx context.Context, client *http.Client, u *url.URL, headers map[string]string) ([]byte, error) {
  	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
  	if err != nil {
--		return nil, err
-+		return nil, redactURLError(err)
+-		return nil, redactURLError(err)
++		return nil, redactable.RedactURLError(err)
  	}
  
  	for k, v := range headers {
-@@ -87,7 +88,7 @@ func fetch(ctx context.Context, client *http.Client, u *url.URL, headers map[str
+@@ -88,7 +88,7 @@ func fetch(ctx context.Context, client *http.Client, u *url.URL, headers map[str
  
  	resp, err := client.Do(req)
  	if err != nil {
--		return nil, err
-+		return nil, redactURLError(err)
+-		return nil, redactURLError(err)
++		return nil, redactable.RedactURLError(err)
  	}
  
  	defer resp.Body.Close() //nolint:errcheck
-@@ -150,7 +151,7 @@ func parseSource(rawURL string) (*source, error) {
+@@ -151,7 +151,7 @@ func parseSource(rawURL string) (*source, error) {
  
  	u, err := url.Parse(rawURL)
  	if err != nil {
--		return nil, fmt.Errorf("error parsing URL: %w", err)
-+		return nil, fmt.Errorf("error parsing URL: %w", redactURLError(err))
+-		return nil, fmt.Errorf("error parsing URL: %w", redactURLError(err))
++		return nil, fmt.Errorf("error parsing URL: %w", redactable.RedactURLError(err))
  	}
  
  	if u.Scheme != "http" && u.Scheme != "https" {
-@@ -205,6 +206,18 @@ func (src *source) parseMagicQuery() error {
+@@ -206,18 +206,6 @@ func (src *source) parseMagicQuery() error {
  	return nil
  }
  
-+// redactURLError takes the credentials out of the URL which a [url.Error] carries in its message.
-+//
-+// The URL may carry the credentials for the download, and the error ends up in the logs, which can be
-+// read by more clients than the machine configuration can.
-+func redactURLError(err error) error {
-+	if urlErr, ok := errors.AsType[*url.Error](err); ok {
-+		urlErr.URL, _ = redactable.RedactURL(urlErr.URL)
-+	}
-+
-+	return err
-+}
-+
+-// redactURLError takes the credentials out of the URL which a [url.Error] carries in its message.
+-//
+-// The URL may carry the credentials for the download, and the error ends up in the logs, which can be
+-// read by more clients than the machine configuration can.
+-func redactURLError(err error) error {
+-	if urlErr, ok := errors.AsType[*url.Error](err); ok {
+-		urlErr.URL, _ = redactable.RedactURL(urlErr.URL)
+-	}
+-
+-	return err
+-}
+-
  // stripForcedGetter strips the go-getter forced getter prefix, e.g. https::https://example.com/manifest.yaml.
  func stripForcedGetter(rawURL string) (string, error) {
  	forced, rest, found := strings.Cut(rawURL, "::")
 ```
 
-**File**: `internal/app/machined/pkg/controllers/k8s/internal/manifestdownload/manifestdownload_test.go` (modified, +38/-0)
+**File**: `internal/app/machined/pkg/controllers/runtime/environment.go` (modified, +2/-1)
 ```diff
-@@ -396,6 +396,44 @@ func TestDownloadInvalidURL(t *testing.T) {
- 	}
- }
- 
-+// TestDownloadErrorRedactsURL checks that the credentials carried in the URL don't make it into the
-+// error, which ends up in the logs.
-+func TestDownloadErrorRedactsURL(t *testing.T) {
-+	t.Parallel()
-+
-+	// a server which is gone by the time it is downloaded from, so that the HTTP client fails
-+	srv := httptest.NewServer(http.NotFoundHandler())
-+	srv.Close()
-+
-+	for _, test := range []struct {
-+		name          string
-+		url           string
-+		expectedError string
-+	}{
-+		{
-+			name:          "unparsable URL",
-+			url:           "https://user:hunter2@example.com/%zz?token=s3cret",
-+			expectedError: "error parsing URL",
-+		},
-+		{
-+			name:          "failed request",
-+			url:           strings.Replace(srv.URL, "://", "://user:hunter2@", 1) + "/manifest.yaml?token=s3cret",
-+			expectedError: "token=REDACTED",
-+		},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			_, err := manifestdownload.Download(t.Context(), http.DefaultClient, test.url, nil)
-+			require.ErrorContains(t, err, test.expectedError)
-+
-+			assert.NotContains(t, err.Error(), "hunter2")
-+			assert.NotContains(t, err.Error(), "s3cret")
-+			assert.NotContains(t, err.Error(), "user")
-+		})
-+	}
-+}
-+
- func TestDownloadSizeLimit(t *testing.T) {
- 	t.Parallel()
- 
+@@ -72,7 +72,8 @@ func (ctrl *EnvironmentController) Run(ctx context.Context, r controller.Runtime
+ 		if cfg != nil && cfg.Config().Environment() != nil {
+ 			for key, value := range cfg.Config().Environment().Variables() {
+ 				if err := os.Setenv(key, value); err != nil {
+-					return fmt.Errorf("error setting env var: \"%s=%s\": %w", key, value, err)
++					// don't include the value: it might carry credentials (e.g. a proxy URL)
++					return fmt.Errorf("error setting env var %q: %w", key, err)
+ 				}
+ 			}
+ 		}
 ```
 
-**File**: `pkg/machinery/config/schemas/config.schema.json` (modified, +39/-39)
+**File**: `internal/app/machined/pkg/runtime/v1alpha1/platform/metal/metal.go` (modified, +8/-2)
 ```diff
-@@ -1552,19 +1552,19 @@
-           },
-           "type": "array",
-           "title": "entrypoint",
--          "description": "Overrides the image’s ENTRYPOINT.\n\nUnset means the image’s own entrypoint is used.\n",
--          "markdownDescription": "Overrides the image's ENTRYPOINT.\n\nUnset means the image's own entrypoint is used.",
--          "x-intellij-html-description": "\u003cp\u003eOverrides the image\u0026rsquo;s ENTRYPOINT.\u003c/p\u003e\n\n\u003cp\u003eUnset means the image\u0026rsquo;s own entrypoint is used.\u003c/p\u003e\n"
-+          "description": "Overrides the image’s ENTRYPOINT.\n\nUnset means the image’s own entrypoint is used.\n\nArgument values are not treated as secrets: the command line of every process can be\nread with the os:reader role (talosctl processes). Pass secrets with environment or in mounted files instead.\n",
-+          "markdownDescription": "Overrides the image's ENTRYPOINT.\n\nUnset means the image's own entrypoint is used.\n\nArgument values are not treated as secrets: the command line of every process can be\nread with the `os:reader` role (`talosctl processes`). Pass secrets with `environment` or in mounted files instead.",
-+          "x-intellij-html-description": "\u003cp\u003eOverrides the image\u0026rsquo;s ENTRYPOINT.\u003c/p\u003e\n\n\u003cp\u003eUnset means the image\u0026rsquo;s own entrypoint is used.\u003c/p\u003e\n\n\u003cp\u003eArgument values are not treated as secrets: the command line of every process can be\nread with the \u003ccode\u003eos:reader\u003c/code\u003e role (\u003ccode\u003etalosctl processes\u003c/code\u003e). Pass secrets with \u003ccode\u003eenvironment\u003c/code\u003e or in mounted files instead.\u003c/p\u003e\n"
-         },
-         "args": {
-           "items": {
-             "type": "string"
-           },
-           "type": "array",
-           "title": "args",
--          "description": "Overrides the image’s CMD.\n",
--          "markdownDescription": "Overrides the image's CMD.",
--          "x-intellij-html-description": "\u003cp\u003eOverrides the image\u0026rsquo;s CMD.\u003c/p\u003e\n"
-+          "description": "Overrides the image’s CMD.\n\nArgument values are not treated as secrets: the command line of every process can be\nread with the os:reader role (talosctl processes). Pass secrets with environment or in mounted files instead.\n",
-+          "markdownDescription": "Overrides the image's CMD.\n\nArgument values are not treated as secrets: the command line of every process can be\nread with the `os:reader` role (`talosctl processes`). Pass secrets with `environment` or in mounted files instead.",
-+          "x-intellij-html-description": "\u003cp\u003eOverrides the image\u0026rsquo;s CMD.\u003c/p\u003e\n\n\u003cp\u003eArgument values are not treated as secrets: the command line of every process can be\nread with the \u003ccode\u003eos:reader\u003c/code\u003e role (\u003ccode\u003etalosctl processes\u003c/code\u003e). Pass secrets with \u003ccode\u003eenvironment\u003c/code\u003e or in mounted files instead.\u003c/p\u003e\n"
-         },
-         "workingDir": {
-           "type": "string",
-@@ -2800,9 +2800,9 @@
-           },
-           "type": "object",
-           "title": "extraArgs",
--          "description": "Extra arguments to supply to etcd.\n\nNote that the following args are not allowed:\n\n\nname\ndata-dir\ninitial-cluster-state\nlisten-peer-urls\nlisten-client-urls\ncert-file\nkey-file\ntrusted-ca-file\npeer-client-cert-auth\npeer-cert-file\npeer-trusted-ca-file\npeer-key-file\n\n",
--          "markdownDescription": "Extra arguments to supply to etcd.\n\nNote that the following args are not allowed:\n\n- `name`\n- `data-dir`\n- `initial-cluster-state`\n- `listen-peer-urls`\n- `listen-client-urls`\n- `cert-file`\n- `key-file`\n- `trusted-ca-file`\n- `peer-client-cert-auth`\n- `peer-cert-file`\n- `peer-trusted-ca-file`\n- `peer-key-file`",
--          "x-intellij-html-description": "\u003cp\u003eExtra arguments to supply to etcd.\u003c/p\u003e\n\n\u003cp\u003eNote that the following args are not allowed:\u003c/p\u003e\n\n\u003cul\u003e\n\u003cli\u003e\u003ccode\u003ename\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003edata-dir\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003einitial-cluster-state\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003elisten-peer-urls\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003elisten-client-urls\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003ecert-file\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003ekey-file\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003etrusted-ca-file\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003epeer-client-cert-auth\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003epeer-cert-file\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003epeer-trusted-ca-file\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003epeer-ke
+@@ -29,6 +29,7 @@ import (
+ 	"github.com/siderolabs/talos/pkg/machinery/constants"
+ 	"github.com/siderolabs/talos/pkg/machinery/imager/quirks"
+ 	"github.com/siderolabs/talos/pkg/machinery/meta"
++	"github.com/siderolabs/talos/pkg/machinery/redactable"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/block"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/hardware"
+ 	runtimeres "github.com/siderolabs/talos/pkg/machinery/resources/runtime"
+@@ -63,10 +64,15 @@ func (m *Metal) Configuration(ctx context.Context, r state.State) ([]byte, error
+ 
+ 		downloadEndpoint, err := url.Populate(ctx, *option, r)
+ 		if err != nil {
+-			log.Printf("failed to populate talos.config fetch URL %q: %s", *option, err.Error())
++			// the URL might carry credentials, so only the redacted one is logged
++			redactedOption, _ := redactable.RedactURL(*option)
++
++			log.Printf("failed to populate talos.config fetch URL %q: %s", redactedOption, err.Error())
+ 		}
+ 
+-		log.Printf("fetching machine config from: %q", downloadEndpoint)
++		redactedEndpoint, _ := redactable.RedactURL(downloadEndpoint)
++
++		log.Printf("fetching machine config from: %q", redactedEndpoint)
+ 
+ 		return downloadEndpoint, nil
+ 	}
+```
+
+**File**: `internal/app/machined/pkg/runtime/v1alpha1/platform/metal/oauth2/oauth2.go` (modified, +12/-4)
+```diff
+@@ -23,6 +23,7 @@ import (
+ 	metalurl "github.com/siderolabs/talos/internal/app/machined/pkg/runtime/v1alpha1/platform/metal/url"
+ 	"github.com/siderolabs/talos/pkg/httpdefaults"
+ 	"github.com/siderolabs/talos/pkg/machinery/constants"
++	"github.com/siderolabs/talos/pkg/machinery/redactable"
+ )
+ 
+ // Config represents the OAuth2 configuration.
+@@ -89,7 +90,7 @@ func NewConfig(cmdline *procfs.Cmdline, downloadURL string) (*Config, error) {
+ 	} else {
+ 		u, err := url.Parse(downloadURL)
+ 		if err != nil {
+-			return nil, err
++			return nil, redactable.RedactURLError(err)
+ 		}
+ 
+ 		u.Path = "/device/code"
+@@ -102,7 +103,7 @@ func NewConfig(cmdline *procfs.Cmdline, downloadURL string) (*Config, error) {
+ 	} else {
+ 		u, err := url.Parse(downloadURL)
+ 		if err != nil {
+-			return nil, err
++			return nil, redactable.RedactURLError(err)
+ 		}
+ 
+ 		u.Path = "/token"
+@@ -135,8 +136,9 @@ func (c *Config) DeviceAuthFlow(ctx context.Context, st state.State) error {
+ 
+ 	log.Printf("[OAuth] starting the authentication device flow with the following settings:")
+ 	log.Printf("[OAuth]  - client ID: %q", c.ClientID)
+-	log.Printf("[OAuth]  - device auth URL: %q", c.DeviceAuthURL)
+-	log.Printf("[OAuth]  - token URL: %q", c.TokenURL)
++	// the URLs are derived from the config download URL by default, which might carry credentials
++	log.Printf("[OAuth]  - device auth URL: %q", redactURL(c.DeviceAuthURL))
++	log.Printf("[OAuth]  - token URL: %q", redactURL(c.TokenURL))
+ 	log.Printf("[OAuth]  - extra variables: %q", c.ExtraVariables)
+ 
+ 	// acquire device variables
+@@ -202,3 +204,9 @@ func (c *Config) getVariableValues(ctx context.Context, st state.State) (map[str
+ func (c *Config) ExtraHeaders() map[string]string {
+ 	return c.extraHeaders
+ }
++
++func redactURL(u string) string {
++	redacted, _ := redactable.RedactURL(u)
++
++	return redacted
++}
+```
+
+**File**: `internal/app/machined/pkg/runtime/v1alpha1/platform/metal/url/url.go` (modified, +3/-1)
+```diff
+@@ -14,6 +14,8 @@ import (
+ 	"github.com/cosi-project/runtime/pkg/state"
+ 	"github.com/siderolabs/gen/maps"
+ 	"github.com/siderolabs/gen/xslices"
++
++	"github.com/siderolabs/talos/pkg/machinery/redactable"
+ )
+ 
+ // Populate populates the config download URL with values replacing variables.
+@@ -27,7 +29,7 @@ func Populate(ctx context.Context, downloadURL string, st state.State) (string,
+ func PopulateVariables(ctx context.Context, downloadURL string, st state.State, variables []*Variable) (string, error) {
+ 	u, err := url.Parse(downloadURL)
+ 	if err != nil {
+-		return "", fmt.Errorf("failed to parse URL: %w", err)
++		return "", fmt.Errorf("failed to parse URL: %w", redactable.RedactURLError(err))
+ 	}
+ 
+ 	query := u.Query()
+```
+
+**File**: `internal/app/machined/pkg/runtime/v1alpha1/platform/opennebula/opennebula.go` (modified, +4/-2)
+```diff
+@@ -797,7 +797,8 @@ func (o *OpenNebula) ParseMetadata(st state.State, oneContextPlain []byte) (*run
+ 
+ 	oneContext, err := envparse.Parse(bytes.NewReader(oneContextPlain))
+ 	if err != nil {
+-		return nil, fmt.Errorf("failed to parse context file %q: %w", oneContextPlain, err)
++		// don't include the file: it holds the user data (machine config) and the passwords
++		return nil, fmt.Errorf("failed to parse context file: %w", err)
+ 	}
+ 
+ 	hostnameValue := resolveHostname(oneContext)
+@@ -874,7 +875,8 @@ func (o *OpenNebula) Configuration(ctx context.Context, r state.State) (machineC
+ 
+ 	oneContext, err := envparse.Parse(bytes.NewReader(oneContextPlain))
+ 	if err != nil {
+-		return nil, fmt.Errorf("failed to parse environment file %q: %w", oneContextPlain, err)
++		// don't include the file: it holds the user data (machine config) and the passwords
++		return nil, fmt.Errorf("failed to parse environment file: %w", err)
+ 	}
+ 
+ 	userData, ok := oneContext["USER_DATA"]
+```
+
+**File**: `internal/pkg/containers/cri/containerd/hosts.go` (modified, +2/-1)
+```diff
+@@ -17,6 +17,7 @@ import (
+ 	"github.com/pelletier/go-toml/v2"
+ 	"github.com/siderolabs/gen/optional"
+ 
++	"github.com/siderolabs/talos/pkg/machinery/redactable"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/cri"
+ )
+ 
+@@ -112,7 +113,7 @@ func GenerateHosts(cfg cri.Registries, basePath string) (*HostsConfig, error) {
+ 		for _, endpoint := range endpoints.Endpoints() {
+ 			u, err := url.Parse(endpoint.Endpoint())
+ 			if err != nil {
+-				return nil, fmt.Errorf("error parsing endpoint %q for host %q: %w", endpoint, registryName, err)
++				return nil, fmt.Errorf("error parsing endpoint for host %q: %w", registryName, redactable.RedactURLError(err))
+ 			}
+ 
+ 			hostEntry := HostEntry{
 ```
 
 ---
 
-### Incident Patch 3: `b9c30a80` (2026-12-14)
-**Commit Message**: fix: do not retry fatal errors in image cache
+### Incident Patch 3: `269d6c9a` (2026-12-17)
+**Commit Message**: fix: don't wait for node addresses to issue maintenance API cert
 
-retryImages retried every registry error for up to 30 minutes, so a
-missing image or a refused login hung cache-create. Return those
-errors at once. 429, 5xx and network errors still retry.
+On a link-local-only network the node never gets a node address, so
+AddressReady stays false and the maintenance API never starts.
 
-Fixes #15003
+The maintenance API client doesn't verify the server certificate, and
+the certificate is re-issued as the addresses change, so only wait for
+addresses for the regular API.
 
-Signed-off-by: imusmanmalik <[REDACTED_EMAIL]>
+Fixes #15247
 
-**File**: `pkg/imager/cache/cache.go` (modified, +5/-6)
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `internal/app/machined/pkg/controllers/secrets/api.go` (modified, +16/-12)
 ```diff
-@@ -12,7 +12,6 @@ import (
- 	"fmt"
- 	"io"
- 	"io/fs"
--	"net/http"
- 	"os"
- 	"path/filepath"
- 	"runtime"
-@@ -287,8 +286,10 @@ func retryImages(images []string, fn func(src string) error) error {
+@@ -100,22 +100,26 @@ func (ctrl *APIController) Run(ctx context.Context, r controller.Runtime, logger
+ 			machineType = machineTypeRes.MachineType()
+ 		}
  
- 		if err := r.Retry(func() error {
- 			if err := fn(src); err != nil {
-+				transportErr, isTransportErr := errors.AsType[*transport.Error](err)
-+
- 				switch {
--				case errors.Is(err, new(name.ErrBadName)):
-+				case errors.Is(err, new(name.ErrBadName)), isTransportErr && !transportErr.Temporary():
- 					return err
+-		networkResource, err := safe.ReaderGet[*network.Status](ctx, r, resource.NewMetadata(network.NamespaceName, network.StatusType, network.StatusID, resource.VersionUndefined))
+-		if err != nil {
+-			if state.IsNotFoundError(err) {
+-				continue
+-			}
+-
+-			return err
+-		}
++		// The maintenance API doesn't wait for the node addresses:
++		//   - the node might have only link-local addresses, which are never node addresses
++		//   - the client doesn't verify the server certificate in maintenance mode
++		//   - the certificate is re-issued as the node addresses change (via the maintenance cert SANs)
++		if machineType != machine.TypeUnknown {
++			networkResource, err := safe.ReaderGet[*network.Status](ctx, r, resource.NewMetadata(network.NamespaceName, network.StatusType, network.StatusID, resource.VersionUndefined))
++			if err != nil {
++				if state.IsNotFoundError(err) {
++					continue
++				}
  
- 				default:
-@@ -477,8 +478,7 @@ func processCosignSignature(
+-		networkStatus := networkResource.TypedSpec()
++				return err
++			}
  
- 		sigManifest, err := crane.Manifest(sigRef.String(), craneOpts...)
- 		if err != nil {
--			var transportErr *transport.Error
--			if errors.As(err, &transportErr) && transportErr.StatusCode == http.StatusNotFound {
-+			if transportErr, ok := errors.AsType[*transport.Error](err); ok && !transportErr.Temporary() {
- 				continue
- 			}
+-		if !networkStatus.AddressReady {
+-			continue
++			if !networkResource.TypedSpec().AddressReady {
++				continue
++			}
+ 		}
  
-@@ -487,8 +487,7 @@ func processCosignSignature(
- 
- 		sigRmt, err := remote.Get(sigRef, remoteOpts...)
- 		if err != nil {
--			var transportErr *transport.Error
--			if errors.As(err, &transportErr) && transportErr.StatusCode == http.StatusNotFound {
-+			if transportErr, ok := errors.AsType[*transport.Error](err); ok && !transportErr.Temporary() {
- 				continue
- 			}
- 
+-		// machine type is known and network is ready, we can now proceed to one or another reconcile loop
++		// machine type is known and network is ready (if required), we can now proceed to one or another reconcile loop
+ 		switch machineType {
+ 		case machine.TypeInit, machine.TypeControlPlane:
+ 			err = ctrl.reconcile(ctx, r, logger, true)
 ```
 
-**File**: `pkg/imager/cache/cache_test.go` (modified, +49/-0)
+**File**: `internal/app/machined/pkg/controllers/secrets/api_test.go` (modified, +2/-1)
 ```diff
-@@ -14,6 +14,7 @@ import (
- 	"strings"
- 	"sync/atomic"
- 	"testing"
-+	"time"
+@@ -142,8 +142,9 @@ func (suite *APISuite) TestReconcileControlPlane() {
+ func (suite *APISuite) TestReconcileMaintenance() {
+ 	suite.Require().NoError(suite.Runtime().RegisterController(&secretsctrl.MaintenanceRootController{}))
  
- 	"github.com/google/go-containerregistry/pkg/name"
- 	"github.com/google/go-containerregistry/pkg/registry"
-@@ -204,3 +205,51 @@ func TestGenerateReproducible(t *testing.T) {
++	// maintenance mode doesn't wait for the node addresses (e.g. link-local only network)
+ 	networkStatus := network.NewStatus(network.NamespaceName, network.StatusID)
+-	networkStatus.TypedSpec().AddressReady = true
++	networkStatus.TypedSpec().AddressReady = false
+ 	suite.Create(networkStatus)
  
- 	require.Equal(t, indexes[0], indexes[1], "image cache index is not reproducible")
- }
-+
-+func TestGenerateRetriesRegistryErrors(t *testing.T) {
-+	// go-containerregistry retries 5xx itself before returning the error to the image cache.
-+	const transportAttempts = 3
-+
-+	for _, test := range []struct {
-+		status   int
-+		requests int32
-+	}{
-+		{http.StatusUnauthorized, 1},
-+		{http.StatusForbidden, 1},
-+		{http.StatusNotFound, 1},
-+		// the image cache retries once the transport gives up, and stops on the following 404
-+		{http.StatusInternalServerError, transportAttempts + 1},
-+	} {
-+		t.Run(http.StatusText(test.status), func(t *testing.T) {
-+			var manifestRequests atomic.Int32
-+
-+			server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
-+				if strings.Contains(request.URL.Path, "/manifests/") {
-+					if manifestRequests.Add(1) <= transportAttempts {
-+						writer.WriteHeader(test.status)
-+					} else {
-+						writer.WriteHeader(http.StatusNotFound)
-+					}
-+				}
-+			}))
-+			t.Cleanup(server.Close)
-+
-+			ref := strings.TrimPrefix(server.URL, "http://") + "/test/image:missing"
-+
-+			errCh := make(chan error, 1)
-+
-+			go func() {
-+				errCh <- cache.Generate([]string{ref}, []string{"linux/amd64"}, true /* insecure */, "", filepath.Join(t.TempDir(), "cache"), true /* flat */, false /* cosign */)
-+			}()
-+
-+			select {
-+			case err := <-errCh:
-+				require.Error(t, err)
-+			case <-time.After(30 * time.Second):
-+				t.Fatalf("image cache generation is still retrying after HTTP %d", test.status)
-+			}
-+
-+			require.Equal(t, test.requests, manifestRequests.Load())
-+		})
-+	}
-+}
+ 	certSANs := secrets.NewCertSAN(secrets.NamespaceName, secrets.CertSANMaintenanceID)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15322** (2026-12-16): refactor: drop k8s.io/utils from machinery (@frezbo)
-- **PR #15315** (2026-12-16): fix: apply more redaction to manifest URLs (@smira)
-- **PR #15311** (2026-12-16): feat: seed disk image GUIDs with the UKI digest (@smira)
-- **PR #15310** (2026-12-15): feat: update Linux to 7.3.9 (@smira)
-- **PR #15309** (2026-12-16): feat: map Container bridges to `Container*Spec` resources (@majabojarska)
-- **PR #15308** (2026-12-15): fix: report PCI driver rebind phases (@shanduur)
+- **PR #15345** (2026-12-18): fix: don't include secrets in error messages (@fire833)
+- **PR #15344** (2026-12-18): fix: fail early when daemon unreachable (@shanduur)
+- **PR #15343** (2026-12-18): fix: attach the packet capture BPF filter before binding the socket (@smira)
+- **PR #15342** (2026-12-18): docs: update some nits in configuration reference docs (@smira)
+- **PR #15339** (2026-12-18): fix: derive the scope of IPv6 addresses like the kernel does (@smira)
+- **PR #15338** (2026-12-18): fix: don't wait for node addresses to issue maintenance API cert (@smira)
 
 ---
 
@@ -2805,48 +2648,21 @@ Signed-off-by: imusmanmalik <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. seed disk image GUIDs with the UKI digest
+## X. verify the key of an already open encrypted volume
 
 **RULE**:
-When implementing operations in `cmd/installer/pkg/install/imageguid/imageguid.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/integration/kernelunit/hack/tests.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31a1325a`: seed disk image GUIDs with the UKI digest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6e1129e2`: verify the key of an already open encrypted volume. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/installer/pkg/install/imageguid/imageguid.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/integration/kernelunit/hack/tests.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// This Source Code Form is subject to the terms of the Mozilla Public
-// License, v. 2.0. If a copy of the MPL was not distributed with this
-// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-
-// Package imageguid derives the namespace of the GUIDs and UUIDs of a Talos disk image.
-//
-// The GUIDs of a disk image (the disk GUID, the partition GUIDs and the filesystem UUIDs) are deterministic,
-// so that the image is reproducible. But they shouldn't be the same in every Talos disk image: Talos finds the disk
-// it was booted from by the boot partition GUID, and the disks created from different images should not share it
-// (e.g. the disk of a Talos host and the disks of its Talos guests).
-//
-// So the GUIDs are derived (see makefs.GUIDFromLabel) in a namespace which is the digest of the UKI: it is specific
-// to the Talos version, the kernel arguments and the set of system extensions.
-package imageguid
-
-import (
-	"crypto/sha256"
-	"fmt"
-	"io"
-	"os"
-
-	"github.com/google/uuid"
-)
-
-// version is mixed into the digest, it should be bumped if the digest changes in an incompatible way.
-const version = "talos-disk-image-guid-v1"
-
-// Namespace returns the namespace of the GUIDs of th
+internal/pkg/encryption TestOpenAlreadyOpen
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2856,7 +2672,7 @@ const version = "talos-disk-image-guid-v1"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31a1325a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6e1129e2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

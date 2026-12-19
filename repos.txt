@@ -6044,3 +6044,7 @@ https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4
 # --- Automatically Discovered by AI Scout Engine [2026-12-18T23:56:00.237Z] ---
 # [HUGGINGFACE-AI-MODELS] meta-models/Muse-Glimmer-1.5-30B (1753 score) - Verified Hugging Face Model: meta-models/Muse-Glimmer-1.5-30B (175 likes, 3 down
 https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-19T01:24:30.990Z] ---
+# [HUGGINGFACE-AI-MODELS] Comfy-Org/Direct3D-v3 (5580 score) - Verified Hugging Face Model: Comfy-Org/Direct3D-v3 (358 likes, 62918 downloads)
+https://huggingface.co/Comfy-Org/Direct3D-v3
