@@ -175,8 +175,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
     "sourceVersion": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
     "license": "Open-Source",
-    "contentHash": "a20548a02f4804c463ac454f06d48dc495b45141ba3e729612aa1fbdde1eaee4",
-    "lastHarvestedAt": "2026-12-14T06:34:34.152Z",
+    "contentHash": "be7d924680e0ceb39631547e4908e63df4e0e5faeb25d9757670469661499094",
+    "lastHarvestedAt": "2026-12-19T22:58:04.755Z",
     "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark"
   },
   "hf-liquidai-d1-3b": {
@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "072bda25",
+    "sourceVersion": "b8cc3800",
     "license": "CC0-1.0",
-    "contentHash": "2eca4fc7b3803983b9f8c6025671ca88f863c68325d851fddf07c11531f74b8f",
-    "lastHarvestedAt": "2026-12-16T13:19:32.970Z",
+    "contentHash": "a4a40e370891361ee58594f0da3646a3aa101bd4abe5eb3ed8e018d5d1c0b00b",
+    "lastHarvestedAt": "2026-12-19T22:58:10.795Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {

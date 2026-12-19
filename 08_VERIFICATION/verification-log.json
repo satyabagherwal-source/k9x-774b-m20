@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-BAYW",
-    "timestamp": "2026-12-18T02:55:22.184Z",
-    "repository": "kumahq/kuma",
-    "learningId": "learn-github-kumahq-kuma",
-    "contentHash": "03e61fa60ba8aa62e94d7e6df409c9df0f66c9bd3a3b87f4350ae06dbcdd3135",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-BE8M",
-    "timestamp": "2026-12-18T02:55:26.422Z",
-    "repository": "ShayanAbbas1/dbdelve",
-    "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "a5dbab5f286ccb42f19c18baf808113208ac4687b22e90cf886774b9993c0dc5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-S79W",
     "timestamp": "2026-12-18T03:08:30.548Z",
     "repository": "sliderforthewin/Looped-Qwen3.8-27B",
@@ -7490,6 +7460,36 @@
     "repository": "doobidoo/mcp-memory-service",
     "learningId": "learn-github-doobidoo-mcp-memory-service",
     "contentHash": "2c23c9eb37046839a2f9e7e35f1b34016c86a7a38b546e76b5c9d2daf377c014",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-PUML",
+    "timestamp": "2026-12-19T22:58:04.749Z",
+    "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
+    "contentHash": "be7d924680e0ceb39631547e4908e63df4e0e5faeb25d9757670469661499094",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-PZAE",
+    "timestamp": "2026-12-19T22:58:10.790Z",
+    "repository": "dkhamsing/open-source-ios-apps",
+    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
+    "contentHash": "a4a40e370891361ee58594f0da3646a3aa101bd4abe5eb3ed8e018d5d1c0b00b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

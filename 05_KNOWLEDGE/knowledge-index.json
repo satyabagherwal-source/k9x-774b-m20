@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T22:45:19.526Z",
+  "last_updated": "2026-12-19T22:58:21.728Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38547,
+  "total_items": 38549,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f737c23d1bd5826aa23c519d72ddebc46ec4dba057fca7250aeb4f58f05a0600",
+      "content_hash": "88fa310ae40bcf07edc7769830d3fbe36cf61c335ae95e4ca1dfb9833e17e475",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T17:40:44.903Z"
+      "persisted_at": "2026-12-19T22:58:21.728Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114986,10 +114986,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-architecture-intelligence-dkhamsing-open-source-i.md",
       "title": "Architecture Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "repository": "dkhamsing/open-source-ios-apps",
-      "source_version": "072bda25",
-      "content_hash": "63905ffaceb1fb1e2fdd794a5325a13e58cac7459cd35e073e128df655774935",
+      "source_version": "b8cc3800",
+      "content_hash": "6ef1da3b7490b88502234e2057b3e528c468733a9f7e8fe1d79aa52fc17b6fd1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T13:19:33.892Z"
+      "persisted_at": "2026-12-19T22:58:11.711Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dkhamsing-open-source-ios-apps": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dkhamsing-open-source-ios-apps",
@@ -114999,9 +114999,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dkhamsing-open-source-ios-apps-learnings",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "b35e54b6cf47736e2357f1b42211275533adbc83498c1be24a1eb27959e14176",
+      "content_hash": "9d46b31358ec58307de9d0f9a3dd6de7d92cbd75af036a0b90a0cd9877b28a4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T13:19:55.349Z"
+      "persisted_at": "2026-12-19T22:58:19.438Z"
     },
     "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change": {
       "item_id": "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change",
@@ -247109,7 +247109,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "a20548a02f4804c463ac454f06d48dc495b45141ba3e729612aa1fbdde1eaee4",
+      "content_hash": "be7d924680e0ceb39631547e4908e63df4e0e5faeb25d9757670469661499094",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
       "promoted_rules": [
@@ -247144,7 +247144,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T06:34:33.804Z",
+      "verified_at": "2026-12-19T22:58:04.308Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247161,9 +247161,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "602c0f2db3dd2c163a864df48278af0747524852c6e064e29b5d6d5dd0883af0",
+      "content_hash": "e61ea18fe62ac2895f0dd62c605b46c1a5cb2fdc1ba34f63af2ef40f97e16fd6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T06:34:34.482Z"
+      "persisted_at": "2026-12-19T22:58:05.216Z"
     },
     "learn-github-meta-folly": {
       "learning_id": "learn-github-meta-folly",
@@ -247671,9 +247671,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
       "source_version": "HEAD",
-      "content_hash": "08526a19c15ff83be16f0480718559c8cc3dd0d15e818283665b5387584be8c1",
+      "content_hash": "0711867a267ae5fa88017c8e8a4268d2ad9cbc23288d8e972aa976808c73759b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T06:34:53.661Z"
+      "persisted_at": "2026-12-19T22:58:16.802Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants",
@@ -292570,8 +292570,8 @@
       "slug": "dkhamsing-open-source-ios-apps",
       "platform": "github",
       "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-      "source_version": "072bda25",
-      "content_hash": "2eca4fc7b3803983b9f8c6025671ca88f863c68325d851fddf07c11531f74b8f",
+      "source_version": "b8cc3800",
+      "content_hash": "a4a40e370891361ee58594f0da3646a3aa101bd4abe5eb3ed8e018d5d1c0b00b",
       "dossier_path": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "promoted_rules": [
@@ -292639,6 +292639,11 @@
           "number": 14421,
           "title": "Add Hermes Conduit by @kaishi00",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15057,
+          "title": "Add ShowUI by @csprasad",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -292646,7 +292651,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T13:19:32.438Z",
+      "verified_at": "2026-12-19T22:58:10.386Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -399360,9 +399365,9 @@
       "title": "Architecture Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7f53d138acd4eae348160a10000453163def1a79debb79e295c38b8ea4842fe",
+      "content_hash": "0c441ad98337a759d18fa39d0e7e3d1bb93a2e3606ce56fcf0cfa96b839b0c31",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T14:10:16.896Z"
+      "persisted_at": "2026-12-19T22:58:19.004Z"
     },
     "rule-11313": {
       "learning_id": "rule-11313",
@@ -521177,13 +521182,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DQTH-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q74I-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d351f2266ff355fbe1690d5c154b2108aa4afb351bb69648beb80f1958fe162b",
+      "content_hash": "c422e2765589a2f12ee38f03f0c48725aea4365fba45e3c48112d8f4d966ba22",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T17:40:44.165Z"
+      "persisted_at": "2026-12-19T22:58:20.947Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521193,9 +521198,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ca33e677e6bd5592653a1ffd604ba10608eda3220ab5d3022fb8a718bd92e25",
+      "content_hash": "f8736d1f9dc1e0382ac99ccebc77621ca47953b67db228bc7125c9bc0a992d2d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T17:40:44.563Z"
+      "persisted_at": "2026-12-19T22:58:21.321Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -541140,6 +541145,32 @@
       "content_hash": "802488d16b5fb3ed6130b4f8d1fdb0acc0d6d551d6e1befb9e2e871927cb9485",
       "domain_letter": "J",
       "persisted_at": "2026-12-19T22:45:15.319Z"
+    },
+    "rule-15057": {
+      "learning_id": "rule-15057",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15057,
+      "title": "Add ShowUI by @csprasad",
+      "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
+      "source_version": "b8cc3800",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T22:58:10.386Z"
+    },
+    "candidate_directive-add-showui-by-csprasad": {
+      "item_id": "candidate_directive-add-showui-by-csprasad",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q5AM-add-showui-by-csprasad.md",
+      "title": "Add ShowUI by @csprasad",
+      "repository": "dkhamsing-open-source-ios-apps-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9a465db714fbb2e6043a101e82803bf5c3d6eb32cce929112db40f3e9161a8fd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T22:58:18.574Z"
     }
   },
   "ai-builder-brain": {

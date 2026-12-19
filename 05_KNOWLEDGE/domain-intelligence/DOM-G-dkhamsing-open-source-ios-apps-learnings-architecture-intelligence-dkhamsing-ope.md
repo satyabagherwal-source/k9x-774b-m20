@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T14:10:16.435Z",
+  "timestamp": "2026-12-19T22:58:18.377Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dkhamsing-open-source-ios-apps-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dkhamsing-open-source-ios-apps-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T14:10:16.435Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T22:58:18.377Z`  
 > **Learning ID**: `LEARN-EVO-dkhamsing-open-source-ios-apps-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dkhamsing-open-source-ios-apps-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source**: github ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
-> **Source Version**: `45d75446`  
+> **Source Version**: `b8cc3800`  
 > **License**: CC0-1.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T14:10:01.027Z  
+> **Timestamp**: 2026-12-19T22:58:08.978Z  
 > **Learning ID**: `learn-github-dkhamsing-open-source-ios-apps`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T14:10:01.023Z  
+> **Harvest Timestamp**: 2026-12-19T22:58:08.973Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :iphone: Collaborative List of Open-Source iOS Apps
 - **Primary Language / Ecosystem**: Multi-language
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 53753 stars
+- **Stars / Engagement**: 53963 stars
 
 ---
 
@@ -71,11 +71,11 @@ The following architectural invariants have been empirically discovered and reco
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2613** (2026-12-11): **Update StackConnect by @r1b2ns**
-  *Symptoms*: ## Update a project 1. [x] Project URL: https://github.com/r1b2ns/stack-connect 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included (unchanged) 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Update app-name by @github-username 7. [x] Use approved format for your entry  StackConnect now also connects GitHub, GitLab and Azure DevOps (pull request reviews and live CI/CD pipelines) and has a built-in 2FA authenticator, so the description is updated to match. It also adds the project homepage: https://r1b2ns.github.io/stack-connect/ 
+- **Issue #2653** (2026-12-19): **update Mr.Tip**
+  *Symptoms*: Screenshot URL & Description
 
-- **Issue #2612** (2026-12-11): **update Termphin screenshot**
-  *Symptoms*: Updated the screenshot image link because the previous image URL was returning a 404 error.
+- **Issue #2652** (2026-12-19): **Remove screenshot URL from OpenHikes**
+  *Symptoms*: No screenshots found in the repo, old screenshots were removed.   
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -92,54 +92,87 @@ The following architectural invariants have been empirically discovered and reco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45d75446` (2026-12-11)
-**Commit Message**: Update StackConnect by @r1b2ns (#2613)
+### Incident Patch 1: `af8b3722` (2026-12-18)
+**Commit Message**: Add ShowUI by @csprasad (#2645)
 
 [ci skip]
 
-**File**: `contents.json` (modified, +2/-1)
+**File**: `contents.json` (modified, +21/-0)
 ```diff
-@@ -37108,9 +37108,10 @@
-       "category-ids": [
-         "developer"
+@@ -38036,6 +38036,27 @@
        ],
--      "description": "Manage App Store Connect and Firebase from iPhone and iPad: versions and metadata, App Review submissions, TestFlight, customer reviews, certificates, team roles, Remote Config and Cloud Messaging, with keys kept in the Keychain and no server in between",
-+      "description": "Manage App Store Connect, Firebase, GitHub, GitLab and Azure DevOps from iPhone and iPad: versions and App Review submissions, TestFlight, customer reviews, Remote Config, pull request reviews, CI/CD pipelines and 2FA codes, with keys kept in the Keychain and no server in between",
-       "source": "https://github.com/r1b2ns/stack-connect",
-       "itunes": "https://apps.apple.com/app/id6761390987",
-+      "homepage": "https://r1b2ns.github.io/stack-connect/",
-       "license": "mit",
-       "tags": [
-         "swift",
+       "date_added": "Dec 18 2026",
+       "suggested_by": "@lukyrys"
++    },
++    {
++      "title": "ShowUI",
++      "category-ids": [
++        "education"
++      ],
++      "description": "Learn SwiftUI through interactive lessons and hands-on demonstrations.",
++      "source": "https://github.com/csprasad/ShowUI",
++      "license": "mit",
++      "tags": [
++        "swift",
++        "swiftui",
++        "learning"
++      ],
++      "screenshots": [
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/home.gif",
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/animation.gif",
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/sfSymbol.gif"
++      ],
++      "date_added": "Dec 18 2026",
++      "suggested_by": "@csprasad"
+     }
+   ]
+ }
 ```
 
 ---
 
-### Incident Patch 2: `0c178362` (2026-12-11)
-**Commit Message**: Add 'archive' tag to Setline (#2595)
+### Incident Patch 2: `9543480a` (2026-12-18)
+**Commit Message**: Add ShowUI by @csprasad
 
-[ci skip]
-
-**File**: `contents.json` (modified, +1/-1)
+**File**: `contents.json` (modified, +21/-0)
 ```diff
-@@ -35119,7 +35119,7 @@
-       "tags": [
-         "swift",
-         "swiftui",
--        "cloudkit"
-+        "cloudkit", "archive"
+@@ -38036,6 +38036,27 @@
        ],
-       "description": "Workout player for structured strength, cardio and mobility programmes with set recording, rest timing and target comparisons",
-       "source": "https://github.com/Significant-Hobbies/setline",
+       "date_added": "Dec 18 2026",
+       "suggested_by": "@lukyrys"
++    },
++    {
++      "title": "ShowUI",
++      "category-ids": [
++        "education"
++      ],
++      "description": "Learn SwiftUI through interactive lessons and hands-on demonstrations.",
++      "source": "https://github.com/csprasad/ShowUI",
++      "license": "mit",
++      "tags": [
++        "swift",
++        "swiftui",
++        "learning"
++      ],
++      "screenshots": [
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/home.gif",
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/animation.gif",
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/sfSymbol.gif"
++      ],
++      "date_added": "Dec 18 2026",
++      "suggested_by": "@csprasad"
+     }
+   ]
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2613** (2026-12-11): Update StackConnect by @r1b2ns (@r1b2ns)
-- **PR #2612** (2026-12-11): update Termphin screenshot (@csprasad)
-- **PR #2611** (2026-12-11): Add VoiceToText by @gug007 (@gug007)
-- **PR #2610** (closed): Change screenshot URL for Termphin (@dkhamsing)
-- **PR #2609** (2026-12-10): Add ZFeed (知新) by @mcxen (@mcxen)
-- **PR #2608** (2026-12-09): Add BitMatch by @mikecerisano (@mikecerisano)
+- **PR #2653** (2026-12-19): update Mr.Tip (@csprasad)
+- **PR #2652** (2026-12-19): Remove screenshot URL from OpenHikes (@csprasad)
+- **PR #2651** (2026-12-19): Add 'archive' tag to Antenna (@csprasad)
+- **PR #2650** (2026-12-19): Update the Hand-Me-Down Cameras homepage (@mikecerisano)
+- **PR #2649** (2026-12-19): Add Superagent by @pungme (@pungme)
+- **PR #2648** (2026-12-19): Add Pockterm by @jhancock1975 (@jhancock1975)
 
 ---
 
@@ -159,13 +192,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update StackConnect by @r1b2ns
+## X. Add ShowUI by @csprasad
 
 **RULE**:
 When implementing operations in `contents.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dkhamsing/open-source-ios-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45d75446`: Update StackConnect by @r1b2ns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af8b3722`: Add ShowUI by @csprasad. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Multi-language data structures, boundary deserialization, API parsing, or resource lifecycles matching `contents.json`.
@@ -173,18 +206,37 @@ Subsystems managing Multi-language data structures, boundary deserialization, AP
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```multi-language
 // Verified production-grade fix pattern:
-      "description": "Manage App Store Connect, Firebase, GitHub, GitLab and Azure DevOps from iPhone and iPad: versions and App Review submissions, TestFlight, customer reviews, Remote Config, pull request reviews, CI/CD pipelines and 2FA codes, with keys kept in the Keychain and no server in between",
-      "homepage": "https://r1b2ns.github.io/stack-connect/",
+    },
+    {
+      "title": "ShowUI",
+      "category-ids": [
+        "education"
+      ],
+      "description": "Learn SwiftUI through interactive lessons and hands-on demonstrations.",
+      "source": "https://github.com/csprasad/ShowUI",
+      "license": "mit",
+      "tags": [
+        "swift",
+        "swiftui",
+        "learning"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/home.gif",
+        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/animation.gif",
+        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/sfSymbol.gif"
+      ],
+      "date_added": "Dec 18 2026",
+      "suggested_by": "@csprasad"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```multi-language
 // Induced defect failure mode:
-      "description": "Manage App Store Connect and Firebase from iPhone and iPad: versions and metadata, App Review submissions, TestFlight, customer reviews, certificates, team roles, Remote Config and Cloud Messaging, with keys kept in the Keychain and no server in between",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45d75446` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af8b3722` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

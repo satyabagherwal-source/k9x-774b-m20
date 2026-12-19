@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T22:45:19.140Z",
+  "last_updated": "2026-12-19T22:58:21.321Z",
   "total_records": 4491,
   "domains": {
     "A": {
@@ -12016,8 +12016,8 @@
       "title": "Architecture Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-architecture-intelligence-dkhamsing-open-source-i.md",
       "repository": "dkhamsing/open-source-ios-apps",
-      "content_hash": "63905ffaceb1fb1e2fdd794a5325a13e58cac7459cd35e073e128df655774935",
-      "created_at": "2026-12-16T13:19:33.892Z"
+      "content_hash": "6ef1da3b7490b88502234e2057b3e528c468733a9f7e8fe1d79aa52fc17b6fd1",
+      "created_at": "2026-12-19T22:58:11.711Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants",
@@ -19556,8 +19556,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-glm5-3-flash-e224-dgx-spark-research-knowledge-intelligence-autotru.md",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-      "content_hash": "602c0f2db3dd2c163a864df48278af0747524852c6e064e29b5d6d5dd0883af0",
-      "created_at": "2026-12-14T06:34:34.482Z"
+      "content_hash": "e61ea18fe62ac2895f0dd62c605b46c1a5cb2fdc1ba34f63af2ef40f97e16fd6",
+      "created_at": "2026-12-19T22:58:05.216Z"
     },
     "domain_intelligence-architecture-intelligence-meta-folly-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meta-folly-core-invariants",
@@ -19643,8 +19643,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnings-research-knowledge-intelligen.md",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
-      "content_hash": "08526a19c15ff83be16f0480718559c8cc3dd0d15e818283665b5387584be8c1",
-      "created_at": "2026-12-14T06:34:53.661Z"
+      "content_hash": "0711867a267ae5fa88017c8e8a4268d2ad9cbc23288d8e972aa976808c73759b",
+      "created_at": "2026-12-19T22:58:16.802Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants",
@@ -52592,8 +52592,8 @@
       "title": "Architecture Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-learnings-architecture-intelligence-dkhamsing-ope.md",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
-      "content_hash": "e7f53d138acd4eae348160a10000453163def1a79debb79e295c38b8ea4842fe",
-      "created_at": "2026-12-11T14:10:16.896Z"
+      "content_hash": "0c441ad98337a759d18fa39d0e7e3d1bb93a2e3606ce56fcf0cfa96b839b0c31",
+      "created_at": "2026-12-19T22:58:19.004Z"
     },
     "DOM-H-984C151F": {
       "record_id": "DOM-H-984C151F",
@@ -76275,8 +76275,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "1ca33e677e6bd5592653a1ffd604ba10608eda3220ab5d3022fb8a718bd92e25",
-      "created_at": "2026-12-19T17:40:44.563Z"
+      "content_hash": "f8736d1f9dc1e0382ac99ccebc77621ca47953b67db228bc7125c9bc0a992d2d",
+      "created_at": "2026-12-19T22:58:21.321Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

@@ -20500,3 +20500,5 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `c7eee1bd` | Multi-dimensional audit evidence | 2026-12-19T22:44:56.790Z |
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `62b034e3` | Multi-dimensional audit evidence | 2026-12-19T22:45:03.475Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `1dc46315` | Multi-dimensional audit evidence | 2026-12-19T22:45:09.258Z |
+| `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-19T22:58:04.755Z |
+| `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `b8cc3800` | Multi-dimensional audit evidence | 2026-12-19T22:58:10.795Z |

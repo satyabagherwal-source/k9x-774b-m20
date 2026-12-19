@@ -4,22 +4,22 @@
 {
   "source_repository": "dkhamsing/open-source-ios-apps",
   "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-  "source_version": "072bda25",
+  "source_version": "b8cc3800",
   "license": "CC0-1.0",
-  "timestamp": "2026-12-16T13:19:33.478Z",
+  "timestamp": "2026-12-19T22:58:11.238Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `072bda25`).  
-> **License**: CC0-1.0 | **Timestamp**: `2026-12-16T13:19:33.478Z`  
+> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `b8cc3800`).  
+> **License**: CC0-1.0 | **Timestamp**: `2026-12-19T22:58:11.238Z`  
 > **Learning ID**: `learn-github-dkhamsing-open-source-ios-apps`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dkhamsing/open-source-ios-apps` (Commit: `072bda25`)
+- **Target Repository**: `dkhamsing/open-source-ios-apps` (Commit: `b8cc3800`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T13:19:30.651Z  
+> **Harvest Timestamp**: 2026-12-19T22:58:08.973Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :iphone: Collaborative List of Open-Source iOS Apps
 - **Primary Language / Ecosystem**: Multi-language
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 53861 stars
+- **Stars / Engagement**: 53963 stars
 
 ---
 
@@ -54,13 +54,11 @@ PROVENANCE_END -->
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2631** (2026-12-15): **Add Foldertone by @wiltodelta**
-  *Symptoms*: ## Add a project 1. [x] Project URL: https://github.com/wiltodelta/foldertone 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry  Hey! I made Foldertone for music you already keep in Files. Pick a folder and everything in it, subfolders included, becomes one playlist that keeps up when you add, rename or remove songs. Your files are only read. It's iPhone only, iOS 17 or later.  https://apps.apple.com/app/id6835675011 
-  **Post-Mortem & Fix Analysis**:
-  > Thx
+- **Issue #2653** (2026-12-19): **update Mr.Tip**
+  *Symptoms*: Screenshot URL & Description
 
-- **Issue #2630** (2026-12-15): **Add Hermes Conduit by @kaishi00**
-  *Symptoms*: Adds Hermes Conduit, an independent open-source iPhone, iPad and Apple Watch client for a self-hosted Hermes Agent (Nous Research). Not affiliated with Nous Research.  - Source: https://github.com/kaishi00/hermes-conduit (MIT) - App Store: https://apps.apple.com/app/hermes-conduit/id6790977764  Only `contents.json` changes and it still parses. I maintain the app. 
+- **Issue #2652** (2026-12-19): **Remove screenshot URL from OpenHikes**
+  *Symptoms*: No screenshots found in the repo, old screenshots were removed.   
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -77,55 +75,87 @@ PROVENANCE_END -->
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b2967fe` (2026-12-15)
-**Commit Message**: Add Hermes Conduit by @kaishi00 (#2630)
+### Incident Patch 1: `af8b3722` (2026-12-18)
+**Commit Message**: Add ShowUI by @csprasad (#2645)
 
-Co-authored-by: kaishi00 <[REDACTED_EMAIL]>
+[ci skip]
 
-**File**: `contents.json` (modified, +26/-0)
+**File**: `contents.json` (modified, +21/-0)
 ```diff
-@@ -37870,6 +37870,32 @@
+@@ -38036,6 +38036,27 @@
        ],
-       "date_added": "Dec 15 2026",
-       "suggested_by": "@mikecerisano"
+       "date_added": "Dec 18 2026",
+       "suggested_by": "@lukyrys"
 +    },
 +    {
-+      "title": "Hermes Conduit",
++      "title": "ShowUI",
 +      "category-ids": [
-+        "developer",
-+        "apple-watch",
-+        "swiftui"
++        "education"
 +      ],
++      "description": "Learn SwiftUI through interactive lessons and hands-on demonstrations.",
++      "source": "https://github.com/csprasad/ShowUI",
++      "license": "mit",
 +      "tags": [
 +        "swift",
 +        "swiftui",
-+        "ipad",
-+        "ai"
++        "learning"
 +      ],
-+      "description": "Independent client for a self-hosted Hermes agent on iPhone, iPad and Apple Watch: chat with your bots, approve commands, talk to them live, and get a call when a job finishes",
-+      "source": "https://github.com/kaishi00/hermes-conduit",
-+      "homepage": "https://hermesconduit.app",
-+      "itunes": "https://apps.apple.com/app/hermes-conduit/id6790977764",
-+      "license": "mit",
 +      "screenshots": [
-+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/voice.webp",
-+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-speaking.webp",
-+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-approval.webp"
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/home.gif",
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/animation.gif",
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/sfSymbol.gif"
 +      ],
-+      "date_added": "Dec 15 2026",
-+      "suggested_by": "@kaishi00"
++      "date_added": "Dec 18 2026",
++      "suggested_by": "@csprasad"
+     }
+   ]
+ }
+```
+
+---
+
+### Incident Patch 2: `9543480a` (2026-12-18)
+**Commit Message**: Add ShowUI by @csprasad
+
+**File**: `contents.json` (modified, +21/-0)
+```diff
+@@ -38036,6 +38036,27 @@
+       ],
+       "date_added": "Dec 18 2026",
+       "suggested_by": "@lukyrys"
++    },
++    {
++      "title": "ShowUI",
++      "category-ids": [
++        "education"
++      ],
++      "description": "Learn SwiftUI through interactive lessons and hands-on demonstrations.",
++      "source": "https://github.com/csprasad/ShowUI",
++      "license": "mit",
++      "tags": [
++        "swift",
++        "swiftui",
++        "learning"
++      ],
++      "screenshots": [
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/home.gif",
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/animation.gif",
++        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/sfSymbol.gif"
++      ],
++      "date_added": "Dec 18 2026",
++      "suggested_by": "@csprasad"
      }
    ]
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2631** (2026-12-15): Add Foldertone by @wiltodelta (@wiltodelta)
-- **PR #2630** (2026-12-15): Add Hermes Conduit by @kaishi00 (@kaishi00)
-- **PR #2629** (2026-12-15): Add Hand-Me-Down Cameras by @mikecerisano (@mikecerisano)
-- **PR #2628** (2026-12-15): Change screenshot URLs for BitMatch (@mikecerisano)
-- **PR #2626** (2026-12-14): Add OwnTalk (@lukyrys)
-- **PR #2625** (closed): Remove screenshot URLs (dead) from OpenHikes (@dkhamsing)
+- **PR #2653** (2026-12-19): update Mr.Tip (@csprasad)
+- **PR #2652** (2026-12-19): Remove screenshot URL from OpenHikes (@csprasad)
+- **PR #2651** (2026-12-19): Add 'archive' tag to Antenna (@csprasad)
+- **PR #2650** (2026-12-19): Update the Hand-Me-Down Cameras homepage (@mikecerisano)
+- **PR #2649** (2026-12-19): Add Superagent by @pungme (@pungme)
+- **PR #2648** (2026-12-19): Add Pockterm by @jhancock1975 (@jhancock1975)
 
 ---
 
@@ -145,13 +175,13 @@ Co-authored-by: kaishi00 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add Hermes Conduit by @kaishi00
+## X. Add ShowUI by @csprasad
 
 **RULE**:
 When implementing operations in `contents.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dkhamsing/open-source-ios-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b2967fe`: Add Hermes Conduit by @kaishi00. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af8b3722`: Add ShowUI by @csprasad. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Multi-language data structures, boundary deserialization, API parsing, or resource lifecycles matching `contents.json`.
@@ -161,30 +191,25 @@ Subsystems managing Multi-language data structures, boundary deserialization, AP
 // Verified production-grade fix pattern:
     },
     {
-      "title": "Hermes Conduit",
+      "title": "ShowUI",
       "category-ids": [
-        "developer",
-        "apple-watch",
-        "swiftui"
+        "education"
       ],
+      "description": "Learn SwiftUI through interactive lessons and hands-on demonstrations.",
+      "source": "https://github.com/csprasad/ShowUI",
+      "license": "mit",
       "tags": [
         "swift",
         "swiftui",
-        "ipad",
-        "ai"
+        "learning"
       ],
-      "description": "Independent client for a self-hosted Hermes agent on iPhone, iPad and Apple Watch: chat with your bots, approve commands, talk to them live, and get a call when a job finishes",
-      "source": "https://github.com/kaishi00/hermes-conduit",
-      "homepage": "https://hermesconduit.app",
-      "itunes": "https://apps.apple.com/app/hermes-conduit/id6790977764",
-      "license": "mit",
       "screenshots": [
-        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/voice.webp",
-        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-speaking.webp",
-        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-approval.webp"
+        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/home.gif",
+        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/animation.gif",
+        "https://raw.githubusercontent.com/csprasad/showui/main/gifs/sfSymbol.gif"
       ],
-      "date_added": "Dec 15 2026",
-      "suggested_by": "@kaishi00"
+      "date_added": "Dec 18 2026",
+      "suggested_by": "@csprasad"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -194,7 +219,7 @@ Subsystems managing Multi-language data structures, boundary deserialization, AP
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b2967fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af8b3722` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

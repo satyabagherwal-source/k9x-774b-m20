@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T22:45:09.270Z",
+  "last_updated": "2026-12-19T22:58:10.806Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -155,14 +155,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-      "content_hash": "a20548a02f4804c463ac454f06d48dc495b45141ba3e729612aa1fbdde1eaee4",
-      "verified_at": "2026-12-14T06:34:34.161Z",
+      "content_hash": "be7d924680e0ceb39631547e4908e63df4e0e5faeb25d9757670469661499094",
+      "verified_at": "2026-12-19T22:58:04.774Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T06:34:34.161Z"
+      "last_updated": "2026-12-19T22:58:04.774Z"
     },
     "LiquidAI/d1-3B": {
       "repository": "LiquidAI/d1-3B",
@@ -3291,14 +3291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
-      "content_hash": "2eca4fc7b3803983b9f8c6025671ca88f863c68325d851fddf07c11531f74b8f",
-      "verified_at": "2026-12-16T13:19:32.983Z",
+      "content_hash": "a4a40e370891361ee58594f0da3646a3aa101bd4abe5eb3ed8e018d5d1c0b00b",
+      "verified_at": "2026-12-19T22:58:10.805Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T13:19:32.983Z"
+      "last_updated": "2026-12-19T22:58:10.805Z"
     },
     "moby/buildkit": {
       "repository": "moby/buildkit",
