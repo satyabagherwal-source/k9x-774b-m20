@@ -6,7 +6,7 @@
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
   "source_version": "3f903542",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T15:53:32.472Z",
+  "timestamp": "2026-12-19T16:11:54.837Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `3f903542`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T15:53:32.472Z`  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:11:54.837Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T15:53:29.773Z  
+> **Harvest Timestamp**: 2026-12-19T16:11:53.000Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

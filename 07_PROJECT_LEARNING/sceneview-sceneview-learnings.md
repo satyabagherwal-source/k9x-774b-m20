@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source**: github ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
-> **Source Version**: `9305a77c`  
+> **Source Version**: `c540ee6b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T15:53:19.593Z  
+> **Timestamp**: 2026-12-19T16:11:43.723Z  
 > **Learning ID**: `learn-github-sceneview-sceneview`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T15:53:19.586Z  
+> **Harvest Timestamp**: 2026-12-19T16:11:43.719Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2138,12 +2138,12 @@ Co-Authored-By: Claude
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5937** (2026-12-19): ci: run the site's deployment test on PRs, group dependency updates, and this week's six (@ThomasGorisse)
+- **PR #5936** (2026-12-19): fix(ar): depthImage() returns null until the camera tracks (@ThomasGorisse)
 - **PR #5935** (2026-12-19): release: 4.82.1 — version bump + changelog collate (@github-actions[bot])
 - **PR #5934** (2026-12-19): fix(site): the 16 KB pages describe the share image they use (@ThomasGorisse)
 - **PR #5933** (2026-12-19): fix(ar): changing depthMode on a running session no longer crashes ARCore (@ThomasGorisse)
 - **PR #5932** (2026-12-19): fix(ar): hiding the plane marks never switches a running session's depth off (@ThomasGorisse)
-- **PR #5928** (closed): chore(deps): bump dev.romainguy:kotlin-math from 1.6.0 to 1.8.0 (@dependabot[bot])
-- **PR #5926** (2026-12-19): ci: publish Sceneform maintenance releases from here (@ThomasGorisse)
 
 ---
 

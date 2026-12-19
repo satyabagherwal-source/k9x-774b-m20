@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T15:55:20.161Z",
+  "last_updated": "2026-12-19T16:11:54.512Z",
   "total_cycles_completed": 19142,
   "total_learnings_persisted": 19142,
-  "total_rules_promoted": 16236,
+  "total_rules_promoted": 16234,
   "history": [
     {
       "timestamp": "2026-12-18T22:44:18.756Z",
@@ -1371,38 +1371,38 @@
       "status": "PROMOTED"
     },
     {
-      "timestamp": "2026-12-19T15:53:16.534Z",
+      "timestamp": "2026-12-19T16:11:37.494Z",
+      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
+      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T16:11:39.068Z",
       "repository": "Mahmud0808/TeleDrive",
       "learningId": "learn-github-mahmud0808-teledrive",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     },
     {
-      "timestamp": "2026-12-19T15:53:21.874Z",
+      "timestamp": "2026-12-19T16:11:45.368Z",
       "repository": "sceneview/sceneview",
       "learningId": "learn-github-sceneview-sceneview",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     },
     {
-      "timestamp": "2026-12-19T15:53:25.691Z",
+      "timestamp": "2026-12-19T16:11:47.907Z",
       "repository": "meshery/meshery",
       "learningId": "learn-github-meshery-meshery",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     },
     {
-      "timestamp": "2026-12-19T15:53:32.020Z",
+      "timestamp": "2026-12-19T16:11:54.512Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T15:55:20.161Z",
-      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

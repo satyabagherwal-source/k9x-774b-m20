@@ -1,106 +1,74 @@
-# Candidate Directive: [CD-JR8X] [CI] Address UI bundle size review comments
+# Candidate Directive: [CD-76S4] Render Markdown with the mikepenz renderer
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "meshery/meshery",
-  "source_url": "https://github.com/meshery/meshery",
-  "source_version": "de803a1f",
+  "source_repository": "Mahmud0808/TeleDrive",
+  "source_url": "https://github.com/Mahmud0808/TeleDrive",
+  "source_version": "5126d7db",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T15:53:26.193Z",
+  "timestamp": "2026-12-19T16:11:39.412Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "learn-github-meshery-meshery",
+  "learning_id": "learn-github-mahmud0808-teledrive",
   "canonical_classification": "candidate_directive"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `de803a1f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T15:53:26.193Z`  
-> **Learning ID**: `learn-github-meshery-meshery`
+> **Provenance**: Harvested from [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) (Revision: `5126d7db`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:11:39.412Z`  
+> **Learning ID**: `learn-github-mahmud0808-teledrive`
 
 
 ## Lifecycle Status
 - **Current Status**: `STAGED_FOR_REVIEW`
 - **Rejection / Holding Reason**: Quarantined for review: Incomplete rule definition or ungrounded evidence ()
 - **Retry Eligibility**: `YES`
-- **Candidate Domain**: Domain K
+- **Candidate Domain**: Domain I
 
 ## Original Learning Payload (100% Preserved)
 **RULE**:
-When implementing operations in `.github/workflows/ui-bundle-size-comment.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mahmud0808/TeleDrive. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `974bfc3f`: [CI] Address UI bundle size review comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5a68c2ff`: Render Markdown with the mikepenz renderer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ui-bundle-size-comment.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```go
+```kotlin
 // Verified production-grade fix pattern:
-# default branch's audit-bundle.js validates it, renders only its numbers and
-# checks them against the default branch's budget. The pull request is looked up
-# from the triggering run, not read from the report.
-       github.event.workflow_run.conclusion == 'timed_out' ||
-            core.setOutput('measured', data.artifacts.length > 0);
-      - name: Check out the audit script and budget from the default branch
-        if: steps.find.outputs.measured == 'true'
-          sparse-checkout: |
-            /ui/scripts/
-            /ui/bundle-budget.json
-          sparse-checkout-cone-mode: false
-        if: steps.find.outputs.measured == 'true'
-          MEASURED: ${{ steps.find.outputs.measured }}
-          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-        # A run that stopped before measuring (for example, a failed build) still
-        # replaces the comment, so it never shows an earlier commit's result.
-            if [ "$MEASURED" = 'true' ]; then
-              node ui/scripts/audit-bundle.js --render "$REPORT" --budget ui/bundle-budget.json
-            else
-              echo '### UI Bundle Size Audit'
-              echo
-              echo 'Status: **NOT MEASURED**'
-
+markdownRenderer = "0.46.0"
+markdown-renderer-m3 = { group = "com.mikepenz", name = "multiplatform-markdown-renderer-m3", version.ref = "markdownRenderer" }
 ```
 
 **NEGATIVE CONSTRAINT**:
-```go
+```kotlin
 // Induced defect failure mode:
-# default branch's audit-bundle.js validates it and renders only its numbers, and
-# the pull request is looked up from the triggering run, not read from the report.
-            if (data.artifacts.length === 0) {
-              core.notice(`Run ${run.id} stopped before measuring the bundle; not commenting on #${pr.number}.`);
-              return;
-            }
-      - name: Check out the audit script from the default branch
-        if: steps.find.outputs.pr-number != ''
-          sparse-checkout: ui/scripts
-        if: steps.find.outputs.pr-number != ''
-            node ui/scripts/audit-bundle.js --render "$REPORT"
-            echo "Measured at ${HEAD_SHA} ([workflow run](${RUN_URL})). [What to do when this fails](https://docs.meshery.io/project/contributing/ui/ui/#ui-bundle-size-audit)."
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `974bfc3f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5a68c2ff` are properly handled with clean fallback behavior.
 
 ## Quality Gate Validation Dimensions
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-19T15:53:26.190Z",
+  "validated_at": "2026-12-19T16:11:39.410Z",
   "decision": "NEEDS_REVIEW",
   "decision_reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
   "recommended_action": "QUARANTINE_FOR_REVIEW",
   "confidence_score": 0.69,
   "confidence_justification": "Evaluated across 7 dimensions (Score: 69%). Source=PASS (TIER_3_COMMUNITY_OPEN), Evidence=FAIL (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797695606190",
-    "title": "[CI] Address UI bundle size review comments",
+    "id": "cand-1797696699410",
+    "title": "Render Markdown with the mikepenz renderer",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
-    "source_id": "meshery/meshery",
-    "source_uri": "https://github.com/meshery/meshery",
+    "source_id": "Mahmud0808/TeleDrive",
+    "source_uri": "https://github.com/Mahmud0808/TeleDrive",
     "source_version": "HEAD",
-    "content_hash": "e0efb4687c8dcd2c88242006ea0f307817a8c45d9a34813a91c098a8c8378f4e"
+    "content_hash": "5f206721ac6b07041269260fc0a4af22323264707600442695fca7a6b078d1a2"
   },
   "evidence_fingerprint": "5c7fbcc97293e38f",
   "dimensions": {
@@ -174,7 +142,7 @@ Automated regression test asserting that input states reproducing defect `974bfc
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-19T15:53:26.190Z"
+        "Harvested/verified timestamp recorded: 2026-12-19T16:11:39.410Z"
       ]
     },
     "duplication_and_conflict": {
@@ -202,7 +170,7 @@ Automated regression test asserting that input states reproducing defect `974bfc
     "EVID-UNSPECIFIED",
     "EVID-UNSPECIFIED"
   ],
-  "auth_token": "b33595d75b3689f9293847cadfc1b96e1e38e2d56e3d00eba7d86278bbc6408e"
+  "auth_token": "2327c37630acd4a699a645ee12ee494cb5343cf437b09ce9c807345ae0673e5c"
 }
 ```
 

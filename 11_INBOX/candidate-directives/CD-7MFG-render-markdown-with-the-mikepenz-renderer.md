@@ -1,98 +1,74 @@
-# Candidate Directive: [CD-N5NH] Invariant Sinkhorn Iteration Clamping for Extreme-Context Hyper-Connections
+# Candidate Directive: [CD-7MFG] Render Markdown with the mikepenz renderer
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
+  "source_repository": "mahmud0808-teledrive-learnings",
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T15:56:04.598Z",
+  "timestamp": "2026-12-19T16:11:59.546Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-EVO-hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
+  "learning_id": "LEARN-EVO-mahmud0808-teledrive-learnings",
   "canonical_classification": "candidate_directive"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [hf-venastine-research-xing4.0-29b-a4b-gguf-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T15:56:04.598Z`  
-> **Learning ID**: `LEARN-EVO-hf-venastine-research-xing4.0-29b-a4b-gguf-learnings`
+> **Provenance**: Harvested from [mahmud0808-teledrive-learnings](unknown) (Revision: `HEAD`).  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T16:11:59.546Z`  
+> **Learning ID**: `LEARN-EVO-mahmud0808-teledrive-learnings`
 
 
 ## Lifecycle Status
 - **Current Status**: `QUARANTINED_REJECT`
 - **Rejection / Holding Reason**: Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records
 - **Retry Eligibility**: `YES`
-- **Candidate Domain**: Domain K
+- **Candidate Domain**: Domain I
 
 ## Original Learning Payload (100% Preserved)
 **RULE**:
-When implementing iterative projection operators (such as Sinkhorn-Knopp balancing or optimal transport routing in deep residual hyper-connections), the algorithm MUST enforce both: (1) a strictly bounded iteration count with early absolute convergence checking, and (2) explicit floating-point clamping of the intermediate dual variables / residual updates within finite analytic thresholds (`[clamp_min, clamp_max]`). Intermediate softmax/division operations MUST inject an explicit epsilon before denominator reduction.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mahmud0808/TeleDrive. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-In contexts extending up to 262,144 tokens, slight variance shifts in residual projections compound across multi-layer hyper-connections. Without hard clamping (`[-30.0, 30.0]`), log-domain dual variables in Sinkhorn projections undergo underflow/overflow when exponentiated, yielding `NaN` or `Inf` routing masks that instantaneously corrupt the KV cache across deep layers.
+Prevents defects observed in production commit `5a68c2ff`: Render Markdown with the mikepenz renderer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Applies to transformer architectures utilizing hyper-connections (mHC), Sinkhorn-based auxiliary-loss-free MoE load balancing, or manifold projections in PyTorch, C++, CUDA, or Ascend CANN/C kernels.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```python
-import torch
+```kotlin
+// Verified production-grade fix pattern:
+markdownRenderer = "0.46.0"
+markdown-renderer-m3 = { group = "com.mikepenz", name = "multiplatform-markdown-renderer-m3", version.ref = "markdownRenderer" }
+```
 
-def sinkhorn_balanced_routing(
-    logits: torch.Tensor,
-    num_iters: int = 20,
-    eps: float = 1e-6,
-    clamp_min: float = -30.0,
-    clamp_max: float = 30.0
-) -> torch.Tensor:
-    """
-    Stabilized Sinkhorn-Knopp balance operator for MoE routing.
-    
-    Args:
-        logits: [batch_size, sequence_length, num_experts]
-        num_iters: Strictly bounded iteration count (e.g. 20)
-        eps: Epsilon to prevent division-by-zero
-        clamp_min: Lower bound for residual projection values
-        clamp_max: Upper bound for residual projection values
-    """
-    # Enforce finite input invariants
-    if not torch.isfinite(logits).all():
-        logits = torch.nan_to_num(logits, nan=0.0, posinf=clamp_max, neginf=clamp_min)
-        
-    u = torch.zeros_like(logits)
-    v = torch.zeros_like(logits)
-    
-    # Kernel matrix in log-domain
-    k_log = torch.clamp(logits, min=clamp_min, max=clamp_max)
-    
-    for _ in range(num_iters):
-        # Stable log-sum-exp updates across rows and columns
-        u_next = -torch.logsumexp(k_log + v.unsqueeze(-2), dim=-1, keepdim=True)
-        # Residual clamp to prevent numerical explosion across high contexts
-        u = torch.clamp(u_next, min=clamp_min, max=clamp_max)
-        
-        v_next = -torch.logsumexp(k_log + u, dim=-2, keepdim=True)
-        v = torch.clamp(v_next, min=clamp_min, max=clamp_max)
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5a68c2ff` are properly handled with clean fallback behavior.
 
 ## Quality Gate Validation Dimensions
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-19T15:56:04.828Z",
+  "validated_at": "2026-12-19T16:11:59.683Z",
   "decision": "REJECT",
   "decision_reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
   "recommended_action": "REJECT_FAIL_CLOSED",
   "confidence_score": 0,
   "confidence_justification": "Evaluated across 7 dimensions (Score: 0%). Source=FAIL (UNTRUSTED_EXTERNAL), Evidence=WARN (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797695764828",
-    "title": "Invariant Sinkhorn Iteration Clamping for Extreme-Context Hyper-Connections",
+    "id": "cand-1797696719683",
+    "title": "Render Markdown with the mikepenz renderer",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
-    "source_id": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
+    "source_id": "mahmud0808-teledrive-learnings",
     "source_uri": "",
     "source_version": "HEAD",
-    "content_hash": "cec072fccfff07892a8bbb3ec0ee392d723bac3b419d722f0f04829130e578f7"
+    "content_hash": "5f206721ac6b07041269260fc0a4af22323264707600442695fca7a6b078d1a2"
   },
   "evidence_fingerprint": "NO_EVIDENCE",
   "dimensions": {
@@ -142,13 +118,13 @@ def sinkhorn_balanced_routing(
       "findings": [],
       "details": [
         "Free of local workstation path artifacts",
-        "Expresses generalized engineering invariants (2 architectural markers)",
+        "Expresses generalized engineering invariants (4 architectural markers)",
         "Explicit WHEN TO APPLY scope defined"
       ]
     },
     "completeness": {
       "status": "PASS",
-      "score": 0.85,
+      "score": 1,
       "has_rule": true,
       "has_why": true,
       "has_when": true,
@@ -156,7 +132,8 @@ def sinkhorn_balanced_routing(
       "details": [
         "Preserves normative RULE declaration",
         "Preserves technical rationale (WHY)",
-        "Preserves operational boundary (WHEN TO APPLY)"
+        "Preserves operational boundary (WHEN TO APPLY)",
+        "Includes explicit negative example / anti-pattern contrast"
       ]
     },
     "freshness": {
@@ -166,7 +143,7 @@ def sinkhorn_balanced_routing(
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-19T15:56:04.828Z"
+        "Harvested/verified timestamp recorded: 2026-12-19T16:11:59.684Z"
       ]
     },
     "duplication_and_conflict": {
@@ -189,7 +166,7 @@ def sinkhorn_balanced_routing(
     "Staleness risk: MEDIUM"
   ],
   "evidence_references": [],
-  "auth_token": "33244fde2e50e5a659e510330293b5ac0f2005f629c3c0de1b47d5864537a4d2"
+  "auth_token": "52c96951175047ad0ceba914aceaf3a8d080dd8c2cfe0c745b9203df1671504e"
 }
 ```
 

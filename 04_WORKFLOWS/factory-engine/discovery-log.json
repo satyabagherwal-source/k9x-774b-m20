@@ -24522,12 +24522,12 @@
     "type": "github",
     "domain": "mobile-cross-platform",
     "description": "Turn a private Telegram channel into your personal cloud drive. Android, Windows, Linux and macOS, auto backup, optional E2E encryption, built-in file manager and player.",
-    "stars": 1003,
+    "stars": 1007,
     "forks": 110,
     "openIssues": 52,
     "language": "Kotlin",
-    "qualityScore": 889,
+    "qualityScore": 891,
     "verifiedOrg": false,
-    "discoveredAt": "2026-12-19T15:51:19.280Z"
+    "discoveredAt": "2026-12-19T16:09:42.148Z"
   }
 ]

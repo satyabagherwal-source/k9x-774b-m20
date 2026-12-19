@@ -1,4 +1,4 @@
-# Candidate Directive: [CD-JW3C] Add training pair synthesis to ARC3 workbench
+# Candidate Directive: [CD-7IOL] Add training pair synthesis to ARC3 workbench
 
 <!-- PROVENANCE_START
 {
@@ -6,7 +6,7 @@
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
   "source_version": "3f903542",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T15:53:32.472Z",
+  "timestamp": "2026-12-19T16:11:54.837Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `3f903542`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T15:53:32.472Z`  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:11:54.837Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -71,14 +71,14 @@ Automated regression test asserting that input states reproducing defect `3f9035
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-19T15:53:32.469Z",
+  "validated_at": "2026-12-19T16:11:54.836Z",
   "decision": "NEEDS_REVIEW",
   "decision_reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
   "recommended_action": "QUARANTINE_FOR_REVIEW",
   "confidence_score": 0.69,
   "confidence_justification": "Evaluated across 7 dimensions (Score: 69%). Source=PASS (TIER_3_COMMUNITY_OPEN), Evidence=FAIL (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797695612469",
+    "id": "cand-1797696714836",
     "title": "Add training pair synthesis to ARC3 workbench",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
@@ -159,7 +159,7 @@ Automated regression test asserting that input states reproducing defect `3f9035
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-19T15:53:32.469Z"
+        "Harvested/verified timestamp recorded: 2026-12-19T16:11:54.836Z"
       ]
     },
     "duplication_and_conflict": {
@@ -183,7 +183,7 @@ Automated regression test asserting that input states reproducing defect `3f9035
   "evidence_references": [
     "EVID-UNSPECIFIED"
   ],
-  "auth_token": "910106d844c30b833568f530a5e04ddece7b48c4e54d4821b82855702cbd1cab"
+  "auth_token": "81e82371f0f3f77573f7fd02405ed6149b7291eb692eb24204f068e4cab11f54"
 }
 ```
 

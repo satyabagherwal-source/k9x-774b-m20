@@ -1187102,7 +1187102,7 @@ def verify_zero_intrinsic_motion(frame_a: np.ndarray, frame_b: np.ndarray, mask:
   "source_url": "https://github.com/Mahmud0808/TeleDrive",
   "source_version": "5126d7db",
   "license": "Apache-2.0",
-  "extracted_at": "2026-12-19T15:53:15.379Z",
+  "extracted_at": "2026-12-19T16:11:38.243Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generation_mode": "source_derived_ai_synthesized",
   "learning_id": "learn-github-mahmud0808-teledrive",
@@ -1187171,9 +1187171,9 @@ Automated regression test asserting that input states reproducing defect `5a68c2
   "topic": "changing depthMode on a running session no longer crashes ARCore",
   "source": "sceneview/sceneview",
   "source_url": "https://github.com/sceneview/sceneview",
-  "source_version": "9305a77c",
+  "source_version": "c540ee6b",
   "license": "Apache-2.0",
-  "extracted_at": "2026-12-19T15:53:20.740Z",
+  "extracted_at": "2026-12-19T16:11:44.468Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generation_mode": "source_derived_ai_synthesized",
   "learning_id": "learn-github-sceneview-sceneview",
@@ -1187203,7 +1187203,7 @@ Automated regression test asserting that input states reproducing defect `5a68c2
   }
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sceneview/sceneview](https://github.com/sceneview/sceneview) (Revision: `9305a77c`).  
+> **Provenance**: Harvested from [sceneview/sceneview](https://github.com/sceneview/sceneview) (Revision: `c540ee6b`).  
 > **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
 
 **RULE**:
@@ -1187242,9 +1187242,9 @@ Automated regression test asserting that input states reproducing defect `3f9eba
   "topic": "[CI] Address UI bundle size review comments",
   "source": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "de803a1f",
+  "source_version": "9eaa195c",
   "license": "Apache-2.0",
-  "extracted_at": "2026-12-19T15:53:24.548Z",
+  "extracted_at": "2026-12-19T16:11:47.164Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generation_mode": "source_derived_ai_synthesized",
   "learning_id": "learn-github-meshery-meshery",
@@ -1187274,7 +1187274,7 @@ Automated regression test asserting that input states reproducing defect `3f9eba
   }
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `de803a1f`).  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `9eaa195c`).  
 > **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
 
 **RULE**:
@@ -1187347,7 +1187347,7 @@ Automated regression test asserting that input states reproducing defect `974bfc
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
   "source_version": "3f903542",
   "license": "Apache-2.0",
-  "extracted_at": "2026-12-19T15:53:30.882Z",
+  "extracted_at": "2026-12-19T16:11:53.719Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generation_mode": "source_derived_ai_synthesized",
   "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -1187421,229 +1187421,3 @@ goes back as far as it needs to.
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3f903542` are properly handled with clean fallback behavior.
-
-
----
-
-## 15006. Invariant Sinkhorn Iteration Clamping for Extreme-Context Hyper-Connections (Harvested from Venastine-Research/Xing4.0-29B-A4B-GGUF)
-
-<!-- PROVENANCE_START
-{
-  "knowledge_type": "engineering_pattern",
-  "topic": "Invariant Sinkhorn Iteration Clamping for Extreme-Context Hyper-Connections",
-  "source": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-  "source_url": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
-  "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-  "license": "Open-Source",
-  "extracted_at": "2026-12-19T15:55:17.935Z",
-  "ai_provider": "google-gemini-cloud-agent",
-  "generation_mode": "source_derived_ai_synthesized",
-  "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-  "verified": true,
-  "confidence": "high",
-  "promotion_status": "approved",
-  "distillation_prohibited": true,
-  "quality_gate": {
-    "decision": "CONDITIONAL_PASS",
-    "confidence_score": 0.74,
-    "validator_version": "0.1.0",
-    "dimensions": {
-      "source_reliability": "PASS",
-      "evidence_quality": "WARN",
-      "technical_correctness": "PASS",
-      "reusability": "PASS",
-      "completeness": "PASS",
-      "freshness": "WARN",
-      "duplication_and_conflict": "PASS",
-      "cross_source_corroboration": "WARN",
-      "adversarial_safety": "PASS",
-      "empirical_reproducibility": "WARN",
-      "structural_completeness": "PASS",
-      "generic_engineering_invariants": "PASS",
-      "canonical_deduplication": "PASS"
-    }
-  }
-}
-PROVENANCE_END -->
-> **Provenance**: Harvested from [Venastine-Research/Xing4.0-29B-A4B-GGUF](https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF) (Revision: `hf-venasti`).  
-> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
-
-**RULE**:
-When implementing iterative projection operators (such as Sinkhorn-Knopp balancing or optimal transport routing in deep residual hyper-connections), the algorithm MUST enforce both: (1) a strictly bounded iteration count with early absolute convergence checking, and (2) explicit floating-point clamping of the intermediate dual variables / residual updates within finite analytic thresholds (`[clamp_min, clamp_max]`). Intermediate softmax/division operations MUST inject an explicit epsilon before denominator reduction.
-
-**WHY**:
-In contexts extending up to 262,144 tokens, slight variance shifts in residual projections compound across multi-layer hyper-connections. Without hard clamping (`[-30.0, 30.0]`), log-domain dual variables in Sinkhorn projections undergo underflow/overflow when exponentiated, yielding `NaN` or `Inf` routing masks that instantaneously corrupt the KV cache across deep layers.
-
-**WHEN TO APPLY**:
-Applies to transformer architectures utilizing hyper-connections (mHC), Sinkhorn-based auxiliary-loss-free MoE load balancing, or manifold projections in PyTorch, C++, CUDA, or Ascend CANN/C kernels.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-import torch
-
-def sinkhorn_balanced_routing(
-    logits: torch.Tensor,
-    num_iters: int = 20,
-    eps: float = 1e-6,
-    clamp_min: float = -30.0,
-    clamp_max: float = 30.0
-) -> torch.Tensor:
-    """
-    Stabilized Sinkhorn-Knopp balance operator for MoE routing.
-    
-    Args:
-        logits: [batch_size, sequence_length, num_experts]
-        num_iters: Strictly bounded iteration count (e.g. 20)
-        eps: Epsilon to prevent division-by-zero
-        clamp_min: Lower bound for residual projection values
-        clamp_max: Upper bound for residual projection values
-    """
-    # Enforce finite input invariants
-    if not torch.isfinite(logits).all():
-        logits = torch.nan_to_num(logits, nan=0.0, posinf=clamp_max, neginf=clamp_min)
-        
-    u = torch.zeros_like(logits)
-    v = torch.zeros_like(logits)
-    
-    # Kernel matrix in log-domain
-    k_log = torch.clamp(logits, min=clamp_min, max=clamp_max)
-    
-    for _ in range(num_iters):
-        # Stable log-sum-exp updates across rows and columns
-        u_next = -torch.logsumexp(k_log + v.unsqueeze(-2), dim=-1, keepdim=True)
-        # Residual clamp to prevent numerical explosion across high contexts
-        u = torch.clamp(u_next, min=clamp_min, max=clamp_max)
-        
-        v_next = -torch.logsumexp(k_log + u, dim=-2, keepdim=True)
-        v = torch.clamp(v_next, min=clamp_min, max=clamp_max)
-        
-        # Check convergence delta to exit early if numerically settled
-        if torch.max(torch.abs(v_next - v)) < eps:
-            break
-
-    transport_plan = torch.exp(torch.clamp(k_log + u + v, min=clamp_min, max=0.0))
-    # Final normalization guarantee
-    return transport_plan / (transport_plan.sum(dim=-1, keepdim=True) + eps)
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Raw iterative exponentiation without log-domain clamping
-def bad_sinkhorn(matrix):
-    # DANGEROUS: Direct exp of unclamped logits leads to Inf/NaN in BF16/FP16
-    k = torch.exp(matrix)
-    for _ in range(100):  # Arbitrary iteration, no convergence break, unbounded
-        k = k / k.sum(dim=-1, keepdim=True)  # Zero division hazard without eps
-        k = k / k.sum(dim=-2, keepdim=True)
-    return k
-```
-
-**VERIFICATION METHOD**:
-Run an extreme-value perturbation test: pass inputs with dynamic ranges exceeding `[-1e4, 1e4]` through the operator under `torch.bfloat16`. Assert that output values are finite, sum to 1.0 within numerical precision (`torch.allclose(out.sum(-1), torch.ones(...), atol=1e-3)`), and assert zero occurrences of `NaN` or `Inf`.
-
----
-
-
----
-
-## 15007. Multi-Token Prediction (MTP) Speculative Truncation Invariant (Harvested from Venastine-Research/Xing4.0-29B-A4B-GGUF)
-
-<!-- PROVENANCE_START
-{
-  "knowledge_type": "engineering_pattern",
-  "topic": "Multi-Token Prediction (MTP) Speculative Truncation Invariant",
-  "source": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-  "source_url": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
-  "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-  "license": "Open-Source",
-  "extracted_at": "2026-12-19T15:55:19.017Z",
-  "ai_provider": "google-gemini-cloud-agent",
-  "generation_mode": "source_derived_ai_synthesized",
-  "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-  "verified": true,
-  "confidence": "high",
-  "promotion_status": "approved",
-  "distillation_prohibited": true,
-  "quality_gate": {
-    "decision": "CONDITIONAL_PASS",
-    "confidence_score": 0.74,
-    "validator_version": "0.1.0",
-    "dimensions": {
-      "source_reliability": "PASS",
-      "evidence_quality": "WARN",
-      "technical_correctness": "PASS",
-      "reusability": "PASS",
-      "completeness": "PASS",
-      "freshness": "WARN",
-      "duplication_and_conflict": "PASS",
-      "cross_source_corroboration": "WARN",
-      "adversarial_safety": "PASS",
-      "empirical_reproducibility": "WARN",
-      "structural_completeness": "PASS",
-      "generic_engineering_invariants": "PASS",
-      "canonical_deduplication": "PASS"
-    }
-  }
-}
-PROVENANCE_END -->
-> **Provenance**: Harvested from [Venastine-Research/Xing4.0-29B-A4B-GGUF](https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF) (Revision: `hf-venasti`).  
-> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
-
-**RULE**:
-Systems serving models with auxiliary multi-token prediction layers (`num_nextn_predict_layers >= 1`) MUST explicitly decouple the main trunk causal loss and KV cache state from the auxiliary prediction heads during autoregressive generation. An inference runtime MUST NOT append unverified future speculative predictions ($t+n$) to the authoritative KV cache until they are verified by the primary causal trunk.
-
-**WHY**:
-Multi-token prediction heads predict speculative futures ($t+1, t+2$). If an inference engine's KV-cache allocator allocates slots based on speculative head batch lengths without checking validation masks, cache corruption occurs. Unverified tokens leak into the attention context of subsequent sequences, inducing immediate hallucination cascades and corrupting attention masks.
-
-**WHEN TO APPLY**:
-Inference engines (vLLM, SGLang, llama.cpp, custom PyTorch inference servers) integrating DeepSeek-V3/Xing4.0 style MTP layers.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-from typing import Dict, List, Tuple
-import torch
-
-class SpeculativeMTPController:
-    def __init__(self, num_nextn: int = 1):
-        self.num_nextn = num_nextn
-
-    def step_generation(
-        self,
-        trunk_logits: torch.Tensor,       # [B, 1, Vocab]
-        mtp_logits: torch.Tensor,         # [B, num_nextn, Vocab]
-        kv_cache: Dict[str, torch.Tensor],
-        committed_tokens: List[int]
-    ) -> Tuple[int, List[int]]:
-        """
-        Safely steps autoregressive generation ensuring unverified speculative 
-        tokens are strictly isolated from the authoritative KV cache.
-        """
-        # 1. Authoritative primary token generation
-        primary_token_id = int(torch.argmax(trunk_logits[:, -1, :], dim=-1).item())
-        committed_tokens.append(primary_token_id)
-        
-        # 2. Speculative draft generation (Candidate for next step verification)
-        speculative_candidates = []
-        for i in range(self.num_nextn):
-            candidate_id = int(torch.argmax(mtp_logits[:, i, :], dim=-1).item())
-            speculative_candidates.append(candidate_id)
-            
-        # KV-Cache MUST ONLY commit confirmed primary tokens
-        # NEVER append speculative_candidates to primary kv_cache here.
-        return primary_token_id, speculative_candidates
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Committing speculative tokens directly to KV cache before validation
-def unsafe_speculate(model, input_ids, kv_cache):
-    trunk_out, mtp_out = model(input_ids, kv_cache=kv_cache) # Writes directly to cache!
-    # Unverified tokens now exist in kv_cache sequence dimension
-    predicted_tokens = [trunk_out.argmax(), mtp_out.argmax()]
-    return predicted_tokens
-```
-
-**VERIFICATION METHOD**:
-Simulate an autoregressive loop with poisoned speculative logits (set MTP logits to return invalid token IDs e.g. `<_pad>` or delimiter IDs). Assert that the generated output string matches the ground-truth sequence produced by running the model strictly with `num_nextn_predict_layers = 0`.
-
----

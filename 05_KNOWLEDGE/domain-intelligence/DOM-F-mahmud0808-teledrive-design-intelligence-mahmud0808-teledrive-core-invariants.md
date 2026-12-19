@@ -6,7 +6,7 @@
   "source_url": "https://github.com/Mahmud0808/TeleDrive",
   "source_version": "5126d7db",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T15:53:16.995Z",
+  "timestamp": "2026-12-19T16:11:39.412Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mahmud0808-teledrive",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) (Revision: `5126d7db`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T15:53:16.995Z`  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:11:39.412Z`  
 > **Learning ID**: `learn-github-mahmud0808-teledrive`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mahmud0808-teledrive-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T15:53:14.184Z  
+> **Harvest Timestamp**: 2026-12-19T16:11:37.462Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Turn a private Telegram channel into your personal cloud drive. Android, Windows, Linux and macOS, auto backup, optional E2E encryption, built-in file manager and player.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1004 stars
+- **Stars / Engagement**: 1007 stars
 
 ---
 

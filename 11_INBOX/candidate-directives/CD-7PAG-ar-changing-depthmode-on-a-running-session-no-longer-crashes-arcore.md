@@ -1,99 +1,74 @@
-# Candidate Directive: [CD-N5NI] Multi-Token Prediction (MTP) Speculative Truncation Invariant
+# Candidate Directive: [CD-7PAG] ar): changing depthMode on a running session no longer crashes ARCore
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
+  "source_repository": "sceneview-sceneview-learnings",
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T15:56:04.598Z",
+  "timestamp": "2026-12-19T16:12:03.261Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-EVO-hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
+  "learning_id": "LEARN-EVO-sceneview-sceneview-learnings",
   "canonical_classification": "candidate_directive"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [hf-venastine-research-xing4.0-29b-a4b-gguf-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T15:56:04.598Z`  
-> **Learning ID**: `LEARN-EVO-hf-venastine-research-xing4.0-29b-a4b-gguf-learnings`
+> **Provenance**: Harvested from [sceneview-sceneview-learnings](unknown) (Revision: `HEAD`).  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T16:12:03.261Z`  
+> **Learning ID**: `LEARN-EVO-sceneview-sceneview-learnings`
 
 
 ## Lifecycle Status
 - **Current Status**: `QUARANTINED_REJECT`
 - **Rejection / Holding Reason**: Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records
 - **Retry Eligibility**: `YES`
-- **Candidate Domain**: Domain K
+- **Candidate Domain**: Domain G
 
 ## Original Learning Payload (100% Preserved)
 **RULE**:
-Systems serving models with auxiliary multi-token prediction layers (`num_nextn_predict_layers >= 1`) MUST explicitly decouple the main trunk causal loss and KV cache state from the auxiliary prediction heads during autoregressive generation. An inference runtime MUST NOT append unverified future speculative predictions ($t+n$) to the authoritative KV cache until they are verified by the primary causal trunk.
+When implementing operations in `arsceneview/api/arsceneview.api`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Multi-token prediction heads predict speculative futures ($t+1, t+2$). If an inference engine's KV-cache allocator allocates slots based on speculative head batch lengths without checking validation masks, cache corruption occurs. Unverified tokens leak into the attention context of subsequent sequences, inducing immediate hallucination cascades and corrupting attention masks.
+Prevents defects observed in production commit `3f9eba7b`: ar): changing depthMode on a running session no longer crashes ARCore. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Inference engines (vLLM, SGLang, llama.cpp, custom PyTorch inference servers) integrating DeepSeek-V3/Xing4.0 style MTP layers.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `arsceneview/api/arsceneview.api`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```python
-from typing import Dict, List, Tuple
-import torch
-
-class SpeculativeMTPController:
-    def __init__(self, num_nextn: int = 1):
-        self.num_nextn = num_nextn
-
-    def step_generation(
-        self,
-        trunk_logits: torch.Tensor,       # [B, 1, Vocab]
-        mtp_logits: torch.Tensor,         # [B, num_nextn, Vocab]
-        kv_cache: Dict[str, torch.Tensor],
-        committed_tokens: List[int]
-    ) -> Tuple[int, List[int]]:
-        """
-        Safely steps autoregressive generation ensuring unverified speculative 
-        tokens are strictly isolated from the authoritative KV cache.
-        """
-        # 1. Authoritative primary token generation
-        primary_token_id = int(torch.argmax(trunk_logits[:, -1, :], dim=-1).item())
-        committed_tokens.append(primary_token_id)
-        
-        # 2. Speculative draft generation (Candidate for next step verification)
-        speculative_candidates = []
-        for i in range(self.num_nextn):
-            candidate_id = int(torch.argmax(mtp_logits[:, i, :], dim=-1).item())
-            speculative_candidates.append(candidate_id)
-            
-        # KV-Cache MUST ONLY commit confirmed primary tokens
-        # NEVER append speculative_candidates to primary kv_cache here.
-        return primary_token_id, speculative_candidates
+```kotlin
+// Verified production-grade fix pattern:
+	public fun getConfig ()Lcom/google/ar/core/Config;
+	public fun getConfig (Lcom/google/ar/core/Config;)V
 ```
 
 **NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Committing speculative tokens directly to KV cache before validation
-def unsafe_speculate(model, input_ids, kv_cache):
-    trunk_out, mtp_out = model(input_ids, kv_cache=kv_cache) # Writes directly to cache!
+```kotlin
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3f9eba7b` are properly handled with clean fallback behavior.
 
 ## Quality Gate Validation Dimensions
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-19T15:56:04.829Z",
+  "validated_at": "2026-12-19T16:12:03.392Z",
   "decision": "REJECT",
   "decision_reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
   "recommended_action": "REJECT_FAIL_CLOSED",
   "confidence_score": 0,
   "confidence_justification": "Evaluated across 7 dimensions (Score: 0%). Source=FAIL (UNTRUSTED_EXTERNAL), Evidence=WARN (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797695764829",
-    "title": "Multi-Token Prediction (MTP) Speculative Truncation Invariant",
+    "id": "cand-1797696723392",
+    "title": "ar): changing depthMode on a running session no longer crashes ARCore",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
-    "source_id": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
+    "source_id": "sceneview-sceneview-learnings",
     "source_uri": "",
     "source_version": "HEAD",
-    "content_hash": "361a31c24511642e1906bf464dcd40c2b7cb0b45f7a54adf07f1a47616766523"
+    "content_hash": "6f23ccd30492bedd155408a415513e2715fab5aaf8cd133112a9c427e863d03f"
   },
   "evidence_fingerprint": "NO_EVIDENCE",
   "dimensions": {
@@ -143,7 +118,7 @@ def unsafe_speculate(model, input_ids, kv_cache):
       "findings": [],
       "details": [
         "Free of local workstation path artifacts",
-        "Expresses generalized engineering invariants (3 architectural markers)",
+        "Expresses generalized engineering invariants (4 architectural markers)",
         "Explicit WHEN TO APPLY scope defined"
       ]
     },
@@ -168,7 +143,7 @@ def unsafe_speculate(model, input_ids, kv_cache):
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-19T15:56:04.830Z"
+        "Harvested/verified timestamp recorded: 2026-12-19T16:12:03.393Z"
       ]
     },
     "duplication_and_conflict": {
@@ -191,7 +166,7 @@ def unsafe_speculate(model, input_ids, kv_cache):
     "Staleness risk: MEDIUM"
   ],
   "evidence_references": [],
-  "auth_token": "39aa7ebf9cf1d739d20b4e49da1ae88fee743e4a0219eebb9ae2771f20f43b3e"
+  "auth_token": "babd1161e7ebda698a112c4a92a2cf71a8a8f4f4466f85da3f8f4f473a003f90"
 }
 ```
 

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T15:56:04.230Z",
+  "updated_at": "2026-12-19T13:41:52.423Z",
   "statistics": {
-    "total_nodes": 1110,
+    "total_nodes": 1109,
     "total_edges": 389,
     "domain_distribution": {
-      "D": 534,
+      "D": 533,
       "M": 1,
       "H": 292,
       "J": 39,
@@ -24715,28 +24715,6 @@
       ],
       "created_at": "2026-12-19T13:41:52.423Z",
       "updated_at": "2026-12-19T13:41:52.423Z"
-    },
-    "DOM-D-6497651A": {
-      "id": "DOM-D-6497651A",
-      "domain": "D",
-      "type": "CANONICAL_DIRECTIVE",
-      "title": "Sigmoid Top-K Gating Renormalization Failure (BUG-XING-02)",
-      "summary": "Unlike `softmax`, $\\sum_{i=1}^{K} \\sigma(x_i) \\neq 1$. Applying `routed_scaling_factor = 2.0` on un-normalized sigmoids amplifies residual v -> When substituting Softmax with Sigmoid for load-balanced MoE gating, `norm_topk_prob` is mandatory to stabilize layer output variance.",
-      "confidence": 1,
-      "epistemic_state": "CANONICAL",
-      "source_provenance": {
-        "source_uri": "project://hf-venastine-research-xing4.0-29b-a4b-gguf/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
-        "source_version": "1.0.0",
-        "observed_at": "2026-12-19T15:55:27.853Z",
-        "author_or_entity": "AI-Builder-Brain Project Learning (hf-venastine-research-xing4.0-29b-a4b-gguf)",
-        "license": "Proprietary-Universal"
-      },
-      "tags": [
-        "D",
-        "Research & Knowledge Intelligence"
-      ],
-      "created_at": "2026-12-19T15:56:04.230Z",
-      "updated_at": "2026-12-19T15:56:04.230Z"
     }
   },
   "edges": [

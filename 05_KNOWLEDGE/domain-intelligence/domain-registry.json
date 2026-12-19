@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T15:56:11.878Z",
-  "total_records": 4473,
+  "last_updated": "2026-12-19T16:12:03.677Z",
+  "total_records": 4470,
   "domains": {
     "A": {
       "total": 51,
@@ -131,7 +131,7 @@
       ]
     },
     "D": {
-      "total": 1446,
+      "total": 1445,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1577,8 +1577,7 @@
         "DOM-D-B45EB658",
         "domain_intelligence-research-knowledge-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-c",
         "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-learnings-core-invaria",
-        "DOM-D-6497651A"
+        "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-learnings-core-invaria"
       ]
     },
     "E": {
@@ -4077,7 +4076,7 @@
       ]
     },
     "K": {
-      "total": 374,
+      "total": 372,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4450,9 +4449,7 @@
         "DOM-K-9386CDBD",
         "DOM-K-ECC40CCF",
         "DOM-K-49550FA4",
-        "DOM-K-18548FFF",
-        "domain_intelligence-quality-verification-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-i",
-        "domain_intelligence-quality-verification-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-lea"
+        "DOM-K-18548FFF"
       ]
     },
     "L": {
@@ -16700,8 +16697,8 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-research-knowledge-intelligence-venas.md",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "content_hash": "31885c73dcf8199e7d96d5dadf665797ae4e7c35517da7e24a01989f0da26fec",
-      "created_at": "2026-12-14T00:36:13.756Z"
+      "content_hash": "bc1908215269abdde4e2df470ebc032d880053b14cf3e50af47705cac70e9482",
+      "created_at": "2026-12-19T16:11:37.848Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants",
@@ -16760,8 +16757,8 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
-      "content_hash": "1762bec10dcd469e1a60de5d2be71c18c287b2f157d5046b1af70b0d6f410be7",
-      "created_at": "2026-12-14T00:36:26.350Z"
+      "content_hash": "a4bde424dedacaa51b1aaefbbf10c3c175f3b72a9ff50754ce5004464c13c04e",
+      "created_at": "2026-12-19T16:12:00.912Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -17552,8 +17549,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "f54bc9c69d5d5ce8c4289dfed3d0ee82c30b349d2914adab11c08d791bf57011",
-      "created_at": "2026-12-19T15:53:32.918Z"
+      "content_hash": "5ca40c26cf9e4721b6f8b10a49399b5539af3d5bb3d3582d891777ace148dd21",
+      "created_at": "2026-12-19T16:11:55.114Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -39657,8 +39654,8 @@
       "title": "Architecture Intelligence: sceneview/sceneview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sceneview-sceneview-architecture-intelligence-sceneview-sceneview-core-invariant.md",
       "repository": "sceneview/sceneview",
-      "content_hash": "4dc36a12fa45c5750be456dfd8665f7a348d19d64590f39b9dcbdd919f80a76d",
-      "created_at": "2026-12-19T15:53:22.793Z"
+      "content_hash": "aef9c12cd1d0d12038ef3c2f7547bd0efa1f1dfe1b3b728b9b1644d0fb60b439",
+      "created_at": "2026-12-19T16:11:46.031Z"
     },
     "domain_intelligence-architecture-intelligence-sceneview-sceneview-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sceneview-sceneview-learnings-core-invariants",
@@ -39666,8 +39663,8 @@
       "title": "Architecture Intelligence: sceneview-sceneview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sceneview-sceneview-learnings-architecture-intelligence-sceneview-sceneview-lear.md",
       "repository": "sceneview-sceneview-learnings",
-      "content_hash": "f290bb9f10c2a0e16de6f79d5c27e24380c14b31fde28e9c3bf7bea2db92e123",
-      "created_at": "2026-12-19T15:56:11.878Z"
+      "content_hash": "459decd0765954ff12bd7d14f0df211c3995dda7031f43e3cbea89511625ba80",
+      "created_at": "2026-12-19T16:12:03.677Z"
     },
     "DOM-H-2B0EB374": {
       "record_id": "DOM-H-2B0EB374",
@@ -49510,8 +49507,8 @@
       "title": "Quality & Verification Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshery-meshery-quality-verification-intelligence-meshery-meshery-core-invariant.md",
       "repository": "meshery/meshery",
-      "content_hash": "78918d431a560098c87de351f6b266ea34e2a843235e9b6894900b8a18d733f1",
-      "created_at": "2026-12-19T15:53:26.670Z"
+      "content_hash": "9e03cc65dcb0dd1336dea93fda2ac7ba5e240a3c826fd1ed5019466be4da7abc",
+      "created_at": "2026-12-19T16:11:48.599Z"
     },
     "domain_intelligence-quality-verification-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-meshery-meshery-learnings-core-invariants",
@@ -80220,17 +80217,8 @@
       "title": "Design Intelligence: Mahmud0808/TeleDrive Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-mahmud0808-teledrive-design-intelligence-mahmud0808-teledrive-core-invariants.md",
       "repository": "Mahmud0808/TeleDrive",
-      "content_hash": "a7c7662deebf3931bcab250159c03ef3293a6702745888d43bb5ced45ff5ed58",
-      "created_at": "2026-12-19T15:53:17.393Z"
-    },
-    "domain_intelligence-quality-verification-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-i": {
-      "record_id": "domain_intelligence-quality-verification-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-i",
-      "domain_letter": "K",
-      "title": "Quality & Verification Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-venastine-research-xing4-0-29b-a4b-gguf-quality-verification-intelligence-ven.md",
-      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "content_hash": "cfa938061e8bdedfc3be630351da7d1e8df3bbc7c7517e6505c8d31d72eff639",
-      "created_at": "2026-12-19T15:55:21.024Z"
+      "content_hash": "3127fd5bff4836f0ca6d6b140424b802773afca83fefce1db75535fd767d5f6f",
+      "created_at": "2026-12-19T16:11:39.699Z"
     },
     "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-learnings-core-invariants",
@@ -80238,51 +80226,8 @@
       "title": "Content & Information Intelligence: mahmud0808-teledrive-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mahmud0808-teledrive-learnings-content-information-intelligence-mahmud0808-teled.md",
       "repository": "mahmud0808-teledrive-learnings",
-      "content_hash": "6d44b9b0894ab70302951abe7badb3535c1780277c47d5052df6ef978b75e25c",
-      "created_at": "2026-12-19T15:55:27.184Z"
-    },
-    "DOM-D-6497651A": {
-      "record_id": "DOM-D-6497651A",
-      "domain_letter": "D",
-      "domain_id": "research_knowledge",
-      "domain_name": "Research & Knowledge Intelligence",
-      "secondary_domains": [],
-      "title": "Sigmoid Top-K Gating Renormalization Failure (BUG-XING-02)",
-      "content": "When substituting Softmax with Sigmoid for load-balanced MoE gating, `norm_topk_prob` is mandatory to stabilize layer output variance.",
-      "content_hash": "3aeb958cb104270e5cbbf1c0bcd60f39d44c5a484c2547f62c3a4508ec21485c",
-      "summary": "Unlike `softmax`, $\\sum_{i=1}^{K} \\sigma(x_i) \\neq 1$. Applying `routed_scaling_factor = 2.0` on un-normalized sigmoids amplifies residual v -> When substituting Softmax with Sigmoid for load-balanced MoE gating, `norm_topk_prob` is mandatory to stabilize layer output variance.",
-      "provenance": {
-        "source_uri": "project://hf-venastine-research-xing4.0-29b-a4b-gguf/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
-        "source_version": "1.0.0",
-        "observed_at": "2026-12-19T15:55:27.853Z",
-        "author_or_entity": "AI-Builder-Brain Project Learning (hf-venastine-research-xing4.0-29b-a4b-gguf)",
-        "license": "Proprietary-Universal"
-      },
-      "evidence": {
-        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
-        "verification_status": "DIRECTLY_VERIFIED",
-        "verification_reference": "`config.json`:"
-      },
-      "relationships": {
-        "prerequisite_rules": [],
-        "related_domains": [],
-        "applied_in_blueprints": [
-          "universal",
-          "astro-tailwind-v4"
-        ]
-      },
-      "confidence": 1,
-      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
-      "created_at": "2026-12-19T15:56:04.150Z"
-    },
-    "domain_intelligence-quality-verification-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-lea": {
-      "record_id": "domain_intelligence-quality-verification-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-lea",
-      "domain_letter": "K",
-      "title": "Quality & Verification Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-quality-verification-intell.md",
-      "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
-      "content_hash": "81a74ddabd774e5fa0835357fe3863f3c17ecd8afd735a535ac94c4c4f1d38f2",
-      "created_at": "2026-12-19T15:56:05.855Z"
+      "content_hash": "3f933100f24f797dfbd0330fa0a7ee44aa2c2f21db58af600808b26a3c04af65",
+      "created_at": "2026-12-19T16:11:59.974Z"
     }
   }
 }

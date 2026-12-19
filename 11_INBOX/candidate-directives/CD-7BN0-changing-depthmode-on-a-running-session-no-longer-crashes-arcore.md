@@ -1,26 +1,26 @@
-# Candidate Directive: [CD-N9SJ] ar): changing depthMode on a running session no longer crashes ARCore
+# Candidate Directive: [CD-7BN0] changing depthMode on a running session no longer crashes ARCore
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "sceneview-sceneview-learnings",
-  "source_url": "unknown",
-  "source_version": "HEAD",
-  "license": "Open-Source",
-  "timestamp": "2026-12-19T15:56:09.937Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "sceneview/sceneview",
+  "source_url": "https://github.com/sceneview/sceneview",
+  "source_version": "c540ee6b",
+  "license": "Apache-2.0",
+  "timestamp": "2026-12-19T16:11:45.708Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-EVO-sceneview-sceneview-learnings",
+  "learning_id": "learn-github-sceneview-sceneview",
   "canonical_classification": "candidate_directive"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sceneview-sceneview-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T15:56:09.937Z`  
-> **Learning ID**: `LEARN-EVO-sceneview-sceneview-learnings`
+> **Provenance**: Harvested from [sceneview/sceneview](https://github.com/sceneview/sceneview) (Revision: `c540ee6b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:11:45.708Z`  
+> **Learning ID**: `learn-github-sceneview-sceneview`
 
 
 ## Lifecycle Status
-- **Current Status**: `QUARANTINED_REJECT`
-- **Rejection / Holding Reason**: Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records
+- **Current Status**: `STAGED_FOR_REVIEW`
+- **Rejection / Holding Reason**: Quarantined for review: Incomplete rule definition or ungrounded evidence ()
 - **Retry Eligibility**: `YES`
 - **Candidate Domain**: Domain G
 
@@ -54,46 +54,45 @@ Automated regression test asserting that input states reproducing defect `3f9eba
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-19T15:56:10.194Z",
-  "decision": "REJECT",
-  "decision_reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-  "recommended_action": "REJECT_FAIL_CLOSED",
-  "confidence_score": 0,
-  "confidence_justification": "Evaluated across 7 dimensions (Score: 0%). Source=FAIL (UNTRUSTED_EXTERNAL), Evidence=WARN (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
+  "validated_at": "2026-12-19T16:11:45.706Z",
+  "decision": "NEEDS_REVIEW",
+  "decision_reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+  "recommended_action": "QUARANTINE_FOR_REVIEW",
+  "confidence_score": 0.69,
+  "confidence_justification": "Evaluated across 7 dimensions (Score: 69%). Source=PASS (TIER_3_COMMUNITY_OPEN), Evidence=FAIL (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797695770194",
-    "title": "ar): changing depthMode on a running session no longer crashes ARCore",
+    "id": "cand-1797696705706",
+    "title": "changing depthMode on a running session no longer crashes ARCore",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
-    "source_id": "sceneview-sceneview-learnings",
-    "source_uri": "",
+    "source_id": "sceneview/sceneview",
+    "source_uri": "https://github.com/sceneview/sceneview",
     "source_version": "HEAD",
-    "content_hash": "6f23ccd30492bedd155408a415513e2715fab5aaf8cd133112a9c427e863d03f"
+    "content_hash": "383b9320f930fbc598271809f21902710206f7e772096500043a489f4d5abfcc"
   },
-  "evidence_fingerprint": "NO_EVIDENCE",
+  "evidence_fingerprint": "5c7fbcc97293e38f",
   "dimensions": {
     "source_reliability": {
-      "status": "FAIL",
-      "score": 0,
-      "tier": "UNTRUSTED_EXTERNAL",
-      "findings": [
-        "MISSING_SOURCE_URI: Knowledge has no source URL or locator"
-      ],
+      "status": "PASS",
+      "score": 0.6,
+      "tier": "TIER_3_COMMUNITY_OPEN",
+      "findings": [],
       "details": [
-        "Source is completely untraceable; origin cannot be verified."
+        "Source originates from community open repository",
+        "Source version unpinned (HEAD), subject to upstream drift",
+        "Cryptographic SHA-256 payload integrity hash present"
       ]
     },
     "evidence_quality": {
-      "status": "WARN",
-      "score": 0.2,
+      "status": "FAIL",
+      "score": 0,
       "corroboration_tier": "INDEPENDENCE_UNVERIFIED",
       "effective_sources": 0,
       "direct_evidence_ratio": 0,
-      "findings": [
-        "NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records"
-      ],
+      "findings": [],
       "details": [
-        "Claim is uncorroborated; relies solely on raw unverified source text."
+        "Direct empirical evidence ratio: 0% (0/5)",
+        "Evidence-to-claim lexical alignment: 0%"
       ]
     },
     "technical_correctness": {
@@ -143,7 +142,7 @@ Automated regression test asserting that input states reproducing defect `3f9eba
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-19T15:56:10.194Z"
+        "Harvested/verified timestamp recorded: 2026-12-19T16:11:45.706Z"
       ]
     },
     "duplication_and_conflict": {
@@ -159,14 +158,19 @@ Automated regression test asserting that input states reproducing defect `3f9eba
   },
   "detected_contradictions": [],
   "missing_information": [
-    "Source provenance",
     "Empirical evidence records"
   ],
   "limitations": [
     "Staleness risk: MEDIUM"
   ],
-  "evidence_references": [],
-  "auth_token": "5d9ebff556897e990bb8ee69ae2f385319e5e22bb848d06b4f68669b1eeec455"
+  "evidence_references": [
+    "EVID-UNSPECIFIED",
+    "EVID-UNSPECIFIED",
+    "EVID-UNSPECIFIED",
+    "EVID-UNSPECIFIED",
+    "EVID-UNSPECIFIED"
+  ],
+  "auth_token": "2cf5d2ae53351729b30eeeac0ae83ad635190a709805669c0c5840f0af385edf"
 }
 ```
 

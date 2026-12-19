@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `de803a1f`  
+> **Source Version**: `9eaa195c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T15:53:23.429Z  
+> **Timestamp**: 2026-12-19T16:11:46.462Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T15:53:23.419Z  
+> **Harvest Timestamp**: 2026-12-19T16:11:46.455Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12559 stars
+- **Stars / Engagement**: 12560 stars
 
 ---
 
@@ -804,11 +804,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #26087** (2026-12-19): **Add initial meeting notes for Rajeshwar (RJ)**
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [Y] Yes, I signed my commits.  <!-- Thank you for contributing to Meshery!   Contributing Conventions:  1. Include descriptive PR titles with [<component-name>] prepended. 2. Build and test your changes before submitting a PR.  3. Sign your commits. 4. Include before and after screenshots/terminal output.  By following the community's contribution conventions upfront, the review process will  be accelerated and your PR merged more quickly. -->   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Added a brief greeting to the meeting notes.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+
 - **Issue #26081** (2026-12-19): **[CI] Add UI bundle size audit**
   *Symptoms*: ## Intent  Add the UI bundle-size check requested in issue #26063 (Fixes #26063), so that a heavy import is caught in review instead of reaching users as a 15 MB chunk (#26052).  Goals: - Measure the JavaScript that the production UI build ships: largest chunk (raw and gzip), total raw size and chunk count. - Fail a pull request that touches `ui/` when a chunk, the total, or the total's growth over the base exceeds the limits in `ui/bundle-budget.json`. - Keep one auto-updating pull request comment with before/after sizes, including on fork pull requests. - Cover the script with tests in `npm run test:scripts` and document how to run it, read failures and raise limits.  Deliberate decisions: - The limits are interim: measured current master (largest chunk 15,132,015 bytes, total 24,259,060 bytes) plus about 10%, so the check starts green. #26070 is merged, but the bundle only shrinks once `@sistent/mui-datatables` and `@sistent/sistent` release their icon import fixes. The limits should be lowered in the pull request that bumps them. This is the fallback described in #26063. - Growth compares the pull request's merge commit with that commit's first parent, as a maintainer asked that unrelated base-branch drift not fail the check. The event's `base.sha` can be stale. - The check is a new workflow. `build-meshery-ui.yml` has no callers in this repository, and `ui-audits.yml` is informational. - The job that runs pull request code has a read-only token. A separate `workflow_run`
-
-- **Issue #26080** (2026-12-19): **[Server] Quote the file name in design download headers**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #26067  A design named `Team Demo` was downloaded with `Content-Disposition: attachment;filename=Team Demo.yml`. `mime.ParseMediaType` refuses that, so the URL import lost the name, fell back to the extensionless last part of the download URL, and conversion failed.  The five download paths in `DownloadMesheryPatternHandler` (yaml, tar, OCI, exported yaml, exported Helm chart) now build the header with `mime.FormatMediaType` through a small `attachmentDisposition` helper. A name with non-ASCII characters also keeps a plain quoted `filename=` next to `filename*=`, because `ui/utils/fileDownloader.ts` reads only `filename=` (it already handles quoted names). `getFileNameFromResponse` keeps only the last path element of the name, since an archive's name becomes a temporary directory name and a quoted name like `nginx/prod.tar` now parses.  Left alone: `component_handler.go` and `common_handlers.go` build their own headers the same way; happy to follow up separately.  - **Test:** `TestDownloadDesignFilenameSurvivesParsing` downloads four design names (`Team-Demo`, `Team Demo`, `Team "Demo"`, `Équipe démo`) as yaml, pkg and OCI. On `master` the 9 cases with a space, a quote or an accent fail (`mime: invalid media parameter`); with the change all 12 pass. The 3 new `TestGetFileNameFromResponse` rows (names with a path) fail on `master` and pass with the change.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1796,12 +1796,12 @@ Signed-off-by: AdityaOP007 <[REDACTED_EMAIL]>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #26087** (2026-12-19): Add initial meeting notes for Rajeshwar (RJ) (@r9au)
 - **PR #26081** (2026-12-19): [CI] Add UI bundle size audit (@AdityaOP007)
 - **PR #26080** (2026-12-19): [Server] Quote the file name in design download headers (@Darshanpawar7)
 - **PR #26079** (2026-12-19): fix(ui): match discovered Prometheus metrics by exact name (@Jenil1905)
 - **PR #26072** (2026-12-19): ci: run the K8s manifest fuzz target in the nightly fuzz workflow (@BarbieRajput)
 - **PR #26070** (2026-12-19): [UI] Narrow remote-component MUI icons entry to the icons Kanvas uses (@AdityaOP007)
-- **PR #26061** (2026-12-19): fix(ui): resolve Grafana dashboard links under configured subpaths (@Jenil1905)
 
 ---
 

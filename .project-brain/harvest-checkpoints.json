@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T15:55:20.166Z",
+  "last_updated": "2026-12-19T16:11:54.515Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1415,14 +1415,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "content_hash": "1d24df391595d497fcefc67d7db2d30520ced8a17d3000ec16fe2d8f3837923b",
-      "verified_at": "2026-12-19T15:55:20.165Z",
+      "content_hash": "70ca3f8d94413c08a2d3dee958fce65a71ef0bb1fa7bf126858792b2ee02d2c0",
+      "verified_at": "2026-12-19T16:11:37.496Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T15:55:20.165Z"
+      "last_updated": "2026-12-19T16:11:37.496Z"
     },
     "NaiveAI/Naive-N0.5-Flash": {
       "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "e80a39f37b8e3a455abcde12a0636105d9bb98840e606150075b568997d76b82",
-      "verified_at": "2026-12-19T15:53:32.023Z",
+      "content_hash": "2c24048d127d6c6cb6c70bf97e2ab66726ef3196a04d37f1c538c3cc658b8052",
+      "verified_at": "2026-12-19T16:11:54.515Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T15:53:32.023Z"
+      "last_updated": "2026-12-19T16:11:54.515Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "e1d585549c5fe000f2620bef015cd9b061a89ff08e0604df1631ebd8d7872480",
-      "verified_at": "2026-12-19T15:53:25.695Z",
+      "content_hash": "36720a714daa1b0231a66f393076ba24ea0af4d212accc0ec5d65b9e2888f46d",
+      "verified_at": "2026-12-19T16:11:47.910Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T15:53:25.695Z"
+      "last_updated": "2026-12-19T16:11:47.910Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -18441,14 +18441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sceneview-sceneview",
-      "content_hash": "37ed5fd1b710f874191035dcb15e7b497322e95004b42d4d9a3f45054b05f57a",
-      "verified_at": "2026-12-19T15:53:21.877Z",
+      "content_hash": "5a3145090b7c4561aeaf7935a0e25a4042ec16f892a94411f0cccb0440b0361b",
+      "verified_at": "2026-12-19T16:11:45.371Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T15:53:21.877Z"
+      "last_updated": "2026-12-19T16:11:45.371Z"
     },
     "tencent/Qwen3.8-27B-DSpine-b16": {
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
@@ -22911,14 +22911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mahmud0808-teledrive",
-      "content_hash": "d32560b1168e874c5ba8d6b8fc73eb6ee8f85b041d1dc43e51856826cf4d5e2a",
-      "verified_at": "2026-12-19T15:53:16.537Z",
+      "content_hash": "bcb2eba0253e4cecbfca383b73e2bca990cfb581243600dac64aa1521fe738ab",
+      "verified_at": "2026-12-19T16:11:39.071Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T15:53:16.537Z"
+      "last_updated": "2026-12-19T16:11:39.071Z"
     }
   },
   "repos": {
