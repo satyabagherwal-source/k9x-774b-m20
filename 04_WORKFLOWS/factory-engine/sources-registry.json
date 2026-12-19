@@ -17,30 +17,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-19T17:27:32.644Z",
-    "lastVerified": "2026-12-19T17:27:32.644Z",
+    "lastChecked": "2026-12-19T18:25:41.659Z",
+    "lastVerified": "2026-12-19T18:25:41.659Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "0ba79b13e89de9c86cbf35d576717b30a84a396a55d65cbdb7c3b8dae2e18c1f",
+    "contentHash": "e83db7834db56cb3fe775a2bb862c8e2a2857ebe194b5bdbb01d151d48833ac1",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "9981c301"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T18:09:44.783Z",
-    "lastVerified": "2026-12-19T18:09:44.783Z",
+    "lastChecked": "2026-12-19T18:25:48.472Z",
+    "lastVerified": "2026-12-19T18:25:48.472Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1134,8 +1133,8 @@
     "officialUrl": "https://github.com/sharkdp/fd",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T00:50:11.802Z",
-    "lastVerified": "2026-12-18T00:50:11.802Z",
+    "lastChecked": "2026-12-19T18:25:21.696Z",
+    "lastVerified": "2026-12-19T18:25:21.696Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sharkdp-fd",
@@ -2148,8 +2147,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T09:36:35.114Z",
-    "lastVerified": "2026-12-19T09:36:35.114Z",
+    "lastChecked": "2026-12-19T18:25:31.654Z",
+    "lastVerified": "2026-12-19T18:25:31.654Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2487,9 +2486,9 @@
   "volcengine-minecontext": {
     "name": "MineContext",
     "officialUrl": "https://github.com/volcengine/MineContext",
-    "lastChecked": "2026-12-18T10:02:27.868Z",
+    "lastChecked": "2026-12-19T18:25:34.136Z",
     "revisionIdentifier": "171c7a9e",
-    "lastVerified": "2026-12-18T10:02:27.868Z"
+    "lastVerified": "2026-12-19T18:25:34.136Z"
   },
   "sharkdp-hyperfine": {
     "name": "hyperfine",
@@ -5984,12 +5983,12 @@
     "lastVerified": "2026-12-17T07:20:32.896Z"
   },
   "octodns-octodns": {
-    "name": "octodns/octodns",
+    "name": "octodns",
     "officialUrl": "https://github.com/octodns/octodns",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-18T13:54:42.177Z",
-    "lastVerified": "2026-12-18T13:54:42.177Z",
+    "lastChecked": "2026-12-19T18:25:29.370Z",
+    "lastVerified": "2026-12-19T18:25:29.370Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-octodns-octodns",
@@ -5998,7 +5997,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "96afb8bb"
   },
   "citusdata-citus": {
     "name": "citus",
@@ -6282,12 +6282,12 @@
     "officialUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T02:25:54.648Z",
-    "lastVerified": "2026-12-14T02:25:54.648Z",
+    "lastChecked": "2026-12-19T18:25:24.766Z",
+    "lastVerified": "2026-12-19T18:25:24.766Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
-    "contentHash": "29e0d173eecc86c65bf2bdb21aa825e0a8caa34b6a666252895f959f85f1d04b",
+    "contentHash": "8789559feaee1bda1081fdfe6e9240099a33089b6a7848051f9eee9b2bd50116",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -12729,12 +12729,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "nihildigit-piko": {
-    "name": "NihilDigit/piko",
+    "name": "piko",
     "officialUrl": "https://github.com/NihilDigit/piko",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-16T06:49:55.852Z",
-    "lastVerified": "2026-12-16T06:49:55.852Z",
+    "lastChecked": "2026-12-19T18:25:26.968Z",
+    "lastVerified": "2026-12-19T18:25:26.968Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nihildigit-piko",
@@ -12743,7 +12743,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a136658f"
   },
   "hf-lodestones-kromoss": {
     "name": "lodestones/Kromoss",

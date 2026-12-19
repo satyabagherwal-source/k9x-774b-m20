@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T18:09:49.505Z",
+  "last_updated": "2026-12-19T18:25:54.376Z",
   "total_verified_learnings": 9367,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38456,
+  "total_items": 38459,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "68f4063c6e3c11f430d1e6c8e2c59a71aaacd45935394a2ad6a3b451611a9288",
+      "content_hash": "59256cc94572f145ea1c8657f185c8c9dd5a4a27969e01d45befd9319dd97f04",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T17:27:37.839Z"
+      "persisted_at": "2026-12-19T18:25:54.376Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -222241,8 +222241,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "d968e51e",
-      "content_hash": "9034e4bfe6d88d9df56d6a7ef96b77006a1a7ea3360be2bab497161115c93276",
+      "source_version": "4d9003ad",
+      "content_hash": "e83db7834db56cb3fe775a2bb862c8e2a2857ebe194b5bdbb01d151d48833ac1",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -222405,6 +222405,11 @@
           "number": "EXISTING",
           "title": "bump the native group across 1 directory with 3 updates",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15022,
+          "title": "open the Computer pane when the agent makes a preview",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222412,7 +222417,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T23:03:30.210Z",
+      "verified_at": "2026-12-19T18:25:43.362Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222463,13 +222468,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
-      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "9981c301",
-      "content_hash": "9b1fa638d7e3abf9b8086e174d2105fd81ca8454a10b4e11894e53bc540ffc9f",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0fb64500535fc0693606063dd709e2a45d10228c07ee273258c71b5a94918e27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:55:51.654Z"
+      "persisted_at": "2026-12-19T18:25:51.692Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -238955,7 +238960,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
       "source_version": "hf-nomic-ai-nomic-embed-text-v1.5",
-      "content_hash": "29e0d173eecc86c65bf2bdb21aa825e0a8caa34b6a666252895f959f85f1d04b",
+      "content_hash": "8789559feaee1bda1081fdfe6e9240099a33089b6a7848051f9eee9b2bd50116",
       "dossier_path": "07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md",
       "promoted_rules": [],
@@ -238964,7 +238969,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T02:25:55.178Z",
+      "verified_at": "2026-12-19T18:25:25.477Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238981,9 +238986,9 @@
       "title": "Research & Knowledge Intelligence: nomic-ai/nomic-embed-text-v1.5 Core Invariants",
       "repository": "nomic-ai/nomic-embed-text-v1.5",
       "source_version": "hf-nomic-ai-nomic-embed-text-v1.5",
-      "content_hash": "fa8ddcb71fb9441fb6bdf6bf55b1c1641c94267e6258ac519b96d94e3fe3aef6",
+      "content_hash": "feafcc420957b38e5c18faa0e85901cb05da33633d35c5fe8b2a5d8bbd3849cb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T02:25:55.837Z"
+      "persisted_at": "2026-12-19T18:25:26.610Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core",
@@ -238993,9 +238998,9 @@
       "title": "Research & Knowledge Intelligence: hf-nomic-ai-nomic-embed-text-v1.5-learnings Core Invariants",
       "repository": "hf-nomic-ai-nomic-embed-text-v1.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcb31887c19168fbdb69a32135a71cc7d459975df0f02c3104fd080cf6813501",
+      "content_hash": "134e9661fb2737b565a57abd22678eb18f6899315f9e3ec2523db285917934bd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T02:26:07.656Z"
+      "persisted_at": "2026-12-19T18:25:49.309Z"
     },
     "learn-huggingface-google-gemma-4-26b-a4b-it": {
       "learning_id": "learn-huggingface-google-gemma-4-26b-a4b-it",
@@ -253593,10 +253598,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "9981c301",
-      "content_hash": "555190366c61c13edbb7e7c991eb773e8a1d8eecfd8a904831dd52822332fe76",
+      "source_version": "4d9003ad",
+      "content_hash": "8d08c5b6b4c4fd518040dfc2fa54a23dac0b7ce4e0c5623f9731047f4731f8a8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T00:55:51.260Z"
+      "persisted_at": "2026-12-19T18:25:45.014Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -297607,9 +297612,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "188b7e74400c377b9a287b7f56fb0a4210ec8317c4f6e5cf9d7a084320080f02",
+      "content_hash": "e82a5837f4f337cc8fa4df718e91e7188e9282a2aa40c7b4e898a8b54d68289b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T23:03:44.012Z"
+      "persisted_at": "2026-12-19T18:25:51.259Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -311656,9 +311661,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "01a910f2d3e53a11e88f9c6ae4c077d2e8e89853c29c0192f68940bc1d87e391",
+      "content_hash": "c30a85efd04b69f9279e31e29338098c6779fd2a898910bb25cb28cbdb4b84ee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T17:27:37.464Z"
+      "persisted_at": "2026-12-19T18:25:53.542Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -517823,13 +517828,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WVGN-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZSYU-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fe41c2c294fd3ab14016243491ca9635e517896864d1d2f2046094afb916b8c",
+      "content_hash": "99437cbdb9b28302677d949ff18cea2e07b40b18ab001b6084756291b9d96053",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T17:27:37.031Z"
+      "persisted_at": "2026-12-19T18:25:52.998Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -539803,6 +539808,44 @@
       "content_hash": "94f90d46dd6f18c5fd73c7aaa8cd883507f1b6e718359fa221d58e1adf9169e0",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T18:09:48.667Z"
+    },
+    "rule-15022": {
+      "learning_id": "rule-15022",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15022,
+      "title": "open the Computer pane when the agent makes a preview",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "4d9003ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T18:25:43.362Z"
+    },
+    "candidate_directive-open-the-computer-pane-when-the-agent-makes-a-preview": {
+      "item_id": "candidate_directive-open-the-computer-pane-when-the-agent-makes-a-preview",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZMEV-open-the-computer-pane-when-the-agent-makes-a-preview.md",
+      "title": "open the Computer pane when the agent makes a preview",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "4d9003ad",
+      "content_hash": "43a309eeb5466b8db3bd6261db22a6378631afacd875b9114c369207c282e9fb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T18:25:44.505Z"
+    },
+    "candidate_directive-ui-open-the-computer-pane-when-the-agent-makes-a-preview": {
+      "item_id": "candidate_directive-ui-open-the-computer-pane-when-the-agent-makes-a-preview",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZR7R-ui-open-the-computer-pane-when-the-agent-makes-a-preview.md",
+      "title": "ui): open the Computer pane when the agent makes a preview",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aff0d5592c46aef846526595900a76138fbdcc9f6644445630460c2ed28dd14e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T18:25:50.728Z"
     }
   },
   "ai-builder-brain": {

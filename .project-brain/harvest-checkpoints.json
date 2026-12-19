@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T18:09:40.519Z",
+  "last_updated": "2026-12-19T18:25:44.011Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1550,14 +1550,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
-      "content_hash": "29e0d173eecc86c65bf2bdb21aa825e0a8caa34b6a666252895f959f85f1d04b",
-      "verified_at": "2026-12-14T02:25:55.522Z",
+      "content_hash": "8789559feaee1bda1081fdfe6e9240099a33089b6a7848051f9eee9b2bd50116",
+      "verified_at": "2026-12-19T18:25:26.105Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T02:25:55.522Z"
+      "last_updated": "2026-12-19T18:25:26.105Z"
     },
     "google/gemma-4-26B-A4B-it": {
       "repository": "google/gemma-4-26B-A4B-it",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "0ba79b13e89de9c86cbf35d576717b30a84a396a55d65cbdb7c3b8dae2e18c1f",
-      "verified_at": "2026-12-19T00:55:50.419Z",
+      "content_hash": "e83db7834db56cb3fe775a2bb862c8e2a2857ebe194b5bdbb01d151d48833ac1",
+      "verified_at": "2026-12-19T18:25:44.010Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T00:55:50.419Z"
+      "last_updated": "2026-12-19T18:25:44.010Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",

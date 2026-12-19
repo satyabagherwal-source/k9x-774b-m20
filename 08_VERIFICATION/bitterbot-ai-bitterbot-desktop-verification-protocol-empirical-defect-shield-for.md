@@ -4,22 +4,22 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "9981c301",
+  "source_version": "4d9003ad",
   "license": "MIT",
-  "timestamp": "2026-12-19T00:55:50.843Z",
+  "timestamp": "2026-12-19T18:25:44.504Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `9981c301`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T00:55:50.843Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `4d9003ad`).  
+> **License**: MIT | **Timestamp**: `2026-12-19T18:25:44.504Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `9981c301`)
+- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `4d9003ad`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T00:55:48.490Z  
+> **Harvest Timestamp**: 2026-12-19T18:25:41.659Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1581,260 +1581,438 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9981c301` (2026-12-19)
-**Commit Message**: fix(agents): report actions only after their tool call, and do not run fresh scripts unasked (#461)
+### Incident Patch 1: `4d9003ad` (2026-12-19)
+**Commit Message**: fix(ui): open the Computer pane when the agent makes a preview (#466)
 
-* fix(agents): report actions only after their tool call, and do not run fresh scripts unasked
+Since 5fd9914e a create_artifact call only recorded the preview and nothing
+opened the pane, so the agent said the preview was visible and nothing showed.
+A reply loaded from history replaced the chip with an inert source card, which
+left no way to open the preview at all.
 
-The agent could say it had updated the preview in a turn with no tool call
-(#458), and could run a script it had just written without being asked (#442).
-
-- Two Tool Call Style rules in the system prompt, in every prompt mode.
-- create_artifact says that reusing an identifier replaces the preview, and
-  reports updated: true with an "updated" message when it does.
-- Cached-half prompt budget moves from 9,150 to 9,300 tokens for the two rules.
-
-Refs #442, #458
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* fix(agents): keep the create_artifact description inside the hot-set token budget
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
----------
+- A successful create_artifact result, or an artifact event, opens the pane on
+  that preview. Other tool calls still leave it closed.
+- A history turn keeps its recorded source card and gains an Open preview chip.
+- Chips and the tool view use the id the gateway stores the preview under, and
+  register a preview the page never saw being made before opening it.
 
 Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `docs/concepts/system-prompt.md` (modified, +2/-2)
+**File**: `desktop/renderer/src/components/chat/ArtifactChip.tsx` (modified, +31/-5)
 ```diff
-@@ -33,7 +33,7 @@ blank-line runs collapsed) so cosmetic differences can never bust the cache.
- 1. Identity line: `You are Bitterbot` (or `You are <name>, a Bitterbot agent` when `identity.name` is set), a personal agent on the owner's machine with memory, idle consolidation and a mood; its voice and values are in `GENOME.md` and who it has become is in its Phenotype. It says Bitterbot is not a model; the model is named in the Runtime section below the boundary.
-    The voice comes last in the cached half (item 12).
- 2. **Tooling**: one sorted line of tool _names_ only (`Tools: a2a_status, exec, ...`). No prose summaries: descriptions already ship in the `tools` parameter and a recap in the prompt is pure inflation.
--3. **Tool Call Style**, **Work Planning**, **Workflow Management** (including the plan thrash guard: simplify after three plan updates without a finished task; mark a task done only with evidence), **Facts and Sources** (never state what a file, page or output says without reading it in this conversation; extract numbers with a tool; keep verified apart from remembered; with a web tool in full mode, also search before fetching, cross-check, check dates and cite with links). Facts and Sources keeps its data-integrity rule in minimal mode.
-+3. **Tool Call Style** (including two honesty rules: say something was created, updated, sent, saved or run only if its tool call succeeded in that turn, and do not run a freshly written script unless asked or needed, with a go-ahead before it deletes or overwrites the user's files), **Work Planning**, **Workflow Management** (including the plan thrash guard: simplify after three plan updates without a finished task; mark a task done only with evidence), **Facts and Sources** (never state what a file, page or output says without reading it in this conversation; extract numbers with a tool; keep verified apart from remembered; with a web tool in full mode, also search before fetching, cross-check, check dates and cite with links). Facts and Sources keeps its data-integrity rule in minimal mode.
- 4. **Safety**: short guardrail reminders (enforced at runtime by tool policy, exec approvals and sandboxing).
- 5. **Agent Wallet** (when the `wallet` tool is present), **Bitterbot CLI Quick Reference**.
- 6. **Skills (mandatory)**: the `<available_skills>` index, compacted to name + one short line per skill and capped at ~1k tokens (descriptions step down 160 -> 80 -> 40 chars, then names only; skills are never dropped). Skills whose file sits at `<root>/<name>/SKILL.md` under the dominant root (the bundled dir on a stock install) share one `Default location:` line instead of a ~70-char `<location>` each. The PLAN-13 P2P trust notice, when present, is compacted to its operative rule (~110 tokens) and the skills preamble sentences that the Skills rules restate are dropped. Bodies load on demand with `read`.
-@@ -49,7 +49,7 @@ Also above the boundary: **Canonical Facts** (`- [key] value` lines sorted by ke
+@@ -1,10 +1,29 @@
+ import { Code, Image, BarChart3, GitBranch, FileCode } from "lucide-react";
+ import { useCallback } from "react";
+-import { useArtifactStore, type Artifact } from "../../stores/artifact-store";
++import { useArtifactStore, type ArtifactType } from "../../stores/artifact-store";
+ import { useUIStore } from "../../stores/ui-store";
  
- ### Token budget for the stable half
+ interface ArtifactChipProps {
+   artifactId: string;
++  /**
++   * What to show for a preview this page never saw being made, such as a turn
++   * loaded from history. Without it the chip renders only for known previews.
++   */
++  fallback?: { type: ArtifactType; title: string };
++  /** Text in place of the title, e.g. "Open preview". */
++  label?: string;
++}
++
++/** The id the gateway stores a preview under: the tool applies the same rule. */
++export function artifactIdFor(identifier: string): string {
++  return identifier.replace(/[^a-zA-Z0-9_-]/g, "_");
++}
++
++const ARTIFACT_TYPES: readonly ArtifactType[] = ["react", "html", "svg", "mermaid", "javascript"];
++
++/** A recorded tool argument as an artifact type; anything else renders as html. */
++export function artifactTypeOf(value: unknown): ArtifactType {
++  return ARTIFACT_TYPES.find((type) => type === value) ?? "html";
+ }
  
--The cached half is the dominant per-turn cost on cold starts, so it has a budget: **9,150 tokens** (9,000 before the GENOME.md Temperament section and the Voice block) (estimated as chars / 2.7, which tracked Anthropic's `count_tokens` at 40,942 chars = 15,220 tokens on the live node, 2026-09-20). `system-prompt-cache-boundary.test.ts` renders a production-shaped prompt (stock GENOME/PROTOCOLS/TOOLS/MEMORY templates, 24 bundled skills, a 26-fact canonical block, wallet + circles + every memory tool) and asserts the estimate stays under the budget, that the memory index stays under 600 tokens, and that no `#`/`##`/`###` heading appears twice.
-+The cached half is the dominant per-turn cost on cold starts, so it has a budget: **9,300 tokens** (9,000 before the GENOME.md Temperament section and the Voice block, 9,150 before the two Tool Call Style honesty rules) (estimated as chars / 2.7, which tracked Anthropic's `count_tokens` at 40,942 chars = 15,220 tokens on the live node, 2026-09-20). `system-prompt-cache-boundary.test.ts` renders a production-shaped prompt (stock GENOME/PROTOCOLS/TOOLS/MEMORY templates, 24 bundled skills, a 26-fact canonical block, wallet + circles + every memory tool) and asserts the estimate stays under the budget, that the memory index stays under 600 tokens, and that no `#`/`##`/`###` heading appears twice.
+ function getArtifactIcon(type: string) {
+@@ -26,15 +45,21 @@ function getArtifactIcon(type: string) {
+  * Inline chip displayed in chat messages when an artifact is created or updated.
+  * Clicking it opens the artifact in the right panel.
+  */
+-export function ArtifactChip({ artifactId }: ArtifactChipProps) {
+-  const artifact = useArtifactStore((s) => s.artifacts.get(artifactId));
++export function ArtifactChip({ artifactId, fallback, label }: ArtifactChipProps) {
++  const known = useArtifactStore((s) => s.artifacts.get(artifactId));
++  const upsertArtifact = useArtifactStore((s) => s.upsertArtifact);
+   const openArtifact = useArtifactStore((s) => s.openArtifact);
+   const setToolPanelOpen = useUIStore((s) => s.setToolPanelOpen);
++  const artifact = known ?? fallback;
  
- The prompt's own text (everything before Project Context) is about 5,100 estimated tokens on the live node; the rest is the workspace files, of which `MEMORY.md` (about 3,100 tokens for the live dream-written file) is the largest. `MEMORY.md` is capped at 200 lines / 25 KB with a constant `(truncated, use memory tools)` line (`WORKING_MEMORY_MAX_LINES` / `WORKING_MEMORY_MAX_CHARS` in `src/agents/bootstrap-files.ts`).
+   const handleClick = useCallback(() => {
++    if (!known && fallback) {
++      const now = Date.now();
++      upsertArtifact({ id: artifactId, ...fallback, version: 1, createdAt: now, updatedAt: now });
++    }
+     openArtifact(artifactId);
+     setToolPanelOpen(true);
+-  }, [artifactId, openArtifact, setToolPanelOpen]);
++  }, [artifactId, known, fallback, upsertArtifact, openArtifact, setToolPanelOpen]);
  
+   if (!artifact) return null;
+ 
+@@ -44,10 +69,11 @@ export function ArtifactChip({ artifactId }: ArtifactChipProps) {
+     <button
+       type="button"
+       onClick={handleClick}
++      title={label ? `${label}: ${artifact.title}` : undefined}
+       className="inline-flex h-7 max-w-full items-center gap-1.5 rounded-md border border-line px-2 text-xs text-ink-secondary transition-colors hover:bg-hover hover:text-ink"
+     >
+       <Icon className="size-3.5 shrink-0" strokeWidth={1.75} />
+-      <span className="max-w-[200px] truncate font-medium">{artifact.title}</span>
++      <span className="max-w-[200px] truncate font-medium">{label ?? artifact.title}</span>
+       <span className="text-ink-muted">{artifact.type}</span>
+     </button>
+   );
+```
+
+**File**: `desktop/renderer/src/components/chat/ChatView.events.test.tsx` (modified, +70/-1)
+```diff
+@@ -35,7 +35,7 @@ beforeEach(() => {
+   });
+   useChatStore.setState({ sessionKey: "main", activeRun: null, toolCalls: [], messages: [] });
+   useCoworkStore.getState().clearTasks();
+-  useArtifactStore.setState({ artifacts: new Map() });
++  useArtifactStore.setState({ artifacts: new Map(), activeArtifactId: null, panelMode: "tools" });
+   useUIStore.setState({ toolPanelOpen: false });
+ });
+ afterEach(cleanup);
+@@ -101,3 +101,72 @@ it("does not let late history or events from the old chat overwrite the new sele
+   expect(useChatStore.getState().messages).toHaveLength(0);
+   expect(useCoworkStore.getState().tasks.size).toBe(0);
+ });
++
++it("opens the Computer pane on a preview the agent just made, and stays closed for other tools", async () => {
++  render(<ChatView />);
++  await act(async () => {});
++  const own = { runId: "own", sessionKey: "agent:main:main", ts: 100, seq: 1 };
++  emit("agent", { ...own, stream: "lifecycle", data: { phase: "start" } });
++  emit("agent", {
++    ...own,
++    stream: "tool",
++    data: { phase: "start", toolCallId: "t1", name: "exec" },
++  });
++  emit("agent", {
++    ...own,
++    stream: "tool",
++    data: { phase: "result", toolCallId: "t1", name: "exec", result: "ok" },
++  });
++  expect(useUIStore.getState().toolPanelOpen).toBe(false);
++
++  emit("agent", {
++    ...own,
++    stream: "tool",
++    data: { phase: "start", toolCallId: "t2", name: "create_artifact" },
++  });
++  expect(useUIStore.getState().toolPanelOpen).toBe(false);
++  emit("agent", {
++    ...own,
++    stream: "tool",
++    data: {
++      phase: "result",
++      toolCallId: "t2",
++      name: "create_artifact",
++      result: JSON.stringify({
++        ok: true,
++        artifactId: "galaxy",
++        type: "html",
++        title: "Spiral Galaxy",
++      }),
++    },
++  });
++  expect(useArtifactStore.getState().artifacts.get("galaxy")?.title).toBe("Spiral Galaxy");
++  expect(useArtifactStore.getState().activeArtifactId).toBe("galaxy");
++  expect(useArtifactStore.getState().panelMode).toBe("artifact");
++  expect(useUIStore.getState().toolPanelOpen).toBe(true);
++});
++
++it("does not open the pane when the preview tool failed", async () => {
++  render(<ChatView />);
++  await act(async () => {});
++  const own = { runId: "own", sessionKey: "agent:main:main", ts: 100, seq: 1 };
++  emit("agent", { ...own, stream: "lifecycle", data: { phase: "start" } });
++  emit("agent", {
++    ...own,
++    stream: "tool",
++    data: { phase: "start", toolCallId: "t1", name: "create_artifact" },
++  });
++  emit("agent", {
++    ...own,
++    stream: "tool",
++    data: {
++      phase: "result",
++      toolCallId: "t1",
++      name: "create_artifact",
++      result: "boom",
++      isError: true,
++    },
++  });
++  expect(useArtifactStore.getState().artifacts.size).toBe(0);
++  expect(useUIStore.getState().toolPanelOpen).toBe(false);
++});
+```
+
+**File**: `desktop/renderer/src/components/chat/ChatView.tsx` (modified, +11/-0)
+```diff
+@@ -28,6 +28,15 @@ import { MessageList } from "./MessageList";
+ import { ReviewRequests } from "./ReviewRequests";
+ 
+ const ARTIFACT_TOOL_NAMES = new Set(["create_artifact", "create-artifact"]);
++
++/**
++ * A preview the agent just made is the point of the turn, so it opens the
++ * Computer pane on that preview. Other tool calls stay quiet.
++ */
++function showArtifact(artifactId: string) {
++  useArtifactStore.getState().openArtifact(artifactId);
++  useUIStore.getState().setToolPanelOpen(true);
++}
+ export function ChatView() {
+   const { acceptsEvent, canonical } = useChatScope();
+   const client = useGatewayStore((s) => s.client);
+@@ -234,6 +243,7 @@ export function ChatView() {
+                 createdAt: Date.now(),
+                 updatedAt: Date.now(),
+               });
++              showArtifact(artifactId);
+             }
+           }
+           break;
+@@ -265,6 +275,7 @@ export function ChatView() {
+         createdAt: Date.now(),
+         updatedAt: Date.now(),
+       });
++      showArtifact(artifactId);
+     },
+     [acceptsEvent, upsertArtifact],
+   );
+```
+
+**File**: `desktop/renderer/src/components/chat/MessageBubble.artifact.test.tsx` (added, +77/-0)
+```diff
+@@ -0,0 +1,77 @@
++import { cleanup, render, screen } from "@testing-library/react";
++import userEvent from "@testing-library/user-event";
++import { afterEach, beforeEach, describe, expect, it } from "vitest";
++import { useArtifactStore } from "../../stores/artifact-store";
++import type { ChatMessage } from "../../stores/chat-store";
++import { useUIStore } from "../../stores/ui-store";
++import { MessageBubble } from "./MessageBubble";
++
++const galaxyCall = {
++  id: "t1",
++  name: "create_artifact",
++  args: {
++    type: "html",
++    title: "Spiral Galaxy",
++    identifier: "galaxy",
++    content: "<canvas></canvas>",
++  },
++  isSuccess: true,
++};
++
++const reply = (id: string, toolCalls = [galaxyCall]): ChatMessage => ({
++  id,
++  role: "assistant",
++  content: "Done. The spiral galaxy is in the preview.",
++  timestamp: 0,
++  toolCalls,
++});
++
++beforeEach(() => {
++  useArtifactStore.setState({ artifacts: new Map(), activeArtifactId: null, panelMode: "tools" });
++  useUIStore.setState({ toolPanelOpen: false });
++});
++afterEach(cleanup);
++
++describe("preview tool call in a reply", () => {
++  it("keeps the recorded source and offers the preview on a turn loaded from history", async () => {
++    render(<MessageBubble message={reply("hist-3")} />);
++
++    expect(screen.getByText("Spiral Galaxy (source).txt")).toBeTruthy();
++    await userEvent.setup().click(screen.getByRole("button", { name: /Open preview/ }));
++
++    const artifacts = useArtifactStore.getState();
++    expect(artifacts.activeArtifactId).toBe("galaxy");
++    expect(artifacts.panelMode).toBe("artifact");
++    expect(artifacts.artifacts.get("galaxy")).toMatchObject({
++      type: "html",
++      title: "Spiral Galaxy",
++    });
++    expect(useUIStore.getState().toolPanelOpen).toBe(true);
++  });
++
++  it("offers no preview for a history turn whose preview call failed", () => {
++    render(<MessageBubble message={reply("hist-3", [{ ...galaxyCall, isSuccess: false }])} />);
++
++    expect(screen.getByText("Spiral Galaxy (source).txt")).toBeTruthy();
++    expect(screen.queryByRole("button", { name: /Open preview/ })).toBeNull();
++  });
++
++  it("opens the preview from the chip on a live turn, under the id the gateway stored", async () => {
++    const now = Date.now();
++    useArtifactStore.getState().upsertArtifact({
++      id: "my_galaxy",
++      type: "html",
++      title: "Spiral Galaxy",
++      version: 1,
++      createdAt: now,
++      updatedAt: now,
++    });
++    const call = { ...galaxyCall, args: { ...galaxyCall.args, identifier: "my galaxy" } };
++    render(<MessageBubble message={reply("m7", [call])} />);
++
++    await userEvent.setup().click(screen.getByRole("button", { name: /Spiral Galaxy/ }));
++
++    expect(useArtifactStore.getState().activeArtifactId).toBe("my_galaxy");
++    expect(useUIStore.getState().toolPanelOpen).toBe(true);
++  });
++});
+```
+
+**File**: `desktop/renderer/src/components/chat/MessageBubble.tsx` (modified, +17/-9)
+```diff
+@@ -11,7 +11,7 @@ import {
+   Trophy,
+   Wrench,
+ } from "lucide-react";
+-import { memo, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
++import { Fragment, memo, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+ import { splitDocuments } from "../../lib/documents";
+ import { formatCost, formatTokens } from "../../lib/format";
+ import { memorySources } from "../../lib/memory-sources";
+@@ -21,7 +21,7 @@ import { useUIStore } from "../../stores/ui-store";
+ import { Dialog, DialogTitle, DialogDescription, DialogContent } from "../ui/dialog";
+ import { Markdown } from "../ui/markdown";
+ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+-import { ArtifactChip } from "./ArtifactChip";
++import { ArtifactChip, artifactIdFor, artifactTypeOf } from "./ArtifactChip";
+ import { DocumentCard } from "./DocumentCard";
+ import { MemorySources } from "./MemorySources";
+ 
+@@ -255,23 +255,31 @@ export const MessageBubble = memo(function MessageBubble({
+             if (isArtifactTool) {
+               const args = tc.args as Record<string, unknown> | undefined;
+               const identifier = typeof args?.identifier === "string" ? args.identifier : "";
++              const artifactId = artifactIdFor(identifier);
+               // A mutable live URL can point at a newer version. Show the
+-              // recorded source as inert text for historical turns.
++              // recorded source as inert text for historical turns, next to a
++              // chip that opens the preview as it is now.
+               if (
+                 message.id.startsWith("hist-") &&
+                 typeof args?.content === "string" &&
+                 args.content
+               ) {
+                 const name = typeof args.title === "string" ? args.title : "Artifact";
+                 return (
+-                  <DocumentCard
+-                    key={tc.id ?? i}
+-                    doc={{ name: name + " (source).txt", text: args.content }}
+-                  />
++                  <Fragment key={tc.id ?? i}>
++                    <DocumentCard doc={{ name: name + " (source).txt", text: args.content }} />
++                    {artifactId && tc.isSuccess !== false && (
++                      <ArtifactChip
++                        artifactId={artifactId}
++                        label="Open preview"
++                        fallback={{ type: artifactTypeOf(args.type), title: name }}
++                      />
++                    )}
++                  </Fragment>
+                 );
+               }
+-              if (identifier && !message.id.startsWith("hist-")) {
+-                return <ArtifactChip key={tc.id ?? i} artifactId={identifier} />;
++              if (artifactId && !message.id.startsWith("hist-")) {
++                return <ArtifactChip key={tc.id ?? i} artifactId={artifactId} />;
+               }
+             }
+ 
+```
+
+**File**: `desktop/renderer/src/components/chat/tool-views/ArtifactToolView.tsx` (modified, +17/-2)
+```diff
+@@ -2,6 +2,7 @@ import { Code, ExternalLink } from "lucide-react";
+ import { useCallback } from "react";
+ import { useArtifactStore } from "../../../stores/artifact-store";
+ import { useUIStore } from "../../../stores/ui-store";
++import { artifactIdFor, artifactTypeOf } from "../ArtifactChip";
+ import type { ToolViewProps } from "./ToolViewRegistry";
+ 
+ /**
+@@ -15,16 +16,30 @@ export function ArtifactToolView({ toolCall }: ToolViewProps) {
+   const args = toolCall.args as Record<string, unknown> | undefined;
+   const title = typeof args?.title === "string" ? args.title : "Artifact";
+   const type = typeof args?.type === "string" ? args.type : "html";
+-  const identifier = typeof args?.identifier === "string" ? args.identifier : "";
++  const identifier = artifactIdFor(typeof args?.identifier === "string" ? args.identifier : "");
+ 
+   const isRunning = toolCall.status === "running";
+ 
+   const handleOpenArtifact = useCallback(() => {
+     if (identifier) {
++      // A call loaded from history was never put in the store; the pane shows
++      // nothing for an id it does not know.
++      const store = useArtifactStore.getState();
++      if (!store.artifacts.has(identifier)) {
++        const now = Date.now();
++        store.upsertArtifact({
++          id: identifier,
++          type: artifactTypeOf(type),
++          title,
++          version: 1,
++          createdAt: now,
++          updatedAt: now,
++        });
++      }
+       openArtifact(identifier);
+       setToolPanelOpen(true);
+     }
+-  }, [identifier, openArtifact, setToolPanelOpen]);
++  }, [identifier, type, title, openArtifact, setToolPanelOpen]);
+ 
+   return (
+     <div className="flex flex-col h-full">
 ```
 
 **File**: `docs/tools/index.md` (modified, +2/-0)
 ```diff
-@@ -212,6 +212,8 @@ Every tool the agent can be given, with where it is documented. Which ones a giv
- | `network_status`                                                                                                                                                                                                                                       | P2P network status                                                                                                                             | [core systems](/network/core-systems)                                                        |
- | `mcp__<server>__<tool>`                                                                                                                                                                                                                                | Tools from connected MCP servers                                                                                                               | [connectors](/tools/connectors)                                                              |
+@@ -214,6 +214,8 @@ Every tool the agent can be given, with where it is documented. Which ones a giv
  
-+`create_artifact` replaces a preview when it is called again with the same identifier, and its result says `updated: true`. A new identifier adds another preview. The side panel changes only when the tool runs, so a reply that describes a new version without calling the tool has not changed what the person sees.
+ `create_artifact` replaces a preview when it is called again with the same identifier, and its result says `updated: true`. A new identifier adds another preview. The side panel changes only when the tool runs, so a reply that describes a new version without calling the tool has not changed what the person sees.
+ 
++In the Control UI a preview opens in the Computer pane as soon as the tool succeeds. A reply loaded from history shows the source that turn recorded, as plain text, with an **Open preview** chip beside it that opens the preview as it is now, which may be a later version.
 +
  ## Owner-only tools
  
  These are given to the agent only when the owner is the one talking. A group member, an approved contact or any other non-owner sender never gets them, whatever the tool policy says:
 ```
 
-**File**: `src/agents/system-prompt-cache-boundary.test.ts` (modified, +4/-2)
+**File**: `docs/web/control-ui.md` (modified, +1/-1)
 ```diff
-@@ -35,9 +35,11 @@ const estimateTokens = (text: string): number => Math.round(text.length / 2.7);
- /**
-  * 9,000 until the base personality: the GENOME.md Temperament section (owner-
-  * approved text, ~330 tokens) and the level's Voice block with its example
-- * lines sit in the cached half, so the budget moved by 150.
-+ * lines sit in the cached half, so the budget moved by 150. It moved by another
-+ * 150 for the two Tool Call Style rules on reporting actions honestly and not
-+ * running a freshly written script unasked (issues #442 and #458).
-  */
--export const STABLE_HALF_TOKEN_BUDGET = 9_150;
-+export const STABLE_HALF_TOKEN_BUDGET = 9_300;
- 
- /**
-  * Production-shaped fixture: a stock install's GENOME/PROTOCOLS/TOOLS/MEMORY
-```
-
-**File**: `src/agents/system-prompt.honest-actions.test.ts` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
-+import { describe, expect, it } from "vitest";
-+import { buildAgentSystemPrompt } from "./system-prompt.js";
-+
-+const PARAMS = { workspaceDir: "/tmp/workspace" };
-+
-+describe("buildAgentSystemPrompt: honest action reports", () => {
-+  for (const promptMode of ["full", "minimal"] as const) {
-+    it(`tells the agent to report an action only after its tool call succeeded (${promptMode})`, () => {
-+      const prompt = buildAgentSystemPrompt({ ...PARAMS, promptMode });
-+
-+      expect(prompt).toContain(
-+        "Say you created, updated, sent, saved or ran something only if its tool call succeeded this turn.",
-+      );
-+      expect(prompt).toContain("Text only in your reply is not in the preview, a file or sent");
-+    });
-+
-+    it(`tells the agent that writing a script is not a request to run it (${promptMode})`, () => {
-+      const prompt = buildAgentSystemPrompt({ ...PARAMS, promptMode });
-+
-+      expect(prompt).toContain("Writing a script is not a request to run it");
-+      expect(prompt).toContain("get a go-ahead before it deletes or overwrites the user's files");
-+    });
-+  }
-+
-+  it("keeps both rules under Tool Call Style", () => {
-+    const prompt = buildAgentSystemPrompt(PARAMS);
-+    const style = prompt.indexOf("## Tool Call Style");
-+    const next = prompt.indexOf("## Work Planning");
-+
-+    expect(style).toBeGreaterThan(-1);
-+    expect(prompt.indexOf("Say you created, updated")).toBeGreaterThan(style);
-+    expect(prompt.indexOf("Writing a script is not")).toBeLessThan(next);
-+  });
-+});
-```
-
-**File**: `src/agents/system-prompt.ts` (modified, +2/-0)
-```diff
-@@ -692,6 +692,8 @@ export function buildAgentSystemPrompt(params: {
-     "",
-     "## Tool Call Style",
-     "Do not narrate routine, low-risk tool calls; narrate only when it helps (multi-step work, hard problems, sensitive actions such as deletions, or when asked), briefly and in plain language.",
-+    "Say you created, updated, sent, saved or ran something only if its tool call succeeded this turn. Text only in your reply is not in the preview, a file or sent; call the tool again to change those.",
-+    "Writing a script is not a request to run it: run it only if asked or the task needs its result, and get a go-ahead before it deletes or overwrites the user's files unless they asked for that.",
-     "",
-     "## Work Planning",
-     "For complex or multi-step tasks, create a brief structured plan before starting; simple tasks don't need one. For research (web searches, scraping, data gathering) narrate what you're looking for, share key findings as you go, and summarize before acting.",
-```
-
-**File**: `src/agents/tools/artifact-tool.test.ts` (added, +76/-0)
-```diff
-@@ -0,0 +1,76 @@
-+import fs from "node:fs/promises";
-+import os from "node:os";
-+import path from "node:path";
-+import { afterEach, beforeEach, describe, expect, it } from "vitest";
-+import { createArtifactTool } from "./artifact-tool.js";
-+
-+type ArtifactResult = { ok: boolean; artifactId: string; updated: boolean; message: string };
-+
-+describe("create_artifact", () => {
-+  let stateDir: string;
-+  let previous: string | undefined;
-+
-+  beforeEach(async () => {
-+    stateDir = await fs.mkdtemp(path.join(os.tmpdir(), "bb-artifact-"));
-+    previous = process.env.BITTERBOT_STATE_DIR;
-+    process.env.BITTERBOT_STATE_DIR = stateDir;
-+  });
-+
-+  afterEach(async () => {
-+    if (previous === undefined) {
-+      delete process.env.BITTERBOT_STATE_DIR;
-+    } else {
-+      process.env.BITTERBOT_STATE_DIR = previous;
-+    }
-+    await fs.rm(stateDir, { recursive: true, force: true });
-+  });
-+
-+  async function run(identifier: string, content: string): Promise<ArtifactResult> {
-+    const result = await createArtifactTool().execute("call-1", {
-+      type: "html",
-+      title: "Handoff card",
-+      content,
-+      identifier,
-+    });
-+    return result.details as ArtifactResult;
-+  }
-+
-+  const fileFor = (id: string) => path.join(stateDir, "canvas", "artifacts", `${id}.html`);
-+
-+  it("says in its description that the same identifier replaces the preview", () => {
-+    const description = createArtifactTool().description;
-+
-+    expect(description).toContain("Create or update");
-+    expect(description).toContain("Reusing an identifier replaces that preview");
-+    expect(description).toContain("the preview changes only when this tool is called");
-+  });
-+
-+  it("reports a first write as created", async () => {
-+    const details = await run("handoff", "<p>two cards</p>");
-+
-+    expect(details.ok).toBe(true);
-+    expect(details.updated).toBe(false);
-+    expect(details.message).toContain("created successfully");
-+    expect(await fs.readFile(fileFor("handoff"), "utf8")).toContain("two cards");
-+  });
-+
-+  it("reports a second write to the same identifier as an update and replaces the content", async () => {
-+    await run("handoff", "<p>two cards</p>");
-+    const details = await run("handoff", "<p>one line</p>");
-+
-+    expect(details.updated).toBe(true);
-+    expect(details.message).toContain("updated");
-+    expect(details.message).not.toContain("created successfully");
-+    const html = await fs.readFile(fileFor("handoff"), "utf8");
-+    expect(html).toContain("one line");
-+    expect(html).not.toContain("two cards");
-+  });
-+
-+  it("treats a different identifier as a new preview", async () => {
-+    await run("handoff", "<p>two cards</p>");
-+    const details = await run("handoff-one-line", "<p>one line</p>");
-+
-+    expect(details.updated).toBe(false);
-+    expect(await fs.readFile(fileFor("handoff"), "utf8")).toContain("two cards");
-+  });
-+});
-```
-
-**File**: `src/agents/tools/artifact-tool.ts` (modified, +9/-2)
-```diff
-@@ -201,7 +201,7 @@ export function createArtifactTool(): AnyAgentTool {
-     label: "Artifact",
-     name: "create_artifact",
-     description:
--      "Create an interactive artifact (React component, HTML page, SVG graphic, Mermaid diagram, or JavaScript app) that will be rendered in a sandboxed preview panel. Use this when the user asks for interactive demos, visualizations, charts, games, calculators, or any visual/interactive content.",
-+      "Create or update an interactive artifact (React, HTML, SVG, Mermaid or JavaScript) rendered in a sandboxed preview panel. Use for demos, visualizations, charts, games, calculators or any visual/interactive content. Reusing an identifier replaces that preview; the preview changes only when this tool is called.",
-     parameters: ArtifactToolSchema,
-     execute: async (toolCallId, args) => {
-       const params = args as Record<string, unknown>;
-@@ -217,14 +217,21 @@ export function createArtifactTool(): AnyAgentTool {
-       const filePath = path.join(artifactsDir, `${safeId}.html`);
-       const html = wrapArtifactContent(type, title, content);
- 
-+      const updated = await fs
-+        .access(filePath)
-+        .then(() => true)
-+        .catch(() => false);
-       await fs.writeFile(filePath, html, "utf8");
- 
-       return jsonResult({
-         ok: true,
-         artifactId: safeId,
-         type,
-         title,
--        message: `Artifact "${title}" created successfully. It is now visible in the Artifact panel.`,
-+        updated,
-+        message: updated
-+          ? `Artifact "${title}" updated. The Artifact panel now shows this version in place of the earlier one.`
-+          : `Artifact "${title}" created successfully. It is now visible in the Artifact panel.`,
-       });
-     },
-   };
+@@ -128,7 +128,7 @@ exact values or open the file card to download the data.
+ - Pending approvals (spend, posts, new contacts, connector changes, shell commands, browser handoffs) appear as cards just above the composer. If the gateway connection drops mid-conversation, a banner there says so; the draft stays editable and Send waits for the connection.
+ - Models & Keys panel (Settings group): change the node default model (`models.setDefault`, applies next turn, no restart), see per-provider credential status including which source wins (profile vs env var vs config) and cooldown warnings (`models.auth.list`), test a key live before saving (`models.auth.test`), and add/rotate/delete keys (`models.auth.set`, `models.auth.delete`). Secrets are write-only: the UI never receives stored key material back.
+ - Stream tool calls + live tool output cards in Chat (agent events)
+-- Side panel ("Computer", opened from the chat header or automatically when a tool runs; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`.
++- Side panel ("Computer", opened from the chat header, or automatically on the preview when the agent makes or updates one with `create_artifact`; other tool calls do not open it; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`.
+ - Channels: WhatsApp/Telegram/Discord/Slack/Signal status + QR login + per-channel config (`channels.status`, `web.login.*`, `config.patch`)
+ - Channels on/off mid-session (`channels.update`): each account row has an enable/disable switch; the gateway flips the config flag and stops/starts just that account in-process - no gateway restart, other channels untouched. Channels the gateway host cannot run (wrong OS, missing binary like signal-cli) render greyed with the reason ("Requires a darwin gateway host...") via the `channelCapabilities` block in `channels.status`. Note the capability check reflects the GATEWAY host's OS, not the machine running the browser.
+ - Bundled channels (Telegram, WhatsApp, Discord, Slack, Signal, Email, X) appear on the Channels tab out of the box, even on a fresh node with nothing configured - registration is boot-time only and nothing connects until credentials exist and the account is enabled. Set `plugins.entries.<id>.enabled=false` to hide one. Twitch is bundled but opt-in (`plugins.entries.twitch.enabled=true`).
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #466** (2026-12-19): fix(ui): open the Computer pane when the agent makes a preview (@VGIL77)
 - **PR #461** (2026-12-19): fix(agents): report actions only after their tool call, and do not run fresh scripts unasked (@VGIL77)
 - **PR #460** (2026-12-18): fix(deps): patch tar, markdown-it, body-parser, form-data and vitest advisories (@VGIL77)
 - **PR #459** (2026-12-18): chore(deps): bump the native group across 1 directory with 3 updates (@dependabot[bot])
 - **PR #457** (2026-12-18): Separate P2P network health from compute jobs, access and batches (@VGIL77)
 - **PR #456** (2026-12-18): chore(deps): bump the npm-minor-patch group with 37 updates (@dependabot[bot])
-- **PR #455** (closed): chore(deps): bump the native group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -1854,33 +2032,60 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. agents): report actions only after their tool call, and do not run fresh scripts
+## X. ui): open the Computer pane when the agent makes a preview
 
 **RULE**:
-When implementing operations in `docs/concepts/system-prompt.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/renderer/src/components/chat/ArtifactChip.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9981c301`: agents): report actions only after their tool call, and do not run fresh scripts unasked. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d9003ad`: ui): open the Computer pane when the agent makes a preview. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/concepts/system-prompt.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/chat/ArtifactChip.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-3. **Tool Call Style** (including two honesty rules: say something was created, updated, sent, saved or run only if its tool call succeeded in that turn, and do not run a freshly written script unless asked or needed, with a go-ahead before it deletes or overwrites the user's files), **Work Planning**, **Workflow Management** (including the plan thrash guard: simplify after three plan updates without a finished task; mark a task done only with evidence), **Facts and Sources** (never state what a file, page or output says without reading it in this conversation; extract numbers with a tool; keep verified apart from remembered; with a web tool in full mode, also search before fetching, cross-check, check dates and cite with links). Facts and Sources keeps its data-integrity rule in minimal mode.
-The cached half is the dominant per-turn cost on cold starts, so it has a budget: **9,300 tokens** (9,000 before the GENOME.md Temperament section and the Voice block, 9,150 before the two Tool Call Style honesty rules) (estimated as chars / 2.7, which tracked Anthropic's `count_tokens` at 40,942 chars = 15,220 tokens on the live node, 2026-09-20). `system-prompt-cache-boundary.test.ts` rende
+import { useArtifactStore, type ArtifactType } from "../../stores/artifact-store";
+  /**
+   * What to show for a preview this page never saw being made, such as a turn
+   * loaded from history. Without it the chip renders only for known previews.
+   */
+  fallback?: { type: ArtifactType; title: string };
+  /** Text in place of the title, e.g. "Open preview". */
+  label?: string;
+}
+
+/** The id the gateway stores a preview under: the tool applies the same rule. */
+export function artifactIdFor(identifier: string): string {
+  return identifier.replace(/[^a-zA-Z0-9_-]/g, "_");
+}
+
+const ARTIFACT_TYPES: readonly ArtifactType[] = ["react", "html", "svg", "mermaid", "javascript"];
+
+/** A recorded tool argument as an artifact type; anything else renders as html. */
+export function artifactTypeOf(value: unknown): ArtifactType {
+  return ARTIFACT_TYPES.find((type) => type === value) ?? "html";
+export function ArtifactChip({ artifactId, fallback, label }: ArtifactChipProps) {
+  const known = useArtifactStore((s) => s.artifacts.get(artifactId));
+  const upsertArtifact = useArtifactStore((s) => s.upsertArtifact);
+  const artifact = known ?? fallback;
+    if (!known && fallback) {
+      const now 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-3. **Tool Call Style**, **Work Planning**, **Workflow Management** (including the plan thrash guard: simplify after three plan updates without a finished task; mark a task done only with evidence), **Facts and Sources** (never state what a file, page or output says without reading it in this conversation; extract numbers with a tool; keep verified apart from remembered; with a web tool in full mode, also search before fetching, cross-check, check dates and cite with links). Facts and Sources keeps its data-integrity rule in minimal mode.
-The cached half is the dominant per-turn cost on cold starts, so it has a budget: **9,150 tokens** (9,000 before the GENOME.md Temperament section and the Voice block) (estimated as chars / 2.7, which tracked Anthropic's `count_tokens` at 40,942 chars = 15,220 tokens on the live node, 2026-09-20). `system-prompt-cache-boundary.test.ts` renders a production-shaped prompt (stock GENOME/PROTOCOLS/TOOLS/MEMORY templates, 24 bundled skills, a 26-fact canonical block, wallet + circles + every memory tool) and asserts the estimate stays under the budget, that the memory index stays under 600 tokens, and that no `#`/`##`/`###` heading appears twice.
+import { useArtifactStore, type Artifact } from "../../stores/artifact-store";
+export function ArtifactChip({ artifactId }: ArtifactChipProps) {
+  const artifact = useArtifactStore((s) => s.artifacts.get(artifactId));
+  }, [artifactId, openArtifact, setToolPanelOpen]);
+      <span className="max-w-[200px] truncate font-medium">{artifact.title}</span>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9981c301` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d9003ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

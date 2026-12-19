@@ -1165,8 +1165,8 @@
     "sourceUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
     "sourceVersion": "hf-nomic-ai-nomic-embed-text-v1.5",
     "license": "Open-Source",
-    "contentHash": "29e0d173eecc86c65bf2bdb21aa825e0a8caa34b6a666252895f959f85f1d04b",
-    "lastHarvestedAt": "2026-12-14T02:25:55.513Z",
+    "contentHash": "8789559feaee1bda1081fdfe6e9240099a33089b6a7848051f9eee9b2bd50116",
+    "lastHarvestedAt": "2026-12-19T18:25:26.083Z",
     "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {
@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "9981c301",
+    "sourceVersion": "4d9003ad",
     "license": "MIT",
-    "contentHash": "0ba79b13e89de9c86cbf35d576717b30a84a396a55d65cbdb7c3b8dae2e18c1f",
-    "lastHarvestedAt": "2026-12-19T00:55:50.408Z",
+    "contentHash": "e83db7834db56cb3fe775a2bb862c8e2a2857ebe194b5bdbb01d151d48833ac1",
+    "lastHarvestedAt": "2026-12-19T18:25:43.995Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {

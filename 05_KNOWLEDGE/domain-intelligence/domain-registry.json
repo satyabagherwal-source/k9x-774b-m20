@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T18:09:49.096Z",
+  "last_updated": "2026-12-19T18:25:53.542Z",
   "total_records": 4479,
   "domains": {
     "A": {
@@ -17636,8 +17636,8 @@
       "title": "Research & Knowledge Intelligence: nomic-ai/nomic-embed-text-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nomic-ai-nomic-embed-text-v1-5-research-knowledge-intelligence-nomic-ai-nomic.md",
       "repository": "nomic-ai/nomic-embed-text-v1.5",
-      "content_hash": "fa8ddcb71fb9441fb6bdf6bf55b1c1641c94267e6258ac519b96d94e3fe3aef6",
-      "created_at": "2026-12-14T02:25:55.837Z"
+      "content_hash": "feafcc420957b38e5c18faa0e85901cb05da33633d35c5fe8b2a5d8bbd3849cb",
+      "created_at": "2026-12-19T18:25:26.610Z"
     },
     "DOM-D-BFA5A06D": {
       "record_id": "DOM-D-BFA5A06D",
@@ -17687,8 +17687,8 @@
       "title": "Research & Knowledge Intelligence: hf-nomic-ai-nomic-embed-text-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nomic-ai-nomic-embed-text-v1-5-learnings-research-knowledge-intelligence-hf-n.md",
       "repository": "hf-nomic-ai-nomic-embed-text-v1.5-learnings",
-      "content_hash": "fcb31887c19168fbdb69a32135a71cc7d459975df0f02c3104fd080cf6813501",
-      "created_at": "2026-12-14T02:26:07.656Z"
+      "content_hash": "134e9661fb2737b565a57abd22678eb18f6899315f9e3ec2523db285917934bd",
+      "created_at": "2026-12-19T18:25:49.309Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-gemma-4-26b-a4b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-gemma-4-26b-a4b-it-core-invariants",
@@ -20757,8 +20757,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "555190366c61c13edbb7e7c991eb773e8a1d8eecfd8a904831dd52822332fe76",
-      "created_at": "2026-12-19T00:55:51.260Z"
+      "content_hash": "8d08c5b6b4c4fd518040dfc2fa54a23dac0b7ce4e0c5623f9731047f4731f8a8",
+      "created_at": "2026-12-19T18:25:45.014Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -30369,8 +30369,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "188b7e74400c377b9a287b7f56fb0a4210ec8317c4f6e5cf9d7a084320080f02",
-      "created_at": "2026-12-18T23:03:44.012Z"
+      "content_hash": "e82a5837f4f337cc8fa4df718e91e7188e9282a2aa40c7b4e898a8b54d68289b",
+      "created_at": "2026-12-19T18:25:51.259Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -33575,8 +33575,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "01a910f2d3e53a11e88f9c6ae4c077d2e8e89853c29c0192f68940bc1d87e391",
-      "created_at": "2026-12-19T17:27:37.464Z"
+      "content_hash": "c30a85efd04b69f9279e31e29338098c6779fd2a898910bb25cb28cbdb4b84ee",
+      "created_at": "2026-12-19T18:25:53.542Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

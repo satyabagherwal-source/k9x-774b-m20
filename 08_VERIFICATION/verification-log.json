@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-VVFP",
-    "timestamp": "2026-12-17T21:35:26.437Z",
-    "repository": "Aleph-Alpha/Bienenelfe-1.1",
-    "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
-    "contentHash": "c49ec5aff71fba458ea233a28033ae846e5ac60a17c5d283e9e6347c430e8f79",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-VWRI",
-    "timestamp": "2026-12-17T21:35:28.158Z",
-    "repository": "NeuralNomadsAI/CodeNomad",
-    "learningId": "learn-github-neuralnomadsai-codenomad",
-    "contentHash": "03e1f67328b4c74c29829b3b4b8d3d7c1aecf35d0b913fa076b3b5bab8a2f71e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-W1JK",
     "timestamp": "2026-12-17T21:35:34.352Z",
     "repository": "darrylmorley/whatcable",
@@ -7490,6 +7460,36 @@
     "repository": "paradedb/paradedb",
     "learningId": "learn-github-paradedb-paradedb",
     "contentHash": "b0cff3c66e3df997041cfa68cb71292f65ff7692cce005fa9a58d583f030e87b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-Z86Z",
+    "timestamp": "2026-12-19T18:25:26.075Z",
+    "repository": "nomic-ai/nomic-embed-text-v1.5",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "8789559feaee1bda1081fdfe6e9240099a33089b6a7848051f9eee9b2bd50116",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-ZM0K",
+    "timestamp": "2026-12-19T18:25:43.988Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "e83db7834db56cb3fe775a2bb862c8e2a2857ebe194b5bdbb01d151d48833ac1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

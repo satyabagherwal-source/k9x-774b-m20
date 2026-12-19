@@ -20433,3 +20433,5 @@ Every entry in this ledger must capture:
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `eb800cb0` | Multi-dimensional audit evidence | 2026-12-19T18:09:28.863Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `45b087fe` | Multi-dimensional audit evidence | 2026-12-19T18:09:36.512Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `3efd6f7b` | Multi-dimensional audit evidence | 2026-12-19T18:09:40.509Z |
+| `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-19T18:25:26.083Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `4d9003ad` | Multi-dimensional audit evidence | 2026-12-19T18:25:43.995Z |

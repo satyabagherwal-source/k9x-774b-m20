@@ -20400,3 +20400,5 @@
 | `CYCLE-20261219-EPLM` | `2026-12-19T18:09:28.858Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15019` | Yes (`e36c4003...`) |
 | `CYCLE-20261219-EVI2` | `2026-12-19T18:09:36.506Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15020` | Yes (`cf234139...`) |
 | `CYCLE-20261219-EYL4` | `2026-12-19T18:09:40.504Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15021` | Yes (`b0cff3c6...`) |
+| `CYCLE-20261219-Z86Z` | `2026-12-19T18:25:26.075Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`8789559f...`) |
+| `CYCLE-20261219-ZM0K` | `2026-12-19T18:25:43.988Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15022` | Yes (`e83db783...`) |
