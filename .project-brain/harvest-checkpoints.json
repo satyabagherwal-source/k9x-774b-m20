@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T21:09:12.777Z",
+  "last_updated": "2026-12-19T21:21:26.858Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1745,14 +1745,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-      "content_hash": "fe434699552c21c0ae3b52ef65916329fd515d04fed253ba5b05e0afecc4b652",
-      "verified_at": "2026-12-14T05:02:20.174Z",
+      "content_hash": "8ebc0ca0f2826d4515b3a312e361af026065970dfce56ac9717a4f1533aca9c1",
+      "verified_at": "2026-12-19T21:21:19.335Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T05:02:20.174Z"
+      "last_updated": "2026-12-19T21:21:19.335Z"
     },
     "jialinyyzz/humanizer": {
       "repository": "jialinyyzz/humanizer",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "2dd359ab539a6f4b8ea112a7d608937db83c7dffdf88e871ef6da2961dfb1677",
-      "verified_at": "2026-12-18T04:03:48.086Z",
+      "content_hash": "559162d7d840a193dc14a8ad896fad8bc1ab076ca8d70f504e6cbbfcf8451220",
+      "verified_at": "2026-12-19T21:21:20.686Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:03:48.086Z"
+      "last_updated": "2026-12-19T21:21:20.686Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -15426,14 +15426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native",
-      "content_hash": "29bc4b5a073ea7c9303b8dd4a9936312f363ddf7eb4c8df722e3318b5b96fc4e",
-      "verified_at": "2026-12-16T10:43:23.028Z",
+      "content_hash": "7fb633c87a13229ea127e0258da285aefd24c28bcf4020801ffb94154cedacce",
+      "verified_at": "2026-12-19T21:21:26.858Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:43:23.028Z"
+      "last_updated": "2026-12-19T21:21:26.858Z"
     },
     "faker-js/faker": {
       "repository": "faker-js/faker",

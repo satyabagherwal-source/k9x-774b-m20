@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T20:54:06.963Z",
+  "updated_at": "2026-12-19T21:21:34.221Z",
   "stats": {
-    "total_discovered": 20542,
-    "approved_pending_harvest": 19547,
+    "total_discovered": 20544,
+    "approved_pending_harvest": 19549,
     "harvested_count": 0,
     "rejected_count": 995,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19509,
+      "COMMUNITY_AND_EXPERT": 19511,
       "OFFICIAL_DOCUMENTATION": 597,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -444989,6 +444989,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
         "fileName": "anshpay-simbox-learnings.md"
+      }
+    },
+    "SRC-1948A289E741": {
+      "id": "SRC-1948A289E741",
+      "url": "https://github.com/flox/floxhub/actions/runs/50155354955",
+      "title": "https://github.com/flox/floxhub/actions/runs/50155354955",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T21:21:31.477Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md",
+        "fileName": "flox-flox-learnings.md"
+      }
+    },
+    "SRC-806549118E8E": {
+      "id": "SRC-806549118E8E",
+      "url": "https://github.com/react/react-native/pull/61155",
+      "title": "https://github.com/react/react-native/pull/61155",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T21:21:34.221Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
+        "fileName": "react-react-native-learnings.md"
       }
     }
   }

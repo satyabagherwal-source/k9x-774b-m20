@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T21:09:21.955Z",
+  "last_updated": "2026-12-19T21:21:35.277Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38515,
+  "total_items": 38520,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114098,10 +114098,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "repository": "react/react-native",
-      "source_version": "cfafcca7",
-      "content_hash": "41cacf4667d8a8719058bcd4bd4b5d23219e39a46f8408c27df635429eec2a99",
+      "source_version": "5ada800f",
+      "content_hash": "8543ed7142ee6061a1d2ac68cc95ac064553b58f0f84235452a3d34546ae45dc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T10:43:23.646Z"
+      "persisted_at": "2026-12-19T21:21:27.516Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native",
@@ -114110,10 +114110,10 @@
       "relative_path": "08_VERIFICATION/react-react-native-verification-protocol-empirical-defect-shield-for-react-react.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/react-native",
       "repository": "react/react-native",
-      "source_version": "cfafcca7",
-      "content_hash": "74298e15256cf03796f8808c839335b21b4ba90039eabbf851cc8f6aa29488aa",
+      "source_version": "5ada800f",
+      "content_hash": "59348f78dbc2a0db91c96caa4824a63b7c458ce83e5e60c4b6c9f544790c897e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:43:23.906Z"
+      "persisted_at": "2026-12-19T21:21:27.848Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -243789,7 +243789,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
       "source_version": "hf-mudler-locate-anything.cpp-gguf",
-      "content_hash": "fe434699552c21c0ae3b52ef65916329fd515d04fed253ba5b05e0afecc4b652",
+      "content_hash": "8ebc0ca0f2826d4515b3a312e361af026065970dfce56ac9717a4f1533aca9c1",
       "dossier_path": "07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md",
       "promoted_rules": [
@@ -243809,7 +243809,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T05:02:19.859Z",
+      "verified_at": "2026-12-19T21:21:18.900Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243826,9 +243826,9 @@
       "title": "Research & Knowledge Intelligence: mudler/locate-anything.cpp-gguf Core Invariants",
       "repository": "mudler/locate-anything.cpp-gguf",
       "source_version": "hf-mudler-locate-anything.cpp-gguf",
-      "content_hash": "a617ccd36efd8472e5f4250b381a3e495274dcf5918bebe4620dc785a515b4e8",
+      "content_hash": "18385633a9f4082e8e44b3f0f3fc1ccff5fa52012a32b080ec489b539ff9c586",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T05:02:20.484Z"
+      "persisted_at": "2026-12-19T21:21:19.710Z"
     },
     "learn-github-zed-industries-zed": {
       "learning_id": "learn-github-zed-industries-zed",
@@ -244082,9 +244082,9 @@
       "title": "Research & Knowledge Intelligence: hf-mudler-locate-anything.cpp-gguf-learnings Core Invariants",
       "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "270c71580b6861e32f1ad186535bd54e97f0d5519d2a14b30fcf71cf89b22cf7",
+      "content_hash": "5334e45c956bf14dded977bce52df0762c583a848ae878216499865b2e3a8c8c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T05:02:35.229Z"
+      "persisted_at": "2026-12-19T21:21:33.238Z"
     },
     "learn-huggingface-jialinyyzz-humanizer": {
       "learning_id": "learn-huggingface-jialinyyzz-humanizer",
@@ -257931,8 +257931,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "b65019c8",
-      "content_hash": "2dd359ab539a6f4b8ea112a7d608937db83c7dffdf88e871ef6da2961dfb1677",
+      "source_version": "bf16f1b8",
+      "content_hash": "559162d7d840a193dc14a8ad896fad8bc1ab076ca8d70f504e6cbbfcf8451220",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -258040,6 +258040,11 @@
           "number": 14723,
           "title": "read nixpkgs' OR, AND, WITH and + licenses",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15043,
+          "title": "Update FloxHub API schemas to eecff2bc",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258047,7 +258052,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T04:03:47.611Z",
+      "verified_at": "2026-12-19T21:21:20.290Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258089,10 +258094,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "b65019c8",
-      "content_hash": "235c457f80cc7cae1f4905ca02ab136606b20019ba4ec591da3760a6abc9fde6",
+      "source_version": "bf16f1b8",
+      "content_hash": "f63a13d02a54a9e6723ca23478732efdc1e2c9a82dbe58e691b547e0fcc5cdf5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T04:03:49.013Z"
+      "persisted_at": "2026-12-19T21:21:21.400Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -258101,10 +258106,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "b65019c8",
-      "content_hash": "1cf65d6371e979f66261054533452b0244d88a0a12e799dbc620d80dd4a09ff5",
+      "source_version": "bf16f1b8",
+      "content_hash": "beffa2671755fd351c5192f7b1d1f8054ba4ae803a5285c80861bab8c3e13806",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T04:03:49.528Z"
+      "persisted_at": "2026-12-19T21:21:21.751Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -258152,9 +258157,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a4334699aefa928b01ccdae4703ae78a56e00294255f73ada4e29d9962484eb",
+      "content_hash": "8bfabeaa6faf85a5608e3959494c074e0511c8e0401135d9cbfcbd173e9c1967",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T04:04:06.031Z"
+      "persisted_at": "2026-12-19T21:21:32.259Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -258164,9 +258169,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "382fa31d5c1f94ec57ab4fd1b66756d0ba54b7052e693c05160cd09e2fca1649",
+      "content_hash": "cf0b28635f6791ad44d4e1e8e2208865dd110dbaf49653660e58c9d7a58e0f3a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T04:04:06.404Z"
+      "persisted_at": "2026-12-19T21:21:32.553Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -290476,8 +290481,8 @@
       "slug": "react-react-native",
       "platform": "github",
       "source_url": "https://github.com/react/react-native",
-      "source_version": "cfafcca7",
-      "content_hash": "29bc4b5a073ea7c9303b8dd4a9936312f363ddf7eb4c8df722e3318b5b96fc4e",
+      "source_version": "5ada800f",
+      "content_hash": "7fb633c87a13229ea127e0258da285aefd24c28bcf4020801ffb94154cedacce",
       "dossier_path": "07_PROJECT_LEARNING/react-react-native-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-react-native-learnings.md",
       "promoted_rules": [
@@ -290555,6 +290560,11 @@
           "number": 14392,
           "title": "Move Fantom test cleanup into suite hooks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15044,
+          "title": "[CI] Make E2E reporting non-blocking and require Fantom",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -290562,7 +290572,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T10:43:22.645Z",
+      "verified_at": "2026-12-19T21:21:26.475Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290653,9 +290663,9 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "repository": "react-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4a3606ca45b04c1790132d3e45807b89565913852e3111507657d7bff5b2e09",
+      "content_hash": "c9e219df805a45f33caa049a2dae2377cc7d9ff85d468b310503c729f222a21a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T10:44:08.406Z"
+      "persisted_at": "2026-12-19T21:21:34.980Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-learnings",
@@ -290665,9 +290675,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-react-native-learnings",
       "repository": "react-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "350a0ac78c92e4d0b50c0c4906ce4cb5c55b38da4e1680bf1f326e821d90bd84",
+      "content_hash": "09152d8884bfec08aff83f93fe63322145e43bcd57274e055155e1fef04c2dd3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:44:08.703Z"
+      "persisted_at": "2026-12-19T21:21:35.277Z"
     },
     "learn-github-mswjs-msw": {
       "learning_id": "learn-github-mswjs-msw",
@@ -540665,6 +540675,70 @@
       "content_hash": "088b57099a1b921a969ef0ff89f6c622386b2889e996982de7170bdc5050ae89",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T21:09:21.124Z"
+    },
+    "rule-15043": {
+      "learning_id": "rule-15043",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15043,
+      "title": "Update FloxHub API schemas to eecff2bc",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "bf16f1b8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T21:21:20.290Z"
+    },
+    "candidate_directive-update-floxhub-api-schemas-to-eecff2bc": {
+      "item_id": "candidate_directive-update-floxhub-api-schemas-to-eecff2bc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9GGZ-update-floxhub-api-schemas-to-eecff2bc.md",
+      "title": "Update FloxHub API schemas to eecff2bc",
+      "repository": "flox/flox",
+      "source_version": "bf16f1b8",
+      "content_hash": "6851aff27e3fff4ba3c324650a4f505e28e43ecbffc1a7b9a0610cbc3eea82cd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T21:21:21.060Z"
+    },
+    "rule-15044": {
+      "learning_id": "rule-15044",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15044,
+      "title": "[CI] Make E2E reporting non-blocking and require Fantom",
+      "source_url": "https://github.com/react/react-native",
+      "source_version": "5ada800f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T21:21:26.475Z"
+    },
+    "candidate_directive-ci-make-e2e-reporting-non-blocking-and-require-fantom": {
+      "item_id": "candidate_directive-ci-make-e2e-reporting-non-blocking-and-require-fantom",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9QYT-ci-make-e2e-reporting-non-blocking-and-require-fantom.md",
+      "title": "[CI] Make E2E reporting non-blocking and require Fantom",
+      "repository": "react-react-native-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f45a93feab4972162a3db27977da1a5aa0683b3c1fccee02294f61e4e5be18a1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T21:21:34.661Z"
+    },
+    "candidate_directive-build-update-floxhub-api-schemas-to-eecff2bc": {
+      "item_id": "candidate_directive-build-update-floxhub-api-schemas-to-eecff2bc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9OUT-build-update-floxhub-api-schemas-to-eecff2bc.md",
+      "title": "build: Update FloxHub API schemas to eecff2bc",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9832f43a36bf717bb131ae1ed3730164b38ff5df36885100c2cf5f4f69f2a233",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T21:21:31.926Z"
     }
   },
   "ai-builder-brain": {

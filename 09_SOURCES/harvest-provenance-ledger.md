@@ -20474,3 +20474,6 @@ Every entry in this ledger must capture:
 | `learn-github-pierridotite-mobile-agent-testers` | `https://github.com/pierridotite/mobile-agent-testers` | `ad04f686` | Multi-dimensional audit evidence | 2026-12-19T21:09:02.008Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `12d0fd89` | Multi-dimensional audit evidence | 2026-12-19T21:09:11.540Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `becd0428` | Multi-dimensional audit evidence | 2026-12-19T21:09:12.764Z |
+| `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-19T21:21:19.318Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `bf16f1b8` | Multi-dimensional audit evidence | 2026-12-19T21:21:20.675Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `5ada800f` | Multi-dimensional audit evidence | 2026-12-19T21:21:26.849Z |

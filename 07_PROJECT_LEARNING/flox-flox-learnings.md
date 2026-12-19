@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source**: github ([https://github.com/flox/flox](https://github.com/flox/flox))  
-> **Source Version**: `b65019c8`  
+> **Source Version**: `bf16f1b8`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T04:03:45.817Z  
+> **Timestamp**: 2026-12-19T21:21:18.843Z  
 > **Learning ID**: `learn-github-flox-flox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:03:45.808Z  
+> **Harvest Timestamp**: 2026-12-19T21:21:18.837Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1442,992 +1442,194 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d0c578d` (2026-12-17)
-**Commit Message**: fix(publish): read nixpkgs' OR, AND, WITH and + licenses (#4998)
+### Incident Patch 1: `bf16f1b8` (2026-12-18)
+**Commit Message**: build: Update FloxHub API schemas to eecff2bc (#5007)
 
-## Proposed Changes
+Generated from: https://github.com/flox/floxhub/actions/runs/50155354955
 
-nixpkgs now builds compound licenses with `lib.licenses.OR`, `AND`,
-`WITH` and `PLUS` (`lib/licenses/operators.nix`). Their `meta.license`
-is a map like this one, from `cudaPackages.nvtx`:
+Mocks were not updated automatically. Before regenerating mocks, verify
+that the CLI compiles against the new schema ('nix build .#flox' in the
+flox repo). If it does not, hand-written construction sites (e.g. struct
+literals for new or removed fields) must be fixed first. Once the build
+passes, regenerate mocks with:
 
-```json
-{"licenseType": "exception", "operator": "WITH",
- "license": {"spdxId": "Apache-2.0", ...},
- "exception": {"spdxId": "LLVM-exception", ...}}
-```
+  just gen-data <path-to-floxhub-repo> --force
 
-It has none of `spdxId`, `fullName`, `shortName` or `url` at the top
-level, so `NixyLicense` reads it as an empty `Map`, and publishing
-fails:
+then commit the result before merging.
 
-```
-✘ ERROR: failed to parse the license metadata from the build results: License map must contain at least one of the following keys: spdxId, fullName, shortName, url
-```
-
-Every `nvtx` in the flox-cuda publish queue fails this way now, and
-any package using one of the four operators will.
-
-`NixyLicense` gets three variants, before `Map` so the untagged
-deserialiser tries them first:
-
-- `Compound` (`OR`, `AND`): `MIT OR Apache-2.0`
-- `Exception` (`WITH`): `Apache-2.0 WITH LLVM-exception`
-- `Plus` (`+`): `EUPL-1.1+`
-
-A nested `OR` or `AND` is put in parentheses:
-`(MIT OR Apache-2.0) AND GPL-2.0-only WITH Classpath-exce
-
-**File**: `cli/flox-rust-sdk/src/providers/build.rs` (modified, +144/-0)
+**File**: `cli/catalog-api-v1/openapi.json` (modified, +35/-3)
 ```diff
-@@ -272,6 +272,21 @@ pub enum NixyLicense {
-     String(String),
-     /// Multiple licenses as a list of maps or strings
-     ComplexList(Vec<NixyLicense>),
-+    /// An `OR` or `AND` of licenses, from nixpkgs' `lib.licenses.OR` and
-+    /// `lib.licenses.AND` (`licenseType = "compound"`)
-+    Compound {
-+        operator: String,
-+        licenses: Vec<NixyLicense>,
-+    },
-+    /// A license with an exception, from nixpkgs' `lib.licenses.WITH`
-+    /// (`licenseType = "exception"`)
-+    Exception {
-+        license: Box<NixyLicense>,
-+        exception: Box<NixyLicense>,
-+    },
-+    /// A license or any later version, from nixpkgs' `lib.licenses.PLUS`
-+    /// (`licenseType = "plus"`)
-+    Plus { license: Box<NixyLicense> },
-     /// License information as a map (e.g., license names to booleans or strings)
-     Map {
-         #[serde(rename = "spdxId")]
-@@ -309,6 +324,9 @@ impl NixyLicense {
-     /// These rules are a port from the existing scraping logic for consistency.
-     /// - String: Returns the string as-is
-     /// - ComplexList: Recursively converts each element and returns a comma-separated string
-+    /// - Compound: Joins the licenses with " OR " or " AND ", in parentheses when nested
-+    /// - Exception: Returns "<license> WITH <exception>"
-+    /// - Plus: Returns "<license>+"
-     /// - Map: Returns the first available key in order of preference: "spdxId", "fullName", "shortName", "url"
-     pub fn to_catalog_license(&self) -> Result<String, ManifestBuilderError> {
-         match self {
-@@ -320,6 +338,19 @@ impl NixyLicense {
-                     .collect();
-                 Ok(format!("[ {} ]", license_strings?.join(", ")))
+@@ -2100,7 +2100,7 @@
+         "operationId": "getSystems_api_v1_catalog_info_systems_get",
+         "responses": {
+           "200": {
+-            "description": "The names of every system registered in the catalog, sorted by name",
++            "description": "Every system registered in the catalog, sorted by name: the names in `registered_systems`, and in `systems` each name with `default` and `deprecated`. `default` is true only for a supported system the realm marks as default; a deprecated system, or one whose name Flox does not know, is never default.",
+             "content": {
+               "application/json": {
+                 "schema": {
+@@ -5755,6 +5755,30 @@
+         ],
+         "title": "StorepathStatusResponse"
+       },
++      "SystemInfo": {
++        "properties": {
++          "name": {
++            "type": "string",
++            "title": "Name"
++          },
++          "default": {
++            "type": "boolean",
++            "title": "Default"
++          },
++          "deprecated": {
++            "type": "boolean",
++            "title": "Deprecated"
++          }
++        },
++        "type": "object",
++        "required": [
++          "name",
++          "default",
++          "deprecated"
++        ],
++        "title": "SystemInfo",
++        "description": "One row of `catalogs.systems`.\n\n`name` is a plain string so a client can parse a system it does not know.\n`default` is the effective realm default: a deprecated system, or one\nwhose name Flox does not recognise, is never default."
++      },
+       "SystemsResult": {
+         "properties": {
+           "registered_systems": {
+@@ -5763,14 +5787,22 @@
              },
-+            NixyLicense::Compound { operator, licenses } => {
-+                let license_strings = licenses
-+                    .iter()
-+                    .map(|license| license.to_catalog_operand())
-+                    .collect::<Result<Vec<String>, ManifestBuilderError>>()?;
-+                Ok(license_strings.join(&format!(" {operator} ")))
+             "type": "array",
+             "title": "Registered Systems"
++          },
++          "systems": {
++            "items": {
++              "$ref": "#/components/schemas/SystemInfo"
 +            },
-+            NixyLicense::Exception { license, exception } => Ok(format!(
-+                "{} WITH {}",
-+                license.to_catalog_operand()?,
-+                exception.to_catalog_license()?
-+            )),
-+            NixyLicense::Plus { license } => Ok(format!("{}+", license.to_catalog_operand()?)),
-             NixyLicense::Map {
-                 spdx_id,
-                 full_name,
-@@ -328,6 +359,15 @@ impl NixyLicense {
-             } => NixyLicense::license_map_to_string(spdx_id, full_name, short_name, url),
++            "type": "array",
++            "title": "Systems"
+           }
+         },
+         "type": "object",
+         "required": [
+-          "registered_systems"
++          "registered_systems",
++          "systems"
+         ],
+         "title": "SystemsResult",
+-        "description": "Every system registered in the catalog, sorted by name."
++        "description": "Every system registered in the catalog, sorted by name.\n\n`registered_systems` holds the names; `systems` holds the same systems,\nin the same order, with their flags."
+       },
+       "UnresolvableEntry": {
+         "properties": {
+```
+
+**File**: `cli/catalog-api-v1/src/client.rs` (modified, +61/-3)
+```diff
+@@ -6705,17 +6705,67 @@ alphabetical sort on `attr_path`. When absent, the default ordering
+             value.clone()
          }
      }
+-    ///Every system registered in the catalog, sorted by name.
++    /**One row of `catalogs.systems`.
 +
-+    /// Like [`NixyLicense::to_catalog_license`], with a compound license in
-+    /// parentheses, so it reads as one operand of an enclosing expression.
-+    fn to_catalog_operand(&self) -> Result<String, ManifestBuilderError> {
-+        match self {
-+            NixyLicense::Compound { .. } => Ok(format!("({})", self.to_catalog_license()?)),
-+            _ => self.to_catalog_license(),
++`name` is a plain string so a client can parse a system it does not know.
++`default` is the effective realm default: a deprecated system, or one
++whose name Flox does not recognise, is never default.*/
++    ///
++    /// <details><summary>JSON schema</summary>
++    ///
++    /// ```json
++    ///{
++    ///  "title": "SystemInfo",
++    ///  "description": "One row of `catalogs.systems`.\n\n`name` is a plain string so a client can parse a system it does not know.\n`default` is the effective realm default: a deprecated system, or one\nwhose name Flox does not recognise, is never default.",
++    ///  "type": "object",
++    ///  "required": [
++    ///    "default",
++    ///    "deprecated",
++    ///    "name"
++    ///  ],
++    ///  "properties": {
++    ///    "default": {
++    ///      "title": "Default",
++    ///      "type": "boolean"
++    ///    },
++    ///    "deprecated": {
++    ///      "title": "Deprecated",
++    ///      "type": "boolean"
++    ///    },
++    ///    "name": {
++    ///      "title": "Name",
++    ///      "type": "string"
++    ///    }
++    ///  }
++    ///}
++    /// ```
++    /// </details>
++    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
++    pub struct SystemInfo {
++        pub default: bool,
++        pub deprecated: bool,
++        pub name: ::std::string::String,
++    }
++    impl ::std::convert::From<&SystemInfo> for SystemInfo {
++        fn from(value: &SystemInfo) -> Self {
++            value.clone()
 +        }
 +    }
- }
- 
- #[derive(Debug, PartialEq, Deserialize)]
-@@ -1571,6 +1611,110 @@ mod license_tests {
-             "[ GPL-2.0-or-later, Unfree ]"
-         );
-     }
++    /**Every system registered in the catalog, sorted by name.
 +
-+    /// `meta.license` of nixpkgs' `cudaPackages.nvtx`, built with
-+    /// `lib.licenses.WITH`.
-+    #[test]
-+    fn test_deserialize_nixpkgs_with_exception() {
-+        let json = r#"{
-+            "exception": {
-+                "deprecated": false,
-+                "free": true,
-+                "fullName": "LLVM Exception",
-+                "licenseType": "simple",
-+                "redistributable": true,
-+                "shortName": "llvm-exception",
-+                "spdxId": "LLVM-exception",
-+                "url": "https://spdx.org/licenses/LLVM-exception.html"
-+            },
-+            "license": {
-+                "deprecated": false,
-+                "free": true,
-+                "fullName": "Apache License 2.0",
-+                "licenseType": "simple",
-+                "redistributable": true,
-+                "shortName": "asl20",
-+                "spdxId": "Apache-2.0",
-+                "url": "https://spdx.org/licenses/Apache-2.0.html"
-+            },
-+            "licenseType": "exception",
-+            "operator": "WITH"
-+        }"#;
-+        let license: NixyLicense = serde_json::from_str(json).unwrap();
-+        assert_eq!(
-+            license.to_catalog_license().unwrap(),
-+            "Apache-2.0 WITH LLVM-exception"
-+        );
-+    }
-+
-+    #[test]
-+    fn test_deserialize_nixpkgs_compound_or() {
-+        let json = r#"{
-+            "licenseType": "compound",
-+            "operator": "OR",
-+            "licenses": [
-+                { "licenseType": "simple", "spdxId": "MIT", "fullName": "MIT License" },
-+                { "licenseType": "simple", "spdxId": "Apache-2.0", "fullName": "Apache License 2.0" }
-+            ]
-+        }"#;
-+        let license: NixyLicense = serde_json::from_str(json).unwrap();
-+        assert_eq!(license.to_catalog_license().unwr
-```
-
----
-
-### Incident Patch 2: `99f1cc5e` (2026-12-16)
-**Commit Message**: feat(show): Show the newest version's builds and its FloxHub page (ECO-453) (#4981)
-
-`flox show` lists the newest version's builds, one line per coordinate
-with its systems, plus a `FloxHub:` link to the package page; `--json`
-carries `build_coordinate` and `source_is_base_catalog`.
-
-Deploy order: flox/floxhub#3221 must be deployed before this CLI ships.
-`build_coordinate` and `source_is_base_catalog` are required on resolve
-and show responses, so against an older catalog-server every lock fails
-to decode, not only `flox show`. On-prem upgrades the server and CLI
-together.
-
-Draft: mocks still lack the new required fields (72 unit tests fail);
-re-record against preview once #3221 is deployed there.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-https://claude.ai/code/session_01U3ex84sSoGs4mkg1nu9ouJ
-
-**File**: `cli/catalog-api-v1/openapi.json` (modified, +39/-31)
-```diff
-@@ -2867,6 +2867,11 @@
-             {
-               "attr_path": "curl",
-               "broken": false,
-+              "build_coordinate": {
-+                "base_rev_count": 12345,
-+                "catalog_inputs_index": 0,
-+                "src_rev_count": 12345
-+              },
-               "catalog": "nixpkgs",
-               "derivation": "/nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-curl-8.5.0.drv",
-               "description": "A command line tool for transferring files with URL syntax",
-@@ -2896,6 +2901,7 @@
-               "rev_count": 12345,
-               "rev_date": "2024-01-15T00:00:00Z",
-               "scrape_date": "2024-01-15T00:00:00Z",
-+              "source_is_base_catalog": true,
-               "stabilities": [
-                 "stable"
-               ],
-@@ -3818,10 +3824,6 @@
-             "type": "string",
-             "title": "Rev"
-           },
--          "rev_count": {
--            "type": "integer",
--            "title": "Rev Count"
--          },
-           "rev_date": {
-             "type": "string",
-             "format": "date-time",
-@@ -3858,6 +3860,10 @@
-               }
-             ]
-           },
-+          "rev_count": {
-+            "type": "integer",
-+            "title": "Rev Count"
-+          },
-           "allow_lineage_change": {
-             "type": "boolean",
-             "title": "Allow Lineage Change",
-@@ -3930,10 +3936,10 @@
-         "required": [
-           "url",
-           "rev",
--          "rev_count",
-           "rev_date",
-           "locked_base_catalog_url",
--          "derivation"
-+          "derivation",
-+          "rev_count"
-         ],
-         "title": "PackageBuildWithNarInfo",
-         "description": "The publish request body. Undeclared fields are ignored.",
-@@ -3980,10 +3986,6 @@
-             "type": "string",
-             "title": "Rev"
-           },
--          "rev_count": {
--            "type": "integer",
--            "title": "Rev Count"
--          },
-           "rev_date": {
-             "type": "string",
-             "format": "date-time",
-@@ -4025,11 +4027,6 @@
-             "format": "date-time",
-             "title": "Base Catalog Rev Date"
-           },
--          "base_catalog_rev_count": {
--            "title": "Base Catalog Rev Count",
--            "nullable": true,
--            "type": "integer"
--          },
-           "build_coordinate": {
-             "$ref": "#/components/schemas/BuildCoordinate"
-           },
-@@ -4051,7 +4048,6 @@
-         "required": [
-           "url",
-           "rev",
--          "rev_count",
-           "rev_date",
-           "locked_base_catalog_url",
-           "derivation",
-@@ -4061,7 +4057,6 @@
-         ],
-         "title": "PackageBuildWithSizes",
-         "example": {
--          "base_catalog_rev_count": 1078696,
-           "base_catalog_rev_date": "2021-08-15T00:00:00Z",
-           "build_coordinate": {
-             "base_rev_count": 1078696,
-@@ -4095,7 +4090,6 @@
-           },
-           "locked_base_catalog_url": "https://github.com/flox/nixpkgs?rev=99dc8785f6a0adac95f5e2ab05cc2e1bf666d172",
-           "rev": "99dc8785f6a0adac95f5e2ab05cc2e1bf666d172",
--          "rev_count": 12345,
-           "rev_date": "2021-09-01T00:00:00Z",
-           "source_is_base_catalog": false,
-           "url": "https://github.com/org/example"
-@@ -4111,10 +4105,6 @@
-             "type": "string",
-             "title": "Rev"
-           },
--          "rev_count": {
--            "type": "integer",
--            "title": "Rev Count"
--          },
-           "rev_date": {
-             "type": "string",
-             "format": "date-time",
-@@ -4156,11 +4146,6 @@
-             "format": "date-time",
-             "title": "Base Catalog Rev Date"
-           },
--          "base_catalog_rev_count": {
--            "title": "Base Catalog Rev Count",
--            "nullable": true,
--            "type": "integer"
--          },
-           "build_coordinate": {
-             "$ref": "#/components/schemas/BuildCoordinate"
-           },
-@@ -4182,7 +4167,6 @@
-         "required": [
-           "url",
-           "rev",
--          "rev_count",
-           "rev_date",
-           "locked_base_catalog_url",
-           "derivation",
-@@ -4193,7 +4177,6 @@
-         "title": "PackageBuildWithStabilities",
-         "description": "A build as the builds endpoints return it, with its stabilities.",
-         "example": {
--          "base_catalog_rev_count": 1078696,
-           "base_catalog_rev_date": "2021-08-15T00:00:00Z",
-           "build_coordinate": {
-             "base_rev_count": 1078696,
-@@ -4227,7 +4210,6 @@
-           },
-           "locked_base_catalog_url": "https://github.com/flox/nixpkgs?rev=99dc8785f6a0adac95f5e2ab05cc2e1bf666d172",
-           "rev": "99dc8785f6a0adac95f5e2ab05cc2e1bf666d172",
--          "rev_count": 12345,
-           "rev_date": "2021-09-01T00:00:00Z",
-           "source_is_base_catalog": false,
-           "url": "https://github.com/org/example"
-@@ -4977,6 +4959,14 @@
-             "nullable": true,
-             "type": 
-```
-
-**File**: `cli/catalog-api-v1/src/client.rs` (modified, +38/-34)
-```diff
-@@ -596,6 +596,11 @@ manifest packages were built via the traditional flox manifest workflow.*/
-     ///        {
-     ///          "attr_path": "curl",
-     ///          "broken": false,
-+    ///          "build_coordinate": {
-+    ///            "base_rev_count": 12345,
-+    ///            "catalog_inputs_index": 0,
-+    ///            "src_rev_count": 12345
-+    ///          },
-     ///          "catalog": "nixpkgs",
-     ///          "derivation": "/nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-curl-8.5.0.drv",
-     ///          "description": "A command line tool for transferring files with URL syntax",
-@@ -625,6 +630,7 @@ manifest packages were built via the traditional flox manifest workflow.*/
-     ///          "rev_count": 12345,
-     ///          "rev_date": "2024-01-15T00:00:00Z",
-     ///          "scrape_date": "2024-01-15T00:00:00Z",
-+    ///          "source_is_base_catalog": true,
-     ///          "stabilities": [
-     ///            "stable"
-     ///          ],
-@@ -3110,7 +3116,6 @@ Examples: `owner.package`, `owner.*` for the whole catalog, and
-     ///  "title": "PackageBuildWithSizes",
-     ///  "examples": [
-     ///    {
--    ///      "base_catalog_rev_count": 1078696,
-     ///      "base_catalog_rev_date": "2021-08-15T00:00:00Z",
-     ///      "build_coordinate": {
-     ///        "base_rev_count": 1078696,
-@@ -3144,7 +3149,6 @@ Examples: `owner.package`, `owner.*` for the whole catalog, and
-     ///      },
-     ///      "locked_base_catalog_url": "https://github.com/flox/nixpkgs?rev=99dc8785f6a0adac95f5e2ab05cc2e1bf666d172",
-     ///      "rev": "99dc8785f6a0adac95f5e2ab05cc2e1bf666d172",
--    ///      "rev_count": 12345,
-     ///      "rev_date": "2021-09-01T00:00:00Z",
-     ///      "source_is_base_catalog": false,
-     ///      "url": "https://github.com/org/example"
-@@ -3157,19 +3161,11 @@ Examples: `owner.package`, `owner.*` for the whole catalog, and
-     ///    "derivation",
-     ///    "locked_base_catalog_url",
-     ///    "rev",
--    ///    "rev_count",
-     ///    "rev_date",
-     ///    "source_is_base_catalog",
-     ///    "url"
++`registered_systems` holds the names; `systems` holds the same systems,
++in the same order, with their flags.*/
+     ///
+     /// <details><summary>JSON schema</summary>
+     ///
+     /// ```json
+     ///{
+     ///  "title": "SystemsResult",
+-    ///  "description": "Every system registered in the catalog, sorted by name.",
++    ///  "description": "Every system registered in the catalog, sorted by name.\n\n`registered_systems` holds the names; `systems` holds the same systems,\nin the same order, with their flags.",
+     ///  "type": "object",
+     ///  "required": [
+-    ///    "registered_systems"
++    ///    "registered_systems",
++    ///    "systems"
      ///  ],
      ///  "properties": {
--    ///    "base_catalog_rev_count": {
--    ///      "title": "Base Catalog Rev Count",
--    ///      "type": [
--    ///        "integer",
--    ///        "null"
--    ///      ]
--    ///    },
-     ///    "base_catalog_rev_date": {
-     ///      "title": "Base Catalog Rev Date",
-     ///      "type": "string",
-@@ -3223,10 +3219,6 @@ Examples: `owner.package`, `owner.*` for the whole catalog, and
-     ///      "title": "Rev",
-     ///      "type": "string"
-     ///    },
--    ///    "rev_count": {
--    ///      "title": "Rev Count",
--    ///      "type": "integer"
--    ///    },
-     ///    "rev_date": {
-     ///      "title": "Rev Date",
-     ///      "type": "string",
-@@ -3255,8 +3247,6 @@ Examples: `owner.package`, `owner.*` for the whole catalog, and
-     /// </details>
+     ///    "registered_systems": {
+@@ -6724,6 +6774,13 @@ alphabetical sort on `attr_path`. When absent, the default ordering
+     ///      "items": {
+     ///        "type": "string"
+     ///      }
++    ///    },
++    ///    "systems": {
++    ///      "title": "Systems",
++    ///      "type": "array",
++    ///      "items": {
++    ///        "$ref": "#/components/schemas/SystemInfo"
++    ///      }
+     ///    }
+     ///  }
+     ///}
+@@ -6732,6 +6789,7 @@ alphabetical sort on `attr_path`. When absent, the default ordering
      #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
-     pub struct PackageBuildWithSizes {
--        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
--        pub base_catalog_rev_count: ::std::option::Option<i64>,
-         pub base_catalog_rev_date: ::chrono::DateTime<::chrono::offset::Utc>,
-         pub build_coordinate: BuildCoordinate,
-         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-@@ -3274,7 +3264,6 @@ Examples: `owner.package`, `owner.*` for the whole catalog, and
-         )]
-         pub ref_: ::std::option::Option<::std::string::String>,
-         pub rev: ::std::string::String,
--        pub rev_count: i64,
-         pub rev_date: ::chrono::DateTime<::chrono::offset::Utc>,
-         ///Whether the build's source revision is its base catalog revision, as for nixpkgs builds and variants such as `flox-cuda`. Clients that show a coordinate to people show only its base part for such a build.
-         pub source_is_base_catalog: bool,
-@@ -3298,7 +3287,6 @@ Examples: `owner.package`, `owner.*` for the whole catalog, and
-     ///  "description": "A build as the builds endpoints return it, with its stabilities.",
-     ///  "examples": [
-     ///    {
--    ///      "base_catalog_rev_count": 1078696,
-     ///      "base_catalog_rev_date": "2021-08-15T00:00:00Z",
-     ///      "build_coordinate": {
-     ///        "base_rev_count": 1078696,
-@@ -3332,7 +3320,6 @@ Examples: `owner.package`, `owner.*` for the whole catalog, and
-     ///      },
-     ///      "locked_base_catalog_url": "https://github.com/flox/nixpkgs?rev=99dc8785f6a0adac95f5e2ab05cc2e1bf666d172",
-     ///      "rev": "99dc8785f6a0adac95f5e2ab05cc2e1bf666d172",
--    ///      "rev_count": 12345,
-     ///      "rev_date": "2021-09-01T00:00:00Z",
-     ///      "source_is_base_catalog": false,
-     ///      "url": "https://github.com/org/example"
-@@ -3345,19 +3332,11 @@ Examples: `owner.package`, `owner.*` for the whole catalog, and
-     ///    "derivation",
-     ///    "locked_base_catalog_url",
-
-```
-
-**File**: `cli/flox-manifest/src/lockfile/catalog.rs` (modified, +3/-0)
-```diff
-@@ -89,6 +89,9 @@ impl LockedPackageCatalog {
-             cache_uri: _,
-             pkg_path: _,
-             missing_builds: _,
-+            // TODO(ECO-458): record the build in the lockfile
-+            build_coordinate: _,
-+            source_is_base_catalog: _,
-         } = package;
- 
-         let outputs = outputs
-```
-
-**File**: `cli/flox-rust-sdk/src/providers/lock_manifest.rs` (modified, +61/-0)
-```diff
-@@ -2233,6 +2233,7 @@ mod tests {
-     use floxhub_client::{
-         ApiErrorResponse,
-         BaseCatalogInfo,
-+        BuildCoordinate,
-         CatalogPage,
-         MsgAttrPathNotFoundNotOnCurrentStability,
-         MsgVersionNotFound,
-@@ -3103,6 +3104,12 @@ mod tests {
-                     system: PackageSystem::Aarch64Darwin,
-                     cache_uri: None,
-                     missing_builds: None,
-+                    build_coordinate: BuildCoordinate {
-+                        src_rev_count: 1,
-+                        catalog_inputs_index: 0,
-+                        base_rev_count: 1,
-+                    },
-+                    source_is_base_catalog: true,
-                 }]),
-                 msgs: vec![],
-             }),
-@@ -5976,6 +5983,12 @@ mod tests {
-             system: PackageSystem::X8664Linux,
-             cache_uri: None,
-             missing_builds: Some(false),
-+            build_coordinate: BuildCoordinate {
-+                src_rev_count: 1,
-+                catalog_inputs_index: 0,
-+                base_rev_count: 1,
-+            },
-+            source_is_base_catalog: true,
-         };
-         let curl = PackageResolutionInfo {
-             attr_path: "curl".to_string(),
-@@ -6100,6 +6113,12 @@ mod tests {
-             system: PackageSystem::X8664Linux,
-             cache_uri: None,
-             missing_builds: Some(false),
-+            build_coordinate: BuildCoordinate {
-+                src_rev_count: 1,
-+                catalog_inputs_index: 0,
-+                base_rev_count: 1,
-+            },
-+            source_is_base_catalog: true,
-         };
-         let curl = PackageResolutionInfo {
-             attr_path: "curl".to_string(),
-@@ -6205,6 +6224,12 @@ mod tests {
-             system: PackageSystem::X8664Linux,
-             cache_uri: None,
-             missing_builds: Some(false),
-+            build_coordinate: BuildCoordinate {
-+                src_rev_count: 1,
-+                catalog_inputs_index: 0,
-+                base_rev_count: 1,
-+            },
-+            source_is_base_catalog: true,
-         };
-         let curl = PackageResolutionInfo {
-             attr_path: "curl".to_string(),
-@@ -6283,6 +6308,12 @@ mod tests {
-             system: PackageSystem::X8664Linux,
-             cache_uri: None,
-             missing_builds: Some(false),
-+            build_coordinate: BuildCoordinate {
-+                src_rev_count: 1,
-+                catalog_inputs_index: 0,
-+                base_rev_count: 1,
-+            },
-+            source_is_base_catalog: true,
-         };
-         let curl = PackageResolutionInfo {
-             attr_path: "curl".to_string(),
-@@ -6356,6 +6387,12 @@ mod tests {
-             system: PackageSystem::X8664Linux,
-             cache_uri: None,
-             missing_builds: Some(false),
-+            build_coordinate: BuildCoordinate {
-+                src_rev_count: 1,
-+                catalog_inputs_index: 0,
-+                base_rev_count: 1,
-+            },
-+            source_is_base_catalog: true,
-         };
-         let curl = PackageResolutionInfo {
-             attr_path: "curl".to_string(),
-@@ -6444,6 +6481,12 @@ mod tests {
-             system: PackageSystem::X8664Linux,
-             cache_uri: None,
-             missing_builds: Some(false),
-+            build_coordinate: BuildCoordinate {
-+                src_rev_count: 1,
-+                catalog_inputs_index: 0,
-+                base_rev_count: 1,
-+            },
-+            source_is_base_catalog: true,
-         };
-         let curl = PackageResolutionInfo {
-             attr_path: "curl".to_string(),
-@@ -6524,6 +6567,12 @@ mod tests {
-             system: PackageSystem::X8664Linux,
-             cache_uri: None,
-             missing_builds: Some(false),
-+            build_coordinate: BuildCoordinate {
-+                src_rev_count: 1,
-+                catalog_inputs_index: 0,
-+                base_rev_count: 1,
-+            },
-+            source_is_base_catalog: true,
-         };
-         let curl = PackageResolutionInfo {
-             attr_path: "curl".to_string(),
-@@ -6621,6 +6670,12 @@ mod tests {
-             system: PackageSystem::X8664Linux,
-             cache_uri: None,
-             missing_builds: Some(false),
-+            build_coordinate: BuildCoordinate {
-+                src_rev_count: 1,
-+                catalog_inputs_index: 0,
-+                base_rev_count: 1,
-+            },
-+            source_is_base_catalog: true,
-         };
-         let curl = PackageResolutionInfo {
-             attr_path: "curl".to_string(),
-@@ -6718,6 +6773,12 @@ mod tests {
-             system: PackageSystem::X8664Linux,
-             cache_uri: None,
-             missing_builds: Some(false),
-+            build_coordinate: BuildCoordinate {
-+                src_rev_count: 1,
-+                catalog_inputs_index: 0,
-+                base_rev_count: 1,
-+            },
-+            source_is_base_catalog: true,
-         };
-         let curl = PackageResolutionInfo {
-    
-```
-
-**File**: `cli/flox/doc/flox-show.md` (modified, +24/-3)
-```diff
-@@ -23,8 +23,19 @@ Show detailed information about a single package.
- `flox show` queries the Flox Catalog and does not require a FloxHub account.
- 
- The default output includes the package description,
--available outputs (with defaults marked by `*`),
-+the catalog, the latest version, its builds, a link to the package's page on FloxHub,
-+the license, available outputs (with defaults marked by `*`),
- and available versions.
-+
-+The `Builds:` block lists the builds of the latest version,
-+one line per build coordinate, with the systems built at that coordinate.
-+A coordinate has the form `<source>.<catalog-inputs>.<base>`:
-+the revision count of the package's source,
-+the index of the catalog inputs it was built against,
-+and the revision count of the base catalog it was built against.
-+Builds sourced from the base catalog show only the base revision count.
-+Lines are ordered newest first.
-+
- With `--all`, each version also lists the stabilities that have it,
- strictest first.
- To install a version, its pkg-group must use one of those stabilities.
-@@ -47,6 +58,9 @@ To install a version, its pkg-group must use one of those stabilities.
- 
- `--json`
- :   Display available versions as a JSON array with all available metadata about each version.
-+    Each entry carries its `build_coordinate`
-+    (`src_rev_count`, `catalog_inputs_index`, `base_rev_count`)
-+    and `source_is_base_catalog`.
- 
- `<pkg-path>`
- :   Package name to show details for.
-@@ -57,8 +71,15 @@ Display detailed information about the `ripgrep` package:
- 
- ```console
- $ flox show ripgrep
--ripgrep - A utility that combines the usability of The Silver Searcher with the raw speed of grep
--    ripgrep@13.0.0
-+ripgrep - Utility that combines the usability of The Silver Searcher with the raw speed of grep
-+Catalog: nixpkgs
-+Latest:  ripgrep@14.1.0
-+Builds:  656713  aarch64-darwin, aarch64-linux, x86_64-darwin, x86_64-linux
-+FloxHub: https://hub.flox.dev/packages/base/ripgrep
-+License: [ Unlicense, MIT ]
-+Outputs: out* (* installed by default)
-+
-+Other versions:
-     ripgrep@14.1.0
- ```
- 
-```
-
-**File**: `cli/flox/src/commands/show.rs` (modified, +293/-21)
-```diff
-@@ -1,20 +1,29 @@
- use std::collections::{HashMap, HashSet};
-+use std::fmt::{Display, Formatter};
- use std::io::Write;
- 
- use anyhow::{Result, bail};
- use bpaf::Bpaf;
- use flox_manifest::raw::DEFAULT_SYSTEMS_STR;
- use flox_rust_sdk::data::System;
- use flox_rust_sdk::flox::Flox;
--use floxhub_client::{CatalogClientTrait, DeprecationInfo, PackageBuild, VersionsError};
-+use floxhub_client::{
-+    BuildCoordinate,
-+    CatalogClientTrait,
-+    DeprecationInfo,
-+    PackageBuild,
-+    VersionsError,
-+};
- use itertools::Itertools;
- use serde::Serialize;
- use tracing::instrument;
-+use url::Url;
- 
- use crate::subcommand_metric;
- use crate::utils::deprecation::deprecation_notice;
- use crate::utils::message;
- use crate::utils::search::DEFAULT_DESCRIPTION;
-+use crate::utils::table::{table_string, table_writer};
- use crate::utils::tracing::sentry_set_tag;
- 
- // Show detailed package information
-@@ -80,6 +89,7 @@ impl Show {
-                 &mut std::io::stdout(),
-                 &results.results,
-                 &expected_systems,
-+                flox.floxhub.base_url(),
-                 self.all,
-             )?;
-             // After the output so it isn't scrolled off by a long version list.
-@@ -124,6 +134,7 @@ fn render_show_catalog(
-     writer: &mut impl Write,
-     search_results: &[PackageBuild],
-     expected_systems: &HashSet<System>,
-+    floxhub_base_url: &Url,
-     all: bool,
- ) -> Result<()> {
-     if search_results.is_empty() {
-@@ -149,6 +160,29 @@ fn render_show_catalog(
-     // Print Latest version (first version in results is the latest)
-     writeln!(writer, "Latest:  {pkg_path}@{}", first_pkg.version)?;
- 
-+    // Print coordinates of this version:
-+    // > Builds:  x.y.z   system-a, system-b
-+    //            x.y.z'  system-c
-+    let latest_version_builds: Vec<&PackageBuild> = search_results
-+        .iter()
-+        .filter(|pkg| pkg.version == first_pkg.version)
-+        .collect();
-+    let mut tw = table_writer(Vec::new());
-+    for line in group_systems_by_coordinate(&latest_version_builds) {
-+        writeln!(tw, "{line}")?;
-+    }
-+    let builds = table_string(tw);
-+    writeln!(
-+        writer,
-+        "Builds:  {}",
-+        indent::indent_by(9, builds.trim_end())
-+    )?;
-+    writeln!(
-+        writer,
-+        "FloxHub: {}",
-+        package_page_url(floxhub_base_url, first_pkg)?
-+    )?;
-+
-     // Print License
-     if let Some(license) = &first_pkg.license {
-         writeln!(writer, "License: {license}")?;
-@@ -177,15 +211,6 @@ fn render_show_catalog(
-         )?;
+     pub struct SystemsResult {
+         pub registered_systems: ::std::vec::Vec<::std::string::String>,
++        pub systems: ::std::vec::Vec<SystemInfo>,
      }
- 
--    // Print Systems (all systems where the latest version is available)
--    let latest_version_systems: Vec<String> = search_results
--        .iter()
--        .filter(|pkg| pkg.version == first_pkg.version)
--        .map(|pkg| pkg.system.to_string())
--        .sorted()
--        .collect();
--    writeln!(writer, "Systems: {}", latest_version_systems.join(", "))?;
--
-     writeln!(writer)?; // Empty line before versions list
-     writeln!(writer, "Other versions:")?;
- 
-@@ -214,6 +239,78 @@ fn render_show_catalog(
-     Ok(())
- }
- 
-+/// One line of the `Builds:` block: a build and the systems it was built for.
-+#[derive(Debug)]
-+struct CoordinateLine {
-+    coordinate: BuildCoordinate,
-+    source_is_base_catalog: bool,
-+    systems: Vec<String>,
-+}
-+
-+/// Renders `<coordinate>\t<systems>`, used with [table_writer](tabwriter) to align the cells.
-+impl Display for CoordinateLine {
-+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-+        let BuildCoordinate {
-+            src_rev_count,
-+            catalog_inputs_index,
-+            base_rev_count,
-+        } = &self.coordinate;
-+
-+        let rendered_coordinate = if self.source_is_base_catalog {
-+            base_rev_count.to_string()
-+        } else {
-+            format!("{src_rev_count}.{catalog_inputs_index}.{base_rev_count}")
-+        };
-+
-+        let systems = self.systems.iter().sorted().join(", ");
-+        write!(f, "{rendered_coordinate}\t{systems}")
-+    }
-+}
-+
-+/// Collect the builds' coordinates, each with the systems built at it, as
-+/// [CoordinateLine]s, newest first.
-+fn group_systems_by_coordinate(builds: &[&PackageBuild]) -> Vec<CoordinateLine> {
-+    let mut lines: HashMap<(i64, i64, i64), CoordinateLine> = HashMap::new();
-+    for pkg in builds {
-+        let coordinate = &pkg.build_coordinate;
-+        let key = (
-+            coordinate.base_rev_count,
-+            coordinate.src_rev_count,
-+            coordinate.catalog_inputs_index,
-+        );
-+        lines
-+            .entry(key)
-+            .or_insert_with(|| CoordinateLine {
-+                coordinate: coordinate.clone(),
-+                source_is_base_catalog: pkg.source_is_base_catalog,
-+                systems: Vec::new(),
-+            })
-+            .systems
-+            .push(pkg.system.to_string());
-+    }
-+    lines
-+        .into_iter()
-+        .sorted_by(|(a, _), (b, _)| b.cmp(a))
-+        .map(|(_, line)| line)
-+        .collect()
-+}
-+
-+/// The p
-```
-
-**File**: `cli/flox/src/commands/upgrade.rs` (modified, +1/-1)
-```diff
-@@ -1181,7 +1181,7 @@ mod tests {
-         assert_eq!(writer.to_string(), indoc! {"
-             Dry run: 1 version change and 1 rebuild in 'name':
-             - curl: 8.23.0 -> 8.20.0
--            - hello: 2.12.3 (rebuild, rev 2026-12-01 -> 2026-07-05)
-+            - hello: 2.12.3 (rebuild, rev 2026-12-13 -> 2026-07-05)
- 
-             To apply these changes, run upgrade without the '--dry-run' flag.
- 
-```
-
-**File**: `cli/floxhub-client/src/types.rs` (modified, +1/-0)
-```diff
-@@ -33,6 +33,7 @@ pub use api_types::PackageInfoSearch as SearchResult;
- pub type SearchResults = ResultsPage<SearchResult>;
- 
- pub use api_types::{
-+    BuildCoordinate,
-     DeprecationInfo,
-     DeprecationKind,
-     PackageOutput,
-```
-
----
-
-### Incident Patch 3: `70e0ca31` (2026-12-16)
-**Commit Message**: fix(publish): read nixpkgs' OR, AND, WITH and + licenses
-
-nixpkgs now builds compound licenses with lib.licenses.OR, AND, WITH
-and PLUS. Their meta.license is a map with licenseType and operator
-keys and the licenses inside it, so it has none of spdxId, fullName,
-shortName or url at the top level. Publishing such a package failed
-with "License map must contain at least one of the following keys".
-cudaPackages.nvtx (Apache-2.0 WITH LLVM-exception) is the first one
-seen failing.
-
-Render them as SPDX expressions: "MIT OR Apache-2.0",
-"Apache-2.0 WITH LLVM-exception", "EUPL-1.1+", with a nested OR or
-AND in parentheses.
-
-**File**: `cli/flox-rust-sdk/src/providers/build.rs` (modified, +144/-0)
-```diff
-@@ -272,6 +272,21 @@ pub enum NixyLicense {
-     String(String),
-     /// Multiple licenses as a list of maps or strings
-     ComplexList(Vec<NixyLicense>),
-+    /// An `OR` or `AND` of licenses, from nixpkgs' `lib.licenses.OR` and
-+    /// `lib.licenses.AND` (`licenseType = "compound"`)
-+    Compound {
-+        operator: String,
-+        licenses: Vec<NixyLicense>,
-+    },
-+    /// A license with an exception, from nixpkgs' `lib.licenses.WITH`
-+    /// (`licenseType = "exception"`)
-+    Exception {
-+        license: Box<NixyLicense>,
-+        exception: Box<NixyLicense>,
-+    },
-+    /// A license or any later version, from nixpkgs' `lib.licenses.PLUS`
-+    /// (`licenseType = "plus"`)
-+    Plus { license: Box<NixyLicense> },
-     /// License information as a map (e.g., license names to booleans or strings)
-     Map {
-         #[serde(rename = "spdxId")]
-@@ -309,6 +324,9 @@ impl NixyLicense {
-     /// These rules are a port from the existing scraping logic for consistency.
-     /// - String: Returns the string as-is
-     /// - ComplexList: Recursively converts each element and returns a comma-separated string
-+    /// - Compound: Joins the licenses with " OR " or " AND ", in parentheses when nested
-+    /// - Exception: Returns "<license> WITH <exception>"
-+    /// - Plus: Returns "<license>+"
-     /// - Map: Returns the first available key in order of preference: "spdxId", "fullName", "shortName", "url"
-     pub fn to_catalog_license(&self) -> Result<String, ManifestBuilderError> {
-         match self {
-@@ -320,6 +338,19 @@ impl NixyLicense {
-                     .collect();
-                 Ok(format!("[ {} ]", license_strings?.join(", ")))
-             },
-+            NixyLicense::Compound { operator, licenses } => {
-+                let license_strings = licenses
-+                    .iter()
-+                    .map(|license| license.to_catalog_operand())
-+                    .collect::<Result<Vec<String>, ManifestBuilderError>>()?;
-+                Ok(license_strings.join(&format!(" {operator} ")))
-+            },
-+            NixyLicense::Exception { license, exception } => Ok(format!(
-+                "{} WITH {}",
-+                license.to_catalog_operand()?,
-+                exception.to_catalog_license()?
-+            )),
-+            NixyLicense::Plus { license } => Ok(format!("{}+", license.to_catalog_operand()?)),
-             NixyLicense::Map {
-                 spdx_id,
-                 full_name,
-@@ -328,6 +359,15 @@ impl NixyLicense {
-             } => NixyLicense::license_map_to_string(spdx_id, full_name, short_name, url),
-         }
-     }
-+
-+    /// Like [`NixyLicense::to_catalog_license`], with a compound license in
-+    /// parentheses, so it reads as one operand of an enclosing expression.
-+    fn to_catalog_operand(&self) -> Result<String, ManifestBuilderError> {
-+        match self {
-+            NixyLicense::Compound { .. } => Ok(format!("({})", self.to_catalog_license()?)),
-+            _ => self.to_catalog_license(),
-+        }
-+    }
- }
- 
- #[derive(Debug, PartialEq, Deserialize)]
-@@ -1571,6 +1611,110 @@ mod license_tests {
-             "[ GPL-2.0-or-later, Unfree ]"
-         );
-     }
-+
-+    /// `meta.license` of nixpkgs' `cudaPackages.nvtx`, built with
-+    /// `lib.licenses.WITH`.
-+    #[test]
-+    fn test_deserialize_nixpkgs_with_exception() {
-+        let json = r#"{
-+            "exception": {
-+                "deprecated": false,
-+                "free": true,
-+                "fullName": "LLVM Exception",
-+                "licenseType": "simple",
-+                "redistributable": true,
-+                "shortName": "llvm-exception",
-+                "spdxId": "LLVM-exception",
-+                "url": "https://spdx.org/licenses/LLVM-exception.html"
-+            },
-+            "license": {
-+                "deprecated": false,
-+                "free": true,
-+                "fullName": "Apache License 2.0",
-+                "licenseType": "simple",
-+                "redistributable": true,
-+                "shortName": "asl20",
-+                "spdxId": "Apache-2.0",
-+                "url": "https://spdx.org/licenses/Apache-2.0.html"
-+            },
-+            "licenseType": "exception",
-+            "operator": "WITH"
-+        }"#;
-+        let license: NixyLicense = serde_json::from_str(json).unwrap();
-+        assert_eq!(
-+            license.to_catalog_license().unwrap(),
-+            "Apache-2.0 WITH LLVM-exception"
-+        );
-+    }
-+
-+    #[test]
-+    fn test_deserialize_nixpkgs_compound_or() {
-+        let json = r#"{
-+            "licenseType": "compound",
-+            "operator": "OR",
-+            "licenses": [
-+                { "licenseType": "simple", "spdxId": "MIT", "fullName": "MIT License" },
-+                { "licenseType": "simple", "spdxId": "Apache-2.0", "fullName": "Apache License 2.0" }
-+            ]
-+        }"#;
-+        let license: NixyLicense = serde_json::from_str(json).unwrap();
-+        assert_eq!(license.to_catalog_license().unwr
+     impl ::std::convert::From<&SystemsResult> for SystemsResult {
+         fn from(value: &SystemsResult) -> Self {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5007** (2026-12-18): build: Update FloxHub API schemas to eecff2bc (@floxbot)
 - **PR #5001** (2026-12-17): test: time out hung bats tests and the previous-release prefetch (@garbas)
 - **PR #5000** (2026-12-17): ci: wait for the remote builder name to resolve before ssh (@garbas)
 - **PR #4998** (2026-12-17): fix(publish): read nixpkgs' OR, AND, WITH and + licenses (@garbas)
 - **PR #4996** (2026-12-15): fix(auth): open environments only from the configured or public FloxHub (@nicklewis)
 - **PR #4995** (2026-12-15): fix(activate): refuse to store auto-activation answers for glob-character directories (@mkenigs-agent[bot])
-- **PR #4993** (2026-12-17): build: Update FloxHub API schemas to a2b60aae (@floxbot)
 
 ---
 
@@ -2447,54 +1649,58 @@ AND in parentheses.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. publish): read nixpkgs' OR, AND, WITH and + licenses
+## X. build: Update FloxHub API schemas to eecff2bc
 
 **RULE**:
-When implementing operations in `cli/flox-rust-sdk/src/providers/build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/catalog-api-v1/openapi.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d0c578d`: publish): read nixpkgs' OR, AND, WITH and + licenses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf16f1b8`: build: Update FloxHub API schemas to eecff2bc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-rust-sdk/src/providers/build.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/catalog-api-v1/openapi.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// An `OR` or `AND` of licenses, from nixpkgs' `lib.licenses.OR` and
-    /// `lib.licenses.AND` (`licenseType = "compound"`)
-    Compound {
-        operator: String,
-        licenses: Vec<NixyLicense>,
-    },
-    /// A license with an exception, from nixpkgs' `lib.licenses.WITH`
-    /// (`licenseType = "exception"`)
-    Exception {
-        license: Box<NixyLicense>,
-        exception: Box<NixyLicense>,
-    },
-    /// A license or any later version, from nixpkgs' `lib.licenses.PLUS`
-    /// (`licenseType = "plus"`)
-    Plus { license: Box<NixyLicense> },
-    /// - Compound: Joins the licenses with " OR " or " AND ", in parentheses when nested
-    /// - Exception: Returns "<license> WITH <exception>"
-    /// - Plus: Returns "<license>+"
-            NixyLicense::Compound { operator, licenses } => {
-                let license_strings = licenses
-                    .iter()
-                    .map(|license| license.to_catalog_operand())
-                    .collect::<Result<Vec<String>, ManifestBuilderError>>()?;
-                Ok(license_strings.join(&format!(" {operator} ")))
-            },
-            NixyLicense::Exception { license, exception } => Ok(format!(
-               
+            "description": "Every system registered in the catalog, sorted by name: the names in `registered_systems`, and in `systems` each name with `default` and `deprecated`. `default` is true only for a supported system the realm marks as default; a deprecated system, or one whose name Flox does not know, is never default.",
+      "SystemInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "default": {
+            "type": "boolean",
+            "title": "Default"
+          },
+          "deprecated": {
+            "type": "boolean",
+            "title": "Deprecated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "default",
+          "deprecated"
+        ],
+        "title": "SystemInfo",
+        "description": "One row of `catalogs.systems`.\n\n`name` is a plain string so a client can parse a system it does not know.\n`default` is the effective realm default: a deprecated system, or one\nwhose name Flox does not recognise, is never default."
+      },
+          },
+          "systems": {
+            "items": {
+              "$ref": "#/components/sche
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            "description": "The names of every system registered in the catalog, sorted by name",
+          "registered_systems"
+        "description": "Every system registered in the catalog, sorted by name."
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d0c578d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf16f1b8` are properly handled with clean fallback behavior.

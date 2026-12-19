@@ -75,8 +75,8 @@
     "sourceUrl": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
     "sourceVersion": "hf-mudler-locate-anything.cpp-gguf",
     "license": "Open-Source",
-    "contentHash": "fe434699552c21c0ae3b52ef65916329fd515d04fed253ba5b05e0afecc4b652",
-    "lastHarvestedAt": "2026-12-14T05:02:20.166Z",
+    "contentHash": "8ebc0ca0f2826d4515b3a312e361af026065970dfce56ac9717a4f1533aca9c1",
+    "lastHarvestedAt": "2026-12-19T21:21:19.318Z",
     "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf"
   },
   "hf-jialinyyzz-humanizer": {
@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "b65019c8",
+    "sourceVersion": "bf16f1b8",
     "license": "GPL-2.0",
-    "contentHash": "2dd359ab539a6f4b8ea112a7d608937db83c7dffdf88e871ef6da2961dfb1677",
-    "lastHarvestedAt": "2026-12-18T04:03:48.074Z",
+    "contentHash": "559162d7d840a193dc14a8ad896fad8bc1ab076ca8d70f504e6cbbfcf8451220",
+    "lastHarvestedAt": "2026-12-19T21:21:20.675Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
@@ -10273,10 +10273,10 @@
     "repository": "react/react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/react/react-native",
-    "sourceVersion": "cfafcca7",
+    "sourceVersion": "5ada800f",
     "license": "MIT",
-    "contentHash": "29bc4b5a073ea7c9303b8dd4a9936312f363ddf7eb4c8df722e3318b5b96fc4e",
-    "lastHarvestedAt": "2026-12-16T10:43:23.019Z",
+    "contentHash": "7fb633c87a13229ea127e0258da285aefd24c28bcf4020801ffb94154cedacce",
+    "lastHarvestedAt": "2026-12-19T21:21:26.849Z",
     "learningId": "learn-github-react-react-native"
   },
   "faker-js-faker": {

@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T21:09:17.063Z",
-    "lastVerified": "2026-12-19T21:09:17.063Z",
+    "lastChecked": "2026-12-19T21:21:30.888Z",
+    "lastVerified": "2026-12-19T21:21:30.888Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -85,14 +85,14 @@
     "officialUrl": "https://github.com/react/react-native",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-16T10:43:21.438Z",
-    "lastVerified": "2026-12-16T10:43:21.438Z",
+    "lastChecked": "2026-12-19T21:21:25.108Z",
+    "lastVerified": "2026-12-19T21:21:25.108Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-react-react-native",
-    "contentHash": "29bc4b5a073ea7c9303b8dd4a9936312f363ddf7eb4c8df722e3318b5b96fc4e",
+    "contentHash": "7fb633c87a13229ea127e0258da285aefd24c28bcf4020801ffb94154cedacce",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -140,12 +140,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T20:29:44.973Z",
-    "lastVerified": "2026-12-19T20:29:44.973Z",
+    "lastChecked": "2026-12-19T21:21:30.878Z",
+    "lastVerified": "2026-12-19T21:21:30.878Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -154,7 +154,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b52ab61c"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -889,9 +890,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-12-19T13:58:40.227Z",
+    "lastChecked": "2026-12-19T21:21:25.813Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-12-19T13:58:40.227Z"
+    "lastVerified": "2026-12-19T21:21:25.813Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -2172,14 +2173,14 @@
     "officialUrl": "https://github.com/flox/flox",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T04:03:45.808Z",
-    "lastVerified": "2026-12-18T04:03:45.808Z",
+    "lastChecked": "2026-12-19T21:21:18.837Z",
+    "lastVerified": "2026-12-19T21:21:18.837Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-flox-flox",
-    "contentHash": "2dd359ab539a6f4b8ea112a7d608937db83c7dffdf88e871ef6da2961dfb1677",
+    "contentHash": "559162d7d840a193dc14a8ad896fad8bc1ab076ca8d70f504e6cbbfcf8451220",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3307,9 +3308,9 @@
   "vearch-vearch": {
     "name": "vearch",
     "officialUrl": "https://github.com/vearch/vearch",
-    "lastChecked": "2026-12-18T14:29:24.121Z",
+    "lastChecked": "2026-12-19T21:21:28.652Z",
     "revisionIdentifier": "bae78b18",
-    "lastVerified": "2026-12-18T14:29:24.121Z"
+    "lastVerified": "2026-12-19T21:21:28.652Z"
   },
   "sigoden-aichat": {
     "name": "aichat",
@@ -6786,12 +6787,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "open-policy-agent-opa": {
-    "name": "open-policy-agent/opa",
+    "name": "opa",
     "officialUrl": "https://github.com/open-policy-agent/opa",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T17:40:18.252Z",
-    "lastVerified": "2026-12-18T17:40:18.252Z",
+    "lastChecked": "2026-12-19T21:21:23.497Z",
+    "lastVerified": "2026-12-19T21:21:23.497Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-policy-agent-opa",
@@ -6800,7 +6801,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3acfb66c"
   },
   "vespa-engine-vespa": {
     "name": "vespa-engine/vespa",
@@ -7123,12 +7125,12 @@
     "officialUrl": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T05:02:19.306Z",
-    "lastVerified": "2026-12-14T05:02:19.306Z",
+    "lastChecked": "2026-12-19T21:21:18.339Z",
+    "lastVerified": "2026-12-19T21:21:18.339Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-    "contentHash": "fe434699552c21c0ae3b52ef65916329fd515d04fed253ba5b05e0afecc4b652",
+    "contentHash": "8ebc0ca0f2826d4515b3a312e361af026065970dfce56ac9717a4f1533aca9c1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

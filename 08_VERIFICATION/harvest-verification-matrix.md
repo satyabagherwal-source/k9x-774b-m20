@@ -20441,3 +20441,6 @@
 | `CYCLE-20261219-TM7M` | `2026-12-19T21:09:02.002Z` | `pierridotite/mobile-agent-testers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15040` | Yes (`34f9e719...`) |
 | `CYCLE-20261219-TTKD` | `2026-12-19T21:09:11.533Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15041` | Yes (`28245207...`) |
 | `CYCLE-20261219-TUIE` | `2026-12-19T21:09:12.758Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15042` | Yes (`8f75b3f0...`) |
+| `CYCLE-20261219-9F4F` | `2026-12-19T21:21:19.311Z` | `mudler/locate-anything.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md` | Yes (`8ebc0ca0...`) |
+| `CYCLE-20261219-9G65` | `2026-12-19T21:21:20.669Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15043` | Yes (`559162d7...`) |
+| `CYCLE-20261219-9KXM` | `2026-12-19T21:21:26.842Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15044` | Yes (`7fb633c8...`) |
