@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T04:42:51.088Z",
+  "timestamp": "2026-12-19T02:56:12.559Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T04:42:51.088Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T02:56:12.559Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `4c8d345d`  
+> **Source Version**: `6f3a7a0d`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T04:42:37.750Z  
+> **Timestamp**: 2026-12-19T02:56:06.011Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:42:37.743Z  
+> **Harvest Timestamp**: 2026-12-19T02:56:06.007Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41039 stars
+- **Stars / Engagement**: 41117 stars
 
 ---
 
@@ -849,241 +849,520 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `720d114a` (2026-12-17)
-**Commit Message**: net/routemanager: store single prefix contributors inline (#23224)
+### Incident Patch 1: `d6579fb6` (2026-12-18)
+**Commit Message**: ipn/store, feature/tpm: only update in-memory cache after WriteState persists
 
-Store a prefix's sole contributor and contribution flags directly.
-Allocate a map when another contributor appears, and collapse back
-to inline storage when only one remains.
+Previously, FileStore, tpmStore, and awsStore updated their in-memory
+cache before persisting the state to disk or AWS SSM. If persistence
+failed, the unpersisted value remained in memory, causing subsequent
+ReadState calls in the same process to return unpersisted data (for
+example, advertising unpersisted machine key sets to control).
 
-For 10,000 peer/prefix associations on darwin/arm64, unique-prefix
-index construction allocates 1.33 MiB less memory and avoids 20,000
-allocations. Shared-pair construction allocates 0.26 MiB more due
-to larger index entries.
+Update all three stores to clone the cache map, mutate and persist the
+clone, and only swap it into place once persistence succeeds. Also fix
+the no-op check to distinguish a missing key from an empty non-nil
+slice, and add a mutex to awsStore to serialize reads and writes across
+cache and SSM persistence.
 
-Updates tailscale/corp#53470
+Updates tailscale/corp#53654
 
-Change-Id: I7cc8beda04b7969031e541c4cca24fe8f1c44e32
+Signed-off-by: Jordan Whited <[REDACTED_EMAIL]>
 
-Signed-off-by: Taylor <[REDACTED_EMAIL]>
-
-**File**: `net/routemanager/contributors_test.go` (added, +99/-0)
+**File**: `feature/tpm/tpm.go` (modified, +15/-7)
 ```diff
-@@ -0,0 +1,99 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package routemanager
-+
-+import (
-+	"math/rand/v2"
-+	"net/netip"
-+	"reflect"
-+	"testing"
-+
-+	"tailscale.com/tailcfg"
-+	"tailscale.com/types/key"
-+)
-+
-+func TestPrefixContributorsAgainstMap(t *testing.T) {
-+	rm := New(t.Logf)
-+	prefix := pfx("192.168.0.0/24")
-+	ref := make(map[tailcfg.NodeID]contribKind)
-+	check := func() {
-+		t.Helper()
-+		c, exists := rm.byPrefix[prefix]
-+		if exists != (len(ref) != 0) {
-+			t.Fatal("incorrect prefix presence")
-+		}
-+		got := make(map[tailcfg.NodeID]contribKind)
-+		for id, kind := range c.all {
-+			got[id] = kind
-+		}
-+		if exists && (c.many == nil) != (len(ref) == 1) {
-+			t.Fatal("incorrect compact representation")
-+		}
-+		if !reflect.DeepEqual(got, ref) {
-+			t.Fatalf("got %v, want %v", got, ref)
-+		}
+@@ -13,6 +13,7 @@ import (
+ 	"io/fs"
+ 	"iter"
+ 	"log"
++	"maps"
+ 	"os"
+ 	"path/filepath"
+ 	"runtime"
+@@ -33,6 +34,7 @@ import (
+ 	"tailscale.com/tailcfg"
+ 	"tailscale.com/types/key"
+ 	"tailscale.com/types/logger"
++	"tailscale.com/util/mak"
+ 	"tailscale.com/util/testenv"
+ )
+ 
+@@ -213,7 +215,7 @@ func newStore(logf logger.Logf, path string) (ipn.StateStore, error) {
+ 			key:   key,
+ 			cache: make(map[ipn.StateKey][]byte),
+ 		}
+-		if err := store.writeSealed(); err != nil {
++		if err := store.writeSealed(store.cache); err != nil {
+ 			return nil, fmt.Errorf("failed to write initial state file: %w", err)
+ 		}
+ 		return store, nil
+@@ -268,19 +270,25 @@ func (s *tpmStore) ReadState(k ipn.StateKey) ([]byte, error) {
+ func (s *tpmStore) WriteState(k ipn.StateKey, bs []byte) error {
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
+-	if bytes.Equal(s.cache[k], bs) {
++	prev, hadPrev := s.cache[k]
++	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
+ 		return nil
+ 	}
++	next := maps.Clone(s.cache)
+ 	if bs == nil {
+-		delete(s.cache, k)
++		delete(next, k)
+ 	} else {
+-		s.cache[k] = bytes.Clone(bs)
++		mak.Set(&next, k, bytes.Clone(bs))
+ 	}
+-	return s.writeSealed()
++	if err := s.writeSealed(next); err != nil {
++		return err
 +	}
-+	add := func(id tailcfg.NodeID, kind contribKind) {
-+		rm.addContrib(id, prefix, kind)
-+		ref[id] = kind
-+		check()
++	s.cache = next
++	return nil
+ }
+ 
+-func (s *tpmStore) writeSealed() error {
+-	bs, err := json.Marshal(s.cache)
++func (s *tpmStore) writeSealed(cache map[ipn.StateKey][]byte) error {
++	bs, err := json.Marshal(cache)
+ 	if err != nil {
+ 		return err
+ 	}
+```
+
+**File**: `feature/tpm/tpm_test.go` (modified, +32/-0)
+```diff
+@@ -99,6 +99,38 @@ func TestSealUnseal(t *testing.T) {
+ 	}
+ }
+ 
++func TestStoreWriteFailurePreservesCache(t *testing.T) {
++	// path points inside a nonexistent directory so writeSealed fails at
++	// atomicfile.WriteFile on hosts with a TPM (and earlier at tpmSeal on
++	// hosts without one).
++	s := &tpmStore{
++		logf:  t.Logf,
++		path:  filepath.Join(t.TempDir(), "nonexistent", "state"),
++		cache: map[ipn.StateKey][]byte{"existing": []byte("v1")},
 +	}
-+	drop := func(id tailcfg.NodeID) {
-+		rm.dropContrib(id, prefix)
-+		delete(ref, id)
-+		check()
++
++	if err := s.WriteState("new", []byte("v2")); err == nil {
++		t.Fatal("WriteState(new) succeeded; want error")
 +	}
-+	for range 3 {
-+		add(0, kindSelf)
-+		add(0, kindSelf|kindExtra)
-+		drop(99)
-+		add(-1, kindRoute)
-+		add(2, kindExtra)
-+		add(-1, kindSelf|kindRoute)
-+		drop(0)
-+		drop(-1)
-+		drop(2)
-+		drop(2)
++	if got, err := s.ReadState("new"); err != ipn.ErrStateNotExist {
++		t.Fatalf("ReadState(new) = (%q, %v); want ErrStateNotExist", got, err)
 +	}
-+	rng := rand.New(rand.NewPCG(1, 2))
-+	for range 1000 {
-+		id := tailcfg.NodeID(rng.IntN(7) - 1)
-+		if rng.IntN(2) == 0 {
-+			drop(id)
-+		} else {
-+			add(id, contribKind(1+rng.IntN(7)))
-+		}
++
++	if err := s.WriteState("existing", []byte("v2")); err == nil {
++		t.Fatal("WriteState(existing, v2) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed update = (%q, %v); want (\"v1\", nil)", got, err)
++	}
++
++	if err := s.WriteState("existing", nil); err == nil {
++		t.Fatal("WriteState(existing, nil) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed delete = (%q, %v); want (\"v1\", nil)", got, err)
 +	}
 +}
 +
-+func TestCompactContributorsRouteTransitions(t *testing.T) {
-+	rm := New(t.Logf)
-+	prefix := pfx("192.168.0.0/24")
-+	p1, p2 := peer1(), peer2()
-+	p1.Routes = []netip.Prefix{prefix}
-+	p2.Routes = []netip.Prefix{prefix}
-+	commit(rm, func(m *Mutation) { m.SetPrefs(Prefs{RouteAll: true}); m.upsertPeer(p1) })
-+	wantOutbound(t, rm, "192.168.0.1", k1, true)
-+	old := rm.Outbound()
-+	oldValues := routesByPrefix(old)
-+	commit(rm, func(m *Mutation) { m.upsertPeer(p2) })
-+	wantOutbound(t, rm, "192.168.0.1", k1, true) // deterministic tie-break
-+	commit(rm, func(m *Mutation) { m.SetScore(2, prefix, 100) })
-+	wantOutbound(t, rm, "192.168.0.1", k2, true)
-+	commit(rm, func(m *Mutation) { m.RemovePeer(2) })
-+	wantOutbound(t, rm, "192.168.0.1", k1, true)
-+	if rm.byPrefix[prefix].many != nil {
-+		t.Fatal("single remaining owner retains a map")
+ func TestStore(t *testing.T) {
+ 	skipWithoutTPM(t)
+ 
+```
+
+**File**: `ipn/ipnlocal/local_test.go` (modified, +42/-0)
+```diff
+@@ -50,6 +50,7 @@ import (
+ 	"tailscale.com/ipn/ipnauth"
+ 	"tailscale.com/ipn/ipnlocal/netmapcache"
+ 	"tailscale.com/ipn/ipnstate"
++	"tailscale.com/ipn/store"
+ 	"tailscale.com/ipn/store/mem"
+ 	"tailscale.com/net/netcheck"
+ 	"tailscale.com/net/netmon"
+@@ -11795,3 +11796,44 @@ func TestEnableSSHRequiresAdminOnWindows(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestFileStoreMachineKeySetWriteFailure(t *testing.T) {
++	subDir := filepath.Join(t.TempDir(), "sub")
++	if err := os.Mkdir(subDir, 0700); err != nil {
++		t.Fatal(err)
 +	}
-+	commit(rm, func(m *Mutation) { m.upsertPeer(p2) })
-+	wantOutbound(t, rm, "192.168.0.1", k1, true) // removal cleared old score
-+	commit(rm, func(m *Mutation) { m.RemovePeer(1); m.RemovePeer(2) })
-+	if _, ok := rm.byPrefix[prefix]; ok {
-+		t.Fatal("removed route retains contributors")
++	fs, err := store.NewFileStore(t.Logf, filepath.Join(subDir, "state.conf"))
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	wantOutbound(t, rm, "192.168.0.1", key.NodePublic{}, false)
-+	if !reflect.DeepEqual(routesByPrefix(old), oldValues) {
-+		t.Fatal("working state mutated published snapshot")
++	keyText, err := key.NewMachine().MarshalText()
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err := fs.WriteState(ipn.MachineKeyStateKey, keyText); err != nil {
++		t.Fatal(err)
++	}
++
++	// Make subsequent FileStore writes fail, then call initMachineKeyLocked
++	// twice (as startLocked followed by controlclient's first login do) to
++	// verify the failed write did not poison FileStore's in-memory cache.
++	if err := os.RemoveAll(subDir); err != nil {
++		t.Fatal(err)
++	}
++
++	sys := tsd.NewSystemWithBus(eventbustest.NewBus(t))
++	sys.Set(fs)
++	b := newTestLocalBackendWithSys(t, sys)
++	for i := range 2 {
++		b.mu.Lock()
++		err := b.initMachineKeyLocked()
++		got := b.machineKeySet.Public()
++		b.mu.Unlock()
++		if err != nil {
++			t.Fatalf("initMachineKeyLocked #%d: %v", i+1, err)
++		}
++		if got != nil {
++			t.Fatalf("initMachineKeyLocked #%d advertised unpersisted keys: %v", i+1, slices.Sorted(maps.Keys(got)))
++		}
 +	}
 +}
 ```
 
-**File**: `net/routemanager/routemanager.go` (modified, +51/-12)
+**File**: `ipn/store/awsstore/store_aws.go` (modified, +59/-25)
 ```diff
-@@ -163,6 +163,27 @@ const (
- 	kindExtra
+@@ -7,12 +7,16 @@
+ package awsstore
+ 
+ import (
++	"bytes"
+ 	"context"
++	"encoding/json"
+ 	"errors"
+ 	"fmt"
++	"maps"
+ 	"net/url"
+ 	"regexp"
+ 	"strings"
++	"sync"
+ 
+ 	"github.com/aws/aws-sdk-go-v2/aws"
+ 	"github.com/aws/aws-sdk-go-v2/aws/arn"
+@@ -22,8 +26,8 @@ import (
+ 	"tailscale.com/feature"
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/store"
+-	"tailscale.com/ipn/store/mem"
+ 	"tailscale.com/types/logger"
++	"tailscale.com/util/mak"
  )
  
-+// prefixContributors is the set of peers contributing a prefix.
-+// A sole contributor is stored in id and kind. Two or more are stored in many,
-+// and id and kind are unused. The zero value is an empty set.
-+type prefixContributors struct {
-+	id   tailcfg.NodeID
-+	kind contribKind
-+	many map[tailcfg.NodeID]contribKind
-+}
-+
-+func (c prefixContributors) all(yield func(tailcfg.NodeID, contribKind) bool) {
-+	if c.many == nil && c.kind != 0 {
-+		yield(c.id, c.kind)
-+		return
-+	}
-+	for id, kind := range c.many {
-+		if !yield(id, kind) {
-+			return
-+		}
-+	}
-+}
-+
- // scoreKey identifies a per-(node, prefix) score.
- type scoreKey struct {
- 	id  tailcfg.NodeID
-@@ -197,7 +218,7 @@ type RouteManager struct {
+ func init() {
+@@ -75,17 +79,17 @@ type awsStore struct {
+ 	// If non-empty, the parameter is encrypted with this KMS key.
+ 	kmsKey string
  
- 	peers    map[tailcfg.NodeID]peerView
- 	routes   map[tailcfg.NodeID]*PeerRoute
--	byPrefix map[netip.Prefix]map[tailcfg.NodeID]contribKind
-+	byPrefix map[netip.Prefix]prefixContributors
- 	scores   map[scoreKey]int
- 	extras   map[tailcfg.NodeID][]netip.Prefix
- 	prefs    Prefs
-@@ -224,7 +245,7 @@ func New(logf logger.Logf) *RouteManager {
- 		logf:      logf,
- 		peers:     make(map[tailcfg.NodeID]peerView),
- 		routes:    make(map[tailcfg.NodeID]*PeerRoute),
--		byPrefix:  make(map[netip.Prefix]map[tailcfg.NodeID]contribKind),
-+		byPrefix:  make(map[netip.Prefix]prefixContributors),
- 		scores:    make(map[scoreKey]int),
- 		cgnatPfxs: make(set.Set[netip.Prefix]),
- 		ulaPfxs:   make(set.Set[netip.Prefix]),
-@@ -817,19 +838,37 @@ func (rm *RouteManager) applyRemove(id tailcfg.NodeID, dirty set.Set[netip.Prefi
+-	memory mem.Store
++	// mu serializes reads and writes across cache and SSM persistence.
++	mu    sync.RWMutex
++	cache map[ipn.StateKey][]byte
  }
  
- func (rm *RouteManager) addContrib(id tailcfg.NodeID, pfx netip.Prefix, kind contribKind) {
--	nodes := rm.byPrefix[pfx]
--	if nodes == nil {
--		nodes = make(map[tailcfg.NodeID]contribKind)
--		rm.byPrefix[pfx] = nodes
-+	c, exists := rm.byPrefix[pfx]
-+	if !exists {
-+		rm.byPrefix[pfx] = prefixContributors{id: id, kind: kind}
-+	} else if c.many != nil {
-+		c.many[id] = kind
-+	} else if c.id == id {
-+		c.kind = kind
-+		rm.byPrefix[pfx] = c
-+	} else {
-+		rm.byPrefix[pfx] = prefixContributors{many: map[tailcfg.NodeID]contribKind{
-+			c.id: c.kind, id: kind,
-+		}}
- 	}
--	nodes[id] = kind
- }
+ // New returns a new ipn.StateStore using the AWS SSM storage
+ // location given by ssmARN.
+ //
+-// Note that we store the entire store in a single parameter
+-// key, therefore if the state is above 8kb, it can cause
+-// Tailscaled to only store new state in-memory and
+-// restarting Tailscaled can fail until you delete your state
+-// from the AWS Parameter Store.
++// Note that we store the entire store in a single parameter key, so if the
++// serialized state exceeds 8KB, WriteState will fail until the state size is
++// reduced or the parameter is deleted from the AWS Parameter Store.
+ //
+ // If you want to specify an optional KMS key,
+ // pass one or more Option objects, e.g. awsstore.WithKeyID("alias/my-key").
+@@ -184,6 +188,8 @@ func newStore(ssmARN string, so storeOptions, client awsSSMClient) (ipn.StateSto
  
- func (rm *RouteManager) dropContrib(id tailcfg.NodeID, pfx netip.Prefix) {
--	nodes := rm.byPrefix[pfx]
--	delete(nodes, id)
--	if len(nodes) == 0 {
--		delete(rm.byPrefix, pfx)
-+	c, exists := rm.byPrefix[pfx]
-+	if !exists {
-+		return
-+	}
-+	if c.many == nil {
-+		if c.id == id {
-+			delete(rm.byPrefix, pfx)
-+		}
-+		return
-+	}
-+	delete(c.many, id)
-+	if len(c.many) == 1 {
-+		for remaining, kind := range c.many {
-+			rm.byPrefix[pfx] = prefixContributors{id: remaining, kind: kind}
-+		}
- 	}
- }
- 
-@@ -860,7 +899,7 @@ func (rm *RouteManager) eligible(id tailcfg.NodeID, pfx netip.Prefix, kind contr
- func (rm *RouteManager) desiredFor(pfx netip.Prefix) (out *PeerRoute, os bool) {
- 	var bestID tailcfg.NodeID
- 	var bestScore int
--	for id, kind := range rm.byPrefix[pfx] {
-+	for id, kind := range rm.byPrefix[pfx].all {
- 		if !rm.eligible(id, pfx, kind) {
- 			continue
+ // LoadState attempts to read the state from AWS SSM parameter store key.
+ func (s *awsStore) LoadState() error {
++	s.mu.Lock()
++	defer s.mu.Unlock()
+ 	param, err := s.ssmClient.GetParameter(
+ 		context.TODO(),
+ 		&ssm.GetParameterInput{
+@@ -196,13 +202,18 @@ func (s *awsStore) LoadState() error {
+ 		if _, ok := errors.AsType[*ssmTypes.ParameterNotFound](err); ok {
+ 			// Create the parameter as it does not exist yet
+ 			// and return directly as it is defacto empty
+-			return s.persistState()
++			return s.persistStateLocked(s.cache)
  		}
+ 		return err
+ 	}
+ 
+ 	// Load the content in-memory
+-	return s.memory.LoadFromJSON([]byte(*param.Parameter.Value))
++	var cache map[ipn.StateKey][]byte
++	if err := json.Unmarshal([]byte(*param.Parameter.Value), &cache); err != nil {
++		return err
++	}
++	s.cache = cache
++	return nil
+ }
+ 
+ // ParameterName returns the parameter name extracted from
+@@ -220,27 +231,50 @@ func (s *awsStore) ParameterName() (name string) {
+ func (s *awsStore) String() string { return fmt.Sprintf("awsStore(%q)", s.ssmARN.String()) }
+ 
+ // ReadState implements the Store interface.
+-func (s *awsStore) ReadState(id ipn.StateKey) (bs []byte, err error) {
+-	return s.memory.ReadState(id)
++func (s *awsStore) ReadState(id ipn.StateKey) ([]byte, error) {
++	s.mu.RLock()
++	defer s.mu.RUnlock()
++	bs, ok := s.cache[id]
++	if !ok {
++		return nil, ipn.ErrStateNotExist
++	}
++	return bs, nil
+ }
+ 
+ // WriteState implements the Store interface.
+-func (s *awsStore) WriteState(id ipn.StateKey, bs []byte) (err error) {
+-	// Write the state in-memory
+-	if err = s.memory.WriteState(id, bs); err != nil {
+-		return
++func (s *awsStore) WriteState(id ipn.StateKey, bs []byte) error {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	prev, hadPrev := s.cache[id]
++	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
++		return nil
+ 	}
+-
+-	// Persist the state in AWS SSM parameter store
+-	return s.persistState()
++	next := maps.Clone(s.cache)
++	if bs == nil {
++		delete(next, id)
++	} else {
++		mak.Set(&next, id, bytes.Clone(bs))
++	}
++	if err := s.persistStateLocked(next); err != nil {
++		return err
++	}
++	s.cache = next
++	return nil
+ }
+ 
+-// PersistState saves the states into the AWS SSM parameter store
+-func (s *awsStore) persistState() error {
+-	// Generate JSON from in-memory cache
+-	bs, err := s.memory.ExportToJSON()
+-	if err != nil {
+-		return err
++// persistStateLocked saves cache into the AWS SSM parameter store.
++// s.mu must be held.
++func (s *awsStore) persistStateLocked(cache map[ipn.StateKey][]byte) error {
++	var bs []byte
++	if len(cache) == 0 {
++		// Avoid "null" serialization.
++		bs = []byte("{}")
++	} else {
++		var err error
++		bs, err = json.MarshalIndent(cache, "", "  ")
++		if err != nil {
++			return err
++		}
+ 	}
+ 
+ 	// Store in AWS SSM parameter store.
+@@ -264,6 +298,6 @@ func (s *awsStore) persistState() error {
+ 		in.KeyId = aws.String(s.kmsKey)
+ 	}
+ 
+-	_, err = s.ssmClient.PutParameter(context.TODO(), in)
++	_, err := s.ssmClient.PutParameter(context.TODO(), in)
+ 	return err
+ }
+```
+
+**File**: `ipn/store/awsstore/store_aws_test.go` (modified, +42/-1)
+```diff
+@@ -7,6 +7,7 @@ package awsstore
+ 
+ import (
+ 	"context"
++	"errors"
+ 	"testing"
+ 
+ 	"github.com/aws/aws-sdk-go-v2/aws"
+@@ -18,7 +19,8 @@ import (
+ )
+ 
+ type mockedAWSSSMClient struct {
+-	value string
++	value  string
++	putErr error
+ }
+ 
+ func (sp *mockedAWSSSMClient) GetParameter(_ context.Context, input *ssm.GetParameterInput, _ ...func(*ssm.Options)) (*ssm.GetParameterOutput, error) {
+@@ -35,6 +37,9 @@ func (sp *mockedAWSSSMClient) GetParameter(_ context.Context, input *ssm.GetPara
+ }
+ 
+ func (sp *mockedAWSSSMClient) PutParameter(_ context.Context, input *ssm.PutParameterInput, _ ...func(*ssm.Options)) (*ssm.PutParameterOutput, error) {
++	if sp.putErr != nil {
++		return nil, sp.putErr
++	}
+ 	sp.value = *input.Value
+ 	return new(ssm.PutParameterOutput), nil
+ }
+@@ -54,6 +59,42 @@ func TestAWSStoreString(t *testing.T) {
+ 	}
+ }
+ 
++func TestAWSStoreWriteFailurePreservesCache(t *testing.T) {
++	tstest.PanicOnLog()
++
++	mc := &mockedAWSSSMClient{}
++	s, err := newStore("arn:aws:ssm:eu-west-1:123456789:parameter/foo", storeOptions{}, mc)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err := s.WriteState("existing", []byte("v1")); err != nil {
++		t.Fatal(err)
++	}
++
++	mc.putErr = errors.New("ssm write failed")
++
++	if err := s.WriteState("new", []byte("v2")); err == nil {
++		t.Fatal("WriteState(new) succeeded; want error")
++	}
++	if got, err := s.ReadState("new"); err != ipn.ErrStateNotExist {
++		t.Fatalf("ReadState(new) = (%q, %v); want ErrStateNotExist", got, err)
++	}
++
++	if err := s.WriteState("existing", []byte("v2")); err == nil {
++		t.Fatal("WriteState(existing, v2) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed update = (%q, %v); want (\"v1\", nil)", got, err)
++	}
++
++	if err := s.WriteState("existing", nil); err == nil {
++		t.Fatal("WriteState(existing, nil) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed delete = (%q, %v); want (\"v1\", nil)", got, err)
++	}
++}
++
+ func TestNewAWSStore(t *testing.T) {
+ 	tstest.PanicOnLog()
+ 
+```
+
+**File**: `ipn/store/stores.go` (modified, +11/-5)
+```diff
+@@ -211,19 +211,25 @@ func (s *FileStore) ReadState(id ipn.StateKey) ([]byte, error) {
+ func (s *FileStore) WriteState(id ipn.StateKey, bs []byte) error {
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
+-	if bytes.Equal(s.cache[id], bs) {
++	prev, hadPrev := s.cache[id]
++	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
+ 		return nil
+ 	}
++	next := maps.Clone(s.cache)
+ 	if bs == nil {
+-		delete(s.cache, id)
++		delete(next, id)
+ 	} else {
+-		s.cache[id] = bytes.Clone(bs)
++		mak.Set(&next, id, bytes.Clone(bs))
+ 	}
+-	bs, err := json.MarshalIndent(s.cache, "", "  ")
++	data, err := json.MarshalIndent(next, "", "  ")
+ 	if err != nil {
+ 		return err
+ 	}
+-	return atomicfile.WriteFile(s.path, bs, 0600)
++	if err := atomicfile.WriteFile(s.path, data, 0600); err != nil {
++		return err
++	}
++	s.cache = next
++	return nil
+ }
+ 
+ func (s *FileStore) All() iter.Seq2[ipn.StateKey, []byte] {
+```
+
+**File**: `ipn/store/stores_test.go` (modified, +43/-0)
+```diff
+@@ -5,6 +5,7 @@ package store
+ 
+ import (
+ 	"maps"
++	"os"
+ 	"path/filepath"
+ 	"testing"
+ 
+@@ -213,3 +214,45 @@ func TestFileStore(t *testing.T) {
+ 		t.Fatalf("reading deleted key from reloaded store: got err %v, want ErrStateNotExist", err)
+ 	}
+ }
++
++func TestFileStoreWriteFailurePreservesCache(t *testing.T) {
++	tstest.PanicOnLog()
++
++	subDir := filepath.Join(t.TempDir(), "sub")
++	if err := os.Mkdir(subDir, 0700); err != nil {
++		t.Fatal(err)
++	}
++	s, err := NewFileStore(nil, filepath.Join(subDir, "state.conf"))
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err := s.WriteState("existing", []byte("v1")); err != nil {
++		t.Fatal(err)
++	}
++
++	// Remove the parent directory so subsequent atomic writes fail.
++	if err := os.RemoveAll(subDir); err != nil {
++		t.Fatal(err)
++	}
++
++	if err := s.WriteState("new", []byte("v2")); err == nil {
++		t.Fatal("WriteState(new) succeeded; want error")
++	}
++	if got, err := s.ReadState("new"); err != ipn.ErrStateNotExist {
++		t.Fatalf("ReadState(new) = (%q, %v); want ErrStateNotExist", got, err)
++	}
++
++	if err := s.WriteState("existing", []byte("v2")); err == nil {
++		t.Fatal("WriteState(existing, v2) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed update = (%q, %v); want (\"v1\", nil)", got, err)
++	}
++
++	if err := s.WriteState("existing", nil); err == nil {
++		t.Fatal("WriteState(existing, nil) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed delete = (%q, %v); want (\"v1\", nil)", got, err)
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23288** (2026-12-18): tailcfg, types/key, ipn/ipnlocal: advertise more machine key types to control (@bradfitz)
-- **PR #23284** (2026-12-17): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
-- **PR #23279** (2026-12-17): cmd/derper: add --mesh-with-file flag with SIGHUP live reload (@mikeodr)
-- **PR #23268** (2026-12-17): all, .github/workflows: fix GOOS=android test builds and guard in CI (@raggi)
-- **PR #23264** (2026-12-17): cmd/tsvet: add httpmethod analyzer in place of util/httpm test (@bradfitz)
-- **PR #23259** (2026-12-16): tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans (@bradfitz)
+- **PR #23316** (2026-12-19): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
+- **PR #23313** (2026-12-18): ipn/store, feature/tpm: only update in-memory cache after WriteState … (@jwhited)
+- **PR #23306** (2026-12-18): ipn/ipnlocal: wait for control client shutdown in ResetAuth (@bradfitz)
+- **PR #23305** (closed): ipn/ipnlocal: pair machine key and key set per control client (@winckler)
+- **PR #23303** (closed): ipn/store, feature/tpm, ipn/store/awsstore: roll back cache on failed WriteState (@winckler)
+- **PR #23291** (2026-12-18): all: share netmap nodes in peer change notifications (@nickkhyl)
 
 ---
 
@@ -1103,87 +1382,51 @@ Signed-off-by: Taylor <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. net/routemanager: store single prefix contributors inline
+## X. ipn/store, feature/tpm: only update in-memory cache after WriteState persists
 
 **RULE**:
-When implementing operations in `net/routemanager/contributors_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/tpm/tpm.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `720d114a`: net/routemanager: store single prefix contributors inline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d6579fb6`: ipn/store, feature/tpm: only update in-memory cache after WriteState persists. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/routemanager/contributors_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/tpm/tpm.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Copyright (c) Tailscale Inc & contributors
-// SPDX-License-Identifier: BSD-3-Clause
-
-package routemanager
-
-import (
-	"math/rand/v2"
-	"net/netip"
-	"reflect"
-	"testing"
-
-	"tailscale.com/tailcfg"
-	"tailscale.com/types/key"
-)
-
-func TestPrefixContributorsAgainstMap(t *testing.T) {
-	rm := New(t.Logf)
-	prefix := pfx("192.168.0.0/24")
-	ref := make(map[tailcfg.NodeID]contribKind)
-	check := func() {
-		t.Helper()
-		c, exists := rm.byPrefix[prefix]
-		if exists != (len(ref) != 0) {
-			t.Fatal("incorrect prefix presence")
-		}
-		got := make(map[tailcfg.NodeID]contribKind)
-		for id, kind := range c.all {
-			got[id] = kind
-		}
-		if exists && (c.many == nil) != (len(ref) == 1) {
-			t.Fatal("incorrect compact representation")
-		}
-		if !reflect.DeepEqual(got, ref) {
-			t.Fatalf("got %v, want %v", got, ref)
-		}
+	"maps"
+	"tailscale.com/util/mak"
+		if err := store.writeSealed(store.cache); err != nil {
+	prev, hadPrev := s.cache[k]
+	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
+	next := maps.Clone(s.cache)
+		delete(next, k)
+		mak.Set(&next, k, bytes.Clone(bs))
+	if err := s.writeSealed(next); err != nil {
+		return err
 	}
-	add := func(id tailcfg.NodeID, kind contribKind) {
-		rm.addContrib(id, prefix, kind)
-		ref[id] = kind
-		check()
-	}
-	drop := func(id tailcfg.NodeID) {
-		rm.dropContrib(id, prefix)
-		delete(ref, id)
-		check()
-	}
-	for range 3 {
-		add(0, kindSelf)
-		add(0, kindSelf|kindExtra)
-		drop(99)
-		add(-1, kindRoute)
-		add(2, kindExtra)
-		add(-1, kindSelf|kindRoute)
-		drop(0)
-		drop(-1)
-		drop(2)
-		dro
+	s.cache = next
+	return nil
+func (s *tpmStore) writeSealed(cache map[ipn.StateKey][]byte) error {
+	bs, err := json.Marshal(cache)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		if err := store.writeSealed(); err != nil {
+	if bytes.Equal(s.cache[k], bs) {
+		delete(s.cache, k)
+		s.cache[k] = bytes.Clone(bs)
+	return s.writeSealed()
+func (s *tpmStore) writeSealed() error {
+	bs, err := json.Marshal(s.cache)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `720d114a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d6579fb6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

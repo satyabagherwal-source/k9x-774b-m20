@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T02:42:55.479Z",
-    "lastVerified": "2026-12-19T02:42:55.479Z",
+    "lastChecked": "2026-12-19T02:56:11.180Z",
+    "lastVerified": "2026-12-19T02:56:11.180Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -140,12 +140,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T02:03:41.240Z",
-    "lastVerified": "2026-12-19T02:03:41.240Z",
+    "lastChecked": "2026-12-19T02:56:06.944Z",
+    "lastVerified": "2026-12-19T02:56:06.944Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -154,7 +154,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "90c9f43b"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -2219,14 +2220,14 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T20:17:39.183Z",
-    "lastVerified": "2026-12-18T20:17:39.183Z",
+    "lastChecked": "2026-12-19T02:56:06.007Z",
+    "lastVerified": "2026-12-19T02:56:06.007Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "5a455d90811fce019869cedc4f6d7f2291b46cad808ea1469597665e5b7a2142",
+    "contentHash": "809d19ea05a542aac152992d5fea3b3d5c922a4b78e7abf3f2186c784b1a7993",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2445,12 +2446,12 @@
     "lastVerified": "2026-12-16T19:09:27.711Z"
   },
   "authzed-spicedb": {
-    "name": "authzed/spicedb",
+    "name": "spicedb",
     "officialUrl": "https://github.com/authzed/spicedb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T23:15:47.113Z",
-    "lastVerified": "2026-12-17T23:15:47.113Z",
+    "lastChecked": "2026-12-19T02:55:59.417Z",
+    "lastVerified": "2026-12-19T02:55:59.417Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authzed-spicedb",
@@ -2459,7 +2460,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d036a892"
   },
   "rosenpass-rosenpass": {
     "name": "rosenpass",
@@ -2845,12 +2847,12 @@
     "officialUrl": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T14:47:25.837Z",
-    "lastVerified": "2026-12-13T14:47:25.837Z",
+    "lastChecked": "2026-12-19T02:55:54.493Z",
+    "lastVerified": "2026-12-19T02:55:54.493Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-    "contentHash": "f8c9136817f44452798528c00aa084e8d4a921fcf0af47de11f03c7efee27fa6",
+    "contentHash": "656a78ca44ac763b7afae6d0a81420f93a5aee1457113b1014e1b24775a800ba",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6374,9 +6376,9 @@
   "lindb-lindb": {
     "name": "lindb",
     "officialUrl": "https://github.com/lindb/lindb",
-    "lastChecked": "2026-12-17T20:40:58.323Z",
+    "lastChecked": "2026-12-19T02:56:04.385Z",
     "revisionIdentifier": "612070e1",
-    "lastVerified": "2026-12-17T20:40:58.323Z"
+    "lastVerified": "2026-12-19T02:56:04.385Z"
   },
   "alexpasmantier-television": {
     "name": "television",
@@ -7507,9 +7509,9 @@
   "str4d-rage": {
     "name": "rage",
     "officialUrl": "https://github.com/str4d/rage",
-    "lastChecked": "2026-12-17T11:03:44.859Z",
+    "lastChecked": "2026-12-19T02:55:51.839Z",
     "revisionIdentifier": "39ca692d",
-    "lastVerified": "2026-12-17T11:03:44.859Z"
+    "lastVerified": "2026-12-19T02:55:51.839Z"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
     "name": "unsloth/embeddinggemma-2-GGUF",
@@ -11252,9 +11254,9 @@
   "elai950-alerttoast": {
     "name": "AlertToast",
     "officialUrl": "https://github.com/elai950/AlertToast",
-    "lastChecked": "2026-12-15T18:41:13.989Z",
+    "lastChecked": "2026-12-19T02:55:56.945Z",
     "revisionIdentifier": "76a1c179",
-    "lastVerified": "2026-12-15T18:41:13.989Z"
+    "lastVerified": "2026-12-19T02:55:56.945Z"
   },
   "digitalbazaar-pyld": {
     "name": "digitalbazaar/pyld",

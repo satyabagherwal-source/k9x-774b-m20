@@ -20242,3 +20242,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-19T02:42:40.868Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `bb97c3e2` | Multi-dimensional audit evidence | 2026-12-19T02:42:51.480Z |
 | `learn-dom-d-75738e4d` | `project://hf-naklecha-caramel-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md` | 2026-12-19T02:43:30.499Z |
+| `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-19T02:55:55.423Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `6f3a7a0d` | Multi-dimensional audit evidence | 2026-12-19T02:56:07.455Z |

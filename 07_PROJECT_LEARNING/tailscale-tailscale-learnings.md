@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `6a54b4c4`  
+> **Source Version**: `6f3a7a0d`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T20:17:39.187Z  
+> **Timestamp**: 2026-12-19T02:56:06.011Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T20:17:39.183Z  
+> **Harvest Timestamp**: 2026-12-19T02:56:06.007Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41100 stars
+- **Stars / Engagement**: 41117 stars
 
 ---
 
@@ -821,593 +821,520 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a54b4c4` (2026-12-08)
-**Commit Message**: clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages
+### Incident Patch 1: `d6579fb6` (2026-12-18)
+**Commit Message**: ipn/store, feature/tpm: only update in-memory cache after WriteState persists
 
-Advertise the client version and active distsign verification scheme
-(v1/v2) so package servers and CDN edge functions can route legacy
-v1-only clients through a stepping-stone release when v1 signatures
-are retired.
+Previously, FileStore, tpmStore, and awsStore updated their in-memory
+cache before persisting the state to disk or AWS SSM. If persistence
+failed, the unpersisted value remained in memory, causing subsequent
+ReadState calls in the same process to return unpersisted data (for
+example, advertising unpersisted machine key sets to control).
 
-Updates tailscale/corp#52935
+Update all three stores to clone the cache map, mutate and persist the
+clone, and only swap it into place once persistence succeeds. Also fix
+the no-op check to distinguish a missing key from an empty non-nil
+slice, and add a mutex to awsStore to serialize reads and writes across
+cache and SSM persistence.
 
-Signed-off-by: James Tucker <[REDACTED_EMAIL]>
-Change-Id: I3ffd020d944d96154cc3c4337d24718660619723
+Updates tailscale/corp#53654
 
-**File**: `clientupdate/clientupdate.go` (modified, +13/-1)
+Signed-off-by: Jordan Whited <[REDACTED_EMAIL]>
+
+**File**: `feature/tpm/tpm.go` (modified, +15/-7)
 ```diff
-@@ -34,6 +34,7 @@ import (
- 	"tailscale.com/types/lazy"
+@@ -13,6 +13,7 @@ import (
+ 	"io/fs"
+ 	"iter"
+ 	"log"
++	"maps"
+ 	"os"
+ 	"path/filepath"
+ 	"runtime"
+@@ -33,6 +34,7 @@ import (
+ 	"tailscale.com/tailcfg"
+ 	"tailscale.com/types/key"
  	"tailscale.com/types/logger"
- 	"tailscale.com/util/cmpver"
-+	"tailscale.com/util/httpm"
- 	"tailscale.com/version"
- 	"tailscale.com/version/distro"
++	"tailscale.com/util/mak"
+ 	"tailscale.com/util/testenv"
  )
-@@ -1427,7 +1428,18 @@ var tailscaleHTTPEndpoint = "https://pkgs.tailscale.com"
- // <pkgs>/<track>/?mode=json for the current runtime.GOOS.
- func LatestPackages(track string) (*TrackPackages, error) {
- 	url := fmt.Sprintf("%s/%s/?mode=json&os=%s", tailscaleHTTPEndpoint, track, runtime.GOOS)
--	res, err := http.Get(url)
-+	req, err := http.NewRequest(httpm.GET, url, nil)
-+	if err != nil {
-+		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
+ 
+@@ -213,7 +215,7 @@ func newStore(logf logger.Logf, path string) (ipn.StateStore, error) {
+ 			key:   key,
+ 			cache: make(map[ipn.StateKey][]byte),
+ 		}
+-		if err := store.writeSealed(); err != nil {
++		if err := store.writeSealed(store.cache); err != nil {
+ 			return nil, fmt.Errorf("failed to write initial state file: %w", err)
+ 		}
+ 		return store, nil
+@@ -268,19 +270,25 @@ func (s *tpmStore) ReadState(k ipn.StateKey) ([]byte, error) {
+ func (s *tpmStore) WriteState(k ipn.StateKey, bs []byte) error {
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
+-	if bytes.Equal(s.cache[k], bs) {
++	prev, hadPrev := s.cache[k]
++	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
+ 		return nil
+ 	}
++	next := maps.Clone(s.cache)
+ 	if bs == nil {
+-		delete(s.cache, k)
++		delete(next, k)
+ 	} else {
+-		s.cache[k] = bytes.Clone(bs)
++		mak.Set(&next, k, bytes.Clone(bs))
+ 	}
+-	return s.writeSealed()
++	if err := s.writeSealed(next); err != nil {
++		return err
 +	}
-+	req.Header.Set("User-Agent", fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH))
-+	// distsignScheme returns "" on platforms that do not download packages via
-+	// distsign so those builds do not link clientupdate/distsign and its
-+	// embedded root keys (see clientupdate_not_downloads.go).
-+	if scheme := distsignScheme(); scheme != "" {
-+		req.Header.Set("Tailscale-Distsign", scheme)
-+	}
-+	res, err := http.DefaultClient.Do(req)
++	s.cache = next
++	return nil
+ }
+ 
+-func (s *tpmStore) writeSealed() error {
+-	bs, err := json.Marshal(s.cache)
++func (s *tpmStore) writeSealed(cache map[ipn.StateKey][]byte) error {
++	bs, err := json.Marshal(cache)
  	if err != nil {
- 		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
+ 		return err
  	}
 ```
 
-**File**: `clientupdate/clientupdate_downloads.go` (modified, +4/-0)
+**File**: `feature/tpm/tpm_test.go` (modified, +32/-0)
 ```diff
-@@ -11,6 +11,10 @@ import (
- 	"tailscale.com/clientupdate/distsign"
- )
- 
-+func distsignScheme() string {
-+	return distsign.Scheme()
-+}
-+
- func (up *Updater) downloadURLToFile(pathSrc, fileDst string) (ret error) {
- 	c, err := distsign.NewClient(up.Logf, up.PkgsAddr)
- 	if err != nil {
-```
-
-**File**: `clientupdate/clientupdate_not_downloads.go` (modified, +4/-0)
-```diff
-@@ -5,6 +5,10 @@
- 
- package clientupdate
- 
-+func distsignScheme() string {
-+	return ""
-+}
-+
- func (up *Updater) downloadURLToFile(pathSrc, fileDst string) (ret error) {
- 	panic("unreachable")
+@@ -99,6 +99,38 @@ func TestSealUnseal(t *testing.T) {
+ 	}
  }
+ 
++func TestStoreWriteFailurePreservesCache(t *testing.T) {
++	// path points inside a nonexistent directory so writeSealed fails at
++	// atomicfile.WriteFile on hosts with a TPM (and earlier at tpmSeal on
++	// hosts without one).
++	s := &tpmStore{
++		logf:  t.Logf,
++		path:  filepath.Join(t.TempDir(), "nonexistent", "state"),
++		cache: map[ipn.StateKey][]byte{"existing": []byte("v1")},
++	}
++
++	if err := s.WriteState("new", []byte("v2")); err == nil {
++		t.Fatal("WriteState(new) succeeded; want error")
++	}
++	if got, err := s.ReadState("new"); err != ipn.ErrStateNotExist {
++		t.Fatalf("ReadState(new) = (%q, %v); want ErrStateNotExist", got, err)
++	}
++
++	if err := s.WriteState("existing", []byte("v2")); err == nil {
++		t.Fatal("WriteState(existing, v2) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed update = (%q, %v); want (\"v1\", nil)", got, err)
++	}
++
++	if err := s.WriteState("existing", nil); err == nil {
++		t.Fatal("WriteState(existing, nil) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed delete = (%q, %v); want (\"v1\", nil)", got, err)
++	}
++}
++
+ func TestStore(t *testing.T) {
+ 	skipWithoutTPM(t)
+ 
 ```
 
-**File**: `clientupdate/clientupdate_test.go` (modified, +43/-1)
+**File**: `ipn/ipnlocal/local_test.go` (modified, +42/-0)
 ```diff
-@@ -19,6 +19,8 @@ import (
- 	"sort"
- 	"strings"
- 	"testing"
-+
-+	"tailscale.com/version"
- )
- 
- func TestUpdateDebianAptSourcesListBytes(t *testing.T) {
-@@ -616,8 +618,12 @@ func TestDownloadLinuxTarballDirectory(t *testing.T) {
- 			}
- 
- 			dirs := make(chan []fs.FileInfo, 1)
-+			wantPubPath := "/distsign.pub"
-+			if distsignScheme() == "v2" {
-+				wantPubPath = "/distsign.v2.pub"
-+			}
- 			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
--				if r.URL.Path != "/distsign.pub" {
-+				if r.URL.Path != wantPubPath {
- 					http.Error(w, "unavailable", http.StatusServiceUnavailable)
- 					return
- 				}
-@@ -1207,3 +1213,39 @@ func TestParseQNAPUpgradeStatus(t *testing.T) {
+@@ -50,6 +50,7 @@ import (
+ 	"tailscale.com/ipn/ipnauth"
+ 	"tailscale.com/ipn/ipnlocal/netmapcache"
+ 	"tailscale.com/ipn/ipnstate"
++	"tailscale.com/ipn/store"
+ 	"tailscale.com/ipn/store/mem"
+ 	"tailscale.com/net/netcheck"
+ 	"tailscale.com/net/netmon"
+@@ -11795,3 +11796,44 @@ func TestEnableSSHRequiresAdminOnWindows(t *testing.T) {
  		})
  	}
  }
 +
-+func TestLatestPackagesHeaders(t *testing.T) {
-+	var gotUA, gotDistsign string
-+	want := TrackPackages{
-+		Version:         "1.80.0",
-+		TarballsVersion: "1.80.0",
++func TestFileStoreMachineKeySetWriteFailure(t *testing.T) {
++	subDir := filepath.Join(t.TempDir(), "sub")
++	if err := os.Mkdir(subDir, 0700); err != nil {
++		t.Fatal(err)
 +	}
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		gotUA = r.Header.Get("User-Agent")
-+		gotDistsign = r.Header.Get("Tailscale-Distsign")
-+		w.Header().Set("Content-Type", "application/json")
-+		if err := json.NewEncoder(w).Encode(want); err != nil {
-+			t.Errorf("failed to encode TrackPackages: %v", err)
-+		}
-+	}))
-+	t.Cleanup(srv.Close)
-+
-+	oldEndpoint := tailscaleHTTPEndpoint
-+	tailscaleHTTPEndpoint = srv.URL
-+	t.Cleanup(func() { tailscaleHTTPEndpoint = oldEndpoint })
-+
-+	got, err := LatestPackages(StableTrack)
++	fs, err := store.NewFileStore(t.Logf, filepath.Join(subDir, "state.conf"))
 +	if err != nil {
-+		t.Fatalf("LatestPackages: %v", err)
++		t.Fatal(err)
 +	}
-+	wantUA := fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH)
-+	if gotUA != wantUA {
-+		t.Errorf("User-Agent = %q, want %q", gotUA, wantUA)
++	keyText, err := key.NewMachine().MarshalText()
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	if wantScheme := distsignScheme(); gotDistsign != wantScheme {
-+		t.Errorf("Tailscale-Distsign = %q, want %q", gotDistsign, wantScheme)
++	if err := fs.WriteState(ipn.MachineKeyStateKey, keyText); err != nil {
++		t.Fatal(err)
 +	}
-+	if got.Version != want.Version || got.TarballsVersion != want.TarballsVersion {
-+		t.Errorf("got TrackPackages = %+v, want %+v", got, want)
++
++	// Make subsequent FileStore writes fail, then call initMachineKeyLocked
++	// twice (as startLocked followed by controlclient's first login do) to
++	// verify the failed write did not poison FileStore's in-memory cache.
++	if err := os.RemoveAll(subDir); err != nil {
++		t.Fatal(err)
++	}
++
++	sys := tsd.NewSystemWithBus(eventbustest.NewBus(t))
++	sys.Set(fs)
++	b := newTestLocalBackendWithSys(t, sys)
++	for i := range 2 {
++		b.mu.Lock()
++		err := b.initMachineKeyLocked()
++		got := b.machineKeySet.Public()
++		b.mu.Unlock()
++		if err != nil {
++			t.Fatalf("initMachineKeyLocked #%d: %v", i+1, err)
++		}
++		if got != nil {
++			t.Fatalf("initMachineKeyLocked #%d advertised unpersisted keys: %v", i+1, slices.Sorted(maps.Keys(got)))
++		}
 +	}
 +}
 ```
 
----
-
-### Incident Patch 2: `3d4cd957` (2026-12-08)
-**Commit Message**: release/dist: add MultiSigner for dual detached package signatures
-
-Updates tailscale/corp#52935
-
-Signed-off-by: James Tucker <[REDACTED_EMAIL]>
-Change-Id: I99efb42fd0fe2ec210cebb0e0703d2a08af9b781
-
-**File**: `release/dist/dist.go` (modified, +53/-0)
+**File**: `ipn/store/awsstore/store_aws.go` (modified, +59/-25)
 ```diff
-@@ -47,6 +47,59 @@ func (s Signer) SignFile(filePath, sigPath string) error {
- 	return os.WriteFile(sigPath, sig, 0644)
- }
+@@ -7,12 +7,16 @@
+ package awsstore
  
-+// MultiSigner is a pluggable signer that produces multiple detached signatures
-+// (keyed by file extension, e.g. ".sig", ".sig2") in a single pass over the
-+// input stream. name is the canonical basename of the file being signed.
-+type MultiSigner func(name string, r io.Reader) (map[string][]byte, error)
-+
-+// SignFiles signs the file at filePath with s and writes each non-empty
-+// signature to filePath+ext. It returns an error if s returns no non-empty
-+// signatures, and otherwise returns the written file paths in sorted order.
-+func (s MultiSigner) SignFiles(filePath string) ([]string, error) {
-+	f, err := os.Open(filePath)
-+	if err != nil {
-+		return nil, err
-+	}
-+	defer f.Close()
-+	sigs, err := s(filepath.Base(filePath), f)
-+	if err != nil {
-+		return nil, err
-+	}
-+
-+	exts := make([]string, 0, len(sigs))
-+	for ext := range sigs {
-+		exts = append(exts, ext)
-+	}
-+	sort.Strings(exts)
-+
-+	var validExts []string
-+	for _, ext := range exts {
-+		if len(sigs[ext]) == 0 {
-+			continue
-+		}
-+		if !strings.HasPrefix(ext, ".") || ext == "." || strings.ContainsAny(ext, `/\`) || strings.Contains(ext, "..") {
-+			return nil, fmt.Errorf("invalid signature extension %q", ext)
-+		}
-+		validExts = append(validExts, ext)
-+	}
-+	if len(validExts) == 0 {
-+		return nil, errors.New("signer returned no signatures")
-+	}
-+
-+	var paths []string
-+	for _, ext := range validExts {
-+		sigPath := filePath + ext
-+		if err := os.WriteFile(sigPath, sigs[ext], 0644); err != nil {
-+			for _, p := range paths {
-+				os.Remove(p)
-+			}
-+			return nil, err
-+		}
-+		paths = append(paths, sigPath)
-+	}
-+	return paths, nil
-+}
-+
- // A Build is a build context for Targets.
- type Build struct {
- 	// Repo is a path to the root Go module for the build.
-```
-
-**File**: `release/dist/dist_test.go` (added, +237/-0)
-```diff
-@@ -0,0 +1,237 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package dist
-+
-+import (
+ import (
 +	"bytes"
+ 	"context"
++	"encoding/json"
+ 	"errors"
+ 	"fmt"
++	"maps"
+ 	"net/url"
+ 	"regexp"
+ 	"strings"
++	"sync"
+ 
+ 	"github.com/aws/aws-sdk-go-v2/aws"
+ 	"github.com/aws/aws-sdk-go-v2/aws/arn"
+@@ -22,8 +26,8 @@ import (
+ 	"tailscale.com/feature"
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/store"
+-	"tailscale.com/ipn/store/mem"
+ 	"tailscale.com/types/logger"
++	"tailscale.com/util/mak"
+ )
+ 
+ func init() {
+@@ -75,17 +79,17 @@ type awsStore struct {
+ 	// If non-empty, the parameter is encrypted with this KMS key.
+ 	kmsKey string
+ 
+-	memory mem.Store
++	// mu serializes reads and writes across cache and SSM persistence.
++	mu    sync.RWMutex
++	cache map[ipn.StateKey][]byte
+ }
+ 
+ // New returns a new ipn.StateStore using the AWS SSM storage
+ // location given by ssmARN.
+ //
+-// Note that we store the entire store in a single parameter
+-// key, therefore if the state is above 8kb, it can cause
+-// Tailscaled to only store new state in-memory and
+-// restarting Tailscaled can fail until you delete your state
+-// from the AWS Parameter Store.
++// Note that we store the entire store in a single parameter key, so if the
++// serialized state exceeds 8KB, WriteState will fail until the state size is
++// reduced or the parameter is deleted from the AWS Parameter Store.
+ //
+ // If you want to specify an optional KMS key,
+ // pass one or more Option objects, e.g. awsstore.WithKeyID("alias/my-key").
+@@ -184,6 +188,8 @@ func newStore(ssmARN string, so storeOptions, client awsSSMClient) (ipn.StateSto
+ 
+ // LoadState attempts to read the state from AWS SSM parameter store key.
+ func (s *awsStore) LoadState() error {
++	s.mu.Lock()
++	defer s.mu.Unlock()
+ 	param, err := s.ssmClient.GetParameter(
+ 		context.TODO(),
+ 		&ssm.GetParameterInput{
+@@ -196,13 +202,18 @@ func (s *awsStore) LoadState() error {
+ 		if _, ok := errors.AsType[*ssmTypes.ParameterNotFound](err); ok {
+ 			// Create the parameter as it does not exist yet
+ 			// and return directly as it is defacto empty
+-			return s.persistState()
++			return s.persistStateLocked(s.cache)
+ 		}
+ 		return err
+ 	}
+ 
+ 	// Load the content in-memory
+-	return s.memory.LoadFromJSON([]byte(*param.Parameter.Value))
++	var cache map[ipn.StateKey][]byte
++	if err := json.Unmarshal([]byte(*param.Parameter.Value), &cache); err != nil {
++		return err
++	}
++	s.cache = cache
++	return nil
+ }
+ 
+ // ParameterName returns the parameter name extracted from
+@@ -220,27 +231,50 @@ func (s *awsStore) ParameterName() (name string) {
+ func (s *awsStore) String() string { return fmt.Sprintf("awsStore(%q)", s.ssmARN.String()) }
+ 
+ // ReadState implements the Store interface.
+-func (s *awsStore) ReadState(id ipn.StateKey) (bs []byte, err error) {
+-	return s.memory.ReadState(id)
++func (s *awsStore) ReadState(id ipn.StateKey) ([]byte, error) {
++	s.mu.RLock()
++	defer s.mu.RUnlock()
++	bs, ok := s.cache[id]
++	if !ok {
++		return nil, ipn.ErrStateNotExist
++	}
++	return bs, nil
+ }
+ 
+ // WriteState implements the Store interface.
+-func (s *awsStore) WriteState(id ipn.StateKey, bs []byte) (err error) {
+-	// Write the state in-memory
+-	if err = s.memory.WriteState(id, bs); err != nil {
+-		return
++func (s *awsStore) WriteState(id ipn.StateKey, bs []byte) error {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	prev, hadPrev := s.cache[id]
++	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
++		return nil
+ 	}
+-
+-	// Persist the state in AWS SSM parameter store
+-	return s.persistState()
++	next := maps.Clone(s.cache)
++	if bs == nil {
++		delete(next, id)
++	} else {
++		mak.Set(&next, id, bytes.Clone(bs))
++	}
++	if err := s.persistStateLocked(next); err != nil {
++		return err
++	}
++	s.cache = next
++	return nil
+ }
+ 
+-// PersistState saves the states into the AWS SSM parameter store
+-func (s *awsStore) persistState() error {
+-	// Generate JSON from in-memory cache
+-	bs, err := s.memory.ExportToJSON()
+-	if err != nil {
+-		return err
++// persistStateLocked saves cache into the AWS SSM parameter store.
++// s.mu must be held.
++func (s *awsStore) persistStateLocked(cache map[ipn.StateKey][]byte) error {
++	var bs []byte
++	if len(cache) == 0 {
++		// Avoid "null" serialization.
++		bs = []byte("{}")
++	} else {
++		var err error
++		bs, err = json.MarshalIndent(cache, "", "  ")
++		if err != nil {
++			return err
++		}
+ 	}
+ 
+ 	// Store in AWS SSM parameter store.
+@@ -264,6 +298,6 @@ func (s *awsStore) persistState() error {
+ 		in.KeyId = aws.String(s.kmsKey)
+ 	}
+ 
+-	_, err = s.ssmClient.PutParameter(context.TODO(), in)
++	_, err := s.ssmClient.PutParameter(context.TODO(), in)
+ 	return err
+ }
+```
+
+**File**: `ipn/store/awsstore/store_aws_test.go` (modified, +42/-1)
+```diff
+@@ -7,6 +7,7 @@ package awsstore
+ 
+ import (
+ 	"context"
 +	"errors"
-+	"io"
+ 	"testing"
+ 
+ 	"github.com/aws/aws-sdk-go-v2/aws"
+@@ -18,7 +19,8 @@ import (
+ )
+ 
+ type mockedAWSSSMClient struct {
+-	value string
++	value  string
++	putErr error
+ }
+ 
+ func (sp *mockedAWSSSMClient) GetParameter(_ context.Context, input *ssm.GetParameterInput, _ ...func(*ssm.Options)) (*ssm.GetParameterOutput, error) {
+@@ -35,6 +37,9 @@ func (sp *mockedAWSSSMClient) GetParameter(_ context.Context, input *ssm.GetPara
+ }
+ 
+ func (sp *mockedAWSSSMClient) PutParameter(_ context.Context, input *ssm.PutParameterInput, _ ...func(*ssm.Options)) (*ssm.PutParameterOutput, error) {
++	if sp.putErr != nil {
++		return nil, sp.putErr
++	}
+ 	sp.value = *input.Value
+ 	return new(ssm.PutParameterOutput), nil
+ }
+@@ -54,6 +59,42 @@ func TestAWSStoreString(t *testing.T) {
+ 	}
+ }
+ 
++func TestAWSStoreWriteFailurePreservesCache(t *testing.T) {
++	tstest.PanicOnLog()
++
++	mc := &mockedAWSSSMClient{}
++	s, err := newStore("arn:aws:ssm:eu-west-1:123456789:parameter/foo", storeOptions{}, mc)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err := s.WriteState("existing", []byte("v1")); err != nil {
++		t.Fatal(err)
++	}
++
++	mc.putErr = errors.New("ssm write failed")
++
++	if err := s.WriteState("new", []byte("v2")); err == nil {
++		t.Fatal("WriteState(new) succeeded; want error")
++	}
++	if got, err := s.ReadState("new"); err != ipn.ErrStateNotExist {
++		t.Fatalf("ReadState(new) = (%q, %v); want ErrStateNotExist", got, err)
++	}
++
++	if err := s.WriteState("existing", []byte("v2")); err == nil {
++		t.Fatal("WriteState(existing, v2) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed update = (%q, %v); want (\"v1\", nil)", got, err)
++	}
++
++	if err := s.WriteState("existing", nil); err == nil {
++		t.Fatal("WriteState(existing, nil) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed delete = (%q, %v); want (\"v1\", nil)", got, err)
++	}
++}
++
+ func TestNewAWSStore(t *testing.T) {
+ 	tstest.PanicOnLog()
+ 
+```
+
+**File**: `ipn/store/stores.go` (modified, +11/-5)
+```diff
+@@ -211,19 +211,25 @@ func (s *FileStore) ReadState(id ipn.StateKey) ([]byte, error) {
+ func (s *FileStore) WriteState(id ipn.StateKey, bs []byte) error {
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
+-	if bytes.Equal(s.cache[id], bs) {
++	prev, hadPrev := s.cache[id]
++	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
+ 		return nil
+ 	}
++	next := maps.Clone(s.cache)
+ 	if bs == nil {
+-		delete(s.cache, id)
++		delete(next, id)
+ 	} else {
+-		s.cache[id] = bytes.Clone(bs)
++		mak.Set(&next, id, bytes.Clone(bs))
+ 	}
+-	bs, err := json.MarshalIndent(s.cache, "", "  ")
++	data, err := json.MarshalIndent(next, "", "  ")
+ 	if err != nil {
+ 		return err
+ 	}
+-	return atomicfile.WriteFile(s.path, bs, 0600)
++	if err := atomicfile.WriteFile(s.path, data, 0600); err != nil {
++		return err
++	}
++	s.cache = next
++	return nil
+ }
+ 
+ func (s *FileStore) All() iter.Seq2[ipn.StateKey, []byte] {
+```
+
+**File**: `ipn/store/stores_test.go` (modified, +43/-0)
+```diff
+@@ -5,6 +5,7 @@ package store
+ 
+ import (
+ 	"maps"
 +	"os"
-+	"path/filepath"
-+	"runtime"
-+	"slices"
-+	"testing"
-+)
-+
-+func TestMultiSignerSignFiles(t *testing.T) {
-+	payload := []byte("release artifact bytes")
-+
-+	t.Run("single", func(t *testing.T) {
-+		dir := t.TempDir()
-+		pkgPath := filepath.Join(dir, "pkg.tgz")
-+		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
-+			t.Fatal(err)
-+		}
-+
-+		calls := 0
-+		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
-+			calls++
-+			if name != "pkg.tgz" {
-+				t.Fatalf("name = %q, want %q", name, "pkg.tgz")
-+			}
-+			got, err := io.ReadAll(r)
-+			if err != nil {
-+				return nil, err
-+			}
-+			if !bytes.Equal(got, payload) {
-+				t.Fatalf("read payload = %q, want %q", got, payload)
-+			}
-+			return map[string][]byte{
-+				".sig": []byte("v1-signature"),
-+			}, nil
-+		})
-+
-+		gotPaths, err := ms.SignFiles(pkgPath)
-+		if err != nil {
-+			t.Fatalf("SignFiles: %v", err)
-+		}
-+		if calls != 1 {
-+			t.Fatalf("signer calls = %d, want 1", calls)
-+		}
-+		wantPaths := []string{pkgPath + ".sig"}
-+		if !slices.Equal(gotPaths, wantPaths) {
-+			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
-+		}
-+
-+		gotSig, err := os.ReadFile(pkgPath + ".sig")
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		if string(gotSig) != "v1-signature" {
-+			t.Fatalf("sig content = %q, want %q", gotSig, "v1-signature")
-+		}
-+		if runtime.GOOS != "windows" {
-+			fi, err := os.Stat(pkgPath + ".sig")
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if fi.Mode().Perm() != 0644 {
-+				t.Fatalf("sig mode = %v, want 0644", fi.Mode().Perm())
-+			}
-+		}
-+	})
-+
-+	t.Run("dual", func(t *testing.T) {
-+		dir := t.TempDir()
-+		pkgPath := filepath.Join(dir, "pkg.tgz")
-+		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
-+			t.Fatal(err)
-+		}
-+
-+		calls := 0
-+		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
-+			calls++
-+			if name != "pkg.tgz" {
-+				t.Fatalf("name = %q, want %q", name, "pkg.tgz")
-+			}
-+			got, err := io.ReadAll(r)
-+			if err != nil {
-+				return nil, err
-+			}
-+			if !bytes.Equal(got, payload) {
-+				t.Fatalf("read payload = %q, want %q", got, payload)
-+			}
-+			return map[string][]byte{
-+				".sig2": []byte("v2-signature"),
-+				".sig":  []byte("v1-signature"),
-+			}, nil
-+		})
-+
-+		gotPaths, err := ms.SignFiles(pkgPath)
-+		if err != nil {
-+			t.Fatalf("SignFiles: %v", err)
-+		}
-+		if calls != 1 {
-+			t.Fatalf("signer calls = %d, want 1", calls)
-+		}
-+		wantPaths := []string{pkgPath + ".sig", pkgPath + ".sig2"}
-+		if !slices.Equal(gotPaths, wantPaths) {
-+			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
-+		}
-+
-+		for ext, want := range map[string]string{
-+			".sig":  "v1-signature",
-+			".sig2": "v2-signature",
-+		} {
-+			got, err := os.ReadFile(pkgPath + ext)
-+			if err != nil {
-+				t.Fatalf("reading %s: %v", ext, err)
-+			}
-+			if string(got) != want {
-+				t.Fatalf("%s content = %q, want %q", ext, got, want)
-+			}
-+		}
-+	})
-+
-+	t.Run("skip_empty", func(t *testing.T) {
-+		dir := t.TempDir()
-+		pkgPath := filepath.Join(dir, "pkg.tgz")
-+		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
-+			t.Fatal(err)
-+		}
-+
-+		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
-+			return map[string][]byte{
-+				".sig":  []byte("v1-signature"),
-+				".sig2": nil,
-+				".sig3": {},
-+			}, nil
-+		})
-+
-+		gotPaths, err := ms.SignFiles(pkgPath)
-+		if err != nil {
-+			t.Fatalf("SignFiles: %v", err)
-+		}
-+		wantPaths := []string{pkgPath + ".sig"}
-+		if !slices.Equal(gotPaths, wantPaths) {
-+			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
-+		}
-+
-+		for _, skipped := range []string{".sig2", ".sig3"} {
-+			if _, err := os.Stat(pkgPath + skipped); !errors.Is(err, os.ErrNotExist) {
-+				t.Fatalf("expected %s not to exist, stat err = %v", skipped, err)
-+			}
-+		}
-+	})
-+
-+	t.Run("no_signatures_error", func(t *testing.T) {
-+		dir := t.TempDir()
-+		pkgPath := filepath.Join(dir, "pkg.tgz")
-+		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
-+			t.Fatal(err)
-+		}
-+
-+		for _, tc := range []struct {
-+			name string
-+			res  map[string][]byte
-+		}{
-+			{"nil-map", nil},
-+			{"empty-map", map[string][]byte{}},
-+			{"only-empty-sigs", map[string][]byte{".sig": nil, ".sig2": {}}},
-+		} {
-+			t.Run(tc.name, func(t *testing.T) {
-+				ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
-+					return tc.res, nil
-+				})
-+				if _, err := ms.SignFiles(pkgPath); err == nil {
-+					t.Fatalf("expected error for %s, got nil", tc.name)
-+				}
-+			})
-+		}
-+	})
-+
-+	t.Run("invalid_extension", func(t *testing.T) {
-+		invalidExts := []string{
-+			"",
-+			"sig",
-+			".",
-+			"/sig",
-+			`\sig`,
-+			"../evil",
-+			"..sig",
-+			".sig/nested",
-+			`.sig\nested`,
-+		}
-+		for _, ext := range invalidExts {
-+			t.Run(ext, func(t *testing.T) {
-+				dir := t.T
-```
-
-**File**: `release/dist/synology/pkgs.go` (modified, +8/-1)
-```diff
-@@ -28,6 +28,7 @@ type target struct {
- 	goenv           map[string]string
- 	packageCenter   bool
- 	signer          dist.Signer
-+	multiSigner     dist.MultiSigner
- }
+ 	"path/filepath"
+ 	"testing"
  
- func (t *target) String() string {
-@@ -123,7 +124,13 @@ func (t *target) buildSPK(b *dist.Build, inner *innerPkg) ([]string, error) {
- 
- 	files := []string{out}
- 
--	if t.signer != nil {
-+	if t.multiSigner != nil {
-+		sigPaths, err := t.multiSigner.SignFiles(out)
-+		if err != nil {
-+			return nil, err
-+		}
-+		files = append(files, sigPaths...)
-+	} else if t.signer != nil {
- 		outSig := out + ".sig"
- 		if err := t.signer.SignFile(out, outSig); err != nil {
- 			return nil, err
-```
-
-**File**: `release/dist/synology/targets.go` (modified, +16/-0)
-```diff
-@@ -30,6 +30,16 @@ var v7SoftModels = []string{
- }
- 
- func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
-+	return targets(forPackageCenter, signer, nil)
-+}
-+
-+// TargetsMulti returns Synology build targets configured to produce multiple
-+// detached signatures per package using signer.
-+func TargetsMulti(forPackageCenter bool, signer dist.MultiSigner) []dist.Target {
-+	return targets(forPackageCenter, nil, signer)
-+}
-+
-+func targets(forPackageCenter bool, signer dist.Signer, multiSigner dist.MultiSigner) []dist.Target {
- 	var ret []dist.Target
- 	for _, dsmVersion := range []struct {
- 		major int
-@@ -53,6 +63,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			},
- 			&target{
- 				filenameArch:    "i686",
-@@ -64,6 +75,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			},
- 			&target{
- 				filenameArch:    "armv8",
-@@ -75,6 +87,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			})
- 
- 		// On older ARMv5 and ARMv7 platforms, synology used a whole
-@@ -92,6 +105,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			})
- 		}
- 		for _, v7Arch := range v7Models {
-@@ -106,6 +120,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			})
- 		}
- 		for _, v7SoftArch := range v7SoftModels {
-@@ -120,6 +135,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			})
- 		}
+@@ -213,3 +214,45 @@ func TestFileStore(t *testing.T) {
+ 		t.Fatalf("reading deleted key from reloaded store: got err %v, want ErrStateNotExist", err)
  	}
-```
-
-**File**: `release/dist/unixpkgs/pkgs.go` (modified, +10/-1)
-```diff
-@@ -25,6 +25,7 @@ type tgzTarget struct {
- 	filenameArch string // arch to use in filename instead of deriving from goEnv["GOARCH"]
- 	goEnv        map[string]string
- 	signer       dist.Signer
-+	multiSigner  dist.MultiSigner
  }
- 
- func (t *tgzTarget) arch() string {
-@@ -160,7 +161,15 @@ func (t *tgzTarget) Build(b *dist.Build) ([]string, error) {
- 
- 	files := []string{filename}
- 
--	if t.signer != nil {
-+	if t.multiSigner != nil {
-+		sigPaths, err := t.multiSigner.SignFiles(out)
-+		if err != nil {
-+			return nil, err
-+		}
-+		for _, p := range sigPaths {
-+			files = append(files, filepath.Base(p))
-+		}
-+	} else if t.signer != nil {
- 		outSig := out + ".sig"
- 		if err := t.signer.SignFile(out, outSig); err != nil {
- 			return nil, err
-```
-
-**File**: `release/dist/unixpkgs/targets.go` (modified, +8/-3)
-```diff
-@@ -16,7 +16,10 @@ import (
- 
- type Signers struct {
- 	Tarball dist.Signer
--	RPM     dist.Signer
-+	// TarballMulti optionally signs tarballs with multiple detached signatures.
-+	// When both TarballMulti and Tarball are non-nil, TarballMulti takes precedence.
-+	TarballMulti dist.MultiSigner
-+	RPM          dist.Signer
- }
- 
- func Targets(signers Signers) []dist.Target {
-@@ -28,7 +31,8 @@ func Targets(signers Signers) []dist.Target {
- 				"GOOS":   goos,
- 				"GOARCH": goarch,
- 			},
--			signer: signers.Tarball,
-+			signer:      signers.Tarball,
-+			multiSigner: signers.TarballMulti,
- 		})
- 	}
- 	for goosgoarch := range debs {
-@@ -60,7 +64,8 @@ func Targets(signers Signers) []dist.Target {
- 			"GOARCH": "386",
- 			"GO386":  "softfloat",
- 		},
--		signer: signers.Tarball,
-+		signer:      signers.Tarball,
-+		multiSigner: signers.TarballMulti,
- 	})
- 
- 	sort.Slice(ret, func(i, j int) bool {
++
++func TestFileStoreWriteFailurePreservesCache(t *testing.T) {
++	tstest.PanicOnLog()
++
++	subDir := filepath.Join(t.TempDir(), "sub")
++	if err := os.Mkdir(subDir, 0700); err != nil {
++		t.Fatal(err)
++	}
++	s, err := NewFileStore(nil, filepath.Join(subDir, "state.conf"))
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err := s.WriteState("existing", []byte("v1")); err != nil {
++		t.Fatal(err)
++	}
++
++	// Remove the parent directory so subsequent atomic writes fail.
++	if err := os.RemoveAll(subDir); err != nil {
++		t.Fatal(err)
++	}
++
++	if err := s.WriteState("new", []byte("v2")); err == nil {
++		t.Fatal("WriteState(new) succeeded; want error")
++	}
++	if got, err := s.ReadState("new"); err != ipn.ErrStateNotExist {
++		t.Fatalf("ReadState(new) = (%q, %v); want ErrStateNotExist", got, err)
++	}
++
++	if err := s.WriteState("existing", []byte("v2")); err == nil {
++		t.Fatal("WriteState(existing, v2) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed update = (%q, %v); want (\"v1\", nil)", got, err)
++	}
++
++	if err := s.WriteState("existing", nil); err == nil {
++		t.Fatal("WriteState(existing, nil) succeeded; want error")
++	}
++	if got, err := s.ReadState("existing"); err != nil || string(got) != "v1" {
++		t.Fatalf("ReadState(existing) after failed delete = (%q, %v); want (\"v1\", nil)", got, err)
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23316** (2026-12-19): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
+- **PR #23313** (2026-12-18): ipn/store, feature/tpm: only update in-memory cache after WriteState … (@jwhited)
 - **PR #23306** (2026-12-18): ipn/ipnlocal: wait for control client shutdown in ResetAuth (@bradfitz)
 - **PR #23305** (closed): ipn/ipnlocal: pair machine key and key set per control client (@winckler)
+- **PR #23303** (closed): ipn/store, feature/tpm, ipn/store/awsstore: roll back cache on failed WriteState (@winckler)
 - **PR #23291** (2026-12-18): all: share netmap nodes in peer change notifications (@nickkhyl)
-- **PR #23288** (2026-12-18): tailcfg, types/key, ipn/ipnlocal: advertise more machine key types to control (@bradfitz)
-- **PR #23284** (2026-12-17): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
-- **PR #23279** (2026-12-17): cmd/derper: add --mesh-with-file flag with SIGHUP live reload (@mikeodr)
 
 ---
 
@@ -1427,40 +1354,48 @@ Change-Id: I99efb42fd0fe2ec210cebb0e0703d2a08af9b781
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages
+## X. ipn/store, feature/tpm: only update in-memory cache after WriteState persists
 
 **RULE**:
-When implementing operations in `clientupdate/clientupdate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/tpm/tpm.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a54b4c4`: clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d6579fb6`: ipn/store, feature/tpm: only update in-memory cache after WriteState persists. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clientupdate/clientupdate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/tpm/tpm.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"tailscale.com/util/httpm"
-	req, err := http.NewRequest(httpm.GET, url, nil)
-	if err != nil {
-		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
+	"maps"
+	"tailscale.com/util/mak"
+		if err := store.writeSealed(store.cache); err != nil {
+	prev, hadPrev := s.cache[k]
+	if hadPrev == (bs != nil) && bytes.Equal(prev, bs) {
+	next := maps.Clone(s.cache)
+		delete(next, k)
+		mak.Set(&next, k, bytes.Clone(bs))
+	if err := s.writeSealed(next); err != nil {
+		return err
 	}
-	req.Header.Set("User-Agent", fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH))
-	// distsignScheme returns "" on platforms that do not download packages via
-	// distsign so those builds do not link clientupdate/distsign and its
-	// embedded root keys (see clientupdate_not_downloads.go).
-	if scheme := distsignScheme(); scheme != "" {
-		req.Header.Set("Tailscale-Distsign", scheme)
-	}
-	res, err := http.DefaultClient.Do(req)
+	s.cache = next
+	return nil
+func (s *tpmStore) writeSealed(cache map[ipn.StateKey][]byte) error {
+	bs, err := json.Marshal(cache)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	res, err := http.Get(url)
+		if err := store.writeSealed(); err != nil {
+	if bytes.Equal(s.cache[k], bs) {
+		delete(s.cache, k)
+		s.cache[k] = bytes.Clone(bs)
+	return s.writeSealed()
+func (s *tpmStore) writeSealed() error {
+	bs, err := json.Marshal(s.cache)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a54b4c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d6579fb6` are properly handled with clean fallback behavior.

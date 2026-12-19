@@ -20209,3 +20209,5 @@
 | `CYCLE-20261219-AU72` | `2026-12-19T02:42:40.862Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`60fe0957...`) |
 | `CYCLE-20261219-B2DU` | `2026-12-19T02:42:51.474Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md` | Yes (`efbe907c...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T02:43:30.499Z` | `hf-naklecha-caramel-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-75738E4D` [Domain D] | Yes (`18852993...`) |
+| `CYCLE-20261219-RVA3` | `2026-12-19T02:55:55.419Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`656a78ca...`) |
+| `CYCLE-20261219-S4KA` | `2026-12-19T02:56:07.450Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14884` | Yes (`809d19ea...`) |

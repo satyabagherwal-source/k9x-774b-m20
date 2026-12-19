@@ -535,8 +535,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
     "sourceVersion": "hf-unsloth-qwen-image-2.1-gguf",
     "license": "Open-Source",
-    "contentHash": "f8c9136817f44452798528c00aa084e8d4a921fcf0af47de11f03c7efee27fa6",
-    "lastHarvestedAt": "2026-12-13T14:47:26.613Z",
+    "contentHash": "656a78ca44ac763b7afae6d0a81420f93a5aee1457113b1014e1b24775a800ba",
+    "lastHarvestedAt": "2026-12-19T02:55:55.423Z",
     "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "6a54b4c4",
+    "sourceVersion": "6f3a7a0d",
     "license": "BSD-3-Clause",
-    "contentHash": "5a455d90811fce019869cedc4f6d7f2291b46cad808ea1469597665e5b7a2142",
-    "lastHarvestedAt": "2026-12-18T20:17:40.648Z",
+    "contentHash": "809d19ea05a542aac152992d5fea3b3d5c922a4b78e7abf3f2186c784b1a7993",
+    "lastHarvestedAt": "2026-12-19T02:56:07.455Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {

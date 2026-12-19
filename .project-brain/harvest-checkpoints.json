@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T02:42:51.500Z",
+  "last_updated": "2026-12-19T02:56:07.464Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -665,14 +665,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-      "content_hash": "f8c9136817f44452798528c00aa084e8d4a921fcf0af47de11f03c7efee27fa6",
-      "verified_at": "2026-12-13T14:47:26.623Z",
+      "content_hash": "656a78ca44ac763b7afae6d0a81420f93a5aee1457113b1014e1b24775a800ba",
+      "verified_at": "2026-12-19T02:55:55.439Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T14:47:26.623Z"
+      "last_updated": "2026-12-19T02:55:55.439Z"
     },
     "XiaomiMiMo/MiMo-V2.6-Pro-RL": {
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "5a455d90811fce019869cedc4f6d7f2291b46cad808ea1469597665e5b7a2142",
-      "verified_at": "2026-12-18T20:17:40.655Z",
+      "content_hash": "809d19ea05a542aac152992d5fea3b3d5c922a4b78e7abf3f2186c784b1a7993",
+      "verified_at": "2026-12-19T02:56:07.463Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T20:17:40.655Z"
+      "last_updated": "2026-12-19T02:56:07.463Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
