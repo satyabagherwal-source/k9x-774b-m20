@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
   "source_version": "hf-aleph-alpha-kolibri-1",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T23:47:10.802Z",
+  "timestamp": "2026-12-19T14:36:32.515Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-aleph-alpha-kolibri-1",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Aleph-Alpha/Bienenelfe-1](https://huggingface.co/Aleph-Alpha/Kolibri-1) (Revision: `hf-aleph-a`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T23:47:10.802Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T14:36:32.515Z`  
 > **Learning ID**: `learn-huggingface-aleph-alpha-kolibri-1`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Aleph-Alpha/Kolibri-1](https://huggingface.co/Aleph-Alpha/Kolibri-1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T23:47:09.190Z  
+> **Harvest Timestamp**: 2026-12-19T14:36:30.764Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 10284 downloads | 982 likes
+- **Stars / Engagement**: 12688 downloads | 980 likes
 
 ---
 

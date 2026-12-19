@@ -1015,8 +1015,8 @@
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1",
     "license": "Open-Source",
-    "contentHash": "38aaec41aadff9ee2dae14b15b0cd01e0e1ca571db2a408efff667d7e968456b",
-    "lastHarvestedAt": "2026-12-13T23:47:10.322Z",
+    "contentHash": "ee73177802c3f9d1d8abd73befd4bb4e7d496f4413e096f6192d088b8adc4a63",
+    "lastHarvestedAt": "2026-12-19T14:36:32.014Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1"
   },
   "hf-speridlabs-iris-3b": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "ab9d7f2c",
+    "sourceVersion": "c6986a83",
     "license": "Apache-2.0",
-    "contentHash": "ed5de38487082dd05de01e4bb4464e3d1d4180fcff19deabb7f822ee9f231edb",
-    "lastHarvestedAt": "2026-12-18T09:23:46.110Z",
+    "contentHash": "5b369bf05a4c62dfbe28824f1c9f0b0b1280eac07b52e8b9666b8b2606010aa7",
+    "lastHarvestedAt": "2026-12-19T14:36:42.121Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "2e93ed7c",
+    "sourceVersion": "e4885b46",
     "license": "MIT",
-    "contentHash": "086ed301b9c7bdbb0a8123b7cf1971e923757cc25b15b12fc0193828afaf722e",
-    "lastHarvestedAt": "2026-12-17T22:30:28.307Z",
+    "contentHash": "1e4b6df6b90a898cee9af195a33170d6b1f79df61db83babd6586a358c8a9997",
+    "lastHarvestedAt": "2026-12-19T14:36:33.362Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {
@@ -11933,10 +11933,10 @@
     "repository": "Jarvis322/macos-sysdata",
     "platform": "github",
     "sourceUrl": "https://github.com/Jarvis322/macos-sysdata",
-    "sourceVersion": "761801bb",
+    "sourceVersion": "d8e76fad",
     "license": "NOASSERTION",
-    "contentHash": "df758ba1ad12552220a52f475877aae65ec5a386abee92bc44260ccdfae1f033",
-    "lastHarvestedAt": "2026-12-16T04:04:37.185Z",
+    "contentHash": "fc9ddbeeabba1229e03066051ec50c928298c4bacd82136cc45c2b85559aa122",
+    "lastHarvestedAt": "2026-12-19T14:36:38.492Z",
     "learningId": "learn-github-jarvis322-macos-sysdata"
   },
   "hf-nvidia-nvidia-nemotronlabs-re-use": {

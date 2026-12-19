@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T14:18:26.079Z",
+  "last_updated": "2026-12-19T14:36:50.998Z",
   "directives": [
     {
       "id": "CD-001",
@@ -168159,6 +168159,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A699F3-testing-simulator-set-builder-visibility.md",
       "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-T7AL",
+      "directive_title": "sync input history across instances",
+      "source_repo": "sxyazi-yazi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T7AL-sync-input-history-across-instances.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-T09D",
+      "directive_title": "make the Shrink list act on Shrink",
+      "source_repo": "Jarvis322/macos-sysdata",
+      "source_commit": "d8e76fad",
+      "staged_file": "11_INBOX/candidate-directives/CD-T09D-make-the-shrink-list-act-on-shrink.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-T328",
+      "directive_title": "outputLocking.disabled() does not disable output locking",
+      "source_repo": "aws/aws-cdk",
+      "source_commit": "c6986a83",
+      "staged_file": "11_INBOX/candidate-directives/CD-T328-outputlocking-disabled-does-not-disable-output-locking.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-C2947F",
+      "directive_title": "sync input history across instances",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sxyazi-yazi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C2947F-sync-input-history-across-instances.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-T9KL",
+      "directive_title": "shrink): make the Shrink list act on Shrink",
+      "source_repo": "jarvis322-macos-sysdata-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T9KL-shrink-make-the-shrink-list-act-on-shrink.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
     }
   ]
 }

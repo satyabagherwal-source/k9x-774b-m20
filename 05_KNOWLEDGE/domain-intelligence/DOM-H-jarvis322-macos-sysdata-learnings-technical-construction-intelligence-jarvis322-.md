@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T04:04:45.188Z",
+  "timestamp": "2026-12-19T14:36:50.825Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jarvis322-macos-sysdata-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jarvis322-macos-sysdata-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T04:04:45.188Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T14:36:50.825Z`  
 > **Learning ID**: `LEARN-EVO-jarvis322-macos-sysdata-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jarvis322-macos-sysdata-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source**: github ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
-> **Source Version**: `761801bb`  
+> **Source Version**: `d8e76fad`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T04:04:35.356Z  
+> **Timestamp**: 2026-12-19T14:36:36.555Z  
 > **Learning ID**: `learn-github-jarvis322-macos-sysdata`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T04:04:35.348Z  
+> **Harvest Timestamp**: 2026-12-19T14:36:36.549Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: See what is really inside macOS System Data and delete it item by item. A free menu bar app that explains every category and shows each command before it runs.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2513 stars
+- **Stars / Engagement**: 2542 stars
 
 ---
 
@@ -534,9 +534,14 @@ final class ScanModel {
     /// the rows, and the rows start folded inside their categories, so
     /// without this the one way to keep files and still get space back was
     /// out of sight. Turning it on opens the categories that hold them.
+    ///
+    /// Rows ticked here are ticked to be shrunk, so the selection starts
+    /// empty on the way in and on the way out: carried out, it would sit
+    /// under a Delete button.
     var showsOnlyShrinkable = false {
         didSet {
             guard showsOnlyShrinkable != oldValue else { return }
+            selectedIDs = []
             selectionAnchorID = nil
             listRevision += 1
             syncCategorySelectionStates()
@@ -586,11 +591,7 @@ final class ScanModel {
     }
     /// Whether the app puts an icon in the menu bar at all. With it off the
     /// app lives in its window, and the Dock is what reopens it.
-    var showsMenuBarIcon: Bool = UserDefaults.standard.object(forKey: ScanModel.menuBarIconKey) as? Bool ?? true {
-        didSet { UserDefaults.standard.set(showsMenuBarIcon, forKey: Self.menuBarIconKey) }
-    }
-    /// What the menu bar shows at rest.
-    var menuBarContent:
+    var showsMenuBarIcon: Bool = UserDefaults.standard.object
 ```
 
 ### Core Architecture Module: `Sources/SysDataMenu/Model/SpacePlan.swift`
@@ -1565,421 +1566,543 @@ struct RuntimeProbe: StorageProbe {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `29feadb3` (2026-12-10)
-**Commit Message**: fix(reclaim): bound stuck deletes, spot locked files
+### Incident Patch 1: `00d82d39` (2026-12-19)
+**Commit Message**: fix(shrink): make the Shrink list act on Shrink
 
-Deletes run one batch at a time, so one that never ends held every
-later delete and the daily scan behind it:
-- a timeout now signals the whole process group, so a shim's child
-  stops too instead of keeping its lock;
-- the password dialog gives up after 20 minutes;
-- unattended runs give a command 2 minutes instead of 10.
+In the list of what can be shrunk, ticking rows brought up a red
+'Delete N items' button, so Shrink read as a kind of delete and people
+did not dare press it. The selection also carried over to the full
+list, under that Delete button.
 
-An unattended delete also checked only that folders were writable, so
-a locked file stopped it halfway and left the folder partly deleted
-and listed at its old size. Locked entries now keep the folder whole.
+In that list now:
+- the tray offers 'Shrink N items', in blue, and shrinks what is
+  ticked, saying once what it saved;
+- rows spell out Shrink and show no trash can;
+- the selection starts and ends empty with the list;
+- the tray says its size is what is ticked, not what Shrink frees.
 
-**File**: `Sources/SysDataMenu/Model/ScanModel.swift` (modified, +5/-1)
+Button titles also say '1 item' instead of '1 items'.
+
+**File**: `Sources/SysDataMenu/Model/ScanModel.swift` (modified, +57/-8)
 ```diff
-@@ -1403,8 +1403,12 @@ final class ScanModel {
-         }
-         let before = DiskSize.freeSpace()
-         do {
-+            // A run nobody watches — no password allowed — gives a stuck
-+            // command two minutes, not ten: the daily scan and any delete
-+            // the person starts wait behind it.
-             let movedToTrash = try await Reclaimer.perform(
--                action, preferTrash: toTrash, allowsAdministrator: allowsAdministrator
-+                action, preferTrash: toTrash, allowsAdministrator: allowsAdministrator,
-+                commandTimeout: allowsAdministrator ? .seconds(600) : .seconds(120)
-             )
-             recordReclaimed(affected, freeBefore: before, movedToTrash: movedToTrash)
-         } catch {
-```
-
-**File**: `Sources/SysDataMenu/Services/Reclaimer.swift` (modified, +23/-7)
-```diff
-@@ -40,6 +40,16 @@ enum Reclaimer {
+@@ -156,9 +156,14 @@ final class ScanModel {
+     /// the rows, and the rows start folded inside their categories, so
+     /// without this the one way to keep files and still get space back was
+     /// out of sight. Turning it on opens the categories that hold them.
++    ///
++    /// Rows ticked here are ticked to be shrunk, so the selection starts
++    /// empty on the way in and on the way out: carried out, it would sit
++    /// under a Delete button.
+     var showsOnlyShrinkable = false {
+         didSet {
+             guard showsOnlyShrinkable != oldValue else { return }
++            selectedIDs = []
+             selectionAnchorID = nil
+             listRevision += 1
+             syncCategorySelectionStates()
+@@ -597,6 +602,12 @@ final class ScanModel {
+         visibleItems.filter { selectedIDs.contains($0.id) }
+     }
  
-     /// Whether `action` cleans uv's cache, by `uv cache clean` or, when uv is
-     /// not on the search path, by emptying the folder itself.
-+    /// What a command stopped by its timeout reports, in place of the
-+    /// nothing it printed.
-+    static func stopped(after limit: Duration) -> CommandResult {
-+        CommandResult(
-+            status: SIGTERM,
-+            output: L("It was still running after %lld minutes, so it was stopped. Another program may be holding it; try again once that one has finished.",
-+                      max(Int(limit.components.seconds / 60), 1))
-+        )
++    /// The ticked rows Shrink is offered for: what the Shrink button acts on
++    /// while the list shows only those.
++    var selectedShrinkableItems: [StorageItem] {
++        selectedItems.filter(canShrink)
 +    }
 +
-     static func touchesUVCache(_ action: ReclaimAction) -> Bool {
-         let cache = uvCache.standardizedFileURL.path
-         switch action {
-@@ -98,11 +108,7 @@ enum Reclaimer {
-             let command = ([executable] + arguments).joined(separator: " ")
-             let result = try await Shell.run(executable, arguments, timeout: commandTimeout)
-             if result.timedOut {
--                throw CommandError(command: command, result: CommandResult(
--                    status: SIGTERM,
--                    output: L("It was still running after %lld minutes, so it was stopped. Another program may be holding it; try again once that one has finished.",
--                              Int(commandTimeout.components.seconds / 60))
--                ))
-+                throw CommandError(command: command, result: Self.stopped(after: commandTimeout))
-             }
-             guard result.succeeded else {
-                 throw CommandError(command: command, result: result)
-@@ -113,7 +119,7 @@ enum Reclaimer {
-             guard allowsAdministrator else { throw NeedsAdministrator() }
-             let result = try await Shell.runPrivileged(script)
-             guard result.succeeded else {
--                throw CommandError(command: script, result: result)
-+                throw CommandError(command: script, result: result.timedOut ? Self.stopped(after: Shell.privilegedTimeout) : result)
-             }
-             return false
- 
-@@ -164,13 +170,23 @@ enum Reclaimer {
-         ) else { return true }
-         if !fileManager.isWritableFile(atPath: root.path) { return true }
-         for case let url as URL in walk {
-+            // A locked file (Finder's Locked, `chflags uchg`) sits in a
-+            // writable folder yet stops `removeItem` halfway through the tree.
-+            if isLocked(url) { return true }
-             let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
-             guard values?.isDirectory == true, values?.isSymbolicLink != true else { continue }
-             if !fileManager.isWritableFile(atPath: url.path) { return true }
-         }
-         return false
+     var selectedBytes: Int64 {
+         selectedItems.reduce(0) { $0 + ($1.sizeBytes ?? 0) }
      }
- 
-+    private static func isLocked(_ url: URL) -> Bool {
-+        var info = stat()
-+        guard lstat(url.path, &info) == 0 else { return false }
-+        let locks = UInt32(UF_IMMUTABLE | UF_APPEND | SF_IMMUTABLE | SF_APPEND)
-+        return info.st_flags & locks != 0
-+    }
-+
-     private static func isSymlink(_ url: URL) -> Bool {
-         (try? url.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink == true
-     }
-@@ -213,7 +229,7 @@ enum Reclaimer {
-         let script = "rm -rf " + needsRoot.map { Shell.shellQuote($0.path) }.joined(separator: " ")
-         let result = try await Shell.runPrivileged(script)
-         guard result.succeeded else {
--            throw CommandError(command: script, result: result)
-+            throw CommandError(command: script, result: result.timedOut ? stopped(after: Shell.privilegedTimeout) : result)
-         }
-         return trashed
-     }
-```
-
-**File**: `Sources/SysDataMenu/Services/Shell.swift` (modified, +16/-3)
-```diff
-@@ -107,11 +107,11 @@ enum Shell {
-         let deadline = timeout.map { limit in
-             let item = DispatchWorkItem {
-                 timedOut.withLock { $0 = true }
--                kill(pid, SIGTERM)
-+                signalGroup(of: pid, SIGTERM)
-                 // A program that ignores SIGTERM — a wedged daemon client —
-                 // would otherwise hold `waitUntilExit` for good.
-                 DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + terminationGrace) {
--                    if !exited.withLock({ $0 }) { kill(pid, SIGKILL) }
-+                    if !exited.withLock({ $0 }) { signalGroup(of: pid, SIGKILL) }
-                 }
-             }
-             let seconds = Double(limit.components.seconds) + Double(limit.components.attoseconds) / 1e18
-@@ -143,13 +143,26 @@ enum Shell {
-         )
-     }
- 
-+    /// Signals the program and everything it started. `Process` makes the
-+    /// program the leader of its own group; a shim that runs the real tool as
-+    /// a child (a version manager's) left that child running after a timeout,
-+    /// still holding the lock the retry then waited for.
-+    private static func signalGroup(of pid: pid_t, _ signal: Int32) {
-+        if kill(-pid, signal) != 0 { kill(pid, signal) }
-+    }
-+
-+    /// Long enough for a password typed after a while and a large delete as
-+    /// root; short enough that a dialog lost behind other windows does not
-+    /// hold every later delete and the daily scan behind it for good.
-+    static let privilegedTimeout: Duration = .seconds(20 * 60)
-+
-     /// Runs a shell snippet as root through the system authorization dialog.
-     static func runPrivileged(_ script: String) async throws -> CommandResult {
-         let escaped = script
-             .replacingOccurrences(of: "\\", with: "\\\\")
-             .replacingOccurrences(of: "\"", with: "\\\"")
-         let source = "do shell script \"\(escaped)\" with administrator privileges"
--        return try await run("/usr/bin/osascript", ["-e", source])
-+        return try await run("/usr/bin/osascript", ["-e", source], timeout: privilegedTimeout)
-     }
- 
-     /// Finds a tool the way a login shell would, without depending on the
-```
-
-**File**: `Tests/SysDataMenuTests/StuckReclaimTests.swift` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+import Darwin
-+import Foundation
-+import Testing
-+@testable import SysDataMenu
-+
-+/// Deletes that could hang or end halfway without saying so.
-+@Suite struct StuckReclaimTests {
-+    /// A timeout stops what the program started too. A shim that ran the real
-+    /// tool as a child left it running, holding the lock the retry then
-+    /// waited for.
-+    @Test func aTimeoutStopsTheProgramsChildren() async throws {
-+        let folder = FileManager.default.temporaryDirectory.appending(path: "sysdata-group-\(UUID().uuidString)")
-+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-+        defer { try? FileManager.default.removeItem(at: folder) }
-+        let pidFile = folder.appending(path: "child.pid")
-+
-+        let result = try await Shell.run(
-+            "/bin/bash", ["-c", "sleep 60 & echo $! > '\(pidFile.path)'; wait"],
-+            timeout: .seconds(1)
-+        )
-+        #expect(result.timedOut)
-+
-+        let child = try #require(pid_t(String(contentsOf: pidFile, encoding: .utf8)
-+            .trimmingCharacters(in: .whitespacesAndNewlines)))
-+        // Reaped by launchd once orphaned; give the signal a moment to land.
-+        var alive = true
-+        for _ in 0..<50 where alive {
-+            alive = kill(child, 0) == 0
-+            if alive { try await Task.sleep(for: .milliseconds(100)) }
+@@ -1385,12 +1396,54 @@ final class ScanModel {
+     /// Compresses the item's folders in place. Nothing is deleted: the space
+     /// comes from storing the same files compressed.
+     func shrink(_ item: StorageItem) async {
++        errorMessage = nil
++        notice = nil
++        let (before, saved, refusal) = await compress(item)
++        if saved > 0, let before {
++            notice = L("%1$@ now takes %2$@ instead of %3$@. Nothing was deleted.",
++                       item.name, max(before - saved, 0).byteString, before.byteString)
 +        }
-+        if alive { kill(child, SIGKILL) }
-+        #expect(!alive, "the child the program started outlived the timeout")
++        if let refusal {
++            errorMessage = refusal.localizedDescription
++        }
 +    }
 +
-+    /// An unattended delete must not stop halfway at a locked file and leave
-+    /// the folder partly gone, still listed at its old size.
-+    @Test func aLockedFileKeepsTheFolderWholeWithoutAnAdministrator() throws {
-+        let folder = FileManager.default.temporaryDirectory.appending(path: "sysdata-locked-\(UUID().uuidString)")
-+        let locked = folder.appending(path: "b/locked.txt")
-+        try FileManager.default.createDirectory(at: locked.deletingLastPathComponent(), withIntermediateDirectories: true)
-+        try Data("keep".utf8).write(to: folder.appending(path: "a.txt"))
-+        try Data("keep".utf8).write(to: locked)
-+        #expect(chflags(locked.path, UInt32(UF_IMMUTABLE)) == 0)
-+        defer {
-+            chflags(locked.path, 0)
-+            try? FileManager.default.removeItem(at: folder)
-+        }
-+
-+        #expect(Reclaimer.containsEntryNeedingRoot(folder))
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `c293520a` (2026-12-10)
-**Commit Message**: test(list): take the quietest CPU window
-
-The idle check measured one 0.6 s window and failed now and then while
-other suites loaded the machine. The livelock it guards against keeps
-every window busy, so the quietest of three still catches it.
-
-**File**: `Tests/SysDataMenuTests/ScrollListPerformanceTests.swift` (modified, +13/-6)
-```diff
-@@ -129,16 +129,23 @@ import Testing
-         // Let the resize layout settle before measuring idle main-thread CPU.
-         RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.6))
- 
--        let cpuBefore = Self.currentThreadCPUTime()
--        let wallBefore = Date()
--        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.6))
--        let cpuElapsed = Self.currentThreadCPUTime() - cpuBefore
--        let wallElapsed = max(Date().timeIntervalSince(wallBefore), 0.001)
-+        // The quietest of three windows: the livelock this guards against
-+        // keeps every window busy, while other suites running in parallel
-+        // can load any single one.
-+        var quietest = Double.infinity
-+        for _ in 0..<3 where quietest >= 0.2 {
-+            let cpuBefore = Self.currentThreadCPUTime()
-+            let wallBefore = Date()
-+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.6))
-+            let cpuElapsed = Self.currentThreadCPUTime() - cpuBefore
-+            let wallElapsed = max(Date().timeIntervalSince(wallBefore), 0.001)
-+            quietest = min(quietest, cpuElapsed / wallElapsed)
-+        }
- 
-         window.close()
-         window.contentView = nil
- 
--        #expect(cpuElapsed / wallElapsed < 0.2)
-+        #expect(quietest < 0.2)
-     }
- 
-     @Test func isolatedRowAndCategoryStatesStaySynchronized() {
-```
-
----
-
-### Incident Patch 3: `62ad3a1f` (2026-12-10)
-**Commit Message**: fix(walker): measure folders beyond PATH_MAX
-
-Every walker opens a directory by its full path, and open(2) refuses a
-path longer than PATH_MAX, so anything nested that deep counted as an
-empty folder. When open fails with ENAMETOOLONG, open the directory in
-pieces with openat, each under the limit. Paths within the limit, all
-but a few on a real disk, still take the single open they took before,
-so the recursion and the helper hand-off are unchanged.
-
-**File**: `Sources/SysDataMenu/Services/FastWalker.swift` (modified, +40/-5)
-```diff
-@@ -187,6 +187,41 @@ enum FastWalker {
-         return fstat(fd, &st) != 0 || st.st_dev == rootDev
-     }
- 
-+    /// Opens a directory the walk reached, by its full path. A path longer
-+    /// than `PATH_MAX`, which open(2) refuses, is opened in pieces with
-+    /// openat(2), each short enough, so a deeply nested folder is measured
-+    /// instead of silently counting as empty.
-+    private static func openDirectory(_ path: UnsafePointer<CChar>) -> Int32 {
-+        let flags = O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC
-+        let fd = open(path, flags)
-+        guard fd < 0, errno == ENAMETOOLONG else { return fd }
-+
-+        let length = strlen(path)
-+        let limit = Int(PATH_MAX) - 1
-+        var dirFD = AT_FDCWD
-+        var start = 0
-+        while start < length {
-+            var end = length
-+            if end - start > limit {
-+                // Cut at the last slash that keeps the piece under the limit.
-+                end = start + limit
-+                while end > start && path[end] != CChar(UInt8(ascii: "/")) { end -= 1 }
++    /// Shrinks the ticked rows one after another, unticking each as it is
++    /// done, and says once what they saved together.
++    func shrinkSelected() async {
++        let chosen = selectedShrinkableItems
++        guard !chosen.isEmpty else { return }
++        errorMessage = nil
++        notice = nil
++        var total: Int64 = 0
++        var shrunk = 0
++        var refusals: [String] = []
++        for item in chosen {
++            let (_, saved, refusal) = await compress(item)
++            selectedIDs.remove(item.id)
++            if saved > 0 {
++                total += saved
++                shrunk += 1
 +            }
-+            guard end > start else {
-+                if dirFD != AT_FDCWD { close(dirFD) }
-+                return -1
++            if let refusal {
++                refusals.append("\(item.name): \(refusal.localizedDescription)")
 +            }
-+            var piece = Array(UnsafeBufferPointer(start: path + start, count: end - start))
-+            piece.append(0)
-+            let next = openat(dirFD, piece, flags)
-+            if dirFD != AT_FDCWD { close(dirFD) }
-+            guard next >= 0 else { return -1 }
-+            dirFD = next
-+            start = end + 1
 +        }
-+        return dirFD
++        if shrunk > 0 {
++            notice = L("%1$lld items now take %2$@ less. Nothing was deleted.", shrunk, total.byteString)
++        }
++        if !refusals.isEmpty {
++            errorMessage = refusals.joined(separator: "\n")
++        }
 +    }
 +
-     /// Reads the next batch of entries. A read a signal interrupted is
-     /// retried, and so is one `EAGAIN` per batch; either used to end the
-     /// directory as if it were empty. Other failures return `count == -1`
-@@ -497,7 +532,7 @@ enum FastWalker {
++    /// The work behind both kinds of Shrink: the item's size before, what
++    /// compressing it saved, and why a folder was left alone, if one was.
++    private func compress(_ item: StorageItem) async -> (before: Int64?, saved: Int64, refusal: Error?) {
+         let targets = Self.shrinkTargets(of: item)
+-        guard !targets.isEmpty, !busyItemIDs.contains(item.id) else { return }
++        guard !targets.isEmpty, !busyItemIDs.contains(item.id) else { return (item.sizeBytes, 0, nil) }
+         busyItemIDs.insert(item.id)
+         defer { busyItemIDs.remove(item.id) }
+-        errorMessage = nil
+-        notice = nil
  
-         let fd = pathBuf.withUnsafeBufferPointer { buf -> Int32 in
-             buf.baseAddress!.withMemoryRebound(to: CChar.self, capacity: buf.count) { cStr in
--                open(cStr, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
-+                openDirectory(cStr)
-             }
+         var saved: Int64 = 0
+         var refusal: Error?
+@@ -1425,12 +1478,8 @@ final class ScanModel {
+             freeBytes = DiskSize.freeSpace()
+             purgeableBytes = DiskSize.purgeableSpace()
+             publishToWidget()
+-            notice = L("%1$@ now takes %2$@ instead of %3$@. Nothing was deleted.",
+-                       item.name, after.byteString, before.byteString)
+-        }
+-        if let refusal {
+-            errorMessage = refusal.localizedDescription
          }
-         guard fd >= 0 else { return MeasureAccum() }
-@@ -687,7 +722,7 @@ enum FastWalker {
-         if progress?.isAbandoned == true { return }
-         let fd = pathBuf.withUnsafeBufferPointer { buf -> Int32 in
-             buf.baseAddress!.withMemoryRebound(to: CChar.self, capacity: buf.count) { cStr in
--                open(cStr, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
-+                openDirectory(cStr)
-             }
-         }
-         guard fd >= 0 else { return }
-@@ -1101,7 +1136,7 @@ enum FastWalker {
-         helperSlot: inout HelperSlot
-     ) -> Int64 {
-         if progress?.isAbandoned == true { return 0 }
--        let fd = dirPath.withCString { open($0, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC) }
-+        let fd = dirPath.withCString { openDirectory($0) }
-         guard fd >= 0 else { return 0 }
-         if !isOnDevice(fd, rootDev) && !isSameVolume(dirPath, rootVolumeID: rootVolumeID) {
-             close(fd)
-@@ -1294,7 +1329,7 @@ enum FastWalker {
-         if progress?.isAbandoned == true { return }
-         let fd = pathBuf.withUnsafeBufferPointer { buf -> Int32 in
-             buf.baseAddress!.withMemoryRebound(to: CChar.self, capacity: buf.count) {
--                open($0, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
-+                openDirectory($0)
-             }
-         }
-         guard fd >= 0 else { return }
-@@ -1603,7 +1638,7 @@ enum FastWalker {
-             let dirPath = queue[qIdx]
-             qIdx += 1
- 
--            let fd = dirPath.withCString { open($0, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC) }
-+            let fd = dirPath.withCString { openDirectory($0) }
-             guard fd >= 0 else { continue }
-             guard isOnDevice(fd, rootDev) else {
-                 close(fd)
-```
-
-**File**: `Tests/SysDataMenuTests/FastScanTests.swift` (modified, +50/-0)
-```diff
-@@ -336,6 +336,56 @@ import Testing
-         #expect(FastWalker.measure(at: target).bytes >= 500_000)
++        return (item.sizeBytes, saved, refusal)
      }
  
-+    /// open(2) refuses a path longer than `PATH_MAX`, and the walkers open
-+    /// every directory by its full path, so a deeply nested folder counted
-+    /// as empty.
-+    @Test func filesBeyondPathMaxAreMeasured() throws {
-+        let fm = FileManager.default
-+        let root = fm.temporaryDirectory.appending(path: "sysdata-deep-\(UUID().uuidString)")
-+        try fm.createDirectory(at: root, withIntermediateDirectories: true)
-+        defer { Self.removeDeepTree(root) }
-+
-+        // mkdirat from each new directory, since the full path soon exceeds
-+        // what mkdir(2) accepts.
-+        let component = String(repeating: "d", count: 200)
-+        var fd = open(root.path, O_RDONLY | O_DIRECTORY)
-+        try #require(fd >= 0)
-+        var depthPath = root.path
-+        for _ in 0..<8 {
-+            try #require(mkdirat(fd, component, 0o755) == 0)
-+            let next = openat(fd, component, O_RDONLY | O_DIRECTORY)
-+            close(fd)
-+            try #require(next >= 0)
-+            fd = next
-+            depthPath += "/" + component
-+        }
-+        #expect(depthPath.utf8.count > Int(PATH_MAX))
-+        let fileFD = openat(fd, "deep.bin", O_WRONLY | O_CREAT, 0o644)
-+        close(fd)
-+        try #require(fileFD >= 0)
-+        let payload = [UInt8](repeating: 0x44, count: 300_000)
-+        let written = payload.withUnsafeBytes { write(fileFD, $0.baseAddress, $0.count) }
-+        var st = stat()
-+        fstat(fileFD, &st)
-+        close(fileFD)
-+        try #require(written == payload.count)
-+        let onDisk = Int64(st.st_blocks) * 512
-+
-+        #expect(FastWalker.measure(at: root).bytes == onDisk)
-+        let sizes = FastWalker.directorySizes(under: root, maxDepth: 1)
-+        #expect(sizes[DiskSize.realPath(root.path)] == onDisk)
-+        let latest = FastWalker.latestModificationDate(in: root, skippingNames: [])
-+        #expect(latest != nil)
-+    }
-+
-+    private static func removeDeepTree(_ url: URL) {
-+        let process = Process()
-+        process.executableURL = URL(fileURLWithPath: "/bin/rm")
-+        process.arguments = ["-rf", url.path]
-+        guard (try? process.run()) != nil else { return }
-+        process.waitUntilExit()
-+    }
-+
-     private static func hdiutil(_ arguments: [String]) -> Bool {
-         let process = Process()
-         process.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
+     /// Whether macOS's own administrator prompt will come before anything in
+```
+
+**File**: `Sources/SysDataMenu/Resources/Localizable.xcstrings` (modified, +400/-36)
+```diff
+@@ -14220,210 +14220,574 @@
+         }
+       }
+     },
+-    "Only what can be shrunk is listed. Press Shrink on a row to store it compressed.": {
++    "%@ here can be stored compressed, often at about half the size. Nothing is deleted.": {
+       "localizations": {
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Yalnızca küçültülebilenler listeleniyor. Sıkıştırılmış saklamak için satırdaki Küçült'e bas."
++            "value": "Buradaki %@ sıkıştırılmış saklanabilir, çoğu zaman yaklaşık yarı boyutta. Hiçbir şey silinmez."
+           }
+         },
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Nur was sich verkleinern lässt, wird angezeigt. Klicke in einer Zeile auf „Verkleinern“, um sie komprimiert zu speichern."
++            "value": "%@ davon lassen sich komprimiert speichern, oft mit etwa der halben Größe. Nichts wird gelöscht."
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Seul ce qui peut être réduit est affiché. Cliquez sur Réduire dans une ligne pour la stocker compressée."
++            "value": "%@ peuvent être stockés compressés ici, souvent à environ la moitié de la taille. Rien n’est supprimé."
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Solo se muestra lo que se puede reducir. Pulsa Reducir en una fila para guardarla comprimida."
++            "value": "%@ de aquí se pueden guardar comprimidos, a menudo a la mitad de tamaño. No se elimina nada."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "縮小できるものだけを表示しています。行の「縮小」を押すと圧縮して保存します。"
++            "value": "ここにある %@ は圧縮して保存でき、多くの場合サイズは約半分になります。何も削除されません。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "축소할 수 있는 항목만 표시합니다. 행의 축소를 누르면 압축해서 저장합니다."
++            "value": "여기의 %@를 압축해서 저장할 수 있으며, 보통 크기가 절반 정도로 줄어듭니다. 아무것도 삭제되지 않습니다."
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Показано только то, что можно сжать. Нажмите «Сжать» в строке, чтобы хранить её в сжатом виде."
++            "value": "%@ здесь можно хранить в сжатом виде, часто примерно вдвое меньше. Ничего не удаляется."
+           }
+         },
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "只列出可以压缩的项目。点按某一行的“压缩”即可将其压缩存储。"
++            "value": "这里的 %@ 可以压缩存储，通常只占约一半空间。不会删除任何内容。"
+           }
+         }
+       }
+     },
+-    "%@ here can be stored compressed, often at about half the size. Nothing is deleted.": {
++    "Programs started with uvx are running and using this cache, so it was left alone. Quit them, then try again.": {
+       "localizations": {
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Buradaki %@ sıkıştırılmış saklanabilir, çoğu zaman yaklaşık yarı boyutta. Hiçbir şey silinmez."
++            "value": "uvx ile başlatılan programlar çalışıyor ve bu önbelleği kullanıyor, bu yüzden dokunulmadı. Onları kapatıp yeniden dene."
+           }
+         },
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%@ davon lassen sich komprimiert speichern, oft mit etwa der halben Größe. Nichts wird gelöscht."
++            "value": "Mit uvx gestartete Programme laufen und nutzen diesen Cache, daher wurde er nicht angerührt. Beende sie und versuche es erneut."
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%@ peuvent être stockés compressés ici, souvent à environ la moitié de la taille. Rien n’est supprimé."
++            "value": "Des programmes lancés avec uvx sont en cours d’exécution et utilisent ce cache : il n’a pas été touché. Quittez-les, puis réessayez."
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%@ de aquí se pueden guardar comprimidos, a menudo a la mitad de tamaño. No se elimina nada."
++            "value": "Hay programas iniciados con uvx en ejecución que usan esta caché, así que no se tocó. Ciérralos y vuelve a intentarlo."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "ここにある %@ は圧縮して保存でき、多くの場合サイズは約半分になります。何も削除されません。"
++            "value": "uvx で起動したプログラムが実行中でこのキャッシュを使用しているため、変更しませんでした。それらを終了してから、もう一度お試しください。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "여기의 %@를 압축해서 저장할 수 있으며, 보통 크기가 절반 정도로 줄어듭니다. 아무것도 삭제되지 않습니다."
++            "value": "uvx로 시작한 프로그램이 실행 중이며 이 캐시를 사용하고 있어 건드리지 않았습니다. 해
+```
+
+**File**: `Sources/SysDataMenu/Resources/de.lproj/Localizable.strings` (modified, +8/-1)
+```diff
+@@ -1,5 +1,6 @@
+ "%1$@ could not be shrunk: %2$@" = "%1$@ konnte nicht verkleinert werden: %2$@";
+ "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@ belegt jetzt %2$@ statt %3$@. Nichts wurde gelöscht.";
++"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld Objekte belegen jetzt %2$@ weniger. Nichts wurde gelöscht.";
+ "%@ System Data · %@ free" = "%@ Systemdaten · %@ frei";
+ "%@ System Data · %@ free · %@ this week" = "%@ Systemdaten · %@ frei · %@ diese Woche";
+ "%@ System Data, %@ free" = "%1$@ Systemdaten, %2$@ frei";
+@@ -78,6 +79,8 @@
+ "Delete %@?" = "%@ löschen?";
+ "Delete %lld items" = "%lld Objekte löschen";
+ "Delete %lld items?" = "%lld Objekte löschen?";
++"Delete 1 item" = "1 Objekt löschen";
++"Delete 1 item?" = "1 Objekt löschen?";
+ "Delete everything inside %@" = "Alles in %@ löschen";
+ "Delete files older than %lld days in %@" = "Dateien löschen, die älter als %lld Tage sind, in %@";
+ "Delete local snapshots…" = "Lokale Schnappschüsse löschen…";
+@@ -169,7 +172,7 @@
+ "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "Einmal pro Woche wird dir, falls die Systemdaten gewachsen sind, per Benachrichtigung mitgeteilt, um wie viel und was am meisten gewachsen ist. Nichts verlässt deinen Mac.";
+ "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "Eine einzige Freigabe deckt alles ab. Bis dahin lässt dieser Scan die geschützten Orte unangetastet — App-Container, Schreibtisch, Dokumente, Musik, Fotos — anstatt einzeln pro App nachzufragen. Was du unten siehst, ist deshalb unvollständig. Füge „System Data Unpacked“ im Einstellungsbereich hinzu und öffne die App danach erneut.";
+ "Only the safe items are selected; the rest is yours to choose." = "Nur die unbedenklichen Einträge sind ausgewählt; den Rest wählen Sie selbst.";
+-"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "Nur was sich verkleinern lässt, wird angezeigt. Klicke in einer Zeile auf „Verkleinern“, um sie komprimiert zu speichern.";
++"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "Nur was sich verkleinern lässt, wird angezeigt. Markiere Zeilen und klicke unten auf „Verkleinern“, oder nutze „Verkleinern“ in einer Zeile. Nichts wird gelöscht.";
+ "Open Settings" = "Einstellungen öffnen";
+ "Open System Data Unpacked once to see the numbers here." = "Öffne Unpacked einmal, um hier die Zahlen zu sehen.";
+ "Open Unpacked to see what grew." = "Öffne Unpacked, um zu sehen, was gewachsen ist.";
+@@ -219,6 +222,8 @@
+ "Show the commands that run as administrator" = "Zeige die Befehle, die als Administrator ausgeführt werden";
+ "Shrink" = "Verkleinern";
+ "Shrink %@ without deleting" = "%@ verkleinern, ohne zu löschen";
++"Shrink %lld items" = "%lld Objekte verkleinern";
++"Shrink 1 item" = "1 Objekt verkleinern";
+ "Shrink without deleting" = "Verkleinern, ohne zu löschen";
+ "Shut down simulators at power off" = "Simulatoren beim Ausschalten herunterfahren";
+ "Shut every simulator down first" = "Zuerst alle Simulatoren herunterfahren";
+@@ -228,6 +233,7 @@
+ "Size" = "Größe";
+ "Size trend over recent scans" = "Größenverlauf der letzten Scans";
+ "Sort by" = "Sortieren nach";
++"Stores the ticked items compressed. Nothing is deleted." = "Speichert die markierten Objekte komprimiert. Nichts wird gelöscht.";
+ "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "Speichert diese Dateien komprimiert, so wie macOS seine eigenen speichert. Nichts wird gelöscht, alles öffnet sich wie zuvor.";
+ "System" = "System";
+ "System Data" = "Systemdaten";
+@@ -275,3 +281,4 @@
+ "of build output for %lld projects" = "Build-Ausgaben für %lld Projekte";
+ "of build output for 1 project" = "Build-Ausgaben für 1 Projekt";
+ "safe to free now" = "jetzt sicher freizugeben";
++"selected · often about half after Shrink" = "ausgewählt · nach dem Verkleinern oft etwa die Hälfte";
+```
+
+**File**: `Sources/SysDataMenu/Resources/en.lproj/Localizable.strings` (modified, +8/-1)
+```diff
+@@ -1,5 +1,6 @@
+ "%1$@ could not be shrunk: %2$@" = "%1$@ could not be shrunk: %2$@";
+ "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted.";
++"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld items now take %2$@ less. Nothing was deleted.";
+ "%@ System Data · %@ free" = "%@ System Data · %@ free";
+ "%@ System Data · %@ free · %@ this week" = "%@ System Data · %@ free · %@ this week";
+ "%@ System Data, %@ free" = "%@ System Data, %@ free";
+@@ -78,6 +79,8 @@
+ "Delete %@?" = "Delete %@?";
+ "Delete %lld items" = "Delete %lld items";
+ "Delete %lld items?" = "Delete %lld items?";
++"Delete 1 item" = "Delete 1 item";
++"Delete 1 item?" = "Delete 1 item?";
+ "Delete everything inside %@" = "Delete everything inside %@";
+ "Delete files older than %lld days in %@" = "Delete files older than %lld days in %@";
+ "Delete local snapshots…" = "Delete local snapshots…";
+@@ -169,7 +172,7 @@
+ "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac.";
+ "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app.";
+ "Only the safe items are selected; the rest is yours to choose." = "Only the safe items are selected; the rest is yours to choose.";
+-"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "Only what can be shrunk is listed. Press Shrink on a row to store it compressed.";
++"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted.";
+ "Open Settings" = "Open Settings";
+ "Open System Data Unpacked once to see the numbers here." = "Open System Data Unpacked once to see the numbers here.";
+ "Open Unpacked to see what grew." = "Open Unpacked to see what grew.";
+@@ -219,6 +222,8 @@
+ "Show the commands that run as administrator" = "Show the commands that run as administrator";
+ "Shrink" = "Shrink";
+ "Shrink %@ without deleting" = "Shrink %@ without deleting";
++"Shrink %lld items" = "Shrink %lld items";
++"Shrink 1 item" = "Shrink 1 item";
+ "Shrink without deleting" = "Shrink without deleting";
+ "Shut down simulators at power off" = "Shut down simulators at power off";
+ "Shut every simulator down first" = "Shut every simulator down first";
+@@ -228,6 +233,7 @@
+ "Size" = "Size";
+ "Size trend over recent scans" = "Size trend over recent scans";
+ "Sort by" = "Sort by";
++"Stores the ticked items compressed. Nothing is deleted." = "Stores the ticked items compressed. Nothing is deleted.";
+ "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before.";
+ "System" = "System";
+ "System Data" = "System Data";
+@@ -275,3 +281,4 @@
+ "of build output for %lld projects" = "of build output for %lld projects";
+ "of build output for 1 project" = "of build output for 1 project";
+ "safe to free now" = "safe to free now";
++"selected · often about half after Shrink" = "selected · often about half after Shrink";
+```
+
+**File**: `Sources/SysDataMenu/Resources/es.lproj/Localizable.strings` (modified, +8/-1)
+```diff
+@@ -1,5 +1,6 @@
+ "%1$@ could not be shrunk: %2$@" = "No se pudo reducir %1$@: %2$@";
+ "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@ ahora ocupa %2$@ en lugar de %3$@. No se borró nada.";
++"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld elementos ocupan ahora %2$@ menos. No se eliminó nada.";
+ "%@ System Data · %@ free" = "%@ de datos del sistema · %@ libres";
+ "%@ System Data · %@ free · %@ this week" = "%@ de datos del sistema · %@ libres · %@ esta semana";
+ "%@ System Data, %@ free" = "%1$@ de datos del sistema, %2$@ libres";
+@@ -78,6 +79,8 @@
+ "Delete %@?" = "¿Eliminar %@?";
+ "Delete %lld items" = "Eliminar %lld elementos";
+ "Delete %lld items?" = "¿Eliminar %lld elementos?";
++"Delete 1 item" = "Eliminar 1 elemento";
++"Delete 1 item?" = "¿Eliminar 1 elemento?";
+ "Delete everything inside %@" = "Eliminar todo el contenido de %@";
+ "Delete files older than %lld days in %@" = "Eliminar archivos con más de %lld días en %@";
+ "Delete local snapshots…" = "Eliminar instantáneas locales…";
+@@ -169,7 +172,7 @@
+ "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "Una vez a la semana, si Datos del sistema ha aumentado, una notificación indica cuánto y qué creció más. Nada sale de tu Mac.";
+ "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "Un solo permiso lo cubre todo. Hasta entonces, este análisis no toca los lugares protegidos —contenedores de apps, Escritorio, Documentos, Música, Fotos— en lugar de preguntar por cada app una por una, así que lo que ves a continuación está incompleto. Añade System Data Unpacked en el panel de ajustes y vuelve a abrir la app.";
+ "Only the safe items are selected; the rest is yours to choose." = "Solo se seleccionan los elementos seguros; el resto lo eliges tú.";
+-"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "Solo se muestra lo que se puede reducir. Pulsa Reducir en una fila para guardarla comprimida.";
++"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "Solo se muestra lo que se puede reducir. Marca filas y pulsa Reducir abajo, o Reducir en una fila. No se elimina nada.";
+ "Open Settings" = "Abrir Ajustes";
+ "Open System Data Unpacked once to see the numbers here." = "Abre Unpacked una vez para ver aquí las cifras.";
+ "Open Unpacked to see what grew." = "Abre Unpacked para ver qué creció.";
+@@ -219,6 +222,8 @@
+ "Show the commands that run as administrator" = "Mostrar los comandos que se ejecutan como administrador";
+ "Shrink" = "Reducir";
+ "Shrink %@ without deleting" = "Reducir %@ sin borrar";
++"Shrink %lld items" = "Reducir %lld elementos";
++"Shrink 1 item" = "Reducir 1 elemento";
+ "Shrink without deleting" = "Reducir sin borrar";
+ "Shut down simulators at power off" = "Apagar los simuladores al apagar el equipo";
+ "Shut every simulator down first" = "Apagar primero todos los simuladores";
+@@ -228,6 +233,7 @@
+ "Size" = "Tamaño";
+ "Size trend over recent scans" = "Tendencia de tamaño en los análisis recientes";
+ "Sort by" = "Ordenar por";
++"Stores the ticked items compressed. Nothing is deleted." = "Guarda comprimidos los elementos marcados. No se elimina nada.";
+ "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "Guarda estos archivos comprimidos, como macOS guarda los suyos. No se borra nada y todo se abre como antes.";
+ "System" = "Sistema";
+ "System Data" = "Datos del sistema";
+@@ -275,3 +281,4 @@
+ "of build output for %lld projects" = "de archivos de compilación de %lld proyectos";
+ "of build output for 1 project" = "de archivos de compilación de 1 proyecto";
+ "safe to free now" = "se puede liberar ya";
++"selected · often about half after Shrink" = "seleccionado · a menudo la mitad tras reducir";
+```
+
+**File**: `Sources/SysDataMenu/Resources/fr.lproj/Localizable.strings` (modified, +8/-1)
+```diff
+@@ -1,5 +1,6 @@
+ "%1$@ could not be shrunk: %2$@" = "%1$@ n'a pas pu être réduit : %2$@";
+ "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@ occupe maintenant %2$@ au lieu de %3$@. Rien n'a été supprimé.";
++"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld éléments occupent maintenant %2$@ de moins. Rien n’a été supprimé.";
+ "%@ System Data · %@ free" = "%@ de données système · %@ libres";
+ "%@ System Data · %@ free · %@ this week" = "%@ de données système · %@ libres · %@ cette semaine";
+ "%@ System Data, %@ free" = "%1$@ de données système, %2$@ disponibles";
+@@ -78,6 +79,8 @@
+ "Delete %@?" = "Supprimer %@ ?";
+ "Delete %lld items" = "Supprimer %lld éléments";
+ "Delete %lld items?" = "Supprimer %lld éléments ?";
++"Delete 1 item" = "Supprimer 1 élément";
++"Delete 1 item?" = "Supprimer 1 élément ?";
+ "Delete everything inside %@" = "Supprimer tout le contenu de %@";
+ "Delete files older than %lld days in %@" = "Supprimer les fichiers de plus de %lld jours dans %@";
+ "Delete local snapshots…" = "Supprimer les instantanés locaux…";
+@@ -169,7 +172,7 @@
+ "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "Une fois par semaine, si Données système a augmenté, une notification indique de combien et ce qui a le plus augmenté. Rien ne quitte votre Mac.";
+ "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "Une seule autorisation suffit pour tout. En attendant, cette analyse laisse les emplacements protégés de côté — conteneurs d'apps, Bureau, Documents, Musique, Photos — plutôt que de vous les demander un par un ; ce que vous voyez ci-dessous est donc incomplet. Ajoutez System Data Unpacked dans le volet des réglages, puis rouvrez l'app.";
+ "Only the safe items are selected; the rest is yours to choose." = "Seuls les éléments sûrs sont sélectionnés ; le reste, c'est à vous de choisir.";
+-"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "Seul ce qui peut être réduit est affiché. Cliquez sur Réduire dans une ligne pour la stocker compressée.";
++"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "Seul ce qui peut être réduit est affiché. Cochez des lignes et cliquez sur Réduire en bas, ou sur Réduire dans une ligne. Rien n’est supprimé.";
+ "Open Settings" = "Ouvrir les réglages";
+ "Open System Data Unpacked once to see the numbers here." = "Ouvrez Unpacked une fois pour voir les chiffres ici.";
+ "Open Unpacked to see what grew." = "Ouvrez Unpacked pour voir ce qui a augmenté.";
+@@ -219,6 +222,8 @@
+ "Show the commands that run as administrator" = "Afficher les commandes exécutées en tant qu'administrateur";
+ "Shrink" = "Réduire";
+ "Shrink %@ without deleting" = "Réduire %@ sans supprimer";
++"Shrink %lld items" = "Réduire %lld éléments";
++"Shrink 1 item" = "Réduire 1 élément";
+ "Shrink without deleting" = "Réduire sans supprimer";
+ "Shut down simulators at power off" = "Éteindre les simulateurs à l'extinction";
+ "Shut every simulator down first" = "Éteindre d'abord tous les simulateurs";
+@@ -228,6 +233,7 @@
+ "Size" = "Taille";
+ "Size trend over recent scans" = "Évolution de la taille lors des analyses récentes";
+ "Sort by" = "Trier par";
++"Stores the ticked items compressed. Nothing is deleted." = "Stocke les éléments cochés compressés. Rien n’est supprimé.";
+ "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "Stocke ces fichiers compressés, comme macOS stocke les siens. Rien n'est supprimé et tout s'ouvre comme avant.";
+ "System" = "Système";
+ "System Data" = "Données système";
+@@ -275,3 +281,4 @@
+ "of build output for %lld projects" = "de fichiers de compilation pour %lld projets";
+ "of build output for 1 project" = "de fichiers de compilation pour 1 projet";
+ "safe to free now" = "à libérer sans risque";
++"selected · often about half after Shrink" = "sélectionné · souvent environ la moitié après réduction";
+```
+
+**File**: `Sources/SysDataMenu/Resources/ja.lproj/Localizable.strings` (modified, +8/-1)
+```diff
+@@ -1,5 +1,6 @@
+ "%1$@ could not be shrunk: %2$@" = "%1$@ を圧縮できませんでした: %2$@";
+ "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@ は %3$@ から %2$@ になりました。何も削除されていません。";
++"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld 項目の使用量が %2$@ 減りました。何も削除されていません。";
+ "%@ System Data · %@ free" = "システムデータ %@ · 空き %@";
+ "%@ System Data · %@ free · %@ this week" = "システムデータ %@ · 空き %@ · 今週 %@";
+ "%@ System Data, %@ free" = "システムデータ %1$@、空き %2$@";
+@@ -78,6 +79,8 @@
+ "Delete %@?" = "%@ を削除しますか？";
+ "Delete %lld items" = "%lld 項目を削除";
+ "Delete %lld items?" = "%lld 項目を削除しますか？";
++"Delete 1 item" = "1 項目を削除";
++"Delete 1 item?" = "1 項目を削除しますか？";
+ "Delete everything inside %@" = "%@ の中身をすべて削除";
+ "Delete files older than %lld days in %@" = "%2$@ 内の %1$lld 日より古いファイルを削除";
+ "Delete local snapshots…" = "ローカルスナップショットを削除…";
+@@ -169,7 +172,7 @@
+ "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "週に一度、システムデータが増えていれば、どれだけ、何が最も増えたかを通知でお知らせします。データが Mac の外に出ることはありません。";
+ "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "1 回の許可ですべてに対応できます。それまでこのスキャンは保護された場所——Appコンテナ、デスクトップ、書類、ミュージック、写真——には触れず、Appごとに個別に確認を求めることもしません。そのため下に表示される内容は不完全です。設定パネルで「System Data Unpacked」を追加してから、Appを開き直してください。";
+ "Only the safe items are selected; the rest is yours to choose." = "安全な項目だけを選択しました。残りはご自身で選んでください。";
+-"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "縮小できるものだけを表示しています。行の「縮小」を押すと圧縮して保存します。";
++"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "縮小できるものだけを表示しています。行にチェックを入れて下の「縮小」を押すか、行ごとの「縮小」を使います。何も削除されません。";
+ "Open Settings" = "設定を開く";
+ "Open System Data Unpacked once to see the numbers here." = "ここに数値を表示するには、Unpacked を一度開いてください。";
+ "Open Unpacked to see what grew." = "何が増えたかを確認するには Unpacked を開いてください。";
+@@ -219,6 +222,8 @@
+ "Show the commands that run as administrator" = "管理者として実行されるコマンドを表示";
+ "Shrink" = "縮小";
+ "Shrink %@ without deleting" = "%@ を削除せずに圧縮";
++"Shrink %lld items" = "%lld 項目を縮小";
++"Shrink 1 item" = "1 項目を縮小";
+ "Shrink without deleting" = "削除せずに圧縮";
+ "Shut down simulators at power off" = "電源オフ時にシミュレータを終了";
+ "Shut every simulator down first" = "先にすべてのシミュレータを終了";
+@@ -228,6 +233,7 @@
+ "Size" = "サイズ";
+ "Size trend over recent scans" = "最近のスキャンでのサイズの推移";
+ "Sort by" = "並べ替え";
++"Stores the ticked items compressed. Nothing is deleted." = "チェックした項目を圧縮して保存します。何も削除されません。";
+ "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "macOS が自身のファイルを保存するのと同じ方法で、これらのファイルを圧縮して保存します。何も削除されず、すべて今までどおり開けます。";
+ "System" = "システム";
+ "System Data" = "システムデータ";
+@@ -275,3 +281,4 @@
+ "of build output for %lld projects" = "%lld 件のプロジェクトのビルド出力";
+ "of build output for 1 project" = "1 件のプロジェクトのビルド出力";
+ "safe to free now" = "今すぐ安全に解放可能";
++"selected · often about half after Shrink" = "選択中 · 縮小後はたいてい約半分";
+```
+
+**File**: `Sources/SysDataMenu/Resources/ko.lproj/Localizable.strings` (modified, +8/-1)
+```diff
+@@ -1,5 +1,6 @@
+ "%1$@ could not be shrunk: %2$@" = "%1$@을(를) 압축할 수 없습니다: %2$@";
+ "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@의 크기가 %3$@에서 %2$@(으)로 줄었습니다. 삭제된 것은 없습니다.";
++"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld개 항목이 이제 %2$@ 덜 차지합니다. 아무것도 삭제되지 않았습니다.";
+ "%@ System Data · %@ free" = "시스템 데이터 %@ · 여유 공간 %@";
+ "%@ System Data · %@ free · %@ this week" = "시스템 데이터 %@ · 여유 공간 %@ · 이번 주 %@";
+ "%@ System Data, %@ free" = "시스템 데이터 %1$@, 여유 %2$@";
+@@ -78,6 +79,8 @@
+ "Delete %@?" = "%@ 삭제하시겠습니까?";
+ "Delete %lld items" = "%lld개 항목 삭제";
+ "Delete %lld items?" = "%lld개 항목을 삭제하시겠습니까?";
++"Delete 1 item" = "1개 항목 삭제";
++"Delete 1 item?" = "1개 항목을 삭제할까요?";
+ "Delete everything inside %@" = "%@ 안의 모든 항목 삭제";
+ "Delete files older than %lld days in %@" = "%2$@ 안에서 %1$lld일이 지난 파일 삭제";
+ "Delete local snapshots…" = "로컬 스냅샷 삭제…";
+@@ -169,7 +172,7 @@
+ "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "일주일에 한 번, 시스템 데이터가 늘어났다면 얼마나 늘었는지, 무엇이 가장 많이 늘었는지 알림으로 알려줍니다. Mac에서 아무것도 삭제되지 않습니다.";
+ "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "한 번만 허용하면 모든 항목에 적용됩니다. 허용하기 전까지 이 검사는 앱 컨테이너, 데스크탑, 문서, 음악, 사진 같은 보호된 위치는 앱마다 개별적으로 묻는 대신 그대로 건너뛰므로, 아래 목록은 완전하지 않습니다. 설정 화면에서 System Data Unpacked를 추가한 다음 앱을 다시 여세요.";
+ "Only the safe items are selected; the rest is yours to choose." = "안전한 항목만 선택했습니다. 나머지는 직접 고르세요.";
+-"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "축소할 수 있는 항목만 표시합니다. 행의 축소를 누르면 압축해서 저장합니다.";
++"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "축소할 수 있는 항목만 표시됩니다. 행을 선택하고 아래의 축소를 누르거나, 행의 축소를 누르세요. 아무것도 삭제되지 않습니다.";
+ "Open Settings" = "설정 열기";
+ "Open System Data Unpacked once to see the numbers here." = "여기에 수치를 표시하려면 Unpacked를 한 번 여세요.";
+ "Open Unpacked to see what grew." = "Unpacked를 열어 무엇이 늘었는지 확인하세요.";
+@@ -219,6 +222,8 @@
+ "Show the commands that run as administrator" = "관리자 권한으로 실행되는 명령 표시";
+ "Shrink" = "축소";
+ "Shrink %@ without deleting" = "%@ 삭제하지 않고 압축";
++"Shrink %lld items" = "%lld개 항목 축소";
++"Shrink 1 item" = "1개 항목 축소";
+ "Shrink without deleting" = "삭제하지 않고 압축";
+ "Shut down simulators at power off" = "종료 시 시뮬레이터 끄기";
+ "Shut every simulator down first" = "모든 시뮬레이터를 먼저 종료";
+@@ -228,6 +233,7 @@
+ "Size" = "크기";
+ "Size trend over recent scans" = "최근 검사의 크기 추이";
+ "Sort by" = "정렬 기준";
++"Stores the ticked items compressed. Nothing is deleted." = "선택한 항목을 압축해 저장합니다. 아무것도 삭제되지 않습니다.";
+ "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "macOS가 자체 파일을 저장하는 방식으로 이 파일들을 압축해 저장합니다. 아무것도 삭제되지 않으며 모든 파일이 이전처럼 열립니다.";
+ "System" = "시스템";
+ "System Data" = "시스템 데이터";
+@@ -275,3 +281,4 @@
+ "of build output for %lld projects" = "%lld개 프로젝트의 빌드 결과물";
+ "of build output for 1 project" = "1개 프로젝트의 빌드 결과물";
+ "safe to free now" = "지금 안전하게 확보 가능";
++"selected · often about half after Shrink" = "선택됨 · 축소 후 보통 약 절반";
 ```
 
 #### Recent Merged Pull Requests:
@@ -2008,13 +2131,13 @@ so the recursion and the helper hand-off are unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reclaim): bound stuck deletes, spot locked files
+## X. shrink): make the Shrink list act on Shrink
 
 **RULE**:
 When implementing operations in `Sources/SysDataMenu/Model/ScanModel.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Jarvis322/macos-sysdata. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `29feadb3`: reclaim): bound stuck deletes, spot locked files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `00d82d39`: shrink): make the Shrink list act on Shrink. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/SysDataMenu/Model/ScanModel.swift`.
@@ -2022,21 +2145,55 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            // A run nobody watches — no password allowed — gives a stuck
-            // command two minutes, not ten: the daily scan and any delete
-            // the person starts wait behind it.
-                action, preferTrash: toTrash, allowsAdministrator: allowsAdministrator,
-                commandTimeout: allowsAdministrator ? .seconds(600) : .seconds(120)
+    ///
+    /// Rows ticked here are ticked to be shrunk, so the selection starts
+    /// empty on the way in and on the way out: carried out, it would sit
+    /// under a Delete button.
+            selectedIDs = []
+    /// The ticked rows Shrink is offered for: what the Shrink button acts on
+    /// while the list shows only those.
+    var selectedShrinkableItems: [StorageItem] {
+        selectedItems.filter(canShrink)
+    }
+
+        errorMessage = nil
+        notice = nil
+        let (before, saved, refusal) = await compress(item)
+        if saved > 0, let before {
+            notice = L("%1$@ now takes %2$@ instead of %3$@. Nothing was deleted.",
+                       item.name, max(before - saved, 0).byteString, before.byteString)
+        }
+        if let refusal {
+            errorMessage = refusal.localizedDescription
+        }
+    }
+
+    /// Shrinks the ticked rows one after another, unticking each as it is
+    /// done, and says once what they saved together.
+    func shrinkSelected() async {
+        let chosen = selectedShrinkableItems
+        guard !chosen.isEmpty else { return }
+        errorMessage = nil
+        notice = nil
+        var total: Int64 = 0
+        var shr
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-                action, preferTrash: toTrash, allowsAdministrator: allowsAdministrator
+        guard !targets.isEmpty, !busyItemIDs.contains(item.id) else { return }
+        errorMessage = nil
+        notice = nil
+            notice = L("%1$@ now takes %2$@ instead of %3$@. Nothing was deleted.",
+                       item.name, after.byteString, before.byteString)
+        }
+        if let refusal {
+            errorMessage = refusal.localizedDescription
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `29feadb3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `00d82d39` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

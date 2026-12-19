@@ -20387,3 +20387,7 @@ Every entry in this ledger must capture:
 | `learn-github-mvanhorn-last30days-skill` | `https://github.com/mvanhorn/last30days-skill` | `1a95be48` | Multi-dimensional audit evidence | 2026-12-19T14:17:58.574Z |
 | `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-19T14:18:01.966Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `fec4b648` | Multi-dimensional audit evidence | 2026-12-19T14:18:15.936Z |
+| `learn-huggingface-aleph-alpha-kolibri-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-19T14:36:32.014Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `e4885b46` | Multi-dimensional audit evidence | 2026-12-19T14:36:33.362Z |
+| `learn-github-jarvis322-macos-sysdata` | `https://github.com/Jarvis322/macos-sysdata` | `d8e76fad` | Multi-dimensional audit evidence | 2026-12-19T14:36:38.492Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `c6986a83` | Multi-dimensional audit evidence | 2026-12-19T14:36:42.121Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T14:18:26.582Z",
+  "last_updated": "2026-12-19T14:36:51.475Z",
   "total_records": 4464,
   "domains": {
     "A": {
@@ -16214,8 +16214,8 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-learnings-research-knowledge-intelligence-hf-aleph-alph.md",
       "repository": "hf-aleph-alpha-kolibri-1-learnings",
-      "content_hash": "dec33a39da7666bf41f1f8f13138a731d367edfd99f85e4d86a6134a04046174",
-      "created_at": "2026-12-13T23:47:30.238Z"
+      "content_hash": "3ae7d3023cf300d6f98e814e8222df5a1ed78704b86ad182ca500cd9dc753cd9",
+      "created_at": "2026-12-19T14:36:49.768Z"
     },
     "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants",
@@ -19976,8 +19976,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "b21bb9172a18bd9e0700da033a2787ed2526a4e47240b0c3d91baafbac179b1b",
-      "created_at": "2026-12-18T09:23:46.733Z"
+      "content_hash": "410f9551a8540706c7ce1229d6b01db5016b7a33b81a55d43a23e07c67a637ce",
+      "created_at": "2026-12-19T14:36:43.005Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -23929,8 +23929,8 @@
       "title": "Technical Construction Intelligence: Jarvis322/macos-sysdata Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jarvis322-macos-sysdata-technical-construction-intelligence-jarvis322-macos-sysd.md",
       "repository": "Jarvis322/macos-sysdata",
-      "content_hash": "482b465930b9c00b3c8aa4e57fe0adf7f58da61d0a8754deb2d2721a4ba48580",
-      "created_at": "2026-12-16T04:04:37.942Z"
+      "content_hash": "c6b9c61c26d868fa9c88f67fe368470024f9a28035f71225568c19467252eed2",
+      "created_at": "2026-12-19T14:36:39.351Z"
     },
     "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-learnings-core-invar",
@@ -23938,8 +23938,8 @@
       "title": "Technical Construction Intelligence: jarvis322-macos-sysdata-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jarvis322-macos-sysdata-learnings-technical-construction-intelligence-jarvis322-.md",
       "repository": "jarvis322-macos-sysdata-learnings",
-      "content_hash": "f5c28b14cc2347a2d98f892ad4a2c71f35e2d00cbee87e62759fb07df3340241",
-      "created_at": "2026-12-16T04:04:45.806Z"
+      "content_hash": "42846befe6e533b331378b7e26b8a6c6a5af9076c23522e8157be89c07031774",
+      "created_at": "2026-12-19T14:36:51.475Z"
     },
     "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-core-invariants",
@@ -41947,8 +41947,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "9d5b164f3e9a29e2731acdcc127af07b9c58eb731c82ee948fc125a8de2c11f5",
-      "created_at": "2026-12-14T18:15:56.438Z"
+      "content_hash": "2185d241ea1d57ca9a72a2454003d73d6f99a16a358562c39e74f6838506aa59",
+      "created_at": "2026-12-19T14:36:34.217Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -52178,8 +52178,8 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "7c6cbb90516f231ef32ea82e5614d9348c186cdd0bb05e215e3fdc88b87dde54",
-      "created_at": "2026-12-14T18:16:13.675Z"
+      "content_hash": "c9556a261ae8099700abbe0d50c6bd8f54b1bcf5599d830940d4539bd8256c7b",
+      "created_at": "2026-12-19T14:36:48.473Z"
     },
     "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
@@ -60749,8 +60749,8 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-research-knowledge-intelligence-aleph-alpha-bienenelfe-.md",
       "repository": "Aleph-Alpha/Bienenelfe-1",
-      "content_hash": "a92df48e2d2c4c2b7458c40af02b867ec8868851833beeae067876ff3306064c",
-      "created_at": "2026-12-13T23:47:10.803Z"
+      "content_hash": "29a0cafef3b8000edcf097bd71225c59679ba9bded700cd621d3c64bfe233c22",
+      "created_at": "2026-12-19T14:36:32.516Z"
     },
     "DOM-D-27420174": {
       "record_id": "DOM-D-27420174",

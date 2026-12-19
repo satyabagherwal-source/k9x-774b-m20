@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T14:18:15.950Z",
+  "last_updated": "2026-12-19T14:36:42.132Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "ed5de38487082dd05de01e4bb4464e3d1d4180fcff19deabb7f822ee9f231edb",
-      "verified_at": "2026-12-18T09:23:46.118Z",
+      "content_hash": "5b369bf05a4c62dfbe28824f1c9f0b0b1280eac07b52e8b9666b8b2606010aa7",
+      "verified_at": "2026-12-19T14:36:42.131Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T09:23:46.118Z"
+      "last_updated": "2026-12-19T14:36:42.131Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -11826,14 +11826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sxyazi-yazi",
-      "content_hash": "086ed301b9c7bdbb0a8123b7cf1971e923757cc25b15b12fc0193828afaf722e",
-      "verified_at": "2026-12-17T22:30:28.323Z",
+      "content_hash": "1e4b6df6b90a898cee9af195a33170d6b1f79df61db83babd6586a358c8a9997",
+      "verified_at": "2026-12-19T14:36:33.371Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T22:30:28.323Z"
+      "last_updated": "2026-12-19T14:36:33.371Z"
     },
     "ronitsingh10/FineTune": {
       "repository": "ronitsingh10/FineTune",
@@ -17961,14 +17961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jarvis322-macos-sysdata",
-      "content_hash": "df758ba1ad12552220a52f475877aae65ec5a386abee92bc44260ccdfae1f033",
-      "verified_at": "2026-12-16T04:04:37.195Z",
+      "content_hash": "fc9ddbeeabba1229e03066051ec50c928298c4bacd82136cc45c2b85559aa122",
+      "verified_at": "2026-12-19T14:36:38.502Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T04:04:37.195Z"
+      "last_updated": "2026-12-19T14:36:38.502Z"
     },
     "nvidia/NVIDIA-NemotronLabs-RE-USE": {
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
@@ -21591,14 +21591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-aleph-alpha-kolibri-1",
-      "content_hash": "38aaec41aadff9ee2dae14b15b0cd01e0e1ca571db2a408efff667d7e968456b",
-      "verified_at": "2026-12-13T23:47:10.337Z",
+      "content_hash": "ee73177802c3f9d1d8abd73befd4bb4e7d496f4413e096f6192d088b8adc4a63",
+      "verified_at": "2026-12-19T14:36:32.035Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T23:47:10.337Z"
+      "last_updated": "2026-12-19T14:36:32.035Z"
     },
     "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",

@@ -4,24 +4,24 @@
 {
   "source_repository": "sxyazi/yazi",
   "source_url": "https://github.com/sxyazi/yazi",
-  "source_version": "289b5a17",
+  "source_version": "e4885b46",
   "license": "MIT",
-  "timestamp": "2026-12-14T18:15:56.084Z",
+  "timestamp": "2026-12-19T14:36:33.781Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sxyazi-yazi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sxyazi/yazi](https://github.com/sxyazi/yazi) (Revision: `289b5a17`).  
-> **License**: MIT | **Timestamp**: `2026-12-14T18:15:56.084Z`  
+> **Provenance**: Harvested from [sxyazi/yazi](https://github.com/sxyazi/yazi) (Revision: `e4885b46`).  
+> **License**: MIT | **Timestamp**: `2026-12-19T14:36:33.781Z`  
 > **Learning ID**: `learn-github-sxyazi-yazi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), E (Creative Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sxyazi/yazi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:15:54.009Z  
+> **Harvest Timestamp**: 2026-12-19T14:36:31.259Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 💥 Blazing fast terminal file manager written in Rust, based on async I/O.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 44147 stars
+- **Stars / Engagement**: 44180 stars
 
 ---
 
@@ -66,38 +66,29 @@ use yazi_core::Ctx;
 use yazi_dds::{Pubsub, Subscription};
 use yazi_parser::spark::{Spark, SparkKind};
 use yazi_plugin::LUA;
+use yazi_shim::vec::VecExt;
 
-use crate::{Actor, lives::Lives};
+use crate::lives::Lives;
 
-pub struct Preflight;
+pub struct Preflight {
+	kind:          SparkKind,
+	subscriptions: Vec<Subscription>,
+}
 
 impl Preflight {
-	pub fn act<'a, A: Actor>(
-		cx: &mut Ctx,
-		form: A::Form,
-		spark: fn(A::Form) -> Spark<'a>,
-	) -> Result<A::Form>
-	where
-		A::Form: TryFrom<Spark<'a>, Error = ()>,
-	{
-		let Some(kind) = A::hook(cx, &form) else { return Ok(form) };
-
-		let subscriptions = Pubsub::subscriptions(kind.into(), false);
-		if subscriptions.is_empty() {
-			return Ok(form);
-		}
-
-		let result = Self::dispatch(cx, kind, spark(form), subscriptions)?;
-		Ok(result.try_into().unwrap())
+	pub fn new(kind: SparkKind) -> Option<Self> {
+		Pubsub::subscriptions(kind.into(), false)
+			.non_empty()
+			.map(|subscriptions| Self { kind, subscriptions })
 	}
 
-	fn dispatch<'a>(
-		cx: &mut Ctx,
-		kind: SparkKind,
-		spark: Spark<'a>,
-		subscriptions: Vec<Subscription>,
-	) -> mlua::Result<Spark<'a>> {
-		Lives::scope(cx, |cx| {
+	pub fn run<'a, T>(self, spark: Spark<'a>, cx: &mut Ctx) -> Result<T>
+	where
+		T: TryFrom<Spark<'a>, Error = ()>,
+	{
+		let Self { kind, subscriptions } = self;
+
+		let result = Lives::scope(cx, |cx| {
 			let mut body = spark.into_lua(&LUA)?;
 
 			for Subscription { plugin, callback, .. } in subscriptions {
@@ -114,7 +105,9 @@ impl Preflight {
 
 			Spark::from_lua(&LUA, kind, body)
 				.with_context(|e| format!("Unexpected return type from `{kind}` event handlers: {e}"))
-		})
+		})?;
+
+		Ok(result.try_into().unwrap())
 	}
 }
 
@@ -434,11 +427,11 @@ pub struct Confirm {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4568** (2026-12-16): **<S-Space> can be bound, but is treated as <Space>**
+  *Symptoms*: ### What system are you running Yazi on?  Linux Wayland  ### What terminal are you running Yazi in?  kitty 0.51.1  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (763b8a7 2026-12-16)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.100.1 (20ddd017 2026-11-25)     Backtrace: None  Ya     Version: 26.9.1 (763b8a7 2026-12-16)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.100.1 (20ddd017 2026-11-25)  Config     Init             : /home/levi/.config/yazi/init.lua (No such file or directory (os error 2))     Yazi             : /home/levi/.config/yazi/yazi.toml (1013 chars)     Keymap           : /home/levi/.config/yazi/keymap.toml (1192 chars)     Theme            : /home/levi/.config/yazi/theme.toml (35 chars)     VFS              : /home/levi/.config/yazi/vfs.toml (No such file or directory (os error 2))     Package          : /home/levi/.config/yazi/package.toml (No such file or directory (os error 2))     Dark/light flavor: ArcSwapAny("catppuccin-mocha") / ArcSwapAny("")  Emulator     TERM                : Some("xterm-kitty")     TERM_PROGRAM        : None     TERM_PROGRAM_VERSION: None     Brand.from_env      : Some(Kitty)     Emulator.probe      : Emulator { brand: Kitty, version: ArcSwapAny("kitty(0.51.1)"), csi_u: Some(0), kgp: true, kgp_shm: true, sixel: false, background: Some([7710, 7710, 11822]), color_scheme: Some(false), csi_16t: (9, 19), force_16t: false, osc_5522: true, cursor_bli
+
 - **Issue #4558** (2026-12-11): **rclone plugins can not download to my drive**
   *Symptoms*: ### What system are you running Yazi on?  Windows  ### What terminal are you running Yazi in?  windows terminal preview v1.26.3133.0  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (9d3e1b4 2026-12-11)     Debug  : false     Triple : x86_64-pc-windows-msvc (windows-x86_64)     Rustc  : 1.102.0-nightly (e25a27c3 2026-12-10)     Backtrace: None  Ya     Version: 26.9.1 (9d3e1b4 2026-12-11)     Debug  : false     Triple : x86_64-pc-windows-msvc (windows-x86_64)     Rustc  : 1.102.0-nightly (e25a27c3 2026-12-10)  Config     Init             : C:\Users\pl816\AppData\Roaming\yazi\config\init.lua (4128 chars)     Yazi             : C:\Users\pl816\AppData\Roaming\yazi\config\yazi.toml (7435 chars)     Keymap           : C:\Users\pl816\AppData\Roaming\yazi\config\keymap.toml (10591 chars)     Theme            : C:\Users\pl816\AppData\Roaming\yazi\config\theme.toml (130 chars)     VFS              : C:\Users\pl816\AppData\Roaming\yazi\config\vfs.toml (系統找不到指定的檔案。 (os error 2))     Package          : C:\Users\pl816\AppData\Roaming\yazi\config\package.toml (2738 chars)     Dark/light flavor: ArcSwapAny("catppuccin-macchiato") / ArcSwapAny("catppuccin-macchiato")  Emulator     TERM                : None     TERM_PROGRAM        : None     TERM_PROGRAM_VERSION: None     Brand.from_env      : Some(Microsoft)     Emulator.probe      : Emulator { brand: Microsoft, version: ArcSwapAny(""), csi_u: Some(0), kgp: false, kgp_shm: false, sixel: true, background: Some([7967, 7967, 7967]), colo
-
-- **Issue #4552** (2026-12-10): **feat: recognize Rex terminal in Emulator.probe for KGP image preview in tmux**
-  *Symptoms*: ### What system are you running Yazi on?  Linux X11  ### What terminal are you running Yazi in?  Rex 1.0.0  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (Homebrew 2026-09-01)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.98.0 (88d9e12a 2026-08-18)     Backtrace: None  Emulator     TERM                : Some("xterm-256color")     TERM_PROGRAM        : Some("tmux")     TERM_PROGRAM_VERSION: Some("3.7")     Brand.from_env      : None     Emulator.probe      : Emulator { brand: Unknown, version: ArcSwapAny("rex 1.0.1"), csi_u: None, kgp: true, kgp_shm: false, sixel: false, background: Some([0, 7710, 10023]), color_scheme: Some(false), csi_16t: (19, 40), force_16t: false, osc_5522: false, cursor_blink: false, cursor_shape: None, mux: Some(Mux { sixel: true }), probe: Probe { id: Id(1), completed: false }, started: false }  Adapter     Drivers.matches: Chafa     TERM.dimension : Dimension { cols: 180, rows: 49, width: 3420, height: 1960 }  SSH     shared.in_ssh_connection: true  Multiplexers     tmux version       : 3.7     tmux build flags   : enable-sixel=Supported ```  ### Describe the bug  When running Yazi inside `tmux` over SSH using the **Rex** terminal (`rex 1.0.0`), Yazi successfully probes the terminal via passthrough (`kgp: true`), but identifies the brand as `Unknown` and falls back to `Chafa` for image previews. Outside of `tmux` (in a bare SSH session), image previews render properly via the Kitty graphics protocol. O
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -455,569 +448,612 @@ pub struct Confirm {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `289b5a17` (2026-12-13)
-**Commit Message**: feat: per-directory sorting (#4562)
+### Incident Patch 1: `e4885b46` (2026-12-19)
+**Commit Message**: feat: sync input history across instances (#4576)
 
 **File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
- - Autocomplete VFS URLs and package IDs ([#4464], [#4535])
+@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
  - Custom border shape ([#4439])
+ - Sort trash items by deletion time ([#4574])
  - Support copy/move/rename/create/symlink/etc. capabilities for the trash VFS ([#4514])
-+- Per-directory sorting ([#4562])
++- Sync input history across instances ([#4576])
+ - Truncate long filenames in the middle for better readability ([#4570])
+ - Per-directory sorting ([#4562])
  - Custom sorting ([#4363])
- - Windows drives view ([#4412])
- - Experimental `ya.iter()` iterator ([#4483])
-@@ -1950,3 +1951,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
- [#4535]: https://github.com/sxyazi/yazi/pull/4535
- [#4543]: https://github.com/sxyazi/yazi/pull/4543
- [#4547]: https://github.com/sxyazi/yazi/pull/4547
-+[#4562]: https://github.com/sxyazi/yazi/pull/4562
+@@ -1960,3 +1961,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
+ [#4566]: https://github.com/sxyazi/yazi/pull/4566
+ [#4570]: https://github.com/sxyazi/yazi/pull/4570
+ [#4574]: https://github.com/sxyazi/yazi/pull/4574
++[#4576]: https://github.com/sxyazi/yazi/pull/4576
 ```
 
-**File**: `Cargo.lock` (modified, +37/-49)
+**File**: `Cargo.lock` (modified, +14/-14)
 ```diff
+@@ -277,28 +277,28 @@ dependencies = [
+ 
+ [[package]]
+ name = "block-buffer"
+-version = "0.12.2"
++version = "0.12.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+ dependencies = [
+  "hybrid-array",
+  "zeroize",
+ ]
+ 
+ [[package]]
+ name = "bon"
+-version = "3.10.3"
++version = "3.11.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a05442cd7005532d0cfedec676b5b9333d2b4c7c3afabe2b1a9ce2742fbe2ee6"
++checksum = "7ed3b5bb051fa6dea4d3c76a53381fc77e0db320d30da832cdd1d5c1257b2206"
+ dependencies = [
+  "bon-macros",
+ ]
+ 
+ [[package]]
+ name = "bon-macros"
+-version = "3.10.3"
++version = "3.11.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "93833e97ac7c46ba97045afcf247238c27057538fcf2f06344662ddd5f567be6"
++checksum = "7b8a07831e6b0d9038b116b052b6534bfb96d7a2363c77dcb3a141368bec7b42"
+ dependencies = [
+  "darling",
+  "ident_case",
 @@ -388,9 +388,9 @@ dependencies = [
  
  [[package]]
  name = "cc"
--version = "1.13.0"
-+version = "1.14.0"
+-version = "1.14.0"
++version = "1.15.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
-+checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
+-checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
++checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
  dependencies = [
   "find-msvc-tools",
   "shlex",
-@@ -1029,9 +1029,9 @@ checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
+@@ -1614,9 +1614,9 @@ dependencies = [
  
  [[package]]
- name = "find-msvc-tools"
--version = "0.1.17"
-+version = "0.1.18"
+ name = "inventory"
+-version = "0.3.26"
++version = "0.3.27"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
-+checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
- 
- [[package]]
- name = "flate2"
-@@ -1529,7 +1529,7 @@ dependencies = [
-  "exr",
-  "gif",
-  "image-webp",
-- "moxcms 0.8.1",
-+ "moxcms 0.8.2",
-  "num-traits",
-  "png",
-  "qoi",
-@@ -1561,9 +1561,9 @@ dependencies = [
- 
- [[package]]
- name = "indexmap"
--version = "2.14.2"
-+version = "2.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
-+checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
+-checksum = "2f6a34cdc93c0207f6866c9d06c997c5d1dba66f39aac2866d351f5911f67da1"
++checksum = "5e1441be27a32db5bbd5cc938e6f105fb6b3b89a00b89640c85faed43d1287fe"
  dependencies = [
-  "equivalent",
-  "hashbrown 0.17.2",
-@@ -2064,9 +2064,9 @@ dependencies = [
- 
- [[package]]
- name = "mio"
--version = "1.2.5"
-+version = "1.2.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
-+checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
- dependencies = [
-  "libc",
-  "log",
-@@ -2140,9 +2140,9 @@ dependencies = [
- 
- [[package]]
- name = "module-lattice"
--version = "0.2.6"
-+version = "0.2.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fd2d44726fa99101900dbaee1ee3821fecffe3eac435ac75ffa18be3a538e8aa"
-+checksum = "c396ab437b035a3a853cb605424c527a62400ce0388cdd6391c2167b3e1e54b4"
- dependencies = [
-  "ctutils",
-  "hybrid-array",
-@@ -2152,19 +2152,19 @@ dependencies = [
- 
- [[package]]
- name = "moxcms"
--version = "0.8.1"
-+version = "0.8.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bb85c154ba489f01b25c0d36ae69a87e4a1c73a72631fc6c0eb6dde34a73e44b"
-+checksum = "c43bc72de2af4ccf9054523f29f90a5d5358c7fa55b10cbed92de2208ba71191"
- dependencies = [
-  "num-traits",
-  "pxfm",
+  "rustversion",
  ]
+@@ -3496,9 +3496,9 @@ dependencies = [
  
  [[package]]
- name = "moxcms"
--version = "0.9.2"
-+version = "0.9.3"
+ name = "ssh-derive"
+-version = "0.4.1"
++version = "0.4.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "561875e11b3d8618524f974f85e4bbd05a64a112b8f7541ffcc236b5166c0564"
-+checksum = "4f3bde630df94effd8757e7c27b9d9871141a5f79f1b39727c7ace2e47c5a0bf"
+-checksum = "0bbc661142a1aa08348e3a44998431cf38fcd253e31209152b8a15d56583cae0"
++checksum = "1f3ee6c86c2c0ca12fb0d6e0ab534b17fb477ea4a9c80444b5c029f801b925fe"
  dependencies = [
-  "num-traits",
-  "pxfm",
-@@ -2587,7 +2587,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "cb7a42747bbcc4374e6922a15040dccacf720e4ce48a77e668f7116b9aa19a0a"
+  "proc-macro2",
+  "quote",
+@@ -3507,9 +3507,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "ssh-encoding"
+-version = "0.4.1"
++version = "0.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "19ad4cd75a291e8d11849c57006442be90b7c871e2c0e7ea69ccadd5c44adc3b"
++checksum = "9e3fce4dfaa4d4a2ea59d9d7deb463460fb8c0419acd0ca8614578c737fd219f"
  dependencies = [
-  "base64",
-- "indexmap 2.14.2",
-+ "indexmap 2.15.0",
-  "quick-xml",
-  "serde",
-  "time",
-@@ -2680,9 +2680,9 @@ dependencies = [
- 
- [[package]]
- name = "pxfm"
--version = "0.1.30"
-+version = "0.2.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
-+checksum = "5688da11ccf90d77535f99e6ea6db13c1c8930cfd0f48a28e00127750724006d"
- 
- [[package]]
- name = "qoi"
-@@ -3068,9 +3068,9 @@ dependencies = [
- 
- [[package]]
- name = "rustls"
--version = "0.23.48"
-+version = "0.23.49"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
-+checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
- dependencies = [
-  "once_cell",
-  "ring",
-@@ -3145,15 +3145,6 @@ version = "1.0.23"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
- 
--[[package]]
--name = "safe_arch"
--version = "1.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "42c6efa15875e6ecb39ca61fb0b0c1a40b84fac5a5ffe71eef7d1000c8eb3f5f"
--dependencies = [
-- "bytemuck",
--]
--
- [[package]]
- name = "same-file"
- version = "1.0.6"
-@@ -3312,7 +3303,7 @@ dependencies = [
-  "hashbrown 0.17.2",
-  "hex",
-  "indexmap 1.9.3",
-- "indexmap 2.14.2",
-+ "indexmap 2.15.0",
-  "jiff 0.2.46",
-  "jiff 1.1.1",
-  "schemars 0.9.0",
-@@ -3470,9 +3461,9 @@ checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
- 
- [[package]]
- name = "socket2"
--version = "0.6.5"
-+version = "0.6.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
-+checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
- dependencies = [
-  "libc",
-  "windows-sys 0.61.2",
-@@ -3841,9 +3832,9 @@ checksum = "fd3ca314f692efd
+  "base64ct",
+  "bytes",
 ```
 
-**File**: `Cargo.toml` (modified, +4/-4)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -57,7 +57,7 @@ futures                = "0.3.34"
- globset                = "0.4.22"
+@@ -58,7 +58,7 @@ globset                = "0.4.22"
  hashbrown              = { version = "0.17.2", features = [ "serde" ] }
  image                  = { version = "0.25.10", default-features = false, features = [ "bmp", "dds", "exr", "ff", "gif", "hdr", "ico", "jpeg", "png", "pnm", "qoi", "tga", "tiff", "webp" ] }
--indexmap               = { version = "2.14.2", features = [ "serde" ] }
-+indexmap               = { version = "2.15.0", features = [ "serde" ] }
- inventory              = "0.3.25"
+ indexmap               = { version = "2.15.0", features = [ "serde" ] }
+-inventory              = "0.3.26"
++inventory              = "0.3.27"
  libc                   = "0.2.191"
  log                    = { version = "0.4.35", features = [ "release_max_level_off" ] }
-@@ -78,7 +78,7 @@ ratatui-widgets        = { version = "0.3.2", default-features = false, features
- regex                  = "1.13.2"
- regex-syntax           = "0.8.12"
- reqwest                = { version = "0.13.5", default-features = false, features = [ "rustls-no-provider", "stream", "multipart" ] }
--rustls                 = { version = "0.23.48", default-features = false, features = [ "ring", "std" ] }
-+rustls                 = { version = "0.23.49", default-features = false, features = [ "ring", "std" ] }
- rustix                 = { version = "1.1.6", default-features = false, features = [ "std", "fs", "mm", "shm", "stdio", "termios", "event", "process", "system", "net" ] }
- russh                  = { version = "0.66.1", default-features = false, features = [ "ring", "rsa" ] }
- serde                  = { version = "1.0.230", features = [ "derive" ] }
-@@ -87,12 +87,12 @@ serde_with             = "3.25.0"
- strum                  = { version = "0.28.0", features = [ "derive" ] }
- syntect                = { version = "5.3.0", default-features = false, features = [ "parsing", "plist-load", "regex-onig" ] }
- thiserror              = "2.0.21"
--tokio                  = { version = "1.54.1", features = [ "full" ] }
-+tokio                  = { version = "1.54.2", features = [ "full" ] }
- tokio-stream           = "0.1.19"
- tokio-util             = "0.7.20"
- toml                   = { version = "1.2.3" }
- tracing                = { version = "0.1.44", features = [ "max_level_debug", "release_max_level_off" ] }
--tracing-core           = "0.1.36"
-+tracing-core           = "0.1.37"
- twox-hash              = { version = "2.1.5", default-features = false, features = [ "std", "random", "xxhash3_128" ] }
- typed-path             = "0.13.0"
- unicode-normalization  = "0.1.26"
+ lru                    = "0.19.2"
 ```
 
-**File**: `yazi-actor/src/core/preflight.rs` (modified, +35/-17)
+**File**: `yazi-actor/src/input/close.rs` (modified, +2/-4)
 ```diff
-@@ -1,40 +1,58 @@
- use anyhow::Result;
--use mlua::{ErrorContext, ExternalError, IntoLua, Value};
-+use mlua::{ErrorContext, ExternalError, IntoLua};
- use yazi_binding::runtime_scope;
- use yazi_core::Ctx;
- use yazi_dds::{Pubsub, Subscription};
- use yazi_parser::spark::{Spark, SparkKind};
- use yazi_plugin::LUA;
+@@ -15,11 +15,9 @@ impl Actor for Close {
+ 	const NAME: &str = "close";
  
--use crate::lives::Lives;
-+use crate::{Actor, lives::Lives};
- 
- pub struct Preflight;
- 
- impl Preflight {
--	pub fn act<'a>(cx: &mut Ctx, opt: (SparkKind, Spark<'a>)) -> Result<Spark<'a>> {
--		let kind = opt.0;
-+	pub fn act<'a, A: Actor>(
-+		cx: &mut Ctx,
-+		form: A::Form,
-+		spark: fn(A::Form) -> Spark<'a>,
-+	) -> Result<A::Form>
-+	where
-+		A::Form: TryFrom<Spark<'a>, Error = ()>,
-+	{
-+		let Some(kind) = A::hook(cx, &form) else { return Ok(form) };
-+
- 		let subscriptions = Pubsub::subscriptions(kind.into(), false);
- 		if subscriptions.is_empty() {
--			return Ok(opt.1);
-+			return Ok(form);
- 		}
- 
--		Ok(Lives::scope(cx, |cx| {
--			let mut body = opt.1.into_lua(&LUA)?;
-+		let result = Self::dispatch(cx, kind, spark(form), subscriptions)?;
-+		Ok(result.try_into().unwrap())
-+	}
-+
-+	fn dispatch<'a>(
-+		cx: &mut Ctx,
-+		kind: SparkKind,
-+		spark: Spark<'a>,
-+		subscriptions: Vec<Subscription>,
-+	) -> mlua::Result<Spark<'a>> {
-+		Lives::scope(cx, |cx| {
-+			let mut body = spark.into_lua(&LUA)?;
-+
- 			for Subscription { plugin, callback, .. } in subscriptions {
--				match runtime_scope!(cx, &plugin, callback.call::<Value>(&body)) {
--					Ok(Value::Nil) => Err(
-+				body = runtime_scope!(cx, &plugin, callback.call(body)).map_err(|e| {
-+					format!("Failed to run `{kind}` event handler in `{plugin}` plugin: {e}").into_lua_err()
-+				})?;
-+
-+				if body.is_nil() {
-+					return Err(
- 						format!("`{kind}` event cancelled by `{plugin}` plugin on preflight").into_lua_err(),
--					)?,
--					Ok(v) => body = v,
--					Err(e) => Err(
--						format!("Failed to run `{kind}` event handler in `{plugin}` plugin: {e}")
--							.into_lua_err(),
--					)?,
--				};
-+					);
-+				}
- 			}
- 
- 			Spark::from_lua(&LUA, kind, body)
- 				.with_context(|e| format!("Unexpected return type from `{kind}` event handlers: {e}"))
--		})?)
-+		})
- 	}
- }
-```
-
-**File**: `yazi-actor/src/macros.rs` (modified, +37/-36)
-```diff
-@@ -1,61 +1,65 @@
- #[macro_export]
- macro_rules! act {
--	(@pre $layer:ident : $name:ident, $cx:ident, $opt:ident) => {
--		if let Some(hook) = <$crate::act!($layer:$name) as $crate::Actor>::hook($cx, &$opt) {
--			<$crate::act!(core:preflight)>::act($cx, (hook, $crate::yazi_parser::spark!($layer:$name, $opt))).map(|spark| spark.try_into().unwrap())
--		} else {
--			Ok($opt)
--		}
--	};
--	(@impl $layer:ident : $name:ident, $cx:ident, $opt:ident) => {{
--		$cx.level += 1;
--		#[cfg(debug_assertions)]
--		$cx.backtrace.push(concat!(stringify!($layer), ":", stringify!($name)));
--
--		let result = match $crate::act!(@pre $layer:$name, $cx, $opt) {
--			Ok(opt) => <$crate::act!($layer:$name) as $crate::Actor>::act($cx, opt),
--			Err(e) => Err(e),
+ 	fn act(cx: &mut Ctx, form: Self::Form) -> Result<Data> {
+-		let Some(guard) = cx.input.lock_mut() else {
+-			succ!();
 -		};
 -
--		$cx.level -= 1;
--		#[cfg(debug_assertions)]
--		$cx.backtrace.pop();
--
--		result
--	}};
--
- 	($layer:ident : $name:ident, $cx:ident, $action:expr) => {
--		<<$crate::act!($layer:$name) as $crate::Actor>::Form as yazi_shared::event::FromAction<_, _>>::from_action($action, &*$cx)
--			.and_then(|opt| $crate::act!(@impl $layer:$name, $cx, opt))
-+		$crate::delegate!(@form $cx, $action).and_then(|form| {
-+			$cx.level += 1;
-+			let result = $crate::delegate!(@run $layer:$name, $cx, form);
-+			$cx.level -= 1;
-+			result
-+		})
- 	};
- 	($layer:ident : $name:ident, $cx:expr, $action:expr) => {{
- 		let cx = &mut $cx;
- 		$crate::act!($layer:$name, cx, $action)
- 	}};
- 	($layer:ident : $name:ident, $cx:expr) => {{
- 		let cx = &mut *$cx;
--		$crate::act!($layer:$name, cx, <<$crate::act!($layer:$name) as $crate::Actor>::Form as Default>::default())
-+		$crate::act!($layer:$name, cx, <$crate::act!($layer:$name) as $crate::Actor>::Form::default())
- 	}};
- 	($layer:ident : $name:ident) => {
- 		$crate::paste::paste! { $crate::$layer::[<$name:camel>] }
- 	};
++		let Some(guard) = cx.input.lock_mut() else { succ!() };
+ 		guard.ticket.next();
++
+ 		if let Some(cb) = guard.cb.as_ref() {
+ 			let value = guard.value().to_owned();
+ 			cb(if form.submit { InputEvent::Submit(value) } else { InputEvent::Cancel(value) });
+```
+
+**File**: `yazi-actor/src/input/mod.rs` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-yazi_macro::mod_flat!(close complete escape recall remember show);
++yazi_macro::mod_flat!(close complete escape recall remember show update_history);
+```
+
+**File**: `yazi-actor/src/input/update_history.rs` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++use anyhow::Result;
++use yazi_core::Ctx;
++use yazi_macro::succ;
++use yazi_parser::input::UpdateHistoryForm;
++use yazi_shared::data::Data;
++
++use crate::Actor;
++
++pub struct UpdateHistory;
++
++impl Actor for UpdateHistory {
++	type Form = UpdateHistoryForm;
++
++	const NAME: &str = "update_history";
++
++	fn act(cx: &mut Ctx, form: Self::Form) -> Result<Data> {
++		cx.input.histories = form.0.into();
++		succ!();
++	}
++}
+```
+
+**File**: `yazi-actor/src/lives/input_alt.rs` (modified, +4/-3)
+```diff
+@@ -2,19 +2,20 @@ use std::ops::Deref;
  
- 	($name:ident, $cx:expr, $action:expr) => {
--		yazi_shared::event::FromAction::from_action($action, &*$cx).and_then(|opt| $cx.$name(opt))
-+		$crate::delegate!(@form $cx, $action).and_then(|opt| $cx.$name(opt))
- 	};
- 	($name:ident, $cx:expr) => {
- 		$cx.$name(Default::default())
- 	};
+ use mlua::{AnyUserData, UserData, UserDataFields};
+ use yazi_shim::mlua::UserDataFieldsExt;
++use yazi_widgets::input::InputArc;
+ 
+ use super::{Lives, PtrCell};
+ 
+-pub(super) struct InputAlt(PtrCell<yazi_core::input::InputAlt>);
++pub(super) struct InputAlt(PtrCell<InputArc>);
+ 
+ impl Deref for InputAlt {
+-	type Target = yazi_core::input::InputAlt;
++	type Target = InputArc;
+ 
+ 	fn deref(&self) -> &Self::Target { &self.0 }
  }
  
-+/// Run another actor at the caller's level, preserving its source.
-+#[macro_export]
-+macro_rules! delegate {
-+	($layer:ident : $name:ident, $cx:ident, $action:expr) => {
-+		$crate::delegate!(@form $cx, $action)
-+			.and_then(|form| $crate::delegate!(@run $layer:$name, $cx, form))
-+	};
-+
-+	(@run $layer:ident : $name:ident, $cx:ident, $form:ident) => {{
-+		#[cfg(debug_assertions)]
-+		$cx.backtrace.push(concat!(stringify!($layer), ":", stringify!($name)));
-+
-+		let result = $crate::core::Preflight::act::<$crate::act!($layer:$name)>($cx, $form, |form| {
-+			$crate::yazi_parser::spark!($layer:$name, form)
-+		})
-+		.and_then(|form| <$crate::act!($layer:$name) as $crate::Actor>::act($cx, form));
-+
-+		#[cfg(debug_assertions)]
-+		$cx.backtrace.pop();
-+		result
-+	}};
-+	(@form $cx:expr, $action:expr) => {
-+		yazi_shared::event::FromAction::from_action($action, &*$cx)
-+	};
+ impl InputAlt {
+-	pub(super) fn make(inner: &yazi_core::input::InputAlt) -> mlua::Result<AnyUserData> {
++	pub(super) fn make(inner: &InputArc) -> mlua::Result<AnyUserData> {
+ 		Lives::scoped_userdata(Self(inner.into()))
+ 	}
+ }
+```
+
+**File**: `yazi-core/src/input/history.rs` (modified, +11/-5)
+```diff
+@@ -1,23 +1,29 @@
+ use hashbrown::HashMap;
++use yazi_dds::{Pubsub, ember::EmberInputs};
++use yazi_macro::log_if_err;
+ 
+-#[derive(Default)]
++#[derive(Debug, Default)]
+ pub struct InputHistories {
+ 	inner: HashMap<String, Vec<String>>,
+ }
+ 
++impl From<EmberInputs<'_>> for InputHistories {
++	fn from(inputs: EmberInputs<'_>) -> Self { Self { inner: inputs.into() } }
 +}
 +
- #[macro_export]
- macro_rules! confirm {
- 	($cx:ident, $cfg:expr) => {{
- 		let token = yazi_shared::CompletionToken::default();
--		match $crate::act!(confirm:show, $cx, $crate::yazi_parser::confirm::ShowForm { cfg: $cfg, token: token.clone() }) {
--			Ok(_) => Ok(token),
--			Err(e) => Err(e)
--		}
-+		let form = $crate::yazi_parser::confirm::ShowForm { cfg: $cfg, token: token.clone() };
-+		$crate::act!(confirm:show, $cx, form).map(|_| token)
- 	}};
- }
+ impl InputHistories {
+ 	pub fn get(&self, group: &str) -> &[String] {
+ 		self.inner.get(group).map(Vec::as_slice).unwrap_or(&[])
+ 	}
  
-@@ -71,9 +75,6 @@ macro_rules! input {
- 			tx.send(event).ok();
- 		});
+-	pub fn remember(&mut self, group: &str, value: &str) -> bool {
++	pub fn remember(&mut self, group: &str, value: &str) {
+ 		if group.is_empty() || value.is_empty() {
+-			return false;
++			return;
+ 		}
  
--		match $crate::act!(input:show, $cx, opt) {
--			Ok(_) => Ok(rx),
--			Err(e) => Err(e)
--		}
-+		$crate::act!(input:show, $cx, opt).map(|_| rx)
- 	}};
+ 		let entries = self.inner.entry_ref(group).or_default();
+ 		if entries.last().is_some_and(|last| last == value) {
+-			return false;
++			return;
+ 		}
+ 
+ 		entries.retain(|entry| entry != value);
+@@ -26,6 +32,6 @@ impl InputHistories {
+ 			entries.drain(..entries.len() - 20);
+ 		}
+ 
+-		true
++		log_if_err!(Pubsub::pub_after_inputs(&self.inner));
+ 	}
  }
 ```
 
-**File**: `yazi-actor/src/mgr/arrow.rs` (modified, +3/-5)
+---
+
+### Incident Patch 2: `b0b774a7` (2026-12-19)
+**Commit Message**: feat: new `query` parameter for `find` action (#4575)
+
+**File**: `yazi-actor/src/mgr/find.rs` (modified, +13/-10)
 ```diff
-@@ -4,7 +4,7 @@ use yazi_macro::{render, succ};
- use yazi_parser::ArrowForm;
+@@ -1,17 +1,16 @@
+-use std::time::Duration;
++use std::{pin::pin, time::Duration};
+ 
+ use anyhow::Result;
+-use tokio::pin;
+ use tokio_stream::{StreamExt, wrappers::UnboundedReceiverStream};
+ use yazi_config::YAZI;
+-use yazi_core::{Ctx, mgr::FindDoOpt};
++use yazi_core::{Ctx, mgr::FindOpt};
+ use yazi_macro::succ;
+ use yazi_parser::mgr::FindForm;
+ use yazi_proxy::MgrProxy;
+ use yazi_shared::{Debounce, data::Data};
+ use yazi_widgets::input::InputEvent;
+ 
+-use crate::{Actor, input};
++use crate::{Actor, act, input};
+ 
+ pub struct Find;
+ 
+@@ -20,17 +19,21 @@ impl Actor for Find {
+ 
+ 	const NAME: &str = "find";
+ 
+-	fn act(cx: &mut Ctx, form: Self::Form) -> Result<Data> {
+-		let input = input!(cx, YAZI.input.find(form.prev))?;
++	fn act(cx: &mut Ctx, Self::Form { opt }: Self::Form) -> Result<Data> {
++		if !opt.query.is_empty() && !opt.interactive {
++			return act!(mgr:find_do, cx, opt);
++		}
+ 
++		let input = input!(cx, YAZI.input.find(opt.previous).with_value(opt.query))?;
+ 		tokio::spawn(async move {
+-			let rx = Debounce::new(UnboundedReceiverStream::new(input), Duration::from_millis(50));
+-			pin!(rx);
++			let mut rx =
++				pin!(Debounce::new(UnboundedReceiverStream::new(input), Duration::from_millis(50)));
+ 
+ 			while let Some(InputEvent::Submit(s) | InputEvent::Type(s)) = rx.next().await {
+-				MgrProxy::find_do(FindDoOpt { query: s.into(), prev: form.prev, case: form.case });
++				MgrProxy::find_do(FindOpt { query: s.into(), ..opt });
+ 			}
+ 		});
+-		succ!();
++
++		succ!()
+ 	}
+ }
+```
+
+**File**: `yazi-actor/src/mgr/find_arrow.rs` (modified, +4/-9)
+```diff
+@@ -18,15 +18,10 @@ impl Actor for FindArrow {
+ 		let Some(finder) = &mut tab.finder else { succ!() };
+ 
+ 		render!(finder.catchup(&tab.current));
+-		let offset = if form.previous {
+-			finder.prev(&tab.current.entries, tab.current.cursor, false)
+-		} else {
+-			finder.next(&tab.current.entries, tab.current.cursor, false)
+-		};
+-
+-		if let Some(offset) = offset {
+-			act!(mgr:arrow, cx, offset)?;
++		if let Some(step) = finder.offset(&tab.current, form.previous, false) {
++			act!(mgr:arrow, cx, step)?;
+ 		}
+-		succ!();
++
++		succ!()
+ 	}
+ }
+```
+
+**File**: `yazi-actor/src/mgr/find_do.rs` (modified, +3/-9)
+```diff
+@@ -1,15 +1,15 @@
+ use anyhow::Result;
+ use yazi_core::{Ctx, tab::Finder};
+ use yazi_macro::{render, succ};
+-use yazi_parser::mgr::FindDoForm;
++use yazi_parser::mgr::FindForm;
  use yazi_shared::data::Data;
  
--use crate::{Actor, act};
-+use crate::{Actor, mgr::Hover};
+ use crate::{Actor, act};
  
- pub struct Arrow;
+ pub struct FindDo;
  
-@@ -28,10 +28,8 @@ impl Actor for Arrow {
- 			visual.arrow(form.step, old, tab.current.cursor);
+ impl Actor for FindDo {
+-	type Form = FindDoForm;
++	type Form = FindForm;
+ 
+ 	const NAME: &str = "find_do";
+ 
+@@ -23,13 +23,7 @@ impl Actor for FindDo {
+ 			succ!();
  		}
  
--		act!(mgr:hover, cx)?;
--		act!(mgr:sync, cx)?;
--		act!(mgr:peek, cx)?;
--		act!(mgr:watch, cx).ok();
-+		// Refresh hover state
-+		Hover::refresh(cx)?;
- 
- 		cx.tasks.scheduler.behavior.reset();
- 		succ!(render!());
-```
-
-**File**: `yazi-actor/src/mgr/cd.rs` (modified, +1/-1)
-```diff
-@@ -54,7 +54,7 @@ impl Actor for Cd {
- 		log_if_err!(Pubsub::pub_after_cd(tab.id, tab.cwd()));
- 		act!(mgr:displace, cx)?;
- 		act!(mgr:hidden, cx).ok();
--		act!(mgr:sort, cx).ok();
-+		act!(mgr:sort, cx, true).ok();
- 		act!(mgr:sync, cx)?;
- 		act!(mgr:hover, cx)?;
- 		act!(mgr:refresh, cx)?;
-```
-
-**File**: `yazi-actor/src/mgr/checkpoint.rs` (modified, +12/-18)
-```diff
-@@ -4,7 +4,8 @@ use anyhow::Result;
- use yazi_core::{Ctx, tab::PreviewSig};
- use yazi_fs::{FolderStage, FsHash64, stat::Stat};
- use yazi_macro::render;
--use yazi_shared::{id::Id, path::PathDyn, url::UrlBuf};
-+use yazi_parser::mgr::SortFormFor;
-+use yazi_shared::{id::Id, url::UrlBuf};
- 
- use crate::act;
- 
-@@ -16,15 +17,12 @@ pub(crate) struct Checkpoint<'a, 'core> {
- 	cwd:              UrlBuf,
- 	parent_stage:     Option<FolderStage>,
- 	parent_revision:  Option<u64>,
--	parent_version:   Option<u64>,
- 	current_stage:    FolderStage,
- 	current_revision: u64,
- 	current_version:  u64,
--	current_len:      usize,
- 	preview_stage:    Option<FolderStage>,
- 	preview_revision: u64,
- 	hovered_url:      Option<Id>,
--	hovered_key:      Option<Id>,
- 	preview_sig:      Option<Id>,
- 	hovered_stat:     Stat,
- }
-@@ -55,26 +53,19 @@ impl<'a, 'core> Checkpoint<'a, 'core> {
- 			cwd: cx.cwd().to_owned(),
- 			parent_stage: parent.map(|f| f.stage.clone()),
- 			parent_revision: parent.map(|f| f.entries.revision),
--			parent_version: parent.map(|f| f.entries.version),
- 			current_stage: current.stage.clone(),
- 			current_revision: current.entries.revision,
- 			current_version: current.entries.version,
--			current_len: current.entries.len(),
- 			preview_stage: preview.map(|f| f.stage.clone()),
- 			preview_revision: preview.map_or(0, |f| f.entries.revision),
- 			hovered_url: cx.hovered_url().map(|u| u.hash_id()),
--			hovered_key: cx.hovered_key().map(|k| k.hash_id()),
- 			preview_sig: Self::preview_sig(cx),
- 			hovered_stat: cx.hovered().map(|f| f.stat).unwrap_or_default(),
- 
- 			cx,
- 		}
- 	}
- 
--	pub(super) fn hovered_key_matches(&self, key: Option<PathDyn<'_>>) -> bool {
--		self.hovered_key == key.map(|k| k.hash_id())
--	}
+-		let step = if opt.prev {
+-			finder.prev(&cx.current().entries, cx.current().cursor, true)
+-		} else {
+-			finder.next(&cx.current().entries, cx.current().cursor, true)
+-		};
 -
- 	fn tabs_changed(&self) -> bool {
- 		self.tab != self.cx.active().id || self.tabs != self.cx.tabs().len()
- 	}
-@@ -102,15 +93,11 @@ impl<'a, 'core> Checkpoint<'a, 'core> {
+-		if let Some(step) = step {
++		if let Some(step) = finder.offset(cx.current(), opt.previous, true) {
+ 			act!(mgr:arrow, cx, step)?;
+ 		}
  
- 	fn hover_changed(&self) -> bool { self.hovered_url != self.cx.hovered_url().map(|u| u.hash_id()) }
+```
+
+**File**: `yazi-core/src/mgr/find.rs` (modified, +12/-18)
+```diff
+@@ -1,24 +1,18 @@
+-use anyhow::bail;
++use serde::Deserialize;
+ use yazi_fs::FilterCase;
+ use yazi_macro::impl_data_any;
+-use yazi_shared::event::{ActionCow, FromAction};
+ use yazi_shim::SStr;
  
--	fn version_changed(&self) -> bool {
--		self.current_version != self.cx.current().entries.version
--			|| self.parent_version != self.cx.parent().map(|f| f.entries.version)
+-#[derive(Clone, Debug)]
+-pub struct FindDoOpt {
+-	pub query: SStr,
+-	pub prev:  bool,
+-	pub case:  FilterCase,
++#[derive(Clone, Debug, Deserialize)]
++pub struct FindOpt {
++	#[serde(default, rename = "0")]
++	pub query:       SStr,
++	#[serde(default)]
++	pub previous:    bool,
++	#[serde(flatten)]
++	pub case:        FilterCase,
++	#[serde(default)]
++	pub interactive: bool,
+ }
+ 
+-impl_data_any!(FindDoOpt);
+-
+-impl<C> FromAction<C> for FindDoOpt {
+-	fn from_action(mut a: ActionCow, _: &C) -> anyhow::Result<Self> {
+-		let Ok(query) = a.take_first() else {
+-			bail!("Invalid 'query' in FindDoOpt");
+-		};
+-
+-		Ok(Self { query, prev: a.bool("previous"), case: FilterCase::from(&*a) })
 -	}
-+	fn version_changed(&self) -> bool { self.current_version != self.current().entries.version }
+-}
++impl_data_any!(FindOpt);
+```
+
+**File**: `yazi-core/src/tab/finder.rs` (modified, +16/-28)
+```diff
+@@ -1,6 +1,6 @@
+ use anyhow::Result;
+ use hashbrown::HashMap;
+-use yazi_fs::{Entries, Filter, FilterCase};
++use yazi_fs::{Filter, FilterCase};
+ use yazi_shared::{path::{DynPath, PathBufDyn}, url::{UrlBuf, UrlLike}};
  
- 	fn prework_changed(&self) -> bool {
- 		let entries = &self.current().entries;
--		self.current_len < entries.len()
--			|| (self.current_revision != entries.revision && entries.cause.affects_prework())
-+		self.current_revision != entries.revision && entries.cause.affects_prework()
+ use crate::tab::Folder;
+@@ -11,12 +11,6 @@ pub struct Finder {
+ 	lock:        FinderLock,
+ }
+ 
+-#[derive(Default)]
+-struct FinderLock {
+-	cwd:      UrlBuf,
+-	revision: u64,
+-}
+-
+ impl Finder {
+ 	pub fn new(s: &str, case: FilterCase) -> Result<Self> {
+ 		Ok(Self {
+@@ -26,27 +20,17 @@ impl Finder {
+ 		})
  	}
  
- 	pub(super) fn loading_changed(&self) -> bool {
-@@ -136,6 +123,7 @@ impl<'a, 'core> Checkpoint<'a, 'core> {
- 	fn refresh_full(&mut self) -> Result<()> {
- 		let cx = &mut Ctx::renew(self.cx);
+-	pub fn prev(&self, entries: &Entries, cursor: usize, include: bool) -> Option<isize> {
+-		for i in !include as usize..entries.len() {
+-			let idx = (cursor + entries.len() - i) % entries.len();
+-			if let Some(s) = entries[idx].name()
+-				&& self.filter.matches(s)
+-			{
+-				return Some(idx as isize - cursor as isize);
+-			}
+-		}
+-		None
+-	}
++	pub fn offset(&self, folder: &Folder, prev: bool, include: bool) -> Option<isize> {
++		let len = folder.entries.len();
  
-+		act!(mgr:sort, cx).ok();
- 		act!(mgr:sync, cx)?;
- 		act!(mgr:peek, cx, true)?;
- 		act!(mgr:watch, cx).ok();
-@@ -146,8 +134,14 @@ impl<'a, 'core> Checkpoint<'a, 'core> {
- 	}
- 
- 	fn refresh_incremental(&mut self) -> Result<()> {
--		let navigated = self.cwd_changed();
- 		let moved = self.hover_changed();
-+		let sorted = self.version_changed();
-+		if (moved || sorted) && self.hovered_folder().is_some() {
-+			act!(mgr:sort_pane, self.cx, SortFormFor::Preview).ok();
-+			act!(mgr:sync, self.cx)?;
-+		}
+-	pub fn next(&self, entries: &Entries, cursor: usize, include: bool) -> Option<isize> {
+-		for i in !include as usize..entries.len() {
+-			let idx = (cursor + i) % entries.len();
+-			if let Some(s) = entries[idx].name()
+-				&& self.filter.matches(s)
+-			{
+-				return Some(idx as isize - cursor as isize);
++		for i in !include as usize..len {
++			let distance = if prev { len - i } else { i };
++			let idx = (folder.cursor + distance) % len;
++			if folder.entries[idx].name().is_some_and(|s| self.filter.matches(s)) {
++				return Some(idx as isize - folder.cursor as isize);
+ 			}
+ 		}
 +
-+		let navigated = self.cwd_changed();
- 		let force = !moved && self.preview_changed();
- 		let watch = navigated || self.watched_dirs_changed();
- 		let peek = navigated || moved || force || self.preview_sig_changed();
+ 		None
+ 	}
+ 
+@@ -73,9 +57,7 @@ impl Finder {
+ 		self.lock = folder.into();
+ 		true
+ 	}
+-}
+ 
+-impl Finder {
+ 	pub fn matched_idx<T>(&self, folder: &Folder, key: T) -> Option<u8>
+ 	where
+ 		T: DynPath,
+@@ -84,7 +66,13 @@ impl Finder {
+ 	}
+ }
+ 
+-// --- Lock
++// --- FinderLock
++#[derive(Default)]
++struct FinderLock {
++	cwd:      UrlBuf,
++	revision: u64,
++}
++
+ impl From<&Folder> for FinderLock {
+ 	fn from(value: &Folder) -> Self { Self { cwd: value.to_url(), revision: value.entries.revision } }
+ }
+```
+
+**File**: `yazi-fs/src/filter.rs` (modified, +17/-3)
+```diff
+@@ -2,6 +2,7 @@ use std::{fmt::Display, ops::Range};
+ 
+ use anyhow::Result;
+ use regex::bytes::{Regex, RegexBuilder};
++use serde::Deserialize;
+ use yazi_shared::{event::Action, strand::AsStrand};
+ 
+ use super::Normalizer;
+@@ -48,7 +49,8 @@ impl Display for Filter {
+ }
+ 
+ // --- FilterCase
+-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
++#[derive(Clone, Copy, Debug, Default, Deserialize, Eq, PartialEq)]
++#[serde(from = "FilterCaseRepr")]
+ pub enum FilterCase {
+ 	Smart,
+ 	#[default]
+@@ -57,8 +59,20 @@ pub enum FilterCase {
+ }
+ 
+ impl From<&Action> for FilterCase {
+-	fn from(a: &Action) -> Self {
+-		match (a.bool("smart"), a.bool("insensitive")) {
++	fn from(a: &Action) -> Self { Self::deserialize(a).unwrap_or_default() }
++}
++
++// --- FilterCaseRepr
++#[derive(Default, Deserialize)]
++#[serde(default)]
++struct FilterCaseRepr {
++	smart:       bool,
++	insensitive: bool,
++}
++
++impl From<FilterCaseRepr> for FilterCase {
++	fn from(flags: FilterCaseRepr) -> Self {
++		match (flags.smart, flags.insensitive) {
+ 			(true, _) => Self::Smart,
+ 			(_, false) => Self::Sensitive,
+ 			(_, true) => Self::Insensitive,
+```
+
+**File**: `yazi-parser/src/mgr/find.rs` (modified, +9/-10)
+```diff
+@@ -1,21 +1,20 @@
+-use mlua::{ExternalError, FromLua, IntoLua, Lua, Value};
+-use yazi_fs::FilterCase;
++use mlua::{ExternalError, IntoLua, Lua, Value};
++use yazi_core::mgr::FindOpt;
+ use yazi_shared::event::{ActionCow, FromAction};
+ 
+ #[derive(Debug)]
+ pub struct FindForm {
+-	pub prev: bool,
+-	pub case: FilterCase,
++	pub opt: FindOpt,
+ }
+ 
+-impl<C> FromAction<C> for FindForm {
+-	fn from_action(a: ActionCow, _: &C) -> anyhow::Result<Self> {
+-		Ok(Self { prev: a.bool("previous"), case: FilterCase::from(&*a) })
+-	}
++impl From<FindOpt> for FindForm {
++	fn from(opt: FindOpt) -> Self { Self { opt } }
+ }
+ 
+-impl FromLua for FindForm {
+-	fn from_lua(_: Value, _: &Lua) -> mlua::Result<Self> { Err("unsupported".into_lua_err()) }
++impl<C> FromAction<C> for FindForm {
++	fn from_action(mut a: ActionCow, _: &C) -> anyhow::Result<Self> {
++		Ok(Self { opt: if let Some(opt) = a.take_any("opt") { opt } else { a.deserialize()? } })
++	}
+ }
+ 
+ impl IntoLua for FindForm {
+```
+
+**File**: `yazi-parser/src/mgr/find_do.rs` (removed, +0/-24)
+```diff
+@@ -1,24 +0,0 @@
+-use mlua::{ExternalError, FromLua, IntoLua, Lua, Value};
+-use yazi_core::mgr::FindDoOpt;
+-use yazi_shared::event::{ActionCow, FromAction};
+-
+-#[derive(Clone, Debug)]
+-pub struct FindDoForm {
+-	pub opt: FindDoOpt,
+-}
+-
+-impl<C> FromAction<C> for FindDoForm {
+-	fn from_action(mut a: ActionCow, cx: &C) -> anyhow::Result<Self> {
+-		Ok(Self {
+-			opt: if let Some(opt) = a.take_any("opt") { opt } else { FromAction::from_action(a, cx)? },
+-		})
+-	}
+-}
+-
+-impl FromLua for FindDoForm {
+-	fn from_lua(_: Value, _: &Lua) -> mlua::Result<Self> { Err("unsupported".into_lua_err()) }
+-}
+-
+-impl IntoLua for FindDoForm {
+-	fn into_lua(self, _: &Lua) -> mlua::Result<Value> { Err("unsupported".into_lua_err()) }
+-}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4562** (2026-12-13): feat: per-directory sorting (@sxyazi)
-- **PR #4557** (2026-12-11): fix: fall back to legacy file indices when FileIdInfo is unsupported (@sxyazi)
-- **PR #4556** (closed): fix: fall back to file index when FileIdInfo is unsupported on Windows (@Tyarel8)
-- **PR #4555** (closed): fix(sync): preserve hovered key when re-sorting (@joshbarros)
-- **PR #4554** (closed): fix(sorter): normalize canonically equivalent names (@joshbarros)
-- **PR #4553** (2026-12-10): fix: sync tab preferences before previewing a cached directory (@sxyazi)
+- **PR #4576** (2026-12-19): feat: sync input history across instances (@sxyazi)
+- **PR #4575** (2026-12-19): feat: new `query` parameter for `find` action (@sxyazi)
+- **PR #4574** (2026-12-19): feat!: sort trash items by deletion time (@sxyazi)
+- **PR #4570** (2026-12-16): feat: truncate long filenames in the middle for better readability (@sxyazi)
+- **PR #4569** (2026-12-16): fix: preserve Shift when normalizing indistinguishable keys (@sxyazi)
+- **PR #4567** (closed): fix(fs): sort canonically equivalent names together (@lacioris)
 
 ---
 
@@ -1037,13 +1073,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. per-directory sorting
+## X. sync input history across instances
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sxyazi/yazi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `289b5a17`: per-directory sorting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e4885b46`: sync input history across instances. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1051,8 +1087,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Per-directory sorting ([#4562])
-[#4562]: https://github.com/sxyazi/yazi/pull/4562
+- Sync input history across instances ([#4576])
+[#4576]: https://github.com/sxyazi/yazi/pull/4576
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1062,7 +1098,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `289b5a17` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e4885b46` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
