@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T01:37:44.084Z",
-  "total_cycles_completed": 18984,
-  "total_learnings_persisted": 18984,
-  "total_rules_promoted": 16097,
+  "last_updated": "2026-12-19T01:52:57.041Z",
+  "total_cycles_completed": 18986,
+  "total_learnings_persisted": 18986,
+  "total_rules_promoted": 16098,
   "history": [
-    {
-      "timestamp": "2026-12-18T06:20:15.374Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T06:32:52.016Z",
-      "repository": "openbmb/MiniCPM5-15B-A2.5B",
-      "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T06:32:54.242Z",
       "repository": "ClementTsang/bottom",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-19T01:37:44.084Z",
       "repository": "moby/buildkit",
       "learningId": "learn-github-moby-buildkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T01:52:41.405Z",
+      "repository": "akhilaaa3/Jev-Omni",
+      "learningId": "learn-huggingface-akhilaaa3-jev-omni",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T01:52:57.041Z",
+      "repository": "yugabyte/yugabyte-db",
+      "learningId": "learn-github-yugabyte-yugabyte-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

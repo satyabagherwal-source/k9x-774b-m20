@@ -485,8 +485,8 @@
     "sourceUrl": "https://huggingface.co/akhilaaa3/Jev-Omni",
     "sourceVersion": "hf-akhilaaa3-jev-omni",
     "license": "Open-Source",
-    "contentHash": "983046b4b28db50fb97387ca53793978947a5c78312d0bf8fbc28c602fbcb345",
-    "lastHarvestedAt": "2026-12-13T13:32:55.826Z",
+    "contentHash": "cc0ca9bcd34e81fe86154cbba97b87bfd97e54fd671b9133527c9c1a0b9efb18",
+    "lastHarvestedAt": "2026-12-19T01:52:41.387Z",
     "learningId": "learn-huggingface-akhilaaa3-jev-omni"
   },
   "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "b1d8c1b8",
+    "sourceVersion": "3843c44d",
     "license": "NOASSERTION",
-    "contentHash": "3d49f4fd643d957131f5c9d84938860f936b38d498d6f7f940eb035716aba975",
-    "lastHarvestedAt": "2026-12-17T19:30:18.044Z",
+    "contentHash": "832013a38565f5c56968a86a557c4a734ec39298f2a533da3bab6ae95b80140f",
+    "lastHarvestedAt": "2026-12-19T01:52:57.032Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {

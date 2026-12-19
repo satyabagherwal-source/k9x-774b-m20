@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T01:38:07.193Z",
+  "last_updated": "2026-12-19T01:53:08.126Z",
   "total_verified_learnings": 9360,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38037,
+  "total_items": 38039,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113631,9 +113631,9 @@
       "title": "Research & Knowledge Intelligence: akhilaaa3/Jev-Omni Core Invariants",
       "repository": "akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "b34a83f175cb84bd72f25408e66eb9bafece9155805e1d66c417dcb937dfd7d7",
+      "content_hash": "a723ed641bf0b2a61c0ac1052bb5aa4afa8a162b33471378eda8a1300798eded",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T13:32:56.140Z"
+      "persisted_at": "2026-12-19T01:52:41.879Z"
     },
     "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140": {
       "item_id": "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140",
@@ -113679,9 +113679,9 @@
       "title": "Research & Knowledge Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
       "repository": "hf-akhilaaa3-jev-omni-learnings",
       "source_version": "HEAD",
-      "content_hash": "16c4b559986d1052d8f668b21573c5c9cebfea95970282455098d338cfe4f0f3",
+      "content_hash": "e1affc2db0239c063459ce4fc456cfb988cdf7d65acea3186ebec533f1a85373",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T13:33:07.693Z"
+      "persisted_at": "2026-12-19T01:53:02.426Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in": {
       "item_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c12038f8fb973e3e4c00b8052278820f37bede847e1973b9d0612469cadfb50d",
+      "content_hash": "953f0760ee86dca378023a3fcb2bd5c355b9aede6c0dfe323af10594171fea95",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T22:44:32.793Z"
+      "persisted_at": "2026-12-19T01:53:08.126Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -245854,8 +245854,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "b1d8c1b8",
-      "content_hash": "3d49f4fd643d957131f5c9d84938860f936b38d498d6f7f940eb035716aba975",
+      "source_version": "3843c44d",
+      "content_hash": "832013a38565f5c56968a86a557c4a734ec39298f2a533da3bab6ae95b80140f",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -245993,6 +245993,11 @@
           "number": 14652,
           "title": "[#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProt",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14874,
+          "title": "[#40440] DocDB: Fix PgDistributedVectorIndexTest.CreateIndexAcrossMasterRestart/",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246000,7 +246005,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T19:30:17.619Z",
+      "verified_at": "2026-12-19T01:52:56.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246066,10 +246071,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "b1d8c1b8",
-      "content_hash": "6f9ba98f2158e698e25048914199db8b469af8f449c18ea8eab7946b00f7518d",
+      "source_version": "3843c44d",
+      "content_hash": "d136ca81e0f8b6f31fd3cfccd7e66db36c915cabe2a1beb3ecb2add8314b73ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T19:30:19.001Z"
+      "persisted_at": "2026-12-19T01:52:58.627Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -246139,9 +246144,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "401a936ad1dbdbca113245618d9378fea936f84a18d85a81482a3f749e9a366a",
+      "content_hash": "49c67ef901b3c9e9f022c66777fb431b80acca28553127362a7246a32713a361",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T19:30:26.585Z"
+      "persisted_at": "2026-12-19T01:53:05.390Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -305709,7 +305714,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "983046b4b28db50fb97387ca53793978947a5c78312d0bf8fbc28c602fbcb345",
+      "content_hash": "cc0ca9bcd34e81fe86154cbba97b87bfd97e54fd671b9133527c9c1a0b9efb18",
       "dossier_path": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "promoted_rules": [
@@ -305734,7 +305739,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T13:32:55.507Z",
+      "verified_at": "2026-12-19T01:52:40.780Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -358583,10 +358588,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-architecture-intelligence-yugabyte-yugabyte-db-core-invaria.md",
       "title": "Architecture Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "0075e7df",
-      "content_hash": "2aad10c0db8541241ffee8072e4b3e4f7eefd1309bbede9ddfee516dae4aea4c",
+      "source_version": "3843c44d",
+      "content_hash": "2c9c867cc5ca0eb5095a473f5d29009557f843f53cdd98f49a6a916ceb1dbdd0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T12:50:49.951Z"
+      "persisted_at": "2026-12-19T01:52:58.076Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -358596,9 +358601,9 @@
       "title": "Architecture Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ff76113c6f7122c8b9f50fbeb2cdb7db72527f7fb0cc1d92ca3cd7b971a359e",
+      "content_hash": "49c651350ad679621bf85b954c80351b4b2966f6e4e81e3ff6477db19a953e9f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T12:50:57.546Z"
+      "persisted_at": "2026-12-19T01:53:04.955Z"
     },
     "rule-10291": {
       "learning_id": "rule-10291",
@@ -520287,13 +520292,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SKYP-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J3MM-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e82c189f7ba78c7ab64a32065ef4c325cf67e885f1b2527720d97e880c90e49",
+      "content_hash": "e84d50cad632127f934278335b18576fe974dfa0866e50b5546125ce4035f661",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T22:44:32.162Z"
+      "persisted_at": "2026-12-19T01:53:07.103Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -520303,9 +520308,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1651917d22ab385b82e57d95edad45257b492f7580a80bf9c7c026fca75b63a7",
+      "content_hash": "056f4e0cd04a3f38780c22f9375eb8910dc81db674ac003a75ba902e23e728ab",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T22:44:32.488Z"
+      "persisted_at": "2026-12-19T01:53:07.692Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -533597,6 +533602,32 @@
       "content_hash": "b39ca73e8d31fb7364e486498363ca47445a0583925c007ecc0dc3b5d040704f",
       "domain_letter": "D",
       "persisted_at": "2026-12-19T01:25:35.755Z"
+    },
+    "rule-14874": {
+      "learning_id": "rule-14874",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14874,
+      "title": "[#40440] DocDB: Fix PgDistributedVectorIndexTest.CreateIndexAcrossMasterRestart/",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "3843c44d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T01:52:56.484Z"
+    },
+    "candidate_directive-40440-docdb-fix-pgdistributedvectorindextest-createindexacrossmasterrestart": {
+      "item_id": "candidate_directive-40440-docdb-fix-pgdistributedvectorindextest-createindexacrossmasterrestart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J1K2-40440-docdb-fix-pgdistributedvectorindextest-createindexacrossmasterrestart.md",
+      "title": "[#40440] DocDB: Fix PgDistributedVectorIndexTest.CreateIndexAcrossMasterRestart/",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da980529a3c78b4bf309f1385b86d2d14dbf952ddbea8edd30b525092866c2d8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T01:53:04.419Z"
     }
   },
   "ai-builder-brain": {

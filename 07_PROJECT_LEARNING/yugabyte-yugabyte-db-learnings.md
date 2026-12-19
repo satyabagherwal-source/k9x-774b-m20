@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `b1d8c1b8`  
+> **Source Version**: `3843c44d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T19:30:16.293Z  
+> **Timestamp**: 2026-12-19T01:52:54.783Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T19:30:16.288Z  
+> **Harvest Timestamp**: 2026-12-19T01:52:54.775Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10699 stars
+- **Stars / Engagement**: 10702 stars
 
 ---
 
@@ -2243,11 +2243,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41217** (2026-12-17): **[BACKPORT 2025.2][PLAT-23438,PLAT-20718,PLAT-20411,PLAT-23809] YBA: Consistent argv quoting and YSQL log redaction across node transports**
-  *Symptoms*: ## Summary  Backport to 2025.2 of PLAT-20411's node-transport quoting and YSQL redaction change (4a983962555, with its follow-up 5f005849a89), of PLAT-23809, which fixes a password case its new redaction pattern missed, and of the two changes it builds on that 2025.2 lacks: PLAT-23438 and the `NodeAgentClient` part of PLAT-20718. Each is its own commit here for review; the PR squash-merges. The same PLAT-20411 and PLAT-23809 commits are in #41215 for 2026.1.  **PLAT-23438** (D59879). With YSQL auth on, the health check and `NodeUniverseManager.runYsqlBatchCommands` connect over the postgres Unix socket, and found its directory with a lookup that ignores the port: the first (or newest) match of `<tmp_dir>/.yb.*/.s.PGSQL.*`. Stopping a tserver SIGKILLs postgres, so its socket file is left behind, and if the YSQL port then changes, the stale directory can win the lookup and the health check fails on a healthy DB. Both YBA lookups now match only `.yb.*/.s.PGSQL.<port>`, where `<port>` is the port passed to `-p` (the internal YSQL port when connection pooling is on). They search `<tmp_dir>` and `/tmp`, newest first: - `/tmp` covers postgres's fallback when tmp_dir is longer than 60 chars. The old lookup missed that case. - Matching the socket file, not the directory name, also covers the portless `.yb.<hash>` layout used by older DBs. - Nothing that works today is rejected: `ysqlsh -h D -p P` always opens `D/.s.PGSQL.P`, so a directory without that file never worked.  node_health.
+- **Issue #41307** (2026-12-19): **[BACKPORT 2025.2][#36450,#34820] YSQL: Fix CREATE INDEX wait for pg_cron processes (#40774)**
+  *Symptoms*: ## Summary  Online `CREATE INDEX` waits, at both index state changes, until no backend of the database reports an older catalog version in `pg_stat_activity` (`WaitForYsqlBackendsCatalogVersion`), and fails if the wait times out. On 2025.2 this is the same with object locking on or off. A backend reports a version only while `has_version` is set in its pg_stat slot; otherwise `catalog_version` is NULL and the wait skips it.  Background workers got this wrong in both directions.  1. **Counted with an old version (#36450).** `pgstat_bestart` copies the previous process's slot and has not initialized `has_version` since the PG15 merge (the PG11 code set it at process start; it was lost when `postmaster/pgstat.c` was split). On PG15, client backends and background workers share pg_stat slots. A client that disconnects normally leaves `has_version = true`, so a background worker that later takes the slot reports the version it loaded at startup, forever. A pg_cron launcher in such a slot makes every catalog version wait in its database time out, so every `CREATE INDEX` there fails until the TServer restarts. Retrying does not help, and on an xCluster automatic-mode target DDL replication pauses after its retries. This happens, for example, when the cron database is created after the tservers start: the launcher retries until the database exists and then connects into a slot a client has used. 2. **Ignored while it holds an old catalog (#34820).** No background worker sets `has_ver
 
-- **Issue #41186** (2026-12-17): **[BACKPORT 2026.2][#33803] CDC: Reset active_pid only if the destroyed VirtualWAL set it (#39526)**
-  *Symptoms*: Summary: #### Backport Description - `src/yb/cdc/cdc_state_table.cc` (`CDCStateTable::WriteEntries`): 2026.2 still declares `Synchronizer sync;` on the stack, where master uses a `std::shared_ptr<Synchronizer>`. Kept the 2026.2 form and passed the new `data_entry_conditions` argument to `WriteEntriesAsync`.  #### Original Description  ##### Code changes summary  `pg_replication_slots.active_pid` could show 0 while a consumer was streaming the slot.  Problem:  With the slot lock on, a consumer's slot lock is released before its VirtualWAL is destroyed: - On a clean exit, the walsender releases the lock and then calls `DestroyVirtualWALForCDC`. - When the PG backend dies, `SessionRegistryBase::CleanupSessions` frees the lock in `StartShutdown`, and only afterwards `SessionsRemoved` calls `DestroyVirtualWALBatchForCDC`.  In that gap the next consumer can take the slot, and `InitVirtualWALForCDC` writes its pid to `active_pid` in the slot's cdc_state entry. The old VirtualWAL's destroy then ran `PersistActivePidInSlotEntry(stream_id, 0)`, which reset `active_pid` to 0 whichever VirtualWAL had set it. It also erased `stream_to_session_[stream_id]`, which now pointed to the new session, so `GetLagMetrics` could no longer find the VirtualWAL that was streaming the slot.  Solution:  A destroy now clears only what its own VirtualWAL set. - Each `CDCSDKVirtualWAL` gets a random instance id (UUID). `PersistActivePidInSlotEntry` writes it as `vwal_instance_id` next to `active_pid` in the
+- **Issue #41306** (2026-12-19): **[BACKPORT 2026.1][#36450,#34820] YSQL: Fix CREATE INDEX wait for pg_cron processes (#40774)**
+  *Symptoms*: ## Summary  Online `CREATE INDEX` waits, at both index state changes, until no backend of the database reports an older catalog version in `pg_stat_activity` (`WaitForYsqlBackendsCatalogVersion`), and fails if the wait times out. On 2026.1 this is the same with object locking on or off. A backend reports a version only while `has_version` is set in its pg_stat slot; otherwise `catalog_version` is NULL and the wait skips it.  Background workers got this wrong in both directions.  1. **Counted with an old version (#36450).** `pgstat_bestart` copies the previous process's slot and has not initialized `has_version` since the PG15 merge (the PG11 code set it at process start; it was lost when `postmaster/pgstat.c` was split). On PG15, client backends and background workers share pg_stat slots. A client that disconnects normally leaves `has_version = true`, so a background worker that later takes the slot reports the version it loaded at startup, forever. A pg_cron launcher in such a slot makes every catalog version wait in its database time out, so every `CREATE INDEX` there fails until the TServer restarts. Retrying does not help, and on an xCluster automatic-mode target DDL replication pauses after its retries. This happens, for example, when the cron database is created after the tservers start: the launcher retries until the database exists and then connects into a slot a client has used. 2. **Ignored while it holds an old catalog (#34820).** No background worker sets `has_ver
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2264,194 +2264,454 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `094b5787` (2026-12-17)
-**Commit Message**: [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProtegeSyncWait startup election stalls (#40456)
+### Incident Patch 1: `21760a95` (2026-12-18)
+**Commit Message**: [#40440] DocDB: Fix PgDistributedVectorIndexTest.CreateIndexAcrossMasterRestart/YbHnswHnswlib (#40441)
 
 ## Summary
 
-The `YSqlAsyncWriteLongLeaseTest` fixture set `leader_failure_max_missed_heartbeat_periods=100` and `quick_leader_election_on_create=true` before the cluster started. When a first election split the vote, a transaction-status tablet or the test's tablet then went without a leader for 50-100s.
-That caused CSI's 60s LISTEN/NOTIFY bootstrap timeout and the "no single leader for `tbl1`" failure. It also caused the stepdown timeout: the protege had lost an election while the followers were paused, so it rejected the stepdown.
-The fixture no longer sets either flag. Instead, the test sets `TEST_skip_election_when_fail_detected` from `PauseFollowers` until the stepdown completes, which still keeps the paused followers from starting elections.
+The test restarts the master while the vector index is still `PREPARING`, so the last `AddTableToTablet` response can arrive after the master has started shutting down. At that point `PromoteTableToRunningState` fails with "Replica not in running state", and `AsyncAddTableToTablet::HandleResponse` treated that as a `LOG(DFATAL)`, which crashes debug and sanitizer builds. That error is expected: the catalog reload resends `AddTableToTablet` for any `PREPARING` table. The fix logs a warning instead of `DFATAL` when the task's leader epoch is no longer valid, checked with `CatalogManager::IsEpochValid` after the table lock is released, and exposes `IsEpochValid` through `CatalogManagerIf` for this check.
 
-The same raise of `leader_failure_max_missed_heartbeat_periods` to 100 now happens only after leaders exist in three other places:
-- **`YSqlAsyncWriteSplitTest`:** it was set in `SetTestFlags`, before the cluster started, so it also delayed the in-process masters' first sys catalog election. It now runs at the end
-
-**File**: `src/yb/integration-tests/async_writes-test.cc` (modified, +25/-10)
-```diff
-@@ -55,7 +55,6 @@ DECLARE_bool(TEST_skip_election_when_fail_detected);
- DECLARE_bool(enable_load_balancing);
- DECLARE_bool(enable_object_locking_for_table_locks);
- DECLARE_bool(flush_rocksdb_on_shutdown);
--DECLARE_bool(quick_leader_election_on_create);
- DECLARE_bool(ysql_enable_packed_row);
- DECLARE_bool(use_create_table_leader_hint);
- DECLARE_bool(yb_enable_read_committed_isolation);
-@@ -117,15 +116,17 @@ class YSqlAsyncWriteTest : public pgwrapper::PgMiniTestBase {
- 
-   Result<TabletId> GetTabletId(const std::string& table_name = kTableName) {
-     // Right after CREATE TABLE the tablet's leader may not be elected yet, so the leader-peer list
--    // can briefly be empty. Wait for the single leader to settle.
-+    // can briefly be empty. Wait for the single leader to settle. A leader that replaced another
-+    // is not ready (as GetLeaderIdx requires) until the old leader's lease expires.
-     std::vector<tablet::TabletPeerPtr> tablets;
-     RETURN_NOT_OK(LoggedWaitFor(
-         [this, &table_name, &tablets]() -> Result<bool> {
-           tablets = VERIFY_RESULT(
-               ListTabletPeersForTableName(cluster_.get(), table_name, ListPeersFilter::kLeaders));
--          return tablets.size() == 1;
-+          return tablets.size() == 1 && tablets[0]->IsLeaderAndReady();
-         },
--        30s, Format("Wait for a single leader for table $0", table_name)));
-+        MonoDelta(30s) * kTimeMultiplier + FLAGS_leader_lease_duration_ms * 1ms,
-+        Format("Wait for a single ready leader for table $0", table_name)));
-     return tablets.front()->tablet_id();
-   }
- 
-@@ -1368,12 +1369,14 @@ TEST_F(YSqlAsyncWriteTest, ForeignKeyAsyncWrite) {
- // This test validates this scenario and ensures that write_ids continue advancing on the replay.
- TEST_F(YSqlAsyncWriteTest, RestartAfterFlushInMiddleOfTransaction) {
-   ANNOTATE_UNPROTECTED_WRITE(FLAGS_flush_rocksdb_on_shutdown) = false;
--  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
-   google::SetVLOGLevel("running_transaction", 4);
- 
-   ASSERT_OK(conn_->ExecuteFormat(
-       "CREATE TABLE $0 (key INT PRIMARY KEY, value TEXT) SPLIT INTO 1 TABLETS", kTableName));
-   auto tablet_id = ASSERT_RESULT(GetTabletId());
-+  // Raise only once the leader exists; earlier it would delay a failed first election by 100
-+  // heartbeat periods.
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
-   const size_t leader_idx = ASSERT_RESULT(PrepareToBreakConnectivity(tablet_id));
- 
-   // Delay followers so that we delay the Raft commit of the async writes.
-@@ -1461,7 +1464,6 @@ class AsyncWritesExternalTest : public pgwrapper::LibPqTestBase {
-         "--allowed_preview_flags_csv=ysql_enable_write_pipelining");
-     options->extra_tserver_flags.push_back("--ysql_enable_write_pipelining=true");
-     options->extra_tserver_flags.push_back("--flush_rocksdb_on_shutdown=false");
--    options->extra_tserver_flags.push_back("--leader_failure_max_missed_heartbeat_periods=100");
-     options->extra_master_flags.push_back("--use_create_table_leader_hint=false");
-   }
- 
-@@ -1520,6 +1522,9 @@ TEST_F(AsyncWritesExternalTest, IntentsFrontierInflationCausesDataLoss) {
-   ASSERT_OK(conn.ExecuteFormat(
-       "INSERT INTO $0 SELECT g, 'v' || g FROM generate_series(0, 9) g", kTableName));
-   auto leader_idx = ASSERT_RESULT(cluster_->GetTabletLeaderIndex(tablet_id));
-+  // Keep the leader while the followers are delayed. Raised only once the tablet has a leader, so a
-+  // failed first election is not delayed by 100 heartbeat periods.
-+  ASSERT_OK(cluster_->SetFlagOnTServers("leader_failure_max_missed_heartbeat_periods", "100"));
-   ASSERT_OK(cluster_->FlushTabletsOnSingleTServer(leader_idx, {tablet_id}));
- 
-   auto follower_indexes = ASSERT_RESULT(cluster_->GetTabletFollowerIndexes(tablet_id));
-@@ -2322,9 +2327,6 @@ class YSqlAsyncWriteLongLeaseTest : public YSqlAsyncWriteTest {
-     // Bump up leader leases so we can pause followers for an extended period of time.
-     ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_lease_duration_ms) = 30000;
-     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ht_lease_duration_ms) = 30000;
--    ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
--    // Speed up test start up.
--    ANNOTATE_UNPROTECTED_WRITE(FLAGS_quick_leader_election_on_create) = true;
-   }
- };
- 
-@@ -2345,6 +2347,11 @@ TEST_F(YSqlAsyncWriteLongLeaseTest, GracefulStepDownWithExtendedProtegeSyncWait)
-   const size_t protege_idx = (leader_idx + 1) % NumTabletServers();
-   const auto& protege_uuid = cluster_->mini_tablet_server(protege_idx)->server()->permanent_uuid();
- 
-+  // Keep the paused followers from electing; a protege that lost an election rejects the stepdown.
-+  // This skips failure-driven elections cluster-wide until the stepdown completes. Set only now:
-+  // a raised leader_failure_max_missed_heartbeat_periods would also stall elections that fail
-+  // while tablets are created. The stepdown elects th
-```
-
----
-
-### Incident Patch 2: `564542ea` (2026-12-17)
-**Commit Message**: [#40762] DocDB: Fix YbAdminSnapshotScheduleTest.UndeleteTableWithRestart follower crash on restore (#40763)
-
-## Summary
-
-`MasterSnapshotCoordinator::Impl::UpdateSnapshot` marked the snapshot complete in memory and released `mutex_` before it submitted the sys-catalog write that persists the COMPLETE state. In that window, a restore waiting on the fresh snapshot could get its `RESTORE_SYS_CATALOG` op into Raft ahead of the COMPLETE write. The follower masters then applied the restore while the snapshot was still CREATING and crashed with `The snapshot state is not complete`. The write is now submitted before `mutex_` is released, so followers always apply it before the restore; this fix does not cover the separate mac release failure (`Source directory does not exist` on a follower's sys-catalog snapshot).
+Introduced by 93235f4893b ([#38982] DocDB: Promote a vector index loaded as PREPARING only after all of its tablets add it (#39281)), which added this test: it has failed in CSI since its first run.
 
 ---
 _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
 ## Test plan
 
-./yb_build.sh asan --clang21 --cxx-test yb-admin-snapshot-schedule-test --gtest-filter YbAdminSnapshotScheduleTest.UndeleteTableWithRestart -n 180 --stop-at-failure -- -p 6
-Ran the above locally with no failures.
-Before the fix, 
+./yb_build.sh asan 
 
-**File**: `src/yb/master/master_snapshot_coordinator.cc` (modified, +3/-1)
+**File**: `src/yb/master/async_rpc_tasks.cc` (modified, +9/-2)
 ```diff
-@@ -1981,9 +1981,11 @@ class MasterSnapshotCoordinator::Impl {
-       LOG(DFATAL) << "Failed to prepare write batch for snapshot: " << status;
+@@ -1264,8 +1264,15 @@ void AsyncAddTableToTablet::HandleResponse(int attempt) {
+     VLOG_WITH_FUNC(1) << "Marking table " << table_->ToString() << " as RUNNING";
+     Status s = master_->catalog_manager()->PromoteTableToRunningState(table_, epoch());
+     if (!s.ok()) {
+-      auto started_hiding_or_deleting = table_->LockForRead()->started_hiding_or_deleting();
+-      (started_hiding_or_deleting ? LOG(WARNING) : LOG(DFATAL))
++      // The sys catalog write is expected to fail when the master is shutting down, in shell mode,
++      // no longer the ready leader, or has a new leader epoch; IsEpochValid checks all of these.
++      // The catalog reload resends AddTableToTablet for a PREPARING table.
++      // Release the table lock before IsEpochValid, which takes catalog manager and raft locks.
++      bool expected_failure = table_->LockForRead()->started_hiding_or_deleting();
++      if (!expected_failure) {
++        expected_failure = !master_->catalog_manager()->IsEpochValid(epoch()).ok();
++      }
++      (expected_failure ? LOG(WARNING) : LOG(DFATAL))
+           << "Error updating table " << table_->ToString() << ": " << s;
+       TransitionToFailedState(MonitoredTaskState::kRunning, s);
        return;
-     }
--    lock->unlock();
+```
+
+**File**: `src/yb/master/catalog_manager.h` (modified, +1/-1)
+```diff
+@@ -1192,7 +1192,7 @@ class CatalogManager : public CatalogManagerIf, public SnapshotCoordinatorContex
+   // returned true). Under such a lock this is equivalent to CheckIsLeaderAndReady.
+   Status CheckLeaderRoleAndReadyTerm() const REQUIRES_SHARED(leader_mutex_);
  
-+    // Submit under mutex_: once the snapshot looks complete, a restore may submit
-+    // RESTORE_SYS_CATALOG, and followers must apply this write before it.
-     Status submit_status = SubmitWrite(std::move(write_batch), leader_term, &context_);
-+    lock->unlock();
-     // TODO(submit_error): is this sufficient to handle this error?
-     LOG_IF(DFATAL, !submit_status.ok())
-         << "Failed to submit snapshot update operation: " << submit_status;
+-  Status IsEpochValid(const LeaderEpoch& epoch) const;
++  Status IsEpochValid(const LeaderEpoch& epoch) const override;
+ 
+   auto GetValidateEpochFunc() const {
+     return std::bind(&CatalogManager::IsEpochValid, this, std::placeholders::_1);
+```
+
+**File**: `src/yb/master/catalog_manager_if.h` (modified, +3/-0)
+```diff
+@@ -247,6 +247,9 @@ class CatalogManagerIf : public tserver::TabletPeerLookupIf {
+ 
+   virtual LeaderEpoch GetLeaderEpochInternal() const = 0;
+ 
++  // Returns OK if epoch is the current leader epoch and this master is the ready leader.
++  virtual Status IsEpochValid(const LeaderEpoch& epoch) const = 0;
++
+   virtual Result<TabletInfoPtr> GetTabletInfo(TabletIdView tablet_id) const = 0;
+ 
+   virtual bool AreTablesDeletingOrHiding() = 0;
 ```
 
 ---
 
-### Incident Patch 3: `137b58a7` (2026-12-17)
-**Commit Message**: [#33783] YSQL: Fix PgAdvisoryLockTest.PgLocksWithWaiters flake from LISTEN/NOTIFY bootstrap (#40479)
+### Incident Patch 2: `1277ec31` (2026-12-18)
+**Commit Message**: [#40460] YSQL: Fix crash in ALTER ... ALL IN TABLESPACE on a concurrently dropped index (#40905)
 
 ## Summary
 
-`PgAdvisoryLockTest.PgLocksWithWaiters` counts every transaction in
-`pg_locks` that is `NOT GRANTED` and expects 1. Since 43e3cdc7fe
-(LISTEN/NOTIFY on by default) it fails on arm-mac15-clang21-release with
-`Which is: 2`.
+`ALTER TABLE/INDEX ALL IN TABLESPACE` (`AlterTableMoveAll`) scans
+`pg_class` for the tablespace's relations, then locks each one in turn.
+While it waits for one of those locks, another session can drop an index
+whose row the scan already returned. When the move resumes,
+`RelationIdGetRelation` returns NULL for that index. The YB block that
+detects primary-key and copartitioned indexes then passed the NULL to
+`RelationClose`, which crashed the backend.
 
-`pg_locks` also lists object locks. It can report a DDL's global locks
-as not granted until the DDL transaction ends. The master now creates
-`yb_system.pg_yb_notifications` in the background at cluster start, so
-that DDL can show up as a second transaction while the test runs its
-count.
-
-The fix waits for the LISTEN/NOTIFY bootstrap in
-`PgAdvisoryLockTest::SetUp()`, as other fixtures with exact lock or
-backend counts already do. This covers all 14 tests in the fixture.
+The fix closes the relation only when it was found. A dropped index now
+takes the upstream path, so the command behaves as it does in PG: `ALTER
+TABLE ALL` filters the index out by object type, and `ALTER INDEX ALL`
+fails in `object_ownercheck` with "cache lookup failed for relation".
 
 ## Test plan
 
-Run on macOS arm64, release build, on a base 904 commits behind this
-branch:
+- [x] `./yb_build.sh --cxx-test pgwrapper_pg_object_locks-test
+--gtest_filter
+PgObjectLocksTestRF1.MoveAllInTablespaceSkipsConcurrentlyDroppedIndex`
+(new test)
 
-- [x] `pg_advisory_lock-test`, whole file: 14 of 14 pass.
-- [x] `PgAdvisoryLockTest.PgLocksWithWaiters` looped 30 times: 30 of 30
-pass.
-- [x] Temporary diagnostic (not in this PR) that polls `SELECT ... FROM
-pg_locks WHERE NOT GRANTED` for 3 s at the start of the test body,
-before the test create
-
-**File**: `src/yb/yql/pgwrapper/pg_advisory_lock-test.cc` (modified, +4/-0)
+**File**: `src/postgres/src/backend/commands/tablecmds.c` (modified, +7/-1)
 ```diff
-@@ -97,6 +97,10 @@ class PgAdvisoryLockTest : public PgAdvisoryLockTestBase {
-         GetExpiredSessionCleanupMs();
-     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_pg_conf_csv) = MaxQueryLayerRetriesConf(5);
-     PgAdvisoryLockTestBase::SetUp();
-+    // pg_locks also lists object locks, and can report a DDL's global locks as not granted until
-+    // the DDL transaction ends. Keep the LISTEN/NOTIFY bootstrap DDL out of these tests' exact
-+    // pg_locks counts.
-+    ASSERT_OK(WaitForListenNotifyBootstrap());
-   }
+@@ -20129,7 +20129,13 @@ AlterTableMoveAll(AlterTableMoveAllStmt *stmt)
+ 												yb_index_rel->rd_indam &&
+ 												yb_index_rel->rd_indam->yb_amiscopartitioned);
  
-   virtual uint32_t GetNumAdvisoryLockTablets() {
+-			RelationClose(yb_index_rel);
++			/*
++			 * NULL means the index was dropped after the scan read its row,
++			 * e.g. while this command waited for the lock on an earlier
++			 * relation.
++			 */
++			if (yb_index_rel != NULL)
++				RelationClose(yb_index_rel);
+ 
+ 			if (isPrimaryIndex || isCopartitionedIndex)
+ 			{
+```
+
+**File**: `src/yb/yql/pgwrapper/pg_object_locks-test.cc` (modified, +37/-0)
+```diff
+@@ -765,6 +765,43 @@ TEST_F(PgObjectLocksImplicitTablegroupTest, MoveSeesDefaultTablegroupInTablespac
+   ASSERT_EQ(ASSERT_RESULT(TablespaceOf(conn, "t2")), "ts2");
+ }
+ 
++// ALTER ... ALL IN TABLESPACE collects the pg_class rows of the tablespace and locks each relation
++// as it goes. While it waits on the lock of an earlier relation, another session can drop a later
++// one; once the move resumes it must skip the dropped relation rather than crash on it (#40460).
++TEST_F(PgObjectLocksTestRF1, MoveAllInTablespaceSkipsConcurrentlyDroppedIndex) {
++  auto conn = ASSERT_RESULT(Connect());
++  ASSERT_OK(conn.Execute("CREATE TABLESPACE ts LOCATION '/data'"));
++  ASSERT_OK(conn.Execute("CREATE TABLESPACE ts2 LOCATION '/data'"));
++  // t1 is created first so that the move reaches it, and blocks, before it reaches t2_v_idx.
++  ASSERT_OK(conn.Execute("CREATE TABLE t1 (k INT PRIMARY KEY) TABLESPACE ts"));
++  ASSERT_OK(conn.Execute("CREATE TABLE t2 (k INT PRIMARY KEY, v INT) TABLESPACE ts"));
++  ASSERT_OK(conn.Execute("CREATE INDEX t2_v_idx ON t2 (v) TABLESPACE ts"));
++
++  auto holder = ASSERT_RESULT(Connect());
++  auto mover = ASSERT_RESULT(Connect());
++  auto dropper = ASSERT_RESULT(Connect());
++
++  ASSERT_OK(holder.StartTransaction(IsolationLevel::SNAPSHOT_ISOLATION));
++  ASSERT_OK(holder.Fetch("SELECT * FROM t1"));
++  auto move_future = std::async(std::launch::async, [&]() {
++    return mover.Execute("ALTER TABLE ALL IN TABLESPACE ts SET TABLESPACE ts2");
++  });
++  ASSERT_OK(WaitFor([&]() {
++    return NumWaitingLocks() >= 1 || NumWaitingLocksOnMaster() >= 1;
++  }, 10s * kTimeMultiplier, "Timed out waiting for the move to wait on t1"));
++
++  ASSERT_OK(dropper.Execute("DROP INDEX t2_v_idx"));
++  ASSERT_OK(holder.CommitTransaction());
++  ASSERT_OK(move_future.get());
++
++  auto checker = ASSERT_RESULT(Connect());
++  for (const auto* table : {"t1", "t2"}) {
++    ASSERT_EQ(ASSERT_RESULT(checker.FetchRow<std::string>(Format(
++        "SELECT s.spcname FROM pg_class c JOIN pg_tablespace s ON s.oid = c.reltablespace "
++        "WHERE c.oid = '$0'::regclass", table))), "ts2");
++  }
++}
++
+ // A DDL blocked on a conflicting object lock used to fail with a transport timeout naming neither
+ // the lock nor the holder. This only happens with lock_timeout at its default of 0; setting it arms
+ // postgres' timer, which already reports the conflict correctly, so the test shortens the fallback
+```
+
+---
+
+### Incident Patch 3: `0721589e` (2026-12-18)
+**Commit Message**: [#36450,#34820] YSQL: Fix CREATE INDEX wait for pg_cron processes (#40774)
+
+## Summary
+
+Online `CREATE INDEX` waits, at each catalog version bump, until no
+backend of the database reports an older catalog version in
+`pg_stat_activity` (`WaitForYsqlBackendsCatalogVersion`). A backend
+reports a version only while `has_version` is set in its pg_stat slot;
+otherwise `catalog_version` is NULL and the wait skips it. With object
+locking off, this wait is what keeps the index consistent. With object
+locking on, the phase changes wait for lock holders instead, and only a
+short best-effort wait before the index becomes valid uses it; xCluster
+automatic-mode targets still use the full wait (#33155).
+
+Background workers got this wrong in both directions.
+
+1. **Counted with an old version (#36450, PG15 releases).**
+`pgstat_bestart` copies the previous process's slot and has not
+initialized `has_version` since the PG15 merge (the PG11 code set it at
+process start; it was lost when `postmaster/pgstat.c` was split). On
+PG15, client backends and background workers share pg_stat slots, so a
+background worker that takes a slot from a client that disconnected
+normally inherits `has_version = true` and
+
+**File**: `src/postgres/src/backend/tcop/postgres.c` (modified, +1/-1)
+```diff
+@@ -5449,7 +5449,7 @@ YbRefreshCacheBetweenStatements(uint64_t catalog_master_version, bool is_retry)
+ 	PG_END_TRY();
+ }
+ 
+-static void
++void
+ YBCheckSharedCatalogCacheVersion()
+ {
+ 	/*
+```
+
+**File**: `src/postgres/src/backend/utils/activity/backend_status.c` (modified, +9/-0)
+```diff
+@@ -320,6 +320,15 @@ pgstat_bestart_initial(void)
+ 	if (YBIsEnabledInPostgresEnvVar())
+ 		lbeentry.yb_st_allocated_mem_bytes = PgMemTracker.backend_cur_allocated_mem_bytes;
+ 
++	/*
++	 * YB: The slot still holds the previous process's catalog version status.
++	 * No process holds a catalog snapshot yet: a client backend sets
++	 * has_version per message in PostgresMain, and a pg_cron job worker for
++	 * the duration of its job.
++	 */
++	if (YBIsEnabledInPostgresEnvVar())
++		lbeentry.yb_st_catalog_version.has_version = false;
++
+ 	/*
+ 	 * We may not have a MyProcPort (eg, if this is the autovacuum process).
+ 	 * If so, use all-zeroes client address, which is dealt with specially in
+```
+
+**File**: `src/postgres/src/include/tcop/tcopprot.h` (modified, +1/-0)
+```diff
+@@ -97,5 +97,6 @@ extern const char *get_stats_option_name(const char *arg);
+ /* YB declarations */
+ extern bool YBRefreshCacheUsingInvalMsgs();
+ extern bool YbIsStatementTransactionStarted(void);
++extern void YBCheckSharedCatalogCacheVersion(void);
+ 
+ #endif							/* TCOPPROT_H */
+```
+
+**File**: `src/postgres/src/include/utils/backend_status.h` (modified, +3/-1)
+```diff
+@@ -99,7 +99,9 @@ typedef struct PgBackendGSSStatus
+  * middle of a query or transaction uses a consistent snapshot of the system
+  * catalog (technically, only the cache does, not direct reads/writes to/from
+  * system catalog).  The catalog version indicates that snapshot.  has_version
+- * is false for backends that are idle (and not in txn) or non-client backends.
++ * is false for client backends that are idle (and not in txn).  Among
++ * non-client processes, only a pg_cron job worker sets it, for the duration
++ * of its job.
+  * catalog_pinned_to_historical_read_time is true while the backend's catalog
+  * is pinned to yb_read_time (YbIsCatalogPinnedToReadTime). Such a backend is
+  * reported as having no version, so DDLs don't wait for it to catch up and the
+```
+
+**File**: `src/postgres/third-party-extensions/pg_cron/include/job_metadata.h` (modified, +3/-0)
+```diff
+@@ -64,4 +64,7 @@ extern char *GetCronStatus(CronStatus cronstatus);
+ 
+ extern void InvalidateJobCacheCallback(Datum argument, Oid relationId);
+ 
++/* YB declarations */
++extern void YbEnsureFreshCatalog(void);
++
+ #endif
+```
+
+**File**: `src/postgres/third-party-extensions/pg_cron/src/job_metadata.c` (modified, +8/-11)
+```diff
+@@ -60,6 +60,7 @@
+ /* YB includes */
+ #include "executor/ybModifyTable.h"
+ #include "pg_yb_utils.h"
++#include "tcop/tcopprot.h"
+ 
+ #if (PG_VERSION_NUM < 120000)
+ #define table_open(r, l) heap_open(r, l)
+@@ -98,9 +99,6 @@ static Oid GetRoleOidIfCanLogin(char *username);
+ static entry * ParseSchedule(char *scheduleText);
+ static bool TryParseInterval(char *scheduleText, uint32 *secondsInterval);
+ 
+-/* YB declarations */
+-static void YbEnsureFreshCatalog(void);
+-
+ 
+ /* SQL-callable functions */
+ PG_FUNCTION_INFO_V1(cron_schedule);
+@@ -1610,18 +1608,17 @@ TryParseInterval(char *scheduleText, uint32 *secondsInterval)
+ 
+ 
+ /*
+- * Reset the catalog read time in legacy catalog mode, and check the catalog
+- * version where AcceptInvalidationMessages does not, as PostgresMain does
+- * before each statement.
++ * Bring the catalog caches up to date between transactions, as PostgresMain
++ * does before each statement: invalidate the catalog snapshot, then refresh
++ * the caches if the tserver has a newer catalog version and publish the
++ * version they reached in pg_stat_activity.
+  */
+-static void
++void
+ YbEnsureFreshCatalog(void)
+ {
+ 	if (!IsYugaByteEnabled())
+ 		return;
+ 
+-	if (YBCIsLegacyModeForCatalogOps())
+-		YbInvalidateCatalogSnapshot();
+-	if (!YbUsingObjectLocksLocally() || !YbIsInvalidationMessageEnabled())
+-		YbMaybeRefreshCache();
++	YbInvalidateCatalogSnapshot();
++	YBCheckSharedCatalogCacheVersion();
+ }
+```
+
+**File**: `src/postgres/third-party-extensions/pg_cron/src/pg_cron.c` (modified, +7/-6)
+```diff
+@@ -2282,15 +2282,14 @@ CronBackgroundWorker(Datum main_arg)
+ #endif
+ 
+ 	/* Prepare to execute the query. */
+-	/* YB Note: Always read the latest entries in the catalog */
+-	if (IsYugaByteEnabled())
+-	{
+-		YbInvalidateCatalogSnapshot();
+-		YbUpdateCatalogCacheVersion(YbGetMasterCatalogVersion());
+-	}
+ 	SetCurrentStatementStartTimestamp();
+ 	debug_query_string = command;
+ 	pgstat_report_activity(STATE_RUNNING, command);
++	/* YB Note: count this job in the DDL wait for backends' catalog versions */
++	if (IsYugaByteEnabled())
++		yb_pgstat_set_has_catalog_version(true);
++	/* YB Note: Always read the latest entries in the catalog */
++	YbEnsureFreshCatalog();
+ 	StartTransactionCommand();
+ 	if (StatementTimeout > 0)
+ 		enable_timeout_after(STATEMENT_TIMEOUT, StatementTimeout);
+@@ -2304,6 +2303,8 @@ CronBackgroundWorker(Datum main_arg)
+ 	disable_timeout(STATEMENT_TIMEOUT, false);
+ 	CommitTransactionCommand();
+ 	pgstat_report_activity(STATE_IDLE, command);
++	if (IsYugaByteEnabled())
++		yb_pgstat_set_has_catalog_version(false);
+ 	pgstat_report_stat(true);
+ 
+ 	/* Signal that we are done. */
+```
+
+**File**: `src/yb/integration-tests/pg_cron-test.cc` (modified, +220/-0)
+```diff
+@@ -33,6 +33,7 @@
+ #include "yb/util/tostring.h"
+ 
+ #include "yb/yql/cql/ql/util/statement_result.h"
++#include "yb/yql/pgwrapper/libpq_test_utils.h"
+ #include "yb/yql/pgwrapper/libpq_utils.h"
+ #include "yb/yql/pgwrapper/pg_test_utils.h"
+ 
+@@ -1082,4 +1083,223 @@ TEST_F(PgCronTest, LeaderChangeAfterRecreatingExtension) {
+   ASSERT_NO_FATALS(MoveLeaderAndCheckHandOver(long_query, b_runid, b_idx, a_idx));
+ }
+ 
++constexpr auto kCronDbName = "crondb";
++
++// The current catalog version of the connection's database, as an SQL scalar subquery.
++constexpr auto kCurrentCatalogVersionSql =
++    "(SELECT current_version FROM pg_yb_catalog_version"
++    " WHERE db_oid = (SELECT oid FROM pg_database WHERE datname = current_database()))";
++
++// A single node whose cron database does not exist at startup, for checking which pg_cron
++// backends CREATE INDEX's wait for backends' catalog versions counts.
++class PgCronCatalogVersionTest : public MiniClusterTestWithClient<ExternalMiniCluster> {
++ public:
++  void SetUp() override {
++    YBMiniClusterTestBase<ExternalMiniCluster>::SetUp();
++    ExternalMiniClusterOptions opts;
++    opts.num_tablet_servers = 1;
++    opts.replication_factor = 1;
++    opts.num_masters = 1;
++    opts.enable_ysql = true;
++    // Turn object locking off, along with the flags that require it, which release builds turn on
++    // by default, as pg_backends-test does.
++    for (auto* flags : {&opts.extra_master_flags, &opts.extra_tserver_flags}) {
++      flags->insert(flags->end(), {
++          "--enable_object_locking_for_table_locks=false",
++          "--ysql_yb_ddl_transaction_block_enabled=false",
++          "--ysql_yb_enable_ddl_savepoint_support=false",
++          "--ysql_yb_enable_new_relation_fastpath_write_in_txn_blocks=false",
++          "--ysql_enable_concurrent_ddl=false"
++      });
++    }
++    opts.extra_master_flags.push_back("--enable_pg_cron=true");
++    opts.extra_master_flags.push_back("--ysql_yb_enable_listen_notify=false");
++    opts.extra_tserver_flags.push_back("--enable_pg_cron=true");
++    opts.extra_tserver_flags.push_back(Format("--ysql_cron_database_name=$0", kCronDbName));
++    opts.extra_tserver_flags.push_back("--pg_cron_leadership_refresh_sec=1");
++    opts.extra_tserver_flags.push_back(Format("--pg_cron_leader_lease_sec=$0", kInterval));
++    cluster_.reset(new ExternalMiniCluster(opts));
++    ASSERT_OK(cluster_->Start());
++  }
++
++  // Backends of conn's database that TabletServiceAdminImpl::WaitForYsqlBackendsCatalogVersion
++  // counts as behind the current catalog version, other than conn's own.
++  static Result<int64_t> CountLaggingBackends(
++      pgwrapper::PGConn& conn, const std::string& extra_filter) {
++    return conn.FetchRow<pgwrapper::PGUint64>(Format(
++        "SELECT count(*) FROM pg_stat_activity WHERE"
++        " backend_type != 'walsender' AND backend_type != 'yb-conn-mgr walsender'"
++        " AND backend_type != 'yb auto analyze backend'"
++        " AND backend_type != 'yb index backfill'"
++        " AND backend_type != 'yb matview refresh'"
++        " AND catalog_version < $0"
++        " AND datid = (SELECT oid FROM pg_database WHERE datname = current_database())"
++        " AND pid != pg_backend_pid()$1",
++        kCurrentCatalogVersionSql, extra_filter));
++  }
++
++  static std::string DumpBackends(pgwrapper::PGConn& conn) {
++    auto result = conn.FetchAllAsString(
++        "SELECT pid, backend_type, datname, state, catalog_version, query FROM pg_stat_activity",
++        " | ", "\n");
++    return result.ok() ? *result : result.status().ToString();
++  }
++
++  // Runs a DDL that increments the catalog version of conn's database.
++  static Status IncrementCatalogVersion(pgwrapper::PGConn& conn) {
++    const auto before = VERIFY_RESULT(pgwrapper::GetCatalogVersion(&conn));
++    RETURN_NOT_OK(conn.ExecuteFormat("ALTER TABLE t ADD COLUMN c$0 INT", before));
++    const auto after = VERIFY_RESULT(pgwrapper::GetCatalogVersion(&conn));
++    SCHECK_GT(after, before, IllegalState, "DDL did not increment the catalog version");
++    LOG(INFO) << "Catalog version incremented from " << before << " to " << after;
++    return Status::OK();
++  }
++
++  // Creates the cron database, the pg_cron extension and table t in it, and returns a connection.
++  Result<pgwrapper::PGConn> SetUpCronDatabase() {
++    auto conn = VERIFY_RESULT(cluster_->ConnectToDB());
++    RETURN_NOT_OK(conn.ExecuteFormat("CREATE DATABASE $0", kCronDbName));
++    auto cron_conn = VERIFY_RESULT(cluster_->ConnectToDB(kCronDbName));
++    RETURN_NOT_OK(cron_conn.Execute("CREATE EXTENSION pg_cron"));
++    RETURN_NOT_OK(cron_conn.Execute("CREATE TABLE t (k INT PRIMARY KEY)"));
++    return cron_conn;
++  }
++
++  // Holds client connections in every pg_stat slot used so far, so that a process starting now
++  // gets a slot that no client has used. This matters only on PG15 (2026.2 and older), where
++  // clients and background workers share pg_stat slots: there a job worker in a client's old slot
++  // would inher
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41217** (closed): [BACKPORT 2025.2][PLAT-23438,PLAT-20718,PLAT-20411,PLAT-23809] YBA: Consistent argv quoting and YSQL log redaction across node transports (@asc-073-yb)
-- **PR #41186** (closed): [BACKPORT 2026.2][#33803] CDC: Reset active_pid only if the destroyed VirtualWAL set it (#39526) (@Samrev)
-- **PR #41181** (2026-12-17): [BACKPORT 2025.2][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
-- **PR #41180** (2026-12-17): [BACKPORT 2026.1][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
-- **PR #41179** (2026-12-17): [BACKPORT 2026.2][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
-- **PR #41173** (2026-12-17): [BACKPORT 2025.2][#40767] DocDB: Don't start a failure-detector election right after voting for another candidate (#40769) (@amitanandaiyer)
+- **PR #41307** (2026-12-19): [BACKPORT 2025.2][#36450,#34820] YSQL: Fix CREATE INDEX wait for pg_cron processes (#40774) (@iSignal)
+- **PR #41306** (2026-12-19): [BACKPORT 2026.1][#36450,#34820] YSQL: Fix CREATE INDEX wait for pg_cron processes (#40774) (@iSignal)
+- **PR #41304** (closed): [#41303] DocDB: PgDistributedVectorIndexTest.CreateIndexWithLateTabletAcrossMasterRestarts/YbHnswHnswlibPackingV2 (@csi-fix)
+- **PR #41297** (closed): [#35203] DocDB: Remove database_oid from server-level metric labels (@neera-mital)
+- **PR #41287** (closed): [#41286] YSQL: Retry write-pipelining-aborted COPY batches in PgMiniTest.BulkCopyWithRestart (@csi-fix)
+- **PR #41272** (2026-12-18): [2026.2.0][DB-27360] Build: Update thirdparty to pick up OpenSSL 3.5.10 (@souravnewatia1603)
 
 ---
 
@@ -2471,50 +2731,37 @@ before the test create
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProt
+## X. [#40440] DocDB: Fix PgDistributedVectorIndexTest.CreateIndexAcrossMasterRestart/
 
 **RULE**:
-When implementing operations in `src/yb/integration-tests/async_writes-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/master/async_rpc_tasks.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `094b5787`: [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProtegeSyncWait startup election stalls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21760a95`: [#40440] DocDB: Fix PgDistributedVectorIndexTest.CreateIndexAcrossMasterRestart/YbHnswHnswlib. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/async_writes-test.cc`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/master/async_rpc_tasks.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-    // can briefly be empty. Wait for the single leader to settle. A leader that replaced another
-    // is not ready (as GetLeaderIdx requires) until the old leader's lease expires.
-          return tablets.size() == 1 && tablets[0]->IsLeaderAndReady();
-        MonoDelta(30s) * kTimeMultiplier + FLAGS_leader_lease_duration_ms * 1ms,
-        Format("Wait for a single ready leader for table $0", table_name)));
-  // Raise only once the leader exists; earlier it would delay a failed first election by 100
-  // heartbeat periods.
-  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
-  // Keep the leader while the followers are delayed. Raised only once the tablet has a leader, so a
-  // failed first election is not delayed by 100 heartbeat periods.
-  ASSERT_OK(cluster_->SetFlagOnTServers("leader_failure_max_missed_heartbeat_periods", "100"));
-  // Keep the paused followers from electing; a protege that lost an election rejects the stepdown.
-  // This skips failure-driven elections cluster-wide until the stepdown completes. Set only now:
-  // a raised leader_failure_max_missed_heartbeat_periods would also stall elections that fail
-  // while tablets are c
+      // The sys catalog write is expected to fail when the master is shutting down, in shell mode,
+      // no longer the ready leader, or has a new leader epoch; IsEpochValid checks all of these.
+      // The catalog reload resends AddTableToTablet for a PREPARING table.
+      // Release the table lock before IsEpochValid, which takes catalog manager and raft locks.
+      bool expected_failure = table_->LockForRead()->started_hiding_or_deleting();
+      if (!expected_failure) {
+        expected_failure = !master_->catalog_manager()->IsEpochValid(epoch()).ok();
+      }
+      (expected_failure ? LOG(WARNING) : LOG(DFATAL))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-DECLARE_bool(quick_leader_election_on_create);
-    // can briefly be empty. Wait for the single leader to settle.
-          return tablets.size() == 1;
-        30s, Format("Wait for a single leader for table $0", table_name)));
-  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
-    options->extra_tserver_flags.push_back("--leader_failure_max_missed_heartbeat_periods=100");
-    ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
-    // Speed up test start up.
-    ANNOTATE_UNPROTECTED_WRITE(FLAGS_quick_leader_election_on_create) = true;
+      auto started_hiding_or_deleting = table_->LockForRead()->started_hiding_or_deleting();
+      (started_hiding_or_deleting ? LOG(WARNING) : LOG(DFATAL))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `094b5787` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21760a95` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T01:37:44.088Z",
+  "last_updated": "2026-12-19T01:52:57.046Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -590,14 +590,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akhilaaa3-jev-omni",
-      "content_hash": "983046b4b28db50fb97387ca53793978947a5c78312d0bf8fbc28c602fbcb345",
-      "verified_at": "2026-12-13T13:32:55.834Z",
+      "content_hash": "cc0ca9bcd34e81fe86154cbba97b87bfd97e54fd671b9133527c9c1a0b9efb18",
+      "verified_at": "2026-12-19T01:52:41.409Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T13:32:55.834Z"
+      "last_updated": "2026-12-19T01:52:41.409Z"
     },
     "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B": {
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "3d49f4fd643d957131f5c9d84938860f936b38d498d6f7f940eb035716aba975",
-      "verified_at": "2026-12-17T19:30:18.053Z",
+      "content_hash": "832013a38565f5c56968a86a557c4a734ec39298f2a533da3bab6ae95b80140f",
+      "verified_at": "2026-12-19T01:52:57.045Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T19:30:18.053Z"
+      "last_updated": "2026-12-19T01:52:57.045Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
