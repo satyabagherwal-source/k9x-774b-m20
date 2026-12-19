@@ -965,8 +965,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
     "sourceVersion": "hf-meta-llama-llama-2-7b-chat-hf",
     "license": "Open-Source",
-    "contentHash": "3afe8bdc178c4bfa7ad80301e6551e157ec873d93261187ee60a32be8f0b467e",
-    "lastHarvestedAt": "2026-12-13T22:46:07.905Z",
+    "contentHash": "ddb7bb1136b44d9f45f544523b1e46d0502baeeeb93f2fc7b7a8fa7bb96b5fe6",
+    "lastHarvestedAt": "2026-12-19T12:51:23.648Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf"
   },
   "hf-meta-llama-llama-2-7b": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "edbde32c",
+    "sourceVersion": "9ad68ee6",
     "license": "NOASSERTION",
-    "contentHash": "df54205734cacd0753d8e7b74de83deb71ec6670d48a02b4938ed3b5bdf28f73",
-    "lastHarvestedAt": "2026-12-18T05:31:21.233Z",
+    "contentHash": "cbe3693140732340c97f34a5c8e45a2212ae40bdbc7a8f1e9cc13a8067b914c3",
+    "lastHarvestedAt": "2026-12-19T12:51:38.132Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -10683,10 +10683,10 @@
     "repository": "makecindy/cindy",
     "platform": "github",
     "sourceUrl": "https://github.com/makecindy/cindy",
-    "sourceVersion": "3cd7b22a",
+    "sourceVersion": "15ad14bd",
     "license": "Apache-2.0",
-    "contentHash": "990b9209c30461ba570d834264795823b74c16890bba9264e7c46d19f6042a8c",
-    "lastHarvestedAt": "2026-12-16T02:54:30.837Z",
+    "contentHash": "681208652c5c591c572383802ab1829dc55d1293336c6d75e7d750e1e1ee0fcd",
+    "lastHarvestedAt": "2026-12-19T12:51:32.176Z",
     "learningId": "learn-github-makecindy-cindy"
   },
   "fei2411-ds-bot": {
@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "3cbb85d1",
+    "sourceVersion": "b3909da5",
     "license": "MIT",
-    "contentHash": "03e1f67328b4c74c29829b3b4b8d3d7c1aecf35d0b913fa076b3b5bab8a2f71e",
-    "lastHarvestedAt": "2026-12-17T21:35:28.166Z",
+    "contentHash": "511689f161997ffbdf86d06e14c444f9ae785b2aec74cab90d596ec75174a5a8",
+    "lastHarvestedAt": "2026-12-19T12:51:26.371Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {

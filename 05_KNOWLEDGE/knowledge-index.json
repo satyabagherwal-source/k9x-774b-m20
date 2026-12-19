@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T12:32:23.400Z",
+  "last_updated": "2026-12-19T12:51:48.290Z",
   "total_verified_learnings": 9363,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38336,
+  "total_items": 38341,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113510,10 +113510,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-technical-construction-intelligence-makecindy-cindy-core-invaria.md",
       "title": "Technical Construction Intelligence: makecindy/cindy Core Invariants",
       "repository": "makecindy/cindy",
-      "source_version": "3cd7b22a",
-      "content_hash": "5ee3dafa6907cb06f9c9b7f0ce11150f702a3b38fdce0d076383c80941b6b17a",
+      "source_version": "15ad14bd",
+      "content_hash": "534dcbbec13df62dcc6b59183e182d21dafc2cc4b11cd90d4324cb01cb5ddd68",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T02:54:31.505Z"
+      "persisted_at": "2026-12-19T12:51:32.896Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy",
@@ -113522,10 +113522,10 @@
       "relative_path": "08_VERIFICATION/makecindy-cindy-verification-protocol-empirical-defect-shield-for-makecindy-cind.md",
       "title": "Verification Protocol: Empirical Defect Shield for makecindy/cindy",
       "repository": "makecindy/cindy",
-      "source_version": "3cd7b22a",
-      "content_hash": "47b343f2cde8bf0a926929bbd4c84dd1279cce9cd62f5ad85380b8a724c48609",
+      "source_version": "15ad14bd",
+      "content_hash": "465804632d0f6be10336b23d59c6f90e5085045588f1aee84c5109d57edf4a04",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T02:54:31.847Z"
+      "persisted_at": "2026-12-19T12:51:33.356Z"
     },
     "candidate_directive-react-align-the-file-browser-search-dialog-with-the-console-design-7570": {
       "item_id": "candidate_directive-react-align-the-file-browser-search-dialog-with-the-console-design-7570",
@@ -113583,9 +113583,9 @@
       "title": "Technical Construction Intelligence: makecindy-cindy-learnings Core Invariants",
       "repository": "makecindy-cindy-learnings",
       "source_version": "HEAD",
-      "content_hash": "d87f10cd5fb61abae0856da41ab1a4b0cd3aab1f826649adc3f6ed7b42dbfd49",
+      "content_hash": "8576f72e71ab2fbda30831a53978cab72c79e4a107475cdd910c8e15819148fb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T02:55:14.832Z"
+      "persisted_at": "2026-12-19T12:51:47.970Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy-learnings",
@@ -113595,9 +113595,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for makecindy-cindy-learnings",
       "repository": "makecindy-cindy-learnings",
       "source_version": "HEAD",
-      "content_hash": "126b0c14f12a80bc59a039fed288588c7b3fb3b08f567508cb46b548a6118ef0",
+      "content_hash": "55a53eacb45d2f86b7e289f1c55842b216df75e9c3a4157585d31a0e2fd34824",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T02:55:15.164Z"
+      "persisted_at": "2026-12-19T12:51:48.290Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria",
@@ -115022,10 +115022,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "repository": "weaviate/weaviate",
-      "source_version": "edbde32c",
-      "content_hash": "ab643366db0aaf4ab3bee7bb511696c48d159f1a89a4f88458e526b33522b11e",
+      "source_version": "9ad68ee6",
+      "content_hash": "c3e0b176c8398032f6b927fb664e9fa6f2b8d0b5eef86cc6504d3ce1b2d06b09",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T05:31:21.936Z"
+      "persisted_at": "2026-12-19T12:51:38.868Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate",
@@ -115034,10 +115034,10 @@
       "relative_path": "08_VERIFICATION/weaviate-weaviate-verification-protocol-empirical-defect-shield-for-weaviate-wea.md",
       "title": "Verification Protocol: Empirical Defect Shield for weaviate/weaviate",
       "repository": "weaviate/weaviate",
-      "source_version": "edbde32c",
-      "content_hash": "529bcc7f39c58bdec6eaed5013bae406c9c366e758102ca519b27946866945a8",
+      "source_version": "9ad68ee6",
+      "content_hash": "6d736ad8b01078054f7fe10e15cca375795e78d2b3e69e3e552aec245540a90c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:31:22.274Z"
+      "persisted_at": "2026-12-19T12:51:39.173Z"
     },
     "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants",
@@ -230900,7 +230900,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
       "source_version": "hf-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "3afe8bdc178c4bfa7ad80301e6551e157ec873d93261187ee60a32be8f0b467e",
+      "content_hash": "ddb7bb1136b44d9f45f544523b1e46d0502baeeeb93f2fc7b7a8fa7bb96b5fe6",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md",
       "promoted_rules": [],
@@ -230909,7 +230909,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T22:46:07.623Z",
+      "verified_at": "2026-12-19T12:51:23.110Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230926,9 +230926,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b-chat-hf Core Invariants",
       "repository": "meta-llama/Llama-2-7b-chat-hf",
       "source_version": "hf-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "5fc6471ead5c87a51b374adc9f5c9b2d4c5177ab3e281962b83c24282f3876d1",
+      "content_hash": "1e4db4daadc6a33b3efc2db6ab68b4fb3d9b167a069711fe9b40124106502b3c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T22:46:08.206Z"
+      "persisted_at": "2026-12-19T12:51:24.075Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan",
@@ -230950,9 +230950,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-chat-hf-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d9410f5b88b5702ebe4f3752b34e7311b7b626cbe8810d79878216e7b608788",
+      "content_hash": "f48b6025cce41296d09ed3419e6926fecb97b6a70fc1d3e9cfbcb3fe7179be55",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T22:46:22.783Z"
+      "persisted_at": "2026-12-19T12:51:45.741Z"
     },
     "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1": {
       "learning_id": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
@@ -277364,8 +277364,8 @@
       "slug": "weaviate-weaviate",
       "platform": "github",
       "source_url": "https://github.com/weaviate/weaviate",
-      "source_version": "edbde32c",
-      "content_hash": "df54205734cacd0753d8e7b74de83deb71ec6670d48a02b4938ed3b5bdf28f73",
+      "source_version": "9ad68ee6",
+      "content_hash": "cbe3693140732340c97f34a5c8e45a2212ae40bdbc7a8f1e9cc13a8067b914c3",
       "dossier_path": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "promoted_rules": [
@@ -277423,6 +277423,11 @@
           "number": 11568,
           "title": "build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11591,
+          "title": "Empirical Invariant Guard in index.go",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 11732,
@@ -277490,7 +277495,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T05:31:20.817Z",
+      "verified_at": "2026-12-19T12:51:37.657Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288953,8 +288958,8 @@
       "slug": "makecindy-cindy",
       "platform": "github",
       "source_url": "https://github.com/makecindy/cindy",
-      "source_version": "3cd7b22a",
-      "content_hash": "990b9209c30461ba570d834264795823b74c16890bba9264e7c46d19f6042a8c",
+      "source_version": "15ad14bd",
+      "content_hash": "681208652c5c591c572383802ab1829dc55d1293336c6d75e7d750e1e1ee0fcd",
       "dossier_path": "07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
       "promoted_rules": [
@@ -289002,6 +289007,11 @@
           "number": 14292,
           "title": "远端 Worker 会话消失后结束待回报快轮询",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14985,
+          "title": "加固伙伴数据库瘦身、热窗裁剪与云端历史翻页的数据安全",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289009,7 +289019,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T02:54:30.479Z",
+      "verified_at": "2026-12-19T12:51:31.741Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301818,13 +301828,13 @@
       "item_id": "candidate_directive-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LIEP-.md",
-      "title": "断点压缩存档失败后能重发，最近存档在路上时先用更早的记录",
-      "repository": "lioensky/VCPToolBox",
-      "source_version": "e933a45f",
-      "content_hash": "e768449f38da967fa094ec3569a092dc33d56e62edd4e2d11de7405e94b2e43f",
+      "relative_path": "11_INBOX/candidate-directives/CD-1U8P-.md",
+      "title": "加固伙伴数据库瘦身、热窗裁剪与云端历史翻页的数据安全",
+      "repository": "makecindy/cindy",
+      "source_version": "15ad14bd",
+      "content_hash": "b6592537cde80e3f78f6247867d7d131fa435488c6205830f5704c20c574d665",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T06:31:35.283Z"
+      "persisted_at": "2026-12-19T12:51:32.570Z"
     },
     "rule-9059": {
       "learning_id": "rule-9059",
@@ -409627,26 +409637,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11591,
       "title": "Empirical Invariant Guard in index.go",
-      "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "d48aa153",
+      "source_url": "https://github.com/weaviate/weaviate",
+      "source_version": "9ad68ee6",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T14:35:52.621Z"
+      "verified_at": "2026-12-19T12:51:37.657Z"
     },
     "candidate_directive-empirical-invariant-guard-in-index-go": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-index-go",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UP2S-empirical-invariant-guard-in-index-go.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1YTV-empirical-invariant-guard-in-index-go.md",
       "title": "Empirical Invariant Guard in index.go",
-      "repository": "projectdiscovery/nuclei",
-      "source_version": "d48aa153",
-      "content_hash": "f24282160d641dccde427f530206e010792685c717dd051b6c3ed6d4e5f6505b",
+      "repository": "weaviate/weaviate",
+      "source_version": "9ad68ee6",
+      "content_hash": "e67ca55f5411acd5747a7a92b6189da8e1b3b95ba15713c8c9526a933f2d570a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T14:35:53.336Z"
+      "persisted_at": "2026-12-19T12:51:38.516Z"
     },
     "rule-11592": {
       "learning_id": "rule-11592",
@@ -438660,8 +438670,8 @@
       "slug": "neuralnomadsai-codenomad",
       "platform": "github",
       "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-      "source_version": "3cbb85d1",
-      "content_hash": "03e1f67328b4c74c29829b3b4b8d3d7c1aecf35d0b913fa076b3b5bab8a2f71e",
+      "source_version": "b3909da5",
+      "content_hash": "511689f161997ffbdf86d06e14c444f9ae785b2aec74cab90d596ec75174a5a8",
       "dossier_path": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "promoted_rules": [
@@ -438704,6 +438714,11 @@
           "number": 14673,
           "title": "split settings/memory/review.rs into cohesive submodules",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14984,
+          "title": "resolve worktree node_modules in Android test and raise session-switch s",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -438711,7 +438726,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T21:35:27.677Z",
+      "verified_at": "2026-12-19T12:51:25.951Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -448508,10 +448523,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
       "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "2c332aa1",
-      "content_hash": "8a88fc7304173f0ed8f53936a0c4c7743b4513c12d3a72beb6477c081587b7b6",
+      "source_version": "b3909da5",
+      "content_hash": "34fcd1216f8dd99eca983f2afc486b521ee49c79e9057ca6b23f46b41d00efd5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T05:05:31.933Z"
+      "persisted_at": "2026-12-19T12:51:27.153Z"
     },
     "learn-github-addy0-com-free-open-technical-seo-crawler": {
       "learning_id": "learn-github-addy0-com-free-open-technical-seo-crawler",
@@ -448652,9 +448667,9 @@
       "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fe1521dee67711659d06f863c24c60263ce4281816fed15ecc9fbc02a5d6932",
+      "content_hash": "c05b4ec439755cd5cdb3d71f2521791aac5d74e78c1c8933adf4ad386d5b5fe9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T05:05:53.722Z"
+      "persisted_at": "2026-12-19T12:51:44.648Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn",
@@ -448664,9 +448679,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for neuralnomadsai-codenomad-learnings",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "8389da50e6e10a76e19ad2dee9dd53b446fd3128d98168c8adf98ee658e45298",
+      "content_hash": "dd6db2a5b7558605d7dfdb1ecf228d4fb7491cc4486460d56a63c74cceb54089",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T21:36:24.531Z"
+      "persisted_at": "2026-12-19T12:51:44.973Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "item_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
@@ -458475,10 +458490,10 @@
       "relative_path": "08_VERIFICATION/neuralnomadsai-codenomad-verification-protocol-empirical-defect-shield-for-neura.md",
       "title": "Verification Protocol: Empirical Defect Shield for NeuralNomadsAI/CodeNomad",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "3cbb85d1",
-      "content_hash": "ec0b96815ff03ad38da64d47ffebc5c2bfde953e8082400001a99f197038e9c1",
+      "source_version": "b3909da5",
+      "content_hash": "56417d1c7a4e4b5c7b54aa4c19562054e9bd0c78014b24b17ab3be83d877984a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T21:35:29.605Z"
+      "persisted_at": "2026-12-19T12:51:27.504Z"
     },
     "rule-12869": {
       "learning_id": "rule-12869",
@@ -538010,6 +538025,70 @@
       "content_hash": "d4e136a7060b0165697829c2dd8be0eb7eaf3af53b104de6ce66141ea4e45a55",
       "domain_letter": "K",
       "persisted_at": "2026-12-19T12:32:19.323Z"
+    },
+    "rule-14984": {
+      "learning_id": "rule-14984",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14984,
+      "title": "resolve worktree node_modules in Android test and raise session-switch s",
+      "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
+      "source_version": "b3909da5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T12:51:25.951Z"
+    },
+    "candidate_directive-resolve-worktree-node_modules-in-android-test-and-raise-session-switch-s": {
+      "item_id": "candidate_directive-resolve-worktree-node_modules-in-android-test-and-raise-session-switch-s",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1PRI-resolve-worktree-node_modules-in-android-test-and-raise-session-switch-s.md",
+      "title": "resolve worktree node_modules in Android test and raise session-switch s",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "b3909da5",
+      "content_hash": "0ab8bcc20830533fef094f7e3ed2f72363ac46928f564b8f231692483f67a285",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T12:51:26.767Z"
+    },
+    "rule-14985": {
+      "learning_id": "rule-14985",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14985,
+      "title": "加固伙伴数据库瘦身、热窗裁剪与云端历史翻页的数据安全",
+      "source_url": "https://github.com/makecindy/cindy",
+      "source_version": "15ad14bd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T12:51:31.741Z"
+    },
+    "candidate_directive-tests-resolve-worktree-node_modules-in-android-test-and-raise-session-switch-s": {
+      "item_id": "candidate_directive-tests-resolve-worktree-node_modules-in-android-test-and-raise-session-switch-s",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-238U-tests-resolve-worktree-node_modules-in-android-test-and-raise-session-switch-s.md",
+      "title": "tests): resolve worktree node_modules in Android test and raise session-switch s",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "96c06b926731dbf7c23f7397e213bc4032544215b60bb78f9461f599efecfe4c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T12:51:44.239Z"
+    },
+    "candidate_directive-local-db": {
+      "item_id": "candidate_directive-local-db",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-25RJ-local-db.md",
+      "title": "local-db): 加固伙伴数据库瘦身、热窗裁剪与云端历史翻页的数据安全",
+      "repository": "makecindy-cindy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a880f95db9703e62c4a01c49775426e5bf57ba191c66f87195b8c1389bf810f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T12:51:47.504Z"
     }
   },
   "ai-builder-brain": {

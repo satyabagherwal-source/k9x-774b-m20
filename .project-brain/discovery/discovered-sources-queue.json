@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T12:16:45.125Z",
+  "updated_at": "2026-12-19T12:51:46.835Z",
   "stats": {
-    "total_discovered": 20409,
-    "approved_pending_harvest": 19419,
+    "total_discovered": 20421,
+    "approved_pending_harvest": 19431,
     "harvested_count": 0,
     "rejected_count": 990,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19380,
+      "COMMUNITY_AND_EXPERT": 19392,
       "OFFICIAL_DOCUMENTATION": 595,
       "STANDARDS_AND_SPECIFICATIONS": 243,
       "ENGINEERING_BLOGS": 12,
@@ -442098,6 +442098,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
         "fileName": "topoteretes-cognee-learnings.md"
+      }
+    },
+    "SRC-16F82D05EAFA": {
+      "id": "SRC-16F82D05EAFA",
+      "url": "https://github.com/user-attachments/assets/e8e96713-6d99-4617-882d-bf72fb72c5e0",
+      "title": "https://github.com/user-attachments/assets/e8e96713-6d99-4617-882d-bf72fb72c5e0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:42.517Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-5C04F4942C45": {
+      "id": "SRC-5C04F4942C45",
+      "url": "https://github.com/user-attachments/assets/5dc9f0b9-d0b3-4e73-9de6-10ec3432bde0",
+      "title": "https://github.com/user-attachments/assets/5dc9f0b9-d0b3-4e73-9de6-10ec3432bde0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:42.729Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-F41369164423": {
+      "id": "SRC-F41369164423",
+      "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono%3Aital%2Cwght%400%2C100..800%3B1%2C100..800&display=swap",
+      "title": "https://fonts.googleapis.com/css2?family=JetBrains+Mono%3Aital%2Cwght%400%2C100..800%3B1%2C100..800&display=swap",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:42.910Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-8FB97D01F62F": {
+      "id": "SRC-8FB97D01F62F",
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbX2o-flEEny0FZhsfKu5WU4xD-Cw6nSHrV.woff2",
+      "title": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbX2o-flEEny0FZhsfKu5WU4xD-Cw6nSHrV.woff2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:43.103Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-03F409EFD3D7": {
+      "id": "SRC-03F409EFD3D7",
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbX2o-flEEny0FZhsfKu5WU4xD-CwenSHrV.woff2",
+      "title": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbX2o-flEEny0FZhsfKu5WU4xD-CwenSHrV.woff2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:43.269Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-8BC09CF41513": {
+      "id": "SRC-8BC09CF41513",
+      "url": "https://github.com/user-attachments/assets/68a1f5a5-5d08-41ce-8e40-931c994a4094",
+      "title": "https://github.com/user-attachments/assets/68a1f5a5-5d08-41ce-8e40-931c994a4094",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:43.432Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-553A44F12368": {
+      "id": "SRC-553A44F12368",
+      "url": "https://github.com/user-attachments/assets/d18debbd-10ed-4390-a5f0-c240a5fcd88e",
+      "title": "https://github.com/user-attachments/assets/d18debbd-10ed-4390-a5f0-c240a5fcd88e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:43.597Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-4C8BFA4D60C0": {
+      "id": "SRC-4C8BFA4D60C0",
+      "url": "https://github.com/user-attachments/assets/555376ce-c35d-4429-b4af-07a240a7ea7d",
+      "title": "https://github.com/user-attachments/assets/555376ce-c35d-4429-b4af-07a240a7ea7d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:43.762Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-C1EB188975BB": {
+      "id": "SRC-C1EB188975BB",
+      "url": "https://github.com/makecindy/cindy/blob/939357c2705ef0d3e19a0726ceb6b081fa6c7655/apps/desktop/src/main/companion-cloud/materialize.ts",
+      "title": "https://github.com/makecindy/cindy/blob/939357c2705ef0d3e19a0726ceb6b081fa6c7655/apps/desktop/src/main/companion-cloud/materialize.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:46.312Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
+        "fileName": "makecindy-cindy-learnings.md"
+      }
+    },
+    "SRC-7C7C6B3DF092": {
+      "id": "SRC-7C7C6B3DF092",
+      "url": "https://github.com/makecindy/cindy/blob/c23a7cfff936789c0d306d248832db82fa04fce1/apps/desktop/src/main/localDb/ipc/sessions.ts",
+      "title": "https://github.com/makecindy/cindy/blob/c23a7cfff936789c0d306d248832db82fa04fce1/apps/desktop/src/main/localDb/ipc/sessions.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:46.494Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
+        "fileName": "makecindy-cindy-learnings.md"
+      }
+    },
+    "SRC-7B857E1C5BA6": {
+      "id": "SRC-7B857E1C5BA6",
+      "url": "https://github.com/makecindy/cindy/blob/f8c82feaf59598b1c3f9fab4b2932370f22cc915/apps/desktop/src/main/localDb/worker/opHandlers/toolResultCompactionTx.ts",
+      "title": "https://github.com/makecindy/cindy/blob/f8c82feaf59598b1c3f9fab4b2932370f22cc915/apps/desktop/src/main/localDb/worker/opHandlers/toolResultCompactionTx.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:46.664Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
+        "fileName": "makecindy-cindy-learnings.md"
+      }
+    },
+    "SRC-D26E72D85DBE": {
+      "id": "SRC-D26E72D85DBE",
+      "url": "https://github.com/makecindy/cindy/blob/f8c82feaf59598b1c3f9fab4b2932370f22cc915/apps/desktop/src/main/localDb/dbSlimmingMaintenance.ts",
+      "title": "https://github.com/makecindy/cindy/blob/f8c82feaf59598b1c3f9fab4b2932370f22cc915/apps/desktop/src/main/localDb/dbSlimmingMaintenance.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T12:51:46.835Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
+        "fileName": "makecindy-cindy-learnings.md"
       }
     }
   }

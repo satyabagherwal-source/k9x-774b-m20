@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T12:32:10.492Z",
-  "total_cycles_completed": 19110,
-  "total_learnings_persisted": 19110,
-  "total_rules_promoted": 16208,
+  "last_updated": "2026-12-19T12:51:38.139Z",
+  "total_cycles_completed": 19114,
+  "total_learnings_persisted": 19114,
+  "total_rules_promoted": 16211,
   "history": [
-    {
-      "timestamp": "2026-12-18T20:07:00.243Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T20:17:28.457Z",
-      "repository": "BAAI/bge-small-en-v1.5",
-      "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T20:17:30.885Z",
-      "repository": "kubearmor/KubeArmor",
-      "learningId": "learn-github-kubearmor-kubearmor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T20:17:37.791Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T20:17:40.653Z",
       "repository": "tailscale/tailscale",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-19T12:32:10.492Z",
       "repository": "indexable-inc/blaze",
       "learningId": "learn-github-indexable-inc-blaze",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T12:51:23.664Z",
+      "repository": "meta-llama/Llama-2-7b-chat-hf",
+      "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T12:51:26.379Z",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "learningId": "learn-github-neuralnomadsai-codenomad",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T12:51:32.184Z",
+      "repository": "makecindy/cindy",
+      "learningId": "learn-github-makecindy-cindy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T12:51:38.139Z",
+      "repository": "weaviate/weaviate",
+      "learningId": "learn-github-weaviate-weaviate",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

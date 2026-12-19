@@ -20369,3 +20369,7 @@ Every entry in this ledger must capture:
 | `learn-dom-k-49550fa4` | `project://el4cteo-fast-anything` | `54f0e8df` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md` | 2026-12-19T12:16:38.828Z |
 | `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-19T12:32:06.982Z |
 | `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `feca6104` | Multi-dimensional audit evidence | 2026-12-19T12:32:10.481Z |
+| `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-19T12:51:23.648Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `b3909da5` | Multi-dimensional audit evidence | 2026-12-19T12:51:26.371Z |
+| `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `15ad14bd` | Multi-dimensional audit evidence | 2026-12-19T12:51:32.176Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `9ad68ee6` | Multi-dimensional audit evidence | 2026-12-19T12:51:38.132Z |

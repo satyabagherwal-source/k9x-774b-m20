@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T02:55:14.268Z",
+  "timestamp": "2026-12-19T12:51:47.297Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-makecindy-cindy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [makecindy-cindy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T02:55:14.268Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T12:51:47.297Z`  
 > **Learning ID**: `LEARN-EVO-makecindy-cindy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/makecindy-cindy-learnings.md`  
 > **Source**: github ([https://github.com/makecindy/cindy](https://github.com/makecindy/cindy))  
-> **Source Version**: `3cd7b22a`  
+> **Source Version**: `15ad14bd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T02:54:29.178Z  
+> **Timestamp**: 2026-12-19T12:51:30.373Z  
 > **Learning ID**: `learn-github-makecindy-cindy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/makecindy-cindy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/makecindy/cindy](https://github.com/makecindy/cindy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:54:29.172Z  
+> **Harvest Timestamp**: 2026-12-19T12:51:30.367Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11242 stars
+- **Stars / Engagement**: 11322 stars
 
 ---
 
@@ -517,6 +517,7 @@ print("wrote background.pdf")
 ```
 import { mountPage, AppFrame } from '../../ui-page/harness';
 import { CCAgentSidebarUpper } from '../../../src/renderer/features/cc-agent/CCAgentSidebarUpper';
+import { SessionNotificationProvider } from '../../../src/renderer/features/cc-agent/SessionNotificationProvider';
 import { WorktreeProvider } from '../../../src/renderer/contexts/WorktreeContext';
 import { setDataOwnerGeneration } from '../../../src/renderer/contexts/dataOwnerGeneration';
 import { ConversationSearchProvider } from '../../../src/renderer/features/cc-agent/sidebar/conversationSearchContext';
@@ -550,7 +551,7 @@ void mountPage({ route: '/cc-agent', host: (ctx) => {
     agentIsland: {onChanged:sub,getState:async()=>({activities:[]})},
     logToMain: noop,
   };
-}, render: () => <WorktreeProvider><ConversationSearchProvider><AppFrame sidebar={<CCAgentSidebarUpper />} sidebarWidth={400}><div>Issue 16627 synthetic fixture</div></AppFrame></ConversationSearchProvider></WorktreeProvider> });
+}, render: () => <WorktreeProvider><ConversationSearchProvider><SessionNotificationProvider><AppFrame sidebar={<CCAgentSidebarUpper />} sidebarWidth={400}><div>Issue 16627 synthetic fixture</div></AppFrame></SessionNotificationProvider></ConversationSearchProvider></WorktreeProvider> });
 
 ```
 
@@ -772,16 +773,15 @@ export const useCodexAuth = () => ({ state: { kind: 'unauthenticated' }, recover
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20689** (2026-12-15): **Windows 0.1.184 远程桌面守护进程的计划任务 cindycn-remote-daemon 会弹出终端窗口**
-  *Symptoms*: **提交人**: O2 **客户端版本**: 0.1.184  ---  ## 现象  Windows 端更新到 Cindy 0.1.184 后，远程桌面/远程控制守护进程对应的计划任务 `cindycn-remote-daemon` 会弹出一个终端窗口（可见控制台窗口）。由于该任务带登录触发器，此后每次登录 Windows 都会弹出一次；关闭这个窗口会导致守护进程退出、远程控制/远程桌面断开。  ## 原因（根据 0.1.184 安装包核对）  - Windows 端注册的计划任务动作是直接用控制台子系统的 `node.exe` 启动守护进程 supervisor：`node.exe "<state 目录>\supervisor.mjs" supervise --root "<daemon root>"`。 - 该任务以当前用户 `Interactive` 登录类型注册（远程桌面需要访问当前桌面会话，这一点是必要的），触发器为 AtLogOn，且注册脚本在 `Register-ScheduledTask -Force` 之后立即执行 `Start-ScheduledTask`。 - 交互式任务计划程序启动控制台程序时必然会分配一个控制台窗口。守护进程内部派生的子进程设置了 `windowsHide: true`，但最外层的 supervisor 进程本身没有隐藏启动包装。 - 更新过程中守护进程被重新注册/启动，因此更新后开始出现该窗口。  ## 期望  Windows 端保持交互式会话以支持远程桌面，但守护进程启动时不显示任何终端窗口。例如改用 Windows GUI 子系统（windows-subsystem）的启动器来拉起 supervisor，或通过隐藏窗口的包装方式启动；并确保任务停止时子进程一并退出。 --- ## 提交时的任务环境  仅代表提交时快照,不一定是故障环境。OS 来自提交客户端本机,不含 SSH 远端主机;Harness / 模型来自当前任务。与运行环境无关的反馈可忽略本段。 **版本区域**: CN **OS**: macOS arm64 (26.5.1 · Darwin 25.5.0) **Harness**: Claude Code **Model ID**: ` deepseek/deepseek-v4-flash ` **界面语言**: zh-CN
+- **Issue #22389** (2026-12-19): **bug: [Desktop] 伙伴跨设备接管后，已清空的对话和图片重新出现**
+  *Symptoms*: ## 问题描述  同账号的测试伙伴从 Windows 切到 Linux，在 Linux 主力上执行 `/clear` 后，客户端显示「历史内容已清除」。清空后继续对话正常，但把伙伴主力切回 Windows 时，清空前的文字和图片重新出现在历史中。  ## 环境  - Windows 11 x64 测试包，PR #22342，head `939357c2705ef0d3e19a0726ceb6b081fa6c7655`。 - Ubuntu 24.04 x64，Cindy `0.1.182`，作为另一台真实设备。两端属于同账号。使用仅含测试文本和合成 PNG 的独立测试伙伴，云端同步开启。 - 这是新旧客户端混合版本的实际复现。尚未比对同版本双端或基线，暂不能归因于本 PR。  ## 复现步骤  1. 在 Windows 创建测试伙伴，发送一轮纯文字和一轮带 PNG 的消息，等待两轮回复。 2. 把伙伴的主力电脑切到 Linux。通过 Windows 端打开这个远程伙伴，确认原有消息和 PNG 可查看；再发一轮新的文字并确认 Linux 主力回复。 3. 在远程伙伴输入框执行 `/clear`，确认界面显示「历史内容已清除」，旧记录从列表消失。再发一轮新的消息并确认回复。 4. 把同一个伙伴切回 Windows，重新查看本机对话并只读检查测试库。  ## 实际与期望  - 实际：清空前的两轮 Windows 消息、图片和一轮 Linux 消息都重新显示。Windows 测试库中该伙伴的会话 `sessions.cleared_at` 为 `NULL`。清空前 Linux 的用户消息和回复以 `cloud-history:` 客户端 ID 写回本地；清空后的新对话也正常保留。 - 期望：切换主力后仍遵循最近一次清空的边界。清空前的文字和附件不应重新出现在同一伙伴的历史，清空后的新对话应完整保留。  ## 定位与验收建议  [materialize.ts 的历史导入](https://github.com/makecindy/cindy/blob/939357c2705ef0d3e19a0726ceb6b081fa6c7655/apps/desktop/src/main/companion-cloud/materialize.ts#L557-L615) 会读取目标机本地的 `sessionClearedAt`。建议排查跨设备交接时清空边界是否随伙伴迁移，以及历史回补会不会在边界同步前开始。同一设备清空与提交竞态另见 #22386，本条的清空已完成，问题在切回另一设备后出现。
   **Post-Mortem & Fix Analysis**:
-  > 感谢你反馈这个问题，也谢谢你提供的详细线索！  本轮在独立 Windows 测试客户端（`d0038a7b51aec24e717990218d831c635a79ecb8`，早于相关修复）通过「允许远程桌面」真实入口复现：计划任务直接执行 `node.exe`，弹出打印 `started` 的终端。测试后已关闭该开关，核对新增任务、子进程和终端均已退出。  对应修复已通过 [#20320](https://github.com/makecindy/cindy/pull/20320) 合并：保留 Interactive 会话，改用 GUI 子系统启动器隐藏启动 supervisor，并用 Job Object 约束子进程；已有任务只迁移动作，不主动中断现有连接。后续 [#20545](https://github.com/makecindy/cindy/pull/20545) 补齐迁移失败的分类及授权内重试。已核对当前主干仍使用该启动器，以及修复 PR 记录的真实 Windows 调度、无窗口和停止回收验证。本轮没有切换到修复后的包，也没有操作正式版守护任务。  `0.1.184` 的版本提交早于上述修复；这里不将合并等同于已发布。修复将随包含这些提交的新版本提供，这个 Issue 先关闭。已经打开的旧窗口会保留到原任务自然结束，新动作在下次任务启动时生效。  更新后如果仍遇到相同问题，欢迎重新打开这个 Issue，或新建 Issue 并关联这里，并附客户端版本、复现步骤和脱敏日志，我们会继续跟进。感谢支持！
+  > **判断** 跨设备接管应延续同一伙伴最近一次清空后的历史范围。现有复现已确认，切回 Windows 后，本机原有记录和从云端重新导入的旧消息都会出现。最值得排查的是接管端为何没有生效的清空边界。当前只有混合版本的运行证据，尚不能认定是 #22342 引入的回归。  **行动** 建议由伙伴云同步开发接续 #22342 的历史导入工作，用两端相同的候选构建复跑原步骤，并保留 Windows 11 x64 测试包 `939357c270` 与 Ubuntu 24.04 x64 `0.1.182` 的混版对照。保持云同步开启，仍从 Windows 远程操作 Linux 主力执行 `/clear`，确认清空后的新问答完成，再切回 Windows。  请为同一次交接留下按时间排列的边界记录。用伙伴云端身份和房间 ID 对应两端各自的主会话，只读核对 Linux 清空后的 `sessions.cleared_at`、交接时发出及收到的边界、Windows 确定主会话后首次导入前及导入完成后的 `cleared_at`。交接数据若没有现成观测点，由开发在测试构建补充字段是否存在及其时间值，无需采集消息正文或图片。  - 若 Linux 已记录边界而交接未携带，补齐同一伙伴清空边界的同步。若 Windows 已收到，检查是否应用到正确的主会话，并确保首次展示和回补前已生效，且不会覆盖本机更新的清空时间。 - 仅当 Linux 清空后也没有持久化边界时，先查远程 `/clear` 的提交路径。若仅混版失败，记录旧端缺失的交接信息，明确兼容范围。  **验收** 切回 Windows 后首次打开、重新打开和上翻历史，清空前的 Windows 文字、PNG 及 Linux 问答均不再出现，清空后的新消息和回复完整且不重复。只拦截云端写入不足以通过验收，因为 Windows 原有记录也受本机会话边界控制。  **依据** 在 `c23a7cfff9` 主干静态核查中，[清空操作](https://github.com/makecindy/cindy/blob/c23a7cfff936789c0d306d248832db82fa04fce1/apps/desktop/src/main/localDb/ipc/sessions.ts#L957-L984)更新本机会话，[本地历史读取](htt
 
-- **Issue #20555** (2026-12-15): **iPhone Duo 内屏分屏状态下唤起键盘时输入框未正确抬起**
-  *Symptoms*: **提交人**: Sunbelife **客户端版本**: 0.1.180  ---  ### 问题描述 在 iPhone Duo 展开内屏并处于分屏状态使用 Cindy 时，点击输入框唤起系统键盘后，输入框没有正确随键盘向上抬起，导致输入区域位置异常或被遮挡。  ### 复现步骤 1. 在 iPhone Duo 展开内屏，将 Cindy 以分屏状态打开。 2. 在对话界面点击消息输入框唤起系统键盘。 3. 观察输入框是否随键盘正常抬起。  ### 期望行为 在 iPhone Duo 内屏分屏状态下唤起系统键盘时，消息输入框应正确随键盘高度向上抬起，保证完整可见并可正常输入。  ### 故障环境 - **设备与运行模式**：iPhone Duo（展开内屏、分屏状态） --- ## 提交时的任务环境  仅代表提交时快照,不一定是故障环境。OS 来自提交客户端本机,不含 SSH 远端主机;Harness / 模型来自当前任务。与运行环境无关的反馈可忽略本段。 **OS**: macOS arm64 (27.3.0 · Darwin 27.3.0) **Harness**: ACP **Model ID**: ` gemini-4-neon ` **界面语言**: zh-CN
+- **Issue #22373** (2026-12-19): **bug: [Desktop] 离线数据库瘦身一次载入全部旧工具结果，内存不足时维护进程退出**
+  *Symptoms*: ## 问题描述 离线瘦身的 `compactOfflineBotHistoryAndTranscripts` 对全部符合条件的旧 `tool_result` 一次调用 `.all()` 并把原始内容放进 JavaScript 数组。峰值堆内存随符合条件的原始输出总大小增长。  ## 环境 Cindy 主干 `9da1a945f4c310d0ebce9ceb448c134e829537b3`，Windows x64，Node 22.23.5。隔离测试子进程的 V8 old space 限制为 160 MiB，用于受控验证，不代表正式版默认上限。  ## 复现步骤 1. 在合成 SQLite 库中建一条活跃伙伴会话，写入 `context_rebuild`，在边界前写入 4,096 条各约 48 KiB 的未压缩工具结果（合计约 192 MiB）。 2. 运行生产离线压缩函数，配置与应用一致的 8 KiB 最小输出大小。 3. 对照只插入数据不触发压缩，以及仅压缩 1,024 条（约 48 MiB）。  ## 实际结果 4,096 条样本在压缩阶段触发 `Reached heap limit / JavaScript heap out of memory`，子进程退出码 134。相同数据仅写库时退出正常，1,024 条样本也全部压缩成功。未在正版日用库或默认内存上限下触发崩溃。  ## 期望与验收 离线瘦身按有界批次读取和压缩。缓冲区大小不随所有匹配结果的总字节数增长。在同样的受限堆和全量样本下能完成压缩，并保留可见对话及原有维护恢复机制。  ## 代码与关联 `apps/desktop/src/main/localDb/worker/opHandlers/toolResultCompactionTx.ts` 的 `compactOfflineBotHistoryAndTranscripts`，引入自 #22158。候选修复 #22342 尚未合入。
   **Post-Mortem & Fix Analysis**:
-  > 感谢你反馈这个问题，也谢谢你提供的线索！  相关修复已通过 [PR #20591](https://github.com/makecindy/cindy/pull/20591) 合并：修正了分屏下键盘屏幕坐标被误判为离屏的问题，让普通输入框与停靠输入框都能使用窗口内的实际键盘遮挡高度，并跟随后续高度变化。定向回归测试和当前修复版本的 CI 已通过。  修复将随包含该改动的新版本发布，这个 Issue 已随 PR 合并自动关闭。更新后如果仍遇到相同问题，欢迎重新打开这个 Issue，或新建 Issue 并关联这里。届时请附上客户端版本、复现步骤及相关日志，我们会继续跟进。感谢支持！
-  > **判断**：iPhone Duo 内屏分屏时输入框不随键盘抬起，这个问题已经有了针对性修复。#20591 已合并并关闭本 Issue，当前 main（`3cd7b22`）中可以看到这处改动。完整修复要靠原生和 JS 两部分改动一起生效，目前还缺带有这两部分的 iOS 构建上的真机验收。#20552 是同一提交人、同一版本、同一复现步骤的重复报告，仍处于打开状态。  **行动**：建议由修复作者 @xuzini-xzn 和移动端 QA 一起，确认测试构建同时带有 #18537（iOS 原生窗口内键盘遮挡测量，会改变原生指纹，需要新原生包）和 #20591（JS 判定修复），再到 iPhone Duo 展开内屏的左右分屏下验收：  - 分别进入普通任务、新建任务页、伙伴/群聊，点输入框唤起键盘：输入区完整可见，可以正常输入； - 切换输入法或表情键盘，让键盘高度变化：输入框跟着窗口内的实际遮挡移动； - 收起键盘：输入框回到原位，不留空白，也不再被抬起。  请在 #20552 记下构建号、分屏位置和结果。全部通过后关闭 #20552，标为重复单，并注明从哪个版本开始包含完整修复。  **仅当完整修复构建上仍能复现时**：由移动端开发确认，或补一个最小诊断点，记录同一次键盘弹出时的窗口尺寸、键盘帧（`screenY`/`height`/`width`）、`keyboardOverlap` 和输入框最终位置，不需要会话正文。`keyboardOverlap` 没有上报或数值不对，就查原生窗口测量；数值正确但输入框没抬起，就查对应页面的避让计算。  **技术依据**  - #18537 通过 `UIKeyboardLayoutGuide` 提供窗口内的实际键盘遮挡 `keyboardOverlap`。#20591 修的是它遗漏的一种情况：分屏时键盘通知里的 `screenY` 可能大于窗口高度，原来的 `isOffscreenOrEmptyKeyboardFrame` 在读取遮挡值之前就把键盘判成离屏、返回 0，`keyboardDidShow` 还会清掉后续更新要用的键盘帧。 - 现在 main 上的 `apps/mobile/src/session/keyboardOverlap.ts` 只在 `windowOverlap === undefined` 时才按屏幕坐标判
+  > **判断** 离线数据库瘦身需要控制同时载入内存的旧工具输出量，避免大库在维护过程中因堆内存耗尽而退出。本单已按 `not_planned` 关闭，暂无评论说明关闭原因。仍开放的 #22342 已提出针对这一读取路径的分批修复，建议在该 PR 接续验收。  **行动** 建议由 #22342 作者在包含候选修复的 Windows x64 构建上补充受限堆回归，并在 PR 记录测试提交、峰值堆内存、实际压缩行数和子进程退出码。  - 沿用 Node 22.23.5、160 MiB V8 old space 和 8 KiB 压缩阈值。在独立 SQLite 库的活跃伙伴会话中，于最新 `context_rebuild` 前放入 4,096 条各约 48 KiB 的普通未压缩工具结果，以 1,024 条样本作对照，运行生产离线压缩函数。 - 全量样本应正常退出，读回确认 4,096 条候选均已压缩，无跨批遗漏，峰值堆内存不再随全部原文总量同比增长。可见问答及边界后的工具结果保持原样，同时跑通 `dbSlimmingMaintenance.test.ts` 中已有的中断恢复与回滚用例。 - 仅当分批后仍出现内存耗尽或峰值随总量显著增长时，再比较各批读取、写回后的堆占用，检查是否仍持有前批正文。  **依据与证据边界**  主干 `f8c82fea` 的[离线压缩实现](https://github.com/makecindy/cindy/blob/f8c82feaf59598b1c3f9fab4b2932370f22cc915/apps/desktop/src/main/localDb/worker/opHandlers/toolResultCompactionTx.ts#L300-L325) 使用 `.all()` 取得所有候选的 `rowid` 和完整 `content`，随后才逐行写回。[维护入口](https://github.com/makecindy/cindy/blob/f8c82feaf59598b1c3f9fab4b2932370f22cc915/apps/desktop/src/main/localDb/dbSlimmingMaintenance.ts#L947-L963) 在工作副本上调用该函数，之后才执行 `VACUUM INTO`。#22342 描述
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -798,1327 +798,1982 @@ export const useCodexAuth = () => ({ state: { kind: 'unauthenticated' }, recover
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9bf83f57` (2026-12-16)
-**Commit Message**: fix(orca): 远端 Worker 会话消失后结束待回报快轮询 (#20718)
+### Incident Patch 1: `c43f18df` (2026-12-19)
+**Commit Message**: fix(local-db): 加固伙伴数据库瘦身、热窗裁剪与云端历史翻页的数据安全 (#22342)
 
-Only settle a matching projection failure through the existing terminal report flow. Keep unknown handoffs durable until the Lead receipt can be reconciled.
+* fix(local-db): harden companion DB slimming, hot-window pruning, and cloud scrollback data safety
 
-Assisted-by: Cindy (https://cindy.app)
+Addresses legacy user data safety, stability, and cross-phase integration gaps across the companion/group local DB optimization suite:
 
-Signed-off-by: DavidShen <[REDACTED_EMAIL]>
+- Protect active-session rich media/card tool_result payloads via 8KB threshold and card projection, stream-batch offline compaction to prevent large-DB OOM, persist resumable active-prefix compaction cursors past 25k rows, and wire auxiliary reclaimable counts into DB slimming scan/schedule/UI.
+- Harden hot-window pruning: restrict Gate 1 to context_rebuild, count true visible messages in Gate 2, preserve active dm-thread anchors, local attachments, cindy-media://blobs/, xdt-file://, and media_refs-linked rows, and align predicates/+id tie-breakers with 0182 partial indexes.
+- Respect cleared_at and avoid unnecessary context rebuilds on disable-sync rehydration, filter locally rewound/tombstoned rows from transcript pages, merge cloud scrollback chronologically alongside preserved local rows, trigger cloud backfill across localPrunedBefore, reset on /clear, add cloud-history search-jump fallback, 
 
-**File**: `apps/desktop/src/main/maker-ipc/__tests__/orcaRemoteWorkerRuntime.test.ts` (modified, +116/-0)
+**File**: `apps/desktop/src/main/companion-cloud/__tests__/hotWindowPrune.test.ts` (modified, +191/-6)
 ```diff
-@@ -1135,6 +1135,122 @@ describe('orca remote worker runtime', () => {
+@@ -76,6 +76,14 @@ function createPruneSchemaDb(): Database.Database {
+       ref_id TEXT NOT NULL,
+       created_at INTEGER NOT NULL
+     );
++    CREATE TABLE bot_session_links (
++      id TEXT PRIMARY KEY,
++      session_id TEXT NOT NULL,
++      bot_id TEXT NOT NULL,
++      role TEXT NOT NULL,
++      route_key TEXT,
++      archived_at INTEGER
++    );
+   `);
+   installDeletedTaskVectorCleanup(db);
+   return db;
+@@ -265,6 +273,7 @@ describe('runPruneCompanionHotWindow', () => {
+       createdAt: 67 * DAY_MS,
      });
-   });
+     seedMessage(db, { id: 'keep-empty', sessionId: 's1', role: 'assistant', content: '', createdAt: 68 * DAY_MS });
++    seedMessage(db, { id: 'keep-media-ref', clientId: 'cid-keep-media-ref', sessionId: 's1', role: 'user', content: 'message with media ref', createdAt: 69 * DAY_MS });
+     seedMessage(db, { id: 'del-at-mirror-a', sessionId: 's1', role: 'assistant', content: 'at mirror cursor a', createdAt: mirrorAt });
+     seedMessage(db, { id: 'keep-at-mirror-z', sessionId: 's1', role: 'assistant', content: 'past mirror cursor z', createdAt: mirrorAt });
+     seedMessage(db, { id: 'keep-post-mirror', sessionId: 's1', role: 'user', content: 'after mirror cursor', createdAt: 110 * DAY_MS });
+@@ -284,8 +293,8 @@ describe('runPruneCompanionHotWindow', () => {
+     const keepJobInfo = db.prepare("INSERT INTO embedding_jobs (source, source_id) VALUES ('chat', 'pre-since')").run();
+     db.prepare("INSERT INTO chat_messages_vec_v1 (rowid, embedding) VALUES (?, X'02')").run(Number(keepJobInfo.lastInsertRowid));
  
-+  it.each([1, 2])('retires a restored report when projection %i confirms its session is gone', async missingAt => {
-+    const { runtime, deps, invoke, state } = setup({
-+      receipts: { a: 'accepted' }, assistant: { id: 'reply-a', content: 'Unverified candidate' },
-+    });
-+    runtime.stop();
-+    const original = invoke.getMockImplementation()!;
-+    let projections = 0;
-+    invoke.mockImplementation(async (device, channel, args) => {
-+      if (channel === 'maker:list-active') return { sessions: [] };
-+      if (channel === 'maker:input:get-projection' && ++projections === missingAt) {
-+        throw new Error('[NOT_FOUND] Session remote-1 not found');
-+      }
-+      return original(device, channel, args);
-+    });
-+    const restored = createOrcaRemoteWorkerRuntime(deps);
-+    restored.track({ ...ref, pendingReport: { clientIds: ['a'], baselineMessageId: null } });
-+    const scheduled = vi.mocked(deps.setTimeout).mock.lastCall!;
-+    expect(scheduled[1]).toBe(2_000);
-+    scheduled[0]();
-+    await new Promise<void>(resolve => setImmediate(resolve));
-+    expect(deps.setTimeout).toHaveBeenLastCalledWith(expect.any(Function), 15_000);
-+    expect(deps.onTurnEnded).toHaveBeenCalledExactlyOnceWith('proxy-1', {
-+      status: 'error', finalText: '', diagnostic: expect.stringContaining('无法确认'),
-+    });
-+    expect(deps.onTurnReport).toHaveBeenCalledWith({ proxySessionId: 'proxy-1', inputClientIds: ['a'] });
-+    expect(deps.saveReport).toHaveBeenCalledExactlyOnceWith('worker-1', null, undefined);
-+    expect(restored.hasPendingReport('proxy-1')).toBe(false);
-+    expect(restored.isRemote('proxy-1')).toBe(true);
-+    await restored.pollNow();
-+    restored.stop();
-+    const restarted = createOrcaRemoteWorkerRuntime(deps);
-+    restarted.track({ ...ref, pendingReport: vi.mocked(deps.saveReport).mock.lastCall![1] });
-+    await restarted.pollNow();
-+    expect(restarted.hasPendingReport('proxy-1')).toBe(false);
-+    expect(projections).toBe(missingAt);
-+    expect(deps.onTurnEnded).toHaveBeenCalledOnce();
-+    expect(deps.log.warn).not.toHaveBeenCalled();
-+    expect(state.enqueued).toHaveLength(0);
-+    restarted.stop();
-+  });
-+
-+  it('keeps a matching history error retryable while a missing peer on the same device settles', async () => {
-+    const { runtime, deps, invoke, state } = setup({ receipts: { a: 'accepted' } });
-+    const pendingReport = { clientIds: ['a'], baselineMessageId: null };
-+    runtime.untrack('proxy-1');
-+    runtime.track({ ...ref, pendingReport });
-+    runtime.track({ ...ref, workerId: 'worker-2', proxySessionId: 'proxy-2', remoteSessionId: 'remote-2', pendingReport });
-+    const original = invoke.getMockImplementation()!;
-+    invoke.mockImplementation(async (device, channel, args) => {
-+      if (channel === 'maker:input:get-projection' && args[0] === 'remote-1') {
-+        throw new Error('[NOT_FOUND] Session remote-1 not found');
-+      }
-+      if (channel === 'local-db:history:messages') throw new Error('[NOT_FOUND] Session remote-2 not found');
-+      return original(device, channel, args);
-+    });
-+    await runtime.pollNow();
-+    expect(deps.onTurnEnded).toHaveBeenCalledExactlyOnceWith('proxy-1', expect.objectContaining({ status: 'error' }));
-+    expect(runtime.hasPendingReport('proxy-2')).toBe(true);
-+    expect(runtime.isReachable('proxy-2')).toBe(true);
-+    invoke.mockImplementation(original);
-+    state.assistant = { id: 'reply', content: 'Recovered' };
-+    await runtime.pollNow();
-+    expect(deps.onTurnEnded).toHaveBeenLastCalledWith('proxy-2', { status: 'done', finalText: 'Recovered' });
-+    expect(runtime.hasPendingReport('proxy-2')).toBe(false);
-+  });
-+
-+  it.each([
-+    '[NOT_FOUND] Session other not found',
-+    '[NOT_FOUND] Session does not exist',
-+    '[NOT_FOUND] Channel maker:input:get-projection not found',
-+    '[PERMISSION_DENIED] Session remote-1 not found',
-+    '[INTERNAL] Session remote-1 not found',
-+    '[DEVICE_OFFLINE] target offline',
-+  ])('keeps the pending input and recovers after a projection error: %s', async message => {
-+    const { runtime, deps, invoke, state } = setup();
-+    await runtime.dispatch({ proxySessionId: 'proxy-1', rawContent: 'A', clientId: 'a' });
-+    invoke.mockResolvedValueOnce({ sessions: [] }).mockRejectedValueOnce(new Error(message));
-+    await runtime.pollNow();
-+    expect(runtime.hasPendingReport('proxy-1')).toBe(true);
-+    expect(deps.onTurnEnded).not.toHaveBeenCalled();
-+    state.receipts.a = 'accepted';
-+    state.assistant = { id: 'reply', content: 'Recovered' };
-+    await runtime.pollNow();
-+    expect(deps.onTurnEnded).toHaveBeenCalledExactlyOnceWith('proxy-1', { status: 'done', finalText: 'Recovered' });
-+    expect(state.enqueued).toHaveLength(1);
-+  });
-+
-+  it.each(['dispatch', 'owner', 'target', 'handoff'])('ignores a late missing session after a change of %s', async change => {
-+    const { ru
-```
-
-**File**: `apps/desktop/src/main/maker-ipc/__tests__/orcaRemoteWorkers.test.ts` (modified, +33/-0)
-```diff
-@@ -992,6 +992,39 @@ describe('wrapTeamDeps', () => {
-     } finally { restoreRunning(); h.workers.stop(); }
-   });
+-    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-1', 'h1', 'message', 'del-user', 1)").run();
+-    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-2', 'h2', 'message', 'cid-del-user', 1)").run();
++    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-1', 'h1', 'message', 'keep-media-ref', 1)").run();
++    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-2', 'h2', 'message', 'cid-keep-media-ref', 1)").run();
+     db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-keep', 'h3', 'bot-avatar', 'del-user', 1)").run();
  
-+  it.each(['refused', 'retirement failed', 'unknown'] as const)(
-+    'reconciles a missing remote session through the Lead queue when delivery is %s', async outcome => {
-+      const h = await trackedTeam({ handle: (_device, channel) => {
-+        if (channel === 'maker:list-active') return ok({ sessions: [] });
-+        if (channel === 'maker:input:get-projection') return fail('IPC_ERROR', '[NOT_FOUND] Session remote-1 not found');
-+      } });
-+      try {
-+        await h.service.sendToWorker({ callerLeadSessionId: 'lead-1', targetSessionId: 'proxy-1', message: 'A' });
-+        h.deps.sendAutoBridgeToLead.mockImplementationOnce(async () => {
-+          if (outcome === 'retirement failed') {
-+            store.saveWorkerRemoteReport.mockRejectedValueOnce(new Error('storage unavailable'));
-+            return { accepted: true };
+     const batches: Array<ReturnType<typeof runPruneCompanionHotWindow>> = [];
+@@ -311,7 +320,7 @@ describe('runPruneCompanionHotWindow', () => {
+       [0, 3, true],
+       [0, 3, true],
+       [0, 3, true],
+-      [1, 0, false],
++      [1, 1, false],
+     ]);
+     expect(batches.reduce((sum, result) => sum + result.deletedCount, 0)).toBe(2);
+     expect(batches.at(-1)?.maxDeletedCreatedAt).toBe(mirrorAt);
+@@ -337,6 +346,7 @@ describe('runPruneCompanionHotWindow', () => {
+       'keep-hidden-input',
+       'keep-failed-sampling',
+       'keep-empty',
++      'keep-media-ref',
+       'keep-at-mirror-z',
+       'keep-post-mirror',
+       'ctx-rebuild',
+@@ -350,7 +360,11 @@ describe('runPruneCompanionHotWindow', () => {
+     expect(db.prepare("SELECT source_id FROM embedding_jobs WHERE source = 'chat'").all()).toEqual([{ source_id: 'pre-since' }]);
+     expect(db.prepare('SELECT rowid FROM chat_messages_vec_v1').all()).toEqual([{ rowid: Number(keepJobInfo.lastInsertRowid) }]);
+     expect(db.prepare('SELECT count(*) FROM deleted_chat_vector_rows').pluck().get()).toBe(0);
+-    expect(db.prepare('SELECT id FROM media_refs').all()).toEqual([{ id: 'mr-keep' }]);
++    expect(db.prepare('SELECT id FROM media_refs ORDER BY id ASC').all()).toEqual([
++      { id: 'mr-1' },
++      { id: 'mr-2' },
++      { id: 'mr-keep' },
++    ]);
+     expect(db.prepare("SELECT list_preview, list_message_count FROM sessions WHERE id = 's1'").get()).toEqual({
+       list_preview: 'recent preview',
+       list_message_count: null,
+@@ -422,8 +436,16 @@ describe('runPruneCompanionHotWindow', () => {
+           runMigrationReplay(seedDb, { drizzleDir: DRIZZLE_DIR });
+           seedDb.prepare(
+             `INSERT INTO sessions (id, title, model, effort, permission_mode, status, agent_kind, workspace_kind, created_at, updated_at, list_message_count)
+-             VALUES ('s-worker', 'Cindy', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10)`,
++             VALUES
++               ('s-worker', 'Cindy', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10),
++               ('s-other', 'Other', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10)`,
+           ).run();
++          for (let i = 0; i < 6; i += 1) {
++            seedDb.prepare(
++              `INSERT INTO messages (id, client_id, session_id, role, content, created_at)
++               VALUES (?, ?, 's-other', ?, ?, ?)`,
++            ).run(`other-${i}`, `cid-other-${i}`, i % 2 === 0 ? 'user' : 'assistant', `other text ${i}`, (10 + i) * DAY_MS);
 +          }
-+          store.readInputDeliveryReceipts.mockResolvedValueOnce([]);
-+          return { accepted: false, reportRejected: outcome === 'refused', deliveryUnknown: outcome === 'unknown' };
-+        });
-+        const { runtime } = h.workers;
-+        await runtime.pollNow();
-+        expect(h.deps.sendAutoBridgeToLead).toHaveBeenCalledWith('lead-1', expect.stringContaining('无法确认'),
-+          'w-1', undefined, expect.any(String));
-+        expect(runtime.hasPendingReport('proxy-1')).toBe(true);
-+        expect(h.getWorker().status).toBe('error');
-+        await runtime.pollNow();
-+        await runtime.pollNow();
-+        expect(h.deps.sendAutoBridgeToLead).toHaveBeenCalledTimes(outcome === 'refused' ? 2 : 1);
-+        expect(store.saveWorkerRemoteReport).toHaveBeenLastCalledWith('w-1', null);
-+        expect(runtime.hasPendingReport('proxy-1')).toBe(false);
-+        expect(h.getWorker().status).toBe('error');
-+        expect(h.remoteInvoke.mock.calls.filter(([, channel]) => channel === 'maker:input:enqueue')).toHaveLength(1);
-+      } finally { h.workers.stop(); }
-+    },
-+  );
-+
-   it.each([true, false])('reconciles an automatic handoff without sending twice after retirement fails (visible input: %s)', async (visibleInput) => {
-     const report = reportService();
-     const h = await trackedTeam({ handle: report.handle });
+         } else {
+           seedDb.exec(`
+             CREATE TABLE sessions (id TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'active', list_message_count INTEGER);
+@@ -483
 ```
 
-**File**: `apps/desktop/src/main/maker-ipc/orcaRemoteWorkerRuntime.ts` (modified, +30/-9)
+**File**: `apps/desktop/src/main/companion-cloud/__tests__/localOnly.test.ts` (modified, +80/-0)
 ```diff
-@@ -463,12 +463,16 @@ export function createOrcaRemoteWorkerRuntime(deps: OrcaRemoteWorkerRuntimeDeps)
-     senderMessageClientId?: string,
-   ) {
-     if (!current(state) || state.awaiting !== awaiting) return;
-+    const { ref } = state;
-+    const pendingIds = awaiting.clientIds;
-     state.inTurn = false;
--    if (!(await awaiting.terminalHandler!(turn, {
--      proxySessionId: state.ref.proxySessionId, inputClientIds: [...inputClientIds],
-+    const settled = await awaiting.terminalHandler!(turn, {
-+      proxySessionId: ref.proxySessionId, inputClientIds: [...inputClientIds],
-       ...(messageId ? { messageId } : {}),
-       ...(senderMessageClientId ? { senderMessageClientId } : {}),
--    })) || !current(state) || state.awaiting !== awaiting) return;
-+    });
-+    if (!settled || !current(state) || state.ref !== ref || state.awaiting !== awaiting ||
-+        awaiting.clientIds !== pendingIds || state.delivery) return;
-     await persist(state, awaiting, messageId ?? undefined);
-     deps.onWorkerStateChanged(state.ref.leadSessionId);
-   }
-@@ -489,8 +493,26 @@ export function createOrcaRemoteWorkerRuntime(deps: OrcaRemoteWorkerRuntimeDeps)
-       }
-       return;
-     }
--    const delivery = await readDelivery(state.ref, clientIds);
--    if (!current(state) || state.awaiting !== awaiting || awaiting.clientIds !== pendingIds) return;
-+    const { ref } = state;
-+    const isCurrent = () => current(state) && state.ref === ref &&
-+      state.awaiting === awaiting && awaiting.clientIds === pendingIds;
-+    const readDeliveryOrFinishMissingSession = async () => {
-+      try {
-+        return await readDelivery(ref, clientIds);
-+      } catch (error) {
-+        if (!(error instanceof Error) || error.message !== `[NOT_FOUND] Session ${ref.remoteSessionId} not found`) throw error;
-+        if (isCurrent() && !state.delivery && !state.reporting) {
-+          await finishTurn(state, {
-+            status: 'error',
-+            finalText: '',
-+            diagnostic: `${deps.deviceName(ref.deviceId)} 上的 Worker 任务已不存在，无法确认执行结果。消息没有重新发送。`,
-+          }, null, awaiting, clientIds);
+@@ -1971,4 +1971,84 @@ describe('turning a companion\'s cloud sync off and on', () => {
+     expect((await off.runtime.searchOtherRooms('needle', {})).hits).toEqual([]);
+     expect((await off.runtime.searchLocalRooms(['bot_mia'], 'needle')).hits).toEqual([]);
+   });
++
++  it('skips rebuildContext when rehydrated history predates latestContextRebuildAt and clears pendingRebuild if busy', async () => {
++    const oldMs = Date.parse('2026-08-01T00:00:00Z');
++    const rebuildMs = Date.parse('2026-09-15T00:00:00Z');
++    const t = setup({
++      handler: (route) => {
++        if (route.includes(`/conversations/${ROOM}/messages?`)) {
++          return [
++            { id: 'm-old', seq: '1', authorId: 'human', createdAt: new Date(oldMs).toISOString(), content: [{ type: 'text', text: 'old pruned prompt' }] },
++          ];
 +        }
-+        return null;
++        return {};
++      },
++    });
++    t.local.host.latestContextRebuildAt = vi.fn(async () => rebuildMs);
++    t.state.update('bot_mia', 'actor-1', entry => {
++      entry.roomId = ROOM;
++      entry.localPrunedBefore = Date.parse('2026-09-01T00:00:00Z');
++    });
++
++    expect(await t.runtime.setCloudSync('bot_mia', false, { clearCloud: false })).toEqual({ ok: true });
++    expect(t.local.rows.map(r => r.clientId)).toContain('cloud-history:m-old');
++    expect(t.local.host.rebuildContext).not.toHaveBeenCalled();
++    expect(t.state.bot('bot_mia')?.localPrunedBefore).toBeUndefined();
++    expect(t.state.bot('bot_mia')?.pendingRebuild).toBeUndefined();
++  });
++
++  it('keeps independent cloud messages at the same timestamp as exact and ambiguous local removals', async () => {
++    const at = Date.parse('2026-08-10T00:00:00Z');
++    const message = (id: string, seq: number, authorId: string, time: number) =>
++      ({ id, seq: String(seq), authorId, createdAt: new Date(time).toISOString(), content: [{ type: 'text', text: id }] });
++    const t = setup({
++      handler: (route) => route.includes('/messages?') ? [
++        message('keep-before', 1, 'actor-1', at),
++        message('rewound', 2, 'human', at),
++        message('keep-same-role', 3, 'human', at),
++        message('tombstone', 4, 'actor-1', at + 1),
++        message('keep-reply', 5, 'actor-1', at + 1),
++        message('unknown-one', 6, 'human', at + 2),
++        message('unknown-two', 7, 'human', at + 2),
++      ] : {},
++    });
++    t.state.update('bot_mia', 'actor-1', entry => { entry.roomId = ROOM; });
++    t.local.host.localMessageTimes = vi.fn(async () => [
++      { role: 'user', createdAt: at, clientId: 'cloud-history:rewound', removed: true },
++      { role: 'message_tombstone', createdAt: at + 1, clientId: 'cloud-history:tombstone', removed: true },
++      { role: 'user', createdAt: at + 2, clientId: 'legacy-rewind', removed: true },
++    ]);
++
++    const page = await t.runtime.transcript('bot_mia', '9');
++    expect(page.messages.map(row => row.id)).toEqual([
++      'keep-before', 'keep-same-role', 'keep-reply', 'unknown-one', 'unknown-two',
++    ]);
++  });
++
++  it('filters locally rewound, tombstoned, and cleared messages out of runtime.transcript for home-here companions', async () => {
++    const baseMs = Date.parse('2026-08-10T00:00:00Z');
++    const t = setup({
++      handler: (route) => {
++        if (route.includes(`/conversations/${ROOM}/messages?`)) {
++          return [
++            { id: 'm-keep', seq: '4', authorId: 'actor-1', createdAt: new Date(baseMs + 30_000).toISOString(), content: [{ type: 'text', text: 'visible answer' }] },
++            { id: 'm-rewound', seq: '3', authorId: 'human', createdAt: new Date(baseMs + 20_000).toISOString(), content: [{ type: 'text', text: 'rewound prompt' }] },
++            { id: 'm-tombstone', seq: '2', authorId: 'actor-1', createdAt: new Date(baseMs + 10_000).toISOString(), content: [{ type: 'text', text: 'deleted reply' }] },
++            { id: 'm-cleared', seq: '1', authorId: 'human', createdAt: new Date(baseMs).toISOString(), content: [{ type: 'text', text: 'pre-clear prompt' }] },
++          ];
++        }
++        return {};
++      },
++    });
++    t.state.update('bot_mia', 'actor-1', entry => { entry.roomId = ROOM; });
++    t.local.host.localMessageTimes = vi.fn(async () => [
++      { role: 'user', createdAt: baseMs + 20_000, clientId: 'local-rewound', removed: true },
++      { role: 'message_tombstone', createdAt: baseMs + 10_000, clientId: 'cloud-history:m-tombstone', removed: true },
++    ]);
++    t.local.host.sessionClearedAt = vi.fn(async () => baseMs);
++
++    const page = await t.runtime.transcript('bot_mia');
++    expect(page.messages.map(m => m.id)).toEqual(['m-keep']);
++  });
+ });
+```
+
+**File**: `apps/desktop/src/main/companion-cloud/__tests__/materialize.test.ts` (modified, +112/-0)
+```diff
+@@ -999,4 +999,116 @@ describe('skill files on take-over', () => {
+     expect(local.host.insertHistory).not.toHaveBeenCalled();
+     expect(state.bot(actor.externalId)).toBeNull();
+   });
++
++  it('rechecks a clear that completes during attachment download and preserves later messages', async () => {
++    const now = 1_800_000_000_000;
++    const { api } = cloud([], [
++      roomMessage('after-clear', 2, 'actor-1', 'keep', now + 1),
++      { ...roomMessage('old', 1, 'human', 'old attachment', now - 1),
++        content: [{ type: 'media', mediaId: 'old-photo', caption: 'old photo' }] },
++    ]);
++    const enteredDownload = Promise.withResolvers<void>();
++    const resumeDownload = Promise.withResolvers<void>();
++    let clearedAt: number | null = null;
++    const local = fakeLocal({ sessionClearedAt: async () => clearedAt });
++    const pending = importCloudHistoryDetailed({
++      api, host: local.host, sessionId: 'session-1', botActorId: actor.id, roomId: ROOM, mode: 'full',
++      download: async () => {
++        enteredDownload.resolve();
++        await resumeDownload.promise;
++        return { name: 'old.jpg', category: 'image', mimeType: 'image/jpeg', size: 10, url: 'cindy-media://old', path: null };
++      },
++    });
++    await enteredDownload.promise;
++    clearedAt = now;
++    resumeDownload.resolve();
++    expect(await pending).toEqual({ inserted: 1, hasMoreOlder: false, maxInsertedCreatedAt: now + 1 });
++    expect(local.host.insertHistory).toHaveBeenCalledOnce();
++    expect(local.host.insertHistory).toHaveBeenCalledWith('session-1', expect.objectContaining({
++      clientId: 'cloud-history:after-clear', expectedClearBoundaryMs: now,
++    }), expect.anything());
++  });
++
++  it('does not count a historical insert rejected by a newer clear boundary at commit', async () => {
++    const now = 1_800_000_000_000;
++    const { api } = cloud([], [roomMessage('old', 1, 'human', 'before clear', now - 1)]);
++    let clearedAt: number | null = null;
++    const insert = vi.fn(async () => {
++      clearedAt = now;
++      throw Object.assign(new Error('clear boundary changed'), { code: 'REMOTE_OPTIMISTIC_INPUT_CLEARED' });
++    });
++    const local = fakeLocal({ sessionClearedAt: async () => clearedAt, insertHistory: insert });
++    const outcome = await importCloudHistoryDetailed({
++      api, host: local.host, sessionId: 'session-1', botActorId: actor.id, roomId: ROOM, mode: 'full',
++    });
++    expect(outcome).toEqual({ inserted: 0, hasMoreOlder: false, maxInsertedCreatedAt: null });
++    expect(insert).toHaveBeenCalledWith('session-1', expect.objectContaining({ expectedClearBoundaryMs: null }), expect.anything());
++  });
++
++  it('skips messages at or before sessionClearedAt and reports maxInsertedCreatedAt in full import mode', async () => {
++    const now = 1_800_000_000_000;
++    const room = [
++      roomMessage('m3', 3, 'actor-1', 'after clear', now),
++      roomMessage('m2', 2, 'human', 'at clear boundary', now - 10_000),
++      roomMessage('m1', 1, 'human', 'before clear', now - 20_000),
++    ];
++    const { api } = cloud([], room);
++    const local = fakeLocal();
++    const outcome = await importCloudHistoryDetailed({
++      api,
++      host: {
++        ...local.host,
++        sessionClearedAt: async () => now - 10_000,
++      },
++      sessionId: 'session-1',
++      botActorId: actor.id,
++      roomId: ROOM,
++      mode: 'full',
++    });
++    expect(outcome).toEqual({
++      inserted: 1,
++      hasMoreOlder: false,
++      maxInsertedCreatedAt: now,
++    });
++    expect(vi.mocked(local.host.insertHistory).mock.calls.map(call => call[1].clientId)).toEqual([
++      'cloud-history:m3',
++    ]);
++  });
++
++  it('retries a post-clear message with the refreshed clear boundary after a concurrent clear race', async () => {
++    const now = 1_800_000_000_000;
++    const { api } = cloud([], [
++      roomMessage('after-clear', 2, 'actor-1', 'new message after clear', now + 5_000),
++      roomMessage('before-clear', 1, 'human', 'old message before clear', now - 5_000),
++    ]);
++    let clearedAt: number | null = null;
++    const seenBoundaries: Array<number | null | undefined> = [];
++    const insert = vi.fn(async (_sessionId: string, entry: { clientId: string; expectedClearBoundaryMs?: number | null }) => {
++      seenBoundaries.push(entry.expectedClearBoundaryMs);
++      if (entry.expectedClearBoundaryMs === null) {
++        clearedAt = now;
++        throw Object.assign(new Error('clear boundary changed'), { code: 'REMOTE_OPTIMISTIC_INPUT_CLEARED' });
 +      }
-+    };
-+    const delivery = await readDeliveryOrFinishMissingSession();
-+    if (!delivery || !isCurrent()) return;
-     if (delivery.waitingForTurn) {
-       awaiting.historyScan = null;
-       awaiting.missingReplyPolls = 0;
-@@ -502,7 +524,6 @@ export function createOrcaRemoteWorkerRuntime(deps: OrcaRemoteWorkerRuntimeDeps)
-       state.blockedNotice = notice;
-       const noticeId = `orca-blocked:${blocked}`;
-       const receipt = await deps.readLeadReportReceipt(state.ref.leadSessionId, noticeId);
--      const isCurrent = () => current(state) && state.awaiting === awaiting && awaiting.clientIds === pendingIds;
-       if (!isCurrent()) return;
-       const message = `运行设备上的订阅账号不可用，派活消息 ${blocked} 仍在 Worker 队首。可在本机打开该 Worker 的任务，重试原消息或撤回它，让后续消息继续。`;
-       if (receipt !== 'unknown' || await deps.notifyBlockedInput(state.ref, noticeId, message, isCurrent)) {
-@@ -536,9 +557,9 @@ export function createOrcaRemoteWorkerRuntime(deps: OrcaRemoteWorkerRuntimeDeps)
-       clientIds.filter((_, index) => states[index] !== 'removed'),
-       scan,
-     );
--    if (!current(state) || state.awaiting !== awaiting || awaiting.clientIds !== pendingIds) return;
--    const latest = await readDelivery(state.ref, clientIds);
--    if (!current(state) || state.awaiting !== awaiting || awaiting.clientIds !== pendingIds) return;
-+    if (!isCurrent()) return;
-+    const latest = await readDeliveryOrFinishMissingSession();
-+    if (!latest || !isCurrent()) return;
-     if (latest.waitingForTurn || latest.states.some((value, index) => value !== states[index])) {
-       awaiting.historyScan = null;
-       awaiting.missingReplyPolls = 0;
++    });
++    const local = fakeLocal({ sessionClearedAt: async () => clearedAt, insertHistory: insert });
++    const outcome = await importCloudHistoryDetailed({
++      api,
++      host: local.host,
++      sessionId: 'session-1',
++      botActorId: actor.id,
++      roomId: ROOM,
++      mode: 'full',
++    });
++    expect(outcome).toEqual({
++      inserted: 1,
++      hasMoreOlder: false,
++      maxInsertedCreatedAt: now + 5_000,
++    });
++    expect(se
+```
+
+**File**: `apps/desktop/src/main/companion-cloud/host.ts` (modified, +2/-1)
+```diff
+@@ -55,7 +55,8 @@ export function createCompanionCloudHost(input: DesktopPorts) {
+       await carryLegacyTodos(botId, ownerScopedUserDataPath(), todos, fence.assertCurrent);
+     },
+     commitImages: (sessionId, urls) => commitChatImageUrls({ sessionId, urls }),
+-    insertHistory: (sessionId, body) => createMessage(sessionId, body),
++    insertHistory: (sessionId, body, fence, expectedClearBoundaryMs) =>
++      createMessage(sessionId, body, { expectedClearBoundaryMs, assertCommit: fence.assertCurrent }),
+     onLocalChange: onBotRemoteResourceChanged, onWorkbenchChanged: broadcastBotLinkedProjectsChanged,
+     onProfileChanged: botId => broadcastBotProfileChanged({ botId, change: 'updated' }),
+     removeRetiredCompanion: async (botId, disposition, assertCurrent) => {
+```
+
+**File**: `apps/desktop/src/main/companion-cloud/hostCore.ts` (modified, +25/-2)
+```diff
+@@ -85,7 +85,8 @@ export interface CompanionCloudHostPorts {
+   applyLegacyTodos?: CompanionMaterializeHost['applyLegacyTodos'];
+   upgradeArrived?: CompanionCloudHost['upgradeArrived'];
+   commitImages(sessionId: string, urls: string[], fence: CompanionWriteFence): Promise<{ failed: number }>;
+-  insertHistory(sessionId: string, body: { clientId: string; role: 'user' | 'assistant'; createdAt: number; content: unknown }, fence: CompanionWriteFence): Promise<unknown>;
++  insertHistory(sessionId: string, body: { clientId: string; role: 'user' | 'assistant'; createdAt: number; content: unknown },
++    fence: CompanionWriteFence, expectedClearBoundaryMs: number | null): Promise<unknown>;
+   flushAssistantSamplingMetadata(sessionId: string): Promise<boolean>;
+   getAssistantSamplingRuntimeId(sessionId: string): string | null;
+   onProfileChanged(botId: string): void;
+@@ -318,6 +319,27 @@ function createMaterializer(input: CompanionCloudHostPorts): MaterializeLocal {
+       .where(and(eq(messages.sessionId, sessionId), inArray(messages.role, ['user', 'assistant', 'message_tombstone']), gte(messages.createdAt, fromMs))))
+       .map(row => ({ role: row.role, createdAt: row.createdAt, clientId: row.clientId,
+         ...(row.rewindAt !== null || row.role === 'message_tombstone' ? { removed: true } : {}) })),
++    sessionClearedAt: async (sessionId) => {
++      const [row] = await getDbClient().drizzle
++        .select({ clearedAt: sessions.clearedAt })
++        .from(sessions)
++        .where(eq(sessions.id, sessionId))
++        .limit(1);
++      return typeof row?.clearedAt === 'number' && Number.isFinite(row.clearedAt) ? row.clearedAt : null;
++    },
++    latestContextRebuildAt: async (sessionId) => {
++      const [row] = await getDbClient().drizzle
++        .select({ createdAt: messages.createdAt })
++        .from(messages)
++        .where(and(
++          eq(messages.sessionId, sessionId),
++          inArray(messages.role, ['context_rebuild', 'agent_switch']),
++          eq(messages.role, 'context_rebuild'),
++        ))
++        .orderBy(desc(messages.createdAt))
++        .limit(1);
++      return typeof row?.createdAt === 'number' && Number.isFinite(row.createdAt) ? row.createdAt : null;
++    },
+     insertHistory: async (sessionId, row, fence) => {
+       fence.assertCurrent();
+       const files = row.attachments ?? [];
+@@ -329,7 +351,8 @@ function createMaterializer(input: CompanionCloudHostPorts): MaterializeLocal {
+         fence.assertCurrent();
+       }
+       await input.insertHistory(sessionId, { clientId: row.clientId, role: row.role, createdAt: row.createdAt,
+-        content: row.role === 'user' ? { text: row.text, images, files: others } : replyTextWithFiles(row.text, files) }, fence);
++        content: row.role === 'user' ? { text: row.text, images, files: others } : replyTextWithFiles(row.text, files) },
++      fence, row.expectedClearBoundaryMs ?? null);
+     },
+     rebuildContext: input.rebuildContext,
+   };
+```
+
+**File**: `apps/desktop/src/main/companion-cloud/materialize.ts` (modified, +86/-12)
+```diff
+@@ -12,7 +12,7 @@ import type { BotSkillFile } from '../maker-ipc/botSkillFiles.js';
+ import { companionSkillFileFetch, parseCompanionSkillFiles } from './skillFiles.js';
+ import type { CompanionBotState, CompanionCloudState } from './state.js';
+ import { readCompanionRowsWithVersions, storedValueHash, type CompanionCloudKeyVersion, type CompanionStore } from './store.js';
+-import { errorCode, isOversizedMemoryRestoreError, isTransientAttachmentFailure, type CompanionApi, type CompanionAutomationRestoreResult, type CompanionLog } from './types.js';
++import { errorCode, isOversizedMemoryRestoreError, isTransientAttachmentFailure, type CompanionApi, type CompanionAutomationRestoreResult, type CompanionLog, structuredErrorCode } from './types.js';
+ import {
+   COMPANION_AUTOMATION_PREFIX, COMPANION_CAPABILITIES_KEY, COMPANION_MEMORY_PREFIX, COMPANION_PROFILE_KEY, COMPANION_PROJECT_CARRYOVER_KEY,
+   COMPANION_PROJECT_RULES_KEY, COMPANION_ROUTINE_PREFIX, COMPANION_SKILL_FILES_PREFIX, COMPANION_SKILL_PREFIX, COMPANION_TODO_PREFIX,
+@@ -73,9 +73,12 @@ export interface CompanionMaterializeHost {
+     options?: { allowMissingModel?: boolean },
+   ) => Promise<string | { sessionId: string; missingModel?: boolean }>;
+   localMessageTimes: (sessionId: string, fromMs: number) => Promise<Array<{ role: string; createdAt: number; clientId: string; removed?: boolean }>>;
++  sessionClearedAt?: (sessionId: string) => Promise<number | null>;
++  latestContextRebuildAt?: (sessionId: string) => Promise<number | null>;
+   insertHistory: (sessionId: string, row: {
+     clientId: string; role: 'user' | 'assistant'; text: string; createdAt: number;
+     attachments?: CompanionHistoryAttachment[];
++    expectedClearBoundaryMs?: number | null;
+   }, fence: CompanionWriteFence) => Promise<void>;
+   rebuildContext: (sessionId: string, fence: CompanionWriteFence) => Promise<'rebuilt' | 'busy'>;
+   latestRows: (sessionId: string, limit: number, options?: { excludeClientIdPrefix?: string }) => Promise<CompanionMirrorRow[]>;
+@@ -458,7 +461,7 @@ export type CloudHistoryImportMode = 'hot-window' | 'incremental' | 'full';
+ 
+ export interface CloudHistoryImportInput {
+   api: CompanionApi;
+-  host: Pick<CompanionMaterializeHost, 'localMessageTimes' | 'insertHistory'>;
++  host: Pick<CompanionMaterializeHost, 'localMessageTimes' | 'insertHistory' | 'sessionClearedAt'>;
+   sessionId: string;
+   botActorId: string;
+   roomId: string;
+@@ -477,6 +480,43 @@ export interface CloudHistoryImportInput {
+ export interface CloudHistoryImportOutcome {
+   inserted: number;
+   hasMoreOlder: boolean;
++  maxInsertedCreatedAt: number | null;
++}
++
++function historyRoomId(clientId: string): string | null {
++  return clientId.startsWith(COMPANION_HISTORY_CLIENT_PREFIX)
++    ? clientId.slice(COMPANION_HISTORY_CLIENT_PREFIX.length) || null
++    : directRoomSourceId(clientId);
++}
++
++export function removedCloudHistoryIds(
++  localRows: Awaited<ReturnType<CompanionMaterializeHost['localMessageTimes']>>,
++  messages: ReadonlyArray<{ id: string; createdAt: number; role: 'user' | 'assistant' }>,
++  incompleteTimes: ReadonlySet<number>,
++): Set<string> {
++  const removedIds = new Set<string>();
++  const legacyRows = localRows.filter(row => {
++    if (!row.removed) return false;
++    const id = historyRoomId(row.clientId);
++    if (id) removedIds.add(id);
++    return !id && !incompleteTimes.has(row.createdAt);
++  });
++  if (legacyRows.length === 0) return removedIds;
++
++  const byTime = new Map<number, typeof messages[number][]>();
++  for (const message of messages) {
++    const atTime = byTime.get(message.createdAt);
++    if (atTime) atTime.push(message);
++    else byTime.set(message.createdAt, [message]);
++  }
++
++  for (const row of legacyRows) {
++    const matches = byTime.get(row.createdAt)?.filter(message =>
++      row.role === 'message_tombstone' || row.role === message.role,
++    );
++    if (matches?.length === 1) removedIds.add(matches[0]!.id);
++  }
++  return removedIds;
+ }
+ 
+ export async function importCloudHistoryDetailed(input: CloudHistoryImportInput): Promise<CloudHistoryImportOutcome> {
+@@ -516,15 +556,23 @@ export async function importCloudHistoryDetailed(input: CloudHistoryImportInput)
+       entry.localPrunedBefore = Math.max(entry.localPrunedBefore ?? boundary, boundary);
+     }, { required: true });
+   }
+-  if (!messages.length) return { inserted: 0, hasMoreOlder };
+-  const local = await input.host.localMessageTimes(input.sessionId, messages[0]!.createdAt);
+-  const known = new Set(local.flatMap(row => (row.clientId.startsWith(COMPANION_HISTORY_CLIENT_PREFIX)
+-    ? row.clientId.slice(COMPANION_HISTORY_CLIENT_PREFIX.length) : directRoomSourceId(row.clientId)) ?? []));
+-  const present = new Set(local.flatMap(row => row.clientId.startsWith(COMPANION_HISTORY_CLIENT_PREFIX) ? []
+-    : row.removed ? [`user:${row.createdAt}`, `assistant:${row.createdAt}`] : [`${row.role}:${row.createdAt}`]));
++  if (!messages.length) return { inserted: 0, hasMoreOlder, maxInse
+```
+
+**File**: `apps/desktop/src/main/companion-cloud/runtime.ts` (modified, +54/-11)
+```diff
+@@ -32,7 +32,7 @@ import { isMobilePlatform } from '@cindy/maker-shared/device-list';
+ import type { CompanionHomeRegistry } from './homes.js';
+ import type { CompanionArrivalNotice } from './capabilities.js';
+ import { assertCompanionIdentity, CompanionIdentityConflict, CompanionRestoreBlockedError, materializeCompanion, rebuildPending, type CompanionHistoryAttachment, type CompanionMaterializeHost, type CompanionMaterializeResult, type CompanionRoomDownload, type CompanionWriteFence } from './materialize.js';
+-import { createCompanionMirror, type CompanionMediaUpload, type CompanionMirrorAttachment, type CompanionMirrorCursor, type CompanionMirrorRow } from './mirror.js';
++import { COMPANION_HISTORY_CLIENT_PREFIX, createCompanionMirror, type CompanionMediaUpload, type CompanionMirrorAttachment, type CompanionMirrorCursor, type CompanionMirrorRow } from './mirror.js';
+ import { COMPANION_HOT_WINDOW_PRUNE_INITIAL_DELAY_MS, COMPANION_HOT_WINDOW_PRUNE_INTERVAL_MS, logHotWindowPruneError, pruneCompanionHotWindowTick, type CompanionHotWindowPruneTickResult } from './hotWindowPrune.js';
+ import type { PruneCompanionHotWindowArgs, PruneCompanionHotWindowResult } from '../localDb/worker/opHandlers/companionHotWindowPruneTx.js';
+ import {
+@@ -46,7 +46,7 @@ import {
+ } from './room.js';
+ import { resolveCompanionSkillFiles } from './skillFiles.js';
+ import { isCindyCompanion, readProfileSnapshot } from './merge.js';
+-import { CLOUD_HISTORY_INCREMENTAL_OVERLAP_MS, importCloudHistoryDetailed } from './materialize.js';
++import { CLOUD_HISTORY_INCREMENTAL_OVERLAP_MS, importCloudHistoryDetailed, removedCloudHistoryIds } from './materialize.js';
+ import type { CompanionCloudState } from './state.js';
+ import { chatRejection, errorCode, isCompanionModelUnavailableError, isUnreachable, structuredErrorCode, withCompanionRequestGuard, type CompanionApi, type CompanionLog } from './types.js';
+ import { buildCompanionProfileConfigSnapshot } from './profileConfigSnapshot.js';
+@@ -1496,12 +1496,22 @@ export function startCompanionCloud(input: {
+       ...(input.log ? { log: input.log } : {}),
+     });
+     assertCurrent();
++    const latestRebuildAt = host.latestContextRebuildAt
++      ? await host.latestContextRebuildAt(sessionId)
++      : null;
++    assertCurrent();
++    const needsRebuild = imported.inserted > 0
++      && (latestRebuildAt === null || (imported.maxInsertedCreatedAt ?? Number.POSITIVE_INFINITY) > latestRebuildAt);
+     state.update(botId, actorId, next => {
+       delete next.localPrunedBefore;
+-      if (imported.inserted > 0) next.pendingRebuild = true;
++      if (needsRebuild) next.pendingRebuild = true;
+     });
+-    if (imported.inserted > 0) {
+-      await rebuildPending({ state, host, botId, actorId, sessionId, fence: { assertCurrent } }).catch(() => undefined);
++    if (needsRebuild) {
++      const outcome = await rebuildPending({ state, host, botId, actorId, sessionId, fence: { assertCurrent } })
++        .catch(() => 'busy' as const);
++      if (outcome === 'busy') {
++        state.update(botId, actorId, next => { delete next.pendingRebuild; });
++      }
+     }
+   }
+ 
+@@ -2030,15 +2040,48 @@ export function startCompanionCloud(input: {
+       const actor = actorOf(botId);
+       if (!actor) throw new Error('COMPANION_NOT_FOUND');
+       const roomId = await mirror.ensureRoom(actor.externalId, actor.id, actor.name, assertWritable);
++      let page: CompanionTranscriptPage;
+       if (input.transcriptPage) {
+         assertWritable?.();
+-        return input.transcriptPage(roomId, actor.id, before, !before);
++        page = await input.transcriptPage(roomId, actor.id, before, !before);
++      } else {
++        const api: CompanionApi = assertWritable
++          ? <T>(route: string, method?: string, data?: unknown, targetActorId?: string) =>
++            withCompanionRequestGuard(assertWritable, () => input.api<T>(route, method, data, targetActorId))
++          : input.api;
++        page = await readTranscriptPage(api, roomId, actor.id, before);
++      }
++      if (
++        page.messages.length === 0
++        || actor.homeDeviceId !== input.selfDeviceId
++        || !input.host.materializer?.localMessageTimes
++      ) {
++        return page;
++      }
++      const sessionId = await input.host.canonicalSession(botId);
++      assertWritable?.();
++      if (!sessionId) return page;
++      const oldestCreatedAt = page.messages.reduce(
++        (min, msg) => Math.min(min, msg.createdAt),
++        page.messages[0]!.createdAt,
++      );
++      const [localRows, clearedAt] = await Promise.all([
++        input.host.materializer.localMessageTimes(sessionId, oldestCreatedAt),
++        input.host.materializer.sessionClearedAt
++          ? input.host.materializer.sessionClearedAt(sessionId)
++          : Promise.resolve(null),
++      ]);
++      assertWritable?.();
++      const incompleteTimes = new Set<number>();
++      if (page.nextBefore) incompleteTimes.add(oldestCreatedAt);
++      if (before) {
++        incompleteTi
+```
+
+**File**: `apps/desktop/src/main/localDb/__tests__/dbSlimmingMaintenance.test.ts` (modified, +85/-0)
+```diff
+@@ -15,6 +15,7 @@ import {
+   runDbSlimmingMaintenance,
+ } from '../dbSlimmingMaintenance';
+ import { runPendingDbSlimmingAtStartup } from '../dbSlimmingStartup';
++import { readDbSlimmingAuxSummary } from '../dbSlimmingScan';
+ import {
+   DbSlimmingCancelledError,
+   DbSlimmingWorkerPreReplacementError,
+@@ -2637,4 +2638,88 @@ describe('adoptDbSlimmingBackup', () => {
+     expect(JSON.stringify(meta)).not.toContain(tmpDir);
+     expect(JSON.stringify(meta)).not.toContain('keep visible history');
+   });
++
++  it('preserves rich media/card tool_result rows and stream-compacts large pre-boundary batches during offline slimming', async () => {
++    const db = new Database(dbFilePath);
++    const richCard = JSON.stringify({
++      ok: true,
++      xdt_image_url: 'cindy-media://blobs/offline-img',
++      xdt_card_id: 'offline-card-1',
++      verbosePayload: 'V'.repeat(14 * 1024),
++    });
++    const richRaw = `xdt_video_url: cindy-media://blobs/vid ${'W'.repeat(12 * 1024)}`;
++    const images = Array.from({ length: 65 }, (_, index) => `cindy-media://blobs/image-${index}`);
++    const rich64 = JSON.stringify({ xdt_image_urls: images.slice(0, 63), xdt_audio_urls: ['cindy-media://blobs/audio'],
++      verbosePayload: 'V'.repeat(9 * 1024) });
++    const rich65 = JSON.stringify({ xdt_image_urls: images, verbosePayload: 'V'.repeat(9 * 1024) });
++    const overBudget = JSON.stringify({ xdt_image_urls: Array.from({ length: 10 }, (_, index) =>
++      `https://example.com/${'a'.repeat(1000)}/${index}.png`) });
++    const oversizeField = JSON.stringify({ xdt_image_url: `https://example.com/${'a'.repeat(9 * 1024)}.png` });
++    const plainBig = JSON.stringify({ stdout: 'P'.repeat(12 * 1024) });
++    try {
++      db.exec(`
++        CREATE TABLE sessions (id TEXT PRIMARY KEY, status TEXT NOT NULL, source TEXT NOT NULL DEFAULT 'desktop', updated_at INTEGER NOT NULL);
++        CREATE TABLE messages (id TEXT PRIMARY KEY, client_id TEXT NOT NULL, session_id TEXT NOT NULL, role TEXT NOT NULL, content TEXT NOT NULL, created_at INTEGER NOT NULL);
++        INSERT INTO sessions VALUES ('bot-rich', 'active', 'bot', 9000);
++      `);
++      const insertMsg = db.prepare('INSERT INTO messages VALUES (?, ?, ?, ?, ?, ?)');
++      for (let i = 0; i < 65; i += 1) {
++        insertMsg.run(`plain-${i}`, `c-plain-${i}`, 'bot-rich', 'tool_result', plainBig, 100 + i);
++      }
++      insertMsg.run('rich-card', 'c-rich-card', 'bot-rich', 'tool_result', richCard, 300);
++      insertMsg.run('rich-raw', 'c-rich-raw', 'bot-rich', 'tool_result', richRaw, 301);
++      insertMsg.run('rich-64', 'c-rich-64', 'bot-rich', 'tool_result', rich64, 302);
++      insertMsg.run('rich-65', 'c-rich-65', 'bot-rich', 'tool_result', rich65, 303);
++      insertMsg.run('rich-budget', 'c-rich-budget', 'bot-rich', 'tool_result', overBudget, 304);
++      insertMsg.run('long-field', 'c-long-field', 'bot-rich', 'tool_result', oversizeField, 305);
++      insertMsg.run('ctx-1', 'c-ctx-1', 'bot-rich', 'context_rebuild', '{}', 500);
++    } finally {
++      db.close();
++    }
++
++    const preview = readDbSlimmingAuxSummary(dbFilePath);
++    expect(preview.compactableToolResultCount).toBe(67);
++
++    const req = request({ archivedBeforeMs: 1_000, scannedAt: Date.now(), messageCount: 0, deletedTaskCount: 0, archivedTaskCount: 0 });
++    writeDbSlimmingRequest(tmpDir, req);
++    const outcome = await runDbSlimmingMaintenance({
++      userDataDir: tmpDir,
++      dbFilePath,
++      request: req,
++      log,
++    });
++    expect(outcome.result.status).toBe('completed');
++
++    const verify = new Database(dbFilePath, { readonly: true });
++    try {
++      for (let i = 0; i < 65; i += 1) {
++        const content = verify.prepare('SELECT content FROM messages WHERE id = ?').pluck().get(`plain-${i}`) as string;
++        expect(JSON.parse(content)).toMatchObject({ type: 'tool_result_compacted', version: 1 });
++      }
++      const projectedCardRaw = verify.prepare("SELECT content FROM messages WHERE id = 'rich-card'").pluck().get() as string;
++      const projectedCard = JSON.parse(projectedCardRaw) as Record<string, unknown>;
++      expect(projectedCard.xdt_image_url).toBe('cindy-media://blobs/offline-img');
++      expect(projectedCard.xdt_card_id).toBe('offline-card-1');
++      expect(Buffer.byteLength(projectedCardRaw, 'utf8')).toBeLessThan(Buffer.byteLength(richCard, 'utf8'));
++      const savedContent = verify.prepare('SELECT content FROM messages WHERE id = ?').pluck();
++      expect(JSON.parse(savedContent.get('rich-64') as string)).toMatchObject({
++        xdt_image_urls: images.slice(0, 63), xdt_audio_urls: ['cindy-media://blobs/audio'],
++      });
++      expect(savedContent.get('rich-raw')).toBe(richRaw);
++      expect(savedContent.get('rich-65')).toBe(rich65);
++      expect(savedContent.get('rich-budget')).toBe(overBudget);
++      expect(savedContent.get('long-field')).toBe(oversizeField);
++      const storedBytes = (verify.prepare('SELECT content FROM messages WHERE id = ?').pluck().g
 ```
 
 ---
 
-### Incident Patch 2: `3cd7b22a` (2026-12-16)
-**Commit Message**: fix(orca): 修复团队电脑列表刷新时的成员误告警和伙伴名称闪变 (#20776)
+### Incident Patch 2: `e963d3d5` (2026-12-19)
+**Commit Message**: fix(desktop): wait for macOS wake before recovering remote runs (#22215)
 
-* fix(orca): 稳定电脑刷新期间的远端成员告警和伙伴名称
-
-Assisted-by: Cindy (https://cindy.app)
-Signed-off-by: DavidShen <[REDACTED_EMAIL]>
-
-* fix(orca): 刷新时避免成员设置重复播报伙伴不可用
+* fix(desktop): wait for macOS wake before recovering remote runs
 
 Assisted-by: Cindy (https://cindy.app)
-Signed-off-by: DavidShen <[REDACTED_EMAIL]>
+Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
+
+* fix(desktop): freeze remote wake clock across shadow false wakes
+
+Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: DavidShen <[REDACTED_EMAIL]>
+Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/src/renderer/features/cc-agent/WorkerFormFields.tsx` (modified, +3/-2)
+**File**: `apps/desktop/src/main/__tests__/sleepAware.test.ts` (modified, +89/-0)
 ```diff
-@@ -57,9 +57,10 @@ export interface WorkerMemberFieldProps {
-   selectedCompanionKey: string | null;
-   selectCompanion: (choice: SelectableCompanion | null) => void;
-   wrapCompanionNames?: boolean;
-+  companionPending?: boolean;
- }
+@@ -90,6 +90,95 @@ describe('power-event awake clock', () => {
+   });
+ });
  
--export function WorkerMemberField({ eligibleCompanions, selectedCompanionKey, selectCompanion, wrapCompanionNames = false }: WorkerMemberFieldProps) {
-+export function WorkerMemberField({ eligibleCompanions, selectedCompanionKey, selectCompanion, wrapCompanionNames = false, companionPending }: WorkerMemberFieldProps) {
-   const { t } = useTranslation();
-   const memberLabelId = useId();
-   if (!eligibleCompanions.length && selectedCompanionKey === null) return null;
-@@ -130,7 +131,7 @@ export function WorkerMemberField({ eligibleCompanions, selectedCompanionKey, se
-           return button;
-         })}
-       </div>
--      {selectedCompanionKey !== null && !selectedCompanion?.supported && (
-+      {selectedCompanionKey !== null && !companionPending && !selectedCompanion?.supported && (
-         <p role="status" className="mt-2 text-12 text-[var(--warning-fg)]">{t('orca.teamView.companionUnavailable')}</p>
-       )}
-       {selectedCompanion && (
-```
-
-**File**: `apps/desktop/src/renderer/features/cc-agent/WorkerTeamMemberFields.tsx` (modified, +3/-2)
-```diff
-@@ -14,6 +14,7 @@ export interface WorkerTeamEditorProps {
-   inactive?: boolean;
-   singleDevice?: boolean;
-   companionChoices?: readonly SelectableCompanion[];
-+  companionPending?: boolean;
- }
- 
- export type WorkerTeamTaskVoice = Pick<ReturnType<typeof useFieldVoiceInput>, 'getState' | 'stop' | 'cancel'>;
-@@ -30,7 +31,7 @@ interface WorkerTeamMemberFieldsProps extends WorkerTeamEditorProps {
- }
- 
- export function WorkerTeamMemberFields({
--  member, onChange, voiceRef, settlingVoice, identity, permission, model, moreSettings, feedback, companionLaunchContext, taskPlaceholder, suggestedTask,
-+  member, onChange, voiceRef, settlingVoice, identity, companionPending, permission, model, moreSettings, feedback, companionLaunchContext, taskPlaceholder, suggestedTask,
- }: WorkerTeamMemberFieldsProps) {
-   const { t } = useTranslation();
-   const taskInputRef = useRef<HTMLTextAreaElement>(null);
-@@ -52,7 +53,7 @@ export function WorkerTeamMemberFields({
- 
-   return (
-     <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
--      {identity && <WorkerMemberField {...identity} wrapCompanionNames />}
-+      {identity && <WorkerMemberField {...identity} companionPending={companionPending} wrapCompanionNames />}
-       <div className="min-w-0">
-         <WorkerTaskField
-           panel
-```
-
-**File**: `apps/desktop/src/renderer/features/cc-agent/WorkerTeamView.tsx` (modified, +47/-31)
-```diff
-@@ -187,17 +187,18 @@ export function WorkerTeamView({
-   const showingProgress = Boolean(progress);
-   const loadingDevices = !devicesReady && !showingProgress;
-   const deviceScope = JSON.stringify([
--    draftMemoryScope?.key ?? lead.name,
-+    draftMemoryScope?.key ?? [getDataOwnerGeneration(), lead.name],
-     existingMemberHostId ?? lead.computer?.isCurrent ?? true,
-   ]);
--  const loadedDevices = useRef<{ scope: string; devices: readonly WorkerTeamDevice[] } | null>(null);
--  const previousDevices = loadedDevices.current?.scope === deviceScope ? loadedDevices.current.devices : undefined;
-+  const loadedDevices = useRef<{
-+    scope: string;
-+    devices: readonly WorkerTeamDevice[];
-+    members: WeakMap<WorkerMemberDraft, { companion?: { name: string }; warning?: string }>;
-+  } | null>(null);
-+  const previous = open && loadingDevices && loadedDevices.current?.scope === deviceScope ? loadedDevices.current : undefined;
-+  const previousDevices = previous?.devices;
-   const initialDeviceLoading = loadingDevices && previousDevices === undefined;
--  const displayedDevices = loadingDevices ? previousDevices ?? devices : devices;
--  useEffect(() => {
--    if (!open || loadedDevices.current?.scope !== deviceScope) loadedDevices.current = null;
--    if (open && devicesReady && !showingProgress) loadedDevices.current = { scope: deviceScope, devices };
--  }, [open, deviceScope, devicesReady, showingProgress, devices]);
-+  const displayedDevices = previousDevices ?? devices;
-   const creatingTeam = progress?.running ?? Boolean(activeCreationDeviceIds?.size);
-   const creatingDevices = progress?.activeCreationDeviceIds ?? activeCreationDeviceIds;
-   const leadName = progress?.leadTitle ?? lead.name;
-@@ -218,13 +219,18 @@ export function WorkerTeamView({
-   const roleLabel = (role: string) => BUILTIN_WORKER_ROLES.includes(role) ? builtinRoleName(role) : role;
-   const deviceById = new Map(devices.map((device) => [device.deviceId, device]));
-   const companionByKey = new Map(companions.map((companion) => [companion.key, companion]));
-+  const previousMember = (member: WorkerMemberDraft) => {
-+    const { executionDeviceId } = member.values;
-+    return executionDeviceId && !deviceById.has(executionDeviceId) ? previous?.members.get(member) : undefined;
-+  };
-   const memberName = ({ values }: WorkerMemberDraft) => {
-     const selected = values.selectedBotKey ? companionByKey.get(values.selectedBotKey) : undefined;
-     if (values.selectedBotKey) return selected?.name ?? t('orca.teamView.companionUnavailable');
-     return values.selectedRole ? roleLabel(values.selectedRole) : values.customRole;
-   };
--  const memberIdentities = draft.members.map(({ id, values }) => {
--    const companion = values.selectedBotKey ? companionByKey.get(values.selectedBotKey) : undefined;
-+  const memberIdentities = draft.members.map((member) => {
-+    const { id, values } = member;
-+    const companion = values.selectedBotKey ? companionByKey.get(values.selectedBotKey) ?? previousMember(member)?.companion : undefined;
-     return {
-       workerId: id,
-       role: resolveWorkerDraftRole(values, companion ?? null, builtinRoleName),
-@@ -270,27 +276,22 @@ export function WorkerTeamView({
-       return { member, companion, ...presentation, ...progress?.memberDisplay?.get(member.id), favoriteIssues: [], valid: true };
-     }
-     const device = values.executionDeviceId ? deviceById.get(values.executionDeviceId) : undefined;
--    const displayedDevice = device ?? (loadingDevices && previousDevices
--      ? displayedDevices.find(({ deviceId }) => deviceId === values.executionDeviceId) : undefined);
--    const canUseDevice = (option: WorkerTeamDevice | undefined) => {
--      const available = values.executionDeviceId === null || !!(option?.online && option.supported);
--      const companionAvailable = !values.selectedBotKey || (
--        companion?.supported === true && companion.deviceId === values.executionDeviceId
--        && (companion.kind === 'local' || option?.supportsCompanionWorker === true)
--      );
--      return available && companionAvailable;
--    };
-+    const deviceAvailable = values.executionDeviceId === null || !!(device?.online && device.supported);
-+    const companionAvailable = !values.selectedBotKey || (
-+      companion?.supported === true && companion.deviceId === values.executionDeviceId
-+      && (companion.kind === 'local' || device?.supportsCompanionWorker === true)
-+    );
-     const missingRole = !values.selectedBotKey && !memberIdentities[index].role.trim();
-     const validDraft = !missingRole && validateMember(values, member.id);
--    const favoriteIssuesFor = (options: readonly WorkerTeamDevice[]) => {
--      const issues = favorites.getIssues(member);
--      if (favorites.available) issues.push(...unavailableFavoriteMemberFields(values, options, companions));
--      if ((favorites.changed || favorites.matched) && !missingRole && !validDraft && !issues.length) issues.push('model');
--      return issues;
--
-```
-
-**File**: `apps/desktop/src/renderer/features/cc-agent/__tests__/CreateWorkerPopover.test.tsx` (modified, +70/-0)
-```diff
-@@ -2440,6 +2440,76 @@ describe('CreateWorkerPopover', () => {
-     },
-   );
- 
-+  it('keeps remote member cards stable while the execution directory refreshes and rechecks them on return', async () => {
-+    const draftKey = 'refresh-team-devices';
-+    setUpNewTaskFavorites(draftKey);
-+    const remote = { deviceId: 'mini', name: 'Mini', platform: 'darwin', supported: true, supportsCompanionWorker: true };
-+    const linked = { ...remote, online: true, remoteControlEnabled: true, controlEnabled: true };
-+    mocks.linkedDevices = [linked];
-+    setRemoteBotsSnapshot([{
-+      deviceId: remote.deviceId, deviceName: remote.name, id: 'tutor', name: 'Tutor', online: true,
-+      avatar: '🎓', avatarColor: '', description: '', preview: '', activityAt: 1, sessionId: 's', followingSessionIds: [],
-+    }]);
-+    onTestFinished(() => {
-+      mocks.linkedDevices = [];
-+      setRemoteBotsSnapshot([]);
-+    });
-+    const online = { devices: [remote] };
-+    const pending = Promise.withResolvers<typeof online>();
-+    const listExecutionDevices = vi.fn().mockResolvedValueOnce(online).mockReturnValueOnce(pending.promise).mockResolvedValue(online);
-+    Object.assign(window.electronAPI.localDb.orcaWorkflows, { listExecutionDevices });
-+    const values = { ...createWorkerDraft(false), executionDeviceId: remote.deviceId, model: 'codex/gpt-5.5' };
-+    const editDraft = {
-+      members: [
-+        { id: 'dev', values: { ...values, selectedRole: 'developer' } },
-+        { id: 'bot', values: { ...values, selectedBotKey: 'mini:tutor' } },
-+      ],
-+      pinnedDevices: [], customRoles: [],
-+    };
-+    const teamEnable = { leadName: 'Lead', newTask: { draftKey }, editDraft, onSubmit: vi.fn() };
-+    const planner = () => <CreateWorkerPopover open executionDevicesEnabled projectSelectionEnabled={false}
-+      onClose={vi.fn()} onCreate={vi.fn()} teamEnable={teamEnable} />;
-+    const view = render(planner());
-+    const submit = await screen.findByRole<HTMLButtonElement>('button', { name: 'orca.newTaskTeam.writeToLead' });
-+    const canvas = within(screen.getByTestId('worker-team-canvas'));
-+    const checkCards = (offline: boolean) => {
-+      for (const [id, name] of [
-+        ['dev', 'orca.createWorker.templates.developer.name'],
-+        ['bot', offline ? 'orca.teamView.companionUnavailable' : 'Tutor'],
-+      ]) {
-+        const card = canvas.getByRole('button', { name });
-+        expect(card.querySelector('.lucide-triangle-alert') !== null).toBe(offline);
-+        expect(card.getAttribute('aria-describedby')?.split(' ')).toEqual(
-+          offline ? [`${id}-error`, `${id}-permission`] : [`${id}-permission`],
-+        );
-+        const warning = document.getElementById(`${id}-error`);
-+        if (offline) expect(warning?.textContent).toContain('orca.teamView.favorites.fix.executionDevice');
-+        else expect(warning).toBeNull();
-+      }
-+      expect(submit.closest('footer')?.textContent?.includes('orca.teamView.invalidMember')).toBe(offline);
-+    };
-+    await waitFor(() => expect(submit.disabled).toBe(false));
-+    checkCards(false);
-+    fireEvent.click(canvas.getByRole('button', { name: 'Tutor' }));
-+    const settings = within(screen.getByRole('complementary', { name: 'orca.teamView.memberSettings' }));
-+    mocks.linkedDevices = [];
-+    view.rerender(planner());
-+    await waitFor(() => expect(listExecutionDevices).toHaveBeenCalledTimes(2));
-+    expect(submit.disabled).toBe(true);
-+    expect(canvas.getByRole('region', { name: remote.name }).textContent).toContain('orca.createWorker.deviceOnline');
-+    checkCards(false);
-+    expect(settings.getByText('bots.cloud.loadingDevices')).toBeTruthy();
-+    expect(settings.queryByText('orca.teamView.companionUnavailable')).toBeNull();
-+    await act(async () => pending.resolve({ devices: [] }));
-+    checkCards(true);
-+    expect(settings.getAllByText('orca.teamView.companionUnavailable').length).toBeGreaterThan(0);
-+    expect(submit.disabled).toBe(true);
-+    mocks.linkedDevices = [linked];
-+    view.rerender(planner());
-+    await waitFor(() => expect(submit.disabled).toBe(false));
-+    checkCards(false);
++describe('remote wake confirmation', () => {
++  it('waits through short resume segments and releases after 20 stable seconds without unlock', () => {
++    const h = harness();
++    const wake = vi.fn();
++    h.tracker.subscribeRemoteWake(wake);
++    h.emit('lock-screen');
++    h.emit('suspend');
++    h.jump(12 * 60_000);
++    h.emit('resume');
++    h.setIdle(0);
++    h.advance(10_000);
++    expect(h.tracker.isRemoteWakeHeld()).toBe(true);
++    expect(h.tracker.isHeld()).toBe(false);
++    h.emit('suspend');
++    h.jump(400_000);
++    h.emit('resume');
++    h.advance(SLEEP_WAKE_STABLE_MS - 1_000);
++    expect(wake).not.toHaveBeenCalled();
++    h.advance(1_000);
++    expect(wake).toHaveBeenCalledOnce();
++    expect(h.tracker.isRemoteWakeHeld()).toBe(false);
++    expect(h.tracker.isSchedulerHeld()).toBe(true);
 +  });
 +
-   it('keeps an unavailable previous-host companion visible until the member is reconfigured', async () => {
-     vi.stubEnv('DEV', true);
-     vi.stubEnv('VITE_CINDY_ORCA_TEAM_MODE', '1');
++  it('rejects a single HID input without resume and accepts sustained unlocked input', () => {
++    const h = harness();
++    h.emit('suspend');
++    h.jump(150_000);
++    h.setIdle(0);
++    h.advance(3_000);
++    h.setIdle(2);
++    h.advance(1_000);
++    expect(h.tracker.isRemoteWakeHeld()).toBe(true);
++    h.setIdle(0);
++    h.advance(SLEEP_INPUT_CONFIRMATION_MS + 1_000);
++    expect(h.tracker.isRemoteWakeHeld()).toBe(false);
++  });
++
++  it('releases after the clock fallback if resume and unlock are both lost', () => {
++    const h = harness();
++    const start = h.tracker.remoteWakeNow();
++    h.emit('suspend');
++    h.jump(150_000);
++    h.advance(SLEEP_CLOCK_FALLBACK_MS);
++    expect(h.tracker.isRemoteWakeHeld()).toBe(false);
++    expect(h.tracker.remoteWakeNow()).toBe(start + SLEEP_CLOCK_FALLBACK_MS);
++  });
++
++  it('freezes remoteWakeNow and restores powerSleepTime across a locked shadow user-input false wake', () => {
++    const h = harness();
++    const wake = vi.fn();
++    h.tracker.subscribeRemoteWake(wake);
++    h.emit('lock-screen');
++    h.emit('suspend');
++    const frozenAt = h.tracker.remoteWakeNow();
++    h.jump(143_000);
++    h.setIdle(8);
++    h.advance(10_000);
++    expect(h.tracker.getState()).toBe('awake');
++    expect(h.tracker.isRemoteWakeHeld()).toBe(true);
++    expect(h.tracker.remoteWakeNow()).toBe(frozenAt);
++    h.setIdle(Number.POSITIVE_INFINITY);
++    h.jump(55_000);
++    expect(h.tracker.getState()).toBe('asleep');
++    expect(h.tracker.powerSleepTime()).toEqual({ suspended: true, suspendedMs: 208_000 });
++    h.jump(300_000);
++    expect(h.tracker.remoteWakeNow()).toBe(frozenAt);
++    h.emit('resume');
++    h.advance(2_500);
++    expect(h.tracker.remoteWakeNow()).toBe(frozenAt);
++    expect(wake).not.toHaveBeenCalled();
++    h.emit('unlock-screen');
++    expect(wake).toHaveBeenCalledOnce();
++    expect(h.tracker.isRemoteWakeHeld()).toBe(false);
++    expect(h.tracker.remoteWakeNow()).toBe(frozenAt);
++    expect(h.tracker.powerSleepTime()).toEqual({ suspended: false, suspendedMs: 508_000 });
++    h.advance(24_000);
++    expect(h.tracker.remoteWakeNow()).toBe(frozenAt + 24_000);
++  });
++
++  it.each([{ platform: 'darwin', mode: 'off' }, { platform: 'linux', mode: 'enforce' }] as const)(
++    'does not hold on $platform with $mode', ({ platform, mode }) => {
++      const h = harness(platform, mode);
++      h.emit('suspend');
++      expect(h.tracker.isRemoteWakeHeld()).toBe(false);
++    },
++  );
++});
++
+ describe('sleep-aware shadow state', () => {
+   it('wakes on screen unlock after a system resume, never on screen lock alone', () => {
+     const h = harness();
 ```
 
-**File**: `apps/desktop/src/renderer/features/cc-agent/__tests__/WorkerTeamView.test.tsx` (modified, +23/-0)
+**File**: `apps/desktop/src/main/bootstrap-electron.ts` (modified, +4/-2)
 ```diff
-@@ -651,6 +651,29 @@ describe('team planner device layout', () => {
-     expect(dialog.queryByRole('button', { name: archiveName })).toBeNull();
+@@ -726,7 +726,7 @@ import {
+ } from './powerWakeDiagnostics';
+ import { onPowerMonitorEvent } from './powerMonitorHub.js';
+ import { observeSendDiagnostic, sendDiagnosticPowerContext } from './remote-agent/sendDiagnostics.js';
+-import { getPowerSleepTime, installSleepAware, resolveSleepAwareMode, subscribeSleepState } from './sleepAware.js';
++import { getPowerSleepTime, installSleepAware, REMOTE_AGENT_WAKE_GATE, resolveSleepAwareMode, subscribeSleepState } from './sleepAware.js';
+ import {
+   broadcastVoiceInputPowerState,
+   installVoiceInputPowerRelease,
+@@ -1140,6 +1140,7 @@ import {
+   snapshotPendingAutoResumesForQuit,
+   notifyNetworkRecoveryConnectivityChange,
+   notifyNetworkRecoverySleepHeld,
++  notifyNetworkRecoveryRemoteWake,
+   notifyNetworkRecoveryRemoteDeviceOnline,
+   runStartupInterruptedAutoResumeForActiveOwner,
+   cancelStartupInterruptedAutoResume,
+@@ -10688,7 +10689,8 @@ async function initializeReadyDesktop(): Promise<void> {
+       notifyGoalConnectivityRecovered();
+     }
+   });
+-  onQuit('sleep-aware', () => { stopSleepWake(); stopSleepAware(); }, 'sync');
++  const stopRemoteWake = REMOTE_AGENT_WAKE_GATE.subscribeAwake(notifyNetworkRecoveryRemoteWake);
++  onQuit('sleep-aware', () => { stopRemoteWake(); stopSleepWake(); stopSleepAware(); }, 'sync');
+ 
+   configureRsbBrowserWebAuthn();
+ 
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/__tests__/networkRecoveryAutoResume.test.ts` (modified, +148/-7)
+```diff
+@@ -366,6 +366,67 @@ describe('NetworkRecoveryAutoResume', () => {
+     expect(h.service.getRecoveryBudget('session')?.onlineAttempts).toBe(1);
    });
  
-+  it('keeps real warnings and never reuses a valid card for a different draft during refresh', () => {
-+    const remote = { deviceId: 'remote', name: 'Mini', platform: 'darwin', supported: true, online: true } as const;
-+    const valid = { id: 'dev', values: { ...createWorkerDraft(false), selectedRole: 'developer', executionDeviceId: remote.deviceId } };
-+    const invalid = { id: 'qa', values: { ...valid.values, selectedRole: 'tester', model: 'missing' } };
-+    const planner = (ready: boolean, developer = valid) => (
-+      <Tooltip.Provider>
-+        <WorkerTeamView open onClose={vi.fn()} lead={{ name: 'Lead' }}
-+          draft={{ members: [developer, invalid], pinnedDevices: [], customRoles: [] }} onDraftChange={vi.fn()}
-+          devicesReady={ready} devices={ready ? [remote] : []} roles={['developer', 'tester']} companions={[]}
-+          limits={limitsWithRoom} Editor={Editor} restoreMember={() => createWorkerDraft(false)} changeRole={(values) => values}
-+          validateMember={values => ready && values.model !== 'missing'} modelLabel={() => 'Model'} onSubmit={vi.fn()} />
-+      </Tooltip.Provider>
-+    );
-+    const view = render(planner(true));
-+    expect(document.getElementById('dev-error')).toBeNull();
-+    expect(document.getElementById('qa-error')?.textContent).toBe('orca.teamView.invalidMember');
-+    view.rerender(planner(false));
-+    expect(document.getElementById('dev-error')).toBeNull();
-+    expect(document.getElementById('qa-error')?.textContent).toBe('orca.teamView.invalidMember');
-+    view.rerender(planner(false, { ...valid, values: { ...valid.values, model: 'missing' } }));
-+    expect(document.getElementById('dev-error')?.textContent).toBe('orca.teamView.invalidMember');
++  it('requires both confirmed wake and original host reachability for an ended run', async () => {
++    let held = true;
++    let reachable = false;
++    let deferAtClaim = true;
++    const continueSession = vi.fn(async () => deferAtClaim ? 'capacity-wait' as const : 'resumed' as const);
++    const h = createHarness({
++      remoteWakeGate: { isHeld: () => held, subscribeAwake: () => () => {} },
++      isEndedRemoteRun: () => true,
++      getAgentDeviceId: async () => 'original-host',
++      isRemoteDeviceReachable: peer => reachable && peer === 'original-host',
++      continueSession,
++    });
++    const token = h.nextToken();
++    expect(await h.service.onRecoverableError('session', { reason: REMOTE_RUN_ENDED_REASON }, token)).toBe(true);
++    reachable = true;
++    h.service.notifyNetworkChanged('system-resume');
++    h.service.notifyRemoteDeviceOnline('original-host');
++    await h.advanceBy(5_400);
++    expect(continueSession).not.toHaveBeenCalled();
++    reachable = false;
++    held = false;
++    h.service.notifyRemoteWake();
++    await h.advanceBy(NETWORK_RECOVERY_EVENT_DEBOUNCE_MS);
++    expect(h.service.canContinueEndedRun('session', token)).toBe(false);
++    expect(continueSession).not.toHaveBeenCalled();
++    reachable = true;
++    h.service.notifyRemoteDeviceOnline('original-host');
++    await h.advanceBy(500);
++    expect(continueSession).toHaveBeenCalledOnce();
++    expect(h.service.getRecoveryBudget('session')?.onlineAttempts).toBe(0);
++    deferAtClaim = false;
++    h.service.notifyRemoteDeviceOnline('original-host');
++    await h.advanceBy(500);
++    expect(continueSession).toHaveBeenCalledTimes(2);
++    expect(h.service.getRecoveryBudget('session')?.onlineAttempts).toBe(1);
++    expect(h.service.waitingCount).toBe(0);
 +  });
 +
-   it('reuses a single-computer layout on remount only for the same team', () => {
-     setDataOwnerGeneration(ownerId);
-     const open = (team: string, ready: boolean) => {
++  it('does not trust pre-suspend presence for an ended run waiting across a wake', async () => {
++    let held = true;
++    const peerProbe = vi.fn(async () => false);
++    const h = createHarness({
++      remoteWakeGate: { isHeld: () => held, subscribeAwake: () => () => {} },
++      isEndedRemoteRun: () => true,
++      getAgentDeviceId: async () => 'original-host',
++      isRemoteDeviceReachable: () => true,
++      remoteDeviceProbe: { authorizationEpoch: () => 1, probe: peerProbe },
++    });
++    const token = h.nextToken();
++    expect(await h.service.onRecoverableError('session', { reason: REMOTE_RUN_ENDED_REASON }, token)).toBe(true);
++    held = false;
++    h.service.notifyRemoteWake();
++    await h.advanceBy(NETWORK_RECOVERY_EVENT_DEBOUNCE_MS);
++    expect(peerProbe).toHaveBeenCalledExactlyOnceWith('original-host');
++    expect(h.deps.continueSession).not.toHaveBeenCalled();
++    peerProbe.mockResolvedValue(true);
++    h.service.notifyRemoteDeviceOnline('original-host');
++    await h.advanceBy(500);
++    expect(h.deps.continueSession).toHaveBeenCalledOnce();
++  });
++
+   it('defers pending network attempts throughout sleep and resumes staggered without counting held interruptions', async () => {
+     let held = true;
+     const saveWait = vi.fn(async () => true);
+@@ -1212,6 +1273,7 @@ function loadRemoteProbeAuthorization(bindings: Record<string, unknown>):
+ function createStartupNetworkWake(bindings: Record<string, unknown>): NetworkRecoveryAutoResumeDeps['continueSession'] {
+   bindings = {
+     isSleepWorkHeld: () => false,
++    REMOTE_AGENT_WAKE_GATE: { isHeld: () => false },
+     interruptedRemoteReadProjection: () => undefined,
+     releaseInterruptedRemoteRead: () => {},
+     REMOTE_RUN_ENDED_REASON,
+@@ -1502,7 +1564,56 @@ describe('AgentInputCoordinator networkRecoveryWait integration', () => {
+     expect(poll).toHaveBeenCalledTimes(2);
+   });
+ 
+-  it.each(['same route', 'changed member', 'changed executor', 'changed native session'] as const)(
++  it.each(['owner', 'permission', 'storage'] as const)('logs a redacted reason when remote read recovery is rejected by %s', async rejection => {
++    const source = readFileSync(new URL('../register.ts', import.meta.url), 'utf8');
++    const start = source.indexOf('export function recordRemoteReadInterrupted(');
++    const end = source.indexOf('export function clearRemoteReadInterruption(', start);
++    const code = transpileModule(source.slice(start, end).replace('export function', 'function')
++      + '\nreturn recordRemoteReadInterrupted;', { compilerOptions: { target: ScriptTarget.ES2022 } }).outputText;
++    const log = vi.fn();
++    const persist = vi.fn(async () => { throw new Error('private workspace path'); });
++    const pending = new Set<Promise<unknown>>();
++    const active = { clientId: 'input' };
++    const ports = {
++      agentInputCoordinatorHolder: {
++        activeTurnRecoveryOwner: (_id: string, reject: (reason: string) => void) => {
++          if (rejection !== 'owner') return active;
++          reject('pending-user-input');
++          
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/agent-input-coordinator.ts` (modified, +27/-4)
+```diff
+@@ -3947,7 +3947,7 @@ export class AgentInputCoordinator {
+       expectedQueueHeadClientId?: string;
+       expectedSwitchRevision?: number;
+       usageLimitWait?: { token: number; info: AutoResumeInfo; recoveryOwner: 'quota-reset' | 'provider-group' };
+-      networkRecoveryWait?: { token: number; info: AutoResumeInfo; scheduledContinuation?: AgentInputQueuedMessage; remoteRun?: RemoteRunResumePin };
++      networkRecoveryWait?: { token: number; info: AutoResumeInfo; scheduledContinuation?: AgentInputQueuedMessage; remoteRun?: RemoteRunResumePin; canClaim?: () => boolean };
+       forceContinuationOnly?: boolean;
+       beforeRecoveryDispatch?: () => Promise<void>;
+       resumeExtra?: Pick<AutoResumeInfo, 'agentSwitch'>;
+@@ -4227,6 +4227,12 @@ export class AgentInputCoordinator {
+         : continuation ?? this.getState(sessionId).pendingQueue.find(item => item.clientId === recovery.clientId);
+       if (refreshedAdmittedRetry) this.deps.assertQueuedInputAdmissible?.(refreshedAdmittedRetry);
+     }
++    if (networkWait?.canClaim) {
++      if (this.getState(sessionId).recovery !== recovery || usageWaitSuperseded()) {
++        return { projection: this.getProjection(sessionId), outcome: 'superseded' };
++      }
++      if (!networkWait.canClaim()) return { projection: this.getProjection(sessionId), outcome: 'superseded' };
++    }
+     if (continuation) {
+       const replaced = queueRowAtFront(state.pendingQueue, continuation.clientId)!;
+       this.preserveCodexAccountReadRetry(replaced, continuation);
+@@ -10621,17 +10627,34 @@ export class AgentInputCoordinator {
+     this.emit(sessionId);
+   }
+ 
++  continueAfterNetworkRecovery(
++    sessionId: string, token: number, info: AutoResumeInfo,
++    scheduledContinuation?: AgentInputQueuedMessage, remoteRun?: RemoteRunResumePin,
++  ): Promise<AutoRetryOutcome>;
++  continueAfterNetworkRecovery(
++    sessionId: string, token: number, info: AutoResumeInfo,
++    scheduledContinuation: AgentInputQueuedMessage | undefined, remoteRun: RemoteRunResumePin | undefined,
++    canClaim: (() => boolean) | undefined,
++  ): Promise<AutoRetryOutcome | 'capacity-wait'>;
+   async continueAfterNetworkRecovery(
+     sessionId: string,
+     token: number,
+     info: AutoResumeInfo,
+     scheduledContinuation?: AgentInputQueuedMessage,
+     remoteRun?: RemoteRunResumePin,
+-  ): Promise<AutoRetryOutcome> {
++    canClaim?: () => boolean,
++  ): Promise<AutoRetryOutcome | 'capacity-wait'> {
++    let deferred = false;
+     const { outcome } = await this.performRetryLastError(sessionId, {
+-      networkRecoveryWait: { token, info, scheduledContinuation, remoteRun },
++      networkRecoveryWait: {
++        token, info, scheduledContinuation, remoteRun,
++        canClaim: canClaim && (() => {
++          deferred = !canClaim();
++          return !deferred;
++        }),
++      },
+     });
+-    return outcome;
++    return deferred ? 'capacity-wait' : outcome;
+   }
+ 
+   listPendingAutoResumeSnapshots(): Array<{
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/networkRecoveryAutoResume.ts` (modified, +38/-4)
+```diff
+@@ -203,6 +203,7 @@ interface PendingNetworkWait {
+   sleepHeld?: boolean;
+   wakingTimer: unknown | null;
+   firing: boolean;
++  needsFreshPeerProbe?: boolean;
+ }
+ 
+ type SessionAttemptTrack = NetworkRecoveryBudget;
+@@ -217,6 +218,8 @@ interface RemoteDeviceProbeSample {
+ export interface NetworkRecoveryAutoResumeDeps {
+   observeSleepDecision?: ObserveSleepDecision;
+   sleepGate?: SleepWorkGate;
++  remoteWakeGate?: SleepWorkGate;
++  isEndedRemoteRun?(sessionId: string, token: number): boolean;
+   isLocalSleepExecution?(sessionId: string, token: number): boolean;
+   now(): number;
+   random(): number;
+@@ -427,6 +430,8 @@ export class NetworkRecoveryAutoResume {
+       expiresAt: input.expiresAt,
+       onlineAttempts: input.onlineAttempts,
+       sleepHeld: input.sleepHeld,
++      needsFreshPeerProbe: this.deps.remoteWakeGate?.isHeld() === true
++        && this.deps.isEndedRemoteRun?.(sessionId, input.token),
+       wakingTimer: null,
+       firing: false,
+     });
+@@ -479,6 +484,8 @@ export class NetworkRecoveryAutoResume {
+       expiresAt: entry.expiresAt,
+       onlineAttempts: entry.onlineAttempts,
+       sleepHeld: entry.sleepHeld,
++      needsFreshPeerProbe: this.deps.remoteWakeGate?.isHeld() === true
++        && this.deps.isEndedRemoteRun?.(sessionId, token),
+       wakingTimer: null,
+       firing: false,
+     });
+@@ -496,7 +503,7 @@ export class NetworkRecoveryAutoResume {
+   }
+ 
+   notifySleepHeld(): void {
+-    if (this.disposed || !this.deps.sleepGate?.isHeld()) return;
++    if (this.disposed) return;
+     const held = [...this.waits].filter(([sessionId, wait]) => this.isWaitHeld(sessionId, wait));
+     if (held.length === 0) return;
+     if (held.length === this.waits.size) {
+@@ -506,13 +513,37 @@ export class NetworkRecoveryAutoResume {
+       this.probeTimer = null;
+       this.probeDueAt = null;
+     }
+-    for (const [, wait] of held) {
++    for (const [sessionId, wait] of held) {
++      if (this.deps.isEndedRemoteRun?.(sessionId, wait.token) && wait.agentDeviceId) {
++        wait.needsFreshPeerProbe = true;
++        const peer = this.resolveRemoteDevicePeer(wait.agentDeviceId);
++        if (peer) this.remoteDeviceProbeSamples.delete(peer);
++      }
+       if (wait.wakingTimer !== null) this.deps.clearTimer(wait.wakingTimer);
+       wait.wakingTimer = null;
+     }
+     this.deps.observeSleepDecision?.('would-defer', { source: 'sleep', waitingCount: held.length });
+   }
+ 
++  notifyRemoteWake(): void {
++    let waiting = false;
++    for (const [sessionId, wait] of this.waits) {
++      if (!this.deps.isEndedRemoteRun?.(sessionId, wait.token)) continue;
++      waiting = true;
++      if (wait.needsFreshPeerProbe && wait.agentDeviceId) {
++        const peer = this.resolveRemoteDevicePeer(wait.agentDeviceId);
++        if (peer) this.remoteDeviceProbeSamples.delete(peer);
++      }
++    }
++    if (waiting) this.scheduleProbeIn(NETWORK_RECOVERY_EVENT_DEBOUNCE_MS);
++  }
++
++  canContinueEndedRun(sessionId: string, token: number): boolean {
++    const wait = this.waits.get(sessionId);
++    return wait?.token === token && !this.isWaitHeld(sessionId, wait)
++      && this.isRemoteDeviceReachable(sessionId, wait);
++  }
++
+   notifyNetworkChanged(source: 'network-change' | 'system-resume' | 'device-link-connected' = 'network-change'): void {
+     if (this.disposed) return;
+     this.outboundProbeGeneration += 1;
+@@ -569,7 +600,8 @@ export class NetworkRecoveryAutoResume {
+     };
+     const peer = wait.agentDeviceId ? this.resolveRemoteDevicePeer(wait.agentDeviceId) : null;
+     if (!peer) return observe('directory-unavailable');
+-    if (this.deps.isRemoteDeviceReachable?.(peer) === true) return observe('ready');
++    if ((!wait.needsFreshPeerProbe || !this.deps.remoteDeviceProbe)
++      && this.deps.isRemoteDeviceReachable?.(peer) === true) return observe('ready');
+     const probe = this.deps.remoteDeviceProbe;
+     if (!probe) return observe('target-unreachable');
+     const epoch = probe.authorizationEpoch(sessionId, wait.token, peer);
+@@ -644,12 +676,14 @@ export class NetworkRecoveryAutoResume {
+   }
+ 
+   private isWaitHeld(sessionId: string, wait: PendingNetworkWait): boolean {
++    if (this.deps.remoteWakeGate && this.deps.isEndedRemoteRun?.(sessionId, wait.token)) {
++      return this.deps.remoteWakeGate.isHeld();
++    }
+     return this.deps.sleepGate?.isHeld() === true &&
+       (this.deps.isLocalSleepExecution?.(sessionId, wait.token) ?? wait.reason !== 'remote-device');
+   }
+ 
+   private hasRunnableWaits(): boolean {
+-    if (!this.deps.sleepGate?.isHeld()) return this.waits.size > 0;
+     return [...this.waits].some(([sessionId, wait]) => !this.isWaitHeld(sessionId, wait));
+   }
+ 
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/register.ts` (modified, +74/-23)
+```diff
+@@ -503,7 +503,7 @@ import { pluginTokenAttribution } from '../product-token-usage/pluginAttribution
+ import { createTurnModelAttribution } from './turnModelAttribution.js';
+ import { createUserMessageDurableWrite } from './userMessageDurableWrite.js';
+ import { createInterruptedTurnAutoResumeHooks } from './interruptedTurnAutoResumeHooks.js';
+-import { DESKTOP_SLEEP_WORK_GATE, holdSleepDecision, isLocalSleepExecution, isSleepWorkHeld, observeSleepDecision } from '../sleepAware.js';
++import { DESKTOP_SLEEP_WORK_GATE, REMOTE_AGENT_WAKE_GATE, holdSleepDecision, isLocalSleepExecution, isSleepWorkHeld, observeSleepDecision } from '../sleepAware.js';
+ import { createAutoResumeRuntime } from './autoResumeRuntime.js';
+ import { createSessionRuntimeFallback } from './sessionRuntimeFallback.js';
+ import { handleDesktopSilentStopTurnEnd } from './silentStopTurnEnd.desktop.js';
+@@ -2774,26 +2774,39 @@ function releaseInterruptedRemoteRead(record: SavedNetworkRecoveryWait): void {
+ export function recordRemoteReadInterrupted(
+   sessionId: string, read: RemoteRunReadCheckpoint, projection?: RemoteEventProjection,
+ ): boolean {
++  const logRejection = (reason: string) => log.info('remote read recovery declined', {
++    sessionRef: sessionId.slice(0, 8), runRef: read.runId.slice(0, 8), reason,
++  });
+   const coordinator = agentInputCoordinatorHolder;
+-  const active = coordinator?.activeTurnRecoveryOwner(sessionId);
+-  if (!coordinator || !active || isAppSessionBoundaryPending() || !readInterruptedTurnAutoResumeSettings().enabled
+-      || isSessionSharedTaskActive(sessionId)) return false;
++  const active = coordinator?.activeTurnRecoveryOwner(sessionId, logRejection);
++  const reason = !coordinator ? 'coordinator-unavailable' : !active ? undefined
++    : isAppSessionBoundaryPending() ? 'account-boundary'
++      : !readInterruptedTurnAutoResumeSettings().enabled ? 'automatic-recovery-disabled'
++        : isSessionSharedTaskActive(sessionId) ? 'inbound-shared-session' : undefined;
++  if (reason) logRejection(reason);
++  if (!coordinator || !active || reason) return false;
+   const entry = { id: randomUUID(), scope: activeOwnerScopeKey(), read, projection };
+   interruptedRemoteReads.set(sessionId, entry);
+   const isCurrent = () => interruptedRemoteReads.get(sessionId) === entry && entry.scope === activeOwnerScopeKey()
+     && !isAppSessionBoundaryPending() && !networkRecoverySuspended
+     && coordinator.isCurrentTurnRecoveryOwner(sessionId, active);
+   const saved = (async () => {
+     const row = await getSessionRowSnapshot(sessionId);
+-    if (!row || row.status !== 'active' || !row.workingDir || !row.activeTurnStartedAt
+-        || row.activeTurnStartedAt <= (row.lastTurnEndedAt ?? 0) || remoteRunRecoveryRoute(sessionId, row, read) === 'invalid'
+-        || !isCurrent() || !await isStartupInterruptedSessionEligible(sessionId, row, async () => true, true)) return false;
++    const rejection = !row || row.status !== 'active' || !row.workingDir || !row.activeTurnStartedAt
++      || row.activeTurnStartedAt <= (row.lastTurnEndedAt ?? 0) ? 'no-unfinished-session'
++      : remoteRunRecoveryRoute(sessionId, row, read) === 'invalid' ? 'route-changed'
++        : !isCurrent() ? 'stale-owner'
++          : !await isStartupInterruptedSessionEligible(sessionId, row, async () => true, true) ? 'session-ineligible' : undefined;
++    if (rejection || !row?.activeTurnStartedAt) {
++      if (rejection) logRejection(rejection);
++      return false;
++    }
+     const item = buildStartupContinueQueuedItem(row);
+     item.text = item.persistedContent = CONTINUE_AFTER_REMOTE_RUN_ENDED_PROMPT;
+     item.chatMessage = { ...item.chatMessage, content: CONTINUE_AFTER_REMOTE_RUN_ENDED_PROMPT };
+     item.origin = coordinator.remoteReadSchedulerOrigin(sessionId, active);
+     const now = Date.now();
+-    return networkRecoveryStore.save({
++    const retained = await networkRecoveryStore.save({
+       id: entry.id,
+       sessionId,
+       kind: 'queue-head',
+@@ -2810,7 +2823,12 @@ export function recordRemoteReadInterrupted(
+       route: usageLimitSavedRoute(row),
+       startupInterruptedAt: row.activeTurnStartedAt,
+     }, isCurrent);
+-  })().catch(() => false).then(retained => {
++    if (!retained) logRejection(isCurrent() ? 'checkpoint-not-saved' : 'stale-owner');
++    return retained;
++  })().catch(() => {
++    logRejection('checkpoint-persistence-failed');
++    return false;
++  }).then(retained => {
+     if (!retained) entry.projection = undefined;
+   });
+   pendingNetworkRecoveryQuitSnapshots.add(saved);
+@@ -3146,6 +3164,10 @@ export function notifyNetworkRecoverySleepHeld(): void {
+   networkRecoveryAutoResume.notifySleepHeld();
+ }
+ 
++export function notifyNetworkRecoveryRemoteWake(): void {
++  networkRecoveryAutoResume.notifyRemoteWake();
++}
++
+ export function notifyNetworkRecoveryConnectivityChange(
+   source: 'network-change' | 'system-resume' | 'device-link-connected' = 'network-change',
+ ): void {
+@@ -3650,6 +3672,8 @@ async function
+```
+
+**File**: `apps/desktop/src/main/remote-agent/__tests__/poll.test.ts` (modified, +129/-1)
+```diff
+@@ -4,7 +4,7 @@ import { EventEmitter } from 'node:events';
+ import { REMOTE_AGENT_MAX_POLL_RUNS, REMOTE_AGENT_READ_MAX_BYTES, REMOTE_AGENT_READ_WAIT_MS, type RemoteAgentErrorInfo } from '@cindy/device-link';
+ import { afterEach, describe, expect, it, vi } from 'vitest';
+ import { createPeerRestartNoticeTracker } from '../../device-link/peerRestartNotice.js';
+-import { createSleepTimeoutGate, installSleepAware } from '../../sleepAware.js';
++import { createSleepTimeoutGate, installSleepAware, REMOTE_AGENT_WAKE_GATE, remoteWakeNow } from '../../sleepAware.js';
+ 
+ import {
+   REMOTE_AGENT_CONGESTED_GIVE_UP_MS,
+@@ -479,6 +479,134 @@ describe('multiplexed poll', () => {
+     }
+   });
+ 
++  it.each(['live', 'missing', 'offline'] as const)('keeps the original cursor through shadow sleep and a slow reconnect (%s)', async outcome => {
++    vi.useFakeTimers();
++    const power = new EventEmitter();
++    const stop = installSleepAware({
++      platform: 'darwin',
++      subscribe: (event, listener) => { power.on(event, listener); return () => { power.off(event, listener); }; },
++      now: Date.now, monotonicNow: Date.now, getSystemIdleTime: () => Infinity, startSampling: () => () => {}, log: vi.fn(),
++    });
++    const sink = collector(randomUUID());
++    const host = fakeHost();
++    const runLog = host.add(sink.run.runId);
++    runLog.append({ n: 1 });
++    let online = true;
++    const poller = new RemoteAgentPoller(
++      async args => {
++        if (!online) throw createDeviceUnresponsiveError('host');
++        return host.invoke(args);
++      }, undefined, Date.now, undefined, undefined, undefined, undefined, undefined,
++      { now: remoteWakeNow, hold: REMOTE_AGENT_WAKE_GATE.isHeld, subscribeAwake: REMOTE_AGENT_WAKE_GATE.subscribeAwake },
++    );
++    try {
++      poller.register(sink.run);
++      await vi.advanceTimersByTimeAsync(1);
++      expect(sink.text()).toBe('{"n":1}\n');
++      const cursor = Buffer.byteLength(sink.text());
++      online = false;
++      await vi.advanceTimersByTimeAsync(REMOTE_AGENT_READ_GIVE_UP_MS - 5_000);
++      power.emit('suspend');
++      await vi.advanceTimersByTimeAsync(320_000);
++      power.emit('resume');
++      await vi.advanceTimersByTimeAsync(5_400);
++      expect(sink.lost).toBeNull();
++      power.emit('suspend');
++      await vi.advanceTimersByTimeAsync(620_000);
++      power.emit('resume');
++      power.emit('unlock-screen');
++      await vi.advanceTimersByTimeAsync(7_700);
++      expect(sink.lost).toBeNull();
++      if (outcome === 'live') {
++        runLog.append({ n: 2 });
++        runLog.end();
++      } else if (outcome === 'missing') {
++        host.runs.delete(sink.run.runId);
++      }
++      online = outcome !== 'offline';
++      await vi.advanceTimersByTimeAsync(20_000);
++      if (outcome === 'live') {
++        expect(host.calls.at(-1)?.runs[0]).toEqual({ runId: sink.run.runId, cursor });
++        expect(sink.text()).toBe('{"n":1}\n{"n":2}\n');
++        expect(sink.done).toBe(true);
++      } else {
++        expect(sink.lost?.reason).toBe(outcome === 'missing' ? 'missing' : 'unreachable');
++      }
++    } finally {
++      poller.unregister(sink.run.runId);
++      stop();
++    }
++  });
++
++  it('keeps the full reconnect budget after a locked shadow user-input false wake during sleep', async () => {
++    vi.useFakeTimers();
++    const power = new EventEmitter();
++    let sample: (() => void) | undefined;
++    let idleSeconds = Number.POSITIVE_INFINITY;
++    const stop = installSleepAware({
++      platform: 'darwin',
++      subscribe: (event, listener) => { power.on(event, listener); return () => { power.off(event, listener); }; },
++      now: Date.now,
++      monotonicNow: Date.now,
++      getSystemIdleTime: () => idleSeconds,
++      startSampling: (listener) => { sample = listener; return () => { sample = undefined; }; },
++      log: vi.fn(),
++    });
++    const sink = collector(randomUUID());
++    const host = fakeHost();
++    const runLog = host.add(sink.run.runId);
++    runLog.append({ n: 1 });
++    let online = true;
++    const poller = new RemoteAgentPoller(
++      async args => {
++        if (!online) throw createDeviceUnresponsiveError('host');
++        return host.invoke(args);
++      }, undefined, Date.now, undefined, undefined, undefined, undefined, undefined,
++      { now: remoteWakeNow, hold: REMOTE_AGENT_WAKE_GATE.isHeld, subscribeAwake: REMOTE_AGENT_WAKE_GATE.subscribeAwake },
++    );
++    const tickSample = async (ms: number) => {
++      for (let elapsed = 0; elapsed < ms; elapsed += 1_000) {
++        await vi.advanceTimersByTimeAsync(1_000);
++        sample?.();
++      }
++    };
++    const jump = async (ms: number) => {
++      vi.setSystemTime(Date.now() + ms);
++      sample?.();
++      await Promise.resolve();
++    };
++    try {
++      poller.register(sink.run);
++      await vi.advanceTimersByTimeAsync(1);
++      const cursor = Buffer.byteLength(sink.text());
++      power.emit('lock-screen');
++      power.emit('suspend');
++      online = fals
+```
+
+**File**: `apps/desktop/src/main/remote-agent/controller/poller.ts` (modified, +21/-13)
+```diff
+@@ -16,6 +16,7 @@ export const REMOTE_AGENT_READ_GIVE_UP_MS = 2 * 60_000;
+ export const REMOTE_AGENT_CONGESTED_GIVE_UP_MS = 5 * 60_000;
+ const RETRY_BASE_MS = 500;
+ const RETRY_MAX_MS = 5_000;
++const WAKE_RECONNECT_GRACE_MS = 15_000;
+ const MAX_INFLIGHT_POLLS = 2;
+ const FRESH_RUN_EXTRA_POLLS = 1;
+ const FRESH_RUN_WAIT_MS = 1_000;
+@@ -44,14 +45,14 @@ export interface PolledRun {
+ 
+ interface RemoteReadSleepGate {
+   now(): number;
++  shareRefusalNow?(): number;
+   hold(): boolean;
+   subscribeAwake(listener: () => void): () => void;
+ }
+ 
+-interface RemoteReadSleepGate {
+-  now(): number;
+-  hold(): boolean;
+-  subscribeAwake(listener: () => void): () => void;
++interface OutageTime {
++  transport: number;
++  shareRefusal: number;
+ }
+ 
+ interface Entry {
+@@ -119,8 +120,8 @@ export class RemoteAgentPoller {
+   private readonly entries = new Map<string, Entry>();
+   private inflight = 0;
+   private needFresh = false;
+-  private unreachableSince: number | null = null;
+-  private congestedSince: number | null = null;
++  private unreachableSince: OutageTime | null = null;
++  private congestedSince: OutageTime | null = null;
+   private attempt = 0;
+   private readonly recoveringAuthorization = new WeakSet<PolledRun>();
+   private readonly completedForcedReauth = new WeakMap<PolledRun, number>();
+@@ -130,6 +131,7 @@ export class RemoteAgentPoller {
+   private pollBytes = REMOTE_AGENT_POLL_MAX_BYTES;
+   private readonly inflightCoverage = new Set<ReadonlySet<string>>();
+   private unsubscribeRecovery: (() => void) | null = null;
++  private wakeReconnectUntil = 0;
+   private unsubscribeAwake: (() => void) | null = null;
+ 
+   constructor(
+@@ -152,7 +154,10 @@ export class RemoteAgentPoller {
+       this.unsubscribeRecovery = this.onPeerRecovered(() => this.wake());
+     }
+     if (wasEmpty && this.sleepGate) {
+-      this.unsubscribeAwake = this.sleepGate.subscribeAwake(() => this.wake());
++      this.unsubscribeAwake = this.sleepGate.subscribeAwake(() => {
++        this.wakeReconnectUntil = this.now() + WAKE_RECONNECT_GRACE_MS;
++        this.wake();
++      });
+     }
+     this.needFresh = true;
+     this.ensure();
+@@ -174,6 +179,7 @@ export class RemoteAgentPoller {
+     this.unsubscribeRecovery = null;
+     this.unsubscribeAwake?.();
+     this.unsubscribeAwake = null;
++    this.wakeReconnectUntil = 0;
+   }
+ 
+   wake(): void {
+@@ -399,20 +405,22 @@ export class RemoteAgentPoller {
+       this.ensureAfterReturn();
+       return;
+     }
+-    const now = this.sleepGate?.now() ?? this.now();
++    const wallNow = this.now();
++    const transport = this.sleepGate?.now() ?? wallNow;
++    const now: OutageTime = { transport, shareRefusal: this.sleepGate?.shareRefusalNow?.() ?? transport };
+     this.congestedSince ??= now;
+     if (!shareRefused && this.isPeerDelivering?.() === true) {
+       this.unreachableSince = now;
+     } else {
+       this.unreachableSince ??= now;
+     }
++    const clock = shareRefused ? 'shareRefusal' : 'transport';
++    const unreachableMs = now[clock] - this.unreachableSince[clock];
++    const congestedMs = now[clock] - this.congestedSince[clock];
+     if (
+-      (now - this.unreachableSince > REMOTE_AGENT_READ_GIVE_UP_MS
+-        || now - this.congestedSince > REMOTE_AGENT_CONGESTED_GIVE_UP_MS)
+-      && (shareRefused || !this.sleepGate?.hold())
++      (unreachableMs > REMOTE_AGENT_READ_GIVE_UP_MS || congestedMs > REMOTE_AGENT_CONGESTED_GIVE_UP_MS)
++      && (shareRefused || (!this.sleepGate?.hold() && wallNow >= this.wakeReconnectUntil))
+     ) {
+-      const unreachableMs = now - this.unreachableSince;
+-      const congestedMs = now - this.congestedSince;
+       this.unreachableSince = null;
+       this.congestedSince = null;
+       this.attempt = 0;
 ```
 
 ---
 
-### Incident Patch 3: `743a66a3` (2026-12-16)
-**Commit Message**: fix(desktop): 让附着客户端的隐私选择写回已核验的业务目录 (#20723)
+### Incident Patch 3: `ba91e46d` (2026-12-19)
+**Commit Message**: fix(companion-cloud): 跨设备同步伙伴清空边界，防止接管与云端视图重现已清空历史 (#22416)
 
-* fix(desktop): 让附着客户端的隐私选择写回已核验的业务目录
+* fix(companion-cloud): sync canonical session clear boundary across devices
 
-核对撤回时的账号和数据库，重新读取条款、崩溃上传设置与渠道选择。
-手动上传同意在写入及替换前复核固定目录身份，拒绝目录双换。
+Sync each companion's canonical session /clear boundary (sessions.cleared_at)
+via actor-scoped preference companion.session-clear.v1 so cross-device
+takeovers, cloud history mirroring, and offline cloud transcript views never
+resurrect cleared messages or attachments.
 
-Signed-off-by: Dash <[REDACTED_EMAIL]>
-Assisted-by: Cindy (https://cindy.app)
+- Desktop/Host uploader: emit companion.session-clear.v1 from the canonical
+  session, persist server clearedAtMs in sync state, enforce strictly
+  monotonic updates on seed/write/409 conflict, and never tombstone the key.
+- Desktop/Host clear notifications: trigger companion upload scheduling when
+  clearedAt is persisted on Desktop (broadcastSessionPatched) and Host
+  (input-queue clearSession -> onSessionCleared).
+- Desktop/Host takeover (materializeCompanion): apply the cloud clear
+  boundary monotonically before importCloudHistoryDetailed, skip pre-clear
+  messages/attachments, clear stale localPrunedBefore, and rebuild context
+  when a newer boundary is applied.
+- Mirror & cloud transcript views: skip pre-clear rows in companion mirror,
+  and enforce companion.session-clear.
 
-* test(desktop): Windows 上跳过依赖 POSIX 目录调换钩子的 4 条隐私同意用例
-
-这 4 条用例通过 renameSync、writeFile 钩子在发布点调换业务目录，只对
-macOS 和 Linux 的 fd 锚定固定目录路径成立。Windows 走原生目录固定分支，
-钩子要么不触发，要么被系统挡住重命名，导致 Windows 单测分片失败。
-其余 attached 隐私用例在 Windows 上照常运行。Windows 的调换目录防护
-仍需在 Windows 原生环境单独验证。
-
-Assisted-by: Cindy (https://cindy.app)
-Signed-off-by: Dash <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Dash <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/main/__tests__/attachedPrivacyConsentPersistence.test.ts` (added, +1133/-0)
+**File**: `apps/desktop/src/main/__tests__/touchUserSendBroadcast.test.ts` (modified, +14/-0)
 ```diff
-@@ -0,0 +1,1133 @@
-+import { randomUUID } from 'node:crypto';
-+import fs from 'node:fs';
-+import os from 'node:os';
-+import path from 'node:path';
-+import Database from 'better-sqlite3';
-+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-+import { AdmissionError } from '@cindy/maker-core/handover-gate';
-+import type { DbClient } from '../localDb/client/DbClient.js';
-+import { LEGAL_TERMS_VERSION } from '../../shared/legalTermsVersion.js';
+@@ -112,6 +112,7 @@ import {
+   persistSessionFields,
+   applyAgentSwitchToSessionRow,
+   broadcastSessionPatched,
++  setSessionSnoozePatchedListener,
+ } from '../localDb/ipc/sessions.js';
+ import { setSessionRuntimeProjector } from '../localDb/mapper';
+ import { dbToMakerAgentKind, makerToDbAgentKind } from '../../shared/agentKindConversion';
+@@ -493,6 +494,19 @@ describe('clearSessionContextInDb 广播 sessions:patched(device-link /clear 收
+     expect(backgroundTurnPredatesSessionClear(sessionId, requestedAt + 1)).toBe(false);
+     noteSessionClearBoundary(sessionId, null);
+   });
 +
-+const harness = vi.hoisted(() => ({
-+  paths: {
-+    userData: '',
-+    sessionData: '',
-+    crashDumps: '',
-+  } as Record<string, string>,
-+  isPackaged: true,
-+  appVersion: '1.4.0',
-+  userId: 'user-privacy-1' as string | null,
-+  localMode: false,
-+  handlers: new Map<string, (event: object, ...args: unknown[]) => unknown>(),
-+  broadcasts: [] as Array<{ channel: string; payload: unknown }>,
-+  quitHooks: [] as Array<{ name: string; fn: () => unknown; phase?: string }>,
-+  authListeners: new Set<() => void>(),
-+  logUploadTarget: { project: 'p', logstore: 'l', endpointHost: 'cn-shanghai.log.aliyuncs.com' } as {
-+    project: string;
-+    logstore: string;
-+    endpointHost: string;
-+  } | null,
-+  sendLogs: vi.fn(),
-+  collectLogs: vi.fn(),
-+  netFetch: vi.fn(),
-+}));
-+
-+vi.mock('electron', () => ({
-+  app: {
-+    getPath: (name: string) => harness.paths[name] ?? harness.paths.userData,
-+    setPath: (name: string, value: string) => {
-+      harness.paths[name] = value;
-+      if (name === 'userData') harness.paths.sessionData = value;
-+    },
-+    get isPackaged() {
-+      return harness.isPackaged;
-+    },
-+    getVersion: () => harness.appVersion,
-+    getLocale: () => 'zh-CN',
-+  },
-+  BrowserWindow: {
-+    getAllWindows: () => [
-+      {
-+        isDestroyed: () => false,
-+        webContents: {
-+          send: (channel: string, payload: unknown) => {
-+            harness.broadcasts.push({ channel, payload });
-+          },
-+        },
-+      },
-+    ],
-+  },
-+  ipcMain: {
-+    handle: (channel: string, fn: (event: object, ...args: unknown[]) => unknown) => {
-+      harness.handlers.set(channel, fn);
-+    },
-+  },
-+  net: {
-+    fetch: (...args: unknown[]) => harness.netFetch(...args),
-+    isOnline: () => false,
-+  },
-+}));
-+
-+vi.mock('../logger', () => ({
-+  createLogger: () => ({ info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() }),
-+  getLogDir: () => path.join(harness.paths.userData, 'logs'),
-+}));
-+
-+vi.mock('../maker-host/logger-adapter.js', () => ({
-+  desktopMakerLogger: { child: () => ({ info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() }) },
-+}));
-+
-+vi.mock('../lifecycle', () => ({
-+  isFatalShutdownReason: () => false,
-+  onFatalShutdown: vi.fn(),
-+  onQuit: (name: string, fn: () => unknown, phase?: string) => {
-+    harness.quitHooks.push({ name, fn, phase });
-+  },
-+}));
-+
-+vi.mock('../security/trustedAppRenderer.js', () => ({
-+  assertTrustedAppRendererEvent: vi.fn(),
-+}));
-+
-+vi.mock('../authManager', () => ({
-+  getAccessToken: () => null,
-+  getActiveAuthRealm: () => 'cn',
-+  getCurrentUserId: () => harness.userId,
-+  getDeviceId: () => 'device-privacy-test',
-+  getAuthState: () =>
-+    harness.userId
-+      ? { isAuthenticated: true, user: { id: harness.userId } }
-+      : { isAuthenticated: false, user: null },
-+  isLocalMode: () => harness.localMode,
-+  hasNoPersistedAuthCredentials: () => true,
-+  onAuthStateChange: (listener: () => void) => {
-+    harness.authListeners.add(listener);
-+    return () => {
-+      harness.authListeners.delete(listener);
-+    };
-+  },
-+}));
-+
-+vi.mock('../maker-host/active-catalog.js', () => ({
-+  getBaseOfficialCatalog: () => undefined,
-+  getMagpieDiscoveredProviderIds: () => new Map(),
-+}));
-+
-+vi.mock('../clientEndpointsService', () => ({
-+  getClientEndpointForRealm: () => 'https://fixture.invalid',
-+}));
-+
-+vi.mock('../i18n.desktop.js', () => ({
-+  getResolvedMainLocale: () => 'zh-CN',
-+}));
-+
-+vi.mock('../startup-diagnostics', () => ({
-+  getPreviousRunReports: () => [],
-+}));
-+
-+vi.mock('../maker-host/outbound-fetch.desktop', () => ({
-+  outboundFetch: vi.fn(async () => {
-+    throw new Error('unexpected real outbound fetch');
-+  }),
-+}));
-+
-+vi.mock('../appSessionState', () => ({
-+  activeOwnerScopeKey: () => harness.userId ?? 'anonymous',
-+}));
-+
-+vi.mock('../performance-trace/upload', () => ({
-+  submitPerformanceReport: vi.fn(),
-+}));
-+
-+vi.mock('../log-upload/logUploadTarget', () => ({
-+  resolveLogUploadTarget: () => harness.logUploadTarget,
-+}));
-+
-+vi.mock('../log-upload/collectRuntime', () => ({
-+  collectLogsFromDisk: (...args: unknown[]) => harness.collectLogs(...args),
-+}));
-+
-+vi.mock('../log-upload/logSink', () => ({
-+  sendLogs: (...args: unknown[]) => harness.sendLogs(...args),
-+}));
-+
-+vi.mock('../log-upload/structuredDiagnosticsRuntime', () => ({
-+  getDesktopStructuredDiagnostics: () => null,
-+  initDesktopStructuredDiagnostics: vi.fn(),
-+  noteStructuredDiagnosticsAuthSettled: vi.fn(),
-+}));
-+
-+function setElectronPaths(dir: string):
++  it('notifies the session patched listener on clearedAt so companion cloud uploads the clear boundary', async () => {
++    const notified: string[] = [];
++    setSessionSnoozePatchedListener((sessionId) => { notified.push(sessionId); });
++    try {
++      const atMs = 1_700_000_789_000;
++      h.selectResults.push([{ clearedAt: atMs, updatedAt: atMs }]);
++      await clearSessionContextInDb('sess-clear-cloud', atMs);
++      expect(notified).toEqual(['sess-clear-cloud']);
++    } finally {
++      setSessionSnoozePatchedListener(null);
++    }
++  });
+ });
+ 
+ describe('persistSessionFields(远程 set-* 回流:字段白名单 + 广播)', () => {
 ```
 
-**File**: `apps/desktop/src/main/analyticsSettingsService.ts` (modified, +1/-0)
+**File**: `apps/desktop/src/main/companion-cloud/__tests__/localOnly.test.ts` (modified, +86/-0)
 ```diff
-@@ -93,6 +93,7 @@ function isLegalTermsUpdateRequired(privacyConsentAccepted: boolean): boolean {
-   try {
-     return readLegalTermsConsentStatus() === 'outdated';
-   } catch (err) {
-+    if (err instanceof Error && err.name === 'AdmissionError') throw err;
-     log.warn('read legal terms consent failed (non-fatal)', err);
-     return false;
-   }
-```
-
-**File**: `apps/desktop/src/main/canaryFlagStore.ts` (modified, +20/-13)
-```diff
-@@ -2,35 +2,35 @@ import { app } from 'electron';
- import path from 'node:path';
- import fs from 'node:fs';
- 
-+import { resolveAttachedServiceProfile } from './attachedClientDataCore.js';
-+import { recoveryFailure } from './handoverFailureCore.js';
- import { createLogger } from './logger';
-+import { atomicWriteFileSync } from './utils/atomicWriteFile.js';
-+import { readBoundedFileNoFollowSync } from './utils/readBoundedFile.js';
- 
- const log = createLogger('canaryFlagStore');
- 
- const FLAG_FILE = 'canary-flag.json';
-+const MAX_FLAG_BYTES = 4096;
- 
- function getFlagPath(): string {
--  return path.join(app.getPath('userData'), FLAG_FILE);
-+  return path.join(resolveAttachedServiceProfile(app.getPath('userData')), FLAG_FILE);
- }
- 
- export function read(): boolean {
--  try {
--    const raw = fs.readFileSync(getFlagPath(), 'utf-8');
--    const parsed = JSON.parse(raw) as { canary?: unknown };
--    return parsed.canary === true;
--  } catch {
--    return false;
--  }
-+  return readState() === true;
- }
- 
- export function readState(): boolean | null {
--  let raw: string;
-+  let bytes: Buffer | null;
-   try {
--    raw = fs.readFileSync(getFlagPath(), 'utf-8');
-+    bytes = readBoundedFileNoFollowSync(getFlagPath(), MAX_FLAG_BYTES);
-   } catch (err) {
-     return (err as NodeJS.ErrnoException | null)?.code === 'ENOENT' ? false : null;
-   }
-+  if (bytes === null) return null;
-   try {
--    const parsed = JSON.parse(raw) as { canary?: unknown } | null;
-+    const parsed = JSON.parse(bytes.toString('utf8')) as { canary?: unknown } | null;
-     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || typeof parsed.canary !== 'boolean') return null;
-     return parsed.canary === true;
-   } catch {
-@@ -40,15 +40,22 @@ export function readState(): boolean | null {
- 
- export function write(): void {
-   try {
--    fs.writeFileSync(getFlagPath(), JSON.stringify({ canary: true }));
-+    const file = getFlagPath();
-+    atomicWriteFileSync(file, JSON.stringify({ canary: true }), {
-+      beforeWrite: () => {
-+        if (getFlagPath() !== file) throw recoveryFailure('DIRECTORY');
+@@ -2051,4 +2051,90 @@ describe('turning a companion\'s cloud sync off and on', () => {
+     const page = await t.runtime.transcript('bot_mia');
+     expect(page.messages.map(m => m.id)).toEqual(['m-keep']);
+   });
++
++  it('clamps nextBefore to undefined on home-here runtime.transcript once a full page crosses sessionClearedAt', async () => {
++    const baseMs = Date.parse('2026-08-10T00:00:00Z');
++    const clearAt = baseMs + 50_000;
++    const pageRows = Array.from({ length: 100 }, (_, i) => {
++      const seq = 200 - i;
++      const ts = baseMs + (100 - i) * 1_000;
++      return {
++        id: `m-${seq}`,
++        seq: String(seq),
++        authorId: i % 2 === 0 ? 'actor-1' : 'human',
++        createdAt: new Date(ts).toISOString(),
++        content: [{ type: 'text', text: `msg-${seq}` }],
++      };
++    });
++    const t = setup({
++      handler: (route) => route.includes(`/conversations/${ROOM}/messages?`) ? pageRows : {},
++    });
++    t.state.update('bot_mia', 'actor-1', entry => { entry.roomId = ROOM; });
++    t.local.host.localMessageTimes = vi.fn(async () => []);
++    t.local.host.sessionClearedAt = vi.fn(async () => clearAt);
++
++    const page = await t.runtime.transcript('bot_mia');
++    expect(page.messages).toHaveLength(50);
++    expect(page.messages.every(m => m.createdAt > clearAt)).toBe(true);
++    expect(page.nextBefore).toBeUndefined();
++  });
++
++  it('filters remote companion.session-clear.v1 messages and caches clear boundary on non-home transcript paging', async () => {
++    const baseMs = Date.parse('2026-08-10T00:00:00Z');
++    let remoteClearedAt = baseMs + 15_000;
++    let prefReads = 0;
++    const fullPage = Array.from({ length: 100 }, (_, i) => {
++      const seq = 200 - i;
++      const ts = baseMs + 20_000 + (100 - i) * 1_000;
++      return {
++        id: `newer-${seq}`,
++        seq: String(seq),
++        authorId: 'actor-1',
++        createdAt: new Date(ts).toISOString(),
++        content: [{ type: 'text', text: `newer-${seq}` }],
++      };
++    });
++    const olderPage = Array.from({ length: 100 }, (_, i) => {
++      const seq = 100 - i;
++      const ts = baseMs + (100 - i) * 200;
++      return {
++        id: `older-${seq}`,
++        seq: String(seq),
++        authorId: 'human',
++        createdAt: new Date(ts).toISOString(),
++        content: [{ type: 'text', text: `older-${seq}` }],
++      };
++    });
++    const t = setup({
++      home: 'linux-host',
++      handler: (route, method) => {
++        if (route.startsWith('/preferences') && method === 'GET') {
++          prefReads += 1;
++          return [{ key: 'companion.session-clear.v1', value: { clearedAtMs: remoteClearedAt }, revision: prefReads }];
++        }
++        if (route.includes(`/conversations/${ROOM}/messages?`)) {
++          return route.includes('before=101') ? olderPage : fullPage;
++        }
++        return {};
 +      },
 +    });
-   } catch (err) {
-     log.error('write failed:', err);
-   }
- }
- 
- export function clear(): void {
-   try {
--    fs.unlinkSync(getFlagPath());
-+    const file = getFlagPath();
-+    if (getFlagPath() !== file) throw recoveryFailure('DIRECTORY');
-+    fs.unlinkSync(file);
-   } catch {
-     return;
-   }
++    t.state.update('bot_mia', 'actor-1', entry => { entry.roomId = ROOM; });
++
++    const first = await t.runtime.transcript('bot_mia');
++    expect(prefReads).toBe(1);
++    expect(first.messages).toHaveLength(100);
++    expect(first.nextBefore).toBe('101');
++
++    const second = await t.runtime.transcript('bot_mia', '101');
++    expect(prefReads).toBe(1);
++    expect(second.messages.every(m => m.createdAt > remoteClearedAt)).toBe(true);
++    expect(second.messages.length).toBeLessThan(100);
++    expect(second.nextBefore).toBeUndefined();
++
++    remoteClearedAt = baseMs + 100_000;
++    const refreshed = await t.runtime.transcript('bot_mia');
++    expect(prefReads).toBe(2);
++    expect(refreshed.messages.every(m => m.createdAt > remoteClearedAt)).toBe(true);
++    expect(refreshed.nextBefore).toBeUndefined();
++  });
+ });
 ```
 
-**File**: `apps/desktop/src/main/legal-terms-store.ts` (modified, +26/-8)
+**File**: `apps/desktop/src/main/companion-cloud/__tests__/materialize.test.ts` (modified, +151/-1)
 ```diff
-@@ -1,7 +1,8 @@
- import { acceptLegalTerms } from './stage5LocalPreferencesCore.js';
- import { app } from 'electron';
- import path from 'node:path';
--import { resolveBusinessUserDataDir } from './attachedClientDataCore.js';
-+import { resolveAttachedServiceProfile } from './attachedClientDataCore.js';
-+import { recoveryFailure } from './handoverFailureCore.js';
+@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
+ import { CompanionRestoreBlockedError, importCloudHistoryDetailed, materializeCompanion } from '../materialize.js';
+ import { createCompanionCloudState } from '../state.js';
+ import { createCompanionStore, storedValueHash } from '../store.js';
+-import { COMPANION_WORKBENCH_KEY, createCompanionUploader, valueHash } from '../uploader.js';
++import { COMPANION_SESSION_CLEAR_KEY, COMPANION_WORKBENCH_KEY, createCompanionUploader, valueHash } from '../uploader.js';
+ import { fakeApi, fakeLocal, memoryState } from './fakes.js';
  
- import { LEGAL_TERMS_VERSION } from '../shared/legalTermsVersion';
- import { desktopMakerLogger } from './maker-host/logger-adapter.js';
-@@ -15,8 +16,12 @@ export interface LegalTermsConsent {
- 
- const DEFAULTS: LegalTermsConsent = { acceptedVersion: null };
- 
-+function settingsFilePath(): string {
-+  return path.join(resolveAttachedServiceProfile(app.getPath('userData')), 'legal-terms-consent.json');
-+}
+ const ROOM = '10000000-0000-4000-8000-000000000001';
+@@ -1111,4 +1111,154 @@ describe('skill files on take-over', () => {
+       expectedClearBoundaryMs: now,
+     }), expect.anything());
+   });
 +
- const store = createOverrideSettingsFile<LegalTermsConsent>({
--  filePath: () => path.join(resolveBusinessUserDataDir(app.getPath('userData')), 'legal-terms-consent.json'),
-+  filePath: settingsFilePath,
-   defaults: DEFAULTS,
-   normalize: (raw) => {
-     if (!raw || typeof raw !== 'object') return { ...DEFAULTS };
-@@ -34,22 +39,35 @@ const store = createOverrideSettingsFile<LegalTermsConsent>({
- let acceptedThisSession: string | null = null;
++  it('applies cloud clear boundary before importing history on cross-device takeover, skips pre-clear images, and drops stale localPrunedBefore', async () => {
++    const now = 1_800_000_000_000;
++    const clearAt = now - 5_000;
++    const order: string[] = [];
++    let localClearedAt: number | null = null;
++    const download = vi.fn(async () => ({
++      id: 'media-old',
++      name: 'old.png',
++      category: 'image' as const,
++      mimeType: 'image/png',
++      size: 3,
++      url: 'cindy-media://blobs/old',
++      path: null,
++    }));
++    const preClearWithImage = {
++      id: 'pre-img',
++      seq: '1',
++      authorId: 'human',
++      origin: 'chat',
++      deleted: false,
++      threadRootId: null,
++      createdAt: iso(now - 20_000),
++      content: [
++        { type: 'text', text: 'old prompt' },
++        { type: 'image', mediaId: 'media-old', mime: 'image/png', filename: 'old.png' },
++      ],
++    };
++    const atClear = roomMessage('at-clear', 2, 'actor-1', 'old reply', clearAt);
++    const postClearUser = roomMessage('post-user', 3, 'human', 'after clear prompt', now - 2_000);
++    const postClearReply = roomMessage('post-reply', 4, 'actor-1', 'after clear reply', now);
++    const { api } = cloud(
++      [profilePref, { key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: clearAt } }],
++      [postClearReply, postClearUser, atClear, preClearWithImage],
++    );
++    const { state } = memoryState();
++    state.update(actor.externalId, actor.id, entry => { entry.localPrunedBefore = clearAt - 1_000; });
++    const local = fakeLocal({
++      sessionClearedAt: async () => localClearedAt,
++      applySessionClearedAt: vi.fn(async (_sessionId: string, ms: number) => {
++        order.push(`clear:${ms}`);
++        localClearedAt = ms;
++        return true;
++      }),
++      insertHistory: vi.fn(async (_sessionId: string, entry: { clientId: string; expectedClearBoundaryMs?: number | null }) => {
++        order.push(`insert:${entry.clientId}:${entry.expectedClearBoundaryMs}`);
++      }),
++    });
++
++    const result = await materializeCompanion({
++      api,
++      state,
++      host: local.host,
++      actor,
++      roomId: async () => ROOM,
++      download,
++    });
++
++    expect(result.inserted).toBe(2);
++    expect(result.rebuild).toBe('rebuilt');
++    expect(order).toEqual([
++      `clear:${clearAt}`,
++      `insert:cloud-history:post-user:${clearAt}`,
++      `insert:cloud-history:post-reply:${clearAt}`,
++    ]);
++    expect(download).not.toHaveBeenCalled();
++    expect(state.bot(actor.externalId)?.localPrunedBefore).toBeUndefined();
++    expect(state.bot(actor.externalId)?.prefs[COMPANION_SESSION_CLEAR_KEY]).toMatchObject({
++      local: true,
++      clearedAtMs: clearAt,
++    });
++  });
++
++  it('triggers context rebuild and drops stale localPrunedBefore when cloud clear advances with zero post-clear messages', async () => {
++    const now = 1_800_000_000_000;
++    const clearAt = now - 1_000;
++    let localClearedAt: number | null = null;
++    const { api } = cloud(
++      [profilePref, { key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: clearAt } }],
++      [roomMessage('old-1', 1, 'human', 'before clear', now - 10_000)],
++    );
++    const { state } = memoryState();
++    state.update(actor.externalId, actor.id, entry => { entry.localPrunedBefore = clearAt; });
++    const local = fakeLocal({
++      sessionClearedAt: async () => localClearedAt,
++      applySessionClearedAt: vi.fn(async (_sessionId: string, ms: number) => {
++        localClearedAt = ms;
++        return true;
++      }),
++    });
++
++    const result = await materializeCompanion({
++      api,
++      state,
++      host: local.host,
++      actor,
++      roomId: async () => ROOM,
++    });
++
++    expect(result.inserted).toBe(0);
++    expect(result.rebuild).toBe('rebuilt');
++    expect(local.host.insertHistory).not.toHaveBeenCalled();
++    expect(local.host.rebuildContext).toHaveBeenCalledTimes(1);
++    expect(state.bot(actor.externalId)?.localPrunedBefore).toBeUndefined();
++  });
++
++  it('skips spurious rebuild on idempotent re-takeover when local clear boundary already covers cloud clear', async () => {
++    const clearAt = 1_800_000_000_000;
++ 
+```
+
+**File**: `apps/desktop/src/main/companion-cloud/__tests__/mirror.test.ts` (modified, +41/-0)
+```diff
+@@ -451,4 +451,45 @@ describe('cursor safety', () => {
+     await t.mirror.syncBot('bot', 'actor', 'Mia');
+     expect(t.imported().at(-1)!.map(m => m.content[0]!.text)).toEqual(['typed after']);
+   });
++
++  it('skips rows at or before sessionClearedAt during backfill and incremental mirror', async () => {
++    const before = user('before clear', { createdAt: 10_000 });
++    const atBoundary = reply('at clear', { createdAt: 20_000 });
++    const after = user('after clear', { createdAt: 30_000 });
++    const rows = [before, atBoundary, after];
++    let clearedAt: number | null = 20_000;
++    const { api, calls } = fakeApi((route, method) => {
++      if (route === '/conversations' && method === 'POST') return { id: ROOM };
++      if (route.endsWith('/import')) return { messages: [] };
++      throw new Error(`unexpected ${route}`);
++    });
++    const { state } = memoryState();
++    const mirror = createCompanionMirror({
++      api,
++      state,
++      humanActorId: () => 'human',
++      canonicalSession: async () => 'session-1',
++      sessionClearedAt: async () => clearedAt,
++      rowsAfter: async (_sessionId, cursor, limit) => rows
++        .filter(r => r.createdAt > cursor.createdAt || (r.createdAt === cursor.createdAt && r.id > cursor.id))
++        .sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id))
++        .slice(0, limit),
++      latestRows: async (_sessionId, limit) => [...rows].reverse().slice(0, limit),
++    });
++    const importedTexts = () => calls
++      .filter(call => call.route.endsWith('/import'))
++      .flatMap(call => (call.data as { messages: Array<{ content: Array<{ text: string }> }> }).messages)
++      .map(message => message.content[0]!.text);
++
++    await mirror.syncBot('bot', 'actor', 'Mia');
++    expect(importedTexts()).toEqual(['after clear']);
++
++    clearedAt = 40_000;
++    rows.push(
++      reply('pre-second-clear', { createdAt: 35_000 }),
++      user('post-second-clear', { createdAt: 45_000 }),
++    );
++    await mirror.syncBot('bot', 'actor', 'Mia');
++    expect(importedTexts()).toEqual(['after clear', 'post-second-clear']);
++  });
+ });
+```
+
+**File**: `apps/desktop/src/main/companion-cloud/__tests__/uploader.test.ts` (modified, +99/-1)
+```diff
+@@ -1,7 +1,7 @@
+ import { botProjectMemoryReview } from '../../maker-ipc/botProjectMode.js';
+ import { describe, expect, it, vi } from 'vitest';
+ import { resolveCompanionSkillFiles } from '../skillFiles.js';
+-import { canonicalJson, COMPANION_VALUE_MAX_BYTES, createCompanionUploader, valueHash as canonicalHash, type CompanionPreferenceValue } from '../uploader.js';
++import { canonicalJson, COMPANION_SESSION_CLEAR_KEY, COMPANION_VALUE_MAX_BYTES, createCompanionUploader, valueHash as canonicalHash, type CompanionPreferenceValue } from '../uploader.js';
+ import { createCompanionStore, readCompanionRows, readCompanionValue, STORE_INLINE_MAX_BYTES } from '../store.js';
+ import { fakeApi, memoryState, rejection } from './fakes.js';
  
- export function readLegalTermsConsentStatus(): 'current' | 'outdated' | 'unknown' {
-+  settingsFilePath();
-   if (acceptedThisSession === LEGAL_TERMS_VERSION) return 'current';
-+  store.invalidateIfChanged();
-   const { acceptedVersion } = store.read();
-   if (store.isUnreadable()) return 'unknown';
-   return acceptedVersion === LEGAL_TERMS_VERSION ? 'current' : 'outdated';
- }
+@@ -835,3 +835,101 @@ describe('companion store', () => {
+     expect((await readCompanionRows(t.api, t.store, 'actor')).map(row => row.key)).toEqual(['companion.profile.v1']);
+   });
+ });
++
++describe('companion session clear boundary sync', () => {
++  it('uploads companion.session-clear.v1 monotonically and never tombstones it when omitted locally', async () => {
++    const t = setup();
++    t.setValues([profile('soul'), { key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 5_000 } }]);
++    expect(await t.uploader.syncBot('bot', 'actor')).toBe(2);
++    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)).toEqual({
++      key: COMPANION_SESSION_CLEAR_KEY,
++      value: { clearedAtMs: 5_000 },
++      revision: 1,
++    });
++
++    t.setValues([profile('soul')]);
++    expect(await t.uploader.syncBot('bot', 'actor')).toBe(0);
++    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)?.value).toEqual({ clearedAtMs: 5_000 });
++
++    t.setValues([profile('soul'), { key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 8_000 } }]);
++    expect(await t.uploader.syncBot('bot', 'actor')).toBe(1);
++    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)).toEqual({
++      key: COMPANION_SESSION_CLEAR_KEY,
++      value: { clearedAtMs: 8_000 },
++      revision: 2,
++    });
++  });
++
++  it('keeps a newer server clear boundary across seeded cycles and advances once local clear passes it', async () => {
++    const t = setup([{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 9_000 }, revision: 3 }]);
++    t.setValues([{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 4_000 } }]);
++    expect(await t.uploader.syncBot('bot', 'actor')).toBe(0);
++    expect(t.writes()).toEqual([]);
++    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)?.value).toEqual({ clearedAtMs: 9_000 });
++
++    expect(await t.uploader.syncBot('bot', 'actor')).toBe(0);
++    expect(t.writes()).toEqual([]);
++
++    t.setValues([{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 12_000 } }]);
++    expect(await t.uploader.syncBot('bot', 'actor')).toBe(1);
++    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)).toEqual({
++      key: COMPANION_SESSION_CLEAR_KEY,
++      value: { clearedAtMs: 12_000 },
++      revision: 4,
++    });
++  });
++
++  it('does not regress a newer server clear boundary on a 409 revision conflict or subsequent syncs', async () => {
++    const t = setup();
++    t.setValues([{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 2_000 } }]);
++    expect(await t.uploader.syncBot('bot', 'actor')).toBe(1);
++
++    t.rows.set(COMPANION_SESSION_CLEAR_KEY, {
++      key: COMPANION_SESSION_CLEAR_KEY,
++      value: { clearedAtMs: 7_000 },
++      revision: 2,
++    });
++    t.setValues([{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 5_000 } }]);
++    expect(await t.uploader.syncBot('bot', 'actor')).toBe(0);
++    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)).toEqual({
++      key: COMPANION_SESSION_CLEAR_KEY,
++      value: { clearedAtMs: 7_000 },
++      revision: 2,
++    });
++
++    const writesAfterConflict = t.writes().length;
++    expect(await t.uploader.syncBot('bot', 'actor')).toBe(0);
++    expect(t.writes()).toHaveLength(writesAfterConflict);
++    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)?.value).toEqual({ clearedAtMs: 7_000 });
++  });
++
++  it('guards un-owned legacy state without cached clearedAtMs from overwriting a newer server clear boundary', async () => {
++    const t = setup();
++    t.rows.set(COMPANION_SESSION_CLEAR_KEY, {
++      key: COMPANION_SESSION_CLEAR_KEY,
++      value: { clearedAtMs: 10_000 },
++      revision: 2,
++    });
++    t.state.update('bot', 'actor', entry => {
++      entry.prefsSeeded = true;
++      entry.prefs[COMPANION_SESSION_CLEAR_KEY] = { hash: canonicalHash({ clearedAtMs: 10_000 }), revision: 2 };
++    });
++    const { api, calls } = fakeApi((route, method, data) => {
++      if (route.startsWith('/preferences') && method === 'GET') return [...t.rows.values()];
++      const body = data as { key: string; expectedRevision: number; value: unknown };
++      const current = t.rows.get(body.key)?.revision ?? 0;
++      if (current !== body.expectedRevision) throw rejection(409, 'REVISION_CONFLICT', { revision: current });
++      t.rows.set(body.key, { key: body.key, value: body.value,
+```
+
+**File**: `apps/desktop/src/main/companion-cloud/host.ts` (modified, +20/-0)
+```diff
+@@ -1,7 +1,11 @@
++import { eq } from 'drizzle-orm';
+ import { ownerScopedUserDataPath } from '../appSessionState.js';
++import { getDbClient } from '../localDb/client/current.js';
+ import { broadcastBotProfileChanged, createBotProfile, getBotMemoryService, setBotProfileAvatar, updateBotProfile } from '../localDb/ipc/bots.js';
+ import { decodeBotAvatarImage } from '../localDb/ipc/botAvatarSelection.js';
+ import { createMessage } from '../localDb/ipc/messages.js';
++import { clearSessionContextInDb } from '../localDb/ipc/sessions.js';
++import { sessions } from '../localDb/schema.js';
+ import { flushAssistantSamplingMetadata, getAssistantSamplingRuntimeId } from '../messagePersistBroadcaster.desktop.js';
+ import { parseBlobUrl, resolveSafe } from '../cindy-media/blobStore.desktop.js';
+ import { commitChatImageUrls } from '../cindy-media/chatAttachments.js';
+@@ -27,6 +31,7 @@ export const readCompanionValues = createCompanionValuesReader(valuesPorts);
+ type DesktopPorts = Pick<CompanionCloudHostPorts, 'deliverToCanonical' | 'discardInvitationWelcome' |
+   'rebuildContext' | 'isTurnActive' | 'listDevices' | 'probeCompanionCloud' | 'homeLink' | 'selfDeviceId' | 'stopTurn' | 'log'> & {
+   ensureCanonicalSession(botId: string, options?: { allowMissingModel?: boolean }): Promise<string | { sessionId: string; missingModel?: boolean }>;
++  observeClearBoundary?: (sessionId: string, clearedAtMs: number) => void;
+ };
  
- export function acceptCurrentLegalTerms(check = () => {}): void {
-+  const target = settingsFilePath();
-+  const verifyTarget = () => {
-+    check();
-+    if (settingsFilePath() !== target) throw recoveryFailure('DIRECTORY');
-+  };
-   acceptLegalTerms(LEGAL_TERMS_VERSION, {
-     acceptSession: version => { acceptedThisSession = version; },
--    alreadySaved: () => !store.isUnreadable() && store.read().acceptedVersion === LEGAL_TERMS_VERSION,
--    save: acceptedVersion => store.writePatch({ acceptedVersion }),
-+    alreadySaved: () => {
-+      store.invalidateIfChanged();
-+      return !store.isUnreadable() && store.read().acceptedVersion === LEGAL_TERMS_VERSION;
+ export function createCompanionCloudHost(input: DesktopPorts) {
+@@ -42,6 +47,21 @@ export function createCompanionCloudHost(input: DesktopPorts) {
+       if (image) await setBotProfileAvatar(id, image);
+     },
+     ensureCanonicalSession: (botId, _fence, options) => input.ensureCanonicalSession(botId, options),
++    async applySessionClearedAt(sessionId, clearedAtMs, fence) {
++      fence.assertCurrent();
++      const [row] = await getDbClient().drizzle
++        .select({ clearedAt: sessions.clearedAt })
++        .from(sessions)
++        .where(eq(sessions.id, sessionId))
++        .limit(1);
++      fence.assertCurrent();
++      const current = typeof row?.clearedAt === 'number' && Number.isFinite(row.clearedAt) ? row.clearedAt : null;
++      if (current !== null && current >= clearedAtMs) return false;
++      await clearSessionContextInDb(sessionId, clearedAtMs);
++      fence.assertCurrent();
++      input.observeClearBoundary?.(sessionId, clearedAtMs);
++      return true;
 +    },
-+    save: acceptedVersion => store.writePatch({ acceptedVersion }, undefined, verifyTarget),
-     saved: () => log.info('legal terms accepted', { version: LEGAL_TERMS_VERSION }),
--    persistFailed: error => log.warn('persist legal terms consent failed; treating as accepted for this session', {
--      error: error instanceof Error ? error.message : String(error),
--    }),
--  }, check);
-+    persistFailed: error => {
-+      if (error instanceof Error && error.name === 'AdmissionError') throw error;
-+      log.warn('persist legal terms consent failed; treating as accepted for this session', {
-+        error: error instanceof Error ? error.message : String(error),
-+      });
-+    },
-+  }, verifyTarget);
- }
- 
- export const __testing = {
+     restoreMemory: (botId, filename, raw) => getBotMemoryService().restoreRaw(botId, filename, raw),
+     removeMemory: (botId, filename) => getBotMemoryService().removeRaw(botId, filename),
+     applyRoutines: async (botId, routines, _remove, fence) => {
 ```
 
-**File**: `apps/desktop/src/main/log-upload/index.ts` (modified, +85/-3)
+**File**: `apps/desktop/src/main/companion-cloud/hostCore.ts` (modified, +17/-0)
 ```diff
-@@ -25,8 +25,12 @@ import { isFatalShutdownReason, onFatalShutdown, onQuit } from '../lifecycle';
- import { createLogger, getLogDir } from '../logger';
- import { outboundFetch } from '../maker-host/outbound-fetch.desktop';
- import { getPreviousRunReports } from '../startup-diagnostics';
-+import { getActiveAttachedClientData, resolveAttachedServiceProfile } from '../attachedClientDataCore.js';
-+import { recoveryFailure } from '../handoverFailureCore.js';
- import { assertTrustedAppRendererEvent } from '../security/trustedAppRenderer.js';
- import { throwIpcError } from '../utils/ipcValidate.js';
-+import { pinDirectory, replacePinnedSibling } from '../utils/pinnedDirectory.js';
-+import { readBoundedFileNoFollowSync } from '../utils/readBoundedFile.js';
- import { collectLogsFromDisk } from './collectRuntime';
+@@ -44,6 +44,7 @@ import {
+   COMPANION_PROJECT_CARRYOVER_KEY,
+   COMPANION_PROJECT_RULES_KEY,
+   COMPANION_PROFILE_KEY,
++  COMPANION_SESSION_CLEAR_KEY,
+   COMPANION_SKILL_PREFIX,
+   COMPANION_SKILL_FILES_PREFIX,
+   COMPANION_WORKBENCH_KEY,
+@@ -98,6 +99,7 @@ export interface CompanionCloudHostPorts {
+   parseBlobUrl(url: string): { hash: string } | null;
+   deliverToCanonical: CompanionCloudHost['deliverToCanonical'];
+   ensureCanonicalSession: CompanionMaterializeHost['ensureCanonicalSession'];
++  applySessionClearedAt?: CompanionMaterializeHost['applySessionClearedAt'];
+   discardInvitationWelcome?: (sessionId: string) => Promise<boolean>;
+   rebuildContext: CompanionMaterializeHost['rebuildContext'];
+   isTurnActive?: (sessionId: string) => boolean | Promise<boolean>;
+@@ -154,6 +156,20 @@ export function createCompanionValuesReader(ports: Pick<CompanionCloudHostPorts,
+       const isProject = projectMode;
+       values.push(...await readProjectValues(botId, { ...ports.projectIo, projectDir: async () => isProject ? workspace : null }, selfDeviceId));
+     }
++    await part(COMPANION_SESSION_CLEAR_KEY, async () => {
++      const resolved = await resolveBotCanonicalSession(botId);
++      if (resolved.status === 'conflict') throw new Error('COMPANION_TASK_CONFLICT');
++      if (resolved.status !== 'resolved') return [];
++      const [sessionRow] = await getDbClient().drizzle
++        .select({ clearedAt: sessions.clearedAt })
++        .from(sessions)
++        .where(eq(sessions.id, resolved.sessionId))
++        .limit(1);
++      const clearedAt = sessionRow?.clearedAt;
++      return typeof clearedAt === 'number' && Number.isSafeInteger(clearedAt) && clearedAt > 0
++        ? [{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: clearedAt } }]
++        : [];
++    });
+     await assertWorkspaceMoveReady(userDataDir, botId);
+     return values;
+   }
+@@ -327,6 +343,7 @@ function createMaterializer(input: CompanionCloudHostPorts): MaterializeLocal {
+         .limit(1);
+       return typeof row?.clearedAt === 'number' && Number.isFinite(row.clearedAt) ? row.clearedAt : null;
+     },
++    ...(input.applySessionClearedAt ? { applySessionClearedAt: input.applySessionClearedAt } : {}),
+     latestContextRebuildAt: async (sessionId) => {
+       const [row] = await getDbClient().drizzle
+         .select({ createdAt: messages.createdAt })
+```
+
+**File**: `apps/desktop/src/main/companion-cloud/materialize.ts` (modified, +59/-19)
+```diff
+@@ -15,8 +15,8 @@ import { readCompanionRowsWithVersions, storedValueHash, type CompanionCloudKeyV
+ import { errorCode, isOversizedMemoryRestoreError, isTransientAttachmentFailure, type CompanionApi, type CompanionAutomationRestoreResult, type CompanionLog, structuredErrorCode } from './types.js';
  import {
-   crashAtFromMarker,
-@@ -108,7 +112,7 @@ const markerFs: MarkerFs = {
-   writeFileSync: (file, data) => fs.writeFileSync(file, data),
-   renameSync: (from, to) => fs.renameSync(from, to),
-   unlinkSync: (file) => fs.unlinkSync(file),
--  statMtimeMs: (file) => fs.statSync(file).mtimeMs,
-+  statMtimeMs: (file) => Number(fs.statSync(file, { bigint: true }).mtimeMs),
- };
+   COMPANION_AUTOMATION_PREFIX, COMPANION_CAPABILITIES_KEY, COMPANION_MEMORY_PREFIX, COMPANION_PROFILE_KEY, COMPANION_PROJECT_CARRYOVER_KEY,
+-  COMPANION_PROJECT_RULES_KEY, COMPANION_ROUTINE_PREFIX, COMPANION_SKILL_FILES_PREFIX, COMPANION_SKILL_PREFIX, COMPANION_TODO_PREFIX,
+-  COMPANION_WORKBENCH_KEY, TOMBSTONE_HASH, isCompanionProfileSnapshot, valueHash,
++  COMPANION_PROJECT_RULES_KEY, COMPANION_ROUTINE_PREFIX, COMPANION_SESSION_CLEAR_KEY, COMPANION_SKILL_FILES_PREFIX, COMPANION_SKILL_PREFIX,
++  COMPANION_TODO_PREFIX, COMPANION_WORKBENCH_KEY, TOMBSTONE_HASH, isCompanionProfileSnapshot, parseCompanionSessionClear, valueHash,
+ } from './uploader.js';
  
- function ensureMarkerStore(): PendingMarkerStore {
-@@ -151,8 +155,11 @@ const gateDeps: ConsentGateDeps = {
-   },
- };
+ export interface CompanionLocalProfile { status: string; displayName: string; description: string }
+@@ -74,6 +74,7 @@ export interface CompanionMaterializeHost {
+   ) => Promise<string | { sessionId: string; missingModel?: boolean }>;
+   localMessageTimes: (sessionId: string, fromMs: number) => Promise<Array<{ role: string; createdAt: number; clientId: string; removed?: boolean }>>;
+   sessionClearedAt?: (sessionId: string) => Promise<number | null>;
++  applySessionClearedAt?: (sessionId: string, clearedAtMs: number, fence: CompanionWriteFence) => Promise<boolean>;
+   latestContextRebuildAt?: (sessionId: string) => Promise<number | null>;
+   insertHistory: (sessionId: string, row: {
+     clientId: string; role: 'user' | 'assistant'; text: string; createdAt: number;
+@@ -210,7 +211,7 @@ export async function materializeCompanion(input: {
+   const systemPrompt = text(profile?.systemPrompt);
+   if (systemPrompt !== undefined) await step(() => host.writeSystemPrompt(botId, systemPrompt, fence));
  
-+const MANUAL_CONSENT_FILE = 'manual-log-upload-consent.json';
-+const MAX_MANUAL_CONSENT_BYTES = 4096;
-+
- function manualConsentPath(): string {
--  return path.join(app.getPath('userData'), 'manual-log-upload-consent.json');
-+  return path.join(resolveAttachedServiceProfile(app.getPath('userData')), MANUAL_CONSENT_FILE);
- }
- 
- function parseManualConsent(content: string): boolean {
-@@ -163,7 +170,9 @@ function parseManualConsent(content: string): boolean {
- 
- async function readManualConsent(): Promise<boolean | null> {
-   try {
--    return parseManualConsent(await fs.promises.readFile(manualConsentPath(), 'utf8'));
-+    const bytes = readBoundedFileNoFollowSync(manualConsentPath(), MAX_MANUAL_CONSENT_BYTES);
-+    if (bytes === null) return null;
-+    return parseManualConsent(bytes.toString('utf8'));
-   } catch (err) {
-     return (err as NodeJS.ErrnoException).code === 'ENOENT' ? false : null;
+-  const applied = new Map<string, { hash: string; revision: number }>();
++  const applied = new Map<string, { hash: string; revision: number; clearedAtMs?: number }>();
+   const profileRow = prefs.get(COMPANION_PROFILE_KEY);
+   if (profileRow && profile) applied.set(COMPANION_PROFILE_KEY, { hash: valueHash(profileRow.value), revision: profileRow.revision });
+   const failedKeys = new Set<string>();
+@@ -411,6 +412,13 @@ export async function materializeCompanion(input: {
+   if (typeof ensured === 'object' && ensured.missingModel && !notices.includes('model_setup')) {
+     notices.push('model_setup');
    }
-@@ -177,11 +186,82 @@ async function evaluateManualConsent(): Promise<GateVerdict> {
-   return consent ? { kind: 'allowed' } : { kind: 'denied', reason: 'no-consent' };
- }
- 
-+function directoryScopeDigest(dir: string, stat: fs.BigIntStats): string {
-+  return crypto
-+    .createHash('sha256')
-+    .update(JSON.stringify([dir, String(stat.dev), String(stat.ino), String(stat.birthtimeNs)]))
-+    .digest('hex');
-+}
-+
- async function persistManualConsent(version: string): Promise<void> {
-   const file = manualConsentPath();
-+  const verifyTarget = () => {
-+    if (manualConsentPath() !== file) throw recoveryFailure('DIRECTORY');
-+  };
-+  const layout = getActiveAttachedClientData();
-+  if (layout) {
-+    const dir = path.dirname(file);
-+    const expected = fs.lstatSync(dir, { bigint: true });
-+    if (
-+      !expected.isDirectory()
-+      || expected.isSymbolicLink()
-+      || expected.ino === 0n
-+      || directoryScopeDigest(dir, expected) !== layout.scope
-+    ) {
-+      throw recoveryFailure('DIRECTORY');
-+    }
-+    const pinned = pinDirectory(dir, dir);
-+    const destination = path.join(pinned.path, MANUAL_CONSENT_FILE);
-+    const temp = `${destination}.${crypto.randomUUID()}.tmp`;
-+    const verifyPinnedTarget = () => {
-+      verifyTarget();
-+      if (
-+        !pinned.stat.isDirectory()
-+        || pinned.stat.ino === 0n
-+        || pinned.stat.dev !== expected.dev
-+        || pinned.stat.ino !== expected.ino
-+        || directoryScopeDigest(dir, pinned.stat) !== layout.scope
-+      ) {
-+        throw recoveryFailure('DIRECTORY');
-+      }
-+      const current = fs.lstatSync(dir, { bigint: true });
-+      if (
-+        !current.isDirectory()
-+        || current.isSymbolicLink()
-+        || current.ino === 0n
-+        || current.dev !== pinned.stat.dev
-+        || current.ino !== pinned.stat.ino
-+      ) {
-+        throw recoveryFailure('DIRECTORY');
-+      }
-+    };
-+    let tempCreated = false;
-+    try {
-+      verifyPinnedTarget();
-+      await fs.promises.writeFile(temp, JSON.stringify(version), { flag: 'wx', mode: 0o600 });
-+      tempCreated = true;
-+      const stat = fs.lstatSync(temp, { bigint: true });
-+      if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink !== 1n || !stat.ino) {
-+        throw recoveryFailure('DIRECTORY');
-+      }
-+      verifyPinnedTarget();
-+      await replacePinnedSibling(temp, destination, stat.ino, false);
-+      tempCreated = false;
-+    } catch (err) {
-+      if (tempCreated) {
-+        await fs.promises.rm(temp, { force: true }).catch(() => undefined);
-+      }
-+      throw err;
-+    } finally {
-+      pinned.close();
-+    }
-+    return;
++  const clearRow = prefs.get(COMPANION_SESSION_CLEAR_KEY);
++  const cloudClearedAt = clearRow ? parseCompanionSessionClear(clearRow.value) : null;
++  let appliedClear = false;
++  if (cloudClearedAt !== null && host.applySessionClearedAt) {
++    appliedClear = await step(() => host.applySessionClearedAt!(sessionId, cloudClearedAt, fence));
++    applied.set(COMPANION_SESSION_CLEAR_KEY, { hash: valueHash(clearRow!.value), revision: clearRow!.revision, clearedAtMs: cloudClearedAt });
 +  }
-   const temp = `${file}.${crypto.randomUUID()}.tmp`;
-   try {
-+    verifyTarget();
-     await fs.promises.writeFile(tem
-```
-
-**File**: `apps/desktop/src/main/log-upload/logUploadSettingsStore.ts` (modified, +15/-9)
-```diff
-@@ -1,20 +1,22 @@
- import { validateAdditionalSettingsOverrides } from '../../shared/settingsEditableCatalog.js';
- 
- import { app } from 'electron';
--import fs from 'node:fs';
- import path from 'node:path';
-+import { resolveAttachedServiceProfile } from '../attachedClientDataCore.js';
- 
- import { desktopMakerLogger } from '../maker-host/logger-adapter.js';
- import { createOverrideSettingsFile } from '../maker-host/override-settings-file.js';
- 
- import { inspectSettingsFile } from '../maker-host/settings-inspection.js';
-+import { readBoundedFileNoFollowSync } from '../utils/readBoundedFile.js';
- import {
-   readAutoDiagnosticsDefault,
-   resolveEffectiveAutoDiagnostics,
-   type AutoDiagnosticsDefault,
- } from './autoDiagnosticsDefault';
- 
- const log = desktopMakerLogger.child('log-upload-settings');
-+const MAX_SETTINGS_BYTES = 64 * 1024;
- 
- export function inspectLogUploadSettings() {
-   const result = inspectSettingsFile({ filePath: settingsFilePath, defaults: DEFAULTS, normalize,
-@@ -47,7 +49,7 @@ const DEFAULTS: LogUploadSettings = {
- };
- 
- function settingsFilePath(): string {
--  return path.join(app.getPath('userData'), 'log-upload-settings.json');
-+  return path.join(resolveAttachedServiceProfile(app.getPath('userData')), 'log-upload-settings.json');
- }
- 
- function normalize(raw: unknown): LogUploadSettings {
-@@ -62,6 +64,8 @@ function normalize(raw: unknown): LogUploadSettings {
- }
- 
- const store = createOverrideSettingsFile<LogUploadSettings>({
-+  preserveUnreadableFile: 'until-write',
-+  maxBytes: MAX_SETTINGS_BYTES,
-   validateOverrides: raw => validateAdditionalSettingsOverrides('diagnostics', raw),
-   filePath: settingsFilePath,
-   defaults: DEFAULTS,
-@@ -92,11 +96,10 @@ function classifyProbe(fileContent: string | null): RecordProbe {
- 
- function probeSettingsFile(): RecordProbe {
-   try {
--    const file = settingsFilePath();
--    if (!fs.existsSync(file)) return 'none';
--    return classifyProbe(fs.readFileSync(file, 'utf-8'));
--  } catch {
--    return 'invalid';
-+    const bytes = readBoundedFileNoFollowSync(settingsFilePath(), MAX_SETTINGS_BYTES);
-+    return bytes === null ? 'invalid' : classifyProbe(bytes.toString('utf8'));
-+  } catch (error) {
-+    return (error as NodeJS.ErrnoException).code === 'ENOENT' ? 'none' : 'invalid';
-   }
- }
- 
-@@ -121,13 +124,15 @@ export function isLogUploadSettingsReadable(): boolean {
- 
- export function readLogUploadSettings(): LogUploadSettings {
-   probeRecordOnce();
-+  store.invalidateIfChanged();
-   return store.read();
- }
- 
- export function isCrashAutoUploadEnabled(
-   channelDefault: AutoDiagnosticsDefault | (() => AutoDiagnosticsDefault) = readAutoDiagnosticsDefault,
- ): boolean {
-   probeRecordOnce();
-+  store.invalidateIfChanged();
-   const state = store.readState();
-   const customized = state.customizedKeys.includes('crashAutoUploadEnabled');
-   if (customized) return state.value.crashAutoUploadEnabled;
-@@ -140,20 +145,21 @@ export function isCrashAutoUploadEnabled(
- 
- export function isCrashAutoUploadCustomized(): boolean {
-   probeRecordOnce();
-+  store.invalidateIfChanged();
-   return store.readState().customizedKeys.includes('crashAutoUploadEnabled');
- }
- 
- export function setCrashAutoUploadEnabled(enabled: boolean): LogUploadSettings {
-   probeRecordOnce();
-   store.writePatch({ crashAutoUploadEnabled: enabled }, { preserveDefaults: true });
--  recordProbe = 'valid';
-+  recordProbe = store.readState().isCustomized ? 'valid' : 'none';
-   return store.read();
- }
- 
- export function clearCrashAutoUploadOverride(): LogUploadSettings {
-   probeRecordOnce();
-   store.writePatch({ crashAutoUploadEnabled: DEFAULTS.crashAutoUploadEnabled });
--  recordProbe = 'valid';
-+  recordProbe = store.readState().isCustomized ? 'valid' : 'none';
-   return store.read();
- }
- 
-```
-
-**File**: `apps/desktop/src/main/maker-host/override-settings-file.ts` (modified, +28/-11)
-```diff
-@@ -55,7 +55,7 @@ export interface OverrideSettingsFile<T> {
-     options?: OverrideSettingsCommitOptions,
-   ): Promise<OverrideSettingsSnapshot<T> & { status: 'ready' }>;
-   onChanged(listener: () => void): () => void;
--  writePatch(patch: Partial<T>, options?: OverrideSettingsPatchOptions): void;
-+  writePatch(patch: Partial<T>, options?: OverrideSettingsPatchOptions, beforePublish?: () => void): void;
-   writePatchAtomic(patch: Partial<T>, options?: { preserveDefaults?: boolean; assertWritable?: () => void }): Promise<void>;
-   updateAtomic(
-     updater: (current: OverrideSettingsState<T>) => Partial<T> | null,
-@@ -303,7 +303,7 @@ export function createOverrideSettingsFile<T>(options: {
-         if (commitOptions.beforePublish) await commitOptions.beforePublish();
-         checkWritable();
-         commitOptions.assertCurrent?.();
--        writeOverrides(overrides, prepared, maxBytes, commitOptions.compactIfOversized);
-+        writeOverrides(overrides, prepared, maxBytes, commitOptions.compactIfOversized, checkWritable);
-         return receipt;
-       },
-     );
-@@ -364,6 +364,8 @@ export function createOverrideSettingsFile<T>(options: {
-       !(Object.keys(nextOverrides).length === 0 && cached?.readStatus === 'readable') &&
-       isEqual(nextOverrides, currentOverrides)
-     ) {
-+      options.assertWritable?.();
-+      beforePublish?.();
-       return;
-     }
-     writeOverrides(nextOverrides, undefined, undefined, false, beforePublish);
-@@ -395,7 +397,7 @@ export function createOverrideSettingsFile<T>(options: {
-         }
-         checkWritable();
-         refreshLockedState();
--        writePatch(patch, writeOptions, writeOptions?.assertWritable ? checkWritable : undefined);
-+        writePatch(patch, writeOptions, checkWritable);
-       },
-     );
-   }
-@@ -431,7 +433,7 @@ export function createOverrideSettingsFile<T>(options: {
-         const patch = updater(current);
-         if (patch === null) return current.value;
-         checkWritable();
--        writePatch(patch, writeOptions, writeOptions?.assertWritable ? checkWritable : undefined);
-+        writePatch(patch, writeOptions, checkWritable);
-         return readState().value;
-       },
-     );
-@@ -456,11 +458,17 @@ export function createOverrideSettingsFile<T>(options: {
-     beforePublish?: () => void,
-   ): void {
-     if (Object.keys(overrides).length === 0) {
--      beforePublish?.();
--      reset();
-+      reset(beforePublish);
-       return;
-     }
-     const file = options.filePath();
-+    const checkPublish = () => {
-+      options.assertWritable?.();
-+      beforePublish?.();
-+      if (options.filePath() !== file) {
-+        throw new Error(`${options.label} settings target path changed before publish`);
-+      }
-+    };
-     const tmp = `${file}.${process.pid}.${randomBytes(8).toString('hex')}.tmp`;
-     let serialized = JSON.stringify(overrides, null, 2);
-     if (maxBytes !== undefined && Buffer.byteLength(serialized, 'utf-8') > maxBytes) {
-@@ -470,19 +478,19 @@ export function createOverrideSettingsFile<T>(options: {
-       }
-     }
-     fs.mkdirSync(pathDirname(file), { recursive: true });
--    beforePublish?.();
-+    checkPublish();
-     const fd = fs.openSync(tmp, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL
-       | (fs.constants.O_NOFOLLOW ?? 0), 0o600);
-     let replaced = false;
-     let identity: fs.BigIntStats | undefined;
-     try {
-       try {
-         identity = fs.fstatSync(fd, { bigint: true });
--        beforePublish?.();
-+        checkPublish();
-         fs.writeFileSync(fd, serialized, 'utf-8');
-         fs.fsyncSync(fd);
-       } finally { fs.closeSync(fd); }
--      renameSyncWithRetry(tmp, file, true, beforePublish);
-+      renameSyncWithRetry(tmp, file, true, checkPublish);
-       replaced = true;
-     } finally {
-       if (!replaced && identity) {
-@@ -500,13 +508,22 @@ export function createOverrideSettingsFile<T>(options: {
-     notifyChanged();
-   }
- 
--  function reset(): T {
-+  function reset(beforePublish?: () => void): T {
-     const file = options.filePath();
-+    const checkPublish = () => {
-+      options.assertWritable?.();
-+      beforePublish?.();
-+      if (options.filePath() !== file) {
-+        throw new Error(`${options.label} settings target path changed before publish`);
-+      }
-+    };
-+    checkPublish();
-     cachedResolvedPath = file;
-     cachedScopeKey = options.scopeKey?.();
-     lastIdentityCheckAt = Date.now();
-     try {
-       if (fs.existsSync(file)) {
-+        checkPublish();
-         fs.unlinkSync(file);
-       }
-     } catch (err) {
-@@ -553,7 +570,7 @@ export function createOverrideSettingsFile<T>(options: {
-         }
-         checkWritable();
-         invalidate();
--        return reset();
-+        return reset(checkWritable);
-       },
-     );
-   }
-```
-
-**File**: `apps/desktop/src/main/product-token-usage/reporting.ts` (modified, +77/-17)
-```diff
-@@ -1,9 +1,16 @@
- import { createReportingTasks, sendReportingBatch, type ProductReporter } from './reporterHandoverCore.js';
- import { app, net } from 'electron';
- import { enrollTokenReporting, reportingWindowId, type TokenEnrollment } from './enrollmentCore.js';
--import { clearTokenGrants, deleteTokenReportingWindow, TOKEN_GRANTS_FILE } from './revocationCore.js';
-+import {
-+  captureProfileDirectory,
-+  clearPinnedTokenGrants,
-+  clearTokenGrants,
-+  deleteTokenReportingWindow,
-+  TOKEN_GRANTS_FILE,
-+} from './revocationCore.js';
- import { createHash } from 'node:crypto';
- import path from 'node:path';
-+import { getActiveAttachedClientData, resolveAttachedServiceProfile } from '../attachedClientDataCore.js';
- import { getActiveAuthRealm, getCurrentUserId, isLocalMode } from '../authManager.js';
- import { isAnalyticsAllowed } from '../analytics-settings-store.js';
- import { getClientEndpointForRealm } from '../clientEndpointsService.js';
-@@ -30,7 +37,8 @@ import {
- 
- const log = createLogger('product-token-usage');
- const day = (time: number) => new Date(time).toISOString().slice(0, 10);
--const file = () => path.join(app.getPath('userData'), TOKEN_GRANTS_FILE);
-+const profileDir = () => resolveAttachedServiceProfile(app.getPath('userData'));
-+const file = () => path.join(profileDir(), TOKEN_GRANTS_FILE);
- interface AccountGrant extends Grant {
-   startsAt: number;
-   choices: Record<string, string[]>;
-@@ -65,15 +73,38 @@ export function interruptTokenReporting() {
- export function revokeAllTokenReporting() {
-   if (tasks.closed()) throw new Error('Statistics writer retired');
-   interruptTokenReporting();
--  const pending = requireRevocation();
-+  const dir = profileDir();
-   const snapshot = getCurrentDbClientSnapshot();
-   if (snapshot && snapshot.userId !== getCurrentUserId()) throw new Error('Statistics account changed');
--  clearTokenGrants(file());
-+  const hadCleanup = cleanupRequired !== undefined;
-+  const pending = requireRevocation();
-+  const verifyScope = () => {
-+    if (profileDir() !== dir) throw new Error('Statistics profile changed');
-+    if (snapshot !== getCurrentDbClientSnapshot() || identity() !== pending.account) {
-+      throw new Error('Statistics account changed');
+   const roomId = await step(() => input.roomId());
+   const imported = await importCloudHistoryDetailed({
+     api,
+@@ -421,6 +429,7 @@ export async function materializeCompanion(input: {
+     fence,
+     mode: 'hot-window',
+     historyState: { state, botId },
++    ...(cloudClearedAt !== null ? { minClearedAtMs: cloudClearedAt } : {}),
+     ...(input.download ? { download: input.download } : {}),
+     ...(log ? { log } : {}),
+   });
+@@ -429,15 +438,17 @@ export async function materializeCompanion(input: {
+   const cursor: CompanionMirrorCursor = latest ? { createdAt: latest.createdAt, id: latest.id } : { createdAt: 0, id: '' };
+   const keepCursor = known?.actorId === actor.id && known.mirror?.sessionId === sessionId
+     && (known.mirror.createdAt > cursor.createdAt || (known.mirror.createdAt === cursor.createdAt && known.mirror.id >= cursor.id));
+-  const needsRebuild = inserted > 0 || known?.pendingRebuild === true;
++  const needsRebuild = appliedClear || inserted > 0 || known?.pendingRebuild === true;
+   fence.assertCurrent();
+   state.update(botId, actor.id, entry => {
+     entry.prefsSeeded = false;
+     entry.storeSeeded = false;
+     persistRestoredContent(entry, 'restored');
+     if (!keepCursor) entry.mirror = { sessionId, ...cursor };
+     if (needsRebuild) entry.pendingRebuild = true;
+-    if (!imported.hasMoreOlder) delete entry.localPrunedBefore;
++    if (!imported.hasMoreOlder || (cloudClearedAt !== null && entry.localPrunedBefore !== undefined && entry.localPrunedBefore <= cloudClearedAt)) {
++      delete entry.localPrunedBefore;
 +    }
-+  };
-+  const verifyWritable = () => {
-+    if (tasks.closed()) throw new Error('Statistics writer retired');
-+    verifyScope();
-+  };
-+  try {
-+    if (getActiveAttachedClientData()) {
-+      clearPinnedTokenGrants(captureProfileDirectory(dir), verifyWritable);
-+    } else {
-+      clearTokenGrants(path.join(dir, TOKEN_GRANTS_FILE), verifyWritable);
-+    }
-+    verifyWritable();
-+    if (Object.keys(load(false)).length !== 0) throw new Error('Token reporting grants were not cleared');
-+  } catch (error) {
-+    if (!hadCleanup && cleanupRequired === pending) cleanupRequired = undefined;
-+    throw error;
-+  }
-   if (!snapshot) { cleanupRequired = undefined; return; }
--  void tasks.run(() => deleteTokenReportingWindow(snapshot.client, () => {
--    if (snapshot !== getCurrentDbClientSnapshot() || identity() !== pending.account) throw new Error('Statistics account changed');
--  })).then(() => { if (pending === cleanupRequired) cleanupRequired = undefined; },
--    () => log.warn('Local first-day window cleanup deferred'));
-+  void tasks.run(() => deleteTokenReportingWindow(snapshot.client, verifyScope)).then(
-+    () => { if (pending === cleanupRequired) cleanupRequired = undefined; },
-+    () => log.warn('Local first-day window cleanup deferred'),
-+  );
- }
- let enrollment:
-   | {
-@@ -88,6 +119,7 @@ async function ensureBaseline() {
-   const snapshot = getCurrentDbClientSnapshot();
-   if (cleanupRequired || !owner || !isAnalyticsAllowed() || !snapshot || snapshot.userId !== getCurrentUserId())
-     return;
-+  const dir = profileDir();
-   if (load()[owner]?.account?.startsAt) return;
-   if (
-     enrollment?.owner === owner &&
-@@ -97,7 +129,13 @@ async function ensureBaseline() {
-     return enrollment.promise;
-   const version = revision;
-   const check = () => {
--    if (version !== revision || owner !== identity() || snapshot !== getCurrentDbClientSnapshot() || !isAnalyticsAllowed())
-+    if (
-+      version !== revision ||
-+      owner !== identity() ||
-+      snapshot !== getCurrentDbClientSnapshot() ||
-+      !isAnalyticsAllowed() ||
-+      profileDir() !== dir
-+    )
-       throw new Error('Token reporting permission changed');
-   };
-   const promise = enrollTokenReporting(snapshot.client, check).then(value => {
-@@ -113,10 +151,17 @@ async function ensureBaseline() {
- }
- 
- function storeEnrollment(owner: string, value: TokenEnrollment, beforeWrite?: () => void) {
-+  const dir = profileDir();
-+  const target = path.join(dir, TOKEN_GRANTS_FILE);
-+  const verify = () => {
-+    beforeWrite?.();
-+    if (profileDir() !== dir) throw new Error('Statistics profile changed');
-+  };
-+  verify();
-   const grants = load(false);
-   grants[owner] ??= value.legacy;
-   grants[owner].account = value.account;
--  atomicWrite
+   });
+   const rebuild = needsRebuild ? await rebuildPending({ state, host, botId, actorId: actor.id, sessionId, fence }) : 'skipped';
+   if (rebuild === 'busy') throw new Error('CONTEXT_REBUILD_PENDING');
+@@ -474,6 +485,7 @@ export interface CloudHistoryImportInput {
+   maxAgeMs?: number;
+   maxPages?: number;
+   sinceCreatedAt?: nu
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20776** (2026-12-16): fix(orca): 修复团队电脑列表刷新时的成员误告警和伙伴名称闪变 (@DavidShenXD)
-- **PR #20764** (2026-12-16): feat(mobile): 在 Apple Watch 上派活、查看结论和安全回复 (@FicoHub)
-- **PR #20760** (2026-12-16): perf(mobile): 复用已结束的表格与目录格式化器并减少输入重复处理 (@elfcv)
-- **PR #20754** (2026-12-16): perf(mobile): 释放离页视频并恢复插件和群聊的可见性处理 (@elfcv)
-- **PR #20749** (2026-12-16): fix(mobile): 回收迟到的图片处理结果并减少无效发件箱扫描 (@elfcv)
-- **PR #20738** (2026-12-16): fix(desktop): 归档确认显示任务标题 (@fmfsaisai)
+- **PR #22434** (2026-12-19): fix(desktop): Codex 会话恢复按完整 64 位文件号判断同一文件 (@dashhuang)
+- **PR #22433** (2026-12-19): fix(auth): 避免冷启动超时清掉已恢复的桌面登录会话 (@guyong-zapo)
+- **PR #22431** (2026-12-19): fix(remote-desktop): 说明 Mac 远程桌面独立授权并突出可拖动的应用 (@dashhuang)
+- **PR #22429** (2026-12-19): fix(acp): allow remote task replies (@qsoyq)
+- **PR #22425** (2026-12-19): fix(mobile): prevent send follow-latest callbacks from overriding turn-top anchor (@KKgeigei)
+- **PR #22423** (2026-12-19): fix(im): 保留附件类型并补齐 Telegram、飞书和微信媒体信息 (@dashhuang)
 
 ---
 
@@ -2138,52 +2793,58 @@ Signed-off-by: Dash <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. orca): 远端 Worker 会话消失后结束待回报快轮询
+## X. local-db): 加固伙伴数据库瘦身、热窗裁剪与云端历史翻页的数据安全
 
 **RULE**:
-When implementing operations in `apps/desktop/src/main/maker-ipc/__tests__/orcaRemoteWorkerRuntime.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/main/companion-cloud/__tests__/hotWindowPrune.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9bf83f57`: orca): 远端 Worker 会话消失后结束待回报快轮询. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c43f18df`: local-db): 加固伙伴数据库瘦身、热窗裁剪与云端历史翻页的数据安全. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/main/maker-ipc/__tests__/orcaRemoteWorkerRuntime.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/main/companion-cloud/__tests__/hotWindowPrune.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  it.each([1, 2])('retires a restored report when projection %i confirms its session is gone', async missingAt => {
-    const { runtime, deps, invoke, state } = setup({
-      receipts: { a: 'accepted' }, assistant: { id: 'reply-a', content: 'Unverified candidate' },
-    });
-    runtime.stop();
-    const original = invoke.getMockImplementation()!;
-    let projections = 0;
-    invoke.mockImplementation(async (device, channel, args) => {
-      if (channel === 'maker:list-active') return { sessions: [] };
-      if (channel === 'maker:input:get-projection' && ++projections === missingAt) {
-        throw new Error('[NOT_FOUND] Session remote-1 not found');
-      }
-      return original(device, channel, args);
-    });
-    const restored = createOrcaRemoteWorkerRuntime(deps);
-    restored.track({ ...ref, pendingReport: { clientIds: ['a'], baselineMessageId: null } });
-    const scheduled = vi.mocked(deps.setTimeout).mock.lastCall!;
-    expect(scheduled[1]).toBe(2_000);
-    scheduled[0]();
-    await new Promise<void>(resolve => setImmediate(resolve));
-    expect(deps.setTimeout).toHaveBeenLastCalledWith(expect.any(Function), 15_000);
-    expect(deps.onTurnEnded).toHaveBeenCalledExactlyOnceW
+    CREATE TABLE bot_session_links (
+      id TEXT PRIMARY KEY,
+      session_id TEXT NOT NULL,
+      bot_id TEXT NOT NULL,
+      role TEXT NOT NULL,
+      route_key TEXT,
+      archived_at INTEGER
+    );
+    seedMessage(db, { id: 'keep-media-ref', clientId: 'cid-keep-media-ref', sessionId: 's1', role: 'user', content: 'message with media ref', createdAt: 69 * DAY_MS });
+    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-1', 'h1', 'message', 'keep-media-ref', 1)").run();
+    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-2', 'h2', 'message', 'cid-keep-media-ref', 1)").run();
+      [1, 1, false],
+      'keep-media-ref',
+    expect(db.prepare('SELECT id FROM media_refs ORDER BY id ASC').all()).toEqual([
+      { id: 'mr-1' },
+      { id: 'mr-2' },
+      { id: 'mr-keep' },
+    ]);
+             VALUES
+               ('s-worker', 'Cindy', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10),
+               ('s-other', 'Other', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10)`,
+          for (let i = 0; i < 6; i += 1) {
+            seedDb.prepare(
+              `INSERT INTO messages
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-1', 'h1', 'message', 'del-user', 1)").run();
+    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-2', 'h2', 'message', 'cid-del-user', 1)").run();
+      [1, 0, false],
+    expect(db.prepare('SELECT id FROM media_refs').all()).toEqual([{ id: 'mr-keep' }]);
+             VALUES ('s-worker', 'Cindy', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10)`,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9bf83f57` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c43f18df` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

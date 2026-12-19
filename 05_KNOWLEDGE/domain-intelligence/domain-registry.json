@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T12:32:23.014Z",
+  "last_updated": "2026-12-19T12:51:47.970Z",
   "total_records": 4459,
   "domains": {
     "A": {
@@ -11027,8 +11027,8 @@
       "title": "Technical Construction Intelligence: makecindy/cindy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-technical-construction-intelligence-makecindy-cindy-core-invaria.md",
       "repository": "makecindy/cindy",
-      "content_hash": "5ee3dafa6907cb06f9c9b7f0ce11150f702a3b38fdce0d076383c80941b6b17a",
-      "created_at": "2026-12-16T02:54:31.505Z"
+      "content_hash": "534dcbbec13df62dcc6b59183e182d21dafc2cc4b11cd90d4324cb01cb5ddd68",
+      "created_at": "2026-12-19T12:51:32.896Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-core-invariants",
@@ -11096,8 +11096,8 @@
       "title": "Technical Construction Intelligence: makecindy-cindy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-learnings-technical-construction-intelligence-makecindy-cindy-le.md",
       "repository": "makecindy-cindy-learnings",
-      "content_hash": "d87f10cd5fb61abae0856da41ab1a4b0cd3aab1f826649adc3f6ed7b42dbfd49",
-      "created_at": "2026-12-16T02:55:14.832Z"
+      "content_hash": "8576f72e71ab2fbda30831a53978cab72c79e4a107475cdd910c8e15819148fb",
+      "created_at": "2026-12-19T12:51:47.970Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria",
@@ -11993,8 +11993,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "ab643366db0aaf4ab3bee7bb511696c48d159f1a89a4f88458e526b33522b11e",
-      "created_at": "2026-12-18T05:31:21.936Z"
+      "content_hash": "c3e0b176c8398032f6b927fb664e9fa6f2b8d0b5eef86cc6504d3ce1b2d06b09",
+      "created_at": "2026-12-19T12:51:38.868Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -15496,8 +15496,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b-chat-hf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-chat-hf-research-knowledge-intelligence-meta-llama-llam.md",
       "repository": "meta-llama/Llama-2-7b-chat-hf",
-      "content_hash": "5fc6471ead5c87a51b374adc9f5c9b2d4c5177ab3e281962b83c24282f3876d1",
-      "created_at": "2026-12-13T22:46:08.206Z"
+      "content_hash": "1e4db4daadc6a33b3efc2db6ab68b4fb3d9b167a069711fe9b40124106502b3c",
+      "created_at": "2026-12-19T12:51:24.075Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan",
@@ -15562,8 +15562,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-chat-hf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-chat-hf-learnings-research-knowledge-intelligence-hf-me.md",
       "repository": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
-      "content_hash": "6d9410f5b88b5702ebe4f3752b34e7311b7b626cbe8810d79878216e7b608788",
-      "created_at": "2026-12-13T22:46:22.783Z"
+      "content_hash": "f48b6025cce41296d09ed3419e6926fecb97b6a70fc1d3e9cfbcb3fe7179be55",
+      "created_at": "2026-12-19T12:51:45.741Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mixtral-8x7b-instruct-v0-1-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mixtral-8x7b-instruct-v0-1-core-invari",
@@ -62121,8 +62121,8 @@
       "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "content_hash": "8a88fc7304173f0ed8f53936a0c4c7743b4513c12d3a72beb6477c081587b7b6",
-      "created_at": "2026-12-16T05:05:31.933Z"
+      "content_hash": "34fcd1216f8dd99eca983f2afc486b521ee49c79e9057ca6b23f46b41d00efd5",
+      "created_at": "2026-12-19T12:51:27.153Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co",
@@ -62139,8 +62139,8 @@
       "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-learnings-architecture-intelligence-neuralnomadsai-code.md",
       "repository": "neuralnomadsai-codenomad-learnings",
-      "content_hash": "0fe1521dee67711659d06f863c24c60263ce4281816fed15ecc9fbc02a5d6932",
-      "created_at": "2026-12-16T05:05:53.722Z"
+      "content_hash": "c05b4ec439755cd5cdb3d71f2521791aac5d74e78c1c8933adf4ad386d5b5fe9",
+      "created_at": "2026-12-19T12:51:44.648Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T12:32:23.750Z",
+  "last_updated": "2026-12-19T12:51:48.551Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T11:46:42.555Z",
@@ -1988,7 +1988,7 @@
       "staged_for_review": 0
     },
     "makecindy-cindy-learnings.md": {
-      "processed_at": "2026-12-16T02:55:11.983Z",
+      "processed_at": "2026-12-19T12:51:46.169Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2383,7 +2383,7 @@
       "staged_for_review": 1
     },
     "hf-meta-llama-llama-2-7b-chat-hf-learnings.md": {
-      "processed_at": "2026-12-13T22:46:22.426Z",
+      "processed_at": "2026-12-19T12:51:45.287Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4418,9 +4418,9 @@
       "staged_for_review": 1
     },
     "neuralnomadsai-codenomad-learnings.md": {
-      "processed_at": "2026-12-17T21:36:22.800Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-19T12:51:42.240Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-black-forest-labs-flung-8b-learnings.md": {
       "processed_at": "2026-12-18T10:02:40.032Z",
@@ -5083,7 +5083,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12126,
+  "total_dossiers_evaluated": 12129,
   "total_canonical_promoted": 1090,
-  "total_staged_for_review": 8942
+  "total_staged_for_review": 8944
 }

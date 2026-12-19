@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source**: github ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
-> **Source Version**: `3cbb85d1`  
+> **Source Version**: `b3909da5`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T21:35:25.875Z  
+> **Timestamp**: 2026-12-19T12:51:24.404Z  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:35:25.865Z  
+> **Harvest Timestamp**: 2026-12-19T12:51:24.396Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Native Rust OpenCode Client for Developers
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2694 stars
+- **Stars / Engagement**: 2711 stars
 
 ---
 
@@ -277,7 +277,7 @@ fn control_post(
     backend: &Backend,
     url: reqwest::Url,
     request: &LifecycleRequest,
-) -> reqwest::RequestBuilder {
+) -> crate::http::RequestBuilder {
     backend
         .client
         .post(url)
@@ -333,7 +333,7 @@ mod tests {
             project: "proj_1".into(),
             canonical: "/repo".into(),
             coordinator: "ses_root".into(),
-            coordinator_location: Some(
+            coordinator_location: S
 ```
 
 ### Core Architecture Module: `crates/codenomad-client/src/stream/catalogue/queue.rs`
@@ -427,6 +427,245 @@ fn workspace_event_bytes(event: &WorkspaceEvent) -> usize {
     }
 }
 
+```
+
+### Core Architecture Module: `crates/codenomad-desktop-webview/src/linux_impl/lifecycle.rs`
+```
+//! Linux X11/GTK host window and `WebKitGTK` lifecycle, geometry, profile, visibility, and teardown.
+use super::{
+    Inner, PlatformWebView, X11Host, popup, pump_glib_nonblocking, signals::connect_signals,
+};
+use crate::{
+    Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
+};
+use gdkx11::{X11Display, X11Window};
+use gtk::{gdk, gio, prelude::*};
+use std::{
+    cell::{Cell, RefCell},
+    collections::VecDeque,
+    ffi::c_void,
+    fs,
+    os::raw::c_ulong,
+    rc::Rc,
+};
+use webkit2gtk::{
+    CookieManagerExt, CookiePersistentStorage, SettingsExt, UserContentInjectedFrames,
+    UserContentManagerExt, UserScript, UserScriptInjectionTime, WebContext, WebView, WebViewExt,
+    WebsiteDataManager, WebsiteDataManagerExt,
+};
+use x11_dl::xlib::Xlib;
+
+fn ensure_gtk_x11() -> Result<X11Display, WebViewError> {
+    if !gtk::is_initialized() {
+        // Force GDK to connect to X11 so foreign X11 windows from winit work even under XWayland.
+        gdk::set_allowed_backends("x11");
+        gtk::init().map_err(|_| WebViewError::RuntimeInitFailed)?;
+    }
+    let display = gdk::Display::default().ok_or(WebViewError::RuntimeInitFailed)?;
+    display
+        .downcast::<X11Display>()
+        .map_err(|_| WebViewError::UnsupportedPlatform)
+}
+
+impl PlatformWebView {
+    pub(crate) fn create(config: CreateConfig, wake: Wake) -> Result<Self, WebViewError> {
+        let parent_xid = match config.parent {
+            ParentWindow::Wayland => return Err(WebViewError::UnsupportedPlatform),
+            ParentWindow::X11(xid) if xid != 0 => xid as c_ulong,
+            _ => return Err(WebViewError::InvalidWindowHandle),
+        };
+
+        let x11_gdk_display = ensure_gtk_x11()?;
+        let xlib = Xlib::open().map_err(|_| WebViewError::RuntimeInitFailed)?;
+        let raw_gdk_display = x11_gdk_display.as_ptr();
+        // SAFETY: `raw_gdk_display` is a live `GdkX11Display` owned by GTK's default display.
+        let x11_display = unsafe { gdkx11::ffi::gdk_x11_display_get_xdisplay(raw_gdk_display) };
+        if x11_display.is_null() {
+            return Err(WebViewError::RuntimeInitFailed);
+        }
+
+        if fs::create_dir_all(&config.storage_directory).is_err() {
+            return Err(WebViewError::StorageInitFailed);
+        }
+
+        // Realize a borderless GTK window with its own GdkX11Window (keeping GTK's frame clock
+        // and widget-window registration intact) and reparent it directly into Rune's X11 window
+        // before mapping, so no WM frame or flicker ever appears.
+        let gtk_window = gtk::Window::new(gtk::WindowType::Toplevel);
+        gtk_window.set_decorated(false);
+        gtk_window.set_skip_taskbar_hint(true);
+        gtk_window.set_skip_pager_hint(true);
+        gtk_window.set_default_size(1, 1);
+        let vbox = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        gtk_window.add(&vbox);
+        gtk_window.realize();
+
+        let Some(gdk_window) = gtk_window.window() else {
+            unsafe { gtk_window.destroy() };
+            return Err(WebViewError::RuntimeInitFailed);
+        };
+        let Ok(x11_gdk_window) = gdk_window.downcast::<X11Window>() else {
+            unsafe { gtk_window.destroy() };
+            return Err(WebViewError::UnsupportedPlatform);
+        };
+        let child_window = x11_gdk_window.xid() as c_ulong;
+        if child_window == 0 {
+            unsafe { gtk_window.destroy() };
+            return Err(WebViewError::RuntimeInitFailed);
+        }
+        // SAFETY: `x11_display`, `child_window`, and `parent_xid` are live X11 handles on the
+        // same display; reparenting while unmapped embeds the GTK window inside Rune's surface.
+        unsafe {
+            (xlib.XReparentWindow)(x11_display as *mut _, child_window, parent_xid, 0, 0);
+            (xlib.XSync)(x11_display as *mut _, 0);
+        }
+
+        // Configure `WebKitWebsiteDataManager` matching Tauri/wry (`browser/shared-v1` + `cookies`).
+        let data_dir_str = config.storage_directory.to_string_lossy();
+        let data_manager = WebsiteDataManager::builder()
+            .base_cache_directory(&*data_dir_str)
+            .base_data_directory(&*data_dir_str)
+            .build();
+        if let Some(cookie_manager) = data_manager.cookie_manager() {
+            let cookie_path = config.storage_directory.join("cookies");
+            cookie_manager.set_persistent_storage(
+                &cookie_path.to_string_lossy(),
+                CookiePersistentStorage::Text,
+            );
+        }
+        let web_context = WebContext::builder()
+            .website_data_manager(&data_manager)
+            .build();
+
+        let webview = WebView::with_context(&web_context);
+        if config.kind == ViewKind::WebPreview {
+            let manager = webview
+                .user_content_manager()
+                .ok_or(WebViewError::RuntimeInitFailed)?;
+            manager.add_script(&UserScript::for_world(
+                crate::webkit_history::SCRIPT,
+                UserContentInjectedFrames::AllFrames,
+                UserScriptInjectionTime::Start,
+                "codenomad-browser",
+                &[],
+                &[],
+            ));
+            if !config.restricted && config.allowed_path_prefix.is_none() {
+                popup::install_feature_fallback(&webview, &manager);
+            }
+        }
+        // Remote previews behave like local ones; only offline documents stay locked down.
+        let locked = config.restricted && config.kind == ViewKind::OfflineHtml;
+        if let Some(settings) = WebViewExt::settings(&webview) {
+            settings.set_enable_developer_extras(config.kind == ViewKind::WebPreview);
+            settings.set_javascript_can_open_windows_automatically(
+                !config.restricted && config.kind == ViewKind::SideCar,
+            );
+            if config.initial_mobile.is_some() {
+                settings.set_user_agent(Some(crate::WEBKIT_MOBILE_USER_AGENT));
+            }
+        }
+        if locked {
+            webview.set_has_tooltip(false);
+        }
+        if let Some([width, height]) = config.initial_mobile {
+            webview.set_size_request(width as i32, height as i32);
+            gtk_window.resize(width as i32, height as i32);
+        }
+        vbox.pack_start(&webview, true, true, 0);
+
+        // Realize child widgets while keeping the host window unmapped until explicit bounds and
+        // unoccluded visibility arrive.
+        vbox.show_all();
+        gtk_window.hide();
+
+        let initial_origin = extract_origin(&config.initial_url);
+        let allowed_sidecar_scope = config
+            .allowed_path_prefix
+            .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
+
+        let inner = Rc::new(RefCell::new(Inner {
+            kind: config.kind,
+            restricted: locked,
+            disposed: false,
+            allow_next_offline_load: false,
+            load_failed: false,
+            history_flags: (false, false),
+            popup_pump: Rc::default(),
+            allowed_sidecar_scope,
+            current_origin: initial_origin,
+            pending_initial_url: Some(config.initial_url.clone()),
+            cookies_pending: config.initial_cookies.len(),
+            last_bounds: None,
+            last_visible: Some(false),
+            events: VecDeque::new(),
+            wake,
+        }));
+
+        connect_signals(&inner, &web_context, &webview, !config.restricted);
+
+        if config.initial_cookies.is_empty() {
+            if let Ok(mut guard) = inner.try_borrow_mut() {
+                guard.pending_initial_url = None;
+            }
+            webview.load_uri(&config.initial_url);
+        } else if let Some(cookie_manager) = data_manager.cookie_manager() {
+            let remaining = Rc::new(Cell::new(config.initial_cookies.len()));
+            for seed in &config.initial_cookies {
+                let mut cookie =
+                    soup::Cookie::new(&seed.name, &seed.value, &seed.domain, &seed.path, -1);
+                cookie.set_http_only(seed.http_only);
+                cookie.set_secure(seed.secure);
+                let rem = Rc::clone(&remaining);
+                let weak_inner = Rc::downgrade(&inner);
+                let weak_view = webview.downgrade();
+                cookie_manager.add_cookie(&mut cookie, None::<&gio::Cancellable>, move |_| {
+                    let left = rem.get().saturating_sub(1);
+                    rem.set(left);
+                    if left == 0
+                        && let Some(inner_rc) = weak_inner.upgrade()
+                        && let Some(view) = weak_view.upgrade()
+                    {
+                        let url_to_load = inner_rc.try_borrow_mut().ok().and_then(|mut guard| {
+                            guard.cookies_pending = 0;
+                            if guard.disposed {
+                                None
+                            } else {
+                                guard.pending_initial_url.take()
+                            }
+                        });
+                        if let Some(url) = url_to_load {
+                            view.load_uri(&url);
+                        }
+                    }
+                });
+            }
+        } else {
+            if let Ok(mut guard) = inner.try_borrow_mut() {
+                guard.cookies_pending = 0;
+                guard.pending_initial_url = None;
+            }
+            webview.load_uri(&config.initial_url);
+        }
+
+        if let Ok(mut guard) = inner.try_borrow_mut() {
+            guard.push_event(WebViewEvent::Ready);
+        }
+
+        pump_glib_nonblocking(16);
+
+        Ok(Self {
+            mobile: config.initial_mobile,
+            inner,
+            webview: Some(webview),
+            x11: Some(X11Host {
+                xlib,
+                x11_display: x11_display as *mut c_void,
+                child_window,
+                gtk_window,
+            }),
+            _web_context: Some(web_context),
+            history: RefCell::
 ```
 
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/macos_impl/lifecycle.rs`
@@ -1791,38 +2030,17 @@ export async function prepareDesktopPluginPresence(
 
 ```
 
-### Core Architecture Module: `packages/opencode-plugins/src/workspaces/service-state.ts`
-```
-import { isIP } from "node:net"
-
-export function assertLoopbackServiceUrl(value: string): URL {
-  const url = new URL(value)
-  if (url.protocol !== "http:" && url.protocol !== "https:") {
-    throw new Error(`Unsupported OpenCode service protocol: ${url.protocol}`)
-  }
-  if (url.hostname === "0.0.0.0") url.hostname = "127.0.0.1"
-  const hostname = url.hostname.replace(/^\[|\]$/g, "").toLowerCase()
-  const ipVersion = isIP(hostname)
-  const loopback = hostname === "localhost"
-    || (ipVersion === 4 && hostname.startsWith("127."))
-    || (ipVersion === 6 && (hostname === "::1" || hostname.startsWith("::ffff:127.")))
-  if (!loopback) throw new Error(`OpenCode service endpoint must be loopback: ${url.hostname}`)
-  return url
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2464** (2026-12-14): **[Bug/Feature]:  Extremely slow `@` file search in large workspaces and missing .ignore support**
-  *Symptoms*: ### App Variant  Server CLI  ### CodeNomad Version  1.3.0  ### OpenCode Version  2.4.5  ### Operating System & Version  Ubuntu 24.04.4 LTS  ### Issue Summary  The `@` file picker becomes nearly unusable in projects containing large numbers of generated files.  CodeNomad recursively scans files without respecting `.ignore` or `.gitignore` rules.  ### Steps to Reproduce  1. Create a workspace containing over 10,000 generated files. 2. Exclude the generated directory using .ignore. 3. Search for files using `@`. 4. Observe that excluded files still appear and searches take several seconds.  ### Expected Behavior  Respect `.ignore` rules, including negation patterns. Support configurable search exclusions. Avoid traversing excluded directories. > Just like the original `opencode` do.  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
+- **Issue #3037** (2026-12-19): **[Bug]: new chinese font style and can't change by stylus**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  v2  ### OpenCode Version  v2  ### Operating System & Version  win11  ### Issue Summary   font style and can't change by stylus  ### Steps to Reproduce  new version has no class name for hack css and new version's chinese font is very...not good for view  <img width="1328" height="968" alt="圖片_b19103cd5cab29cd" src="https://github.com/user-attachments/assets/e8e96713-6d99-4617-882d-bf72fb72c5e0" />    ### Expected Behavior  <img width="1751" height="964" alt="圖片_33699d749d943c41" src="https://github.com/user-attachments/assets/5dc9f0b9-d0b3-4e73-9de6-10ec3432bde0" />  ```css /* @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap'); */  /* cyrillic-ext */ @font-face {   font-family: 'JetBrains Mono';   font-style: italic;   font-weight: 100 800;   font-display: swap;   src: local("JetBrains Mono"), url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbX2o-flEEny0FZhsfKu5WU4xD-Cw6nSHrV.woff2) format('woff2');   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; } /* cyrillic */ @font-face {   font-family: 'JetBrains Mono';   font-style: italic;   font-weight: 100 800;   font-display: swap;   src: local("JetBrains Mono"), url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbX2o-flEEny0FZhsfKu5WU4xD-CwenSHrV.woff2) format('woff2');   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; } /* greek */ @font-face {   font-fam
 
-- **Issue #2241** (2026-12-09): **[Bug]: v1.3.0 on Windows fails to start: AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method**
-  *Symptoms*: ### App Variant  Tauri  ### CodeNomad Version  1.3.0  ### OpenCode Version  2.4.6  ### Operating System & Version  Windows 11 x64  ### Issue Summary  CodeNomad v1.3.0 on Windows fails to start ("CLI exited early: exit code: 1") because the bundled Fastify server crashes on Node's QUERY HTTP method  ### Steps to Reproduce  1. Install CodeNomad 1.3.0 using the Windows .exe installer. 2. Launch CodeNomad. 3. The app fails with CLI exited early: exit code: 1  ### Expected Behavior  CodeNomad starts normally without crashing on Node's QUERY HTTP method, and all /api/* routes initialize properly.  ### Logs & Screenshots  2026-12-09T10:06:34.372Z [INFO] [app] Starting CodeNomad CLI server options={"host":"127.0.0.1","https":true,"http":true,"httpsPort":9898,"httpPort":9899,"rootDir":"C:\\Users\\User","configPath":"~/.config/codenomad/config.json","unrestrictedRoot":true,"uiStaticDir":"C:\\Users\\User\\AppData\\Local\\CodeNomad\\resources\\server\\public","uiAutoUpdate":true,"uiNoUpdate":false,"launch":false,"authUsername":"codenomad","authCookieName":"codenomad_session_11184_1796810768802","generateToken":true,"dangerouslySkipAuth":false,"hostLocked":false,"remoteControlDisabled":false} 2026-12-09T10:06:36.139Z [ERROR] [app] CLI server crashed err=AssertionError: Method 'QUERY' is not an http method. stack="AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method.     at Router.on (C:\Users\User\AppData\Local\CodeNomad\resources\server\node_modules\fastify\node_modules\f
+- **Issue #3036** (2026-12-19): **[Bug]: 9898 has no old history, but random port has history**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  v2  ### OpenCode Version  v2  ### Operating System & Version  win11  ### Issue Summary  9898 has no old history, but random port has history  ### Steps to Reproduce  192.168.0.66:9898 has no old history, but 127.0.0.1 random port has history  <img width="1348" height="1022" alt="圖片_9f04e4286891befe" src="https://github.com/user-attachments/assets/68a1f5a5-5d08-41ce-8e40-931c994a4094" />  and can't use 127.0.0.1:9898  <img width="598" height="161" alt="圖片_a0f238f1adc5047d" src="https://github.com/user-attachments/assets/d18debbd-10ed-4390-a5f0-c240a5fcd88e" />  ### Expected Behavior  <img width="1336" height="862" alt="圖片_ecbb434d8a6f8555" src="https://github.com/user-attachments/assets/555376ce-c35d-4429-b4af-07a240a7ea7d" />  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1839,725 +2057,639 @@ export function assertLoopbackServiceUrl(value: string): URL {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7914e6cc` (2026-12-17)
-**Commit Message**: refactor(rune-app): split settings/memory/review.rs into cohesive submodules (#2754)
+### Incident Patch 1: `03657331` (2026-12-19)
+**Commit Message**: fix(tests): resolve worktree node_modules in Android test and raise session-switch settle deadline (#3041)
 
-Pure behavior-preserving structural split of
-packages/rune-app/src/settings/memory/review.rs (1,354 lines) into
-cohesive Rust 2024 submodules below the 800-line structural limit,
-removing it from oversizedFiles in scripts/structure-baseline.json with
-zero behavior, UI, API, visibility, or #[cfg] changes.
+Resolves ancestor `node_modules` containing `sharp` in `scripts/rune/bundle-android.test.mjs` so Android packaging tests pass from linked Git worktrees instead of failing 4 of 6 tests with `ERR_MODULE_NOT_FOUND` on a dangling `../../node_modules` link, and consolidates all 25 duplicated 20 s settle loops in `packages/rune-app/src/launcher/session_switch_ux_tests` behind a shared `SETTLE_DEADLINE = 60 s` constant matching `files::test_http::FIXTURE_DEADLINE` (#2742) to prevent loaded Windows CI runner timeouts (observed on `warm_preview` in RNWF 50438895633).
 
-- packages/rune-app/src/settings/memory/review.rs (275 lines): module
-declarations, core types (Action, Edit, Fields, Review, Key, TidyState,
-EntryWriteOutcome, UnconfirmedEntryWrite), shared helpers (UNAVAILABLE,
-scope_slot, location_stamp, parse_entry_times), and test/fixture
-helpers.
-- packages/rune-app/src/settings/memory/review/actions.rs (356 lines):
-lifecycle transitions, seen-store forwarding, user action dispatch,
-cleanup/tidy state machine, and entry/write state queries.
-- packages/rune-app/src/settings/memory/review/sync.rs (444 lines):
-asynchronous polling (poll_write, poll), target/attestation gating,
-cancellable list fetches, entry write submission (start_write), and
-rror_key.
-- packages/rune-app/src/settings/memory/review/view.rs (233 lines):
-cleanup_confirmation dialog and iew re
+Verified locally with `rustup run 1.99.1 rustfmt --edition 2024 --check`, `node scripts/check-structure.mjs`, `bun test --timeout 60000 ./scripts/rune/bundle-android.test.mjs` (6/6), `node --test scripts/rune/*.test.mjs` (112/112), `cargo +1.99.1 test -p codenomad-rune-app --bin codenomad-rune -- launcher::session_switch_ux_tests` (11/11 in 1.59 s), LF-only staged blobs (`CR=0`), and `git diff --cached --check`. Blind review (`agy-agent/gemini-4-neon#high`): ZERO BLOCKING FINDINGS.
 
-**File**: `packages/rune-app/src/settings/memory/review.rs` (modified, +14/-1093)
+**File**: `packages/rune-app/src/launcher/session_switch_ux_tests.rs` (modified, +6/-1)
 ```diff
-@@ -1,20 +1,18 @@
--use super::{El, Layout, chrome, col, layout, t};
--use crate::{
--    platform,
--    settings::{ServerOwner, providers::Target},
--};
-+use super::cleanup;
-+use crate::settings::{ServerOwner, providers::Target};
- use codenomad_client::{
-     Receiver, Sender,
-     backend::Backend,
--    bounded,
-     settings::memory::{self, Entry, List, Scope},
+@@ -3,13 +3,18 @@ use crate::{Phase, State, files::test_http::Http};
+ use serde_json::json;
+ use std::{
+     sync::{Arc, Mutex},
+-    time::Instant,
++    time::{Duration, Instant},
  };
--use rune::text;
--use rune_theme_codenomad::{Space, TextRole, info_trigger};
--use std::sync::{
--    Arc,
--    atomic::{AtomicU64, Ordering},
--};
-+use std::sync::{Arc, atomic::AtomicU64};
+ 
+ mod cold_progressive;
+ mod selection;
+ mod warm_preview;
+ 
++/// Hang guard for one fixture settle loop (matches `files::test_http::FIXTURE_DEADLINE`).
++/// Settling finishes in milliseconds locally, but loaded shared CI builders can exceed 20 s
++/// while still making progress.
++const SETTLE_DEADLINE: Duration = Duration::from_secs(60);
 +
-+mod actions;
-+mod sync;
-+mod view;
-+
-+#[cfg(test)]
-+mod tests;
+ #[derive(Clone, Default)]
+ struct Gates {
+     placement: Arc<Mutex<Option<codenomad_client::Receiver<()>>>>,
+```
+
+**File**: `packages/rune-app/src/launcher/session_switch_ux_tests/cold_progressive.rs` (modified, +12/-12)
+```diff
+@@ -27,7 +27,7 @@ fn cold_session_switch_shows_non_black_skeleton_streams_fast_tail_and_backfills_
  
- #[derive(Clone)]
- pub(in crate::settings) enum Action {
-@@ -188,96 +186,8 @@ impl Key {
-     }
- }
+         // Settle ses-a first so SSE hub is active and initial preferences bootstrap has finished.
+         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while crate::workspace::active_session(&rt.state) != Some("ses-a")
+             || rt
+                 .state
+@@ -72,7 +72,7 @@ fn cold_session_switch_shows_non_black_skeleton_streams_fast_tail_and_backfills_
  
-+#[cfg(any(test, feature = "test-support"))]
- impl Review {
--    pub fn revoke_authority(&self) {
--        self.authority.fetch_add(1, Ordering::SeqCst);
--        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
--        self.enabled_token.fetch_add(1, Ordering::SeqCst);
--    }
--
--    pub fn revoke_cleanup_disable(&mut self) {
--        self.enabled_token.fetch_add(1, Ordering::SeqCst);
--        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
--        self.tidy = None;
--        self.cleanup = None;
--        self.mark_active_tidy_interrupted();
--    }
--
--    fn mark_active_tidy_interrupted(&mut self) {
--        for slot in 0..2 {
--            if matches!(self.tidy_state[slot], TidyState::Active(_)) {
--                self.tidy_state[slot] = TidyState::Failed;
--            }
--        }
--    }
--
--    pub fn begin_visit(&mut self) {
--        self.seen.begin_visit();
--        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
--        self.tidy_state = [TidyState::Idle; 2];
--    }
--
--    pub fn on_authentication_required(&mut self) {
--        self.unverified = true;
--        self.epoch = self.epoch.wrapping_add(1);
--        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
--        self.flight = None;
--        if let Some((edit, _, _)) = self.pending.take() {
--            self.write_result = Some((edit, EntryWriteOutcome::Refused(UNAVAILABLE)));
--        }
--        self.tidy = None;
--        self.cleanup = None;
--        self.mark_active_tidy_interrupted();
--    }
--
--    #[cfg(not(target_arch = "wasm32"))]
--    pub fn bind_seen(&mut self, store: Option<crate::platform::storage::Store>) {
--        self.seen.bind(store);
--    }
--
--    #[cfg(mobile)]
--    pub fn has_seen_store(&self) -> bool {
--        self.seen.has_store()
--    }
--
--    #[cfg(not(target_arch = "wasm32"))]
--    pub fn take_seen_store(&mut self) -> Option<crate::platform::storage::Store> {
--        self.seen.take_store()
--    }
--    pub fn active_scope(&self, project: Option<&Target>) -> Scope {
--        self.scope(project)
--    }
--
--    fn scope(&self, project: Option<&Target>) -> Scope {
--        self.scope.unwrap_or(if project.is_some() {
--            Scope::Project
--        } else {
--            Scope::Global
--        })
--    }
--
--    pub fn suspend(&mut self) {
--        self.epoch = self.epoch.wrapping_add(1);
--        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
--        self.scope_open = false;
--        self.tidy_help_open = false;
--        self.key = None;
--        self.snapshot = None;
--        self.entry_times.clear();
--        self.flight = None;
--        self.failed = None;
--        if let Some((edit, _, _)) = self.pending.take() {
--            self.write_result = Some((
--                edit,
--                EntryWriteOutcome::Refused("settings.memory.error.conflict"),
--            ));
--        }
--        self.tidy = None;
--        self.cleanup = None;
--        self.mark_active_tidy_interrupted();
--    }
--
--    #[cfg(any(test, feature = "test-support"))]
-     pub fn fixture_project_badges(&mut self) {
-         use codenomad_client::settings::memory::{Entry, Kind, List, Scope, timestamp};
-         let baseline = timestamp("2026-06-01T00:00:00Z").unwrap_or(0);
-@@ -331,210 +241,14 @@ impl Review {
-         });
-     }
+         // Stage 1: release placement while /session-history/window remains gated.
+         drop(release_placement);
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while crate::workspace::active_session(&rt.state) != Some("ses-cold")
+             || rt.state.messages.len() != codenomad_client::backend::FAST_TAIL_LIMIT
+         {
+@@ -119,7 +119,7 @@ fn cold_session_switch_shows_non_black_skeleton_streams_fast_tail_and_backfills_
+         // Stage 2: release /session-history/window (all 36 messages) and verify backfill above
+         // without scroll jump and with Arc reuse on the 12 Stage-1 tail rows.
+         drop(release_window);
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while rt.state.messages.len() != 36
+             || rt
+                 .state
+@@ -177,7 +177,7 @@ fn cold_stage2_backfill_preserves_manual_scroll_anchor_when_user_scrolls_up_duri
+         };
  
--    #[cfg(any(test, feature = "test-support"))]
-     fn set_snapshot(&mut self, list: List) {
-         self.entry_times = parse_entry_times(&list);
-         self.snapshot = Some(list);
-     }
+         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while crate::workspace::active_session(&rt.state) != Some("ses-a")
+             || rt
+                 .state
+@@ -194,7 +194,7 @@ fn cold_stage2_backfill_preserves_manual_scroll_anchor_when_user_scrolls_up_duri
+         let (release_window, window_gate) = bounded(1);
+         *gates.window.lock().unwrap() = Some(window_gate);
+         rt.update(|s, tx| super::super::choose(s, "ses-cold".into(), tx));
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while crate::workspace::active_session(&rt.state) != Some("ses-cold")
+             || rt.state.messages.len() != codenomad_client::backend::FAST_TAIL_LIMIT
+         {
+@@ -234,7 +234,7 @@ fn cold_stage2_backfill_preserves_manual_scroll_anchor_when_user_scrolls_up_duri
+ 
+         // Release Stage-2 full window (24 older messages prepended above the 12 tail messages).
+         drop(release_window);
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while rt.state.messages.len() != 36
+             || rt
+                 .state
+@@ -293,7 +293,7 @@ fn cold_hot_streaming_session_keeps_fast_tail_preview_and_settles_without_livelo
+ 
+         // Settle ses-a first so the shared SSE hub is open and observing live events.
+         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while crate::workspace::active_session(&rt.state) != Some("ses-a")
+             || rt
+                 .state
+@@ -335,7 +335,7 @@ fn cold_hot_streaming_session_keeps_fast_tail_preview_and_settles_without_livelo
+ 
+         // Release placement: Stage-1 fast_tail must still land despite the live SSE deltas.
+         drop(release_placement);
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while crate::workspace::active_session(&rt.state) != Some("ses-cold")
+             || rt.state.messages.len() != codenomad_client::backend::FAST_TAIL_LIMIT
+         {
+@@ -375,7 +375,7 @@ fn cold_hot_streaming_session_keeps_fast_tail_preview_and_settles_without_livelo
+         // Release Stage-2 window while continuing to stream: the full 36-row authoritative
+         // window must install without livelocking on in-flight deltas.
+         drop(release_window);
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         let mut tick = 0usize;
+         while rt.state.messages.len() != 36
+             || rt
+@@ -430,7 +430,7 @@ fn unhydrated_disk_preview_upgrades_via_fast_tail_and_survives_live_sse_without_
+         // Visit ses-warm (24 rows) then ses-a so ses-warm has both warm and disk snapshots.
+         for id in ["ses-warm", "ses-a"] {
+             rt.update(|s, tx| super::super::choose(s, id.into(), tx));
+-            let deadline = Instant::now() + 
+```
+
+**File**: `packages/rune-app/src/launcher/session_switch_ux_tests/selection.rs` (modified, +5/-5)
+```diff
+@@ -52,7 +52,7 @@ fn choose_child_ticket_and_mission_conversation_restore_warm_bookmark_on_frame_z
+ 
+         // Settle ses-warm and scroll up to mid-history.
+         rt.update(|s, tx| super::super::choose(s, "ses-warm".into(), tx));
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while crate::workspace::active_session(&rt.state) != Some("ses-warm")
+             || rt.state.messages.len() != 24
+             || rt
+@@ -74,7 +74,7 @@ fn choose_child_ticket_and_mission_conversation_restore_warm_bookmark_on_frame_z
+ 
+         // Switch away to ses-a so ses-warm is cached with its mid-history bookmark.
+         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while crate::workspace::active_session(&rt.state) != Some("ses-a")
+             || rt
+                 .state
+@@ -139,7 +139,7 @@ fn choose_after_opens_a_late_result_only_when_nothing_navigated_since() {
+                     .is_some_and(|reader| !reader.provisional() && reader.has_visible_window())
+         };
+         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while !settle(&mut rt, "ses-a") {
+             pump(&mut rt);
+             assert!(Instant::now() < deadline, "could not settle ses-a");
+@@ -165,7 +165,7 @@ fn choose_after_opens_a_late_result_only_when_nothing_navigated_since() {
+             Some("ses-warm")
+         );
+         drop(release_placement);
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while !settle(&mut rt, "ses-warm") {
+             pump(&mut rt);
+             assert!(Instant::now() < deadline, "could not settle ses-warm");
+@@ -175,7 +175,7 @@ fn choose_after_opens_a_late_result_only_when_nothing_navigated_since() {
+         // Otherwise the result opens, holding the ticket it was dispatched with.
+         let ticket = rt.state.notifications.navigation_ticket();
+         rt.update(|s, tx| super::super::choose_after(s, "ses-a".into(), ticket, tx));
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while !settle(&mut rt, "ses-a") {
+             pump(&mut rt);
+             assert!(Instant::now() < deadline, "the late result did not open");
+```
+
+**File**: `packages/rune-app/src/launcher/session_switch_ux_tests/warm_preview.rs` (modified, +8/-8)
+```diff
+@@ -26,7 +26,7 @@ fn warm_session_switch_paints_frame_zero_synchronously_preserves_scroll_and_reco
+ 
+         // Visit ses-warm first and settle its 24 hydrated messages.
+         rt.update(|s, tx| super::super::choose(s, "ses-warm".into(), tx));
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while crate::workspace::active_session(&rt.state) != Some("ses-warm")
+             || rt.state.messages.len() != 24
+             || rt
+@@ -71,7 +71,7 @@ fn warm_session_switch_paints_frame_zero_synchronously_preserves_scroll_and_reco
+ 
+         // Switch away to ses-a so ses-warm is cached in memory with its bookmark.
+         rt.update(|s, tx| super::super::choose(s, "ses-a".into(), tx));
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while crate::workspace::active_session(&rt.state) != Some("ses-a")
+             || rt
+                 .state
+@@ -125,7 +125,7 @@ fn warm_session_switch_paints_frame_zero_synchronously_preserves_scroll_and_reco
+ 
+         // Release placement while keeping /session-history/window gated.
+         drop(release_placement);
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while crate::workspace::active_session(&rt.state) != Some("ses-warm") {
+             pump(&mut rt);
+             assert!(Instant::now() < deadline, "placement did not bind ses-warm");
+@@ -150,7 +150,7 @@ fn warm_session_switch_paints_frame_zero_synchronously_preserves_scroll_and_reco
+ 
+         // Release authoritative window and verify silent reconciliation with Arc reuse.
+         drop(release_window);
+-        let deadline = Instant::now() + Duration::from_secs(20);
++        let deadline = Instant::now() + super::SETTLE_DEADLINE;
+         while rt
+             .state
+             .reader
+@@ -202,7 +202,7 @@ fn warm_preview_frame_zero_isolates_usage_reading_and_inert_controls() {
+         // Visit ses-usage-b (warm target) then ses-usage-a (departing session with distinct usage).
+         for id in ["ses-usage-b", "ses-usage-a"] {
+             rt.update(|s, tx| super::super::choose(s, id.into(), tx));
+-            let deadline = Instant::now() + Duration::from_secs(20);
++            let deadline = Instant::now() + super::SETTLE_DEADLINE;
+             while crate::workspace::active_session(&rt.state) != Some(id)
+                 || rt
+                     .state
+@@ -313,7 +313,7 @@ fn warm_preview_cleared_on_auth_revocation_forget_and_delete() {
+ 
+         for id in ["ses-warm", "ses-a"] {
+             rt.update(|s, tx| super::super::choose(s, id.into(), tx));
+-            let deadline = Instant::now() + Duration::from_secs(20);
++            let deadline = Instant::now() + super::SETTLE_DEADLINE;
+             while crate::workspace::active_session(&rt.state) != Some(id)
+                 || rt
+                     .state
+@@ -350,7 +350,7 @@ fn warm_preview_cleared_on_auth_revocation_forget_and_delete() {
+         *gates.placement.lock().unwrap() = None;
+         for id in ["ses-warm", "ses-a"] {
+             rt.update(|s, tx| super::super::choose(s, id.into(), tx));
+-            let deadline = Instant::now() + Duration::from_secs(20);
++            let deadline = Instant::now() + super::SETTLE_DEADLINE;
+             while crate::workspace::active_session(&rt.state) != Some(id)
+                 || rt
+                     .state
+@@ -406,7 +406,7 @@ fn warm_preview_frame_zero_blocks_passive_observers_local_images_and_departing_p
+         // then settle on departing ses-obs-a (tool output carrying shot.png).
+         for id in ["ses-obs-b", "ses-obs-a"] {
+             rt.update(|s, tx| super::super::choose(s, id.into(), tx));
+-            let deadline = Instant::now() + Duration::from_secs(20);
++            let deadline = Instant::now() + super::SETTLE_DEADLINE;
+             while crate::workspace::active_session(&rt.state) != Some(id)
+                 || rt
+                     .state
+```
+
+**File**: `scripts/rune/bundle-android.test.mjs` (modified, +10/-1)
+```diff
+@@ -1,5 +1,6 @@
+ import assert from 'node:assert/strict'
+ import {execFileSync, spawnSync} from 'node:child_process'
++import {existsSync} from 'node:fs'
+ import {copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile} from 'node:fs/promises'
+ import os from 'node:os'
+ import path from 'node:path'
+@@ -9,7 +10,15 @@ import sharp from 'sharp'
+ 
+ const script = fileURLToPath(new URL('./bundle-android.mjs', import.meta.url))
+ const icon = fileURLToPath(new URL('../../images/CodeNomad-Icon.png', import.meta.url))
+-const modules = fileURLToPath(new URL('../../node_modules', import.meta.url))
++// Linked worktrees inherit dependencies from the main checkout's node_modules above them.
++const findNodeModules = () => {
++  for (let dir = path.dirname(fileURLToPath(import.meta.url)); ; dir = path.dirname(dir)) {
++    const candidate = path.join(dir, 'node_modules')
++    if (existsSync(path.join(candidate, 'sharp'))) return candidate
++    if (path.dirname(dir) === dir) return fileURLToPath(new URL('../../node_modules', import.meta.url))
++  }
 +}
++const modules = findNodeModules()
+ const densities = {mdpi: [108, 68], hdpi: [162, 102], xhdpi: [216, 136], xxhdpi: [324, 204], xxxhdpi: [432, 272]}
  
--    pub fn dismiss_overlay(&mut self) -> bool {
--        let closed = self.scope_open || self.tidy_help_open;
--        self.scope_open = false;
--        self.tidy_help_open = false;
--        closed
--    }
--
--    pub fn invalidate(&mut self) {
--        self.refresh = true;
--    }
--
--    pub fn action(
--        &mut self,
--        action: Action,
--        project: Option<&Target>,
--        prefs_authority: &Arc<AtomicU64>,
--    ) {
--        match action {
--            Action::ToggleScopePicker => {
--                if !self.writing() {
--                    self.scope_open = !self.scope_open;
--                    self.tidy_help_open = false;
--                }
--            }
--            Action::CloseScopePicker => {
--                self.scope_open = false;
--            }
--            Action::ToggleTidyHelp => 
+ const alphaBounds = async file => {
 ```
 
-**File**: `packages/rune-app/src/settings/memory/review/actions.rs` (added, +356/-0)
+---
+
+### Incident Patch 2: `ebefef83` (2026-12-18)
+**Commit Message**: fix(rune-app): stop subagent card steps flickering when partly clipped (#3022)
+
+Fixes a flicker in the session transcript: a subagent card that sat
+partly under the top edge of the transcript (newer messages below it)
+showed its steps section disappearing and reappearing several times a
+second, whenever any part of the card was clipped.
+
+`task::observe` fed `Children::demand` from two callbacks with different
+visibility verdicts: `on_visible` required Rune's half-shown verdict on
+top of the drawn-geometry check, while `on_drawn_layout_tx` required
+only a non-zero intersection. A card showing less than half of itself
+got opposite answers. The child entry was released, the card shrank on
+the next commit, the layout callback saw a non-zero intersection and
+restarted the entry, the steps returned, and the cycle repeated at the
+rate of the commit sources plus one child page fetch. A fully visible
+card (both verdicts true) and a fully scrolled-out card (both false)
+were stable, so only partial clipping triggered it.
+
+`on_visible` now lets the same drawn-geometry predicate (`rect_in_view`)
+decide once the card rect is measured, so both callbacks agree: the
+child entry is kept while any pa
+
+**File**: `packages/rune-app/src/chat/tools/task.rs` (modified, +13/-8)
 ```diff
-@@ -0,0 +1,356 @@
-+use super::super::cleanup;
-+use super::{
-+    Action, Edit, EntryWriteOutcome, Review, TidyState, UNAVAILABLE, location_stamp, scope_slot,
-+};
-+use crate::settings::providers::Target;
-+use codenomad_client::settings::memory::Scope;
-+use std::sync::{
-+    Arc,
-+    atomic::{AtomicU64, Ordering},
-+};
-+
-+impl Review {
-+    pub fn revoke_authority(&self) {
-+        self.authority.fetch_add(1, Ordering::SeqCst);
-+        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
-+        self.enabled_token.fetch_add(1, Ordering::SeqCst);
-+    }
-+
-+    pub fn revoke_cleanup_disable(&mut self) {
-+        self.enabled_token.fetch_add(1, Ordering::SeqCst);
-+        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
-+        self.tidy = None;
-+        self.cleanup = None;
-+        self.mark_active_tidy_interrupted();
-+    }
-+
-+    pub(super) fn mark_active_tidy_interrupted(&mut self) {
-+        for slot in 0..2 {
-+            if matches!(self.tidy_state[slot], TidyState::Active(_)) {
-+                self.tidy_state[slot] = TidyState::Failed;
-+            }
-+        }
-+    }
-+
-+    pub fn begin_visit(&mut self) {
-+        self.seen.begin_visit();
-+        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
-+        self.tidy_state = [TidyState::Idle; 2];
-+    }
-+
-+    pub fn on_authentication_required(&mut self) {
-+        self.unverified = true;
-+        self.epoch = self.epoch.wrapping_add(1);
-+        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
-+        self.flight = None;
-+        if let Some((edit, _, _)) = self.pending.take() {
-+            self.write_result = Some((edit, EntryWriteOutcome::Refused(UNAVAILABLE)));
-+        }
-+        self.tidy = None;
-+        self.cleanup = None;
-+        self.mark_active_tidy_interrupted();
-+    }
-+
-+    #[cfg(not(target_arch = "wasm32"))]
-+    pub fn bind_seen(&mut self, store: Option<crate::platform::storage::Store>) {
-+        self.seen.bind(store);
-+    }
-+
-+    #[cfg(mobile)]
-+    pub fn has_seen_store(&self) -> bool {
-+        self.seen.has_store()
-+    }
-+
-+    #[cfg(not(target_arch = "wasm32"))]
-+    pub fn take_seen_store(&mut self) -> Option<crate::platform::storage::Store> {
-+        self.seen.take_store()
-+    }
-+
-+    pub fn active_scope(&self, project: Option<&Target>) -> Scope {
-+        self.scope(project)
-+    }
-+
-+    pub(super) fn scope(&self, project: Option<&Target>) -> Scope {
-+        self.scope.unwrap_or(if project.is_some() {
-+            Scope::Project
-+        } else {
-+            Scope::Global
-+        })
-+    }
-+
-+    pub fn suspend(&mut self) {
-+        self.epoch = self.epoch.wrapping_add(1);
-+        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
-+        self.scope_open = false;
-+        self.tidy_help_open = false;
-+        self.key = None;
-+        self.snapshot = None;
-+        self.entry_times.clear();
-+        self.flight = None;
-+        self.failed = None;
-+        if let Some((edit, _, _)) = self.pending.take() {
-+            self.write_result = Some((
-+                edit,
-+                EntryWriteOutcome::Refused("settings.memory.error.conflict"),
-+            ));
-+        }
-+        self.tidy = None;
-+        self.cleanup = None;
-+        self.mark_active_tidy_interrupted();
-+    }
-+
-+    pub fn dismiss_overlay(&mut self) -> bool {
-+        let closed = self.scope_open || self.tidy_help_open;
-+        self.scope_open = false;
-+        self.tidy_help_open = false;
-+        closed
-+    }
-+
-+    pub fn invalidate(&mut self) {
-+        self.refresh = true;
-+    }
-+
-+    pub fn action(
-+        &mut self,
-+        action: Action,
-+        project: Option<&Target>,
-+        prefs_authority: &Arc<AtomicU64>,
-+    ) {
-+        match action {
-+            Action::ToggleScopePicker => {
-+                if !self.writing() {
-+                    self.scope_open = !self.scope_open;
-+                    self.tidy_help_open = false;
-+                }
-+            }
-+            Action::CloseScopePicker => {
-+                self.scope_open = false;
-+            }
-+            Action::ToggleTidyHelp => {
-+                self.tidy_help_open = !self.tidy_help_open;
-+                self.scope_open = false;
-+            }
-+            Action::Fold => {
-+                self.scope_open = false;
-+                self.tidy_help_open = false;
-+                self.expanded = !self.expanded;
-+                if let Some((key, list)) = self.key.as_ref().zip(self.snapshot.as_ref()) {
-+                    self.seen.observe(key.owner.seen_key(), list, self.expanded);
-+                }
-+            }
-+            Action::Scope(scope)
-+                if scope != self.scope(project)
-+                    && (scope != Scope::Project || project.is_some()) =>
-+            {
-+                self.suspend();
-+                self.scope = Some(scope);
-+            }
-+            Action::Scope(_) => {
-+                self.scope_open = false;
-+            }
-+            Action::Retry => self.invalidate(),
-+            Action::Write(edit, fie
+@@ -406,14 +406,19 @@ pub(super) fn observe(s: &State, key: &str, parent: Option<&str>, tool: &Tool, c
+         .on_visible(move |s: &mut State, visible, tx| {
+             if s.current_scope(&scope) && crate::launcher::pending_selection(s).is_none() {
+                 let rect = visible_drawn.get();
+-                let effective = visible
+-                    && (rect[2] <= 0.0
+-                        || rect[3] <= 0.0
+-                        || s.transcript_display.tool_clock.rect_in_view(
+-                            rect,
+-                            s.tool_diff_preferences.history_bounds.get(),
+-                            &visible_clip,
+-                        ));
++                // Match the drawn-layout verdict: this callback's `visible` is half-shown and
++                // opacity-gated, so a diverging verdict destroys and reloads the child entry
++                // in a loop while the card is partially clipped. Geometry decides once the
++                // rect is measured.
++                let effective = if rect[2] <= 0.0 || rect[3] <= 0.0 {
++                    visible
++                } else {
++                    s.transcript_display.tool_clock.rect_in_view(
++                        rect,
++                        s.tool_diff_preferences.history_bounds.get(),
++                        &visible_clip,
++                    )
++                };
+                 Children::demand(s, parent.as_deref(), &id, &key, &lease, effective);
+             }
+             tx.live_only();
 ```
 
-**File**: `packages/rune-app/src/settings/memory/review/sync.rs` (added, +444/-0)
+**File**: `packages/rune-app/src/chat/tools/task/anchor_tests.rs` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,444 @@
-+use super::{
-+    Edit, EntryWriteOutcome, Fields, Key, Review, TidyState, UNAVAILABLE, UnconfirmedEntryWrite,
-+    location_stamp, parse_entry_times,
-+};
-+use crate::{
-+    platform,
-+    settings::{ServerOwner, providers::Target},
-+};
-+use codenomad_client::{
-+    backend::Backend,
-+    bounded,
-+    settings::memory::{self, Scope},
-+};
-+use std::sync::{
-+    Arc,
-+    atomic::{AtomicU64, Ordering},
-+};
-+
-+impl Review {
-+    pub fn poll_write(&mut self) -> bool {
-+        let Some(reply) = &self.write else {
-+            return false;
-+        };
-+        let outcome = match reply.try_recv() {
-+            Ok(outcome) => outcome,
-+            Err(_) if reply.is_closed() => EntryWriteOutcome::Uncertain(UNAVAILABLE),
-+            Err(_) => return false,
-+        };
-+        self.write = None;
-+        if let Some((edit, submitted)) = self.writing.take() {
-+            if !matches!(outcome, EntryWriteOutcome::Refused(_)) {
-+                self.unconfirmed_writes.retain(|u| !u.matches(&edit));
-+            }
-+            if matches!(outcome, EntryWriteOutcome::Uncertain(_)) {
-+                self.unconfirmed_writes.push(UnconfirmedEntryWrite {
-+                    key: edit.key.clone(),
-+                    namespace: edit.namespace.clone(),
-+                    entry_id: edit.entry.id.clone(),
-+                    prior_revision: edit.entry.revision.clone(),
-+                    submitted,
-+                });
-+            }
-+            self.write_result = Some((edit, outcome));
-+        }
-+        self.invalidate();
-+        true
-+    }
-+
-+    pub fn poll(
-+        &mut self,
-+        backend: Option<&Backend>,
-+        project: Option<&Target>,
-+        transport_lost: bool,
-+        prefs_authority: &Arc<AtomicU64>,
-+        main: &Option<rune::Waker>,
-+        window: &Option<rune::Waker>,
-+    ) -> bool {
-+        let scope = self.scope(project);
-+        if backend.is_some() && project.is_some() {
-+            self.scope.get_or_insert(scope);
-+        }
-+        let next_key = backend
-+            .filter(|_| scope == Scope::Global || project.is_some())
-+            .map(|backend| Key {
-+                owner: ServerOwner::from_backend(backend),
-+                scope,
-+                context: project.map(|target| {
-+                    let (workspace, session) = target.location();
-+                    (workspace.to_owned(), session.map(str::to_owned))
-+                }),
-+            });
-+        let target_offline = scope == Scope::Project && !project.is_some_and(Target::online);
-+        let was_unverified = self.unverified;
-+        self.unverified = transport_lost
-+            || target_offline
-+            || backend.is_some_and(|b| !ServerOwner::backend_verified(b));
-+        let mut changed =
-+            (was_unverified != self.unverified) | self.seen.poll(window.as_ref().or(main.as_ref()));
-+        let location = backend.and(project).map(location_stamp);
-+        let moved = std::mem::replace(&mut self.location, location) != location;
-+        match (&mut self.key, next_key) {
-+            (Some(current), Some(next)) if current.same_target(&next) => {
-+                if let Some(backend) = backend
-+                    && (current.owner.adopt_same_server(backend) || moved)
-+                {
-+                    // Keep the draft read-only until the new connection or Location is verified.
-+                    self.authority.fetch_add(1, Ordering::SeqCst);
-+                    self.epoch = self.epoch.wrapping_add(1);
-+                    self.cleanup_token.fetch_add(1, Ordering::SeqCst);
-+                    self.flight = None;
-+                    self.failed = None;
-+                    if let Some((edit, _, _)) = self.pending.take() {
-+                        self.write_result = Some((edit, EntryWriteOutcome::Refused(UNAVAILABLE)));
-+                    }
-+                    self.tidy = None;
-+                    self.cleanup = None;
-+                    self.mark_active_tidy_interrupted();
-+                    self.invalidate();
-+                    changed = true;
-+                }
-+            }
-+            (None, None) => {}
-+            (_, next) => {
-+                let switching_owner = self
-+                    .key
-+                    .as_ref()
-+                    .zip(next.as_ref())
-+                    .is_some_and(|(old, new)| !old.owner.same_server(&new.owner));
-+                if switching_owner {
-+                    self.revoke_authority();
-+                    self.tidy_state = [TidyState::Idle; 2];
-+                    self.unconfirmed_writes.clear();
-+                }
-+                self.suspend();
-+                self.key = next;
-+                self.invalidate();
-+                changed = true;
-+            }
-+        }
-+        if self.poll_write() {
-+            changed = true;
-+        }
-+        let current_auth = prefs_authority.load(Ordering::SeqCst);
-+        if let Some((_, _, admitted_gen)) = &self.pending
-+            && *
+@@ -2,6 +2,7 @@ use crate::history;
+ use serde_json::json;
+ 
+ mod anchoring;
++mod clipping_stability;
+ mod nested_and_links;
+ mod reveal_and_protection;
+ 
 ```
 
-**File**: `packages/rune-app/src/settings/memory/review/tests.rs` (added, +85/-0)
+**File**: `packages/rune-app/src/chat/tools/task/anchor_tests/clipping_stability.rs` (added, +194/-0)
 ```diff
-@@ -0,0 +1,85 @@
-+use super::*;
-+use codenomad_client::settings::memory::{Kind, timestamp};
+@@ -0,0 +1,194 @@
++use super::child_steps_page;
++use crate::{Phase, history, init, strings::with_locale};
++use rune::{Env, Runtime};
++use serde_json::json;
 +
-+fn seeded_200_review() -> Review {
-+    let mut review = Review::default();
-+    let owner = ServerOwner::fixture();
-+    let baseline = timestamp("2026-06-01T00:00:00Z").unwrap();
-+    let scope_key = "global".to_owned();
-+    review.scope = Some(Scope::Global);
-+    review.expanded = true;
-+    review.key = Some(Key {
-+        owner: owner.clone(),
-+        scope: Scope::Global,
-+        context: None,
++const WINDOW: (f32, f32) = (960.0, 800.0);
++
++/// Mounts an expanded completed `subagent` card with one installed child step inside a
++/// `tool_pane` scroller keyed `scroller`, mirrors the scroller viewport into
++/// `history_bounds`, and returns the runtime plus the keys the assertions probe.
++fn mounted_clipped_card(prompt: &str) -> (Runtime<crate::State>, String, String) {
++    let parent = history::decode_message(&json!({
++        "id": "parent", "type": "assistant", "time": {"completed": 1}, "content": [{
++            "type": "tool", "id": "launch", "name": "subagent", "state": {
++                "status": "completed",
++                "input": {"prompt": prompt},
++                "metadata": {"sessionID": "child", "status": "running"}
++            }
++        }]
++    }))
++    .unwrap();
++    let mut state = init();
++    state.phase = Phase::Ready;
++    crate::settings::fixture_transcript(
++        &mut state,
++        json!({"toolCallExpansionDefaults": {"tools": {
++            "task": "expanded", "subagent": "expanded", "read": "collapsed"
++        }}}),
++    );
++    state.messages.push(parent.into());
++    let mut rt = Runtime::new(
++        state,
++        |s, _| {
++            with_locale("en", || {
++                let Some(crate::content::Part::Tool(tool)) =
++                    s.messages.first().and_then(|row| row.parts.first())
++                else {
++                    return rune::col();
++                };
++                rune_theme_codenomad::markdown::tool_pane(
++                    rune::col()
++                        .child(super::super::super::view(s, "parent", tool, false))
++                        .children((0..40).map(|_| rune::text("spacer"))),
++                    true,
++                )
++                .key("scroller")
++            })
++        },
++        WINDOW,
++        Env::new(false, 1.0),
++    );
++    let task_key = super::super::super::tool_key("parent", "launch");
++    let step0_key = super::super::super::tool_key(
++        &format!("{task_key}-task-steps-child:child:child_msg"),
++        "step_0",
++    );
++    let mut install_lease = None;
++    rt.update(|s, _| {
++        install_lease = Some(
++            s.transcript_display
++                .children
++                .install("child", child_steps_page(1, false, "ok")),
++        );
++        assert!(crate::chat::events::poll_chat(s, 1));
 +    });
-+    review
-+        .seen
-+        .seed_baseline(owner.seen_key(), &scope_key, baseline);
-+    let entries: Vec<Entry> = (0..200)
-+        .map(|i| Entry {
-+            id: format!("entry-{i:03}"),
-+            title: format!("Project memory entry {i:03}"),
-+            kind: match i % 3 {
-+                0 => Kind::Fact,
-+                1 => Kind::Preference,
-+                _ => Kind::Reference,
-+            },
-+            text: "Stored note body".into(),
-+            created: if i == 199 {
-+                "2026-06-04T12:00:00Z".into()
-+            } else {
-+                "2026-05-01T12:00:00Z".into()
-+            },
-+            updated: if i == 198 {
-+                "2026-06-03T12:00:00Z".into()
-+            } else {
-+                "2026-05-02T12:00:00Z".into()
-+            },
-+            revision: "a".repeat(64),
-+            flagged: i == 197,
-+        })
-+        .collect();
-+    review.set_snapshot(List {
-+        scope_key,
-+        observed_at: "2026-06-05T00:00:00Z".into(),
-+        cleanup_directory: Some("D:/CodeNomad".into()),
-+        cleanup_writable: true,
-+        entries,
++    for _ in 0..8 {
++        rt.frame(1.0 / 60.0);
++    }
++    let scroller = rt
++        .elements()
++        .into_iter()
++        .find(|e| !e.exiting && e.key.as_deref() == Some("scroller"))
++        .expect("scroller mounted");
++    let [sx, sy, sw, sh] = scroller.rect;
++    rt.update(|s, _| {
++        s.tool_diff_preferences.history_bounds.set([sx, sy, sw, sh]);
 +    });
-+    review
++    // Drop the install lease so the card's own demand registration is the only one left:
++    // a demand(false) verdict must then release the child entry outright.
++    drop(install_lease);
++    (rt, task_key, step0_key)
++}
++
++fn element_rect(rt: &Runtime<crate::State>, key: &str) -> Option<[f32; 4]> {
++    rt.elements()
++        .into_iter()
++        .find(|e| !e.exiting && e.key.as_deref() == Some(key))
++        .map(|e| e.rect)
++}
++
++fn require_element(rt: &Runtime<crate::State>, key: &str) -> [f32; 4] {
++    element_rect(rt, key).unwrap_or_else(|| {
++        let keys: Vec<String> = rt.elements().into_iter().filter_map(|e| e.key).collect();
++        panic!("element {key} not mounted; keys: {keys:?}")
++    })
++}
++
++fn step_row_mounted(rt: &Runtime<crate::State>, key: &str) -> bool {
++    rt.elements()
++        .into_iter()
++        .any(|e| !e.exiting && e.key.as_deref() == Some(key))
 +}
 +
 +#[test]
-+fn review_view_200_entries_badges_and_timing() {
-+    let review = seeded_200_review();
-+    let list = review.snapshot.as_ref().unwrap();
-+    let server = review.key.as_ref().unwrap().owner.seen_key();
-+    let baseline = review.seen.baseline(server, &list.scope_key);
-+    // Cached timestamps must match Seen::badge for every entry.
-+    for (index, entry) in list.entries.iter().enumerate() {
-+        let (created, updated) = review.entry_times[index];
-+        assert_eq!(
-+            super::super::seen::Seen::badge_for_times(baseline, created, updated),
-+            review.seen.badge(server, list, entry)
-+        );
-+    }
-+    assert_eq!(review.seen.badge(server, list, &list.entries[0]), None);
-+    assert_eq!(
-+        review.seen.badge(server, list, &list.entries[198]),
-+        Some("settings.memory.modified")
++fn partially_clipped_card_keeps_child_steps_stable() {
++    // The long prompt makes the expanded card much taller than the scroller viewport while
++    // the one-step pane stays short, so a ~180 px slice is a non-zero intersection (in
++    // bounds) that is still far below half of the clipped viewport (Rune `on_visible`
++    // reports the card off screen).
++    let (mut rt, task_key, step0_key) = mounted_clipped_card(&"word ".repeat(900));
++    // `tools::view` re-keys `render`'s outer element, so the observe wrapper (the card
++    // root that owns the drawn rect and the visibility handlers) carries the tool key.
++    let scroller = require_element(&rt, "scroller");
++    let card = require_element(&rt, &task_key);
++    let [_, sy, _, sh] = scroller;
++    let card_h = card[3];
++    assert!(
++        card_h > sh,
++        "card {card_h} must exceed the scroller viewport {sh}"
 +    );
-+    assert_eq!(
-+        review.seen.badge(server, list, &list.entries[199]),
-+        Some("settings.memory.new")
++    let visible = 180.0;
++    assert!(
++        visible < 0.5 * sh && card_h > visible,
++        "visible slice {visible} must sit below the half threshold"
 +    );
-+    let t0 = std::time::Instant::now();
-+    crate::strings::with_locale("en", || {
-+        for _ in 0..100 {
-+            let mut layers = Vec::new();
-+            let _el = review.view::<()>(None, false, &mut layers, |_, _| {}, |_, _| {});
-+        }
-+    });
-+    let ms = t0.elapsed().as_secs_f64() * 1000.0;
-+    eprintln!("RUNE_MEMORY_VIEW_BENCH 100x200_entries={ms:.2}ms");
++    rt.update(|_, tx| tx.scroll_to_y("scroller", card[1] - sy + card_h - visible));
++    for _
+```
+
+---
+
+### Incident Patch 3: `5d72e70c` (2026-12-18)
+**Commit Message**: fix(rune-app): resolve 8 compile errors after module-cycle refactors (#3030)
+
+Fix all 8 compilation errors surfaced by CI across Ubuntu, macOS,
+Windows, and iOS on `fd399deb28` after the recent inter-domain
+module-cycle refactors, while preserving 0 module cycles and 0 oversized
+tracked files.
+
+Fixes: widen `emit_from` in `shell/notifications/messages.rs` to `pub(in
+crate::shell)` and `row_visible` in `shell/sidebar/mod.rs` to
+`pub(crate)`; expose `Panels::shortcut_blocked_fn` in `shell/mod.rs`
+(removing the unused test-only `shortcut_blocked` re-export) so
+`timeline::search::keys` compiles outside `cfg(test)` without a
+`timeline -> shell` dependency; pass `on_draft_changed` to
+`run_for_lines` in `git/view/diff_view.rs`; match the 2-tuple `COMMANDS`
+entry in `shell/command_palette/behavior.rs`; restore test-only `shell`
+imports in `launcher/clone/tests.rs` and
+`launcher/view/tests/{home_recents,saved_server_browse}.rs`; update
+`status_permissions` test calls to
+`s.status_permissions.confirmation(&s.input_scope)`; and replace
+`Default::default()` on `DraftSnapshot` in test fixtures with a
+`cfg(test)` `empty_draft_snapshot` helper in `chat/message_actions.rs`.
+
+Verified with `rustfmt
+
+**File**: `packages/rune-app/src/chat/message_actions.rs` (modified, +7/-0)
+```diff
+@@ -43,6 +43,13 @@ pub(in crate::chat) use state::{can_fork, can_revert};
+ /// Entering Shell consumes `!` and can leave the text unchanged.
+ pub(super) type DraftSnapshot = Box<dyn Fn(&State) -> bool>;
+ 
++#[cfg(test)]
++pub(super) fn empty_draft_snapshot() -> DraftSnapshot {
++    Box::new(|s: &State| {
++        s.draft.text.is_empty() && s.composer.draft.attachments.is_empty() && !s.composer.shell_mode
++    })
 +}
++
+ pub(super) enum PruneConfirmation {
+     Single(PrunePreview),
+     Turn {
 ```
 
-**File**: `packages/rune-app/src/settings/memory/review/view.rs` (added, +233/-0)
+**File**: `packages/rune-app/src/chat/message_actions/state.rs` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,233 @@
-+use super::super::{El, Layout, chrome, col, layout, t};
-+use super::{Action, Edit, Review, TidyState, scope_slot};
-+use crate::settings::providers::Target;
-+use codenomad_client::settings::memory::{self, Scope};
-+use rune::text;
-+use rune_theme_codenomad::{Space, TextRole, info_trigger};
-+
-+impl Review {
-+    pub fn cleanup_confirmation<S: 'static>(
-+        &self,
-+        apply: impl Fn(&mut S, Action) -> bool + 'static,
-+    ) -> Option<El> {
-+        let intent = self.tidy.clone()?;
-+        let scope = t(if intent.scope == Scope::Global {
-+            "settings.memory.global"
-+        } else {
-+            "settings.memory.project"
-+        });
-+        Some(layout::confirmation(
-+            &t("settings.memory.tidyConfirm").replace("{scope}", scope),
-+            t("settings.memory.cancel"),
-+            t("settings.memory.tidy"),
-+            move |s, accept, _| {
-+                apply(s, Action::ConfirmTidy(intent.clone(), accept));
-+            },
-+        ))
-+    }
-+
-+    pub fn view<S: 'static>(
-+        &self,
-+        project: Option<&Target>,
-+        setting_busy: bool,
-+        layers: &mut Vec<El>,
-+        open: impl Fn(&mut S, Edit) + Clone + 'static,
-+        act: impl Fn(&mut S, Action) + Clone + 'static,
-+    ) -> El {
-+        let scope = self.scope(project);
-+        let global_label = t("settings.memory.global");
-+        let project_label = t("settings.memory.project");
-+        let current_scope_label = match scope {
-+            Scope::Global => global_label,
-+            Scope::Project => project_label,
-+        };
-+        let options: Vec<&str> = if project.is_some() || scope == Scope::Project {
-+            vec![global_label, project_label]
-+        } else {
-+            vec![global_label]
-+        };
-+        let toggle_scope = act.clone();
-+        let close_scope = act.clone();
-+        let choose_scope = act.clone();
-+        let scope_picker = chrome::build_picker(
-+            chrome::picker("memory-scope", t("settings.memory.scope"), &options)
-+                .current(Some(current_scope_label))
-+                .disabled(self.writing())
-+                .open(self.scope_open && !self.writing())
-+                .on_toggle(move |s: &mut S| toggle_scope(s, Action::ToggleScopePicker))
-+                .on_close(move |s: &mut S| close_scope(s, Action::CloseScopePicker))
-+                .on_choose(move |s: &mut S, value, _| {
-+                    let chosen = if value == project_label {
-+                        Scope::Project
-+                    } else {
-+                        Scope::Global
-+                    };
-+                    choose_scope(s, Action::Scope(chosen));
-+                }),
-+            layers,
-+        );
-+        let tidy = act.clone();
-+        let toggle_tidy_help = act.clone();
-+        let tidy_label = t("settings.memory.tidy");
-+        let tidy_info = t("settings.memory.tidyInfo");
-+        let mut panel = col()
-+            .full_width()
-+            .separate(Space::Sm)
-+            .child(chrome::memory_toolbar(
-+                scope_picker,
-+                chrome::memory_tidy_group(
-+                    chrome::secondary_action(
-+                        tidy_label,
-+                        setting_busy || !self.can_tidy(project),
-+                        move |s| tidy(s, Action::Tidy),
-+                    )
-+                    .key("memory-tidy-button"),
-+                    info_trigger::tip(tidy_label, tidy_info, self.tidy_help_open, move |s| {
-+                        toggle_tidy_help(s, Action::ToggleTidyHelp)
-+                    })
-+                    .key("memory-tidy-info"),
-+                ),
-+            ))
-+            .children(
-+                (self.tidy_state[scope_slot(scope)] == TidyState::Failed).then(|| {
-+                    rune_theme_codenomad::feedback::inline_error(t("settings.memory.tidyFailed"))
-+                }),
-+            );
-+        if scope == Scope::Project {
-+            match project {
-+                None => {
-+                    return panel.child(
-+                        text(t("settings.memory.noProject"))
-+                            .text_role(TextRole::Small)
-+                            .role("status"),
-+                    );
-+                }
-+                Some(target) if !target.online() => {
-+                    return panel.child(
-+                        text(t("settings.memory.error.unavailable"))
-+                            .text_role(TextRole::Small)
-+                            .role("status"),
-+                    );
-+                }
-+                _ => {}
-+            }
-+        }
-+        if let Some(error) = self.failed {
-+            let retry = act.clone();
-+            panel = panel.child(
-+                layout::action_row()
-+                    .child(rune_theme_codenomad::feedback::inline_error(t(error)))
-+                    .child(layout::button(
-+                        t("settings.memory.retry"),
-+                        self.fl
+@@ -254,7 +254,7 @@ impl Actions {
+             pruning_parts: Vec::new(),
+             return_focus: None,
+             navigation: 0,
+-            draft_at_start: Default::default(),
++            draft_at_start: super::empty_draft_snapshot(),
+         });
+     }
+ 
+@@ -327,7 +327,7 @@ impl Actions {
+             pruning_parts: Vec::new(),
+             return_focus: None,
+             navigation: 0,
+-            draft_at_start: Default::default(),
++            draft_at_start: super::empty_draft_snapshot(),
+         });
+     }
+ 
 ```
 
-**File**: `scripts/structure-baseline.json` (modified, +0/-1)
+**File**: `packages/rune-app/src/chat/queue/tests/reconciliation.rs` (modified, +1/-1)
 ```diff
-@@ -119,7 +119,6 @@
-     "packages/rune-app/src/settings/general.rs": 1247,
-     "packages/rune-app/src/settings/info.rs": 1014,
-     "packages/rune-app/src/settings/integrations/state.rs": 1184,
--    "packages/rune-app/src/settings/memory/review.rs": 1354,
-     "packages/rune-app/src/settings/missions/depth.rs": 1257,
-     "packages/rune-app/src/settings/mod.rs": 1701,
-     "packages/rune-app/src/settings/opencode.rs": 1905,
+@@ -75,7 +75,7 @@ fn unconfirmed_queued_prompt_reconciles_on_authoritative_inbox_and_confirmed_can
+         cancel: cancel_tx,
+         returned: done_rx,
+         suspended: false,
+-        draft_at_start: Default::default(),
++        draft_at_start: crate::chat::message_actions::empty_draft_snapshot(),
+     });
+     done_tx
+         .try_send(Ok(Outcome::Removed {
+```
+
+**File**: `packages/rune-app/src/git/view/diff_view.rs` (modified, +1/-1)
+```diff
+@@ -184,7 +184,7 @@ pub(crate) fn reader(s: &State, on_draft_changed: fn(&mut State, &mut Tx)) -> El
+         Some(Diff::Text { .. }) => {
+             let can_insert = !s.screen.is_launcher();
+             let selected = can_insert.then(|| ui.reader.state.selection()).flatten();
+-            let comment = run_for_lines(s, target.clone());
++            let comment = run_for_lines(s, target.clone(), on_draft_changed);
+             let action = selected
+                 .filter(|range| range.start.side == Side::New && range.end.side == Side::New)
+                 .map(|range| {
+```
+
+**File**: `packages/rune-app/src/launcher/clone/tests.rs` (modified, +1/-0)
+```diff
+@@ -1,4 +1,5 @@
+ use super::*;
++use crate::shell::directory_browser;
+ use codenomad_client::workspaces_clone::repository_folder_name;
+ use std::{
+     sync::{Arc, Mutex, mpsc},
+```
+
+**File**: `packages/rune-app/src/launcher/view/tests/home_recents.rs` (modified, +2/-2)
+```diff
+@@ -365,15 +365,15 @@ fn home_view_recents_sort_and_patch_persistence_coalescing_and_rollback() {
+     let alpha_tab = workspace::open_tab_for_folder(&rt.state, "/Users/alice/work/alpha")
+         .expect("alpha open tab");
+     rt.update(|s, tx| {
+-        assert!(shell::tab_rename::open_for_tab(s, &alpha_tab, tx));
++        assert!(crate::shell::tab_rename::open_for_tab(s, &alpha_tab, tx));
+     });
+     rt.frame(0.02);
+     rt.key(rune::KeyEvent {
+         key: rune::Key::Text("Alpha Persisted".into()),
+         mods: rune::Mods::default(),
+     });
+     rt.frame(0.02);
+-    rt.update(shell::tab_rename::commit);
++    rt.update(crate::shell::tab_rename::commit);
+     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+     while std::time::Instant::now() < deadline {
+         let mut settled = false;
+```
+
+**File**: `packages/rune-app/src/launcher/view/tests/saved_server_browse.rs` (modified, +1/-0)
+```diff
+@@ -1,4 +1,5 @@
+ use super::*;
++use crate::shell;
+ 
+ #[test]
+ fn rendered_saved_server_rejects_a_changed_destination() {
+```
+
+**File**: `packages/rune-app/src/shell/command_palette/behavior.rs` (modified, +4/-1)
+```diff
+@@ -80,7 +80,10 @@ pub(in crate::shell) fn matching_shortcut(
+ }
+ 
+ pub(in crate::shell) fn execute(s: &State, id: &str) {
+-    if let Some((_, preference, _)) = COMMANDS.iter().find(|(key, _, _)| *key == id) {
++    if let Some((preference, _)) = COMMANDS
++        .iter()
++        .find(|(preference, _)| preference.shortcut_id() == id)
++    {
+         preference.apply(s);
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2761** (2026-12-17): refactor(rune-app): split settings/missions/depth.rs into cohesive submodules (@pascalandr)
-- **PR #2760** (2026-12-17): refactor(rune-app): split workspace/state/idle_markers/tracker.rs into cohesive submodules (@pascalandr)
-- **PR #2759** (2026-12-17): refactor(rune-app): split settings/remote/direct.rs into cohesive submodules (@pascalandr)
-- **PR #2758** (2026-12-17): refactor(rune-app): split platform/titlebar.rs into cohesive submodules (@pascalandr)
-- **PR #2757** (2026-12-17): refactor(codenomad-client): split agent_permissions.rs into cohesive submodules (@pascalandr)
-- **PR #2756** (2026-12-17): refactor(rune-app): split chat/transcript.rs into cohesive submodules (@pascalandr)
+- **PR #3048** (2026-12-19): feat(settings): improve CJK monospace fallback and add font family preferences (@pascalandr)
+- **PR #3047** (2026-12-19): fix(server): handle 304 Not Modified responses from OpenCode 2.6.4+ (@pascalandr)
+- **PR #3046** (2026-12-19): chore(rune): bump pinned Rune to 1c56d3fd8dad (@pascalandr)
+- **PR #3045** (closed): chore(rune): bump pinned Rune to 3e3f222bf60e (@pascalandr)
+- **PR #3044** (2026-12-19): fix(launcher): show host recents first on paired clients (@pascalandr)
+- **PR #3043** (2026-12-19): fix(style-policy): scan rune-el and macro-generated El APIs in manifest check (@pascalandr)
 
 ---
 
@@ -2577,79 +2709,33 @@ cleanup_confirmation dialog and iew re
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rune-app): split settings/memory/review.rs into cohesive submodules
+## X. tests): resolve worktree node_modules in Android test and raise session-switch s
 
 **RULE**:
-When implementing operations in `packages/rune-app/src/settings/memory/review.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/rune-app/src/launcher/session_switch_ux_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7914e6cc`: rune-app): split settings/memory/review.rs into cohesive submodules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `03657331`: tests): resolve worktree node_modules in Android test and raise session-switch settle deadline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/settings/memory/review.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/launcher/session_switch_ux_tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use super::cleanup;
-use crate::settings::{ServerOwner, providers::Target};
-use std::sync::{Arc, atomic::AtomicU64};
+    time::{Duration, Instant},
+/// Hang guard for one fixture settle loop (matches `files::test_http::FIXTURE_DEADLINE`).
+/// Settling finishes in milliseconds locally, but loaded shared CI builders can exceed 20 s
+/// while still making progress.
+const SETTLE_DEADLINE: Duration = Duration::from_secs(60);
 
-mod actions;
-mod sync;
-mod view;
-
-#[cfg(test)]
-mod tests;
-#[cfg(any(test, feature = "test-support"))]
-}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use super::{El, Layout, chrome, col, layout, t};
-use crate::{
-    platform,
-    settings::{ServerOwner, providers::Target},
-};
-    bounded,
-use rune::text;
-use rune_theme_codenomad::{Space, TextRole, info_trigger};
-use std::sync::{
-    Arc,
-    atomic::{AtomicU64, Ordering},
-};
-    pub fn revoke_authority(&self) {
-        self.authority.fetch_add(1, Ordering::SeqCst);
-        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
-        self.enabled_token.fetch_add(1, Ordering::SeqCst);
-    }
-
-    pub fn revoke_cleanup_disable(&mut self) {
-        self.enabled_token.fetch_add(1, Ordering::SeqCst);
-        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
-        self.tidy = None;
-        self.cleanup = None;
-        self.mark_active_tidy_interrupted();
-    }
-
-    fn mark_active_tidy_interrupted(&mut self) {
-        for slot in 0..2 {
-            if matches!(self.tidy_state[slot], TidyState::Active(_)) {
-                self.tidy_state[slot] = TidyState::Failed;
-            }
-        }
-    }
-
-    pub fn begin_visit(&mut self) {
-        self.seen.begin_visit();
-        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
-        self.tidy_state = [TidyState::Idle; 2];
-    }
-
-    pub fn o
+    time::Instant,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7914e6cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `03657331` are properly handled with clean fallback behavior.

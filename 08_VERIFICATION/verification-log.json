@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-ZWLE",
-    "timestamp": "2026-12-17T17:54:37.634Z",
-    "repository": "tw93/Pake",
-    "learningId": "learn-github-tw93-pake",
-    "contentHash": "022b3df29051ea4f10656d94a8fd39f3c46e829b457ea88ce549a02730b94776",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-ZZPU",
-    "timestamp": "2026-12-17T17:54:41.682Z",
-    "repository": "CrossPaste/crosspaste-desktop",
-    "learningId": "learn-github-crosspaste-crosspaste-desktop",
-    "contentHash": "4fea7392f2a78141fbdfabf403a1df2851abbab6d449813614a1203dbc25f155",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-04E9",
-    "timestamp": "2026-12-17T17:54:47.745Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "6bc14170e874419b4a5742c1bb0bccef48c3c0cee0765023f93b149b0db6b3a2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-06CC",
-    "timestamp": "2026-12-17T17:54:50.268Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "843284eb25afe496399f862fe3361ecfe5c13a8a7792e4746c32efeebe91aa0e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-OVNV",
     "timestamp": "2026-12-17T18:14:02.827Z",
     "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
@@ -7490,6 +7430,66 @@
     "repository": "indexable-inc/blaze",
     "learningId": "learn-github-indexable-inc-blaze",
     "contentHash": "047df0abb939775229d1eb469058107b34e2eac63713ad5cbe042d6a9591fccd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-1NCO",
+    "timestamp": "2026-12-19T12:51:23.640Z",
+    "repository": "meta-llama/Llama-2-7b-chat-hf",
+    "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
+    "contentHash": "ddb7bb1136b44d9f45f544523b1e46d0502baeeeb93f2fc7b7a8fa7bb96b5fe6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-1PGB",
+    "timestamp": "2026-12-19T12:51:26.363Z",
+    "repository": "NeuralNomadsAI/CodeNomad",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "511689f161997ffbdf86d06e14c444f9ae785b2aec74cab90d596ec75174a5a8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-1TXL",
+    "timestamp": "2026-12-19T12:51:32.169Z",
+    "repository": "makecindy/cindy",
+    "learningId": "learn-github-makecindy-cindy",
+    "contentHash": "681208652c5c591c572383802ab1829dc55d1293336c6d75e7d750e1e1ee0fcd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-1YJ1",
+    "timestamp": "2026-12-19T12:51:38.125Z",
+    "repository": "weaviate/weaviate",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "cbe3693140732340c97f34a5c8e45a2212ae40bdbc7a8f1e9cc13a8067b914c3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
