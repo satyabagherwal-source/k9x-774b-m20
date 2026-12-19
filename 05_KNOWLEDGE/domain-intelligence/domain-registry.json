@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T22:15:09.626Z",
-  "total_records": 4490,
+  "last_updated": "2026-12-19T22:30:11.222Z",
+  "total_records": 4491,
   "domains": {
     "A": {
       "total": 51,
@@ -133,7 +133,7 @@
       ]
     },
     "D": {
-      "total": 1456,
+      "total": 1457,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1590,7 +1590,8 @@
         "DOM-D-5271DD03",
         "domain_intelligence-research-knowledge-intelligence-hf-generalreasoning-relic-y2k-20b-chat-learnings",
         "DOM-D-4B35CCBC",
-        "DOM-D-CF85E41F"
+        "DOM-D-CF85E41F",
+        "DOM-D-910B6334"
       ]
     },
     "E": {
@@ -11847,8 +11848,8 @@
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "repository": "laurent22/joplin",
-      "content_hash": "d4bbf4f57ca716e9fa0bb85b0c676d2366ab814b1dea2c1aff9702e9b71b521d",
-      "created_at": "2026-12-16T12:22:04.141Z"
+      "content_hash": "dd8deb145275892cd0621456c634d52aab148ed2018b60e421930f76e599f043",
+      "created_at": "2026-12-19T22:29:19.965Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants",
@@ -11856,8 +11857,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "f6b533710b491478ad184f35fe6d770047fc67311b4b7374fc70dac9b5ddc235",
-      "created_at": "2026-12-19T06:43:40.398Z"
+      "content_hash": "f126ddee4a3587b441047dcad48b564887292ec6fd81a29efc79176b04cc001a",
+      "created_at": "2026-12-19T22:29:24.437Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11925,8 +11926,8 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-learnings-technical-construction-intelligence-laurent22-joplin-.md",
       "repository": "laurent22-joplin-learnings",
-      "content_hash": "234bc778721c2536f3d896a54a3587067af8d9347281942dd9a2888683cc870c",
-      "created_at": "2026-12-16T12:26:27.005Z"
+      "content_hash": "c1ba3305a7aed61e3e27461c7bf7af003110cee856ae204e059561f7bb43710e",
+      "created_at": "2026-12-19T22:29:30.594Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -12942,8 +12943,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "55df12c927cea7b8e8bbc19040d80ad9d3073e422dc5e6a804b1ea4526fe4989",
-      "created_at": "2026-12-18T19:13:00.206Z"
+      "content_hash": "330218f92272597a504a7b75fe3f95aa27c2413b1f7d3a5535fd3b3eb63c1980",
+      "created_at": "2026-12-19T22:29:22.430Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -13062,8 +13063,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "58daa5963a15d5834bf7f87796ab2694c5891e70e9eac0513d7cfdbbb10f75e5",
-      "created_at": "2026-12-18T19:13:09.078Z"
+      "content_hash": "2e8d3aa0c7e46da0d8c1132f197b7a2efa878d9cf2739669b1241c9b7471d6d9",
+      "created_at": "2026-12-19T22:30:11.222Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -19363,8 +19364,8 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-research-knowledge-intelligence-canberkkkkkk-ema-l.md",
       "repository": "canberkkkkkk/ema-lightning",
-      "content_hash": "8d89c9cade986fee2d96d329b8dc7c2e098aea6ea815ad0ca86d707f93ec0ef1",
-      "created_at": "2026-12-14T06:08:06.613Z"
+      "content_hash": "8238b1e110b769aebc87895d75d4e9686e75c9c27351bcba89221229524c04a5",
+      "created_at": "2026-12-19T22:29:11.457Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants",
@@ -19441,8 +19442,8 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-learnings-research-knowledge-intelligence-hf-canbe.md",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
-      "content_hash": "a0241377cfb148f513760be3191dc24928c6613243f89b5861e00d6dd8784a6e",
-      "created_at": "2026-12-14T06:08:23.749Z"
+      "content_hash": "7b526a051ff2333a42839f0e629bc7d6a00bf183e4b1e46f38be5180622d13f6",
+      "created_at": "2026-12-19T22:29:28.604Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -80593,6 +80594,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-19T21:47:03.952Z"
+    },
+    "DOM-D-910B6334": {
+      "record_id": "DOM-D-910B6334",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): envoyproxy/envoy",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  \n> **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  \n> **Source Version**: `1d2c493b`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synt",
+      "content_hash": "f97e545da0bf02ed3c930aceddbd5896b3055c366318e0e80e6f255114954312",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  \n> **Source**: github ([https://github.com/envoyprox -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  \n> **Source**: github ([https://github.com/envoyprox",
+      "provenance": {
+        "source_uri": "project://envoyproxy-envoy/envoyproxy-envoy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T22:29:31.324Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (envoyproxy-envoy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of envoyproxy-envoy"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T22:30:09.662Z"
     }
   }
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T21:59:17.053Z",
+  "updated_at": "2026-12-19T22:30:10.432Z",
   "stats": {
-    "total_discovered": 20548,
-    "approved_pending_harvest": 19553,
+    "total_discovered": 20552,
+    "approved_pending_harvest": 19557,
     "harvested_count": 0,
     "rejected_count": 995,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19515,
+      "COMMUNITY_AND_EXPERT": 19519,
       "OFFICIAL_DOCUMENTATION": 597,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -445121,6 +445121,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
         "fileName": "zeronsh-zeron-learnings.md"
+      }
+    },
+    "SRC-CA2FD005AE05": {
+      "id": "SRC-CA2FD005AE05",
+      "url": "https://github.com/user-attachments/assets/6a20d4c8-d449-422d-8763-961a59eee6d4",
+      "title": "https://github.com/user-attachments/assets/6a20d4c8-d449-422d-8763-961a59eee6d4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T22:29:29.319Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
+        "fileName": "laurent22-joplin-learnings.md"
+      }
+    },
+    "SRC-5139333108E6": {
+      "id": "SRC-5139333108E6",
+      "url": "https://github.com/laurent22/joplin/blob/e40923eb07e7fb4cc3dcbdca010fafa5edfb856e/packages/lib/Synchronizer.ts",
+      "title": "https://github.com/laurent22/joplin/blob/e40923eb07e7fb4cc3dcbdca010fafa5edfb856e/packages/lib/Synchronizer.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T22:29:29.541Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
+        "fileName": "laurent22-joplin-learnings.md"
+      }
+    },
+    "SRC-6DB5C2198A8E": {
+      "id": "SRC-6DB5C2198A8E",
+      "url": "https://github.com/envoyproxy/envoy/pull/43958",
+      "title": "https://github.com/envoyproxy/envoy/pull/43958",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T22:30:10.173Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-15A023D2A0C9": {
+      "id": "SRC-15A023D2A0C9",
+      "url": "https://tools.ietf.org/html/rfc4122",
+      "title": "https://tools.ietf.org/html/rfc4122",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T22:30:10.432Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
       }
     }
   }

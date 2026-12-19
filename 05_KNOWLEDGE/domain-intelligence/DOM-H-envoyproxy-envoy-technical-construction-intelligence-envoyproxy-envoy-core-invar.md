@@ -4,24 +4,24 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "04e8114e",
+  "source_version": "1d2c493b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T19:12:59.732Z",
+  "timestamp": "2026-12-19T22:29:22.428Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `04e8114e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T19:12:59.732Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `1d2c493b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T22:29:22.428Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from envoyproxy/envoy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T19:12:56.960Z  
+> **Harvest Timestamp**: 2026-12-19T22:29:20.561Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29405 stars
+- **Stars / Engagement**: 29407 stars
 
 ---
 
@@ -1063,760 +1063,1079 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e2598550` (2026-12-18)
-**Commit Message**: tcp_proxy: fix double counting of tunnel bytes (#48644)
+### Incident Patch 1: `5daaa3d6` (2026-12-18)
+**Commit Message**: dynamic_modules: revert 48974 - let a stats sink retain its flush snapshot past the flush hook (#50302)
 
-fixes: https://github.com/envoyproxy/envoy/issues/48643
+Commit Message: Revert "dynamic_modules: let a stats sink retain its
+flush snapshot past the flush hook (#48974)"
 
-Relevant filter config (`connect` is an HTTP/1.1 upstream):
+We want to roll this back, at least for now, so it doesn't block
+https://github.com/envoyproxy/envoy/pull/43958 which has the potential
+to greatly reduce overhead preparing and destroying the sink snapshot.
 
-```yaml
-name: envoy.filters.network.tcp_proxy
-typed_config:
-  "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
-  stat_prefix: tcp
-  cluster: connect
-  tunneling_config:
-    hostname: database.example:1433
-  access_log:
-    - name: envoy.access_loggers.stdout
-      typed_config:
-        "@type": type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog
-        log_format:
-          json_format:
-            upstream_sent: "%UPSTREAM_WIRE_BYTES_SENT%"
-            upstream_received: "%UPSTREAM_WIRE_BYTES_RECEIVED%"
-            downstream_received: "%DOWNSTREAM_WIRE_BYTES_RECEIVED%"
-            downstream_sent: "%DOWNSTREAM_WIRE_BYTES_SENT%"
+Additional Description:
+
+Retaining a snapshot takes a reference on every stat in it, so every
+stat in the flush snapshot must
+stay alive for the whole flush, even when a module releases an earlier
+retained snapshot inside its
+flush hook. That conflicts with #43958, which drops the per-stat
+references from the flush snapshot
+for a 3.5x faster flush, and keeping both would give back much of that
+gain. The API is unreleased,
+so this removes it before it ships.
+
+- Removes envoy_dynamic_module_callback_stat_sink_snapshot_retain and
+_release, the Rust SDK's
+MetricSnapshot::retain and RetainedMetricSnapshot, their tests, and the
+changelog entry.
+- Keeps later stats sink changes such as fixed tags (#49694).
+- A module can still process a flush off the main thread by cop
+
+**File**: `changelogs/current/new_features/dynamic_modules__stat-sink-snapshot-retain.rst` (removed, +0/-7)
+```diff
+@@ -1,7 +0,0 @@
+-Added ``envoy_dynamic_module_callback_stat_sink_snapshot_retain`` and
+-``envoy_dynamic_module_callback_stat_sink_snapshot_release`` to the dynamic modules stats sink ABI.
+-A module can keep a flush snapshot readable after the flush hook returns and read it on another
+-thread, so formatting the stats no longer has to run on the main thread. A retained snapshot holds
+-a reference on each stat and reports the values copied when it was retained. The Rust SDK exposes
+-this as ``MetricSnapshot::retain``, which returns a ``Send`` ``RetainedMetricSnapshot`` that
+-releases the snapshot when it is dropped.
 ```
 
-[Reproducer](https://github.com/AntonKanug/connect-double-count): **100
-payload bytes each way**, plus **71 request-header bytes** and **39
-response-header bytes**.
-
-| Counter | Envoy 1.40.0 | With this fix (matches expected) |
-|---|---:|---:|
-| `upstream_sent` | 271 | 171 |
-| `upstream_received` | 239 | 139 |
-| `downs
-
-**File**: `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst` (added, +2/-0)
+**File**: `source/extensions/dynamic_modules/abi/abi.h` (modified, +2/-54)
 ```diff
-@@ -0,0 +1,2 @@
-+Fixed double counting of upstream wire bytes for TCP-over-HTTP tunnels. The HTTP codec now owns
-+upstream byte accounting, including buffered early data, while raw TCP accounting is unchanged.
-```
-
-**File**: `envoy/tcp/upstream.h` (modified, +8/-0)
-```diff
-@@ -146,6 +146,14 @@ class GenericUpstream : public Event::DeferredDeletable {
-    */
-   virtual void encodeData(Buffer::Instance& data, bool end_stream) PURE;
+@@ -19181,9 +19181,7 @@ typedef const void* envoy_dynamic_module_type_stat_sink_config_module_ptr;
+  * envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr is an opaque handle to the metric
+  * snapshot for a single flush. It is passed to the snapshot read-back callbacks.
+  *
+- * OWNERSHIP: Envoy owns the pointer. Valid only during the flush event hook. A handle returned by
+- * envoy_dynamic_module_callback_stat_sink_snapshot_retain is instead valid until the module passes
+- * it to envoy_dynamic_module_callback_stat_sink_snapshot_release.
++ * OWNERSHIP: Envoy owns the pointer. Valid only during the flush event hook.
+  */
+ typedef void* envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr;
  
-+  /**
-+   * Whether the upstream updates the upstream bytes meter in the downstream StreamInfo.
-+   * Implementations returning true must account for both sent and received bytes in that meter.
-+   * The TCP proxy will then only update its downstream bytes meter. Implementations returning
-+   * false rely on the TCP proxy to account for upstream payload bytes.
-+   */
-+  virtual bool accountsForUpstreamBytes() const { return false; }
-+
-   /**
-    * Adds a callback to be called when the data is sent to the kernel.
-    * @param cb supplies the callback to be called
-```
-
-**File**: `source/common/tcp_proxy/tcp_proxy.cc` (modified, +8/-3)
-```diff
-@@ -952,6 +952,7 @@ void Filter::onGenericPoolReady(StreamInfo::StreamInfo* info,
-         upstream_timing.upstream_connect_complete_;
-   }
-   upstream_ = std::move(upstream);
-+  upstream_accounts_for_bytes_ = upstream_->accountsForUpstreamBytes();
-   generic_conn_pool_.reset();
-   read_callbacks_->upstreamHost(host);
-   // No need to set information using address_provider in case routing via Router::UpstreamRequest
-@@ -1146,7 +1147,9 @@ Network::FilterStatus Filter::onData(Buffer::Instance& data, bool end_stream) {
-   }
+@@ -19238,8 +19236,7 @@ void envoy_dynamic_module_on_stat_sink_config_destroy(
+  * The module can iterate over counters, gauges, and text readouts via the snapshot callbacks.
+  *
+  * This is called on the main thread during the periodic stats flush. Implementations must not
+- * block. A module that needs the snapshot after this call returns, for example to format it off
+- * the main thread, keeps it with envoy_dynamic_module_callback_stat_sink_snapshot_retain.
++ * block.
+  *
+  * @param config_module_ptr is the pointer to the in-module configuration object.
+  * @param snapshot_envoy_ptr is the opaque snapshot handle. Valid only during this call.
+@@ -19283,52 +19280,6 @@ void envoy_dynamic_module_on_stat_sink_config_scheduled(
+ // Stats Sink Callbacks
+ // =============================================================================
  
-   if (upstream_) {
--    getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(data.length());
-+    if (!upstream_accounts_for_bytes_) {
-+      getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(data.length());
-+    }
-     upstream_->encodeData(data, end_stream);
-     resetIdleTimer(); // TODO(ggreenway) PERF: do we need to reset timer on both send and receive?
-   } else if (receive_before_connect_) {
-@@ -1364,7 +1367,9 @@ void Filter::onDownstreamEvent(Network::ConnectionEvent event) {
- void Filter::onUpstreamData(Buffer::Instance& data, bool end_stream) {
-   ENVOY_CONN_LOG(trace, "upstream connection received {} bytes, end_stream={}",
-                  read_callbacks_->connection(), data.length(), end_stream);
--  getStreamInfo().getUpstreamBytesMeter()->addWireBytesReceived(data.length());
-+  if (!upstream_accounts_for_bytes_) {
-+    getStreamInfo().getUpstreamBytesMeter()->addWireBytesReceived(data.length());
-+  }
-   getStreamInfo().getDownstreamBytesMeter()->addWireBytesSent(data.length());
-   read_callbacks_->connection().write(data, end_stream);
-   ASSERT(0 == data.length());
-@@ -1482,7 +1487,7 @@ void Filter::onUpstreamConnection() {
-     // Early data should only happen when receive_before_connect is enabled.
-     ASSERT(receive_before_connect_);
+-/**
+- * envoy_dynamic_module_callback_stat_sink_snapshot_retain keeps the snapshot readable after the
+- * flush event hook returns, so a module can read and format it off the main thread.
+- *
+- * Envoy takes a reference on every stat in the snapshot and copies their values: counter values and
+- * deltas, gauge values, text readout values, and histogram sample counts, sums, and buckets. The
+- * snapshot callbacks on the returned handle report those copied values, so every read reflects the
+- * time of this call. Stat names and tags are read on demand from the referenced stats.
+- *
+- * The returned handle may be read and released on any thread, but by one thread at a time. The
+- * module must release it with envoy_dynamic_module_callback_stat_sink_snapshot_release, and must
+- * do so before envoy_dynamic_module_on_stat_sink_config_destroy returns. A stat stays in the
+- * store while a handle references it, even after its scope is removed or it is evicted, so it
+- * keeps appearing in later flush snapshots and a stat created again under its name gets it back
+- * with its value. A handle still held when the next flush starts keeps such stats in that flush,
+- * and retaining every flush before releasing the previous one keeps them indefinitely.
+- *
+- * With the handle passed to envoy_dynamic_module_on_stat_sink_flush, this must be called on the
+- * main thread during that hook. With a retained handle that has not been released, it may be called
+- * on any thread, by the thread currently reading that handle. The new handle then reports the
+- * values that handle copied, so they date from the first retain rather than from this call. Its
+- * cost is linear in the number of stats but does no name decoding.
+- *
+- * @param snapshot_envoy_ptr is the handle passed to envoy_dynamic_module_on_stat_sink_flush, or a
+- *        handle previously returned by this callback and not yet released.
+- * @return a new snapshot handle that every snapshot callback accepts. The module owns its lifetime
+- *         and must release it as described above.
+- */
+-ENVOY_DYNAMIC_MODULE_CALLBACK_EXPORT
+-envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr
+-envoy_dynamic_module_callback_stat_sink_snapshot_retain(
+-    envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr snapshot_envoy_ptr);
+-
+-/**
+- * envoy_dynamic_module_callback_stat_sink_snapshot_release drops a snapshot handle returned by
+- * envoy_dynamic_module_callback_stat_sink_snapshot_retain, along with its stat references. It may
+- * be called on any thread. The handle must not be used afterwards.
+- *
+- * @param retained_snapshot_envoy_ptr is a handle returned by
+- *        envoy_dynamic_module_callback_stat_sink_snapshot_retain. It must not be the handle passed
+- *        to envoy_dynamic_module_on_stat_sink_flush.
+- */
+-ENVOY_DYNAMIC_MODULE_CALLBACK_EXPORT
+-void envoy_dynamic_module_callback_stat_sink_snapshot_release(
+-    envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr retained_snapshot_envoy_ptr);
+-
+ /**
+  * envoy_dynamic_module_callback_stat_sink_snapshot_get_counter_count returns the number of
+  * counters in the metric snapshot.
+@@ -19509,9 +19460,6 @@ bool envoy_dynamic_module_callback_stat_sink_snapshot_get_histogram_bucket(
+  * can use the raw name returned by envoy_dynamic_module_callback_stat_sink_snapshot_get_histogram
+  * to associate those observations with an owned copy of this name and its tags. No tag extraction
+  * or histogram stat
+```
+
+**File**: `source/extensions/dynamic_modules/abi_impl.cc` (modified, +0/-7)
+```diff
+@@ -3282,13 +3282,6 @@ WEAK_STUB_VOID(envoy_dynamic_module_callback_transport_socket_add_wire_bytes,
+ // Stats sink snapshot callbacks. Real implementations live in
+ // source/extensions/stat_sinks/dynamic_modules/abi_impl.cc when the stats sink extension is linked.
  
--    if (early_data_buffer_.length() > 0) {
-+    if (early_data_buffer_.length() > 0 && !upstream_accounts_for_bytes_) {
-       getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(early_data_buffer_.length());
-     }
-     upstream_->encodeData(early_data_buffer_, early_data_end_stream_);
-```
-
-**File**: `source/common/tcp_proxy/tcp_proxy.h` (modified, +2/-0)
-```diff
-@@ -782,6 +782,8 @@ class Filter : public Network::ReadFilter,
-   // The upstream handle (either TCP or HTTP). This is set in onGenericPoolReady and should persist
-   // until either the upstream or downstream connection is terminated.
-   std::unique_ptr<GenericUpstream> upstream_;
-+  // HTTP upstreams account for bytes through their codec; raw TCP upstreams rely on this filter.
-+  bool upstream_accounts_for_bytes_{false};
-   // The connection pool used to set up |upstream_|.
-   // This will be non-null from when an upstream connection is attempted until
-   // it either succeeds or fails.
-```
-
-**File**: `source/common/tcp_proxy/upstream.h` (modified, +2/-0)
-```diff
-@@ -218,6 +218,7 @@ class HttpUpstream : public GenericUpstream, protected Http::StreamCallbacks {
-   // GenericUpstream
-   bool readDisable(bool disable) override;
-   void encodeData(Buffer::Instance& data, bool end_stream) override;
-+  bool accountsForUpstreamBytes() const override { return true; }
-   void addBytesSentCallback(Network::Connection::BytesSentCb cb) override;
-   Tcp::ConnectionPool::ConnectionData* onDownstreamEvent(Network::ConnectionEvent event,
-                                                          absl::string_view details = "") override;
-@@ -323,6 +324,7 @@ class CombinedUpstream : public GenericUpstream, public Envoy::Router::RouterFil
-   void setRouterUpstreamRequest(UpstreamRequestPtr);
-   void newStream(GenericConnectionPoolCallbacks& callbacks);
-   void encodeData(Buffer::Instance& data, bool end_stream) override;
-+  bool accountsForUpstreamBytes() const override { return true; }
-   Tcp::ConnectionPool::ConnectionData* onDownstreamEvent(Network::ConnectionEvent event,
-                                                          absl::string_view details = "") override;
-   bool isValidResponse(const Http::ResponseHeaderMap&);
-```
-
-**File**: `test/common/tcp_proxy/BUILD` (modified, +1/-0)
-```diff
-@@ -93,6 +93,7 @@ envoy_cc_test(
-     deps = [
-         ":tcp_proxy_test_base",
-         "//source/common/router:string_accessor_lib",
-+        "//test/mocks/http:http_mocks",
-         "//test/mocks/server:factory_context_mocks",
-         "@envoy_api//envoy/config/accesslog/v3:pkg_cc_proto",
-         "@envoy_api//envoy/extensions/access_loggers/file/v3:pkg_cc_proto",
-```
-
-**File**: `test/common/tcp_proxy/tcp_proxy_test.cc` (modified, +70/-0)
-```diff
-@@ -27,11 +27,13 @@
- #include "source/common/stream_info/bool_accessor_impl.h"
- #include "source/common/stream_info/uint64_accessor_impl.h"
- #include "source/common/tcp_proxy/tcp_proxy.h"
-+#include "source/common/tcp_proxy/upstream.h"
- #include "source/common/upstream/upstream_impl.h"
+-WEAK_STUB(envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr,
+-          envoy_dynamic_module_callback_stat_sink_snapshot_retain, nullptr,
+-          envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr)
+-
+-WEAK_STUB_VOID(envoy_dynamic_module_callback_stat_sink_snapshot_release,
+-               envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr)
+-
+ WEAK_STUB(size_t, envoy_dynamic_module_callback_stat_sink_snapshot_get_counter_count, 0,
+           envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr)
  
- #include "test/common/tcp_proxy/tcp_proxy_test_base.h"
- #include "test/common/upstream/utility.h"
- #include "test/mocks/buffer/mocks.h"
-+#include "test/mocks/http/stream_encoder.h"
- #include "test/mocks/network/mocks.h"
- #include "test/mocks/server/factory_context.h"
- #include "test/mocks/ssl/mocks.h"
-@@ -1058,6 +1060,13 @@ TEST_P(TcpProxyTest, ReceiveBeforeConnectBuffersOnEarlyData) {
-   Buffer::OwnedImpl response("world");
-   EXPECT_CALL(filter_callbacks_.connection_, write(BufferEqual(&response), _));
-   upstream_callbacks_->onUpstreamData(response, false);
-+
-+  EXPECT_EQ(early_data.size() + 5,
-+            filter_->getStreamInfo().getUpstreamBytesMeter()->wireBytesSent());
-+  EXPECT_EQ(5, filter_->getStreamInfo().getUpstreamBytesMeter()->wireBytesReceived());
-+  EXPECT_EQ(5, filter_->getStreamInfo().getDownstreamBytesMeter()->wireBytesSent());
-+  EXPECT_EQ(early_data.size() + 5,
-+            filter_->getStreamInfo().getDownstreamBytesMeter()->wireBytesReceived());
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/abi.rs` (modified, +3/-54)
+```diff
+@@ -18989,9 +18989,7 @@ pub type envoy_dynamic_module_type_stat_sink_config_module_ptr = *const ::std::o
+ /** envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr is an opaque handle to the metric
+  snapshot for a single flush. It is passed to the snapshot read-back callbacks.
+ 
+- OWNERSHIP: Envoy owns the pointer. Valid only during the flush event hook. A handle returned by
+- envoy_dynamic_module_callback_stat_sink_snapshot_retain is instead valid until the module passes
+- it to envoy_dynamic_module_callback_stat_sink_snapshot_release.*/
++ OWNERSHIP: Envoy owns the pointer. Valid only during the flush event hook.*/
+ pub type envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr = *mut ::std::os::raw::c_void;
+ /** envoy_dynamic_module_type_stat_sink_config_scheduler_module_ptr is a raw pointer to the
+  DynamicModuleStatsSinkConfigScheduler class in Envoy.
+@@ -19040,8 +19038,7 @@ unsafe extern "C" {
+  The module can iterate over counters, gauges, and text readouts via the snapshot callbacks.
+ 
+  This is called on the main thread during the periodic stats flush. Implementations must not
+- block. A module that needs the snapshot after this call returns, for example to format it off
+- the main thread, keeps it with envoy_dynamic_module_callback_stat_sink_snapshot_retain.
++ block.
+ 
+  @param config_module_ptr is the pointer to the in-module configuration object.
+  @param snapshot_envoy_ptr is the opaque snapshot handle. Valid only during this call.*/
+@@ -19086,51 +19083,6 @@ unsafe extern "C" {
+     );
+ }
+ #[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
+-unsafe extern "C" {
+-    /** envoy_dynamic_module_callback_stat_sink_snapshot_retain keeps the snapshot readable after the
+- flush event hook returns, so a module can read and format it off the main thread.
+-
+- Envoy takes a reference on every stat in the snapshot and copies their values: counter values and
+- deltas, gauge values, text readout values, and histogram sample counts, sums, and buckets. The
+- snapshot callbacks on the returned handle report those copied values, so every read reflects the
+- time of this call. Stat names and tags are read on demand from the referenced stats.
+-
+- The returned handle may be read and released on any thread, but by one thread at a time. The
+- module must release it with envoy_dynamic_module_callback_stat_sink_snapshot_release, and must
+- do so before envoy_dynamic_module_on_stat_sink_config_destroy returns. A stat stays in the
+- store while a handle references it, even after its scope is removed or it is evicted, so it
+- keeps appearing in later flush snapshots and a stat created again under its name gets it back
+- with its value. A handle still held when the next flush starts keeps such stats in that flush,
+- and retaining every flush before releasing the previous one keeps them indefinitely.
+-
+- With the handle passed to envoy_dynamic_module_on_stat_sink_flush, this must be called on the
+- main thread during that hook. With a retained handle that has not been released, it may be called
+- on any thread, by the thread currently reading that handle. The new handle then reports the
+- values that handle copied, so they date from the first retain rather than from this call. Its
+- cost is linear in the number of stats but does no name decoding.
+-
+- @param snapshot_envoy_ptr is the handle passed to envoy_dynamic_module_on_stat_sink_flush, or a
+-        handle previously returned by this callback and not yet released.
+- @return a new snapshot handle that every snapshot callback accepts. The module owns its lifetime
+-         and must release it as described above.*/
+-    pub fn envoy_dynamic_module_callback_stat_sink_snapshot_retain(
+-        snapshot_envoy_ptr: envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr,
+-    ) -> envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr;
+-}
+-#[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
+-unsafe extern "C" {
+-    /** envoy_dynamic_module_callback_stat_sink_snapshot_release drops a snapshot handle returned by
+- envoy_dynamic_module_callback_stat_sink_snapshot_retain, along with its stat references. It may
+- be called on any thread. The handle must not be used afterwards.
+-
+- @param retained_snapshot_envoy_ptr is a handle returned by
+-        envoy_dynamic_module_callback_stat_sink_snapshot_retain. It must not be the handle passed
+-        to envoy_dynamic_module_on_stat_sink_flush.*/
+-    pub fn envoy_dynamic_module_callback_stat_sink_snapshot_release(
+-        retained_snapshot_envoy_ptr: envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr,
+-    );
+-}
+-#[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
+ unsafe extern "C" {
+     /** envoy_dynamic_module_callback_stat_sink_snapshot_get_counter_count returns the number of
+  counters in the metric snapshot.
+@@ -19329,10 +19281,7 @@ unsafe extern "C" {
+  A module aggregating observations from envoy_dynamic_module_on_stat_sink_on_histogram_com
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +0/-62)
+```diff
+@@ -13544,10 +13544,6 @@ static SS_DEFINE_GAUGE_FROZEN: AtomicBool = AtomicBool::new(false);
+ static SS_SCHEDULER_COMMITS: std::sync::Mutex<Vec<u64>> = std::sync::Mutex::new(Vec::new());
+ static SS_SCHEDULER_NEW_COUNT: AtomicUsize = AtomicUsize::new(0);
+ static SS_SCHEDULER_DELETE_COUNT: AtomicUsize = AtomicUsize::new(0);
+-// (source handle, retained handle) for every retain call, and every handle passed to release.
+-static SS_SNAPSHOT_RETAINS: std::sync::Mutex<Vec<(usize, usize)>> =
+-  std::sync::Mutex::new(Vec::new());
+-static SS_SNAPSHOT_RELEASES: std::sync::Mutex<Vec<usize>> = std::sync::Mutex::new(Vec::new());
+ 
+ fn reset_stat_sink_stubs() {
+   SS_DEFINE_GAUGE_NAMES.lock().unwrap().clear();
+@@ -13556,30 +13552,6 @@ fn reset_stat_sink_stubs() {
+   SS_SCHEDULER_COMMITS.lock().unwrap().clear();
+   SS_SCHEDULER_NEW_COUNT.store(0, std::sync::atomic::Ordering::SeqCst);
+   SS_SCHEDULER_DELETE_COUNT.store(0, std::sync::atomic::Ordering::SeqCst);
+-  SS_SNAPSHOT_RETAINS.lock().unwrap().clear();
+-  SS_SNAPSHOT_RELEASES.lock().unwrap().clear();
+-}
+-
+-#[no_mangle]
+-pub extern "C" fn envoy_dynamic_module_callback_stat_sink_snapshot_retain(
+-  snapshot: abi::envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr,
+-) -> abi::envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr {
+-  // Allocate a token so the retained handle is distinct from its source and release receives a
+-  // real, non-null pointer, just like the host. The snapshot read stubs ignore the handle.
+-  let retained = Box::into_raw(Box::new(0u8)) as *mut std::ffi::c_void;
+-  SS_SNAPSHOT_RETAINS
+-    .lock()
+-    .unwrap()
+-    .push((snapshot as usize, retained as usize));
+-  retained
+-}
+-
+-#[no_mangle]
+-pub extern "C" fn envoy_dynamic_module_callback_stat_sink_snapshot_release(
+-  snapshot: abi::envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr,
+-) {
+-  SS_SNAPSHOT_RELEASES.lock().unwrap().push(snapshot as usize);
+-  unsafe { drop(Box::from_raw(snapshot as *mut u8)) };
  }
  
- TEST_P(TcpProxyTest, ReceiveBeforeConnectEarlyDataWithEndStream) {
-@@ -1830,6 +1839,67 @@ TEST_P(TcpProxyTest, AccessLogBytesMeterData) {
-   EXPECT_EQ(access_log_data_, "4 3 3 4");
+ #[no_mangle]
+@@ -13749,40 +13721,6 @@ fn test_envoy_stat_sink_config_scheduler_mock() {
+   mock_scheduler.commit(42);
  }
  
-+TEST_P(TcpProxyTest, AccessLogBytesMeterDataWithHttpUpstream) {
-+  setup(1, false, true,
-+        accessLogConfig("%UPSTREAM_WIRE_BYTES_SENT% %UPSTREAM_WIRE_BYTES_RECEIVED% "
-+                        "%DOWNSTREAM_WIRE_BYTES_SENT% %DOWNSTREAM_WIRE_BYTES_RECEIVED%"));
-+  auto tunnel_config = defaultConfig();
-+  tunnel_config.mutable_tunneling_config()->set_hostname("host.com:80");
-+  TunnelingConfigHelperImpl tunnel_helper(factory_context_.scope(), tunnel_config,
-+                                          factory_context_);
-+  Filter::UpstreamCallbacks callbacks(filter_.get());
-+  testing::StrictMock<Http::MockRequestEncoder> encoder;
-+  EXPECT_CALL(encoder, getStream()).WillRepeatedly(ReturnRef(encoder.stream_));
-+  EXPECT_CALL(encoder, encodeHeaders(_, false));
-+  EXPECT_CALL(encoder, encodeData(_, false))
-+      .Times(2)
-+      .WillRepeatedly(Invoke([](Buffer::Instance& data, bool) { data.drain(data.length()); }));
-+  auto upstream = std::make_unique<HttpUpstream>(callbacks, tunnel_helper, filter_->getStreamInfo(),
-+                                                 Http::CodecType::HTTP2);
-+  auto* http_upstream = upstream.get();
-+  upstream->setRequestEncoder(encoder, false);
-+
-+  // The HTTP codec owns the shared upstream meter, including framing bytes.
-+  const auto& codec_meter = encoder.stream_.bytesMeter();
-+  filter_->getStreamInfo().setUpstreamBytesMeter(codec_meter);
-+  codec_meter->addWireBytesSent(100);
-+  codec_meter->addWireBytesReceived(200);
-+
-+  Buffer::OwnedImpl early_data("early");
-+  filter_->onData(early_data, false);
-+  Upstream::HostDescriptionConstSharedPtr host = upstream_hosts_.at(0);
-+  filter_->onGenericPoolReady(nullptr, std::move(upstream), host,
-+                              upstream_connections_.at(0)->connectionInfoProvider(), nullptr);
-+  Buffer::OwnedImpl request("hello");
-+  filter_->onData(request, false);
-+  Buffer::OwnedImpl response("world");
-+  http_upstream->responseDecoder().decodeData(response, false);
-+
-+  filter_callbacks_.connection_.raiseEvent(Network::ConnectionEvent::RemoteClose);
-+  filter_.reset();
-+  EXPECT_EQ(access_log_data_, "100 200 5 10");
-+}
-+
-+TEST_P(TcpProxyTest, AccessLogBytesMeterDataWithTunnelingDisabled) {
-+  auto config = accessLogConfig("%UPSTREAM_WIRE_BYTES_SENT% %UPSTREAM_WIRE_BYTES_RECEIVED% "
-+                                "%DOWNSTREAM_WIRE_BYTES_SENT% %DOWNSTREAM_WIRE_BYTES_RECEIVED%");
-+  config.mutable_tunneling_config()->set_hostname("host.com:80");
-+  filter_callbacks_.connection_.streamInfo().filterState()->setData(
-+      DisableTunnelingFilterStateKey, std::make_shared<StreamInfo::BoolAccessorImpl>(true),
-+      StreamInfo::FilterState::LifeSpan::Connection);
-+  setup(1, config);
-+  raiseEventUpstreamConnected(0);
-+
-+  Buffer::OwnedImpl request("hello");
-+  filter_->onData(request, false);
-+  Buffer::OwnedImpl response("response");
-+  upstream_callbacks_->onUpstreamData(response, false);
-+
-+  filter_callbacks_.connection_.raiseEvent(Network::ConnectionEvent::RemoteClose);
-+  filter_.reset();
-+  EXPECT_EQ(access_log_data_, "5 8 8 5");
-+}
-+
- // Test that access log fields %UPSTREAM_HOST% and %UPSTREAM_CLUSTER% are correctly logged with the
- // observability name.
- TEST_P(TcpProxyTest, AccessLogUpstreamHost) {
+-#[test]
+-fn test_metric_snapshot_retain_reads_on_another_thread_and_releases_on_drop() {
+-  let _guard = STAT_SINK_TEST_LOCK.lock().unwrap();
+-  reset_stat_sink_stubs();
+-
+-  let mut dummy = 0u8;
+-  let flush_ptr = &mut dummy as *mut _ as *mut std::ffi::c_void;
+-  let snapshot = stats_sink::MetricSnapshot::new(flush_ptr);
+-  let retained = snapshot.retain();
+-  let retains = SS_SNAPSHOT_RETAINS.lock().unwrap().clone();
+-  assert_eq!(retains.len(), 1);
+-  let (source, retained_ptr) = retains[0];
+-  assert_eq!(source, flush_ptr as usize);
+-  assert_ne!(retained_ptr, flush_ptr as usize);
+-  assert!(SS_SNAPSHOT_RELEASES.lock().unwrap().is_empty());
+-
+-  // The retained snapshot is Send, so it moves to a worker, which reads it through the same
+-  // MetricSnapshot methods and drops it there.
+-  let worker = std::thread::spawn(move || {
+-    let mut name = Vec::new();
+-    let counter = retained.counter(0, &mut name).unwrap();
+-    (name, counter, retained.to_owned())
+-  });
+-  let (name, counter, owned) = worker.join().unwrap();
+-  assert_eq!(name.as_slice(), b"counter_0");
+-  assert_eq!(counter.value, 10);
+-  assert_eq!(counter.delta, 5);
+-  assert_eq!(owned.counters.len(), 2);
+-  assert_eq!(owned.histograms.len(), 1);
+-
+-  // Dropping it on the worker released exactly the handle retain returned, and only once.
+-  assert_eq!(*SS_SNAPSHOT_RELEASES.lock().unwrap(), vec![retained_ptr]);
+-}
+-
+ #[test]
+ fn test_envoy_stat_sink_config_scheduler_commit_and_delete() {
+   use crate::stats_sink::EnvoyStatSinkConfigScheduler;
 ```
 
----
-
-### Incident Patch 2: `a4c3a751` (2026-12-17)
-**Commit Message**: fix otlp grpc buffer config, request timeout, and export logging (#50138)
-
-Fixes three configuration and observability bugs in
-`OpenTelemetry::GrpcAccessLoggerImpl` (aligning it with
-`OpenTelemetry::HttpAccessLoggerImpl` and the documented
-`OpenTelemetryAccessLogConfig` proto fields):
-
-1. **Honor top-level `buffer_flush_interval` and `buffer_size_bytes`:**
-- *Before:* `GrpcAccessLoggerImpl` passed `config.common_config()`
-directly to `Common::GrpcAccessLogger`, silently ignoring top-level
-`OpenTelemetryAccessLogConfig.buffer_flush_interval` and
-`buffer_size_bytes` (always falling back to the 1s / 16 KiB defaults
-when `common_config` was unset).
-- *After:* `GrpcAccessLoggerImpl` reads top-level
-`buffer_flush_interval` and `buffer_size_bytes`, falling back to the
-deprecated `common_config` equivalents only when top-level fields are
-unset (HTTP configs continue to ignore `common_config` buffer settings).
-`AccessLogFactory::createAccessLogInstance` also rejects `0s` and
-sub-millisecond `buffer_flush_interval` values (`< 1ms`) at config load
-time so a `0ms` periodic flush timer cannot busy-loop worker threads
-(negative/out-of-range durations are already rejected by
-`MessageUtil::downcas
-
-**File**: `changelogs/current/bug_fixes/access_log__otel-grpc-buffer-timeout-logging.rst` (added, +9/-0)
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/stats_sink.rs` (modified, +1/-68)
 ```diff
-@@ -0,0 +1,9 @@
-+Fixed the OpenTelemetry gRPC access logger to honor top-level :ref:`buffer_flush_interval
-+<envoy_v3_api_field_extensions.access_loggers.open_telemetry.v3.OpenTelemetryAccessLogConfig.buffer_flush_interval>`,
-+:ref:`buffer_size_bytes
-+<envoy_v3_api_field_extensions.access_loggers.open_telemetry.v3.OpenTelemetryAccessLogConfig.buffer_size_bytes>`,
-+and :ref:`grpc_service.timeout
-+<envoy_v3_api_field_config.core.v3.GrpcService.timeout>` (falling back to the deprecated
-+``common_config`` equivalents when top-level fields are unset), reject zero or sub-millisecond
-+flush intervals at config load time, and emit per-logger throttled warning logs on export failures
-+and ``partial_success`` responses.
+@@ -43,9 +43,7 @@ pub struct HistogramBucket {
+ /// Read-only view over the metrics captured for a single flush.
+ ///
+ /// The snapshot is owned by Envoy and is valid only until the [`StatSink::on_flush`] call
+-/// returns. To read it after that, for example on a Tokio worker, call
+-/// [`retain`](Self::retain). Stat names and text-readout values are decoded directly into a
+-/// caller-provided
++/// returns. Stat names and text-readout values are decoded directly into a caller-provided
+ /// `Vec<u8>`, which the SDK clears and grows as needed, so a single buffer can be reused across
+ /// every entry to avoid allocating a string per metric. The bytes are the same UTF-8 form
+ /// produced by Envoy's stats subsystem.
+@@ -432,26 +430,6 @@ impl<'a> MetricSnapshot<'a> {
+     )
+   }
+ 
+-  /// Keeps this snapshot readable after [`StatSink::on_flush`] returns.
+-  ///
+-  /// Envoy takes a reference on every stat and copies their values, so the returned
+-  /// [`RetainedMetricSnapshot`] reports the values as of this call. Unlike
+-  /// [`to_owned`](Self::to_owned), this decodes no names on the main thread. Names and tags are
+-  /// decoded when they are read from the retained snapshot, on whichever thread holds it.
+-  ///
+-  /// On the snapshot passed to [`StatSink::on_flush`], this must be called on the main thread,
+-  /// from that hook. On a [`RetainedMetricSnapshot`], it may be called on whichever thread holds
+-  /// it, and the new snapshot reports the values copied by the first retain, not values as of this
+-  /// call.
+-  #[must_use]
+-  pub fn retain(&self) -> RetainedMetricSnapshot {
+-    let envoy_ptr =
+-      unsafe { abi::envoy_dynamic_module_callback_stat_sink_snapshot_retain(self.envoy_ptr) };
+-    RetainedMetricSnapshot {
+-      snapshot: MetricSnapshot::new(envoy_ptr),
+-    }
+-  }
+-
+   /// Copies the whole snapshot into an [`OwnedMetricSnapshot`].
+   ///
+   /// The returned value owns its data and is `Send`, so it can be moved to another thread to
+@@ -515,48 +493,6 @@ impl<'a> MetricSnapshot<'a> {
+   }
+ }
+ 
+-/// A [`MetricSnapshot`] that stays readable after [`StatSink::on_flush`] returns, created by
+-/// [`MetricSnapshot::retain`].
+-///
+-/// It dereferences to [`MetricSnapshot`], so it is read with the same methods, which report the
+-/// values copied when it was retained. It is `Send` but not `Sync`: move it to another thread, for
+-/// example into a Tokio task, to read and format the metrics off the main thread, where only that
+-/// thread reads it. Dropping it releases the Envoy-side snapshot and its stat references.
+-///
+-/// A stat stays in the store while a retained snapshot references it, even after its scope is
+-/// removed or it is evicted, so it keeps appearing in later flush snapshots, and a stat created
+-/// again under its name gets it back with its value. A retained snapshot still held when the next
+-/// flush starts keeps such stats in that flush, and retaining every flush before dropping the
+-/// previous one keeps them indefinitely. To let removed stats go, drop each retained snapshot
+-/// before the next [`StatSink::on_flush`].
+-///
+-/// Every retained snapshot must be dropped before the [`StatSink`] that retained it is dropped, so
+-/// a sink that hands them to worker threads should stop and join those workers in its [`Drop`]
+-/// implementation.
+-pub struct RetainedMetricSnapshot {
+-  snapshot: MetricSnapshot<'static>,
+-}
+-
+-// SAFETY: by ABI contract a retained snapshot handle may be read and released on any thread, by one
+-// thread at a time. Not implementing Sync is what keeps it to one thread at a time.
+-unsafe impl Send for RetainedMetricSnapshot {}
+-
+-impl std::ops::Deref for RetainedMetricSnapshot {
+-  type Target = MetricSnapshot<'static>;
+-
+-  fn deref(&self) -> &Self::Target {
+-    &self.snapshot
+-  }
+-}
+-
+-impl Drop for RetainedMetricSnapshot {
+-  fn drop(&mut self) {
+-    unsafe {
+-      abi::envoy_dynamic_module_callback_stat_sink_snapshot_release(self.snapshot.envoy_ptr);
+-    }
+-  }
+-}
+-
+ /// An owned counter entry copied from a counter in a [`MetricSnapshot`].
+ #[derive(Debug, Clone, Default, PartialEq, Eq)]
+ pub struct OwnedCounter {
+@@ -703,9 +639,6 @@ where
+ /// [`on_histogram_complete`]: StatSink::on_histogram_complete
+ pub trait StatSink: Send + Sync {
+   /// Called with a snapshot of the metrics that passed the configured sink predicates.
+-  ///
+-  /// This runs on the main thread. To format the snapshot elsewhere, call
+-  /// [`MetricSnapshot::retain`] and move the [`RetainedMetricSnapshot`] to a worker.
+   fn on_flush(&self, snapshot: &MetricSnapshot<'_>);
+ 
+   /// Called for every completed histogram sample. The name is valid only for this call.
 ```
 
-**File**: `source/extensions/access_loggers/common/grpc_access_logger.h` (modified, +13/-3)
+**File**: `source/extensions/stat_sinks/dynamic_modules/BUILD` (modified, +0/-4)
 ```diff
-@@ -1,5 +1,7 @@
- #pragma once
- 
-+#include <chrono>
-+#include <cstdint>
- #include <memory>
- #include <optional>
- 
-@@ -109,13 +111,21 @@ class GrpcAccessLogger : public Detail::GrpcAccessLogger<HttpLogProto, TcpLogPro
-       Event::Dispatcher& dispatcher, Stats::Scope& scope,
-       std::optional<std::string> access_log_prefix,
-       std::unique_ptr<GrpcAccessLogClient<LogRequest, LogResponse>> client)
--      : client_(std::move(client)), buffer_flush_interval_msec_(PROTOBUF_GET_MS_OR_DEFAULT(
--                                        config, buffer_flush_interval, 1000)),
-+      : GrpcAccessLogger(std::chrono::milliseconds(
-+                             PROTOBUF_GET_MS_OR_DEFAULT(config, buffer_flush_interval, 1000)),
-+                         PROTOBUF_GET_WRAPPED_OR_DEFAULT(config, buffer_size_bytes, 16384),
-+                         dispatcher, scope, std::move(access_log_prefix), std::move(client)) {}
-+
-+  GrpcAccessLogger(std::chrono::milliseconds buffer_flush_interval, uint64_t max_buffer_size_bytes,
-+                   Event::Dispatcher& dispatcher, Stats::Scope& scope,
-+                   std::optional<std::string> access_log_prefix,
-+                   std::unique_ptr<GrpcAccessLogClient<LogRequest, LogResponse>> client)
-+      : client_(std::move(client)), buffer_flush_interval_msec_(buffer_flush_interval),
-         flush_timer_(dispatcher.createTimer([this]() {
-           flush();
-           flush_timer_->enableTimer(buffer_flush_interval_msec_);
-         })),
--        max_buffer_size_bytes_(PROTOBUF_GET_WRAPPED_OR_DEFAULT(config, buffer_size_bytes, 16384)) {
-+        max_buffer_size_bytes_(max_buffer_size_bytes) {
-     flush_timer_->enableTimer(buffer_flush_interval_msec_);
-     if (access_log_prefix.has_value()) {
-       stats_ = std::make_unique<GrpcAccessLoggerStats>(GrpcAccessLoggerStats{
-```
-
-**File**: `source/extensions/access_loggers/common/grpc_access_logger_clients.h` (modified, +12/-5)
-```diff
-@@ -1,5 +1,6 @@
- #pragma once
- 
-+#include <chrono>
- #include <memory>
- #include <optional>
- 
-@@ -33,18 +34,23 @@ template <typename LogRequest, typename LogResponse> class GrpcAccessLogClient {
- protected:
-   GrpcAccessLogClient(const Grpc::RawAsyncClientSharedPtr& client,
-                       const Protobuf::MethodDescriptor& service_method,
--                      OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy)
-+                      OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
-+                      std::optional<std::chrono::milliseconds> timeout = std::nullopt)
-       : client_(client), service_method_(service_method),
--        opts_(createRequestOptionsForRetry(retry_policy)) {}
-+        opts_(createRequestOptions(retry_policy, timeout)) {}
- 
-   Grpc::AsyncClient<LogRequest, LogResponse> client_;
-   const Protobuf::MethodDescriptor& service_method_;
-   const Http::AsyncClient::RequestOptions opts_;
- 
- private:
-   Http::AsyncClient::RequestOptions
--  createRequestOptionsForRetry(OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy) {
-+  createRequestOptions(OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
-+                       std::optional<std::chrono::milliseconds> timeout) {
-     auto opt = Http::AsyncClient::RequestOptions();
-+    if (timeout.has_value()) {
-+      opt.setTimeout(timeout);
-+    }
- 
-     if (!retry_policy) {
-       return opt;
-@@ -66,8 +72,9 @@ class UnaryGrpcAccessLogClient : public GrpcAccessLogClient<LogRequest, LogRespo
-   UnaryGrpcAccessLogClient(const Grpc::RawAsyncClientSharedPtr& client,
-                            const Protobuf::MethodDescriptor& service_method,
-                            OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
--                           AsyncRequestCallbacksFactory callback_factory)
--      : GrpcAccessLogClient<LogRequest, LogResponse>(client, service_method, retry_policy),
-+                           AsyncRequestCallbacksFactory callback_factory,
-+                           std::optional<std::chrono::milliseconds> timeout = std::nullopt)
-+      : GrpcAccessLogClient<LogRequest, LogResponse>(client, service_method, retry_policy, timeout),
-         callbacks_factory_(callback_factory) {}
- 
-   bool isConnected() override { return false; }
-```
-
-**File**: `source/extensions/access_loggers/open_telemetry/BUILD` (modified, +4/-0)
-```diff
-@@ -46,11 +46,14 @@ envoy_cc_library(
-     hdrs = ["grpc_access_log_impl.h"],
+@@ -18,19 +18,15 @@ envoy_cc_library(
+     hdrs = ["flush_context.h"],
      deps = [
-         ":otlp_log_utils_lib",
-+        "//envoy/common:time_interface",
-         "//envoy/event:dispatcher_interface",
-         "//envoy/grpc:async_client_manager_interface",
-         "//envoy/local_info:local_info_interface",
-         "//envoy/thread_local:thread_local_interface",
-+        "//source/common/common:minimal_logger_lib",
-         "//source/common/config:utility_lib",
-+        "//source/common/grpc:status_lib",
-         "//source/common/grpc:typed_async_client_lib",
-         "//source/common/protobuf",
-         "//source/extensions/access_loggers/common:grpc_access_logger",
-@@ -145,6 +148,7 @@ envoy_cc_extension(
-         "//source/extensions/access_loggers/open_telemetry:access_log_proto_descriptors_lib",
-         "//source/extensions/access_loggers/open_telemetry:grpc_access_log_lib",
-         "//source/extensions/access_loggers/open_telemetry:http_access_log_lib",
-+        "//source/extensions/access_loggers/open_telemetry:otlp_log_utils_lib",
-         "//source/extensions/tracers/opentelemetry/resource_detectors:resource_detector_lib",
-         "@envoy_api//envoy/extensions/access_loggers/open_telemetry/v3:pkg_cc_proto",
+         ":sink_config_lib",
+-        "//envoy/common:time_interface",
+         "//envoy/stats:histogram_interface",
+-        "//envoy/stats:primitive_stats_interface",
+         "//envoy/stats:sink_interface",
+         "//envoy/stats:stats_interface",
+         "//source/common/common:assert_lib",
+-        "//source/common/common:thread_lib",
+         "//source/common/stats:symbol_table_lib",
+         "//source/extensions/dynamic_modules:abi_impl",
+         "//source/extensions/dynamic_modules/abi",
+         "@abseil-cpp//absl/container:inlined_vector",
+         "@abseil-cpp//absl/strings:string_view",
+-        "@abseil-cpp//absl/types:span",
      ],
+     alwayslink = True,
+ )
 ```
 
-**File**: `source/extensions/access_loggers/open_telemetry/config.cc` (modified, +7/-0)
+**File**: `source/extensions/stat_sinks/dynamic_modules/abi_impl.cc` (modified, +17/-169)
 ```diff
-@@ -13,6 +13,7 @@
- #include "source/extensions/access_loggers/open_telemetry/access_log_impl.h"
- #include "source/extensions/access_loggers/open_telemetry/access_log_proto_descriptors.h"
- #include "source/extensions/access_loggers/open_telemetry/http_access_log_impl.h"
-+#include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
+@@ -9,22 +9,19 @@
+ #include "envoy/stats/stats.h"
  
- namespace Envoy {
- namespace Extensions {
-@@ -71,6 +72,12 @@ ::Envoy::AccessLog::InstanceSharedPtr AccessLogFactory::createAccessLogInstance(
-         "Specify exactly one of: grpc_service, http_service, or common_config.grpc_service.");
-   }
+ #include "source/common/common/assert.h"
+-#include "source/common/common/thread.h"
+ #include "source/common/stats/symbol_table.h"
+ #include "source/extensions/dynamic_modules/abi/abi.h"
+ #include "source/extensions/stat_sinks/dynamic_modules/flush_context.h"
+ #include "source/extensions/stat_sinks/dynamic_modules/sink_config.h"
  
-+  // MessageUtil::downcastAndValidate rejects negative/out-of-range durations, but accepts 0s and
-+  // sub-millisecond durations that truncate to 0ms and would spin the periodic flush timer.
-+  if (getBufferFlushInterval(proto_config).count() == 0) {
-+    throw EnvoyException("OpenTelemetry access logger buffer_flush_interval must be at least 1ms.");
-+  }
-+
-   auto commands =
-       THROW_OR_RETURN_VALUE(Formatter::SubstitutionFormatStringUtils::parseFormatters(
-                                 proto_config.formatters(), context, std::move(command_parsers)),
-```
-
-**File**: `source/extensions/access_loggers/open_telemetry/grpc_access_log_impl.cc` (modified, +52/-5)
-```diff
-@@ -6,8 +6,8 @@
- #include "envoy/local_info/local_info.h"
+ #include "absl/container/inlined_vector.h"
+ #include "absl/strings/string_view.h"
+-#include "absl/types/span.h"
  
- #include "source/common/config/utility.h"
-+#include "source/common/grpc/status.h"
- #include "source/common/grpc/typed_async_client.h"
--#include "source/common/protobuf/utility.h"
- #include "source/extensions/access_loggers/common/grpc_access_logger_clients.h"
- #include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
- 
-@@ -24,6 +24,8 @@ namespace OpenTelemetry {
  namespace {
- using opentelemetry::proto::collector::logs::v1::ExportLogsServiceRequest;
- using opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse;
-+
-+constexpr std::chrono::seconds ExportWarningLogInterval{10};
+ 
+ using Envoy::Extensions::StatSinks::DynamicModules::DynamicModuleStatsSinkConfig;
+ using Envoy::Extensions::StatSinks::DynamicModules::DynamicModuleStatsSinkConfigScheduler;
+ using Envoy::Extensions::StatSinks::DynamicModules::DynamicModuleStatsSinkFlushContext;
+-using Envoy::Extensions::StatSinks::DynamicModules::DynamicModuleStatsSinkRetainedSnapshot;
+ 
+ DynamicModuleStatsSinkFlushContext*
+ toFlushContext(envoy_dynamic_module_type_stat_sink_snapshot_envoy_ptr ptr) {
+@@ -165,155 +162,10 @@ bool getTag(DynamicModuleStatsSinkFlushContext& context, const MetricRefs& metri
+   return true;
+ }
+ 
+-// The value of the counter at index. A retained snapshot reports the value copied at retain time.
+-uint64_t counterValue(const DynamicModuleStatsSinkFlushContext& context, size_t index,
+-                      const Envoy::Stats::Counter& counter) {
+-  return context.frozen_ != nullptr ? context.frozen_->counter_values_[index] : counter.value();
+-}
+-
+-// The value of the gauge at index. A retained snapshot reports the value copied at retain time.
+-uint64_t gaugeValue(const DynamicModuleStatsSinkFlushContext& context, size_t index,
+-                    const Envoy::Stats::Gauge& gauge) {
+-  return context.frozen_ != nullptr ? context.frozen_->gauge_values_[index] : gauge.value();
+-}
+-
+-// The cumulative values of a histogram. bounds (upper bounds) and counts (cumulative counts) are
+-// the same length.
+-struct HistogramValues {
+-  uint64_t sample_count;
+-  double sample_sum;
+-  absl::Span<const double> bounds;
+-  absl::Span<const uint64_t> counts;
+-};
+-
+-// The cumulative values of the histogram at index. A retained snapshot reports the values copied
+-// at retain time, while the flush hook's handle reads the histogram's cumulative statistics, which
+-// only the main thread may do.
+-HistogramValues histogramValues(const DynamicModuleStatsSinkFlushContext& context, size_t index,
+-                                const Envoy::Stats::ParentHistogram& histogram) {
+-  if (context.frozen_ != nullptr) {
+-    const auto& frozen = *context.frozen_;
+-    const size_t begin = frozen.histogram_bucket_offsets_[index];
+-    const size_t size = frozen.histogram_bucket_offsets_[index + 1] - begin;
+-    return {frozen.histogram_sample_counts_[index], frozen.histogram_sample_sums_[index],
+-            absl::MakeConstSpan(frozen.histogram_bucket_bounds_).subspan(begin, size),
+-            absl::MakeConstSpan(frozen.histogram_bucket_counts_).subspan(begin, size)};
+-  }
+-  const Envoy::Stats::HistogramStatistics& stats = histogram.cumulativeStatistics();
+-  return {stats.sampleCount(), stats.sampleSum(), stats.supportedBuckets(),
+-          stats.computedBuckets()};
+-}
+-
  } // namespace
  
- GrpcAccessLoggerImpl::GrpcAccessLoggerImpl(
-@@ -43,23 +45,68 @@ GrpcAccessLoggerImpl::GrpcAccessLoggerImpl(
-     Server::Configuration::ServerFactoryContext& context,
-     const ::Envoy::Extensions::Tracers::OpenTelemetry::ResourceProvider& resource_provider)
-     : GrpcAccessLogger(
--          config.common_config(), dispatcher, scope, std::nullopt,
-+          getBufferFlushInterval(config), getBufferSizeBytes(config), dispatcher, scope,
-+          std::nullopt,
-           std::make_unique<Common::UnaryGrpcAccessLogClient<ExportLogsServiceRequest,
-                                                             ExportLogsServiceResponse>>(
-               client,
-               *Protobuf::DescriptorPool::generated_pool()->FindMethodByName(
-                   "opentelemetry.proto.collector.logs.v1.LogsService.Export"),
--              GrpcCommon::optionalRetryPolicy(config.common_config()), genOTelCallbacksFactory())),
-+              GrpcCommon::optionalRetryPolicy(config.common_config()), genOTelCallbacksFactory(),
-+              getGrpcRequestTimeout(config))),
-       stats_({ALL_GRPC_ACCESS_LOGGER_STATS(POOL_COUNTER_PREFIX(
--          scope, absl::StrCat(OtlpAccessLogStatsPrefix, config.stat_prefix())))}) {
-+          scope, absl::StrCat(OtlpAccessLogStatsPrefix, config.stat_prefix())))}),
-+      failure_log_throttle_(dispatcher.timeSource(), ExportWarningLogInterval),
-+      partial_success_log_throttle_(dispatcher.timeSource(), ExportWarningLogInterval) {
-   root_ = initOtlpMessageRoot(message_, config, context, resource_provider);
- }
- 
-+void GrpcAccessLoggerImpl::OTelLogRequestCallbacks::onSuccess(
-+    Grpc::ResponsePtr<ExportLogsServiceResponse>&& resp, Tracing::Span&) {
-+  const int64_t rejected_log_records =
-+      (resp && resp->has_partial_success()) ? resp->partial_success().rejected_log_records() : 0;
-+  if (resp && resp->has_partial_success()) {
-+    const std::string& error_message = resp->partial_success().error_message();
-+    if ((rejected_log_records != 0 || !error_message.empty()) &&
-+        partial_success_log_throttle_.shouldLog()) {
-+      ENVOY_LOG(warn,
-+                "OTLP gRPC access log export partial success: {} of {} log records rejected: {}",
-+                rejected_log_records, sending_log_entries_,
-+                error_message.empty() ? "empty message" : error_message);
-+    }
-+  }
-+  if (rejected_log_records <= 0) {
-+    stats_.logs_written_.add(sending_log_entries_);
-+  } else if (static_cast<uint64_t>(rejected_log_records) > sending_log_entries_) {
-+    // For the unexpected case where partial rejected log entries are more than
-+    // sending log entries, we just regard all of them are dropped.
-+    stats_.logs_dropped_.add(sending_log_entries_);
-+  } else {
-+    const uint64_t rejected = static_cast<uint64_t>(rejected_log_records);
-+    stats_.logs_dropped_.add(rejected);
-+    stats_.logs_written_.add(sending_log_entries_ - rejected);
-+  }
-+
-+  deletion_(this);
-+}
-+
-+void GrpcAccessLoggerImpl::OTelLogRequestCallbacks::onFailure(Grpc::Status::GrpcStatus status,
-+                                                              const std::string& message,
-+                                                              Tracing::Span&) {
-+  if (failure_log_throttle_.shouldLog()) {
-+    ENVOY_LOG(warn, "OTLP gRPC access log export failed (status={}, dropped={}): {}",
-+              Grpc::Utility::grpcStatusToString(status), sending_log_entries_, message);
-+  }
-+  stats_.logs_dropped_.add(sending_log_entries_);
-+  deletion_(this);
-+}
-+
- std::function<GrpcAccessLoggerImpl::OTelLogRequestCallbacks&()>
- GrpcAccessLoggerImpl::genOTelCallbacksFactory() {
-   return [this]() -> OTelLogRequestCallbacks& {
-     auto callback = std::make_unique<OTelLogRequestCallbacks>(
--        this->stats_, this->batched_log_entries_, [this](OTelLogRequestCallbacks* p) {
-+        this->stats_, this->failure_log_throttle_, this->partial_success_log_throttle_,
-+        this->batched_log_entries_, [this](OTelLogRequestCallbacks* p) {
-           if (this->callbacks_.contains(p)) {
-             this->callbacks_.erase(p);
-           }
-```
-
-**File**: `source/extensions/access_loggers/open_telemetry/grpc_access_log_impl.h` (modified, +41/-22)
-```diff
-@@ -1,7 +1,10 @@
- #pragma once
- 
-+#include <chrono>
- #include <memory>
-+#include <optional>
- 
-+#include "envoy/common/time.h"
- #include "envoy/event/dispatcher.h"
- #include "envoy/extensions/access_loggers/grpc/v3/als.pb.h"
- #include "envoy/extensions/access_loggers/open_telemetry/v3/logs_service.pb.h"
-@@ -10,6 +13,7 @@
- #include "envoy/server/factory_context.h"
- #include "envoy/thread_local/thread_local.h"
- 
-+#include "source/common/common/logger.h"
- #include "source/common/protobuf/protobuf.h"
- #include "source/extensions/access_loggers/common/grpc_access_logger.h"
- #include "source/extensions/tracers/opentelemetry/resource_detectors/resource_provider.h"
-@@ -56,40 +60,53 @@ class GrpcAccessLoggerImpl
-       const ::Envoy::Extensions::Tracers::OpenTelemetry::ResourceProvider& resource_provider);
- 
- private:
-+  // Per-logger periodic throttle backed by the worker dispatcher's TimeSource.
-+  class WarningLogThrottle {
-+  public:
-+    WarningLogThrottle(TimeSource& time_source, std::chrono::milliseconds interval)
-+        : time_source_(time_source), interval_(interval) {}
-+
-+    bool shouldLog() {
-+      const MonotonicTime now = time_source_.monotonicTime();
-+      if (!last_log_time_.has_value() || (now - *last_log_time_) >= interval_) {
-+        last_log_time_ = now;
-+        return true;
-+      }
-+      return false;
-+    }
-+
-+  private:
-+    TimeSource& time_source_;
-+    const std::chrono::milliseconds interval_;
-+    std::optional<MonotonicTime> last_log_time_;
-+  };
-+
-   class OTelLogRequestCallbacks
-       : public Grpc::AsyncRequestCallbacks<
--            opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse> {
-+            opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse>,
-+        public Logger::Loggable<Logger::Id::misc> {
-   public:
--    OTelLogRequestCallbacks(Common::GrpcAccessLoggerStats& stats, uint32_t sending_log_entries,
-+    OTelLogRequestCallbacks(Common::GrpcAccessLoggerStats& stats,
-+                            WarningLogThrottle& failure_log_throttle,
-+                            WarningLogThrottle& partial_success_log_throttle,
-+                            uint32_t sending_log_entries,
-                             std::function<void(OTelLogRequestCallbacks*)> deletion)
--        : stats_(stats), sending_log_entries_(sending_log_entries), deletion_(deletion) {}
-+        : stats_(stats), failure_log_throttle_(failure_log_throttle),
-+          partial_success_log_throttle_(partial_success_log_throttle),
-+          sending_log_entries_(sending_log_entries), deletion_(deletion) {}
- 
-     void onCreateInitialMetadata(Http::RequestHeaderMap&) override {}
- 
-     void onSuccess(Grpc::ResponsePtr<
-                        opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse>&& resp,
--                   Tracing::Span&) override {
--      const uint32_t partial_rejected_log_entries =
--          (resp && resp->has_partial_success()) ? resp->partial_success().rejected_log_records()
--                                                : 0;
--      // For the unexpected case where partial rejected log entries are more than
--      // sending log entries, we just regard all of them are dropped.
--      if (sending_log_entries_ < partial_rejected_log_entries) {
--        stats_.logs_dropped_.add(sending_log_entries_);
--      } else {
--        stats_.logs_dropped_.add(partial_rejected_log_entries);
--        stats_.logs_written_.add(sending_log_entries_ - partial_rejected_log_entries);
--      }
-+                   Tracing::Span&) override;
- 
--      deletion_(this);
--    }
+-namespace Envoy {
+-namespace Extensions {
+-namespace StatSinks {
+-namespace DynamicModules {
 -
--    void onFailure(Grpc::Status::GrpcStatus, const std::string&, Tracing::Span&) override {
--      stats_.logs_dropped_.add(sending_log_entries_);
--      deletion_(this);
--    }
-+    void onFailure(Grpc::Status::GrpcStatus status, const std::string& message,
-+                   Tracing::Span&) override;
- 
-     Common::GrpcAccessLoggerStats& stats_;
-+    WarningLogThrottle& failure_log_throttle_;
-+    WarningLogThrottle& partial_success_log_throttle_;
-     const uint32_t sending_log_entries_;
-     std::function<void(OTelLogRequestCallbacks*)> deletion_;
-   };
-@@ -107,6 +124,8 @@ class GrpcAccessLoggerImpl
- 
-   opentelemetry::proto::logs::v1::ScopeLogs* root_;
-   Common::GrpcAccessLoggerStats stats_;
-+  WarningLogThrottle failure_log_throttle_;
-+  WarningLogThrottle partial_success_log_throttle_;
- 
-   // Hold the ownership of `OTelLogRequestCallbacks` and `OTelLogRequestCallbacks.deletion_` called
-   // in the callback time will be responsible to remove itself from map for deletion. If
-```
-
-**File**: `source/extensions/access_loggers/open_telemetry/otlp_log_utils.cc` (modified, +31/-0)
-```diff
-@@ -1,6 +1,9 @@
- #include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
- 
-+#include <algorithm>
- #include <chrono>
-+#include <cstdint>
-+#include <optional>
- #include <string>
- 
- #include "envoy/data/accesslog/v3/accesslog.pb.h"
-@@ -84,22 +87,50 @@ const envoy::config::core::v3::GrpcService& getGrpcService(
-   return config.common_config().grpc_service();
- }
- 
-+std::optional<std::chrono::milliseconds> getGrpcRequestTimeout(
-+    const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
-+        config) {
-+  const auto& grpc_service = getGrpcService(config);
-+  if (!grpc_service.has_timeout()) {
-+    return std::nullopt;
-+  }
-+  const auto& timeout = grpc_service.timeout();
-+  // An explicit timeout of 0 means no timeout.
-+  if (timeout.seconds() == 0 && timeout.nanos() == 0) {
-+    return std::nullopt;
-+  }
-+  const uint64_t timeout_ms = DurationUtil::durationToMilliseconds(timeout);
-+  // Positive sub-millisecond timeouts round up to 1ms rather than disabling the timeout.
-+  return std::chrono::milliseconds(std::max<uint64_t>(1, timeout_ms));
-+}
-+
- std::chrono::milliseconds getBufferFlushInterval(
-     const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
-         config) {
-+  // Prefer top-level buffer_flush_interval, fall back to common_config.buffer_flush_interval
-+  // (deprecated) for gRPC configs.
-   if (config.has_buffer_flush_interval()) {
-     return std::chrono::milliseconds(
-         DurationUtil::durationToMilliseconds(config.buffer_flush_interval()));
-   }
-+  if (!config.has_http_service() && config.common_config().has_buffer_flush_interval()) {
-+    return std::chrono::milliseconds(
-+        DurationUtil::durationToMilliseconds(config.common_config().buffer_flush_interval()));
-+  }
-   return DefaultBufferFlushInterval;
- }
- 
- uint64_t getBufferSizeBytes(
-     const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
-         config) {
-+  // Prefer top-level buffer_size_bytes, fall back to common_config.buffer_size_bytes
-+  // (deprecated) for gRPC configs.
-   if (config.has_buffer_size_bytes()) {
-     return config.buffer_size_bytes().value();
-   }
-+  if (!config.has_http_service() && config.common_config().has_buffer_size_bytes()) {
-+    return config.common_config().buffer_size_bytes().value();
-+  }
-   return DefaultMaxBufferSizeBytes;
- }
- 
+-DynamicModuleStatsSinkRetainedSnapshot::DynamicModuleStatsSinkRetainedSnapshot(
+-    DynamicModuleStatsSinkFlushContext& source)
+-    : snapshot_time_(source.snapshot_.snapshotTime()),
+-      fixed_tags_(source.fixed_tags_.begin(), source.fixed_tags_.end()) {
+-  // The flush hook's handle reads live stats, and its histogram statistics are only stable on the
+-  // main thread. A retained source only exposes its frozen values and stats it already references,
+-  // so adding references to them is a lock-free increment from a count of at least one, which is
+-  // safe on whichever thread holds the source.
+-  if (source.frozen_ == nullptr) {
+-    ASSERT_IS_MAIN_OR_TEST_THREAD();
+-  }
+-  // Each RefcountPtr built from a raw stat pointer takes one reference through the stat's intrusive
+-  // count, exactly as Envoy's own snapshot does. The snapshot only hands out const references, and
+-  // taking a reference does not change anything the snapshot exposes, so casting away const is
+-  // safe.
+-  const auto& counters = source.snapshot_.counters();
+-  snapped_counters_.reserve(counters.size());
+-  counters_.reserve(counters.size());
+-  frozen_.counter_values_.reserve(counters.size());
+-  for (size_t i = 0; i < counters.size(); i++) {
+-    const Stats::Counter& counter = counters[i].counter_.get();
+-    snapped_counters_.emplace_back(const_cast<Stats::Counter*>(&counter));
+-    counters_.push_back({counters[i].delta_, counter});
+-    frozen_.counter_values_.push_back(counterValue(source, i, counter));
+-  }
+-
+-  const auto& gauges = source.snapshot_.gauges();
+-  snapped_gauges_.reserve(gauges.size());
+-  gauges_.reserve(gauges.size());
+-  frozen_.gauge_values_.reserve(
 ```
 
 ---
 
-### Incident Patch 3: `4b69656b` (2026-12-18)
-**Commit Message**: test: Leave room above a fill in the labeled metric cache memory test (#50286)
+### Incident Patch 2: `1d2c493b` (2026-12-19)
+**Commit Message**: dynamic_modules: fail closed after nested Rust network hook panics (#50309)
 
-LabeledMetricCacheMemory measured the heap of filling a cache against
-400 KiB, and failed about 1
-in 10 runs under GCC. A fill takes 409600 bytes, which is the whole
-limit. The total is of the
-whole process, so it also counts what is allocated elsewhere at the
-time: 7888 bytes at a time, and
-up to two of them in the runs seen. Any one of them took the fill over
-the limit.
-
-Set the limit to 432 KiB: 32 KiB above a fill, which is four of those
-allocations, where there was
-no room for one.
-
-The test is from #50130.
-
-Reproduced and validated with `Envoy/deflake`, `--config=gcc-ci`, the
-case `ABIImpl.LabeledMetricCacheMemory` of
-`//test/extensions/dynamic_modules/http:abi_impl_test`:
-
-- Before, on `58f4282cf9` (where it failed in CI), 1000x: 103 failures,
-94 at 417488 and 9 at 425376 bytes:
-https://github.com/envoyproxy/envoy/actions/runs/50275875334
-- After, with this change, 1000x: no failures:
-https://github.com/envoyproxy/envoy/actions/runs/50280894690
-
-Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
-
-**File**: `test/extensions/dynamic_modules/http/abi_impl_test.cc` (modified, +4/-1)
+**File**: `changelogs/current/bug_fixes/dynamic_modules__rust-network-nested-panic.rst` (added, +9/-0)
 ```diff
-@@ -5099,7 +5099,10 @@ TEST(ABIImpl, LabeledMetricCacheMemory) {
-   }
-   const size_t full_bytes = full_memory.consumedBytes();
-   EXPECT_EQ(cache->sizeForTest(), ThreadLocalMetricVecCache::MaxEntries);
--  EXPECT_MEMORY_LE(full_bytes, 400 * 1024);
-+  // A fill takes 409600 bytes. The total is of the whole process, so it also holds what is
-+  // allocated elsewhere while the cache is filled, which was 7888 bytes at a time, up to two of
-+  // them in a run. The limit is above all of that.
-+  EXPECT_MEMORY_LE(full_bytes, 432 * 1024);
+@@ -0,0 +1,9 @@
++Fixed the Rust SDK ``CatchUnwind`` network filter wrapper to close the connection when a nested
++hook panics during ``on_new_connection``, ``on_read``, ``on_write``, ``on_http_callout_done``,
++``on_scheduled``, ``on_timer_fired`` or ``on_write_buffer_drained``, even if the outer hook returns
++normally. The status hooks also return ``StopIteration``.
++Panics in ``on_event`` while the connection is open, or in the write-buffer watermark hooks,
++schedule a connection close, including notifications raised outside the wrapper's own data-path
++or asynchronous callbacks. An enclosing callback can close the connection sooner without closing
++it again when the scheduled event runs. Panic closes use ``Abort`` to discard pending writes
++instead of waiting for the peer to drain buffered output.
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/catch_unwind.rs` (modified, +110/-31)
+```diff
+@@ -9,7 +9,7 @@
+ /// Subsequent callbacks on a poisoned wrapper are not forwarded to the filter:
+ /// - Status-returning callbacks fail closed (apply the same fail-closed action as a panic).
+ /// - Late async, event, and cleanup callbacks are silently skipped, except that the next scheduled
+-///   event carries out a stream reset that a panic scheduled.
++///   event carries out a stream reset or connection close that a panic scheduled.
+ ///
+ /// An HTTP filter that panics in an asynchronous or event hook ends the stream, so the stream fails
+ /// closed even when no later hook that returns a status runs to fail it, such as when the filter
+@@ -25,6 +25,17 @@
+ /// drops the reset once the stream has completed. The reset needs the wrapper's own
+ /// `on_scheduled`, so the wrapper must be the filter that Envoy calls rather than a part of one.
+ ///
++/// Network data-path hooks and `on_http_callout_done`, `on_scheduled`, `on_timer_fired` and
++/// `on_write_buffer_drained` close the connection if they panic or if a nested hook poisons the
++/// wrapper while they run. Data-path hooks also return `StopIteration`. Panics in network
++/// watermark hooks or `on_event` while the connection is open schedule a close instead, so the
++/// connection fails closed even if no later data-path hook runs, without closing it during a
++/// write-buffer or connection-event notification. Panic closes use `Abort`, discarding buffered
++/// output instead of waiting for a stalled peer to drain it. A data-path or asynchronous hook that
++/// closes the connection takes over any pending close. Connection-close events cancel the pending
++/// close too, and Envoy drops scheduled events after the filter is destroyed. As with HTTP, the
++/// wrapper must receive its own `on_scheduled` calls.
++///
+ /// The filter is borrowed in place for each callback rather than moved out, so synchronous
+ /// re-entrancy (Envoy calling back into the same wrapper while a callback is still on the stack,
+ /// e.g. `on_stream_complete` fired inline while completing a response from `on_scheduled`) sees a
+@@ -56,6 +67,10 @@ pub struct CatchUnwind<F> {
+   // Set once the wrapper reset the stream itself, from the hook that panicked or from a scheduled
+   // event.
+   stream_reset: std::cell::Cell<bool>,
++  // Network watermark panics defer closing until a scheduled event or an enclosing hook returns.
++  network_close_scheduled: std::cell::Cell<bool>,
++  // Set before requesting a close (which can re-enter hooks), or on a connection-close event.
++  network_close_started: std::cell::Cell<bool>,
  }
  
- // A cached entry serves the record. A counter of another store, planted under a tuple's key, takes
+ enum CatchError {
+@@ -70,6 +85,8 @@ impl<F> CatchUnwind<F> {
+       poisoned: std::cell::Cell::new(false),
+       reset_scheduled: std::cell::Cell::new(false),
+       stream_reset: std::cell::Cell::new(false),
++      network_close_scheduled: std::cell::Cell::new(false),
++      network_close_started: std::cell::Cell::new(false),
+     }
+   }
+ 
+@@ -78,8 +95,10 @@ impl<F> CatchUnwind<F> {
+   /// If the filter was already poisoned by a prior panic, fails closed immediately (returns
+   /// `Err(())`) rather than calling into the inconsistent filter.
+   ///
+-  /// `&mut self` variant for the listener hooks; HTTP hooks use [`catch_ref`] and the network
+-  /// hooks use [`catch_or_skip_ref`].
++  /// `&mut self` variant for the listener hooks. HTTP hooks use [`catch_ref`](Self::catch_ref)
++  /// and [`catch_or_skip_ref`](Self::catch_or_skip_ref). Network hooks that close the connection
++  /// use [`catch_network`](Self::catch_network); their notification and cleanup hooks use
++  /// [`catch_or_skip_ref`](Self::catch_or_skip_ref).
+   fn catch<R>(&mut self, name: &str, f: impl FnOnce(&mut F) -> R) -> Result<R, ()> {
+     if self.poisoned.get() {
+       return Err(());
+@@ -134,8 +153,8 @@ impl<F> CatchUnwind<F> {
+     result
+   }
+ 
+-  /// `&self` counterpart to [`catch_or_skip`](Self::catch_or_skip), used by the HTTP and network
+-  /// filter hooks.
++  /// `&self` counterpart to [`catch_or_skip`](Self::catch_or_skip), used by HTTP hooks and network
++  /// notification and cleanup hooks.
+   fn catch_or_skip_ref<R>(&self, name: &str, f: impl FnOnce(&F) -> R) -> Result<R, CatchError> {
+     if self.poisoned.get() {
+       return Err(CatchError::Poisoned);
+@@ -154,6 +173,17 @@ impl<F> CatchUnwind<F> {
+     }
+   }
+ 
++  /// Fails closed even if a nested hook caught the panic and the outer hook returned normally,
++  /// so a panic while this call ran counts as its own. A previously poisoned wrapper is skipped.
++  fn catch_network<R>(&self, name: &str, f: impl FnOnce(&F) -> R) -> Result<R, CatchError> {
++    let result = self.catch_or_skip_ref(name, f)?;
++    if self.poisoned.get() {
++      Err(CatchError::Panicked)
++    } else {
++      Ok(result)
++    }
++  }
++
+   /// Like [`catch`](Self::catch), but reports skip vs panic separately.
+   ///
+   /// This is intended for async, event, and cleanup callbacks that Envoy may still
+@@ -487,20 +517,42 @@ impl<EHF: EnvoyHttpFilter, F: HttpFilter<EHF>> Http
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +422/-0)
+```diff
+@@ -8113,6 +8113,428 @@ fn test_catch_unwind_network_on_write_panic() {
+   assert!(NETWORK_CLOSE_CALLED.get());
+ }
+ 
++// Connection events can be the last callback on an idle connection. A panic must schedule
++// closing an open connection, while LocalClose and RemoteClose must not schedule another close.
++#[test]
++fn test_catch_unwind_network_connection_event_panic_schedules_close() {
++  struct EventFilter {
++    panic: bool,
++    calls: std::rc::Rc<std::cell::Cell<usize>>,
++  }
++  impl NetworkFilter<MockEnvoyNetworkFilter> for EventFilter {
++    fn on_event(
++      &self,
++      _envoy: &mut MockEnvoyNetworkFilter,
++      _event: abi::envoy_dynamic_module_type_network_connection_event,
++    ) {
++      self.calls.set(self.calls.get() + 1);
++      assert!(!self.panic, "intentional connection-event panic");
++    }
++  }
++
++  use abi::envoy_dynamic_module_type_network_connection_event as Event;
++  for event in [
++    Event::Connected,
++    Event::ConnectedZeroRtt,
++    Event::LocalClose,
++    Event::RemoteClose,
++  ] {
++    for panic in [true, false] {
++      let already_closed = matches!(event, Event::LocalClose | Event::RemoteClose);
++      let calls = std::rc::Rc::new(std::cell::Cell::new(0));
++      let wrapper = CatchUnwind::new(EventFilter {
++        panic,
++        calls: calls.clone(),
++      });
++      let mut envoy = MockEnvoyNetworkFilter::default();
++      envoy.expect_close().times(0);
++      envoy
++        .expect_new_scheduler()
++        .times(if panic && !already_closed { 1 } else { 0 })
++        .returning(|| {
++          let mut scheduler = network::MockEnvoyNetworkFilterScheduler::new();
++          scheduler
++            .expect_commit()
++            .with(mockall::predicate::eq(0))
++            .times(1)
++            .return_const(());
++          Box::new(scheduler)
++        });
++      NetworkFilter::on_event(&wrapper, &mut envoy, event);
++      NetworkFilter::on_event(&wrapper, &mut envoy, event);
++      assert_eq!(calls.get(), if panic { 1 } else { 2 });
++      envoy.checkpoint();
++
++      envoy
++        .expect_close()
++        .with(mockall::predicate::eq(
++          abi::envoy_dynamic_module_type_network_connection_close_type::Abort,
++        ))
++        .times(if panic && !already_closed { 1 } else { 0 })
++        .return_const(());
++      // The connection closes from the scheduled event, without waiting for another data hook.
++      NetworkFilter::on_scheduled(&wrapper, &mut envoy, 0);
++      NetworkFilter::on_scheduled(&wrapper, &mut envoy, 0);
++      if panic {
++        assert_eq!(
++          NetworkFilter::on_read(&wrapper, &mut envoy, 0, false),
++          abi::envoy_dynamic_module_type_on_network_filter_data_status::StopIteration
++        );
++      }
++      assert_eq!(calls.get(), if panic { 1 } else { 2 });
++    }
++  }
++}
++
++// A watermark raised by another filter's write has no enclosing wrapper hook to close the
++// connection. It must schedule a close even when no more data ever reaches this filter.
++#[test]
++fn test_catch_unwind_network_watermark_panic_schedules_close() {
++  struct PanicFilter;
++  impl NetworkFilter<MockEnvoyNetworkFilter> for PanicFilter {
++    fn on_above_write_buffer_high_watermark(&self, _envoy: &mut MockEnvoyNetworkFilter) {
++      panic!("intentional panic in high watermark hook");
++    }
++    fn on_below_write_buffer_low_watermark(&self, _envoy: &mut MockEnvoyNetworkFilter) {
++      panic!("intentional panic in low watermark hook");
++    }
++    fn on_scheduled(&self, _envoy: &mut MockEnvoyNetworkFilter, _event_id: u64) {
++      panic!("a poisoned filter must not receive scheduled events");
++    }
++  }
++
++  use abi::envoy_dynamic_module_type_network_connection_event as Event;
++  for high_watermark in [true, false] {
++    for event in [
++      None,
++      Some(Event::Connected),
++      Some(Event::ConnectedZeroRtt),
++      Some(Event::LocalClose),
++      Some(Event::RemoteClose),
++    ] {
++      let wrapper = CatchUnwind::new(PanicFilter);
++      let mut envoy = MockEnvoyNetworkFilter::default();
++      envoy.expect_close().times(0);
++      envoy.expect_new_scheduler().times(1).returning(|| {
++        let mut scheduler = network::MockEnvoyNetworkFilterScheduler::new();
++        scheduler
++          .expect_commit()
++          .with(mockall::predicate::eq(0))
++          .times(1)
++          .return_const(());
++        Box::new(scheduler)
++      });
++      if high_watermark {
++        NetworkFilter::on_above_write_buffer_high_watermark(&wrapper, &mut envoy);
++      } else {
++        NetworkFilter::on_below_write_buffer_low_watermark(&wrapper, &mut envoy);
++      }
++      // Neither repeated nor opposite watermark notifications may schedule again.
++      NetworkFilter::on_above_write_buffer_high_watermark(&wrapper, &mut envoy);
++      NetworkFilter::on_below_write_buffer_low_watermark(&wrapper, &mut envoy);
++      envoy.checkpoint();
++
++      if let Some(event) = event {
++        NetworkFilter::on_event(&wrapper, &mut envoy, event);
++      }
++      let
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/network.rs` (modified, +15/-4)
+```diff
+@@ -136,11 +136,22 @@ pub trait NetworkFilterConfig<ENF: EnvoyNetworkFilter>: Sync {
+ /// [`NetworkFilter::on_above_write_buffer_high_watermark`] as well, as
+ /// [`EnvoyNetworkFilter::inject_write_data`] can. Starting secure transport writes the buffered
+ /// clear-text bytes first, which can run the watermark hooks or close the connection and run
+-/// [`NetworkFilter::on_event`]. A module keeps the state that its hooks change in a
++/// [`NetworkFilter::on_event`]. [`EnvoyNetworkFilter::set_buffer_limits`] can also run a watermark
++/// hook before returning, and [`EnvoyNetworkFilter::close_with_details`] can run `on_event` when
++/// it closes the connection immediately. A module keeps the state that its hooks change in a
+ /// [`Cell`](std::cell::Cell) or a [`RefCell`](std::cell::RefCell), and holds no borrow of that
+-/// state across `close`, `write`, `inject_write_data` or a secure transport switch, so a nested
+-/// hook does not find it borrowed. A nested hook that does panics, which the SDK turns into a
+-/// close of the connection for the hooks that return a status, and logs for the others.
++/// state across any call that can re-enter the filter, including these connection methods, so a
++/// nested hook does not find it borrowed. A conflicting `RefCell` borrow panics. The default FFI
++/// trampolines log panics and return `StopIteration` for status hooks; they do not close the
++/// connection. The opt-in [`CatchUnwind`](crate::CatchUnwind) wrapper also poisons the filter and
++/// closes the connection for panics during status hooks, [`NetworkFilter::on_http_callout_done`],
++/// [`NetworkFilter::on_scheduled`], [`NetworkFilter::on_timer_fired`] and
++/// [`NetworkFilter::on_write_buffer_drained`], including panics caught by a nested hook while any
++/// of these callbacks runs. Panics in watermark hooks or [`NetworkFilter::on_event`] while the
++/// connection is open schedule a close through the wrapper's own [`NetworkFilter::on_scheduled`]
++/// hook, so the connection closes even if no later data-path hook runs. Panic closes use `Abort`
++/// and discard buffered output rather than waiting for the peer to drain it. An enclosing callback
++/// that closes the connection, or a connection-close event, cancels the pending close.
+ pub trait NetworkFilter<ENF: EnvoyNetworkFilter> {
+   /// This is called when a new TCP connection is established.
+   ///
+```
+
+---
+
+### Incident Patch 3: `680deb3a` (2026-12-19)
+**Commit Message**: internal listener: add UUID shared object (#48987)
+
+Define a UUID object for sharing via user space sockets.
+This prevents any chance of collision between two downstreams sharing an
+upstream TCP connection pool to an internal listener.
+
+AI assistance was used.
+
+Risk Level: low, updates guidance and tests
+Testing: yes
+Docs Changes: yes 
+Release Notes: yes
+
+---------
+
+Signed-off-by: Kuat Yessenov <[REDACTED_EMAIL]>
+
+**File**: `docs/root/configuration/advanced/well_known_filter_state.rst` (modified, +20/-0)
+```diff
+@@ -215,6 +215,26 @@ configuration with a :ref:`factory lookup key
+   <arch_overview_advanced_filter_state_sharing>`. Please use with care as it can lead to significant
+   increase in the number of upstream connections when used with HTTP upstreams.
+ 
++``envoy.uuid``
++  A factory for objects holding a random version 4 UUID generated by Envoy using a cryptographically
++  secure random number generator. The input value is ignored, so the UUID cannot be influenced by
++  the request data. When :ref:`shared with the upstream <arch_overview_advanced_filter_state_sharing>`,
++  the full 128-bit UUID is added to the upstream connection pool key, which guarantees that the
++  stream uses a dedicated upstream connection, for example, a dedicated tunnel connection to an
++  internal listener for each terminated ``CONNECT`` request. The canonical string form of the UUID
++  can be accessed in access logs using ``%FILTER_STATE(<object_key>:PLAIN)%``.
++
++  Example configuration:
++
++  .. code-block:: yaml
++
++    object_key: my.tunnel.id
++    factory_key: envoy.uuid
++    format_string:
++      text_format_source:
++        inline_string: ""
++    shared_with_upstream: ONCE
++
+ ``envoy.bool``
+   A generic boolean object factory for creating filter state entries with boolean values.
+   Accepts the following case-insensitive values: ``true``, ``t``, ``yes``, ``y``, ``1`` for true;
+```
+
+**File**: `docs/root/intro/arch_overview/advanced/data_sharing_between_filters.rst` (modified, +26/-0)
+```diff
+@@ -121,3 +121,29 @@ each distinct special header value, so that no two requests with different
+ header values share an upstream connection. The same procedure applies to each
+ shared hashable object individually, creating a combination matrix of the
+ upstream connections per distinct combination of the object values.
++
++Note that the default 64-bit hash of an object, e.g. the hash of the
++``envoy.hashable_string`` object, is not cryptographically secure, so distinct
++values may produce the same hash and share an upstream connection. When each
++stream must use a dedicated upstream connection, e.g. to give every terminated
++``CONNECT`` request its own tunnel connection to an :ref:`internal listener
++<config_internal_listener>`, use the :ref:`envoy.uuid
++<well_known_filter_state>` object factory instead. It creates an object with a
++random UUID generated by Envoy, and the full 128-bit UUID is added to the
++upstream connection pool key:
++
++.. code-block:: yaml
++
++  name: envoy.filters.http.set_filter_state
++  typed_config:
++    "@type": type.googleapis.com/envoy.extensions.filters.http.set_filter_state.v3.Config
++    on_request_headers:
++    - object_key: tunnel.id
++      factory_key: envoy.uuid
++      format_string:
++        text_format_source:
++          inline_string: ""
++      shared_with_upstream: ONCE
++
++Use ``TRANSITIVE`` instead of ``ONCE`` if the connections created by the
++internal listener must also be unique per stream.
+```
+
+**File**: `envoy/common/hashable.h` (modified, +18/-0)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ #include <cstdint>
+ #include <optional>
++#include <vector>
+ 
+ #include "envoy/common/pure.h"
+ 
+@@ -21,6 +22,23 @@ class Hashable {
+    * produced for this instance.
+    */
+   virtual std::optional<uint64_t> hash() const PURE;
++
++  /**
++   * Append a hash key for this object to the given byte vector. This is used where a key wider
++   * than 64 bits is desirable, e.g. when computing the upstream connection pool key, so that
++   * objects can contribute their full identity (e.g. a 128-bit UUID) rather than a
++   * non-cryptographic 64-bit digest of it.
++   *
++   * The default implementation appends the bytes of hash(), if any, in host byte order.
++   * @param key supplies the byte vector to append to.
++   */
++  virtual void hashKey(std::vector<uint8_t>& key) const {
++    if (const std::optional<uint64_t> value = hash(); value.has_value()) {
++      const uint64_t raw = value.value();
++      const auto* bytes = reinterpret_cast<const uint8_t*>(&raw);
++      key.insert(key.end(), bytes, bytes + sizeof(raw));
++    }
++  }
+ };
+ 
+ } // namespace Envoy
+```
+
+**File**: `source/common/common/BUILD` (modified, +1/-0)
+```diff
+@@ -378,6 +378,7 @@ envoy_cc_library(
+     external_deps = ["ssl"],
+     deps = [
+         ":assert_lib",
++        ":safe_memcpy_lib",
+         "//envoy/common:random_generator_interface",
+     ],
+ )
+```
+
+**File**: `source/common/common/random_generator.cc` (modified, +11/-3)
+```diff
+@@ -1,6 +1,7 @@
+ #include "source/common/common/random_generator.h"
+ 
+ #include "source/common/common/assert.h"
++#include "source/common/common/safe_memcpy.h"
+ 
+ #include "openssl/rand.h"
+ 
+@@ -47,7 +48,7 @@ uint64_t RandomUtility::random() {
+   return buffered[buffered_idx++];
+ }
+ 
+-std::string RandomUtility::uuid() {
++RandomUtility::UuidBytes RandomUtility::uuidBytes() {
+   // Prefetch 2048 bytes of randomness. buffered_idx is initialized to sizeof(buffered),
+   // i.e. out-of-range value, so the buffer will be filled with randomness on the first
+   // call to this function.
+@@ -79,14 +80,21 @@ std::string RandomUtility::uuid() {
+ 
+   // Consume 16 bytes from the buffer.
+   ASSERT(buffered_idx + 16 <= sizeof(buffered));
+-  uint8_t* rand = &buffered[buffered_idx];
+-  buffered_idx += 16;
++  UuidBytes rand;
++  static_assert(sizeof(rand) == 16);
++  safeMemcpyUnsafeSrc(&rand, &buffered[buffered_idx]);
++  buffered_idx += sizeof(rand);
+ 
+   // Create UUID from Truly Random or Pseudo-Random Numbers.
+   // See: https://tools.ietf.org/html/rfc4122#section-4.4
+   rand[6] = (rand[6] & 0x0f) | 0x40; // UUID version 4 (random)
+   rand[8] = (rand[8] & 0x3f) | 0x80; // UUID variant 1 (RFC4122)
++  return rand;
++}
++
++std::string RandomUtility::uuid() { return uuidToString(uuidBytes()); }
+ 
++std::string RandomUtility::uuidToString(const UuidBytes& rand) {
+   // Convert UUID to a string representation, e.g. a121e9e1-feae-4136-9e0e-6fac343d56c9.
+   static const char* const hex = "0123456789abcdef";
+   char uuid[CONSTEXPR_UUID_LENGTH];
+```
+
+**File**: `source/common/common/random_generator.h` (modified, +16/-0)
+```diff
+@@ -1,6 +1,8 @@
+ #pragma once
+ 
++#include <array>
+ #include <cstdint>
++#include <string>
+ 
+ #include "envoy/common/random_generator.h"
+ 
+@@ -14,8 +16,22 @@ namespace Random {
+  */
+ class RandomUtility {
+ public:
++  // Binary form of a UUID, as specified in RFC 4122.
++  using UuidBytes = std::array<uint8_t, 16>;
++
+   static uint64_t random();
+   static std::string uuid();
++
++  /**
++   * @return a version 4 (random) UUID in the binary form. 122 bits are drawn from the
++   * cryptographically secure random number generator of the SSL library.
++   */
++  static UuidBytes uuidBytes();
++
++  /**
++   * @return the canonical string form of the UUID, e.g. a121e9e1-feae-4136-9e0e-6fac343d56c9.
++   */
++  static std::string uuidToString(const UuidBytes& uuid);
+ };
+ 
+ /**
+```
+
+**File**: `source/common/network/transport_socket_options_impl.cc` (modified, +1/-3)
+```diff
+@@ -46,9 +46,7 @@ void CommonUpstreamTransportSocketFactory::hashKey(
+ 
+   for (const auto& object : options->downstreamSharedFilterStateObjects()) {
+     if (auto hashable = dynamic_cast<const Hashable*>(object.data_.get()); hashable != nullptr) {
+-      if (auto hash = hashable->hash(); hash) {
+-        pushScalarToByteVector(hash.value(), key);
+-      }
++      hashable->hashKey(key);
+     }
+   }
+ }
+```
+
+**File**: `source/common/stream_info/BUILD` (modified, +13/-0)
+```diff
+@@ -102,3 +102,16 @@ envoy_cc_library(
+         "//envoy/stream_info:bool_accessor_interface",
+     ],
+ )
++
++envoy_cc_library(
++    name = "uuid_object_lib",
++    hdrs = ["uuid_object_impl.h"],
++    deps = [
++        "//envoy/common:hashable_interface",
++        "//envoy/stream_info:filter_state_interface",
++        "//source/common/common:hash_lib",
++        "//source/common/common:random_generator_lib",
++        "//source/common/protobuf",
++        "@abseil-cpp//absl/strings",
++    ],
++)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50309** (2026-12-19): dynamic_modules: fail closed after nested Rust network hook panics (@mathetake)
+- **PR #50302** (2026-12-18): dynamic_modules: revert 48974 - let a stats sink retain its flush snapshot past the flush hook (@jmarantz)
+- **PR #50300** (2026-12-18): deps: Bump `bazel-registry` -> 9f53d68 (+gperftools) (@dependency-envoy[bot])
 - **PR #50299** (closed): deps: Bump `bazel-registry` -> 98f58b1 (@dependency-envoy[bot])
 - **PR #50298** (2026-12-18): deps: Bump `bazel-registry` -> 42aa598 (+2 deps) (@dependency-envoy[bot])
 - **PR #50297** (2026-12-18): deps: Bump `opentelemetry-cpp` -> 1.30.0 (@dependency-envoy[bot])
-- **PR #50296** (closed): [WIP] deps: Bump `gperftools` -> 2.19.3 (@dependency-envoy[bot])
-- **PR #50294** (2026-12-18): deps: Bump `boringssl` -> 0.20261208.0 (+2 deps) (@dependency-envoy[bot])
-- **PR #50293** (2026-12-18): deps: Bump `proxy-wasm-cpp-host` -> 0.0.0-260704-f2db56a.envoy.2 (@dependency-envoy[bot])
 
 ---
 
@@ -1830,38 +2149,6 @@ Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. tcp_proxy: fix double counting of tunnel bytes
-
-**RULE**:
-When implementing operations in `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `e2598550`: tcp_proxy: fix double counting of tunnel bytes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```c++
-// Verified production-grade fix pattern:
-Fixed double counting of upstream wire bytes for TCP-over-HTTP tunnels. The HTTP codec now owns
-upstream byte accounting, including buffered early data, while raw TCP accounting is unchanged.
-```
-
-**NEGATIVE CONSTRAINT**:
-```c++
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e2598550` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

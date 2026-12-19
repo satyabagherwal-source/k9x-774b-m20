@@ -20491,3 +20491,8 @@ Every entry in this ledger must capture:
 | `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `27e48800` | Multi-dimensional audit evidence | 2026-12-19T22:14:52.987Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `498fe258` | Multi-dimensional audit evidence | 2026-12-19T22:14:54.435Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `bd8fb751` | Multi-dimensional audit evidence | 2026-12-19T22:14:59.892Z |
+| `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-12-19T22:29:10.916Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `65a63e9e` | Multi-dimensional audit evidence | 2026-12-19T22:29:18.915Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `1d2c493b` | Multi-dimensional audit evidence | 2026-12-19T22:29:21.681Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `3953b511` | Multi-dimensional audit evidence | 2026-12-19T22:29:23.498Z |
+| `learn-dom-d-910b6334` | `project://envoyproxy-envoy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md` | 2026-12-19T22:30:09.754Z |

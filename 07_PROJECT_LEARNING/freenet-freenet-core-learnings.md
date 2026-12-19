@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `88075dc2`  
+> **Source Version**: `3953b511`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T06:43:38.060Z  
+> **Timestamp**: 2026-12-19T22:29:21.101Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:43:38.055Z  
+> **Harvest Timestamp**: 2026-12-19T22:29:21.090Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3144 stars
+- **Stars / Engagement**: 3145 stars
 
 ---
 
@@ -1738,11 +1738,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6850** (2026-12-19): **fix: explain missing systemd in install.sh instead of failing**
-  *Symptoms*: ## Problem  On Linux systems that do not run systemd (Void with runit, Alpine with OpenRC, Devuan with sysvinit, and others), `curl -fsSL https://freenet.org/install.sh | sh` offers to set up a service and then runs `freenet service install`. The Linux service code supports only systemd, so that step can only fail. The installer then falls back to `warn_unsupervised`, whose advice is to run `freenet service install` again, which fails the same way.  The user ends up with Freenet installed but unsupervised, with no explanation of why. An unsupervised node exits when a new release is published and nothing restarts it, so it silently stops updating. This was reported by Void Linux users on Matrix, and is tracked in #5125.  CI did not catch this because `scripts/test-install-sh.sh` had no coverage of a Linux host without systemd: every service-path test assumed systemd was present.  ## Approach  This is Phase 1 of #5125: make the installer honest and useful on non-systemd Linux. Real service support for other init systems is Phase 2 and a separate PR.  - `systemd_running` checks for both `systemctl` on PATH and `/run/systemd/system`, the marker `sd_booted(3)` uses. `systemctl` alone is not enough: containers and Devuan boxes can have the package installed without systemd as PID 1. - `detect_init_system` names the running init system (systemd, runit, openrc, s6, dinit, sysvinit, or unknown) by probing paths only. It uses runtime markers under `/run` for runit, OpenRC, s6 and dinit
+- **Issue #6855** (2026-12-19): **test: run the tight-data-cap compile_worker test on one compile thread**
+  *Symptoms*: ## Problem  `compile_worker::tests::process::the_bundled_chat_delegate_under_a_tight_data_cap_is_over_memory_not_a_crash` fails every time under `--all-features`. Its first step, a tiny module under a 24 MiB data cap, ends `Crashed` with `Signaled(11)` and empty stderr (#6836).  The test binary is the worker (`Launcher::for_tests`), and its allocator depends on the feature set: - With `jemalloc-prof` (in `--all-features`), `tikv-jemalloc-sys` is linked unprefixed, so the worker runs on jemalloc. - With CI's features, it runs on glibc.  Under jemalloc, a compile-pool thread that starts after `RLIMIT_DATA` is installed has to map its allocator state. When that `mmap` fails, jemalloc dereferences NULL. A four-thread worker under a cap near its startup footprint therefore dies before compiling anything.  ## Approach  **Test-only.** The worker runs one compile thread (`Launcher::for_tests(None).with_compile_threads(1)`), and the cap goes from 24 to 32 MiB.  With one thread, the delegate's need is the one-thread figure on every host and under both allocators. That also removes the scheduler dependence the old doc comment describes, where a cap between the one- and four-thread needs was accepted on a loaded host.  Measured on an 8-core host at 88075dc2d, test binary as worker, 3 runs per cell:  | | 4 threads | 1 thread | |---|---|---| | jemalloc (`--all-features`) | `Crashed` (SIGSEGV) at 24, 28 and 32 MiB, for the small module and the delegate | never crashed; small module accepted
 
-- **Issue #6849** (2026-12-19): **fix: sweep live transaction tracker entries that never complete**
-  *Symptoms*: ## Problem  A 24h jemalloc heap profile of a 0.2.178 staging peer (Dec 17 to 18) showed `LiveTransactionTracker::add_transaction` holding 128.6 MiB live at +24h (38.3 MiB at +12h), the only allocation site still growing: 96 MiB in the `peer_for_tx` DashMap table and 32.6 MiB in `tx_per_peer` list pushes, on the order of 1 to 2 million entries.  `OpManager::sending_transaction` registers the transaction of every outbound message, but entries were only removed by `remove_finished_transaction` (`completed()`) or by `prune_transactions_from_peer` on disconnect. The GC backstop that used to cover the rest has been dead since the #1454 driver refactors: `let still_waiting = false` and `let removed = false; if removed { ... remove_finished_transaction ... }` in `garbage_cleanup_task`. Comments in `ring/live_tx.rs` still claimed a 60 s TTL backstop.  **Which transactions leak (measured, not assumed).** A temporary diagnostic in the GC task (not committed) dumped the tracker by transaction type during `test_router_prediction_threshold_activation` (3 nodes, about 12 virtual minutes):  | node | `peer_for_tx` at 1 min / 6 min / 12 min | UPDATE entries (none live) | stale CONNECT | NULL copies in per-peer lists | |---|---|---|---|---| | A | 19 / 71 / 124 | 15 / 67 / 121 | 3-4 | 59 / 143 / 167 | | B | 23 / 106 / 181 | 12 / 95 / 170 | 11 | 65 / 147 / 171 | | C | 29 / 125 / 235 | 18 / 114 / 224 | 11 | 59 / 141 / 163 |  - **Relayed UPDATE transactions** grow linearly with traffic and none of 
+- **Issue #6853** (2026-12-19): **test: check the UDP one-address saturation test reached saturation**
+  *Symptoms*: ## Problem  `joiners_behind_one_address_recover_from_saturation_on_udp_gateway_joins` is named for the saturated shape from #6599/#6626, where relays at `max_connections` refuse late joiners' CONNECTs. Since the gateway handshake bounds pace one address group through the restart ramp, saturation no longer shows as a slower join. The test's premise check on join time was removed, leaving `evicted > 0`, which unsaturated runs also meet. The test would still pass if relays stopped refusing late joiners (#6744).  ## Approach  Assert the saturation signal directly, as the issue proposes. The test counts it at the decision that makes it:  - `ConnectionManager` gets a `#[cfg(test)]` counter, `refused_at_max_connections`. It is incremented in `should_accept_with_token` when the final decision is a refusal and `total_conn >= max_connections`, so a lattice over-cap admission is not counted. It is test-only, so release builds are unchanged. - `join_behind_one_address` reports the sum over non-gateway peers. - The shared saturation helper requires at least `SATURATION_REFUSALS_AT_MAX = 1_000` for every seed, so the native and UDP variants both check it. - New control test, `udp_gateway_joins_with_room_stay_below_the_saturation_refusal_floor`: the same UDP joins with room for every peer (`max_connections` 20) must stay below the floor. Without it, the floor could drift into a value that both shapes meet.  Measured at 88075dc2d in the CI unit build's features, summed over the 24 joiners un
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No blocking issues  **Rules checked:** git-workflow.md, code-style.md, testing.md, ring.md **Files reviewed:** 3 (`.config/nextest.toml`, `connection_lifecycle/tests.rs`, `ring/connection_manager.rs`)  The PR is a `test:` change and not a `fix:`, so the regression-test requirement doesn't apply. The new production-side code is a small `#[cfg(test)]` counter, so none of the production-code rules (unwrap, spawns, backoff, `biased;`) are triggered.  #### Warnings None.  - **Counter placement:** `refused_at_max_connections` is only incremented on the `!accepted` path, after the lattice exemptions (`nn_override`, `admits_lattice_edge_over_cap`). The self-connection, already-connected and counter-overflow early returns don't reach it. That matches its doc comment. - **Test coverage:** the new floor assertion has a control test, `udp_gateway_joins_with_room_stay_below_the_saturation_refusal_floor`. It checks the opposite side at `max_connections` 2
+  > Light-tier review (test-only change plus a `#[cfg(test)]` counter). Two blind Claude reviewers ran, with skeptical and testing lenses. Both found no blocking issues. Codex was not run: this is the Light tier, and that pass is part of the Full flow only.  Addressed in 6377e3700: - **Misplaced doc comment (testing lens).** `SATURATION_REFUSALS_AT_MAX` had been inserted between the shared helper's doc comment and its `fn`. It now sits above `join_time_budget`, with its own doc comment. - **"CONNECTs refused" overstated what is counted (both lenses).** The docs now say "refusal decisions". They also say that retries and each relay a CONNECT visits all count, that the number scales with the connect retry cadence, and that a retry or backoff change that moves it should re-measure both sides. - **The count depends on rate (both lenses).** I tested the suggested rate-free signal, the number of distinct peers that refused at least once. It does not separate the shapes: 16 to 21 of 24 peers refu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1759,586 +1762,376 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7463da92` (2026-12-19)
-**Commit Message**: fix: explain missing systemd in install.sh instead of failing (#6850)
+### Incident Patch 1: `3953b511` (2026-12-19)
+**Commit Message**: fix(uninstall): purge the service user's data on sudo uninstall without --system (#6852)
 
-**File**: `scripts/install.sh` (modified, +132/-4)
+**File**: `crates/core/src/bin/commands/service.rs` (modified, +35/-5)
 ```diff
-@@ -15,7 +15,10 @@
- # most reliable on the servers/VPS that dominate the node population - and
- # otherwise installs a user service WITH lingering enabled (so it still runs
- # when nobody is logged in). It only leaves a node unsupervised when you
--# explicitly opt out.
-+# explicitly opt out, or on a Linux system that does not run systemd (Void,
-+# Alpine, Devuan and others). The service setup supports only systemd there,
-+# so the installer skips the service, names the init system it detected, and
-+# prints how to run the node by hand (#5125).
- #
- # Options (via environment variables):
- #   FREENET_INSTALL_DIR  - Installation directory (default: ~/.local/bin)
-@@ -962,6 +965,110 @@ warn_unsupervised() {
-     echo ""
+@@ -572,8 +572,8 @@ fn run_wrapper(version: &str) -> Result<()> {
  }
  
-+# True if systemd is the running init system AND systemctl is available.
-+#   $1 = filesystem root (optional; tests pass a fake tree)
-+# `/run/systemd/system` is the marker sd_booted(3) checks: it exists only when
-+# systemd booted the machine. systemctl alone is not enough - a container, or a
-+# Devuan box with the package installed, can have it without systemd as PID 1.
-+# `freenet service install` supports only systemd on Linux (#5125), so
-+# without both of these it can only fail.
-+systemd_running() {
-+    has_cmd systemctl && [ -d "${1:-}/run/systemd/system" ]
-+}
-+
-+# Best-effort name of the running init system, shown to the user when systemd
-+# is missing so the message (and any bug report) says what they actually run.
-+#   $1 = filesystem root (optional; tests pass a fake tree)
-+# Echoes systemd, runit, openrc, s6, dinit, sysvinit, or unknown. Only paths
-+# are probed, never commands, so nothing here can print to stdout except the
-+# answer. Only runtime markers under /run count for runit, OpenRC, s6 and
-+# dinit: their /etc directories also exist where the package is merely
-+# installed (Debian, Devuan, Artix). OpenRC (Alpine, Gentoo, Devuan's option) can sit on
-+# top of a sysvinit-style /etc/inittab, so inittab is the last guess.
-+detect_init_system() {
-+    r=${1:-}
-+    if [ -d "$r/run/systemd/system" ]; then
-+        echo "systemd"
-+    elif [ -d "$r/run/runit" ]; then
-+        echo "runit"
-+    elif [ -d "$r/run/openrc" ]; then
-+        echo "openrc"
-+    elif [ -d "$r/run/s6-rc" ] || [ -d "$r/run/s6" ]; then
-+        echo "s6"
-+    elif [ -e "$r/run/dinitctl" ]; then
-+        echo "dinit"
-+    elif [ -f "$r/etc/inittab" ]; then
-+        echo "sysvinit"
-+    else
-+        echo "unknown"
-+    fi
-+}
-+
-+# Explain, on a Linux host without systemd, why no service was set up and how
-+# to keep the node running and updating by hand (#5125).
-+#   $1 = installed binary, $2 = detected init system (detect_init_system)
-+# The printed loop follows the same contract as the systemd unit and
-+# nix/freenet-node.sh: FREENET_SUPERVISED=1 tells the node a supervisor will
-+# apply its update (#4580); exit 0, 43 (another node already holds the port)
-+# or 47 (a non-Freenet process holds the client API port) stops without
-+# updating, the unit's ExecStopPost skip set. The node catches TERM and INT
-+# and exits 0, so `kill <pid>` ends the loop too. Any other exit, including
-+# a signal the node does not catch (KILL gives 137), runs `freenet update` with the stop status in FREENET_POST_STOP_EXIT_CODE so
-+# crash-loop rollback still works. Ctrl-C at the terminal ends the whole loop.
-+# Unlike the unit it has no growing restart delay or start limit: it is a
-+# stopgap until #5125 adds real service support. It is meant for a terminal
-+# multiplexer, not a runit/s6/OpenRC service: those signal the shell running
-+# the loop, not the node, so stopping the service would orphan the node.
-+# printf, not echo, for lines carrying the path: dash's echo expands
-+# backslashes.
-+warn_no_systemd() {
-+    cmd=$(freenet_cmd "$1")
-+    echo ""
-+    case "$2" in
-+        systemd)
-+            # systemd is booted but systemctl is not on PATH (a restricted
-+            # PATH under sudo or cron). Supported; only the PATH is wrong.
-+            warn "systemd is running but 'systemctl' was not found on PATH, so the"
-+            warn "Freenet service could not be set up. Re-run the installer from a"
-+            warn "normal login shell to get an auto-updating service."
-+            warn "Until then Freenet is installed but NOT running under a service"
-+            warn "manager. A node started by hand exits when a new release is out"
-+            warn "and does not restart on its own."
-+            ;;
-+        unknown)
-+            warn "This system does not use systemd, and the installer could not tell"
-+            warn "which init system it uses."
-+            ;;
-+        *)
-+            warn "This system does not use systemd (init system looks like: $2)."
-+            ;;
-+    esac
-+    if [ "$2" != "systemd" ]; then
-+        warn "Freenet's service setup supports only systemd on Linux, so Freenet is"
-+        warn "installed but NOT running under a service manager. A node started by"
-+        warn "hand exits when a n
-```
-
-**File**: `scripts/test-install-sh.sh` (modified, +208/-2)
-```diff
-@@ -1380,8 +1380,8 @@ check_eq "print_service_running: marks the node as running" "1" "$running_flag"
- main_body=$(sed -n '/^main() {/,/^}/p' "$INSTALL")
- # shellcheck disable=SC2016
- case "$main_body" in
--    *'print_closing_hints "$install_dir" "$freenet_running"'*) pass "main: prints closing hints via print_closing_hints" ;;
--    *) fail "main: prints closing hints via print_closing_hints" "main() does not call print_closing_hints with the running flag" ;;
-+    *'print_closing_hints "$install_dir" "$freenet_running" "$loop_hint_shown"'*) pass "main: prints closing hints via print_closing_hints" ;;
-+    *) fail "main: prints closing hints via print_closing_hints" "main() does not call print_closing_hints with the running and loop-hint flags" ;;
- esac
- # main() starts from "not running"; only print_service_running may set it.
- case "$main_body" in
-@@ -1584,6 +1584,9 @@ run_setup_scenario() {
-         . "$INSTALL"
-         os="linux"
-         selinux_active() { return 1; }
-+        # These scenarios exercise the systemd paths; a host without systemd
-+        # has its own tests below (#5125).
-+        systemd_running() { return 0; }
-         sudo() {
-             printf "SUDO:%s\n" "$*" >> "$SVC_LOG"
-             if [ "$1" = "-H" ] && [ "$2" = "-u" ]; then
-@@ -1713,6 +1716,7 @@ start_fail_out=$(FAKE_START_FAIL=1 FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" S
-     . "$INSTALL"
-     os="linux"
-     selinux_active() { return 1; }
-+    systemd_running() { return 0; }
-     is_root() { return 1; }
-     sudo_noninteractive_ok() { return 1; }
-     has_system_unit() { return 1; }
-@@ -1740,6 +1744,7 @@ restart_fail_out=$(FAKE_START_FAIL=1 FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL"
-     . "$INSTALL"
-     os="linux"
-     selinux_active() { return 1; }
-+    systemd_running() { return 0; }
-     is_root() { return 1; }
-     sudo_noninteractive_ok() { return 0; }
-     has_system_unit() { return 0; }
-@@ -1774,6 +1779,7 @@ flag_after_setup() {
-         . "$INSTALL"
-         os="linux"
-         selinux_active() { return 1; }
-+        systemd_running() { return 0; }
-         sudo() { if [ "${1:-}" = "--" ]; then shift; fi; "$@"; }
-         '"$overrides"'
-         freenet_running=0
-@@ -1994,6 +2000,206 @@ piped_svc_answer=$(
- )
- check_eq "piped n reaches service prompt untouched when has_tty=0" "n" "$piped_svc_answer"
+ /// Public wrapper for use by the `uninstall` command.
+-pub fn purge_data(system_mode: bool) -> Result<()> {
+-    purge::purge_data(system_mode)
++pub fn purge_data(home_override: Option<&std::path::Path>) -> Result<()> {
++    purge::purge_data(home_override)
+ }
  
-+# ── Linux without systemd (Void/runit, Alpine/OpenRC, Devuan): #5125 ──────
-+# `freenet service install` only knows systemd on Linux. Before this check the
-+# installer offered a service anyway, the install failed, and the user got a
-+# generic "Service installation failed" with nothing saying why. The installer
-+# now detects the missing systemd up front, names the init system it found,
-+# and shows how to run the node by hand.
-+
-+# Build a fake filesystem root containing the given marker paths.
-+#   $1: root name, rest: "d:<path>" (directory) or "f:<path>" (file)
-+make_init_root() {
-+    r="$TEST_TMP/initroot-$1"
-+    shift
-+    mkdir -p "$r"
-+    for m in "$@"; do
-+        case "$m" in
-+            d:*) mkdir -p "$r/${m#d:}" ;;
-+            f:*) mkdir -p "$r/$(dirname "${m#f:}")"; : > "$r/${m#f:}" ;;
-+        esac
-+    done
-+    printf '%s\n' "$r"
-+}
-+
-+detect_init_in() {
-+    # shellcheck disable=SC2016
-+    FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -c '. "$INSTALL"; detect_init_system "$1"' _ "$1"
-+}
-+
-+check_eq "detect_init_system: systemd" "systemd" \
-+    "$(detect_init_in "$(make_init_root systemd d:run/systemd/system f:etc/inittab)")"
-+check_eq "detect_init_system: runit (Void)" "runit" \
-+    "$(detect_init_in "$(make_init_root runit d:run/runit d:etc/runit/runsvdir)")"
-+check_eq "detect_init_system: runit package installed but not running is not runit" "sysvinit" \
-+    "$(detect_init_in "$(make_init_root runit-pkg d:etc/runit/runsvdir f:etc/inittab)")"
-+check_eq "detect_init_system: OpenRC (Alpine) wins over its inittab" "openrc" \
-+    "$(detect_init_in "$(make_init_root openrc d:run/openrc f:etc/inittab)")"
-+check_eq "detect_init_system: s6" "s6" \
-+    "$(detect_init_in "$(make_init_root s6 d:run/s6-rc)")"
-+check_eq "detect_init_system: dinit" "dinit" \
-+    "$(detect_init_in "$(make_init_root dinit f:run/dinitctl)")"
-+check_eq "detect_init_system: dinit package installed but not running is not dinit" "sysvinit" \
-+    "$(detect_init_in "$(make_init_root dinit-pkg d:etc/dinit.d f:etc/inittab)")"
-+check_eq "detect_init_system: sysvinit (Devuan)" "sysvinit" \
-+    "$(detect_init_in "$(make_init_root sysv f:etc/inittab)")"
-+check_eq "detect_init_system: nothing recognisable is unknown" "unknown" \
-+    "$(detect_init_in "$(make_init_root empty)")"
-+
-+# systemd_running needs BOTH systemctl and a booted systemd: a container or a
-+# Devuan box can have systemctl installed without systemd as PID 1.
-+systemd_running_in() {
-+    # $1: fake root, $2: "1" if systemctl is on PATH
-+    # shellcheck disable=SC2016
-+    FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" HAVE_SYSTEMCTL="$2" sh -c '
-+        . "$
-```
-
----
-
-### Incident Patch 2: `88075dc2` (2026-12-19)
-**Commit Message**: fix: sweep live transaction tracker entries that never complete (#6849)
-
-**File**: `crates/core/src/config.rs` (modified, +5/-0)
-```diff
-@@ -90,6 +90,11 @@ pub const DEFAULT_GATEWAY_PORT: u16 = 31337;
- /// How long an operation (GET, PUT, SUBSCRIBE, etc.) can run before timing out.
- pub(crate) const OPERATION_TTL: Duration = Duration::from_secs(60);
- 
-+/// The OpManager GC stops waiting for an op still in `under_progress` once it
-+/// is this many `OPERATION_TTL`s old. `ring::live_tx::LIVE_TX_RETENTION` is
-+/// asserted to stay above it.
-+pub(crate) const UNDER_PROGRESS_TTL_MULTIPLIER: u64 = 5;
-+
- /// Current version of the crate.
- pub(crate) const PCK_VERSION: &str = env!("CARGO_PKG_VERSION");
- 
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/dispatch.rs` (modified, +9/-8)
-```diff
-@@ -259,15 +259,16 @@ impl P2pConnManager {
-                         //     earlier `pending_op_results[tx]` waiter that needs
-                         //     waking.
-                         // Skip when no waiter is present (e.g. cancelled-driver
--                        // teardown races) — registering with nothing to wake would
--                        // leak a live_tx_tracker entry until the peer disconnects.
-+                        // teardown races): registering with nothing to wake would
-+                        // hold a live_tx_tracker entry until the peer disconnects
-+                        // or the tracker's retention sweep drops it (#4565).
-                         // Same-peer duplicates (e.g. CONNECT's parallel
--                        // `Ring::initiate_connect` registration) are tolerated by
--                        // `remove_finished_transaction`'s per-peer `retain`. Cross-
--                        // peer rebinds (same tx forwarded to two peers in turn) leave
--                        // a stale entry on the earlier peer until that peer
--                        // disconnects — a known limitation documented in
--                        // `LiveTransactionTracker::add_transaction`'s rustdoc.
-+                        // `Ring::initiate_connect` registration) collapse into one
-+                        // entry, since the per-peer index is keyed by transaction.
-+                        // Cross-peer rebinds (same tx forwarded to two peers in
-+                        // turn) leave a stale entry on the earlier peer until that
-+                        // peer disconnects or the sweep drops it, as documented in
-+                        // `LiveTransactionTracker::add_transaction`.
-                         let tx = *msg.id();
-                         // Do not register unrelated peers receiving a
-                         // fire-and-forget `ConnectMsg::Rejected` in
-```
-
-**File**: `crates/core/src/node/op_state_manager.rs` (modified, +132/-50)
-```diff
-@@ -3392,45 +3392,53 @@ async fn garbage_cleanup_task(
-                 }
- 
- 
--                // Periodically clean up stale pending_contract_fetches and
--                // expired BroadcastDedupCache entries every 60s.
-+                // Periodically clean up stale pending_contract_fetches,
-+                // expired BroadcastDedupCache entries, and live-tracker
-+                // entries for transactions that never completed, every 60s.
-                 if tick_count % 12 == 0 {
-                     let cooldown_ms = crate::operations::update::CONTRACT_FETCH_COOLDOWN_MS;
-                     let now_ms = crate::config::GlobalSimulationTime::read_time_ms();
-                     pending_contract_fetches.retain(|_, ts| {
-                         now_ms.saturating_sub(*ts) < cooldown_ms * 2
-                     });
-                     broadcast_dedup_cache.sweep_expired(interest_time_source.now());
-+                    // #4565: the only removal path for transactions that are
-+                    // sent but never reach `completed()` (relayed UPDATE
-+                    // broadcasts, gossip's `Transaction::NULL`) on a peer that
-+                    // stays connected.
-+                    let swept = live_tx_tracker.sweep_expired();
-+                    if swept > 0 {
-+                        tracing::debug!(
-+                            swept,
-+                            tracked = live_tx_tracker.tracked_transaction_count(),
-+                            "Swept live transactions past their retention"
-+                        );
-+                    }
-                 }
- 
-                 let old_missing = std::mem::take(&mut delayed);
-+                // An op deferred last tick (still `under_progress`, inside the
-+                // 5x TTL cutoff) is timed out now. Every op runs on a driver
-+                // that owns its own timeout reporting (via
-+                // `Relay*InflightGuard` failure paths or
-+                // `RetryLoopOutcome::Exhausted`), so nothing is re-deferred.
-                 for tx in old_missing {
--                    // Every op runs on a driver and owns
--                    // its own timeout reporting (via
--                    // `Relay*InflightGuard` failure paths or
--                    // `RetryLoopOutcome::Exhausted`). Nothing for the
--                    // GC sweep to remove per-op anymore.
--                    let still_waiting = false;
--                    if still_waiting {
--                        delayed.push(tx);
--                    } else {
--                        ops.under_progress.remove(&tx);
--                        tracing::info!(
--                            tx = %tx,
--                            tx_type = ?tx.transaction_type(),
--                            elapsed_ms = tx.elapsed().as_millis(),
--                            ttl_ms = crate::config::OPERATION_TTL.as_millis(),
--                            "Transaction timed out"
--                        );
-+                    ops.under_progress.remove(&tx);
-+                    tracing::info!(
-+                        tx = %tx,
-+                        tx_type = ?tx.transaction_type(),
-+                        elapsed_ms = tx.elapsed().as_millis(),
-+                        ttl_ms = crate::config::OPERATION_TTL.as_millis(),
-+                        "Transaction timed out"
-+                    );
- 
--                        notify_transaction_timeout(&event_loop_notifier, tx);
--                        live_tx_tracker.remove_finished_transaction(tx);
-+                    notify_transaction_timeout(&event_loop_notifier, tx);
-+                    live_tx_tracker.remove_finished_transaction(tx);
- 
--                        // Clean up request router to prevent stale entries from blocking
--                        // subsequent requests for the same resource after timeout
--                        if let Some(router) = request_router.get() {
--                            router.complete_operation(tx);
--                        }
-+                    // Clean up request router to prevent stale entries from blocking
-+                    // subsequent requests for the same resource after timeout
-+                    if let Some(router) = request_router.get() {
-+                        router.complete_operation(tx);
-                     }
-                 }
- 
-@@ -3439,7 +3447,9 @@ async fn garbage_cleanup_task(
-                 // Absolute cutoff for under_progress ops: 5× normal TTL (5 minutes).
-                 // Without this, operations stuck in under_progress are exempt from GC forever.
-                 let absolute_cutoff: Reverse<Transaction> =
--                    Reverse(Transaction::ttl_transaction_with_multiplier(5));
-+                    Reverse(Transaction::ttl_transaction_with_multiplier(
-+                        crate::config::UNDER_PROGRESS_TTL_MULTIPLIER,
-+                    ));
-                 for Reverse(tx) in ttl_set.split_off(&older_than).into_iter() {
-                     if ops.under_progre
-```
-
-**File**: `crates/core/src/ring.rs` (modified, +11/-2)
-```diff
-@@ -226,6 +226,8 @@ const ROUTING_DATASET_PEER_INTERVAL: Duration = Duration::from_secs(60);
- pub use connection_backoff::ConnectionFailureReason;
- pub(crate) use peer_connection_backoff::PeerConnectionBackoff;
- 
-+#[cfg(test)]
-+pub(crate) use self::live_tx::LIVE_TX_RETENTION;
- pub use self::live_tx::LiveTransactionTracker;
- pub use connection::Connection;
- pub use interest::PeerKey;
-@@ -790,8 +792,6 @@ impl Ring {
-         connection_manager: ConnectionManager,
-         task_monitor: &crate::node::background_task_monitor::BackgroundTaskMonitor,
-     ) -> anyhow::Result<Arc<Self>> {
--        let live_tx_tracker = LiveTransactionTracker::new();
--
-         let max_hops_to_live = if let Some(v) = config.max_hops_to_live {
-             v
-         } else {
-@@ -858,6 +858,9 @@ impl Ring {
-         };
-         let time_source: Arc<dyn crate::util::time_source::TimeSource + Send + Sync> =
-             Arc::new(InstantTimeSrc::new());
-+        // Same clock as the ring, so the tracker's retention sweep (#4565)
-+        // ages entries on the virtual time the direct simulation runner moves.
-+        let live_tx_tracker = LiveTransactionTracker::with_time_source(time_source.clone());
-         // Read before `connection_manager` is moved into the literal.
-         // The UPDATE limiter's per-sender budget is keyed by the
-         // immediate upstream hop, so its map is sized from this node's
-@@ -2388,6 +2391,12 @@ impl Ring {
-             // Contracts with a downstream subscriber that are not in the
-             // hosting cache (admit-before-register falsifier): should read 0.
-             snapshot.in_use_unhosted_contracts = Some(ring.in_use_unhosted_count());
-+            // Live transaction tracker size and its retention-sweep total
-+            // (#4565). Hand-mirrored in event_kind_to_json; pinned by
-+            // router_snapshot_json_includes_live_tx_tracker_gauges.
-+            snapshot.live_tx_tracked_transactions =
-+                Some(ring.live_tx_tracker.tracked_transaction_count() as u64);
-+            snapshot.live_tx_swept_total = Some(ring.live_tx_tracker.swept_transactions_total());
-             let [overload, cannot_host, evicted] = ring.subscribe_unadmitted_totals();
-             snapshot.subscribe_unadmitted_overload_total = Some(overload);
-             snapshot.subscribe_unadmitted_cannot_host_total = Some(cannot_host);
-```
-
-**File**: `crates/core/src/ring/live_tx.rs` (modified, +303/-18)
-```diff
-@@ -1,12 +1,51 @@
- use crate::message::Transaction;
- use dashmap::DashMap;
- use parking_lot::Mutex;
--use std::collections::HashMap;
-+use std::collections::{BTreeMap, HashMap};
- use std::net::SocketAddr;
- use std::sync::Arc;
-+use std::sync::atomic::{AtomicU64, Ordering};
- use std::time::Duration;
- use tokio::time::Instant;
- 
-+use crate::util::time_source::DynTimeSource;
-+
-+/// How long a transaction stays tracked against a peer after its most recent
-+/// registration there, if neither completion nor a disconnect removes it
-+/// first (#4565).
-+///
-+/// Every outbound message registers its transaction, but only some
-+/// transactions reach `remove_finished_transaction`: relayed UPDATE
-+/// broadcasts, the `Transaction::NULL` that gossip and control messages
-+/// carry, and CONNECTs whose driver ended elsewhere never do. Before this
-+/// sweep they stayed until the peer disconnected, which on a long-lived
-+/// connection is never.
-+///
-+/// Ten minutes is twice the `UNDER_PROGRESS_TTL_MULTIPLIER * OPERATION_TTL`
-+/// (5 minute) cutoff after which the GC task
-+/// stops waiting for an op still in `under_progress`, so no driver that is
-+/// still allowed to run loses its entry while it keeps sending.
-+pub(crate) const LIVE_TX_RETENTION: Duration =
-+    Duration::from_secs(10 * crate::config::OPERATION_TTL.as_secs());
-+
-+// A swept entry is no longer returned as orphaned when its peer disconnects,
-+// so the retention must outlast every driver still allowed to wait on a peer.
-+const _: () = assert!(
-+    LIVE_TX_RETENTION.as_secs()
-+        >= 2 * crate::config::UNDER_PROGRESS_TTL_MULTIPLIER
-+            * crate::config::OPERATION_TTL.as_secs(),
-+    "LIVE_TX_RETENTION must stay at least twice the under_progress GC cutoff"
-+);
-+
-+/// After a sweep, a map whose table holds more than this many slots per
-+/// entry is shrunk, so a burst does not pin its peak table size for the
-+/// life of the process.
-+const SHRINK_CAPACITY_FACTOR: usize = 4;
-+
-+/// Tables at or below this capacity are never shrunk: rehashing a small
-+/// table every sweep would cost more than the memory it frees.
-+const SHRINK_MIN_CAPACITY: usize = 1024;
-+
- /// Retention period for one generation of local transaction start timestamps.
- ///
- /// Two generations are kept (`current` + `previous`), so an entry survives for
-@@ -181,20 +220,45 @@ impl Drop for TxStartPin {
- ///
- /// Maintains a reverse index (tx -> peer) for O(1) transaction removal instead of
- /// O(n) full-map iteration. This significantly reduces lock contention under load.
-+///
-+/// Every entry in both maps carries the time of its most recent registration,
-+/// and three paths remove it:
-+/// 1. `remove_finished_transaction` when the transaction completes;
-+/// 2. `prune_transactions_from_peer` when the peer disconnects;
-+/// 3. `sweep_expired`, run by the OpManager GC task once a minute, for any
-+///    entry not registered again within [`LIVE_TX_RETENTION`] (#4565).
-+///
-+/// Registering again restamps an entry, so an entry outlives the retention
-+/// only while its transaction keeps sending to that peer. That is bounded by
-+/// the transaction's driver, which ends on its own `OPERATION_TTL`, except
-+/// for `Transaction::NULL`, which gossip renews indefinitely. That entry is
-+/// one per peer (the maps dedupe) and is bounded only by the connection
-+/// closing, so it inherits the open-ended connection gap (#5922).
- #[derive(Clone)]
- pub struct LiveTransactionTracker {
--    tx_per_peer: Arc<DashMap<SocketAddr, Vec<Transaction>>>,
--    /// Reverse index: Transaction -> SocketAddr for O(1) lookup during removal.
--    /// Without this, remove_finished_transaction would need to iterate all peers.
--    peer_for_tx: Arc<DashMap<Transaction, SocketAddr>>,
-+    /// Transactions registered against each peer, with the time of their most
-+    /// recent registration there. A map rather than a list, so a transaction
-+    /// that sends several messages to one peer holds one entry.
-+    tx_per_peer: Arc<DashMap<SocketAddr, BTreeMap<Transaction, Instant>>>,
-+    /// Reverse index: Transaction -> (SocketAddr, registered at) for O(1)
-+    /// lookup during removal. Without this, remove_finished_transaction would
-+    /// need to iterate all peers.
-+    peer_for_tx: Arc<DashMap<Transaction, (SocketAddr, Instant)>>,
-+    /// Clock that stamps registrations and drives `sweep_expired`.
-+    time_source: DynTimeSource,
-+    /// Entries removed by `sweep_expired` since start, across both maps
-+    /// (reverse-index entries only, so one per transaction). A rising value
-+    /// means transactions are being sent without ever completing.
-+    swept_total: Arc<AtomicU64>,
-     /// CONNECT transactions this node *initiated itself* via `Ring::acquire_new`
-     /// (i.e. genuine connection-acquisition attempts), as opposed to CONNECTs it
-     /// is merely relaying for other peers.
-     ///
-     /// `connection_maintenance` throttles concurrent acquisition attempts on
-     /// this count. It must NOT include
-```
-
-**File**: `crates/core/src/router.rs` (modified, +10/-0)
-```diff
-@@ -762,6 +762,14 @@ pub(crate) struct RouterSnapshotInfo {
-     /// hosts, so this should read 0. Per-node current gauge, populated by
-     /// `Ring` on the snapshot cadence.
-     pub in_use_unhosted_contracts: Option<u64>,
-+    /// Transactions held by the live transaction tracker (its reverse
-+    /// index). Every outbound message registers one; completion, a peer
-+    /// disconnect, or the retention sweep removes it. Per-node current
-+    /// gauge, populated by `Ring` on the snapshot cadence (#4565).
-+    pub live_tx_tracked_transactions: Option<u64>,
-+    /// Transactions the live tracker's retention sweep has dropped since
-+    /// start: ones sent but never completed. Cumulative counter (#4565).
-+    pub live_tx_swept_total: Option<u64>,
-     /// Relayed SUBSCRIBEs that registered no downstream subscriber, by cause,
-     /// at most one per request: the contract-handler lane was overloaded, the
-     /// node could not host the contract (state or code missing or
-@@ -4310,6 +4318,8 @@ impl Router {
-             notifications_no_local_subscriber: None,
-             phantom_in_use_contracts: None,
-             in_use_unhosted_contracts: None,
-+            live_tx_tracked_transactions: None,
-+            live_tx_swept_total: None,
-             subscribe_unadmitted_overload_total: None,
-             subscribe_unadmitted_cannot_host_total: None,
-             subscribe_unadmitted_evicted_total: None,
-```
-
-**File**: `crates/core/src/tracing/telemetry.rs` (modified, +26/-0)
-```diff
-@@ -4750,6 +4750,17 @@ fn event_kind_to_json(kind: &EventKind) -> serde_json::Value {
-                     "in_use_unhosted_contracts".to_string(),
-                     serde_json::json!(snapshot.in_use_unhosted_contracts),
-                 );
-+                // Live transaction tracker size and retention-sweep total
-+                // (#4565). Hand-mirrored; pinned by
-+                // `router_snapshot_json_includes_live_tx_tracker_gauges`.
-+                obj.insert(
-+                    "live_tx_tracked_transactions".to_string(),
-+                    serde_json::json!(snapshot.live_tx_tracked_transactions),
-+                );
-+                obj.insert(
-+                    "live_tx_swept_total".to_string(),
-+                    serde_json::json!(snapshot.live_tx_swept_total),
-+                );
-                 // Relayed SUBSCRIBEs that registered no downstream subscriber,
-                 // by cause. Hand-mirrored; pinned by
-                 // `router_snapshot_json_includes_subscribe_unadmitted_counters`.
-@@ -6233,6 +6244,21 @@ mod tests {
-         );
+ // Re-exports for the `update` command and other callers outside this module.
+@@ -586,11 +586,9 @@ pub use linux::generate_system_service_file;
+ #[cfg(target_os = "linux")]
+ pub use linux::generate_user_service_file;
+ #[cfg(target_os = "linux")]
+-pub use linux::stop_and_remove_service;
+-#[cfg(target_os = "linux")]
+ pub(crate) use linux::{
+     SYSTEM_UNIT_FILE_MODE, copy_regular_file_nofollow, ensure_regular_file_readable_for_euid,
+-    system_service_user_account, use_system_mode, write_regular_file_nofollow,
++    resolve_and_remove_service, write_regular_file_nofollow,
+ };
+ #[cfg(all(test, target_os = "linux"))]
+ pub(crate) use linux::{
+@@ -3987,6 +3985,38 @@ echo "RC=$?"
+         }
      }
  
-+    /// Pin: the live transaction tracker gauges must reach the hand-mirrored
-+    /// body, or tracker growth (#4565) is invisible centrally.
++    /// Pins which home a Linux purge targets once the uninstall target is
++    /// resolved. The resolve-before-remove wiring that feeds it is covered by
++    /// `resolve_and_remove_service_decides_before_removing_unit` in
++    /// `service/linux.rs`.
++    #[cfg(target_os = "linux")]
 +    #[test]
-+    fn router_snapshot_json_includes_live_tx_tracker_gauges() {
-+        use arbitrary::{Arbitrary, Unstructured};
-+        let mut u = Unstructured::new(&[0u8; 4096]);
-+        let mut info = crate::router::RouterSnapshotInfo::arbitrary(&mut u)
-+            .expect("construct RouterSnapshotInfo for test");
-+        info.live_tx_tracked_transactions = Some(11);
-+        info.live_tx_swept_total = Some(13);
-+        let json = event_kind_to_json(&EventKind::RouterSnapshot(Box::new(info)));
-+        assert_eq!(json["live_tx_tracked_transactions"], 11);
-+        assert_eq!(json["live_tx_swept_total"], 13);
++    fn test_linux_purge_home_prefers_service_user_home_in_system_mode() {
++        let alice = PathBuf::from("/home/alice");
++        let bob = PathBuf::from("/home/bob");
++
++        // System mode with the unit's service user: that user's home wins,
++        // even over SUDO_USER (the unit's `User=` is what the node ran as).
++        assert_eq!(
++            linux_purge_home(true, Some(&alice), || Some(bob.clone())),
++            Some(alice.clone()),
++        );
++        // System mode, unit gave no user: fall back to SUDO_USER's home.
++        assert_eq!(
++            linux_purge_home(true, None, || Some(bob.clone())),
++            Some(bob.clone()),
++        );
++        // System mode with nothing resolvable: invoking user's ProjectDirs.
++        assert_eq!(linux_purge_home(true, None, || None), None);
++        // User mode never redirects, and never consults SUDO_USER.
++        assert_eq!(
++            linux_purge_home(false, Some(&alice), || panic!(
++                "user-mode purge must not resolve SUDO_USER"
++            )),
++            None,
++        );
 +    }
 +
-     /// Pin: the unadmitted-subscribe counters must reach the hand-mirrored OTLP
-     /// body, so field data shows how often honest subscribes hit each cause.
+     // ── Wrapper backoff state machine tests ──
+ 
      #[test]
 ```
 
+**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +168/-19)
+```diff
+@@ -2010,7 +2010,7 @@ WantedBy=multi-user.target
+ /// Stop, disable, and remove the Freenet service file. Does not purge data.
+ /// Returns true if a service was found and removed.
+ #[cfg(target_os = "linux")]
+-pub fn stop_and_remove_service(system: bool) -> Result<bool> {
++fn stop_and_remove_service(system: bool) -> Result<bool> {
+     use std::fs;
+ 
+     let system_mode = use_system_mode(system);
+@@ -2085,29 +2085,87 @@ pub(crate) fn system_service_user_account() -> Option<(u32, u32, std::path::Path
+     lookup_passwd_entry(&username)
+ }
+ 
++/// What a Linux uninstall acts on, decided while the unit file still existed.
++///
++/// Both auto-detection (`use_system_mode`) and the service user (`User=` in
++/// the system unit) are read from the unit file, which removal deletes. A
++/// caller that re-derives either after removal sees user mode and purges the
++/// invoking user's directories, root's under `sudo`, instead of the service
++/// user's. Get one only from [`resolve_and_remove_service`], which fixes that
++/// order.
++#[cfg(target_os = "linux")]
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(crate) struct UninstallTarget {
++    pub(crate) system_mode: bool,
++    pub(crate) system_account: Option<(u32, u32, std::path::PathBuf)>,
++}
++
++#[cfg(target_os = "linux")]
++impl UninstallTarget {
++    /// Home whose XDG dirs a purge must remove, or `None` for the invoking
++    /// user's own `ProjectDirs`. See `purge::linux_purge_home`.
++    pub(crate) fn purge_home(&self) -> Option<std::path::PathBuf> {
++        super::purge::linux_purge_home(
++            self.system_mode,
++            self.system_account
++                .as_ref()
++                .map(|(_, _, home)| home.as_path()),
++            || {
++                std::env::var("SUDO_USER")
++                    .ok()
++                    .map(|u| home_dir_for_user(&u))
++            },
++        )
++    }
++}
++
++/// Resolve the [`UninstallTarget`], then stop and remove the service. Returns
++/// the target and whether a service was removed.
++#[cfg(target_os = "linux")]
++pub(crate) fn resolve_and_remove_service(system: bool) -> Result<(UninstallTarget, bool)> {
++    resolve_and_remove_service_with(
++        system,
++        use_system_mode,
++        system_service_user_account,
++        stop_and_remove_service,
++    )
++}
++
++/// [`resolve_and_remove_service`] with its unit-file reads and the removal
++/// injected, so the resolve-before-remove order is testable.
++#[cfg(target_os = "linux")]
++fn resolve_and_remove_service_with(
++    system: bool,
++    detect_system_mode: impl FnOnce(bool) -> bool,
++    service_account: impl FnOnce() -> Option<(u32, u32, std::path::PathBuf)>,
++    remove_service: impl FnOnce(bool) -> Result<bool>,
++) -> Result<(UninstallTarget, bool)> {
++    let system_mode = detect_system_mode(system);
++    let system_account = if system_mode { service_account() } else { None };
++    let removed = remove_service(system)?;
++    Ok((
++        UninstallTarget {
++            system_mode,
++            system_account,
++        },
++        removed,
++    ))
++}
++
+ #[cfg(target_os = "linux")]
+ pub(super) fn uninstall_service(system: bool, purge: bool, keep_data: bool) -> Result<()> {
+-    // Decided before removal: afterwards the unit file is gone, so neither
+-    // auto-detection nor reading `User=` from the system unit would work.
+-    let user_mode = !use_system_mode(system);
+-    let system_account = if user_mode {
+-        None
+-    } else {
+-        system_service_user_account()
+-    };
+-    stop_and_remove_service(system)?;
++    let (target, _removed) = resolve_and_remove_service(system)?;
+ 
+     println!("Freenet service uninstalled.");
+ 
+-    if user_mode {
++    if !target.system_mode {
+         super::super::url_handler::unregister_for_uninstall();
+-    } else if let Some((uid, gid, home)) = system_account {
+-        super::super::url_handler::unregister_for_system_uninstall(uid, gid, &home);
++    } else if let Some((uid, gid, home)) = &target.system_account {
++        super::super::url_handler::unregister_for_system_uninstall(*uid, *gid, home);
+     }
+ 
+     if super::purge::should_purge(purge, keep_data)? {
+-        let system_mode = use_system_mode(system);
+-        super::purge::purge_data_dirs(system_mode)?;
++        super::purge::purge_data_dirs(target.purge_home().as_deref())?;
+         println!("All Freenet data, config, and logs removed.");
+     }
+ 
+@@ -2175,11 +2233,102 @@ pub(super) fn service_logs(error_only: bool) -> Result<()> {
+ #[cfg(all(test, target_os = "linux"))]
+ mod tests {
+     use super::{
+-        LingerAction, generate_system_service_file, generate_system_service_file_with_memory_max,
+-        generate_user_service_file, generate_user_service_file_with_memory_max, linger_action,
+-        parse_mem_total_bytes, parse_unit_user, resolve_system_service_username, unit_memory_max,
++        LingerAction, UninstallTarget, generate_system_service_file,
++        generate_system_service_file_with_memory_max, generate_user_service_file,
++
+```
+
+**File**: `crates/core/src/bin/commands/service/macos.rs` (modified, +1/-1)
+```diff
+@@ -611,7 +611,7 @@ pub(super) fn uninstall_service(system: bool, purge: bool, keep_data: bool) -> R
+     println!("Freenet service uninstalled.");
+ 
+     if super::purge::should_purge(purge, keep_data)? {
+-        super::purge::purge_data_dirs(false)?;
++        super::purge::purge_data_dirs(None)?;
+         println!("All Freenet data, config, and logs removed.");
+     }
+ 
+```
+
+**File**: `crates/core/src/bin/commands/service/purge.rs` (modified, +28/-21)
+```diff
+@@ -3,8 +3,6 @@ use directories::ProjectDirs;
+ use freenet::tracing::tracer::get_log_dir;
+ use std::path::{Path, PathBuf};
+ 
+-#[cfg(target_os = "linux")]
+-use super::linux::home_dir_for_user;
+ #[cfg(unix)]
+ use super::wrapper::log_wrapper_event;
+ 
+@@ -249,32 +247,22 @@ pub(super) fn remove_dir_if_empty(path: &Path) {
+ }
+ 
+ /// Public wrapper for use by the `uninstall` command.
+-pub fn purge_data(system_mode: bool) -> Result<()> {
+-    purge_data_dirs(system_mode)
++pub fn purge_data(home_override: Option<&Path>) -> Result<()> {
++    purge_data_dirs(home_override)
+ }
+ 
+ /// Remove Freenet data, config, cache, and log directories.
+ ///
+-/// When `system_mode` is true on Linux, resolves directories for the service
+-/// user (via SUDO_USER) rather than root's home directory.
+-pub(super) fn purge_data_dirs(#[allow(unused_variables)] system_mode: bool) -> Result<()> {
+-    // On Linux with --system, the service runs as the SUDO_USER, not root.
+-    // We need to resolve that user's directories, not root's.
+-    #[cfg(target_os = "linux")]
+-    let home_override: Option<std::path::PathBuf> = if system_mode {
+-        std::env::var("SUDO_USER")
+-            .ok()
+-            .map(|u| home_dir_for_user(&u))
+-    } else {
+-        None
+-    };
+-    #[cfg(not(target_os = "linux"))]
+-    let home_override: Option<std::path::PathBuf> = None;
+-
++/// `home_override` is the Linux system-service user's home, whose XDG dirs are
++/// removed instead of the invoking user's (root's, under `sudo`). Linux callers
++/// get it from `UninstallTarget::purge_home`, resolved before the unit file was
++/// removed; `None` (always, off Linux) purges the invoking user's
++/// `ProjectDirs`.
++pub(super) fn purge_data_dirs(home_override: Option<&Path>) -> Result<()> {
+     // If we have a home override (system mode on Linux), purge the service
+     // user's XDG dirs via the manually-constructed paths. Otherwise use
+     // ProjectDirs, which resolves from the current user.
+-    if let Some(ref home) = home_override {
++    if let Some(home) = home_override {
+         for (label, dir) in linux_system_purge_dirs(home) {
+             remove_if_exists(label, &dir)?;
+         }
+@@ -286,6 +274,25 @@ pub(super) fn purge_data_dirs(#[allow(unused_variables)] system_mode: bool) -> R
+     Ok(())
+ }
+ 
++/// Home directory whose XDG dirs a Linux purge must target, or `None` to purge
++/// the invoking user's own `ProjectDirs`. In system mode the service user's
++/// home from the unit wins, then the `SUDO_USER` fallback. Known gap, unchanged
++/// by the #6852 fix: a unit with `User=root` (rejected as a service user) or no
++/// `User=` line also falls back to `SUDO_USER`, although such a node ran as
++/// root and kept its data under `/root`. Pure so the
++/// decision is testable without touching process env or a real unit file.
++#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
++pub(super) fn linux_purge_home(
++    system_mode: bool,
++    service_home: Option<&Path>,
++    sudo_user_home: impl FnOnce() -> Option<PathBuf>,
++) -> Option<PathBuf> {
++    if !system_mode {
++        return None;
++    }
++    service_home.map(Path::to_path_buf).or_else(sudo_user_home)
++}
++
+ /// XDG leaf directories that `--system` mode must purge for the service user.
+ ///
+ /// These MUST match the paths the running node actually creates. On Linux the
+```
+
+**File**: `crates/core/src/bin/commands/service/windows.rs` (modified, +1/-1)
+```diff
+@@ -125,7 +125,7 @@ pub(super) fn uninstall_service(system: bool, purge: bool, keep_data: bool) -> R
+     super::super::url_handler::unregister_for_uninstall();
+ 
+     if super::purge::should_purge(purge, keep_data)? {
+-        super::purge::purge_data_dirs(false)?;
++        super::purge::purge_data_dirs(None)?;
+         println!("All Freenet data, config, and logs removed.");
+     }
+ 
+```
+
+**File**: `crates/core/src/bin/commands/uninstall.rs` (modified, +19/-19)
+```diff
+@@ -20,37 +20,37 @@ pub struct UninstallCommand {
+ impl UninstallCommand {
+     pub fn run(&self) -> Result<()> {
+         // Step 1: Uninstall the service if installed (reuses service.rs logic).
+-        // Resolve system mode and the service user BEFORE deleting the unit
+-        // file so both `freenet uninstall --system` and auto-detected
+-        // `sudo freenet uninstall` clean up the service user's `freenet://`
+-        // handler cleanly instead of touching `/root`.
++        // On Linux the target (system mode, service user) is resolved BEFORE
++        // the unit file is deleted (auto-detection reads it), so both
++        // `freenet uninstall --system` and auto-detected `sudo freenet
++        // uninstall` clean up the service user's `freenet://` handler, and
++        // purge (step 2) the service user's data, instead of touching `/root`.
+         #[cfg(target_os = "linux")]
+-        let system_mode = super::service::use_system_mode(self.system);
++        let (target, service_removed) = super::service::resolve_and_remove_service(self.system)?;
+         #[cfg(not(target_os = "linux"))]
+-        let system_mode = self.system;
+-        #[cfg(target_os = "linux")]
+-        let system_account = if system_mode {
+-            super::service::system_service_user_account()
+-        } else {
+-            None
+-        };
+         let service_removed = super::service::stop_and_remove_service(self.system)?;
+         if service_removed {
+             println!("Freenet service removed.");
+         }
+-        if !system_mode {
++        #[cfg(target_os = "linux")]
++        if !target.system_mode {
++            super::url_handler::unregister_for_uninstall();
++        } else if let Some((uid, gid, home)) = &target.system_account {
++            super::url_handler::unregister_for_system_uninstall(*uid, *gid, home);
++        }
++        #[cfg(not(target_os = "linux"))]
++        if !self.system {
+             super::url_handler::unregister_for_uninstall();
+-        } else {
+-            #[cfg(target_os = "linux")]
+-            if let Some((uid, gid, home)) = system_account {
+-                super::url_handler::unregister_for_system_uninstall(uid, gid, &home);
+-            }
+         }
+ 
+         // Step 2: Determine whether to purge data
+         let do_purge = super::service::should_purge(self.purge, self.keep_data)?;
+         if do_purge {
+-            super::service::purge_data(self.system)?;
++            #[cfg(target_os = "linux")]
++            let home_override = target.purge_home();
++            #[cfg(not(target_os = "linux"))]
++            let home_override: Option<std::path::PathBuf> = None;
++            super::service::purge_data(home_override.as_deref())?;
+             println!("All Freenet data, config, and logs removed.");
+         }
+ 
+```
+
 #### Recent Merged Pull Requests:
+- **PR #6855** (2026-12-19): test: run the tight-data-cap compile_worker test on one compile thread (@sanity)
+- **PR #6853** (2026-12-19): test: check the UDP one-address saturation test reached saturation (@sanity)
+- **PR #6852** (2026-12-19): fix(uninstall): purge the service user's data on sudo uninstall without --system (@sanity)
 - **PR #6850** (2026-12-19): fix: explain missing systemd in install.sh instead of failing (@sanity)
 - **PR #6849** (2026-12-19): fix: sweep live transaction tracker entries that never complete (@sanity)
 - **PR #6845** (2026-12-18): docs: document manual gw3 rollback on lyra in RELEASING.md (@sanity)
-- **PR #6844** (2026-12-18): fix: stop Tier-0 admission-read churn treadmill at count cap (@sanity)
-- **PR #6843** (2026-12-17): feat: accept base58 gateway public keys alongside hex (@sanity)
-- **PR #6842** (2026-12-18): fix: fail fast on dual-stack API port conflicts, speed up install.ps1, and fix degraded dashboard labels (@sanity)
 
 ---
 
@@ -2358,47 +2151,56 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. explain missing systemd in install.sh instead of failing
+## X. uninstall): purge the service user's data on sudo uninstall without --system
 
 **RULE**:
-When implementing operations in `scripts/install.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/bin/commands/service.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7463da92`: explain missing systemd in install.sh instead of failing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3953b511`: uninstall): purge the service user's data on sudo uninstall without --system. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/install.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/service.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# explicitly opt out, or on a Linux system that does not run systemd (Void,
-# Alpine, Devuan and others). The service setup supports only systemd there,
-# so the installer skips the service, names the init system it detected, and
-# prints how to run the node by hand (#5125).
-# True if systemd is the running init system AND systemctl is available.
-#   $1 = filesystem root (optional; tests pass a fake tree)
-# `/run/systemd/system` is the marker sd_booted(3) checks: it exists only when
-# systemd booted the machine. systemctl alone is not enough - a container, or a
-# Devuan box with the package installed, can have it without systemd as PID 1.
-# `freenet service install` supports only systemd on Linux (#5125), so
-# without both of these it can only fail.
-systemd_running() {
-    has_cmd systemctl && [ -d "${1:-}/run/systemd/system" ]
-}
+pub fn purge_data(home_override: Option<&std::path::Path>) -> Result<()> {
+    purge::purge_data(home_override)
+    resolve_and_remove_service, write_regular_file_nofollow,
+    /// Pins which home a Linux purge targets once the uninstall target is
+    /// resolved. The resolve-before-remove wiring that feeds it is covered by
+    /// `resolve_and_remove_service_decides_before_removing_unit` in
+    /// `service/linux.rs`.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn test_linux_purge_home_prefers_service_user_home_in_system_mode() {
+        let alice = PathBuf::from("/home/alice");
+        let bob = PathBuf::from("/home/bob");
 
-# Best-effort name of the running init system, shown to the user when systemd
-# is missing so the message (and any bug report) says what they actually run.
-#   $1 = filesystem root (optional; tests pass a fake tree)
-# Echoes systemd, runit, openrc, s6, dinit, sysvinit, or unknown. Only paths
-# are probed, never commands, so nothing here can print to stdou
+        // System mode with the unit's service user: that user's home wins,
+        // even over SUDO_USER (the unit's `User=` is what the node ran as).
+        assert_eq!(
+            linux_purge_home(true, Some(&alice), || Some(bob.clone())),
+            Some(alice.clone()),
+        );
+        // System mode, unit gave no user: fall back to SUDO_USER's home.
+        assert_eq!(
+            linux_purge_home(true, None, || Some(bob.clone())),
+            Some(bob.clone()),
+        );
+        // System mode with nothing resolvable: invoking user's ProjectD
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# explicitly opt out.
+pub fn purge_data(system_mode: bool) -> Result<()> {
+    purge::purge_data(system_mode)
+pub use linux::stop_and_remove_service;
+#[cfg(target_os = "linux")]
+    system_service_user_account, use_system_mode, write_regular_file_nofollow,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7463da92` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3953b511` are properly handled with clean fallback behavior.

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T21:47:04.027Z",
+  "updated_at": "2026-12-19T22:30:09.746Z",
   "statistics": {
-    "total_nodes": 1114,
+    "total_nodes": 1115,
     "total_edges": 389,
     "domain_distribution": {
-      "D": 538,
+      "D": 539,
       "M": 1,
       "H": 292,
       "J": 39,
@@ -24825,6 +24825,28 @@
       ],
       "created_at": "2026-12-19T21:47:04.027Z",
       "updated_at": "2026-12-19T21:47:04.027Z"
+    },
+    "DOM-D-910B6334": {
+      "id": "DOM-D-910B6334",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): envoyproxy/envoy",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  \n> **Source**: github ([https://github.com/envoyprox -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  \n> **Source**: github ([https://github.com/envoyprox",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://envoyproxy-envoy/envoyproxy-envoy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T22:29:31.324Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (envoyproxy-envoy)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-19T22:30:09.746Z",
+      "updated_at": "2026-12-19T22:30:09.746Z"
     }
   },
   "edges": [

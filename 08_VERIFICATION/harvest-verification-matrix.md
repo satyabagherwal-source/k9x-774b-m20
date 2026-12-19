@@ -20458,3 +20458,8 @@
 | `CYCLE-20261219-6AT0` | `2026-12-19T22:14:52.980Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15049` | Yes (`6ac2b261...`) |
 | `CYCLE-20261219-6BX6` | `2026-12-19T22:14:54.426Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15050` | Yes (`2b5190e8...`) |
 | `CYCLE-20261219-6G4T` | `2026-12-19T22:14:59.885Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15051` | Yes (`654f5082...`) |
+| `CYCLE-20261219-OOSE` | `2026-12-19T22:29:10.910Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md` | Yes (`734215fc...`) |
+| `CYCLE-20261219-OUYL` | `2026-12-19T22:29:18.909Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15052` | Yes (`29cf45d4...`) |
+| `CYCLE-20261219-OX3F` | `2026-12-19T22:29:21.675Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md` | Yes (`d491df0e...`) |
+| `CYCLE-20261219-OYHV` | `2026-12-19T22:29:23.491Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15053` | Yes (`d7bb3e00...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T22:30:09.754Z` | `envoyproxy-envoy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-910B6334` [Domain D] | Yes (`f97e545d...`) |

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-K0U1",
-    "timestamp": "2026-12-18T02:06:09.721Z",
-    "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
-    "contentHash": "7bd2812f4190fb69fa9d3085b5ef0b08965bd6aaae9cbf8bd5c1b5641bd7e715",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-KAI0",
-    "timestamp": "2026-12-18T02:06:22.248Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "83bd8b760b9bd40fc65b4c7e7dbd326c78eba633722bfa041b01404464c06266",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-2QMF",
-    "timestamp": "2026-12-18T02:20:42.951Z",
-    "repository": "ai-sage/GigaAM-v4",
-    "learningId": "learn-huggingface-ai-sage-gigaam-v4",
-    "contentHash": "eaa5039b3b386ce1fde31412526f0b1141f4111305eec2f92845a40d956ef1cc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-322E",
-    "timestamp": "2026-12-18T02:20:57.782Z",
-    "repository": "datalevin/datalevin",
-    "learningId": "learn-github-datalevin-datalevin",
-    "contentHash": "79b85d0e793c4ebab144793dbcd82f858deafe516aa0e8eba2b47fc1e2552bd6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-RII6",
     "timestamp": "2026-12-18T02:39:58.830Z",
     "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
@@ -7490,6 +7430,66 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "654f508244ba7b183147db869e6b4bbc247f94dba498c6e1664a9fc815d12890",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-OOSE",
+    "timestamp": "2026-12-19T22:29:10.910Z",
+    "repository": "canberkkkkkk/ema-lightning",
+    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
+    "contentHash": "734215fce57d9deac210f9e23e4d65a21a05b9660bf581cbd91c3fc55796f211",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-OUYL",
+    "timestamp": "2026-12-19T22:29:18.909Z",
+    "repository": "laurent22/joplin",
+    "learningId": "learn-github-laurent22-joplin",
+    "contentHash": "29cf45d433de700229259e24643f3382a8a29d4fd7ca523f7e6e98693af4dd03",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-OX3F",
+    "timestamp": "2026-12-19T22:29:21.675Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "d491df0efa1b473864bf25b8479ce0d56eb90c6ca6254d29baf110b72367bd0e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-OYHV",
+    "timestamp": "2026-12-19T22:29:23.491Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "d7bb3e000f44931aec1ef61ea9293d291a139fd316dcb30e612df921bb27bdd4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
