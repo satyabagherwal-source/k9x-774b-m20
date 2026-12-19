@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-SEVQ",
-    "timestamp": "2026-12-18T03:08:40.406Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "dab01bc7b713d4fca1f48e228d6adde45452f2930af99b970a8a5eba074881ad",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-SJ5M",
     "timestamp": "2026-12-18T03:08:45.946Z",
     "repository": "StarRocks/starrocks",
@@ -7492,6 +7477,21 @@
     "contentHash": "7ad7c248bd51a737be5059e46daffaeb0da970c32583136d976d81c9f67b35b6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-RSW2",
+    "timestamp": "2026-12-19T23:27:35.426Z",
+    "repository": "Cactus-Compute/whistle",
+    "learningId": "learn-huggingface-cactus-compute-whistle",
+    "contentHash": "bdab65d7cc68cbd6213225ca7885164365c54118269e26b0f86d7e3c5e7cabca",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

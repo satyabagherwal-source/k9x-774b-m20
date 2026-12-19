@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T23:12:32.681Z",
-    "lastVerified": "2026-12-19T23:12:32.681Z",
+    "lastChecked": "2026-12-19T23:27:46.514Z",
+    "lastVerified": "2026-12-19T23:27:46.514Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T22:29:22.400Z",
+    "lastChecked": "2026-12-19T23:27:46.499Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T22:29:22.400Z"
+    "lastVerified": "2026-12-19T23:27:46.499Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -929,9 +929,9 @@
   "sudheerj-reactjs-interview-questions": {
     "name": "reactjs-interview-questions",
     "officialUrl": "https://github.com/sudheerj/reactjs-interview-questions",
-    "lastChecked": "2026-12-16T14:07:07.007Z",
+    "lastChecked": "2026-12-19T23:27:36.774Z",
     "revisionIdentifier": "55b7d491",
-    "lastVerified": "2026-12-16T14:07:07.007Z"
+    "lastVerified": "2026-12-19T23:27:36.774Z"
   },
   "devspace-sh-devspace": {
     "name": "devspace",
@@ -1627,9 +1627,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-19T16:58:52.183Z",
+    "lastChecked": "2026-12-19T23:27:41.560Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-19T16:58:52.183Z"
+    "lastVerified": "2026-12-19T23:27:41.560Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -2855,9 +2855,9 @@
   "asciinema-asciinema": {
     "name": "asciinema",
     "officialUrl": "https://github.com/asciinema/asciinema",
-    "lastChecked": "2026-12-18T05:52:46.092Z",
+    "lastChecked": "2026-12-19T23:27:31.577Z",
     "revisionIdentifier": "563c3a05",
-    "lastVerified": "2026-12-18T05:52:46.092Z"
+    "lastVerified": "2026-12-19T23:27:31.577Z"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
     "name": "unsloth/Qwen-Image-2.1-GGUF",
@@ -3882,9 +3882,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-18T17:04:37.718Z",
+    "lastChecked": "2026-12-19T23:27:43.980Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-18T17:04:37.718Z"
+    "lastVerified": "2026-12-19T23:27:43.980Z"
   },
   "timvisee-ffsend": {
     "name": "ffsend",
@@ -7465,9 +7465,9 @@
   "aquasecurity-trivy-operator": {
     "name": "trivy-operator",
     "officialUrl": "https://github.com/aquasecurity/trivy-operator",
-    "lastChecked": "2026-12-18T20:06:45.824Z",
+    "lastChecked": "2026-12-19T23:27:39.308Z",
     "revisionIdentifier": "afd392c9",
-    "lastVerified": "2026-12-18T20:06:45.824Z"
+    "lastVerified": "2026-12-19T23:27:39.308Z"
   },
   "open-source-legal-opencontracts": {
     "name": "OpenContracts",
@@ -7719,12 +7719,12 @@
     "officialUrl": "https://huggingface.co/Cactus-Compute/whistle",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T06:58:29.483Z",
-    "lastVerified": "2026-12-14T06:58:29.483Z",
+    "lastChecked": "2026-12-19T23:27:34.240Z",
+    "lastVerified": "2026-12-19T23:27:34.240Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-cactus-compute-whistle",
-    "contentHash": "218aba4a9204c2547cd883b42e89528f5080f7a89b37e67bdcc2ccfa21b17d17",
+    "contentHash": "bdab65d7cc68cbd6213225ca7885164365c54118269e26b0f86d7e3c5e7cabca",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

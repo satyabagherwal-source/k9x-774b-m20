@@ -20473,3 +20473,4 @@
 | `CYCLE-20261219-89GK` | `2026-12-19T23:12:23.780Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15058` | Yes (`72f233da...`) |
 | `CYCLE-20261219-8D1I` | `2026-12-19T23:12:28.422Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15059` | Yes (`7ad7c248...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T23:13:16.631Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3832627C` [Domain H] | Yes (`81a0ca0b...`) |
+| `CYCLE-20261219-RSW2` | `2026-12-19T23:27:35.426Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | Yes (`bdab65d7...`) |

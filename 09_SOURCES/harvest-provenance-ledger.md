@@ -20506,3 +20506,4 @@ Every entry in this ledger must capture:
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `20a2bfe4` | Multi-dimensional audit evidence | 2026-12-19T23:12:23.787Z |
 | `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `7f7d4b24` | Multi-dimensional audit evidence | 2026-12-19T23:12:28.429Z |
 | `learn-dom-h-3832627c` | `project://react-hook-form-react-hook-form` | `7f7d4b24` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-19T23:13:16.631Z |
+| `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-19T23:27:35.432Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T23:13:18.960Z",
+  "last_updated": "2026-12-19T23:27:51.966Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "88fa310ae40bcf07edc7769830d3fbe36cf61c335ae95e4ca1dfb9833e17e475",
+      "content_hash": "04718148152dbdf66ee6d2f1772595cc1e4d434207232b54316ad8e45e9e6e09",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T22:58:21.728Z"
+      "persisted_at": "2026-12-19T23:27:51.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -222745,9 +222745,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4bf878697505d0b28e14779b6b720fcaaee0591815866ada473c772d9912f69",
+      "content_hash": "8c8a725cd2d4da913cd1effbda7c899f1acbdbe6b78b8a2b4a59b53495fc828f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T05:52:53.050Z"
+      "persisted_at": "2026-12-19T23:27:49.110Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222757,9 +222757,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e7811fb20db3a6a4978574ca0f0ae686a9fcbb1e94927346194d49368bf0b45",
+      "content_hash": "90cf9c7dffc8e34390f5150fe36d52bdd729a4a1d49d383ac5ecb33e678351e2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T05:52:53.329Z"
+      "persisted_at": "2026-12-19T23:27:49.501Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -248148,7 +248148,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cactus-Compute/whistle",
       "source_version": "hf-cactus-compute-whistle",
-      "content_hash": "218aba4a9204c2547cd883b42e89528f5080f7a89b37e67bdcc2ccfa21b17d17",
+      "content_hash": "bdab65d7cc68cbd6213225ca7885164365c54118269e26b0f86d7e3c5e7cabca",
       "dossier_path": "07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md",
       "promoted_rules": [
@@ -248168,7 +248168,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T06:58:30.184Z",
+      "verified_at": "2026-12-19T23:27:34.959Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248185,9 +248185,9 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/whistle Core Invariants",
       "repository": "Cactus-Compute/whistle",
       "source_version": "hf-cactus-compute-whistle",
-      "content_hash": "90b881eca042c0e956cf4ba0993a4e8c5dd669d798d9c986a07e824eacc8b52f",
+      "content_hash": "766a30d50098b4e816d0ac58c63bbfcd6f3a0b352f0d27a0d4aa410bacd23280",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T06:58:31.133Z"
+      "persisted_at": "2026-12-19T23:27:35.968Z"
     },
     "learn-github-hashicorp-terraform": {
       "learning_id": "learn-github-hashicorp-terraform",
@@ -248340,9 +248340,9 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
       "repository": "hf-cactus-compute-whistle-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccdf13a9aeb8afb74cc909adeafa1102345f5d49d01023236126b02d41429e93",
+      "content_hash": "c9e6e584bfcd57cc7d0244a4ef9a0a97a2038e5b3e4047c8a1696ee104c13292",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T06:58:42.716Z"
+      "persisted_at": "2026-12-19T23:27:47.380Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants",
@@ -481780,13 +481780,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3FMZ-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-S33E-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb8a891ce97fb1f9b5e542df0547aa01479798d0c6dc628655edbacf03c6fdfe",
+      "content_hash": "2d9d69609caae3938a26c209913f574e8eb17f63c423c7a21724a84499448598",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T05:52:52.715Z"
+      "persisted_at": "2026-12-19T23:27:48.650Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -521192,13 +521192,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q74I-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-S50I-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c422e2765589a2f12ee38f03f0c48725aea4365fba45e3c48112d8f4d966ba22",
+      "content_hash": "2dcdeee26adb542a1012a8781d193be649c8afd127e470cb859587dfc78886dc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T22:58:20.947Z"
+      "persisted_at": "2026-12-19T23:27:51.139Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521208,9 +521208,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8736d1f9dc1e0382ac99ccebc77621ca47953b67db228bc7125c9bc0a992d2d",
+      "content_hash": "589f8fe5f3a4dd398a210174846e2f8cf6204c5bcb2c3a999ae0e3481a57222d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T22:58:21.321Z"
+      "persisted_at": "2026-12-19T23:27:51.566Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
