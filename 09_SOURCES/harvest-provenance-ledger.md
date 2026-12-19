@@ -20210,3 +20210,7 @@ Every entry in this ledger must capture:
 | `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `ad810073` | Multi-dimensional audit evidence | 2026-12-19T00:42:53.160Z |
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `99d56b48` | Multi-dimensional audit evidence | 2026-12-19T00:43:00.871Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `5f06cc17` | Multi-dimensional audit evidence | 2026-12-19T00:43:05.880Z |
+| `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-19T00:55:32.182Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `6b118f69` | Multi-dimensional audit evidence | 2026-12-19T00:55:38.119Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `d0bbaba8` | Multi-dimensional audit evidence | 2026-12-19T00:55:48.790Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `9981c301` | Multi-dimensional audit evidence | 2026-12-19T00:55:50.408Z |

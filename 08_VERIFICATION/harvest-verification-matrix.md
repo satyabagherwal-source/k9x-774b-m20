@@ -20177,3 +20177,7 @@
 | `CYCLE-20261219-0S4H` | `2026-12-19T00:42:53.153Z` | `medialab/xan` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14866` | Yes (`0fbda4c2...`) |
 | `CYCLE-20261219-0Y2O` | `2026-12-19T00:43:00.864Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14867` | Yes (`f761e881...`) |
 | `CYCLE-20261219-11XU` | `2026-12-19T00:43:05.874Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`010a70e6...`) |
+| `CYCLE-20261219-H1SG` | `2026-12-19T00:55:32.176Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`6cf3d085...`) |
+| `CYCLE-20261219-H6DE` | `2026-12-19T00:55:38.114Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14868` | Yes (`b6481d05...`) |
+| `CYCLE-20261219-HELS` | `2026-12-19T00:55:48.784Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14869` | Yes (`608f23f6...`) |
+| `CYCLE-20261219-HFUD` | `2026-12-19T00:55:50.389Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14870` | Yes (`0ba79b13...`) |

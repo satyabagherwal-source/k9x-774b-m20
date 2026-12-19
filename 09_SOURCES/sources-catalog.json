@@ -435,8 +435,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "54112606288e2e83640b5e52eb16b4e533760d7bd674a5c20cd27bb817aeb273",
-    "lastHarvestedAt": "2026-12-13T12:38:32.433Z",
+    "contentHash": "6cf3d0851caa5a7c4467f9c6f2b06b4d701fc90c6d688b302e7ed69c28b5e50f",
+    "lastHarvestedAt": "2026-12-19T00:55:32.182Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-orcarouter-orcasaq-2-27b": {
@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "d968e51e",
+    "sourceVersion": "9981c301",
     "license": "MIT",
-    "contentHash": "9034e4bfe6d88d9df56d6a7ef96b77006a1a7ea3360be2bab497161115c93276",
-    "lastHarvestedAt": "2026-12-18T23:03:30.676Z",
+    "contentHash": "0ba79b13e89de9c86cbf35d576717b30a84a396a55d65cbdb7c3b8dae2e18c1f",
+    "lastHarvestedAt": "2026-12-19T00:55:50.408Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "997d6bfc",
+    "sourceVersion": "d0bbaba8",
     "license": "Apache-2.0",
-    "contentHash": "b7d691a14441fe854f4c95150b268872767c093ad6bd6dbdc6adfe8efd0d5278",
-    "lastHarvestedAt": "2026-12-17T18:30:18.192Z",
+    "contentHash": "608f23f6073707af2fc5718c5768781123eab65630f1ee1498493a97f749461f",
+    "lastHarvestedAt": "2026-12-19T00:55:48.790Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "9599f7b2",
+    "sourceVersion": "6b118f69",
     "license": "NOASSERTION",
-    "contentHash": "411c7ea996190c1deb7a1cbec8005606fd47ad5a67362f3f6aa67857df3eae55",
-    "lastHarvestedAt": "2026-12-17T08:04:40.511Z",
+    "contentHash": "b6481d0564dde1642c6bc62fe8714786357c34963f72bead89b4b1c348127c3a",
+    "lastHarvestedAt": "2026-12-19T00:55:38.119Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {

@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T00:43:05.888Z",
-  "total_cycles_completed": 18971,
-  "total_learnings_persisted": 18971,
-  "total_rules_promoted": 16089,
+  "last_updated": "2026-12-19T00:55:50.415Z",
+  "total_cycles_completed": 18975,
+  "total_learnings_persisted": 18975,
+  "total_rules_promoted": 16092,
   "history": [
-    {
-      "timestamp": "2026-12-18T05:20:35.485Z",
-      "repository": "1jehuang/jcode",
-      "learningId": "learn-github-1jehuang-jcode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T05:31:06.314Z",
-      "repository": "Ekam/Libra-TTS",
-      "learningId": "learn-huggingface-ekam-libra-tts",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T05:31:21.238Z",
-      "repository": "weaviate/weaviate",
-      "learningId": "learn-github-weaviate-weaviate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T05:41:51.262Z",
-      "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
-      "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T05:41:54.149Z",
       "repository": "Orange-OpenSource/hurl",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-19T00:43:05.888Z",
       "repository": "arangodb/arangodb",
       "learningId": "learn-github-arangodb-arangodb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T00:55:32.198Z",
+      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T00:55:38.126Z",
+      "repository": "restatedev/restate",
+      "learningId": "learn-github-restatedev-restate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T00:55:48.798Z",
+      "repository": "trinodb/trino",
+      "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T00:55:50.415Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T00:43:16.556Z",
+  "last_updated": "2026-12-19T00:55:59.880Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T22:44:33.123Z",
@@ -758,7 +758,7 @@
       "staged_for_review": 1
     },
     "trinodb-trino-learnings.md": {
-      "processed_at": "2026-12-15T05:09:54.362Z",
+      "processed_at": "2026-12-19T00:55:57.885Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1273,8 +1273,8 @@
       "staged_for_review": 1
     },
     "restatedev-restate-learnings.md": {
-      "processed_at": "2026-12-17T08:07:22.780Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-19T00:55:54.756Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "dubzzz-fast-check-learnings.md": {
@@ -1953,7 +1953,7 @@
       "staged_for_review": 1
     },
     "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md": {
-      "processed_at": "2026-12-13T12:38:50.047Z",
+      "processed_at": "2026-12-19T00:55:57.012Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5063,7 +5063,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11991,
+  "total_dossiers_evaluated": 11994,
   "total_canonical_promoted": 1073,
-  "total_staged_for_review": 8857
+  "total_staged_for_review": 8859
 }

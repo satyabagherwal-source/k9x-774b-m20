@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T00:43:15.368Z",
+  "last_updated": "2026-12-19T00:55:58.827Z",
   "directives": [
     {
       "id": "CD-001",
@@ -165878,6 +165878,57 @@
       "source_repo": "nats-io-nats-server",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EFF795--fixed-prevent-double-interest-removal-w.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-HK2I",
+      "directive_title": "[TaskCenter] Export runtime worker busy time in release builds",
+      "source_repo": "restatedev-restate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HK2I-taskcenter-export-runtime-worker-busy-time-in-release-builds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HMCR",
+      "directive_title": "Add columnar to_base64 and to_base64url functions",
+      "source_repo": "trinodb-trino-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HMCR-add-columnar-to_base64-and-to_base64url-functions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HG6Y",
+      "directive_title": "report actions only after their tool call, and do not run fresh scripts",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "9981c301",
+      "staged_file": "11_INBOX/candidate-directives/CD-HG6Y-report-actions-only-after-their-tool-call-and-do-not-run-fresh-scripts.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-5E6C39",
+      "directive_title": "[TaskCenter] Export runtime worker busy time in release builds",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "restatedev-restate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5E6C39--taskcenter-export-runtime-worker-busy-t.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-4A773C",
+      "directive_title": "Add columnar to_base64 and to_base64url functions",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trinodb-trino",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4A773C-add-columnar-to-base64-and-to-base64url-.md",
       "staged_date": "2026-12-19"
     }
   ]

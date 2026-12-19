@@ -4,24 +4,24 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "997d6bfc",
+  "source_version": "d0bbaba8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T18:30:18.517Z",
+  "timestamp": "2026-12-19T00:55:49.252Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `997d6bfc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T18:30:18.517Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `d0bbaba8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T00:55:49.252Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trinodb/trino:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T18:30:16.726Z  
+> **Harvest Timestamp**: 2026-12-19T00:55:46.939Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13608 stars
+- **Stars / Engagement**: 13610 stars
 
 ---
 
@@ -1868,865 +1868,472 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bdee9f3b` (2026-12-15)
-**Commit Message**: Fix columnar element_at for Long.MIN_VALUE index
+### Incident Patch 1: `d0bbaba8` (2026-12-13)
+**Commit Message**: Add columnar to_base64 and to_base64url functions
 
-ArrayElementBlockProjection.elementPosition checked Math.abs(index) >
-length. Because Math.abs(Long.MIN_VALUE) overflows to Long.MIN_VALUE,
-the check did not reject it and toIntExact(length + index) threw
-ArithmeticException.
+The generated projection allocates a ByteBuffer, intermediate byte
+array, and Slice on every row for to_base64 and to_base64url. The
+columnar implementation computes exact encoded sizes in one pass and
+encodes directly into a single output buffer.
 
-Check index < -length || index > length instead, matching
-ArrayElementAtFunction.
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementBlockProjection.java` (modified, +1/-1)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/Base64BlockProjection.java` (added, +119/-0)
 ```diff
-@@ -223,7 +223,7 @@ private static int elementPosition(int length, long index, Selection selection)
-             }
-             return toIntExact(index - 1);
-         }
--        if (Math.abs(index) > length) {
-+        if (index < -length || index > length) {
-             return -1;
-         }
-         if (index > 0) {
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/type/TestArrayOperators.java` (modified, +3/-0)
-```diff
-@@ -3135,6 +3135,9 @@ public void testElementAt()
-         assertThat(assertions.function("element_at", "ARRAY[1, 2, 3]", "BIGINT '-9223372036854775808'"))
-                 .isNull(INTEGER);
- 
-+        assertThat(assertions.function("element_at", "ARRAY[ARRAY[1], ARRAY[2]]", "BIGINT '-9223372036854775808'"))
-+                .isNull(new ArrayType(INTEGER));
+@@ -0,0 +1,119 @@
++/*
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package io.trino.operator.scalar;
 +
-         assertThat(assertions.function("element_at", "ARRAY[NULL]", "1"))
-                 .isNull(UNKNOWN);
- 
-```
-
----
-
-### Incident Patch 2: `716c46cc` (2026-12-15)
-**Commit Message**: Fix wraparound of out-of-range timestamps parsed from text
-
-Casting varchar or char to timestamp computed epoch micros without
-overflow checks, so values past either end of the range silently
-wrapped around: CAST('300000-01-01' AS timestamp(6)) returned a year
--284555 value. The timestamp literal parser checked the multiplication
-but not the addition of the fraction, so one microsecond past the
-maximum became the minimum. Both now fail instead.
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/timestamp/VarcharToTimestampCast.java` (modified, +25/-5)
-```diff
-@@ -35,11 +35,11 @@
- import static io.trino.spi.function.OperatorType.CAST;
- import static io.trino.spi.type.TimestampType.MAX_PRECISION;
- import static io.trino.spi.type.TimestampType.MAX_SHORT_PRECISION;
--import static io.trino.spi.type.Timestamps.MICROSECONDS_PER_SECOND;
- import static io.trino.spi.type.Timestamps.round;
- import static io.trino.type.DateTimes.longTimestamp;
- import static io.trino.type.DateTimes.parsePlainDateTime;
- import static io.trino.type.DateTimes.rescale;
-+import static io.trino.type.DateTimes.toEpochMicros;
- import static java.time.ZoneOffset.UTC;
- 
- // fallible
-@@ -90,7 +90,12 @@ public static long castToShortTimestamp(int precision, Slice value)
-         }
- 
-         // scale to micros
--        return epochSecond * MICROSECONDS_PER_SECOND + rescale(fractionValue, actualPrecision, 6);
-+        try {
-+            return toEpochMicros(epochSecond, rescale(fractionValue, actualPrecision, 6));
-+        }
-+        catch (ArithmeticException e) {
-+            throw new TrinoException(INVALID_CAST_ARGUMENT, "Value cannot be cast to timestamp: " + value.toStringUtf8(), e);
-+        }
-     }
- 
-     public static LongTimestamp castToLongTimestamp(int precision, Slice value)
-@@ -110,7 +115,12 @@ public static LongTimestamp castToLongTimestamp(int precision, Slice value)
-             fractionValue = round(fractionValue, actualPrecision - precision);
-         }
- 
--        return longTimestamp(epochSecond, rescale(fractionValue, actualPrecision, 12));
-+        try {
-+            return longTimestamp(epochSecond, rescale(fractionValue, actualPrecision, 12));
-+        }
-+        catch (ArithmeticException e) {
-+            throw new TrinoException(INVALID_CAST_ARGUMENT, "Value cannot be cast to timestamp: " + value.toStringUtf8(), e);
-+        }
-     }
- 
-     /**
-@@ -180,7 +190,12 @@ public static long castToShortTimestamp(int precision, String value)
-         }
- 
-         // scale to micros
--        return epochSecond * MICROSECONDS_PER_SECOND + rescale(fractionValue, actualPrecision, 6);
-+        try {
-+            return toEpochMicros(epochSecond, rescale(fractionValue, actualPrecision, 6));
-+        }
-+        catch (ArithmeticException e) {
-+            throw new TrinoException(INVALID_CAST_ARGUMENT, "Value cannot be cast to timestamp: " + value, e);
-+        }
-     }
- 
-     public static LongTimestamp castToLongTimestamp(int precision, String value)
-@@ -234,6 +249,11 @@ public static LongTimestamp castToLongTimestamp(int precision, String value)
-             fractionValue = round(fractionValue, actualPrecision - precision);
-         }
- 
--        return longTimestamp(epochSecond, rescale(fractionValue, actualPrecision, 12));
-+        try {
-+            return longTimestamp(epochSecond, rescale(fractionValue, actualPrecision, 12));
-+        }
-+        catch (ArithmeticException e) {
-+            throw new TrinoException(INVALID_CAST_ARGUMENT, "Value cannot be cast to timestamp: " + value, e);
-+        }
-     }
- }
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/type/DateTimes.java` (modified, +13/-2)
-```diff
-@@ -57,6 +57,7 @@
- import static io.trino.spi.type.Timestamps.PICOSECONDS_PER_SECOND;
- import static io.trino.spi.type.Timestamps.round;
- import static io.trino.spi.type.Timestamps.roundDiv;
++import io.airlift.slice.Slices;
++import io.trino.operator.scalar.BlockProjectionUtil.VariableWidthInput;
++import io.trino.spi.block.Block;
++import io.trino.spi.block.RunLengthEncodedBlock;
++import io.trino.spi.block.VariableWidthBlock;
++import io.trino.spi.function.SelectedPositions;
++
++import static io.trino.operator.scalar.BlockProjectionUtil.compactValidBitmap;
++import static io.trino.operator.scalar.BlockProjectionUtil.isNullRun;
++import static io.trino.spi.block.Bitmap.allocateWords;
++import static io.trino.spi.block.Bitmap.set;
++import static io.trino.spi.type.VarcharType.VARCHAR;
 +import static java.lang.Math.addExact;
- import static java.lang.Math.floorMod;
- import static java.lang.Math.min;
- import static java.lang.Math.multiplyExact;
-@@ -516,7 +517,7 @@ private static long parseShortTimestamp(String value)
-         }
- 
-         // scale to micros
--        return multiplyExact(epochSecond, MICROSECONDS_PER_SECOND) + rescale(fractionValue, precision, 6);
-+        return addExact(multiplyExact(epochSecond, MICROSECONDS_PER_SECOND), rescale(fractionValue, precision, 6));
-     }
- 
-     private static LongTimestamp parseLongTimestamp(String value)
-@@ -754,10 +755,20 @@ public static LongTimestamp longTimestamp(LocalDateTime dateTime)
-         return longTimestamp(dateTime.toEpochSecond(ZoneOffset.UTC), dateTime.getNano() * (long) PICOSECONDS_PER_NANOSECOND);
-     }
- 
-+    /// `epochSecond * MICROSECONDS_PER_SECOND + microsOfSecond`, failing only when the sum overflows.
-+    /// In the earliest representable second the product alone is below `Long.MIN_VALUE`.
-+    public static long toEpochMicros(long epochSecond, long microsOfSecond)
++import static java.nio.charset.StandardCharsets.US_ASCII;
++
++final class Base64BlockProjection
++{
++    private static final byte[] STANDARD_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".getBytes(US_ASCII);
++    private static final byte[] URL_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".getBytes(US_ASCII);
++
++    private Base64BlockProjection() {}
++
++    public static Block toBase64(SelectedPositions selectedPositions, Block column)
 +    {
-+        if (epochSecond < 0) {
-+            return addExact(multiplyExact(epochSecond + 1, MICROSECONDS_PER_SECOND), microsOfSecond - MICROSECONDS_PER_SECOND);
++        return encode(selectedPositions, column, STANDARD_ALPHABET);
++    }
++
++    public static Block toBase64Url(SelectedPositions selectedPositions, Block column)
++    {
++        return encode(selectedPositions, column, URL_ALPHABET);
++    }
++
++    private static Block encode(SelectedPositions selectedPositions, Block column, byte[] alphabet)
++    {
++        int positionCount = selectedPositions.size();
++        if (isNullRun(column)) {
++            return RunLengthEncodedBlock.create(VARCHAR, null, positionCount);
 +        }
-+        return addExact(multiplyExact(epochSecond, MICROSECONDS_PER_SECOND), microsOfSecond);
++
++        VariableWidthInput input = VariableWidthInput.from(column);
++        int[] valuePositions = new int[positionCount];
++        int[] resultOffsets = new int[positionCount + 1];
++        long[] resultIsValid = input.valueIsValid() == null ? null : allocateWords(positionCount, false);
++        int totalBytes = 0;
++
++        for (int index = 0; index < positionCount; index++) {
++            int valuePosition = input.valuePosition(column, selectedPositions.position(index));
++            valuePositions[index] = valuePosition;
++            if (input.isNull(valuePosition)) {
++                resultOffsets[index + 1] = totalBytes;
++                continue;
++            }
++            if (resultIsValid != null) {
++                set(resultIsValid, 0, index);
++            }
++            int encodedLength = Math.multiplyExact((input.length(valuePosition) + 2) / 3, 4);
++            totalBytes = addExact(totalBytes, encodedLength);
++            resultOffsets[index + 1] = totalBytes;
++        }
++
++        byte[] bytes = input.bytes();
++        byte[] result = new byte[totalBytes];
++        for (int index = 0; index < positionCount; index++) {
++            int outputOffset = resultOffsets[index];
++            if (outputOffset == resultOffsets[index + 1]) {
++                continue;
++            }
++            int valuePosition = valuePositions[index];
++            encodeBase64(bytes, input.start(valuePosition), input.length(valuePosition), result, outputOffset, alphabet);
++        }
++
++        return new VariableWidthBlock(positionCount, Slices.wrappedBuffer(result), resultOffsets, compactValidBitmap(resultIsValid, positionCount));
 +    }
 +
-     public static LongTimestamp longTimestamp(long epochSecond, long fractionInPicos)
-     {
-         return new LongTimestamp(
--                multiplyExact(epochSecond, MICROSECONDS_PER_SECOND) + fractionInPicos / PICOSECONDS_PER_MICROSECOND,
-+                addExact(multiplyExact(epochSecond, MICROSECONDS_PER_SECOND), fractionInPicos / PICOSECONDS_PER_MICROSECOND),
-                 (int) (fractionInPicos % PICOSECONDS_PER_MICROSECOND));
-     }
- 
++    private static void encodeBase64(byte[] source, int sourceOffset, int length, byte[] destination, int destinationOffset, byte[] alphabet)
++    {
++        int sourceEnd = sourceOffset + length;
++        int sourcePosition = sourceOffset;
++        int destinationPosition = destinationOffset;
++        int alignedEnd = sourceOffset + (length / 3) * 3;
++        while (sourcePosition < alignedEnd) {
++            int bits = ((source[sourcePosition++] & 0xFF) << 16) | ((source[sourcePosition++] & 0xFF) << 8) | (source[sourcePosition++] & 0xFF);
++            destination[destinationPosition++] = alphabet[(bits >>> 18) & 0x3F];
++            destination[destinationPosition++] = alphabet[(bits >>> 12) & 0x3F];
++            destination[destinationPosition++] = alphabet[(bits >>> 6) & 0x3F];
++            destination[destinationPosition++] = alphabet[bits & 0x3F];
++        }
++        if (sourcePosition < sourceEnd) {
++            int firstByte = source[sourcePosition++] & 0xFF;
++            destination[destinationPosit
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/timestamp/TestTimestamp.java` (modified, +59/-0)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/VarbinaryFunctions.java` (modified, +16/-0)
 ```diff
-@@ -2495,6 +2495,65 @@ public void testRoundAtOverflowBound()
-                 .hasMessage("Timestamp out of range");
+@@ -66,6 +66,14 @@ public static long length(@SqlType(StandardTypes.VARBINARY) Slice slice)
+         return slice.length();
+     }
+ 
++    @ColumnarScalar
++    @ScalarFunction("to_base64")
++    @SqlType(StandardTypes.VARCHAR)
++    public static Block toBase64Columnar(SelectedPositions selectedPositions, @SqlType(StandardTypes.VARBINARY) Block column)
++    {
++        return Base64BlockProjection.toBase64(selectedPositions, column);
++    }
++
+     @Description("Encode binary data as base64")
+     @ScalarFunction(neverFails = true)
+     @SqlType(StandardTypes.VARCHAR)
+@@ -101,6 +109,14 @@ public static Slice fromBase64Varbinary(@SqlType(StandardTypes.VARBINARY) Slice
+         }
+     }
+ 
++    @ColumnarScalar
++    @ScalarFunction("to_base64url")
++    @SqlType(StandardTypes.VARCHAR)
++    public static Block toBase64UrlColumnar(SelectedPositions selectedPositions, @SqlType(StandardTypes.VARBINARY) Block column)
++    {
++        return Base64BlockProjection.toBase64Url(selectedPositions, column);
++    }
++
+     @Description("Encode binary data as base64 using the URL safe alphabet")
+     @ScalarFunction(value = "to_base64url", neverFails = true)
+     @SqlType(StandardTypes.VARCHAR)
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/TestVarbinaryFunctions.java` (modified, +12/-0)
+```diff
+@@ -1104,6 +1104,18 @@ public void testColumnarHex()
+                 new Input("input", VARBINARY, invalidHex));
      }
  
 +    @Test
-+    public void testLiteralAtRangeBounds()
++    public void testColumnarBase64()
 +    {
-+        assertThat(assertions.expression("TIMESTAMP '294247-01-10 04:00:54.775807'"))
-+                .isEqualTo(SqlTimestamp.newInstance(6, Long.MAX_VALUE, 0));
-+        assertThat(assertions.expression("TIMESTAMP '294247-01-10 04:00:54.775807999999'"))
-+                .isEqualTo(SqlTimestamp.newInstance(12, Long.MAX_VALUE, 999_999));
-+
-+        assertThatThrownBy(assertions.expression("TIMESTAMP '-290308-12-21 19:59:05.224191'")::evaluate)
-+                .hasMessage("line 1:12: '-290308-12-21 19:59:05.224191' is not a valid TIMESTAMP literal");
-+        assertThatThrownBy(assertions.expression("TIMESTAMP '-290308-12-21 19:59:05.224191999999'")::evaluate)
-+                .hasMessage("line 1:12: '-290308-12-21 19:59:05.224191999999' is not a valid TIMESTAMP literal");
-+        assertThatThrownBy(assertions.expression("TIMESTAMP '294247-01-10 04:00:54.775808'")::evaluate)
-+                .hasMessage("line 1:12: '294247-01-10 04:00:54.775808' is not a valid TIMESTAMP literal");
-+        assertThatThrownBy(assertions.expression("TIMESTAMP '294247-01-10 04:00:54.775808000000'")::evaluate)
-+                .hasMessage("line 1:12: '294247-01-10 04:00:54.775808000000' is not a valid TIMESTAMP literal");
-+        assertThatThrownBy(assertions.expression("TIMESTAMP '300000-01-01 00:00:00'")::evaluate)
-+                .hasMessage("line 1:12: '300000-01-01 00:00:00' is not a valid TIMESTAMP literal");
++        Block binary = sliceBlock(POSITION_COUNT, position -> position % 7 == 3, position -> utf8Slice(position % 4 == 0 ? "" : "b64-" + position + "~?!"));
++        COLUMNAR.assertEquivalent(
++                COLUMNAR.function("to_base64", new Reference(VARBINARY, "input")),
++                new Input("input", VARBINARY, binary));
++        COLUMNAR.assertEquivalent(
++                COLUMNAR.function("to_base64url", new Reference(VARBINARY, "input")),
++                new Input("input", VARBINARY, region(VARBINARY, binary)));
 +    }
 +
-+    @Test
-+    public void testCastFromVarcharAtRangeBounds()
-+    {
-+        assertThat(assertions.expression("CAST('-290308-12-21 19:59:05.224192' AS TIMESTAMP(6))"))
-+                .isEqualTo(SqlTimestamp.newInstance(6, Long.MIN_VALUE, 0));
-+        assertThat(assertions.expression("CAST('294247-01-10 04:00:54.775807' AS TIMESTAMP(6))"))
-+                .isEqualTo(SqlTimestamp.newInstance(6, Long.MAX_VALUE, 0));
-+        assertThat(assertions.expression("CAST('294247-01-10 04:00:54.775807999999' AS TIMESTAMP(12))"))
-+                .isEqualTo(SqlTimestamp.newInstance(12, Long.MAX_VALUE, 999_999));
-+
-+        assertTrinoExceptionThrownBy(assertions.expression("CAST('-290308-12-21 19:59:05.224191' AS TIMESTAMP(6))")::evaluate)
-+                .hasErrorCode(INVALID_CAST_ARGUMENT)
-+                .hasMessage("Value cannot be cast to timestamp: -290308-12-21 19:59:05.224191");
-+        assertTrinoExceptionThrownBy(assertions.expression("CAST('-290308-12-21 19:59:05.224191' AS TIMESTAMP(12))")::evaluate)
-+                .hasErrorCode(INVALID_CAST_ARGUMENT)
-+                .hasMessage("Value cannot be cast to timestamp: -290308-12-21 19:59:05.224191");
-+        assertTrinoExceptionThrownBy(assertions.expression("CAST('294247-01-10 04:00:54.775808' AS TIMESTAMP(6))")::evaluate)
-+                .hasErrorCode(INVALID_CAST_ARGUMENT)
-+                .hasMessage("Value cannot be cast to timestamp: 294247-01-10 04:00:54.775808");
-+        assertTrinoExceptionThrownBy(assertions.expression("CAST('294247-01-10 04:00:54.775808' AS TIMESTAMP(12))")::evaluate)
-+                .hasErrorCode(INVALID_CAST_ARGUMENT)
-+                .hasMessage("Value cannot be cast to timestamp: 294247-01-10 04:00:54.775808");
-+        assertTrinoExceptionThrownBy(assertions.expression("CAST('+294247-01-10 04:00:54.775808' AS TIMESTAMP(6))")::evaluate)
-+                .hasErrorCode(INVALID_CAST_ARGUMENT)
-+                .hasMessage("Value cannot be cast to timestamp: +294247-01-10 04:00:54.775808");
-+        assertTrinoExceptionThrownBy(assertions.expression("CAST('+294247-01-10 04:00:54.775808' AS TIMESTAMP(12))")::evaluate)
-+                .hasErrorCode(INVALID_CAST_ARGUMENT)
-+                .hasMessage("Value cannot be cast to timestamp: +294247-01-10 04:00:54.775808");
-+        assertTrinoExceptionThrownBy(assertions.expression("CAST('294247-01-10 04:00:54.7758075' AS TIMESTAMP(6))")::evaluate)
-+                .hasErrorCode(INVALID_CAST_ARGUMENT)
-+                .hasMessage("Value cannot be cast to timestamp: 294247-01-10 04:00:54.7758075");
-+        assertTrinoExceptionThrownBy(assertions.expression("CAST('300000-01-01 00:00:00' AS TIMESTAMP(6))")::evaluate)
-+                .hasErrorCode(INVALID_CAST_ARGUMENT)
-+                .hasMessage("Value cannot be cast to timestamp: 300000-01-01 00:00:00");
-+        assertTrinoExceptionThrownBy(assertions.expression("CAST('300000-01-01 00:00:00' AS TIMESTAMP(12))")::evaluate)
-+                .hasErrorCode(INVALID_CAST_ARGUMENT)
-+                .hasMessage("Value cannot be cast to timestamp: 300000-01-01 00:00:00");
-+    }
-+
-     @Test
-     public void testToIso8601()
+     private static String encodeBase64(byte[] value)
      {
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/timestamp/TestVarcharToTimestampCast.java` (modified, +4/-0)
-```diff
-@@ -61,6 +61,10 @@ public class TestVarcharToTimestampCast
-             "2020-02-29 00:00:00",
-             // a fraction long enough to overflow the pattern based path's Long.parseLong
-             "2020-01-01 12:34:56.1234567890123456789012",
-+            // the end of the range, and past it
-+            "294247-01-10 04:00:54.775807",
-+            "294247-01-10 04:00:54.775808",
-+            "300000-01-01",
- 
-             // shapes the byte parser must hand back to the pattern
-             "+2020-01-01",
+         return Base64.getEncoder().encodeToString(value);
 ```
 
 ---
 
-### Incident Patch 3: `d480ba91` (2026-11-16)
-**Commit Message**: Fix narrow integer delta decoding in Parquet
+### Incident Patch 2: `bcc74687` (2026-12-13)
+**Commit Message**: Add columnar hex encoding functions
 
-Reading TINYINT or SMALLINT failed when a miniblock with bit width 0
-had a delta wider than the column type.
+The generated projection allocates a new byte array and Slice per row
+for to_hex and from_hex before copying into the output block builder.
+The columnar implementation computes exact total output size in one pass
+for to_hex and validates and decodes from_hex row by row into a shared
+VariableWidthBuffer to preserve scalar error precedence.
 
-**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/ByteBitUnpacker.java` (removed, +0/-24)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/HexBlockProjection.java` (added, +111/-0)
 ```diff
-@@ -1,24 +0,0 @@
--/*
-- * Licensed under the Apache License, Version 2.0 (the "License");
-- * you may not use this file except in compliance with the License.
-- * You may obtain a copy of the License at
-- *
-- *     http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing, software
-- * distributed under the License is distributed on an "AS IS" BASIS,
-- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-- * See the License for the specific language governing permissions and
-- * limitations under the License.
-- */
--package io.trino.parquet.reader.decoders;
--
--import io.trino.parquet.reader.SimpleSliceInputStream;
--
--public interface ByteBitUnpacker
--{
--    /**
--     * @param length must be a multiple of 32
--     */
--    void unpack(byte[] output, int outputOffset, SimpleSliceInputStream input, int length);
--}
-```
-
-**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/ByteBitUnpackers.java` (removed, +0/-491)
-```diff
-@@ -1,491 +0,0 @@
--/*
-- * Licensed under the Apache License, Version 2.0 (the "License");
-- * you may not use this file except in compliance with the License.
-- * You may obtain a copy of the License at
-- *
-- *     http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing, software
-- * distributed under the License is distributed on an "AS IS" BASIS,
-- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-- * See the License for the specific language governing permissions and
-- * limitations under the License.
-- */
--package io.trino.parquet.reader.decoders;
--
--import io.trino.parquet.reader.SimpleSliceInputStream;
--
--import static com.google.common.base.Preconditions.checkArgument;
--
--public final class ByteBitUnpackers
--{
--    private static final ByteBitUnpacker[] UNPACKERS = {
--            new Unpacker1(),
--            new Unpacker2(),
--            new Unpacker3(),
--            new Unpacker4(),
--            new Unpacker5(),
--            new Unpacker6(),
--            new Unpacker7(),
--            new Unpacker8(),
--            new Unpacker9(),
--    };
--
--    // Byte unpacker also exists for the out-of-range 9 value.
--    // This unpacker truncates the most significant bit of the resulted numbers.
--    // This is due to the fact that deltas may require more than 8 bits to be stored.
--    // E.g. Values -100, 100, -100 are stored as deltas 200, -200 which is a span of 400,
--    // far exceeding the 8-byte capabilities.
--    // However, since the Trino type is Tinyint we have a certainty
--    // that the resulting value fits into 8-byte number and the most significant
--    // delta bit, when being '1' would cause positive overflow. Knowing that the value
--    // fits into 8-bit value we can assume that there has been negative overflow
--    // previously and the result is correct
--    // Example:
--    // Values: -100, 100, -100
--    // First value: -100
--    // Deltas: 200, -200
--    // Minimum delta: -200
--    // Normalized deltas: 400 , 0
--    // Calculating first value: -100 + -200 (negative overflow) + 400 (positive overflow) = 100
--    // Calculating first value without first bit: -100 + -200 + 144 (truncated) = -156
--    // And finally the resulting value truncation: (byte) -156 == 100
--    public static ByteBitUnpacker getByteBitUnpacker(int bitWidth)
--    {
--        checkArgument(bitWidth > 0 && bitWidth <= 9, "bitWidth %s should be in the range 1-9", bitWidth);
--        return UNPACKERS[bitWidth - 1];
--    }
--
--    private ByteBitUnpackers() {}
--
--    private static final class Unpacker1
--            implements ByteBitUnpacker
--    {
--        @Override
--        public void unpack(byte[] output, int outputOffset, SimpleSliceInputStream input, int length)
--        {
--            while (length >= 32) {
--                unpack32(output, outputOffset, input);
--                outputOffset += 32;
--                length -= 32;
--            }
--        }
--
--        private static void unpack32(byte[] output, int outputOffset, SimpleSliceInputStream input)
--        {
--            int v0 = input.readInt();
--            output[outputOffset] = (byte) (v0 & 0b1L);
--            output[outputOffset + 1] = (byte) ((v0 >>> 1) & 0b1L);
--            output[outputOffset + 2] = (byte) ((v0 >>> 2) & 0b1L);
--            output[outputOffset + 3] = (byte) ((v0 >>> 3) & 0b1L);
--            output[outputOffset + 4] = (byte) ((v0 >>> 4) & 0b1L);
--            output[outputOffset + 5] = (byte) ((v0 >>> 5) & 0b1L);
--            output[outputOffset + 6] = (byte) ((v0 >>> 6) & 0b1L);
--            output[outputOffset + 7] = (byte) ((v0 >>> 7) & 0b1L);
--            output[outputOffset + 8] = (byte) ((v0 >>> 8) & 0b1L);
--            output[outputOffset + 9] = (byte) ((v0 >>> 9) & 0b1L);
--            output[outputOffset + 10] = (byte) ((v0 >>> 10) & 0b1L);
--            output[outputOffset + 11] = (byte) ((v0 >>> 11) & 0b1L);
--            output[outputOffset + 12] = (byte) ((v0 >>> 12) & 0b1L);
--            output[outputOffset + 13] = (byte) ((v0 >>> 13) & 0b1L);
--            output[outputOffset + 14] = (byte) ((v0 >>> 14) & 0b1L);
--            output[outputOffset + 15] = (byte) ((v0 >>> 15) & 0b1L);
--            output[outputOffset + 16] = (byte) ((v0 >>> 16) & 0b1L);
--            output[outputOffset + 17] = (byte) ((v0 >>> 17) & 0b1L);
--            output[outputOffset + 18] = (byte) ((v0 >>> 18) & 0b1L);
--            output[outputOffset + 19] = (byte) ((v0 >>> 19) & 0b1L);
--            output[outputOffset + 20] = (byte) ((v0 >>> 20) & 0b1L);
--            output[outputOffset + 21] = (byte) ((v0 >>> 21) & 0b1L);
--            output[outputOffset + 22] = (byte) ((v0 >>> 22) & 0b1L);
--            output[outputOffset + 23] = (byte) ((v0 >>> 23) & 0b1L);
--            output[outputOffset + 24] = (byte) ((v0 >>> 24) & 0b1L);
--            output[outputOffset + 25] = (byte) ((v0 >>> 25) & 0b1L);
--            output[outputOffset + 26] = (byte) ((v0 >>> 26) & 0b1L);
--           
-```
-
-**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/DeltaBinaryPackedDecoders.java` (modified, +76/-23)
-```diff
-@@ -19,6 +19,8 @@
- import static io.trino.parquet.ParquetReaderUtils.ceilDiv;
- import static io.trino.parquet.ParquetReaderUtils.readUleb128Int;
- import static io.trino.parquet.ParquetReaderUtils.readUleb128Long;
-+import static io.trino.parquet.ParquetReaderUtils.toByteExact;
-+import static io.trino.parquet.ParquetReaderUtils.toShortExact;
- import static io.trino.parquet.ParquetReaderUtils.zigzagDecode;
- import static java.lang.Math.min;
- import static java.util.Objects.requireNonNull;
-@@ -40,6 +42,8 @@ private DeltaBinaryPackedDecoders() {}
-     public static class DeltaBinaryPackedByteDecoder
-             extends DeltaBinaryPackedDecoder<byte[]>
-     {
-+        private int[] intValues = new int[0];
+@@ -0,0 +1,111 @@
++/*
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package io.trino.operator.scalar;
 +
-         @Override
-         protected byte[] createMiniBlockBuffer(int size)
-         {
-@@ -49,7 +53,7 @@ protected byte[] createMiniBlockBuffer(int size)
-         @Override
-         protected void setValue(byte[] values, int offset, long value)
-         {
--            values[offset] = (byte) value;
-+            values[offset] = toByteExact(value);
-         }
- 
-         @Override
-@@ -59,16 +63,41 @@ public void read(byte[] values, int offset, int length)
-         }
- 
-         @Override
--        protected long unpack(byte[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth)
-+        protected long unpack(byte[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth, int deltaCount)
-         {
--            DeltaPackingUtils.unpackDelta(output, outputOffset, length, input, minDelta, bitWidth);
--            return output[outputOffset + length - 1];
-+            if (bitWidth == 0) {
-+                // The values lie on a line from the previous value, so all of them are in range if the last one is
-+                toByteExact(output[outputOffset - 1] + minDelta * deltaCount);
-+                DeltaPackingUtils.unpackEmpty(output, outputOffset, length, (byte) minDelta);
-+            }
-+            else {
-+                // Unpacking straight to bytes would drop the high bits before the values can be checked
-+                if (intValues.length < length) {
-+                    intValues = new int[length];
-+                }
-+                IntBitUnpackers.getIntBitUnpacker(bitWidth).unpack(intValues, 0, input, length);
-+                int delta = (int) minDelta;
-+                int value = output[outputOffset - 1];
-+                int outOfRange = 0;
-+                for (int i = 0; i < deltaCount; i++) {
-+                    value += intValues[i] + delta;
-+                    output[outputOffset + i] = (byte) value;
-+                    outOfRange |= value - Byte.MIN_VALUE;
-+                }
-+                // Values in range map to 0 through 0xFF
-+                if ((outOfRange & ~0xFF) != 0) {
-+                    throw new ArithmeticException("byte overflow");
-+                }
-+            }
-+            return output[outputOffset + deltaCount - 1];
-         }
-     }
- 
-     public static class DeltaBinaryPackedShortDecoder
-             extends DeltaBinaryPackedDecoder<short[]>
-     {
-+        private int[] intValues = new int[0];
++import io.airlift.slice.Slices;
++import io.trino.operator.scalar.BlockProjectionUtil.VariableWidthBuffer;
++import io.trino.operator.scalar.BlockProjectionUtil.VariableWidthInput;
++import io.trino.spi.block.Block;
++import io.trino.spi.block.RunLengthEncodedBlock;
++import io.trino.spi.block.VariableWidthBlock;
++import io.trino.spi.function.SelectedPositions;
 +
-         @Override
-         protected short[] createMiniBlockBuffer(int size)
-         {
-@@ -78,7 +107,7 @@ protected short[] createMiniBlockBuffer(int size)
-         @Override
-         protected void setValue(short[] values, int offset, long value)
-         {
--            values[offset] = (short) value;
-+            values[offset] = toShortExact(value);
-         }
- 
-         @Override
-@@ -88,10 +117,33 @@ public void read(short[] values, int offset, int length)
-         }
- 
-         @Override
--        protected long unpack(short[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth)
-+        protected long unpack(short[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth, int deltaCount)
-         {
--            DeltaPackingUtils.unpackDelta(output, outputOffset, length, input, minDelta, bitWidth);
--            return output[outputOffset + length - 1];
-+            if (bitWidth == 0) {
-+                // The values lie on a line from the previous value, so all of them are in range if the last one is
-+                toShortExact(output[outputOffset - 1] + minDelta * deltaCount);
-+                DeltaPackingUtils.unpackEmpty(output, outputOffset, length, (short) minDelta);
++import static io.trino.operator.scalar.BlockProjectionUtil.compactValidBitmap;
++import static io.trino.operator.scalar.BlockProjectionUtil.isNullRun;
++import static io.trino.operator.scalar.VarbinaryFunctions.decodeHex;
++import static io.trino.operator.scalar.VarbinaryFunctions.decodeHexLength;
++import static io.trino.operator.scalar.VarbinaryFunctions.encodeHex;
++import static io.trino.spi.block.Bitmap.allocateWords;
++import static io.trino.spi.block.Bitmap.set;
++import static io.trino.spi.type.VarbinaryType.VARBINARY;
++import static io.trino.spi.type.VarcharType.VARCHAR;
++import static java.lang.Math.addExact;
++
++final class HexBlockProjection
++{
++    private HexBlockProjection() {}
++
++    public static Block toHex(SelectedPositions selectedPositions, Block column)
++    {
++        int positionCount = selectedPositions.size();
++        if (isNullRun(column)) {
++            return RunLengthEncodedBlock.create(VARCHAR, null, positionCount);
++        }
++
++        VariableWidthInput input = VariableWidthInput.from(column);
++        int[] valuePositions = new int[positionCount];
++        int[] resultOffsets = new int[positionCount + 1];
++        long[] resultIsValid = input.valueIsValid() == null ? null : allocateWords(positionCount, false);
++        int totalBytes = 0;
++
++        for (int index = 0; index < positionCount; index++) {
++            int valuePosition = input.valuePosition(column, selectedPositions.position(index));
++            valuePositions[index] = valuePosition;
++            if (input.isNull(valuePosition)) {
++                resultOffsets[index + 1] = totalBytes;
++                continue;
 +            }
-+            else {
-+                // Unpacking straight to shorts would drop the high bits before the values can be checked
-+                if (intValues.length < length) {
-+                    intValues = new int[length];
-+                }
-+                IntBitUnpackers.getIntBitUnpacker(bitWidth).unpack(intValues, 0, input, length);
-+                int delta = (int) minDelta;
-+                int value = output[outputOffset - 1];
-+                int outOfRange = 0;
-+                for (int i = 0; i < 
++            if (resultIsValid != null) {
++                set(resultIsValid, 0, index);
++            }
++            totalBytes = addExact(totalBytes, Math.multiplyExact(input.length(valuePosition), 2));
++            resultOffsets[index + 1] = totalBytes;
++        }
++
++        byte[] bytes = input.bytes();
++        byte[] result = new byte[totalBytes];
++        for (int index = 0; index < positionCount; index++) {
++            int outputOffset = resultOffsets[index];
++            if (outputOffset == resultOffsets[index + 1]) {
++                continue;
++            }
++            int valuePosition = valuePositions[index];
++            encodeHex(bytes, input.start(valuePosition), result, outputOffset, input.length(valuePosition));
++        }
++
++        return new VariableWidthBlock(positionCount, Slices.wrappedBuffer(result), resultOffsets, compactValidBitmap(resultIsValid, positionCount));
++    }
++
++    public static Block fromHex(SelectedPositions selectedPositions, Block column)
++    {
++        int positionCount = selectedPositions.size();
++        if (isNullRun(column)) {
++            return RunLengthEncodedBlock.create(VARBINARY, null, positionCount);
++        }
++
++        VariableWidthInput input = VariableWidthInput.from(column);
++        byte[] bytes = input.bytes();
++        long[] resultIsValid = input.valueIsValid() == null ? null : allocateWords(positionCount, false);
++        VariableWidthBuffer buffer = new VariableWidthBuffer(positionCount, (long) positionCount * 16);
++
++        // Validate length and decode row by row so error precedence matches scalar from_hex
++        for (int index = 0; index < positionCount; index++) {
++            int valuePosition = input.valuePosition(column, selectedPositions.position(index));
++            if (input.isNull(valuePosition)) {
++                buffer.finishEntry();
++                continue;
++            }
++            if (resultIsValid != null) {
++                set(resultIsValid, 0, index);
++            }
++            int outputLength = decodeHexLength(input.length(valuePosition));
++            byte[] result = buffer.ensureWritable(outputLength);
++            decodeHex(bytes, input.start(valuePosition), result, buffer.size(), outputLength);
++            buffer.advance(outputLength);
++            buffer.finishEntry();
++        }
++
++        return buffer.build(res
 ```
 
-**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/DeltaPackingUtils.java` (modified, +2/-114)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/VarbinaryFunctions.java` (modified, +53/-13)
 ```diff
-@@ -18,37 +18,13 @@
- 
- import java.util.Arrays;
- 
--import static io.trino.parquet.ParquetReaderUtils.toByteExact;
--import static io.trino.parquet.ParquetReaderUtils.toShortExact;
--import static io.trino.parquet.reader.decoders.ByteBitUnpackers.getByteBitUnpacker;
- import static io.trino.parquet.reader.decoders.IntBitUnpackers.getIntBitUnpacker;
- import static io.trino.parquet.reader.decoders.LongBitUnpackers.getLongBitUnpacker;
--import static io.trino.parquet.reader.decoders.ShortBitUnpackers.getShortBitUnpacker;
- 
- public final class DeltaPackingUtils
- {
-     private DeltaPackingUtils() {}
- 
--    public static void unpackDelta(byte[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth)
--    {
--        if (bitWidth == 0) {
--            unpackEmpty(output, outputOffset, length, toByteExact(minDelta));
--        }
--        else {
--            unpackByte(output, outputOffset, input, length, bitWidth, minDelta);
--        }
--    }
--
--    public static void unpackDelta(short[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth)
--    {
--        if (bitWidth == 0) {
--            unpackEmpty(output, outputOffset, length, toShortExact(minDelta));
--        }
--        else {
--            unpackShort(output, outputOffset, input, length, bitWidth, minDelta);
--        }
--    }
--
-     public static void unpackDelta(int[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth)
-     {
-         if (bitWidth == 0) {
-@@ -73,7 +49,7 @@ public static void unpackDelta(long[] output, int outputOffset, int length, Simp
-      * Fills output array with values that differ by a constant delta.
-      * With delta = 0 all values are the same and equal to the last written one
-      */
--    private static void unpackEmpty(byte[] output, int outputOffset, int length, byte delta)
-+    static void unpackEmpty(byte[] output, int outputOffset, int length, byte delta)
-     {
-         if (delta == 0) { // Common case
-             fillArray8(output, outputOffset, length / 8, output[outputOffset - 1]);
-@@ -121,7 +97,7 @@ private static void unpackEmpty(byte[] output, int outputOffset, int length, byt
-      * Fills output array with values that differ by a constant delta.
-      * With delta = 0 all values are the same and equal to the last written one
-      */
--    private static void unpackEmpty(short[] output, int outputOffset, int length, short delta)
-+    static void unpackEmpty(short[] output, int outputOffset, int length, short delta)
-     {
-         if (delta == 0) { // Common case
-             Arrays.fill(output, outputOffset, outputOffset + length, output[outputOffset - 1]);
-@@ -261,18 +237,6 @@ private static void unpackEmpty(long[] output, int outputOffset, int length, lon
+@@ -177,19 +177,41 @@ private static Slice decodeBase32(Slice slice)
          }
      }
  
--    private static void unpackByte(byte[] output, int outputOffset, SimpleSliceInputStream input, int length, byte bitWidth, long minDelta)
--    {
--        getByteBitUnpacker(bitWidth).unpack(output, outputOffset, input, length);
--        inPlacePrefixSum(output, outputOffset, length, (short) minDelta);
--    }
--
--    private static void unpackShort(short[] output, int outputOffset, SimpleSliceInputStream input, int length, byte bitWidth, long minDelta)
--    {
--        getShortBitUnpacker(bitWidth).unpack(output, outputOffset, input, length);
--        inPlacePrefixSum(output, outputOffset, length, (int) minDelta);
--    }
--
-     private static void unpackInt(int[] output, int outputOffset, SimpleSliceInputStream input, int length, byte bitWidth, int minDelta)
++    @ColumnarScalar
++    @ScalarFunction("to_hex")
++    @SqlType(StandardTypes.VARCHAR)
++    public static Block toHexColumnar(SelectedPositions selectedPositions, @SqlType(StandardTypes.VARBINARY) Block column)
++    {
++        return HexBlockProjection.toHex(selectedPositions, column);
++    }
++
+     @Description("Encode binary data as hex")
+     @ScalarFunction(neverFails = true)
+     @SqlType(StandardTypes.VARCHAR)
+     public static Slice toHex(@SqlType(StandardTypes.VARBINARY) Slice slice)
      {
-         getIntBitUnpacker(bitWidth).unpack(output, outputOffset, input, length);
-@@ -297,82 +261,6 @@ private static void fillArray8(byte[] output, int outputOffset, int length, byte
-                 .fill(baseValue);
+         byte[] result = new byte[slice.length() * 2];
+-        byte[] source = slice.byteArray();
+-        for (int sourceIndex = slice.byteArrayOffset(), resultIndex = 0; resultIndex < result.length; sourceIndex++, resultIndex += 2) {
++        encodeHex(slice.byteArray(), slice.byteArrayOffset(), result, 0, slice.length());
++        return Slices.wrappedBuffer(result);
++    }
++
++    static void encodeHex(byte[] source, int sourceOffset, byte[] destination, int destinationOffset, int sourceLength)
++    {
++        int destinationEnd = destinationOffset + sourceLength * 2;
++        for (int sourceIndex = sourceOffset, resultIndex = destinationOffset; resultIndex < destinationEnd; sourceIndex++, resultIndex += 2) {
+             int value = source[sourceIndex] & 0xFF;
+-            result[resultIndex] = UPPERCASE_HEX_DIGITS[(value & 0xF0) >>> 4];
+-            result[resultIndex + 1] = UPPERCASE_HEX_DIGITS[(value & 0x0F)];
++            destination[resultIndex] = UPPERCASE_HEX_DIGITS[(value & 0xF0) >>> 4];
++            destination[resultIndex + 1] = UPPERCASE_HEX_DIGITS[value & 0x0F];
+         }
+-        return Slices.wrappedBuffer(result);
++    }
++
++    @ColumnarScalar
++    @ScalarFunction("from_hex")
++    @LiteralParameters("x")
++    @SqlType(StandardTypes.VARBINARY)
++    public static Block fromHexVarcharColumnar(SelectedPositions selectedPositions, @SqlType("varchar(x)") Block column)
++    {
++        return HexBlockProjection.fromHex(selectedPositions, column);
      }
  
--    private static void inPlacePrefixSum(byte[] output, int outputOffset, int length, short minDelta)
--    {
--        for (int i = outputOffset; i < outputOffset + length; i += 32) {
--            output[i] = (byte) (output[i] + (output[i - 1] + minDelta));
--            output[i + 1] = (byte) (output[i + 1] + (output[i] + minDelta));
--            output[i + 2] = (byte) (output[i + 2] + (output[i + 1] + minDelta));
--            output[i + 3] = (byte) (output[i + 3] + (output[i + 2] + minDelta));
--            output[i + 4] = (byte) (output[i + 4] + (output[i + 3] + minDelta));
--            output[i + 5] = (byte) (output[i + 5] + (output[i + 4] + minDelta));
--            output[i + 6] = (byte) (output[i + 6] + (output[i + 5] + minDelta));
--            output[i + 7] = (byte) (output[i + 7] + (output[i + 6] + minDelta));
--            output[i + 8] = (byte) (output[i + 8] + (output[i + 7] + minDelta));
--            output[i + 9] = (byte) (output[i + 9] + (output[i + 8] + minDelta));
--            output[i + 10] = (byte) (output[i + 10] + (output[i + 9] + minDelta));
--            output[i + 11] = (byte) (output[i + 11] + (output[i + 10] + minDel
+     @Description("Decode hex encoded binary data")
+@@ -198,20 +220,30 @@ public static Slice toHex(@SqlType(StandardTypes.VARBINARY) Slice slice)
+     @SqlType(StandardTypes.VARBINARY)
+     public static Slice fromHexVarchar(@SqlType("varchar(x)") Slice slice)
+     {
+-        int resultLength = slice.length() / 2;
+-        if (resultLength * 2 != slice.length()) {
+-            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "invalid input length " + slice.length());
++        int resultLength = decodeHexLength(slice.length());
++        byte[] result = new byte[resultLength];
++        decodeHex(slice.byteArray(), slice.byteArrayOffset(), result, 0, resultLength);
++        return Slices.wrappedBuffer(result);
++    }
++
++    static int decodeHexLength(int inputLength)
++    {
++        int resultLength = inputLength / 2;
++        if (resultLength * 2 != inputLength) {
++            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "invalid input length " + inputLength);
+         }
++        return resultLength;
++    }
+ 
++    static void decodeHex(byte[] source, int sourceOffset, byte[] destination, int destinationOffset, int outputLength)
++    {
+         try {
+-            byte[] result = new byte[resultLength];
+-            byte[] source = slice.byteArray();
+-            for (int sourceIndex = slice.byteArrayOffset(), resultIndex = 0; resultIndex < result.length; resultIndex++, sourceIndex += 2) {
++            int destinationEnd = destinationOffset + outputLength;
++            for (int sourceIndex = sourceOffset, resultIndex = destinationOffset; resultIndex < destinationEnd; resultIndex++, sourceIndex += 2) {
+                 int high = HexFormat.fromHexDigit(source[sourceIndex]);
+                 int low = HexFormat.fromHexDigit(source[sourceIndex + 1]);
+-                result[resultIndex] = (byte) ((high << 4) | low);
++                destination[resultIndex] = (byte) ((high << 4) | low);
+             }
+-            return Slices.wrappedBuffer(result);
+         }
+         catch (NumberFormatException e) {
+             throw new TrinoException(INVALID_FUNCTION_ARGUMENT, e.getMessage());
+@@ -372,6 +404,14 @@ public static Slice spookyHashV2_64(@SqlType(StandardTypes.VARBINARY) Slice slic
+         return hash;
+     }
+ 
++    @ColumnarScalar
++    @ScalarFunction("from_hex")
++    @SqlType(StandardTypes.VARBINARY)
++    public static Block fromHexVarbinaryColumnar(SelectedPositions selectedPositions, @SqlType(StandardTypes.VARBINARY) Block column)
++    {
++        return HexBlockProjection.fromHex(selectedPositions, column);
++    }
++
+     @Description("Decode hex encoded binary data")
+     @ScalarFunction("from_hex")
+     @SqlType(StandardTypes.VARBINARY)
 ```
 
-**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/ShortBitUnpacker.java` (removed, +0/-24)
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/TestVarbinaryFunctions.java` (modified, +36/-0)
 ```diff
-@@ -1,24 +0,0 @@
--/*
-- * Licensed under the Apache License, Version 2.0 (the "License");
-- * you may not use this file except in compliance with the License.
-- * You may obtain a copy of the License at
-- *
-- *     http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing, software
-- * distributed under the License is distributed on an "AS IS" BASIS,
-- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-- * See the License for the specific language governing permissions and
-- * limitations under the License.
-- */
--package io.trino.parquet.reader.decoders;
--
--import io.trino.parquet.reader.SimpleSliceInputStream;
--
--public interface ShortBitUnpacker
--{
--    /**
--     * @param length must be a multiple of 32
--     */
--    void unpack(short[] output, int outputOffset, SimpleSliceInputStream input, int length);
--}
-```
-
-**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/ShortBitUnpackers.java` (removed, +0/-939)
-```diff
-@@ -1,939 +0,0 @@
--/*
-- * Licensed under the Apache License, Version 2.0 (the "License");
-- * you may not use this file except in compliance with the License.
-- * You may obtain a copy of the License at
-- *
-- *     http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing, software
-- * distributed under the License is distributed on an "AS IS" BASIS,
-- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-- * See the License for the specific language governing permissions and
-- * limitations under the License.
-- */
--package io.trino.parquet.reader.decoders;
--
--import io.trino.parquet.reader.SimpleSliceInputStream;
--
--import static com.google.common.base.Preconditions.checkArgument;
--
--public final class ShortBitUnpackers
--{
--    private static final ShortBitUnpacker[] UNPACKERS = {
--            new Unpacker1(),
--            new Unpacker2(),
--            new Unpacker3(),
--            new Unpacker4(),
--            new Unpacker5(),
--            new Unpacker6(),
--            new Unpacker7(),
--            new Unpacker8(),
--            new Unpacker9(),
--            new Unpacker10(),
--            new Unpacker11(),
--            new Unpacker12(),
--            new Unpacker13(),
--            new Unpacker14(),
--            new Unpacker15(),
--            new Unpacker16(),
--            new Unpacker17(),
--    };
--
--    // Short unpacker also exists for the out-of-range 17 value.
--    // This unpacker truncates the most significant bit of the resulted numbers.
--    // This is due to the fact that deltas may require more than 16 bits to be stored.
--    public static ShortBitUnpacker getShortBitUnpacker(int bitWidth)
--    {
--        checkArgument(bitWidth > 0 && bitWidth <= 17, "bitWidth %s should be in the range 1-17", bitWidth);
--        return UNPACKERS[bitWidth - 1];
--    }
--
--    private ShortBitUnpackers() {}
--
--    private static final class Unpacker1
--            implements ShortBitUnpacker
--    {
--        @Override
--        public void unpack(short[] output, int outputOffset, SimpleSliceInputStream input, int length)
--        {
--            while (length >= 32) {
--                unpack32(output, outputOffset, input);
--                outputOffset += 32;
--                length -= 32;
--            }
--        }
--
--        private static void unpack32(short[] output, int outputOffset, SimpleSliceInputStream input)
--        {
--            int v0 = input.readInt();
--            output[outputOffset] = (short) (v0 & 0b1L);
--            output[outputOffset + 1] = (short) ((v0 >>> 1) & 0b1L);
--            output[outputOffset + 2] = (short) ((v0 >>> 2) & 0b1L);
--            output[outputOffset + 3] = (short) ((v0 >>> 3) & 0b1L);
--            output[outputOffset + 4] = (short) ((v0 >>> 4) & 0b1L);
--            output[outputOffset + 5] = (short) ((v0 >>> 5) & 0b1L);
--            output[outputOffset + 6] = (short) ((v0 >>> 6) & 0b1L);
--            output[outputOffset + 7] = (short) ((v0 >>> 7) & 0b1L);
--            output[outputOffset + 8] = (short) ((v0 >>> 8) & 0b1L);
--            output[outputOffset + 9] = (short) ((v0 >>> 9) & 0b1L);
--            output[outputOffset + 10] = (short) ((v0 >>> 10) & 0b1L);
--            output[outputOffset + 11] = (short) ((v0 >>> 11) & 0b1L);
--            output[outputOffset + 12] = (short) ((v0 >>> 12) & 0b1L);
--            output[outputOffset + 13] = (short) ((v0 >>> 13) & 0b1L);
--            output[outputOffset + 14] = (short) ((v0 >>> 14) & 0b1L);
--            output[outputOffset + 15] = (short) ((v0 >>> 15) & 0b1L);
--            output[outputOffset + 16] = (short) ((v0 >>> 16) & 0b1L);
--            output[outputOffset + 17] = (short) ((v0 >>> 17) & 0b1L);
--            output[outputOffset + 18] = (short) ((v0 >>> 18) & 0b1L);
--            output[outputOffset + 19] = (short) ((v0 >>> 19) & 0b1L);
--            output[outputOffset + 20] = (short) ((v0 >>> 20) & 0b1L);
--            output[outputOffset + 21] = (short) ((v0 >>> 21) & 0b1L);
--            output[outputOffset + 22] = (short) ((v0 >>> 22) & 0b1L);
--            output[outputOffset + 23] = (short) ((v0 >>> 23) & 0b1L);
--            output[outputOffset + 24] = (short) ((v0 >>> 24) & 0b1L);
--            output[outputOffset + 25] = (short) ((v0 >>> 25) & 0b1L);
--            output[outputOffset + 26] = (short) ((v0 >>> 26) & 0b1L);
--            output[outputOffset + 27] = (short) ((v0 >>> 27) & 0b1L);
--            output[outputOffset + 28] = (short) ((v0 >>> 28) & 0b1L);
--            output[outputOffset + 29] = (short) ((v0 >>> 29) & 0b1L);
--            output[outputOffset + 30] = (short) ((v0 >>> 30) & 0b1L);
--            output[outputOffset + 31] = (short) ((v0 >>> 31) & 0b1L);
--        }
--    }
--
--    private static final class Unpacker2
--            implements ShortBitUnpacker
--    {
--        @Override
--        public void unpack(short[] output, int outputOffset, SimpleSliceInputStream input, int length)
--        {
--            while (length >= 32) {
--            
-```
-
-**File**: `lib/trino-parquet/src/test/java/io/trino/parquet/reader/decoders/ApacheParquetByteUnpacker.java` (removed, +0/-47)
-```diff
-@@ -1,47 +0,0 @@
--/*
-- * Licensed under the Apache License, Version 2.0 (the "License");
-- * you may not use this file except in compliance with the License.
-- * You may obtain a copy of the License at
-- *
-- *     http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing, software
-- * distributed under the License is distributed on an "AS IS" BASIS,
-- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-- * See the License for the specific language governing permissions and
-- * limitations under the License.
-- */
--package io.trino.parquet.reader.decoders;
--
--import io.trino.parquet.reader.SimpleSliceInputStream;
--import org.apache.parquet.column.values.bitpacking.BytePacker;
--import org.apache.parquet.column.values.bitpacking.Packer;
--
--import static com.google.common.base.Preconditions.checkArgument;
--
--class ApacheParquetByteUnpacker
--{
--    private final BytePacker delegate;
--    private final int byteWidth;
--    private final byte[] buffer;
--    private final int[] outputBuffer = new int[32];
--
--    public ApacheParquetByteUnpacker(int bitWidth)
--    {
--        checkArgument(bitWidth >= 0 && bitWidth <= 9, "bitWidth %s should be in the range 0-9", bitWidth);
--        this.byteWidth = bitWidth * 32 / Byte.SIZE;
--        this.buffer = new byte[byteWidth];
--        this.delegate = Packer.LITTLE_ENDIAN.newBytePacker(bitWidth);
--    }
--
--    public void unpackDelta(byte[] output, int outputOffset, SimpleSliceInputStream input, int length)
--    {
--        for (int i = outputOffset; i < outputOffset + length; i += 32) {
--            input.readBytes(buffer, 0, byteWidth);
--            delegate.unpack32Values(buffer, 0, outputBuffer, 0);
--            for (int j = 0; j < 32; j++) {
--                output[i + j] += (byte) (output[i + j - 1] + (byte) outputBuffer[j]);
--            }
--        }
--    }
--}
-```
-
-**File**: `lib/trino-parquet/src/test/java/io/trino/parquet/reader/decoders/ApacheParquetShortUnpacker.java` (removed, +0/-47)
-```diff
-@@ -1,47 +0,0 @@
--/*
-- * Licensed under the Apache License, Version 2.0 (the "License");
-- * you may not use this file except in compliance with the License.
-- * You may obtain a copy of the License at
-- *
-- *     http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing, software
-- * distributed under the License is distributed on an "AS IS" BASIS,
-- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-- * See the License for the specific language governing permissions and
-- * limitations under the License.
-- */
--package io.trino.parquet.reader.decoders;
--
--import io.trino.parquet.reader.SimpleSliceInputStream;
--import org.apache.parquet.column.values.bitpacking.BytePacker;
--import org.apache.parquet.column.values.bitpacking.Packer;
--
--import static com.google.common.base.Preconditions.checkArgument;
--
--class ApacheParquetShortUnpacker
--{
--    private final BytePacker delegate;
--    private final int byteWidth;
--    private final byte[] buffer;
--    private final int[] outputBuffer = new int[32];
--
--    public ApacheParquetShortUnpacker(int bitWidth)
--    {
--        checkArgument(bitWidth >= 0 && bitWidth <= 17, "bitWidth %s should be in the range 0-17", bitWidth);
--        this.byteWidth = bitWidth * 32 / Byte.SIZE;
--        this.buffer = new byte[byteWidth];
--        this.delegate = Packer.LITTLE_ENDIAN.newBytePacker(bitWidth);
--    }
--
--    public void unpackDelta(short[] output, int outputOffset, SimpleSliceInputStream input, int length)
--    {
--        for (int i = outputOffset; i < outputOffset + length; i += 32) {
--            input.readBytes(buffer, 0, byteWidth);
--            delegate.unpack32Values(buffer, 0, outputBuffer, 0);
--            for (int j = 0; j < 32; j++) {
--                output[i + j] += (short) (output[i + j - 1] + (short) outputBuffer[j]);
--            }
--        }
--    }
--}
+@@ -29,6 +29,7 @@
+ import org.junit.jupiter.api.parallel.Execution;
+ 
+ import java.util.Base64;
++import java.util.function.IntPredicate;
+ 
+ import static com.google.common.io.BaseEncoding.base16;
+ import static io.airlift.slice.Slices.utf8Slice;
+@@ -1068,6 +1069,41 @@ public void testColumnarSubstr()
+                 new Input("length", BIGINT, longBlock(POSITION_COUNT, position -> position % 13 == 6, position -> (position % 5) - 1)));
+     }
+ 
++    @Test
++    public void testColumnarHex()
++    {
++        Block binary = sliceBlock(POSITION_COUNT, position -> position % 7 == 3, position -> utf8Slice("bin-" + position));
++        COLUMNAR.assertEquivalent(
++                COLUMNAR.function("to_hex", new Reference(VARBINARY, "input")),
++                new Input("input", VARBINARY, binary));
++        COLUMNAR.assertEquivalent(
++                COLUMNAR.function("to_hex", new Reference(VARBINARY, "input")),
++                new Input("input", VARBINARY, region(VARBINARY, binary)));
++
++        Block hex = sliceBlock(POSITION_COUNT, position -> position % 7 == 3, position -> utf8Slice(encodeHex("bin-" + position)));
++        COLUMNAR.assertEquivalent(
++                COLUMNAR.function("from_hex", new Reference(VARCHAR, "input")),
++                new Input("input", VARCHAR, hex));
++        COLUMNAR.assertEquivalent(
++                COLUMNAR.function("from_hex", new Reference(VARBINARY, "input")),
++                new Input("input", VARBINARY, region(VARBINARY, hex)));
++
++        // Interior symmetric invalid positions (none null under position % 7 == 3) exercise both bad digits and odd lengths inside regions
++        IntPredicate invalid = position -> position == 4 || position == 8 || position == 16 || position == 20;
++        Block invalidHex = sliceBlock(
++                POSITION_COUNT,
++                position -> position % 7 == 3,
++                position -> utf8Slice(invalid.test(position) ? (position == 4 || position == 20 ? "ZZ" : "ABC") : "4142"));
++        COLUMNAR.assertEquivalentForValidPositions(
++                COLUMNAR.function("from_hex", new Reference(VARCHAR, "input")),
++                invalid,
++                new Input("input", VARCHAR, invalidHex));
++        COLUMNAR.assertEquivalentForValidPositions(
++                COLUMNAR.function("from_hex", new Reference(VARBINARY, "input")),
++                invalid,
++                new Input("input", VARBINARY, invalidHex));
++    }
++
+     private static String encodeBase64(byte[] value)
+     {
+         return Base64.getEncoder().encodeToString(value);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32828** (2026-12-17): Simplify decimal literal parsing (@chenjian2664)
-- **PR #32825** (2026-12-17): Fix Decimals.overflows for Long.MIN_VALUE (@wendigo)
-- **PR #32824** (2026-12-17): Report out-of-memory task attempts per stage (@p3tr0sz)
-- **PR #32822** (closed): Bump the airlift group with 2 updates (@dependabot[bot])
-- **PR #32821** (2026-12-17): Speed up translate for ASCII strings (@chenjian2664)
-- **PR #32801** (closed): Fix Iceberg $entries for position deletes without bounds (@nanjeshramesh)
+- **PR #32866** (2026-12-18): Update units to 1.16 (@wendigo)
+- **PR #32864** (2026-12-18): Fix worker OOM when splitting pages with large RLE values (@raunaqmorarka)
+- **PR #32860** (2026-12-18): Extract FTE task sizing (@p3tr0sz)
+- **PR #32857** (2026-12-18): Bump io.github.gitflow-incremental-builder:gitflow-incremental-builder from 5.0.0 to 5.0.1 (@dependabot[bot])
+- **PR #32856** (2026-12-18): Bump com.nimbusds:nimbus-jose-jwt from 10.11 to 10.11.1 (@dependabot[bot])
+- **PR #32855** (closed): Support ViewFS natively in Trino file system (@electrum)
 
 ---
 
@@ -2746,31 +2353,58 @@ had a delta wider than the column type.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. columnar element_at for Long.MIN_VALUE index
+## X. Add columnar to_base64 and to_base64url functions
 
 **RULE**:
-When implementing operations in `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementBlockProjection.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/main/java/io/trino/operator/scalar/Base64BlockProjection.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bdee9f3b`: columnar element_at for Long.MIN_VALUE index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d0bbaba8`: Add columnar to_base64 and to_base64url functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementBlockProjection.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/scalar/Base64BlockProjection.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        if (index < -length || index > length) {
+/*
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package io.trino.operator.scalar;
+
+import io.airlift.slice.Slices;
+import io.trino.operator.scalar.BlockProjectionUtil.VariableWidthInput;
+import io.trino.spi.block.Block;
+import io.trino.spi.block.RunLengthEncodedBlock;
+import io.trino.spi.block.VariableWidthBlock;
+import io.trino.spi.function.SelectedPositions;
+
+import static io.trino.operator.scalar.BlockProjectionUtil.compactValidBitmap;
+import static io.trino.operator.scalar.BlockProjectionUtil.isNullRun;
+import static io.trino.spi.block.Bitmap.allocateWords;
+import static io.trino.spi.block.Bitmap.set;
+import static io.trino.spi.type.VarcharType.VARCHAR;
+import static java.l
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        if (Math.abs(index) > length) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bdee9f3b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d0bbaba8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

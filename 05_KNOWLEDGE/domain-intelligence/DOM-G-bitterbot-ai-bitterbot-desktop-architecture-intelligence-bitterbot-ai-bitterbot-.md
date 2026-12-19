@@ -4,24 +4,24 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "d968e51e",
+  "source_version": "9981c301",
   "license": "MIT",
-  "timestamp": "2026-12-18T23:03:31.352Z",
+  "timestamp": "2026-12-19T00:55:50.842Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `d968e51e`).  
-> **License**: MIT | **Timestamp**: `2026-12-18T23:03:31.352Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `9981c301`).  
+> **License**: MIT | **Timestamp**: `2026-12-19T00:55:50.842Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Bitterbot-AI/bitterbot-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T23:03:29.635Z  
+> **Harvest Timestamp**: 2026-12-19T00:55:48.490Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1584,126 +1584,260 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d968e51e` (2026-12-18)
-**Commit Message**: chore(main): release 1.18.0 (#441)
+### Incident Patch 1: `9981c301` (2026-12-19)
+**Commit Message**: fix(agents): report actions only after their tool call, and do not run fresh scripts unasked (#461)
 
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+* fix(agents): report actions only after their tool call, and do not run fresh scripts unasked
 
-**File**: `.release-please-manifest.json` (modified, +1/-1)
+The agent could say it had updated the preview in a turn with no tool call
+(#458), and could run a script it had just written without being asked (#442).
+
+- Two Tool Call Style rules in the system prompt, in every prompt mode.
+- create_artifact says that reusing an identifier replaces the preview, and
+  reports updated: true with an "updated" message when it does.
+- Cached-half prompt budget moves from 9,150 to 9,300 tokens for the two rules.
+
+Refs #442, #458
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* fix(agents): keep the create_artifact description inside the hot-set token budget
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `docs/concepts/system-prompt.md` (modified, +2/-2)
 ```diff
-@@ -1,3 +1,3 @@
- {
--  ".": "1.17.0"
-+  ".": "1.18.0"
- }
-```
-
-**File**: `CHANGELOG.md` (modified, +15/-0)
-```diff
-@@ -1,5 +1,20 @@
- # Changelog
+@@ -33,7 +33,7 @@ blank-line runs collapsed) so cosmetic differences can never bust the cache.
+ 1. Identity line: `You are Bitterbot` (or `You are <name>, a Bitterbot agent` when `identity.name` is set), a personal agent on the owner's machine with memory, idle consolidation and a mood; its voice and values are in `GENOME.md` and who it has become is in its Phenotype. It says Bitterbot is not a model; the model is named in the Runtime section below the boundary.
+    The voice comes last in the cached half (item 12).
+ 2. **Tooling**: one sorted line of tool _names_ only (`Tools: a2a_status, exec, ...`). No prose summaries: descriptions already ship in the `tools` parameter and a recap in the prompt is pure inflation.
+-3. **Tool Call Style**, **Work Planning**, **Workflow Management** (including the plan thrash guard: simplify after three plan updates without a finished task; mark a task done only with evidence), **Facts and Sources** (never state what a file, page or output says without reading it in this conversation; extract numbers with a tool; keep verified apart from remembered; with a web tool in full mode, also search before fetching, cross-check, check dates and cite with links). Facts and Sources keeps its data-integrity rule in minimal mode.
++3. **Tool Call Style** (including two honesty rules: say something was created, updated, sent, saved or run only if its tool call succeeded in that turn, and do not run a freshly written script unless asked or needed, with a go-ahead before it deletes or overwrites the user's files), **Work Planning**, **Workflow Management** (including the plan thrash guard: simplify after three plan updates without a finished task; mark a task done only with evidence), **Facts and Sources** (never state what a file, page or output says without reading it in this conversation; extract numbers with a tool; keep verified apart from remembered; with a web tool in full mode, also search before fetching, cross-check, check dates and cite with links). Facts and Sources keeps its data-integrity rule in minimal mode.
+ 4. **Safety**: short guardrail reminders (enforced at runtime by tool policy, exec approvals and sandboxing).
+ 5. **Agent Wallet** (when the `wallet` tool is present), **Bitterbot CLI Quick Reference**.
+ 6. **Skills (mandatory)**: the `<available_skills>` index, compacted to name + one short line per skill and capped at ~1k tokens (descriptions step down 160 -> 80 -> 40 chars, then names only; skills are never dropped). Skills whose file sits at `<root>/<name>/SKILL.md` under the dominant root (the bundled dir on a stock install) share one `Default location:` line instead of a ~70-char `<location>` each. The PLAN-13 P2P trust notice, when present, is compacted to its operative rule (~110 tokens) and the skills preamble sentences that the Skills rules restate are dropped. Bodies load on demand with `read`.
+@@ -49,7 +49,7 @@ Also above the boundary: **Canonical Facts** (`- [key] value` lines sorted by ke
  
-+## [1.18.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.17.0...v1.18.0) (2026-12-18)
-+
-+
-+### Features
-+
-+* **circles:** keep chat human-led and add reviewed collaboration tools ([#444](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/444)) ([8bf0650](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/8bf065097bfee9a8eab6d23be890f1383744145e))
-+* **compute:** timestamps on Soapbox batch activity ([#440](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/440)) ([32db442](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/32db442028acfeada0d288ad110d527a2d2e0a27))
-+* **ui:** refine chat workflows, project context and responsive operator screens ([5fd9914](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5fd9914e764027e320c3d86afd74e46783117620))
-+
-+
-+### Bug Fixes
-+
-+* **deps:** patch tar, markdown-it, body-parser, form-data and vitest advisories ([#460](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/460)) ([76b4145](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/76b414570892a14e8939b22402416a87f059d244))
-+* **memory:** stop asking the owner to confirm durable identity facts ([#443](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/443)) ([e304605](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/e304605497350887f6d1ee2ee30dc584b63ed66d))
-+
- ## [1.17.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.16.0...v1.17.0) (2026-12-15)
+ ### Token budget for the stable half
  
+-The cached half is the dominant per-turn cost on cold starts, so it has a budget: **9,150 tokens** (9,000 before the GENOME.md Temperament section and the Voice block) (estimated as chars / 2.7, which tracked Anthropic's `count_tokens` at 40,942 chars = 15,220 tokens on the live node, 2026-09-20). `system-prompt-cache-boundary.test.ts` renders a production-shaped prompt (stock GENOME/PROTOCOLS/TOOLS/MEMORY templates, 24 bundled skills, a 26-fact canonical block, wallet + circles + every memory tool) and asserts the estimate stays under the budget, that the memory index stays under 600 tokens, and that no `#`/`##`/`###` heading appears twice.
++The cached half is the dominant per-turn cost on cold starts, so it has a budget: **9,300 tokens** (9,000 before the GENOME.md Temperament section and the Voice block, 9,150 before the two Tool Call Style honesty rules) (estimated as chars / 2.7, which tracked Anthropic's `count_tokens` at 40,942 chars = 15,220 tokens on the live node, 2026-09-20). `system-prompt-cache-boundary.test.ts` renders a production-shaped prompt (stock GENOME/PROTOCOLS/TOOLS/MEMORY templates, 24 bundled skills, a 26-fact canonical block, wallet + circles + every memory tool) and asserts the estimate stays under the budget, that the memory index stays under 600 tokens, and that no `#`/`##`/`###` heading appears twice.
  
-```
-
-**File**: `desktop/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "bitterbot-control-ui",
--  "version": "1.17.0",
-+  "version": "1.18.0",
-   "private": true,
-   "description": "Bitterbot Control UI - browser-based dashboard for the gateway",
-   "type": "module",
-```
-
-**File**: `desktop/src-tauri/Cargo.lock` (modified, +1/-1)
-```diff
-@@ -313,7 +313,7 @@ dependencies = [
- 
- [[package]]
- name = "bitterbot-desktop"
--version = "1.17.0"
-+version = "1.18.0"
- dependencies = [
-  "env_logger",
-  "libc",
-```
-
-**File**: `desktop/src-tauri/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "bitterbot-desktop"
--version = "1.17.0"
-+version = "1.18.0"
- edition = "2021"
- description = "Bitterbot desktop shell — Tauri 2 wrapper for the Control UI"
+ The prompt's own text (everything before Project Context) is about 5,100 estimated tokens on the live node; the rest is the workspace files, of which `MEMORY.md` (about 3,100 tokens for the live dream-written file) is the largest. `MEMORY.md` is capped at 200 lines / 25 KB with a constant `(truncated, use memory tools)` line (`WORKING_MEMORY_MAX_LINES` / `WORKING_MEMORY_MAX_CHARS` in `src/agents/bootstrap-files.ts`).
  
 ```
 
-**File**: `desktop/src-tauri/tauri.conf.json` (modified, +1/-1)
+**File**: `docs/tools/index.md` (modified, +2/-0)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-cli/schema.json",
-   "productName": "Bitterbot",
--  "version": "1.17.0",
-+  "version": "1.18.0",
-   "identifier": "ai.bitterbot.desktop",
-   "build": {
-     "devUrl": "http://localhost:5173",
+@@ -212,6 +212,8 @@ Every tool the agent can be given, with where it is documented. Which ones a giv
+ | `network_status`                                                                                                                                                                                                                                       | P2P network status                                                                                                                             | [core systems](/network/core-systems)                                                        |
+ | `mcp__<server>__<tool>`                                                                                                                                                                                                                                | Tools from connected MCP servers                                                                                                               | [connectors](/tools/connectors)                                                              |
+ 
++`create_artifact` replaces a preview when it is called again with the same identifier, and its result says `updated: true`. A new identifier adds another preview. The side panel changes only when the tool runs, so a reply that describes a new version without calling the tool has not changed what the person sees.
++
+ ## Owner-only tools
+ 
+ These are given to the agent only when the owner is the one talking. A group member, an approved contact or any other non-owner sender never gets them, whatever the tool policy says:
 ```
 
-**File**: `extensions/discord/package.json` (modified, +1/-1)
+**File**: `src/agents/system-prompt-cache-boundary.test.ts` (modified, +4/-2)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@bitterbot/discord",
--  "version": "1.17.0",
-+  "version": "1.18.0",
-   "description": "Bitterbot Discord channel plugin",
-   "type": "module",
-   "devDependencies": {
+@@ -35,9 +35,11 @@ const estimateTokens = (text: string): number => Math.round(text.length / 2.7);
+ /**
+  * 9,000 until the base personality: the GENOME.md Temperament section (owner-
+  * approved text, ~330 tokens) and the level's Voice block with its example
+- * lines sit in the cached half, so the budget moved by 150.
++ * lines sit in the cached half, so the budget moved by 150. It moved by another
++ * 150 for the two Tool Call Style rules on reporting actions honestly and not
++ * running a freshly written script unasked (issues #442 and #458).
+  */
+-export const STABLE_HALF_TOKEN_BUDGET = 9_150;
++export const STABLE_HALF_TOKEN_BUDGET = 9_300;
+ 
+ /**
+  * Production-shaped fixture: a stock install's GENOME/PROTOCOLS/TOOLS/MEMORY
 ```
 
-**File**: `extensions/email/package.json` (modified, +1/-1)
+**File**: `src/agents/system-prompt.honest-actions.test.ts` (added, +34/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@bitterbot/email",
--  "version": "1.17.0",
-+  "version": "1.18.0",
-   "private": true,
-   "description": "Bitterbot email channel: read a mailbox over IMAP, reply over SMTP",
-   "type": "module",
+@@ -0,0 +1,34 @@
++import { describe, expect, it } from "vitest";
++import { buildAgentSystemPrompt } from "./system-prompt.js";
++
++const PARAMS = { workspaceDir: "/tmp/workspace" };
++
++describe("buildAgentSystemPrompt: honest action reports", () => {
++  for (const promptMode of ["full", "minimal"] as const) {
++    it(`tells the agent to report an action only after its tool call succeeded (${promptMode})`, () => {
++      const prompt = buildAgentSystemPrompt({ ...PARAMS, promptMode });
++
++      expect(prompt).toContain(
++        "Say you created, updated, sent, saved or ran something only if its tool call succeeded this turn.",
++      );
++      expect(prompt).toContain("Text only in your reply is not in the preview, a file or sent");
++    });
++
++    it(`tells the agent that writing a script is not a request to run it (${promptMode})`, () => {
++      const prompt = buildAgentSystemPrompt({ ...PARAMS, promptMode });
++
++      expect(prompt).toContain("Writing a script is not a request to run it");
++      expect(prompt).toContain("get a go-ahead before it deletes or overwrites the user's files");
++    });
++  }
++
++  it("keeps both rules under Tool Call Style", () => {
++    const prompt = buildAgentSystemPrompt(PARAMS);
++    const style = prompt.indexOf("## Tool Call Style");
++    const next = prompt.indexOf("## Work Planning");
++
++    expect(style).toBeGreaterThan(-1);
++    expect(prompt.indexOf("Say you created, updated")).toBeGreaterThan(style);
++    expect(prompt.indexOf("Writing a script is not")).toBeLessThan(next);
++  });
++});
+```
+
+**File**: `src/agents/system-prompt.ts` (modified, +2/-0)
+```diff
+@@ -692,6 +692,8 @@ export function buildAgentSystemPrompt(params: {
+     "",
+     "## Tool Call Style",
+     "Do not narrate routine, low-risk tool calls; narrate only when it helps (multi-step work, hard problems, sensitive actions such as deletions, or when asked), briefly and in plain language.",
++    "Say you created, updated, sent, saved or ran something only if its tool call succeeded this turn. Text only in your reply is not in the preview, a file or sent; call the tool again to change those.",
++    "Writing a script is not a request to run it: run it only if asked or the task needs its result, and get a go-ahead before it deletes or overwrites the user's files unless they asked for that.",
+     "",
+     "## Work Planning",
+     "For complex or multi-step tasks, create a brief structured plan before starting; simple tasks don't need one. For research (web searches, scraping, data gathering) narrate what you're looking for, share key findings as you go, and summarize before acting.",
+```
+
+**File**: `src/agents/tools/artifact-tool.test.ts` (added, +76/-0)
+```diff
+@@ -0,0 +1,76 @@
++import fs from "node:fs/promises";
++import os from "node:os";
++import path from "node:path";
++import { afterEach, beforeEach, describe, expect, it } from "vitest";
++import { createArtifactTool } from "./artifact-tool.js";
++
++type ArtifactResult = { ok: boolean; artifactId: string; updated: boolean; message: string };
++
++describe("create_artifact", () => {
++  let stateDir: string;
++  let previous: string | undefined;
++
++  beforeEach(async () => {
++    stateDir = await fs.mkdtemp(path.join(os.tmpdir(), "bb-artifact-"));
++    previous = process.env.BITTERBOT_STATE_DIR;
++    process.env.BITTERBOT_STATE_DIR = stateDir;
++  });
++
++  afterEach(async () => {
++    if (previous === undefined) {
++      delete process.env.BITTERBOT_STATE_DIR;
++    } else {
++      process.env.BITTERBOT_STATE_DIR = previous;
++    }
++    await fs.rm(stateDir, { recursive: true, force: true });
++  });
++
++  async function run(identifier: string, content: string): Promise<ArtifactResult> {
++    const result = await createArtifactTool().execute("call-1", {
++      type: "html",
++      title: "Handoff card",
++      content,
++      identifier,
++    });
++    return result.details as ArtifactResult;
++  }
++
++  const fileFor = (id: string) => path.join(stateDir, "canvas", "artifacts", `${id}.html`);
++
++  it("says in its description that the same identifier replaces the preview", () => {
++    const description = createArtifactTool().description;
++
++    expect(description).toContain("Create or update");
++    expect(description).toContain("Reusing an identifier replaces that preview");
++    expect(description).toContain("the preview changes only when this tool is called");
++  });
++
++  it("reports a first write as created", async () => {
++    const details = await run("handoff", "<p>two cards</p>");
++
++    expect(details.ok).toBe(true);
++    expect(details.updated).toBe(false);
++    expect(details.message).toContain("created successfully");
++    expect(await fs.readFile(fileFor("handoff"), "utf8")).toContain("two cards");
++  });
++
++  it("reports a second write to the same identifier as an update and replaces the content", async () => {
++    await run("handoff", "<p>two cards</p>");
++    const details = await run("handoff", "<p>one line</p>");
++
++    expect(details.updated).toBe(true);
++    expect(details.message).toContain("updated");
++    expect(details.message).not.toContain("created successfully");
++    const html = await fs.readFile(fileFor("handoff"), "utf8");
++    expect(html).toContain("one line");
++    expect(html).not.toContain("two cards");
++  });
++
++  it("treats a different identifier as a new preview", async () => {
++    await run("handoff", "<p>two cards</p>");
++    const details = await run("handoff-one-line", "<p>one line</p>");
++
++    expect(details.updated).toBe(false);
++    expect(await fs.readFile(fileFor("handoff"), "utf8")).toContain("two cards");
++  });
++});
+```
+
+**File**: `src/agents/tools/artifact-tool.ts` (modified, +9/-2)
+```diff
+@@ -201,7 +201,7 @@ export function createArtifactTool(): AnyAgentTool {
+     label: "Artifact",
+     name: "create_artifact",
+     description:
+-      "Create an interactive artifact (React component, HTML page, SVG graphic, Mermaid diagram, or JavaScript app) that will be rendered in a sandboxed preview panel. Use this when the user asks for interactive demos, visualizations, charts, games, calculators, or any visual/interactive content.",
++      "Create or update an interactive artifact (React, HTML, SVG, Mermaid or JavaScript) rendered in a sandboxed preview panel. Use for demos, visualizations, charts, games, calculators or any visual/interactive content. Reusing an identifier replaces that preview; the preview changes only when this tool is called.",
+     parameters: ArtifactToolSchema,
+     execute: async (toolCallId, args) => {
+       const params = args as Record<string, unknown>;
+@@ -217,14 +217,21 @@ export function createArtifactTool(): AnyAgentTool {
+       const filePath = path.join(artifactsDir, `${safeId}.html`);
+       const html = wrapArtifactContent(type, title, content);
+ 
++      const updated = await fs
++        .access(filePath)
++        .then(() => true)
++        .catch(() => false);
+       await fs.writeFile(filePath, html, "utf8");
+ 
+       return jsonResult({
+         ok: true,
+         artifactId: safeId,
+         type,
+         title,
+-        message: `Artifact "${title}" created successfully. It is now visible in the Artifact panel.`,
++        updated,
++        message: updated
++          ? `Artifact "${title}" updated. The Artifact panel now shows this version in place of the earlier one.`
++          : `Artifact "${title}" created successfully. It is now visible in the Artifact panel.`,
+       });
+     },
+   };
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #461** (2026-12-19): fix(agents): report actions only after their tool call, and do not run fresh scripts unasked (@VGIL77)
 - **PR #460** (2026-12-18): fix(deps): patch tar, markdown-it, body-parser, form-data and vitest advisories (@VGIL77)
 - **PR #459** (2026-12-18): chore(deps): bump the native group across 1 directory with 3 updates (@dependabot[bot])
 - **PR #457** (2026-12-18): Separate P2P network health from compute jobs, access and batches (@VGIL77)
 - **PR #456** (2026-12-18): chore(deps): bump the npm-minor-patch group with 37 updates (@dependabot[bot])
 - **PR #455** (closed): chore(deps): bump the native group with 2 updates (@dependabot[bot])
-- **PR #454** (2026-12-18): chore(deps-dev): bump the build-tooling group across 1 directory with 2 updates (@dependabot[bot])
 
 ---
 
@@ -1723,44 +1857,33 @@ Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. main): release 1.18.0
+## X. agents): report actions only after their tool call, and do not run fresh scripts
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/concepts/system-prompt.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d968e51e`: main): release 1.18.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9981c301`: agents): report actions only after their tool call, and do not run fresh scripts unasked. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/concepts/system-prompt.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## [1.18.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.17.0...v1.18.0) (2026-12-18)
-
-
-### Features
-
-* **circles:** keep chat human-led and add reviewed collaboration tools ([#444](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/444)) ([8bf0650](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/8bf065097bfee9a8eab6d23be890f1383744145e))
-* **compute:** timestamps on Soapbox batch activity ([#440](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/440)) ([32db442](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/32db442028acfeada0d288ad110d527a2d2e0a27))
-* **ui:** refine chat workflows, project context and responsive operator screens ([5fd9914](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5fd9914e764027e320c3d86afd74e46783117620))
-
-
-### Bug Fixes
-
-* **deps:** patch tar, markdown-it, body-parser, form-data and vitest advisories ([#460](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/460)) ([76b4145](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/76b414570892a14e8939b22402416a87f059d244))
-* **memory:** stop asking the owner to confirm durable identity facts ([#443](https://github.com/Bitterbot-AI/bitterbot-de
+3. **Tool Call Style** (including two honesty rules: say something was created, updated, sent, saved or run only if its tool call succeeded in that turn, and do not run a freshly written script unless asked or needed, with a go-ahead before it deletes or overwrites the user's files), **Work Planning**, **Workflow Management** (including the plan thrash guard: simplify after three plan updates without a finished task; mark a task done only with evidence), **Facts and Sources** (never state what a file, page or output says without reading it in this conversation; extract numbers with a tool; keep verified apart from remembered; with a web tool in full mode, also search before fetching, cross-check, check dates and cite with links). Facts and Sources keeps its data-integrity rule in minimal mode.
+The cached half is the dominant per-turn cost on cold starts, so it has a budget: **9,300 tokens** (9,000 before the GENOME.md Temperament section and the Voice block, 9,150 before the two Tool Call Style honesty rules) (estimated as chars / 2.7, which tracked Anthropic's `count_tokens` at 40,942 chars = 15,220 tokens on the live node, 2026-09-20). `system-prompt-cache-boundary.test.ts` rende
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+3. **Tool Call Style**, **Work Planning**, **Workflow Management** (including the plan thrash guard: simplify after three plan updates without a finished task; mark a task done only with evidence), **Facts and Sources** (never state what a file, page or output says without reading it in this conversation; extract numbers with a tool; keep verified apart from remembered; with a web tool in full mode, also search before fetching, cross-check, check dates and cite with links). Facts and Sources keeps its data-integrity rule in minimal mode.
+The cached half is the dominant per-turn cost on cold starts, so it has a budget: **9,150 tokens** (9,000 before the GENOME.md Temperament section and the Voice block) (estimated as chars / 2.7, which tracked Anthropic's `count_tokens` at 40,942 chars = 15,220 tokens on the live node, 2026-09-20). `system-prompt-cache-boundary.test.ts` renders a production-shaped prompt (stock GENOME/PROTOCOLS/TOOLS/MEMORY templates, 24 bundled skills, a 26-fact canonical block, wallet + circles + every memory tool) and asserts the estimate stays under the budget, that the memory index stays under 600 tokens, and that no `#`/`##`/`###` heading appears twice.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d968e51e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9981c301` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

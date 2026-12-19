@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T00:43:05.893Z",
+  "last_updated": "2026-12-19T00:55:50.419Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -530,14 +530,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-      "content_hash": "54112606288e2e83640b5e52eb16b4e533760d7bd674a5c20cd27bb817aeb273",
-      "verified_at": "2026-12-13T12:38:32.446Z",
+      "content_hash": "6cf3d0851caa5a7c4467f9c6f2b06b4d701fc90c6d688b302e7ed69c28b5e50f",
+      "verified_at": "2026-12-19T00:55:32.203Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T12:38:32.446Z"
+      "last_updated": "2026-12-19T00:55:32.203Z"
     },
     "orcarouter/OrcaSAQ-2-27B": {
       "repository": "orcarouter/OrcaSAQ-2-27B",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "9034e4bfe6d88d9df56d6a7ef96b77006a1a7ea3360be2bab497161115c93276",
-      "verified_at": "2026-12-18T23:03:30.857Z",
+      "content_hash": "0ba79b13e89de9c86cbf35d576717b30a84a396a55d65cbdb7c3b8dae2e18c1f",
+      "verified_at": "2026-12-19T00:55:50.419Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T23:03:30.857Z"
+      "last_updated": "2026-12-19T00:55:50.419Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "b7d691a14441fe854f4c95150b268872767c093ad6bd6dbdc6adfe8efd0d5278",
-      "verified_at": "2026-12-17T18:30:18.200Z",
+      "content_hash": "608f23f6073707af2fc5718c5768781123eab65630f1ee1498493a97f749461f",
+      "verified_at": "2026-12-19T00:55:48.801Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:30:18.200Z"
+      "last_updated": "2026-12-19T00:55:48.801Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "411c7ea996190c1deb7a1cbec8005606fd47ad5a67362f3f6aa67857df3eae55",
-      "verified_at": "2026-12-17T08:04:40.522Z",
+      "content_hash": "b6481d0564dde1642c6bc62fe8714786357c34963f72bead89b4b1c348127c3a",
+      "verified_at": "2026-12-19T00:55:38.130Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T08:04:40.522Z"
+      "last_updated": "2026-12-19T00:55:38.130Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",

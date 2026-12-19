@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T00:43:15.812Z",
+  "last_updated": "2026-12-19T00:55:59.260Z",
   "total_records": 4413,
   "domains": {
     "A": {
@@ -10702,8 +10702,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-ista-das.md",
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "5f06ea7b51f2af324ba47464df9d63007d20413691ff60f9931510323e182c48",
-      "created_at": "2026-12-13T12:38:32.888Z"
+      "content_hash": "38488c97e7be596dc9888cf7d7348a62c21cf672ae8142bdd35cd9388898255a",
+      "created_at": "2026-12-19T00:55:32.657Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-core-invariants",
@@ -10771,8 +10771,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "37c67ac56df1e9d1b4cb3779cf7a5f61f1685ffe3c733bd1d162246df8a41026",
-      "created_at": "2026-12-13T12:38:50.556Z"
+      "content_hash": "24e66f1a0a1799b605d271867116c3ffe2128ebbad44383ea5c89cd032c7fee9",
+      "created_at": "2026-12-19T00:55:57.502Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants",
@@ -15871,8 +15871,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "a906b12fa0c965fd74671922159acedec582307aadaa2afc7f78f9db85e0879b",
-      "created_at": "2026-12-17T08:04:42.202Z"
+      "content_hash": "8c656d040889d0d63bd344626c71be9d6e099add6bb350f827765f71bae871e2",
+      "created_at": "2026-12-19T00:55:38.900Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -15948,8 +15948,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "a2408fcb91e9a559a3e561e439f0e28dfd86d1d77d89f42b6c237281291ac78a",
-      "created_at": "2026-12-17T08:07:26.334Z"
+      "content_hash": "0d5d2f06e07256b9c9a74c689b1e822777ecd124a28f7549995bd024a0a9ac4a",
+      "created_at": "2026-12-19T00:55:56.291Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -18671,8 +18671,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "21d95cee92b7615066f162381d3610c6ee06d70ddce53c90f6c72f9c3b2c99e2",
-      "created_at": "2026-12-17T18:30:18.776Z"
+      "content_hash": "a276f9b9bdc16f6672254ab781b9d537bc5888dd56cce5a13020ba273bfd8e5c",
+      "created_at": "2026-12-19T00:55:49.651Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -20691,8 +20691,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "aebb73620e933e8c7a07991edcee0886d3f2b220b990c2c57df0a3aa16489963",
-      "created_at": "2026-12-18T23:03:31.766Z"
+      "content_hash": "555190366c61c13edbb7e7c991eb773e8a1d8eecfd8a904831dd52822332fe76",
+      "created_at": "2026-12-19T00:55:51.260Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -25353,8 +25353,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "c9b12f2fd0712b808938bfe1a470009cc64f763ab75477a00f675c945845166e",
-      "created_at": "2026-12-15T05:09:55.369Z"
+      "content_hash": "d4db83c85e2ecaf97f1ddeee5b7add83a35bf3175da90571375c09cdc0eb7dc5",
+      "created_at": "2026-12-19T00:55:59.260Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
