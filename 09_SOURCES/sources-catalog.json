@@ -35,8 +35,8 @@
     "sourceUrl": "https://huggingface.co/Bingsu/adetailer",
     "sourceVersion": "hf-bingsu-adetailer",
     "license": "Open-Source",
-    "contentHash": "0b4d4e8329a4018ab321357adf3d9017d043f5e299f910ed68063d6315cbb9d9",
-    "lastHarvestedAt": "2026-12-14T04:12:23.158Z",
+    "contentHash": "f3e85534ca23a544793a85287e01c85c7d40b25fc9bfcc9b9e5bde5185d33401",
+    "lastHarvestedAt": "2026-12-19T20:29:30.357Z",
     "learningId": "learn-huggingface-bingsu-adetailer"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "90c9f43b",
+    "sourceVersion": "b52ab61c",
     "license": "NOASSERTION",
-    "contentHash": "d346e699d6d8c05c3e5311efb8e9e8e9646331370c282b6d9a8698dc585f8d39",
-    "lastHarvestedAt": "2026-12-19T02:03:42.895Z",
+    "contentHash": "786432cb8c3996b8bbea3e3715f5c1f652a1075d9ca851958f6fc5ede376d7a7",
+    "lastHarvestedAt": "2026-12-19T20:29:47.092Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "4fe359d8",
+    "sourceVersion": "95dc1215",
     "license": "MIT",
-    "contentHash": "e26786dd81e45c0801a06cde7f3562ad7b35b1cb27298808dc39faa05ad3fd3d",
-    "lastHarvestedAt": "2026-12-18T03:08:32.457Z",
+    "contentHash": "8e84a7d68ceb8f641b08220e1076124206aa0e8bf4b2bd75c3b09476cd040804",
+    "lastHarvestedAt": "2026-12-19T20:29:32.013Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "2412e03f",
+    "sourceVersion": "4ee94f32",
     "license": "Apache-2.0",
-    "contentHash": "21fdc01a7f3e39350fa149a486ceaf2ae6ae8feff7565c6aa12d1d11208cedf9",
-    "lastHarvestedAt": "2026-12-18T16:31:58.695Z",
+    "contentHash": "e68f0bec352e3f82a9fb28a7572e2a637dc31631d1fc42673a3cd1947e753e91",
+    "lastHarvestedAt": "2026-12-19T20:29:40.376Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {

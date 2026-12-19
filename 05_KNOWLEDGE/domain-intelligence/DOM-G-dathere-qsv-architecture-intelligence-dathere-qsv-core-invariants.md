@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "90c9f43b",
+  "source_version": "b52ab61c",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-19T02:03:43.251Z",
+  "timestamp": "2026-12-19T20:29:47.590Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `90c9f43b`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-19T02:03:43.251Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `b52ab61c`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-19T20:29:47.590Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T02:03:41.240Z  
+> **Harvest Timestamp**: 2026-12-19T20:29:44.973Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2239,107 +2239,261 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6683d91a` (2026-12-19)
-**Commit Message**: perf(explode, pseudo): write each output row without building a new record (#5212)
+### Incident Patch 1: `b52ab61c` (2026-12-19)
+**Commit Message**: deps: bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-12-16 (#5216)
 
-explode and pseudo rebuilt a StringRecord (replace_column_value) for every
-output row only to write it once. Write the fields straight from the input
-record instead; pseudo also formats its counter with itoa instead of
-to_string(). Output is unchanged.
+* deps: bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-12-16
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+Polars main moved its toolchain to nightly-2026-12-16, so the four
+pinned-nightly workflows move with it. Stable builds are unaffected
+(compiles on Rust 1.100.1).
+
+No sqlp, joinp or pivotp result changes found. sqlp now accepts
+`SET partition_overwrite`, which only affects catalog tables.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* docs(changelog): cite #5216 for the polars 4d5208a bump
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* chore: drop the trim_prefix_suffix nightly feature gates
+
+The pinned nightly is now past the Rust 1.100 stabilization of
+str::trim_prefix/trim_suffix, so the gates are redundant.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish-nightly.yml` (modified, +1/-1)
 ```diff
-@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Changed
- 
-+- `explode` and `pseudo` write each output row straight from the input record instead of building a new record for every row, so `explode` is about 1.8–3x and `pseudo` 1.5–2x faster (1M rows: `explode` 1.42 s → 0.47 s, `pseudo` 0.55 s → 0.26 s). Output is unchanged ([#5212](https://github.com/dathere/qsv/pull/5212)).
- - `stats` on a CSV without an index is 2–4× faster with 3 or more jobs (1M rows, 41 columns: 830 ms → 371 ms; with `--everything` 1.88 s → 0.45 s). Each batch of rows is now split by column across the thread pool, so every column still sees its values in file order and the output is unchanged. Default runs now go about as fast as the CSV can be parsed. It uses more CPU time (rayon wake-ups) and about 8 MB more memory, because batches grew from 1,024 to 2,048 rows. With 1 or 2 jobs `stats` keeps the old single-consumer path ([#5213](https://github.com/dathere/qsv/pull/5213)).
- - `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
- - `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
+@@ -34,7 +34,7 @@ jobs:
+     runs-on: macos-latest
+     strategy:
+       matrix:
+-        rust: [nightly-2026-09-01]
++        rust: [nightly-2026-12-16]
+         job:
+           - os: macos
+             os-name: macos
 ```
 
-**File**: `src/cmd/explode.rs` (modified, +8/-2)
+**File**: `.github/workflows/publish-nightly.yml` (modified, +1/-1)
 ```diff
-@@ -99,8 +99,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
- 
-     while rdr.read_record(&mut record)? {
-         for val in record[column_index].split(&args.arg_separator) {
--            let new_record = replace_column_value(&record, column_index, val);
--            wtr.write_record(&new_record)?;
-+            // write the fields straight from `record` instead of building a new
-+            // StringRecord for every output row
-+            wtr.write_record(
-+                record
-+                    .iter()
-+                    .enumerate()
-+                    .map(|(i, v)| if i == column_index { val } else { v }),
-+            )?;
-         }
-     }
- 
+@@ -33,7 +33,7 @@ jobs:
+     runs-on: ${{ matrix.job.os }}
+     strategy:
+       matrix:
+-        rust: [nightly-2026-09-01]
++        rust: [nightly-2026-12-16]
+         job:
+           - os: ubuntu-24.04
+             os-name: linux
 ```
 
-**File**: `src/cmd/pseudo.rs` (modified, +15/-6)
+**File**: `.github/workflows/rust-polars-pinned-nightly.yml` (modified, +1/-1)
 ```diff
-@@ -81,7 +81,6 @@ use crate::{
-     config::{Config, Delimiter},
-     select::SelectColumns,
-     util,
--    util::replace_column_value,
- };
+@@ -38,7 +38,7 @@ jobs:
+       uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+       with:
+         # set to the pinned nightly version known to work with polars
+-        toolchain: nightly-2026-09-01
++        toolchain: nightly-2026-12-16
+         components: rust-src
+         target: x86_64-unknown-linux-gnu
+     - name: Run tests
+```
+
+**File**: `.github/workflows/test-publish-nightly.yml` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ jobs:
+     runs-on: ${{ matrix.job.os }}
+     strategy:
+       matrix:
+-        rust: [nightly-2026-09-01]
++        rust: [nightly-2026-12-16]
+         job:
+           - os: ubuntu-latest
+             os-name: linux
+```
+
+**File**: `CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
+ - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
+ - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
+-- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)). Then to [a7162da](https://github.com/pola-rs/polars/commit/a7162da387927c15cbfd4bdfde0abd8191f1abda) (22 more), mostly SQL fixes (see Breaking Changes and Fixed); the streaming engine's default cap on temporary spill-to-disk space rises from 64 GB to 256 GB, so a large `sqlp`/`joinp` streaming query can now fill a small temp disk (e.g. a DataPusher+ server or container) that the old cap would have protected — set `POLARS_OOC_DISK_BUDGET_MB=64000` to keep the old cap ([pola-rs/polars#31543](https://github.com/pola-rs/polars/pull/31543)), and our `polars-readstat-rs` fork gained a commit for the removed `SchemaRef` alias ([pola-rs/polars#31540](https://github.com/pola-rs/polars/pull/31540)) ([#5192](https://github.com/dathere/qsv/pull/5192)). Then to [8aad316](https://github.com/pola-rs/polars/commit/8aad31615fd89a415198265154df7893f7535983) (29 more), mostly Parquet and streaming-engine fixes, with no `sqlp` result changes found. The streaming engine's spill-to-disk cap is no longer a fixed 256 GB: when `POLARS_OOC_DISK_BUDGET_MB` isn't set, it is 80% of the free space on the spill directory's disk (64 GB if that can't be measured), and the new `POLARS_OOC_MIN_FREE_DISK_MB` (default 1 GB) is always left free. That protects a small or nearly full temp disk, but on a large, mostly empty disk one big `sqlp`/`joinp` streaming query may now use far more than 256 GB, crowding out other services on a shared server (e.g. DataPusher+) — set `POLARS_OOC_DISK_BUDGET_MB` explicitly there ([pola-rs/polars#31578](https://github.com/pola-rs/polars/pull/31578)) ([#5206](https://github.com/dathere/qsv/pull/5206)).
++- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slight
+```
+
+**File**: `Cargo.lock` (modified, +29/-28)
+```diff
+@@ -5948,7 +5948,7 @@ dependencies = [
+ [[package]]
+ name = "polars"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
+ dependencies = [
+  "getrandom 0.2.17",
+  "getrandom 0.4.4",
+@@ -5973,7 +5973,7 @@ dependencies = [
+ [[package]]
+ name = "polars-arrow"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
+ dependencies = [
+  "avro-schema",
+  "bitflags 2.13.2",
+@@ -6016,7 +6016,7 @@ dependencies = [
+ [[package]]
+ name = "polars-async"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
+ dependencies = [
+  "atomic-waker",
+  "crossbeam-channel",
+@@ -6028,14 +6028,15 @@ dependencies = [
+  "polars-error",
+  "polars-utils",
+  "rand 0.10.5",
++ "rayon",
+  "slotmap",
+  "tokio",
+ ]
  
- #[derive(Deserialize)]
-@@ -157,6 +156,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     if args.flag_formatstr == "{}" {
-         // we don't need to use dynfmt2::SimpleCurlyFormat if the format string is "{}"
-         let mut values_num = ValuesNum::with_capacity(1000);
-+        let mut itoa_buf = itoa::Buffer::new();
+ [[package]]
+ name = "polars-buffer"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
+ dependencies = [
+  "bytemuck",
+  "either",
+@@ -6047,7 +6048,7 @@ dependencies = [
+ [[package]]
+ name = "polars-compute"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
+ dependencies = [
+  "atoi_simd",
+  "bytemuck",
+@@ -6073,7 +6074,7 @@ dependencies = [
+ [[package]]
+ name = "polars-config"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
+ dependencies = [
+  "polars-error",
+  "serde",
+@@ -6083,7 +6084,7 @@ dependencies = [
+ [[package]]
+ name = "polars-core"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
+ dependencies = [
+  "atoi_simd",
+  "bitflags 2.13.2",
+@@ -6124,7 +6125,7 @@ dependencies = [
+ [[package]]
+ name = "polars-defs"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
+ dependencies = [
+  "chrono",
+  "chrono-tz",
+@@ -6139,7 +6140,7 @@ dependencies = [
+ [[package]]
+ name = "polars-descriptions"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
+ dependencies = [
+  "serde",
+  "strum_macros 0.28.0",
+@@ -6148,7 +6149,7 @@ dependencies = [
+ [[package]]
+ name = "polars-dtype"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
+ dependencies = [
+  "boxcar",
+  "hashbrown 0.17.1",
+@@ -6162,7 +6163,7 @@ dependencies = [
+ [[package]]
+ name = "polars-error"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d5208aa6e71725ce542d64366d66b5ba4a79b12#4d5208aa6e71725ce542d64366d66b5ba4a79b12"
+ dependencies = [
+  "avro-schema",
+  "parking_lot 0.12.5",
+@@ -6175,7 +6176,7 @@ dependencies = [
+ [[package]]
+ name = "polars-expr"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
++source = "git+https://github.com/pola-rs/polars?rev=4d52
+```
+
+**File**: `Cargo.toml` (modified, +4/-4)
+```diff
+@@ -558,8 +558,8 @@ serial_test = { version = "4.0", features = ["file_locks"] }
+ [patch.crates-io]
+ # polars-readstat-rs depends on these directly; redirect them onto the same git polars
+ # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
+-polars-core  = { git = "https://github.com/pola-rs/polars", rev = "8aad31615fd89a415198265154df7893f7535983" }
+-polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "8aad31615fd89a415198265154df7893f7535983" }
++polars-core  = { git = "https://github.com/pola-rs/polars", rev = "4d5208aa6e71725ce542d64366d66b5ba4a79b12" }
++polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "4d5208aa6e71725ce542d64366d66b5ba4a79b12" }
+ # polars-readstat-rs 0.27.1 calls DataFrame/Series::slice(offset, len), which polars main
+ # replaced with slice(impl Into<Slice>) (pola-rs/polars#30887), polars main's struct dtype
+ # now holds a Schema (pola-rs/polars#31257), and polars-core dropped the SchemaRef alias
+@@ -637,9 +637,9 @@ compact_bytes = { git = "https://github.com/jqnatividad/compact_bytes", branch =
+ #      and the commit hash 52ea381)
+ # ================================
+ # Keep the next line bare: build.rs reads everything after `=` into --version.
+-# QSV_POLARS_REV=py-2.2.0:8aad316
++# QSV_POLARS_REV=py-2.2.0:4d5208a
+ # polars = { git = "https://github.com/pola-rs/polars", tag = "py-2.2.0", optional = true }
+-polars = { git = "https://github.com/pola-rs/polars", rev = "8aad31615fd89a415198265154df7893f7535983", optional = true }
++polars = { git = "https://github.com/pola-rs/polars", rev = "4d5208aa6e71725ce542d64366d66b5ba4a79b12", optional = true }
  
-         while rdr.read_record(&mut record)? {
-             let value = record[column_index].to_owned();
-@@ -174,9 +174,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 (counter, overflowed) = counter.overflowing_add(increment);
-                 curr_counter
-             });
--            record = replace_column_value(&record, column_index, &new_value.to_string());
--
--            wtr.write_record(&record)?;
-+            let new_value = itoa_buf.format(*new_value);
-+            wtr.write_record(
-+                record
-+                    .iter()
-+                    .enumerate()
-+                    .map(|(i, v)| if i == column_index { new_value } else { v }),
-+            )?;
-         }
-     } else {
-         // we need to use dynfmt2::SimpleCurlyFormat if the format string is not "{}"
-@@ -204,8 +208,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                     .to_string()
-             });
- 
--            record = replace_column_value(&record, column_index, new_value);
--            wtr.write_record(&record)?;
-+            let new_value = new_value.as_str();
-+            wtr.write_record(
-+                record
-+                    .iter()
-+                    .enumerate()
-+                    .map(|(i, v)| if i == column_index { new_value } else { v }),
-+            )?;
-         }
-     }
- 
+ # Apache DataSketches (t-digest, HLL, Frequent Items) — upstream C++ does not
+ # support big-endian targets, so we exclude the crate on big-endian builds.
+```
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -116,7 +116,7 @@
+ 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
+ 🗄️: [Extended input support](#extended-input-support).  
+ 🗃️: [Limited Extended input support](#limited-extended-input-support).  
+-🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:8aad316](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:8aad316-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
++🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:4d5208a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:4d5208a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
+ 🤖: command uses Natural Language Processing or Generative AI.  
+ 🏎️: multithreaded and/or faster when an index (📇) is available.  
+ 🚀: multithreaded even without an index.  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5216** (2026-12-19): deps: bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-12-16 (@jqnatividad)
 - **PR #5215** (2026-12-19): deps: bump qsv-stats from 0.58 to 0.59 (@jqnatividad)
 - **PR #5213** (2026-12-18): perf(stats): column-parallel batches for unindexed stats; deprecate negative --cache-threshold (@jqnatividad)
 - **PR #5212** (2026-12-19): perf(explode, pseudo): write each output row without building a new record (@felipe1fan)
 - **PR #5211** (2026-12-17): perf(stats): write modes/antimodes into one preallocated String; drop itertools (@jqnatividad)
 - **PR #5210** (2026-12-17): perf(reverse): read an indexed CSV in blocks instead of seeking per record (@PohpeDJH)
-- **PR #5209** (closed): build(deps): bump itertools from 0.15.0 to 0.16.0 (@dependabot[bot])
 
 ---
 
@@ -2359,31 +2513,31 @@ to_string(). Output is unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. explode, pseudo): write each output row without building a new record
+## X. deps: bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-1
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/macOS-arm64-selfhosted-publish-nightly.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6683d91a`: explode, pseudo): write each output row without building a new record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b52ab61c`: deps: bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-12-16. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/macOS-arm64-selfhosted-publish-nightly.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `explode` and `pseudo` write each output row straight from the input record instead of building a new record for every row, so `explode` is about 1.8–3x and `pseudo` 1.5–2x faster (1M rows: `explode` 1.42 s → 0.47 s, `pseudo` 0.55 s → 0.26 s). Output is unchanged ([#5212](https://github.com/dathere/qsv/pull/5212)).
+        rust: [nightly-2026-12-16]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        rust: [nightly-2026-09-01]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6683d91a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b52ab61c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

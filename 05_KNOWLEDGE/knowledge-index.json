@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T20:15:25.796Z",
+  "last_updated": "2026-12-19T20:30:00.548Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38495,
+  "total_items": 38503,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "90c9f43b",
-      "content_hash": "1dd9ba584defcb28258abf335b0a524627b192ea8b8bee2c49fe749a094bb4ba",
+      "source_version": "b52ab61c",
+      "content_hash": "bcd808a7bd10e969206ae5448fbd3b6279d5459f0cf8a41200c345b662d4f5c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:03:43.886Z"
+      "persisted_at": "2026-12-19T20:29:48.482Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -212405,8 +212405,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "2412e03f",
-      "content_hash": "21fdc01a7f3e39350fa149a486ceaf2ae6ae8feff7565c6aa12d1d11208cedf9",
+      "source_version": "4ee94f32",
+      "content_hash": "e68f0bec352e3f82a9fb28a7572e2a637dc31631d1fc42673a3cd1947e753e91",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212539,6 +212539,11 @@
           "number": 14339,
           "title": "update react-markdown to v10 to render Markdown tables",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15036,
+          "title": "update step-security/harden-runner action to v2.24.1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212546,7 +212551,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T16:31:58.284Z",
+      "verified_at": "2026-12-19T20:29:39.910Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212600,10 +212605,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "2412e03f",
-      "content_hash": "d5815f59f7a799e0bebac3fc5cda9e1ea5ba028e5738f0b44c317db216a491ce",
+      "source_version": "4ee94f32",
+      "content_hash": "9b2c4cb37962fdf163894d5dfa95864b16555d792db0b72558cbf7341e019c30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T16:31:59.941Z"
+      "persisted_at": "2026-12-19T20:29:41.825Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212649,9 +212654,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f07ceeb6b8ef7c58843bf9f7d77b8e5253007d1be743ff1d50a08b53174ceb8",
+      "content_hash": "daa26bee9ce488df7c4a7739e3a7cad233631a78d795646982b502a3f4021b8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T16:32:13.898Z"
+      "persisted_at": "2026-12-19T20:30:00.548Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -224073,8 +224078,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "90c9f43b",
-      "content_hash": "d346e699d6d8c05c3e5311efb8e9e8e9646331370c282b6d9a8698dc585f8d39",
+      "source_version": "b52ab61c",
+      "content_hash": "786432cb8c3996b8bbea3e3715f5c1f652a1075d9ca851958f6fc5ede376d7a7",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -224627,6 +224632,11 @@
           "number": 14878,
           "title": "explode, pseudo): write each output row without building a new record",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15037,
+          "title": "bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224634,7 +224644,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:03:42.486Z",
+      "verified_at": "2026-12-19T20:29:46.623Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226307,10 +226317,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "90c9f43b",
-      "content_hash": "3ef741016fac9f1530a311fd4a3c2b199f3088e861b5eaee02dceb0e78f3e630",
+      "source_version": "b52ab61c",
+      "content_hash": "a5c825944f4278a10be38a4515d22604c4fe6e734a3beaadcdbdae64d3f0103c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T02:03:43.608Z"
+      "persisted_at": "2026-12-19T20:29:48.014Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -241551,7 +241561,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "0b4d4e8329a4018ab321357adf3d9017d043f5e299f910ed68063d6315cbb9d9",
+      "content_hash": "f3e85534ca23a544793a85287e01c85c7d40b25fc9bfcc9b9e5bde5185d33401",
       "dossier_path": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "promoted_rules": [
@@ -241576,7 +241586,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T04:12:22.767Z",
+      "verified_at": "2026-12-19T20:29:29.880Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241593,9 +241603,9 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "repository": "Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "d36e3924a6a9685ef1ecde89791270914e03500aa137ad473fc2fbd72add2735",
+      "content_hash": "77b6d08b5a0a88be04188fb153e88aec72ae739df5ce9b6b558280f0638c5bbb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T04:12:23.553Z"
+      "persisted_at": "2026-12-19T20:29:30.897Z"
     },
     "learn-github-argoproj-argo-events": {
       "learning_id": "learn-github-argoproj-argo-events",
@@ -242009,9 +242019,9 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "repository": "hf-bingsu-adetailer-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfe2cc71fbc3ea6f0dfe9dad80711a4b6382f7e052aec351f48f2b98b80bef23",
+      "content_hash": "e159862e9942dbf7506b8c56a2c3e661c1ca87f33560f20d907c0e146acba09c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T04:12:35.241Z"
+      "persisted_at": "2026-12-19T20:29:54.907Z"
     },
     "candidate_directive-deps-update-go-and-crypto-security-baseline": {
       "item_id": "candidate_directive-deps-update-go-and-crypto-security-baseline",
@@ -256302,8 +256312,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "4fe359d8",
-      "content_hash": "e26786dd81e45c0801a06cde7f3562ad7b35b1cb27298808dc39faa05ad3fd3d",
+      "source_version": "95dc1215",
+      "content_hash": "8e84a7d68ceb8f641b08220e1076124206aa0e8bf4b2bd75c3b09476cd040804",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -256451,6 +256461,11 @@
           "number": 14714,
           "title": "describe the operator's license grace during backend outages (INT-1539)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15035,
+          "title": "the multi-cluster primary decides who may create a preview (INT-1604)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256458,7 +256473,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T03:08:31.911Z",
+      "verified_at": "2026-12-19T20:29:31.516Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256500,10 +256515,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "4fe359d8",
-      "content_hash": "d232c1fbfed631f343856cad1169c72a7894ae25a2aff6cf344ce87680083bd7",
+      "source_version": "95dc1215",
+      "content_hash": "66b47af3750d131f203aa490aee97f5a9dcdbc11428e00e346c6627fdee1bc77",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T03:08:33.392Z"
+      "persisted_at": "2026-12-19T20:29:32.960Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -256512,10 +256527,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "4fe359d8",
-      "content_hash": "138e7fb381da60bb7caf7d9f76b139a723af0198f392844e83021423032ee6a6",
+      "source_version": "95dc1215",
+      "content_hash": "2dc8c40b64b4c86f36723130cc2b069b92ae9f1266283fc8991b1a40f3cb422c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T03:08:33.909Z"
+      "persisted_at": "2026-12-19T20:29:33.428Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -256691,9 +256706,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "28a4eacd280f3306a19dcfd697d358cf30ef6c8f3d80308844b43880872c721f",
+      "content_hash": "c45b46e4fa7ea1916fd8b69ecafcf3a51da93d6cc57b499a0d2fe5248a4630e1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T03:08:51.546Z"
+      "persisted_at": "2026-12-19T20:29:53.600Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -256703,9 +256718,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "70ba5ea84a1e83b3b82a5e6f10bfcc4239939507e0eb8969a5d4c0a66b269809",
+      "content_hash": "1d300b12cfb39f500444dea1453ded957a1b6262aeb2e24692a60c13d0508ba2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T03:08:51.859Z"
+      "persisted_at": "2026-12-19T20:29:53.978Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -350236,10 +350251,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "2412e03f",
-      "content_hash": "c693ed89b08d0e30e6cfd37a946a187909e0b973fa70af10ea55f3ff3c715d75",
+      "source_version": "4ee94f32",
+      "content_hash": "eb670985c9ec28ce90c03c7014cf84a877c4c0a0495146d05aaa90ef3fc69dfe",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T16:31:59.582Z"
+      "persisted_at": "2026-12-19T20:29:41.316Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -350261,9 +350276,9 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "f12eef0c67c955e1e202fcc3780c41cfa07f819966bb99bb44eec3423d14782a",
+      "content_hash": "f0820cdaca04662e2f30b5d8b452aa4578e41ad4aa2f6e719742eaa55641c584",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T16:32:13.575Z"
+      "persisted_at": "2026-12-19T20:30:00.169Z"
     },
     "rule-10064": {
       "learning_id": "rule-10064",
@@ -540369,6 +540384,108 @@
       "content_hash": "5ba76d39f06bf78b650cc75659124ac9c2cc8fe407c4bf737d51da1935b3dd4a",
       "domain_letter": "I",
       "persisted_at": "2026-12-19T20:01:43.079Z"
+    },
+    "rule-15035": {
+      "learning_id": "rule-15035",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15035,
+      "title": "the multi-cluster primary decides who may create a preview (INT-1604)",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "95dc1215",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T20:29:31.516Z"
+    },
+    "candidate_directive-the-multi-cluster-primary-decides-who-may-create-a-preview-int-1604": {
+      "item_id": "candidate_directive-the-multi-cluster-primary-decides-who-may-create-a-preview-int-1604",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ETWZ-the-multi-cluster-primary-decides-who-may-create-a-preview-int-1604.md",
+      "title": "the multi-cluster primary decides who may create a preview (INT-1604)",
+      "repository": "metalbear-co/mirrord",
+      "source_version": "95dc1215",
+      "content_hash": "b3d0654443bf79b96e1a2f9f6fe73bae02deb9929dae7a6d68921f275f4e5721",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T20:29:32.533Z"
+    },
+    "rule-15036": {
+      "learning_id": "rule-15036",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15036,
+      "title": "update step-security/harden-runner action to v2.24.1",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "4ee94f32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T20:29:39.910Z"
+    },
+    "candidate_directive-update-step-security-harden-runner-action-to-v2-24-1": {
+      "item_id": "candidate_directive-update-step-security-harden-runner-action-to-v2-24-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F0CS-update-step-security-harden-runner-action-to-v2-24-1.md",
+      "title": "update step-security/harden-runner action to v2.24.1",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "4ee94f32",
+      "content_hash": "441b9997e7bba54597508d1924a06b12801bc8fd0272d119a0c8b4e8ed6fa68e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T20:29:40.877Z"
+    },
+    "rule-15037": {
+      "learning_id": "rule-15037",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15037,
+      "title": "bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-1",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "b52ab61c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T20:29:46.623Z"
+    },
+    "candidate_directive-bump-polars-to-4d5208a-49-commits-past-8aad316-pinned-nightly-to-2026-1": {
+      "item_id": "candidate_directive-bump-polars-to-4d5208a-49-commits-past-8aad316-pinned-nightly-to-2026-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F5JA-bump-polars-to-4d5208a-49-commits-past-8aad316-pinned-nightly-to-2026-1.md",
+      "title": "bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-1",
+      "repository": "dathere/qsv",
+      "source_version": "b52ab61c",
+      "content_hash": "382300c20e4e7197b33cba88e8325075b3ceda7ded93deac943d52f4e3d2f051",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T20:29:47.592Z"
+    },
+    "candidate_directive-docs-the-multi-cluster-primary-decides-who-may-create-a-preview-int-1604": {
+      "item_id": "candidate_directive-docs-the-multi-cluster-primary-decides-who-may-create-a-preview-int-1604",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F9UK-docs-the-multi-cluster-primary-decides-who-may-create-a-preview-int-1604.md",
+      "title": "docs: the multi-cluster primary decides who may create a preview (INT-1604)",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "603c131b7929da0e3bfec339140a19085de537cc7e5c8c23f863748273febe64",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T20:29:53.182Z"
+    },
+    "candidate_directive-deps-update-step-security-harden-runner-action-to-v2-24-1": {
+      "item_id": "candidate_directive-deps-update-step-security-harden-runner-action-to-v2-24-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FEWX-deps-update-step-security-harden-runner-action-to-v2-24-1.md",
+      "title": "deps): update step-security/harden-runner action to v2.24.1",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0057c3f9bad50d7661b0ccdddbdab7d2e5e77d1967a3bbda71b36930f2dbb62c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T20:29:59.747Z"
     }
   },
   "ai-builder-brain": {

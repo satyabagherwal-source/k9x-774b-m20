@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T20:15:25.055Z",
+  "last_updated": "2026-12-19T20:30:00.169Z",
   "total_records": 4489,
   "domains": {
     "A": {
@@ -14546,8 +14546,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "3ef741016fac9f1530a311fd4a3c2b199f3088e861b5eaee02dceb0e78f3e630",
-      "created_at": "2026-12-19T02:03:43.608Z"
+      "content_hash": "a5c825944f4278a10be38a4515d22604c4fe6e734a3beaadcdbdae64d3f0103c",
+      "created_at": "2026-12-19T20:29:48.014Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -18348,8 +18348,8 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-research-knowledge-intelligence-bingsu-adetailer-core-invari.md",
       "repository": "Bingsu/adetailer",
-      "content_hash": "d36e3924a6a9685ef1ecde89791270914e03500aa137ad473fc2fbd72add2735",
-      "created_at": "2026-12-14T04:12:23.553Z"
+      "content_hash": "77b6d08b5a0a88be04188fb153e88aec72ae739df5ce9b6b558280f0638c5bbb",
+      "created_at": "2026-12-19T20:29:30.897Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants",
@@ -18477,8 +18477,8 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-learnings-research-knowledge-intelligence-hf-bingsu-adetaile.md",
       "repository": "hf-bingsu-adetailer-learnings",
-      "content_hash": "dfe2cc71fbc3ea6f0dfe9dad80711a4b6382f7e052aec351f48f2b98b80bef23",
-      "created_at": "2026-12-14T04:12:35.241Z"
+      "content_hash": "e159862e9942dbf7506b8c56a2c3e661c1ca87f33560f20d907c0e146acba09c",
+      "created_at": "2026-12-19T20:29:54.907Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants",
@@ -21478,8 +21478,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "d232c1fbfed631f343856cad1169c72a7894ae25a2aff6cf344ce87680083bd7",
-      "created_at": "2026-12-18T03:08:33.392Z"
+      "content_hash": "66b47af3750d131f203aa490aee97f5a9dcdbc11428e00e346c6627fdee1bc77",
+      "created_at": "2026-12-19T20:29:32.960Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -21505,8 +21505,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "28a4eacd280f3306a19dcfd697d358cf30ef6c8f3d80308844b43880872c721f",
-      "created_at": "2026-12-18T03:08:51.546Z"
+      "content_hash": "c45b46e4fa7ea1916fd8b69ecafcf3a51da93d6cc57b499a0d2fe5248a4630e1",
+      "created_at": "2026-12-19T20:29:53.600Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -42832,8 +42832,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "c693ed89b08d0e30e6cfd37a946a187909e0b973fa70af10ea55f3ff3c715d75",
-      "created_at": "2026-12-18T16:31:59.582Z"
+      "content_hash": "eb670985c9ec28ce90c03c7014cf84a877c4c0a0495146d05aaa90ef3fc69dfe",
+      "created_at": "2026-12-19T20:29:41.316Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -42841,8 +42841,8 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-learnings-architecture-intelligence-argoproj-argo-workfl.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "f12eef0c67c955e1e202fcc3780c41cfa07f819966bb99bb44eec3423d14782a",
-      "created_at": "2026-12-18T16:32:13.575Z"
+      "content_hash": "f0820cdaca04662e2f30b5d8b452aa4578e41ad4aa2f6e719742eaa55641c584",
+      "created_at": "2026-12-19T20:30:00.169Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants",

@@ -20461,3 +20461,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `dec53774` | Multi-dimensional audit evidence | 2026-12-19T20:01:01.429Z |
 | `learn-dom-d-4b35ccbc` | `project://falkordb-falkordb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md` | 2026-12-19T20:01:38.755Z |
 | `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-19T20:15:08.305Z |
+| `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-19T20:29:30.357Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `95dc1215` | Multi-dimensional audit evidence | 2026-12-19T20:29:32.013Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `4ee94f32` | Multi-dimensional audit evidence | 2026-12-19T20:29:40.376Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `b52ab61c` | Multi-dimensional audit evidence | 2026-12-19T20:29:47.092Z |

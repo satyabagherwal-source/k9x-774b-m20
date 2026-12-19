@@ -20428,3 +20428,7 @@
 | `CYCLE-20261219-E5M6` | `2026-12-19T20:01:01.422Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15034` | Yes (`28757b28...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T20:01:38.755Z` | `falkordb-falkordb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-4B35CCBC` [Domain D] | Yes (`7874d6a3...`) |
 | `CYCLE-20261219-WB2K` | `2026-12-19T20:15:08.300Z` | `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md` | Yes (`b234d022...`) |
+| `CYCLE-20261219-ES8D` | `2026-12-19T20:29:30.349Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`f3e85534...`) |
+| `CYCLE-20261219-ETIF` | `2026-12-19T20:29:32.007Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15035` | Yes (`8e84a7d6...`) |
+| `CYCLE-20261219-EZYQ` | `2026-12-19T20:29:40.370Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15036` | Yes (`e68f0bec...`) |
+| `CYCLE-20261219-F55A` | `2026-12-19T20:29:47.086Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15037` | Yes (`786432cb...`) |
