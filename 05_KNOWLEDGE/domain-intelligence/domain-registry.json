@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T08:13:42.478Z",
-  "total_records": 4430,
+  "last_updated": "2026-12-19T08:35:25.620Z",
+  "total_records": 4434,
   "domains": {
     "A": {
       "total": 51,
@@ -61,7 +61,7 @@
       ]
     },
     "B": {
-      "total": 53,
+      "total": 54,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -115,7 +115,8 @@
         "DOM-B-39C1E639",
         "DOM-B-485E4449",
         "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-core-invariants",
-        "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-learnings-core-invariants"
+        "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
+        "DOM-B-D03760B4"
       ]
     },
     "C": {
@@ -1582,7 +1583,7 @@
       ]
     },
     "F": {
-      "total": 206,
+      "total": 207,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1789,7 +1790,8 @@
         "domain_intelligence-design-intelligence-igorescodro-alkaa-learnings-core-invariants",
         "DOM-F-72CA00B5",
         "DOM-F-5B4135A8",
-        "DOM-F-6F1A27E3"
+        "DOM-F-6F1A27E3",
+        "DOM-F-F39F085E"
       ]
     },
     "G": {
@@ -2473,7 +2475,7 @@
       ]
     },
     "H": {
-      "total": 1195,
+      "total": 1197,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3669,7 +3671,9 @@
         "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-meta-llama-meta-llama-3-8b-core-invariants",
         "DOM-H-BA8832B6",
-        "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core"
+        "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core",
+        "domain_intelligence-technical-construction-intelligence-openai-whisper-large-v3-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-openai-whisper-large-v3-learnings-core-in"
       ]
     },
     "I": {
@@ -33526,8 +33530,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a8796586997c6d4a34cadad62065ea0e5bf51116f64c9b85f15a6e71d98d41be",
-      "created_at": "2026-12-19T05:15:23.900Z"
+      "content_hash": "198f6c8d24f7b0ef3850270ad0cec550af163691edf2a108af523f9aebda661c",
+      "created_at": "2026-12-19T08:35:25.620Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -66308,8 +66312,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "repository": "rerun-io/rerun",
-      "content_hash": "4b01aecc547801c2a8e9edcf814dbf174d27e7178674dd9a80fbd43bea9994f9",
-      "created_at": "2026-12-18T02:40:16.130Z"
+      "content_hash": "173857025209004b59317ae1ad68169945e52b2662eb7ae179e38270caa969d5",
+      "created_at": "2026-12-19T08:33:32.794Z"
     },
     "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
@@ -66317,8 +66321,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-learnings-research-knowledge-intelligence-rerun-io-rerun-learning.md",
       "repository": "rerun-io-rerun-learnings",
-      "content_hash": "5daf79854b083a18b751ca6e8d91aa44e1357e964a1dd3d98c954526c7fd0368",
-      "created_at": "2026-12-18T02:40:55.013Z"
+      "content_hash": "148b8ec29f7a4c326919deacb722f3b54b94ce2ed94dd63a8553fbbc072c2eb7",
+      "created_at": "2026-12-19T08:35:23.781Z"
     },
     "DOM-D-72F2DA95": {
       "record_id": "DOM-D-72F2DA95",
@@ -79390,6 +79394,92 @@
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
       "content_hash": "0c8f5649ab167841256b7a148277bdbe19c58145eff6688a931e4c9379c7b341",
       "created_at": "2026-12-19T08:13:32.403Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-openai-whisper-large-v3-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-openai-whisper-large-v3-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: openai/whisper-large-v3 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-openai-whisper-large-v3-technical-construction-intelligence-openai-whisper-la.md",
+      "repository": "openai/whisper-large-v3",
+      "content_hash": "ce469c4826d67543987de174dd15e79cd3bf916b2099fef6288597e9113a2b10",
+      "created_at": "2026-12-19T08:34:03.819Z"
+    },
+    "DOM-B-D03760B4": {
+      "record_id": "DOM-B-D03760B4",
+      "domain_letter": "B",
+      "domain_id": "product",
+      "domain_name": "Product Intelligence",
+      "secondary_domains": [],
+      "title": "80 vs 128 Mel Filterbank Dimension Mismatch Crash (BUG-W3-01)",
+      "content": "Model configurations and feature extraction configurations must have mutual integrity assertions at initialization time. Never allow standalone preprocessing classes to fallback to hardcoded architectural dimensions of previous model revisions.",
+      "content_hash": "ccf5c50716aa4a59dfab2078bbedbbc287a933d82d02e47c9397b69fc796731c",
+      "summary": "`WhisperFeatureExtractor` had default constructor parameters pinned to `feature_size=80`. When loading checkpoints dynamically without passi -> Model configurations and feature extraction configurations must have mutual integrity assertions at initialization time. Never allow standal",
+      "provenance": {
+        "source_uri": "project://hf-openai-whisper-large-v3/hf-openai-whisper-large-v3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:34:07.584Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-openai-whisper-large-v3)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` explicitly mandates:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T08:34:39.881Z"
+    },
+    "DOM-F-F39F085E": {
+      "record_id": "DOM-F-F39F085E",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Hallucinatory Infinite Looping on Low-Energy Audio Silences (BUG-W3-02)",
+      "content": "Autoregressive models processing real-world sensor streams must incorporate external entropy and compression heuristics (e.g., zlib compression ratio checks) to abort infinite loops when the input signal falls below signal-to-noise thresholds.",
+      "content_hash": "48c013fce1b125717c03678c209ca188971c4761e555fdd93ec7ce5e226c33de",
+      "summary": "Log-mel spectrograms of pure background noise still produce positive energy distributions. Softmax temperature at $T=0$ gets locked in a loc -> Autoregressive models processing real-world sensor streams must incorporate external entropy and compression heuristics (e.g., zlib compress",
+      "provenance": {
+        "source_uri": "project://hf-openai-whisper-large-v3/hf-openai-whisper-large-v3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:34:07.584Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-openai-whisper-large-v3)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`generation_config.json` defines fallback and suppression controls:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T08:35:19.668Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-openai-whisper-large-v3-learnings-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-openai-whisper-large-v3-learnings-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-openai-whisper-large-v3-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-openai-whisper-large-v3-learnings-technical-construction-intelligence-hf-open.md",
+      "repository": "hf-openai-whisper-large-v3-learnings",
+      "content_hash": "6e6aa6f83cc2a1c7e5ab97ba1818977def0a1891595d3fbfa5b84593f8fc3f17",
+      "created_at": "2026-12-19T08:35:21.413Z"
     }
   }
 }

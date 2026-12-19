@@ -845,8 +845,8 @@
     "sourceUrl": "https://huggingface.co/openai/whisper-large-v3",
     "sourceVersion": "hf-openai-whisper-large-v3",
     "license": "Open-Source",
-    "contentHash": "11a1080d08faa1c04917a0e45ce96309986734d8c1a5eddbf5934c2317ae9758",
-    "lastHarvestedAt": "2026-12-13T20:16:40.634Z",
+    "contentHash": "0718617a4e076251adb1734669b56000fc4cb6144cced3b5fa30920ff9bede55",
+    "lastHarvestedAt": "2026-12-19T08:34:03.026Z",
     "learningId": "learn-huggingface-openai-whisper-large-v3"
   },
   "hf-black-forest-labs-flux.1-schnell": {
@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "803e54b1",
+    "sourceVersion": "7cfad537",
     "license": "Apache-2.0",
-    "contentHash": "21d3dd220ccb876b877da820c32ad7d6c79ff69d90c69c8985bd7177f83e3b4d",
-    "lastHarvestedAt": "2026-12-18T02:40:15.497Z",
+    "contentHash": "9774f7aa6433be9c4c6d0b504c433322352c49488dcbd8c708baa45c2c60ae91",
+    "lastHarvestedAt": "2026-12-19T08:33:31.478Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {

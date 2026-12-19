@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T08:10:59.227Z",
-  "total_cycles_completed": 19074,
-  "total_learnings_persisted": 19074,
-  "total_rules_promoted": 16157,
+  "last_updated": "2026-12-19T08:34:03.032Z",
+  "total_cycles_completed": 19076,
+  "total_learnings_persisted": 19076,
+  "total_rules_promoted": 16163,
   "history": [
-    {
-      "timestamp": "2026-12-18T17:04:32.913Z",
-      "repository": "salvo-rs/salvo",
-      "learningId": "learn-github-salvo-rs-salvo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T17:04:40.521Z",
-      "repository": "rook/rook",
-      "learningId": "learn-github-rook-rook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T17:04:44.083Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-19T08:10:59.227Z",
       "repository": "tw93/Pake",
       "learningId": "learn-github-tw93-pake",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T08:33:31.484Z",
+      "repository": "rerun-io/rerun",
+      "learningId": "learn-github-rerun-io-rerun",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T08:34:03.032Z",
+      "repository": "openai/whisper-large-v3",
+      "learningId": "learn-huggingface-openai-whisper-large-v3",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

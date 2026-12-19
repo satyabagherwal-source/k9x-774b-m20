@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T08:13:41.960Z",
+  "last_updated": "2026-12-19T08:35:25.239Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-R83I",
+      "id": "CD-WGQF",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-R83I-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WGQF-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
@@ -167278,6 +167278,79 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4BFD7E-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-WER9",
+      "directive_title": "Zero-Allocation Arrow Column Reconstruction via Bitwise Null Intersections",
+      "source_repo": "rerun-io-rerun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WER9-zero-allocation-arrow-column-reconstruction-via-bitwise-null-intersections.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-U18F",
+      "directive_title": "Zero-Allocation Arrow Column Reconstruction via Bitwise Null Intersections",
+      "source_repo": "rerun-io/rerun",
+      "source_commit": "7cfad537",
+      "staged_file": "11_INBOX/candidate-directives/CD-U18F-zero-allocation-arrow-column-reconstruction-via-bitwise-null-intersections.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-WERA",
+      "directive_title": "Structural Newtype Invariant Enforcement at Subsystem Boundaries",
+      "source_repo": "rerun-io-rerun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WERA-structural-newtype-invariant-enforcement-at-subsystem-boundaries.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-WCXE",
+      "directive_title": "Autoregressive Suppression Token Guarding",
+      "source_repo": "hf-openai-whisper-large-v3-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WCXE-autoregressive-suppression-token-guarding.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WCXF",
+      "directive_title": "Sparse Cross-Attention Alignment Bounds Checking",
+      "source_repo": "hf-openai-whisper-large-v3-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WCXF-sparse-cross-attention-alignment-bounds-checking.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-2A56C0",
+      "directive_title": "Ingestion Chunk Re-Reading in Multi-Encoding MCAP Bags (BUG-PERF-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rerun-io-rerun",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2A56C0-ingestion-chunk-re-reading-in-multi-enco.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-369F4A",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-369F4A-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-19"
     }
   ]

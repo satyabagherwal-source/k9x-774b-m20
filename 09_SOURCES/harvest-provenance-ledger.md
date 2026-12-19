@@ -20320,3 +20320,7 @@ Every entry in this ledger must capture:
 | `learn-dom-h-ba8832b6` | `project://tw93-pake` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md` | 2026-12-19T08:11:43.937Z |
 | `learn-dom-j-f4f39a13` | `project://hf-meta-llama-meta-llama-3-8b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | 2026-12-19T08:12:35.735Z |
 | `learn-dom-j-73c9ee62` | `project://hf-meta-llama-meta-llama-3-8b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | 2026-12-19T08:13:30.132Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `7cfad537` | Multi-dimensional audit evidence | 2026-12-19T08:33:31.478Z |
+| `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-19T08:34:03.026Z |
+| `learn-dom-b-d03760b4` | `project://hf-openai-whisper-large-v3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | 2026-12-19T08:34:39.943Z |
+| `learn-dom-f-f39f085e` | `project://hf-openai-whisper-large-v3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | 2026-12-19T08:35:19.774Z |

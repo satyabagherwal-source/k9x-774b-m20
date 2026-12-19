@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T08:13:43.340Z",
+  "last_updated": "2026-12-19T08:35:26.264Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-19T05:15:22.619Z",
+      "processed_at": "2026-12-19T08:35:24.497Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2263,8 +2263,8 @@
       "staged_for_review": 0
     },
     "hf-openai-whisper-large-v3-learnings.md": {
-      "processed_at": "2026-12-13T20:17:00.347Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-19T08:35:19.774Z",
+      "promoted_canonical": 2,
       "staged_for_review": 0
     },
     "hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md": {
@@ -4628,7 +4628,7 @@
       "staged_for_review": 1
     },
     "rerun-io-rerun-learnings.md": {
-      "processed_at": "2026-12-18T02:40:50.600Z",
+      "processed_at": "2026-12-19T08:35:22.201Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5073,7 +5073,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12090,
-  "total_canonical_promoted": 1080,
-  "total_staged_for_review": 8923
+  "total_dossiers_evaluated": 12093,
+  "total_canonical_promoted": 1082,
+  "total_staged_for_review": 8925
 }

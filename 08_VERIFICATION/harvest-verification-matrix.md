@@ -20287,3 +20287,7 @@
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T08:11:43.937Z` | `tw93-pake` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BA8832B6` [Domain H] | Yes (`85304aab...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T08:12:35.735Z` | `hf-meta-llama-meta-llama-3-8b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-F4F39A13` [Domain J] | Yes (`325bcad9...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T08:13:30.132Z` | `hf-meta-llama-meta-llama-3-8b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-73C9EE62` [Domain J] | Yes (`19856e0a...`) |
+| `CYCLE-20261219-U0Y8` | `2026-12-19T08:33:31.472Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14934, Rule 14935, Rule 14936` | Yes (`9774f7aa...`) |
+| `CYCLE-20261219-UPAK` | `2026-12-19T08:34:03.020Z` | `openai/whisper-large-v3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14937, Rule 14938, Rule 14939` | Yes (`0718617a...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T08:34:39.943Z` | `hf-openai-whisper-large-v3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-D03760B4` [Domain B] | Yes (`ccf5c507...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T08:35:19.774Z` | `hf-openai-whisper-large-v3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-F39F085E` [Domain F] | Yes (`48c013fc...`) |

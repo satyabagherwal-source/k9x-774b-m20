@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T08:13:30.107Z",
+  "updated_at": "2026-12-19T08:35:19.767Z",
   "statistics": {
-    "total_nodes": 1093,
+    "total_nodes": 1095,
     "total_edges": 387,
     "domain_distribution": {
       "D": 532,
@@ -14,8 +14,8 @@
       "K": 95,
       "L": 30,
       "G": 1,
-      "F": 70,
-      "B": 12,
+      "F": 71,
+      "B": 13,
       "E": 3,
       "I": 22,
       "C": 1,
@@ -24361,6 +24361,50 @@
       ],
       "created_at": "2026-12-19T08:13:30.107Z",
       "updated_at": "2026-12-19T08:13:30.107Z"
+    },
+    "DOM-B-D03760B4": {
+      "id": "DOM-B-D03760B4",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "80 vs 128 Mel Filterbank Dimension Mismatch Crash (BUG-W3-01)",
+      "summary": "`WhisperFeatureExtractor` had default constructor parameters pinned to `feature_size=80`. When loading checkpoints dynamically without passi -> Model configurations and feature extraction configurations must have mutual integrity assertions at initialization time. Never allow standal",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-openai-whisper-large-v3/hf-openai-whisper-large-v3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:34:07.584Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-openai-whisper-large-v3)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-19T08:34:39.938Z",
+      "updated_at": "2026-12-19T08:34:39.938Z"
+    },
+    "DOM-F-F39F085E": {
+      "id": "DOM-F-F39F085E",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Hallucinatory Infinite Looping on Low-Energy Audio Silences (BUG-W3-02)",
+      "summary": "Log-mel spectrograms of pure background noise still produce positive energy distributions. Softmax temperature at $T=0$ gets locked in a loc -> Autoregressive models processing real-world sensor streams must incorporate external entropy and compression heuristics (e.g., zlib compress",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-openai-whisper-large-v3/hf-openai-whisper-large-v3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:34:07.584Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-openai-whisper-large-v3)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-19T08:35:19.767Z",
+      "updated_at": "2026-12-19T08:35:19.767Z"
     }
   },
   "edges": [

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-1KTL",
-    "timestamp": "2026-12-17T15:07:57.993Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "8be9a65e9cdc2288e8d38a65fe848136fb38730ef51c293f073fda430ffb943f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-1MXZ",
-    "timestamp": "2026-12-17T15:08:00.743Z",
-    "repository": "slatedb/slatedb",
-    "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "4de4c58696b51259ffd1a31edffa3363064d5a43062125452905ee1660e1d250",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-4DQ3",
     "timestamp": "2026-12-17T15:10:08.763Z",
     "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
@@ -7490,6 +7460,36 @@
     "repository": "tw93/Pake",
     "learningId": "learn-github-tw93-pake",
     "contentHash": "e9a28a265d5cfc86abca713e81e4659ad1a950c6ee4d522e1f69917591b3e020",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-U0Y8",
+    "timestamp": "2026-12-19T08:33:31.472Z",
+    "repository": "rerun-io/rerun",
+    "learningId": "learn-github-rerun-io-rerun",
+    "contentHash": "9774f7aa6433be9c4c6d0b504c433322352c49488dcbd8c708baa45c2c60ae91",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-UPAK",
+    "timestamp": "2026-12-19T08:34:03.020Z",
+    "repository": "openai/whisper-large-v3",
+    "learningId": "learn-huggingface-openai-whisper-large-v3",
+    "contentHash": "0718617a4e076251adb1734669b56000fc4cb6144cced3b5fa30920ff9bede55",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

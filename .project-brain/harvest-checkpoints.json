@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T08:10:59.232Z",
+  "last_updated": "2026-12-19T08:34:03.036Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1085,14 +1085,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-whisper-large-v3",
-      "content_hash": "11a1080d08faa1c04917a0e45ce96309986734d8c1a5eddbf5934c2317ae9758",
-      "verified_at": "2026-12-13T20:16:40.643Z",
+      "content_hash": "0718617a4e076251adb1734669b56000fc4cb6144cced3b5fa30920ff9bede55",
+      "verified_at": "2026-12-19T08:34:03.035Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T20:16:40.643Z"
+      "last_updated": "2026-12-19T08:34:03.035Z"
     },
     "black-forest-labs/FLUX.1-schnell": {
       "repository": "black-forest-labs/FLUX.1-schnell",
@@ -21936,14 +21936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rerun-io-rerun",
-      "content_hash": "21d3dd220ccb876b877da820c32ad7d6c79ff69d90c69c8985bd7177f83e3b4d",
-      "verified_at": "2026-12-18T02:40:15.506Z",
+      "content_hash": "9774f7aa6433be9c4c6d0b504c433322352c49488dcbd8c708baa45c2c60ae91",
+      "verified_at": "2026-12-19T08:33:31.487Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T02:40:15.506Z"
+      "last_updated": "2026-12-19T08:33:31.487Z"
     },
     "jesdga/Qwen4-35B-A3B-Basalt": {
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",

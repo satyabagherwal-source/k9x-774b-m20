@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T08:13:42.938Z",
+  "last_updated": "2026-12-19T08:35:25.962Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38193,
+  "total_items": 38207,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fc7c1702bfa7b189b65335f0557c12c0fe3ecfd9aec04458b09e598d6dc03e7",
+      "content_hash": "07e29fd11d8d6803caefba9698013c1035c739f21a665afb0f45b0b94242cf4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T05:15:24.294Z"
+      "persisted_at": "2026-12-19T08:35:25.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -223803,7 +223803,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/whisper-large-v3",
       "source_version": "hf-openai-whisper-large-v3",
-      "content_hash": "11a1080d08faa1c04917a0e45ce96309986734d8c1a5eddbf5934c2317ae9758",
+      "content_hash": "0718617a4e076251adb1734669b56000fc4cb6144cced3b5fa30920ff9bede55",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md",
       "promoted_rules": [
@@ -223816,6 +223816,21 @@
           "number": 8408,
           "title": "Guarding Generation Sequences Against Immediate Non-Text Token Traps",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14937,
+          "title": "Audio Preprocessing Channel Invariant Verification",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14938,
+          "title": "Autoregressive Suppression Token Guarding",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14939,
+          "title": "Sparse Cross-Attention Alignment Bounds Checking",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223823,7 +223838,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T20:16:40.289Z",
+      "verified_at": "2026-12-19T08:34:02.661Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223880,9 +223895,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openai/whisper-large-v3",
       "repository": "openai/whisper-large-v3",
       "source_version": "hf-openai-whisper-large-v3",
-      "content_hash": "090945ab14d0c4d6a9c49e036bc096959ed02e721b031b34d0c1627911753447",
+      "content_hash": "afc0f67638f9c0cb67da6fa2399dffd84310a56cab6b445d0813f12947923ef3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-13T23:44:16.928Z"
+      "persisted_at": "2026-12-19T08:34:04.160Z"
     },
     "candidate_directive-invariant-audio-front-end-dimension-verification": {
       "item_id": "candidate_directive-invariant-audio-front-end-dimension-verification",
@@ -223928,9 +223943,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-openai-whisper-large-v3-learnings",
       "repository": "hf-openai-whisper-large-v3-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee2b654c4089327613ba5337787cd7e58e9702583974f97c397ed82619b9b74d",
+      "content_hash": "ecf694fe3d2367dd21f1a07b3d6f2ead8538e7229c8c15ad48e0f3d6c9450dcc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-13T23:45:20.021Z"
+      "persisted_at": "2026-12-19T08:35:21.761Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-learnings-core-invariants": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-learnings-core-invariants",
@@ -311323,9 +311338,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8796586997c6d4a34cadad62065ea0e5bf51116f64c9b85f15a6e71d98d41be",
+      "content_hash": "198f6c8d24f7b0ef3850270ad0cec550af163691edf2a108af523f9aebda661c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T05:15:23.900Z"
+      "persisted_at": "2026-12-19T08:35:25.620Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -462414,8 +462429,8 @@
       "slug": "rerun-io-rerun",
       "platform": "github",
       "source_url": "https://github.com/rerun-io/rerun",
-      "source_version": "803e54b1",
-      "content_hash": "21d3dd220ccb876b877da820c32ad7d6c79ff69d90c69c8985bd7177f83e3b4d",
+      "source_version": "7cfad537",
+      "content_hash": "9774f7aa6433be9c4c6d0b504c433322352c49488dcbd8c708baa45c2c60ae91",
       "dossier_path": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "promoted_rules": [
@@ -462468,6 +462483,21 @@
           "number": 14712,
           "title": "Reduce memory spikes when scrubbing images in the web viewer",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14934,
+          "title": "Invertible Geometric Conversions with Degeneracy Guards",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14935,
+          "title": "Zero-Allocation Arrow Column Reconstruction via Bitwise Null Intersections",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14936,
+          "title": "Structural Newtype Invariant Enforcement at Subsystem Boundaries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -462475,7 +462505,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T02:40:15.163Z",
+      "verified_at": "2026-12-19T08:33:31.127Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -462529,10 +462559,10 @@
       "relative_path": "08_VERIFICATION/rerun-io-rerun-verification-protocol-empirical-defect-shield-for-rerun-io-rerun.md",
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io/rerun",
       "repository": "rerun-io/rerun",
-      "source_version": "803e54b1",
-      "content_hash": "05799695e710dcfc3bb4b3526e2417d38f5f101a9d6eb2f07218bbd0493d049c",
+      "source_version": "7cfad537",
+      "content_hash": "4a0b8c3362f852eb096eb619846b609c006ba1bf691c13ef710d959cdeeafbfa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T02:40:16.451Z"
+      "persisted_at": "2026-12-19T08:33:33.072Z"
     },
     "rule-12979": {
       "learning_id": "rule-12979",
@@ -462580,9 +462610,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io-rerun-learnings",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a35a2a72fc7bb280696851d86400d867c6d69dfcde84f73eebae0ffa523e91b",
+      "content_hash": "0cedc12c96b65ee0cf9cb1129f0069d7380b14bd6282a409f9aee7b407baeb6f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T02:40:55.325Z"
+      "persisted_at": "2026-12-19T08:35:24.124Z"
     },
     "candidate_directive-deps-dev-update-uvicorn-requirement": {
       "item_id": "candidate_directive-deps-dev-update-uvicorn-requirement",
@@ -471482,10 +471512,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "repository": "rerun-io/rerun",
-      "source_version": "803e54b1",
-      "content_hash": "4b01aecc547801c2a8e9edcf814dbf174d27e7178674dd9a80fbd43bea9994f9",
+      "source_version": "7cfad537",
+      "content_hash": "173857025209004b59317ae1ad68169945e52b2662eb7ae179e38270caa969d5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T02:40:16.130Z"
+      "persisted_at": "2026-12-19T08:33:32.794Z"
     },
     "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages": {
       "item_id": "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages",
@@ -471507,9 +471537,9 @@
       "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "5daf79854b083a18b751ca6e8d91aa44e1357e964a1dd3d98c954526c7fd0368",
+      "content_hash": "148b8ec29f7a4c326919deacb722f3b54b94ce2ed94dd63a8553fbbc072c2eb7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T02:40:55.013Z"
+      "persisted_at": "2026-12-19T08:35:23.781Z"
     },
     "rule-13226": {
       "learning_id": "rule-13226",
@@ -517379,13 +517409,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-R83I-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WGQF-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f48e627beedca628bd33d6bb7a215a9a2e97ba706c57ac2663b0670bd652447e",
+      "content_hash": "20cb1dec7e988fff988b1872c19d0e65b17c6d5351109c45508c7f6e27998e7c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T05:15:23.455Z"
+      "persisted_at": "2026-12-19T08:35:25.239Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -535905,6 +535935,186 @@
       "content_hash": "2bce750bfa27e4d09d2d6d7e381d3aa001d8cb72adeb395e422f3d445282b1b2",
       "domain_letter": "K",
       "persisted_at": "2026-12-19T08:13:32.862Z"
+    },
+    "rule-14934": {
+      "learning_id": "rule-14934",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14934,
+      "title": "Invertible Geometric Conversions with Degeneracy Guards",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "7cfad537",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T08:33:31.127Z"
+    },
+    "rule-14935": {
+      "learning_id": "rule-14935",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14935,
+      "title": "Zero-Allocation Arrow Column Reconstruction via Bitwise Null Intersections",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "7cfad537",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T08:33:31.127Z"
+    },
+    "rule-14936": {
+      "learning_id": "rule-14936",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14936,
+      "title": "Structural Newtype Invariant Enforcement at Subsystem Boundaries",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "7cfad537",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T08:33:31.127Z"
+    },
+    "candidate_directive-invertible-geometric-conversions-with-degeneracy-guards": {
+      "item_id": "candidate_directive-invertible-geometric-conversions-with-degeneracy-guards",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WER9-invertible-geometric-conversions-with-degeneracy-guards.md",
+      "title": "Invertible Geometric Conversions with Degeneracy Guards",
+      "repository": "rerun-io-rerun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2e2aa3be42dfc0500afe962b0490e46ff0f87674fc2fac98bcf787aefa3b0723",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T08:35:22.678Z"
+    },
+    "candidate_directive-zero-allocation-arrow-column-reconstruction-via-bitwise-null-intersections": {
+      "item_id": "candidate_directive-zero-allocation-arrow-column-reconstruction-via-bitwise-null-intersections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WER9-zero-allocation-arrow-column-reconstruction-via-bitwise-null-intersections.md",
+      "title": "Zero-Allocation Arrow Column Reconstruction via Bitwise Null Intersections",
+      "repository": "rerun-io-rerun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b4dda64f4a81c724cf3212c1090d31e3dc667fe2d88c0a1a4ab8ef09db80b154",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T08:35:23.039Z"
+    },
+    "candidate_directive-structural-newtype-invariant-enforcement-at-subsystem-boundaries": {
+      "item_id": "candidate_directive-structural-newtype-invariant-enforcement-at-subsystem-boundaries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WERA-structural-newtype-invariant-enforcement-at-subsystem-boundaries.md",
+      "title": "Structural Newtype Invariant Enforcement at Subsystem Boundaries",
+      "repository": "rerun-io-rerun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae10427a4ce7572f29ca3a164badecbec6449ba3966677b8b23dbfccce1ae5a8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T08:35:23.409Z"
+    },
+    "rule-14937": {
+      "learning_id": "rule-14937",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14937,
+      "title": "Audio Preprocessing Channel Invariant Verification",
+      "source_url": "https://huggingface.co/openai/whisper-large-v3",
+      "source_version": "hf-openai-whisper-large-v3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T08:34:02.661Z"
+    },
+    "rule-14938": {
+      "learning_id": "rule-14938",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14938,
+      "title": "Autoregressive Suppression Token Guarding",
+      "source_url": "https://huggingface.co/openai/whisper-large-v3",
+      "source_version": "hf-openai-whisper-large-v3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T08:34:02.661Z"
+    },
+    "rule-14939": {
+      "learning_id": "rule-14939",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14939,
+      "title": "Sparse Cross-Attention Alignment Bounds Checking",
+      "source_url": "https://huggingface.co/openai/whisper-large-v3",
+      "source_version": "hf-openai-whisper-large-v3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T08:34:02.661Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-openai-whisper-large-v3-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-openai-whisper-large-v3-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-openai-whisper-large-v3-technical-construction-intelligence-openai-whisper-la.md",
+      "title": "Technical Construction Intelligence: openai/whisper-large-v3 Core Invariants",
+      "repository": "openai/whisper-large-v3",
+      "source_version": "hf-openai-whisper-large-v3",
+      "content_hash": "ce469c4826d67543987de174dd15e79cd3bf916b2099fef6288597e9113a2b10",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T08:34:03.819Z"
+    },
+    "candidate_directive-audio-preprocessing-channel-invariant-verification": {
+      "item_id": "candidate_directive-audio-preprocessing-channel-invariant-verification",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WCXE-audio-preprocessing-channel-invariant-verification.md",
+      "title": "Audio Preprocessing Channel Invariant Verification",
+      "repository": "hf-openai-whisper-large-v3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "926b28bcc7b9dca8ed4992bd23d562cdf253729069aea54be4046feed695f679",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T08:35:20.308Z"
+    },
+    "candidate_directive-autoregressive-suppression-token-guarding": {
+      "item_id": "candidate_directive-autoregressive-suppression-token-guarding",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WCXE-autoregressive-suppression-token-guarding.md",
+      "title": "Autoregressive Suppression Token Guarding",
+      "repository": "hf-openai-whisper-large-v3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b5f8cd45167e2db5d7966d3681b87787934f2f48ca6606e3bb431b580ffde50b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T08:35:20.677Z"
+    },
+    "candidate_directive-sparse-cross-attention-alignment-bounds-checking": {
+      "item_id": "candidate_directive-sparse-cross-attention-alignment-bounds-checking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WCXF-sparse-cross-attention-alignment-bounds-checking.md",
+      "title": "Sparse Cross-Attention Alignment Bounds Checking",
+      "repository": "hf-openai-whisper-large-v3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a9ae21d0e50d333a0b63d3bcb779456aa256bf97b796ddac8d722b199b208128",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T08:35:21.047Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-openai-whisper-large-v3-learnings-core-in": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-openai-whisper-large-v3-learnings-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-openai-whisper-large-v3-learnings-technical-construction-intelligence-hf-open.md",
+      "title": "Technical Construction Intelligence: hf-openai-whisper-large-v3-learnings Core Invariants",
+      "repository": "hf-openai-whisper-large-v3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e6aa6f83cc2a1c7e5ab97ba1818977def0a1891595d3fbfa5b84593f8fc3f17",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T08:35:21.413Z"
     }
   },
   "ai-builder-brain": {
