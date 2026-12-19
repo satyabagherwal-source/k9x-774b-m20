@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T13:17:39.449Z",
-  "total_records": 4459,
+  "last_updated": "2026-12-19T13:42:04.617Z",
+  "total_records": 4462,
   "domains": {
     "A": {
       "total": 51,
@@ -3963,7 +3963,7 @@
       ]
     },
     "J": {
-      "total": 98,
+      "total": 100,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4062,11 +4062,13 @@
         "DOM-J-5F427B09",
         "DOM-J-F4F39A13",
         "DOM-J-73C9EE62",
-        "DOM-J-9DB94ED8"
+        "DOM-J-9DB94ED8",
+        "DOM-J-885EA8AF",
+        "DOM-J-55E6E36F"
       ]
     },
     "K": {
-      "total": 371,
+      "total": 372,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4438,7 +4440,8 @@
         "domain_intelligence-quality-verification-intelligence-open-policy-agent-opa-learnings-core-invariant",
         "DOM-K-9386CDBD",
         "DOM-K-ECC40CCF",
-        "DOM-K-49550FA4"
+        "DOM-K-49550FA4",
+        "DOM-K-18548FFF"
       ]
     },
     "L": {
@@ -15718,8 +15721,8 @@
       "title": "Technical Construction Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-llama-2-7b-technical-construction-intelligence-meta-llama-llama-2-.md",
       "repository": "meta-llama/Llama-2-7b",
-      "content_hash": "7fba3cc9d8ced77d3cf8a1d206a2f1038db5ea3cd3e14f49d2b2b78584b486e1",
-      "created_at": "2026-11-14T04:36:37.586Z"
+      "content_hash": "5ccb377029817d4b9f2780003e3ec2a365091731f1ff35e89257554aca22b4b1",
+      "created_at": "2026-12-19T13:39:23.864Z"
     },
     "DOM-J-C6558B0E": {
       "record_id": "DOM-J-C6558B0E",
@@ -15803,8 +15806,8 @@
       "title": "Technical Construction Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-llama-2-7b-learnings-technical-construction-intelligence-hf-meta-l.md",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
-      "content_hash": "5ebdbac1912958f3f24d2dd466e1b61f91f4a0d43300c1aafdf04f53c7fe82ad",
-      "created_at": "2026-11-14T04:37:56.859Z"
+      "content_hash": "97ba91dd518d26f04313397488d55a5a9b29cbfc6e7ce8879ec6c2cf85e2c4ab",
+      "created_at": "2026-12-19T13:40:58.247Z"
     },
     "domain_intelligence-architecture-intelligence-berty-berty-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-berty-berty-learnings-core-invariants",
@@ -19821,8 +19824,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "6cff65c3a81582616c7d4876e0bb1a675ed177b084ade7cbfb0c17873a57eb71",
-      "created_at": "2026-12-18T08:31:25.998Z"
+      "content_hash": "de85d1cf426e568736d53010643a1aa0f319c340c985d86346acebc3c133691a",
+      "created_at": "2026-12-19T13:38:06.012Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -19848,8 +19851,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "ae60af7ba04dcc96d4bf5d94269233cd5eaf928228e1583514b994b4d5f9a655",
-      "created_at": "2026-12-18T08:32:34.799Z"
+      "content_hash": "5c978f3d24361faee01260b99d4c029ea93f770d1cceffdcb123e7e7d98a8c14",
+      "created_at": "2026-12-19T13:41:55.329Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -33555,8 +33558,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "218526cd4d39728391bd0a65e1566622593593e759672692104c0632a5ae1657",
-      "created_at": "2026-12-19T13:17:39.449Z"
+      "content_hash": "6c1ba10e952720f53b8893494f40cc8640c722f4f64d3caae86185980dff8a4d",
+      "created_at": "2026-12-19T13:42:04.617Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -80035,6 +80038,116 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-19T12:16:38.754Z"
+    },
+    "DOM-J-885EA8AF": {
+      "record_id": "DOM-J-885EA8AF",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Duplicate Beginning-of-Sequence (`BOS`) Token Prepending (BUG-LLAMA2-01)",
+      "content": "Fast tokenizer bindings wrapping native C++/Rust engines must not apply composite token transformations if the wrapper framework handles special token insertion.",
+      "content_hash": "b93dd81dd598b1f1de4d45386a8cc4f8745136e79a51ecc02881993b7e2fb333",
+      "summary": "Desynchronization between the underlying Rust fast tokenizer template processor configuration (`TemplateProcessing`) and the high-level Pyth -> Fast tokenizer bindings wrapping native C++/Rust engines must not apply composite token transformations if the wrapper framework handles spe",
+      "provenance": {
+        "source_uri": "project://hf-meta-llama-llama-2-7b/hf-meta-llama-llama-2-7b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T13:39:28.027Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-llama-2-7b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Hugging Face Transformers Pull Request #25281 / Issue #25224 (`fix llama tokenizer bos token duplication`)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T13:40:06.967Z"
+    },
+    "DOM-J-55E6E36F": {
+      "record_id": "DOM-J-55E6E36F",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Rotary Positional Embedding Half-Slice Dimension Inversion (BUG-LLAMA2-02)",
+      "content": "Rotary embeddings are sensitive to channel permutations; weight conversions across different framework implementations require explicit head reshaping and transpose operations.",
+      "content_hash": "e63a9f87e1924243740d1299a40370b7993aed6e3e11b92a1105c47a03fa82ca",
+      "summary": "Mathematical mismatch between interleaved rotation matrix representation:\n  $$\\begin{pmatrix} \\cos & -\\sin \\\\ \\sin & \\cos \\end{pmatrix}$$\n   -> Rotary embeddings are sensitive to channel permutations; weight conversions across different framework implementations require explicit head",
+      "provenance": {
+        "source_uri": "project://hf-meta-llama-llama-2-7b/hf-meta-llama-llama-2-7b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T13:39:28.027Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-llama-2-7b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Hugging Face Transformers commit `c8b9d04` (\"Fix LLaMA RoPE permutation conversion scripts\")."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T13:40:56.063Z"
+    },
+    "DOM-K-18548FFF": {
+      "record_id": "DOM-K-18548FFF",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test(crypto): update the crypto test image to v4",
+      "content": "When implementing operations in `integration/client_server_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "61950da84093b0bc74f09c0911a56ae74662ab4d9686096296c51a5b5eb0a980",
+      "summary": "Prevents defects observed in production commit `d44b6ba4`: test(crypto): update the crypto test image to v4. Unvalidated execution paths cau -> When implementing operations in `integration/client_server_test.go`, engineers MUST enforce rigorous boundary validation, safe state transit",
+      "provenance": {
+        "source_uri": "project://aquasecurity-trivy/aquasecurity-trivy-learnings.md",
+        "source_version": "d44b6ba4",
+        "observed_at": "2026-12-19T13:38:02.945Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aquasecurity-trivy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of aquasecurity-trivy"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T13:41:52.344Z"
     }
   }
 }

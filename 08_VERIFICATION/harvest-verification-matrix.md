@@ -20342,3 +20342,8 @@
 | `CYCLE-20261219-1YJ1` | `2026-12-19T12:51:38.125Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11591` | Yes (`cbe36931...`) |
 | `CYCLE-20261219-YV2N` | `2026-12-19T13:17:13.295Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`fdbf551e...`) |
 | `CYCLE-20261219-Z7ND` | `2026-12-19T13:17:29.593Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`353fa4cc...`) |
+| `CYCLE-20261219-POXB` | `2026-12-19T13:38:05.039Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14986` | Yes (`5bef3c7e...`) |
+| `CYCLE-20261219-RCXV` | `2026-12-19T13:39:22.819Z` | `meta-llama/Llama-2-7b` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14987, Rule 14988, Rule 14989` | Yes (`aa9c03e6...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T13:40:07.043Z` | `hf-meta-llama-llama-2-7b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-885EA8AF` [Domain J] | Yes (`b93dd81d...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T13:40:56.149Z` | `hf-meta-llama-llama-2-7b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-55E6E36F` [Domain J] | Yes (`e63a9f87...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T13:41:52.429Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-18548FFF` [Domain K] | Yes (`61950da8...`) |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T13:17:29.736Z",
-  "total_cycles_completed": 19116,
-  "total_learnings_persisted": 19116,
-  "total_rules_promoted": 16211,
+  "last_updated": "2026-12-19T13:39:22.833Z",
+  "total_cycles_completed": 19118,
+  "total_learnings_persisted": 19118,
+  "total_rules_promoted": 16215,
   "history": [
-    {
-      "timestamp": "2026-12-18T20:35:20.104Z",
-      "repository": "Qwen/Qwen3.8-27B",
-      "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T20:35:22.694Z",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T20:35:33.006Z",
       "repository": "mitmproxy/mitmproxy",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T13:38:05.055Z",
+      "repository": "aquasecurity/trivy",
+      "learningId": "learn-github-aquasecurity-trivy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T13:39:22.833Z",
+      "repository": "meta-llama/Llama-2-7b",
+      "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

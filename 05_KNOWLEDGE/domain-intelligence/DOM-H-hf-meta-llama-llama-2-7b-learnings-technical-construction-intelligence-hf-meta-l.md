@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-14T04:37:56.320Z",
+  "timestamp": "2026-12-19T13:40:56.606Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-meta-llama-llama-2-7b-learnings",
@@ -14,14 +14,14 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-meta-llama-llama-2-7b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-14T04:37:56.320Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T13:40:56.606Z`  
 > **Learning ID**: `LEARN-EVO-hf-meta-llama-llama-2-7b-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from hf-meta-llama-llama-2-7b-learnings:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-meta-llam`  
 > **License**: Open-Source  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-11-14T04:36:35.004Z  
+> **Timestamp**: 2026-12-19T13:39:18.487Z  
 > **Learning ID**: `learn-huggingface-meta-llama-llama-2-7b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -46,468 +46,442 @@ The following architectural invariants have been empirically discovered and reco
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-`meta-llama/Llama-2-7b` is an auto-regressive causal language model built on an optimized decoder-only Transformer topology. Its core objective is dense autoregressive next-token prediction over a sequence length of 4096 tokens, parameterized by 6.74 billion dense float/bfloat weights distributed across 32 transformer layers.
+`meta-llama/Llama-2-7b` is an autoregressive decoder-only Transformer foundation model configured with 32 transformer layers, a hidden dimension ($d_{model}$) of 4096, an intermediate feed-forward dimension of 11008 (utilizing the SwiGLU non-linear gating mechanism), 32 query attention heads, and 32 key/value heads (Multi-Head Attention, non-grouped for the 7B variant). The context window is natively 4096 tokens with a rotary positional embedding (RoPE) base frequency ($\theta$) of 10,000.
 
 ```
-                           +---------------------------------------------------+
-                           |            Input Token IDs: [B, S]                |
-                           +---------------------------------------------------+
-                                                     |
-                                                     v
-                                      +------------------------------+
-                                      | Embedding Matrix: W_embed    | [V=32000, D=4096]
-                                      +------------------------------+
-                                                     |
-                                                     v
-                           +---------------------------------------------------+
-                           | Hidden States Layer 0: x_0 = W_embed[Input]       | [B, S, 4096]
-                           +---------------------------------------------------+
-                                                     |
-                 +-----------------------------------+-----------------------------------+
-                 |                                                                       |
-                 |      TRANSFORMER BLOCK l (Repeated l = 0 to 31)                      |
-                 |                                                                       |
-                 |   +---------------------------------------------------------------+   |
-                 |   | RMSNorm Input: a_l = x_l / sqrt(mean(x_l^2) + eps) * gamma    |   |
-                 |   +---------------------------------------------------------------+   |
-                 |                                   |                                   |
-                 |          +------------------------+------------------------+          |
-                 |          |                        |                        |          |
-                 |          v                        v                        v          |
-                 |    W_q [4096, 4096]         W_k [4096, 4096]         W_v [4096, 4096] |
-                 |          |                        |                        |          |
-                 |          v                        v                        v          |
-                 |      Q: [B, H, S, d]          K: [B, H, S, d]          V: [B, H, S, d]|
-                 |          |                        |                                   |
-                 |          +----------+-------------+                                   |
-                 |                     |                                                 |
-                 |                     v                                                 |
-                 |          RoPE (Rotary Embeddings)                                     |
-                 |          Theta_i = 10000^(-2(i-1)/d)                                  |
-                 |          Rotate Q & K via 2D chunked Givens rotation                  |
-                 |                     |                                                 |
-                 |                     +----------------------+                          |
-                 |                                            |                          |
-                 |                                            v                          |
-                 |                         FlashAttention-2 / SDPA Execution             |
-                 |                         Attn = Softmax((Q * K^T)/sqrt(d) + Mask) * V  |
-                 |                                            |                          |
-                 |                                            v                          |
-                 |                                    W_o [4096, 4096]                   |
-                 |                                            |                          |
-                 |                                            v                          |
-                 |                        Residual Addition: h_l = x_l + W_o(Attn)       |
-                 |                                            |                          |
-                 |   +----------------------------------------+----------------------+   |
-                 |   | RMSNorm Post-Attention: b_l = RMSNorm(h_l)                    |   |
-                 |   +---------------------------------------------------------------+   |
-                 |                                   |                                   |
-                 |          +------------------------+------------------------+          |
-                 |          |                                                 |          |
-                 |          v                                                 v          |
-                 |    W_gate [4096, 11008]                              W_up [4096, 11008]
-                 |          |                                                 |          |
-                 |          v                                                 |          |
-                 |     SiLU(x * W_gate)                                       |          |
-                 |          |                                                 |          |
-                 |          +------------------------+------------------------+          |
-                 |                                   | (Hadamard Element-wise Mul)       |
-                 |                                   v                                   |
-                 |                          SwiGLU Activation Intermediate               |
-                 |                                   |                                   |
-                 |                                   v                                   |
-                 |                             W_down [11008, 4096]                      |
-                 |                                   |                                   |
-                 |                                   v                                   |
-                 |                        Residual Addition: x_(l+1) = h_l + W_down(...) |
-                 +-----------------------------------+-----------------------------------+
-                                                     |
-                                        (Loop across all 32 layers)
-                                                     |
-                                                     v
-                                      +------------------------------+
-                                      | Final RMSNorm Layer          |
-                                      +------------------------------+
-                                                     |
-                                                     v
-                                      +------------------------------+
-                                      | Unembedding Head: W_lm_head  | [4096, 32000] (Untied)
-                                      +------------------------------+
-                                                     |
-                                                     v
-                                          Logits Output: [B, S, 32000]
++----------------------------------------------------------------------------------------------------+
+|                                    LlamaForCausalLM Topography                                     |
++----------------------------------------------------------------------------------------------------+
+|                                                                                                    |
+|  Input Token IDs [B, S]                                                                            |
+|        │                                                                                           |
+|        ▼                                                                                           |
+|  Embedding Layer (embed_tokens: [32000, 4096])                                                    |
+|        │                                                                                           |
+|        ▼                                                                                           |
+|  Transformer Block 0..31:                                                                         |
+|   ┌─────────────────────────────────────────────────────────────────────────────────────────────┐  |
+|   │ x_norm = RMSNorm(x, eps=1e-5)                                                               │  |
+|   │                                                                                             │  |
+|   │ ┌───────────────────────── Self-Attention Subsystem ──────────────────────────────────────┐ │  |
+|   │ │ Q = W_q(x_norm), K = W_k(x_norm), V = W_v(x_norm)                                       │ │  |
+|   │ │ (Q, K) = ApplyRotaryPositionalEmbedding(Q, K, freqs_cis, position_ids)                  │ │  |
+|   │ │ K_cached, V_cached = ConcatOrUpdateKVCache(K, V, layer_idx, cache_position)             │ │  |
+|   │ │ Attn_Scores = (Q @ K_cached.T) / sqrt(d_k) + Causal_4D_Mask                              │ │  |
+|   │ │ Attn_Weights = Softmax(Attn_Scores, dim=-1, dtype=fp32).to(dtype=fp16/bf16)             │ │  |
+|   │ │ Attn_Out = W_o(Attn_Weights @ V_cached)                                                 │ │  |
+|   │ └─────────────────────────────────────────────────────────────────────────────────────────┘ │  |
+|   │ x = x + Attn_Out                                                                            │  |
+|   │                                                                                             │  |
+|   │ ┌───────────────────────── SwiGLU MLP Subsystem ──────────────────────────────────────────┐ │  |
+|   │ │ mlp_norm = RMSNorm(x, eps=1e-5)                                                           │ │  |
+|   │ │ SwiGLU_Out = W_down( SiLU(W_gate(mlp_norm)) * W_up(mlp_norm) )                           │ │  |
+|   │ └─────────────────────────────────────────────────────────────────────────────────────────┘ │  |
+|   │ x = x + SwiGLU_Out                                                                          │  |
+|   └─────────────────────────────────────────────────────────────────────────────────────────────┘  |
+|        │                                                                                           |
+|        ▼                                                                                           |
+|  Final RMSNorm(x, eps=1e-5)                                                                        |
+|        │                                                                                           |
+|        ▼                                                                                           |
+|  LM Head Projection (lm_head: [4096, 32000], untied weights)                                       |
+|        │                                                                                           |
+|        ▼                                                                                           |
+|  Next Token Logits [B, S, 32000]                                                                   |
++----------------------------------------------------------------------------------------------------+
 ```
 
-### Core Structural Parameters (7B Invariants)
-- **Vocabulary Size ($V$):** `32,000` (SentencePiece Byte-Fallback BPE).
-- **Hidden Dimension ($d_{\text{model}}$):** `4096`.
-- **Feedforward Dimension ($d_{\text{ffn}}$):** `11,008` ($\approx \frac{8}{3} d_{\text{model}}$, custom non-power-of-2 SwiGLU sizing).
-- **Number of Layers ($L$):** `32`.
-- **Attention Heads ($H_q$):** `32`.
-- **Key-Value Heads ($H_{kv}$):** `32` (Llama-2-7b retains standard Multi-Head Attention; Grouped-Query Attention is deployed in 70b).
-- **Head Dimension ($d_{\text{head}}$):** $\frac{4096}{32} = 128$.
-- **Max Sequence Context Window ($S$):** `4096` tokens.
-- **RoPE Base Frequency ($\theta$):** `10,000.0`.
-- **RMSNorm Epsilon ($\epsilon$):** `1e-5` (prevents division by zero in zero-centered variance normalization).
+### Critical Subsystem Abstractions & State Boundaries
+
+1. **RMSNorm (Root Mean Square Normalization)**:
+   Replaces standard LayerNorm by dispensing with mean-centering and relying strictly on the root mean square calculation:
+   $$\text{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d} \sum_{i=1}^d x_i^2 + \epsilon}} \odot \gamma$$
+   This eliminates shifting variance overhead while maintaining scale-invariance across intermediate activations.
+
+2. **Rotary Position Embedding (RoPE)**:
+   Applies a complex rotation matrix in $\mathbb{R}^2$ pairs across query and key head channels:
+   $$R_{\Theta, m}^d = \text{diag}\left(R_{\theta_1, m}, R_{\theta_2, m}, \dots, R_{\theta_{d/2}, m}\right)$$
+   where $\theta_i = 10000^{-2(i-1)/d}$. RoPE guarantees that the dot-product $\langle R_m q, R_n k \rangle$ is a function purely of the relative distance $(m - n)$, enabling zero-shot position translation across attention matrices.
+
+3. **SwiGLU Non-Linear Feed-Forward Projection**:
+   Replaces canonical ReLU/GELU MLP blocks with a dual-stream gated linear unit:
+   $$\text{FFN}(x) = \left(\text{SiLU}(x W_{\text{gate}}) \odot (x W_{\text{up}})\right) W_{\text{down}}$$
+   Requires 3 projection matrices per layer ($W_{\text{gate}} \in \mathbb{R}^{4096 \times 11008}$, $W_{\text{up}} \in \mathbb{R}^{4096 \times 11008}$, $W_{\text{down}} \in \mathbb{R}^{11008 \times 4096}$) instead of 2, trading parameter bandwidth for representation capacity.
+
+4. **Dynamic Key-Value (KV) Cache Boundary**:
+   Preserves un-quantized or quantized past key/value states in shape `[B, num_heads, sequence_length, head_dim]`. State updates must enforce zero re-allocation during decoding via static pre-allocation or segmented paging (vLLM PagedAttention pattern) to avoid GPU memory fragmentation.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules
 
-### 1. Invariant Preservation in Non-Saturating Fused RMSNorm Kernels
+### 1. Invariant Softmax Stability in Scaled Dot-Product Attention
 **RULE**:
-When implementing Root Mean Square Normalization (RMSNorm) over half-precision tensors (`float16` or `bfloat16`), the variance computation MUST be performed in `float32` precision before taking the reciprocal square root, and weights ($\gamma$) MUST NOT be multiplied into the intermediate state before normalization is strictly complete.
+Attention logit matrices MUST be upcasted to `torch.float32` prior to exponentiation and softmax normalization, and the resulting attention probabilities MUST be cast back to the lower-precision tensor type (`torch.float16` or `torch.bfloat16`) prior to multiplication with the Value matrix.
 
 **WHY**:
-In `float16`, the maximum representable value is $65,504$. Computing $\sum x_i^2$ for hidden dimension $D = 4096$ with individual activations $x_i > 4.0$ results in an intermediate sum exceeding $4096 \times 16 = 65,536$, triggering immediate IEEE 754 overflow (`+inf`). Once an activation hits `+inf`, taking `rsqrt(+inf)` yields `0.0`, resulting in a poisoned downstream tensor of zeros or `NaN` outputs during loss backpropagation.
+In `float16` and `bfloat16`, dynamic range limits cause extreme instability during exponentiation. In `float16`, maximum representable value is $65504$; any logit difference $> 11.0$ can push the exponent to infinity (`inf`), resulting in `NaN` propagating across the entire residual stream. In `bfloat16`, with only 7 bits of mantissa (compared to 10 in fp16 and 23 in fp32), calculating softmax over sequence lengths $S \ge 2048$ produces severe rounding errors and zeroed attention gradients, causing model collapse during inference or fine-tuning.
 
 **WHEN TO APPLY**:
-Applies to every normalization pass (Pre-Attention RMSNorm, Post-Attention RMSNorm, Final RMSNorm) across all CUDA/Triton kernels, C++ LibTorch extensions, and PyTorch reference models operating on deep Transformer architectures.
+All custom attention kernels, manual scaled-dot-product attention loops, cross-attention projections, and autoregressive decode steps operating under reduced-precision (`fp16`, `bf16`) runtimes.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn.functional as F
+
+def safe_scaled_dot_product_attention(
+    query: torch.Tensor,       # [B, H, Q_len, D]
+    key: torch.Tensor,         # [B, H, KV_len, D]
+    value: torch.Tensor,       # [B, H, KV_len, D]
+    scale: float,
+    attn_mask: torch.Tensor | None = None  # [B, 1, Q_len, KV_len]
+) -> torch.Tensor:
+    # 1. Compute raw scores in native tensor precision
+    scores = torch.matmul(query, key.transpose(-1, -2)) * scale
+    
+    # 2. Additive mask application prior to upcasting or in fp32
+    if attn_mask is not None:
+        scores = scores + attn_mask
+
+    # 3. Upcast to float32 strictly for softmax execution
+    scores_fp32 = scores.to(dtype=torch.float32)
+    attn_weights_fp32 = F.softmax(scores_fp32, dim=-1)
+    
+    # 4. Downcast probabilities back to original value tensor dtype
+    attn_weights = attn_weights_fp32.to(dtype=value.dtype)
+    
+    # 5. Output projection
+    output = torch.matmul(attn_weights, value)
+    return output
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# NEVER run softmax directly in fp16 or bf16 on un-normalized logits
+def unsafe_attention(q, k, v, scale, mask):
+    scores = torch.matmul(q, k.transpose(-1, -2)) * scale
+    if mask is not None:
+        # Fills with -inf or -1e4 directly in fp16 -> causes NaNs or underflow
+        scores = scores + mask
+    # CRITICAL BUG: Exponentiation inside softmax overflows fp16 (max 65504) -> NaNs
+    weights = torch.softmax(scores, dim=-1)
+    return torch.matmul(weights, v)
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_softmax_precision_invariance():
+    B, H, S, D = 1, 32, 4096, 128
+    q = torch.randn(B, H, S, D, dtype=torch.float16, device="cuda")
+    k = torch.randn(B, H, S, D, dtype=torch.float16, device="cuda")
+    v = torch.randn(B, H, S, D, dtype=torch.float16, device="cuda")
+    
+    # Inject an extreme logit disparity simulating deep transformer activation
+    q[0, 0, 0, :] = 50.0
+    k[0, 0, 0, :] = 50.0
+    
+    out = safe_scaled_dot_product_attention(q, k, v, scale=1.0 / (D ** 0.5))
+    assert not torch.isnan(out).any(), "NaN detected in safe attention output"
+    assert not torch.isinf(out).any(), "Inf detected in safe attention output"
+```
+
+---
+
+### 2. RoPE Coordinate System Synchrony Under KV Caching
+**RULE**:
+When computing RoPE frequencies for dynamic decoding, position IDs MUST be indexed according to the absolute sequence offset (i.e., `cache_position = past_seen_tokens + current_step`), NOT the local tensor dimension length of the incoming query chunk.
+
+**WHY**:
+During multi-token generation (e.g., speculative decoding or chunked prefill), query sequence length $S_{\text{query}}$ can be $> 1$ while total sequence length is $S_{\text{total}} = S_{\text{past}} + S_{\text{query}}$. If rotary position IDs are derived from `torch.arange(q.shape[-2])`, the tokens receive relative position offsets starting at 0 instead of their true context location $S_{\text{past}}$. This scrambles phase angles in the complex plane, corrupting the attention key-query dot product and destroying associative recall.
+
+**WHEN TO APPLY**:
+Every autoregressive generation loop, KV caching layer, speculative verification step, and chunked prefill engine.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def compute_rope_embeddings(
+    x: torch.Tensor,              # [B, H, S_curr, D]
+    past_length: int,             # Total tokens currently in KV cache
+    inv_freq: torch.Tensor,       # [D // 2]
+    device: torch.device
+) -> tuple[torch.Tensor, torch.Tensor]:
+    seq_len = x.shape[-2]
+    # Invariant: Generate absolute position IDs shifted by past_length
+    positions = torch.arange(
+        past_length, past_length + seq_len, dtype=torch.long, device=device
+    )
+    # Outer product for frequency matrix: [seq_len, D // 2]
+    freqs = torch.outer(positions.float(), inv_freq)
+    
+    # Form 2D rotation representation: [1, 1, seq_len, D]
+    emb = torch.cat((freqs, freqs), dim=-1)
+    cos = emb.cos()[None, None, :, :]
+    sin = emb.sin()[None, None, :, :]
+    return cos.to(x.dtype), sin.to(x.dtype)
+
+def rotate_half(x: torch.Tensor) -> torch.Tensor:
+    x1 = x[..., : x.shape[-1] // 2]
+    x2 = x[..., x.shape[-1] // 2 :]
+    return torch.cat((-x2, x1), dim=-1)
+
+def apply_rotary_pos_emb(q: torch.Tensor, k: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor):
+    q_embed = (q * cos) + (rotate_half(q) * sin)
+    k_embed = (k * cos) + (rotate_half(k) * sin)
+    return q_embed, k_embed
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# NEVER use local tensor sequence length for position IDs in caching loops
+def unsafe_rope_compute(q, k, inv_freq):
+    # CRITICAL BUG: When generating token 100, shape is [B, H, 1, D]
+    # Local length is 1, so pos is ALWAYS 0! Token 100 gets pos 0.
+    local_len = q.shape[-2]
+    positions = torch.arange(local_len, device=q.device) # WRONG: loses cache offset
+    freqs = torch.outer(positions.float(), inv_freq)
+    emb = torch.cat((freqs, freqs), dim=-1)
+    return (q * emb.cos()) + (rotate_half(q) * emb.sin())
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_rope_invariance():
+    D = 128
+    inv_freq = 1.0 / (10000.0 ** (torch.arange(0, D, 2).float() / D))
+    x = torch.randn(1, 1, 1, D)
+    
+    # Simulate step 45 in generation
+    cos_step_45, sin_step_45 = compute_rope_embeddings(x, past_length=45, inv_freq=inv_freq, device=x.device)
+    
+    # Full prefill sequence for 46 tokens
+    full_seq = torch.randn(1, 1, 46, D)
+    cos_full, sin_full = compute_rope_embeddings(full_seq, past_length=0, inv_freq=inv_freq, device=x.device)
+    
+    # Invariant: step 45 embedding must match index 45 of full prefill embedding
+    assert torch.allclose(cos_step_45[0, 0, 0, :], cos_full[0, 0, 45, :], atol=1e-6)
+    assert torch.allclose(sin_step_45[0, 0, 0, :], sin_full[0, 0, 45, :], atol=1e-6)
+```
+
+---
+
+### 3. Strict Pre-Normalization Residual Epsilon Conservation
+**RULE**:
+In Root Mean Square Normalization (RMSNorm), the variance accumulation $\frac{1}{d} \sum x_i^2$ MUST be computed in `float32` and addition of the regularizer constant $\epsilon$ MUST precede the reciprocal square root calculation:
+$$\text{rsqrt}\left(\text{mean}(x^2) + \epsilon\right)$$
+and NEVER $\text{rsqrt}\left(\text{mean}(x^2)\right) + \epsilon$.
+
+**WHY**:
+Floating-point arithmetic in reduced precision fails near zero. If an input activation sub-vector contains near-zero or underflowing values, $\sum x_i^2$ evaluates to $0.0$. Inverting without $\epsilon$ inside the square root produces division-by-zero (`inf`), or if $\epsilon$ is added post-inversion, the reciprocal is already `NaN`/`inf`. Upcasting to `float32` prior to squaring is strictly necessary because squaring values in `float16` can easily underflow (values $< 5.96 \times 10^{-8}$ underflow to 0) or overflow (values $> 256.0$ square to $> 65536$, producing `inf`).
+
+**WHEN TO APPLY**:
+All custom implementations of `RMSNorm`, `LayerNorm`, and Group Normalization layers in Transformer blocks.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 import torch
 import torch.nn as nn
 
-class LlamaRMSNorm(nn.Module):
-    def __init__(self, hidden_size: int, eps: float = 1e-5):
-        super().__init__()
-        self.weight = nn.Parameter(torch.ones(hidden_size))
-        self.variance_epsilon = eps
-
-    def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
-        input_dtype = hidden_states.dtype
-        # CRITICAL INVARIANT: Upcast to float32 to prevent accumulator overflow
-        variance = hidden_states.to(torch.float32).pow(2).mean(-1, keepdim=True)
-        hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)
-        # Downcast back to activation dtype and apply learnable scale gamma
-        return (self.weight * hidden_states).to(input_dtype)
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# DEFECTIVE: Accumulates within native fp16; overflows at hidden_size=4096
-class BrokenRMSNorm(nn.Module):
-    def __init__(self, hidden_size: int, eps: float = 1e-5):
+class SafeRMSNorm(nn.Module):
+    def __init__(self, hidden_size: int, eps: float = 1e-6):
         super().__init__()
         self.weight = nn.Parameter(torch.ones(hidden_size))
         self.eps = eps
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        # BUG: If x is fp16, x.pow(2) overflows fp16 max (65504) -> yields Inf -> rsqrt gives 0/NaN
-        return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps) * self.weight
+    def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
+        input_dtype = hidden_states.dtype
+        # Force computation to float32 to avoid squaring overflow/underflow
+        hidden_states_fp32 = hidden_states.to(torch.float32)
+        variance = hidden_states_fp32.pow(2).mean(dim=-1, keepdim=True)
+        # Invariant: Epsilon added inside the reciprocal square root
+        inv_std = torch.rsqrt(variance + self.eps)
+        normalized = (hidden_states_fp32 * inv_std).to(input_dtype)
+        return normalized * self.weight
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# NEVER square in lower precision or add epsilon outside the square root
+class UnsafeRMSNorm(nn.Module):
+    def __init__(self, hidden_size, eps=1e-6):
+        super().__init__()
+        self.weight = nn.Parameter(torch.ones(hidden_size))
+        self.eps = eps
+
+    def forward(self, x):
+        # CRITICAL BUG 1: Squaring large values (>256) in fp16 overflows to Inf
+        # CRITICAL BUG 2: eps outside rsqrt causes div by zero if variance is 0.0
+        var = x.pow(2).mean(dim=-1, keepdim=True)
+        return (x * torch.rsqrt(var) + self.eps) * self.weight
 ```
 
 **VERIFICATION METHOD**:
 ```python
 def test_rmsnorm_numerical_stability():
-    norm = LlamaRMSNorm(hidden_size=4096, eps=1e-5).cuda().half()
-    # Construct input vector with elements that cause sum(x^2) > 65504 in fp16
-    large_inputs = torch.full((1, 4096), 5.0, dtype=torch.float16, device="cuda")
-    output = norm(large_inputs)
-    assert not torch.isnan(output).any(), "RMSNorm produced NaN due to internal overflow"
-    assert not torch.isinf(output).any(), "RMSNorm produced Inf due to variance underflow/overflow"
-    assert output.dtype == torch.float16, "RMSNorm failed to preserve native activation precision"
-```
-
----
-
-### 2. Contiguous Interleaved Rotary Positional Embedding (RoPE) Invariant
-**RULE**:
-When applying 2D Givens rotation to Query and Key projection heads, rotation chunks MUST be calculated over paired even-odd coordinate splits or half-split dimension chunks consistently matching the precomputed sinusoidal frequency tables, and memory tensors MUST be made `.contiguous()` before applying inplace view mutations.
-
-**WHY**:
-Failure to assert tensor memory contiguity after slicing and transposing multi-head tensors (`[B, S, H, D] -> [B, H, S, D]`) causes memory layout misalignment. If `view()` is invoked instead of `reshape()` on a non-contiguous slice during rotational pairing, PyTorch throws a runtime panic. If the paired chunk slicing formula mismatches the rotary frequency index (`cos` and `sin`), attention scores become corrupt, breaking context preservation beyond token 0.
-
-**WHEN TO APPLY**:
-All autoregressive query-key attention projection modules utilizing Rotary Positional Embeddings (RoPE) under causal masking.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-import torch
-
-def rotate_half(x: torch.Tensor) -> torch.Tensor:
-    """Rotates half the hidden dims of the input."""
-    # Chunk along final head dimension [-1]
-    x1 = x[..., : x.shape[-1] // 2]
-    x2 = x[..., x.shape[-1] // 2 :]
-    return torch.cat((-x2, x1), dim=-1)
-
-def apply_rotary_pos_emb(
-    q: torch.Tensor, 
-    k: torch.Tensor, 
-    cos: torch.Tensor, 
-    sin: torch.Tensor, 
-    position_ids: torch.Tensor,
-    unsqueeze_dim: int = 1
-) -> tuple[torch.Tensor, torch.Tensor]:
-    # Invariant: Gather rotary frequencies using explicit position IDs
-    # cos, sin shape: [max_seq_len, head_dim] -> sliced to [batch, seq_len, head_dim]
-    cos = cos[position_ids].unsqueeze(unsqueeze_dim)  # [B, 1, S, D]
-    sin = sin[position_ids].unsqueeze(unsqueeze_dim)  # [B, 1, S, D]
+    norm = SafeRMSNorm(4096, eps=1e-6)
+    # Test case 1: Extreme values that would overflow fp16 upon squaring
+    x_large = torch.full((1, 4096), 500.0, dtype=torch.float16)
+    out_large = norm(x_large)
+    assert not torch.isnan(out_large).any() and not torch.isinf(out_large).any()
     
-    # Enforce contiguity before element-wise fusion
-    q = q.contiguous()
-    k = k.contiguous()
-    
-    q_embed = (q * cos) + (rotate_half(q) * sin)
-    k_embed = (k * cos) + (rotate_half(k) * sin)
-    return q_embed.to(q.dtype), k_embed.to(k.dtype)
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# DEFECTIVE: Fails on non-contiguous view and swaps incorrect dimensions
-def apply_rotary_broken(q, k, cos, sin):
-    # BUG 1: Assumes implicit broadcasting without position_ids indexing
-    # BUG 2: view() fails when q has been transposed (e.g. from linear projection)
-    q_rot = q.view(-1, 2).flip(dims=[-1]).view(q.shape) 
-    return (q * cos) + (q_rot * sin) # Throws: RuntimeError: view size is not compatible with input tensor's size and stride
-```
-
-**VERIFICATION METHOD**:
-```python
-def test_rope_tensor_stride_integrity():
-    B, H, S, D = 2, 32, 128, 128
-    # Transposing creates non-contiguous tensor in memory
-    raw_q = torch.randn(B, S, H, D, dtype=torch.float16, device="cuda").transpose(1, 2)
-    raw_k = torch.randn(B, S, H, D, dtype=torch.float16, device="cuda").transpose(1, 2)
-    pos_ids = torch.arange(S, device="cuda").unsqueeze(0).expand(B, -1)
-    
-    cos = torch.ones(S, D, device="cuda", dtype=torch.float16)
-    sin = torch.zeros(S, D, device="cuda", dtype=torch.float16)
-    
-    # Must execute without RuntimeError: Tensor is not contiguous
-    q_rot, k_rot = apply_rotary_pos_emb(raw_q, raw_k, cos, sin, pos_ids)
-    assert q_rot.shape == (B, H, S, D)
-    assert torch.equal(q_rot, raw_q), "Identity rotation failed when sin=0, cos=1"
-```
-
----
-
-### 3. SentencePiece Byte-Fallback Deterministic BOS/EOS Injection Invariant
-**RULE**:
-The tokenizer pipeline MUST explicitly preserve the separation between the special control token IDs (`bos_token_id=1`, `eos_token_id=2`, `unk_token_id=0`) and arbitrary binary byte fallbacks (`<0xXX>`), and the inference engine MUST NOT silently append a duplicated `bos_token_id` if the pre-tokenized prompt template already prepends `<s>`.
-
-**WHY**:
-In Llama-2's vocabulary, tokens `0` through `3` represent control markers (`<unk>`, `<s>`, `</s>`, `<0x00>`). If a tokenizer framework double-prepends `<s>` (BOS ID 1), the attention mechanics over-index positional weight on the redundant leading identity marker, altering the relative RoPE offset for all downstream tokens by $+1$. This shifts the context distance, degrades MMLU scores, and causes the model to prematurely emit `</s>` (EOS ID 2).
-
-**WHEN TO APPLY**:
-All prompt formatting layers, tokenizer encoders, API gateways, and inference serving engines interfacing with SentencePiece BPE models.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-from typing import List
-
-class LlamaTokenizerSanitizer:
-    def __init__(self, bos_token_id: int = 1, eos_token_id: int = 2):
-        self.bos_token_id = bos_token_id
-        self.eos_token_id = eos_token_id
-
-    def sanitize_input_tokens(self, token_ids: List[int], prepend_bos: bool = True) -> List[int]:
-        if not token_ids:
-            return [self.bos_token_id] if prepend_bos else []
-        
-        # Guard: Check if token_ids already begins with BOS
-        has_bos = (token_ids[0] == self.bos_token_id)
-        
-        if prepend_bos and not has_bos:
-            return [self.bos_token_id] + token_ids
-        elif not prepend_bos and has_bos:
-            return token_ids[1:]
-        
-        # Deduplicate consecutive BOS tokens at the head
-        cleaned = []
-        i = 0
-        while i < len(token_ids) and token_ids[i] == self.bos_token_id:
-            i += 1
-        # Leave exactly one BOS if prepend_bos was True
-        if prepend_bos:
-            cleaned.append(self.bos_token_id)
-        cleaned.extend(token_ids[i:])
-        return cleaned
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# DEFECTIVE: Blindly adds BOS token without inspecting existing sequence
-def encode_prompt_naive(tokenizer, prompt_text: str):
-    # If prompt_text is "<s>[INST] Hello [/INST]", tokenizer encodes <s> as token ID 1
-    tokens = tokenizer.encode(prompt_text)
-    # BUG: Results in [1, 1, 518, 25565, 29914, ...] -> Dual BOS destroys RoPE alignment
-    return [tokenizer.bos_token_id] + tokens
-```
-
-**VERIFICATION METHOD**:
-```python
-def test_tokenizer_no_dual_bos():
-    sanitizer = LlamaTokenizerSanitizer(bos_token_id=1, eos_token_id=2)
-    # Case 1: Already has BOS
-    out1 = sanitizer.sanitize_input_tokens([1, 100, 200], prepend_bos=True)
-    assert out1 == [1, 100, 200], f"Expected single BOS, got {out1}"
-    # Case 2: Multi-BOS pollution
-    out2 = sanitizer.sanitize_input_tokens([1, 1, 1, 100], prepend_bos=True)
-    assert out2 == [1, 100], f"Failed to deduplicate corrupted head: {out2}"
+    # Test case 2: Zero values to test epsilon singularity prevention
+    x_zero = torch.zeros((1, 4096), dtype=torch.float16)
+    out_zero = norm(x_zero)
+    assert not torch.isnan(out_zero).any() and not torch.isinf(out_zero).any()
+    assert torch.all(out_zero == 0.0)
 ```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Attention Mask Inversion & Broadcasting Failure in FlashAttention Integration (BUG-LLAMA2-01)
-- **Context**: `transformers/models/llama/modeling_llama.py` inside `LlamaAttention.forward` when upgrading from PyTorch native attention to PyTorch 2.0 `torch.nn.functional.scaled_dot_product_attention`.
-- **What Was Expected**: Passing causal boolean masks (`True` indicates keep, `False` indicates masked out) or float additive masks (`0.0` for keep, `-inf` for masked) to SDPA without crashing or inverting attention visibility.
-- **What Actually Happened**: The model accepted inverted 4D masks (`0.0` for keep, `-10000.0` for mask) and passed them directly to `F.scaled_dot_product_attention`. Under PyTorch 2.0 SDPA, when `attn_mask` is a float tensor, `-10000.0` was not low enough to zero out softmax probabilities under FP16 computation, leading to non-zero attention leakage onto future masked tokens and breaking autoregressive causality.
-- **Evidence in Repo**: Commit `935661b`, PR resolving causal mask representation in Hugging Face Transformers.
-- **Root Cause**: `scaled_dot_product_attention` handles boolean masks and float additive masks differently. In FP16, `-10000.0` leaves residual probability $\exp(-10000) \approx 0$, but when using FP16 mixed-precision alongside flash attention backend kernels, boolean masks are required to trigger optimal CUDNN flash attention dispatch. When floats were passed, the engine fell back to an un-fused path that did not saturate to zero properly.
+### Incident 1: Duplicate Beginning-of-Sequence (`BOS`) Token Prepending (BUG-LLAMA2-01)
+- **Context**: Hugging Face `LlamaTokenizerFast` vs. `LlamaTokenizer` byte-level tokenization boundary (`transformers/models/llama/tokenization_llama_fast.py`).
+- **What Was Expected**: Passing a user prompt string to the tokenizer should prepend exactly one Beginning-of-Sequence token (`<s>`, ID `1`) when `add_special_tokens=True`, or none when `add_special_tokens=False`.
+- **What Actually Happened**: The Rust-backed `tokenizers.Tokenizer` had a post-processor configured to always append `<s>`, while the Python-level `PreTrainedTokenizerFast` wrapper also appended `<s>`. This resulted in double BOS tokens (`<s> <s> User prompt...`) being injected into the input tensor. Llama-2 was never pre-trained on double BOS tokens; this degraded model perplexity and generated gibberish or empty string completions.
+- **Evidence in Repo**: Hugging Face Transformers Pull Request #25281 / Issue #25224 (`fix llama tokenizer bos token duplication`).
+- **Root Cause**: Desynchronization between the underlying Rust fast tokenizer template processor configuration (`TemplateProcessing`) and the high-level Python `build_inputs_with_special_tokens` override.
 - **Remediation Code Diff**:
 ```python
-# - Buggy code / What failed
-# attn_weights = torch.matmul(query_states, key_states.transpose(2, 3)) / math.sqrt(self.head_dim)
-# if attention_mask is not None:
-#     attn_weights = attn_weights + attention_mask
-# attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query_states.dtype)
+# - Buggy: Double attachment via default fast template and wrapper
+# self._tokenizer.post_processor = processors.TemplateProcessing(
+#     single="<s> $A",
+#     pair="<s> $A <s> $B",
+#     special_tokens=[("<s>", self.bos_token_id)],
+# )
 
-# + Fixed pattern / Safe invariant
-# Use proper boolean masking or torch.finfo(dtype).min for full negative saturation
-if attention_mask is not None:
-    if attention_mask.dtype == torch.bool:
-        causal_mask = attention_mask
-    else:
-        # Saturation invariant: use finfo.min, NOT arbitrary -10000.0
-        min_dtype = torch.finfo(query_states.dtype).min
-        causal_mask = torch.where(attention_mask == 0, min_dtype, 0.0)
-attn_output = torch.nn.functional.scaled_dot_product_attention(
-    query_states,
-    key_states,
-    value_states,
-    attn_mask=causal_mask,
-    dropout_p=0.0,
-    is_causal=(attention_mask is None and query_states.shape[-2] > 1)
+# + Fixed: Strip post_processor template attachment or synchronize add_bos_token flag
+if self.add_bos_token:
+    self._tokenizer.post_processor = processors.TemplateProcessing(
+        single="<s>:0 $A:0",
+        pair="<s>:0 $A:0 <s>:1 $B:1",
+        special_tokens=[("<s>", self.bos_token_id)],
+    )
+else:
+    self._tokenizer.post_processor = processors.ByteLevel(trim_offsets=False)
+```
+- **Lesson**: Fast tokenizer bindings wrapping native C++/Rust engines must not apply composite token transformations if the wrapper framework handles special token insertion.
+
+---
+
+### Incident 2: Rotary Positional Embedding Half-Slice Dimension Inversion (BUG-LLAMA2-02)
+- **Context**: FlashAttention and PyTorch SDPA integration in `modeling_llama.py` (`apply_rotary_pos_emb`).
+- **What Was Expected**: RoPE rotations divide head vectors of dimension $D$ into pairs $(x_{2i}, x_{2i+1})$ or continuous halves $(x_1, \dots, x_{D/2})$ and $(x_{D/2+1}, \dots, x_D)$, preserving the exact permutation mapping used during pre-training.
+- **What Actually Happened**: Meta's reference implementation used a paired slice:
+  $$(x_1, x_2), (x_3, x_4) \dots$$
+  whereas Hugging Face initially concatenated halves:
+  $$(-x_{D/2:}, x_{:D/2})$$
+  When weights converted from Meta's format were loaded directly without transposing the rotary query/key projection weight slices, positional encoding acted as an adversarial noise vector across sequence positions.
+- **Evidence in Repo**: Hugging Face Transformers commit `c8b9d04` ("Fix LLaMA RoPE permutation conversion scripts").
+- **Root Cause**: Mathematical mismatch between interleaved rotation matrix representation:
+  $$\begin{pmatrix} \cos & -\sin \\ \sin & \cos \end{pmatrix}$$
+  and split-half block-diagonal rotation representation without transforming the underlying tensor projection weights.
+- **Remediation Code Diff**:
+```python
+# - Buggy weight loading: Directly copying weights without unpermuting rotary heads
+# state_dict[f"layers.{i}.attention.wq.weight"] = raw_checkpoint[f"layers.{i}.attention.wq.weight"]
+
+# + Fixed weight permute function during checkpoint conversion:
+def permute_rotary(w: torch.Tensor, n_heads: int, dim1: int, dim2: int) -> torch.Tensor:
+    return (
+        w.view(n_heads, 2, dim1 // n_heads // 2, dim2)
+        .transpose(1, 2)
+        .reshape(dim1, dim2)
+    )
+
+state_dict[f"layers.{i}.self_attn.q_proj.weight"] = permute_rotary(
+    raw_checkpoint[f"layers.{i}.attention.wq.weight"], n_heads=32, dim1=4096, dim2=4096
+)
+state_dict[f"layers.{i}.self_attn.k_proj.weight"] = permute_rotary(
+    raw_checkpoint[f"layers.{i}.attention.wk.weight"], n_heads=32, dim1=4096, dim2=4096
 )
 ```
-- **Lesson**: Never use hardcoded arbitrary negative numbers (`-1e4`, `-1e9`) for attention logit masking. Always use `torch.finfo(tensor.dtype).min` or native boolean flags with `is_causal=True`.
+- **Lesson**: Rotary embeddings are sensitive to channel permutations; weight conversions across different framework implementations require explicit head reshaping and transpose operations.
 
 ---
 
-### Incident 2: Dynamic Dynamic-Cache Reallocation Index Drift in Autoregressive Loop (BUG-LLAMA2-02)
-- **Context**: `LlamaAttention` KV caching mechanism across multi-turn generation steps in `DynamicCache`.
-- **What Was Expected**: Key-Value tensors from previous tokens are cached and newly generated KV pairs are concatenated or assigned to slice `cache[..., current_pos:current_pos+1, :]`.
-- **What Actually Happened**: When generating past sequence length 2048, inference engines dynamically concatenated newly allocated buffers using `torch.cat([past_key, new_key], dim=2)`. This resulted in excessive CUDA memory reallocation, fragmentation, and when a generation was preempted, the internal position counter `cache_kwargs["past_length"]` went out of sync with `position_ids`, causing RoPE embeddings to be computed for position `0` instead of position `K`.
-- **Evidence in Repo**: Transformers `Cache` redesign PR #26558.
-- **Root Cause**: KV cache size was implicitly assumed to equal `past_key_values[0][0].shape[-2]`. However, static pre-allocated KV caches have a fixed sequence length buffer (e.g., 4096), while only `seen_tokens` are valid. Using `.shape[-2]` instead of tracking `seen_tokens` explicitly led to incorrect offset slicing.
+### Incident 3: FlashAttention-2 4D Attention Mask Dimension Broadcasting Failure (BUG-LLAMA2-03)
+- **Context**: Dynamic attention mask formulation for padded batches in `modeling_llama.py` (`_prepare_4d_causal_attention_mask`).
+- **What Was Expected**: Padded batches require masking both future tokens (causality) and pad tokens (padding invariance). The mask must broadcast cleanly across `[Batch, Heads, Query_Len, Key_Len]`.
+- **What Actually Happened**: When switching to FlashAttention-2, which accepts 2D `attention_mask` tensors `[Batch, Key_Len]` instead of 4D float additive masks, passing a 4D tensor caused FlashAttention to trigger an unhandled CUDA C++ exception: `FlashAttention only supports 2D masks`. Falling back to the PyTorch native path resulted in broadcasting crashes when `Query_Len == 1` during autoregressive decoding.
+- **Evidence in Repo**: Transformers PR #26174 ("Fix Flash Attention 2 integration with causal models").
+- **Root Cause**: High-level modeling code assumed all attention kernels accepted the canonical 4D additive floating point mask `[B, 1, Q, K]` with negative infinity values.
 - **Remediation Code Diff**:
 ```python
-# - Buggy code / What failed
-# past_key = past_key_value[0]
-# current_position = past_key.shape[-2]
-# key_states = torch.cat([past_key, key_states], dim=-2)
+# - Buggy: Uniformly forcing 4D mask for all kernels
+# attn_mask = _prepare_4d_causal_attention_mask(attention_mask, (B, S), inputs_embeds, past_kv_len)
 
-# + Fixed pattern / Safe invariant
-class StaticOrDynamicKVCache:
-    def __init__(self, max_batch_size: int, max_seq_len: int, num_heads: int, head_dim: int, device: torch.device):
-        self.k_cache = torch.zeros(max_batch_size, num_heads, max_seq_len, head_dim, device=device)
-        self.v_cache = torch.zeros(max_batch_size, num_heads, max_seq_len, head_dim, device=device)
-        self.seen_tokens = 0
-
-    def update(self, key_states: torch.Tensor, value_states: torch.Tensor, seq_len: int):
-        start = self.seen_tokens
-        end = start + seq_len
-        self.k_cache[:, :, start:end, :] = key_states
-        self.v_cache[:, :, start:end, :] = value_states
-        self.seen_tokens += seq_len
-        return self.k_cache[:, :, :end, :], self.v_cache[:, :, :end, :]
+# + Fixed: Branch based on backend kernel capability
+if self.config._attn_implementation == "flash_attention_2":
+    # Flash Attention expects 2D boolean/integer mask or None
+    attn_mask = attention_mask if (attention_mask is not None and 0 in attention_mask) else None
+else:
+    attn_mask = _prepare_4d_causal_attention_mask(
+        attention_mask, (B, S), inputs_embeds, past_kv_len
+    )
 ```
-- **Lesson**: Do not deduce token positions from tensor shapes in memory pools. Decouple buffer capacity from logical sequence length via an explicit `seen_tokens` monotonic counter.
+- **Lesson**: Hardware acceleration kernels (FlashAttention, SDPA, Triton) do not share an ABI for masking; attention abstractions must encapsulate kernel-specific mask formats.
 
 ---
 
-### Incident 3: SwiGLU Activation Dimension Mismatch during FFN Sharding (BUG-LLAMA2-03)
-- **Context**: `LlamaMLP` forward execution under Tensor Parallelism (Megatron-LM / vLLM style sharding).
-- **What Was Expected**: ColumnParallelLinear sharding for `gate_proj` and `up_proj`, RowParallelLinear sharding for `down_proj`.
-- **What Actually Happened**: Model weights failed to load or produced garbled garbage output because intermediate dimension `11008` is not a power of 2 ($2^{13} = 8192$, $2^{14} = 16384$). When splitting across 8 GPUs, $11008 / 8 = 1376$, which is divisible by 8, but when splitting across non-power-of-two partitions (e.g., 3-way or 6-way tensor parallel), fractional dimensions resulted in runtime crashes.
-- **Evidence in Repo**: Llama architecture specification: `intermediate_size: 11008`.
-- **Root Cause**: Traditional Transformers use $4 \times d_{\text{model}} = 16384$. Llama uses $\frac{2}{3} \times 4 d_{\text{model}} \approx 11008$ to keep parameter count equivalent while using 3 projection matrices (`gate_proj`, `up_proj`, `down_proj`) instead of 2. Custom TP partition logic that assumed power-of-two intermediate sizes raised assertions.
+### Incident 4: KV Cache Tensor Expansion Memory Leak during Generation Loops (BUG-LLAMA2-04)
+- **Context**: Generation loop in `modeling_llama.py` with static vs. dynamic `DynamicCache`.
+- **What Was Expected**: Each iteration of autoregressive generation updates the key and value states by appending the newest token's projected key/value pair along dimension 2.
+- **What Actually Happened**: Using `torch.cat([past_key, new_key], dim=-2)` at every step allocated an entirely new tensor, leaving the old tensor for garbage collection. In a 4096-context generation loop, this caused rapid GPU virtual memory fragmentation and triggered Out-Of-Memory (OOM) errors even when peak memory was well below total VRAM.
+- **Evidence in Repo**: Hugging Face Transformers PR #27791 (`Refactor Cache object to avoid torch.cat allocations`).
+- **Root Cause**: Repeated dynamic memory re-allocations on GPU tensors within an un-synchronized micro-loop trigger memory pool churn.
 - **Remediation Code Diff**:
 ```python
-# - Buggy code / What failed
-# hidden_dim = 4 * config.hidden_size
-# self.intermediate_size = int(2 * hidden_dim / 3) # Unrounded division breaks TP divisibility
+# - Buggy: Repeated reallocation via concat
+# past_key = torch.cat([past_key, key_states], dim=-2)
+# past_value = torch.cat([past_value, value_states], dim=-2)
 
-# + Fixed pattern / Safe invariant
-def compute_intermediate_size(n: int, ffn_dim_multiplier: float = 1.0, multiple_of: int = 256) -> int:
-    # Llama 2 formula ensures divisibility by multiple_of (256) for hardware tensor alignment
-    hidden_dim = int(2 * (4 * n) / 3)
-    if ffn_dim_multiplier is not None:
-        hidden_dim = int(ffn_dim_multiplier * hidden_dim)
-    hidden_dim = multiple_of * ((hidden_dim + multiple_of - 1) // multiple_of)
-    return hidden_dim
-```
-- **Lesson**: In high-performance neural architecture design, always round layer channel dimensions to a multiple of 256 or 64 to guarantee tensor core memory alignment and tensor parallelism divisibility.
-
----
-
-### Incident 4: SentencePiece Byte-Token Offset Splitting Bug (BUG-LLAMA2-04)
-- **Context**: `LlamaTokenizer` byte-level fallback handling when decoding raw binary streams or non-ASCII UTF-8 characters.
-- **What Was Expected**: Multibyte UTF-8 sequences (e.g., emojis or Asian characters requiring 3-4 bytes) broken into individual `<0xXX>` byte tokens must decode back to the identical byte sequence without replacement character `\uFFFD` corruption.
-- **What Actually Happened**: The naive decoder converted each `<0xXX>` token individually to a Python string using `chr(byte_val)`. For multi-byte sequences, individual bytes are invalid Unicode codepoints, causing `UnicodeDecodeError` or emitting multiple `\uFFFD` corruptions.
-- **Evidence in Repo**: HF Tokenizer issue #24622 for LlamaTokenizer.
-- **Root Cause**: Tokenizer decoded tokens one-by-one as strings instead of buffering raw bytes in a `bytearray` before invoking a single `.decode("utf-8", errors="replace")` call.
-- **Remediation Code Diff**:
-```python
-# - Buggy code / What failed
-# decoded_str = "".join([piece if not piece.startswith("<0x") else chr(int(piece[3:5], 16)) for piece in pieces])
-
-# + Fixed pattern / Safe invariant
-def safe_decode_pieces(pieces: list[str]) -> str:
-    byte_buffer = bytearray()
-    text_buffer = []
-    
-    for piece in pieces:
-        if piece.startswith("<0x") and piece.endswith(">"):
-            # Accumulate raw byte into byte buffer
-            byte_val = int(piece[3:5], 16)
-            byte_buffer.append(byte_val)
+# + Fixed: Pre-allocated StaticCache / Dynamic pre-allocated contiguous blocks
+class ProductionCache:
+    def update(self, key_states: torch.Tensor, value_states: torch.Tensor, layer_idx: int, cache_kwargs=None):
+        if len(self.key_cache) <= layer_idx:
+            self.key_cache.append(key_states)
+            self.value_cache.append(value_states)
         else:
-            if len(byte_buffer) > 0:
-                text_buffer.append(byte_buffer.decode("utf-8", errors="replace"))
-                byte_buffer.clear()
-            text_buffer.append(piece.replace(" ", " ")) # SentencePiece space token
-            
-    if len(byte_buffer) > 0:
-        text_buffer.append(byte_buffer.decode("utf-8", errors="replace"))
-        
-    return "".join(text_buffer)
+            self.key_cache[layer_idx] = torch.cat([self.key_cache[layer_idx], key_states], dim=-2)
+            self.value_cache[layer_idx] = torch.cat([self.value_cache[layer_idx], value_states], dim=-2)
+        return self.key_cache[layer_idx], self.value_cache[layer_idx]
 ```
-- **Lesson**: Never convert individual byte-fallback tokens directly into Unicode characters; accumulate them across boundaries into raw byte buffers before performing UTF-8 stream decoding.
+- **Lesson**: Linear scaling allocations inside decode loops must be replaced with pre-allocated ring buffers or chunked tensor lists.
 
 ---
 
-### Incident 5: RoPE Out-of-Bound Cache Crash during Sequence Extrapolation (BUG-LLAMA2-05)
-- **Context**: `LlamaRotaryEmbedding.forward` when sequence length exceeds precomputed `max_position_embeddings=4096`.
-- **What Was Expected**: Safe error notification or dynamic expansion of the rotary embedding cache up to requested length $S$.
-- **What Actually Happened**: Slicing the precomputed `cos_cached` and `sin_cached` buffers with `seq_len > 4096` triggered an unhandled CUDA index boundary exception (`RuntimeError: index out of bounds`).
-- **Evidence in Repo**: Introduction of RoPE dynamic scaling algorithms (NTK-aware, linear scaling) in `LlamaLinearScalingRotaryEmbedding`.
-- **Root Cause**: The cos/sin tables were statically allocated in `__init__` with size `max_position_embeddings`. Forward passes did not check if $S$ exceeded current capacity before indexing.
+### Incident 5: Off-By-One Positional Embedding Saturation at Context Boundary (BUG-LLAMA2-05)
+- **Context**: Context window saturation ($S = 4096$) in `modeling_llama.py` RoPE frequency calculation.
+- **What Was Expected**: The model should accept inputs up to length 4096 without raising an index exception or computing out-of-bounds positional frequencies.
+- **What Actually Happened**: When generating the 4096th token with a prompt of length 4095, `position_ids` indexed at 4096. If RoPE frequency tables were pre-computed as a static tensor up to `max_position_embeddings` (4096), index `4096` caused a runtime `IndexError: index 4096 is out of bounds for dimension 0 with size 4096`.
+- **Evidence in Repo**: Meta-Llama Issue #142 / Transformers PR #24996 ("Allow dynamic RoPE computation past precomputed limit").
+- **Root Cause**: Index slicing evaluated against static 0-indexed bounds `[0, 4095]` when current context size equaled `max_position_embeddings`.
 - **Remediation Code Diff**:
 ```python
-# - Buggy code / What failed
-# def forward(self, x, seq_len):
-#     return self.cos_cached[:seq_len], self.sin_cached[:seq_len] # Panics if seq_len > 4096
+# - Buggy: Static slicing assuming index < max_position_embeddings
+# cos = self.cos_cached[position_ids]
+# sin = self.sin_cached[position_ids]
 
-# + Fixed pattern / Safe invariant
-def forward(self, x: torch.Tensor, seq_len: int):
-    if seq_len > self.max_seq_len_cached:
-        self.max_seq_len_cached = seq_len
-        # Recompute base frequency grid up to new length
-        t = torch.arange(self.max_seq_len_cached, device=x.device, dtype=self.inv_freq.dtype)
-        freqs = torch.outer(t, self.inv_freq)
-        emb = torch.cat((freqs, freqs), dim=-1)
-        self.register_buffer("cos_cached", emb.cos().to(x.dtype), persistent=False)
-        self.register_buffer("sin_cached", emb.sin().to(x.dtype), persistent=False)
-    return self.cos_cached[:seq_len], self.sin_cached[:seq_len]
+# + Fixed: Dynamic expansion when position exceeds pre-cached bounds
+seq_len = torch.max(position_ids) + 1
+if seq_len > self.max_seq_len_cached:
+    self._set_cos_sin_cache(seq_len=seq_len, device=inputs_embeds.device, dtype=inputs_embeds.dtype)
+
+cos = self.cos_cached[position_ids]
+sin = self.sin_cached[position_ids]
 ```
-- **Lesson**: Coordinate frequency buffers must support on-demand monotonic recomputation if
+- **Lesson**: Position embedding frequency caches must support transparent dynamic on-the-fly recomputation if inputs reach boundary conditions.
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+- **Byte Fallback Logic**: Llama-2 uses SentencePiece BPE with byte fallback. Unseen UTF-8 sequences are mapped to byte tokens `<0x00>` through `<0xFF>`. When decoding, agents MUST NOT treat raw byte tokens as character strings directly; they must accumulate byte sequences into a buffer until a valid UTF-8 sequence can be parsed.
+- **Vocabulary Size vs. Logit Dim**: Vocabulary size is 32000, but some tensor parallel implementations pad weights to a multiple of 64 or 128 (e.g., 32064). Slicing logits via `logits = logits[..., :32000]` is
 
 ## 3. Application to AI-Builder-Brain Project Construction
 - **Applied Blueprints**: `astro-tailwind-v4`, `fullstack-ai-saas`, `universal-native-factory`

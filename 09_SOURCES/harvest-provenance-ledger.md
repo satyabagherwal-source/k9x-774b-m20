@@ -20375,3 +20375,8 @@ Every entry in this ledger must capture:
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `9ad68ee6` | Multi-dimensional audit evidence | 2026-12-19T12:51:38.132Z |
 | `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-19T13:17:13.302Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8207bb8c` | Multi-dimensional audit evidence | 2026-12-19T13:17:29.600Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `d44b6ba4` | Multi-dimensional audit evidence | 2026-12-19T13:38:05.047Z |
+| `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-19T13:39:22.825Z |
+| `learn-dom-j-885ea8af` | `project://hf-meta-llama-llama-2-7b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | 2026-12-19T13:40:07.043Z |
+| `learn-dom-j-55e6e36f` | `project://hf-meta-llama-llama-2-7b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | 2026-12-19T13:40:56.149Z |
+| `learn-dom-k-18548fff` | `project://aquasecurity-trivy` | `d44b6ba4` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-19T13:41:52.429Z |

@@ -975,8 +975,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b",
     "sourceVersion": "hf-meta-llama-llama-2-7b",
     "license": "Open-Source",
-    "contentHash": "f8fe1eb7683a45129dd4c0523cdee58829a225d82460c3dd8af3ebc0024c21ae",
-    "lastHarvestedAt": "2026-12-13T23:10:49.476Z",
+    "contentHash": "aa9c03e65d2f60b0277e55f7aa083913b37f5d9b4c48de50c400ab070de64a7d",
+    "lastHarvestedAt": "2026-12-19T13:39:22.825Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "ddd7a848",
+    "sourceVersion": "d44b6ba4",
     "license": "Apache-2.0",
-    "contentHash": "aea853dd47e0cfa63d4ac50fd95a2e9f5e3028b4fed74a209dedc3e9732b54d4",
-    "lastHarvestedAt": "2026-12-18T08:31:24.112Z",
+    "contentHash": "5bef3c7e6a72ecbda84e8437822981b1cc774566918070652723aea72df9bef4",
+    "lastHarvestedAt": "2026-12-19T13:38:05.047Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {
