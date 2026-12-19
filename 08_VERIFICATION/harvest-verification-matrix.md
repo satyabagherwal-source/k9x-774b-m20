@@ -20249,3 +20249,8 @@
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T05:40:43.173Z` | `clickhouse-clickhouse` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-2E1648BD` [Domain L] | Yes (`d0a802a8...`) |
 | `CYCLE-20261219-3346` | `2026-12-19T05:52:36.486Z` | `google/electra-base-discriminator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md` | Yes (`b4450117...`) |
 | `CYCLE-20261219-3517` | `2026-12-19T05:52:38.971Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14907` | Yes (`c70e0fd5...`) |
+| `CYCLE-20261219-IFXA` | `2026-12-19T06:04:32.926Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`b866c396...`) |
+| `CYCLE-20261219-IHJX` | `2026-12-19T06:04:35.037Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14908` | Yes (`66cb4022...`) |
+| `CYCLE-20261219-IN41` | `2026-12-19T06:04:42.241Z` | `kumahq/kuma` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kumahq-kuma-learnings.md` | Yes (`0444205b...`) |
+| `CYCLE-20261219-IREU` | `2026-12-19T06:04:47.814Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14909` | Yes (`6a091934...`) |
+| `CYCLE-20261219-IS90` | `2026-12-19T06:04:48.900Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`5d8462e3...`) |

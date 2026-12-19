@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T05:52:50.132Z",
+  "updated_at": "2026-12-19T06:04:55.138Z",
   "stats": {
-    "total_discovered": 20345,
-    "approved_pending_harvest": 19357,
+    "total_discovered": 20356,
+    "approved_pending_harvest": 19368,
     "harvested_count": 0,
     "rejected_count": 988,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19320,
+      "COMMUNITY_AND_EXPERT": 19331,
       "OFFICIAL_DOCUMENTATION": 594,
       "STANDARDS_AND_SPECIFICATIONS": 241,
       "ENGINEERING_BLOGS": 12,
@@ -440704,6 +440704,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
         "fileName": "zed-industries-zed-learnings.md"
+      }
+    },
+    "SRC-14F82C3D104E": {
+      "id": "SRC-14F82C3D104E",
+      "url": "https://github.com/apple-oss-distributions/libpthread/blob/main/include/pthread/qos.h",
+      "title": "https://github.com/apple-oss-distributions/libpthread/blob/main/include/pthread/qos.h",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:04:53.512Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
+        "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-A87DFA24F765": {
+      "id": "SRC-A87DFA24F765",
+      "url": "https://github.com/astral-sh/ruff/pull/32017",
+      "title": "https://github.com/astral-sh/ruff/pull/32017",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:04:53.691Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
+        "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-463A3079DB63": {
+      "id": "SRC-463A3079DB63",
+      "url": "https://github.com/astral-sh/github-actions/releases/tag/2026.12.18",
+      "title": "https://github.com/astral-sh/github-actions/releases/tag/2026.12.18",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:04:53.852Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
+        "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-96A7DF7E055B": {
+      "id": "SRC-96A7DF7E055B",
+      "url": "https://github.com/astral-sh/ruff.git",
+      "title": "https://github.com/astral-sh/ruff.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:04:54.011Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
+        "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-B0CBA8F187EB": {
+      "id": "SRC-B0CBA8F187EB",
+      "url": "https://github.com/astral-sh/ruff-security.git",
+      "title": "https://github.com/astral-sh/ruff-security.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:04:54.187Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
+        "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-9C2717991D66": {
+      "id": "SRC-9C2717991D66",
+      "url": "https://github.com/astral-sh/ruff/commit/9112263eb57de554e475e4b0020599a865258000",
+      "title": "https://github.com/astral-sh/ruff/commit/9112263eb57de554e475e4b0020599a865258000",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:04:54.341Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
+        "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-1F3AE7076CE0": {
+      "id": "SRC-1F3AE7076CE0",
+      "url": "https://github.com/astral-sh/ruff/commit/b6cb6f6cd3abd91ec62a4f35f2ec23e79ff0914f",
+      "title": "https://github.com/astral-sh/ruff/commit/b6cb6f6cd3abd91ec62a4f35f2ec23e79ff0914f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:04:54.498Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
+        "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-4AE304284228": {
+      "id": "SRC-4AE304284228",
+      "url": "https://github.com/astral-sh/ty/issues/4116",
+      "title": "https://github.com/astral-sh/ty/issues/4116",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:04:54.666Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
+        "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-C02AF8E2EF1E": {
+      "id": "SRC-C02AF8E2EF1E",
+      "url": "https://github.com/astral-sh/ruff/blob/dda4aa53531508711971ed24b93add4195608764/crates/ty_python_semantic/src/types/infer/builder/function.rs",
+      "title": "https://github.com/astral-sh/ruff/blob/dda4aa53531508711971ed24b93add4195608764/crates/ty_python_semantic/src/types/infer/builder/function.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:04:54.818Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
+        "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-50434334FEA2": {
+      "id": "SRC-50434334FEA2",
+      "url": "https://github.com/astral-sh/ruff/blob/dda4aa53531508711971ed24b93add4195608764/crates/ty_python_semantic/src/types/dedicated/pytest/fixtures.rs",
+      "title": "https://github.com/astral-sh/ruff/blob/dda4aa53531508711971ed24b93add4195608764/crates/ty_python_semantic/src/types/dedicated/pytest/fixtures.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:04:54.972Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
+        "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-F9D8673A0969": {
+      "id": "SRC-F9D8673A0969",
+      "url": "https://github.com/pytest-dev/pytest/pull/15618",
+      "title": "https://github.com/pytest-dev/pytest/pull/15618",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:04:55.138Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
+        "fileName": "astral-sh-ruff-learnings.md"
       }
     }
   }

@@ -715,8 +715,8 @@
     "sourceUrl": "https://huggingface.co/google-bert/bert-base-uncased",
     "sourceVersion": "hf-google-bert-bert-base-uncased",
     "license": "Open-Source",
-    "contentHash": "aea9c0c1d631a512e3b7c216704086a3b8db77d3cd94f2b2b73ac05ebfa0e97f",
-    "lastHarvestedAt": "2026-12-13T18:11:35.078Z",
+    "contentHash": "b866c3965f229095d736316094d145f659e486892c41fcbae7a4209e39e6b562",
+    "lastHarvestedAt": "2026-12-19T06:04:32.932Z",
     "learningId": "learn-huggingface-google-bert-bert-base-uncased"
   },
   "hf-google-electra-base-discriminator": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "071be521",
+    "sourceVersion": "e3720bb2",
     "license": "Apache-2.0",
-    "contentHash": "fbd94e0832a750d66d6a9fd59644d7e1ee42c92a0cdad64212bb8eaee7d48f67",
-    "lastHarvestedAt": "2026-12-19T02:30:27.314Z",
+    "contentHash": "5d8462e35959f01203627d119a096f36bf7a627b512bf22e87e77d07f52cfa1a",
+    "lastHarvestedAt": "2026-12-19T06:04:48.908Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3333,10 +3333,10 @@
     "repository": "kumahq/kuma",
     "platform": "github",
     "sourceUrl": "https://github.com/kumahq/kuma",
-    "sourceVersion": "25c4fc45",
+    "sourceVersion": "e40278b7",
     "license": "Apache-2.0",
-    "contentHash": "03e61fa60ba8aa62e94d7e6df409c9df0f66c9bd3a3b87f4350ae06dbcdd3135",
-    "lastHarvestedAt": "2026-12-18T02:55:22.191Z",
+    "contentHash": "0444205ba94d0b5813885da6b923a304075be80b96a83f5a351a9febf8f68b6f",
+    "lastHarvestedAt": "2026-12-19T06:04:42.247Z",
     "learningId": "learn-github-kumahq-kuma"
   },
   "cilium-cilium": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "0171dfd0",
+    "sourceVersion": "fec4b648",
     "license": "MIT",
-    "contentHash": "f7ea069bd43d0db9aae32762bf565a31cafe868db1840fe356f59fab44de5c94",
-    "lastHarvestedAt": "2026-12-17T23:59:15.907Z",
+    "contentHash": "6a09193461d4c0a2fd9e9f853c1f1345a1392e7ba573dce60b7c4b152f95afda",
+    "lastHarvestedAt": "2026-12-19T06:04:47.820Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "63e79f09",
+    "sourceVersion": "1e93324a",
     "license": "MIT",
-    "contentHash": "11e75316acabd9298ed3cdbd450dc731afe30f85768ea86e536915b8fb48bb76",
-    "lastHarvestedAt": "2026-12-17T15:27:14.697Z",
+    "contentHash": "66cb40225bc92a1ae1cba10943a34f961fd12bdb9248c5bd46feeccf060ddb8e",
+    "lastHarvestedAt": "2026-12-19T06:04:35.043Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {

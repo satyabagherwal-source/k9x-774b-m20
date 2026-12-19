@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T05:52:53.329Z",
+  "last_updated": "2026-12-19T06:04:58.285Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38130,
+  "total_items": 38137,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "40a3c595",
-      "content_hash": "319aebc4a5e7c0f9a050e8ed80701eb6ecc9f34b7bf7602da9797dbe9ca183ce",
+      "source_version": "fec4b648",
+      "content_hash": "db3ced189f23b32bbf3a3f7adef9a9b1971a33256f7f6ecd7ca1503caf7d5e8d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T06:20:16.271Z"
+      "persisted_at": "2026-12-19T06:04:48.534Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "40a3c595",
-      "content_hash": "196ce91d067e428dfe85b488c9e2a6035e9733f375da4d4437dcd21e9a0844ac",
+      "source_version": "fec4b648",
+      "content_hash": "733a36e9ea83f7ed325c3d08835699674c2c807db4e9ece3d488a941aa930fb1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T06:20:16.725Z"
+      "persisted_at": "2026-12-19T06:04:48.844Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214477,13 +214477,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "40a3c595",
-      "content_hash": "2bca206d7d44cc4974731005f5d6eb60a69d9399e0207166e225008b156532d0",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "fec4b648",
+      "content_hash": "6a09193461d4c0a2fd9e9f853c1f1345a1392e7ba573dce60b7c4b152f95afda",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214714,6 +214714,11 @@
           "number": 14741,
           "title": "Merge 'core/vdbe: lower the visibility of items in builder, insn and mod' from M",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14909,
+          "title": "testing/simulator: set builder visibility of Interaction by hand",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214721,7 +214726,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T06:20:14.892Z",
+      "verified_at": "2026-12-19T06:04:47.400Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218669,7 +218674,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google-bert/bert-base-uncased",
       "source_version": "hf-google-bert-bert-base-uncased",
-      "content_hash": "aea9c0c1d631a512e3b7c216704086a3b8db77d3cd94f2b2b73ac05ebfa0e97f",
+      "content_hash": "b866c3965f229095d736316094d145f659e486892c41fcbae7a4209e39e6b562",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md",
       "promoted_rules": [],
@@ -218678,7 +218683,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T18:11:34.628Z",
+      "verified_at": "2026-12-19T06:04:32.568Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218695,9 +218700,9 @@
       "title": "Research & Knowledge Intelligence: google-bert/bert-base-uncased Core Invariants",
       "repository": "google-bert/bert-base-uncased",
       "source_version": "hf-google-bert-bert-base-uncased",
-      "content_hash": "eb832ead6dd5832278efe644febc5292e7c87d17746f02b22f3df69cc338c82f",
+      "content_hash": "fcd51f8e569285f1798c05156cd4f50f1ed58178d42d773b9f713c084005816a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T18:11:35.467Z"
+      "persisted_at": "2026-12-19T06:04:33.317Z"
     },
     "learn-github-pubkey-rxdb": {
       "learning_id": "learn-github-pubkey-rxdb",
@@ -219015,9 +219020,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-bert-bert-base-uncased-learnings Core Invariants",
       "repository": "hf-google-bert-bert-base-uncased-learnings",
       "source_version": "HEAD",
-      "content_hash": "6847c45148d530dd0040ef0ba848f9147709faa1fa4d1df042077320e88d2a71",
+      "content_hash": "c5ae466add37868d27a862af412d41ba049ab0c3daa33f2522e00249d7a86f07",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T18:11:47.004Z"
+      "persisted_at": "2026-12-19T06:04:56.836Z"
     },
     "candidate_directive-ci-make-the-tauri-example-e2e-test-robust-against-a-lost-webdriver-session": {
       "item_id": "candidate_directive-ci-make-the-tauri-example-e2e-test-robust-against-a-lost-webdriver-session",
@@ -236839,8 +236844,8 @@
       "slug": "kumahq-kuma",
       "platform": "github",
       "source_url": "https://github.com/kumahq/kuma",
-      "source_version": "25c4fc45",
-      "content_hash": "03e61fa60ba8aa62e94d7e6df409c9df0f66c9bd3a3b87f4350ae06dbcdd3135",
+      "source_version": "e40278b7",
+      "content_hash": "0444205ba94d0b5813885da6b923a304075be80b96a83f5a351a9febf8f68b6f",
       "dossier_path": "07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
       "promoted_rules": [
@@ -236910,7 +236915,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T02:55:21.616Z",
+      "verified_at": "2026-12-19T06:04:41.785Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236950,10 +236955,10 @@
       "relative_path": "08_VERIFICATION/kumahq-kuma-verification-protocol-empirical-defect-shield-for-kumahq-kuma.md",
       "title": "Verification Protocol: Empirical Defect Shield for kumahq/kuma",
       "repository": "kumahq/kuma",
-      "source_version": "b6cf016a",
-      "content_hash": "431b62a5f2d50c3027c9e6328e01e84a2c702491aca6b0d5c3c3ef7e1bc0898b",
+      "source_version": "e40278b7",
+      "content_hash": "f3be407040eaaa49273671783a698c6d00dfbc2c49c1eb7a8d2ff2e9e2b7c583",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:51:46.047Z"
+      "persisted_at": "2026-12-19T06:04:43.299Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-learnings-c": {
       "item_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-learnings-c",
@@ -238675,10 +238680,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "071be521",
-      "content_hash": "97834511670d04c0d60c57cdb14a3d0015dc75fa1d2e108765c3e488d0edbb38",
+      "source_version": "e3720bb2",
+      "content_hash": "6d13b8d18de16f90734f154a473147001443036895501290f289f75d7fb3d4eb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T02:30:28.013Z"
+      "persisted_at": "2026-12-19T06:04:49.678Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238687,10 +238692,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "071be521",
-      "content_hash": "07e4564b8cf4c48ad64dae5f52bf338f0282970f29023d8f1ece806cefd99d6d",
+      "source_version": "e3720bb2",
+      "content_hash": "3fb68b90c2bc7536d9ec99d061782056526e6d01bcf18e8718c5b45141d07887",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:30:28.318Z"
+      "persisted_at": "2026-12-19T06:04:49.990Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243854,8 +243859,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "63e79f09",
-      "content_hash": "11e75316acabd9298ed3cdbd450dc731afe30f85768ea86e536915b8fb48bb76",
+      "source_version": "1e93324a",
+      "content_hash": "66cb40225bc92a1ae1cba10943a34f961fd12bdb9248c5bd46feeccf060ddb8e",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -243963,6 +243968,11 @@
           "number": 14618,
           "title": "unresolved deltas in PR security review checkouts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14908,
+          "title": "Use shared actions to sync ruff-dev and ruff-security",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243970,7 +243980,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T15:27:14.231Z",
+      "verified_at": "2026-12-19T06:04:34.661Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244024,10 +244034,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "63e79f09",
-      "content_hash": "301c962d7887e69f59ed3dc2ec3a9a6ecd115df73895668064d48090d858699e",
+      "source_version": "1e93324a",
+      "content_hash": "989126b18b7396ea794c696196040ee8c7a4f3cf7e3ac34f6b5fbf7c020fbbe4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:27:15.970Z"
+      "persisted_at": "2026-12-19T06:04:36.077Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -244142,9 +244152,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "89d82507cd92778f6b222f2fb389ac70c4882672b5be6fdb4774c322cdbc850f",
+      "content_hash": "233ebe6c49fc9da0ed581d573fb3065cfd2dcc82dcbe5ff97527bc780defcf2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:27:30.239Z"
+      "persisted_at": "2026-12-19T06:04:56.166Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -275052,10 +275062,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "63e79f09",
-      "content_hash": "613572544d27e3f400a6ff1fcbeeef85f6c1bf1e6d26098a68f19dc3a1e8c3f6",
+      "source_version": "1e93324a",
+      "content_hash": "79de2d3b18405a3f7614ea78682278009f1f0d18a7837dd9d7d24b6b95298318",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T15:27:15.561Z"
+      "persisted_at": "2026-12-19T06:04:35.740Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -275065,9 +275075,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f2cd8e2afcaf164cca1fd03183cd84b307a7a52261b2046f776e01dac1840ee",
+      "content_hash": "64dff2dcc0865b158053df7c5942ddb2c271e5643797acf6e7b5cf131ac29dda",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T15:27:29.909Z"
+      "persisted_at": "2026-12-19T06:04:55.885Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -285619,9 +285629,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kumahq-kuma-learnings",
       "repository": "kumahq-kuma-learnings",
       "source_version": "HEAD",
-      "content_hash": "4647fc94d8f702233c2603274a00613ba192340070c60e52216e449c874812e6",
+      "content_hash": "52a7c82f1f615cf03fbcb5157568af7645c85792954f89075e168e7e3f58ca7f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:16:15.430Z"
+      "persisted_at": "2026-12-19T06:04:58.285Z"
     },
     "learn-github-scrapinghub-dateparser": {
       "learning_id": "learn-github-scrapinghub-dateparser",
@@ -353341,10 +353351,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "repository": "kumahq/kuma",
-      "source_version": "25c4fc45",
-      "content_hash": "f092f19cd45b31805a71812bf3cae558ced4d7d3338778468b1063f18bde1189",
+      "source_version": "e40278b7",
+      "content_hash": "3a25692b903c82229e853a10930d23fa503cf273f4bcad3a44be4a27e95b71c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T02:55:22.657Z"
+      "persisted_at": "2026-12-19T06:04:42.996Z"
     },
     "candidate_directive-deps-bump-gcr-io-distroless-base-nossl-debian13-debug-nonroot-from-37b8b2d-to": {
       "item_id": "candidate_directive-deps-bump-gcr-io-distroless-base-nossl-debian13-debug-nonroot-from-37b8b2d-to",
@@ -353366,9 +353376,9 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "repository": "kumahq-kuma-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3bd0296e2bcb3c8e729c9dfbf787c6d9176c3d028ae33b188d56acf724468a7",
+      "content_hash": "c82f90a06bbbce6fc5b35f6d3c527462d1126c8e5f05fd1c1401357a94a2440c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T02:56:14.416Z"
+      "persisted_at": "2026-12-19T06:04:58.005Z"
     },
     "rule-10159": {
       "learning_id": "rule-10159",
@@ -534966,6 +534976,94 @@
       "content_hash": "ce46a4f56a90e2a77a3fccbad07a42800e1aca19ad9fafc8dcb9df2074cf38e0",
       "domain_letter": "I",
       "persisted_at": "2026-12-19T05:52:50.582Z"
+    },
+    "rule-14908": {
+      "learning_id": "rule-14908",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14908,
+      "title": "Use shared actions to sync ruff-dev and ruff-security",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "1e93324a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T06:04:34.661Z"
+    },
+    "candidate_directive-use-shared-actions-to-sync-ruff-dev-and-ruff-security": {
+      "item_id": "candidate_directive-use-shared-actions-to-sync-ruff-dev-and-ruff-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IXEJ-use-shared-actions-to-sync-ruff-dev-and-ruff-security.md",
+      "title": "Use shared actions to sync ruff-dev and ruff-security",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1d7e573046fc13313ff906323d8df67237609a0bc93902bbc37c097331a3fed5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T06:04:55.581Z"
+    },
+    "candidate_directive-enforce-approved-tls-cipher-suites": {
+      "item_id": "candidate_directive-enforce-approved-tls-cipher-suites",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-INGD-enforce-approved-tls-cipher-suites.md",
+      "title": "enforce approved TLS cipher suites",
+      "repository": "kumahq/kuma",
+      "source_version": "e40278b7",
+      "content_hash": "941c12f2f8ab4966e5d6ade299414c2fb309a3b611b02d48114cde104b41fa98",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T06:04:42.686Z"
+    },
+    "rule-14909": {
+      "learning_id": "rule-14909",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14909,
+      "title": "testing/simulator: set builder visibility of Interaction by hand",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "fec4b648",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T06:04:47.400Z"
+    },
+    "candidate_directive-testing-simulator-set-builder-visibility-of-interaction-by-hand": {
+      "item_id": "candidate_directive-testing-simulator-set-builder-visibility-of-interaction-by-hand",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IRP6-testing-simulator-set-builder-visibility-of-interaction-by-hand.md",
+      "title": "testing/simulator: set builder visibility of Interaction by hand",
+      "repository": "tursodatabase/turso",
+      "source_version": "fec4b648",
+      "content_hash": "dafd25a9be29b7e024c6ab5d73022a6a501d82e1e6cf5aebd630fc0e3890aa40",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T06:04:48.187Z"
+    },
+    "candidate_directive-nuc-235-count-descriptions": {
+      "item_id": "candidate_directive-nuc-235-count-descriptions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ISM1-nuc-235-count-descriptions.md",
+      "title": "NUC 235 Count Descriptions",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "e3720bb2",
+      "content_hash": "ee242b8a3e76817a656bc269fce43f0e6275d354863ea5fe60eed974a87869e1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T06:04:49.370Z"
+    },
+    "candidate_directive-config-enforce-approved-tls-cipher-suites": {
+      "item_id": "candidate_directive-config-enforce-approved-tls-cipher-suites",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IZ0S-config-enforce-approved-tls-cipher-suites.md",
+      "title": "config): enforce approved TLS cipher suites",
+      "repository": "kumahq-kuma-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3597fa4646a5ead89bd91113808a84d9d17520f9eb7cb493fb6b6097dceabfb4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T06:04:57.677Z"
     }
   },
   "ai-builder-brain": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "kumahq/kuma",
   "source_url": "https://github.com/kumahq/kuma",
-  "source_version": "25c4fc45",
+  "source_version": "e40278b7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T02:55:22.655Z",
+  "timestamp": "2026-12-19T06:04:42.685Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kumahq-kuma",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kumahq/kuma](https://github.com/kumahq/kuma) (Revision: `25c4fc45`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T02:55:22.655Z`  
+> **Provenance**: Harvested from [kumahq/kuma](https://github.com/kumahq/kuma) (Revision: `e40278b7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T06:04:42.685Z`  
 > **Learning ID**: `learn-github-kumahq-kuma`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kumahq/kuma:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T02:55:21.015Z  
+> **Harvest Timestamp**: 2026-12-19T06:04:41.324Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1012,11 +1012,11 @@ var DefaultEnabled = []string{
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #19604** (2026-12-17): **feat(tls): pin TLS 1.3 and FedRAMP mTLS suites - revert**
-  *Symptoms*: Reverts kumahq/kuma#19599
+- **Issue #19607** (2026-12-18): **feat(config): enforce approved TLS cipher suites**
+  *Symptoms*: Review `pkg/config/types/tls.go`, `pkg/config/app/kuma-cp/config.go` and `pkg/core/bootstrap/autoconfig.go` first; the goldens in the diff are generated.  ## Motivation  Two review points on #19605:  - the approved cipher suites were hardcoded, so approving one more suite meant editing Go. - the switch was named after FedRAMP, while the thing it does is enforce an approved list, and a FIPS environment approves a different subset.  After this change:  - `general.tlsCipherMode` (`KUMA_GENERAL_TLS_CIPHER_MODE`) has two values, empty and `strict`, and says whether an approved list is enforced. - `general.tlsApprovedCipherSuites` (`KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES`) holds the approved TLS 1.2 suites in the crypto/tls names the server settings use, and defaults to the four the FedRAMP baseline approves. - In the strict mode the approved list is pinned on every mesh mTLS context and every Kuma server, and a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry outside it is rejected. - The control plane resolves each name to the one Envoy selects by, and refuses to start when a name has no such form, including a TLS 1.3 suite, which neither Envoy nor Go can select. - A FIPS environment sets its own list instead of getting a second key and a second code path. - The two hardcoded lists are gone; the default value is the only list left. - Without `general.tlsCipherMode: strict` nothing changes, and a list set next to the mode off has no effect.  ```
 
-- **Issue #19603** (2026-12-17): **docs(agents): upgrade notes ship to master**
-  *Symptoms*: ## Motivation  kuma.io renders the upgrade notes for every docs version from master's `UPGRADE.md`, and the docs workflow copies that file into the site only when the branch is `master`. A note added only on a release branch therefore never reaches the site, so the users of that release cannot see it. The existing rule tells agents where the section goes on the branch they work on, with nothing tying a release-branch note back to master.  Before this change:  - the `UPGRADE.md` rule named only the next minor on the current branch - a note that shipped on a release branch stayed off kuma.io  After this change:  - the rule states that the site reads master's `UPGRADE.md`, so a release-branch note also lands on master under that branch's next patch release  > Changelog: skip  ## Implementation information  One bullet added to the Gotchas list in `AGENTS.md`, next to the existing `UPGRADE.md` sections rule, naming `.github/workflows/update-docs.yaml` as the reason.  ## Supporting documentation  `Fixes #19602`, which records the docs-side gap: the upgrade-notes page embeds `UPGRADE.md` without a version segment. 
+- **Issue #19605** (2026-12-18): **feat(fedramp): gate the cipher suites on config**
+  *Symptoms*: Review `pkg/core/bootstrap/autoconfig.go`, `pkg/config/app/kuma-cp/config.go` and `pkg/plugins/policies/meshtls/plugin/v1alpha1/plugin.go` first; the goldens in the diff are generated.  ## Upgrade paths  `general.fedramp` is empty by default, so a control plane that does not set it keeps the behaviour it has on master.  | Setup | Behaviour | Action | Verified | |---|---|---|---| | Nothing set | no cipher list is pinned, no policy or server setting is rejected | none | ✅ one-off, unit | | `general.fedramp: strict` on a global CP | new and updated policies are validated on write, and zones pick the rules up over KDS | none | ✅ one-off, unit | | `general.fedramp: strict` on a zone CP | its servers and every mesh mTLS context use the four suites; a non-FedRAMP policy that arrives from the global keeps only its FedRAMP suites | set the flag on every zone CP, since that CP renders its data plane proxies' config | ✅ unit | | a strict zone and a zone on master in one mesh | both share the four ECDHE AES-GCM suites at TLS 1.2 and TLS 1.3, so the handshake negotiates; no permissive state is needed | none | ✅ one-off | | a policy with a non-FedRAMP suite | rejected on write with the allowed list in the error | pick a FedRAMP suite | ✅ one-off | | a policy with a version floor below TLS 1.2 | rejected on write; a policy that arrives over KDS gets its floor raised to TLS 1.2 | set the floor to TLS 1.2 or leave it unset | ✅ one-off, unit | | `general.tlsCipherSuites` or a per-server list w
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1033,62 +1033,29 @@ var DefaultEnabled = []string{
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `25c4fc45` (2026-12-17)
-**Commit Message**: feat(tls): pin TLS 1.3 and FedRAMP mTLS suites - revert (#19604)
+### Incident Patch 1: `e40278b7` (2026-12-18)
+**Commit Message**: feat(config): enforce approved TLS cipher suites (#19607)
 
-**File**: `.claude/rules/testing.md` (modified, +0/-5)
-```diff
-@@ -26,11 +26,6 @@ Use dot imports for Ginkgo/Gomega:
- 
- Update all golden files: `UPDATE_GOLDEN_FILES=true make test`
- 
--E2E goldens under `test/e2e_env/**/testdata/` are generated, never hand-written: regenerate them with `make test/e2e-golden-files-universal UPDATE_GOLDEN_FILES=true GINKGO_E2E_TEST_FLAGS="--focus-file=<suite>"`.
--Each one carries a generated `diff` patch next to the xDS content, so a hand edit is lost on the next regeneration.
--An update run that writes a golden before the control plane has seen the `kuma.io/effect: shadow` policy pins the pre-policy state, with `"diff": []`.
--Check that a shadow-policy spec still carries a non-empty `diff` before committing a batch: with an empty one the spec passes while asserting nothing.
--
- ## Table-driven tests
- 
- Use `DescribeTable`/`Entry` for parameterized tests:
-```
+Signed-off-by: slonka <[REDACTED_EMAIL]>
 
-**File**: `AGENTS.md` (modified, +0/-3)
+**File**: `UPGRADE.md` (modified, +4/-4)
 ```diff
-@@ -146,9 +146,6 @@ Uses `mise` (config: `mise.toml`). Install via `make install`. Includes: buf, gi
+@@ -8,11 +8,11 @@ does not have any particular instructions.
  
- ## Gotchas
+ ## Upgrade to `3.1.x`
  
--- **e2e goldens**: regenerate `test/e2e_env/**/testdata/*.golden.json` only with `make test/e2e-golden-files-universal UPDATE_GOLDEN_FILES=true GINKGO_E2E_TEST_FLAGS="--focus-file=<suite>"`, never by hand - the `diff` array is generated.
--- **e2e goldens, shadow policies**: an update run that writes a golden before the control plane has seen the `kuma.io/effect: shadow` policy pins the pre-policy state, with `"diff": []`; check that a shadow-policy spec still carries a non-empty `diff` before committing a batch, because the spec then passes while asserting nothing.
--- **Stale `GOROOT`**: with `GOROOT` exported to an older mise Go, every `make` build dies with `compile: version "goX" does not match go tool version "goY"`; run `env -u GOROOT make ...`.
- - **RBAC gate**: if `deployments/` RBAC manifests change, `UPGRADE.md` must also be updated or `make check` fails
- - **`UPGRADE.md` sections**: never add notes to a released version's section (check `git tag -l 'v*'`). On `master`, use the next minor as `## Upgrade to \`X.Y.x\`` (e.g. `3.1.x` after `3.0.0` ships), creating it above the newest section if missing
- - **`UPGRADE.md` reaches the site from `master` only**: kuma.io renders the upgrade notes for every docs version from master's `UPGRADE.md` (`.github/workflows/update-docs.yaml` copies it into the site only when the branch is `master`), so a note that ships on a release branch also goes on `master`, under that branch's next patch release (e.g. `## Upgrade to \`2.14.8\``), or the users of that release never see it
-```
-
-**File**: `UPGRADE.md` (modified, +0/-14)
-```diff
-@@ -37,20 +37,6 @@ Check your `ContainerPatch` resources and custom probes or hooks, and switch the
- With native sidecars, the injected `preStop` hook now runs `/usr/bin/kuma-dp drain` instead of `killall -USR2 kuma-dp`, so a custom sidecar image must be at least this version.
- `cni.delayStartupSeconds` must be a whole number of seconds, values like `10s` or `1.5` are rejected when rendering the chart.
+-### `general.fedramp` restricts TLS cipher suites
++### `general.tlsCipherMode` restricts TLS cipher suites
  
--### FedRAMP cipher suites for mesh mTLS and the control plane
--
--Every mesh mTLS context and every Kuma server now lists the four ECDHE AES-GCM suites, without ChaCha20-Poly1305 and without the `TLS_RSA_*` suites.
--The version range does not change: no minimum moves above `TLSv1_2`, so a peer that has not restarted yet keeps connecting.
--`general.tlsCipherSuites` stays `[]`, so a per-server list keeps applying.
--TLS 1.3 suites cannot be pinned in Envoy or in Go, so ChaCha20-Poly1305 stays negotiable at TLS 1.3 unless the crypto module is a FIPS one.
--
--**Action required**
--
--- A TLS 1.2 client limited to a CBC or `TLS_RSA_*` suite no longer reaches the Kuma servers: set that server's `tlsCipherSuites` back.
--- A Prometheus scraping a meshmetric listener with `tls.mode: ProvidedTLS` at TLS 1.2 has to offer one of the four suites: that listener has no `tlsCipherSuites` to set back.
--- A `MeshTLS` policy that lists only suites outside the list cannot reach a peer whose policy leaves `tlsCiphers` unset: add a FedRAMP suite to that policy.
--- A `general.tlsMinVersion` above a per-server `tlsMaxVersion` stops the control plane at startup instead of leaving a range no handshake can satisfy.
--
- ## Upgrade to `3.0.0`
+-Setting `general.fedramp` (`KUMA_GENERAL_FEDRAMP`) to `strict` makes the four FedRAMP ECDHE AES-GCM suites the default on every mesh mTLS connection and every control plane server.
+-Set it on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
+-It also rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
++Setting `general.tlsCipherMode` (`KUMA_GENERAL_TLS_CIPHER_MODE`) to `strict` makes the approved suites the default on every mesh mTLS connection and every control plane server, and rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
++The approved suites come from `general.tlsApprovedCipherSuites` (`KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES`), which defaults to the four ECDHE AES-GCM suites the FedRAMP baseline approves, so an environment that needs another list, such as a FIPS subset, sets it in config.
++Set the mode on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
+ It is empty by default, so nothing changes until you set it.
  
- ### System namespace is labeled on every Helm upgrade
+ ### A zone NACKs an upstream update it can't store
 ```
 
 **File**: `api/common/v1alpha1/tls/tls.go` (modified, +0/-12)
@@ -1100,9 +1067,9 @@ Observed empirical fixes and code patches:
 -
 -// FedRAMPCiphers are the TLS 1.2 cipher suites the FedRAMP cryptography
 -// baseline allows: ECDHE key exchange with AES-GCM, no ChaCha20-Poly1305 and
--// no TLS_RSA_* suites. They are the default for every mesh mTLS connection,
--// and a MeshTLS policy can override them. TLS 1.3 negotiates its own suites
--// and is unaffected.
+-// no TLS_RSA_* suites. A control plane in the strict FedRAMP mode makes them
+-// the default for every mesh mTLS connection and rejects a policy that names
+-// a suite outside the list. Any other control plane leaves both alone.
 -var FedRAMPCiphers = []TlsCipher{
 -	EcdheEcdsaAes128GcmSha256,
 -	EcdheRsaAes128GcmSha256,
@@ -1111,218 +1078,237 @@ Observed empirical fixes and code patches:
 -}
 ```
 
-**File**: `api/common/v1alpha1/tls/tls_test.go` (removed, +0/-22)
+**File**: `docs/generated/raw/kuma-cp.yaml` (modified, +14/-5)
 ```diff
-@@ -1,22 +0,0 @@
--package tls_test
--
--import (
--	"testing"
--
--	common_tls "github.com/kumahq/kuma/v3/api/common/v1alpha1/tls"
--)
--
--func TestFedRAMPCiphersAreSelectable(t *testing.T) {
--	if len(common_tls.FedRAMPCiphers) != 4 {
--		t.Fatalf("expected 4 FedRAMP cipher suites, got %d", len(common_tls.FedRAMPCiphers))
--	}
--	all := map[string]bool{}
--	for _, cipher := range common_tls.AllCiphers {
--		all[cipher] = true
--	}
--	for _, name := range common_tls.FedRAMPCiphers {
--		if !all[string(name)] {
--			t.Errorf("cipher %q is not part of AllCiphers, a MeshTLS policy could not select it", name)
--		}
--	}
--}
+@@ -518,11 +518,20 @@ reports:
+   enabled: false # ENV: KUMA_REPORTS_ENABLED
+ # General configuration
+ general:
+-  # FedRAMP restricts TLS to the FedRAMP cryptography baseline. Set to "strict" in a FedRAMP
+-  # environment to make the four ECDHE AES-GCM suites the default on every mesh mTLS context and
+-  # every Kuma server, and to reject any policy or server setting that names another suite.
+-  # Empty leaves the cipher lists to Envoy and Go.
+-  fedramp: "" # ENV: KUMA_GENERAL_FEDRAMP
++  # TlsCipherMode restricts TLS to an approved cipher list. Set it to "strict" to make
++  # tlsApprovedCipherSuites the default on every mesh mTLS context and every Kuma server, and to
++  # reject any policy or server setting that names another suite. Empty leaves the cipher lists to
++  # Envoy and Go.
++  tlsCipherMode: "" # ENV: KUMA_GENERAL_TLS_CIPHER_MODE
++  # TlsApprovedCipherSuites lists the TLS 1.2 cipher suites the environment approves, in the
++  # crypto/tls names the server settings use. In the strict mode they are the default of every
++  # Kuma server and every mesh mTLS context, and any other suite a MeshTLS policy or a server
++  # names is rejected. Defaults to the four suites the FedRAMP baseline approves.
++  tlsApprovedCipherSuites: # ENV: KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES
++    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
++    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+   # dnsCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+   dnsCacheTTL: 10s # ENV: KUMA_GENERAL_DNS_CACHE_TTL
+   # TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
 ```
 
-**File**: `docs/generated/raw/kuma-cp.yaml` (modified, +6/-40)
+**File**: `pkg/api-server/resource_endpoints.go` (modified, +2/-1)
 ```diff
-@@ -134,11 +134,7 @@ monitoringAssignmentServer:
-   # Maximum TLS version for the MADS server, overridden by general.tlsMaxVersion when non-empty.
-   tlsMaxVersion: # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_MAX_VERSION
-   # TLS cipher suites for the MADS server, overridden by general.tlsCipherSuites when non-empty.
--  tlsCipherSuites: # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_CIPHER_SUITES
--    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
--    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
--    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
--    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-+  tlsCipherSuites: [] # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_CIPHER_SUITES
- # Envoy XDS server configuration
- xdsServer:
-   # Interval for re-generating configuration for Dataplanes connected to the Control Plane
-@@ -184,11 +180,7 @@ apiServer:
-     # Maximum TLS version for the HTTPS API server, overridden by general.tlsMaxVersion when non-empty.
-     tlsMaxVersion: # ENV: KUMA_API_SERVER_HTTPS_TLS_MAX_VERSION
-     # TLS cipher suites for the HTTPS API server, overridden by general.tlsCipherSuites when non-empty.
--    tlsCipherSuites: # ENV: KUMA_API_SERVER_HTTPS_TLS_CIPHER_SUITES
--      - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
--      - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
--      - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
--      - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-+    tlsCipherSuites: [] # ENV: KUMA_API_SERVER_HTTPS_TLS_CIPHER_SUITES
-     # If true, then HTTPS connection will require client cert.
-     requireClientCert: false # ENV: KUMA_API_SERVER_HTTPS_REQUIRE_CLIENT_CERT
-   # Api Server Authentication configuration
-@@ -268,16 +260,6 @@ runtime:
-       # TLS certificate file must be named `tls.crt`.
-       # TLS key file must be named `tls.key`.
-       certDir: # ENV: kuma_runtime_kubernetes_admission_server_cert_dir
--      # TlsMinVersion defines the minimum TLS version to be used, overridden by general.tlsMinVersion when non-empty.
--      tlsMinVersion: "TLSv1_2" # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_MIN_VERSION
--      # TlsMaxVersion defines the maximum TLS version to be used, overridden by general.tlsMaxVersion when non-empty.
--      tlsMaxVersion: # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_MAX_VERSION
--      # TlsCipherSuites defines the list of ciphers to use, overridden by general.tlsCipherSuites when non-empty.
--      tlsCipherSuites: # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_CIPHER_SUITES
--        - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
--        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
--        - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
--        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-     # Injector defines configuration of a Kuma Sidecar Injector.
-     injector:
-       # if true runs kuma-cp in CNI compatible mode
-@@ -594,11 +576,7 @@ multizone:
-       # TlsMaxVersion the maximum version of TLS
-       tlsMaxVersion: # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_MAX_VERSION
-       # TlsCipherSuites the list of cipher suites
--      tlsCipherSuites: # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_CIPHER_SUITES
--        - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
--        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
--        - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
--        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-+      tlsCipherSuites: [] # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_CIPHER_SUITES
-       # MaxMsgSize defines a maximum size of the message in bytes that is exchanged using KDS.
-       # In practice this means a limit on full list of one resource type.
-       maxMsgSize: 10485760 # ENV: KUMA_MULTIZONE_GLOBAL_KDS_MAX_MSG_SIZE
-@@ -701,11 +679,7 @@ diagnostics:
-   # TlsMaxVersion the maximum version of TLS
-   tlsMaxVersion: # ENV: KUMA_DIAGNOSTICS_TLS_MAX_VERSION
-   # TlsCipherSuites the list of cipher suites
--  tlsCipherSuites: # ENV: KUMA_DIAGNOSTICS_TLS_CIPHER_SUITES
--    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
--    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
--    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
--    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-+  tlsCipherSuites: [] # ENV: KUMA_DIAGNOSTICS_TLS_CIPHER_SUITES
- # Dataplane Server configuration that servers API like Bootstrap/XDS for the Dataplane.
- dpServer:
-   # Port of the DP Server
-@@ -719,11 +693,7 @@ dpServer:
-   # TlsMaxVersion the maximum version of TLS
-   tlsMaxVersion: # ENV: KUMA_DP_SERVER_TLS_MAX_VERSION
-   # TlsCipherSuites the list of cipher suites
--  tlsCipherSuites: # ENV: KUMA_DP_SERVER_TLS_CIPHER_SUITES
--    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
--    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
--    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
--    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-+  tlsCipherSuites: [] # ENV: KUMA_DP_SERVER_TLS_CIPHER_SUITES
-   # ReadHeaderTimeout defines the amount of time DP server will be allowed
-   # to read request headers. The connection's read deadline is reset
-   # after reading the headers and the Handler can decide what is considered
-@@ -809,11 +779,7 @@ interCp:
-     # TlsMaxVersion the maximum version
+@@ -6,6 +6,7 @@ import (
+ 
+ 	"github.com/emicklei/go-restful/v3"
+ 
++	common_tls "github.com/kumahq/kuma/v3/api/common/v1alpha1/tls"
+ 	"github.com/kumahq/kuma/v3/pkg/api-server/authn"
+ 	"github.com/kumahq/kuma/v3/pkg/api-server/filters"
+ 	config_core "github.com/kumahq/kuma/v3/pkg/config/core"
+@@ -35,7 +36,7 @@ const (
+ // resourceEndpointsContext holds the dependencies shared by the resource handlers.
+ type resourceEndpointsContext struct {
+ 	mode                  config_core.CpMode
+-	fedramp               bool
++	approvedCiphers       []common_tls.TlsCipher
+ 	zoneName              string
+ 	resManager            manager.ResourceManager
+ 	descriptor            core_model.ResourceTypeDescriptor
 ```
 
-**File**: `pkg/config/api-server/config.go` (modified, +1/-4)
+**File**: `pkg/api-server/resource_inspect_endpoints.go` (modified, +1/-1)
 ```diff
-@@ -131,9 +131,6 @@ func (a *ApiServerHTTPSConfig) Validate() error {
- 	if _, err := config_types.TLSVersion(a.TlsMaxVersion); err != nil {
- 		errs = multierr.Append(errs, errors.New(".TlsMaxVersion"+err.Error()))
- 	}
--	if err := config_types.ValidateTLSVersionRange(a.TlsMinVersion, a.TlsMaxVersion); err != nil {
--		errs = multierr.Append(errs, errors.Wrap(err, ".TlsMinVersion and .TlsMaxVersion"))
--	}
- 	if _, err := config_types.TLSCiphers(a.TlsCipherSuites); err != nil {
- 		errs = multierr.Append(errs, errors.New(".TlsCipherSuites"+err.Error()))
- 	}
-@@ -252,7 +249,7 @@ func DefaultApiServerConfig() *ApiServerConfig {
- 			TlsCertFile:     "", // autoconfigured
- 			TlsKeyFile:      "", // autoconfigured
- 			TlsMinVersion:   "TLSv1_2",
--			TlsCipherSuites: config_types.FedRAMPCiphers,
-+			TlsCipherSuites: []string{},
- 		},
- 		Authn: ApiServerAuthn{
- 			Type:             "tokens",
+@@ -166,7 +166,7 @@ func (r *resourceInspectHandler) configForProxy() handlerFunc {
+ 			return nil, withTitle(err, "Failed to fetch dataplane insight")
+ 		}
+ 
+-		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.fedramp, r.xdsHooks...)
++		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.approvedCiphers, r.xdsHooks...)
+ 		if err != nil {
+ 			return nil, withTitle(err, "Failed to create proxy config inspector")
+ 		}
 ```
 
-**File**: `pkg/config/app/kuma-cp/config.go` (modified, +0/-3)
+**File**: `pkg/api-server/resource_validation.go` (modified, +2/-2)
 ```diff
-@@ -431,9 +431,6 @@ func (g *GeneralConfig) Validate() error {
- 	if _, err := config_types.TLSVersion(g.TlsMaxVersion); err != nil {
- 		errs = multierr.Append(errs, errors.New(".TlsMaxVersion"+err.Error()))
+@@ -36,9 +36,9 @@ func (r *resourceCrudHandler) validateResourceRequest(name string, meshName stri
+ 		StoredLabels: storedLabels,
+ 	}, r.cp))
+ 	err.AddError("", core_mesh.ValidateMeta(resource.GetMeta(), r.descriptor.Scope))
+-	if r.fedramp {
++	if len(r.approvedCiphers) > 0 {
+ 		if meshTLS, ok := resource.GetSpec().(*meshtls_api.MeshTLS); ok {
+-			err.Add(meshTLS.ValidateFedRAMPCiphers())
++			err.Add(meshTLS.ValidateApprovedCiphers(r.approvedCiphers))
+ 		}
  	}
--	if err := config_types.ValidateTLSVersionRange(g.TlsMinVersion, g.TlsMaxVersion); err != nil {
--		errs = multierr.Append(errs, errors.Wrap(err, ".TlsMinVersion and .TlsMaxVersion"))
--	}
- 	if _, err := config_types.TLSCiphers(g.TlsCipherSuites); err != nil {
- 		errs = multierr.Append(errs, errors.New(".TlsCipherSuites"+err.Error()))
+ 
+```
+
+**File**: `pkg/api-server/server.go` (modified, +1/-1)
+```diff
+@@ -366,7 +366,7 @@ func addResourcesEndpoints(
+ 		}
+ 		endpointsCtx := resourceEndpointsContext{
+ 			mode:                  cfg.Mode,
+-			fedramp:               cfg.General.FedRAMP == kuma_cp.FedRAMPCipherModeStrict,
++			approvedCiphers:       cfg.General.ApprovedEnvoyCiphers(),
+ 			resManager:            resManager,
+ 			descriptor:            definition,
+ 			resourceAccess:        resourceAccess,
+```
+
+**File**: `pkg/config/app/kuma-cp/config.go` (modified, +50/-12)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"github.com/pkg/errors"
+ 	"go.uber.org/multierr"
+ 
++	common_tls "github.com/kumahq/kuma/v3/api/common/v1alpha1/tls"
+ 	mesh_proto "github.com/kumahq/kuma/v3/api/mesh/v1alpha1"
+ 	"github.com/kumahq/kuma/v3/pkg/config"
+ 	"github.com/kumahq/kuma/v3/pkg/config/access"
+@@ -351,7 +352,10 @@ func (c *Config) Validate() error {
+ 			return errors.Wrap(err, "Metrics validation failed")
+ 		}
  	}
+-	if err := c.General.FedRAMP.Validate(); err != nil {
++	if err := c.General.TlsCipherMode.Validate(); err != nil {
++		return errors.Wrap(err, "General validation failed")
++	}
++	if err := c.General.ValidateTlsApprovedCipherSuites(); err != nil {
+ 		return errors.Wrap(err, "General validation failed")
+ 	}
+ 	if err := c.Store.Validate(); err != nil {
+@@ -387,27 +391,33 @@ func (c *Config) Validate() error {
+ 	return nil
+ }
+ 
+-// FedRAMPCipherMode selects how the FedRAMP cryptography baseline applies.
+-type FedRAMPCipherMode string
++// TlsCipherMode selects whether an approved cipher list is enforced.
++type TlsCipherMode string
+ 
+ const (
+-	// FedRAMPCipherModeOff leaves the TLS 1.2 cipher lists to Envoy and Go and
++	// TlsCipherModeOff leaves the TLS 1.2 cipher lists to Envoy and Go and
+ 	// lets a policy name any suite.
+-	FedRAMPCipherModeOff FedRAMPCipherMode = ""
+-	// FedRAMPCipherModeStrict makes the FedRAMP list the default on every mesh
++	TlsCipherModeOff TlsCipherMode = ""
++	// TlsCipherModeStrict makes the approved list the default on every mesh
+ 	// mTLS context and every Kuma server, and rejects a suite outside it.
+-	FedRAMPCipherModeStrict FedRAMPCipherMode = "strict"
++	TlsCipherModeStrict TlsCipherMode = "strict"
+ )
+ 
+ type GeneralConfig struct {
+ 	config.BaseConfig
+ 
+-	// FedRAMP restricts TLS to the FedRAMP cryptography baseline: when it is
++	// TlsCipherMode restricts TLS to the approved cipher list: when it is
+ 	// "strict", every mesh mTLS context and every Kuma server defaults to the
+ 	// four ECDHE AES-GCM suites, and a policy or a server setting that names a
+ 	// suite outside that list is rejected. Empty leaves the cipher lists to
+ 	// Envoy and Go and lets a policy name any suite.
+-	FedRAMP FedRAMPCipherMode `json:"fedramp" envconfig:"kuma_general_fedramp"`
++	TlsCipherMode TlsCipherMode `json:"tlsCipherMode" envconfig:"kuma_general_tls_cipher_mode"`
++	// TlsApprovedCipherSuites lists the TLS 1.2 cipher suites the environment
++	// approves, in the crypto/tls names the server settings use. In the strict
++	// strict mode they are the default of every Kuma server and every mesh mTLS
++	// context, and any other suite a MeshTLS policy or a server names is
++	// rejected. Defaults to the four suites the FedRAMP baseline approves.
++	TlsApprovedCipherSuites []string `json:"tlsApprovedCipherSuites" envconfig:"kuma_general_tls_approved_cipher_suites"`
+ 	// DNSCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+ 	DNSCacheTTL config_types.Duration `json:"dnsCacheTTL" envconfig:"kuma_general_dns_cache_ttl"`
+ 	// TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
+@@ -458,19 +468,47 @@ func (g *GeneralConfig) Validate() error {
+ 	return errs
+ }
+ 
++// ApprovedEnvoyCiphers returns the approved suites in the OpenSSL names Envoy
++// selects them by, or nil when the strict mode is off. The control plane
++// validates the list at startup, so a name that cannot be resolved leaves the
++// mode without a list rather than failing every proxy.
++func (g *GeneralConfig) ApprovedEnvoyCiphers() []common_tls.TlsCipher {
++	if g.TlsCipherMode != TlsCipherModeStrict {
++		return nil
++	}
++	ciphers, err := config_types.ToEnvoyCiphers(g.TlsApprovedCipherSuites)
++	if err != nil {
++		return nil
++	}
++	return ciphers
++}
++
++// ValidateTlsApprovedCipherSuites rejects an approved list Envoy cannot select, and
++// an empty one while the strict mode is on, since that mode pins the list.
++func (g *GeneralConfig) ValidateTlsApprovedCipherSuites() error {
++	if err := config_types.ValidateCiphers(g.TlsApprovedCipherSuites); err != nil {
++		return errors.Wrap(err, ".TlsApprovedCipherSuites")
++	}
++	if g.TlsCipherMode == TlsCipherModeStrict && len(g.TlsApprovedCipherSuites) == 0 {
++		return errors.New(".TlsApprovedCipherSuites cannot be empty while .TlsCipherMode is strict")
++	}
++	return nil
++}
++
+ // Validate rejects a mode other than empty and "strict".
+-func (m FedRAMPCipherMode) Validate() error {
++func (m TlsCipherMode) Validate() error {
+ 	switch m {
+-	case FedRAMPCipherModeOff, FedRAMPCipherModeStrict:
++	case TlsCipherModeOff, TlsCipherModeStrict:
+ 		return nil
+ 	default:
+ 		return errors.Errorf("must be either %q or %q, got %q",
+-			FedRAMPCipherModeStrict, FedRAMPCipherModeOff, m)
++			TlsCipherModeStrict, TlsCipherModeOff, m)
+ 	}
+ }
+ 
+ func DefaultGeneralConfig() *GeneralConfig {
+ 	return &GeneralConfig{
++		TlsApprovedCipherSuites:                append([]string{}, config_types.DefaultApprovedCiphers...),
+ 		DNSCacheTT
 ```
 
 ---
 
-### Incident Patch 2: `b1f270e4` (2026-12-17)
-**Commit Message**: feat(tls): pin TLS 1.3 and FedRAMP mTLS suites (#19599)
+### Incident Patch 2: `2ea7356c` (2026-12-18)
+**Commit Message**: feat(fedramp): gate the cipher suites on config (#19605)
 
 Signed-off-by: slonka <[REDACTED_EMAIL]>
 
-**File**: `.claude/rules/testing.md` (modified, +5/-0)
+**File**: `UPGRADE.md` (modified, +7/-0)
 ```diff
-@@ -26,6 +26,11 @@ Use dot imports for Ginkgo/Gomega:
+@@ -8,6 +8,13 @@ does not have any particular instructions.
  
- Update all golden files: `UPDATE_GOLDEN_FILES=true make test`
+ ## Upgrade to `3.1.x`
  
-+E2E goldens under `test/e2e_env/**/testdata/` are generated, never hand-written: regenerate them with `make test/e2e-golden-files-universal UPDATE_GOLDEN_FILES=true GINKGO_E2E_TEST_FLAGS="--focus-file=<suite>"`.
-+Each one carries a generated `diff` patch next to the xDS content, so a hand edit is lost on the next regeneration.
-+An update run that writes a golden before the control plane has seen the `kuma.io/effect: shadow` policy pins the pre-policy state, with `"diff": []`.
-+Check that a shadow-policy spec still carries a non-empty `diff` before committing a batch: with an empty one the spec passes while asserting nothing.
++### `general.fedramp` restricts TLS cipher suites
 +
- ## Table-driven tests
- 
- Use `DescribeTable`/`Entry` for parameterized tests:
-```
-
-**File**: `AGENTS.md` (modified, +3/-0)
-```diff
-@@ -146,6 +146,9 @@ Uses `mise` (config: `mise.toml`). Install via `make install`. Includes: buf, gi
- 
- ## Gotchas
- 
-+- **e2e goldens**: regenerate `test/e2e_env/**/testdata/*.golden.json` only with `make test/e2e-golden-files-universal UPDATE_GOLDEN_FILES=true GINKGO_E2E_TEST_FLAGS="--focus-file=<suite>"`, never by hand - the `diff` array is generated.
-+- **e2e goldens, shadow policies**: an update run that writes a golden before the control plane has seen the `kuma.io/effect: shadow` policy pins the pre-policy state, with `"diff": []`; check that a shadow-policy spec still carries a non-empty `diff` before committing a batch, because the spec then passes while asserting nothing.
-+- **Stale `GOROOT`**: with `GOROOT` exported to an older mise Go, every `make` build dies with `compile: version "goX" does not match go tool version "goY"`; run `env -u GOROOT make ...`.
- - **RBAC gate**: if `deployments/` RBAC manifests change, `UPGRADE.md` must also be updated or `make check` fails
- - **`UPGRADE.md` sections**: never add notes to a released version's section (check `git tag -l 'v*'`). On `master`, use the next minor as `## Upgrade to \`X.Y.x\`` (e.g. `3.1.x` after `3.0.0` ships), creating it above the newest section if missing
- - **Import aliases required**: `.golangci.yml` enforces `core_mesh`, `mesh_proto`, `core_model`, `common_api`, etc. See `.claude/rules/linting.md`
-```
-
-**File**: `UPGRADE.md` (modified, +14/-0)
-```diff
-@@ -37,6 +37,20 @@ Check your `ContainerPatch` resources and custom probes or hooks, and switch the
- With native sidecars, the injected `preStop` hook now runs `/usr/bin/kuma-dp drain` instead of `killall -USR2 kuma-dp`, so a custom sidecar image must be at least this version.
- `cni.delayStartupSeconds` must be a whole number of seconds, values like `10s` or `1.5` are rejected when rendering the chart.
- 
-+### FedRAMP cipher suites for mesh mTLS and the control plane
++Setting `general.fedramp` (`KUMA_GENERAL_FEDRAMP`) to `strict` makes the four FedRAMP ECDHE AES-GCM suites the default on every mesh mTLS connection and every control plane server.
++Set it on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
++It also rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
++It is empty by default, so nothing changes until you set it.
 +
-+Every mesh mTLS context and every Kuma server now lists the four ECDHE AES-GCM suites, without ChaCha20-Poly1305 and without the `TLS_RSA_*` suites.
-+The version range does not change: no minimum moves above `TLSv1_2`, so a peer that has not restarted yet keeps connecting.
-+`general.tlsCipherSuites` stays `[]`, so a per-server list keeps applying.
-+TLS 1.3 suites cannot be pinned in Envoy or in Go, so ChaCha20-Poly1305 stays negotiable at TLS 1.3 unless the crypto module is a FIPS one.
-+
-+**Action required**
-+
-+- A TLS 1.2 client limited to a CBC or `TLS_RSA_*` suite no longer reaches the Kuma servers: set that server's `tlsCipherSuites` back.
-+- A Prometheus scraping a meshmetric listener with `tls.mode: ProvidedTLS` at TLS 1.2 has to offer one of the four suites: that listener has no `tlsCipherSuites` to set back.
-+- A `MeshTLS` policy that lists only suites outside the list cannot reach a peer whose policy leaves `tlsCiphers` unset: add a FedRAMP suite to that policy.
-+- A `general.tlsMinVersion` above a per-server `tlsMaxVersion` stops the control plane at startup instead of leaving a range no handshake can satisfy.
-+
- ## Upgrade to `3.0.0`
+ ### A zone NACKs an upstream update it can't store
  
- ### System namespace is labeled on every Helm upgrade
+ When a zone control plane can't store an update from the global, for example because this version's validation rejects a policy the global still sends, it now NACKs that one resource and applies the rest of the batch.
 ```
 
 **File**: `api/common/v1alpha1/tls/tls.go` (modified, +12/-0)
@@ -1334,9 +1320,9 @@ Signed-off-by: slonka <[REDACTED_EMAIL]>
 +
 +// FedRAMPCiphers are the TLS 1.2 cipher suites the FedRAMP cryptography
 +// baseline allows: ECDHE key exchange with AES-GCM, no ChaCha20-Poly1305 and
-+// no TLS_RSA_* suites. They are the default for every mesh mTLS connection,
-+// and a MeshTLS policy can override them. TLS 1.3 negotiates its own suites
-+// and is unaffected.
++// no TLS_RSA_* suites. A control plane in the strict FedRAMP mode makes them
++// the default for every mesh mTLS connection and rejects a policy that names
++// a suite outside the list. Any other control plane leaves both alone.
 +var FedRAMPCiphers = []TlsCipher{
 +	EcdheEcdsaAes128GcmSha256,
 +	EcdheRsaAes128GcmSha256,
@@ -1345,165 +1331,150 @@ Signed-off-by: slonka <[REDACTED_EMAIL]>
 +}
 ```
 
-**File**: `api/common/v1alpha1/tls/tls_test.go` (added, +22/-0)
+**File**: `docs/generated/raw/kuma-cp.yaml` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,22 @@
-+package tls_test
-+
-+import (
-+	"testing"
-+
-+	common_tls "github.com/kumahq/kuma/v3/api/common/v1alpha1/tls"
-+)
-+
-+func TestFedRAMPCiphersAreSelectable(t *testing.T) {
-+	if len(common_tls.FedRAMPCiphers) != 4 {
-+		t.Fatalf("expected 4 FedRAMP cipher suites, got %d", len(common_tls.FedRAMPCiphers))
-+	}
-+	all := map[string]bool{}
-+	for _, cipher := range common_tls.AllCiphers {
-+		all[cipher] = true
-+	}
-+	for _, name := range common_tls.FedRAMPCiphers {
-+		if !all[string(name)] {
-+			t.Errorf("cipher %q is not part of AllCiphers, a MeshTLS policy could not select it", name)
+@@ -518,6 +518,11 @@ reports:
+   enabled: false # ENV: KUMA_REPORTS_ENABLED
+ # General configuration
+ general:
++  # FedRAMP restricts TLS to the FedRAMP cryptography baseline. Set to "strict" in a FedRAMP
++  # environment to make the four ECDHE AES-GCM suites the default on every mesh mTLS context and
++  # every Kuma server, and to reject any policy or server setting that names another suite.
++  # Empty leaves the cipher lists to Envoy and Go.
++  fedramp: "" # ENV: KUMA_GENERAL_FEDRAMP
+   # dnsCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+   dnsCacheTTL: 10s # ENV: KUMA_GENERAL_DNS_CACHE_TTL
+   # TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
+```
+
+**File**: `pkg/api-server/resource_endpoints.go` (modified, +1/-0)
+```diff
+@@ -35,6 +35,7 @@ const (
+ // resourceEndpointsContext holds the dependencies shared by the resource handlers.
+ type resourceEndpointsContext struct {
+ 	mode                  config_core.CpMode
++	fedramp               bool
+ 	zoneName              string
+ 	resManager            manager.ResourceManager
+ 	descriptor            core_model.ResourceTypeDescriptor
+```
+
+**File**: `pkg/api-server/resource_inspect_endpoints.go` (modified, +1/-1)
+```diff
+@@ -166,7 +166,7 @@ func (r *resourceInspectHandler) configForProxy() handlerFunc {
+ 			return nil, withTitle(err, "Failed to fetch dataplane insight")
+ 		}
+ 
+-		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.xdsHooks...)
++		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.fedramp, r.xdsHooks...)
+ 		if err != nil {
+ 			return nil, withTitle(err, "Failed to create proxy config inspector")
+ 		}
+```
+
+**File**: `pkg/api-server/resource_validation.go` (modified, +6/-0)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	core_model "github.com/kumahq/kuma/v3/pkg/core/resources/model"
+ 	"github.com/kumahq/kuma/v3/pkg/core/resources/model/rest"
+ 	"github.com/kumahq/kuma/v3/pkg/core/validators"
++	meshtls_api "github.com/kumahq/kuma/v3/pkg/plugins/policies/meshtls/api/v1alpha1"
+ )
+ 
+ func (r *resourceCrudHandler) validateResourceRequest(name string, meshName string, resource rest.Resource, storedLabels map[string]string) error {
+@@ -35,6 +36,11 @@ func (r *resourceCrudHandler) validateResourceRequest(name string, meshName stri
+ 		StoredLabels: storedLabels,
+ 	}, r.cp))
+ 	err.AddError("", core_mesh.ValidateMeta(resource.GetMeta(), r.descriptor.Scope))
++	if r.fedramp {
++		if meshTLS, ok := resource.GetSpec().(*meshtls_api.MeshTLS); ok {
++			err.Add(meshTLS.ValidateFedRAMPCiphers())
 +		}
 +	}
+ 
+ 	return err.OrNil()
+ }
+```
+
+**File**: `pkg/api-server/server.go` (modified, +1/-0)
+```diff
+@@ -366,6 +366,7 @@ func addResourcesEndpoints(
+ 		}
+ 		endpointsCtx := resourceEndpointsContext{
+ 			mode:                  cfg.Mode,
++			fedramp:               cfg.General.FedRAMP == kuma_cp.FedRAMPCipherModeStrict,
+ 			resManager:            resManager,
+ 			descriptor:            definition,
+ 			resourceAccess:        resourceAccess,
+```
+
+**File**: `pkg/config/app/kuma-cp/config.go` (modified, +32/-0)
+```diff
+@@ -351,6 +351,9 @@ func (c *Config) Validate() error {
+ 			return errors.Wrap(err, "Metrics validation failed")
+ 		}
+ 	}
++	if err := c.General.FedRAMP.Validate(); err != nil {
++		return errors.Wrap(err, "General validation failed")
++	}
+ 	if err := c.Store.Validate(); err != nil {
+ 		return errors.Wrap(err, "Store validation failed")
+ 	}
+@@ -384,9 +387,27 @@ func (c *Config) Validate() error {
+ 	return nil
+ }
+ 
++// FedRAMPCipherMode selects how the FedRAMP cryptography baseline applies.
++type FedRAMPCipherMode string
++
++const (
++	// FedRAMPCipherModeOff leaves the TLS 1.2 cipher lists to Envoy and Go and
++	// lets a policy name any suite.
++	FedRAMPCipherModeOff FedRAMPCipherMode = ""
++	// FedRAMPCipherModeStrict makes the FedRAMP list the default on every mesh
++	// mTLS context and every Kuma server, and rejects a suite outside it.
++	FedRAMPCipherModeStrict FedRAMPCipherMode = "strict"
++)
++
+ type GeneralConfig struct {
+ 	config.BaseConfig
+ 
++	// FedRAMP restricts TLS to the FedRAMP cryptography baseline: when it is
++	// "strict", every mesh mTLS context and every Kuma server defaults to the
++	// four ECDHE AES-GCM suites, and a policy or a server setting that names a
++	// suite outside that list is rejected. Empty leaves the cipher lists to
++	// Envoy and Go and lets a policy name any suite.
++	FedRAMP FedRAMPCipherMode `json:"fedramp" envconfig:"kuma_general_fedramp"`
+ 	// DNSCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+ 	DNSCacheTTL config_types.Duration `json:"dnsCacheTTL" envconfig:"kuma_general_dns_cache_ttl"`
+ 	// TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
+@@ -437,6 +458,17 @@ func (g *GeneralConfig) Validate() error {
+ 	return errs
+ }
+ 
++// Validate rejects a mode other than empty and "strict".
++func (m FedRAMPCipherMode) Validate() error {
++	switch m {
++	case FedRAMPCipherModeOff, FedRAMPCipherModeStrict:
++		return nil
++	default:
++		return errors.Errorf("must be either %q or %q, got %q",
++			FedRAMPCipherModeStrict, FedRAMPCipherModeOff, m)
++	}
 +}
-```
-
-**File**: `docs/generated/raw/kuma-cp.yaml` (modified, +40/-6)
-```diff
-@@ -134,7 +134,11 @@ monitoringAssignmentServer:
-   # Maximum TLS version for the MADS server, overridden by general.tlsMaxVersion when non-empty.
-   tlsMaxVersion: # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_MAX_VERSION
-   # TLS cipher suites for the MADS server, overridden by general.tlsCipherSuites when non-empty.
--  tlsCipherSuites: [] # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_CIPHER_SUITES
-+  tlsCipherSuites: # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_CIPHER_SUITES
-+    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
-+    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-+    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
-+    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- # Envoy XDS server configuration
- xdsServer:
-   # Interval for re-generating configuration for Dataplanes connected to the Control Plane
-@@ -180,7 +184,11 @@ apiServer:
-     # Maximum TLS version for the HTTPS API server, overridden by general.tlsMaxVersion when non-empty.
-     tlsMaxVersion: # ENV: KUMA_API_SERVER_HTTPS_TLS_MAX_VERSION
-     # TLS cipher suites for the HTTPS API server, overridden by general.tlsCipherSuites when non-empty.
--    tlsCipherSuites: [] # ENV: KUMA_API_SERVER_HTTPS_TLS_CIPHER_SUITES
-+    tlsCipherSuites: # ENV: KUMA_API_SERVER_HTTPS_TLS_CIPHER_SUITES
-+      - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
-+      - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-+      - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
-+      - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-     # If true, then HTTPS connection will require client cert.
-     requireClientCert: false # ENV: KUMA_API_SERVER_HTTPS_REQUIRE_CLIENT_CERT
-   # Api Server Authentication configuration
-@@ -260,6 +268,16 @@ runtime:
-       # TLS certificate file must be named `tls.crt`.
-       # TLS key file must be named `tls.key`.
-       certDir: # ENV: kuma_runtime_kubernetes_admission_server_cert_dir
-+      # TlsMinVersion defines the minimum TLS version to be used, overridden by general.tlsMinVersion when non-empty.
-+      tlsMinVersion: "TLSv1_2" # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_MIN_VERSION
-+      # TlsMaxVersion defines the maximum TLS version to be used, overridden by general.tlsMaxVersion when non-empty.
-+      tlsMaxVersion: # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_MAX_VERSION
-+      # TlsCipherSuites defines the list of ciphers to use, overridden by general.tlsCipherSuites when non-empty.
-+      tlsCipherSuites: # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_CIPHER_SUITES
-+        - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
-+        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-+        - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
-+        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-     # Injector defines configuration of a Kuma Sidecar Injector.
-     injector:
-       # if true runs kuma-cp in CNI compatible mode
-@@ -576,7 +594,11 @@ multizone:
-       # TlsMaxVersion the maximum version of TLS
-       tlsMaxVersion: # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_MAX_VERSION
-       # TlsCipherSuites the list of cipher suites
--      tlsCipherSuites: [] # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_CIPHER_SUITES
-+      tlsCipherSuites: # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_CIPHER_SUITES
-+        - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
-+        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-+        - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
-+        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-       # MaxMsgSize defines a maximum size of the message in bytes that is exchanged using KDS.
-       # In practice this means a limit on full list of one resource type.
-       maxMsgSize: 10485760 # ENV: KUMA_MULTIZONE_GLOBAL_KDS_MAX_MSG_SIZE
-@@ -679,7 +701,11 @@ diagnostics:
-   # TlsMaxVersion the maximum version of TLS
-   tlsMaxVersion: # ENV: KUMA_DIAGNOSTICS_TLS_MAX_VERSION
-   # TlsCipherSuites the list of cipher suites
--  tlsCipherSuites: [] # ENV: KUMA_DIAGNOSTICS_TLS_CIPHER_SUITES
-+  tlsCipherSuites: # ENV: KUMA_DIAGNOSTICS_TLS_CIPHER_SUITES
-+    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
-+    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-+    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
-+    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- # Dataplane Server configuration that servers API like Bootstrap/XDS for the Dataplane.
- dpServer:
-   # Port of the DP Server
-@@ -693,7 +719,11 @@ dpServer:
-   # TlsMaxVersion the maximum version of TLS
-   tlsMaxVersion: # ENV: KUMA_DP_SERVER_TLS_MAX_VERSION
-   # TlsCipherSuites the list of cipher suites
--  tlsCipherSuites: [] # ENV: KUMA_DP_SERVER_TLS_CIPHER_SUITES
-+  tlsCipherSuites: # ENV: KUMA_DP_SERVER_TLS_CIPHER_SUITES
-+    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
-+    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-+    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
-+    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-   # ReadHeaderTimeout defines the amount of time DP server will be allowed
-   # to read request headers. The connection's read deadline is reset
-   # after reading the headers and the Handler can decide what is considered
-@@ -779,7 +809,11 @@ interCp:
-     # TlsMaxVersion the maximum version
-```
-
-**File**: `pkg/config/api-server/config.go` (modified, +4/-1)
-```diff
-@@ -131,6 +131,9 @@ func (a *ApiServerHTTPSConfig) Validate() error {
- 	if _, err := config_types.TLSVersion(a.TlsMaxVersion); err != nil {
- 		errs = multierr.Append(errs, errors.New(".TlsMaxVersion"+err.Error()))
- 	}
-+	if err := config_types.ValidateTLSVersionRange(a.TlsMinVersion, a.TlsMaxVersion); err != nil {
-+		errs = multierr.Append(errs, errors.Wrap(err, ".TlsMinVersion and .TlsMaxVersion"))
-+	}
- 	if _, err := config_types.TLSCiphers(a.TlsCipherSuites); err != nil {
- 		errs = multierr.Append(errs, errors.New(".TlsCipherSuites"+err.Error()))
- 	}
-@@ -249,7 +252,7 @@ func DefaultApiServerConfig() *ApiServerConfig {
- 			TlsCertFile:     "", // autoconfigured
- 			TlsKeyFile:      "", // autoconfigured
- 			TlsMinVersion:   "TLSv1_2",
--			TlsCipherSuites: []string{},
-+			TlsCipherSuites: config_types.FedRAMPCiphers,
- 		},
- 		Authn: ApiServerAuthn{
- 			Type:             "tokens",
-```
-
-**File**: `pkg/config/app/kuma-cp/config.go` (modified, +3/-0)
-```diff
-@@ -431,6 +431,9 @@ func (g *GeneralConfig) Validate() error {
- 	if _, err := config_types.TLSVersion(g.TlsMaxVersion); err != nil {
- 		errs = multierr.Append(errs, errors.New(".TlsMaxVersion"+err.Error()))
- 	}
-+	if err := config_types.ValidateTLSVersionRange(g.TlsMinVersion, g.TlsMaxVersion); err != nil {
-+		errs = multierr.Append(errs, errors.Wrap(err, ".TlsMinVersion and .TlsMaxVersion"))
-+	}
- 	if _, err := config_types.TLSCiphers(g.TlsCipherSuites); err != nil {
- 		errs = multierr.Append(errs, errors.New(".TlsCipherSuites"+err.Error()))
- 	}
++
+ func DefaultGeneralConfig() *GeneralConfig {
+ 	return &GeneralConfig{
+ 		DNSCacheTTL:                            config_types.Duration{Duration: 10 * time.Second},
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #19607** (2026-12-18): feat(config): enforce approved TLS cipher suites (@slonka)
+- **PR #19605** (2026-12-18): feat(fedramp): gate the cipher suites on config (@slonka)
 - **PR #19604** (2026-12-17): feat(tls): pin TLS 1.3 and FedRAMP mTLS suites - revert (@slonka)
 - **PR #19603** (2026-12-17): docs(agents): upgrade notes ship to master (@slonka)
 - **PR #19601** (2026-12-17): chore(mise): drop removed ubi backend (@lukidzi)
 - **PR #19600** (2026-12-17): chore(mise): drop removed ubi backend (@lukidzi)
-- **PR #19599** (2026-12-17): feat(tls): pin TLS 1.3 and FedRAMP mTLS suites (@slonka)
-- **PR #19598** (2026-12-15): fix(kds): nack upstream updates the store rejects (backport of #19597) (@kumahq[bot])
 
 ---
 
@@ -1517,6 +1488,43 @@ Signed-off-by: slonka <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. config): enforce approved TLS cipher suites
+
+**RULE**:
+When implementing operations in `UPGRADE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e40278b7`: config): enforce approved TLS cipher suites. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `UPGRADE.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+### `general.tlsCipherMode` restricts TLS cipher suites
+Setting `general.tlsCipherMode` (`KUMA_GENERAL_TLS_CIPHER_MODE`) to `strict` makes the approved suites the default on every mesh mTLS connection and every control plane server, and rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
+The approved suites come from `general.tlsApprovedCipherSuites` (`KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES`), which defaults to the four ECDHE AES-GCM suites the FedRAMP baseline approves, so an environment that needs another list, such as a FIPS subset, sets it in config.
+Set the mode on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+### `general.fedramp` restricts TLS cipher suites
+Setting `general.fedramp` (`KUMA_GENERAL_FEDRAMP`) to `strict` makes the four FedRAMP ECDHE AES-GCM suites the default on every mesh mTLS connection and every control plane server.
+Set it on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
+It also rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e40278b7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

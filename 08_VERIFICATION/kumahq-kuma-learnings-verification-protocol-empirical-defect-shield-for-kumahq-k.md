@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T18:16:14.683Z",
+  "timestamp": "2026-12-19T06:04:57.507Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kumahq-kuma-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kumahq-kuma-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T18:16:14.683Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T06:04:57.507Z`  
 > **Learning ID**: `LEARN-EVO-kumahq-kuma-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source**: github ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
-> **Source Version**: `bc6eb026`  
+> **Source Version**: `e40278b7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T18:16:03.697Z  
+> **Timestamp**: 2026-12-19T06:04:41.329Z  
 > **Learning ID**: `learn-github-kumahq-kuma`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:16:03.693Z  
+> **Harvest Timestamp**: 2026-12-19T06:04:41.324Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🐻 The multi-zone service mesh for containers, Kubernetes and VMs. Built with Envoy. CNCF Sandbox Project.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 4025 stars
+- **Stars / Engagement**: 4026 stars
 
 ---
 
@@ -1023,11 +1023,11 @@ var DefaultEnabled = []string{
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #19589** (2026-12-14): **ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror**
-  *Symptoms*: ## Motivation  With a Docker Hub mirror configured (#19550), e2e images that name the registry explicitly, such as `docker.io/smallstep/step-cli:0.30.2` from the SPIRE Helm chart, are still pulled from Docker Hub. `DockerHubImage` sees `docker.io` as a registry host and leaves the reference alone, so on self-hosted runners behind a shared egress IP the SPIRE preload gets rate limited and the suite fails.  ## Implementation information  `DockerHubImage` drops a leading `docker.io/` before it applies the mirror prefix. Without a mirror the reference is returned unchanged, as before. The preloaded image keeps its original name in the cluster, so the chart finds it.  ## Supporting documentation  Follow-up to #19550.  > Changelog: skip 
+- **Issue #19607** (2026-12-18): **feat(config): enforce approved TLS cipher suites**
+  *Symptoms*: Review `pkg/config/types/tls.go`, `pkg/config/app/kuma-cp/config.go` and `pkg/core/bootstrap/autoconfig.go` first; the goldens in the diff are generated.  ## Motivation  Two review points on #19605:  - the approved cipher suites were hardcoded, so approving one more suite meant editing Go. - the switch was named after FedRAMP, while the thing it does is enforce an approved list, and a FIPS environment approves a different subset.  After this change:  - `general.tlsCipherMode` (`KUMA_GENERAL_TLS_CIPHER_MODE`) has two values, empty and `strict`, and says whether an approved list is enforced. - `general.tlsApprovedCipherSuites` (`KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES`) holds the approved TLS 1.2 suites in the crypto/tls names the server settings use, and defaults to the four the FedRAMP baseline approves. - In the strict mode the approved list is pinned on every mesh mTLS context and every Kuma server, and a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry outside it is rejected. - The control plane resolves each name to the one Envoy selects by, and refuses to start when a name has no such form, including a TLS 1.3 suite, which neither Envoy nor Go can select. - A FIPS environment sets its own list instead of getting a second key and a second code path. - The two hardcoded lists are gone; the default value is the only list left. - Without `general.tlsCipherMode: strict` nothing changes, and a list set next to the mode off has no effect.  ```
 
-- **Issue #19588** (2026-12-14): **chore(lint): fix golangci-lint 2.16.0 findings**
-  *Symptoms*: ## Motivation  The `check` job fails on master and on every open PR. golangci-lint 2.16.0, bumped in #19573, reports 14 new findings across gosec, nolintlint and unparam.  ## Implementation information  - gosec G302/G306: `os.ModeNamedPipe` and `os.ModeTemporary` were passed where a permission is expected. The files already exist at that point (created by `Mkfifo` and `workDir.Open` with 0o600), so the value was ignored. The access log pipe now uses `os.Open`, and the TLS files are written with 0o600. File modes do not change. - nolintlint: drop five `//nolint:unparam` directives in the dnsproxy tests that 2.16.0 no longer needs. - unparam: drop test helper parameters that always got the same value, and use the value inside the helper.  ## Supporting documentation  Follow-up to #19573.  > Changelog: skip
+- **Issue #19605** (2026-12-18): **feat(fedramp): gate the cipher suites on config**
+  *Symptoms*: Review `pkg/core/bootstrap/autoconfig.go`, `pkg/config/app/kuma-cp/config.go` and `pkg/plugins/policies/meshtls/plugin/v1alpha1/plugin.go` first; the goldens in the diff are generated.  ## Upgrade paths  `general.fedramp` is empty by default, so a control plane that does not set it keeps the behaviour it has on master.  | Setup | Behaviour | Action | Verified | |---|---|---|---| | Nothing set | no cipher list is pinned, no policy or server setting is rejected | none | ✅ one-off, unit | | `general.fedramp: strict` on a global CP | new and updated policies are validated on write, and zones pick the rules up over KDS | none | ✅ one-off, unit | | `general.fedramp: strict` on a zone CP | its servers and every mesh mTLS context use the four suites; a non-FedRAMP policy that arrives from the global keeps only its FedRAMP suites | set the flag on every zone CP, since that CP renders its data plane proxies' config | ✅ unit | | a strict zone and a zone on master in one mesh | both share the four ECDHE AES-GCM suites at TLS 1.2 and TLS 1.3, so the handshake negotiates; no permissive state is needed | none | ✅ one-off | | a policy with a non-FedRAMP suite | rejected on write with the allowed list in the error | pick a FedRAMP suite | ✅ one-off | | a policy with a version floor below TLS 1.2 | rejected on write; a policy that arrives over KDS gets its floor raised to TLS 1.2 | set the floor to TLS 1.2 or leave it unset | ✅ one-off, unit | | `general.tlsCipherSuites` or a per-server list w
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1044,506 +1044,448 @@ var DefaultEnabled = []string{
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `db4c9379` (2026-12-14)
-**Commit Message**: ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror (#19589)
+### Incident Patch 1: `e40278b7` (2026-12-18)
+**Commit Message**: feat(config): enforce approved TLS cipher suites (#19607)
 
-Signed-off-by: Ilya Lobkov <[REDACTED_EMAIL]>
+Signed-off-by: slonka <[REDACTED_EMAIL]>
 
-**File**: `test/framework/utils/utils.go` (modified, +1/-0)
+**File**: `UPGRADE.md` (modified, +4/-4)
 ```diff
-@@ -330,6 +330,7 @@ func DockerHubImage(image string) string {
- 	}
+@@ -8,11 +8,11 @@ does not have any particular instructions.
  
- 	mirror = strings.TrimSuffix(mirror, "/") + "/"
-+	image = strings.TrimPrefix(image, "docker.io/")
+ ## Upgrade to `3.1.x`
  
- 	first, _, hasNamespace := strings.Cut(image, "/")
- 	switch {
+-### `general.fedramp` restricts TLS cipher suites
++### `general.tlsCipherMode` restricts TLS cipher suites
+ 
+-Setting `general.fedramp` (`KUMA_GENERAL_FEDRAMP`) to `strict` makes the four FedRAMP ECDHE AES-GCM suites the default on every mesh mTLS connection and every control plane server.
+-Set it on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
+-It also rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
++Setting `general.tlsCipherMode` (`KUMA_GENERAL_TLS_CIPHER_MODE`) to `strict` makes the approved suites the default on every mesh mTLS connection and every control plane server, and rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
++The approved suites come from `general.tlsApprovedCipherSuites` (`KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES`), which defaults to the four ECDHE AES-GCM suites the FedRAMP baseline approves, so an environment that needs another list, such as a FIPS subset, sets it in config.
++Set the mode on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
+ It is empty by default, so nothing changes until you set it.
+ 
+ ### A zone NACKs an upstream update it can't store
 ```
 
-**File**: `test/framework/utils/utils_test.go` (modified, +3/-0)
+**File**: `api/common/v1alpha1/tls/tls.go` (modified, +0/-12)
 ```diff
-@@ -284,6 +284,7 @@ var _ = Describe("DockerHubImage", func() {
- 		},
- 		Entry("official image", "debian:13.8"),
- 		Entry("namespaced image", "rancher/k3s:v1.37.0-k3s1"),
-+		Entry("image with the docker.io registry", "docker.io/smallstep/step-cli:0.30.2"),
- 		Entry("other registry", "ghcr.io/spiffe/spire-server:1.16.0"),
- 	)
+@@ -109,15 +109,3 @@ var AllCiphers = []string{
+ 	string(EcdheRsaAes256GcmSha384),
+ 	string(EcdheRsaChacha20Poly1305),
+ }
+-
+-// FedRAMPCiphers are the TLS 1.2 cipher suites the FedRAMP cryptography
+-// baseline allows: ECDHE key exchange with AES-GCM, no ChaCha20-Poly1305 and
+-// no TLS_RSA_* suites. A control plane in the strict FedRAMP mode makes them
+-// the default for every mesh mTLS connection and rejects a policy that names
+-// a suite outside the list. Any other control plane leaves both alone.
+-var FedRAMPCiphers = []TlsCipher{
+-	EcdheEcdsaAes128GcmSha256,
+-	EcdheRsaAes128GcmSha256,
+-	EcdheEcdsaAes256GcmSha384,
+-	EcdheRsaAes256GcmSha384,
+-}
+```
+
+**File**: `docs/generated/raw/kuma-cp.yaml` (modified, +14/-5)
+```diff
+@@ -518,11 +518,20 @@ reports:
+   enabled: false # ENV: KUMA_REPORTS_ENABLED
+ # General configuration
+ general:
+-  # FedRAMP restricts TLS to the FedRAMP cryptography baseline. Set to "strict" in a FedRAMP
+-  # environment to make the four ECDHE AES-GCM suites the default on every mesh mTLS context and
+-  # every Kuma server, and to reject any policy or server setting that names another suite.
+-  # Empty leaves the cipher lists to Envoy and Go.
+-  fedramp: "" # ENV: KUMA_GENERAL_FEDRAMP
++  # TlsCipherMode restricts TLS to an approved cipher list. Set it to "strict" to make
++  # tlsApprovedCipherSuites the default on every mesh mTLS context and every Kuma server, and to
++  # reject any policy or server setting that names another suite. Empty leaves the cipher lists to
++  # Envoy and Go.
++  tlsCipherMode: "" # ENV: KUMA_GENERAL_TLS_CIPHER_MODE
++  # TlsApprovedCipherSuites lists the TLS 1.2 cipher suites the environment approves, in the
++  # crypto/tls names the server settings use. In the strict mode they are the default of every
++  # Kuma server and every mesh mTLS context, and any other suite a MeshTLS policy or a server
++  # names is rejected. Defaults to the four suites the FedRAMP baseline approves.
++  tlsApprovedCipherSuites: # ENV: KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES
++    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
++    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+   # dnsCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+   dnsCacheTTL: 10s # ENV: KUMA_GENERAL_DNS_CACHE_TTL
+   # TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
+```
+
+**File**: `pkg/api-server/resource_endpoints.go` (modified, +2/-1)
+```diff
+@@ -6,6 +6,7 @@ import (
  
-@@ -296,6 +297,8 @@ var _ = Describe("DockerHubImage", func() {
- 		Entry("official image", "debian:13.8", "mirror.example.com/dockerhub/library/debian:13.8"),
- 		Entry("official image pinned by digest", "postgres:latest@sha256:4ea9", "mirror.example.com/dockerhub/library/postgres:latest@sha256:4ea9"),
- 		Entry("namespaced image", "rancher/k3s:v1.37.0-k3s1", "mirror.example.com/dockerhub/rancher/k3s:v1.37.0-k3s1"),
-+		Entry("namespaced image with the docker.io registry", "docker.io/smallstep/step-cli:0.30.2", "mirror.example.com/dockerhub/smallstep/step-cli:0.30.2"),
-+		Entry("official image with the docker.io registry", "docker.io/debian:13.8", "mirror.example.com/dockerhub/library/debian:13.8"),
- 		Entry("other registry", "ghcr.io/spiffe/spire-server:1.16.0", "ghcr.io/spiffe/spire-server:1.16.0"),
- 		Entry("registry with a port", "localhost:5000/kuma-cp:dev", "localhost:5000/kuma-cp:dev"),
- 	)
+ 	"github.com/emicklei/go-restful/v3"
+ 
++	common_tls "github.com/kumahq/kuma/v3/api/common/v1alpha1/tls"
+ 	"github.com/kumahq/kuma/v3/pkg/api-server/authn"
+ 	"github.com/kumahq/kuma/v3/pkg/api-server/filters"
+ 	config_core "github.com/kumahq/kuma/v3/pkg/config/core"
+@@ -35,7 +36,7 @@ const (
+ // resourceEndpointsContext holds the dependencies shared by the resource handlers.
+ type resourceEndpointsContext struct {
+ 	mode                  config_core.CpMode
+-	fedramp               bool
++	approvedCiphers       []common_tls.TlsCipher
+ 	zoneName              string
+ 	resManager            manager.ResourceManager
+ 	descriptor            core_model.ResourceTypeDescriptor
+```
+
+**File**: `pkg/api-server/resource_inspect_endpoints.go` (modified, +1/-1)
+```diff
+@@ -166,7 +166,7 @@ func (r *resourceInspectHandler) configForProxy() handlerFunc {
+ 			return nil, withTitle(err, "Failed to fetch dataplane insight")
+ 		}
+ 
+-		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.fedramp, r.xdsHooks...)
++		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.approvedCiphers, r.xdsHooks...)
+ 		if err != nil {
+ 			return nil, withTitle(err, "Failed to create proxy config inspector")
+ 		}
+```
+
+**File**: `pkg/api-server/resource_validation.go` (modified, +2/-2)
+```diff
+@@ -36,9 +36,9 @@ func (r *resourceCrudHandler) validateResourceRequest(name string, meshName stri
+ 		StoredLabels: storedLabels,
+ 	}, r.cp))
+ 	err.AddError("", core_mesh.ValidateMeta(resource.GetMeta(), r.descriptor.Scope))
+-	if r.fedramp {
++	if len(r.approvedCiphers) > 0 {
+ 		if meshTLS, ok := resource.GetSpec().(*meshtls_api.MeshTLS); ok {
+-			err.Add(meshTLS.ValidateFedRAMPCiphers())
++			err.Add(meshTLS.ValidateApprovedCiphers(r.approvedCiphers))
+ 		}
+ 	}
+ 
+```
+
+**File**: `pkg/api-server/server.go` (modified, +1/-1)
+```diff
+@@ -366,7 +366,7 @@ func addResourcesEndpoints(
+ 		}
+ 		endpointsCtx := resourceEndpointsContext{
+ 			mode:                  cfg.Mode,
+-			fedramp:               cfg.General.FedRAMP == kuma_cp.FedRAMPCipherModeStrict,
++			approvedCiphers:       cfg.General.ApprovedEnvoyCiphers(),
+ 			resManager:            resManager,
+ 			descriptor:            definition,
+ 			resourceAccess:        resourceAccess,
+```
+
+**File**: `pkg/config/app/kuma-cp/config.go` (modified, +50/-12)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"github.com/pkg/errors"
+ 	"go.uber.org/multierr"
+ 
++	common_tls "github.com/kumahq/kuma/v3/api/common/v1alpha1/tls"
+ 	mesh_proto "github.com/kumahq/kuma/v3/api/mesh/v1alpha1"
+ 	"github.com/kumahq/kuma/v3/pkg/config"
+ 	"github.com/kumahq/kuma/v3/pkg/config/access"
+@@ -351,7 +352,10 @@ func (c *Config) Validate() error {
+ 			return errors.Wrap(err, "Metrics validation failed")
+ 		}
+ 	}
+-	if err := c.General.FedRAMP.Validate(); err != nil {
++	if err := c.General.TlsCipherMode.Validate(); err != nil {
++		return errors.Wrap(err, "General validation failed")
++	}
++	if err := c.General.ValidateTlsApprovedCipherSuites(); err != nil {
+ 		return errors.Wrap(err, "General validation failed")
+ 	}
+ 	if err := c.Store.Validate(); err != nil {
+@@ -387,27 +391,33 @@ func (c *Config) Validate() error {
+ 	return nil
+ }
+ 
+-// FedRAMPCipherMode selects how the FedRAMP cryptography baseline applies.
+-type FedRAMPCipherMode string
++// TlsCipherMode selects whether an approved cipher list is enforced.
++type TlsCipherMode string
+ 
+ const (
+-	// FedRAMPCipherModeOff leaves the TLS 1.2 cipher lists to Envoy and Go and
++	// TlsCipherModeOff leaves the TLS 1.2 cipher lists to Envoy and Go and
+ 	// lets a policy name any suite.
+-	FedRAMPCipherModeOff FedRAMPCipherMode = ""
+-	// FedRAMPCipherModeStrict makes the FedRAMP list the default on every mesh
++	TlsCipherModeOff TlsCipherMode = ""
++	// TlsCipherModeStrict makes the approved list the default on every mesh
+ 	// mTLS context and every Kuma server, and rejects a suite outside it.
+-	FedRAMPCipherModeStrict FedRAMPCipherMode = "strict"
++	TlsCipherModeStrict TlsCipherMode = "strict"
+ )
+ 
+ type GeneralConfig struct {
+ 	config.BaseConfig
+ 
+-	// FedRAMP restricts TLS to the FedRAMP cryptography baseline: when it is
++	// TlsCipherMode restricts TLS to the approved cipher list: when it is
+ 	// "strict", every mesh mTLS context and every Kuma server defaults to the
+ 	// four ECDHE AES-GCM suites, and a policy or a server setting that names a
+ 	// suite outside that list is rejected. Empty leaves the cipher lists to
+ 	// Envoy and Go and lets a policy name any suite.
+-	FedRAMP FedRAMPCipherMode `json:"fedramp" envconfig:"kuma_general_fedramp"`
++	TlsCipherMode TlsCipherMode `json:"tlsCipherMode" envconfig:"kuma_general_tls_cipher_mode"`
++	// TlsApprovedCipherSuites lists the TLS 1.2 cipher suites the environment
++	// approves, in the crypto/tls names the server settings use. In the strict
++	// strict mode they are the default of every Kuma server and every mesh mTLS
++	// context, and any other suite a MeshTLS policy or a server names is
++	// rejected. Defaults to the four suites the FedRAMP baseline approves.
++	TlsApprovedCipherSuites []string `json:"tlsApprovedCipherSuites" envconfig:"kuma_general_tls_approved_cipher_suites"`
+ 	// DNSCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+ 	DNSCacheTTL config_types.Duration `json:"dnsCacheTTL" envconfig:"kuma_general_dns_cache_ttl"`
+ 	// TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
+@@ -458,19 +468,47 @@ func (g *GeneralConfig) Validate() error {
+ 	return errs
+ }
+ 
++// ApprovedEnvoyCiphers returns the approved suites in the OpenSSL names Envoy
++// selects them by, or nil when the strict mode is off. The control plane
++// validates the list at startup, so a name that cannot be resolved leaves the
++// mode without a list rather than failing every proxy.
++func (g *GeneralConfig) ApprovedEnvoyCiphers() []common_tls.TlsCipher {
++	if g.TlsCipherMode != TlsCipherModeStrict {
++		return nil
++	}
++	ciphers, err := config_types.ToEnvoyCiphers(g.TlsApprovedCipherSuites)
++	if err != nil {
++		return nil
++	}
++	return ciphers
++}
++
++// ValidateTlsApprovedCipherSuites rejects an approved list Envoy cannot select, and
++// an empty one while the strict mode is on, since that mode pins the list.
++func (g *GeneralConfig) ValidateTlsApprovedCipherSuites() error {
++	if err := config_types.ValidateCiphers(g.TlsApprovedCipherSuites); err != nil {
++		return errors.Wrap(err, ".TlsApprovedCipherSuites")
++	}
++	if g.TlsCipherMode == TlsCipherModeStrict && len(g.TlsApprovedCipherSuites) == 0 {
++		return errors.New(".TlsApprovedCipherSuites cannot be empty while .TlsCipherMode is strict")
++	}
++	return nil
++}
++
+ // Validate rejects a mode other than empty and "strict".
+-func (m FedRAMPCipherMode) Validate() error {
++func (m TlsCipherMode) Validate() error {
+ 	switch m {
+-	case FedRAMPCipherModeOff, FedRAMPCipherModeStrict:
++	case TlsCipherModeOff, TlsCipherModeStrict:
+ 		return nil
+ 	default:
+ 		return errors.Errorf("must be either %q or %q, got %q",
+-			FedRAMPCipherModeStrict, FedRAMPCipherModeOff, m)
++			TlsCipherModeStrict, TlsCipherModeOff, m)
+ 	}
+ }
+ 
+ func DefaultGeneralConfig() *GeneralConfig {
+ 	return &GeneralConfig{
++		TlsApprovedCipherSuites:                append([]string{}, config_types.DefaultApprovedCiphers...),
+ 		DNSCacheTT
 ```
 
 ---
 
-### Incident Patch 2: `276bc6a6` (2026-12-14)
-**Commit Message**: chore(lint): fix golangci-lint 2.16.0 findings (#19588)
+### Incident Patch 2: `2ea7356c` (2026-12-18)
+**Commit Message**: feat(fedramp): gate the cipher suites on config (#19605)
 
-Signed-off-by: Lukasz Dziedziak <[REDACTED_EMAIL]>
+Signed-off-by: slonka <[REDACTED_EMAIL]>
 
-**File**: `app/kuma-dp/pkg/dataplane/accesslogs/streamer.go` (modified, +1/-1)
+**File**: `UPGRADE.md` (modified, +7/-0)
 ```diff
-@@ -52,7 +52,7 @@ func (s *accessLogStreamer) Start(stop <-chan struct{}) error {
- 	if err != nil {
- 		return errors.Wrapf(err, "error creating fifo %s", s.address)
- 	}
--	fd, err := os.OpenFile(s.address, os.O_CREATE, os.ModeNamedPipe)
-+	fd, err := os.Open(s.address)
- 	if err != nil {
- 		return errors.Wrapf(err, "error opening fifo %s", s.address)
- 	}
+@@ -8,6 +8,13 @@ does not have any particular instructions.
+ 
+ ## Upgrade to `3.1.x`
+ 
++### `general.fedramp` restricts TLS cipher suites
++
++Setting `general.fedramp` (`KUMA_GENERAL_FEDRAMP`) to `strict` makes the four FedRAMP ECDHE AES-GCM suites the default on every mesh mTLS connection and every control plane server.
++Set it on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
++It also rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
++It is empty by default, so nothing changes until you set it.
++
+ ### A zone NACKs an upstream update it can't store
+ 
+ When a zone control plane can't store an update from the global, for example because this version's validation rejects a policy the global still sends, it now NACKs that one resource and applies the rest of the batch.
 ```
 
-**File**: `app/kuma-dp/pkg/dataplane/dnsproxy/component_test.go` (modified, +5/-5)
+**File**: `api/common/v1alpha1/tls/tls.go` (modified, +12/-0)
 ```diff
-@@ -56,7 +56,7 @@ var _ = Describe("components", func() {
- 		wg.Wait()
- 	})
- 	It("works with no local table", func() {
--		f := func(req *dns.Msg) (*dns.Msg, error) { //nolint:unparam
-+		f := func(req *dns.Msg) (*dns.Msg, error) {
- 			response := new(dns.Msg)
- 			response.SetRcode(req, dns.RcodeSuccess)
- 			response.Authoritative = true
-@@ -76,7 +76,7 @@ var _ = Describe("components", func() {
- 		Expect(res.Answer[0].String()).To(ContainSubstring("17.0.0.1"))
- 	})
- 	It("serves queries over TCP", func() {
--		f := func(req *dns.Msg) (*dns.Msg, error) { //nolint:unparam
-+		f := func(req *dns.Msg) (*dns.Msg, error) {
- 			response := new(dns.Msg)
- 			response.SetRcode(req, dns.RcodeSuccess)
- 			response.Authoritative = true
-@@ -96,7 +96,7 @@ var _ = Describe("components", func() {
- 		Expect(res.Answer[0].String()).To(ContainSubstring("17.0.0.1"))
- 	})
- 	It("failing upstream", func() {
--		f := func(req *dns.Msg) (*dns.Msg, error) { //nolint:unparam
-+		f := func(req *dns.Msg) (*dns.Msg, error) {
- 			response := new(dns.Msg)
- 			response.SetRcode(req, dns.RcodeServerFailure)
- 			response.Authoritative = true
-@@ -128,7 +128,7 @@ var _ = Describe("components", func() {
- 		Expect(res).To(HaveField("Rcode", Equal(dns.RcodeServerFailure)))
- 	})
- 	It("hit the map", func() {
--		f := func(req *dns.Msg) (*dns.Msg, error) { //nolint:unparam
-+		f := func(req *dns.Msg) (*dns.Msg, error) {
- 			if req.Question[0].Name == "example.com." {
- 				Fail("should never call upstream for something in the map")
- 			}
-@@ -282,7 +282,7 @@ var _ = Describe("components", func() {
- 		Expect(startErr).To(HaveOccurred())
- 	})
- 	It("proxies a record type it does not answer from the local map", func() {
--		f := func(req *dns.Msg) (*dns.Msg, error) { //nolint:unparam
-+		f := func(req *dns.Msg) (*dns.Msg, error) {
- 			response := new(dns.Msg)
- 			response.SetRcode(req, dns.RcodeSuccess)
- 			response.Answer = []dns.RR{
+@@ -109,3 +109,15 @@ var AllCiphers = []string{
+ 	string(EcdheRsaAes256GcmSha384),
+ 	string(EcdheRsaChacha20Poly1305),
+ }
++
++// FedRAMPCiphers are the TLS 1.2 cipher suites the FedRAMP cryptography
++// baseline allows: ECDHE key exchange with AES-GCM, no ChaCha20-Poly1305 and
++// no TLS_RSA_* suites. A control plane in the strict FedRAMP mode makes them
++// the default for every mesh mTLS connection and rejects a policy that names
++// a suite outside the list. Any other control plane leaves both alone.
++var FedRAMPCiphers = []TlsCipher{
++	EcdheEcdsaAes128GcmSha256,
++	EcdheRsaAes128GcmSha256,
++	EcdheEcdsaAes256GcmSha384,
++	EcdheRsaAes256GcmSha384,
++}
 ```
 
-**File**: `pkg/core/bootstrap/autoconfig.go` (modified, +2/-2)
+**File**: `docs/generated/raw/kuma-cp.yaml` (modified, +5/-0)
 ```diff
-@@ -208,7 +208,7 @@ func saveKeyPair(pair tls.KeyPair, dir workDir) (string, string, error) {
- 			autoconfigureLog.Error(err, "failed to close TLS cert file")
- 		}
- 	}()
--	if err := os.WriteFile(crtFile.Name(), pair.CertPEM, os.ModeTemporary); err != nil { // #nosec G703 -- path from dir.Open, not user input
-+	if err := os.WriteFile(crtFile.Name(), pair.CertPEM, 0o600); err != nil { // #nosec G703 -- path from dir.Open, not user input
- 		return "", "", errors.Wrapf(err, "failed to save TLS cert into a file %q", crtFile.Name())
- 	}
- 
-@@ -221,7 +221,7 @@ func saveKeyPair(pair tls.KeyPair, dir workDir) (string, string, error) {
- 			autoconfigureLog.Error(err, "failed to close TLS key file")
- 		}
- 	}()
--	if err := os.WriteFile(keyFile.Name(), pair.KeyPEM, os.ModeTemporary); err != nil { // #nosec G703 -- path from dir.Open, not user input
-+	if err := os.WriteFile(keyFile.Name(), pair.KeyPEM, 0o600); err != nil { // #nosec G703 -- path from dir.Open, not user input
- 		return "", "", errors.Wrapf(err, "failed to save TLS key into a file %q", keyFile.Name())
- 	}
- 
+@@ -518,6 +518,11 @@ reports:
+   enabled: false # ENV: KUMA_REPORTS_ENABLED
+ # General configuration
+ general:
++  # FedRAMP restricts TLS to the FedRAMP cryptography baseline. Set to "strict" in a FedRAMP
++  # environment to make the four ECDHE AES-GCM suites the default on every mesh mTLS context and
++  # every Kuma server, and to reject any policy or server setting that names another suite.
++  # Empty leaves the cipher lists to Envoy and Go.
++  fedramp: "" # ENV: KUMA_GENERAL_FEDRAMP
+   # dnsCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+   dnsCacheTTL: 10s # ENV: KUMA_GENERAL_DNS_CACHE_TTL
+   # TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
 ```
 
-**File**: `pkg/core/resources/apis/meshservice/generate/generator_test.go` (modified, +6/-7)
+**File**: `pkg/api-server/resource_endpoints.go` (modified, +1/-0)
 ```diff
-@@ -555,13 +555,12 @@ var _ = Describe("MeshService generator", func() {
- 			).To(Succeed())
- 		})
- 
--		createDataplane := func(name, workload string, labels map[string]string, inbounds ...*builders.InboundBuilder) {
-+		createDataplane := func(name, workload string, inbounds ...*builders.InboundBuilder) {
- 			dp := builders.Dataplane().WithAddress("192.168.0.1").WithoutInbounds()
- 			for _, inbound := range inbounds {
- 				dp.AddInbound(inbound)
- 			}
- 			allLabels := map[string]string{}
--			maps.Copy(allLabels, labels)
- 			if workload != "" {
- 				allLabels[metadata.KumaWorkload] = workload
- 			}
-@@ -574,7 +573,7 @@ var _ = Describe("MeshService generator", func() {
+@@ -35,6 +35,7 @@ const (
+ // resourceEndpointsContext holds the dependencies shared by the resource handlers.
+ type resourceEndpointsContext struct {
+ 	mode                  config_core.CpMode
++	fedramp               bool
+ 	zoneName              string
+ 	resManager            manager.ResourceManager
+ 	descriptor            core_model.ResourceTypeDescriptor
+```
+
+**File**: `pkg/api-server/resource_inspect_endpoints.go` (modified, +1/-1)
+```diff
+@@ -166,7 +166,7 @@ func (r *resourceInspectHandler) configForProxy() handlerFunc {
+ 			return nil, withTitle(err, "Failed to fetch dataplane insight")
  		}
  
- 		It("should not generate MeshService for Dataplane without kuma.io/workload label", func() {
--			createDataplane("dp-1", "", nil,
-+			createDataplane("dp-1", "",
- 				builders.Inbound().WithPort(80).WithServicePort(8080).WithName("http"),
- 			)
- 
-@@ -586,7 +585,7 @@ var _ = Describe("MeshService generator", func() {
- 		})
- 
- 		It("should not generate MeshService for invalid kuma.io/workload label", func() {
--			createDataplane("dp-1", "Invalid_Workload", nil,
-+			createDataplane("dp-1", "Invalid_Workload",
- 				builders.Inbound().WithPort(80).WithServicePort(8080).WithName("http"),
- 			)
- 
-@@ -598,7 +597,7 @@ var _ = Describe("MeshService generator", func() {
- 		})
- 
- 		It("should generate one MeshService per workload with a port per inbound", func() {
--			createDataplane("dp-1", "backend", nil,
-+			createDataplane("dp-1", "backend",
- 				builders.Inbound().WithPort(80).WithServicePort(8080).WithName("http"),
- 				builders.Inbound().WithPort(90).WithServicePort(9090).WithName("grpc"),
- 			)
-@@ -629,10 +628,10 @@ var _ = Describe("MeshService generator", func() {
- 		})
- 
- 		It("should generate a single MeshService for many Dataplanes of one workload", func() {
--			createDataplane("dp-1", "backend", nil,
-+			createDataplane("dp-1", "backend",
- 				builders.Inbound().WithPort(80).WithServicePort(8080).WithName("http"),
- 			)
--			createDataplane("dp-2", "backend", nil,
-+			createDataplane("dp-2", "backend",
- 				builders.Inbound().WithPort(80).WithServicePort(8080).WithName("http"),
- 			)
- 
-```
-
-**File**: `pkg/core/resources/manager/manager_test.go` (modified, +6/-7)
-```diff
-@@ -32,7 +32,7 @@ var _ = Describe("Resource Manager", func() {
- 		return resManager.Create(context.Background(), &meshRes, store.CreateByKey(name, model.NoMesh))
- 	}
- 
--	createSampleResource := func(mesh string) (*meshexternalservice_api.MeshExternalServiceResource, error) {
-+	createSampleResource := func(mesh string) error {
- 		esRes := meshexternalservice_api.MeshExternalServiceResource{
- 			Spec: &meshexternalservice_api.MeshExternalService{
- 				Match: meshexternalservice_api.Match{
-@@ -46,8 +46,7 @@ var _ = Describe("Resource Manager", func() {
- 				}},
- 			},
+-		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.xdsHooks...)
++		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.fedramp, r.xdsHooks...)
+ 		if err != nil {
+ 			return nil, withTitle(err, "Failed to create proxy config inspector")
  		}
--		err := resManager.Create(context.Background(), &esRes, store.CreateByKey("tr-1", mesh))
--		return &esRes, err
-+		return resManager.Create(context.Background(), &esRes, store.CreateByKey("tr-1", mesh))
- 	}
- 
- 	Describe("Create()", func() {
-@@ -57,7 +56,7 @@ var _ = Describe("Resource Manager", func() {
- 			Expect(err).ToNot(HaveOccurred())
- 
- 			// when
--			_, err = createSampleResource("mesh-1")
-+			err = createSampleResource("mesh-1")
- 
- 			// then
- 			Expect(err).ToNot(HaveOccurred())
-@@ -67,7 +66,7 @@ var _ = Describe("Resource Manager", func() {
- 			// given no mesh for resource
- 
- 			// when
--			_, err := createSampleResource("mesh-1")
-+			err := createSampleResource("mesh-1")
- 
- 			// then
- 			Expect(err.Error()).To(Equal("mesh of name mesh-1 is not found"))
-@@ -79,9 +78,9 @@ var _ = Describe("Resource Manager", func() {
- 			// setup
- 			Expect(createSampleMesh("mesh-1")).To(Succeed())
- 			Expect(createSampleMesh("mesh-2")).To(Succeed())
--			_, err := createSampleResource("mesh-1")
-+			err := createSampleResource("mesh-1")
- 			Expect(err).ToNot(HaveOccurred())
--			_, err = createSampleResource("mesh-2")
-+			err = createSampleResource("mesh-2")
- 			Expect(err).ToNot(HaveOccurred())
- 
- 			dpKey := model.ResourceKey{
 ```
 
-**File**: `pkg/intercp/envoyadmin/forwarding_kds_client_test.go` (modified, +7/-7)
+**File**: `pkg/api-server/resource_validation.go` (modified, +6/-0)
 ```diff
-@@ -64,7 +64,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 		Expect(err).ToNot(HaveOccurred())
- 	})
+@@ -8,6 +8,7 @@ import (
+ 	core_model "github.com/kumahq/kuma/v3/pkg/core/resources/model"
+ 	"github.com/kumahq/kuma/v3/pkg/core/resources/model/rest"
+ 	"github.com/kumahq/kuma/v3/pkg/core/validators"
++	meshtls_api "github.com/kumahq/kuma/v3/pkg/plugins/policies/meshtls/api/v1alpha1"
+ )
  
--	createZoneInsightConnectedToGlobal := func(insight string, globalInstanceID string, offline bool) {
-+	createZoneInsightConnectedToGlobal := func(globalInstanceID string, offline bool) {
- 		zoneInsight := system.NewZoneInsightResource()
- 		zoneInsight.Spec.EnvoyAdminStreams = &system_proto.EnvoyAdminStreams{
- 			ConfigDumpGlobalInstanceId: globalInstanceID,
-@@ -80,7 +80,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 			subscription.DisconnectTime = util_proto.MustTimestampProto(t1.Add(1 * time.Hour))
+ func (r *resourceCrudHandler) validateResourceRequest(name string, meshName string, resource rest.Resource, storedLabels map[string]string) error {
+@@ -35,6 +36,11 @@ func (r *resourceCrudHandler) validateResourceRequest(name string, meshName stri
+ 		StoredLabels: storedLabels,
+ 	}, r.cp))
+ 	err.AddError("", core_mesh.ValidateMeta(resource.GetMeta(), r.descriptor.Scope))
++	if r.fedramp {
++		if meshTLS, ok := resource.GetSpec().(*meshtls_api.MeshTLS); ok {
++			err.Add(meshTLS.ValidateFedRAMPCiphers())
++		}
++	}
+ 
+ 	return err.OrNil()
+ }
+```
+
+**File**: `pkg/api-server/server.go` (modified, +1/-0)
+```diff
+@@ -366,6 +366,7 @@ func addResourcesEndpoints(
  		}
- 		zoneInsight.Spec.Subscriptions = append(zoneInsight.Spec.Subscriptions, subscription)
--		err := resManager.Create(context.Background(), zoneInsight, core_store.CreateByKey(insight, model.NoMesh))
-+		err := resManager.Create(context.Background(), zoneInsight, core_store.CreateByKey("east", model.NoMesh))
- 		Expect(err).ToNot(HaveOccurred())
- 	}
- 
-@@ -93,7 +93,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 	DescribeTable("when request for config dump is executed",
- 		func(given testCase) {
- 			// given
--			createZoneInsightConnectedToGlobal("east", given.globalInstanceID, false)
-+			createZoneInsightConnectedToGlobal(given.globalInstanceID, false)
- 
- 			// when
- 			_, err := forwardingClient.ConfigDump(context.Background(), dp, false)
-@@ -118,7 +118,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 	DescribeTable("when request for stats is executed",
- 		func(given testCase) {
- 			// given
--			createZoneInsightConnectedToGlobal("east", given.globalInstanceID, false)
-+			createZoneInsightConnectedToGlobal(given.globalInstanceID, false)
- 
- 			// when
- 			_, err := forwardingClient.Stats(context.Background(), dp, mesh_proto.AdminOutputFormat_TEXT, false)
-@@ -142,7 +142,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 
- 	It("forwarded stats request preserves Format and UsedOnly", func() {
- 		// given
--		createZoneInsightConnectedToGlobal("east", otherInstanceID, false)
-+		createZoneInsightConnectedToGlobal(otherInstanceID, false)
- 
- 		// when
- 		_, err := forwardingClient.Stats(context.Background(), dp, mesh_proto.AdminOutputFormat_JSON, true)
-@@ -157,7 +157,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 	DescribeTable("when request for clusters is executed",
- 		func(given testCase) {
- 			// given
--			createZoneInsightConnectedToGlobal("east", given.globalInstanceID, false)
-+			createZoneInsightConnectedToGlobal(given.globalInstanceID, false)
- 
- 			// when
- 			_, err := forwardingClient.Clusters(context.Background(), dp, mesh_proto.AdminOutputFormat_TEXT)
-@@ -181,7 +181,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 
- 	It("should return an error when zone is offline", func() {
- 		// given
--		createZoneInsightConnectedToGlobal("east", thisInstanceID, true)
-+		createZoneInsightConnectedToGlobal(thisInstanceID, true)
- 
- 		// when
- 		_, err := forwardingClient.Clusters(context.Background(), dp, mesh_proto.AdminOutputFormat_TEXT)
+ 		endpointsCtx := resourceEndpointsContext{
+ 			mode:                  cfg.Mode,
++			fedramp:               cfg.General.FedRAMP == kuma_cp.FedRAMPCipherModeStrict,
+ 			resManager:            resManager,
+ 			descriptor:            definition,
+ 			resourceAccess:        resourceAccess,
 ```
 
-**File**: `pkg/kds/auth/auth_test.go` (modified, +8/-8)
+**File**: `pkg/config/app/kuma-cp/config.go` (modified, +32/-0)
 ```diff
-@@ -47,8 +47,8 @@ var _ = Describe("Zone Token authentication", func() {
- 		return metadata.NewIncomingContext(context.Background(), md)
- 	}
- 
--	generate := func(zoneName string, scope ...string) string {
--		token, err := issuer.Generate(context.Background(), zone.Identity{Zone: zoneName, Scope: scope}, time.Hour)
-+	generate := func(scope ...string) string {
-+		token, err := issuer.Generate(context.Background(), zone.Identity{Zone: "zone-1", Scope: scope}, time.Hour)
- 		Expect(err).ToNot(HaveOccurred())
- 		return token
- 	}
-@@ -91,26 +91,26 @@ var _ = Describe("Zone Token authentication", func() {
- 	})
- 
- 	It("should accept a token issued for the zone with cp scope", func() {
--		Expect(authenticate(incomingCtx("zone-1", generate("zone-1", zone.CPScope)))).To(Succeed())
-+		Expect(authenticate(incomingCtx("zone-1", generate(zone.CPScope)))).To(Succeed())
- 	})
- 
- 	It("should accept a token with cp among other scopes", func() {
--		Expect(authenticate(incomingCtx("zone-1", generate("zone-1", "other", zone.CPScope)))).To(Succeed())
-+		Expect(authenticate(incomingCtx("zone-1", generate("other", zone.CPScope)))).To(Succeed())
- 	})
- 
- 	It("should accept a token with Bearer prefix", func() {
--		Expect(authenticate(incomingCtx("zone-1", "Bearer "+generate("zone-1", zone.CPScope)))).To(Succeed())
-+		Expect(authenticate(incomingCtx("zone-1", "Bearer "+generate(zone.CPScope)))).To(Succeed())
- 	})
- 
- 	It("should reject a token issued for another zone", func() {
--		err := authenticate(incomingCtx("zone-2", generate("zone-1", zone.CPScope)))
-+		err := authenticate(incomingCtx("zone-2", generate(zone.CPScope)))
- 
- 		Expect(err).To(MatchError(status.Error(codes.PermissionDenied, `token is signed for "zone-1" zone, but connected CP advertised as "zone-2"`)))
- 	})
- 
- 	DescribeTable("should reject a token without cp scope",
- 		func(scope []string) {
--			err := authenticate(incomingCtx("zone-1", generate("zone-1", scope...)))
-+			err := authenticate(incomingCtx("zone-1", generate(scope...)))
- 
- 			Expect(status.Code(err)).To(Equal(codes.PermissionDenied))
- 			Expect(err).To(MatchError(ContainSubstring("cp is out of token's scope")))
-@@ -134,7 +134,7 @@ var _ = Describe("Zone Token authentication", func() {
- 	})
- 
- 	It("should reject a request with many tokens", func() {
--		token := generate("zone-1", zone.CPScope)
-+		token := generate(zone.CPScope)
- 
- 		err := authenticate(incomingCtx("zone-1", token, token))
- 
-```
-
-**File**: `pkg/plugins/runtime/k8s/controllers/gatewayapi/grpc_route_controller_test.go` (modified, +6/-6)
-```diff
-@@ -46,10 +46,10 @@ var _ = Describe("GRPCRouteReconciler", func() {
+@@ -351,6 +351,9 @@ func (c *Config) Validate() error {
+ 			return errors.Wrap(err, "Metrics validation failed")
  		}
  	}
++	if err := c.General.FedRAMP.Validate(); err != nil {
++		return errors.Wrap(err, "General validation failed")
++	}
+ 	if err := c.Store.Validate(); err != nil {
+ 		return errors.Wrap(err, "Store validation failed")
+ 	}
+@@ -384,9 +387,27 @@ func (c *Config) Validate() error {
+ 	return nil
+ }
  
--	newGRPCRoute := func(namespace, name string, parentRefs ...gatewayapi.ParentReference) *gatewayapi.GRPCRoute {
-+	newGRPCRoute := func(name string, parentRefs ...gatewayapi.ParentReference) *gatewayapi.GRPCRoute {
- 		return &gatewayapi.GRPCRoute{
- 			Name:      name,
--			Namespace: namespace,
-+			Namespace: "kuma-demo",
- 			Spec: gatewayapi.GRPCRouteSpec{
- 				ParentRefs: parentRefs,
- 				Rules: []gatewayapi.GRPCRouteRule{{
-@@ -103,7 +103,7 @@ var _ = Describe("GRPCRouteReconciler", func() {
- 	})
++// FedRAMPCipherMode selects how the FedRAMP cryptography baseline applies.
++type FedRAMPCipherMode string
++
++const (
++	// FedRAMPCipherModeOff leaves the TLS 1.2 cipher lists to Envoy and Go and
++	// lets a policy name any suite.
++	FedRAMPCipherModeOff FedRAMPCipherMode = ""
++	// FedRAMPCipherModeStrict makes the FedRAMP list the default on every mesh
++	// mTLS context and every Kuma server, and rejects a suite outside it.
++	FedRAMPCipherModeStrict FedRAMPCipherMode = "strict"
++)
++
+ type GeneralConfig struct {
+ 	config.BaseConfig
  
- 	It("generates a MeshHTTPRoute and reports Accepted and ResolvedRefs on its parent", func() {
--		route := newGRPCRoute("kuma-demo", "my-route", newServiceParentRef("backend"))
-+		route := newGRPCRoute("my-route", newServiceParentRef("backend"))
- 		client := newClient(service, route)
- 		grpcReconciler.Client = client
++	// FedRAMP restricts TLS to the FedRAMP cryptography baseline: when it is
++	// "strict", every mesh mTLS context and every Kuma server defaults to the
++	// four ECDHE AES-GCM suites, and a policy or a server setting that names a
++	// suite outside that list is rejected. Empty leaves the cipher lists to
++	// Envoy and Go and lets a policy name any suite.
++	FedRAMP FedRAMPCipherMode `json:"fedramp" envconfig:"kuma_general_fedramp"`
+ 	// DNSCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+ 	DNSCacheTTL config_types.Duration `json:"dnsCacheTTL" envconfig:"kuma_general_dns_cache_ttl"`
+ 	// TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
+@@ -437,6 +458,17 @@ func (g *GeneralConfig) Validate() error {
+ 	return errs
+ }
  
-@@ -127,7 +127,7 @@ var _ = Describe("GRPCRouteReconciler", func() {
- 	})
- 
- 	It("reports a missing parent service and unresolved backend refs in status", func() {
--		route := newGRPCRoute("kuma-demo", "missing-parent", newServiceParentRef("missing-parent"))
-+		route := newGRPCRoute("missing-parent", newServiceParentRef("missing-parent"))
- 		client := newClient(route)
- 		grpcReconciler.Client = client
- 
-@@ -148,7 +148,7 @@ var _ = Describe("GRPCRouteReconciler", func() {
- 	})
- 
- 	It("reports unsupported extension filters and removes generated routes", func() {
--		route := newGRPCRoute("kuma-demo", "extension-filter", newServiceParentRef("backend"))
-+		route := newGRPCRoute("extension-filter", newServiceParentRef("backend"))
- 		extensionGroup := gatewayapi.Group("example.com")
- 		extensionKind := gatewayapi.Kind("AuthFilter")
- 		route.Spec.Rules[0].Filters = []gatewayapi.GRPCRouteFilter{{
-@@ -207,7 +207,7 @@ var _ = Describe("GRPCRouteReconciler", func() {
- 				}},
- 			},
- 		}
--		grpcRoute := newGRPCRoute("kuma-demo", "shared", parentRef)
-+		grpcRoute := newGRPCRoute("shared", parentRef)
- 
- 		client := newClient(service, httpRoute, grpcRoute)
- 		httpReconciler.Client = client
-```
-
----
-
-### Incident Patch 3: `c34084b1` (2026-12-14)
-**Commit Message**: chore(deps): bump kumahq/kuma-gui to e9da98b8df5f054f611f31af9704001b3fb1c54e (#19527)
-
-Signed-off-by: GitHub <[REDACTED_EMAIL]>
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/App-CH8IvBzn.js` (renamed, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import{d as B,r as m,o as k,c as X,a as A,b as u,w as d,e as l,t as w,n as oe,_ as O,u as ae,f as re,g as ne,h as ie,i as le,j as f,k as v,l as T,m as C,p as se,q as ce,s as q,v as de,x as ue,y as S,z as pe}from"./index-CojWqsI3.js";const fe=""+new URL("product-logo-CDoXkXpC.png",import.meta.url).href,ve={class:"app-navigator"},ge=B({__name:"AppNavigator",props:{active:{type:Boolean,default:!1},label:{default:""},to:{default:()=>({})}},setup(e){const o=e;return(r,a)=>{const i=m("XAction");return k(),X("li",ve,[A(r.$slots,"default",{},()=>[u(i,{class:oe({"is-active":o.active}),to:o.to},{default:d(()=>[l(w(o.label),1)]),_:1},8,["class","to"])],!0)])}}}),L=O(ge,[["__scopeId","data-v-b1ed9f4d"]]);var H=window.document,N=window.Math,z=window.HTMLElement,D=window.XMLHttpRequest,U=function(e,o){for(var r=0,a=e.length;r<a;r++)o(e[r])},K=function(e){return function(o,r,a){var i=e.createElement(o);if(r!=null)for(var n in r){var t=r[n];t!=null&&(i[n]!=null?i[n]=t:i.setAttribute(n,t))}return a!=null&&U(a,function(c){i.appendChild(typeof c=="string"?e.createTextNode(c):c)}),i}},j=K(H),he=function(e){var o;return function(){o||(o=1,e.apply(this,arguments))}},V=function(e,o){return{}.hasOwnProperty.call(e,o)},I=function(e){return(""+e).toLowerCase()},me="github-buttons",be="2.33.1",we="https://"+("unpkg.com/"+me+"@"+be+"/dist")+"/buttons.html",_="github.com",ke="https://api."+_,ee=D&&"prototype"in D&&"withCredentials"in D.prototype,_e=ee&&z&&"attachShadow"in z.prototype&&!("prototype"in z.prototype.attachShadow),y=function(e,o,r){e.addEventListener?e.addEventListener(o,r,!1):e.attachEvent("on"+o,r)},P=function(e,o,r){e.removeEventListener?e.removeEventListener(o,r,!1):e.detachEvent("on"+o,r)},ye=function(e,o,r){var a=function(){return P(e,o,a),r.apply(this,arguments)};y(e,o,a)},xe=function(e,o,r){if(e.readyState!=null){var a="readystatechange",i=function(){if(o.test(e.readyState))return P(e,a,i),r.apply(this,arguments)};y(e,a,i)}},Ae=function(e){var o={href:e.href,title:e.title,"aria-label":e.getAttribute("aria-label")};return U(["icon","color-scheme","text","size","show-count"],function(r){var a="data-"+r;o[a]=e.getAttribute(a)}),o["data-text"]==null&&(o["data-text"]=e.textContent||e.innerText),o},Me="body{margin:0}a{text-decoration:none;outline:0}.widget{display:inline-block;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;font-size:0;line-height:0;white-space:nowrap}.btn,.social-count{position:relative;display:inline-block;display:inline-flex;height:14px;padding:2px 5px;font-size:11px;font-weight:600;line-height:14px;vertical-align:bottom;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;background-repeat:repeat-x;background-position:-1px -1px;background-size:110% 110%;border:1px solid}.btn{border-radius:.25em}.btn:not(:last-child){border-radius:.25em 0 0 .25em}.social-count{border-left:0;border-radius:0 .25em .25em 0}.widget-lg .btn,.widget-lg .social-count{height:16px;padding:5px 10px;font-size:12px;line-height:16px}.octicon{display:inline-block;vertical-align:text-top;fill:currentColor;overflow:visible}",Ce=`.btn:focus-visible,.social-count:focus-visible{outline:2px solid #0969da;outline-offset:-2px}.btn{color:#25292e;background-color:#ebf0f4;border-color:#d1d9e0;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'%3e%3clinearGradient id='o' x2='0' y2='1'%3e%3cstop stop-color='%23f6f8fa'/%3e%3cstop offset='90%25' stop-color='%23ebf0f4'/%3e%3c/linearGradient%3e%3crect width='100%25' height='100%25' fill='url(%23o)'/%3e%3c/svg%3e");background-image:-moz-linear-gradient(top, #f6f8fa, #ebf0f4 90%);background-image:linear-gradient(180deg, #f6f8fa, #ebf0f4 90%);filter:progid:DXImageTransform.Microsoft.Gradient(startColorstr='#FFF6F8FA', endColorstr='#FFEAEFF3')}:root .btn{filter:none}.btn:hover,.btn:focus{background-color:#e5eaee;background-position:0 -0.5em;border-color:#d1d9e0;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'%3e%3clinearGradient id='o' x2='0' y2='1'%3e%3cstop stop-color='%23eff2f5'/%3e%3cstop offset='90%25' stop-color='%23e5eaee'/%3e%3c/linearGradient%3e%3crect width='100%25' height='100%25' fill='url(%23o)'/%3e%3c/svg%3e");background-image:-moz-linear-gradient(top, #eff2f5, #e5eaee 90%);background-image:linear-gradient(180deg, #eff2f5, #e5eaee 90%);filter:progid:DXImageTransform.Microsoft.Gradient(startColorstr='#FFEFF2F5', endColorstr='#FFE4E9ED')}:root .btn:hover,:root .btn:focus{filter:none}.btn:active{background-color:#e6eaef;border-color:#d1d9e0;background-image:none;filter:none}.social-count{color:#25292e;background-color:#fff;border-color:#d1d9e0}.social-count:hover,.social-count:focus{color:#0969da}.octicon-heart{color:#bf3989}`,Ee=".btn:focus-visible,.social-count:focus-visible{outline:2px solid #0349b4;outline-offset:-2px}.btn{color:#25292e;background-color:#e0e6eb;border-color:#454c54;background-image:none;filter:non
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConfigurationDetailView-BQJ4umpf.js` (renamed, +1/-1)
-```diff
-@@ -1 +1 @@
--import{d as _,o as f,l as C,w as t,b as n,e as x,k as h,v as b,j as w,r as o}from"./index-CojWqsI3.js";const y=_({__name:"ConfigurationDetailView",setup(R){return(V,r)=>{const i=o("RouteTitle"),s=o("XCodeBlock"),d=o("DataLoader"),l=o("XCard"),u=o("AppView"),p=o("RouteView");return f(),C(p,{name:"configuration-view",params:{codeSearch:"",codeFilter:!1,codeRegExp:!1}},{default:t(({route:e,t:c,uri:m})=>[n(u,{breadcrumbs:[{to:{name:"configuration-view"},text:c("configuration.routes.item.breadcrumbs")}]},{title:t(()=>[w("h1",null,[n(i,{title:c("configuration.routes.item.title")},null,8,["title"])])]),default:t(()=>[r[0]||(r[0]=x()),n(l,null,{default:t(()=>[n(d,{src:m(h(b),"/config",{})},{default:t(({data:[g]})=>[n(s,{"data-testid":"code-block-configuration",language:"json",code:JSON.stringify(g,null,2),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:a=>e.update({codeSearch:a}),onFilterModeChange:a=>e.update({codeFilter:a}),onRegExpModeChange:a=>e.update({codeRegExp:a})},null,8,["code","query","is-filter-mode","is-reg-exp-mode","onQueryChange","onFilterModeChange","onRegExpModeChange"])]),_:2},1032,["src"])]),_:2},1024)]),_:2},1032,["breadcrumbs"])]),_:1})}}});export{y as default};
-+import{d as _,o as f,l as C,w as t,b as n,e as x,k as h,v as b,j as w,r as o}from"./index-DDZa3A1Z.js";const y=_({__name:"ConfigurationDetailView",setup(R){return(V,r)=>{const i=o("RouteTitle"),s=o("XCodeBlock"),d=o("DataLoader"),l=o("XCard"),u=o("AppView"),p=o("RouteView");return f(),C(p,{name:"configuration-view",params:{codeSearch:"",codeFilter:!1,codeRegExp:!1}},{default:t(({route:e,t:c,uri:m})=>[n(u,{breadcrumbs:[{to:{name:"configuration-view"},text:c("configuration.routes.item.breadcrumbs")}]},{title:t(()=>[w("h1",null,[n(i,{title:c("configuration.routes.item.title")},null,8,["title"])])]),default:t(()=>[r[0]||(r[0]=x()),n(l,null,{default:t(()=>[n(d,{src:m(h(b),"/config",{})},{default:t(({data:[g]})=>[n(s,{"data-testid":"code-block-configuration",language:"json",code:JSON.stringify(g,null,2),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:a=>e.update({codeSearch:a}),onFilterModeChange:a=>e.update({codeFilter:a}),onRegExpModeChange:a=>e.update({codeRegExp:a})},null,8,["code","query","is-filter-mode","is-reg-exp-mode","onQueryChange","onFilterModeChange","onRegExpModeChange"])]),_:2},1032,["src"])]),_:2},1024)]),_:2},1032,["breadcrumbs"])]),_:1})}}});export{y as default};
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionInboundSummaryClustersView-BbAcjxd_.js` (renamed, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import{d as T,r as o,o as i,l,w as t,b as s,e as m,k as V,P as E,c as F,I as N,J as v}from"./index-CojWqsI3.js";const D=T({__name:"ConnectionInboundSummaryClustersView",props:{routeName:{},data:{},overview:{}},setup(u){const n=u;return(B,r)=>{const _=o("RouteTitle"),f=o("XAction"),g=o("XCodeBlock"),y=o("DataCollection"),d=o("DataLoader"),C=o("AppView"),x=o("RouteView");return i(),l(x,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:n.routeName},{default:t(({route:e,uri:h})=>[s(_,{render:!1,title:"Clusters"}),r[1]||(r[1]=m()),s(C,null,{default:t(()=>[s(d,{data:[n.overview]},{default:t(({data:[R]})=>[s(d,{src:h(V(E),"/connections/clusters/for/:proxyType/:name/:mesh",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:R.id,mesh:e.params.mesh||"*"})},{default:t(({data:[k],refresh:w})=>[(i(!0),F(N,null,v(["stat_prefix"in n.data?n.data.stat_prefix:("clusterName"in n.data?n.data.clusterName:e.params.connection).replace("_",":")],c=>(i(),l(y,{key:typeof c,items:k.split(`
-+import{d as T,r as o,o as i,l,w as t,b as s,e as m,k as V,P as E,c as F,I as N,J as v}from"./index-DDZa3A1Z.js";const D=T({__name:"ConnectionInboundSummaryClustersView",props:{routeName:{},data:{},overview:{}},setup(u){const n=u;return(B,r)=>{const _=o("RouteTitle"),f=o("XAction"),g=o("XCodeBlock"),y=o("DataCollection"),d=o("DataLoader"),C=o("AppView"),x=o("RouteView");return i(),l(x,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:n.routeName},{default:t(({route:e,uri:h})=>[s(_,{render:!1,title:"Clusters"}),r[1]||(r[1]=m()),s(C,null,{default:t(()=>[s(d,{data:[n.overview]},{default:t(({data:[R]})=>[s(d,{src:h(V(E),"/connections/clusters/for/:proxyType/:name/:mesh",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:R.id,mesh:e.params.mesh||"*"})},{default:t(({data:[k],refresh:w})=>[(i(!0),F(N,null,v(["stat_prefix"in n.data?n.data.stat_prefix:("clusterName"in n.data?n.data.clusterName:e.params.connection).replace("_",":")],c=>(i(),l(y,{key:typeof c,items:k.split(`
- `),predicate:p=>p.startsWith(`${c}`)},{default:t(({items:p})=>[s(g,{language:"json",code:p.map(a=>a.replace(`${c}::`,"")).join(`
- `),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:a=>e.update({codeSearch:a}),onFilterModeChange:a=>e.update({codeFilter:a}),onRegExpModeChange:a=>e.update({codeRegExp:a})},{"primary-actions":t(()=>[s(f,{action:"refresh",appearance:"primary",onClick:w},{default:t(()=>[...r[0]||(r[0]=[m(`
-                     Refresh
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionInboundSummaryStatsView-C_F-BYlA.js` (renamed, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import{d as R,r as o,o as $,l as C,w as r,b as n,e as p,k as A,P as w,aa as k}from"./index-CojWqsI3.js";const V=R({__name:"ConnectionInboundSummaryStatsView",props:{data:{},networking:{},routeName:{},overview:{}},setup(i){const a=i,e=k(()=>({...a.data,proxyResourceName:"stat_prefix"in a.data?a.data.stat_prefix:"",listenerAddress:"listenerAddress"in a.data?a.data.listenerAddress:"",clusterName:"clusterName"in a.data?a.data.clusterName:"",port:"port"in a.data?a.data.port.toString():"",servicePort:"servicePort"in a.data?a.data.servicePort:"",name:"name"in a.data?a.data.name:""}));return(S,l)=>{const u=o("RouteTitle"),m=o("XAction"),v=o("XCodeBlock"),g=o("DataCollection"),d=o("DataLoader"),x=o("AppView"),_=o("RouteView");return $(),C(_,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,mesh:"",proxy:"",proxyType:"",connection:""},name:a.routeName},{default:r(({route:t,uri:y})=>[n(u,{render:!1,title:"Stats"}),l[1]||(l[1]=p()),n(x,null,{default:r(()=>[n(d,{data:[a.overview]},{default:r(({data:[h]})=>[n(d,{src:y(A(w),"/connections/stats/for/:proxyType/:name/:mesh/:socketAddress",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[t.params.proxyType]??"dataplane",name:h.id,mesh:t.params.mesh||"*",socketAddress:a.networking.inboundAddress})},{default:r(({data:[f],refresh:N})=>[n(g,{items:f.raw.split(`
-+import{d as R,r as o,o as $,l as C,w as r,b as n,e as p,k as A,P as w,aa as k}from"./index-DDZa3A1Z.js";const V=R({__name:"ConnectionInboundSummaryStatsView",props:{data:{},networking:{},routeName:{},overview:{}},setup(i){const a=i,e=k(()=>({...a.data,proxyResourceName:"stat_prefix"in a.data?a.data.stat_prefix:"",listenerAddress:"listenerAddress"in a.data?a.data.listenerAddress:"",clusterName:"clusterName"in a.data?a.data.clusterName:"",port:"port"in a.data?a.data.port.toString():"",servicePort:"servicePort"in a.data?a.data.servicePort:"",name:"name"in a.data?a.data.name:""}));return(S,l)=>{const u=o("RouteTitle"),m=o("XAction"),v=o("XCodeBlock"),g=o("DataCollection"),d=o("DataLoader"),x=o("AppView"),_=o("RouteView");return $(),C(_,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,mesh:"",proxy:"",proxyType:"",connection:""},name:a.routeName},{default:r(({route:t,uri:y})=>[n(u,{render:!1,title:"Stats"}),l[1]||(l[1]=p()),n(x,null,{default:r(()=>[n(d,{data:[a.overview]},{default:r(({data:[h]})=>[n(d,{src:y(A(w),"/connections/stats/for/:proxyType/:name/:mesh/:socketAddress",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[t.params.proxyType]??"dataplane",name:h.id,mesh:t.params.mesh||"*",socketAddress:a.networking.inboundAddress})},{default:r(({data:[f],refresh:N})=>[n(g,{items:f.raw.split(`
- `),predicate:c=>[`listener.${e.value.listenerAddress?.length>0?e.value.listenerAddress:t.params.connection}`,`cluster.${e.value.name}.`,`cluster.${e.value.clusterName}.`,`http.${e.value.name}.`,`http.${e.value.clusterName}.`,`tcp.${e.value.name}.`,`cluster.${e.value.proxyResourceName}.`,`listener.${e.value.proxyResourceName}`,`cluster.${e.value.proxyResourceName}.`,`http.${e.value.proxyResourceName}.`,`http.${e.value.proxyResourceName}.`,`tcp.${e.value.proxyResourceName}.`].some(s=>c.startsWith(s))&&(!c.includes(".rds.")||c.includes(`_${e.value.port}`)||c.includes(`${e.value.servicePort}`))},{default:r(({items:c})=>[n(v,{language:"json",code:c.map(s=>s.replace(`${e.value.listenerAddress?.length>0?e.value.listenerAddress:e.value.proxyResourceName.length?e.value.proxyResourceName:t.params.connection}.`,"").replace(e.value.name.length?`${e.value.name}.`:"","").replace(e.value.clusterName.length?`${e.value.clusterName}.`:"","")).join(`
- `),"is-searchable":"",query:t.params.codeSearch,"is-filter-mode":t.params.codeFilter,"is-reg-exp-mode":t.params.codeRegExp,onQueryChange:s=>t.update({codeSearch:s}),onFilterModeChange:s=>t.update({codeFilter:s}),onRegExpModeChange:s=>t.update({codeRegExp:s})},{"primary-actions":r(()=>[n(m,{action:"refresh",appearance:"primary",onClick:N},{default:r(()=>[...l[0]||(l[0]=[p(`
-                   Refresh
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionInboundSummaryView-Df9hJRJT.js` (renamed, +1/-1)
-```diff
-@@ -1,2 +1,2 @@
--import{d as C,r as n,o as l,l as m,w as t,b as s,e as c,K as X,J as x,t as d,x as b,j as B,m as N}from"./index-CojWqsI3.js";const T=C({__name:"ConnectionInboundSummaryView",props:{data:{},overview:{},networking:{},routeName:{}},setup(u){const r=u;return($,o)=>{const _=n("XBadge"),w=n("XLayout"),v=n("XAction"),f=n("XTabs"),y=n("RouterView"),g=n("AppView"),V=n("DataCollection"),k=n("RouteView");return l(),m(k,{name:r.routeName,params:{inactive:Boolean,proxyType:"",connection:""}},{default:t(({route:a,t:p})=>[s(V,{items:r.data,predicate:r.networking.type==="gateway"?e=>!0:a.params.proxyType===""?e=>`${e.name}`===a.params.connection:e=>`${e.socketAddress.replace(":","_")}`===a.params.connection,find:!0},{default:t(({items:e})=>[s(g,null,{title:t(()=>[s(w,{variant:"y-stack",size:"small"},{default:t(()=>[B("h2",null,`
-+import{d as C,r as n,o as l,l as m,w as t,b as s,e as c,K as X,J as x,t as d,x as b,j as B,m as N}from"./index-DDZa3A1Z.js";const T=C({__name:"ConnectionInboundSummaryView",props:{data:{},overview:{},networking:{},routeName:{}},setup(u){const r=u;return($,o)=>{const _=n("XBadge"),w=n("XLayout"),v=n("XAction"),f=n("XTabs"),y=n("RouterView"),g=n("AppView"),V=n("DataCollection"),k=n("RouteView");return l(),m(k,{name:r.routeName,params:{inactive:Boolean,proxyType:"",connection:""}},{default:t(({route:a,t:p})=>[s(V,{items:r.data,predicate:r.networking.type==="gateway"?e=>!0:a.params.proxyType===""?e=>`${e.name}`===a.params.connection:e=>`${e.socketAddress.replace(":","_")}`===a.params.connection,find:!0},{default:t(({items:e})=>[s(g,null,{title:t(()=>[s(w,{variant:"y-stack",size:"small"},{default:t(()=>[B("h2",null,`
-               Inbound `+d(a.params.connection.replace("localhost","").replace("_",":")),1),o[0]||(o[0]=c()),e[0]?.state?(l(),m(_,{key:0,appearance:p(`common.status.appearance.${e[0].state}`,void 0,{defaultMessage:"neutral"})},{default:t(()=>[c(d(p(`http.api.value.${e[0].state}`)),1)]),_:2},1032,["appearance"])):N("",!0)]),_:2},1024)]),default:t(()=>[o[1]||(o[1]=c()),s(f,{selected:a.child()?.name},X({_:2},[x(a.children,({name:i})=>({name:`${i}-tab`,fn:t(()=>[s(v,{to:{name:i,query:{inactive:a.params.inactive}}},{default:t(()=>[c(d(p(`connections.routes.item.navigation.${i.split("-")[5]}`)),1)]),_:2},1032,["to"])])}))]),1032,["selected"]),o[2]||(o[2]=c()),s(y,null,{default:t(i=>[(l(),m(b(i.Component),{data:e[0],overview:r.overview,networking:r.networking},null,8,["data","overview","networking"]))]),_:2},1024)]),_:2},1024)]),_:2},1032,["items","predicate"])]),_:1},8,["name"])}}});export{T as default};
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionInboundSummaryXdsConfigView-bK5JzffQ.js` (renamed, +1/-1)
-```diff
-@@ -1 +1 @@
--import{d as w,r as o,o as R,l as k,w as a,b as n,e as d,k as p,P as T,Y as V,t as b}from"./index-CojWqsI3.js";const E=w({__name:"ConnectionInboundSummaryXdsConfigView",props:{data:{},routeName:{},overview:{}},setup(m){const t=m;return(v,r)=>{const l=o("RouteTitle"),u=o("XAction"),_=o("XCodeBlock"),i=o("DataLoader"),g=o("AppView"),f=o("RouteView");return R(),k(f,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:t.routeName},{default:a(({t:c,route:e,uri:x})=>[n(l,{render:!1,title:c("connections.routes.item.navigation.xds")},null,8,["title"]),r[0]||(r[0]=d()),n(g,null,{default:a(()=>[n(i,{data:[t.overview]},{default:a(({data:[y]})=>[n(i,{src:x(p(T),"/connections/xds/for/:proxyType/:name/:mesh/inbound/:inbound",{mesh:e.params.mesh||"*",name:y.id,inbound:"stat_prefix"in t.data?t.data.stat_prefix:`${t.data.port}`,proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane"})},{default:a(({data:[h],refresh:C})=>[n(_,{language:"yaml",code:p(V).stringify(h),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:s=>e.update({codeSearch:s}),onFilterModeChange:s=>e.update({codeFilter:s}),onRegExpModeChange:s=>e.update({codeRegExp:s})},{"primary-actions":a(()=>[n(u,{action:"refresh",appearance:"primary",onClick:C},{default:a(()=>[d(b(c("common.refresh")),1)]),_:2},1032,["onClick"])]),_:2},1032,["code","query","is-filter-mode","is-reg-exp-mode","onQueryChange","onFilterModeChange","onRegExpModeChange"])]),_:2},1032,["src"])]),_:2},1032,["data"])]),_:2},1024)]),_:1},8,["name"])}}});export{E as default};
-+import{d as w,r as o,o as R,l as k,w as a,b as n,e as d,k as p,P as T,Y as V,t as b}from"./index-DDZa3A1Z.js";const E=w({__name:"ConnectionInboundSummaryXdsConfigView",props:{data:{},routeName:{},overview:{}},setup(m){const t=m;return(v,r)=>{const l=o("RouteTitle"),u=o("XAction"),_=o("XCodeBlock"),i=o("DataLoader"),g=o("AppView"),f=o("RouteView");return R(),k(f,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:t.routeName},{default:a(({t:c,route:e,uri:x})=>[n(l,{render:!1,title:c("connections.routes.item.navigation.xds")},null,8,["title"]),r[0]||(r[0]=d()),n(g,null,{default:a(()=>[n(i,{data:[t.overview]},{default:a(({data:[y]})=>[n(i,{src:x(p(T),"/connections/xds/for/:proxyType/:name/:mesh/inbound/:inbound",{mesh:e.params.mesh||"*",name:y.id,inbound:"stat_prefix"in t.data?t.data.stat_prefix:`${t.data.port}`,proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane"})},{default:a(({data:[h],refresh:C})=>[n(_,{language:"yaml",code:p(V).stringify(h),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:s=>e.update({codeSearch:s}),onFilterModeChange:s=>e.update({codeFilter:s}),onRegExpModeChange:s=>e.update({codeRegExp:s})},{"primary-actions":a(()=>[n(u,{action:"refresh",appearance:"primary",onClick:C},{default:a(()=>[d(b(c("common.refresh")),1)]),_:2},1032,["onClick"])]),_:2},1032,["code","query","is-filter-mode","is-reg-exp-mode","onQueryChange","onFilterModeChange","onRegExpModeChange"])]),_:2},1032,["src"])]),_:2},1032,["data"])]),_:2},1024)]),_:1},8,["name"])}}});export{E as default};
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionOutboundSummaryClustersView-Bs7wjpHG.js` (renamed, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import{d as T,r as a,o as p,l,w as n,b as t,e as m,k as V,P as E,c as F,I as v,J as B}from"./index-CojWqsI3.js";const M=T({__name:"ConnectionOutboundSummaryClustersView",props:{routeName:{},overview:{}},setup(u){const i=u;return(A,s)=>{const _=a("RouteTitle"),g=a("XAction"),f=a("XCodeBlock"),y=a("DataCollection"),d=a("DataLoader"),C=a("AppView"),h=a("RouteView");return p(),l(h,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:i.routeName},{default:n(({route:e,uri:x})=>[t(_,{render:!1,title:"Clusters"}),s[1]||(s[1]=m()),t(C,null,{default:n(()=>[t(d,{data:[i.overview]},{default:n(({data:[R]})=>[t(d,{src:x(V(E),"/connections/clusters/for/:proxyType/:name/:mesh",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:R.id,mesh:e.params.mesh||"*"})},{default:n(({data:[k],refresh:w})=>[(p(!0),F(v,null,B([e.params.connection],r=>(p(),l(y,{key:typeof r,items:k.split(`
-+import{d as T,r as a,o as p,l,w as n,b as t,e as m,k as V,P as E,c as F,I as v,J as B}from"./index-DDZa3A1Z.js";const M=T({__name:"ConnectionOutboundSummaryClustersView",props:{routeName:{},overview:{}},setup(u){const i=u;return(A,s)=>{const _=a("RouteTitle"),g=a("XAction"),f=a("XCodeBlock"),y=a("DataCollection"),d=a("DataLoader"),C=a("AppView"),h=a("RouteView");return p(),l(h,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:i.routeName},{default:n(({route:e,uri:x})=>[t(_,{render:!1,title:"Clusters"}),s[1]||(s[1]=m()),t(C,null,{default:n(()=>[t(d,{data:[i.overview]},{default:n(({data:[R]})=>[t(d,{src:x(V(E),"/connections/clusters/for/:proxyType/:name/:mesh",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:R.id,mesh:e.params.mesh||"*"})},{default:n(({data:[k],refresh:w})=>[(p(!0),F(v,null,B([e.params.connection],r=>(p(),l(y,{key:typeof r,items:k.split(`
- `),predicate:c=>c.startsWith(`${r}::`)},{default:n(({items:c})=>[t(f,{language:"json",code:c.map(o=>o.replace(`${r}::`,"")).join(`
- `),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:o=>e.update({codeSearch:o}),onFilterModeChange:o=>e.update({codeFilter:o}),onRegExpModeChange:o=>e.update({codeRegExp:o})},{"primary-actions":n(()=>[t(g,{action:"refresh",appearance:"primary",onClick:w},{default:n(()=>[...s[0]||(s[0]=[m(`
-                     Refresh
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionOutboundSummaryStatsView-cp685jlW.js` (renamed, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import{d as w,r as a,o as k,l as R,w as n,b as t,e as d,k as A,P as T}from"./index-CojWqsI3.js";const v=w({__name:"ConnectionOutboundSummaryStatsView",props:{networking:{},routeName:{},overview:{}},setup(i){const r=i;return(V,s)=>{const m=a("RouteTitle"),l=a("XAction"),u=a("XCodeBlock"),_=a("DataCollection"),p=a("DataLoader"),g=a("AppView"),f=a("RouteView");return k(),R(f,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,mesh:"",proxy:"",proxyType:"",connection:""},name:r.routeName},{default:n(({route:e,uri:x})=>[t(m,{render:!1,title:"Stats"}),s[1]||(s[1]=d()),t(g,null,{default:n(()=>[t(p,{data:[r.overview]},{default:n(({data:[y]})=>[t(p,{src:x(A(T),"/connections/stats/for/:proxyType/:name/:mesh/:socketAddress",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:y.id,mesh:e.params.mesh||"*",socketAddress:r.networking.inboundAddress})},{default:n(({data:[C],refresh:h})=>[t(_,{items:C.raw.split(`
-+import{d as w,r as a,o as k,l as R,w as n,b as t,e as d,k as A,P as T}from"./index-DDZa3A1Z.js";const v=w({__name:"ConnectionOutboundSummaryStatsView",props:{networking:{},routeName:{},overview:{}},setup(i){const r=i;return(V,s)=>{const m=a("RouteTitle"),l=a("XAction"),u=a("XCodeBlock"),_=a("DataCollection"),p=a("DataLoader"),g=a("AppView"),f=a("RouteView");return k(),R(f,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,mesh:"",proxy:"",proxyType:"",connection:""},name:r.routeName},{default:n(({route:e,uri:x})=>[t(m,{render:!1,title:"Stats"}),s[1]||(s[1]=d()),t(g,null,{default:n(()=>[t(p,{data:[r.overview]},{default:n(({data:[y]})=>[t(p,{src:x(A(T),"/connections/stats/for/:proxyType/:name/:mesh/:socketAddress",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:y.id,mesh:e.params.mesh||"*",socketAddress:r.networking.inboundAddress})},{default:n(({data:[C],refresh:h})=>[t(_,{items:C.raw.split(`
- `),predicate:c=>c.includes(`.${e.params.connection}.`)},{default:n(({items:c})=>[t(u,{language:"json",code:c.map(o=>o.replace(`${e.params.connection}.`,"")).join(`
- `),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:o=>e.update({codeSearch:o}),onFilterModeChange:o=>e.update({codeFilter:o}),onRegExpModeChange:o=>e.update({codeRegExp:o})},{"primary-actions":n(()=>[t(l,{action:"refresh",appearance:"primary",onClick:h},{default:n(()=>[...s[0]||(s[0]=[d(`
-                   Refresh
++// Validate rejects a mode other than empty and "strict".
++func (m FedRAMPCipherMode) Validate() error {
++	switch m {
++	case FedRAMPCipherModeOff, FedRAMPCipherModeStrict:
++		return nil
++	default:
++		return errors.Errorf("must be either %q or %q, got %q",
++			FedRAMPCipherModeStrict, FedRAMPCipherModeOff, m)
++	}
++}
++
+ func DefaultGeneralConfig() *GeneralConfig {
+ 	return &GeneralConfig{
+ 		DNSCacheTTL:                            config_types.Duration{Duration: 10 * time.Second},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19589** (2026-12-14): ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror (@lobkovilya)
-- **PR #19588** (2026-12-14): chore(lint): fix golangci-lint 2.16.0 findings (@lukidzi)
-- **PR #19587** (2026-12-14): ci(e2e): pull Docker Hub images through an optional registry mirror (backport of #19550, #19584) (@lobkovilya)
-- **PR #19586** (2026-12-14): ci(e2e): pull Docker Hub images through an optional registry mirror (backport of #19550, #19584) (@lobkovilya)
-- **PR #19585** (2026-12-14): ci(e2e): pull Docker Hub images through an optional registry mirror (backport of #19550, #19584) (@lobkovilya)
-- **PR #19584** (2026-12-14): ci(e2e): support a Docker Hub mirror role in another account (@lobkovilya)
+- **PR #19607** (2026-12-18): feat(config): enforce approved TLS cipher suites (@slonka)
+- **PR #19605** (2026-12-18): feat(fedramp): gate the cipher suites on config (@slonka)
+- **PR #19604** (2026-12-17): feat(tls): pin TLS 1.3 and FedRAMP mTLS suites - revert (@slonka)
+- **PR #19603** (2026-12-17): docs(agents): upgrade notes ship to master (@slonka)
+- **PR #19601** (2026-12-17): chore(mise): drop removed ubi backend (@lukidzi)
+- **PR #19600** (2026-12-17): chore(mise): drop removed ubi backend (@lukidzi)
 
 ---
 
@@ -1563,31 +1505,37 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror
+## X. config): enforce approved TLS cipher suites
 
 **RULE**:
-When implementing operations in `test/framework/utils/utils.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `UPGRADE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `db4c9379`: ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e40278b7`: config): enforce approved TLS cipher suites. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/framework/utils/utils.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `UPGRADE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	image = strings.TrimPrefix(image, "docker.io/")
+### `general.tlsCipherMode` restricts TLS cipher suites
+Setting `general.tlsCipherMode` (`KUMA_GENERAL_TLS_CIPHER_MODE`) to `strict` makes the approved suites the default on every mesh mTLS connection and every control plane server, and rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
+The approved suites come from `general.tlsApprovedCipherSuites` (`KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES`), which defaults to the four ECDHE AES-GCM suites the FedRAMP baseline approves, so an environment that needs another list, such as a FIPS subset, sets it in config.
+Set the mode on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+### `general.fedramp` restricts TLS cipher suites
+Setting `general.fedramp` (`KUMA_GENERAL_FEDRAMP`) to `strict` makes the four FedRAMP ECDHE AES-GCM suites the default on every mesh mTLS connection and every control plane server.
+Set it on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
+It also rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `db4c9379` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e40278b7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

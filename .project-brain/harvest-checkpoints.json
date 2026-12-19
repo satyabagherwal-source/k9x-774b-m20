@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T05:52:38.986Z",
+  "last_updated": "2026-12-19T06:04:49.015Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -905,14 +905,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
-      "content_hash": "aea9c0c1d631a512e3b7c216704086a3b8db77d3cd94f2b2b73ac05ebfa0e97f",
-      "verified_at": "2026-12-13T18:11:35.089Z",
+      "content_hash": "b866c3965f229095d736316094d145f659e486892c41fcbae7a4209e39e6b562",
+      "verified_at": "2026-12-19T06:04:32.949Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T18:11:35.089Z"
+      "last_updated": "2026-12-19T06:04:32.949Z"
     },
     "google/electra-base-discriminator": {
       "repository": "google/electra-base-discriminator",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "fbd94e0832a750d66d6a9fd59644d7e1ee42c92a0cdad64212bb8eaee7d48f67",
-      "verified_at": "2026-12-19T02:30:27.323Z",
+      "content_hash": "5d8462e35959f01203627d119a096f36bf7a627b512bf22e87e77d07f52cfa1a",
+      "verified_at": "2026-12-19T06:04:49.014Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T02:30:27.323Z"
+      "last_updated": "2026-12-19T06:04:49.014Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5121,14 +5121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kumahq-kuma",
-      "content_hash": "03e61fa60ba8aa62e94d7e6df409c9df0f66c9bd3a3b87f4350ae06dbcdd3135",
-      "verified_at": "2026-12-18T02:55:22.211Z",
+      "content_hash": "0444205ba94d0b5813885da6b923a304075be80b96a83f5a351a9febf8f68b6f",
+      "verified_at": "2026-12-19T06:04:42.339Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T02:55:22.211Z"
+      "last_updated": "2026-12-19T06:04:42.339Z"
     },
     "cilium/cilium": {
       "repository": "cilium/cilium",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "2bca206d7d44cc4974731005f5d6eb60a69d9399e0207166e225008b156532d0",
-      "verified_at": "2026-12-18T06:20:15.377Z",
+      "content_hash": "6a09193461d4c0a2fd9e9f853c1f1345a1392e7ba573dce60b7c4b152f95afda",
+      "verified_at": "2026-12-19T06:04:47.829Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T06:20:15.377Z"
+      "last_updated": "2026-12-19T06:04:47.829Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "11e75316acabd9298ed3cdbd450dc731afe30f85768ea86e536915b8fb48bb76",
-      "verified_at": "2026-12-17T15:27:14.709Z",
+      "content_hash": "66cb40225bc92a1ae1cba10943a34f961fd12bdb9248c5bd46feeccf060ddb8e",
+      "verified_at": "2026-12-19T06:04:35.052Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T15:27:14.709Z"
+      "last_updated": "2026-12-19T06:04:35.052Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",

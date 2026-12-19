@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T05:52:53.050Z",
+  "last_updated": "2026-12-19T06:04:58.005Z",
   "total_records": 4424,
   "domains": {
     "A": {
@@ -10633,10 +10633,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "319aebc4a5e7c0f9a050e8ed80701eb6ecc9f34b7bf7602da9797dbe9ca183ce",
-      "created_at": "2026-12-18T06:20:16.271Z"
+      "content_hash": "db3ced189f23b32bbf3a3f7adef9a9b1971a33256f7f6ecd7ca1503caf7d5e8d",
+      "created_at": "2026-12-19T06:04:48.534Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -13005,8 +13005,8 @@
       "title": "Research & Knowledge Intelligence: google-bert/bert-base-uncased Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-research-knowledge-intelligence-google-bert-ber.md",
       "repository": "google-bert/bert-base-uncased",
-      "content_hash": "eb832ead6dd5832278efe644febc5292e7c87d17746f02b22f3df69cc338c82f",
-      "created_at": "2026-12-13T18:11:35.467Z"
+      "content_hash": "fcd51f8e569285f1798c05156cd4f50f1ed58178d42d773b9f713c084005816a",
+      "created_at": "2026-12-19T06:04:33.317Z"
     },
     "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants",
@@ -13074,8 +13074,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-bert-bert-base-uncased-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-learnings-research-knowledge-intelligence-hf-go.md",
       "repository": "hf-google-bert-bert-base-uncased-learnings",
-      "content_hash": "6847c45148d530dd0040ef0ba848f9147709faa1fa4d1df042077320e88d2a71",
-      "created_at": "2026-12-13T18:11:47.004Z"
+      "content_hash": "c5ae466add37868d27a862af412d41ba049ab0c3daa33f2522e00249d7a86f07",
+      "created_at": "2026-12-19T06:04:56.836Z"
     },
     "DOM-K-30566771": {
       "record_id": "DOM-K-30566771",
@@ -17503,8 +17503,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "97834511670d04c0d60c57cdb14a3d0015dc75fa1d2e108765c3e488d0edbb38",
-      "created_at": "2026-12-19T02:30:28.013Z"
+      "content_hash": "6d13b8d18de16f90734f154a473147001443036895501290f289f75d7fb3d4eb",
+      "created_at": "2026-12-19T06:04:49.678Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -26123,8 +26123,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "613572544d27e3f400a6ff1fcbeeef85f6c1bf1e6d26098a68f19dc3a1e8c3f6",
-      "created_at": "2026-12-17T15:27:15.561Z"
+      "content_hash": "79de2d3b18405a3f7614ea78682278009f1f0d18a7837dd9d7d24b6b95298318",
+      "created_at": "2026-12-19T06:04:35.740Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -26132,8 +26132,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "5f2cd8e2afcaf164cca1fd03183cd84b307a7a52261b2046f776e01dac1840ee",
-      "created_at": "2026-12-17T15:27:29.909Z"
+      "content_hash": "64dff2dcc0865b158053df7c5942ddb2c271e5643797acf6e7b5cf131ac29dda",
+      "created_at": "2026-12-19T06:04:55.885Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
@@ -43454,8 +43454,8 @@
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "repository": "kumahq/kuma",
-      "content_hash": "f092f19cd45b31805a71812bf3cae558ced4d7d3338778468b1063f18bde1189",
-      "created_at": "2026-12-18T02:55:22.657Z"
+      "content_hash": "3a25692b903c82229e853a10930d23fa503cf273f4bcad3a44be4a27e95b71c7",
+      "created_at": "2026-12-19T06:04:42.996Z"
     },
     "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants",
@@ -43463,8 +43463,8 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-learnings-architecture-intelligence-kumahq-kuma-learnings-core-invar.md",
       "repository": "kumahq-kuma-learnings",
-      "content_hash": "a3bd0296e2bcb3c8e729c9dfbf787c6d9176c3d028ae33b188d56acf724468a7",
-      "created_at": "2026-12-18T02:56:14.416Z"
+      "content_hash": "c82f90a06bbbce6fc5b35f6d3c527462d1126c8e5f05fd1c1401357a94a2440c",
+      "created_at": "2026-12-19T06:04:58.005Z"
     },
     "DOM-F-0B02F7F4": {
       "record_id": "DOM-F-0B02F7F4",

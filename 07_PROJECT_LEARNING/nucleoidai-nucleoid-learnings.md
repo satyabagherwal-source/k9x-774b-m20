@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `071be521`  
+> **Source Version**: `e3720bb2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T02:30:25.550Z  
+> **Timestamp**: 2026-12-19T06:04:48.012Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T02:30:25.545Z  
+> **Harvest Timestamp**: 2026-12-19T06:04:48.005Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1732,570 +1732,477 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `071be521` (2026-12-19)
-**Commit Message**: Draft NUC 235 Count Descriptions
-
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 19-Dec-2026. No stale Draft
-was found first; every allocated NUC on main has its outcome.
-- No NUC proposes it. NUC 176's counting quantifiers compare the
-  number of matching members with a bound but never give it, NUC 228's
-  plural description gives the list, and NUC 73's count query takes a
-  callback that cannot read enclosing binders, parameters or this.
-- No accepted test, case or record pins count NAME in COLLECTION: as
-  an error; every colon form fails to parse at the accepted revision
-  with SyntaxError("Unexpected keyword 'in'"). NUC 75 keeps count of xs
-  a syntax error and tests/noun_queries.rs keeps count out of the noun
-  queries; both stay.
-- Set aside, as earlier cycles did: an infix implies, since
-  r = a implies b parses as juxtaposed statements.
-
-Requested change: count NAME in COLLECTION: CONDITION gives the number
-of members of the collection whose condition holds, the members that
-(those NAME in COLLECTION: CONDITION) lists.
-- The collection and t
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
-```diff
-@@ -239,6 +239,7 @@ Created: 31-Jul-2026
- | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
- | [228](nuc-0228.md) | Plural Descriptions | Accepted |
- | [232](nuc-0232.md) | First and Last Descriptions | Accepted |
-+| [235](nuc-0235.md) | Count Descriptions | Draft |
- 
- ### Language compatibility
- 
-@@ -523,6 +524,7 @@ Created: 31-Jul-2026
- | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Accepted |
- | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Accepted |
- | [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
-+| [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Draft |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0235.md` (added, +96/-0)
-```diff
-@@ -0,0 +1,96 @@
-+# NUC 235 -- Count Descriptions
-+
-+```
-+NUC: 235
-+Title: Count Descriptions
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 19-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add the count description `count NAME in COLLECTION: CONDITION`, the
-+  number of members of the collection whose condition holds, beside
-+  [NUC 198](nuc-0198.md)'s definite description `the`,
-+  [NUC 228](nuc-0228.md)'s plural description `those` and
-+  [NUC 232](nuc-0232.md)'s `first` and `last`.
-+  - With `xs = [1, 5, 2, 7]`, `count v in xs: v > 4` is `2`, and it is `0`
-+    when no member meets the condition.
-+  - It counts the members that `(those NAME in COLLECTION: CONDITION)`
-+    lists, without building the list.
-+- The collection and the condition read as the other descriptions read
-+  them: lists and class populations, with the condition evaluated in place.
-+  So the condition reads function parameters, enclosing binders and
-+  `this`, which the callback of [NUC 73](nuc-0073.md)'s `count` query
-+  cannot read.
-+- Declarations and class-level rules that hold a count description are
-+  live, and `why` explains them: `busy = count w in Worker: w.hours > 40`
-+  rises when a worker with more than 40 hours is created, and
-+  `$Team.size = count w in Worker: w.team == $Team` keeps every team's size.
-+- No keyword or token kind is added. `count` stays an ordinary name and
-+  NUC 73's `count` query is unchanged; `count of xs` stays the syntax error
-+  that [NUC 75](nuc-0075.md) keeps, and `n = count v in xs`, without a
-+  colon, keeps its accepted parse. Only programs that fail to parse at the
-+  accepted revision change.
-+
-+## Motivation
-+
-+- A world model asks how many things stand in a relation: how many workers
-+  a team has, how many open orders a courier carries, how many readings
-+  exceed a threshold. Counting the solutions of a query is the basic
-+  aggregate of logic programming and of the query languages beside it.
-+- Accepted Nucleoid counts with NUC 73's `count` query and a callback,
-+  `Worker.count(w -> w.hours > 40)`, which spends a call, an arrow and a
-+  closing parenthesis around the condition. Every call starts from a fresh
-+  scope, so the callback cannot read:
-+  - an enclosing binder: `all t in Team: Worker.count(w -> w.team == t) > 0`
-+    raises `ReferenceError("t is not defined")`;
-+  - a function's parameter: after `def above(n) => xs.count(x -> x > n)`,
-+    `above(4)` raises `ReferenceError("n is not defined")`;
-+  - a method's receiver: `items.count(x -> x > self.limit)` in a method
-+    raises `ReferenceError("this is not defined")`.
-+- NUC 228's plural description reads all three in place, but counts only
-+  through a list and its length: `(those w in Worker: w.team == t).length`
-+  builds the list of members to read one number from it, and spends
-+  parentheses, a dot and `length` around the description. NUC 176's
-+  counting quantifiers compare the number with a bound but never give it.
-+- A count description gives the number directly, in the form that the
-+  other descriptions read: `count w in Worker: w.team == t`.
-+- **Prior art.** The following is cited from memory and was not fetched
-+  for this allocation.
-+  - Prolog's `aggregate_all(count, Goal, Count)` counts the solutions of a
-+    goal, and Datalog engines add count aggregates over rule bodies.
-+  - Alloy writes the cardinality of a set comprehension as
-+    `#{x: S | p}`, and TLA+ as `Cardinality({x \in S : p})`.
-+  - SQL counts with `SELECT COUNT(*) FROM t WHERE p`, C#'s LINQ with
-+    `Count(predicate)` and Kotlin with `count { predicate }`.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
-
----
-
-### Incident Patch 2: `c63276f5` (2026-12-19)
-**Commit Message**: NUC 234 Python-Style True and False
+### Incident Patch 1: `e3720bb2` (2026-12-19)
+**Commit Message**: NUC 235 Count Descriptions
 
 Accepted under the automatic acceptance rule, in a continuous
 /nuc-proposal cycle: every hard criterion passes, every policy check
 passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Language compatibility,
-drawn uniformly; its token comparison is skipped entirely, which is not
-a failed policy check.
+Neither ARC- nor user-requested. Category: Reasoning enhancement, drawn
+uniformly.
 
-The change: Python's True and False read as the booleans where nothing
-binds the names.
-- A value read of True gives true, and of False false, exactly where
-  the accepted runtime raised ReferenceError("True is not defined") or
-  ReferenceError("False is not defined"): after every binding of the
-  name and after the accepted deferred reads of a deleted or pending
-  name. The read records no dependency, so after x = True a later
-  True = 0 leaves x true.
-- Word positions keep the text, so x is True still stores "True" and
-  flag is True compares with the text; calls such as True() keep their
-  error.
-- Literal positions, parameter defaults, class and initializing
-  parameters and enum member values, take True and False as the
-  lowercase literals; signed forms keep their error.
-- No keywo
+The change: the count description count NAME in COLLECTION: CONDITION,
+the number of members of the collection whose condition holds, beside
+NUC 198's the, NUC 228's those and NUC 232's first and last.
+- With xs = [1, 5, 2, 7], count v in xs: v > 4 is 2, and it is 0 when
+  no member meets the condition. It counts the members that
+  (those v in xs: v > 4) lists, without building the list.
+- The collection and the condition read as the other descriptions read
+  them: lists and class populations, with the condition evaluated in
+  place, so it reads function parameters, enclosing binders and this,
+  which the callback of NUC 73's count query cannot. Every member is
+  tested and spends a step.
+- Declarations and class-level rules that hold one are live, and why
+  explains them; they render as (count v in xs:v>4).
+- The reading is a final parse run after NUC 232's ordinal run, tr
 
-**File**: `FEATURES.md` (modified, +27/-0)
+**File**: `FEATURES.md` (modified, +30/-0)
 ```diff
-@@ -2111,6 +2111,33 @@ assert([a.color, b.color], [null, "red"])
-   before. See the
-   [root contract](nucleoid.spec.md#any-and-all-class-references).
+@@ -3777,6 +3777,36 @@ Match.map(m -> m.home + "-" + m.away)
+   player listed before it, and each pair plays once. See the
+   [root contract](nucleoid.spec.md#indexed-repeat-loops).
  
-+## Python-style True and False
++## Count descriptions
 +
-+**True and False keep a feature switch's theme and features live**
++**Count descriptions tell how many players of every team are fit or hurt**
 +
 +```nuc
-+dark = False
-+beta = True
-+theme = "dark" if dark else "light"
-+features = ["search", "chat"].filter(name => beta)
-+assert([theme, features], ["light", ["search", "chat"]])
-+dark = True
-+beta = False
-+[theme, features]
-+# return: ["dark",[]]
++class Player
++class Team:
++    def fit() => count p in Player: p.team == this && !p.hurt
++    def hurt() => count p in Player: p.team == this && p.hurt
++red = Team()
++blue = Team()
++Player(team=red, hurt=false)
++bo = Player(team=red, hurt=true)
++assert: [red.fit(), red.hurt(), blue.fit()], [1, 1, 0]
++bo.hurt = false
++Player(team=blue, hurt=true)
++[red.fit(), red.hurt(), blue.hurt()]
++# return: [2,0,1]
 +```
 +
-+- [NUC 234](docs/nuc-0234.md) reads Python's `True` and `False` as the
-+  booleans `true` and `false`, as `None` already reads as `null`. They stay
-+  names, so a variable, parameter, class, enum or function named `True`
-+  keeps its reading, and only reads that raised
-+  `ReferenceError("True is not defined")` change.
-+- `theme` and `features` are declarations, so the flipped switches derive
-+  them again. Parameter defaults and enum member values take the two names
-+  as literals, as in `def toggle(flag = False)`, while `x is True` keeps
-+  the word `"True"`. See the
-+  [root contract](nucleoid.spec.md#python-style-true-and-false).
++- [NUC 235](docs/nuc-0235.md) adds the count description
++  `count NAME in COLLECTION: CONDITION`, the number of members of the
++  collection that meet the condition, or `0` when no member does.
++- `fit` and `hurt` count the players of their own team. The conditions read
++  the method's `this` in place, which a callback cannot:
++  `Player.count(p -> p.team == this && p.hurt)` there raises
++  `ReferenceError("this is not defined")`. Once `bo` recovers, `red` has two
++  fit players and none hurt, and a new hurt player counts for `blue`. See
++  the [root contract](nucleoid.spec.md#count-descriptions).
 +
- ## List and population sorting by key
+ ## List and population repetition
  
- **Sorting by key keeps a live agenda while the list keeps its order**
+ **Repeat keeps a training plan live across its weeks**
 ```
 
-**File**: `dataset/nucleoid.synth.234.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.235.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-234-0001","description":"Python's True and False read as the booleans true and false","code":"x = True\ny = False\n[x, y, typeof x]","return":"[true,false,\"boolean\"]"}
-+{"id":"synth-234-0002","description":"A Python-style function returns True or False from a conditional expression","code":"def is_even(n):\n    return True if n % 2 == 0 else False\n[is_even(4), is_even(7)]","return":"[true,false]"}
-+{"id":"synth-234-0003","description":"A while loop runs until its flag becomes False","code":"count = 0\nrunning = True\nwhile running:\n    count = count + 1\n    if count == 3:\n        running = False\ncount","return":"3"}
-+{"id":"synth-234-0004","description":"A parameter default of False is used when the argument is omitted","code":"def greet(name, loud = False):\n    return name.upper() if loud else name\n[greet(\"ada\"), greet(\"ada\", True)]","return":"[\"ada\",\"ADA\"]"}
-+{"id":"synth-234-0005","description":"Enum members take True and False as their values","code":"enum Switch: ON = True, OFF = False\n[Switch.ON, Switch.OFF]","return":"[true,false]"}
-+{"id":"synth-234-0006","description":"An initializing class parameter defaults to True","code":"class Lamp(this.on = True)\n[Lamp().on, Lamp(False).on]","return":"[true,false]"}
-+{"id":"synth-234-0007","description":"A class level rule gives each task an open flag from True and False","code":"class Task(this.done)\n$Task.open = False if $Task.done else True\ntask = Task(False)\nassert(task.open, true)\ntask.done = True\ntask.open","return":"false"}
-+{"id":"synth-234-0008","description":"A declaration with a True condition keeps following its list","code":"xs = [1, 2, 3]\ndoubled = [x * 2 for x in xs if True]\nxs.push(4)\ndoubled","return":"[2,4,6,8]"}
-+{"id":"synth-234-0009","description":"True and False equal the lowercase booleans with == and ===","code":"[True == true, False === false, True != False, True === 1]","return":"[true,true,true,false]"}
-+{"id":"synth-234-0010","description":"A variable named True shadows the boolean, and deleting it nulls its dependents while True reads true again","code":"True = 42\nshadowed = True + 1\ndelete True\n[shadowed, True]","return":"[null,true]"}
-+{"id":"synth-234-0011","description":"An is assignment keeps the word True as its text","code":"answer is True\ncheck = (true is True)\n[answer, check, true is true]","return":"[\"True\",false,true]"}
-+{"id":"synth-234-0012","description":"F-strings and templates render True and False as true and false","code":"on = True\n[f\"on={on}\", `off=${False}`]","return":"[\"on=true\",\"off=false\"]"}
++{"id":"synth-235-0001","description":"A count description counts the list items that meet a condition","code":"temps = [18, 25, 31, 22, 29]\ncount t in temps: t > 24","return":"3"}
++{"id":"synth-235-0002","description":"A count description over a class counts the instances that meet a condition","code":"class Ticket\nTicket(open=true)\nTicket(open=false)\nTicket(open=true)\ncount t in Ticket: t.open","return":"2"}
++{"id":"synth-235-0003","description":"A count description is 0 when no member meets the condition, and a declaration holding it follows the list","code":"scores = [55, 61, 48]\npassed = count s in scores: s >= 90\nassert(passed, 0)\nscores.push(95)\npassed","return":"1"}
++{"id":"synth-235-0004","description":"A count description counts equal members apart","code":"votes = [\"yes\", \"no\", \"yes\", \"yes\"]\n[count v in votes: v == \"yes\", count v in votes: v == \"no\"]","return":"[3,1]"}
++{"id":"synth-235-0005","description":"A count description joins several tests in one condition","code":"orders = [{paid: true, total: 40}, {paid: false, total: 90}, {paid: true, total: 120}]\ncount o in orders: o.paid && o.total > 50","return":"1"}
++{"id":"synth-235-0006","description":"A class level rule gives every author the number of books written by that author","code":"class Author\nclass Book\nana = Author()\nbo = Author()\n$Author.books = count b in Book: b.author == $Author\nBook(author=ana)\nBook(author=bo)\nBook(author=ana)\n[ana.books, bo.books]","return":"[2,1]"}
++{"id":"synth-235-0007","description":"A count description reads a function parameter in place","code":"class Order\nOrder(total=30)\nOrder(total=80)\nOrder(total=60)\ndef over(limit) => count o in Order: o.total > limit\n[over(50), over(70), over(100)]","return":"[2,1,0]"}
++{"id":"synth-235-0008","description":"A count description in a method reads this in place","code":"class Book\nclass Shelf:\n    def size() => count b in Book: b.shelf == this\ntop = Shelf()\nlow = Shelf()\nBook(shelf=top)\nBook(shelf=top)\nBook(shelf=low)\n[top.size(), low.size()]","return":"[2,1]"}
++{"id":"synth-235-0009","description":"A count description inside a quantifier reads the quantifier's binder and stays live","code":"class Team\nclass Player\nred = Team()\nblue = Team()\nPlayer(team=red)\nPlayer(team=red)\nPlayer(team=blue)\nready = all t in Team: (count p in Player: p.team == t) >= 2\nassert(ready, false)\nPlayer(team=blue)\nready","return":"true"}
++{"id":"synth-235-0010","description":"An if header tests a count description, and a count of 0 skips the suite","code":"stock = [0, 4, 0, 2]\nif count s in stock: s == 0:\n    status = \"restock\"\nelse:\n    status = \"full\"\nstatus","return":"\"restock\""}
++{"id":"synth-235-0011","description":"A count description over a list of flags gives the share of correct answers","code":"answers = [true, false, true, true]\nright = count a in answers: a\nright / answers.length * 100","return":"75"}
++{"id":"synth-235-0012","description":"A count description follows a member that changes and explains itself with why","code":"loads = [2, 5, 4]\nlimit = 3\nheavy = count l in loads: l > limit\nassert(heavy, 2)\nlimit = 4\nassert(heavy, 1)\n(why heavy)[0].rule","return":"\"heavy = (count l in loads:l>limit)\""}
 ```
 
-**File**: `docs/README.md` (modified, +46/-1)
+**File**: `docs/README.md` (modified, +51/-0)
 ```diff
-@@ -787,7 +787,10 @@ Full detail: [NUC 2](nuc-0002.md).
- - A quoted string also reads `{{expression}}` as an f-string reads
-   `{expression}`; see
-   [Mustache string interpolation](#mustache-string-interpolation-nuc-187).
--- `true`, `false`, `null`.
-+- `true`, `false`, `null`. Python's `True` and `False` read as `true` and
-+  `false` where nothing binds the name
-+  ([Python-style True and False](#python-style-true-and-false)), and `None`
-+  is `null`.
- - Lists in brackets, whose rows a semicolon may separate, as in `[a, b; c, d]`
-   ([Semicolon-separated list rows](#semicolon-separated-list-rows)); objects in
-   braces, with quoted or bare keys.
-@@ -2023,6 +2026,45 @@ counter.doubled()
-   [Python-style self parameters](../nucleoid.spec.md#python-style-self-parameters)
+@@ -8217,6 +8217,55 @@ b.at = 18
+   [first and last descriptions](../nucleoid.spec.md#first-and-last-descriptions)
    section.
  
-+### Python-style True and False
++### Count descriptions
 +
 +```
-+ready = True
-+done = False
-+status = "go" if ready and not done else "wait"
-+def toggle(flag = False) => not flag
-+assert([status, toggle(), toggle(True)], ["go", true, false])
-+done = True
-+assert(status, "wait")
-+True = "yes"
-+assert([ready, True], [true, "yes"])
-+delete True
-+[True, typeof False]
++class Room
++Room(beds=2, guests=2)
++loft = Room(beds=3, guests=1)
++full = count r in Room: r.guests >= r.beds
++assert: full, 1
++Room(beds=1, guests=1)
++loft.guests = 3
++assert: full, 3
++loft.beds = 4
++full
 +```
 +
-+- [NUC 234](nuc-0234.md) reads Python's `True` and `False` as the booleans
-+  `true` and `false`, as `None` already reads as `null`. They stay names:
-+  a read gives the boolean exactly where it would otherwise raise
-+  `ReferenceError("True is not defined")`, in every value position, so
-+  `typeof True` is `"boolean"` and `True == true` is `true`.
-+- Every binding wins, as for any name: parameters, loop names, variables,
-+  classes, enums and functions named `True` or `False`. After
-+  `True = "yes"`, `True` reads `"yes"` until `delete True`, while `ready`,
-+  declared from the boolean, keeps `true`: the read records no dependency.
-+  Properties such as `o.True` and `{True: 1}` keys are not names.
-+- Parameter defaults and enum member values take them as literals, even
-+  when a binding named `True` exists: `def toggle(flag = False)`,
-+  `class Flag(this.on = True)` and `enum Mode: ON = True, OFF = False`.
-+- Word positions keep their text: `state is True` stores `"True"`, and
-+  `flag is True` compares with that text, so it is `false` for every
-+  boolean. Write `flag is true` or `flag == True` there.
-+- This is the executable entry
-+  `Nucleoid reads Python's True and False as booleans until a binding takes the name`
-+  in `tests/reference.md`; it returns `[true, "boolean"]`. The
-+  [root contract](../nucleoid.spec.md#python-style-true-and-false) and its
-+  five entries define deferred reads, other paths such as `True()` and
-+  `$True`, which keep their errors, and the near misses.
++- This is the complete
++  `Nucleoid counts the instances that meet a condition with a count description`
++  program in `tests/reference.md`, without its title and expected-return
++  metadata; it returns `2`.
++- [NUC 235](nuc-0235.md) adds `count NAME in COLLECTION: CONDITION`, the
++  number of members of the collection whose condition is truthy, `0` when
++  no member's condition is, as LINQ's `Count(predicate)` and Kotlin's
++  `count { }` answer. The walk tests every member, in collection order, and
++  counts equal members apart.
++- `full` counts the rooms whose guests fill their beds: `1` at first, `3`
++  once a full room is created and `loft` takes a third guest, and `2` once
++  `loft` gains a fourth bed. The collection and the condition read as in
++  `those`: the condition reads enclosing binders, parameters, `this` and
++  the instance of a class-level rule, which a callback cannot, a null
++  collection stores `null`, and any other value that is not a list or a
++  class's instances raises `TypeError("<collection> is not a collection")`.
++  A declaration that holds a count description is live, and `if`,
++  `else if`, `while` and direct-alternative headers take one, testing the
++  count with the truthiness of `if`, so a count of `0` skips the suite.
++- `count` stays an ordinary name, and the methods `xs.count(f)` and
++  `Worker.count(f)` keep their meaning. Only an input that the accepted
++  parser and its later runs reject is read with count descriptions, so
++  without the description's colon `count v in xs` stays two juxtaposed
++  statements, and the top level of a template interpolation needs
++  parentheses: `` `${(count x in xs: x)}` ``. Mustache groups never read
++  them, so `"{{count x in xs: x}}"` stays text. The native REPL waits for
++  the indented suite of a header such as `if count v in xs: v > 4`, as it
++  does for `if first v in xs: v > 4`, and submits `if count v in xs`, whose
++  opener has no colon of its own, at once; every header that the accepted
++  parser reads, such as `if count > 1:` or `for count in xs:`, buffers as
++  before.
++- The authoritative contract is the
++  [count descriptions](../nucleoid.spec.md#count-descriptions) section.
 +
- ### Instance keywords
+ ### Hypotheticals
  
- - `this` and `self` are interchangeable keywords for the current instance in constructors, methods, and class-level rules.
-@@ -8531,6 +8573,9 @@ consequent if condition else alternate same expression, Python spelling
- [a, b if condition, c]                 b is an item only while condition holds (NUC 222)
- {a: x, b: y if condition}              b is an entry only while condition holds (NUC 222)
- left ?? right                          left unless it is null, else right (NUC 60)
-+True  False                            true and false where nothing binds the name (NUC 234)
-+def f(on = True)  enum E: A = False    literal defaults and enum values take them too
-+if flag is True:                       a word: compares with the text "True"; write true or ==
- if value is "EXACT":                   value == "EXACT" in a condition or other enclosed position (NUC 86)
- if value is EXACT:                     a bare word reads its variable, else its own text "EXACT" (NUC 86)
- flag = (value is not EXACT)            != with the same word rule; bare at statement level is a name (NUC 86)
+ - `suppose PREMISE:` followed by a suite runs the premise statement and the
+@@ -8379,6 +8428,7 @@ Messages are exact and are part of the observable behaviour of the language.
+ | An `all distinct` or `every distinct` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | A `those` plural description over a value that is neither null nor a list or a declared class's instances, in any of its groups | `<collection> is not a collection` |
+ | A `first` or `last` description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
++| A `count` description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | An `in`, `not in` or `!in` membership test over a value that is neither null nor a list, a string or a declared class's instances | `<collection> is not a collection` |
+ | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
+ | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
+@@ -8851,6 +8901,7 @@ those name in collection: condition   a new list of the members that meet the co
+ those x in xs, y in ys: condition     one record {x, y} per pair of members that meets it (NUC 228)
+ first name in collection: condition   the first member that meets the condition, else null (NUC 232)
+ last name in collection: condition    the last member that meets the condition, else null (NUC 232)
++count name in collection: condition   the number of members that meet the condition (NUC 235)
+ (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
+ suppose premise: suite                run premise and suite, then roll both back (NUC 65)
+ suppose: suite                        a hypothetical without a premise (NUC 65)
 ```
 
-**File**: `docs/examples.md` (modified, +28/-0)
+**File**: `docs/examples.md` (modified, +30/-0)
 ```diff
-@@ -3742,6 +3742,34 @@ all Shelf is tracked
-   `$Shelf.tracked = true` for every shelf. See [NUC 104](nuc-0104.md) and the
-   [root contract](../nucleoid.spec.md#any-and-all-class-references).
+@@ -5456,6 +5456,36 @@ pairs("()()")
+   [NUC 195](nuc-0195.md) and the
+   [root contract](../nucleoid.spec.md#indexed-repeat-loops).
  
-+## Python-style True and False
++## Count descriptions
 +
-+**Python's booleans keep every room's heating decision live**
++**Count descriptions tally the votes of every candidate**
 +
 +```nuc
-+class Room(name, temp, away = False):
-+    this.name = name
-+    this.temp = temp
-+    this.away = away
-+$Room.heat = True if $Room.temp < 18 and not $Room.away else False
-+kitchen = Room("kitchen", 16)
-+office = Room("office", 15, True)
-+assert([kitchen.heat, office.heat], [true, false])
-+kitchen.temp = 21
-+office.away = False
-+[kitchen.heat, office.heat]
-+# return: [false,true]
++class Candidate
++class Ballot
++ana = Candidate()
++bo = Candidate()
++Ballot(pick=ana)
++Ballot(pick=bo)
++late = Ballot(pick=ana)
++tally = Candidate.map(c -> count b in Ballot: b.pick == c)
++assert: tally, [2, 1]
++late.pick = bo
++assert: tally, [1, 2]
++Candidate()
++tally
++# return: [1,2,0]
 +```
 +
-+- Each room is written with Python's `True` and `False`: the class
-+  parameter `away = False` is a literal default, and the class-level
-+  rule `$Room.heat` gives `True` or `False` from the room's own
-+  temperature and presence.
-+- A warmer kitchen stops its heating and an occupied office starts it, as
-+  the same rule written with `true` and `false` would. See
-+  [NUC 234](nuc-0234.md) and the
-+  [root contract](../nucleoid.spec.md#python-style-true-and-false).
++- Each candidate gets the number of ballots that pick it, in the order the
++  candidates were created. The description reads the callback's parameter
++  `c` in place, which a nested callback cannot:
++  `Ballot.count(b -> b.pick == c)` there raises
++  `ReferenceError("c is not defined")`.
++- `tally` follows every change: a changed pick moves a vote, and a new
++  candidate that no ballot picks counts `0`. See [NUC 235](nuc-0235.md) and
++  the [root contract](../nucleoid.spec.md#count-descriptions).
 +
- ## List and population sorting by key
+ ## List and population repetition
  
- **Sorting by key keeps every courier's route in order of distance**
+ **Repeat keeps the turn order of every round live**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -277,7 +277,7 @@ Created: 31-Jul-2026
- | [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
- | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
- | [225](nuc-0225.md) | Character List Method Aliases | Accepted |
--| [234](nuc-0234.md) | Python-Style True and False | Draft |
-+| [234](nuc-0234.md) | Python-Style True and False | Accepted |
+@@ -239,7 +239,7 @@ Created: 31-Jul-2026
+ | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
+ | [228](nuc-0228.md) | Plural Descriptions | Accepted |
+ | [232](nuc-0232.md) | First and Last Descriptions | Accepted |
+-| [235](nuc-0235.md) | Count Descriptions | Draft |
++| [235](nuc-0235.md) | Count Descriptions | Accepted |
  
- ### Documentation
+ ### Language compatibility
  
-@@ -522,7 +522,7 @@ Created: 31-Jul-2026
- | [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
+@@ -524,7 +524,7 @@ Created: 31-Jul-2026
  | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Accepted |
  | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Accepted |
--| [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Draft |
-+| [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
+ | [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
+-| [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Draft |
++| [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0234.md` (modified, +923/-10)
+**File**: `docs/nuc-0235.md` (modified, +1060/-6)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 234
- Title: Python-Style True and False
+ NUC: 235
+ Title: Count Descriptions
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Language compatibility
- Created: 18-Dec-2026
-@@ -30,8 +30,10 @@ Created: 18-Dec-2026
-     properties named `True` or `False` keep their accepted readings. So
-     `enum True: A, B` stays an enum named `True`, as
-     `tests/enum_declarations.rs` requires, and `True = 1` binds a variable.
--  - The `null` reads of a deleted name, which the dependents of a deleted
--    `True` take, are unchanged.
-+  - The reads that the accepted runtime defers are unchanged: the `null`
-+    reads of a deleted name, which the dependents of a deleted `True` take,
-+    and the reads of a name that a word reading, below, made a statement
-+    depend on, when a later propagation re-evaluates that statement.
-   - Like the built-in globals such as `Math`, the read records no
-     dependency: a declaration that read the boolean keeps it when a later
-     statement binds the name.
-@@ -45,8 +47,10 @@ Created: 18-Dec-2026
-   - `def greet(name, loud = False)` and `class Flag(on = True)` read as
-     their lowercase spellings.
-   - At the accepted revision they raise
--    `SyntaxError("Expected a scalar literal parameter default")`, and enum
--    members raise `SyntaxError("Expected a scalar literal enum member value")`.
-+    `SyntaxError("Expected a scalar literal parameter default")`, or
-+    `SyntaxError("Expected a parameter but found keyword 'this'")` after a
-+    method's `self` receiver, and enum members raise
-+    `SyntaxError("Expected a scalar literal enum member value")`.
- - No keyword, token kind or global name is added. The lexer still reads
-   `True` as an identifier, so `True / 2` divides as names do. Only programs
-   that raised a `ReferenceError` or a `SyntaxError` at the accepted revision
-@@ -85,23 +89,932 @@ Created: 18-Dec-2026
+ Category: Reasoning enhancement
+ Created: 19-Dec-2026
+@@ -70,23 +70,1077 @@ Created: 19-Dec-2026
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- **Category and mode.** A uniform draw over the five automatically
-+  selectable categories of [NUC 1](nuc-0001.md)'s registry chose Language
-+  compatibility, with probability 1/5 and no redraw, in a continuous cycle.
-+  NUC 1's matrix skips the token comparison entirely for this category, so
-+  this proposal claims no token result; the skip is not a passing gate.
-+- **Prior art.** The following, like the prior art in Motivation, is cited
-+  from the proposer's knowledge of the languages' documentation; no page
-+  was fetched for this preparation.
-+  - Python 2.2.1 added `True` and `False` as built-in names, and Python 2.3
-+    made them the two values of the new `bool` type (PEP 285). They were
-+    ordinary names in the built-in scope, so an assignment such as
-+    `True = 0` rebound them, and a local binding shadowed them. Python 3
-+    made `True`, `False` and `None` keywords, so they can no longer be
-+    assigned.
-+  - Haskell's `Bool` is `data Bool = False | True`, and Elm's `Bool` has the
-+    same two constructors: capitalized names, which pattern matches and
-+    expressions spell as Python does.
-+  - Visual Basic spells its boolean literals `True` and `False`; the
-+    language is case-insensitive, so `true` and `TRUE` are the same words
-+    there.
-+  - JavaScript's `undefined` is a property of the global object rather than
-+    a keyword: a parameter or local variable named `undefined` shadows it,
-+    and since ECMAScript 5 the global property itself is not writable.
-+- **Names, not keywords.** Nucleoid follows Python 2 and JavaScript's
-+  `undefined`: the two spellings are names that the runtime reads as the
-+  booleans when nothing else binds them.
-+  - A keyword would break accepted programs. `tests/enum_declarations.rs`
-+    keeps `enum True: A, B` an enum named `True`, and every program that
-+    binds the names, as a variable, parameter, binder, function, class,
-+    enum or property, runs at the accepted revision.
-+  - The token stream stays as it is: no keyword, token kind, grammar token
-+    or lexer rule is added, so `--check`, layout, the multi-run parser and
-+    every contextual reading see the same tokens.
-+  - A `/` after a name divides, while a `/` after the keywords `true` and
-+    `false` begins a regular expression: `x = true / 2 / 1` reads
-+    `/ 2 /`. As names, `True / 2` divides, as Python's `True / 2` does.
-+- **The fallback comes last.** The boolean is the value of the final
-+  `ReferenceError` of an identifier read, after everything that the
-+  accepted runtime finds first. Every scope entry, variable, class,
-+  function and built-in global keeps its reading, and so does every read
-+  that the accepted runtime defers.
-+  - The deferred reads must stay. The program `q = 1`,
-+    `x = q > 1 ? True : (q is True)`, `q = 2`, `x` returns `null` at the
-+    accepted revision: the word reading made `x` depend on the unbound
-+    name, and the propagation of `q = 2` deferred the read of the `True`
-+    branch. A fallback before t
++- **Category and mode.** The allocating continuous cycle found no stale
++  Draft, since every allocated NUC on `main` had its outcome, and drew
++  Reasoning enhancement with a uniform draw over the five categories that
++  NUC 1's registry marks eligible for automatic selection: index 3, with
++  probability 1/5, on 19-Dec-2026, without a redraw. The allocation commit
++  `071be521`, which this revision pins and whose parent `c63276f5` is
++  [NUC 234](nuc-0234.md)'s outcome, records the draw and the requested
++  change. A count description is a query over facts that answers with the
++  number of its solutions, the aggregate beside [NUC 198](nuc-0198.md)'s
++  definite description, [NUC 228](nuc-0228.md)'s plural description and
++  [NUC 232](nuc-0232.md)'s first and last descriptions, so it is a
++  Reasoning enhancement. The cycle runs in continuous mode, where this
++  category requires the token comparison. Neither the ARC-requested nor the
++  user-requested basis applies, and runtime applicability does not apply to
++  this category.
++- **Ruled out before drafting.** No NUC proposes this form.
++  [NUC 176](nuc-0176.md)'s counting quantifiers compare the number of
++  matching members with a bound but never give it, NUC 228's plural
++  description gives the list, and [NUC 73](nuc-0073.md)'s `count` query
++  takes a callback, which cannot read the enclosing binders, function
++  parameters or `this` that a description's condition reads. No accepted
++  test, case or record pins `count NAME in COLLECTION:` as an error.
++  [NUC 75](nuc-0075.md) keeps `count of xs` a syntax error and
++  `tests/noun_queries.rs` keeps `count` out of the noun queries; both stay.
++  The allocation also set aside, as earlier cycles had, an infix `implies`,
++  since `r = a implies b` parses as juxtaposed statements.
++- **Prior art.** The following is cited from memory and was not fetched for
++  this proposal.
++  - Prolog's `aggregate_all(count, Goal, Count)` counts the solutions of a
++    goal and gives `0` when there is none, and Datalog engines add count
++    aggregates over a rule body, such as Souffle's `n = count : { p(x) }`.
++  - Alloy writes the cardinality of a set comprehension as `#{x: S | p}`,
++    and TLA+ as `Cardinality({x \in S : p})` from its `FiniteSets` module;
++    both count the members of a set that satisfy a predicate written beside
++    the set it ranges over.
++  - SQL counts rows with `SELECT COUNT(*) FROM t WHERE p`, which gives `0`
++    when no row qualifies and counts equal rows apart.
++  - C#'s LINQ counts with `Count(predicate)`, Kotlin with
++    `count { predicate }` and Python with `sum(1 for x in xs if p(x))`; all
++    three test every element and give `0` for no match.
++  - The description takes from them a number that is `0` when nothing
++    qualifies, members counted apart as `COUNT(*)`, `Count` and `count`
++    count them, every member tested, and the comprehension shape
++    `NAME in COLLECTION: CONDITION` that TLA+ and Alloy write and that
++    NUC 198, NUC 228 and NUC 232 already read.
++- **The word `count`.** English asks how many with the verb, "count the
++  workers who are busy", and NUC 73's query, LINQ and Kotlin already use
++  it, so `count v in xs: v > 4` and `xs.count(v -> v > 4)` read alike and
++  agree wherever the callback can read what the condition reads;
++  `tests/count_descriptions.rs` checks that agreement, and the agreement
++  with `(those v in xs: ...).length` and `xs.filter(...).length`, over
++  generated lists. The word stays an ordinary identifier: accepted programs
++  use `count` as a variable, a function, a property, a loop variable and
++  NUC 73's method, so no keyword is reserved, and a description is read
++  only where the accepted parser fails. One spelling: `count of xs`,
++  `number of xs` and a `the count` spelling are not added, since NUC 75
++  keeps `count of xs` an error and the bare word already says what the
++  description gives.
++- **The result is a number.** The description is the number of members
++  whose condition is truthy, the `Number` that `xs.count(f)` gives, so it
++  composes with arithmetic, comparisons and counting quantifiers as any
++  number does. Members are counted, not distinct values, as `COUNT(*)`,
++  `Count` and `count` count them: `count v in [8, 8]: v > 1` is `2`. A
++  count of distinct values is
++  `(those v in xs: v > 1).distinct().length`.
++- **`0` for no match.** A count of no solutions is a number like every
++  other count: `aggregate_all(count, ...)`, `COUNT(*)`, `Count` and `count`
++  give `0`, and so do NUC 73's `xs.count(f)` and
++  `(those v in xs: ...).length` at the accepted revision. Unlike `the`,
++  `first` and `last`, whic
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +11/-1)
+**File**: `docs/nucleoid.ebnf` (modified, +104/-28)
 ```diff
-@@ -51,6 +51,13 @@
-  *   REGEX, ')', ']', '}' or THIS token. After any other token, TRUE, FALSE
-  *   and NULL included, or at the start of the input, a '/' is in operand
-  *   position: 'x = true / 2 / 1' reads the regular expression '/ 2 /'.
-+ * - 'True' and 'False' are NAME tokens, never spellings of TRUE and FALSE,
-+ *   while 'None' is a spelling of NULL (NUC 234). A '/' after them follows
-+ *   a name, so 'True / 2' divides. A read of either name gives the boolean
-+ *   true or false where nothing binds the name and the runtime would
-+ *   otherwise raise "<name> is not defined"; every binding, word position
-+ *   and deferred read keeps its reading. A scalarLiteral takes them as
-+ *   TRUE and FALSE.
-  * - C-style comments win over regular expressions and division. Line
-  *   comments start with '//'; block comments end at the first star-slash, do
-  *   not nest, and fail when unterminated. So '//' is a comment, never an
-@@ -478,13 +485,16 @@ enumMember
- /* A STRING here is its decoded text, braces included (NUC 187). A
-    STRING_TEMPLATE here is the text its quoted string decodes to, with '$'
-    and '${' as text, as before NUC 177. An FSTRING is not a scalar
--   literal. */
-+   literal. The NAMEs 'True' and 'False' are the booleans of TRUE and FALSE
-+   here, whatever binds those names, and take no sign (NUC 234). */
- scalarLiteral
-     ::= (MINUS | PLUS)? NUMBER
-       | STRING
-       | STRING_TEMPLATE
-       | TRUE
-       | FALSE
-+      | 'True'                            /* ParameterDefault::Bool(true) */
-+      | 'False'                           /* ParameterDefault::Bool(false) */
-       | NULL
+@@ -255,14 +255,14 @@ returnValues
+  *   arrow or function literal, a throwExpression, a quantified,
+  *   countingQuantifier, percentageQuantifier, noneQuantifier,
+  *   definiteDescription, mostQuantifier, allDistinctQuantifier,
+- *   pluralDescription or ordinalDescription, a conditional of either
+- *   spelling, or the right operand of COALESCE, OR_OR or OR. The operand a
+- *   value ends with is found in the tree, following the right operand of
+- *   every other binary and logical operator, AND_AND and AND included, and
+- *   the operand of a unary operator, a noun query, DELETE and a reasoning
+- *   stage. These are the throw positions of NUC 200 besides a body, and the
+- *   conditions of quantifiers and descriptions, so a program reads as its
+- *   helper twin:
++ *   pluralDescription, ordinalDescription or countDescription, a
++ *   conditional of either spelling, or the right operand of COALESCE, OR_OR
++ *   or OR. The operand a value ends with is found in the tree, following
++ *   the right operand of every other binary and logical operator, AND_AND
++ *   and AND included, and the operand of a unary operator, a noun query,
++ *   DELETE and a reasoning stage. These are the throw positions of NUC 200
++ *   besides a body, and the conditions of quantifiers and descriptions, so
++ *   a program reads as its helper twin:
+  *   'r = x ?? throw "a", 2' reports what 'r = x ?? oops("a"), 2' reports.
+  *   Grouping leaves no trace, so 'x = (a ?? b), 2' keeps the error too.
+  * - After the first value, a COMMA continues the values only when it does not
+@@ -368,7 +368,7 @@ truthyValueAssignment
+  *   including conditions, branches, grouping parentheses, subscripts, slice
+  *   bounds and steps, stage arguments, quantifiers, counting quantifiers,
+  *   none quantifiers, definite descriptions, plural descriptions, first
+- *   and last descriptions and comprehension sources,
++ *   and last descriptions, count descriptions and comprehension sources,
+  *   except inside function, lambda and arrow bodies, comprehension elements
+  *   and filters, template interpolations, the value of an inner assignment
+  *   operator and the target of an assignment operator.
+@@ -514,7 +514,8 @@ elseClause
+    conditional, a quantifier or, in the runs that read them, a
+    countingQuantifier, a noneQuantifier, a definiteDescription, a
+    mostQuantifier, an allDistinctQuantifier, a percentageQuantifier, a
+-   pluralDescription or an ordinalDescription stays in the header. */
++   pluralDescription, an ordinalDescription or a countDescription stays in
++   the header. */
+ directCondition
+     ::= clauseExpression COLON? indentedBlock elseClause?
  
- ifStmt
+@@ -791,7 +792,8 @@ receiver
+  * - Clauses are headers, suppose premises, index/slice starts, the
+  *   consequent of '?', Python-style conditions and the collections of
+  *   quantifiers, counting quantifiers, none quantifiers, definite
+- *   descriptions, plural descriptions and first and last descriptions.
++ *   descriptions, plural descriptions, first and last descriptions and
++ *   count descriptions.
+  *   Their top-level ':' belongs to the enclosing construct; 'lambda'
+  *   therefore stays an ordinary name there.
+  * - Enclosed positions additionally include grouping, lists, comprehension
+@@ -804,8 +806,8 @@ receiver
+  *   interpolation, comprehension source or expressionInput. Operands, the
+  *   alternate of a conditional, assignment values, arrow and lambda bodies
+  *   and the conditions of quantifiers, counting quantifiers, none
+- *   quantifiers, definite descriptions, plural descriptions and first and
+- *   last descriptions inherit it.
++ *   quantifiers, definite descriptions, plural descriptions, first and
++ *   last descriptions and count descriptions inherit it.
+  *   Other nested expressions select
+  *   their own: object values and spread sources the object-value context,
+  *   clauses the clause context, comprehension sources and interpolations
+@@ -826,9 +828,10 @@ receiver
+  *   comprehension source.
+  * - The top level of an interpolation also disables quantifiers, counting
+  *   quantifiers, percentage quantifiers, none quantifiers, definite
+- *   descriptions, plural descriptions, first and last descriptions,
+- *   spelled class references, noun queries, lambdas and membership tests.
+- *   The top level of an expressionInput disables membership tests only.
++ *   descriptions, plural descriptions, first and last descriptions, count
++ *   descriptions, spelled class references, noun queries, lambdas and
++ *   membership tests. The top level of an expressionInput disables
++ *   membership tests only.
+  *   Object values retain 'lambda name:' as a property/declaration boundary
+  *   when that boundary has the accepted reading.
+  */
+@@ -1191,8 +1194,8 @@ groupName
+  * - The start is a clause and the stop and the step are enclosed
+  *   expressions, so a COLON that a conditional, a quantifier, a counting
+  *   quantifier, a none quantifier, a definite description, a plural
 ```
 
-**File**: `nucleoid.spec.md` (modified, +199/-2)
+**File**: `nucleoid.spec.md` (modified, +222/-0)
 ```diff
-@@ -6813,6 +6813,103 @@ statement positions; caught values and transaction recovery are unchanged.
-   `Nucleoid rolls back failed self parameter method calls and constructions`
-   specify the executable behavior.
+@@ -10421,6 +10421,181 @@ t.promote(bob)
+   specify the executable behavior. `tests/first_and_last_descriptions.rs`
+   executes the rest, the native REPL's buffering included.
  
-+## Python-style True and False
++## Count descriptions
 +
-+- [NUC 234](docs/nuc-0234.md) reads Python's `True` and `False` as the
-+  booleans `true` and `false`, as the lexer already reads Python's `None` as
-+  `null`. They stay names: the lexer reads each as a NAME token, and no
-+  token, keyword, global name, error type or message is added.
-+- **Meaning.** A read of the name `True` or `False` gives `true` or `false`
-+  exactly where the accepted runtime raises
-+  `ReferenceError("True is not defined")` or
-+  `ReferenceError("False is not defined")` for that read: where nothing
-+  binds the name and no deferred read applies. Every value position reads
-+  them so: declarations, returns, list items, object values, arguments,
-+  conditions of `if` and `while`, `?:` and Python-style conditionals,
-+  comprehensions, lambda and function bodies, `not`, `and` and `or`, the
-+  interpolations of f-strings, templates and quoted strings, `typeof`,
-+  which gives `"boolean"`, and `.value`. `True == true` and
-+  `False === false` are `true`, and the values are ordinary booleans, which
-+  print and serialize as `true` and `false`. A rendering of source keeps
-+  the name as written: the rule that `why` names for
-+  `$Human.mortal = True` is `"$Human.mortal = True"`.
-+- **Bindings win.** A binding of the name keeps its reading, as for any
-+  other name: parameters, loop names, comprehension binders, destructured
-+  names, variables, classes, enums, functions and the built-in globals.
-+  After `True = 0`, `True` reads `0` until `delete True`; `enum True: A, B`
-+  declares an enum named `True`; and in `def pick(True): return True` the
-+  parameter wins. Properties are not names: `o.True`, the key of
-+  `{True: 1}` and the implicit receiver `.True` keep their readings.
-+- **No dependency.** The read records no dependency, as a read of a
-+  built-in global records none: after `x = True`, a later `True = 0`
-+  leaves `x` `true`, while reads written after the binding give `0`.
-+  Because of that, `True += 1` reads `true` and binds `True` to `2`.
-+- **Deferred reads are unchanged.** Where the accepted runtime defers a read
-+  of the unbound name and gives undefined, the read is still deferred:
-+  - while the propagation of `delete True` runs, reads of the name give
-+    undefined, so after `True = 0`, `x = True` and `delete True`, `x` is
-+    `null`, and reads after the deletion give `true` again;
-+  - a statement whose word reading of the name, as below, made it depend on
-+    the name reads the name undefined when a propagation re-evaluates it,
-+    as at the accepted revision: after `q = 1` and
-+    `x = q > 1 ? True : (q is True)`, writing `q = 2` makes `x` `null`, and
-+    after `x = [q, q is True, True]` it makes `x` `[2, false, undefined]`.
-+    The same holds for a class-level rule with such a word reading when a
-+    change re-applies it. A statement whose evaluation reads the name only
-+    in value positions is never deferred so.
-+- **Word positions keep their text.** A bare name in a word position reads
-+  its binding, and otherwise its own text, as before: the right operand of
-+  NUC 86's `is` and `is not` comparisons, NUC 93's word values, NUC 94's
-+  conditional words and NUC 95's item words. So `state is True` stores the
-+  string `"True"`, `flag is True` compares with that text and is `false`
-+  for every boolean, and `flag is not False` is `true` for every boolean.
-+  To compare with a boolean there, write `true`, `false` or `==`:
-+  `flag is true` and `flag == True`. A statement-level `x is not True` is
-+  NUC 93's is assignment of `not True`, so it stores `false`.
-+- **Literal positions.** Parameter defaults and enum member values, which
-+  take only scalar literals, take `True` and `False` as `true` and `false`:
-+  `def greet(name, loud = False)`, `(text, loud = True) => ...`,
-+  `function f(on = True) {...}`, `class Flag(this.on = False)`,
-+  `def __init__(self, on = True)`, `enum Mode: ON = True, OFF = False` and
-+  its indented form. A scalar literal reads no names, so these are the
-+  booleans even when a binding named `True` exists. A sign keeps its
-+  accepted error, as it does before `true`: `def f(a = -True)` raises
-+  `SyntaxError("Expected a scalar literal parameter default")`. Bare and
-+  comma-free signatures and Python-style lambdas still take no defaults.
-+- **Other reads.** Only the identifier read changes:
-+  - a call `True()` keeps `ReferenceError("True is not defined")`;
-+  - `$True` and `every True` read a class, `why True` and `affects True`
-+    explain a node and `True |> isolated` selects one, and each keeps
-+    `ReferenceError("True is not defined")`;
-+  - `delete True` still returns `false`, and `True@first` still reads
-+    undefined;
-+  - member reads and writes act on the boolean: `True.value`
++- [NUC 235](docs/nuc-0235.md) adds the count description
++  `count NAME in COLLECTION: CONDITION` beside the definite description of
++  [Definite descriptions](#definite-descriptions), the plural description
++  of [Plural descriptions](#plural-descriptions) and the first and last
++  descriptions of [First and last descriptions](#first-and-last-descriptions).
++  A count description is the number of members of the collection that meet
++  the condition, and `0` when no member meets it, as LINQ's
++  `Count(predicate)` and Kotlin's `count { }` answer: with
++  `xs = [1, 5, 2, 7]`, `count v in xs: v > 4` is `2` and
++  `count v in xs: v > 9` is `0`. It counts the members that the plural
++  description `those v in xs: v > 4` lists. No token, keyword, error type
++  or message is added, and `count` stays an ordinary identifier.
++- **The accepted reading first.** Every input first runs the parse sequence
++  of the accepted revision exactly as before: the accepted passes and the
++  run of [First and last descriptions](#first-and-last-descriptions) and
++  the runs before it, with every retry pass, probe and tentative statement
++  they hold. Only when all of them fail, and the tokens hold the name
++  `count` directly followed by a name and the keyword `in`, or a template,
++  f-string or string template whose text holds `count`, the sequence runs
++  once more, reading count descriptions in every pass, probe, tentative
++  statement and template interpolation, with the readings of the first and
++  last description run. Its first success is the result. When it fails
++  too, the input reports whichever error lies further into the source, by
++  line and column, the earlier one on a tie. So every input that the
++  accepted parser parses keeps its parse and behavior: the juxtaposed
++  statements `count v in xs`, which read `count` and the membership test
++  `v in xs`, `n = count v in xs` and `n = count v in xs if v > 4: v`, which
++  read the variable `count`, `count = 5`, `count + 1`, `count(2)`,
++  `{count: 1}`, `x.count`, `xs.count(f)` and `Worker.count(f)`, `Count`,
++  `$Human is count`, `repeat 3 as count`, `for count in xs`,
++  `all count in xs: count > 0`, `count x in lambda: x`, and
++  `exactly count x in xs: x`, a counting quantifier whose count is the
++  variable `count`. `parse_expression` keeps returning the name `count`
++  for `count x in xs: x`, its accepted result.
++- **Recognition.** In that final run a count description starts where an
++  operand begins, outside the top level of a template interpolation, when
++  these follow each other: the name `count`, a binder name, the keyword
++  `in`, a complete collection and the `:` that ends it. The parser reads
++  them tentatively, and when any part is missing or does not parse it
++  consumes nothing and reads the tokens as the accepted parser does, so a
++  juxtaposition without the colon keeps its reading there too. After the
++  colon the condition is required. A counting quantifier's count that ends
++  with the name `count`, such as `count` itself or a member `a.count`, is
++  read as the accepted parser reads it, without count descriptions. At the
++  top level of a template interpolation, whose trailing tokens are
++  ignored, `` `${count x in xs: x > 5}` `` still renders the variable
++  `count`; parenthesize the description there, as in
++  `` `${(count x in xs: x > 5)}` ``.
++- **Mustache groups never read count descriptions,** in any pass or run of
++  their own parse sequence, so `"{{count x in xs: x}}"` and
++  `"{{(count x in xs: x)}}"` are those strings.
++- **The collection and the condition** read as in the plural description
++  with one binder. The collection is a complete expression that ends at
++  the description's own `:`, parsed like the source of a `for` header, and
++  a collection that ends with the name `lambda`, whose colon an accepted
++  lambda owns, does not start a description. The condition is a complete
++  expression that extends as far right as possible, so
++  `x and count v in xs: v > 0 and y` tests `v > 0 and y` for each member;
++  in a statement header or another clause, the clause's own `:` ends it.
++  A comma after the condition is an error, as after the condition of a
++  plural description: `r = count v in xs: v > 1, 2` raises
++  `SyntaxError("Unexpected ','")`. Parenthesize a description to combine
++  it with what follows, as in `(count o in Order: o.late) > 2`. A
++  description is one logical line; parentheses and brackets continue it
++  across lines.
++- **Meaning.** The collection is evaluated once. A declared class yields its
++  instances in population order and depends on the population. A list,
++  including a reasoning selection such as `why c`, yields its items. A null
++  or undefined collection tests no member and yields undefined, which 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2324,22 +2231,50 @@ binds the names.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 235 Count Descriptions
+## X. NUC 235 Count Descriptions
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `071be521`: Draft NUC 235 Count Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3720bb2`: NUC 235 Count Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [235](nuc-0235.md) | Count Descriptions | Draft |
-| [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Draft |
+## Count descriptions
+
+**Count descriptions tell how many players of every team are fit or hurt**
+
+```nuc
+class Player
+class Team:
+    def fit() => count p in Player: p.team == this && !p.hurt
+    def hurt() => count p in Player: p.team == this && p.hurt
+red = Team()
+blue = Team()
+Player(team=red, hurt=false)
+bo = Player(team=red, hurt=true)
+assert: [red.fit(), red.hurt(), blue.fit()], [1, 1, 0]
+bo.hurt = false
+Player(team=blue, hurt=true)
+[red.fit(), red.hurt(), blue.hurt()]
+# return: [2,0,1]
+```
+
+- [NUC 235](docs/nuc-0235.md) adds the count description
+  `count NAME in COLLECTION: CONDITION`, the number of members of the
+  collection that meet the condition, or `0` when no member does.
+- `fit` and `hurt` count the players of their own team. The conditions read
+  the method's `this` in place, which a callback cannot:
+  `Player.count(p -> p.team == this && p.hurt)` there raises
+  `ReferenceError("this is not defined")`. Once `bo` recovers, `red` has two
+  fit players and none hurt, and a new hurt player counts for `blue`. See
+  the [root contract](nucleoid.spec.md#count-descriptions).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2349,4 +2284,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `071be521` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3720bb2` are properly handled with clean fallback behavior.

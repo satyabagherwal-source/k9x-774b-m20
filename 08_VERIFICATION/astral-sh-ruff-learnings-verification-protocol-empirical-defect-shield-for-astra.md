@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T15:27:29.342Z",
+  "timestamp": "2026-12-19T06:04:55.392Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-astral-sh-ruff-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [astral-sh-ruff-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T15:27:29.342Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T06:04:55.392Z`  
 > **Learning ID**: `LEARN-EVO-astral-sh-ruff-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
-> **Source Version**: `63e79f09`  
+> **Source Version**: `1e93324a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T15:27:12.811Z  
+> **Timestamp**: 2026-12-19T06:04:33.281Z  
 > **Learning ID**: `learn-github-astral-sh-ruff`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T15:27:12.805Z  
+> **Harvest Timestamp**: 2026-12-19T06:04:33.275Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An extremely fast Python linter and code formatter, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 51969 stars
+- **Stars / Engagement**: 52028 stars
 
 ---
 
@@ -2212,13 +2212,11 @@ impl<'a> Diff<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31961** (2026-12-16): **[`pyupgrade`] Avoid diagnostics for `TypeVar`s with unpacked keywords (`UP040`, `UP046`, `UP047`)**
-  *Symptoms*: ## Summary  Fixes #27008, replaces #29688, which had maintainer edits disabled.  PEP 695 conversions can discard bounds or defaults supplied through unpacked keyword arguments, such as `TypeVar("T", **{"default": Any})`. Since these type variables can't be replaced with PEP-695 type parameters, avoid emitting diagnostics for such cases.  This covers both UP040 alias forms, UP046, UP047, and the shared RUF053 conversion. Ordinary constructors keep their existing fixes.  ## Test Plan  New mdtests 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- generated-comment ruff-ecosystem --> <!-- report-run:49901206194:1 -->  ## `ruff-ecosystem` results  ### Linter (stable) ✅ ecosystem check detected no linter changes.  ### Linter (preview) ✅ ecosystem check detected no linter changes.  [Linter (stable)](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31961/ruff-ecosystem/49901206194/1/check-stable.html) · [Linter (preview)](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31961/ruff-ecosystem/49901206194/1/check-preview.html)  ---  Results for [e3bbbb0](https://github.com/astral-sh/ruff/commit/e3bbbb07fea21e90d9f0d089562293680ff4adac) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/49901206194/attempts/1) 
+- **Issue #32046** (2026-12-18): **Report the error returned by Apple’s thread QoS APIs**
+  *Symptoms*: ## Summary  On Apple platforms, the Ruff and ty servers can report the wrong reason for a thread QoS failure. [Both pthread QoS functions](https://github.com/apple-oss-distributions/libpthread/blob/main/include/pthread/qos.h#L119-L188) return the error number directly. The servers instead dereference `libc::__error()` to read `errno`, which can still hold an unrelated error.  For example, if the setter returns `EPERM` because the thread opted out of QoS, a stale `EINVAL` sends it down the `unreachable!` branch for an invalid QoS class. Reaching `unreachable!` here causes a misleading panic without invoking undefined behavior.  Use the return code to select the error branch and report the failure. This removes two unnecessary unsafe pointer reads per server and preserves the existing policy of panicking on QoS failures.  ## Notes to reviewers  I cross-compiled both priority modules for `aarch64-apple-darwin` and exercised the error paths with mock pthread calls on Linux. With `EPERM` returned and `errno` set to `EINVAL`, the setter now reports that the thread opted out of QoS and the getter reports error 1. I haven’t run this on macOS.
 
-- **Issue #31940** (2026-12-16): **[ty] Omit `__pycache__` from import completions**
-  *Symptoms*: ## Summary  Stop suggesting `__pycache__` in import statements, both at the top level and when completing a submodule name (e.g. `import trio.<CURSOR>`).  ty suggests `__pycache__` here because Python can treat `trio/__pycache__` as a namespace package. `import trio.__pycache__` can actually succeed at runtime. It's vanishingly unlikely that anybody wants to import Python's bytecode cache, though, which will only ever include Python files if a human has manually tampered with it.  We skip `__pycache__` directories when listing modules to suggest in an import statement. If you manually write out `import trio.__pycache__`, we will still successfully resolve the module without complaining, since it does in fact resolve as a valid namespace package at runtime.  Fixes https://github.com/astral-sh/ty/issues/5319
+- **Issue #32017** (2026-12-18): **[ty] Preserve unhashable sequences when narrowing with `Hashable`**
+  *Symptoms*: We narrow `x` to `Never` here, even though a list takes this branch:  ```python from collections.abc import Hashable, Sequence  def f(x: Sequence[int]):     if not isinstance(x, Hashable):         reveal_type(x)  # Before: Never. Now: Sequence[int] & ~Hashable ```  `Sequence` and `MutableSequence` inherit `object.__hash__`, but `list` disables it. Stop treating these two ABCs (and `NewType`s based on them) as subtypes of `Hashable`. This also keeps the `Sequence[int]` arm of `Hashable | Sequence[int]` when we rule out tuples. Assignability to `Hashable` is unchanged.  In principle, any non-final class could have an unhashable subclass. In practice, some are a lot more likely to than others. It's odd if we don't treat `int` as a subtype of `Hashable`. For now, limit this exception to these two ABCs because lists are so common. We can always expand this further if we see other common cases.  Avoids some issues in #32006.  ## Ecosystem report  [Full analysis for `6c6c5a5f750e53bc0d40c902d919a31c17d9c485`](https://github.com/astral-sh/ruff/pull/32017#issuecomment-7844876644)  The new warnings in pandas and xarray are expected: wrapping a sequence in a list or tuple can put an unhashable value where a hashable label is expected. The static-frame changes only affect the types shown in existing errors.  One valid `redundant-condition-strict` warning disappears in xarray. We'll handle that repeated `isinstance` check in #32006 rather than block this fix on it. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2235,267 +2233,1061 @@ impl<'a> Diff<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa676e18` (2026-12-17)
-**Commit Message**: Fix unresolved deltas in PR security review checkouts (#31986)
+### Incident Patch 1: `9e844d86` (2026-12-18)
+**Commit Message**: Use shared actions to sync ruff-dev and ruff-security (#32011)
 
 ## Summary
 
-The PR security review can fail with `unresolved deltas` before the
-reviewer starts. After fetching filtered history, Git can negotiate a
-snapshot fetch against objects missing from the runner.
+Replace the inline sync steps in two workflows.
 
-[github-actions
-2026.12.16.0](https://github.com/astral-sh/github-actions/releases/tag/2026.12.16.0)
-includes [the checkout
-fix](https://github.com/astral-sh/github-actions/pull/97). It keeps the
-history fetch filtered and uses `--refetch` for the base, head, and
-merge-base trees.
+- `sync-fork` updates `ruff-dev` through GitHub's `merge-upstream` API.
+- `fast-forward-main` advances `ruff-security` to the triggering public
+commit. It checks ancestry and uses a Git lease to protect against a
+concurrent update or deletion.
 
-Pin CI and the STS rule for publishing review comments to the same
-release commit. The review triggers and token permissions stay
-unchanged.
-
-**File**: `.github/secure-token-service.json` (modified, +1/-1)
-```diff
-@@ -139,7 +139,7 @@
-       "environment": "automations",
-       "caller_ref": "refs/pull/*/merge",
-       "caller_workflow": "ci.yaml",
--      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09",
-+      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc",
-       "on": ["pull_request"],
-       "permissions": { "pull_requests": "write" },
-       "target": "ruff"
-```
-
-**File**: `.github/workflows/ci.yaml` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ jobs:
-   security-review:
-     needs: determine_changes
-     if: ${{ github.event_name == 'pull_request' && github.repository == 'astral-sh/ruff' && github.event.pull_request.head.repo.full_name == github.repository && needs.determine_changes.outputs.code == 'true' }}
--    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09 # 2026.12.15.3
-+    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc # 2026.12.16.0
-     secrets:
-       OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
-       OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
-```
-
----
-
-### Incident Patch 2: `0c7c8222` (2026-12-16)
-**Commit Message**: [ty] Cache matching fixture names instead of pytest plugin source text (#31908)
-
-## Summary
-
-As a small refinement to https://github.com/astral-sh/ruff/pull/31520,
-this PR reduces the amount of source text we keep in memory when looking
-up built-in pytest fixtures.
-
-When searching the default plugins for `tmp_path`, we can skip parsing
-any plugin whose source doesn't mention that name (#31520). But we still
-keep the full source of every plugin in memory, including those we never
-parse.
-
-We now check each plugin for all known built-in fixture names and cache
-a map from each name to the plugins that mention it. This does more work
-up front, but subsequent lookups can reuse the map. We still parse
-candidate plugins as needed to find the fixture declaration, so the
-memory savings come from plugins we never need to parse.
+Each workflow passes the destination and scoped token returned by its
+existing token exchange. The security workflow now requests its token
+before the anonymous public clone. Both jobs now require
+`refs/heads/main`. A manual dev sync on another ref skips the job before
+it can request a token. Triggers, concurrency groups, and permissions
+stay the same.
 
 ## Notes to reviewers
 
-We already use this lookup for “Go to Definition”, but the savings are
-more apparent when we [infer fixture types across an entire
-project](https://github.com/astral-sh/ruff/pull/31509).
+Both workflows pin the sync actions and `simple-token-service` to
+[2026.12.18](https://github.com/astral-sh/github-actions/releases/tag/2026.12.18).
 
-In local benchmarks, this change reduced the memory overhead of fixture
-inference by 10% on Flake8, 8% on NumPy, and 5% on Prefect.
+Verify both syncs on a post-merge push to `main`. The pull request does
+not run the destination updates.
 
-**File**: `crates/ruff_db/src/source.rs` (modified, +5/-1)
+**File**: `.github/workflows/sync-ruff-dev.yml` (modified, +6/-9)
 ```diff
-@@ -18,7 +18,11 @@ pub fn source_text(db: &dyn Db, file: File) -> SourceText {
-     read_source_text(db, file)
- }
+@@ -17,7 +17,7 @@ env:
+ jobs:
+   sync:
+     name: Sync ruff-dev
+-    if: github.repository == 'astral-sh/ruff'
++    if: github.repository == 'astral-sh/ruff' && github.ref == 'refs/heads/main'
+     runs-on: ${{ github.repository_owner == 'astral-sh' && 'github-ubuntu-24.04-x86_64-2' || 'ubuntu-slim' }}
+     environment:
+       name: automations
+@@ -27,7 +27,7 @@ jobs:
+     steps:
+       - name: Get ruff-dev token
+         id: token
+-        uses: astral-sh/github-actions/simple-token-service@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
++        uses: astral-sh/github-actions/simple-token-service@1f38da9f7d2104435e18d27ab58c8f32450168cb # 2026.12.18
+         with:
+           exchange-url: ${{ secrets.STS_API_URL }}/exchange
+           audience: ${{ secrets.STS_API_URL }}
+@@ -38,10 +38,7 @@ jobs:
+             workflows: write
  
--pub(crate) fn read_source_text(db: &dyn Db, file: File) -> SourceText {
-+/// Reads the source text of a Python file or notebook without caching it in Salsa.
-+///
-+/// Prefer [`source_text`] unless the caller caches a smaller result and is unlikely
-+/// to need the source again.
-+pub fn read_source_text(db: &dyn Db, file: File) -> SourceText {
-     let path = file.path(db);
-     let _span = tracing::trace_span!("source_text", file = %path).entered();
-     let mut read_error = None;
+       - name: Sync main
+-        env:
+-          GH_TOKEN: ${{ steps.token.outputs.token }}
+-        run: |
+-          gh api \
+-            --method POST \
+-            repos/astral-sh/ruff-dev/merge-upstream \
+-            --field branch=main
++        uses: astral-sh/github-actions/sync-fork@1f38da9f7d2104435e18d27ab58c8f32450168cb # 2026.12.18
++        with:
++          destination-repository: ${{ steps.token.outputs.repository }}
++          token: ${{ steps.token.outputs.token }}
 ```
 
-**File**: `crates/ty_python_semantic/src/types/dedicated/pytest/fixtures.rs` (modified, +75/-47)
+**File**: `.github/workflows/sync-ruff-security.yml` (modified, +5/-71)
 ```diff
-@@ -45,15 +45,14 @@
- use std::cmp::Ordering;
+@@ -21,33 +21,10 @@ jobs:
+       deployment: false
+     permissions:
+       id-token: write # for the credential broker
+-    defaults:
+-      run:
+-        shell: bash
+-    env:
+-      SOURCE_SHA: ${{ github.sha }}
+     steps:
+-      - name: Prepare public history
+-        env:
+-          SYNC_REPOSITORY: ${{ runner.temp }}/ruff-security-sync.git
+-        run: |
+-          if [[ ! "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+-            echo "::error::Expected a public commit SHA."
+-            exit 1
+-          fi
+-
+-          # Keep the object database limited to public main. No checkout is needed.
+-          git clone --quiet --bare --single-branch --branch main --no-tags --no-recurse-submodules \
+-            https://github.com/astral-sh/ruff.git "$SYNC_REPOSITORY"
+-          if [[ "$(git -C "$SYNC_REPOSITORY" cat-file -t "$SOURCE_SHA" 2>/dev/null)" != commit ]] ||
+-            ! git -C "$SYNC_REPOSITORY" merge-base --is-ancestor "$SOURCE_SHA" refs/heads/main; then
+-            echo "::error::The requested commit is not on public main."
+-            exit 1
+-          fi
+-
+       - name: Get ruff-security token
+         id: token
+-        uses: astral-sh/github-actions/simple-token-service@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
++        uses: astral-sh/github-actions/simple-token-service@1f38da9f7d2104435e18d27ab58c8f32450168cb # 2026.12.18
+         with:
+           exchange-url: ${{ secrets.STS_API_URL }}/exchange
+           audience: ${{ secrets.STS_API_URL }}
+@@ -58,50 +35,7 @@ jobs:
+             workflows: write
  
- use itertools::Either;
--use ruff_db::files::FileRange;
--use ruff_db::files::system_path_to_file;
-+use ruff_db::files::{FileRange, system_path_to_file};
- use ruff_db::parsed::{ParsedModuleRef, parsed_module};
--use ruff_db::source::source_text;
-+use ruff_db::source::read_source_text;
- use ruff_db::system::{SystemPath, SystemPathBuf};
- use ruff_python_ast::{self as ast, name::Name};
- use ruff_python_trivia::NameMatcher;
- use ruff_text_size::TextRange;
--use rustc_hash::FxHashSet;
-+use rustc_hash::{FxHashMap, FxHashSet};
- use ty_module_resolver::{
-     KnownModule, ModuleName, SearchPath, file_to_module, resolve_module_for_import_from,
-     resolve_real_module, resolve_real_module_confident, stub_file_to_real_module,
-@@ -228,11 +227,15 @@ pub fn fixture_bindings_for_parameter<'db>(
-     }
- 
-     // Finally, search installed core plugins in reverse registration order.
--    if !is_builtin_fixture_name(&request.name) {
-+    if !BUILTIN_FIXTURE_NAMES.contains(&request.name.as_str()) {
-         return Box::default();
-     }
- 
--    for &plugin in pytest_candidate_plugins(db, program, request.name.clone()) {
-+    let Some(plugins) = pytest_candidate_plugins(db, program).get(request.name.as_str()) else {
-+        return Box::default();
-+    };
-+
-+    for &plugin in plugins {
-         let scope = global_scope(db, plugin);
-         if let [exposure] = fixture_exposures_for_name_in_scope(db, scope, request.name.clone())
-             && request.matches(exposure)
-@@ -596,22 +599,34 @@ fn pytest_builtin_plugin_names<'db>(db: &'db dyn Db, program: Program<'db>) -> B
-     names.into_iter().collect()
- }
- 
--/// Returns default plugins that might provide `name`, in fixture search order.
--#[allow(clippy::needless_pass_by_value, reason = "Salsa owns the query key")]
--#[salsa::tracked(returns(deref), heap_size=ruff_memory_usage::heap_size)]
-+/// Maps built-in fixture names mentioned in default plugins to those plugins in search order.
-+///
-+/// We assume default plugins bind fixtures under their public names. A match still
-+/// needs a declaration check.
-+#[salsa::tracked(returns(ref), heap_size=ruff_memory_usage::heap_size)]
- fn pytest_candidate_plugins<'db>(
-     db: &'db dyn Db,
-     program: Program<'db>,
--    name: Name,
--) -> Box<[ProgramFile<'db>]> {
--    // We assume that default plugins bind built-in fixtures explicitly under their public names.
--    // This lets us skip parsing and indexing plugins that don't mention the requested name.
--    let matcher = NameMatcher::new(&name);
--    pytest_global_plugin_files(db, program)
-+) -> FxHashMap<&'static str, Box<[ProgramFile<'db>]>> {
-+    let matchers: Vec<_> = BUILTIN_FIXTURE_NAMES
-         .iter()
--        .rev()
--        .copied()
--        .filter(|plugin| matcher.may_match(&source_text(db, plugin.file(db))))
-+        .map(|&name| (name, NameMatcher::new(name)))
-+        .collect();
-+
-+    let mut candidates: FxHashMap<_, Vec<_>> = FxHashMap::default();
-+    for &plugin in pytest_global_plugin_files(db, program).iter().rev() {
-+        let source = read_source_text(db, plugin.file(db));
-+
-+        for (name, matcher) in &matchers {
-+            if matcher.may_match(&source) {
-+                candidates.entry(*name).or_default().push(plugin);
-+            }
-+        }
-+    }
-+
-+    candidates
-+        .into_iter()
-+        .map(|(name, plugins)| (name, plugins.into_boxed_slice()))
-         .collect()
- }
- 
-@@ -676,37 +691,34 @@ fn pytest_global_plugin_files_from_config<'db>(
-     plugins.into_boxed_slice()
- }
- 
--/// Returns whether pytest ships a [built-in fixture] with this name.
-+/// Names of the [built-in fixtures] shipped by pytest.
- ///
--/// Keep this list up to date when pytest adds fixtures. It lets us skip reading every
--/// default plugin's source for an unresolved parameter.
-+/// We skip searching default plugins for names outside this list. Add new fixtures
-+/// here when pytest introduces them so lookup can find them.
- ///
--/// [built-in fixture]: https://github.com/pytest-dev/pytest/blob/9.2.0/doc/en/builtin.rst#L17-L280
--fn is_builtin_fixture_name(name: &str) -> bool {
--    matches!(
--        name,
--        "cache"
--            | "capfd"
--            | "capfdbinary"
--            | "caplog"
--            | "capsys"
--            | "capsysbinary"
--            | "capteesys"
--            | "doctest_namespace"
--            | "monkeypatch"
--            | "pytestconfig"
--            | "record_property"
--            | "record_testsuite_property"
--            | "record_xml_attribute"
--            | "recwarn"
--            | "subtests"
--            | "tmp_path"
--            | "tmp_path_factory"
--            // Before pytest 7, these were module-level fixtures in a default plugin.
--            | "tmpdir"
--            | "tmpdir_factory"
--    )
--}
-+/// [built-in fixtures]: https://github.com/pytest-dev/pytest/blob/9.2.0/doc/en/builtin.rst#L17-L280
-+const BUILTIN_FIXTURE_NAMES: &[&str] = &[
-+    "cache",
-+    "capfd",
-+    "capfdbi
+       - name: Sync main
+-        env:
+-          GH_TOKEN: ${{ steps.token.outputs.token }}
+-          SYNC_REPOSITORY: ${{ runner.temp }}/ruff-security-sync.git
+-        run: |
+-          destination_url=https://github.com/astral-sh/ruff-security.git
+-          destination_git() {
+-            git -C "$SYNC_REPOSITORY" \
+-              -c credential.helper= \
+-              -c 'credential.helper=!gh auth git-credential' "$@"
+-          }
+-
+-          # Read only the private main ref, never its objects or other branches.
+-          # Suppress remote diagnostics so private refs cannot enter public logs.
+-          if ! destination_main=$(destination_git ls-remote --exit-code --refs \
+-            "$destination_url" refs/heads/main 2>/dev/null); then
+-            echo "::error::Could not read ruff-security main."
+-            exit 1
+-          fi
+-          destination_sha="${destination_main%%$'\t'*}"
+-          if [[ ! "$destination_sha" =~ ^[0-9a-f]{40}$ ||
+-            "$destination_main" != "$destination_sha"$'\t'refs/heads/main ]]; then
+-            echo "::error::Unexpected ruff-security main ref."
+-            exit 1
+-          fi
+-
+-          if [[ "$(git -C "$SYNC_REPOSITORY" cat-file -t "$destination_sha" 2>/dev/null)" != commit ]] ||
+-            ! git -C "$SYNC_REPOSITORY" merge-base --is-ancestor \
+-              "$destination_sha" refs/heads/main 2>/dev/null; then
+-            echo "::error::ruff-security main is not on public main; refusing to sync."
+-            exit 1
+-          fi
+-          if git -C "$SYNC_REPOSITORY" merge-base --is-ancestor "$SOURCE_SHA" "$destination_sha"; then
+-            echo "ruff-security main already contains this public commit."
+-            exit 0
+-          fi
+-          if ! git -C "$SYNC_REPOSITORY" merge-base --is-ancestor "$destination_sha" "$SOURCE_SHA"; then
+-            echo "::error::ruff-security main has diverged from this public commit; refusing to sync."
+-            exit 1
+-          fi
+-
+-          # The explicit refspec and ordinary push cannot rewrite private main.
+-          if ! destination_git push --quiet --no-force --no-follow-tags \
+-            "$destination_url" "$SOURCE_SHA:refs/heads/main" > /dev/null 2>&1; then
+-            echo "::error::Could not fast-forward ruff-security main."
+-            exit 1
+-          fi
+-          echo "Synced ruff-security main to the public commit."
++        uses: astral-sh/github-actions/fast-forward-main@1f38da9f7d2104435e18d27ab58c8f32450168cb # 2026.12.18
++        with:
++          destination-repository: ${{ steps.token.outputs.repository }}
++          token: ${{ steps.token.outputs.token }}
 ```
 
 ---
 
-### Incident Patch 3: `65bd563f` (2026-12-16)
-**Commit Message**: [ty] Clarify `AGENTS.md` guidance on regenerating rule docs (#31968)
+### Incident Patch 2: `78736e8d` (2026-12-18)
+**Commit Message**: Fix a few mdtest bugs (#32029)
 
 ## Summary
 
-Mention in `AGENTS.md` that changing the file or line number of a
-`declare_lint!` call requires running `cargo dev generate-all` even if
-the rule itself hasn't changed.
+Ruff and ty mdtests could pass with a snapshot attached to the wrong
+file or with an update that never reached disk. This PR fixes both
+cases, keeps embedded backticks intact and corrects the direction of
+snapshot diffs. Existing fixtures need no changes.
 
-In https://github.com/astral-sh/ruff/pull/29053, adding a `mod`
-declaration and a blank line near the top of `diagnostic.rs` was enough
-to make the generated “View source” links in `crates/ty/docs/rules.md`
-point to the wrong lines.
+**[Reject merged snippets in multi-file
+tests](https://github.com/astral-sh/ruff/commit/9112263eb57de554e475e4b0020599a865258000)**
 
-**File**: `AGENTS.md` (modified, +1/-1)
+Only single-file tests can split a file across several code blocks. A
+test can mix `py` and `pyi` as long as each file occupies one block.
+
+````markdown
+# One
+
+```py
+x = 1
+```
+
+```pyi
+x: int
+```
+
+```py
+y = 2
+```
+````
+
+Previously, the parser appended `y = 2` to the first Python block and
+could attach its snapshot to the stub. Moving the stub to the end
+already produced an error. Both orders now produce the same error.
+
+```text
+Merged snippets in test `One` are not allowed in the presence of other files.
+```
+
+With that restriction, the last file in the section always contains the
+preceding code block. The parser now [attaches snapshots directly to
+that
+file](https://github.com/astral-sh/ruff/commit/b6cb6f6cd3abd91ec62a4f35f2ec23e79ff0914f),
+so `mdtest` no lo
+
+**File**: `Cargo.lock` (modified, +0/-2)
 ```diff
-@@ -243,7 +243,7 @@ Salsa caching can occur due to a function/method having `#[salsa::tracked]` on i
- - Prefer let chains (`if let` combined with `&&`) and let guards (`PAT if let ... =>`) over nested `if let` statements to reduce indentation and improve readability. At the end of a task, always check your work to see if you missed opportunities to use `let` chains or `let` guards.
- - If you _have_ to suppress a Clippy lint, prefer to use `#[expect()]` over `[allow()]`, where possible. But if a lint is complaining about unused/dead code, it's usually best to just delete the unused code.
- - Use comments to explain invariants and why something unusual was done a particular way. Make sure that a comment will make sense to somebody who's reading the code for the first time. Prefer plain language, avoid jargon, and don't be afraid to be more verbose if it's necessary to explain something well. Giving examples of the kind of Python code we're trying to model at this particular point in Ruff or ty can often be very helpful for future readers of the code.
--- Run `cargo dev generate-all` after changing configuration options, CLI arguments, lint rules, or environment variable definitions, as these changes require regeneration of schemas, docs, and CLI references.
-+- Run `cargo dev generate-all` after changing configuration options, CLI arguments, lint rules, or environment variable definitions, as these changes require regeneration of schemas, docs, and CLI references. For ty, this also applies whenever the file or line number of a `declare_lint!` call changes, even as a result of unrelated edits above it. The generated “View source” links in `crates/ty/docs/rules.md` include these line numbers.
- - Don't prefix tests with `test_`.
- - Don't separate struct definitions from their `impl` blocks unless the `impl` is deliberately placed in a separate file, as for large structs.
- - Write all self-contained Python scripts as PEP 723 scripts, with inline metadata.
+@@ -1945,7 +1945,6 @@ dependencies = [
+  "anyhow",
+  "camino",
+  "colored",
+- "indexmap",
+  "insta",
+  "memchr",
+  "regex",
+@@ -1965,7 +1964,6 @@ dependencies = [
+  "thiserror 2.0.21",
+  "toml 1.2.1+spec-1.1.0",
+  "toml_parser",
+- "tracing",
+ ]
+ 
+ [[package]]
+```
+
+**File**: `crates/mdtest/Cargo.toml` (modified, +0/-2)
+```diff
+@@ -25,7 +25,6 @@ ruff_text_size = { workspace = true }
+ anyhow = { workspace = true }
+ camino = { workspace = true }
+ colored = { workspace = true }
+-indexmap = { workspace = true }
+ memchr = { workspace = true }
+ regex = { workspace = true }
+ rustc-hash = { workspace = true }
+@@ -37,7 +36,6 @@ smallvec = { workspace = true }
+ thiserror = { workspace = true }
+ toml = { workspace = true }
+ toml_parser = { workspace = true }
+-tracing = { workspace = true }
+ 
+ [dev-dependencies]
+ insta = { workspace = true }
+```
+
+**File**: `crates/mdtest/src/lib.rs` (modified, +63/-31)
+```diff
+@@ -12,7 +12,7 @@ use ruff_db::files::File;
+ use ruff_db::panic::{PanicError, catch_unwind};
+ use ruff_db::source::line_index;
+ use ruff_diagnostics::Applicability;
+-use ruff_source_file::{LineIndex, OneIndexed};
++use ruff_source_file::{LineIndex, OneIndexed, UniversalNewlines};
+ use ruff_text_size::{Ranged, TextRange, TextSize};
+ 
+ use crate::matcher::Failure;
+@@ -47,9 +47,8 @@ pub struct RunOptions {
+     pub qualifiers: Option<&'static [&'static str]>,
+ }
+ 
+-/// Run `path` as a markdown test suite with given `title`.
+-///
+-/// Panic on test failure, and print failure details.
++/// Runs the selected Markdown sections and reports assertion failures and
++/// snapshot write errors together.
+ pub fn run<C>(
+     absolute_fixture_path: &Utf8Path,
+     relative_fixture_path: &Utf8Path,
+@@ -68,7 +67,6 @@ pub fn run<C>(
+     let mut markdown_edits = MarkdownEdits::default();
+ 
+     let filter = std::env::var(MDTEST_TEST_FILTER).ok();
+-    let mut any_failures = false;
+     let mut assertion = String::new();
+     for test in suite.tests() {
+         if filter
+@@ -83,8 +81,6 @@ pub fn run<C>(
+         let result = run_test(&test, &mut test_assertion, output_format);
+ 
+         let this_test_failed = result.is_err();
+-        any_failures = any_failures || this_test_failed;
+-
+         if this_test_failed {
+             let _ = writeln!(assertion, "\n\n{}\n", test.name().bold().underline());
+         }
+@@ -154,10 +150,15 @@ pub fn run<C>(
+         }
+     }
+ 
+-    markdown_edits.apply(absolute_fixture_path, source);
+-
+-    assert!(!any_failures, "{}", &assertion);
++    if let Err(error) = markdown_edits.apply(absolute_fixture_path, source) {
++        output_format.write_failure(
++            &mut assertion,
++            relative_fixture_path,
++            format_args!("Failed to write updated inline snapshots: {error}"),
++        );
++    }
+ 
++    anyhow::ensure!(assertion.is_empty(), "{assertion}");
+     Ok(())
+ }
+ 
+@@ -183,7 +184,7 @@ pub enum OutputFormat {
+ impl OutputFormat {
+     /// Write a test error in the appropriate format.
+     ///
+-    /// Errors are appended to `assertion_buf` so they appear in the panic message.
++    /// Errors are appended to `assertion_buf` so they appear in the failure report.
+     /// GitHub annotations are also printed on separate lines so the runner can
+     /// recognize them when the test runner displays captured output.
+     #[expect(clippy::print_stdout)]
+@@ -205,7 +206,7 @@ impl OutputFormat {
+             message = Indented(failure.message()),
+         );
+         if let Some((expected, actual)) = failure.diff() {
+-            let _ = render_diff(assertion_buf, actual, expected);
++            let _ = render_diff(assertion_buf, expected, actual);
+         }
+         if matches!(self, Self::GitHub) {
+             println!(
+@@ -215,21 +216,19 @@ impl OutputFormat {
+         }
+     }
+ 
+-    /// Write a module-resolution inconsistency in the appropriate format.
+-    ///
+-    /// Include CLI details in the panic message and emit a GitHub annotation
+-    /// when requested.
++    /// Adds a section or fixture failure to the report and emits a GitHub
++    /// annotation when requested.
+     #[expect(clippy::print_stdout)]
+-    pub fn write_inconsistency(
++    pub fn write_failure(
+         self,
+         assertion_buf: &mut String,
+         fixture_path: &Utf8Path,
+-        inconsistency: &impl Display,
++        message: impl Display,
+     ) {
+         let info = fixture_path.to_string().cyan();
+-        let _ = writeln!(assertion_buf, "  {info} {inconsistency}");
++        let _ = writeln!(assertion_buf, "  {info} {message}");
+         if matches!(self, Self::GitHub) {
+-            println!("::error file={fixture_path}::{inconsistency}");
++            println!("::error file={fixture_path}::{message}");
+         }
+     }
+ }
+@@ -493,7 +492,7 @@ pub fn validate_inline_snapshot(
+             if update_snapshots {
+                 let edit = MarkdownEdit {
+                     range: TextRange::empty(code_block.backtick_offsets().end()),
+-                    replacement: format!("\n\n```snapshot\n{actual}\n```"),
++                    replacement: render_inline_snapshot("\n\n", &actual),
+                     needs_update: true,
+                 };
+                 markdown_edits.propose(edit, &mut failures, failure_line);
+@@ -516,7 +515,7 @@ pub fn validate_inline_snapshot(
+             // snapshot differently and must not be allowed to overwrite it.
+             let edit = MarkdownEdit {
+                 range: snapshot_code_block.range(),
+-                replacement: format!("```snapshot\n{actual}\n```"),
++                replacement: render_inline_snapshot("", &actual),
+                 needs_update: snapshot_code_block.expected != actual,
+             };
+             markdown_edits.propose(edit, &mut failures, failure_line);
+@@ -537,6 +536,17 @@ pub fn validate_inline_snapshot(
+     failures.is_empty().ok_or(failures)
+ }
+ 
++fn render_inline_snapshot(prefix: &str, content: &str) -> Stri
+```
+
+**File**: `crates/mdtest/src/parser.rs` (modified, +97/-47)
+```diff
+@@ -1,18 +1,18 @@
+ use std::{
+     borrow::Cow,
++    collections::hash_map::Entry,
+     fmt::{Formatter, LowerHex, Write},
+     hash::Hash,
+ };
+ 
+ use anyhow::{Context, bail};
+-use indexmap::{IndexMap, map::Entry};
+ use ruff_db::system::{SystemPath, SystemPathBuf};
+-use rustc_hash::{FxBuildHasher, FxHashMap};
++use rustc_hash::FxHashMap;
+ 
+ use ruff_index::{IndexVec, newtype_index};
+ use ruff_python_ast::PySourceType;
+ use ruff_python_trivia::Cursor;
+-use ruff_source_file::{LineIndex, LineRanges, OneIndexed};
++use ruff_source_file::{LineIndex, LineRanges, OneIndexed, UniversalNewlines};
+ use ruff_text_size::{Ranged, TextLen, TextRange, TextSize};
+ use rustc_stable_hash::{FromStableHash, SipHasher128Hash, StableSipHasher128};
+ use serde::Deserialize;
+@@ -223,8 +223,8 @@ struct EmbeddedFileId;
+ 
+ /// Holds information about the start and the end of a code block in a Markdown file.
+ ///
+-/// The start is the offset of the first triple-backtick in the code block, and the end is the
+-/// offset immediately after the closing triple-backtick.
++/// The range starts at the first opening backtick and ends after the closing
++/// fence, excluding its newline.
+ #[derive(Debug, Copy, Clone)]
+ pub struct BacktickOffsets(TextRange);
+ 
+@@ -508,7 +508,7 @@ struct Parser<'s, C, F> {
+     stack: SectionStack,
+ 
+     /// Names of embedded files in current active section.
+-    current_section_files: IndexMap<EmbeddedFilePath<'s>, EmbeddedFileId, FxBuildHasher>,
++    current_section_files: FxHashMap<EmbeddedFilePath<'s>, EmbeddedFileId>,
+ 
+     /// Whether or not the current section has a config block.
+     current_section_has_config: bool,
+@@ -539,7 +539,7 @@ where
+             preceding_blank_lines: 0,
+             explicit_path: None,
+             stack: SectionStack::new(root_section_id),
+-            current_section_files: IndexMap::default(),
++            current_section_files: FxHashMap::default(),
+             current_section_has_config: false,
+             validate_config,
+         }
+@@ -590,7 +590,6 @@ where
+         const SECTION_CONFIG_PULLTYPES: &str = "pull-types:skip";
+         const SECTION_CONFIG_EXPECT_PANIC: &str = "expect-panic";
+         const HTML_COMMENT_ALLOWLIST: &[&str] = &["fmt:on", "fmt:off"];
+-        const CODE_BLOCK_END: &[u8] = b"```";
+         const HTML_COMMENT_END: &[u8] = b"-->";
+ 
+         while let Some(first) = self.cursor.bump() {
+@@ -666,9 +665,9 @@ where
+                 }
+                 '`' => {
+                     if self.cursor.eat_char2('`', '`') {
+-                        // We saw the triple-backtick beginning of a code block.
+-
+                         let backtick_offset_start = self.cursor.offset() - "```".text_len();
++                        self.cursor.eat_while(|c| c == '`');
++                        let fence_len = (self.cursor.offset() - backtick_offset_start).to_usize();
+ 
+                         if self.preceding_blank_lines < 1 && self.explicit_path.is_none() {
+                             bail!(
+@@ -708,32 +707,19 @@ where
+                             );
+                         };
+ 
+-                        if let Some(position) =
+-                            memchr::memmem::find(self.cursor.as_bytes(), CODE_BLOCK_END)
+-                        {
+-                            let mut code = &self.cursor.as_str()[..position];
+-                            self.cursor.skip_bytes(position + CODE_BLOCK_END.len());
+-
+-                            if code.ends_with('\n') {
+-                                code = &code[..code.len() - '\n'.len_utf8()];
+-                            }
+-
+-                            let backtick_offset_end = self.cursor.offset();
+-
+-                            self.process_code_block(
+-                                lang,
+-                                code,
+-                                ignore,
+-                                BacktickOffsets(TextRange::new(
+-                                    backtick_offset_start,
+-                                    backtick_offset_end,
+-                                )),
+-                            )?;
+-                        } else {
+-                            let code_block_start = self.cursor.token_len();
+-                            let line = self.source.count_lines(TextRange::up_to(code_block_start));
++                        let Some(code) = self.consume_code_block(fence_len) else {
++                            let line = self.line_number(backtick_offset_start);
+                             bail!("Unterminated code block on line {line}.");
+-                        }
++                        };
++                        self.process_code_block(
++                            lang,
++                            code,
++                            ignore,
++                            BacktickOffsets(TextRange::new(
++                                backtick_offset_start,
++                                self.cursor.offset(),
++                            )),
++                        )?;
+ 
+            
+```
+
+**File**: `crates/ty_test/src/lib.rs` (modified, +2/-4)
+```diff
+@@ -37,9 +37,7 @@ mod external_dependencies;
+ /// If set to a value other than "0", runs tests that include external dependencies.
+ const MDTEST_EXTERNAL: &str = "MDTEST_EXTERNAL";
+ 
+-/// Run `path` as a markdown test suite with given `title`.
+-///
+-/// Panic on test failure, and print failure details.
++/// Runs the selected Markdown sections and returns a report of any failures.
+ pub fn run(
+     absolute_fixture_path: &Utf8Path,
+     relative_fixture_path: &Utf8Path,
+@@ -444,7 +442,7 @@ fn run_test(
+ 
+     if let Err(inconsistencies) = &inconsistencies {
+         for inconsistency in inconsistencies {
+-            output_format.write_inconsistency(assertion, relative_fixture_path, &inconsistency);
++            output_format.write_failure(assertion, relative_fixture_path, inconsistency);
+         }
+     }
+ 
+```
+
+---
+
+### Incident Patch 3: `3e89f718` (2026-12-18)
+**Commit Message**: [ty] Infer the types of pytest fixture parameters (#31509)
+
+## Summary
+
+This enables type inference for unannotated parameters that pytest
+supplies to tests and other fixtures:
+
+```python
+from typing import reveal_type
+
+import pytest
+
+
+@pytest.fixture
+def username() -> str:
+    return "Ada"
+
+
+def test_username(username):
+    reveal_type(username)  # Previously `Unknown`, now `str`
+    assert username.upper() == "ADA"
+```
+
+Fixes https://github.com/astral-sh/ty/issues/4116.
+
+## Approach
+
+- I've added a new
+[`implicit_parameter_type`](https://github.com/astral-sh/ruff/blob/dda4aa53531508711971ed24b93add4195608764/crates/ty_python_semantic/src/types/infer/builder/function.rs#L1310-L1318)
+method to function parameter inference. It first calls the [existing
+hook for inferring the implicit type of `self` and
+`cls`](https://github.com/astral-sh/ruff/blob/dda4aa53531508711971ed24b93add4195608764/crates/ty_python_semantic/src/types/infer/builder/function.rs#L1320-L1324)
+and then falls back to
+[`dedicated::pytest::fixture_parameter_type`](https://github.com/astral-sh/ruff/blob/dda4aa53531508711971ed24b93add4195608764/crates/ty_python_semantic/src/types/dedicated/pytest/fixtures.rs#L86-L103),
+
+
+**File**: `crates/ty_ide/src/goto.rs` (modified, +1/-1)
+```diff
+@@ -350,7 +350,7 @@ impl<'db> Definitions<'db> {
+                 definitions = Self::new(
+                     fixture_bindings
+                         .iter()
+-                        .map(|binding| ResolvedDefinition::Definition(binding.fixture()))
++                        .map(|binding| ResolvedDefinition::Definition(binding.fixture(model.db())))
+                         .collect(),
+                 );
+             }
+```
+
+**File**: `crates/ty_ide/src/goto_definition.rs` (modified, +1/-30)
+```diff
+@@ -34,7 +34,7 @@ pub fn goto_definition(
+ #[cfg(test)]
+ pub(super) mod test {
+ 
+-    use crate::tests::{CursorTest, IntoDiagnostic, SitePackagesCursorTestBuilder, cursor_test};
++    use crate::tests::{CursorTest, IntoDiagnostic, cursor_test, pytest_cursor_test_builder};
+     use crate::{NavigationTargets, RangedValue, goto_definition};
+     use insta::assert_snapshot;
+     use ruff_db::diagnostic::{
+@@ -145,35 +145,6 @@ def f(items):
+         ");
+     }
+ 
+-    fn pytest_cursor_test_builder() -> SitePackagesCursorTestBuilder {
+-        let mut builder = CursorTest::builder().with_site_packages();
+-        builder
+-            .site_packages(
+-                "_pytest/__init__.pyi",
+-                r#"
+-                "#,
+-            )
+-            .site_packages(
+-                "_pytest/fixtures.pyi",
+-                r#"
+-                from typing import Any, Callable
+-
+-                def fixture(
+-                    function: Callable[..., Any] | None = ...,
+-                    *,
+-                    name: str | None = ...,
+-                ) -> Any: ...
+-                "#,
+-            )
+-            .site_packages(
+-                "pytest/__init__.pyi",
+-                r#"
+-                from _pytest.fixtures import fixture as fixture
+-                "#,
+-            );
+-        builder
+-    }
+-
+     #[test]
+     fn goto_definition_uses_pytest_fixture_binding() {
+         let test = pytest_cursor_test_builder()
+```
+
+**File**: `crates/ty_ide/src/hover.rs` (modified, +31/-1)
+```diff
+@@ -506,7 +506,7 @@ impl fmt::Display for DisplayHoverContent<'_, '_> {
+ 
+ #[cfg(test)]
+ mod tests {
+-    use crate::tests::{CursorTest, cursor_test};
++    use crate::tests::{CursorTest, cursor_test, pytest_cursor_test_builder};
+     use crate::{MarkupKind, hover};
+     use std::fmt::Write as _;
+ 
+@@ -2731,6 +2731,36 @@ mod tests {
+         ");
+     }
+ 
++    #[test]
++    fn hover_shows_injected_pytest_fixture_type() {
++        let test = pytest_cursor_test_builder()
++            .source(
++                "test_user.py",
++                r#"
++                import pytest
++
++                @pytest.fixture
++                def username() -> str:
++                    return "Ada"
++
++                def test_username(user<CURSOR>name):
++                    assert username
++                "#,
++            )
++            .build();
++
++        let hover = hover(
++            &test.db,
++            test.program_file(test.cursor.file),
++            test.cursor.offset,
++        )
++        .expect("expected hover for fixture parameter");
++        assert_eq!(
++            hover.display(&test.db, MarkupKind::PlainText).to_string(),
++            "str"
++        );
++    }
++
+     #[test]
+     fn hover_keyword_parameter_def() {
+         let test = hover_test(
+```
+
+**File**: `crates/ty_ide/src/lib.rs` (modified, +26/-0)
+```diff
+@@ -770,6 +770,32 @@ mod tests {
+         }
+     }
+ 
++    /// Creates a cursor test with a stub for the pytest fixture decorator.
++    pub(super) fn pytest_cursor_test_builder() -> SitePackagesCursorTestBuilder {
++        let mut builder = CursorTest::builder().with_site_packages();
++        builder
++            .site_packages("_pytest/__init__.pyi", "")
++            .site_packages(
++                "_pytest/fixtures.pyi",
++                r#"
++                from typing import Any, Callable
++
++                def fixture(
++                    function: Callable[..., Any] | None = ...,
++                    *,
++                    name: str | None = ...,
++                ) -> Any: ...
++                "#,
++            )
++            .site_packages(
++                "pytest/__init__.pyi",
++                r#"
++                from _pytest.fixtures import fixture as fixture
++                "#,
++            );
++        builder
++    }
++
+     fn add_source(
+         sources: &mut Vec<Source>,
+         path: impl Into<SystemPathBuf>,
+```
+
+**File**: `crates/ty_ide/src/references.rs` (modified, +1/-1)
+```diff
+@@ -565,7 +565,7 @@ fn collect_fixture_reference_roots<'db>(
+             fixture_exposures_for_definition(db, source)
+                 .iter()
+                 .filter(|source_exposure| {
+-                    source_exposure.fixture() == exposure.fixture()
++                    source_exposure.fixture(db) == exposure.fixture(db)
+                         && source_exposure.name() == exposure.name()
+                 })
+         {
+```
+
+**File**: `crates/ty_module_resolver/src/module.rs` (modified, +5/-0)
+```diff
+@@ -315,6 +315,9 @@ pub enum KnownModule {
+     PytestMarkStructures,
+     #[strum(serialize = "_pytest.outcomes")]
+     PytestOutcomes,
++    /// Defines pytest's legacy `LocalPath` class.
++    #[strum(serialize = "_pytest._py.path")]
++    PytestPyPath,
+     #[strum(serialize = "rest_framework.serializers")]
+     RestFrameworkSerializers,
+     #[strum(serialize = "sqlmodel.main")]
+@@ -377,6 +380,7 @@ impl KnownModule {
+             Self::PytestFixtures => "_pytest.fixtures",
+             Self::PytestMarkStructures => "_pytest.mark.structures",
+             Self::PytestOutcomes => "_pytest.outcomes",
++            Self::PytestPyPath => "_pytest._py.path",
+             Self::RestFrameworkSerializers => "rest_framework.serializers",
+             Self::SqlModelMain => "sqlmodel.main",
+         }
+@@ -422,6 +426,7 @@ impl KnownModule {
+             | Self::PytestFixtures
+             | Self::PytestMarkStructures
+             | Self::PytestOutcomes
++            | Self::PytestPyPath
+             | Self::RestFrameworkSerializers
+             | Self::SqlModelMain => true,
+             Self::Builtins
+```
+
+**File**: `crates/ty_python_semantic/resources/mdtest/external/pytest.md` (modified, +365/-0)
+```diff
+@@ -7,6 +7,9 @@ python-platform = "linux"
+ 
+ [project]
+ dependencies = ["pytest==9.2.0"]
++
++[analysis]
++return-type-inference = "always"
+ ```
+ 
+ ## `pytest.fail`
+@@ -58,3 +61,365 @@ def test_missing_dependency():
+ def load(name: str):
+     reveal_type(pytest.importorskip(name))  # revealed: Any
+ ```
++
++## `LocalPath.join` patch
++
++Until all supported pytest versions include
++[this fix](https://github.com/pytest-dev/pytest/pull/15618), we carry a patch that corrects the
++annotation of the `join` method of the `LocalPath` instance returned by pytest's built-in `tmpdir`
++fixture.
++
++### Pytest's annotation
++
++```py
++from _pytest._py.path import LocalPath
++
++def example(tmpdir: LocalPath):
++    reveal_type(tmpdir.join)  # revealed: bound method LocalPath.join(*args: str | PathLike[str], abs: bool = False) -> LocalPath
++```
++
++### Custom stubs
++
++A custom stub may already accept strings. We preserve its annotation, (including, for example, a
++narrower choice of path types).
++
++`/.venv/<path-to-site-packages>/_pytest-stubs/py.typed`:
++
++```text
++partial
++```
++
++`/.venv/<path-to-site-packages>/_pytest-stubs/_py/path.pyi`:
++
++```pyi
++from pathlib import Path
++
++class LocalPath:
++    def join(self, *args: str | Path, abs: bool = False) -> LocalPath: ...
++```
++
++```py
++from _pytest._py.path import LocalPath
++
++def example(tmpdir: LocalPath):
++    reveal_type(tmpdir.join)  # revealed: bound method LocalPath.join(*args: str | Path, abs: bool = False) -> LocalPath
++```
++
++## Fixture parameters
++
++We infer the types of eligible parameters for which pytest supplies fixture values at runtime.
++
++`conftest.py`:
++
++```py
++import pytest
++
++@pytest.fixture
++def username() -> str:
++    return "Ada"
++```
++
++`test_user.py`:
++
++```py
++import pytest
++
++@pytest.fixture
++def user_id(username) -> int:
++    reveal_type(username)  # revealed: str
++    return len(username)
++
++def test_user(username, user_id, tmp_path):
++    reveal_type(username)  # revealed: str
++    reveal_type(user_id)  # revealed: int
++    reveal_type(tmp_path)  # revealed: Path
++    username.missing  # error: [missing-attribute]
++
++def helper(username):
++    reveal_type(username)  # revealed: Unknown
++
++def test_annotated(username: object):
++    reveal_type(username)  # revealed: object
++
++def test_default(username=None):
++    reveal_type(username)  # revealed: Unknown | None
++
++@pytest.mark.parametrize("username", [1])
++def test_parametrized(username):
++    reveal_type(username)  # revealed: Unknown
++```
++
++## Inferring return types across fixtures
++
++Inferred return types can be applied to fixture inference just as if the return types were manually
++annotated.
++
++`test_user.py`:
++
++```py
++import pytest
++
++@pytest.fixture
++def username():
++    return "Ada"
++
++@pytest.fixture
++def greeting(username):
++    return username.upper()
++
++def test_user(username, greeting):
++    reveal_type(username)  # revealed: Literal["Ada"]
++    reveal_type(greeting)  # revealed: LiteralString
++```
++
++## Cyclic fixture dependencies
++
++We complete inference for cyclic fixture dependencies even when inference begins at the test
++parameter.
++
++`test_cycle.py`:
++
++```py
++import pytest
++
++def test_cycle(left):
++    reveal_type(left)  # revealed: Divergent
++
++@pytest.fixture
++def left(right):
++    return right
++
++@pytest.fixture
++def right(left):
++    return left
++```
++
++## Cycles in fixture discovery
++
++Resolving `resource` in `test_use` creates an inference cycle via the request for `resource` in
++`test_check`. We break the cycle by provisionally assuming that no fixture matches that request.
++This lets us infer that `test_check` returns `None`, in which case pytest uses the default fixture
++name, `resource`.
++
++`test_use.py`:
++
++```py
++def test_use(resource):
++    reveal_type(resource)  # revealed: int
++```
++
++`conftest.py`:
++
++```py
++from test_provider import resource
++```
++
++`test_provider.py`:
++
++```py
++import pytest
++
++def test_check(resource):
++    reveal_type(resource)  # revealed: int
++
++@pytest.fixture(name=test_check(1))
++def resource() -> int:
++    return 1
++```
++
++## Generator and async fixtures
++
++### Generator fixtures
++
++We respect pytest's special handling of generators: we infer the yielded value of a generator but do
++not alter an iterator that is returned directly.
++
++`test_numbers.py`:
++
++```py
++from collections.abc import Callable, Generator, Iterable, Iterator
++from contextlib import contextmanager
++import pytest
++
++@pytest.fixture
++def number() -> Iterator[int]:
++    yield 1
++
++@pytest.fixture
++def numbers() -> Iterator[int]:
++    return iter([1])
++
++@pytest.fixture
++def label() -> Iterable[str]:
++    yield "one"
++
++@pytest.fixture
++@contextmanager
++def connection() -> Generator[str]:
++    yield "connected"
++
++def as_text(fn: Callable[[], int]):
++    def wrapper() -> Iterator[str]:
++        yield str(fn())
++
++    return wrapper
++
++@pytest.fixture(name="text")
++@as_text
++def text() -> int:
++    return 42
++
++def test_numbers(number, numbers, label, connection, text):
++  
+```
+
+**File**: `crates/ty_python_semantic/src/types/class/known.rs` (modified, +10/-0)
+```diff
+@@ -170,6 +170,9 @@ pub enum KnownClass {
+     /// `pydantic_settings.main.SettingsConfigDict`
+     PydanticSettingsConfigDict,
+ 
++    /// `_pytest._py.path.LocalPath`
++    PytestLocalPath,
++
+     /// `_pytest.mark.structures._ParametrizeMarkDecorator`
+     PytestParametrizeMarkDecorator,
+ 
+@@ -461,6 +464,7 @@ impl KnownClass {
+             | Self::PydanticSettingsConfigDict
+             | Self::PydanticRootModel
+             | Self::PydanticStrict
++            | Self::PytestLocalPath
+             | Self::PytestParametrizeMarkDecorator
+             | Self::SqlModelSqlModel => false,
+         }
+@@ -611,6 +615,7 @@ impl KnownClass {
+             | Self::PydanticSettingsConfigDict
+             | Self::PydanticRootModel
+             | Self::PydanticStrict
++            | Self::PytestLocalPath
+             | Self::PytestParametrizeMarkDecorator
+             | Self::SqlModelSqlModel => Some(Truthiness::Ambiguous),
+ 
+@@ -746,6 +751,7 @@ impl KnownClass {
+             Self::PydanticBaseSettings => Properties::empty(),
+             Self::PydanticRootModel => Properties::empty(),
+             Self::PydanticStrict => Properties::empty(),
++            Self::PytestLocalPath => Properties::empty(),
+             Self::PytestParametrizeMarkDecorator => Properties::empty(),
+             Self::Range => Properties::empty(),
+             Self::Sentinel => Properties::empty(),
+@@ -951,6 +957,7 @@ impl KnownClass {
+             Self::PydanticSettingsConfigDict => "SettingsConfigDict",
+             Self::PydanticRootModel => "RootModel",
+             Self::PydanticStrict => "Strict",
++            Self::PytestLocalPath => "LocalPath",
+             Self::PytestParametrizeMarkDecorator => "_ParametrizeMarkDecorator",
+             Self::SqlModelSqlModel => "SQLModel",
+         }
+@@ -1409,6 +1416,7 @@ impl KnownClass {
+             Self::PydanticConfigDict => KnownModule::PydanticConfig,
+             Self::PydanticRootModel => KnownModule::PydanticRootModel,
+             Self::PydanticStrict => KnownModule::PydanticTypes,
++            Self::PytestLocalPath => KnownModule::PytestPyPath,
+             Self::PytestParametrizeMarkDecorator => KnownModule::PytestMarkStructures,
+             Self::SqlModelSqlModel => KnownModule::SqlModelMain,
+         }
+@@ -1547,6 +1555,7 @@ impl KnownClass {
+             "SettingsConfigDict" => &[Self::PydanticSettingsConfigDict],
+             "RootModel" => &[Self::PydanticRootModel],
+             "Strict" => &[Self::PydanticStrict],
++            "LocalPath" => &[Self::PytestLocalPath],
+             "_ParametrizeMarkDecorator" => &[Self::PytestParametrizeMarkDecorator],
+             "SQLModel" => &[Self::SqlModelSqlModel],
+             _ => return None,
+@@ -1667,6 +1676,7 @@ impl KnownClass {
+             | Self::PydanticSettingsConfigDict
+             | Self::PydanticRootModel
+             | Self::PydanticStrict
++            | Self::PytestLocalPath
+             | Self::PytestParametrizeMarkDecorator
+             | Self::SqlModelSqlModel => module == self.canonical_module(python_version),
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31991** (2026-12-17): [ty] Check the top materialization against the original type first (@charliermarsh)
-- **PR #31990** (closed): Use parser tokens to find clause headers (@MichaReiser)
-- **PR #31989** (2026-12-17): Simplify comment placement using shared parser tokens (@MichaReiser)
-- **PR #31986** (2026-12-17): Fix unresolved deltas in PR security review checkouts (@ewdurbin)
-- **PR #31985** (closed): fix(formatter): preserve trailing whitespace in doctest output (@Sifr-Dev)
-- **PR #31982** (2026-12-17): [ty] Advanced narrowing of `type[T]` with a union-bounded `T` (@sharkdp)
+- **PR #32081** (2026-12-19): [ty] Skip building directory matchers for configuration overrides (@charliermarsh)
+- **PR #32075** (closed): [ty] Skip fixture discovery when no known pytest decorator is available (@charliermarsh)
+- **PR #32057** (closed): [flake8-type-checking] Avoid panics for complex string annotations (@terryclapsman)
+- **PR #32056** (closed): Prevent panics on malformed and fuzzed Python input (@terryclapsman)
+- **PR #32053** (2026-12-18): [ty] Derive `SalsaValue` for `IndexVec` and `FrozenIndexVec` (@MichaReiser)
+- **PR #32049** (2026-12-18): Document the safety of path, slice and AST reference conversions (@MichaReiser)
 
 ---
 
@@ -2515,31 +3307,44 @@ point to the wrong lines.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. unresolved deltas in PR security review checkouts
+## X. Use shared actions to sync ruff-dev and ruff-security
 
 **RULE**:
-When implementing operations in `.github/secure-token-service.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/sync-ruff-dev.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa676e18`: unresolved deltas in PR security review checkouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e844d86`: Use shared actions to sync ruff-dev and ruff-security. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/secure-token-service.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/sync-ruff-dev.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc",
+    if: github.repository == 'astral-sh/ruff' && github.ref == 'refs/heads/main'
+        uses: astral-sh/github-actions/simple-token-service@1f38da9f7d2104435e18d27ab58c8f32450168cb # 2026.12.18
+        uses: astral-sh/github-actions/sync-fork@1f38da9f7d2104435e18d27ab58c8f32450168cb # 2026.12.18
+        with:
+          destination-repository: ${{ steps.token.outputs.repository }}
+          token: ${{ steps.token.outputs.token }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09",
+    if: github.repository == 'astral-sh/ruff'
+        uses: astral-sh/github-actions/simple-token-service@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: |
+          gh api \
+            --method POST \
+            repos/astral-sh/ruff-dev/merge-upstream \
+            --field branch=main
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa676e18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e844d86` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

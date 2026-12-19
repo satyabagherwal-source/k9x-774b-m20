@@ -20282,3 +20282,8 @@ Every entry in this ledger must capture:
 | `learn-dom-l-2e1648bd` | `project://clickhouse-clickhouse` | `1f744884` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md` | 2026-12-19T05:40:43.173Z |
 | `learn-huggingface-google-electra-base-discriminator` | `https://huggingface.co/google/electra-base-discriminator` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-19T05:52:36.492Z |
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `ea378e1a` | Multi-dimensional audit evidence | 2026-12-19T05:52:38.977Z |
+| `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-19T06:04:32.932Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `1e93324a` | Multi-dimensional audit evidence | 2026-12-19T06:04:35.043Z |
+| `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `e40278b7` | Multi-dimensional audit evidence | 2026-12-19T06:04:42.247Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `fec4b648` | Multi-dimensional audit evidence | 2026-12-19T06:04:47.820Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e3720bb2` | Multi-dimensional audit evidence | 2026-12-19T06:04:48.908Z |

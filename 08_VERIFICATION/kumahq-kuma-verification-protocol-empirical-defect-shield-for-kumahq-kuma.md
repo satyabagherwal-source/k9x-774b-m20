@@ -4,22 +4,22 @@
 {
   "source_repository": "kumahq/kuma",
   "source_url": "https://github.com/kumahq/kuma",
-  "source_version": "b6cf016a",
+  "source_version": "e40278b7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T20:51:45.250Z",
+  "timestamp": "2026-12-19T06:04:42.685Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kumahq-kuma",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kumahq/kuma](https://github.com/kumahq/kuma) (Revision: `b6cf016a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T20:51:45.250Z`  
+> **Provenance**: Harvested from [kumahq/kuma](https://github.com/kumahq/kuma) (Revision: `e40278b7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T06:04:42.685Z`  
 > **Learning ID**: `learn-github-kumahq-kuma`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kumahq/kuma` (Commit: `b6cf016a`)
+- **Target Repository**: `kumahq/kuma` (Commit: `e40278b7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T20:51:43.431Z  
+> **Harvest Timestamp**: 2026-12-19T06:04:41.324Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🐻 The multi-zone service mesh for containers, Kubernetes and VMs. Built with Envoy. CNCF Sandbox Project.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 4025 stars
+- **Stars / Engagement**: 4026 stars
 
 ---
 
@@ -1009,11 +1009,11 @@ var DefaultEnabled = []string{
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #19598** (2026-12-15): **fix(kds): nack upstream updates the store rejects (backport of #19597)**
-  *Symptoms*: Backport of #19597 to `release-2.14`.  The cherry-pick conflicted in `pkg/kds/v2/store/sync.go` because this branch keeps the older backoff helper. Resolution keeps the branch's `retry.WithJitterPercent` and master's NACK accumulation. The new tests are adapted to this branch: `client_v2` instead of `kds_client`, a `changedMeshBuilder` built on the local `meshBuilder`, and `common_api.TargetRef` instead of `TopLevelTargetRef`.
+- **Issue #19607** (2026-12-18): **feat(config): enforce approved TLS cipher suites**
+  *Symptoms*: Review `pkg/config/types/tls.go`, `pkg/config/app/kuma-cp/config.go` and `pkg/core/bootstrap/autoconfig.go` first; the goldens in the diff are generated.  ## Motivation  Two review points on #19605:  - the approved cipher suites were hardcoded, so approving one more suite meant editing Go. - the switch was named after FedRAMP, while the thing it does is enforce an approved list, and a FIPS environment approves a different subset.  After this change:  - `general.tlsCipherMode` (`KUMA_GENERAL_TLS_CIPHER_MODE`) has two values, empty and `strict`, and says whether an approved list is enforced. - `general.tlsApprovedCipherSuites` (`KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES`) holds the approved TLS 1.2 suites in the crypto/tls names the server settings use, and defaults to the four the FedRAMP baseline approves. - In the strict mode the approved list is pinned on every mesh mTLS context and every Kuma server, and a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry outside it is rejected. - The control plane resolves each name to the one Envoy selects by, and refuses to start when a name has no such form, including a TLS 1.3 suite, which neither Envoy nor Go can select. - A FIPS environment sets its own list instead of getting a second key and a second code path. - The two hardcoded lists are gone; the default value is the only list left. - Without `general.tlsCipherMode: strict` nothing changes, and a list set next to the mode off has no effect.  ```
 
-- **Issue #19597** (2026-12-15): **fix(kds): nack upstream updates the store rejects**
-  *Symptoms*: ## Motivation  A zone control plane that can't store an upstream update fails the sync of the whole resource type, so one resource the zone's validation rejects stops every other resource of that type from syncing. Creates already NACK an invalid resource; updates now do the same.  ## Implementation information  - `Sync` checks `store.IsInvalid` on the update error: it logs, NACKs with `util.ErrUserNack`, and drops the resource from the batch. - `retryConflictedUpdates` does the same in the retry after a write conflict, and returns the NACK alongside the retry error. - The Kubernetes store maps `apierrors.IsInvalid` on `Update` to `store.ErrorInvalid`, the same as on `Create`. - Tests cover both paths, plus the store mapping.  ## Before this change  - An update the store rejected made `Sync` return the error, failing the sync of that resource type. - An update rejected in `retryConflictedUpdates` failed the same way.  ## After this change  - The invalid resource is NACKed and the rest of the batch applies. - The global keeps its previous version of that resource.  ``` # global sends a resource this version's validation rejects before: Sync returns an error -> the whole resource type stops syncing until the resource is fixed on the global after:  the zone NACKs that one resource -> the rest of the batch applies ```  ## Checks  - `make test TEST_PKG_LIST=./pkg/kds/store/...` - `make test TEST_PKG_LIST=./pkg/plugins/resources/k8s/...`
+- **Issue #19605** (2026-12-18): **feat(fedramp): gate the cipher suites on config**
+  *Symptoms*: Review `pkg/core/bootstrap/autoconfig.go`, `pkg/config/app/kuma-cp/config.go` and `pkg/plugins/policies/meshtls/plugin/v1alpha1/plugin.go` first; the goldens in the diff are generated.  ## Upgrade paths  `general.fedramp` is empty by default, so a control plane that does not set it keeps the behaviour it has on master.  | Setup | Behaviour | Action | Verified | |---|---|---|---| | Nothing set | no cipher list is pinned, no policy or server setting is rejected | none | ✅ one-off, unit | | `general.fedramp: strict` on a global CP | new and updated policies are validated on write, and zones pick the rules up over KDS | none | ✅ one-off, unit | | `general.fedramp: strict` on a zone CP | its servers and every mesh mTLS context use the four suites; a non-FedRAMP policy that arrives from the global keeps only its FedRAMP suites | set the flag on every zone CP, since that CP renders its data plane proxies' config | ✅ unit | | a strict zone and a zone on master in one mesh | both share the four ECDHE AES-GCM suites at TLS 1.2 and TLS 1.3, so the handshake negotiates; no permissive state is needed | none | ✅ one-off | | a policy with a non-FedRAMP suite | rejected on write with the allowed list in the error | pick a FedRAMP suite | ✅ one-off | | a policy with a version floor below TLS 1.2 | rejected on write; a policy that arrives over KDS gets its floor raised to TLS 1.2 | set the floor to TLS 1.2 or leave it unset | ✅ one-off, unit | | `general.tlsCipherSuites` or a per-server list w
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1030,8 +1030,263 @@ var DefaultEnabled = []string{
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6cf016a` (2026-12-15)
-**Commit Message**: fix(kds): nack upstream updates the store rejects (#19597)
+### Incident Patch 1: `e40278b7` (2026-12-18)
+**Commit Message**: feat(config): enforce approved TLS cipher suites (#19607)
+
+Signed-off-by: slonka <[REDACTED_EMAIL]>
+
+**File**: `UPGRADE.md` (modified, +4/-4)
+```diff
+@@ -8,11 +8,11 @@ does not have any particular instructions.
+ 
+ ## Upgrade to `3.1.x`
+ 
+-### `general.fedramp` restricts TLS cipher suites
++### `general.tlsCipherMode` restricts TLS cipher suites
+ 
+-Setting `general.fedramp` (`KUMA_GENERAL_FEDRAMP`) to `strict` makes the four FedRAMP ECDHE AES-GCM suites the default on every mesh mTLS connection and every control plane server.
+-Set it on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
+-It also rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
++Setting `general.tlsCipherMode` (`KUMA_GENERAL_TLS_CIPHER_MODE`) to `strict` makes the approved suites the default on every mesh mTLS connection and every control plane server, and rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
++The approved suites come from `general.tlsApprovedCipherSuites` (`KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES`), which defaults to the four ECDHE AES-GCM suites the FedRAMP baseline approves, so an environment that needs another list, such as a FIPS subset, sets it in config.
++Set the mode on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
+ It is empty by default, so nothing changes until you set it.
+ 
+ ### A zone NACKs an upstream update it can't store
+```
+
+**File**: `api/common/v1alpha1/tls/tls.go` (modified, +0/-12)
+```diff
+@@ -109,15 +109,3 @@ var AllCiphers = []string{
+ 	string(EcdheRsaAes256GcmSha384),
+ 	string(EcdheRsaChacha20Poly1305),
+ }
+-
+-// FedRAMPCiphers are the TLS 1.2 cipher suites the FedRAMP cryptography
+-// baseline allows: ECDHE key exchange with AES-GCM, no ChaCha20-Poly1305 and
+-// no TLS_RSA_* suites. A control plane in the strict FedRAMP mode makes them
+-// the default for every mesh mTLS connection and rejects a policy that names
+-// a suite outside the list. Any other control plane leaves both alone.
+-var FedRAMPCiphers = []TlsCipher{
+-	EcdheEcdsaAes128GcmSha256,
+-	EcdheRsaAes128GcmSha256,
+-	EcdheEcdsaAes256GcmSha384,
+-	EcdheRsaAes256GcmSha384,
+-}
+```
+
+**File**: `docs/generated/raw/kuma-cp.yaml` (modified, +14/-5)
+```diff
+@@ -518,11 +518,20 @@ reports:
+   enabled: false # ENV: KUMA_REPORTS_ENABLED
+ # General configuration
+ general:
+-  # FedRAMP restricts TLS to the FedRAMP cryptography baseline. Set to "strict" in a FedRAMP
+-  # environment to make the four ECDHE AES-GCM suites the default on every mesh mTLS context and
+-  # every Kuma server, and to reject any policy or server setting that names another suite.
+-  # Empty leaves the cipher lists to Envoy and Go.
+-  fedramp: "" # ENV: KUMA_GENERAL_FEDRAMP
++  # TlsCipherMode restricts TLS to an approved cipher list. Set it to "strict" to make
++  # tlsApprovedCipherSuites the default on every mesh mTLS context and every Kuma server, and to
++  # reject any policy or server setting that names another suite. Empty leaves the cipher lists to
++  # Envoy and Go.
++  tlsCipherMode: "" # ENV: KUMA_GENERAL_TLS_CIPHER_MODE
++  # TlsApprovedCipherSuites lists the TLS 1.2 cipher suites the environment approves, in the
++  # crypto/tls names the server settings use. In the strict mode they are the default of every
++  # Kuma server and every mesh mTLS context, and any other suite a MeshTLS policy or a server
++  # names is rejected. Defaults to the four suites the FedRAMP baseline approves.
++  tlsApprovedCipherSuites: # ENV: KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES
++    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
++    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+   # dnsCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+   dnsCacheTTL: 10s # ENV: KUMA_GENERAL_DNS_CACHE_TTL
+   # TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
+```
+
+**File**: `pkg/api-server/resource_endpoints.go` (modified, +2/-1)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 
+ 	"github.com/emicklei/go-restful/v3"
+ 
++	common_tls "github.com/kumahq/kuma/v3/api/common/v1alpha1/tls"
+ 	"github.com/kumahq/kuma/v3/pkg/api-server/authn"
+ 	"github.com/kumahq/kuma/v3/pkg/api-server/filters"
+ 	config_core "github.com/kumahq/kuma/v3/pkg/config/core"
+@@ -35,7 +36,7 @@ const (
+ // resourceEndpointsContext holds the dependencies shared by the resource handlers.
+ type resourceEndpointsContext struct {
+ 	mode                  config_core.CpMode
+-	fedramp               bool
++	approvedCiphers       []common_tls.TlsCipher
+ 	zoneName              string
+ 	resManager            manager.ResourceManager
+ 	descriptor            core_model.ResourceTypeDescriptor
+```
+
+**File**: `pkg/api-server/resource_inspect_endpoints.go` (modified, +1/-1)
+```diff
+@@ -166,7 +166,7 @@ func (r *resourceInspectHandler) configForProxy() handlerFunc {
+ 			return nil, withTitle(err, "Failed to fetch dataplane insight")
+ 		}
+ 
+-		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.fedramp, r.xdsHooks...)
++		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.approvedCiphers, r.xdsHooks...)
+ 		if err != nil {
+ 			return nil, withTitle(err, "Failed to create proxy config inspector")
+ 		}
+```
+
+**File**: `pkg/api-server/resource_validation.go` (modified, +2/-2)
+```diff
+@@ -36,9 +36,9 @@ func (r *resourceCrudHandler) validateResourceRequest(name string, meshName stri
+ 		StoredLabels: storedLabels,
+ 	}, r.cp))
+ 	err.AddError("", core_mesh.ValidateMeta(resource.GetMeta(), r.descriptor.Scope))
+-	if r.fedramp {
++	if len(r.approvedCiphers) > 0 {
+ 		if meshTLS, ok := resource.GetSpec().(*meshtls_api.MeshTLS); ok {
+-			err.Add(meshTLS.ValidateFedRAMPCiphers())
++			err.Add(meshTLS.ValidateApprovedCiphers(r.approvedCiphers))
+ 		}
+ 	}
+ 
+```
+
+**File**: `pkg/api-server/server.go` (modified, +1/-1)
+```diff
+@@ -366,7 +366,7 @@ func addResourcesEndpoints(
+ 		}
+ 		endpointsCtx := resourceEndpointsContext{
+ 			mode:                  cfg.Mode,
+-			fedramp:               cfg.General.FedRAMP == kuma_cp.FedRAMPCipherModeStrict,
++			approvedCiphers:       cfg.General.ApprovedEnvoyCiphers(),
+ 			resManager:            resManager,
+ 			descriptor:            definition,
+ 			resourceAccess:        resourceAccess,
+```
+
+**File**: `pkg/config/app/kuma-cp/config.go` (modified, +50/-12)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"github.com/pkg/errors"
+ 	"go.uber.org/multierr"
+ 
++	common_tls "github.com/kumahq/kuma/v3/api/common/v1alpha1/tls"
+ 	mesh_proto "github.com/kumahq/kuma/v3/api/mesh/v1alpha1"
+ 	"github.com/kumahq/kuma/v3/pkg/config"
+ 	"github.com/kumahq/kuma/v3/pkg/config/access"
+@@ -351,7 +352,10 @@ func (c *Config) Validate() error {
+ 			return errors.Wrap(err, "Metrics validation failed")
+ 		}
+ 	}
+-	if err := c.General.FedRAMP.Validate(); err != nil {
++	if err := c.General.TlsCipherMode.Validate(); err != nil {
++		return errors.Wrap(err, "General validation failed")
++	}
++	if err := c.General.ValidateTlsApprovedCipherSuites(); err != nil {
+ 		return errors.Wrap(err, "General validation failed")
+ 	}
+ 	if err := c.Store.Validate(); err != nil {
+@@ -387,27 +391,33 @@ func (c *Config) Validate() error {
+ 	return nil
+ }
+ 
+-// FedRAMPCipherMode selects how the FedRAMP cryptography baseline applies.
+-type FedRAMPCipherMode string
++// TlsCipherMode selects whether an approved cipher list is enforced.
++type TlsCipherMode string
+ 
+ const (
+-	// FedRAMPCipherModeOff leaves the TLS 1.2 cipher lists to Envoy and Go and
++	// TlsCipherModeOff leaves the TLS 1.2 cipher lists to Envoy and Go and
+ 	// lets a policy name any suite.
+-	FedRAMPCipherModeOff FedRAMPCipherMode = ""
+-	// FedRAMPCipherModeStrict makes the FedRAMP list the default on every mesh
++	TlsCipherModeOff TlsCipherMode = ""
++	// TlsCipherModeStrict makes the approved list the default on every mesh
+ 	// mTLS context and every Kuma server, and rejects a suite outside it.
+-	FedRAMPCipherModeStrict FedRAMPCipherMode = "strict"
++	TlsCipherModeStrict TlsCipherMode = "strict"
+ )
+ 
+ type GeneralConfig struct {
+ 	config.BaseConfig
+ 
+-	// FedRAMP restricts TLS to the FedRAMP cryptography baseline: when it is
++	// TlsCipherMode restricts TLS to the approved cipher list: when it is
+ 	// "strict", every mesh mTLS context and every Kuma server defaults to the
+ 	// four ECDHE AES-GCM suites, and a policy or a server setting that names a
+ 	// suite outside that list is rejected. Empty leaves the cipher lists to
+ 	// Envoy and Go and lets a policy name any suite.
+-	FedRAMP FedRAMPCipherMode `json:"fedramp" envconfig:"kuma_general_fedramp"`
++	TlsCipherMode TlsCipherMode `json:"tlsCipherMode" envconfig:"kuma_general_tls_cipher_mode"`
++	// TlsApprovedCipherSuites lists the TLS 1.2 cipher suites the environment
++	// approves, in the crypto/tls names the server settings use. In the strict
++	// strict mode they are the default of every Kuma server and every mesh mTLS
++	// context, and any other suite a MeshTLS policy or a server names is
++	// rejected. Defaults to the four suites the FedRAMP baseline approves.
++	TlsApprovedCipherSuites []string `json:"tlsApprovedCipherSuites" envconfig:"kuma_general_tls_approved_cipher_suites"`
+ 	// DNSCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+ 	DNSCacheTTL config_types.Duration `json:"dnsCacheTTL" envconfig:"kuma_general_dns_cache_ttl"`
+ 	// TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
+@@ -458,19 +468,47 @@ func (g *GeneralConfig) Validate() error {
+ 	return errs
+ }
+ 
++// ApprovedEnvoyCiphers returns the approved suites in the OpenSSL names Envoy
++// selects them by, or nil when the strict mode is off. The control plane
++// validates the list at startup, so a name that cannot be resolved leaves the
++// mode without a list rather than failing every proxy.
++func (g *GeneralConfig) ApprovedEnvoyCiphers() []common_tls.TlsCipher {
++	if g.TlsCipherMode != TlsCipherModeStrict {
++		return nil
++	}
++	ciphers, err := config_types.ToEnvoyCiphers(g.TlsApprovedCipherSuites)
++	if err != nil {
++		return nil
++	}
++	return ciphers
++}
++
++// ValidateTlsApprovedCipherSuites rejects an approved list Envoy cannot select, and
++// an empty one while the strict mode is on, since that mode pins the list.
++func (g *GeneralConfig) ValidateTlsApprovedCipherSuites() error {
++	if err := config_types.ValidateCiphers(g.TlsApprovedCipherSuites); err != nil {
++		return errors.Wrap(err, ".TlsApprovedCipherSuites")
++	}
++	if g.TlsCipherMode == TlsCipherModeStrict && len(g.TlsApprovedCipherSuites) == 0 {
++		return errors.New(".TlsApprovedCipherSuites cannot be empty while .TlsCipherMode is strict")
++	}
++	return nil
++}
++
+ // Validate rejects a mode other than empty and "strict".
+-func (m FedRAMPCipherMode) Validate() error {
++func (m TlsCipherMode) Validate() error {
+ 	switch m {
+-	case FedRAMPCipherModeOff, FedRAMPCipherModeStrict:
++	case TlsCipherModeOff, TlsCipherModeStrict:
+ 		return nil
+ 	default:
+ 		return errors.Errorf("must be either %q or %q, got %q",
+-			FedRAMPCipherModeStrict, FedRAMPCipherModeOff, m)
++			TlsCipherModeStrict, TlsCipherModeOff, m)
+ 	}
+ }
+ 
+ func DefaultGeneralConfig() *GeneralConfig {
+ 	return &GeneralConfig{
++		TlsApprovedCipherSuites:                append([]string{}, config_types.DefaultApprovedCiphers...),
+ 		DNSCacheTT
+```
+
+---
+
+### Incident Patch 2: `2ea7356c` (2026-12-18)
+**Commit Message**: feat(fedramp): gate the cipher suites on config (#19605)
 
 Signed-off-by: slonka <[REDACTED_EMAIL]>
 
@@ -1041,258 +1296,182 @@ Signed-off-by: slonka <[REDACTED_EMAIL]>
  
  ## Upgrade to `3.1.x`
  
-+### A zone NACKs an upstream update it can't store
++### `general.fedramp` restricts TLS cipher suites
 +
-+When a zone control plane can't store an update from the global, for example because this version's validation rejects a policy the global still sends, it now NACKs that one resource and applies the rest of the batch.
-+Before, the same update failed the sync of the whole resource type until the resource was fixed upstream.
-+Creates already behaved this way; updates now do too, in the retry after a write conflict as well.
-+An older zone keeps failing the sync, so avoid leaving zones on the previous version for long.
++Setting `general.fedramp` (`KUMA_GENERAL_FEDRAMP`) to `strict` makes the four FedRAMP ECDHE AES-GCM suites the default on every mesh mTLS connection and every control plane server.
++Set it on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
++It also rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
++It is empty by default, so nothing changes until you set it.
 +
- ### Universal sidecars connect to the control plane over TLS 1.3
+ ### A zone NACKs an upstream update it can't store
  
- On Universal, the sidecar's connection to the control plane (ADS) now allows TLS 1.3 instead of capping it at TLS 1.2, so it negotiates TLS 1.3 with post-quantum key exchange.
+ When a zone control plane can't store an update from the global, for example because this version's validation rejects a policy the global still sends, it now NACKs that one resource and applies the rest of the batch.
 ```
 
-**File**: `pkg/kds/store/sync.go` (modified, +24/-5)
+**File**: `api/common/v1alpha1/tls/tls.go` (modified, +12/-0)
 ```diff
-@@ -314,6 +314,14 @@ func (s *syncResourceStore) Sync(syncCtx context.Context, upstreamResponse kds_c
- 			// we set ModificationTime when we add to downstream store. This time is almost the same with ModificationTime
- 			// from upstream store, because we update downstream only when resource have changed in upstream
- 			if err := s.resourceStore.Update(ctx, upd.r, append(upd.opts, store.ModifiedAt(time.Now()))...); err != nil {
-+				if store.IsInvalid(err) {
-+					// Same as a rejected create: an upstream running an older version can
-+					// send a resource that this version's validation refuses, and replaying
-+					// it can never succeed, so NACK it and keep the rest of the batch.
-+					log.Info("upstream resource update rejected by the store, sending NACK", "name", upd.r.GetMeta().GetName(), "mesh", upd.r.GetMeta().GetMesh(), "err", err)
-+					nackError = std_errors.Join(util.ErrUserNack, nackError, err)
-+					continue
-+				}
- 				if !store.IsConflict(err) {
- 					return err
- 				}
-@@ -328,7 +336,11 @@ func (s *syncResourceStore) Sync(syncCtx context.Context, upstreamResponse kds_c
- 	if err != nil {
- 		return err, nackError
- 	}
--	return s.retryConflictedUpdates(ctx, conflicted, opts, log), nackError
-+	retryErr, retryNack := s.retryConflictedUpdates(ctx, conflicted, opts, log)
-+	if retryNack != nil {
-+		nackError = std_errors.Join(util.ErrUserNack, nackError, retryNack)
-+	}
-+	return retryErr, nackError
+@@ -109,3 +109,15 @@ var AllCiphers = []string{
+ 	string(EcdheRsaAes256GcmSha384),
+ 	string(EcdheRsaChacha20Poly1305),
  }
- 
- // retryConflictedUpdates reapplies updates that lost a write conflict, rebased on a
-@@ -338,11 +350,13 @@ func (s *syncResourceStore) Sync(syncCtx context.Context, upstreamResponse kds_c
- // is no longer all-or-nothing, which is fine for a convergent reconciliation of a
- // single type, and the Kubernetes store has no transactions anyway. Exhausting the
- // retries returns the error and forces a resync; skipping would drift silently,
--// since delta xDS marks the resource delivered on send.
--func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending []OnUpdate, opts *SyncOption, log logr.Logger) error {
-+// since delta xDS marks the resource delivered on send. An update the store
-+// rejects as invalid is dropped and returned as the second error, to be NACKed.
-+func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending []OnUpdate, opts *SyncOption, log logr.Logger) (error, error) {
- 	if len(pending) == 0 {
--		return nil
-+		return nil, nil
- 	}
-+	var nackError error
- 	backoff := retry.WithMaxRetries(updateConflictRetries, retry.WithFullJitter(retry.NewConstant(updateConflictBackoff)))
- 	err := retry.Do(ctx, backoff, func(ctx context.Context) error {
- 		for _, upd := range pending {
-@@ -357,6 +371,11 @@ func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending
- 		if err := store.InTx(ctx, s.transactions, func(ctx context.Context) error {
- 			for _, upd := range pending {
- 				if err := s.resourceStore.Update(ctx, upd.r, append(upd.opts, store.ModifiedAt(time.Now()))...); err != nil {
-+					if store.IsInvalid(err) {
-+						log.Info("upstream resource update rejected by the store, sending NACK", "name", upd.r.GetMeta().GetName(), "mesh", upd.r.GetMeta().GetMesh(), "err", err)
-+						nackError = std_errors.Join(nackError, err)
-+						continue
-+					}
- 					if !store.IsConflict(err) {
- 						return err
- 					}
-@@ -378,7 +397,7 @@ func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending
- 		log.Info("gave up syncing a resource that keeps being modified in another place, forcing a resync",
- 			"name", pending[0].r.GetMeta().GetName(), "mesh", pending[0].r.GetMeta().GetMesh())
- 	}
--	return err
-+	return err, nackError
- }
- 
- // refreshForUpdate re-reads the downstream copy and rebases the pending upstream
-```
-
-**File**: `pkg/kds/store/sync_test.go` (modified, +55/-0)
-```diff
-@@ -340,6 +340,13 @@ func (r *rejectingStore) Create(ctx context.Context, res model.Resource, fs ...s
- 	return r.ResourceStore.Create(ctx, res, fs...)
- }
- 
-+func (r *rejectingStore) Update(ctx context.Context, res model.Resource, fs ...store.UpdateOptionsFunc) error {
-+	if res.GetMeta().GetName() == r.rejectName {
-+		return r.rejectErr
-+	}
-+	return r.ResourceStore.Update(ctx, res, fs...)
++
++// FedRAMPCiphers are the TLS 1.2 cipher suites the FedRAMP cryptography
++// baseline allows: ECDHE key exchange with AES-GCM, no ChaCha20-Poly1305 and
++// no TLS_RSA_* suites. A control plane in the strict FedRAMP mode makes them
++// the default for every mesh mTLS connection and rejects a policy that names
++// a suite outside the list. Any other control plane leaves both alone.
++var FedRAMPCiphers = []TlsCipher{
++	EcdheEcdsaAes128GcmSha256,
++	EcdheRsaAes128GcmSha256,
++	EcdheEcdsaAes256GcmSha384,
++	EcdheRsaAes256GcmSha384,
 +}
-+
- var _ = Describe("SyncResourceStoreDelta rejected resources", func() {
- 	var syncer kds_sync_store.ResourceSyncer
- 	var resourceStore *rejectingStore
-@@ -414,6 +421,35 @@ var _ = Describe("SyncResourceStoreDelta rejected resources", func() {
- 		Expect(resourceStore.Get(context.Background(), updated, store.GetByKey("mesh-3", model.NoMesh))).To(Succeed())
- 		Expect(updated.GetMeta().GetLabels()).To(HaveKeyWithValue(markerLabel, "changed"))
- 	})
-+
-+	It("should NACK a rejected update and apply the rest of the batch", func() {
-+		// given a resource the store accepted before, whose new version it rejects,
-+		// like an upstream on an older version sending what this version's
-+		// validation refuses
-+		rejected := meshBuilder(2)
-+		Expect(resourceStore.ResourceStore.Create(context.Background(), rejected, store.CreateBy(model.MetaToResourceKey(rejected.GetMeta())))).To(Succeed())
-+
-+		// when the upstream changes it next to a new resource
-+		upstream := &mesh.MeshResourceList{}
-+		Expect(upstream.AddItem(meshBuilder(1))).To(Succeed())
-+		Expect(upstream.AddItem(changedMeshBuilder(2))).To(Succeed())
-+
-+		err, nackError := syncer.Sync(context.Background(), kds_client.UpstreamResponse{
-+			Type:           upstream.GetItemType(),
-+			AddedResources: upstream,
-+		})
-+
-+		// then the stream survives and the user gets a NACK
-+		Expect(err).ToNot(HaveOccurred())
-+		Expect(util.IsUserError(nackError)).To(BeTrue())
-+		Expect(nackError).To(MatchError(ContainSubstring("limit reached")))
-+
-+		// and the new resource was created while the rejected one kept its old version
-+		Expect(resourceStore.Get(context.Background(), mesh.NewMeshResource(), store.GetByKey("mesh-1", model.NoMesh))).To(Succeed())
-+		stored := mesh.NewMeshResource()
-+		Expect(resourceStore.Get(context.Background(), stored, store.GetByKey("mesh-2", model.NoMesh))).To(Succeed())
-+		Expect(stored.GetMeta().GetLabels()).ToNot(HaveKeyWithValue(markerLabel, "changed"))
-+	})
- })
- 
- // conflictingStore simulates another writer winning the race on the first
-@@ -426,6 +462,9 @@ type conflictingStore struct {
- 	// mutate changes the record the winning writer leaves behind, on top of the
- 	// version bump.
- 	mutate func(model.Resource)
-+	// rejectRetry is returned instead of applying the update once the conflicts
-+	// are used up, like a store that refuses the rebased version.
-+	rejectRetry error
- }
- 
- func (c *conflictingStore) Update(ctx context.Context, r model.Resource, fs ...store.UpdateOptionsFunc) error {
-@@ -447,6 +486,9 @@ func (c *conflictingStore) Update(ctx context.Context, r model.Resource, fs ...s
- 		}
- 		return store.ErrorResourceConflict(r.Descriptor().Name, key.Name, key.Mesh)
- 	}
-+	if c.rejectRetry != nil {
-+		return c.rejectRetry
-+	}
- 	return c.ResourceStore.Update(ctx, r, fs...)
- }
- 
-@@ -492,6 +534,19 @@ var _ = Describe("SyncResourceStoreDelta write conflicts", func() {
- 		Expect(actual.GetMeta().GetVersion()).To(Equal("3"))
- 	})
- 
-+	It("should NACK an update the store rejects on retry", func() {
-+		resourceStore.conflicts = 1
-+		resourceStore.rejectRetry = store.ErrorInvalid("limit reached")
-+
-+		err, nackError := syncChangedMesh()
-+
-+		// then the stream survives and the user gets a NACK
-+		Expect(err).ToNot(HaveOccurred())
-+		Expect(util.IsUserError(nackError)).To(BeTrue())
-+		Expect(nackError).To(MatchError(ContainSubstring("limit reached")))
-+		Expect(resourceStore.updates).To(Equal(2))
-+	})
-+
- 	It("should give up once the retries are exhausted and return the error", func() {
- 		resourceStore.conflicts = 100
- 
 ```
 
-**File**: `pkg/plugins/resources/k8s/store.go` (modified, +5/-0)
+**File**: `docs/generated/raw/kuma-cp.yaml` (modified, +5/-0)
 ```diff
-@@ -124,6 +124,11 @@ func (s *KubernetesStore) Update(ctx context.Context, r core_model.Resource, fs
- 		if kube_apierrs.IsConflict(err) {
- 			return store.ErrorResourceConflict(r.Descriptor().Name, r.GetMeta().GetName(), r.GetMeta().GetMesh())
+@@ -518,6 +518,11 @@ reports:
+   enabled: false # ENV: KUMA_REPORTS_ENABLED
+ # General configuration
+ general:
++  # FedRAMP restricts TLS to the FedRAMP cryptography baseline. Set to "strict" in a FedRAMP
++  # environment to make the four ECDHE AES-GCM suites the default on every mesh mTLS context and
++  # every Kuma server, and to reject any policy or server setting that names another suite.
++  # Empty leaves the cipher lists to Envoy and Go.
++  fedramp: "" # ENV: KUMA_GENERAL_FEDRAMP
+   # dnsCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+   dnsCacheTTL: 10s # ENV: KUMA_GENERAL_DNS_CACHE_TTL
+   # TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
+```
+
+**File**: `pkg/api-server/resource_endpoints.go` (modified, +1/-0)
+```diff
+@@ -35,6 +35,7 @@ const (
+ // resourceEndpointsContext holds the dependencies shared by the resource handlers.
+ type resourceEndpointsContext struct {
+ 	mode                  config_core.CpMode
++	fedramp               bool
+ 	zoneName              string
+ 	resManager            manager.ResourceManager
+ 	descriptor            core_model.ResourceTypeDescriptor
+```
+
+**File**: `pkg/api-server/resource_inspect_endpoints.go` (modified, +1/-1)
+```diff
+@@ -166,7 +166,7 @@ func (r *resourceInspectHandler) configForProxy() handlerFunc {
+ 			return nil, withTitle(err, "Failed to fetch dataplane insight")
  		}
-+		// Same as in Create: the API server, or the validating webhook it calls,
-+		// rejected the object itself, so the same bytes fail every time.
-+		if kube_apierrs.IsInvalid(err) {
-+			return store.ErrorInvalid(err.Error())
+ 
+-		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.xdsHooks...)
++		inspector, err := inspect.NewProxyConfigInspector(mc, core_xds.DataplaneMetadataFromXdsMetadata(dataplaneInsight.Spec.Metadata), r.zoneName, r.knownInternalAddresses, r.fedramp, r.xdsHooks...)
+ 		if err != nil {
+ 			return nil, withTitle(err, "Failed to create proxy config inspector")
+ 		}
+```
+
+**File**: `pkg/api-server/resource_validation.go` (modified, +6/-0)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	core_model "github.com/kumahq/kuma/v3/pkg/core/resources/model"
+ 	"github.com/kumahq/kuma/v3/pkg/core/resources/model/rest"
+ 	"github.com/kumahq/kuma/v3/pkg/core/validators"
++	meshtls_api "github.com/kumahq/kuma/v3/pkg/plugins/policies/meshtls/api/v1alpha1"
+ )
+ 
+ func (r *resourceCrudHandler) validateResourceRequest(name string, meshName string, resource rest.Resource, storedLabels map[string]string) error {
+@@ -35,6 +36,11 @@ func (r *resourceCrudHandler) validateResourceRequest(name string, meshName stri
+ 		StoredLabels: storedLabels,
+ 	}, r.cp))
+ 	err.AddError("", core_mesh.ValidateMeta(resource.GetMeta(), r.descriptor.Scope))
++	if r.fedramp {
++		if meshTLS, ok := resource.GetSpec().(*meshtls_api.MeshTLS); ok {
++			err.Add(meshTLS.ValidateFedRAMPCiphers())
 +		}
- 		return errors.Wrap(err, "failed to update k8s resource")
- 	}
- 	err = s.Converter.ToCoreResource(obj, r)
++	}
+ 
+ 	return err.OrNil()
+ }
 ```
 
-**File**: `pkg/plugins/resources/k8s/store_invalid_test.go` (added, +48/-0)
+**File**: `pkg/api-server/server.go` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,48 @@
-+package k8s_test
+@@ -366,6 +366,7 @@ func addResourcesEndpoints(
+ 		}
+ 		endpointsCtx := resourceEndpointsContext{
+ 			mode:                  cfg.Mode,
++			fedramp:               cfg.General.FedRAMP == kuma_cp.FedRAMPCipherModeStrict,
+ 			resManager:            resManager,
+ 			descriptor:            definition,
+ 			resourceAccess:        resourceAccess,
+```
+
+**File**: `pkg/config/app/kuma-cp/config.go` (modified, +32/-0)
+```diff
+@@ -351,6 +351,9 @@ func (c *Config) Validate() error {
+ 			return errors.Wrap(err, "Metrics validation failed")
+ 		}
+ 	}
++	if err := c.General.FedRAMP.Validate(); err != nil {
++		return errors.Wrap(err, "General validation failed")
++	}
+ 	if err := c.Store.Validate(); err != nil {
+ 		return errors.Wrap(err, "Store validation failed")
+ 	}
+@@ -384,9 +387,27 @@ func (c *Config) Validate() error {
+ 	return nil
+ }
+ 
++// FedRAMPCipherMode selects how the FedRAMP cryptography baseline applies.
++type FedRAMPCipherMode string
 +
-+import (
-+	"context"
-+	"strings"
-+
-+	. "github.com/onsi/ginkgo/v2"
-+	. "github.com/onsi/gomega"
-+	kube_core "k8s.io/api/core/v1"
-+	kube_apierrs "k8s.io/apimachinery/pkg/api/errors"
-+
-+	common_api "github.com/kumahq/kuma/v3/api/common/v1alpha1"
-+	"github.com/kumahq/kuma/v3/pkg/core/resources/labels"
-+	"github.com/kumahq/kuma/v3/pkg/core/resources/store"
-+	meshtimeout_api "github.com/kumahq/kuma/v3/pkg/plugins/policies/meshtimeout/api/v1alpha1"
-+	_ "github.com/kumahq/kuma/v3/pkg/plugins/policies/meshtimeout/k8s/v1alpha1"
-+	"github.com/kumahq/kuma/v3/pkg/plugins/resources/k8s"
++const (
++	// FedRAMPCipherModeOff leaves the TLS 1.2 cipher lists to Envoy and Go and
++	// lets a policy name any suite.
++	FedRAMPCipherModeOff FedRAMPCipherMode = ""
++	// FedRAMPCipherModeStrict makes the FedRAMP list the default on every mesh
++	// mTLS context and every Kuma server, and rejects a suite outside it.
++	FedRAMPCipherModeStrict FedRAMPCipherMode = "strict"
 +)
 +
-+var _ = Describe("KubernetesStore objects the API server rejects", func() {
-+	const systemNamespace = "kuma-system"
+ type GeneralConfig struct {
+ 	config.BaseConfig
+ 
++	// FedRAMP restricts TLS to the FedRAMP cryptography baseline: when it is
++	// "strict", every mesh mTLS context and every Kuma server defaults to the
++	// four ECDHE AES-GCM suites, and a policy or a server setting that names a
++	// suite outside that list is rejected. Empty leaves the cipher lists to
++	// Envoy and Go and lets a policy name any suite.
++	FedRAMP FedRAMPCipherMode `json:"fedramp" envconfig:"kuma_general_fedramp"`
+ 	// DNSCacheTTL represents duration for how long Kuma CP will cache result of resolving dataplane's domain name
+ 	DNSCacheTTL config_types.Duration `json:"dnsCacheTTL" envconfig:"kuma_general_dns_cache_ttl"`
+ 	// TlsCertFile defines a path to a file with PEM-encoded TLS cert that will be used across all the Kuma Servers.
+@@ -437,6 +458,17 @@ func (g *GeneralConfig) Validate() error {
+ 	return errs
+ }
+ 
++// Validate rejects a mode other than empty and "strict".
++func (m FedRAMPCipherMode) Validate() error {
++	switch m {
++	case FedRAMPCipherModeOff, FedRAMPCipherModeStrict:
++		return nil
++	default:
++		return errors.Errorf("must be either %q or %q, got %q",
++			FedRAMPCipherModeStrict, FedRAMPCipherModeOff, m)
++	}
++}
 +
-+	BeforeEach(func() {
-+		err := k8sClient.Create(context.Background(), &kube_core.Namespace{Name: systemNamespace})
-+		if !kube_apierrs.IsAlreadyExists(err) {
-+			Expect(err).ToNot(HaveOccurred())
-+		}
-+	})
-+
-+	// KDS NACKs a resource the store rejects as invalid instead of failing the
-+	// whole sync, so the API server's verdict has to come back as ErrorInvalid.
-+	It("should return ErrorInvalid for an update the API server rejects", func() {
-+		// given
-+		s, err := k8s.NewStore(k8sClient, k8sClientScheme, k8s.NewSimpleConverter(systemNamespace, labels.ControlPlane{}), systemNamespace, false)
-+		Expect(err).ToNot(HaveOccurred())
-+		r := meshtimeout_api.NewMeshTimeoutResource()
-+		r.Spec = &meshtimeout_api.MeshTimeout{
-+			TargetRef: &common_api.TopLevelTargetRef{Kind: common_api.TopLevelTargetRefKindMesh},
-+		}
-+		Expect(s.Create(context.Background(), r, store.CreateByKey("invalid-update."+systemNamespace, "default"))).To(Succeed())
-+
-+		// when the update carries a label value over 63 characters
-+		err = s.Update(context.Background(), r, store.UpdateWithLabels(map[string]string{"test.kuma.io/marker": strings.Repeat("a", 64)}))
-+
-+		// then
-+		Expect(store.IsInvalid(err)).To(BeTrue(), "%v", err)
-+	})
-+})
+ func DefaultGeneralConfig() *GeneralConfig {
+ 	return &GeneralConfig{
+ 		DNSCacheTTL:                            config_types.Duration{Duration: 10 * time.Second},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19598** (2026-12-15): fix(kds): nack upstream updates the store rejects (backport of #19597) (@kumahq[bot])
-- **PR #19597** (2026-12-15): fix(kds): nack upstream updates the store rejects (@slonka)
-- **PR #19596** (2026-12-15): perf(make): skip network and tool lookups at parse (backport of #18690) (@lobkovilya)
-- **PR #19595** (2026-12-15): perf(make): skip network and tool lookups at parse (backport of #18690) (@lobkovilya)
-- **PR #19594** (2026-12-15): ci(runners): let RUNNERS_MASTER variables move master e2e off GitHub-hosted runners (@lobkovilya)
-- **PR #19592** (2026-12-15): ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror (backport of #19589) (@lobkovilya)
+- **PR #19607** (2026-12-18): feat(config): enforce approved TLS cipher suites (@slonka)
+- **PR #19605** (2026-12-18): feat(fedramp): gate the cipher suites on config (@slonka)
+- **PR #19604** (2026-12-17): feat(tls): pin TLS 1.3 and FedRAMP mTLS suites - revert (@slonka)
+- **PR #19603** (2026-12-17): docs(agents): upgrade notes ship to master (@slonka)
+- **PR #19601** (2026-12-17): chore(mise): drop removed ubi backend (@lukidzi)
+- **PR #19600** (2026-12-17): chore(mise): drop removed ubi backend (@lukidzi)
 
 ---
 
@@ -1312,13 +1491,13 @@ Signed-off-by: slonka <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. kds): nack upstream updates the store rejects
+## X. config): enforce approved TLS cipher suites
 
 **RULE**:
 When implementing operations in `UPGRADE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6cf016a`: kds): nack upstream updates the store rejects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e40278b7`: config): enforce approved TLS cipher suites. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `UPGRADE.md`.
@@ -1326,23 +1505,23 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-### A zone NACKs an upstream update it can't store
-
-When a zone control plane can't store an update from the global, for example because this version's validation rejects a policy the global still sends, it now NACKs that one resource and applies the rest of the batch.
-Before, the same update failed the sync of the whole resource type until the resource was fixed upstream.
-Creates already behaved this way; updates now do too, in the retry after a write conflict as well.
-An older zone keeps failing the sync, so avoid leaving zones on the previous version for long.
-
+### `general.tlsCipherMode` restricts TLS cipher suites
+Setting `general.tlsCipherMode` (`KUMA_GENERAL_TLS_CIPHER_MODE`) to `strict` makes the approved suites the default on every mesh mTLS connection and every control plane server, and rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
+The approved suites come from `general.tlsApprovedCipherSuites` (`KUMA_GENERAL_TLS_APPROVED_CIPHER_SUITES`), which defaults to the four ECDHE AES-GCM suites the FedRAMP baseline approves, so an environment that needs another list, such as a FIPS subset, sets it in config.
+Set the mode on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+### `general.fedramp` restricts TLS cipher suites
+Setting `general.fedramp` (`KUMA_GENERAL_FEDRAMP`) to `strict` makes the four FedRAMP ECDHE AES-GCM suites the default on every mesh mTLS connection and every control plane server.
+Set it on every control plane, since the defaults of a zone's data plane proxies and their `MeshTLS` rules are produced by that zone.
+It also rejects a `MeshTLS` policy, `general.tlsCipherSuites` or a per-server `tlsCipherSuites` entry that names another suite, and a `MeshTLS` version floor below TLS 1.2.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6cf016a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e40278b7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
