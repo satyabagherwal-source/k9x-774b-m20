@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `6de30cf3`  
+> **Source Version**: `cfc3152c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T01:20:04.910Z  
+> **Timestamp**: 2026-12-19T07:12:48.405Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T01:20:04.905Z  
+> **Harvest Timestamp**: 2026-12-19T07:12:48.397Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6184 stars
+- **Stars / Engagement**: 6185 stars
 
 ---
 
@@ -1972,11 +1972,13 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20575** (2026-12-17): **Fix wrong results from selection ORDER BY segment pruning under null handling**
-  *Symptoms*: ## Summary  `SelectionQuerySegmentPruner` can prune a segment that is needed for the result of `ORDER BY col LIMIT n` when null handling is enabled and the query has no filter. The query then returns wrong rows without any error.  The pruner ranks segments by the column min/max value. Nulls are stored as the column's default value, which is included in the min/max, so the min/max does not describe where the null rows sort. #18692 added a null check for queries with a filter, but queries without a filter return early and never reach it. #19724 fixed the same root cause in `MinMaxValueBasedSelectionOrderByCombineOperator`.  ### Example  An `INT` dimension with the default null value `Integer.MIN_VALUE`, and `enableNullHandling=true`.  `SELECT x FROM t ORDER BY x LIMIT 5` (nulls sort last):  | Segment | Rows | min | max | |---|---|---|---| | A | null, null, null, 5, 6 | `MIN_VALUE` | 6 | | B | 7, 8, 9 | 7 | 9 |  A has 5 docs, which looks like enough for the LIMIT, and B's min is above A's max, so B is pruned. - Expected: `5, 6, 7, 8, 9` - Actual: `5, 6, null, null, null`  `SELECT x FROM t ORDER BY x DESC LIMIT 3` (nulls sort first):  | Segment | Rows | min | max | |---|---|---|---| | A | null, null, 5 | `MIN_VALUE` | 5 | | B | 100, 101, 102 | 100 | 102 |  B has 3 docs, and A's max is below B's min, so A is pruned together with its nulls. - Expected: `null, null, 102` - Actual: `102, 101, 100`  ## Change  The check is now per segment instead of per query. With null handling enabl
+- **Issue #20629** (2026-12-19): **Use UTF-8 for byte reads of OPEN_STRUCT keys planned as strings**
+  *Symptoms*: Follow-up to [#20605](https://github.com/apache/pinot/pull/20605#discussion_r4983821429). Missing keys now return `6e756c6c` (UTF-8 `null`) on both INT and STRING segments. All 50 focused tests passed.  ## How to reproduce With null handling off, run `SELECT bytesToHex(v['k']) FROM d` in MSE on two segments starting with `{"k":22}` and `{"k":"test"}`. Add `{"other":1}` to both. Before the fix, only the INT segment returned empty bytes for that row.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20629?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `0%` with `4 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 32.21%. Comparing base ([`7adbd0b`](https://app.codecov.io/gh/apache/pinot/commit/7adbd0b856018433fa26d6901e33da9456e4b169?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`8abd783`](https://app.codecov.io/gh/apache/pinot/commit/8abd78368aef1b43967e2de2c373453ffdcff810?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)).  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20629?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign
 
-- **Issue #20561** (2026-12-17): **Answer DISTINCT and aggregations from the dictionary only when every row matches**
-  *Symptoms*: ## Summary  A segment's dictionary and min/max value describe every row in the segment. `DISTINCT` and aggregations such as `MIN`, `MAX` and `DISTINCTCOUNT` could be answered from them when the query should only see some of those rows: - **Upsert tables:** `SELECT DISTINCT col FROM t` could return values held only by replaced or deleted records. `DistinctPlanNode` took the dictionary path without applying the upsert doc-ids snapshot. - **Consuming segments with a filter:** the planner checks that the filter matches every row, but the dictionary and the min/max value are read later. A row indexed in between could show up in the result even if it does not match the filter or the row-level security policy. This affected aggregations, and `DISTINCT` with `useIndexBasedDistinctOperator`.  It also fixes two wrong results with null handling enabled, when `DISTINCT` without a filter is answered from the inverted or sorted index: - The default null value was dropped even when a non-null row held it. - For a time column whose default is not a valid time, ingestion stores the current time for null rows. That time was returned as a value.  ## Changes  - `DISTINCT` now uses the same check as aggregations. The planned filter operator, which includes the row-level security filter and the upsert snapshot, must match every document. - An upsert snapshot that has every document of a sealed segment no longer counts as a filter, so a segment without replaced or deleted records is planned like on
+- **Issue #20628** (2026-12-19): **Keep text index doc ids aligned when Lucene rejects a document**
+  *Symptoms*: ## Summary  A text index takes the next doc id for each document it is given, and its readers map every Lucene document back to that doc id. A document Lucene rejects for a term over its 32,766-byte limit has no live document in the index, which broke three things: - The searchable count of `RealtimeLuceneTextIndex` is its searcher's `maxDoc()`. Depending on its internal state, Lucene keeps a rejected document as a deleted one or not at all, and each one it does not keep left the count one short, so `TEXT_MATCH` and its negation left out that many of the newest documents of a consuming segment. - The consuming segment keeps such a row, but sealing it rebuilds the index from the row's value and fails on it again, so the segment cannot commit. An offline build, or adding the index on reload, fails the same way. - A failed add to the multi-column text index escaped `MutableSegmentImpl.index()`, so the row was dropped while the index had already taken its doc id. Every later row of the index was one doc id ahead of the segment, and `TEXT_MATCH` returned the wrong rows.  ### Change - `LuceneTextIndexCreator` and `MultiColumnLuceneTextIndexCreator` take the doc id before they build the document and, when Lucene rejects it for a term over the limit, add a document that holds only the doc id and no text in its place. Lucene reports that rejection as an `IllegalArgumentException` caused by `BytesRefHash.MaxBytesLengthExceededException`. Any other failure to add a document is rethrown 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1993,400 +1995,1185 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abac5c11` (2026-12-17)
-**Commit Message**: Fix wrong results from selection ORDER BY segment pruning under null handling (#20575)
+### Incident Patch 1: `ff9de9ea` (2026-12-18)
+**Commit Message**: Fix casting an OPEN_STRUCT key for rows without the key (#20605)
 
-**File**: `pinot-core/src/main/java/org/apache/pinot/core/query/pruner/SelectionQuerySegmentPruner.java` (modified, +59/-59)
+* Fix casting an OPEN_STRUCT key for rows without the key
+
+The multi-stage engine plans an undeclared OPEN_STRUCT key as STRING, and a
+numeric predicate such as `v['k'] = 100` reads it back as INT. With null
+handling disabled, a row without the key failed that read in two ways:
+
+- In a segment that stores the key as another type (e.g. INT), the row took
+  the planned STRING default "null" and converted it to INT, which threw
+  "Cannot convert INT key 'k' to STRING".
+- In a segment that stores the key as STRING, or lacks it (an all-null STRING
+  key), the INT read went straight to the STRING value source and parsed "null".
+
+A missing row read as another type now converts the planned default as before,
+so declared defaults are kept (a LONG key declared with default -7 still reads
+-7.0 as DOUBLE). A STRING or STRING_ARRAY key without a custom default stores
+the placeholder "null", which cannot be read as a number or bytes; such a row
+reads the read type's own default instead. An array read as a scalar still
+fails.
+
+A numeric read of a key planned and stored as STRING now converts per row, as
+for a key stored as another 
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/common/DataBlockCache.java` (modified, +94/-14)
 ```diff
-@@ -36,9 +36,8 @@
- import org.apache.pinot.segment.spi.SegmentMetadata;
- import org.apache.pinot.segment.spi.datasource.DataSource;
- import org.apache.pinot.segment.spi.datasource.DataSourceMetadata;
--import org.apache.pinot.spi.data.FieldSpec;
-+import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
- import org.apache.pinot.spi.data.FieldSpec.DataType;
--import org.apache.pinot.spi.data.Schema;
- import org.apache.pinot.spi.env.PinotConfiguration;
- 
- 
-@@ -51,10 +50,10 @@
- ///   both without a filter and with a filter: with a filter, each segment contributes towards the LIMIT only the
- ///   number of rows that _provably_ match the filter based on min/max metadata (its total docs if it fully
- ///   matches, 0 otherwise). Using this lower bound on matching rows keeps the boundary safe, so segments are never
--///   pruned when they might still hold a top-n matching row. The optimization is skipped when null handling is active
--///   for the order-by/predicate columns because nulls are stored as a default value that pollutes the min/max
--///   metadata (see #18685). Protected top-1 queries can also prune when stable bounds prove that the remaining
--///   segments cannot beat a segment that is entirely within the row policy.
-+///   pruned when they might still hold a top-n matching row. With null handling enabled, a segment that may contain
-+///   nulls in the order-by column is always kept without contributing towards the LIMIT, and one that may contain
-+///   nulls in a predicate column never provably matches that predicate. Protected top-1 queries can also prune when
-+///   stable bounds prove that the remaining segments cannot beat a segment that is entirely within the row policy.
- @SuppressWarnings({"rawtypes", "unchecked"})
- public class SelectionQuerySegmentPruner implements SegmentPruner {
- 
-@@ -74,16 +73,10 @@ public boolean isApplicableTo(QueryContext query) {
-       return true;
+@@ -115,7 +115,12 @@ public int[] getIntValuesForSVColumn(String column) {
+         intValues = new int[_length];
+         putValues(FieldSpec.DataType.INT, column, intValues);
+       }
+-      _dataFetcher.fetchIntValues(column, _docIds, _length, intValues);
++      try {
++        _dataFetcher.fetchIntValues(column, _docIds, _length, intValues);
++      } catch (RuntimeException e) {
++        unmarkLoaded(FieldSpec.DataType.INT, column);
++        throw e;
++      }
      }
-     // With a filter, only the order-by-on-identifier path can prune safely (the selection-only path relies on exact
--    // doc counts, which a filter invalidates). Additionally, null handling must not be active for the order-by column,
--    // because nulls are stored as a default value that pollutes the column min/max metadata used for sorting and the
--    // boundary.
-+    // doc counts, which a filter invalidates).
-     List<OrderByExpressionContext> orderByExpressions = query.getOrderByExpressions();
--    if (orderByExpressions == null) {
--      return false;
--    }
--    ExpressionContext firstOrderByExpression = orderByExpressions.get(0).getExpression();
--    return firstOrderByExpression.getType() == ExpressionContext.Type.IDENTIFIER
--        && !isNullHandlingActive(query, firstOrderByExpression.getIdentifier());
-+    return orderByExpressions != null
-+        && orderByExpressions.get(0).getExpression().getType() == ExpressionContext.Type.IDENTIFIER;
+     return intValues;
    }
- 
-   @Override
-@@ -102,10 +95,12 @@ public List<IndexSegment> prune(List<IndexSegment> segments, QueryContext query)
-       return isApplicableTo(query) ? pruneProtectedTop1(segments, query) : segments;
-     }
- 
--    // The upsert and deleted-doc signals are uniform for an ordinary table, so the first segment suffices.
--    IndexSegment firstSegment = segments.get(0);
--    if (firstSegment.getValidDocIds() != null || firstSegment.hasDeletedDocIds()) {
--      return segments;
-+    // Skip the pruning when a segment can have replaced or deleted docs, which are included in the total docs but not
-+    // returned. Check all the segments because a logical table can have both upsert and regular tables.
-+    for (IndexSegment segment : segments) {
-+      if (segment.getValidDocIds() != null || segment.hasDeletedDocIds()) {
-+        return segments;
+@@ -131,7 +136,12 @@ public long[] getLongValuesForSVColumn(String column) {
+         longValues = new long[_length];
+         putValues(FieldSpec.DataType.LONG, column, longValues);
+       }
+-      _dataFetcher.fetchLongValues(column, _docIds, _length, longValues);
++      try {
++        _dataFetcher.fetchLongValues(column, _docIds, _length, longValues);
++      } catch (RuntimeException e) {
++        unmarkLoaded(FieldSpec.DataType.LONG, column);
++        throw e;
 +      }
      }
- 
-     if (query.getOrderByExpressions() == null) {
-@@ -257,15 +252,23 @@ private List<IndexSegment> pruneSelectionOrderBy(List<IndexSegment> segments, Qu
-     List<MinMaxValue> minMaxValues = new ArrayList<>(numSegments);
-     for (int i = 0; i < numSegments; i++) {
-       IndexSegment segment = segments.get(i);
--      DataSourceMetadata dataSourceMetadata =
--          segment.getDataSource(firstOrderByColumn, query.getSchema()).getDataSourceMetadata();
-+      // Read the total docs before checking nulls and min/max value, so that the checks cover all the counted docs even
-+      // when a mutable segment is indexing new docs
-+      int totalDocs = segment.getSegmentMetadata().getTotalDocs();
-+      DataSource dataSource = segment.getDataSource(firstOrderByColumn, query.getSchema());
-+      // Always keep the segment if it may contain nulls
-+      if (mayContainNulls(dataSource, query)) {
-+        selectedSegments.add(segment);
-+        continue;
+     return longValues;
+   }
+@@ -147,7 +157,12 @@ public float[] getFloatValuesForSVColumn(String column) {
+         floatValues = new float[_length];
+         putValues(FieldSpec.DataType.FLOAT, column, floatValues);
+       }
+-      _dataFetcher.fetchFloatValues(column, _docIds, _length, floatValues);
++      try {
++        _dataFetcher.fetchFloatValues(column, _docIds, _length, floatValues);
++      } catch (RuntimeException e) {
++        unmarkLoaded(FieldSpec.DataType.FLOAT, column);
++        throw e;
 +      }
-+      DataSourceMetadata dataSourceMetadata = dataSource.getDataSourceMetadata();
-       Comparable minValue = dataSourceMetadata.getMinValue();
-       Comparable maxValue = dataSourceMetadata.getMaxValue();
-       // Always keep the seg
+     }
+     return floatValues;
+   }
+@@ -163,7 +178,12 @@ public double[] getDoubleValuesForSVColumn(String column) {
+         doubleValues = new double[_length];
+         putValues(FieldSpec.DataType.DOUBLE, column, doubleValues);
+       }
+-      _dataFetcher.fetchDoubleValues(column, _docIds, _length, doubleValues);
++      try {
++        _dataFetcher.fetchDoubleValues(column, _docIds, _length, doubleValues);
++      } catch (RuntimeException e) {
++        unmarkLoaded(FieldSpec.DataType.DOUBLE, column);
++        throw e;
++      }
+     }
+     return doubleValues;
+   }
+@@ -179,7 +199,12 @@ public BigDecimal[] getBigDecimalValuesForSVColumn(String column) {
+         bigDecimalValues = new BigDecimal[_length];
+         putValues(FieldSpec.DataType.BIG_DECIMAL, column, bigDecimalValues);
+       }
+-      _dataFetcher.fetchBigDecimalValues(column, _docIds, _length, bigDecimalValues);
++      try {
++        _dataFetcher.fetchBigDecimalValues(column, _docIds, _length, bigDecimalValues);
++      } catch (RuntimeException e) {
++        unmarkLoaded(FieldSpec.DataType.BIG_DECIMAL, column);
++        throw e;
++      }
+     }
+     return bigDecimalValues;
+   }
+@@ -195,7 +220,12 @@ public String[] getStringValuesForSVColumn(String column) {
+         stringValues = new String[_length];
+         putValues(FieldSpec.DataType.STRING, column, stringValues);
+       }
+-      _dataFetcher.fetchStringValues(column, _docIds, _length, stringValues);
++      try {
++        _dataFetcher.fetchStringValues(column, _docIds, _length, stringValues);
++      } catch (RuntimeException e) {
++        unmarkLoaded(FieldSpec.DataType.STRING, column);
++        throw e;
++      }
+     }
+     return stringValues;
+   }
+@@ -211,7 +241,12 @@ public byte[][] getBytesValuesForSVColumn(String column) {
+         bytesValues = new byte[_length][];
+         putValues(FieldSpec.DataType.BYTES, column, bytesValues);
+       }
+-      _dataFetcher.fetchBytesValues(column, _docIds, _length, bytesValues);
++      try {
++        _dataFetcher.fetchBytesValues(column, _docIds, _length, bytesValues);
++      } catch (RuntimeException e) {
++        unmarkLoaded(FieldSpec.DataType.BYTES, column);
++        throw e;
++      }
+     }
+     return bytesValues;
+   }
+@@ -266,7 +301,12 @@ public int[][] getIntValuesForMVColumn(String column) {
+         intValues = new int[_length][];
+         putValues(FieldSpec.DataType.INT, column, intValues);
+       }
+-      _dataFetcher.fetchIntValues(column, _docIds, _length, intValues);
++      try {
++        _dataFetcher.fetchIntValues(column, _docIds, _length, intValues);
++      } catch (RuntimeException e) {
++        unmarkLoaded(FieldSpec.DataType.INT, column);
++        throw e;
++      }
+     }
+     return intValues;
+   }
+@@ -282,7 +322,12 @@ public long[][] getLongValuesForMVColumn(String column) {
+         longValues = new long[_length][];
+         putValues(FieldSpec.DataType.LONG, column, longValues);
+       }
+-      _dataFetcher.fetchLongValues(column, _docIds, _length, longValues);
++      try {
++        _dataFetcher.fetchLongValues(column, _docIds, _length, longValues);
++      } catch (RuntimeException e) {
++        unmarkLoaded(FieldSpec.DataType.LONG, column);
++        throw e;
++      }
+     }
+     return longValues;
+   }
+@@ -298,7 +343,12 @@ public float[][] getFloatValuesForMVColumn(String column) {
+         floatValues = new float[_length][];
+         putValues(FieldSpec.DataType.FLOAT, column, floatValues);
+       }
+-      _dataFetcher.fetchFloatValues(col
 ```
 
-**File**: `pinot-core/src/test/java/org/apache/pinot/core/query/pruner/SelectionQuerySegmentPrunerTest.java` (modified, +112/-41)
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/operator/transform/function/ItemTransformFunction.java` (modified, +95/-41)
 ```diff
-@@ -22,6 +22,7 @@
- import java.util.Arrays;
+@@ -24,6 +24,8 @@
+ import java.math.BigDecimal;
  import java.util.List;
  import java.util.Map;
-+import java.util.concurrent.atomic.AtomicInteger;
++import java.util.Objects;
++import java.util.function.Function;
  import javax.annotation.Nullable;
- import org.apache.pinot.common.request.context.FilterContext;
- import org.apache.pinot.core.query.request.context.QueryContext;
-@@ -32,6 +33,7 @@
- import org.apache.pinot.segment.spi.datasource.DataSource;
- import org.apache.pinot.segment.spi.datasource.DataSourceMetadata;
- import org.apache.pinot.segment.spi.index.mutable.ThreadSafeMutableRoaringBitmap;
-+import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
- import org.apache.pinot.spi.data.FieldSpec;
- import org.apache.pinot.spi.data.Schema;
- import org.testng.annotations.Test;
-@@ -51,8 +53,7 @@ public class SelectionQuerySegmentPrunerTest {
+ import org.apache.pinot.common.utils.DataSchema.ColumnDataType;
+ import org.apache.pinot.core.common.BlockValSet;
+@@ -55,10 +57,13 @@ public class ItemTransformFunction extends BaseTransformFunction {
+   private TransformResultMetadata _resultMetadata;
+   private boolean _perKeyNullsAvailable;
+   private ColumnDataType _sourceType;
+-  // Set only when a multi-stage plan needs a different type from this segment.
++  // The type a multi-stage plan gives the key. Set when it differs from this segment's, and for a STRING key planned
++  // as STRING, whose numeric reads must not parse the placeholder of rows without the key.
+   @Nullable
+   private ColumnDataType _targetType;
+   private Object _defaultValue;
++  // Whether `_defaultValue` is the STRING placeholder "null" of a key without a custom default (every undeclared key).
++  private boolean _stringPlaceholderDefault;
  
-   public static final String FILTER_COLUMN = "foo";
- 
--  // Schema with a LONG order-by column and a STRING column, used by the filter-aware tests. Null handling is off, so
--  // these columns are not treated as null-handling-active even though they are nullable by default.
-+  // Schema with a LONG order-by column and a STRING column, used by the filter-aware tests
-   private static final Schema SCHEMA = new Schema.SchemaBuilder()
-       .addSingleValueDimension(ORDER_BY_COLUMN, FieldSpec.DataType.LONG)
-       .addSingleValueDimension(FILTER_COLUMN, FieldSpec.DataType.STRING)
-@@ -283,6 +284,22 @@ public void testUpsertTable() {
-     assertEquals(result.size(), 3);
+   @Override
+   public void init(List<TransformFunction> arguments, Map<String, ColumnContext> columnContextMap) {
+@@ -104,12 +109,22 @@ private void initWithSchema(List<TransformFunction> arguments, Map<String, Colum
+       String typeName = ((LiteralTransformFunction) arguments.get(2)).getStringLiteral();
+       ColumnDataType targetType = ColumnDataType.valueOf(typeName);
+       _sourceType = ColumnDataType.fromDataType(metadata.getDataType(), metadata.isSingleValue());
+-      if (_sourceType != targetType) {
++      // A STRING key planned as STRING reads natively, but a numeric read (e.g. `CAST(v['k'] AS INT)` for an
++      // undeclared key, which plans as STRING) would parse the "null" stored in rows without the key. Such reads go
++      // through [#convertValues] too in a block with such a row (see [#read]); this segment includes keys absent
++      // from it, which read as all-null STRING.
++      boolean plannedString = _sourceType == targetType
++          && (targetType == ColumnDataType.STRING || targetType == ColumnDataType.STRING_ARRAY);
++      if (_sourceType != targetType || plannedString) {
+         _targetType = targetType;
+         FieldSpec parent =
+             schema != null ? schema.getFieldSpecFor(column) : ((OpenStructDataSource) dataSource).getFieldSpec();
+         FieldSpec child = parent instanceof ComplexFieldSpec complex ? complex.getChildFieldSpec(key) : null;
+         _defaultValue = getDefaultValue(targetType, child);
++        _stringPlaceholderDefault = (targetType == ColumnDataType.STRING || targetType == ColumnDataType.STRING_ARRAY)
++            && Objects.deepEquals(_defaultValue, getDefaultValue(targetType, null));
++      }
++      if (_sourceType != targetType) {
+         _resultMetadata = new TransformResultMetadata(targetType.toDataType(), !targetType.isArray(), false);
+         return;
+       }
+@@ -123,6 +138,20 @@ private void initWithSchema(List<TransformFunction> arguments, Map<String, Colum
+         new TransformResultMetadata(metadata.getDataType(), metadata.isSingleValue(), _dictionary != null);
    }
  
-+  @Test
-+  public void testSegmentsWithAndWithoutMaskedDocs() {
-+    IndexSegment regular = getIndexSegment(0L, 10L, 10);
-+    IndexSegment upsert = getIndexSegment(20L, 30L, 10, true);
-+    IndexSegment withDeletedDocs = getIndexSegment(20L, 30L, 10);
-+    when(withDeletedDocs.hasDeletedDocIds()).thenReturn(true);
-+
-+    // Should not prune any segment when one of them can have docs that are not returned
-+    for (IndexSegment masked : List.of(upsert, withDeletedDocs)) {
-+      List<IndexSegment> segments = List.of(regular, masked, getIndexSegment(40L, 50L, 10));
-+      assertEquals(prune(segments, "SELECT * FROM testTable LIMIT 15"), segments);
-+      assertEquals(prune(segments, "SELECT * FROM testTable ORDER BY testColumn LIMIT 15"), segments);
-+      assertEquals(prune(segments, "SELECT * FROM testTable WHERE foo >= 'a' ORDER BY testColumn LIMIT 15"), segments);
++  /// The value a row without the key reads as `readType`: the planned type's default, converted as a present value
++  /// would be. A STRING or STRING_ARRAY key without a custom default (every undeclared key) stores the placeholder
++  /// "null", which cannot be read as a number; such a row takes `readType`'s own default instead of failing the
++  /// query. Any other default that cannot convert, or an array read as a scalar, still fails as a present value
++  /// would.
++  private Object getMissingDefault(ColumnDataType readType)
++      throws JsonProcessingException {
++    boolean readAsString = readType == ColumnDataType.STRING || readType == ColumnDataType.STRING_ARRAY;
++    if (_stringPlaceholderDefault && !readAsString && (!_targetType.isArray() || readType.isArray())) {
++      return getDefaultValue(readType, null);
 +    }
++    return convertValue(_defaultValue, _targetType, readType);
 +  }
 +
-   /// Range-partitioned, non-overlapping segments on `testColumn`: \[0,9\], \[10,19\], \[20,29\], \[30,39\], \[40,49\].
-   private List<IndexSegment> rangePartitionedSegments() {
-     return Arrays.asList(
-@@ -416,13 +433,69 @@ public void testRangeInclusiveBoundsNotFull() {
+   /// OPEN_STRUCT stores the declared default (or the dimension default for an undeclared key) in absent rows.
+   /// A missing multi-value field stores a single element containing that same default.
+   private static Object getDefaultValue(ColumnDataType targetType, @Nullable FieldSpec child) {
+@@ -142,16 +171,19 @@ private static Object getDefaultValue(ColumnDataType targetType, @Nullable Field
    }
  
-   @Test
--  public void testPruneCalledWithNullHandlingActive() {
--    // prune() invoked directly (bypassing isApplicableTo) with null handling on: the predicate column is
--    // null-handling-active, so it is never provably full and nothing is pruned.
-+  public void testOrderByColumnWithNulls() {
-+    // Nulls are stored as the default value, so the all-null segment has the lowest min and max
-+    IndexSegment allNulls = getIndexSegment(Long.MIN_VALUE, Long.MIN_VALUE, 100);
-+    addNullValueVector(allNulls, ORDER_BY_COLUMN, false);
-+    IndexSegment low = getIndexSegment(1L, 100L, 100);
-+    IndexSegment high = getIndexSegment(101L, 200L, 100);
-+    List<IndexSegment> segments = List.of(allNulls, low, high);
-+
-+    for (String filter : List.of("", " WHERE foo >= 'a'")) {
-+      String asc = "SELECT * FROM testTable" + filter + " ORDER BY testColumn LIMIT 10";
-+      String desc = "SELECT * FROM testTable" + filter + " ORDER BY testColumn DESC LIMIT 10";
-+
-+      // Null handling disabled: nulls are regular rows with the default value
-+      assertEquals(prune(segments, asc), List.of(allNulls));
-+      assertEquals(prune(segments, desc), List.of(high));
-+
-+      // Null handling enabled: the segment with nulls is kept without counting towards the LIMIT, and the segments
-+      // without nulls are pruned against each other
-+      assertEquals(prune(segments, "SET enableNullHandling=true; " + asc), List.of(allNulls, low));
-+      assertEquals(prune(segments, "SET enableNullHandling=true; " + desc), List.of(allNulls, high));
-+    }
-+  }
-+
-+  @Test
-+  public void testFilterColumnWithNulls() {
-     List<IndexSegment> segments = rangePartitionedSegments();
--    List<IndexSegment> result = prune(segments, "SET enableNullHandling=true; "
--        + "SELECT * FROM testTable WHERE testColumn > 25 ORDER BY testColumn DESC LIMIT 100");
--    assertEquals(result.size(), segments.size());
-+    addNullValueVector(segments.get(4), FILTER_COLUMN, false);
-+    String query = "SELECT * FROM testTable WHERE foo >= 'a' ORDER BY testColumn DESC LIMIT 5";
-+    assertEquals(prune(segments, query), List.of(segments.get(4)));
-+    // The null rows in the top segment do not match the filter, so the next segment is needed to fulfill the LIMIT
-+    assertEquals(prune(segments, "SET enableNullHandling=true; " + query), List.of(
+   /// Reads the key in its native representation before converting it. In particular, asking a STRING dictionary
+-  /// directly for numbers would parse even the placeholders of null rows. Matching segments never take this path.
+-  private <T> T convertValues(ValueBlock block, ColumnDataType readType, Class<T> arrayClass) {
+-    BlockValSet source = block.getBlockValueSet(_keyPath);
+-    RowBasedBlockValueFetcher fetcher = new RowBasedBlockValueFetcher(new BlockValSet[]{source});
++  /// directly for numbers would
 ```
 
-**File**: `pinot-perf/src/main/java/org/apache/pinot/perf/BenchmarkSelectionOrderByFilterPruning.java` (modified, +26/-18)
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/operator/blocks/ProjectionBlockOpenStructTest.java` (modified, +55/-0)
 ```diff
-@@ -21,13 +21,15 @@
- import java.io.File;
+@@ -29,6 +29,10 @@
+ import org.apache.pinot.core.common.BlockValSet;
+ import org.apache.pinot.core.common.DataBlockCache;
+ import org.apache.pinot.core.common.DataFetcher;
++import org.apache.pinot.core.operator.ColumnContext;
++import org.apache.pinot.core.operator.transform.function.IdentifierTransformFunction;
++import org.apache.pinot.core.operator.transform.function.ItemTransformFunction;
++import org.apache.pinot.core.operator.transform.function.LiteralTransformFunction;
+ import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentLoader;
+ import org.apache.pinot.segment.local.segment.readers.GenericRowRecordReader;
+ import org.apache.pinot.segment.local.segment.readers.PinotSegmentUtil;
+@@ -50,6 +54,9 @@
+ import org.apache.pinot.spi.utils.builder.TableConfigBuilder;
+ import org.testng.annotations.Test;
+ 
++import static org.mockito.ArgumentMatchers.any;
++import static org.mockito.ArgumentMatchers.anyInt;
++import static org.mockito.Mockito.doCallRealMethod;
+ import static org.mockito.Mockito.doReturn;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.never;
+@@ -129,6 +136,54 @@ public void testPerKeyDataSourceRegisteredOnFirstUse() {
+     assertNotNull(projectionBlock.getBlockValueSet(new String[]{OPEN_STRUCT_COLUMN, KEY}));
+   }
+ 
++  /// Two expressions over the same STRING key in one projection, read as INT: `CAST(m['k'] AS INT)` and
++  /// `CAST(m['k'] AS INT) > 0`. The first bulk read throws on the padded `" 100 "` and falls back to the conversion,
++  /// which trims. The cache had marked the column loaded before the fetch, so the partly filled array it kept was
++  /// handed to the second expression, which read `[0, 0]` and got the comparison wrong.
++  @Test
++  public void testAFailedNumericReadIsNotCachedForTheNextExpression() {
++    String[] values = {" 100 ", "1"};
++    ForwardIndexReader<?> forwardIndex = mock(ForwardIndexReader.class);
++    when(forwardIndex.isDictionaryEncoded()).thenReturn(false);
++    when(forwardIndex.isSingleValue()).thenReturn(true);
++    when(forwardIndex.getStoredType()).thenReturn(DataType.STRING);
++    when(forwardIndex.getString(anyInt(), any())).thenAnswer(invocation -> values[invocation.<Integer>getArgument(0)]);
++    doCallRealMethod().when(forwardIndex).readValuesSV(any(int[].class), anyInt(), any(int[].class), any());
++    doCallRealMethod().when(forwardIndex).readValuesSV(any(int[].class), anyInt(), any(String[].class), any());
++    DataSource keyDataSource = mock(DataSource.class);
++    doReturn(forwardIndex).when(keyDataSource).getForwardIndex();
++    DataSourceMetadata metadata = mock(DataSourceMetadata.class);
++    when(metadata.isSingleValue()).thenReturn(true);
++    when(metadata.getDataType()).thenReturn(DataType.STRING);
++    when(keyDataSource.getDataSourceMetadata()).thenReturn(metadata);
++    OpenStructDataSource openStructDataSource = mockOpenStructDataSource();
++    when(openStructDataSource.getDataSource(KEY)).thenReturn(keyDataSource);
++    Map<String, DataSource> dataSourceMap = new HashMap<>();
++    dataSourceMap.put(OPEN_STRUCT_COLUMN, openStructDataSource);
++    DataBlockCache dataBlockCache = new DataBlockCache(new DataFetcher(dataSourceMap, Map.of()));
++    dataBlockCache.initNewBlock(new int[]{0, 1}, 2);
++    ProjectionBlock projectionBlock = new ProjectionBlock(dataSourceMap, dataBlockCache);
++
++    // Planned as STRING, as the multi-stage engine plans a key the segment stores as STRING.
++    assertEquals(stringKeyReadAsInt(openStructDataSource).transformToIntValuesSV(projectionBlock), new int[]{100, 1});
++    assertEquals(stringKeyReadAsInt(openStructDataSource).transformToIntValuesSV(projectionBlock), new int[]{100, 1},
++        "the second expression over the key in this block");
++  }
++
++  private static ItemTransformFunction stringKeyReadAsInt(OpenStructDataSource openStructDataSource) {
++    IdentifierTransformFunction column = mock(IdentifierTransformFunction.class);
++    when(column.getColumnName()).thenReturn(OPEN_STRUCT_COLUMN);
++    LiteralTransformFunction key = mock(LiteralTransformFunction.class);
++    when(key.getStringLiteral()).thenReturn(KEY);
++    LiteralTransformFunction plannedType = mock(LiteralTransformFunction.class);
++    when(plannedType.getStringLiteral()).thenReturn("STRING");
++    ColumnContext columnContext = mock(ColumnContext.class);
++    when(columnContext.getDataSource()).thenReturn(openStructDataSource);
++    ItemTransformFunction function = new ItemTransformFunction();
++    function.init(List.of(column, key, plannedType), Map.of(OPEN_STRUCT_COLUMN, columnContext));
++    return function;
++  }
++
+   /// ProjectionBlock re-resolves the per-key source on every block. Registration must be idempotent, otherwise each
+   /// block orphans the displaced ColumnValueReader along with its off-heap reader context.
+   @Test
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/operator/transform/function/ItemTransformFunctionScalarTypeTest.java` (modified, +229/-0)
+```diff
+@@ -19,9 +19,11 @@
+ package org.apache.pinot.core.operator.transform.function;
+ 
+ import java.math.BigDecimal;
++import java.nio.charset.StandardCharsets;
+ import java.sql.Timestamp;
+ import java.util.List;
+ import java.util.Map;
++import org.apache.pinot.common.utils.DataSchema.ColumnDataType;
+ import org.apache.pinot.core.common.BlockValSet;
+ import org.apache.pinot.core.operator.ColumnContext;
+ import org.apache.pinot.core.operator.blocks.ProjectionBlock;
+@@ -45,8 +47,13 @@
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.Mockito.doReturn;
+ import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.never;
++import static org.mockito.Mockito.times;
++import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+ import static org.testng.Assert.assertEquals;
++import static org.testng.Assert.assertSame;
++import static org.testng.Assert.assertThrows;
+ 
+ 
+ /// A single-value OPEN_STRUCT key is read through whichever `transformTo*ValuesSV` matches its own type. The base
+@@ -152,6 +159,228 @@ public void testMissingKeyUsesPlannedFieldDefaultWithNullHandlingDisabled() {
+     assertEquals(fn.transformToLongValuesMV(_projectionBlock), new long[][]{{17}, {-7}});
+   }
+ 
++  /// An undeclared key plans as STRING, so `v['k'] = 100` casts it back to INT. With null handling disabled, a row
++  /// without the key reads the INT default, as an INT column would, instead of failing to parse the STRING default.
++  @Test
++  public void testMissingKeyCastToAnotherTypeUsesThatTypesDefault() {
++    when(_keyMetadata.getDataType()).thenReturn(DataType.INT);
++    when(_columnContext.getDataSource()).thenReturn(_openStructDataSource);
++    when(_perKeyBlockValSet.getValueType()).thenReturn(DataType.INT);
++    when(_perKeyBlockValSet.isSingleValue()).thenReturn(true);
++    when(_perKeyBlockValSet.getIntValuesSV()).thenReturn(new int[]{100, Integer.MIN_VALUE});
++    when(_perKeyBlockValSet.getNullBitmap()).thenReturn(RoaringBitmap.bitmapOf(1));
++    when(_projectionBlock.getNumDocs()).thenReturn(2);
++    LiteralTransformFunction target = mock(LiteralTransformFunction.class);
++    when(target.getStringLiteral()).thenReturn("STRING");
++
++    ItemTransformFunction fn = new ItemTransformFunction();
++    fn.init(List.of(_identifierArg, _literalArg, target), Map.of(COLUMN, _columnContext));
++    assertEquals(fn.transformToIntValuesSV(_projectionBlock), new int[]{100, Integer.MIN_VALUE});
++    assertEquals(fn.transformToLongValuesSV(_projectionBlock), new long[]{100, Long.MIN_VALUE});
++    assertEquals(fn.transformToStringValuesSV(_projectionBlock), new String[]{"100", "null"});
++  }
++
++  /// A declared key keeps its declared default when read as a wider type: a missing row of a LONG key declared with
++  /// default -7 reads -7.0 as DOUBLE (e.g. under AVG), not the DOUBLE dimension default.
++  @Test
++  public void testMissingDeclaredKeyReadAsAnotherTypeKeepsItsDefault() {
++    when(_keyMetadata.getDataType()).thenReturn(DataType.STRING);
++    when(_columnContext.getDataSource()).thenReturn(_openStructDataSource);
++    when(_perKeyBlockValSet.getValueType()).thenReturn(DataType.STRING);
++    when(_perKeyBlockValSet.isSingleValue()).thenReturn(true);
++    when(_perKeyBlockValSet.getStringValuesSV()).thenReturn(new String[]{"17", "null"});
++    when(_perKeyBlockValSet.getNullBitmap()).thenReturn(RoaringBitmap.bitmapOf(1));
++    when(_projectionBlock.getNumDocs()).thenReturn(2);
++    LiteralTransformFunction target = mock(LiteralTransformFunction.class);
++    when(target.getStringLiteral()).thenReturn("LONG");
++    Schema schema = new Schema();
++    schema.addField(new ComplexFieldSpec(COLUMN, DataType.OPEN_STRUCT, true,
++        Map.of(KEY, new DimensionFieldSpec(KEY, DataType.LONG, true, -7L))));
++    QueryContext queryContext = mock(QueryContext.class);
++    when(queryContext.getSchema()).thenReturn(schema);
++
++    ItemTransformFunction fn = new ItemTransformFunction();
++    fn.init(List.of(_identifierArg, _literalArg, target), Map.of(COLUMN, _columnContext), queryContext);
++    assertEquals(fn.transformToDoubleValuesSV(_projectionBlock), new double[]{17, -7});
++    assertEquals(fn.transformToStringValuesSV(_projectionBlock), new String[]{"17", "-7"});
++  }
++
++  /// A segment that stores an undeclared key as STRING (or lacks it, which reads as all-null STRING) matches the
++  /// STRING plan, yet `v['k'] = 100` still reads it as INT: a missing row must not parse its "null" placeholder.
++  @Test
++  public void testMissingKeyInStringSegmentCastToNumber() {
++    when(_keyMetadata.getDataType()).thenReturn(DataType.STRING);
++    when(_columnContext.getDataSource()).thenReturn(_openStructDataSource);
++    when(_perKeyBlockValSet.getValueType()).thenReturn(DataType.STRING);
++    when(_perKeyBlockValSet.isSingleValue()).thenReturn(true);
++    when(_perKeyBlockValSet.getStringValuesSV()).thenReturn(new String[]{"100", "null"});
++    when(_perKeyBlockValSet.getIntValuesSV()).thenThrow(new Numbe
+```
+
+---
+
+### Incident Patch 2: `bcf78af6` (2026-12-18)
+**Commit Message**: fix(broker): handle DataTable deserialization errors without query timeouts (#19982)
+
+**File**: `pinot-controller/src/main/resources/app/pages/Query.tsx` (modified, +1/-0)
+```diff
+@@ -187,6 +187,7 @@ const queryErrorCodeMap = {
+   420: "BrokerInstanceMissingError",
+   425: "BrokerRequestSend",
+   427: "ServerNotResponding",
++  428: "DataTableDeserializationError",
+   429: "TooManyRequests",
+   430: "WorkloadBudgetExceededError",
+   450: "InternalError",
+```
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/transport/AsyncQueryResponse.java` (modified, +41/-17)
+```diff
+@@ -18,6 +18,7 @@
+  */
+ package org.apache.pinot.core.transport;
+ 
++import com.google.common.base.Preconditions;
+ import io.netty.channel.Channel;
+ import java.util.Map;
+ import java.util.Set;
+@@ -30,6 +31,7 @@
+ import javax.annotation.concurrent.ThreadSafe;
+ import org.apache.pinot.common.datatable.DataTable;
+ import org.apache.pinot.common.utils.HashUtil;
++import org.apache.pinot.core.common.datatable.DataTableBuilderFactory;
+ import org.apache.pinot.core.transport.server.routing.stats.ServerRoutingStatsManager;
+ import org.apache.pinot.spi.exception.QueryErrorCode;
+ 
+@@ -48,9 +50,6 @@ public class AsyncQueryResponse implements QueryResponse {
+   private final long _timeoutMs;
+   private final ServerRoutingStatsManager _serverRoutingStatsManager;
+   private final boolean _skipUnavailableServers;
+-  // Servers whose latch slot has already been released via a down-path (skipServerResponse or markServerUnavailable).
+-  // A server can be reported down more than once for the same query
+-  private final Set<ServerRoutingInstance> _countedDownServers = ConcurrentHashMap.newKeySet();
+ 
+   private volatile ServerRoutingInstance _failedServer;
+   private volatile Exception _exception;
+@@ -214,9 +213,31 @@ void markRequestSent(ServerRoutingInstance serverRoutingInstance, int requestSen
+     _responseMap.get(serverRoutingInstance).markRequestSent(requestSentLatencyMs);
+   }
+ 
++  void receiveDeserializationError(ServerRoutingInstance serverRoutingInstance, Channel channel, Exception exception) {
++    Preconditions.checkNotNull(channel, "Channel must not be null");
++    if (!shouldActOnServerDown(serverRoutingInstance, channel)) {
++      return;
++    }
++    ServerResponse response = _responseMap.get(serverRoutingInstance);
++    if (response == null || !response.tryClaimCompletion()) {
++      return;
++    }
++    _failedServer = serverRoutingInstance;
++    DataTable dataTable = DataTableBuilderFactory.getEmptyDataTable();
++    dataTable.getMetadata().put(DataTable.MetadataKey.REQUEST_ID.getName(), Long.toString(_requestId));
++    dataTable.addException(QueryErrorCode.DATA_TABLE_DESERIALIZATION.getId(),
++        exception.getMessage() != null ? exception.getMessage() : exception.toString());
++    response.receiveDeserializationError(dataTable);
++    _numServersResponded.getAndIncrement();
++    _countDownLatch.countDown();
++  }
++
+   void receiveDataTable(ServerRoutingInstance serverRoutingInstance, DataTable dataTable, int responseSize,
+       int deserializationTimeMs) {
+     ServerResponse response = _responseMap.get(serverRoutingInstance);
++    if (response == null || !response.tryClaimCompletion()) {
++      return;
++    }
+     response.receiveDataTable(dataTable, responseSize, deserializationTimeMs);
+ 
+     _numServersResponded.getAndIncrement();
+@@ -238,8 +259,11 @@ private void failQuery(ServerRoutingInstance serverRoutingInstance, Exception ex
+     if (reportServer) {
+       _failedServer = serverRoutingInstance;
+     }
+-    _countedDownServers.add(serverRoutingInstance);
+     _exception = exception;
++    ServerResponse response = _responseMap.get(serverRoutingInstance);
++    if (response != null) {
++      response.tryClaimCompletion();
++    }
+     int count = (int) _countDownLatch.getCount();
+     for (int i = 0; i < count; i++) {
+       _countDownLatch.countDown();
+@@ -268,7 +292,8 @@ boolean markServerUnavailable(ServerRoutingInstance serverRoutingInstance, @Null
+       // Best-effort: degrade to partial results. Record the down server so the failure detector can quarantine it from
+       // routing, but do NOT set the query-global exception/status (no BROKER_REQUEST_SEND error, query stays
+       // COMPLETED)
+-      if (_countedDownServers.add(serverRoutingInstance)) {
++      ServerResponse response = _responseMap.get(serverRoutingInstance);
++      if (response != null && response.tryClaimCompletion()) {
+         if (reportServer) {
+           _failedServer = serverRoutingInstance;
+         }
+@@ -281,37 +306,35 @@ boolean markServerUnavailable(ServerRoutingInstance serverRoutingInstance, @Null
+     return false;
+   }
+ 
+-  /// Cancels the query because the broker is shedding it (eg. direct-memory OOM), not because a server is unavailable
++  /// Cancels the query because the broker is shedding it (eg. direct-memory OOM), not because a server is unavailable.
++  /// Independent of [ServerResponse#isCompleted()] so a query that already skipped `serverRoutingInstance` (e.g. under
++  /// `skipUnavailableServers`) still fails immediately instead of waiting until timeout for other servers whose
++  /// channels were closed.
+   void cancelQuery(ServerRoutingInstance serverRoutingInstance, Exception exception) {
+-    if (!shouldActOnServerDown(serverRoutingInstance)) {
++    ServerResponse serverResponse = _responseMap.get(serverRoutingInstance);
++    if (serverResponse == null || serverResponse.getDataTable() != null) {
+       return;
+     }
+     markQueryFailed(serverRoutingInstance, exception);
+   }
+ 
+   /// Returns `tr
+```
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/transport/DataTableHandler.java` (modified, +32/-21)
+```diff
+@@ -89,33 +89,44 @@ protected void channelRead0(ChannelHandlerContext ctx, ByteBuf msg) {
+     _queryRouter.recordResponse(_serverRoutingInstance);
+     int responseSize = msg.readableBytes();
+     _brokerMetrics.addMeteredGlobalValue(BrokerMeter.NETTY_CONNECTION_BYTES_RECEIVED, responseSize);
++    long deserializationStartTimeMs = System.currentTimeMillis();
++    ThreadResourceSnapshot resourceSnapshot = new ThreadResourceSnapshot();
++    DataTable dataTable;
+     try {
+-      long deserializationStartTimeMs = System.currentTimeMillis();
+-      ThreadResourceSnapshot resourceSnapshot = new ThreadResourceSnapshot();
+-      DataTable dataTable = DataTableFactory.getDataTable(msg.nioBuffer());
+-      _queryRouter.receiveDataTable(_serverRoutingInstance, dataTable, responseSize,
+-          (int) (System.currentTimeMillis() - deserializationStartTimeMs));
+-      long cpuTimeNs = resourceSnapshot.getCpuTimeNs();
+-      long allocatedBytes = resourceSnapshot.getAllocatedBytes();
+-      // QUERY scope - keyed by query id
+-      Map<String, String> metadata = dataTable.getMetadata();
+-      String queryId = metadata.get(DataTable.MetadataKey.QUERY_ID.getName());
+-      // NOTE: Fallback to REQUEST_ID for backwards compatibility. When query id is explicitly provided, and is
+-      //       different from request id, this resource usage won't be tracked.
+-      if (queryId == null) {
+-        queryId = metadata.get(DataTable.MetadataKey.REQUEST_ID.getName());
+-      }
+-      _threadAccountant.updateUntrackedResourceUsage(queryId, cpuTimeNs, allocatedBytes, TrackingScope.QUERY);
+-      // WORKLOAD scope - keyed by workload name
+-      // Use default workload name if not present
+-      String workloadName = metadata.getOrDefault(DataTable.MetadataKey.WORKLOAD_NAME.getName(),
+-          CommonConstants.Accounting.DEFAULT_WORKLOAD_NAME);
+-      _threadAccountant.updateUntrackedResourceUsage(workloadName, cpuTimeNs, allocatedBytes, TrackingScope.WORKLOAD);
++      dataTable = DataTableFactory.getDataTable(msg.nioBuffer());
+     } catch (Exception e) {
+       LOGGER.error("Caught exception while deserializing data table of size: {} from server: {}", responseSize,
+           _serverRoutingInstance, e);
+       _brokerMetrics.addMeteredGlobalValue(BrokerMeter.DATA_TABLE_DESERIALIZATION_EXCEPTIONS, 1);
++      // Closing the channel is used as a conservative recovery policy (note that LengthFieldBasedFrameDecoder
++      // has already isolated this frame before DataTable parsing, a deserialization exception does not itself establish
++      // broken TCP framing, and the completion guard handles late responses for requests already completed).
++      try {
++        _queryRouter.markServerDeserializationError(_serverRoutingInstance, ctx.channel(), e);
++      } finally {
++        ctx.close();
++      }
++      return;
++    }
++
++    _queryRouter.receiveDataTable(_serverRoutingInstance, dataTable, responseSize,
++        (int) (System.currentTimeMillis() - deserializationStartTimeMs));
++    long cpuTimeNs = resourceSnapshot.getCpuTimeNs();
++    long allocatedBytes = resourceSnapshot.getAllocatedBytes();
++    // QUERY scope - keyed by query id
++    Map<String, String> metadata = dataTable.getMetadata();
++    String queryId = metadata.get(DataTable.MetadataKey.QUERY_ID.getName());
++    // NOTE: Fallback to REQUEST_ID for backwards compatibility. When query id is explicitly provided, and is
++    //       different from request id, this resource usage won't be tracked.
++    if (queryId == null) {
++      queryId = metadata.get(DataTable.MetadataKey.REQUEST_ID.getName());
+     }
++    _threadAccountant.updateUntrackedResourceUsage(queryId, cpuTimeNs, allocatedBytes, TrackingScope.QUERY);
++    // WORKLOAD scope - keyed by workload name
++    // Use default workload name if not present
++    String workloadName = metadata.getOrDefault(DataTable.MetadataKey.WORKLOAD_NAME.getName(),
++        CommonConstants.Accounting.DEFAULT_WORKLOAD_NAME);
++    _threadAccountant.updateUntrackedResourceUsage(workloadName, cpuTimeNs, allocatedBytes, TrackingScope.WORKLOAD);
+   }
+ 
+   @Override
+```
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/transport/QueryRouter.java` (modified, +14/-1)
+```diff
+@@ -19,6 +19,7 @@
+ package org.apache.pinot.core.transport;
+ 
+ import com.google.common.annotations.VisibleForTesting;
++import com.google.common.base.Preconditions;
+ import io.netty.channel.Channel;
  import java.util.ArrayList;
  import java.util.List;
-+import java.util.Map;
- import java.util.concurrent.ThreadLocalRandom;
- import java.util.concurrent.TimeUnit;
- import org.apache.commons.io.FileUtils;
- import org.apache.pinot.common.response.broker.BrokerResponseNative;
- import org.apache.pinot.core.query.config.SegmentPrunerConfig;
- import org.apache.pinot.core.query.pruner.SegmentPrunerService;
- import org.apache.pinot.core.query.pruner.SegmentPrunerStatistics;
-+import org.apache.pinot.core.query.pruner.SelectionQuerySegmentPruner;
- import org.apache.pinot.core.query.request.context.QueryContext;
- import org.apache.pinot.core.query.request.context.utils.QueryContextConverterUtils;
- import org.apache.pinot.queries.BaseQueriesTest;
-@@ -44,6 +46,7 @@
- import org.apache.pinot.spi.data.readers.GenericRow;
- import org.apache.pinot.spi.data.readers.RecordReader;
+@@ -47,6 +48,7 @@
+ import org.apache.pinot.spi.accounting.ThreadAccountant;
+ import org.apache.pinot.spi.config.table.TableType;
  import org.apache.pinot.spi.env.PinotConfiguration;
-+import org.apache.pinot.spi.utils.CommonConstants.Server;
- import org.apache.pinot.spi.utils.builder.TableConfigBuilder;
- import org.openjdk.jmh.annotations.Benchmark;
- import org.openjdk.jmh.annotations.BenchmarkMode;
-@@ -65,16 +68,13 @@
- /// End-to-end benchmark for the min/max segment pruning of selection `ORDER BY <col> LIMIT n` queries with a
- /// filter (issue apache/pinot#18685).
- ///
--/// The table is range-partitioned on a sorted, nullable `TS_COL`: segment `i` covers the contiguous range
--/// `[i * numRows, (i + 1) * numRows)`. Each invocation runs the segment pruners (the default chain, which
--/// respects [org.apache.pinot.core.query.pruner.SegmentPruner#isApplicableTo]) and then executes the surviving
-+/// The table is range-partitioned on a sorted `TS_COL`: segment `i` covers the contiguous range
-+/// `[i * numRows, (i + 1) * numRows)`. Each invocation runs the segment pruners and then executes the surviving
- /// segments via the single-stage engine.
- ///
--/// The comparison is self-contained (no need to diff against a base commit): the optimization is gated off when null
--/// handling is active, so running the same filtered query **with** `enableNullHandling=true` reproduces the
--/// pre-fix behavior (the filtered order-by is not limit-pruned and every matching segment is engaged), while running it
--/// **without** null handling exercises the fix (only the top segment(s) survive). The `NO_FILTER` query is a
--/// reference point that is limit-pruned regardless.
-+/// The comparison is self-contained (no need to diff against a base commit): `FILTER` runs the default pruners, so only
-+/// the top segment(s) survive, and `FILTER_UNPRUNED` runs the same query without [SelectionQuerySegmentPruner], so
-+/// every matching segment is engaged. The `NO_FILTER` query is a reference point that is also limit-pruned.
- @BenchmarkMode(Mode.AverageTime)
- @OutputTimeUnit(TimeUnit.MILLISECONDS)
- @Fork(1)
-@@ -99,13 +99,13 @@ public class BenchmarkSelectionOrderByFilterPruning extends BaseQueriesTest {
-       .addSingleValueDimension(VAL_COL, FieldSpec.DataType.INT)
-       .build();
- 
--  /// Which query shape to run; see [#buildQuery].
-+  /// Which query and pruners to run; see [#buildQuery] and [#createSegmentPrunerService].
-   public enum Mode {
--    /// Filtered order-by, optimization eligible (limit-pruned to the segments the LIMIT needs).
-+    /// Filtered order-by, limit-pruned to the segments the LIMIT needs.
-     FILTER,
--    /// Same filtered query but with null handling on, which gates the optimization off (pre-fix behavior).
--    FILTER_NULL_HANDLING,
--    /// No filter: limit-pruned regardless of the fix (reference point).
-+    /// Same filtered query without the limit pruning, so every matching segment is engaged (baseline).
-+    FILTER_UNPRUNED,
-+    /// Order-by without a filter, limit-pruned to the segments the LIMIT needs (reference point).
-     NO_FILTER
-   }
- 
-@@ -116,7 +116,7 @@ public enum Mode {
-   private int _numRows;
-   @Param({"10", "200000"})
-   private int _limit;
--  @Param({"FILTER", "FILTER_NULL_HANDLING", "NO_FILTER"})
-+  @Param({"FILTER", "FILTER_UNPRUNED", "NO_FILTER"})
-   private Mode _mode;
- 
-   private String _query;
-@@ -125,10 +125,18 @@ public enum Mode {
-   private SegmentPrunerService _segmentPrunerService;
- 
-   private static String buildQuery(Mode mode, int limit) {
--    String query = "SELECT * FROM MyTable "
-+    return "SELECT * FROM MyTable "
-         + (mode == Mode.NO_FILTER ? "" : "WHERE TS_COL > 0 ")
-         + "ORDER BY TS_COL DESC LIMIT " + limit;
--    return mode == Mode.FILTER_NULL_HANDLING ? "SET enableNullHandling=true; " + query : query;
-+  }
-+
-+  private static SegmentPrunerService createSegmentPrunerService(Mode mode) {
-+    List<String> pruners = new ArrayList<>(Server.DEFAULT_QUERY_EXECUTOR_PRUNER_CLASS);
-+    if (mode == Mode.FILTER_UNPRUNED) {
-+      pruners.remove(SelectionQuerySegmentPruner.class.getSimpleName());
-+    }
-+    PinotConfiguration prunerConfig = new PinotConfiguration(Map.of(Server.CLAS
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/realtime/impl/nullvalue/MutableNullValueVector.java` (modified, +5/-0)
-```diff
-@@ -43,4 +43,9 @@ public boolean isNull(int docId) {
-   public ImmutableRoaringBitmap getNullBitmap() {
-     return _nullBitmap.getMutableRoaringBitmap();
-   }
-+
-+  @Override
-+  public boolean isNonNull() {
-+    return _nullBitmap.isEmpty();
-+  }
- }
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/segment/index/readers/NullValueVectorReaderImpl.java` (modified, +6/-0)
-```diff
-@@ -40,4 +40,10 @@ public boolean isNull(int docId) {
-   public ImmutableRoaringBitmap getNullBitmap() {
-     return _nullBitmap;
-   }
-+
-+  @Override
-+  public boolean isNonNull() {
-+    // The bitmap keeps its container count on heap, so this does not read the buffer
-+    return _nullBitmap.isEmpty();
-+  }
- }
-```
-
-**File**: `pinot-segment-local/src/test/java/org/apache/pinot/segment/local/realtime/impl/nullvalue/MutableNullValueVectorTest.java` (modified, +2/-0)
-```diff
-@@ -32,6 +32,7 @@ public class MutableNullValueVectorTest {
- 
-   @Test
-   public void testMutableNullValueVector() {
-+    Assert.assertTrue(_nullValueVector.isNonNull());
-     int[] docIds = new int[NUM_DOCS];
-     for (int i = 0; i < NUM_DOCS; i++) {
-       int docId = RANDOM.nextInt(MAX_DOC_ID);
-@@ -41,5 +42,6 @@ public void testMutableNullValueVector() {
-     for (int i = 0; i < NUM_DOCS; i++) {
-       Assert.assertTrue(_nullValueVector.isNull(docIds[i]));
-     }
-+    Assert.assertFalse(_nullValueVector.isNonNull());
-   }
- }
-```
-
-**File**: `pinot-segment-local/src/test/java/org/apache/pinot/segment/local/segment/index/readers/NullValueVectorReaderImplTest.java` (modified, +13/-0)
-```diff
-@@ -20,11 +20,14 @@
- 
- import java.io.File;
- import java.io.IOException;
-+import java.nio.ByteBuffer;
- import org.apache.commons.io.FileUtils;
- import org.apache.pinot.segment.local.PinotBuffersAfterMethodCheckRule;
- import org.apache.pinot.segment.local.segment.creator.impl.nullvalue.NullValueVectorCreator;
- import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
-+import org.apache.pinot.segment.spi.memory.PinotByteBuffer;
- import org.apache.pinot.segment.spi.memory.PinotDataBuffer;
-+import org.roaringbitmap.RoaringBitmap;
- import org.testng.Assert;
- import org.testng.annotations.AfterClass;
- import org.testng.annotations.BeforeClass;
-@@ -59,9 +62,19 @@ public void testNullValueVectorReader()
-       for (int i = 0; i < 100; i++) {
-         Assert.assertTrue(reader.isNull(i));
++import org.apache.pinot.spi.exception.QueryErrorCode;
+ import org.apache.pinot.spi.utils.CommonConstants.Broker;
+ import org.apache.pinot.spi.utils.builder.TableNameBuilder;
+ import org.apache.pinot.sql.parsers.CalciteSqlCompiler;
+@@ -280,7 +282,10 @@ public boolean ping(ServerInstance serverInstance, long timeoutMs) {
+         }
        }
-+      Assert.assertFalse(reader.isNonNull());
+       for (SentPing sentPing : sentPings) {
+-        if (sentPing.response().getFinalResponses().values().iterator().next().getDataTable() == null) {
++        DataTable dataTable = sentPing.response().getFinalResponses().values().iterator().next().getDataTable();
++        // A decoded error (such as a legacy server's table-missing reply) proves liveness; a synthetic error does not.
++        if (dataTable == null
++            || dataTable.getExceptions().containsKey(QueryErrorCode.DATA_TABLE_DESERIALIZATION.getId())) {
+           answered = false;
+           sentPing.channel().close();
+         }
+@@ -465,6 +470,14 @@ void receiveDataTable(ServerRoutingInstance serverRoutingInstance, DataTable dat
+     }
+   }
+ 
++  void markServerDeserializationError(ServerRoutingInstance serverRoutingInstance, Channel channel,
++      Exception exception) {
++    Preconditions.checkNotNull(channel, "Channel must not be null");
++    for (AsyncQueryResponse asyncQueryResponse : _asyncQueryResponseMap.values()) {
++      asyncQueryResponse.receiveDeserializationError(serverRoutingInstance, channel, exception);
++    }
++  }
++
+   /// Marks a server as unavailable for every in-flight query. Called when a server's channel goes inactive
+   /// ([DataTableHandler]) or a request write to it fails ([ServerChannels]). Queries submitted with
+   /// `skipUnavailableServers=true` degrade to partial results for this genuine unavailability; others are failed.
+```
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/transport/ServerResponse.java` (modified, +15/-0)
+```diff
+@@ -19,6 +19,7 @@
+ package org.apache.pinot.core.transport;
+ 
+ import io.netty.channel.Channel;
++import java.util.concurrent.atomic.AtomicBoolean;
+ import javax.annotation.Nullable;
+ import javax.annotation.concurrent.ThreadSafe;
+ import org.apache.pinot.common.datatable.DataTable;
+@@ -28,6 +29,7 @@
+ @ThreadSafe
+ public class ServerResponse {
+   private final long _startTimeMs;
++  private final AtomicBoolean _completed = new AtomicBoolean(false);
+   private volatile long _submitRequestTimeMs;
+   // The channel the request was written to, so that a channel going down only affects the queries written to it
+   private volatile Channel _channel;
+@@ -105,10 +107,23 @@ void markRequestSent(int requestSentLatencyMs) {
+     _requestSentLatencyMs = requestSentLatencyMs;
+   }
+ 
++  boolean tryClaimCompletion() {
++    return _completed.compareAndSet(false, true);
++  }
++
++  boolean isCompleted() {
++    return _completed.get();
++  }
++
+   void receiveDataTable(DataTable dataTable, int responseSize, int deserializationTimeMs) {
+     _receiveDataTableTimeMs = System.currentTimeMillis();
+     _dataTable = dataTable;
+     _responseSize = responseSize;
+     _deserializationTimeMs = deserializationTimeMs;
+   }
++
++  // Record synthetic error DataTable without setting receive timestamp so responseDelayMs remains -1
++  void receiveDeserializationError(DataTable dataTable) {
++    _dataTable = dataTable;
++  }
+ }
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/transport/AsyncQueryResponseTest.java` (modified, +148/-0)
+```diff
+@@ -26,6 +26,7 @@
+ import org.apache.pinot.core.transport.server.routing.stats.ServerRoutingStatsManager;
+ import org.apache.pinot.spi.config.table.TableType;
+ import org.apache.pinot.spi.exception.QueryCancelledException;
++import org.apache.pinot.spi.exception.QueryErrorCode;
+ import org.testng.annotations.Test;
+ 
+ import static org.mockito.ArgumentMatchers.any;
+@@ -38,6 +39,7 @@
+ import static org.testng.Assert.assertFalse;
+ import static org.testng.Assert.assertNotNull;
+ import static org.testng.Assert.assertNull;
++import static org.testng.Assert.assertSame;
+ import static org.testng.Assert.assertTrue;
+ 
+ 
+@@ -81,6 +83,28 @@ public void testMarkServerCancelledAlwaysFailsEvenWithSkip() {
+     assertEquals(response.getFailedServer(), SERVER_1);
+   }
+ 
++  @Test(timeOut = 5_000L)
++  public void testCancelQueryAfterSkipServerResponseImmediatelyFails()
++      throws Exception {
++    AsyncQueryResponse response = newResponse(Set.of(SERVER_1, SERVER_2), 10_000L, true);
++
++    response.skipServerResponse(SERVER_1);
++    assertEquals(response.getStatus(), QueryResponse.Status.IN_PROGRESS);
++
++    QueryCancelledException cancellationException =
++        new QueryCancelledException("Query cancelled as broker is out of direct memory");
++    response.cancelQuery(SERVER_1, cancellationException);
++
++    assertEquals(response.getStatus(), QueryResponse.Status.FAILED);
++    assertSame(response.getException(), cancellationException);
++    assertEquals(response.getFailedServer(), SERVER_1);
++    // Must return immediately without waiting for the 10s timeout on SERVER_2.
++    Map<ServerRoutingInstance, ServerResponse> responses = response.getFinalResponses();
++    assertEquals(responses.size(), 2);
++    assertEquals(response.getStatus(), QueryResponse.Status.FAILED);
++    assertSame(response.getException(), cancellationException);
++  }
++
+   @Test
+   public void testMarkServerUnavailableWithoutFlagFails() {
+     // Genuine unavailability but the flag is off: the whole query must still fail.
+@@ -128,6 +152,7 @@ public void testSkipServerResponseThenUnavailableIsIdempotent()
+     // The send-time skip also records the server for quarantine.
+     assertEquals(response.getFailedServer(), SERVER_1);
+   }
++
+   /// A channel going down only affects the query written to it. A request whose channel is not known yet has not been
+   /// written, so no channel going down concerns it: its own write or connect settles it.
+   @Test
+@@ -261,4 +286,127 @@ public void testAnsweredQueryRecordsNoTimeout()
+     verify(queryRouter, never()).recordServerTimeout(eq(SERVER_1), anyLong(), any());
+     assertNull(response.getFailedServer());
+   }
++
++  @Test
++  public void testReceiveDeserializationErrorSetsFailedServerAndDataTable() {
++    Channel channel = mock(Channel.class);
++    AsyncQueryResponse response = newResponse(Set.of(SERVER_1, SERVER_2), 10_000L, true);
++    response.markRequestChannel(SERVER_1, channel);
++
++    response.receiveDeserializationError(SERVER_1, channel, new RuntimeException("bad bytes"));
++
++    // The query is not failed globally
++    assertNull(response.getException());
++    assertEquals(response.getStatus(), QueryResponse.Status.IN_PROGRESS);
++    // The failed server is recorded for the failure detector
++    assertEquals(response.getFailedServer(), SERVER_1);
++
++    // The ServerResponse contains a synthetic DataTable with DATA_TABLE_DESERIALIZATION
++    ServerResponse serverResponse = response.getCurrentResponses().get(SERVER_1);
++    assertNotNull(serverResponse);
++    assertNotNull(serverResponse.getDataTable());
++    assertTrue(serverResponse.getDataTable().getExceptions()
++        .containsKey(QueryErrorCode.DATA_TABLE_DESERIALIZATION.getId()));
++    assertEquals(serverResponse.getResponseSize(), 0);
++    assertEquals(serverResponse.getDeserializationTimeMs(), 0);
++    assertEquals(serverResponse.getResponseDelayMs(), -1);
++  }
++
++  @Test
++  public void testSkipServerResponseThenDeserializationErrorIsIdempotent()
++      throws Exception {
++    Channel channel = mock(Channel.class);
++    AsyncQueryResponse response = newResponse(Set.of(SERVER_1, SERVER_2), 0L, true);
++    response.markRequestChannel(SERVER_1, channel);
++
++    response.skipServerResponse(SERVER_1);
++    // The later deserialization error for the same server must be a no-op for the latch.
++    response.receiveDeserializationError(SERVER_1, channel, new RuntimeException("bad bytes"));
++
++    // Only SERVER_1's single slot was released; SERVER_2 never responds, so the query must TIME OUT, not COMPLETE.
++    Map<ServerRoutingInstance, ServerResponse> responses = response.getFinalResponses();
++    assertEquals(responses.size(), 2);
++    assertEquals(response.getStatus(), QueryResponse.Status.TIMED_OUT);
++    assertNull(response.getException());
++    assertEquals(response.getFailedServer(), SERVER_1);
++  }
++
++  @Test
++  public void testReceiveDeserializationErrorThenServerUnavailableIsIdempotent()
++      throws Exception {
++    Channel channel = mock(Chann
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/transport/QueryRoutingTest.java` (modified, +217/-8)
+```diff
+@@ -24,6 +24,7 @@
+ import io.netty.buffer.ByteBuf;
+ import io.netty.buffer.Unpooled;
+ import io.netty.channel.Channel;
++import io.netty.channel.ChannelFuture;
+ import io.netty.channel.ChannelHandler;
+ import io.netty.channel.ChannelHandlerContext;
+ import io.netty.channel.ChannelInboundHandlerAdapter;
+@@ -46,6 +47,7 @@
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Set;
+ import java.util.concurrent.ConcurrentHashMap;
+ import java.util.concurrent.CopyOnWriteArrayList;
+ import java.util.concurrent.CountDownLatch;
+@@ -101,6 +103,7 @@
+ public class QueryRoutingTest {
+   private static final BrokerRequest BROKER_REQUEST =
+       CalciteSqlCompiler.compileToBrokerRequest("SELECT * FROM testTable");
++  private static final long PING_PRIMING_REQUEST_ID = 123L;
+ 
+   private QueryRouter _queryRouter;
+   private ServerRoutingStatsManager _serverRoutingStatsManager;
+@@ -342,18 +345,17 @@ public void testInvalidResponse()
+     assertEquals(response.size(), 1);
+     assertTrue(response.containsKey(_offlineServerRoutingInstance));
+     ServerResponse serverResponse = response.get(_offlineServerRoutingInstance);
+-    assertNull(serverResponse.getDataTable());
++    assertNotNull(serverResponse.getDataTable());
++    assertTrue(serverResponse.getDataTable().getExceptions()
++        .containsKey(QueryErrorCode.DATA_TABLE_DESERIALIZATION.getId()));
+     assertEquals(serverResponse.getResponseDelayMs(), -1);
+     assertEquals(serverResponse.getResponseSize(), 0);
+     assertEquals(serverResponse.getDeserializationTimeMs(), 0);
+-    // Query should time out
+-    assertTrue(System.currentTimeMillis() - startTimeMs >= 1000);
+-    // A request left unanswered until the deadline produces a timeout and nothing else: the send succeeded and the
+-    // channel was never torn down, so no failed server is reported. This is why the broker's failure detector cannot
+-    // rely on getFailedServer() alone -- see FailureDetector#notifyServerNotResponded.
+-    assertEquals(asyncQueryResponse.getStatus(), QueryResponse.Status.TIMED_OUT);
++    assertEquals(asyncQueryResponse.getStatus(), QueryResponse.Status.COMPLETED);
+     assertNull(asyncQueryResponse.getException());
+-    assertNull(asyncQueryResponse.getFailedServer());
++    assertEquals(asyncQueryResponse.getFailedServer(), _offlineServerRoutingInstance);
++    // Query should return immediately without waiting for timeout
++    assertTrue(System.currentTimeMillis() - startTimeMs < 1000);
+     _requestCount += 2;
+     waitForStatsUpdate(_requestCount);
+     assertEquals(_serverRoutingStatsManager.fetchNumInFlightRequestsForServer(serverId).intValue(), 0);
+@@ -1258,6 +1260,121 @@ public void testUndecodableResponseStillCountsAsAnswer() {
      }
    }
  
 +  @Test
-+  public void testEmptyNullValueVector() {
-+    RoaringBitmap nullBitmap = new RoaringBitmap();
-+    byte[] bytes = new byte[nullBitmap.serializedSizeInBytes()];
-+    nullBitmap.serialize(ByteBuffer.wrap(bytes));
-+    NullValueVectorReader reader = new NullValueVectorReaderImpl(PinotByteBuffer.wrap(bytes));
-+    Assert.assertTrue(reader.isNonNull());
-+  }
++  public void testMultiServerPartialResultsOnDeserializationError()
++      throws Exception {
++    long requestId = 123;
++    DataSchema dataSchema =
++        new DataSchema(new String[]{"column1"}, new DataSchema.ColumnDataType[]{DataSchema.ColumnDataType.STRING});
++    DataTableBuilder builder = DataTableBuilderFactory.getDataTableBuilder(dataSchema);
++    builder.startRow();
++    builder.setColumn(0, "value1");
++    builder.finishRow();
++    DataTable dataTableSuccess = builder.build();
++    dataTableSuccess.getMetadata().put(MetadataKey.REQUEST_ID.getName(), Long.toString(requestId));
++    byte[] successResponseBytes = dataTableSuccess.toBytes();
 +
-   @AfterClass
-   public void tearDown()
-       throws Exception {
++    long timeoutMs = 10_000L;
++    QueryServer healthyServer = getQueryServer(0, successResponseBytes, 0);
++    int healthyPort = startAndGetPort(healthyServer);
++    QueryServer invalidServer = getQueryServer(0, new byte[0], 0);
++    int invalidPort = startAndGetPort(invalidServer);
++
++    QueryRouter queryRouter = newQueryRouterWithoutStats();
++    try {
++      ServerInstance healthyInstance = new ServerInstance("localhost", healthyPort);
++      ServerInstance invalidInstance = new ServerInstance("localhost", invalidPort);
++      ServerRoutingInstance healthyRoutingInstance =
++          healthyInstance.toServerRoutingInstance(TableType.OFFLINE, ServerInstance.RoutingType.NETTY);
++      ServerRoutingInstance invalidRoutingInstance =
++          invalidInstance.toServerRoutingInstance(TableType.OFFLINE, ServerInstance.RoutingType.NETTY);
++      Map<ServerInstance, SegmentsToQuery> routingTable =
++          Map.of(healthyInstance, new SegmentsToQuery(List.of(), List.of()),
++              invalidInstance, new SegmentsToQuery(List.of(), List.of()));
++
++      BrokerRequest brokerRequest =
++          CalciteSqlCompiler.compileToBrokerRequest("SET skipUnavailableServers=true; SELECT * FROM testTable");
++      long startTime = System.currentTimeMillis();
++      AsyncQueryResponse asyncQueryResponse =
++          queryRouter.submitQuery(requestId, "testTable", brokerRequest, routingTable, null, null, timeoutMs);
++      Map<ServerRoutingInstance, ServerResponse> response = asyncQueryResponse.getFinalResponses();
++      long elapsed = System.currentTimeM
 ```
 
-**File**: `pinot-segment-spi/src/main/java/org/apache/pinot/segment/spi/index/reader/NullValueVectorReader.java` (modified, +11/-0)
+**File**: `pinot-spi/src/main/java/org/apache/pinot/spi/exception/QueryErrorCode.java` (modified, +2/-0)
 ```diff
-@@ -37,6 +37,17 @@ public interface NullValueVectorReader extends IndexReader {
-   /// Return the underlying null bitmap (used in query execution)
-   ImmutableRoaringBitmap getNullBitmap();
+@@ -55,6 +55,7 @@ public enum QueryErrorCode {
+   BROKER_INSTANCE_MISSING(420, "BrokerInstanceMissingError", Response.Status.SERVICE_UNAVAILABLE),
+   BROKER_REQUEST_SEND(425, "BrokerRequestSend", Response.Status.SERVICE_UNAVAILABLE),
+   SERVER_NOT_RESPONDING(427, "ServerNotResponding", Response.Status.SERVICE_UNAVAILABLE),
++  DATA_TABLE_DESERIALIZATION(428, "DataTableDeserializationError", Response.Status.INTERNAL_SERVER_ERROR),
+   TOO_MANY_REQUESTS(429, "TooManyRequests", Response.Status.TOO_MANY_REQUESTS),
+   WORKLOAD_BUDGET_EXCEEDED(430, "WorkloadBudgetExceededError", Response.Status.TOO_MANY_REQUESTS),
+   INTERNAL(450, "InternalError", Response.Status.INTERNAL_SERVER_ERROR),
+@@ -78,6 +79,7 @@ public enum QueryErrorCode {
+       QUERY_SCHEDULING_TIMEOUT,
+       EXECUTION_TIMEOUT,
+       BROKER_TIMEOUT,
++      DATA_TABLE_DESERIALIZATION,
+       SERVER_SEGMENT_MISSING,
+       BROKER_SEGMENT_UNAVAILABLE,
+       SERVER_NOT_RESPONDING,
+```
+
+---
+
+### Incident Patch 3: `92ba9917` (2026-12-19)
+**Commit Message**: [controller] Require an explicit grant for raw ZooKeeper reads (#20487)
+
+* Require an explicit grant for raw ZooKeeper reads
+
+* Validate fine-grained permissions for ZooKeeper users
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/broker/ZkBasicAuthAccessControlFactory.java` (modified, +4/-3)
+```diff
+@@ -164,10 +164,11 @@ private Optional<ZkBasicAuthPrincipal> getPrincipalAuth(RequesterIdentity reques
+           continue;
+         }
  
-+  /// Returns `true` when the column is known to contain no nulls. `false` does not assert the presence of nulls: it is
-+  /// also returned when the answer is unknown. For a mutable segment, `true` only covers the docs indexed before the
-+  /// call, because nulls can still be added.
-+  ///
-+  /// This method can be called before the segment is acquired, so implementations must neither read the index buffer
-+  /// nor compute the null bitmap to answer.
-+  default boolean isNonNull() {
-+    // TODO: Support this in readers that load the null bitmap lazily
-+    return false;
+-        ZkBasicAuthPrincipal principal = BasicAuthPrincipalUtils.extractBasicAuthPrincipal(userConfig);
++        Optional<ZkBasicAuthPrincipal> principal = BasicAuthPrincipalUtils.tryExtractBasicAuthPrincipal(userConfig);
+         // A user config can change while credentials are being verified.
+-        if (passwordMatches(principal, password) && _userCache.getBrokerUserConfigForUsername(username) == userConfig) {
+-          return Optional.of(principal);
++        if (principal.isPresent() && passwordMatches(principal.get(), password)
++            && _userCache.getBrokerUserConfigForUsername(username) == userConfig) {
++          return principal;
+         }
+       }
+       return Optional.empty();
+```
+
+**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/config/AccessControlUserConfigUtils.java` (modified, +16/-1)
+```diff
+@@ -19,10 +19,13 @@
+ package org.apache.pinot.common.utils.config;
+ 
+ import com.fasterxml.jackson.core.JsonProcessingException;
++import com.google.common.base.Preconditions;
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.stream.Collectors;
++import javax.annotation.Nullable;
++import org.apache.commons.lang3.StringUtils;
+ import org.apache.helix.zookeeper.datamodel.ZNRecord;
+ import org.apache.pinot.spi.config.user.AccessType;
+ import org.apache.pinot.spi.config.user.UserConfig;
+@@ -46,13 +49,15 @@ public static UserConfig fromZNRecord(ZNRecord znRecord) {
+ 
+     List<String> tableList = znRecord.getListField(UserConfig.TABLES_KEY);
+     List<String> excludeTableList = znRecord.getListField(UserConfig.EXCLUDE_TABLES_KEY);
++    List<String> fineGrainedPermissionList = znRecord.getListField(UserConfig.FINE_GRAINED_PERMISSIONS_KEY);
+ 
+     List<String> permissionListFromZNRecord = znRecord.getListField(UserConfig.PERMISSIONS_KEY);
+     List<AccessType> permissionList = null;
+     if (permissionListFromZNRecord != null) {
+       permissionList = permissionListFromZNRecord.stream().map(x -> AccessType.valueOf(x)).collect(Collectors.toList());
+     }
+-    return new UserConfig(username, password, component, role, tableList, excludeTableList, permissionList);
++    return new UserConfig(username, password, component, role, tableList, excludeTableList, permissionList,
++        fineGrainedPermissionList);
+   }
+ 
+   public static ZNRecord toZNRecord(UserConfig userConfig)
+@@ -82,10 +87,20 @@ public static ZNRecord toZNRecord(UserConfig userConfig)
+       listFields.put(UserConfig.PERMISSIONS_KEY,
+           userConfig.getPermissions().stream().map(e -> e.toString()).collect(Collectors.toList()));
+     }
++    List<String> fineGrainedPermissionList = userConfig.getFineGrainedPermissions();
++    validateFineGrainedPermissions(fineGrainedPermissionList);
++    if (fineGrainedPermissionList != null) {
++      listFields.put(UserConfig.FINE_GRAINED_PERMISSIONS_KEY, fineGrainedPermissionList);
++    }
+ 
+     ZNRecord znRecord = new ZNRecord(userConfig.getUserName());
+     znRecord.setSimpleFields(simpleFields);
+     znRecord.setListFields(listFields);
+     return znRecord;
+   }
++
++  public static void validateFineGrainedPermissions(@Nullable List<String> permissions) {
++    Preconditions.checkArgument(permissions == null || permissions.stream().allMatch(StringUtils::isNotBlank),
++        "Fine-grained permissions must contain only non-blank action names");
++  }
+ }
+```
+
+**File**: `pinot-common/src/test/java/org/apache/pinot/common/utils/config/AccessControlUserConfigUtilsTest.java` (added, +57/-0)
+```diff
+@@ -0,0 +1,57 @@
++/**
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *   http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++package org.apache.pinot.common.utils.config;
++
++import java.util.Arrays;
++import java.util.List;
++import org.apache.helix.zookeeper.datamodel.ZNRecord;
++import org.apache.pinot.spi.config.user.AccessType;
++import org.apache.pinot.spi.config.user.UserConfig;
++import org.testng.annotations.Test;
++
++import static org.testng.Assert.assertEquals;
++import static org.testng.Assert.expectThrows;
++
++
++public class AccessControlUserConfigUtilsTest {
++
++  @Test
++  public void testFineGrainedPermissionsRoundTripInSeparateListField()
++      throws Exception {
++    UserConfig userConfig = new UserConfig("testUser", "testPassword", "CONTROLLER", "ADMIN",
++        List.of("table1"), List.of("excludedTable"), List.of(AccessType.READ), List.of("GetZnode"));
++
++    ZNRecord znRecord = AccessControlUserConfigUtils.toZNRecord(userConfig);
++    assertEquals(znRecord.getListField(UserConfig.PERMISSIONS_KEY), List.of("READ"));
++    assertEquals(znRecord.getListField(UserConfig.FINE_GRAINED_PERMISSIONS_KEY), List.of("GetZnode"));
++
++    UserConfig deserialized = AccessControlUserConfigUtils.fromZNRecord(znRecord);
++    assertEquals(deserialized.getPermissions(), List.of(AccessType.READ));
++    assertEquals(deserialized.getFineGrainedPermissions(), List.of("GetZnode"));
 +  }
 +
++  @Test
++  public void testRejectsInvalidFineGrainedPermissionsBeforeSerialization() {
++    for (List<String> permissions : List.of(Arrays.asList("GetZnode", null), List.of(" "))) {
++      UserConfig userConfig = new UserConfig("testUser", "testPassword", "CONTROLLER", "ADMIN",
++          List.of(), List.of(), List.of(), permissions);
++      expectThrows(IllegalArgumentException.class, () -> AccessControlUserConfigUtils.toZNRecord(userConfig));
++    }
++  }
++}
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/access/AccessControl.java` (modified, +4/-2)
+```diff
+@@ -75,9 +75,11 @@ default boolean canWriteMaterializedView(HttpHeaders httpHeaders, String tableNa
+     return false;
+   }
+ 
+-  /// Determine whether authentication is required for annotated (controller) endpoints only
++  /// Determines whether the controller filter protects only endpoints annotated with [Authenticate].
+   ///
+-  /// @return `true` if annotated methods are protected only, `false` otherwise
++  /// When the filter runs, it also checks [org.apache.pinot.core.auth.Authorize] actions where present.
++  ///
++  /// @return `true` to protect only endpoints annotated with [Authenticate], `false` otherwise
+   default boolean protectAnnotatedOnly() {
+     return true;
+   }
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/access/BaseBasicAuthAccessControl.java` (modified, +3/-0)
+```diff
+@@ -123,6 +123,9 @@ private void warnOnceAboutTableScope(P principal, String endpointUrl) {
    @Override
-   default void close()
-       throws IOException {
+   public final boolean hasAccess(HttpHeaders httpHeaders, TargetType targetType, String targetId, String action) {
+     Optional<P> principal = getPrincipal(httpHeaders);
++    if (Actions.Cluster.GET_ZNODE.equals(action)) {
++      return principal.filter(p -> p.hasExplicitActionPermission(Actions.Cluster.GET_ZNODE)).isPresent();
++    }
+     if (targetType == TargetType.CLUSTER && (Actions.Cluster.CREATE_USER.equals(action)
+         || Actions.Cluster.UPDATE_USER.equals(action) || Actions.Cluster.DELETE_USER.equals(action))) {
+       return principal.filter(BaseBasicAuthAccessControl::canManageUsers).isPresent();
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/access/BasicAuthAccessControlFactory.java` (modified, +6/-0)
+```diff
+@@ -48,6 +48,12 @@
+ /// as a service identity — realtime segment completion, minion task callbacks — must therefore be left unrestricted.
+ /// Set `controller.admin.access.control.materializedViewWriterPrincipals` to the comma-separated names of
+ /// authenticated principals trusted to publish managed materialized views.
++///
++/// When upgrading, instance and cluster UI views that read ZooKeeper require an unrestricted principal with an
++/// explicit `GetZnode` grant. For a read-only operator, set
++/// `controller.admin.access.control.principals.<name>.permissions=read,GetZnode`. A nonempty list also replaces the
++/// default CRUD wildcard: include each other operation the principal still needs. Grant raw reads only to operators
++/// trusted with unredacted cluster metadata.
+ public class BasicAuthAccessControlFactory implements AccessControlFactory {
+   private static final String PREFIX = "controller.admin.access.control.principals";
+ 
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/resources/ZookeeperResource.java` (modified, +5/-0)
+```diff
+@@ -113,6 +113,7 @@ public class ZookeeperResource {
+   @GET
+   @Path("/zk/get")
+   @Authorize(targetType = TargetType.CLUSTER, action = Actions.Cluster.GET_ZNODE)
++  @Authenticate(AccessType.READ)
+   @Produces(MediaType.APPLICATION_JSON)
+   @ApiOperation(value = "Get content of the znode")
+   @ApiResponses(value = {
+@@ -342,6 +343,7 @@ public SuccessResponse createNode(
+   @GET
+   @Path("/zk/ls")
+   @Authorize(targetType = TargetType.CLUSTER, action = Actions.Cluster.GET_ZNODE)
++  @Authenticate(AccessType.READ)
+   @Produces(MediaType.APPLICATION_JSON)
+   @ApiOperation(value = "List the child znodes")
+   @ApiResponses(value = {
+@@ -365,6 +367,7 @@ public String ls(
+   @GET
+   @Path("/zk/getChildren")
+   @Authorize(targetType = TargetType.CLUSTER, action = Actions.Cluster.GET_ZNODE)
++  @Authenticate(AccessType.READ)
+   @Produces(MediaType.APPLICATION_JSON)
+   @ApiOperation(value = "Get all child znodes")
+   @ApiResponses(value = {
+@@ -400,6 +403,7 @@ public String getChildren(
+   @GET
+   @Path("/zk/lsl")
+   @Authorize(targetType = TargetType.CLUSTER, action = Actions.Cluster.GET_ZNODE)
++  @Authenticate(AccessType.READ)
+   @Produces(MediaType.APPLICATION_JSON)
+   @ApiOperation(value = "List the child znodes along with Stats")
+   @ApiResponses(value = {
+@@ -424,6 +428,7 @@ public String lsl(
+   @GET
+   @Path("/zk/stat")
+   @Authorize(targetType = TargetType.CLUSTER, action = Actions.Cluster.GET_ZNODE)
++  @Authenticate(AccessType.READ)
+   @Produces(MediaType.APPLICATION_JSON)
+   @ApiOperation(value = "Get the stat",
+       notes = " Use this api to fetch additional details of a znode such as creation time, modified time, numChildren"
+```
+
+**File**: `pinot-controller/src/main/resources/app/pages/UserPage.tsx` (modified, +1/-0)
+```diff
+@@ -89,6 +89,7 @@ const UserPage = () => {
+                 usernameWithComponent: item.usernameWithComponent,
+                 tables: item.tables ? item.tables: ["ALL"],
+                 permissions: item.permissions ? item.permissions : PERMISSIONS,
++                fineGrainedPermissions: item.fineGrainedPermissions,
+                 password: item.password
+             }
+         })
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20602** (closed): Evaluate jsonExtractScalar once per dictionary value (@raghavyadav01)
-- **PR #20599** (2026-12-17): Bump org.json:json from 20260814 to 20261213 (@dependabot[bot])
-- **PR #20598** (2026-12-17): Bump org.apache.httpcomponents.client5:httpclient5 from 5.6.6 to 5.7 (@dependabot[bot])
-- **PR #20588** (2026-12-17): Update DOAP metadata for Apache Pinot 1.6.1 (@xiangfu0)
-- **PR #20587** (2026-12-17): Bump vite from 8.3.4 to 8.4.4 in /pinot-controller/src/main/resources (@dependabot[bot])
-- **PR #20584** (2026-12-16): Bump joda-time:joda-time from 2.15.1 to 2.15.2 (@dependabot[bot])
+- **PR #20629** (closed): Use UTF-8 for byte reads of OPEN_STRUCT keys planned as strings (@xiangfu0)
+- **PR #20628** (2026-12-19): Keep text index doc ids aligned when Lucene rejects a document (@Jackie-Jiang)
+- **PR #20627** (2026-12-19): Check canonical UUID primary keys in the source-field data type conversion (@Jackie-Jiang)
+- **PR #20626** (2026-12-19): Read source fields that contain the complex-type delimiter or a renamed prefix (@Jackie-Jiang)
+- **PR #20624** (2026-12-18): Bump org.codehaus.plexus:plexus-classworlds from 2.12.2 to 2.12.3 (@dependabot[bot])
+- **PR #20623** (2026-12-18): Bump com.google.errorprone:error_prone_annotations from 2.53.0 to 2.54.0 (@dependabot[bot])
 
 ---
 
@@ -2406,58 +3193,70 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wrong results from selection ORDER BY segment pruning under null handling
+## X. casting an OPEN_STRUCT key for rows without the key
 
 **RULE**:
-When implementing operations in `pinot-core/src/main/java/org/apache/pinot/core/query/pruner/SelectionQuerySegmentPruner.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-core/src/main/java/org/apache/pinot/core/common/DataBlockCache.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abac5c11`: wrong results from selection ORDER BY segment pruning under null handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff9de9ea`: casting an OPEN_STRUCT key for rows without the key. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-core/src/main/java/org/apache/pinot/core/query/pruner/SelectionQuerySegmentPruner.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-core/src/main/java/org/apache/pinot/core/common/DataBlockCache.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
-///   pruned when they might still hold a top-n matching row. With null handling enabled, a segment that may contain
-///   nulls in the order-by column is always kept without contributing towards the LIMIT, and one that may contain
-///   nulls in a predicate column never provably matches that predicate. Protected top-1 queries can also prune when
-///   stable bounds prove that the remaining segments cannot beat a segment that is entirely within the row policy.
-    // doc counts, which a filter invalidates).
-    return orderByExpressions != null
-        && orderByExpressions.get(0).getExpression().getType() == ExpressionContext.Type.IDENTIFIER;
-    // Skip the pruning when a segment can have replaced or deleted docs, which are included in the total docs but not
-    // returned. Check all the segments because a logical table can have both upsert and regular tables.
-    for (IndexSegment segment : segments) {
-      if (segment.getValidDocIds() != null || segment.hasDeletedDocIds()) {
-        return segments;
+      try {
+        _dataFetcher.fetchIntValues(column, _docIds, _length, intValues);
+      } catch (RuntimeException e) {
+        unmarkLoaded(FieldSpec.DataType.INT, column);
+        throw e;
       }
-      // Read the total docs before checking nulls and min/max value, so that the checks cover all 
+      try {
+        _dataFetcher.fetchLongValues(column, _docIds, _length, longValues);
+      } catch (RuntimeException e) {
+        unmarkLoaded(FieldSpec.DataType.LONG, column);
+        throw e;
+      }
+      try {
+        _dataFetcher.fetchFloatValues(column, _docIds, _length, floatValues);
+      } catch (RuntimeException e) {
+        unmarkLoaded(FieldSpec.DataType.FLOAT, column);
+        throw e;
+      }
+      try {
+        _dataFetcher.fetchDoubleValues(column, _docIds, _length, doubleValues);
+      } catch (RuntimeException e) {
+        unmarkLoaded(FieldSpec.DataType.DOUBLE, column);
+        throw e;
+      }
+      try {
+        _dataFetcher.fetchBigDecimalValues(column, _docIds, _length, bigDecimalValues);
+      } catch (RuntimeException e) {
+        unmarkLoaded(FieldSpec.DataType.BIG_DECIMAL, column);
+        throw e;
+      }
+      try {
+        _dataFetcher.fetchStringValues(column, _docIds, _length, stringValues);
+      } catch (RuntimeException e) {
+        unmarkLoaded(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import org.apache.pinot.spi.data.FieldSpec;
-import org.apache.pinot.spi.data.Schema;
-///   pruned when they might still hold a top-n matching row. The optimization is skipped when null handling is active
-///   for the order-by/predicate columns because nulls are stored as a default value that pollutes the min/max
-///   metadata (see #18685). Protected top-1 queries can also prune when stable bounds prove that the remaining
-///   segments cannot beat a segment that is entirely within the row policy.
-    // doc counts, which a filter invalidates). Additionally, null handling must not be active for the order-by column,
-    // because nulls are stored as a default value that pollutes the column min/max metadata used for sorting and the
-    // boundary.
-    if (orderByExpressions == null) {
-      return false;
-    }
-    ExpressionContext firstOrderByExpression = orderByExpressions.get(0).getExpression();
-    return firstOrderByExpression.getType() == ExpressionContext.Type.IDENTIFIER
-        && !isNullHandlingActive(query, firstOrderByExpression.getIdentifier());
-    // The upsert and deleted-doc signals are uniform for an ordinary table, so the first segment suffices.
-    IndexSegment 
+      _dataFetcher.fetchIntValues(column, _docIds, _length, intValues);
+      _dataFetcher.fetchLongValues(column, _docIds, _length, longValues);
+      _dataFetcher.fetchFloatValues(column, _docIds, _length, floatValues);
+      _dataFetcher.fetchDoubleValues(column, _docIds, _length, doubleValues);
+      _dataFetcher.fetchBigDecimalValues(column, _docIds, _length, bigDecimalValues);
+      _dataFetcher.fetchStringValues(column, _docIds, _length, stringValues);
+      _dataFetcher.fetchBytesValues(column, _docIds, _length, bytesValues);
+      _dataFetcher.fetchIntValues(column, _docIds, _length, intValues);
+      _dataFetcher.fetchLongValues(column, _docIds, _length, longValues);
+      _dataFetcher.fetchFloatValues(col
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abac5c11` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff9de9ea` are properly handled with clean fallback behavior.

@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T06:58:33.177Z",
+  "updated_at": "2026-12-19T07:13:01.128Z",
   "stats": {
-    "total_discovered": 20365,
-    "approved_pending_harvest": 19377,
+    "total_discovered": 20378,
+    "approved_pending_harvest": 19389,
     "harvested_count": 0,
-    "rejected_count": 988,
+    "rejected_count": 989,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19340,
-      "OFFICIAL_DOCUMENTATION": 594,
+      "COMMUNITY_AND_EXPERT": 19352,
+      "OFFICIAL_DOCUMENTATION": 595,
       "STANDARDS_AND_SPECIFICATIONS": 241,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 156,
@@ -441144,6 +441144,285 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
         "fileName": "keyboardkit-keyboardkit-learnings.md"
+      }
+    },
+    "SRC-5122C660ABCB": {
+      "id": "SRC-5122C660ABCB",
+      "url": "http://localhost:4318/v1/traces",
+      "title": "http://localhost:4318/v1/traces",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-19T07:12:55.555Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-4CBC3B993AEE": {
+      "id": "SRC-4CBC3B993AEE",
+      "url": "https://www.jaegertracing.io/docs/1.21/opentelemetry",
+      "title": "https://www.jaegertracing.io/docs/1.21/opentelemetry",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:12:55.774Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-2B3AD955A049": {
+      "id": "SRC-2B3AD955A049",
+      "url": "https://www.jaegertracing.io/docs/latest",
+      "title": "https://www.jaegertracing.io/docs/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:12:56.000Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-2B1A094E03F8": {
+      "id": "SRC-2B1A094E03F8",
+      "url": "https://numba.pydata.org/numba-doc/latest/cuda/index.html",
+      "title": "https://numba.pydata.org/numba-doc/latest/cuda/index.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:12:56.212Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-A6072608D2EE": {
+      "id": "SRC-A6072608D2EE",
+      "url": "https://numba.readthedocs.io/en/latest/cuda/index.html",
+      "title": "https://numba.readthedocs.io/en/latest/cuda/index.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:12:56.434Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-5B96BA82D76F": {
+      "id": "SRC-5B96BA82D76F",
+      "url": "https://arrow.apache.org/docs/python/install.html",
+      "title": "https://arrow.apache.org/docs/python/install.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:12:56.657Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-CE2158AD0529": {
+      "id": "SRC-CE2158AD0529",
+      "url": "https://arrow.apache.org/docs/java",
+      "title": "https://arrow.apache.org/docs/java",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:12:56.874Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-6C8B7DB2F878": {
+      "id": "SRC-6C8B7DB2F878",
+      "url": "https://arrow.apache.org/java/current",
+      "title": "https://arrow.apache.org/java/current",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:12:57.087Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-4F6AFE849B7E": {
+      "id": "SRC-4F6AFE849B7E",
+      "url": "https://github.com/apache/pinot/pull/20605",
+      "title": "https://github.com/apache/pinot/pull/20605",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:13:00.218Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-753369AA2F90": {
+      "id": "SRC-753369AA2F90",
+      "url": "https://app.codecov.io/gh/apache/pinot/pull/20629?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/apache/pinot/pull/20629?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:13:00.446Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-9C1294EE3A60": {
+      "id": "SRC-9C1294EE3A60",
+      "url": "https://app.codecov.io/gh/apache/pinot/commit/7adbd0b856018433fa26d6901e33da9456e4b169?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/apache/pinot/commit/7adbd0b856018433fa26d6901e33da9456e4b169?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:13:00.676Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-F825011DADFF": {
+      "id": "SRC-F825011DADFF",
+      "url": "https://app.codecov.io/gh/apache/pinot/commit/8abd78368aef1b43967e2de2c373453ffdcff810?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/apache/pinot/commit/8abd78368aef1b43967e2de2c373453ffdcff810?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:13:00.895Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-CBF91B1E85D1": {
+      "id": "SRC-CBF91B1E85D1",
+      "url": "https://app.codecov.io/gh/apache/pinot/pull/20629?dropdown=coverage&src=pr&el=tree",
+      "title": "https://app.codecov.io/gh/apache/pinot/pull/20629?dropdown=coverage&src=pr&el=tree",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:13:01.128Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
       }
     }
   }

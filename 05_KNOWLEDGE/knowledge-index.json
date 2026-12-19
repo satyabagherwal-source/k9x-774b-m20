@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T06:58:34.682Z",
+  "last_updated": "2026-12-19T07:13:02.531Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38162,
+  "total_items": 38167,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221484,7 +221484,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
       "source_version": "hf-comfy-org-minimax-h3",
-      "content_hash": "37e2b4a7a567eadce1d84030674e16bbf48d57a9b25ee8f0c4ac2071e3a0afd9",
+      "content_hash": "e2f9044972809ac0dff3364afb629b512fd960396c7629111783addd015a7a31",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md",
       "promoted_rules": [
@@ -221524,7 +221524,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T19:18:14.729Z",
+      "verified_at": "2026-12-19T07:12:35.237Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221541,9 +221541,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "repository": "Comfy-Org/MiniMax-H3",
       "source_version": "hf-comfy-org-minimax-h3",
-      "content_hash": "d160cf17026fe6cc88a40f7523a1218182621277016990209e02a393f74d47c0",
+      "content_hash": "5fec55179892f4cb015c8d8d94264d0fb85491770a12b4579962ae190853e6d0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T19:18:15.386Z"
+      "persisted_at": "2026-12-19T07:12:36.305Z"
     },
     "learn-github-vercel-labs-agent-desktop": {
       "learning_id": "learn-github-vercel-labs-agent-desktop",
@@ -221913,9 +221913,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "repository": "hf-comfy-org-minimax-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "88c8f393b49a1b54e8438761c69d57a1a1b8c31aba055cab1059894c723b69e4",
+      "content_hash": "00762edcb1ec27a54cb4600aed6d2666e1df7e0b87fddc34f41267a6e8fada88",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T19:18:27.210Z"
+      "persisted_at": "2026-12-19T07:12:59.472Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari": {
       "item_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari",
@@ -245444,8 +245444,8 @@
       "slug": "apache-pinot",
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
-      "source_version": "6de30cf3",
-      "content_hash": "32b8898562369f2607ae3d888db76d7428d42d301de6603bf3e7be1145dff32d",
+      "source_version": "cfc3152c",
+      "content_hash": "090d7239f7656f3f472b335cc6ec838b9ddb6fdb0ca1d264b77900f101bed58f",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -245573,6 +245573,11 @@
           "number": 14704,
           "title": "wrong results from selection ORDER BY segment pruning under null handling",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14923,
+          "title": "casting an OPEN_STRUCT key for rows without the key",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245580,7 +245585,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:20:06.289Z",
+      "verified_at": "2026-12-19T07:12:50.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245622,10 +245627,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
-      "source_version": "6de30cf3",
-      "content_hash": "6815a238492b10d009e162e36471e79ff8826aad7040bd2c9f803b00e7dcf292",
+      "source_version": "cfc3152c",
+      "content_hash": "d41027b625cea1144929ee053aa4a06737f65786b41a2e857fc681a026626ed9",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T01:20:07.552Z"
+      "persisted_at": "2026-12-19T07:12:51.457Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot",
@@ -245634,10 +245639,10 @@
       "relative_path": "08_VERIFICATION/apache-pinot-verification-protocol-empirical-defect-shield-for-apache-pinot.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
-      "source_version": "6de30cf3",
-      "content_hash": "a2232ef49b2e0dc43c7991235105cf2178acedf2cdde4e1047e80bfdf48dd503",
+      "source_version": "cfc3152c",
+      "content_hash": "8c407d7fb24e074e6b601c6de19d2364abe077017c8fec203b008828265fd2cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:20:08.055Z"
+      "persisted_at": "2026-12-19T07:12:51.928Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -246331,8 +246336,8 @@
       "slug": "apache-arrow",
       "platform": "github",
       "source_url": "https://github.com/apache/arrow",
-      "source_version": "744bdccb",
-      "content_hash": "fbb3e2c0642b5107825178b4b15c3a350ca1bd181d9ec797f5993497a3ee4f36",
+      "source_version": "06a6ad82",
+      "content_hash": "e45952a7c793d73bb909f3d2a8c6771e1c9af612bf75a550aef5891978201d00",
       "dossier_path": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "promoted_rules": [
@@ -246450,6 +246455,11 @@
           "number": 14624,
           "title": "[CI] Cancel superseded docs builds on pull requests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14922,
+          "title": "[Docs] Fix dead links to the Java, Numba CUDA and Jaeger docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246457,7 +246467,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T16:58:24.587Z",
+      "verified_at": "2026-12-19T07:12:37.426Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246499,10 +246509,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "repository": "apache/arrow",
-      "source_version": "01d328b7",
-      "content_hash": "9a2bde62f24b2f8f5bd2696acb071a8717dcddd432bcc50ac2fd564c477dda6d",
+      "source_version": "06a6ad82",
+      "content_hash": "5a1f6d821446bda6f5c3e276691e9f0e0e86fc8d1a77f918106b1ecb2552608f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T01:40:35.987Z"
+      "persisted_at": "2026-12-19T07:12:38.910Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow",
@@ -246511,10 +246521,10 @@
       "relative_path": "08_VERIFICATION/apache-arrow-verification-protocol-empirical-defect-shield-for-apache-arrow.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/arrow",
       "repository": "apache/arrow",
-      "source_version": "744bdccb",
-      "content_hash": "322f510c1fafa5a17cb420d04bf5312c2122476536cd2220a7d4b666a434e555",
+      "source_version": "06a6ad82",
+      "content_hash": "9403965ee39a2e0b197115ea6d1d595b516bae301deb7c7bb29b2a4bf72e8cf6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T16:58:26.182Z"
+      "persisted_at": "2026-12-19T07:12:39.341Z"
     },
     "learn-github-greptimeteam-greptimedb": {
       "learning_id": "learn-github-greptimeteam-greptimedb",
@@ -246749,9 +246759,9 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba79b01525a9fc13c463afa22771fd64a4b94178e3c1cead3f811585c964d07d",
+      "content_hash": "f9434344e4fbbf5e9e70ab23434d275c1672b9dd73bb886877810632ad1513c8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T01:41:27.586Z"
+      "persisted_at": "2026-12-19T07:12:58.154Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings",
@@ -246761,9 +246771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-arrow-learnings",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "a214c9fbdab81483f359484586f7c0da6f98454d2e9aa9b3c495cba2e52b8ac9",
+      "content_hash": "61b85ed39f1330269e51b4bef1141e73576408bb1408eecaeeb23e722813381b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T16:58:43.103Z"
+      "persisted_at": "2026-12-19T07:12:58.540Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-",
@@ -293651,9 +293661,9 @@
       "title": "Content & Information Intelligence: apache-pinot-learnings Core Invariants",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "411c9c56fd9d16282f3a208312d8110021627ef564963d57c386e3a26a7b855f",
+      "content_hash": "f67e1dce1d47ec3d0fbaaec810fae5de7e1a9d04259ab8cb5a45a56dc08d0222",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T19:46:03.578Z"
+      "persisted_at": "2026-12-19T07:13:02.149Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot-learnings",
@@ -293663,9 +293673,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-pinot-learnings",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bfe8e34f05585b36d9f7348ad0d373f34dc4bb0501f03fd864aff15f0745d0d",
+      "content_hash": "9558b78a99131dc1273d5e7b39ec0d911fc075f67d540d3199d7f73172d75d30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T19:46:03.841Z"
+      "persisted_at": "2026-12-19T07:13:02.531Z"
     },
     "learn-huggingface-speridlabs-idol": {
       "learning_id": "learn-huggingface-speridlabs-idol",
@@ -535448,6 +535458,70 @@
       "content_hash": "94ccc5ce3a3ac0afb12465e1f887c4aa4a4670135ad72503886a974146788e6d",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T06:58:24.197Z"
+    },
+    "rule-14922": {
+      "learning_id": "rule-14922",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14922,
+      "title": "[Docs] Fix dead links to the Java, Numba CUDA and Jaeger docs",
+      "source_url": "https://github.com/apache/arrow",
+      "source_version": "06a6ad82",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T07:12:37.426Z"
+    },
+    "candidate_directive-docs-fix-dead-links-to-the-java-numba-cuda-and-jaeger-docs": {
+      "item_id": "candidate_directive-docs-fix-dead-links-to-the-java-numba-cuda-and-jaeger-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y0CR-docs-fix-dead-links-to-the-java-numba-cuda-and-jaeger-docs.md",
+      "title": "[Docs] Fix dead links to the Java, Numba CUDA and Jaeger docs",
+      "repository": "apache/arrow",
+      "source_version": "06a6ad82",
+      "content_hash": "d96a69ed25082116e06241dfa644a3ef95b0119301a536363939b413605ce451",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T07:12:38.477Z"
+    },
+    "rule-14923": {
+      "learning_id": "rule-14923",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14923,
+      "title": "casting an OPEN_STRUCT key for rows without the key",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "cfc3152c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T07:12:50.034Z"
+    },
+    "candidate_directive-casting-an-open_struct-key-for-rows-without-the-key": {
+      "item_id": "candidate_directive-casting-an-open_struct-key-for-rows-without-the-key",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YIAC-casting-an-open_struct-key-for-rows-without-the-key.md",
+      "title": "casting an OPEN_STRUCT key for rows without the key",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7bc881d05947da6c2032befe5035e93e33e3cf16f000a96ef5d102e15554e441",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T07:13:01.717Z"
+    },
+    "candidate_directive-minor-docs-fix-dead-links-to-the-java-numba-cuda-and-jaeger-docs": {
+      "item_id": "candidate_directive-minor-docs-fix-dead-links-to-the-java-numba-cuda-and-jaeger-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YF79-minor-docs-fix-dead-links-to-the-java-numba-cuda-and-jaeger-docs.md",
+      "title": "MINOR: [Docs] Fix dead links to the Java, Numba CUDA and Jaeger docs",
+      "repository": "apache-arrow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fc3dfaa53d8100f70ff28e2184bcfe473d2626291c18efdea0b585c8b700f1f8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T07:12:57.718Z"
     }
   },
   "ai-builder-brain": {

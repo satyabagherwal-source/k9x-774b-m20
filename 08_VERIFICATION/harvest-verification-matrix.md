@@ -20270,3 +20270,6 @@
 | `CYCLE-20261219-FJCZ` | `2026-12-19T06:58:16.643Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14919` | Yes (`543fe413...`) |
 | `CYCLE-20261219-FN6T` | `2026-12-19T06:58:21.605Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14920` | Yes (`0188d135...`) |
 | `CYCLE-20261219-FOTP` | `2026-12-19T06:58:23.725Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14921` | Yes (`dc12d9e1...`) |
+| `CYCLE-20261219-XY80` | `2026-12-19T07:12:35.712Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`e2f90449...`) |
+| `CYCLE-20261219-XZY9` | `2026-12-19T07:12:37.953Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14922` | Yes (`e45952a7...`) |
+| `CYCLE-20261219-Y9MO` | `2026-12-19T07:12:50.496Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14923` | Yes (`090d7239...`) |

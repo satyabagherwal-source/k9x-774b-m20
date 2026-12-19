@@ -20303,3 +20303,6 @@ Every entry in this ledger must capture:
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `90e75dc7` | Multi-dimensional audit evidence | 2026-12-19T06:58:16.650Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `e93e6393` | Multi-dimensional audit evidence | 2026-12-19T06:58:21.612Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1f49a3a2` | Multi-dimensional audit evidence | 2026-12-19T06:58:23.732Z |
+| `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-19T07:12:35.718Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `06a6ad82` | Multi-dimensional audit evidence | 2026-12-19T07:12:37.959Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `cfc3152c` | Multi-dimensional audit evidence | 2026-12-19T07:12:50.502Z |

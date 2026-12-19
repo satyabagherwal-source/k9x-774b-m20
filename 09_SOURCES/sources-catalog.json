@@ -765,8 +765,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
     "sourceVersion": "hf-comfy-org-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "37e2b4a7a567eadce1d84030674e16bbf48d57a9b25ee8f0c4ac2071e3a0afd9",
-    "lastHarvestedAt": "2026-12-13T19:18:15.047Z",
+    "contentHash": "e2f9044972809ac0dff3364afb629b512fd960396c7629111783addd015a7a31",
+    "lastHarvestedAt": "2026-12-19T07:12:35.718Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "744bdccb",
+    "sourceVersion": "06a6ad82",
     "license": "Apache-2.0",
-    "contentHash": "fbb3e2c0642b5107825178b4b15c3a350ca1bd181d9ec797f5993497a3ee4f36",
-    "lastHarvestedAt": "2026-12-17T16:58:25.100Z",
+    "contentHash": "e45952a7c793d73bb909f3d2a8c6771e1c9af612bf75a550aef5891978201d00",
+    "lastHarvestedAt": "2026-12-19T07:12:37.959Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "6de30cf3",
+    "sourceVersion": "cfc3152c",
     "license": "Apache-2.0",
-    "contentHash": "32b8898562369f2607ae3d888db76d7428d42d301de6603bf3e7be1145dff32d",
-    "lastHarvestedAt": "2026-12-18T01:20:06.681Z",
+    "contentHash": "090d7239f7656f3f472b335cc6ec838b9ddb6fdb0ca1d264b77900f101bed58f",
+    "lastHarvestedAt": "2026-12-19T07:12:50.502Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {

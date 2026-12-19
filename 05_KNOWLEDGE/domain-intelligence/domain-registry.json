@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T06:58:34.250Z",
+  "last_updated": "2026-12-19T07:13:02.149Z",
   "total_records": 4424,
   "domains": {
     "A": {
@@ -13605,8 +13605,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-research-knowledge-intelligence-comfy-org-minimax-h3-cor.md",
       "repository": "Comfy-Org/MiniMax-H3",
-      "content_hash": "d160cf17026fe6cc88a40f7523a1218182621277016990209e02a393f74d47c0",
-      "created_at": "2026-12-13T19:18:15.386Z"
+      "content_hash": "5fec55179892f4cb015c8d8d94264d0fb85491770a12b4579962ae190853e6d0",
+      "created_at": "2026-12-19T07:12:36.305Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -13683,8 +13683,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-minimax-h3-learnings",
-      "content_hash": "88c8f393b49a1b54e8438761c69d57a1a1b8c31aba055cab1059894c723b69e4",
-      "created_at": "2026-12-13T19:18:27.210Z"
+      "content_hash": "00762edcb1ec27a54cb4600aed6d2666e1df7e0b87fddc34f41267a6e8fada88",
+      "created_at": "2026-12-19T07:12:59.472Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari",
@@ -19219,8 +19219,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "6815a238492b10d009e162e36471e79ff8826aad7040bd2c9f803b00e7dcf292",
-      "created_at": "2026-12-18T01:20:07.552Z"
+      "content_hash": "d41027b625cea1144929ee053aa4a06737f65786b41a2e857fc681a026626ed9",
+      "created_at": "2026-12-19T07:12:51.457Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -19402,8 +19402,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "9a2bde62f24b2f8f5bd2696acb071a8717dcddd432bcc50ac2fd564c477dda6d",
-      "created_at": "2026-12-16T01:40:35.987Z"
+      "content_hash": "5a1f6d821446bda6f5c3e276691e9f0e0e86fc8d1a77f918106b1ecb2552608f",
+      "created_at": "2026-12-19T07:12:38.910Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -19420,8 +19420,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "ba79b01525a9fc13c463afa22771fd64a4b94178e3c1cead3f811585c964d07d",
-      "created_at": "2026-12-16T01:41:27.586Z"
+      "content_hash": "f9434344e4fbbf5e9e70ab23434d275c1672b9dd73bb886877810632ad1513c8",
+      "created_at": "2026-12-19T07:12:58.154Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -29348,8 +29348,8 @@
       "title": "Content & Information Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-learnings-content-information-intelligence-apache-pinot-learnings-c.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "411c9c56fd9d16282f3a208312d8110021627ef564963d57c386e3a26a7b855f",
-      "created_at": "2026-12-16T19:46:03.578Z"
+      "content_hash": "f67e1dce1d47ec3d0fbaaec810fae5de7e1a9d04259ab8cb5a45a56dc08d0222",
+      "created_at": "2026-12-19T07:13:02.149Z"
     },
     "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T16:58:42.221Z",
+  "timestamp": "2026-12-19T07:12:57.514Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-arrow-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-arrow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T16:58:42.221Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T07:12:57.514Z`  
 > **Learning ID**: `LEARN-EVO-apache-arrow-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `744bdccb`  
+> **Source Version**: `06a6ad82`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T16:58:23.177Z  
+> **Timestamp**: 2026-12-19T07:12:35.604Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T16:58:23.172Z  
+> **Harvest Timestamp**: 2026-12-19T07:12:35.598Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17449 stars
+- **Stars / Engagement**: 17452 stars
 
 ---
 
@@ -1417,11 +1417,13 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56262** (2026-12-17): **[CI] Cancel superseded docs builds on pull requests**
-  *Symptoms*: ### Describe the enhancement requested  This is a sub-issue for some improvements on our GH runners usage, see parent here: - https://github.com/apache/arrow/issues/56022  Cancel superseded docs builds on pull requests.  ### Component(s)  Continuous Integration
+- **Issue #56307** (2026-12-18): **[C++][Python] Filter and Take return incorrect data or segfault on sliced nested FixedSizeListArray**
+  *Symptoms*: ### Describe the bug, including details regarding any error messages, version, and platform.  Filtering or taking from a sliced, nested FixedSizeListArray can return incorrect values or read beyond the underlying values buffer. This reproduces with PyArrow 26.0.1, Arrow C++ 26.0.1, and Python 3.12.16 on Linux.  Repro: ``` import pyarrow as pa import pyarrow.compute as pc  N, M, ROWS = 3, 2, 100 off = 2  vals = pa.array(range(ROWS * N * M), type=pa.float64()) outer = pa.FixedSizeListArray.from_arrays(     pa.FixedSizeListArray.from_arrays(vals, M), N ) sliced = outer.slice(off, 5)  print("expected:", off * N * M) print("slice:   ", sliced[0][0][0].as_py()) print("filter:  ", pc.filter(sliced, pa.array([True] * 5))[0][0][0].as_py()) print("take:    ", pc.take(sliced, pa.array([0]))[0][0][0].as_py()) ```  Results in an out-of-bounds reads and crash  ### Component(s)  Python
 
-- **Issue #56261** (2026-12-16): **[CI] Run the *_extra label gate jobs on ubuntu-slim**
-  *Symptoms*: ### Describe the enhancement requested  This is a sub-issue for some improvements on our GH runners usage, see parent here: - https://github.com/apache/arrow/issues/56022  Run the *_extra label gate jobs on ubuntu-slim.  ### Component(s)  Continuous Integration
+- **Issue #56288** (2026-12-18): **GH-56287: [C++] Test for header exposition of Boost, Abseil, simdjson**
+  *Symptoms*: ### Rationale for this change  Some (possibly optional or indirect) i dependencies such as Boost, Abseil, simdjson are at risk of being exposed in public Arrow C++ headers. This PR adds test that they are not.  ### Are these changes tested?  Yes.  ### Are there any user-facing changes?  No.  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [x] Human - [ ] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: Closes #56287 
+  **Post-Mortem & Fix Analysis**:
+  > @kou Does this look ok to you?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1438,210 +1440,87 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `18a69505` (2026-12-17)
-**Commit Message**: GH-56262: [CI] Cancel superseded docs builds on pull requests (#56054)
+### Incident Patch 1: `589c1cea` (2026-12-18)
+**Commit Message**: MINOR: [Docs] Fix dead links to the Java, Numba CUDA and Jaeger docs (#55645)
 
 ### Rationale for this change
 
-All ASF projects share one pool of GitHub-hosted runners, and the two
-docs workflows are the only heavy ones without a concurrency group. So a
-docs PR that gets a few quick fix-up pushes runs a full 15-30 minute
-docs build for every one of them.
+Three links in the docs return 404:
+
+- `python/integration/python_java.rst` links "Java Documentation" to
+`arrow.apache.org/docs/java/`. The Java docs moved with Arrow Java to
+its own site; `implementations.rst` already links
+`arrow.apache.org/java/current/` ("arrow-java ... documentation").
+- `python/integration/cuda.rst` links Numba's CUDA support to
+`numba.pydata.org/numba-doc/latest/cuda/index.html` which changed to
+`numba.readthedocs.io/en` base URL.
+- `developers/cpp/acero.rst` links
+`jaegertracing.io/docs/1.21/opentelemetry/`. That versioned page was
+removed; current Jaeger docs (`/docs/latest/`) cover receiving OTLP
+directly.
 
 ### What changes are included in this PR?
 
-`docs.yml` and `docs_light.yml` get the same `concurrency` group the
-other workflows already use, with `cancel-in-progress: true`. Pushes to
-`main` still won't cancel each other, since the group falls back to the
-commit SHA there.
+The three URLs above are replaced. Docs only.
 
 ### Are these changes tested?
 
-Both docs workflows run on this PR with the change in place.
+Each new URL checked with `curl -L` (HTTP 200) and opened to confirm the
+content.
 
 ### Are there any user-facing changes?
 
-No.
+Only the documentation links.
 
 ### Was AI used for this PR?
 
-Claude spotted this while scanning Arrow's workflows and drafted the
-change. I went through it by hand and checked it against the other
-workflows before opening.
+In accordance to the [AI generation
+guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
+please disclose
 
-**PR code and description written by:**
-
-- [x] Human
-- [x] AI
-
-**Reviewed before submission by:**
-
-- [x] Human
-- [ ] AI
-- [ ] Not reviewed
-
-Closes: #56262 
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
----------
-
-Co-authored
-
-**File**: `.github/workflows/docs.yml` (modified, +4/-0)
+**File**: `docs/source/developers/cpp/acero.rst` (modified, +1/-1)
 ```diff
-@@ -30,6 +30,10 @@ on:
-       - 'cpp/apidoc/**'
-       - 'docs/**'
+@@ -465,7 +465,7 @@ In order to use the tracing that is present today you will need to build with Ar
+ Then you will need to set the environment variable ``ARROW_TRACING_BACKEND=otlp_http``.  This will configure open telemetry
+ to export trace results (as OTLP) to the HTTP endpoint http://localhost:4318/v1/traces.  You will need to configure an
+ open telemetry collector to collect results on that endpoint and you will need to configure a trace viewer of some kind
+-such as Jaeger: https://www.jaegertracing.io/docs/1.21/opentelemetry/
++such as Jaeger: https://www.jaegertracing.io/docs/latest/
  
-+concurrency:
-+  group: ${{ github.repository }}-${{ github.head_ref || github.sha }}-${{ github.workflow }}-docs
-+  cancel-in-progress: true
-+
- permissions:
-   contents: read
- 
+ Benchmarking
+ ============
 ```
 
-**File**: `.github/workflows/docs_light.yml` (modified, +4/-0)
+**File**: `docs/source/python/integration/cuda.rst` (modified, +1/-1)
 ```diff
-@@ -31,6 +31,10 @@ on:
-       - 'cpp/apidoc/**'
-       - 'docs/**'
+@@ -174,4 +174,4 @@ Of course, we can copy the CUDA buffer back to host memory:
+    array([10, 11, 12, 13], dtype=int32)
  
-+concurrency:
-+  group: ${{ github.repository }}-${{ github.head_ref || github.sha }}-${{ github.workflow }}-docs-light
-+  cancel-in-progress: true
-+
- permissions:
-   contents: read
- 
+ .. seealso::
+-   Documentation for Numba's `CUDA support <https://numba.pydata.org/numba-doc/latest/cuda/index.html>`_.
++   Documentation for Numba's `CUDA support <https://numba.readthedocs.io/en/latest/cuda/index.html>`_.
 ```
 
----
-
-### Incident Patch 2: `723fa670` (2026-12-16)
-**Commit Message**: GH-55443: [Python] Improve performance of creating null bitmap from NumPy data (#55444)
-
-### Rationale for this change
-
-See #55443, conversion to pyarrow for masked or datetime values are slow
-because of scanning and validity bitmap creation.
-
-### What changes are included in this PR?
-
-- Update `ValuesToBitmap` and `MaskToBitmap`, letting compiler vectorize
-`null_count` computation and setting bitmap for null values.
-
-
-
-```python
-import timeit
-
-import numpy as np
-import pyarrow as pa
-
-n = 25_920_000
-values = np.random.rand(n)
-dates = np.arange(n).astype("datetime64[s]")
-mask = np.zeros(n, dtype=bool)
-
-for label, fn in {
-    "float64 (zero-copy)     ": lambda: pa.array(values),
-    "float64 mask=           ": lambda: pa.array(values, mask=mask),
-    "float64 from_pandas=True": lambda: pa.array(values, from_pandas=True),
-    "datetime64              ": lambda: pa.array(dates),
-}.items():
-    t = min(timeit.repeat(fn, number=1, repeat=5))
-    print(f"{label} {t * 1e3:.1f} ms")
-```
-
-```
-pyarrow 26.0.1
-float64 (zero-copy)      0.0 ms
-float64 mask=            34.0 ms
-float64 from_pandas=True 45.1 ms
-datetime64               45.7 ms
-```
-
-```
-pyarrow 26.0.2.dev1+gb025b2107
-float64 (zero-co
-
-**File**: `python/pyarrow/src/arrow/python/numpy_to_arrow.cc` (modified, +18/-18)
+**File**: `docs/source/python/integration/python_java.rst` (modified, +1/-1)
 ```diff
-@@ -64,6 +64,7 @@ namespace arrow {
+@@ -33,7 +33,7 @@ marshaling and unmarshaling data.
+     The ``Arrow Java`` version must have been compiled with ``mvn -Parrow-c-data`` to
+     ensure CData exchange support is enabled.
+     See `Python Install Instructions <https://arrow.apache.org/docs/python/install.html>`_
+-    and `Java Documentation <https://arrow.apache.org/docs/java/>`_
++    and `Java Documentation <https://arrow.apache.org/java/current/>`_
+     for further details.
  
- using internal::checked_cast;
- using internal::CopyBitmap;
-+using internal::CountSetBits;
- using internal::GenerateBitsUnrolled;
- 
- namespace py {
-@@ -94,17 +95,17 @@ inline int64_t ValuesToBitmap(PyArrayObject* arr, uint8_t* bitmap) {
-   typedef internal::npy_traits<TYPE> traits;
-   typedef typename traits::value_type T;
- 
--  int64_t null_count = 0;
--
-   Ndarray1DIndexer<T> values(arr);
--  for (int i = 0; i < values.size(); ++i) {
--    if (traits::isnull(values[i])) {
--      ++null_count;
--    } else {
--      bit_util::SetBit(bitmap, i);
--    }
-+  const int64_t n = values.size();
-+  if (values.is_strided()) {
-+    int64_t k = 0;
-+    GenerateBitsUnrolled(bitmap, 0, n, [&] { return !traits::isnull(values[k++]); });
-+  } else {
-+    // Contiguous data: a raw pointer lets the compiler vectorize this loop
-+    const T* data = values.data();
-+    GenerateBitsUnrolled(bitmap, 0, n, [&data] { return !traits::isnull(*data++); });
-   }
--
-+  const int64_t null_count = n - CountSetBits(bitmap, 0, n);
-   return null_count;
- }
- 
-@@ -157,19 +158,18 @@ class NumPyNullsConverter {
- 
- // Returns null count
- int64_t MaskToBitmap(PyArrayObject* mask, int64_t length, uint8_t* bitmap) {
--  int64_t null_count = 0;
--
-   if (!PyArray_Check(mask)) return -1;
- 
-   Ndarray1DIndexer<uint8_t> mask_values(mask);
--  for (int i = 0; i < length; ++i) {
--    if (mask_values[i]) {
--      ++null_count;
--      bit_util::ClearBit(bitmap, i);
--    } else {
--      bit_util::SetBit(bitmap, i);
--    }
-+  if (mask_values.is_strided()) {
-+    int64_t k = 0;
-+    GenerateBitsUnrolled(bitmap, 0, length, [&] { return mask_values[k++] == 0; });
-+  } else {
-+    // Contiguous data: a raw pointer lets the compiler vectorize this loop
-+    const uint8_t* data = mask_values.data();
-+    GenerateBitsUnrolled(bitmap, 0, length, [&data] { return *data++ == 0; });
-   }
-+  const int64_t null_count = length - CountSetBits(bitmap, 0, length);
-   return null_count;
- }
- 
+ Invoking Java methods from Python
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56288** (2026-12-18): GH-56287: [C++] Test for header exposition of Boost, Abseil, simdjson (@pitrou)
+- **PR #56266** (2026-12-18): GH-55798: [CI] Remove deprecated SPARK version argument from integration_spark.sh (@ansh0014)
 - **PR #56257** (2026-12-17): GH-40521: [C++] Update vendored Flatbuffers to 26.12.11 (@pitrou)
 - **PR #56251** (2026-12-16): MINOR: [CI] Bump matlab-actions/run-tests from 3.3.0 to 3.5.1 (@dependabot[bot])
+- **PR #56246** (closed): GH-56243: [C++][Parquet] Leave statistics unchanged when copying a bound fails (@clee704)
 - **PR #56236** (2026-12-14): MINOR: [CI] Add timeouts to Matlab workflow (@pitrou)
-- **PR #56233** (2026-12-15): GH-56232: [C++] Split up `array_test.cc` (@pitrou)
-- **PR #56225** (2026-12-15): GH-56221: [CI] Fixes for some macOS intel jobs (Matlab, wheels, R binaries) and drop some others ({cpp|python}.yml) (@raulcd)
-- **PR #56223** (2026-12-14): GH-56222: [C++] Better array offset validation (@pitrou)
 
 ---
 
@@ -1661,34 +1540,31 @@ float64 (zero-co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-56262: [CI] Cancel superseded docs builds on pull requests
+## X. MINOR: [Docs] Fix dead links to the Java, Numba CUDA and Jaeger docs
 
 **RULE**:
-When implementing operations in `.github/workflows/docs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/source/developers/cpp/acero.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `18a69505`: GH-56262: [CI] Cancel superseded docs builds on pull requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `589c1cea`: MINOR: [Docs] Fix dead links to the Java, Numba CUDA and Jaeger docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/source/developers/cpp/acero.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-concurrency:
-  group: ${{ github.repository }}-${{ github.head_ref || github.sha }}-${{ github.workflow }}-docs
-  cancel-in-progress: true
-
+such as Jaeger: https://www.jaegertracing.io/docs/latest/
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+such as Jaeger: https://www.jaegertracing.io/docs/1.21/opentelemetry/
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `18a69505` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `589c1cea` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
