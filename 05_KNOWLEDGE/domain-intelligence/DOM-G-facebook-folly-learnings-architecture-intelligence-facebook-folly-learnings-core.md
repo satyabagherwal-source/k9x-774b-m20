@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T16:54:16.674Z",
+  "timestamp": "2026-12-19T07:25:06.869Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-facebook-folly-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [facebook-folly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T16:54:16.674Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T07:25:06.869Z`  
 > **Learning ID**: `LEARN-EVO-facebook-folly-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from facebook-folly-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `4fb1c287`  
+> **Source Version**: `c033aa80`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T16:54:04.262Z  
+> **Timestamp**: 2026-12-19T07:24:56.901Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T16:54:04.256Z  
+> **Harvest Timestamp**: 2026-12-19T07:24:56.896Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30579 stars
+- **Stars / Engagement**: 30584 stars
 
 ---
 
@@ -354,6 +354,7 @@ void bm_llc_evict(size_t value);
 #include <folly/synchronization/RWSpinLock.h>
 #include <folly/synchronization/RelaxedAtomic.h>
 #include <folly/synchronization/SanitizeThread.h>
+#include <folly/synchronization/Seq.h>
 
 namespace folly {
 // Separate (SoA): parallel keys_[] and payloads_[] arrays.
@@ -387,92 +388,79 @@ class ConcurrentBSkipList;
 namespace folly::bskip_detail {
 
 // ---------------------------------------------------------------------------
-// Seqlock for ConcurrentBSkipList OLC reader/writer bracketing.
-//
-// Standard seqlock protocol:
-//   Writer: store(version+1, relaxed) → fence(release) → write data →
-//           store(version+2, release)
-//   Reader: load(version, acquire) → read data → fence(acquire) →
-//           load(version, relaxed) → compare
-//
-// Key design choices:
-//   - Typed field access (AtomicSlot<T>) instead of byte-at-a-time
-//     memcpy. A 16-byte key read is one vmovdqa/ldp instruction.
-//     Possible because we restrict keys to hardware-atomic types
-//     (static_assert in InternalTraits).
-//   - Spin-retry on odd version (writer in flight) before returning
-//     to the caller, sized to absorb brief alloc-free insert epochs.
-//   - RAII WriteGuard tied to the node's seqlock lifetime.
-//
-// Writers must be externally synchronized (node mutex held).
+// Seq-count bracketing for optimistic reads of the node's typed atomic fields.
+// The node mutex serializes writers. Readers spin briefly before falling back
+// to the shared node mutex or abandoning optimistic descent.
 // ---------------------------------------------------------------------------
 
 class Seqlock {
+  using Counter = seq_count<uint32_t, {.step = seq_count_step::unit}>;
+
  public:
+  using Stamp = Counter::stamp_type;
+  // Only a write that would wrap the count could produce this busy stamp.
+  static constexpr Stamp kInvalidVersion =
+      Stamp::from_raw(std::numeric_limits<uint32_t>::max());
+
   class WriteGuard : folly::NonCopyableNonMovable {
    public:
-    explicit WriteGuard(Seqlock& seq) : seq_(seq) { seq_.beginWrite(); }
-    ~WriteGuard() { seq_.endWrite(); }
+    explicit WriteGuard(Seqlock& seq) : seq_(seq), begin_(seq.beginWrite()) {}
+    ~WriteGuard() { seq_.endWrite(begin_); }
 
    private:
     Seqlock& seq_;
+    Stamp begin_;
   };
 
   // NOTE: caller must hold the node mutex for the lifetime of this guard.
-  // Only one writer may increment the seqlock at a time.
   [[nodiscard]] WriteGuard writeGuard() { return WriteGuard{*this}; }
 
   template <int kReadSpins>
-  uint32_t readBegin() const {
+  Stamp readBegin() const {
     if constexpr (kReadSpins > 0) {
       for (int spin = 0; spin < kReadSpins; ++spin) {
-        uint32_t v = version_.load(std::memory_order_acquire);
-        if (!(v & 1)) {
+        auto const v = seq_.read_begin();
+        if (!v.busy()) {
           return v;
         }
         folly::asm_volatile_pause();
       }
     }
-    return version_.load(std::memory_order_acquire);
+    return seq_.read_begin();
   }
 
-  bool validate(uint32_t v) const {
+  bool validate(Stamp version) const {
+    // Thread-mode read_retry() assumes release/acquire payload accesses. The
+    // payload accesses here are relaxed, so pair this acquire fence with the
+    // release fence in beginWrite(). Readers already reject busy openings, so
+    // compare the stamps directly.
     std::atomic_thread_fence(std::memory_order_acquire);
-    return version_.load(std::memory_order_relaxed) == v;
+    return seq_.load() == version;
   }
 
-  bool isInWriteEpoch() const noexcept {
-    return (version_.load(std::memory_order_relaxed) & 1u) != 0;
-  }
+  bool isInWriteEpoch() const noexcept { return seq_.load().busy(); }
 
-  // Writer is externally synchronized (node mutex held). Relaxed store is
-  // sufficient; the release fence orders it before subsequent data writes.
-  void beginWrite() {
-    uint32_t prev = version_.load(std::memory_order_relaxed);
-    DCHECK_EQ(prev & 1u, 0u) << "beginWrite while already in write epoch";
-    DCHECK_LT(prev, std::numeric_limits<uint32_t>::max() - 1)
-        << "version overflow";
-    version_.store(prev + 1, std::memory_order_relaxed);
+  [[nodiscard]] Stamp beginWrite() {
+    auto const begin = seq_.write_begin();
+    // The version must not wrap: cached stamps can outlive a single lookup.
+    DCHECK_LT(begin.count(), kInvalidVersion.count()) << "version overflow";
     std::atomic_thread_fence(std::memory_order_release);
+    return begin;
   }
 
-  void endWrite() {
-    version_.store(
-        version_.load(std::memory_order_relaxed) + 1,
-        std::memory_order_release);
-  }
+  void endWrite(Stamp begin) { seq_.write_end(begin); }
 
   void annotateVersionField(const char* file, int line) const {
     annotate_benign_race_sized(
-        &version_,
-        sizeof(version_),
+        &seq_,
+        sizeof(seq_),
         "BSkipList OLC: seqlock version field",
         file,
         line);
   }
 
  private:
-  mutable std::atomic<uint32_t> version_;
+  Counter seq_;
 };
 
 // ---------------------------------------------------------------------------
@@ -599,7 +587,17 @@ inline constexpr bool kIsHardwareAtomic = detail_hw_atomic::Check<T>;
 // complete value — no pointer dereferences, no side effects.
 template <typename T>
 inline constexpr folly::KeyReadPolicy kDefaultReadPolicy = kIsHardwareAtomic<T>
-    ? 
+    ? folly::KeyReadPolicy::RelaxedAtomic
+    : folly::KeyReadPolicy::Locked;
+
+// Picks the leaf-slot storage type for a key/value type T:
+//   !kOptimistic  → plain T (read under leaf mutex)
+//   kOptimistic   → AtomicSlot<T> (single-instruction relaxed atomic load)
+template <typename T, bool kOptimistic>
+using KeyStorage = std::conditional_t<!kOptimistic, T, AtomicSlot<T>>;
+
+// Same as KeyStorage but Empty when there's no payload at all.
+template <typename T, bool kHasValue, bool kOptim
 ```
 
 ### Core Architecture Module: `folly/ConcurrentBSkipList.h`
@@ -2413,404 +2411,337 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `75b1a3b7` (2026-12-12)
-**Commit Message**: Fix SingletonRelaxedCounter UAF on thread exit
+### Incident Patch 1: `55ed0c8a` (2026-12-18)
+**Commit Message**: Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and cap width/precision in CustomLogFormatter
 
 Summary:
-Problem: getCounters scrapes segfault in SingletonRelaxedCounterBase::aggregate_, at the entry->counter load.
+1. `LoggerDB::getOrCreateCategoryLocked()` recursed once per `.` / `/` / `\` path segment via `LogName::getParent()`. A single deeply nested category name (e.g. 100,000 segments `"a.a.a..."`) overflowed the call stack and crashed the process with `SIGSEGV`.
+2. `CustomLogFormatter::parseFormatString()` copied all format modifiers after `:` verbatim into `logFormat_` without bounding numeric width or precision specifiers. A format such as `"{L:1000000000}"` passed parsing and caused `fmt::format(fmt::runtime(...))` to allocate ~1 GB on every log message.
 
-The bug is a stale map entry that outlives its thread. The counter tracks one entry per thread per DSO in a global map. On thread exit the lifetime destructor erases the entry. But a counter use from a thread_local destroyed after the counter lifetime re-registers the erased entry. Such a thread_local is one constructed before this thread first counter use, since destruction runs in reverse order. Nothing ever erases the entry again. Once the thread exits and its TLS is unmapped or recycled, the entry dangles. A later scrape can then fault dereferencing it.
+**Attack vector.** Services that register `fb303::registerFollyLoggingOptionHandlers()` expose `folly_logging` and `folly_logging_full` via Thrift `setOption()`, allowing a remote caller to pass a deeply nested category name (instant stack-overflow `SIGSEGV`) or a custom formatter with a huge width modifier (per-log-line OOM).
 
-Locking cannot protect against this because there is no race on the map. aggregate holds the read lock for the whole walk. Erase takes the write lock. So erase-during-walk is impossible. By the time aggregate runs, the entry is simply wrong. It was re-inserted after its only eraser already ran. The window exists because C++ thread_local destructors run before the pthread-key destructor that sets the thread_is_dying mark. So the re-registering use sails past the d
+## Solution
+- Replace the recursion in `LoggerDB::getOrCreateCategoryLocked()` with an iterative walk capped at `kMaxCategoryDepth = 256` segments, throwing `std::invalid_argument`
 
-**File**: `folly/concurrency/SingletonRelaxedCounter.h` (modified, +12/-1)
+**File**: `folly/logging/CustomLogFormatter.cpp` (modified, +15/-1)
 ```diff
-@@ -52,6 +52,9 @@ class SingletonRelaxedCounterBase {
-   struct CounterAndCache {
-     Counter counter; // valid during LocalLifetime object lifetime
-     Counter* cache; // points to counter when counter is valid
-+    //  Set when the owning thread's LocalLifetime is destroyed. No default
-+    //  member initializer: this struct must stay trivial.
-+    bool lifetimeDestroyed;
-   };
-   static_assert(std::is_trivial_v<CounterAndCache>);
+@@ -132,6 +132,7 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
+   std::string output;
+   output.reserve(input.size());
+   const char* varNameStart = nullptr;
++  std::size_t modifierNumber = 0;
  
-@@ -110,6 +113,7 @@ class SingletonRelaxedCounterBase {
-       atomic_ref(global.fallback).fetch_add(current, std::memory_order_relaxed);
-       entry_counter.store(Signed(0), std::memory_order_relaxed);
-       entry->cache = nullptr;
-+      entry->lifetimeDestroyed = true;
-       tracking->lifetimes.erase(this);
-     }
- 
-@@ -162,7 +166,14 @@ class SingletonRelaxedCounterBase {
-       return global.fallback;
-     }
-     auto& state = arg.local();
--    arg.lifetime().track(global, state); // idempotent
-+    //  thread_is_dying is set from a pthread-key destructor, which runs
-+    //  after the C++ thread_local destructors. A counter use from a
-+    //  thread_local destroyed after this lifetime must not re-register it.
-+    if (state.lifetimeDestroyed) {
-+      return global.fallback;
-+    }
-+    auto& lifetime = arg.lifetime();
-+    lifetime.track(global, state); // idempotent
-     auto const cache = state.cache;
-     return FOLLY_LIKELY(!!cache) ? *cache : global.fallback;
-   }
-```
-
-**File**: `folly/concurrency/test/SingletonRelaxedCounterTest.cpp` (modified, +69/-0)
-```diff
-@@ -71,6 +71,75 @@ TEST_F(SingletonRelaxedCounterTest, CompatibilityWithThreadLocalMany) {
-   EXPECT_EQ(0, Counter::count());
- }
- 
-+TEST_F(SingletonRelaxedCounterTest, NoReRegisterAfterLifetimeDestruction) {
-+  struct ReRegisterTag {};
-+  using LocalCounter = SingletonRelaxedCounter<size_t, ReRegisterTag>;
-+  //  Destroyed after the counter's own thread-local lifetime (constructed
-+  //  before first counter use), so its destructor runs while the lifetime
-+  //  is already gone and thread_is_dying is not yet set.
-+  struct CounterUseInDtor {
-+    ~CounterUseInDtor() {
-+      LocalCounter::add(1);
-+      LocalCounter::sub(1);
-+    }
-+  };
-+  std::atomic<bool> stop{false};
-+  std::thread scraper([&] {
-+    while (!stop.load(std::memory_order_relaxed)) {
-+      std::ignore = LocalCounter::count();
-+    }
-+  });
-+  static constexpr size_t const kRounds = 100;
-+  static constexpr size_t const kNumThreads = 32;
-+  for (size_t round = 0; round < kRounds; ++round) {
-+    std::vector<std::thread> threads(kNumThreads);
-+    for (auto& thread : threads) {
-+      thread = std::thread([] {
-+        thread_local CounterUseInDtor first;
-+        std::ignore = first;
-+        LocalCounter::add(1);
-+        LocalCounter::sub(1);
-+      });
-+    }
-+    for (auto& thread : threads) {
-+      thread.join();
-+    }
-+  }
-+  stop.store(true, std::memory_order_relaxed);
-+  scraper.join();
-+  //  All per-thread counts drain to the fallback at thread exit; the dtor
-+  //  pairs net to zero there as well. A re-registered dead lifetime leaves
-+  //  a stale entry behind for the scraper to fault on.
-+  EXPECT_EQ(0, LocalCounter::count());
-+}
-+
-+TEST_F(SingletonRelaxedCounterTest, PostDestroyMutationsReachFallback) {
-+  struct FallbackTag {};
-+  using LocalCounter = SingletonRelaxedCounter<size_t, FallbackTag>;
-+  //  Unbalanced: catches a fix that silently drops post-destroy mutations
-+  //  instead of routing them to the fallback (balanced ops would mask that).
-+  struct CounterAddInDtor {
-+    ~CounterAddInDtor() { LocalCounter::add(1); }
-+  };
-+  static constexpr size_t const kRounds = 50;
-+  static constexpr size_t const kNumThreads = 16;
-+  for (size_t round = 0; round < kRounds; ++round) {
-+    std::vector<std::thread> threads(kNumThreads);
-+    for (auto& thread : threads) {
-+      thread = std::thread([] {
-+        thread_local CounterAddInDtor first;
-+        std::ignore = first;
-+        LocalCounter::add(1);
-+        LocalCounter::sub(1);
-+      });
-+    }
-+    for (auto& thread : threads) {
-+      thread.join();
-+    }
-+  }
-+  EXPECT_EQ(kRounds * kNumThreads, LocalCounter::count());
-+}
-+
- TEST_F(SingletonRelaxedCounterTest, MultithreadCorrectness) {
-   static constexpr size_t const kPerThreadIncrements = 1000000;
-   static constexpr size_t const kNumThreads = 24;
-```
-
----
-
-### Incident Patch 2: `bf5cff98` (2026-12-11)
-**Commit Message**: folly/system: retry MADV_COLLAPSE on EAGAIN in MemoryMapping::mlock
-
-Summary:
-`MemoryMapping::mlock()` with `LockFlags::tryCollapseToTHP = true` calls
-`madvise(addr, len, MADV_POPULATE_READ)` followed by a single
-`madvise(addr, len, MADV_COLLAPSE)` per `memOpInChunks` slice (2 MiB by
-default). In Linux `mm/khugepaged.c:madvise_collapse()` (verified on both
-`v6.13-fb` and `v7.1-fb`), `MADV_COLLAPSE` drains LRU batches
-(`lru_add_drain_all()`) on entry and returns `EAGAIN` when a page is
-transiently locked, off-LRU, or has a temporary refcount pin.
-
-Use a bounded retry loop (up to 3 attempts on `errno == EAGAIN`, zero sleeps)
-inside the `MADV_POPULATE_READ` success branch; avoids hanging indefinitely on
-persistently pinned pages (`SCAN_PAGE_COUNT`) while recovering transient
-concurrent-reader `EAGAIN` (verified on live Linux 6.16.1 BTRFS: 93.8% → 100.0%
-collapsed under 4 concurrent `pread()` threads).
-
-Differential Revision: D137935423
-
-fbshipit-source-id: bb506a28c14952a6e128bdff2e0d8ed4093348f5
-
-**File**: `folly/system/MemoryMapping.cpp` (modified, +6/-1)
-```diff
-@@ -353,7 +353,12 @@ bool MemoryMapping::mlock(LockMode mode, LockFlags flags) {
-         if (flags.tryCollapseToTHP &&
-             len >= static_cast<size_t>(kDefaultMlockChunkSize)) {
-           if (madvise(addr, len, MADV_POPULATE_READ) == 0) {
--            madvise(addr, len, MADV_COLLAPSE);
-+            constexpr int kMaxCollapseAttempts = 3;
-+            for (int attempt = 0; attempt < kMaxCollapseAttempts; ++attempt) {
-+              if (madvise(addr, len, MADV_COLLAPSE) == 0 || errno != EAGAIN) {
-+                break;
-+              }
-+            }
+   enum StateEnum {
+     LITERAL,
+@@ -203,6 +204,7 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
+           // continue processing literals.
+           if (*p == ':') {
+             state = FMT_MODIFIERS;
++            modifierNumber = 0;
+           } else {
+             state = LITERAL;
            }
-         }
-         // If no flags are set, mlock2() behaves exactly the same as
+@@ -211,7 +213,19 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
+       // In case we have started processing a format modifier (after :)
+       case FMT_MODIFIERS:
+         // Modifiers are just copied as is and are not considered to determine
+-        // the estimatedWidth.
++        // the estimatedWidth. Bound numeric width/precision specifiers so a
++        // crafted format such as "{L:1000000000}" cannot trigger gigabyte-scale
++        // allocations on every log message.
++        if (*p >= '0' && *p <= '9') {
++          constexpr size_t kMaxFormatModifierWidth = 1024;
++          modifierNumber = modifierNumber * 10 + static_cast<size_t>(*p - '0');
++          if (modifierNumber > kMaxFormatModifierWidth) {
++            throw std::invalid_argument(
++                "CustomLogFormatter: format width/precision exceeds limit");
++          }
++        } else {
++          modifierNumber = 0;
++        }
+         output.append(p, 1);
+         if (*p == '}') {
+           state = LITERAL;
+```
+
+**File**: `folly/logging/LoggerDB.cpp` (modified, +31/-3)
+```diff
+@@ -470,9 +470,37 @@ LogCategory* LoggerDB::getOrCreateCategoryLocked(
+     return it->second.get();
+   }
+ 
+-  StringPiece parentName = LogName::getParent(name);
+-  LogCategory* parent = getOrCreateCategoryLocked(loggersByName, parentName);
+-  return createCategoryLocked(loggersByName, name, parent);
++  // Enforce an absolute hierarchy depth cap (not just missing segments) so
++  // callers cannot construct arbitrarily deep category trees in incremental
++  // steps across multiple calls.
++  constexpr size_t kMaxCategoryDepth = 256;
++  size_t totalDepth = 0;
++  for (StringPiece probe = name; !probe.empty();
++       probe = LogName::getParent(probe)) {
++    if (++totalDepth > kMaxCategoryDepth) {
++      throw std::invalid_argument(
++          "LoggerDB: log category nesting depth exceeds limit");
++    }
++  }
++
++  std::vector<StringPiece> pending;
++  StringPiece cur = name;
++  LogCategory* parent = nullptr;
++  while (true) {
++    pending.push_back(cur);
++    StringPiece parentName = LogName::getParent(cur);
++    auto parentIt = loggersByName.find(parentName);
++    if (parentIt != loggersByName.end()) {
++      parent = parentIt->second.get();
++      break;
++    }
++    cur = parentName;
++  }
++
++  for (auto rit = pending.rbegin(); rit != pending.rend(); ++rit) {
++    parent = createCategoryLocked(loggersByName, *rit, parent);
++  }
++  return parent;
+ }
+ 
+ LogCategory* LoggerDB::createCategoryLocked(
+```
+
+**File**: `folly/logging/test/CustomLogFormatterTest.cpp` (modified, +9/-0)
+```diff
+@@ -432,6 +432,15 @@ TEST(CustomLogFormatter, validFormatStringsEdgeCases) {
+       formatMsg("{{{L}}}", LogLevel::ERR, "msg", "file", "fun", 99));
+ }
+ 
++TEST(CustomLogFormatterTest, RejectsExcessiveWidthModifier) {
++  EXPECT_THROW(
++      CustomLogFormatter("{L:1000000000}", false), std::invalid_argument);
++  EXPECT_THROW(
++      CustomLogFormatter("{L:.1000000000}", false), std::invalid_argument);
++  // Reasonable widths remain accepted.
++  EXPECT_NO_THROW(CustomLogFormatter("{L:16}", false));
++}
++
+ int main(int argc, char* argv[]) {
+   testing::InitGoogleTest(&argc, argv);
+   folly::Init init(&argc, &argv);
+```
+
+**File**: `folly/logging/test/LoggerDBTest.cpp` (modified, +28/-0)
+```diff
+@@ -202,3 +202,31 @@ TEST(LoggerDB, contextCallbackConcurrentAddAndRead) {
+     reader.join();
+   }
+ }
++
++TEST(LoggerDBTest, DeeplyNestedCategoryDoesNotStackOverflow) {
++  LoggerDB db{LoggerDB::TESTING};
++  std::string deepName;
++  deepName.reserve(200000);
++  for (int i = 0; i < 100000; ++i) {
++    if (i > 0) {
++      deepName.push_back('.');
++    }
++    deepName.push_back('a');
++  }
++  EXPECT_THROW(db.getCategory(deepName), std::invalid_argument);
++
++  // Incremental creation past the absolute depth cap must also be rejected.
++  std::string step1;
++  for (int i = 0; i < 200; ++i) {
++    if (i > 0) {
++      step1.push_back('.');
++    }
++    step1.push_back('b');
++  }
++  ASSERT_NE(db.getCategory(step1), nullptr);
++  std::string step2 = step1;
++  for (int i = 0; i < 100; ++i) {
++    step2.append(".b");
++  }
++  EXPECT_THROW(db.getCategory(step2), std::invalid_argument);
++}
 ```
 
 ---
 
-### Incident Patch 3: `0434766f` (2026-12-10)
-**Commit Message**: Fix atomic_shared_ptr compare_exchange with libc++ on Apple and Android
+### Incident Patch 2: `be195d53` (2026-12-18)
+**Commit Message**: Build scip-to-glean with Cargo in an internal diff-time job
 
 Summary:
-`folly::atomic_shared_ptr::compare_exchange_strong` and `compare_exchange_weak` can succeed when `expected` doesn't match the current value on platforms where the fallback implementation runs on libc++, such as macOS, iOS and Android. The fallback forwards to the `std::atomic_compare_exchange_*` free functions for `std::shared_ptr`, and libc++ implements them by comparing only the control block. Compare-exchange therefore succeeds when `expected` shares ownership with the current value but holds a different stored pointer (an alias of the same owner), or when neither has an owner. The standard requires both the stored pointer and the ownership to match.
+https://www.internalfb.com/monitoring/oncall_operator?board=3320535394920066&workItem=2281962679040461
 
-This causes two test failures on folly's macOS GitHub Actions CI:
-- `AtomicSharedPtr.SameOwnerDifferentPointerCompareExchange`
-- `AtomicSharedPtr.OwnerlessCompareExchangeAndExchange`
+ ---
 
-Fix the fallback by implementing every operation under a lock. The fallback keeps the two words of a `std::shared_ptr<T>`, the stored pointer and the control-block pointer, and uses the lowest bit of the control-block pointer as a spin lock, so `sizeof(atomic_shared_ptr<
+## Problem
+- The GitHub CI of facebookincubator/Glean has failed on every push since 2026-12-11. Nobody saw it before land, because no internal build compiles the SCIP converter (`scip-to-glean`) the way GitHub does.
+- Internally we build `scip-to-glean` with Buck. GitHub builds it with Cargo, from the `Cargo.toml` files in the same directory. The two builds can disagree. This time Buck used Rust edition 2024 and Cargo used edition 2021, so a `let` chain added in 7d8e5a8fd10a compiled internally but failed on GitHub at the "Build scip-to-glean" step.
+- The direct fix for today's failure is D139498201 (sets edition 2024 in the `Cargo.toml` files). This diff is the long-term part: it catches the next Cargo-only break on the diff that causes it.
 
-**File**: `folly/concurrency/AtomicSharedPtr.h` (modified, +118/-21)
+## Repro
+- `getdeps.py build glean-scip-to-glean` on current master (this diff's manifest) fails with `let chains are only allowed in Rust 2024 or later` at `cli/src/angle.rs:1026`, the same error GitHub shows: https://github.com/facebookincubator/Glean/actions/runs
+
+**File**: `tool/fbcode_builder/getdeps/cargo.py` (modified, +10/-12)
 ```diff
-@@ -19,14 +19,19 @@
- #include <array>
- #include <atomic>
- #include <bit>
-+#include <cassert>
- #include <cstdint>
-+#include <cstring>
-+#include <memory>
-+#include <new>
- #include <thread>
+@@ -153,18 +153,16 @@ def _create_cargo_config(self) -> dict[str, dict[str, str]]:
+                 if override not in cargo_content:
+                     new_content += override
  
- #include <folly/PackedSyncPtr.h>
- #include <folly/Portability.h>
- #include <folly/concurrency/detail/AtomicSharedPtr-detail.h>
- #include <folly/memory/SanitizeLeak.h>
- #include <folly/synchronization/AtomicUtil.h>
-+#include <folly/synchronization/detail/Sleeper.h>
- 
- #if (defined(__GLIBCXX__) || FOLLY_HAS_ATOMIC_SHARED_PTR_HOOKED_LIBCXX) && \
-     FOLLY_HAS_PACKED_SYNC_PTR
-@@ -478,22 +483,102 @@ class atomic_shared_ptr {
- 
- #else
- 
-+/*
-+ * Lock-based fallback for platforms without the hooked implementation.
-+ *
-+ * The std::atomic_* free functions for std::shared_ptr are not used: libc++
-+ * implements their compare-exchange by comparing only the control block, but
-+ * compare-exchange must also compare the stored pointer.
-+ *
-+ * The value is kept as the two words of a std::shared_ptr<T>, the stored
-+ * pointer and the control-block pointer, which libc++, libstdc++ and the MSVC
-+ * STL all lay out in that order and which can be relocated by copying them.
-+ * The lowest bit of the control-block pointer, which its alignment leaves
-+ * zero, is the lock, so the object is no larger than a std::shared_ptr<T>.
-+ *
-+ * Every operation takes the lock, so operations on one object are totally
-+ * ordered, which satisfies memory_order_seq_cst. The memory_order arguments
-+ * are accepted for API compatibility and ignored.
-+ *
-+ * Values displaced by an operation are destroyed after the lock is released,
-+ * so a deleter may use the same atomic_shared_ptr.
-+ */
- template <typename T>
- class atomic_shared_ptr {
-  private:
--  std::shared_ptr<T> rep_;
-+  struct Rep {
-+    std::uintptr_t ptr;
-+    std::uintptr_t ctrl;
-+  };
-+  static_assert(sizeof(std::shared_ptr<T>) == sizeof(Rep));
-+  static_assert(std::atomic<std::uintptr_t>::is_always_lock_free);
+-            if self.build_opts.fbsource_dir:
+-                # Point to vendored crates.io if possible
+-                try:
+-                    from .facebook.rust import vendored_crates
+-
+-                    new_content = vendored_crates(
+-                        self.build_opts.fbsource_dir, new_content
+-                    )
+-                except ImportError:
+-                    # This FB internal module isn't shippped to github,
+-                    # so just rely on cargo downloading crates on it's own
+-                    pass
++        if self.build_opts.fbsource_dir:
++            # Point to vendored crates.io if possible
++            try:
++                from .facebook.rust import vendored_crates
 +
-+  static constexpr std::uintptr_t kLocked = 1;
-+
-+  // Accessed only while the lock is held, or by the constructor and the
-+  // destructor.
-+  mutable std::uintptr_t ptr_ = 0;
-+  // The control-block pointer, with kLocked set while the lock is held.
-+  mutable std::atomic<std::uintptr_t> ctrl_ = 0;
-+
-+  // Moves the ownership held by p into the returned Rep and leaves p empty.
-+  FOLLY_ALWAYS_INLINE static Rep toRep(std::shared_ptr<T>&& p) noexcept {
-+    Rep rep;
-+    std::memcpy(&rep, static_cast<const void*>(std::addressof(p)), sizeof(p));
-+    assert(rep.ptr == reinterpret_cast<std::uintptr_t>(p.get()));
-+    assert((rep.ctrl & kLocked) == 0);
-+    ::new (static_cast<void*>(std::addressof(p))) std::shared_ptr<T>();
-+    return rep;
-+  }
-+
-+  // Returns a std::shared_ptr<T> that takes over the ownership held by rep.
-+  FOLLY_ALWAYS_INLINE static std::shared_ptr<T> fromRep(
-+      const Rep& rep) noexcept {
-+    std::shared_ptr<T> p;
-+    std::memcpy(static_cast<void*>(std::addressof(p)), &rep, sizeof(p));
-+    return p;
-+  }
-+
-+  Rep lock() const noexcept {
-+    auto ctrl = ctrl_.load(std::memory_order_relaxed);
-+    detail::Sleeper sleeper;
-+    while (true) {
-+      if (ctrl & kLocked) {
-+        sleeper.wait();
-+        ctrl = ctrl_.load(std::memory_order_relaxed);
-+      } else if (ctrl_.compare_exchange_weak(
-+                     ctrl,
-+                     ctrl | kLocked,
-+                     std::memory_order_acquire,
-+                     std::memory_order_relaxed)) {
-+        return {ptr_, ctrl};
-+      }
-+    }
-+  }
-+
-+  FOLLY_ALWAYS_INLINE void unlock(const Rep& rep) const noexcept {
-+    ptr_ = rep.ptr;
-+    ctrl_.store(rep.ctrl, std::memory_order_release);
-+  }
++                new_content = vendored_crates(self.build_opts.fbsource_dir, new_content)
++            except ImportError:
++                # This FB internal module isn't shippped to github,
++                # so just rely on cargo downloading crates on it's own
++                pass
  
-  public:
-   using value_type = std::shared_ptr<T>;
- 
-   FOLLY_ALWAYS_INLINE atomic_shared_ptr() = default;
-   FOLLY_ALWAYS_INLINE atomic_shared_ptr(std::nullptr_t) noexcept {}
--  FOLLY_ALWAYS_INLINE atomic_shared_ptr(std::shared_ptr<T> desired) noexcept
--      : rep_{std::move(desired)} {}
-+  FOLLY_ALWAYS_INLINE atomic_shared_ptr(std::shared_ptr<T> desired) noexcept {
-+    const auto rep = toRep(std::move(desired));
-+    ptr_ = rep.ptr;
-+    ctrl_.store(rep.ctrl, std::memory_order_relaxed);
-+  }
- 
-   atomic_shared_ptr(atomic_shared_ptr const&) = delete;
-   atomic_shared_ptr(atomic_shared_ptr&&) = delete;
- 
-+  FOLLY_ALWAYS_INLINE ~atomic_shared_ptr() {
-+    fromRep({ptr_, ctrl_.load(std::memory_order_relaxed)});
-+  }
-+
-   FOLLY_ALWAYS_INLINE void operator=(std::nullptr_t) noexcept {
-     store(nullptr);
-   }
-@@ -509,62 +594,74 @@ class atomic_shared_ptr {
-     return load();
-   }
- 
--  FOLLY_ALWAYS_INLINE bool is_lock_free() const noexcept {
--    return atomic_is_lock_free(&rep_);
--  }
-+  FOLLY_ALWAYS_INLINE bool is_lock_free() const noexcept { return false; }
- 
-   FOLLY_ALWAYS_INLINE std::shared_ptr<T> load(
--      std::memory_order order = std::memory_order_seq_cst) const noexcept {
--    return atomic_load_explicit(&rep_, order);
-+      std::memory_order = std::memory_order_seq_cst) const noexcept {
-+    auto
+         if new_content != cargo_content:
+             with open(cargo_config_file, "w") as f:
 ```
 
-**File**: `folly/concurrency/BUCK` (modified, +1/-0)
+**File**: `tool/fbcode_builder/manifests/glean-scip-to-glean` (added, +27/-0)
 ```diff
-@@ -145,6 +145,7 @@ fb_dirsync_cpp_library(
-         "//folly/lang:safe_assert",
-         "//folly/memory:sanitize_leak",
-         "//folly/synchronization:atomic_util",
-+        "//folly/synchronization/detail:sleeper",
-     ],
- )
- 
+@@ -0,0 +1,27 @@
++# The SCIP to Glean converter, built with Cargo as Glean's GitHub CI builds
++# it. Buck and Cargo can disagree (for example on the Rust edition), so this
++# catches Cargo-only breaks before they reach GitHub.
++[manifest]
++name = glean-scip-to-glean
++fbsource_path = fbcode/glean/lang/scip/indexer/scip_to_glean
++shipit_project = facebookincubator/Glean
++
++[git]
++repo_url = https://github.com/facebookincubator/Glean.git
++
++[build]
++builder = cargo
++
++[cargo]
++workspace_dir = glean/lang/scip/indexer/scip_to_glean
++
++[shipit.pathmap]
++fbcode/glean/lang/scip/indexer/scip_to_glean = glean/lang/scip/indexer/scip_to_glean
++
++# Build against the crates vendored in fbsource, which can differ from the
++# versions pinned for GitHub.
++[shipit.strip]
++^fbcode/glean/lang/scip/indexer/scip_to_glean/Cargo\.lock$
++
++[dependencies.fbsource=on]
++rust
 ```
 
-**File**: `folly/concurrency/CMakeLists.txt` (modified, +1/-0)
-```diff
-@@ -24,6 +24,7 @@ folly_add_library(
-     folly_memory_sanitize_leak
-     folly_packed_sync_ptr
-     folly_synchronization_atomic_util
-+    folly_synchronization_detail_sleeper
- )
- 
- folly_add_library(
-```
+---
 
-**File**: `folly/concurrency/test/AtomicSharedPtrTest.cpp` (modified, +30/-0)
+### Incident Patch 3: `95950161` (2026-12-18)
+**Commit Message**: Remove the bool, size_t getStackTraceStr overloads
+
+Summary:
+Remove the `getStackTraceStr` overloads that take `bool showFullInfo, size_t skip`: the current-thread one, the `FrameArray` one, and the stub for builds without ELF and DWARF. The `StackTraceStrOptions` overloads take their place, and their options parameter defaults to `{}`, so a call with no arguments is unchanged.
+
+A positional call no longer compiles, since neither `bool` nor an integer converts implicitly to the struct. This is a source-incompatible change for callers that pass arguments. They spell the same call with designated initializers:
+
+  folly::symbolizer::getStackTraceStr({.show_full_info = true, .skip = 1});
+
+Reviewed By: dtolnay
+
+Differential Revision: D136861046
+
+fbshipit-source-id: 2e4adc93ef2e4594ff2db356e178ceeb3567bbc7
+
+**File**: `folly/debugging/symbolizer/Symbolizer.cpp` (modified, +0/-6)
 ```diff
-@@ -54,6 +54,8 @@ TEST(AtomicSharedPtr, operators) {
- #if FOLLY_HAS_ATOMIC_SHARED_PTR_HOOKED
-   std::atomic<std::array<std::uint64_t, 2>> probe{};
-   EXPECT_EQ(fooptr.is_lock_free(), probe.is_lock_free());
-+#else
-+  EXPECT_FALSE(fooptr.is_lock_free());
- #endif
-   auto i = new int(5);
-   std::shared_ptr<int> s(i);
-@@ -619,6 +621,34 @@ TEST(AtomicSharedPtr, OwnerlessCompareExchangeAndExchange) {
-   EXPECT_TRUE(ptr.compare_exchange_strong(expected, {}));
+@@ -640,12 +640,6 @@ std::string getStackTraceStr(StackTraceStrOptions options) {
+       getStackTrace<kMaxStackTraceDepth>, options);
  }
  
-+TEST(AtomicSharedPtr, DeleterReentersAtomic) {
-+  // Deleters of values that an operation displaces can use the same atomic.
-+  int value = 7;
-+  int deletions = 0;
-+  atomic_shared_ptr<int> ptr;
-+  const auto reentrant = [&] {
-+    return std::shared_ptr<int>(&value, [&](int*) {
-+      ++deletions;
-+      EXPECT_NE(ptr.load(), nullptr);
-+      ptr.store(std::make_shared<int>(deletions));
-+    });
-+  };
-+
-+  ptr.store(reentrant());
-+  ptr.store(std::make_shared<int>(0));
-+  EXPECT_EQ(deletions, 1);
-+  EXPECT_EQ(*ptr.load(), 1);
-+
-+  auto expected = reentrant();
-+  EXPECT_FALSE(ptr.compare_exchange_strong(expected, reentrant()));
-+  EXPECT_EQ(deletions, 3);
-+  EXPECT_EQ(*ptr.load(), 3);
-+  EXPECT_EQ(*expected, 1);
-+
-+  // Leave no reentrant value for the destructor, even if a check above fails.
-+  ptr.store(nullptr);
-+}
-+
- #if FOLLY_HAS_ATOMIC_SHARED_PTR_HOOKED
+-std::string getStackTraceStr(bool showFullInfo, size_t skip) {
+-  return getStackTraceStrImpl<kMaxStackTraceDepth>(
+-      getStackTrace<kMaxStackTraceDepth>,
+-      {.show_full_info = showFullInfo, .skip = skip});
+-}
+-
+ std::string getAsyncStackTraceStr(size_t skip) {
+   return getStackTraceStrImpl<kMaxStackTraceDepth>(
+       getAsyncStackTraceSafe<kMaxStackTraceDepth>, {.skip = skip});
+```
+
+**File**: `folly/debugging/symbolizer/Symbolizer.h` (modified, +3/-26)
+```diff
+@@ -309,12 +309,7 @@ class SafeStackTracePrinter {
+  *
+  * NOT async-signal-safe.
+  */
+-std::string getStackTraceStr(StackTraceStrOptions options);
+-
+-/**
+- * Same as getStackTraceStr({.show_full_info = showFullInfo, .skip = skip}).
+- */
+-std::string getStackTraceStr(bool showFullInfo = false, size_t skip = 0);
++std::string getStackTraceStr(StackTraceStrOptions options = {});
  
- static_assert(sizeof(atomic_shared_ptr<int>) == 16);
+ /**
+  * Gets the async stack trace for the current thread, skipping the top `skip`
+@@ -339,12 +334,7 @@ std::vector<std::string> getSuspendedStackTraces();
+ // Define these in the header, as headers are always available, but not all
+ // platforms can link against the symbolizer library cpp sources.
+ 
+-inline std::string getStackTraceStr(StackTraceStrOptions /*options*/) {
+-  return "";
+-}
+-
+-inline std::string getStackTraceStr(
+-    bool /*showFullInfo*/ = false, size_t /*skip*/ = 0) {
++inline std::string getStackTraceStr(StackTraceStrOptions /*options*/ = {}) {
+   return "";
+ }
+ 
+@@ -373,7 +363,7 @@ inline std::string getStackTraceStr(
+  */
+ template <size_t N>
+ FOLLY_ALWAYS_INLINE std::string getStackTraceStr(
+-    FrameArray<N>& fa, StackTraceStrOptions options);
++    FrameArray<N>& fa, StackTraceStrOptions options = {});
+ 
+ template <size_t N>
+ inline std::string getStackTraceStr(
+@@ -382,19 +372,6 @@ inline std::string getStackTraceStr(
+       fa.addresses, fa.frames, fa.frameCount, options);
+ }
+ 
+-/**
+- * Same as getStackTraceStr(fa, {.show_full_info = showFullInfo, .skip = skip}).
+- */
+-template <size_t N>
+-FOLLY_ALWAYS_INLINE std::string getStackTraceStr(
+-    FrameArray<N>& fa, bool showFullInfo = false, size_t skip = 0);
+-
+-template <size_t N>
+-inline std::string getStackTraceStr(
+-    FrameArray<N>& fa, bool showFullInfo, size_t skip) {
+-  return getStackTraceStr(fa, {.show_full_info = showFullInfo, .skip = skip});
+-}
+-
+ #if FOLLY_HAVE_SWAPCONTEXT
+ 
+ /**
 ```
 
 #### Recent Merged Pull Requests:
@@ -2839,42 +2770,45 @@ Fix the fallback by implementing every operation under a lock. The fallback keep
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. SingletonRelaxedCounter UAF on thread exit
+## X. Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and ca
 
 **RULE**:
-When implementing operations in `folly/concurrency/SingletonRelaxedCounter.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/logging/CustomLogFormatter.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `75b1a3b7`: SingletonRelaxedCounter UAF on thread exit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `55ed0c8a`: Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and cap width/precision in CustomLogFormatter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/concurrency/SingletonRelaxedCounter.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/logging/CustomLogFormatter.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    //  Set when the owning thread's LocalLifetime is destroyed. No default
-    //  member initializer: this struct must stay trivial.
-    bool lifetimeDestroyed;
-      entry->lifetimeDestroyed = true;
-    //  thread_is_dying is set from a pthread-key destructor, which runs
-    //  after the C++ thread_local destructors. A counter use from a
-    //  thread_local destroyed after this lifetime must not re-register it.
-    if (state.lifetimeDestroyed) {
-      return global.fallback;
-    }
-    auto& lifetime = arg.lifetime();
-    lifetime.track(global, state); // idempotent
+  std::size_t modifierNumber = 0;
+            modifierNumber = 0;
+        // the estimatedWidth. Bound numeric width/precision specifiers so a
+        // crafted format such as "{L:1000000000}" cannot trigger gigabyte-scale
+        // allocations on every log message.
+        if (*p >= '0' && *p <= '9') {
+          constexpr size_t kMaxFormatModifierWidth = 1024;
+          modifierNumber = modifierNumber * 10 + static_cast<size_t>(*p - '0');
+          if (modifierNumber > kMaxFormatModifierWidth) {
+            throw std::invalid_argument(
+                "CustomLogFormatter: format width/precision exceeds limit");
+          }
+        } else {
+          modifierNumber = 0;
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    arg.lifetime().track(global, state); // idempotent
+        // the estimatedWidth.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `75b1a3b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `55ed0c8a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

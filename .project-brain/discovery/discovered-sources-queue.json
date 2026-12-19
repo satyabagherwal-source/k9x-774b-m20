@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T07:13:01.128Z",
+  "updated_at": "2026-12-19T07:25:06.614Z",
   "stats": {
-    "total_discovered": 20378,
-    "approved_pending_harvest": 19389,
+    "total_discovered": 20381,
+    "approved_pending_harvest": 19392,
     "harvested_count": 0,
     "rejected_count": 989,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19352,
+      "COMMUNITY_AND_EXPERT": 19355,
       "OFFICIAL_DOCUMENTATION": 595,
       "STANDARDS_AND_SPECIFICATIONS": 241,
       "ENGINEERING_BLOGS": 12,
@@ -441423,6 +441423,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
         "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-875D862F31C2": {
+      "id": "SRC-875D862F31C2",
+      "url": "https://www.internalfb.com/monitoring/oncall_operator?board=3320535394920066&workItem=2281962679040461",
+      "title": "https://www.internalfb.com/monitoring/oncall_operator?board=3320535394920066&workItem=2281962679040461",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:25:06.278Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-folly-learnings.md",
+        "fileName": "facebook-folly-learnings.md"
+      }
+    },
+    "SRC-5E1E83DB7B5B": {
+      "id": "SRC-5E1E83DB7B5B",
+      "url": "https://github.com/facebookincubator/Glean/actions/runs",
+      "title": "https://github.com/facebookincubator/Glean/actions/runs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:25:06.445Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-folly-learnings.md",
+        "fileName": "facebook-folly-learnings.md"
+      }
+    },
+    "SRC-A0EC234BDE9A": {
+      "id": "SRC-A0EC234BDE9A",
+      "url": "https://github.com/facebookincubator/Glean.git",
+      "title": "https://github.com/facebookincubator/Glean.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T07:25:06.614Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-folly-learnings.md",
+        "fileName": "facebook-folly-learnings.md"
       }
     }
   }

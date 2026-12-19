@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T07:12:50.516Z",
+  "last_updated": "2026-12-19T07:24:58.759Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1010,14 +1010,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-      "content_hash": "6ee45365c6a654c299bf7cb68dd071698ea98976ba4f31665414b4344cce5a5d",
-      "verified_at": "2026-12-13T19:30:33.806Z",
+      "content_hash": "ddd759fe42fc1a07fdc514717cca062856bf713402ae3ee1427d912997881a21",
+      "verified_at": "2026-12-19T07:24:54.427Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T19:30:33.806Z"
+      "last_updated": "2026-12-19T07:24:54.427Z"
     },
     "amazon/chronos-2": {
       "repository": "amazon/chronos-2",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "98c7e8169b0be9a01566848bba5bc5d36f180903a3ccbab18e462b10e62b0ea2",
-      "verified_at": "2026-12-17T17:09:29.682Z",
+      "content_hash": "19ca846eee93237dc9112ec02790ff0b988046b05588ca9775bc2a82d424efcd",
+      "verified_at": "2026-12-19T07:24:58.758Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T17:09:29.682Z"
+      "last_updated": "2026-12-19T07:24:58.758Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",

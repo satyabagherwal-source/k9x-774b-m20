@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T07:12:54.821Z",
-    "lastVerified": "2026-12-19T07:12:54.821Z",
+    "lastChecked": "2026-12-19T07:25:05.603Z",
+    "lastVerified": "2026-12-19T07:25:05.603Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T06:31:31.003Z",
-    "lastVerified": "2026-12-19T06:31:31.003Z",
+    "lastChecked": "2026-12-19T07:25:05.593Z",
+    "lastVerified": "2026-12-19T07:25:05.593Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1537,9 +1537,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-19T01:09:57.611Z",
+    "lastChecked": "2026-12-19T07:25:00.880Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-19T01:09:57.611Z"
+    "lastVerified": "2026-12-19T07:25:00.880Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -3746,12 +3746,12 @@
     "lastVerified": "2026-12-16T23:29:17.702Z"
   },
   "dosco-graphjin": {
-    "name": "dosco/deeporg",
+    "name": "graphjin",
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T04:14:26.743Z",
-    "lastVerified": "2026-12-18T04:14:26.743Z",
+    "lastChecked": "2026-12-19T07:24:58.099Z",
+    "lastVerified": "2026-12-19T07:24:58.099Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
@@ -3760,7 +3760,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cc5a0218"
   },
   "seekstorm-seekstorm": {
     "name": "SeekStorm",
@@ -4061,12 +4062,12 @@
     "officialUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T19:30:32.799Z",
-    "lastVerified": "2026-12-13T19:30:32.799Z",
+    "lastChecked": "2026-12-19T07:24:53.428Z",
+    "lastVerified": "2026-12-19T07:24:53.428Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-    "contentHash": "6ee45365c6a654c299bf7cb68dd071698ea98976ba4f31665414b4344cce5a5d",
+    "contentHash": "ddd759fe42fc1a07fdc514717cca062856bf713402ae3ee1427d912997881a21",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7719,9 +7720,9 @@
   "vcaesar-riot": {
     "name": "riot",
     "officialUrl": "https://github.com/vcaesar/riot",
-    "lastChecked": "2026-12-18T01:34:56.617Z",
+    "lastChecked": "2026-12-19T07:25:03.467Z",
     "revisionIdentifier": "72d4da36",
-    "lastVerified": "2026-12-18T01:34:56.617Z"
+    "lastVerified": "2026-12-19T07:25:03.467Z"
   },
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
@@ -8570,14 +8571,14 @@
     "officialUrl": "https://github.com/facebook/folly",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-17T17:09:28.235Z",
-    "lastVerified": "2026-12-17T17:09:28.235Z",
+    "lastChecked": "2026-12-19T07:24:56.896Z",
+    "lastVerified": "2026-12-19T07:24:56.896Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meta-folly",
-    "contentHash": "98c7e8169b0be9a01566848bba5bc5d36f180903a3ccbab18e462b10e62b0ea2",
+    "contentHash": "19ca846eee93237dc9112ec02790ff0b988046b05588ca9775bc2a82d424efcd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 11,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11748,9 +11749,9 @@
   "apple-sample-food-truck": {
     "name": "sample-food-truck",
     "officialUrl": "https://github.com/apple/sample-food-truck",
-    "lastChecked": "2026-12-15T23:23:43.760Z",
+    "lastChecked": "2026-12-19T07:24:55.714Z",
     "revisionIdentifier": "3954a769",
-    "lastVerified": "2026-12-15T23:23:43.760Z"
+    "lastVerified": "2026-12-19T07:24:55.714Z"
   },
   "cypress-io-cypress": {
     "name": "cypress-io/cypress",

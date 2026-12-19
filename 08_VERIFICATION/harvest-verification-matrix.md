@@ -20273,3 +20273,5 @@
 | `CYCLE-20261219-XY80` | `2026-12-19T07:12:35.712Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`e2f90449...`) |
 | `CYCLE-20261219-XZY9` | `2026-12-19T07:12:37.953Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14922` | Yes (`e45952a7...`) |
 | `CYCLE-20261219-Y9MO` | `2026-12-19T07:12:50.496Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14923` | Yes (`090d7239...`) |
+| `CYCLE-20261219-DS78` | `2026-12-19T07:24:54.404Z` | `timm/mobilenetv3_small_100.lamb_in1k` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md` | Yes (`ddd759fe...`) |
+| `CYCLE-20261219-DVJQ` | `2026-12-19T07:24:58.742Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14924` | Yes (`19ca846e...`) |

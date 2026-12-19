@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T07:13:02.531Z",
+  "last_updated": "2026-12-19T07:25:10.099Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38167,
+  "total_items": 38169,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221950,7 +221950,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
       "source_version": "hf-timm-mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "6ee45365c6a654c299bf7cb68dd071698ea98976ba4f31665414b4344cce5a5d",
+      "content_hash": "ddd759fe42fc1a07fdc514717cca062856bf713402ae3ee1427d912997881a21",
       "dossier_path": "07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md",
       "promoted_rules": [],
@@ -221959,7 +221959,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T19:30:33.418Z",
+      "verified_at": "2026-12-19T07:24:54.024Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221976,9 +221976,9 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
       "source_version": "hf-timm-mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "3fadf0099d0a050a203bdc279f8c72599d5b6a3392fb08a947d9cefa6c7ebd61",
+      "content_hash": "8834e6be3118528392eb60ebabf2010a94cd1f7d25e85a220256f9dba22c2d12",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T19:30:34.138Z"
+      "persisted_at": "2026-12-19T07:24:54.787Z"
     },
     "learn-github-infiniflow-infinity": {
       "learning_id": "learn-github-infiniflow-infinity",
@@ -222492,9 +222492,9 @@
       "title": "Research & Knowledge Intelligence: hf-timm-mobilenetv3_small_100.lamb_in1k-learnings Core Invariants",
       "repository": "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings",
       "source_version": "HEAD",
-      "content_hash": "579782c09e07dc7eadc999f0fc3c3e072ffb27f09ae8f4becd362dc7bfcbcc07",
+      "content_hash": "64ed630f526cde48b8672f36e9d5150ac46edddf60e22ced43e485b012868f3e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T19:30:45.852Z"
+      "persisted_at": "2026-12-19T07:25:08.377Z"
     },
     "learn-huggingface-compvis-stable-diffusion-v1-4": {
       "learning_id": "learn-huggingface-compvis-stable-diffusion-v1-4",
@@ -236601,9 +236601,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0aeb4b1eae98f48c0c9ec7efefd143ca5284567ab255eea6a6e9eeaebc0ecfed",
+      "content_hash": "bd466ea1d7062071bd0a485f767b49b9340c645c0d5dd260b46fd8a7a9da273e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T03:21:10.736Z"
+      "persisted_at": "2026-12-19T07:25:09.797Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -236613,9 +236613,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4cc83613b3da816db8593100e39d5d978671bc95cabcc33d1550c20338f814b6",
+      "content_hash": "8c1b6b8b354b8228933a4e76a45d4647b556c53098ce763ace6d32c4b7710665",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T03:21:10.997Z"
+      "persisted_at": "2026-12-19T07:25:10.099Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -246884,8 +246884,8 @@
       "slug": "facebook-folly",
       "platform": "github",
       "source_url": "https://github.com/facebook/folly",
-      "source_version": "64accc8f",
-      "content_hash": "98c7e8169b0be9a01566848bba5bc5d36f180903a3ccbab18e462b10e62b0ea2",
+      "source_version": "c033aa80",
+      "content_hash": "19ca846eee93237dc9112ec02790ff0b988046b05588ca9775bc2a82d424efcd",
       "dossier_path": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "promoted_rules": [
@@ -246983,6 +246983,11 @@
           "number": 14627,
           "title": "AsyncSSLSocket hang on consecutive SSL_ERROR_WANT_ASYNC",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14924,
+          "title": "Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and ca",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246990,7 +246995,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T17:09:29.293Z",
+      "verified_at": "2026-12-19T07:24:58.320Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247032,10 +247037,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-architecture-intelligence-meta-folly-core-invariants.md",
       "title": "Architecture Intelligence: meta/folly Core Invariants",
       "repository": "meta/folly",
-      "source_version": "4fb1c287",
-      "content_hash": "2d8f350c53f2ee95adabafcb86d4567f69d2cb2cbc68b7e2dea376e6f3decda8",
+      "source_version": "c033aa80",
+      "content_hash": "0ae066767ebec0da0b6e6757a12b3c5c47c16d35befec8a3cb6a912b8890a6f9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T16:54:06.753Z"
+      "persisted_at": "2026-12-19T07:24:59.439Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meta-folly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meta-folly",
@@ -247044,10 +247049,10 @@
       "relative_path": "08_VERIFICATION/facebook-folly-verification-protocol-empirical-defect-shield-for-meta-folly.md",
       "title": "Verification Protocol: Empirical Defect Shield for meta/folly",
       "repository": "meta/folly",
-      "source_version": "64accc8f",
-      "content_hash": "6e02f79847d39d0300b9c91bac7f23e23d814498e7d29d493065a21ae2b3c512",
+      "source_version": "c033aa80",
+      "content_hash": "5d7808acdeb60ca8d1ec098e3cbc06bad051f44c19fa86cd424da7d3d1654589",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:09:30.588Z"
+      "persisted_at": "2026-12-19T07:24:59.790Z"
     },
     "learn-github-gkd-kit-gkd": {
       "learning_id": "learn-github-gkd-kit-gkd",
@@ -247353,9 +247358,9 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "1494998b0ccafd079151b55175742e0f85449e6c761dbc88a8665b61e47216da",
+      "content_hash": "f6a7ac582d5baaba41cf683dd56c52c42f980478bc6b702714e8356f998e5bc5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T16:54:17.210Z"
+      "persisted_at": "2026-12-19T07:25:07.396Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-folly-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-folly-learnings",
@@ -247365,9 +247370,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for facebook-folly-learnings",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfbac55f3bf052933a11911e2b496192909c4d7f6ed95c816b169fa001625b35",
+      "content_hash": "86f22d5aa0ceb2d90d1209f9180d45c09cc2826168515f791d42604cab6e99b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:09:39.653Z"
+      "persisted_at": "2026-12-19T07:25:07.688Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin",
@@ -459515,13 +459520,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OC8F-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-E3TY-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "04f7990d19f320cc1c2863aa5846b1de89b013fcc4090fd14ca7a2f5b1ccb051",
+      "content_hash": "1cf8e5531214213226b1f9aa06f8162c68907bc1164ec1766a8c477f4ec50189",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T03:21:10.383Z"
+      "persisted_at": "2026-12-19T07:25:09.478Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -535522,6 +535527,32 @@
       "content_hash": "fc3dfaa53d8100f70ff28e2184bcfe473d2626291c18efdea0b585c8b700f1f8",
       "domain_letter": "I",
       "persisted_at": "2026-12-19T07:12:57.718Z"
+    },
+    "rule-14924": {
+      "learning_id": "rule-14924",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14924,
+      "title": "Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and ca",
+      "source_url": "https://github.com/facebook/folly",
+      "source_version": "c033aa80",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T07:24:58.320Z"
+    },
+    "candidate_directive-eliminate-recursive-stack-overflow-in-loggerdb-getorcreatecategorylocked-and-ca": {
+      "item_id": "candidate_directive-eliminate-recursive-stack-overflow-in-loggerdb-getorcreatecategorylocked-and-ca",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E1YY-eliminate-recursive-stack-overflow-in-loggerdb-getorcreatecategorylocked-and-ca.md",
+      "title": "Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and ca",
+      "repository": "facebook-folly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8311f9be33e7d5a2e6ccecb08a4355b658afc520787adee09c79132712775851",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T07:25:07.067Z"
     }
   },
   "ai-builder-brain": {

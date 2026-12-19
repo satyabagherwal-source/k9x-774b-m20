@@ -785,8 +785,8 @@
     "sourceUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
     "sourceVersion": "hf-timm-mobilenetv3_small_100.lamb_in1k",
     "license": "Open-Source",
-    "contentHash": "6ee45365c6a654c299bf7cb68dd071698ea98976ba4f31665414b4344cce5a5d",
-    "lastHarvestedAt": "2026-12-13T19:30:33.796Z",
+    "contentHash": "ddd759fe42fc1a07fdc514717cca062856bf713402ae3ee1427d912997881a21",
+    "lastHarvestedAt": "2026-12-19T07:24:54.411Z",
     "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k"
   },
   "hf-amazon-chronos-2": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "64accc8f",
+    "sourceVersion": "c033aa80",
     "license": "Apache-2.0",
-    "contentHash": "98c7e8169b0be9a01566848bba5bc5d36f180903a3ccbab18e462b10e62b0ea2",
-    "lastHarvestedAt": "2026-12-17T17:09:29.674Z",
+    "contentHash": "19ca846eee93237dc9112ec02790ff0b988046b05588ca9775bc2a82d424efcd",
+    "lastHarvestedAt": "2026-12-19T07:24:58.749Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {

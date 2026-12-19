@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T07:13:02.149Z",
+  "last_updated": "2026-12-19T07:25:09.797Z",
   "total_records": 4424,
   "domains": {
     "A": {
@@ -13701,8 +13701,8 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-research-knowledge-intelligence-timm-mob.md",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "3fadf0099d0a050a203bdc279f8c72599d5b6a3392fb08a947d9cefa6c7ebd61",
-      "created_at": "2026-12-13T19:30:34.138Z"
+      "content_hash": "8834e6be3118528392eb60ebabf2010a94cd1f7d25e85a220256f9dba22c2d12",
+      "created_at": "2026-12-19T07:24:54.787Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants",
@@ -13788,8 +13788,8 @@
       "title": "Research & Knowledge Intelligence: hf-timm-mobilenetv3_small_100.lamb_in1k-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings",
-      "content_hash": "579782c09e07dc7eadc999f0fc3c3e072ffb27f09ae8f4becd362dc7bfcbcc07",
-      "created_at": "2026-12-13T19:30:45.852Z"
+      "content_hash": "64ed630f526cde48b8672f36e9d5150ac46edddf60e22ced43e485b012868f3e",
+      "created_at": "2026-12-19T07:25:08.377Z"
     },
     "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant",
@@ -17215,8 +17215,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "0aeb4b1eae98f48c0c9ec7efefd143ca5284567ab255eea6a6e9eeaebc0ecfed",
-      "created_at": "2026-12-19T03:21:10.736Z"
+      "content_hash": "bd466ea1d7062071bd0a485f767b49b9340c645c0d5dd260b46fd8a7a9da273e",
+      "created_at": "2026-12-19T07:25:09.797Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19498,8 +19498,8 @@
       "title": "Architecture Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-architecture-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "2d8f350c53f2ee95adabafcb86d4567f69d2cb2cbc68b7e2dea376e6f3decda8",
-      "created_at": "2026-12-12T16:54:06.753Z"
+      "content_hash": "0ae066767ebec0da0b6e6757a12b3c5c47c16d35befec8a3cb6a912b8890a6f9",
+      "created_at": "2026-12-19T07:24:59.439Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants",
@@ -19525,8 +19525,8 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-learnings-architecture-intelligence-facebook-folly-learnings-core.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "1494998b0ccafd079151b55175742e0f85449e6c761dbc88a8665b61e47216da",
-      "created_at": "2026-12-12T16:54:17.210Z"
+      "content_hash": "f6a7ac582d5baaba41cf683dd56c52c42f980478bc6b702714e8356f998e5bc5",
+      "created_at": "2026-12-19T07:25:07.396Z"
     },
     "DOM-D-5DB2A72D": {
       "record_id": "DOM-D-5DB2A72D",

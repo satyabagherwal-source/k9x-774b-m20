@@ -20306,3 +20306,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-19T07:12:35.718Z |
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `06a6ad82` | Multi-dimensional audit evidence | 2026-12-19T07:12:37.959Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `cfc3152c` | Multi-dimensional audit evidence | 2026-12-19T07:12:50.502Z |
+| `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-19T07:24:54.411Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `c033aa80` | Multi-dimensional audit evidence | 2026-12-19T07:24:58.749Z |

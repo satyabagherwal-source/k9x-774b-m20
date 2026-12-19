@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `64accc8f`  
+> **Source Version**: `c033aa80`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T17:09:28.239Z  
+> **Timestamp**: 2026-12-19T07:24:56.901Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T17:09:28.235Z  
+> **Harvest Timestamp**: 2026-12-19T07:24:56.896Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30585 stars
+- **Stars / Engagement**: 30584 stars
 
 ---
 
@@ -326,6 +326,7 @@ void bm_llc_evict(size_t value);
 #include <folly/synchronization/RWSpinLock.h>
 #include <folly/synchronization/RelaxedAtomic.h>
 #include <folly/synchronization/SanitizeThread.h>
+#include <folly/synchronization/Seq.h>
 
 namespace folly {
 // Separate (SoA): parallel keys_[] and payloads_[] arrays.
@@ -359,92 +360,79 @@ class ConcurrentBSkipList;
 namespace folly::bskip_detail {
 
 // ---------------------------------------------------------------------------
-// Seqlock for ConcurrentBSkipList OLC reader/writer bracketing.
-//
-// Standard seqlock protocol:
-//   Writer: store(version+1, relaxed) → fence(release) → write data →
-//           store(version+2, release)
-//   Reader: load(version, acquire) → read data → fence(acquire) →
-//           load(version, relaxed) → compare
-//
-// Key design choices:
-//   - Typed field access (AtomicSlot<T>) instead of byte-at-a-time
-//     memcpy. A 16-byte key read is one vmovdqa/ldp instruction.
-//     Possible because we restrict keys to hardware-atomic types
-//     (static_assert in InternalTraits).
-//   - Spin-retry on odd version (writer in flight) before returning
-//     to the caller, sized to absorb brief alloc-free insert epochs.
-//   - RAII WriteGuard tied to the node's seqlock lifetime.
-//
-// Writers must be externally synchronized (node mutex held).
+// Seq-count bracketing for optimistic reads of the node's typed atomic fields.
+// The node mutex serializes writers. Readers spin briefly before falling back
+// to the shared node mutex or abandoning optimistic descent.
 // ---------------------------------------------------------------------------
 
 class Seqlock {
+  using Counter = seq_count<uint32_t, {.step = seq_count_step::unit}>;
+
  public:
+  using Stamp = Counter::stamp_type;
+  // Only a write that would wrap the count could produce this busy stamp.
+  static constexpr Stamp kInvalidVersion =
+      Stamp::from_raw(std::numeric_limits<uint32_t>::max());
+
   class WriteGuard : folly::NonCopyableNonMovable {
    public:
-    explicit WriteGuard(Seqlock& seq) : seq_(seq) { seq_.beginWrite(); }
-    ~WriteGuard() { seq_.endWrite(); }
+    explicit WriteGuard(Seqlock& seq) : seq_(seq), begin_(seq.beginWrite()) {}
+    ~WriteGuard() { seq_.endWrite(begin_); }
 
    private:
     Seqlock& seq_;
+    Stamp begin_;
   };
 
   // NOTE: caller must hold the node mutex for the lifetime of this guard.
-  // Only one writer may increment the seqlock at a time.
   [[nodiscard]] WriteGuard writeGuard() { return WriteGuard{*this}; }
 
   template <int kReadSpins>
-  uint32_t readBegin() const {
+  Stamp readBegin() const {
     if constexpr (kReadSpins > 0) {
       for (int spin = 0; spin < kReadSpins; ++spin) {
-        uint32_t v = version_.load(std::memory_order_acquire);
-        if (!(v & 1)) {
+        auto const v = seq_.read_begin();
+        if (!v.busy()) {
           return v;
         }
         folly::asm_volatile_pause();
       }
     }
-    return version_.load(std::memory_order_acquire);
+    return seq_.read_begin();
   }
 
-  bool validate(uint32_t v) const {
+  bool validate(Stamp version) const {
+    // Thread-mode read_retry() assumes release/acquire payload accesses. The
+    // payload accesses here are relaxed, so pair this acquire fence with the
+    // release fence in beginWrite(). Readers already reject busy openings, so
+    // compare the stamps directly.
     std::atomic_thread_fence(std::memory_order_acquire);
-    return version_.load(std::memory_order_relaxed) == v;
+    return seq_.load() == version;
   }
 
-  bool isInWriteEpoch() const noexcept {
-    return (version_.load(std::memory_order_relaxed) & 1u) != 0;
-  }
+  bool isInWriteEpoch() const noexcept { return seq_.load().busy(); }
 
-  // Writer is externally synchronized (node mutex held). Relaxed store is
-  // sufficient; the release fence orders it before subsequent data writes.
-  void beginWrite() {
-    uint32_t prev = version_.load(std::memory_order_relaxed);
-    DCHECK_EQ(prev & 1u, 0u) << "beginWrite while already in write epoch";
-    DCHECK_LT(prev, std::numeric_limits<uint32_t>::max() - 1)
-        << "version overflow";
-    version_.store(prev + 1, std::memory_order_relaxed);
+  [[nodiscard]] Stamp beginWrite() {
+    auto const begin = seq_.write_begin();
+    // The version must not wrap: cached stamps can outlive a single lookup.
+    DCHECK_LT(begin.count(), kInvalidVersion.count()) << "version overflow";
     std::atomic_thread_fence(std::memory_order_release);
+    return begin;
   }
 
-  void endWrite() {
-    version_.store(
-        version_.load(std::memory_order_relaxed) + 1,
-        std::memory_order_release);
-  }
+  void endWrite(Stamp begin) { seq_.write_end(begin); }
 
   void annotateVersionField(const char* file, int line) const {
     annotate_benign_race_sized(
-        &version_,
-        sizeof(version_),
+        &seq_,
+        sizeof(seq_),
         "BSkipList OLC: seqlock version field",
         file,
         line);
   }
 
  private:
-  mutable std::atomic<uint32_t> version_;
+  Counter seq_;
 };
 
 // ---------------------------------------------------------------------------
@@ -571,7 +559,17 @@ inline constexpr bool kIsHardwareAtomic = detail_hw_atomic::Check<T>;
 // complete value — no pointer dereferences, no side effects.
 template <typename T>
 inline constexpr folly::KeyReadPolicy kDefaultReadPolicy = kIsHardwareAtomic<T>
-    ? 
+    ? folly::KeyReadPolicy::RelaxedAtomic
+    : folly::KeyReadPolicy::Locked;
+
+// Picks the leaf-slot storage type for a key/value type T:
+//   !kOptimistic  → plain T (read under leaf mutex)
+//   kOptimistic   → AtomicSlot<T> (single-instruction relaxed atomic load)
+template <typename T, bool kOptimistic>
+using KeyStorage = std::conditional_t<!kOptimistic, T, AtomicSlot<T>>;
+
+// Same as KeyStorage but Empty when there's no payload at all.
+template <typename T, bool kHasValue, bool kOptim
 ```
 
 ### Core Architecture Module: `folly/ConcurrentBSkipList.h`
@@ -2385,788 +2383,337 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e1618be` (2026-12-16)
-**Commit Message**: Fix AsyncSSLSocket hang on consecutive SSL_ERROR_WANT_ASYNC
+### Incident Patch 1: `55ed0c8a` (2026-12-18)
+**Commit Message**: Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and cap width/precision in CustomLogFormatter
 
 Summary:
-With an async OpenSSL engine, an `AsyncSSLSocket` server handshake hangs when the engine returns `SSL_ERROR_WANT_ASYNC` twice in a row. This was reported in GitHub PR [meta/folly#1387](https://github.com/meta/folly/pull/1387).
+1. `LoggerDB::getOrCreateCategoryLocked()` recursed once per `.` / `/` / `\` path segment via `LogName::getParent()`. A single deeply nested category name (e.g. 100,000 segments `"a.a.a..."`) overflowed the call stack and crashed the process with `SIGSEGV`.
+2. `CustomLogFormatter::parseFormatString()` copied all format modifiers after `:` verbatim into `logFormat_` without bounding numeric width or precision specifiers. A format such as `"{L:1000000000}"` passed parsing and caused `fmt::format(fmt::runtime(...))` to allocate ~1 GB on every log message.
 
-`DefaultOpenSSLAsyncFinishCallback::readDataAvailable` restarts the accept before it clears the finish callback. When the restart blocks again, `willBlock` sees the old callback still set, drops the new `AsyncPipeReader`, and the old callback is then cleared, so nothing waits on the engine's fd. The dropped reader also closes that fd, which belongs to the engine.
+**Attack vector.** Services that register `fb303::registerFollyLoggingOptionHandlers()` expose `folly_logging` and `folly_logging_full` via Thrift `setOption()`, allowing a remote caller to pass a deeply nested category name (instant stack-overflow `SIGSEGV`) or a custom formatter with a huge width modifier (per-log-line OOM).
 
-- `readDataAvailable` clears the read and finish callbacks first and then restarts the accept, so another `SSL_ERROR_WANT_ASYNC` installs a new callback. Clearing the finish callback destroys the callback object, so it restarts through a local, guarded copy of the socket pointer. Destroying the reader inside its own callback is safe: `AsyncPipeReader::handlerReady` holds a `DestructorGuard`.
-- The readers that `willBlock` creates have a no-op close callback, because the fd belongs to the engine (the `ASYNC_WAIT_CTX`), and the eng
+## Solution
+- Replace the recursion in `LoggerDB::getOrCreateCategoryLocked()` with an iterative walk capped at `kMaxCategoryDepth = 256` segments, throwing `std::invalid_argument`
 
-**File**: `folly/io/async/AsyncSSLSocket.cpp` (modified, +2/-0)
+**File**: `folly/logging/CustomLogFormatter.cpp` (modified, +15/-1)
 ```diff
-@@ -1159,6 +1159,8 @@ bool AsyncSSLSocket::willBlock(
+@@ -132,6 +132,7 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
+   std::string output;
+   output.reserve(input.size());
+   const char* varNameStart = nullptr;
++  std::size_t modifierNumber = 0;
  
-       auto asyncPipeReader =
-           AsyncPipeReader::newReader(eventBase_, NetworkSocket(native_handle));
-+      // The engine owns the fd and may return it again for its next wait.
-+      asyncPipeReader->setCloseCallback([](NetworkSocket) {});
-       auto asyncPipeReaderPtr = asyncPipeReader.get();
-       if (!asyncOperationFinishCallback_) {
-         asyncOperationFinishCallback_.reset(
+   enum StateEnum {
+     LITERAL,
+@@ -203,6 +204,7 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
+           // continue processing literals.
+           if (*p == ':') {
+             state = FMT_MODIFIERS;
++            modifierNumber = 0;
+           } else {
+             state = LITERAL;
+           }
+@@ -211,7 +213,19 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
+       // In case we have started processing a format modifier (after :)
+       case FMT_MODIFIERS:
+         // Modifiers are just copied as is and are not considered to determine
+-        // the estimatedWidth.
++        // the estimatedWidth. Bound numeric width/precision specifiers so a
++        // crafted format such as "{L:1000000000}" cannot trigger gigabyte-scale
++        // allocations on every log message.
++        if (*p >= '0' && *p <= '9') {
++          constexpr size_t kMaxFormatModifierWidth = 1024;
++          modifierNumber = modifierNumber * 10 + static_cast<size_t>(*p - '0');
++          if (modifierNumber > kMaxFormatModifierWidth) {
++            throw std::invalid_argument(
++                "CustomLogFormatter: format width/precision exceeds limit");
++          }
++        } else {
++          modifierNumber = 0;
++        }
+         output.append(p, 1);
+         if (*p == '}') {
+           state = LITERAL;
 ```
 
-**File**: `folly/io/async/AsyncSSLSocket.h` (modified, +6/-2)
+**File**: `folly/logging/LoggerDB.cpp` (modified, +31/-3)
 ```diff
-@@ -173,9 +173,13 @@ class AsyncSSLSocket : public AsyncSocket {
- 
-     void readDataAvailable(size_t len) noexcept override {
-       CHECK_EQ(len, 1u);
--      sslSocket_->restartSSLAccept();
-+      // Clear the callback first, so that another SSL_ERROR_WANT_ASYNC in the
-+      // restart installs a new one. That destroys this, so cache the socket.
-+      AsyncSSLSocket* sslSocket = sslSocket_;
-+      DestructorGuard dg(sslSocket);
-       pipeReader_->setReadCB(nullptr);
--      sslSocket_->setAsyncOperationFinishCallback(nullptr);
-+      sslSocket->setAsyncOperationFinishCallback(nullptr);
-+      sslSocket->restartSSLAccept();
-     }
- 
-     void getReadBuffer(void** bufReturn, size_t* lenReturn) noexcept override {
-```
-
-**File**: `folly/io/async/test/AsyncSSLSocketTest.cpp` (modified, +113/-3)
-```diff
-@@ -2194,6 +2194,11 @@ static int kRSAEvbExIndex = -1;
- static int kRSASocketExIndex = -1;
- static constexpr StringPiece kEngineId = "AsyncSSLSocketTest";
- 
-+// The wait context owns the read end of the engine's pipe.
-+static void closeWaitFd(ASYNC_WAIT_CTX*, const void*, OSSL_ASYNC_FD fd, void*) {
-+  fileops::close(fd);
-+}
-+
- static int customRsaPrivEnc(
-     int flen,
-     const unsigned char* from,
-@@ -2219,7 +2224,7 @@ static int customRsaPrivEnc(
-   OSSL_ASYNC_FD pipefds[2] = {0, 0};
-   makeNonBlockingPipe(pipefds);
-   if (!ASYNC_WAIT_CTX_set_wait_fd(
--          waitctx, kEngineId.data(), pipefds[0], nullptr, nullptr)) {
-+          waitctx, kEngineId.data(), pipefds[0], nullptr, closeWaitFd)) {
-     throw std::runtime_error("Cannot set wait fd");
+@@ -470,9 +470,37 @@ LogCategory* LoggerDB::getOrCreateCategoryLocked(
+     return it->second.get();
    }
-   int ret = 0;
-@@ -2256,6 +2261,54 @@ static int customRsaPrivEnc(
-   return ret;
- }
  
-+// Like customRsaPrivEnc, but pauses the job twice on the same wait fd, so the
-+// handshake gets SSL_ERROR_WANT_ASYNC twice in a row.
-+static int customRsaPrivEncPausingTwice(
-+    int flen,
-+    const unsigned char* from,
-+    unsigned char* to,
-+    RSA* rsa,
-+    int padding) {
-+  EventBase* asyncJobEvb =
-+      reinterpret_cast<EventBase*>(RSA_get_ex_data(rsa, kRSAEvbExIndex));
-+  CHECK(asyncJobEvb);
-+  RSA* actualRSA = reinterpret_cast<RSA*>(RSA_get_ex_data(rsa, kRSAExIndex));
-+  CHECK(actualRSA);
-+  ASYNC_JOB* job = ASYNC_get_current_job();
-+  CHECK(job);
-+
-+  OSSL_ASYNC_FD pipefds[2] = {0, 0};
-+  makeNonBlockingPipe(pipefds);
-+  CHECK(ASYNC_WAIT_CTX_set_wait_fd(
-+      ASYNC_get_wait_ctx(job),
-+      kEngineId.data(),
-+      pipefds[0],
-+      nullptr,
-+      closeWaitFd));
-+  auto writer = folly::AsyncPipeWriter::newWriter(
-+      asyncJobEvb,
-+      folly::NetworkSocket(
-+          folly::NetworkSocket::native_handle_type(pipefds[1])));
-+
-+  auto writerPtr = writer.get();
-+  asyncJobEvb->runInEventBaseThread([writerPtr] {
-+    uint8_t byte = 1;
-+    writerPtr->write(nullptr, &byte, 1);
-+  });
-+  ASYNC_pause_job();
-+
-+  int ret = 0;
-+  asyncJobEvb->runInEventBaseThread(
-+      [&ret, flen, from, to, actualRSA, padding, writer = std::move(writer)] {
-+        ret = RSA_meth_get_priv_enc(RSA_PKCS1_OpenSSL())(
-+            flen, from, to, actualRSA, padding);
-+        uint8_t byte = ret > 0 ? 1 : 0;
-+        writer->write(nullptr, &byte, 1);
-+      });
-+  ASYNC_pause_job();
-+  return ret;
-+}
-+
- void rsaFree(void*, void* ptr, CRYPTO_EX_DATA*, int, long, void*) {
-   LOG(INFO) << "RSA_free is called with ptr " << std::hex << ptr;
-   if (ptr == nullptr) {
-@@ -2305,7 +2358,10 @@ using RSAPointersDeleter =
-     folly::static_function_deleter<RSAPointers, RSAPointersFree>;
- 
- std::unique_ptr<RSAPointers, RSAPointersDeleter> setupCustomRSA(
--    const char* certPath, const char* keyPath, EventBase* jobEvb) {
-+    const char* certPath,
-+    const char* keyPath,
-+    EventBase* jobEvb,
-+    bool pauseTwice = false) {
-   auto certPEM = getFileAsBuf(certPath);
-   auto keyPEM = getFileAsBuf(keyPath);
- 
-@@ -2328,9 +2384,10 @@ std::unique_ptr<RSAPointers, RSAPointersDeleter> setupCustomRSA(
-   if (dummyrsa == nullptr) {
-     throw std::runtime_error("Couldn't get RSA cert public factors");
-   }
-+  auto privEnc = pauseTwice ? customRsaPrivEncPausingTwice : customRsaPrivEnc;
-   RSA_METHOD* meth = RSA_meth_dup(RSA_get_default_method());
-   if (meth == nullptr || RSA_meth_set1_name(meth, "Async RSA method") == 0 ||
--      RSA_meth_set_priv_enc(meth, customRsaPrivEnc) == 0 ||
-+      RSA_meth_set_priv_enc(meth, privEnc) == 0 ||
-       RSA_meth_set_flags(meth, RSA_METHOD_FLAG_NO_CHECK) == 0) {
-     throw std::runtime_error("Cannot create async RSA_METHOD");
-   }
-@@ -2396,6 +2453,59 @@ TEST(AsyncSSLSocketTest, OpenSSL110AsyncTest) {
-   ASYNC_cleanup_thread();
- }
- 
-+// Fails the test with a client handshake error, rather than hanging, when the
-+// server handshake doesn't finish.
-+class SSLHandshakeClientWithTimeout : public SSLHandshakeBase {
-+ public:
-+  explicit SSLHandshakeClientWithTimeout(AsyncSSLSocket::UniquePtr socket)
-+      : SSLHandshakeBase(std::move(socket), false, false) {
-+    socket_->sslConn(this, std::chrono::seconds(10));
+-  StringPiece parentName = LogName::getParent(name);
+-  LogCategory* parent = getOrCreateCategoryLocked(loggersByName, parentName);
+-  return createCategoryLocked(loggersByName, name, parent);
++  // Enforce an absolute hierarchy depth cap (not just missing segments) so
++  // callers cannot construct arbitrarily deep category trees in incremental
++  // steps across multiple calls.
++  constexpr size_t kMaxCategoryDepth = 256;
++  size_t totalDepth = 0;
++  for (StringPiece probe = name; !probe.empty();
++       probe = LogName::getParent(probe)) {
++    if (++totalDepth > kMaxCategoryDepth) {
++      throw std::invalid_argument(
++          "LoggerDB: log category nesting depth exceeds limit");
++    }
 +  }
-+};
 +
-+TEST(AsyncSSLSocketTest, OpenSSL110AsyncTestPausedTwice) {
-+  ASYNC_init_thread(1, 1);
-+  EventBase eventBase;
-+  ScopedEventBaseThread jobEvbThread;
-+  auto clientCtx = std::make_shared<SSLContext>();
-+  auto serverCtx = std::make_shared<SSLContext>();
-+  serverCtx->ciphers("ALL:!ADH:!LOW:!EXP:!MD5:@STRENGTH");
-+  serverCtx->loadCertificate(find_resource(kTestCert).c_str());
-+  serverCtx->loadTrustedCertificates(find_resource(kTestCA).c_str());
-+  serverCtx->setSupportedClientCertificateAuthorityNamesFromFile(
-+      find_resource(kTestCA).c_str());
++  std::vector<StringPiece> pending;
++  StringPiece cur = name;
++  LogCategory* parent = nullptr;
++  while (true) {
++    pending.push_back(cur);
++    StringPiece parentName = LogName::getParent(cur);
++    auto parentIt = loggersByName.find(parentName);
++    if (parentIt != loggersByName.end()) {
++      parent = parentIt->second.get();
++      break;
++    }
++    cur = parentName;
++  }
 +
-+  auto rsaPointers = setupCustomRSA(
-+      kTestCert,
-+      kTestKey,
-+      jobEvbThread.getEventBase(),
-+      /* pauseTwice */ true);
-+  CHECK(rsaPointers->dummyrsa);
-+  // up-refs dummyrsa
-+  SSL_CTX_use_RSAPrivateKey(serverCtx->getSSLCtx(), rsaPointers->dummyrsa);
-+  SSL_CTX_set_mo
-```
-
----
-
-### Incident Patch 2: `e6dac378` (2026-12-16)
-**Commit Message**: Fix Fiber layout mismatch between ASan and non-ASan builds
-
-Summary:
-`Fiber`'s ASan-only members and the ASan code in `FiberManager`'s inline functions are guarded by `FOLLY_SANITIZE_ADDRESS`, which describes the current translation unit, not the folly library. A program built with ASan against a folly library built without it, or the other way around, then sees a different `Fiber` layout and different inline definitions than the library: an ODR violation that can crash. This was reported in GitHub PR [meta/folly#1510](https://github.com/meta/folly/pull/1510).
-
-Guard that state with the library's setting, `FOLLY_LIBRARY_SANITIZE_ADDRESS` from `folly-config.h`, which is always defined as 0 or 1:
-
-- the `Fiber` members `asanFakeStack_`, `asanMainStackBase_` and `asanMainStackSize_` (`Fiber.h`);
-- the stack-switch notifications in `FiberManager::activateFiber` and `deactivateFiber` (`FiberManagerInternal-inl.h`);
-- the fake-stack cleanup in `Fiber::~Fiber` and the switch notification in `Fiber::fiberFunc` (`Fiber.cpp`).
-
-In fbsource, `folly-config.h` derives `FOLLY_LIBRARY_SANITIZE_ADDRESS` from the translation unit's ASan flag, so ASan and non-ASan builds behave as before. Under HWAS
-
-**File**: `folly/fibers/Fiber.cpp` (modified, +2/-2)
-```diff
-@@ -100,7 +100,7 @@ void Fiber::init(bool recordStackUsed) {
++  for (auto rit = pending.rbegin(); rit != pending.rend(); ++rit) {
++    parent = createCategoryLocked(loggersByName, *rit, parent);
++  }
++  return parent;
  }
  
- Fiber::~Fiber() {
--#ifdef FOLLY_SANITIZE_ADDRESS
-+#if FOLLY_LIBRARY_SANITIZE_ADDRESS
-   if (asanFakeStack_ != nullptr) {
-     fiberManager_.freeFakeStack(asanFakeStack_);
+ LogCategory* LoggerDB::createCategoryLocked(
+```
+
+**File**: `folly/logging/test/CustomLogFormatterTest.cpp` (modified, +9/-0)
+```diff
+@@ -432,6 +432,15 @@ TEST(CustomLogFormatter, validFormatStringsEdgeCases) {
+       formatMsg("{{{L}}}", LogLevel::ERR, "msg", "file", "fun", 99));
+ }
+ 
++TEST(CustomLogFormatterTest, RejectsExcessiveWidthModifier) {
++  EXPECT_THROW(
++      CustomLogFormatter("{L:1000000000}", false), std::invalid_argument);
++  EXPECT_THROW(
++      CustomLogFormatter("{L:.1000000000}", false), std::invalid_argument);
++  // Reasonable widths remain accepted.
++  EXPECT_NO_THROW(CustomLogFormatter("{L:16}", false));
++}
++
+ int main(int argc, char* argv[]) {
+   testing::InitGoogleTest(&argc, argv);
+   folly::Init init(&argc, &argv);
+```
+
+**File**: `folly/logging/test/LoggerDBTest.cpp` (modified, +28/-0)
+```diff
+@@ -202,3 +202,31 @@ TEST(LoggerDB, contextCallbackConcurrentAddAndRead) {
+     reader.join();
    }
-@@ -130,7 +130,7 @@ void Fiber::recordStackPosition() {
  }
- 
- [[noreturn]] void Fiber::fiberFunc() {
--#ifdef FOLLY_SANITIZE_ADDRESS
-+#if FOLLY_LIBRARY_SANITIZE_ADDRESS
-   fiberManager_.registerFinishSwitchStackWithAsan(
-       nullptr, &asanMainStackBase_, &asanMainStackSize_);
- #endif
-```
-
-**File**: `folly/fibers/Fiber.h` (modified, +2/-1)
-```diff
-@@ -224,7 +224,8 @@ class Fiber {
-                                            queues */
-   folly::IntrusiveListHook globalListHook_; /**< list hook for global list */
- 
--#ifdef FOLLY_SANITIZE_ADDRESS
-+  // The library's setting, so that the layout does not depend on the includer.
-+#if FOLLY_LIBRARY_SANITIZE_ADDRESS
-   void* asanFakeStack_{nullptr};
-   const void* asanMainStackBase_{nullptr};
-   size_t asanMainStackSize_{0};
-```
-
-**File**: `folly/fibers/FiberManagerInternal-inl.h` (modified, +4/-8)
-```diff
-@@ -70,7 +70,7 @@ inline void FiberManager::ensureLoopScheduled() {
- inline void FiberManager::activateFiber(Fiber* fiber) {
-   DCHECK_EQ(activeFiber_, (Fiber*)nullptr);
- 
--#ifdef FOLLY_SANITIZE_ADDRESS
-+#if FOLLY_LIBRARY_SANITIZE_ADDRESS
-   DCHECK(!fiber->asanMainStackBase_);
-   DCHECK(!fiber->asanMainStackSize_);
-   auto stack = fiber->getStack();
-@@ -100,13 +100,9 @@ inline void FiberManager::activateFiber(Fiber* fiber) {
- inline void FiberManager::deactivateFiber(Fiber* fiber) {
-   DCHECK_EQ(activeFiber_, fiber);
- 
--#ifdef FOLLY_SANITIZE_ADDRESS
--  // The hooks that report the main stack are null unless
--  // kIsLibrarySanitizeAddress, which HWASAN does not set.
--  if (kIsLibrarySanitizeAddress) {
--    DCHECK(fiber->asanMainStackBase_);
--    DCHECK(fiber->asanMainStackSize_);
--  }
-+#if FOLLY_LIBRARY_SANITIZE_ADDRESS
-+  DCHECK(fiber->asanMainStackBase_);
-+  DCHECK(fiber->asanMainStackSize_);
- 
-   registerStartSwitchStackWithAsan(
-       &fiber->asanFakeStack_,
++
++TEST(LoggerDBTest, DeeplyNestedCategoryDoesNotStackOverflow) {
++  LoggerDB db{LoggerDB::TESTING};
++  std::string deepName;
++  deepName.reserve(200000);
++  for (int i = 0; i < 100000; ++i) {
++    if (i > 0) {
++      deepName.push_back('.');
++    }
++    deepName.push_back('a');
++  }
++  EXPECT_THROW(db.getCategory(deepName), std::invalid_argument);
++
++  // Incremental creation past the absolute depth cap must also be rejected.
++  std::string step1;
++  for (int i = 0; i < 200; ++i) {
++    if (i > 0) {
++      step1.push_back('.');
++    }
++    step1.push_back('b');
++  }
++  ASSERT_NE(db.getCategory(step1), nullptr);
++  std::string step2 = step1;
++  for (int i = 0; i < 100; ++i) {
++    step2.append(".b");
++  }
++  EXPECT_THROW(db.getCategory(step2), std::invalid_argument);
++}
 ```
 
 ---
 
-### Incident Patch 3: `aed7f815` (2026-12-16)
-**Commit Message**: Fix io_uring send handoff across EventBase threads
+### Incident Patch 2: `be195d53` (2026-12-18)
+**Commit Message**: Build scip-to-glean with Cargo in an internal diff-time job
 
 Summary:
-Moving a native `AsyncSocket` io_uring write to another EventBase while a send is in flight can crash, truncate the stream, or race across threads:
+https://www.internalfb.com/monitoring/oncall_operator?board=3320535394920066&workItem=2281962679040461
 
-- `clone()` `CHECK`s that the head request is still in flight, but the old EventBase keeps running after the detach and can process the send's completion first.
-- The clone copies only the iovecs of the current `sendmsg` (`msg_iovlen`, at most `kIovMax`) instead of all that remain (`iovRemaining_`), so the tail of a long write is never sent.
-- Completed zero-copy requests waiting for their notification keep a `DelayedDestruction` guard on the handle and release it from the old thread while the new thread destroys the handle.
-- Requests take the EventBase at `write()`, so after a move the new thread calls `bumpHandlingTime()` on the old EventBase.
-- `failWrite()` on a detached handle, e.g. from `closeNow()` before reattaching, calls `cancel()` on a null backend.
+ ---
 
-At detach, a head request that still expects completions (a send in flight or zero-copy notifications) now stays on the old ring only to collect them and frees itself there; its remaining iovecs and buffers move into 
+## Problem
+- The GitHub CI of facebookincubator/Glean has failed on every push since 2026-12-11. Nobody saw it before land, because no internal build compiles the SCIP converter (`scip-to-glean`) the way GitHub does.
+- Internally we build `scip-to-glean` with Buck. GitHub builds it with Cargo, from the `Cargo.toml` files in the same directory. The two builds can disagree. This time Buck used Rust edition 2024 and Cargo used edition 2021, so a `let` chain added in 7d8e5a8fd10a compiled internally but failed on GitHub at the "Build scip-to-glean" step.
+- The direct fix for today's failure is D139498201 (sets edition 2024 in the `Cargo.toml` files). This diff is the long-term part: it catches the next Cargo-only break on the diff that causes it.
 
-**File**: `folly/io/async/IoUringBase.h` (modified, +19/-0)
+## Repro
+- `getdeps.py build glean-scip-to-glean` on current master (this diff's manifest) fails with `let chains are only allowed in Rust 2024 or later` at `cli/src/angle.rs:1026`, the same error GitHub shows: https://github.com/facebookincubator/Glean/actions/runs
+
+**File**: `tool/fbcode_builder/getdeps/cargo.py` (modified, +10/-12)
 ```diff
-@@ -93,4 +93,23 @@ struct IoUringFdRegistrationRecord {
-   int idx_{0};
- };
+@@ -153,18 +153,16 @@ def _create_cargo_config(self) -> dict[str, dict[str, str]]:
+                 if override not in cargo_content:
+                     new_content += override
  
-+namespace detail {
+-            if self.build_opts.fbsource_dir:
+-                # Point to vendored crates.io if possible
+-                try:
+-                    from .facebook.rust import vendored_crates
+-
+-                    new_content = vendored_crates(
+-                        self.build_opts.fbsource_dir, new_content
+-                    )
+-                except ImportError:
+-                    # This FB internal module isn't shippped to github,
+-                    # so just rely on cargo downloading crates on it's own
+-                    pass
++        if self.build_opts.fbsource_dir:
++            # Point to vendored crates.io if possible
++            try:
++                from .facebook.rust import vendored_crates
 +
-+// Only accessed on the EventBase thread the handle was attached to when the
-+// token was created. The handle invalidates it before leaving that thread.
-+template <typename Handle>
-+class IoUringHandleToken {
-+ public:
-+  explicit IoUringHandleToken(Handle* handle) : handle_(handle) {}
-+
-+  Handle* getHandle() const noexcept { return handle_; }
-+
-+  void invalidate() noexcept { handle_ = nullptr; }
-+
-+ private:
-+  Handle* handle_;
-+};
-+
-+} // namespace detail
-+
- } // namespace folly
++                new_content = vendored_crates(self.build_opts.fbsource_dir, new_content)
++            except ImportError:
++                # This FB internal module isn't shippped to github,
++                # so just rely on cargo downloading crates on it's own
++                pass
+ 
+         if new_content != cargo_content:
+             with open(cargo_config_file, "w") as f:
 ```
 
-**File**: `folly/io/async/IoUringRecv.cpp` (modified, +0/-14)
+**File**: `tool/fbcode_builder/manifests/glean-scip-to-glean` (added, +27/-0)
 ```diff
-@@ -89,20 +89,6 @@ AsyncSocketException detachedRecvError(int err) {
+@@ -0,0 +1,27 @@
++# The SCIP to Glean converter, built with Cargo as Glean's GitHub CI builds
++# it. Buck and Cargo can disagree (for example on the Rust edition), so this
++# catches Cargo-only breaks before they reach GitHub.
++[manifest]
++name = glean-scip-to-glean
++fbsource_path = fbcode/glean/lang/scip/indexer/scip_to_glean
++shipit_project = facebookincubator/Glean
++
++[git]
++repo_url = https://github.com/facebookincubator/Glean.git
++
++[build]
++builder = cargo
++
++[cargo]
++workspace_dir = glean/lang/scip/indexer/scip_to_glean
++
++[shipit.pathmap]
++fbcode/glean/lang/scip/indexer/scip_to_glean = glean/lang/scip/indexer/scip_to_glean
++
++# Build against the crates vendored in fbsource, which can differ from the
++# versions pinned for GitHub.
++[shipit.strip]
++^fbcode/glean/lang/scip/indexer/scip_to_glean/Cargo\.lock$
++
++[dependencies.fbsource=on]
++rust
+```
+
+---
+
+### Incident Patch 3: `95950161` (2026-12-18)
+**Commit Message**: Remove the bool, size_t getStackTraceStr overloads
+
+Summary:
+Remove the `getStackTraceStr` overloads that take `bool showFullInfo, size_t skip`: the current-thread one, the `FrameArray` one, and the stub for builds without ELF and DWARF. The `StackTraceStrOptions` overloads take their place, and their options parameter defaults to `{}`, so a call with no arguments is unchanged.
+
+A positional call no longer compiles, since neither `bool` nor an integer converts implicitly to the struct. This is a source-incompatible change for callers that pass arguments. They spell the same call with designated initializers:
+
+  folly::symbolizer::getStackTraceStr({.show_full_info = true, .skip = 1});
+
+Reviewed By: dtolnay
+
+Differential Revision: D136861046
+
+fbshipit-source-id: 2e4adc93ef2e4594ff2db356e178ceeb3567bbc7
+
+**File**: `folly/debugging/symbolizer/Symbolizer.cpp` (modified, +0/-6)
+```diff
+@@ -640,12 +640,6 @@ std::string getStackTraceStr(StackTraceStrOptions options) {
+       getStackTrace<kMaxStackTraceDepth>, options);
  }
- } // namespace
  
--// Only accessed on the EventBase thread the handle was attached to when the
--// token was created. The handle invalidates it before leaving that thread.
--class IoUringRecvHandle::PendingReadToken {
-- public:
--  explicit PendingReadToken(IoUringRecvHandle* handle) : handle_(handle) {}
+-std::string getStackTraceStr(bool showFullInfo, size_t skip) {
+-  return getStackTraceStrImpl<kMaxStackTraceDepth>(
+-      getStackTrace<kMaxStackTraceDepth>,
+-      {.show_full_info = showFullInfo, .skip = skip});
+-}
 -
--  IoUringRecvHandle* getHandle() const noexcept { return handle_; }
--
--  void invalidate() noexcept { handle_ = nullptr; }
--
-- private:
--  IoUringRecvHandle* handle_;
--};
--
- /*
-  * RecvRequest
+ std::string getAsyncStackTraceStr(size_t skip) {
+   return getStackTraceStrImpl<kMaxStackTraceDepth>(
+       getAsyncStackTraceSafe<kMaxStackTraceDepth>, {.skip = skip});
+```
+
+**File**: `folly/debugging/symbolizer/Symbolizer.h` (modified, +3/-26)
+```diff
+@@ -309,12 +309,7 @@ class SafeStackTracePrinter {
+  *
+  * NOT async-signal-safe.
   */
-```
-
-**File**: `folly/io/async/IoUringRecv.h` (modified, +1/-1)
-```diff
-@@ -135,7 +135,7 @@ class IoUringRecvHandle : public DelayedDestruction {
-   void ensureRecvArmed();
- 
-   class RecvRequest;
--  class PendingReadToken;
-+  using PendingReadToken = detail::IoUringHandleToken<IoUringRecvHandle>;
- 
-   void onRecvComplete(std::unique_ptr<IOBuf> data);
-   void onRecvCompleteWithCmsgs(
-```
-
-**File**: `folly/io/async/IoUringSend.cpp` (modified, +168/-78)
-```diff
-@@ -16,6 +16,9 @@
- 
- #include <folly/io/async/IoUringSend.h>
- 
-+#include <memory>
-+#include <utility>
-+
- #include <folly/io/async/EventHandler.h>
- #include <folly/io/async/IoUringBackend.h>
- 
-@@ -68,9 +71,13 @@ class IoUringSendHandle::SendRequest : public IoSqeBase {
-   }
- 
-   void destroy() {
--    if (--refs_) {
--      return;
-+    if (--refs_ == 0) {
-+      dispose();
-     }
-+  }
-+
-+  // Frees the request regardless of refs_.
-+  void dispose() {
-     if (data_ && releaseCb_) {
-       releaseCb_->releaseIOBuf(std::move(data_));
-     }
-@@ -82,6 +89,10 @@ class IoUringSendHandle::SendRequest : public IoSqeBase {
-     handle_ = handle;
-     handleGuard_ = DestructorGuard(handle);
-   }
-+  void releaseHandle() {
-+    handle_ = nullptr;
-+    handleGuard_ = nullptr;
-+  }
-   SendRequest* getNext() { return next_; }
-   void append(SendRequest* request) { next_ = request; }
-   AsyncWriter::WriteCallback* getCallback() {
-@@ -91,42 +102,32 @@ class IoUringSendHandle::SendRequest : public IoSqeBase {
-   size_t getTotalBytesWritten() { return bytesWritten_; }
-   folly::IOBuf* getData() const { return data_.get(); }
- 
--  folly::SemiFuture<VecResFlags> detachEventBase() {
--    handle_ = nullptr;
--    setEventBase(nullptr);
+-std::string getStackTraceStr(StackTraceStrOptions options);
 -
--    auto [promise, future] = makePromiseContract<VecResFlags>();
--    detachedSignal_ = [p = std::move(promise),
--                       ret = VecResFlags()](int res, uint32_t flags) mutable {
--      ret.emplace_back(res, flags);
--      // Final non-ZC completion has flags = 0
--      // Final ZC completion has flags = F_NOTIF
--      if (flags == 0 || flags & IORING_CQE_F_NOTIF) {
--        p.setValue(std::move(ret));
--      }
--    };
--    return std::move(future);
-+  bool hasPendingCompletions() const {
-+    return inFlight() || pendingNotifications() > 0;
-   }
+-/**
+- * Same as getStackTraceStr({.show_full_info = showFullInfo, .skip = skip}).
+- */
+-std::string getStackTraceStr(bool showFullInfo = false, size_t skip = 0);
++std::string getStackTraceStr(StackTraceStrOptions options = {});
  
--  SendRequest* clone(IoUringSendHandle* newHandle) {
--    CHECK(handle_ == nullptr);
--    void* buf = alloc(msg_.msg_iovlen);
--    auto clone = new (buf) SendRequest(
-+  // Hands the rest of the write to a new request. This one frees itself after
-+  // its outstanding completions, then fulfills the returned future.
-+  std::pair<SendRequest*, SemiFuture<Optional<int>>> detach() {
-+    DCHECK(hasPendingCompletions());
-+    DCHECK_GT(iovRemaining_, 0u);
-+    auto detached = std::make_unique<Detached>();
-+    auto result = detached->promise.getSemiFuture();
-+    auto* rest = new (alloc(iovRemaining_)) SendRequest(
-         callbackWithState_,
-         msg_.msg_iov,
--        msg_.msg_iovlen,
-+        iovRemaining_,
-         0,
-         bytesWritten_,
-         std::move(data_),
-         flags_,
-         fd_);
--    clone->refs_ = refs_;
--    clone->append(next_);
--    if (inFlight()) {
--      clone->internalMarkInflight(true);
--      clone->setHandle(newHandle);
--    }
--    return clone;
-+    rest->next_ = std::exchange(next_, nullptr);
-+    detached->pendingCompletions =
-+        (inFlight() ? 1 : 0) + pendingNotifications();
-+    detached_ = std::move(detached);
-+    releaseHandle();
-+    return {rest, std::move(result)};
-   }
+ /**
+  * Gets the async stack trace for the current thread, skipping the top `skip`
+@@ -339,12 +334,7 @@ std::vector<std::string> getSuspendedStackTraces();
+ // Define these in the header, as headers are always available, but not all
+ // platforms can link against the symbolizer library cpp sources.
  
-   /*
-@@ -143,19 +144,14 @@ class IoUringSendHandle::SendRequest : public IoSqeBase {
-   }
- 
-   void callback(const struct io_uring_cqe* cqe) noexcept override {
--    auto res = cqe->res;
-     auto flags = cqe->flags;
- 
-     if (!(flags & IORING_CQE_F_NOTIF)) {
-       prepareForReuse();
-     }
- 
--    if (!handle_) {
--      detachedSignal_(res, flags);
--      return;
--    }
+-inline std::string getStackTraceStr(StackTraceStrOptions /*options*/) {
+-  return "";
+-}
 -
--    if (cancelled()) {
-+    if (detached_) {
-+      onDetachedCompletion(cqe);
-       return;
-     }
+-inline std::string getStackTraceStr(
+-    bool /*showFullInfo*/ = false, size_t /*skip*/ = 0) {
++inline std::string getStackTraceStr(StackTraceStrOptions /*options*/ = {}) {
+   return "";
+ }
  
-@@ -168,6 +164,24 @@ class IoUringSendHandle::SendRequest : public IoSqeBase {
-       return;
-     }
+@@ -373,7 +363,7 @@ inline std::string getStackTraceStr(
+  */
+ template <size_t N>
+ FOLLY_ALWAYS_INLINE std::string getStackTraceStr(
+-    FrameArray<N>& fa, StackTraceStrOptions options);
++    FrameArray<N>& fa, StackTraceStrOptions options = {});
  
-+    completeSend(cqe->res);
-+  }
-+
-+  void callbackCancelled(const io_uring_cqe* cqe) noexcept override {
-+    if (!(cqe->flags & IORING_CQE_F_NOTIF)) {
-+      prepareForReuse();
-+    }
-+    if (detached_) {
-+      onDetachedCompletion(cqe);
-+      return;
-+    }
-+    if (cqe->flags & IORING_CQE_F_MORE) {
-+      return;
-+    }
-+    destroy();
-+  }
-+
-+  void completeSend(int res) {
-     if (res >= 0) {
-       consumeBytes(res);
-       if (msg_.msg_iovlen > 0) {
-@@ -180,17 +194,30 @@ class IoUringSendHandle::SendRequest : public IoSqeBase {
-     }
-   }
- 
--  void callbackCancelled(const io_uring_cqe* cqe) noexcept override {
-+ private:
-+  struct Detached {
-+    Promise<Optional<int>> promise;
-+    Optional<int> sendResult;
-+    int pendingCompletions{0};
-+  };
-+
-+  int pendingNotifications() const { return refs_ - 1; }
-+
-+  void onDetachedCompletion(const io_uring_cqe* cqe) {
-     if (!(cqe->flags & IORING_CQE_F_NOTIF)) {
--      prepareForReuse();
-+      detached_->sendResult = cqe->res;
-+      if (cqe->flags & IORING_CQE_F_MORE) {
-+        ++detached_->pendingCompletions;
-+      }
-     }
--    if (cqe->flags & IORING_CQE_F_MORE) {
-+    if (--detached_->pendingCompletions > 0) {
-       return;
-     }
--    destroy();
-+    auto detached = std::move(detached_);
-+    dispose();
-+    detached->promise.setValue(detached->sendResult);
-   }
- 
-- private:
-   i
-```
-
-**File**: `folly/io/async/IoUringSend.h` (modified, +23/-5)
-```diff
-@@ -16,9 +16,9 @@
- 
- #pragma once
- 
--#include <utility>
--#include <vector>
-+#include <memory>
- 
-+#include <folly/Optional.h>
- #include <folly/futures/Future.h>
- #include <folly/io/async/AsyncTransport.h>
- #include <folly/io/async/DelayedDestruction.h>
-@@ -47,7 +47,6 @@ class IoUringBackend;
- class IoUringSendHandle : public DelayedDestruction {
-  public:
-   using UniquePtr = std::unique_ptr<IoUringSendHandle, Destructor>;
--  using VecResFlags = std::vector<std::pair<int, uint32_t>>;
- 
-   static UniquePtr create(
-       EventBase* evb,
-@@ -56,6 +55,8 @@ class IoUringSendHandle : public DelayedDestruction {
-       IoUringSendCallback* callback);
- 
-   static UniquePtr clone(EventBase* evb, IoUringSendHandle::UniquePtr other);
-+  // The old EventBase still releases the zero-copy buffers of completed writes
-+  // when their notifications arrive.
-   void detachEventBase();
- 
-   bool update(uint16_t eventFlags);
-@@ -74,6 +75,19 @@ class IoUringSendHandle : public DelayedDestruction {
-   bool empty() { return requestHead_ == nullptr; }
- 
-  private:
-+  class SendRequest;
-+  using PendingSendToken = detail::IoUringHandleToken<IoUringSendHandle>;
-+
-+  // `request` heads the queue but is neither submitted nor freed until the
-+  // previous ring is done with it. `result` then holds the result of the send
-+  // that was in flight, if any.
-+  struct PendingSend {
-+    SendRequest* request;
-+    SemiFuture<Optional<int>> result;
-+  };
-+
-+  ~IoUringSendHandle() override;
-+
-   explicit IoUringSendHandle(
-       EventBase* evb,
-       IoUringBackend* backend,
-@@ -84,9 +98,12 @@ class IoUringSendHandle : public DelayedDestruction {
-   explicit IoUringSendHandle(
-       EventBase* evb, IoUringBackend* backend, UniquePtr other);
- 
-+  void armPendingSend(EventBase* evb);
-+  void invalidatePendingSendToken();
-+  void processPendingSend();
-+  void dropPendingSend();
-   void trySubmit();
- 
--  class SendRequest;
-   void onSendStarted();
-   void onSendPartial(size_t bytesWritten);
-   void onSendComplete(size_t bytesWritten);
-@@ -104,7 +121,8 @@ class IoUringSendHandle : public DelayedDestruction {
-   SendRequest* requestTail_{nullptr};
- 
-   bool sendEnabled_{false};
--  Optional<SemiFuture<VecResFlags>> detachedFuture_;
-+  Optional<PendingSend> pendingSend_;
-+  std::shared_ptr<PendingSendToken> pendingSendToken_;
- };
- 
- } // namespace folly
-```
-
-**File**: `folly/io/async/test/AsyncSocketTest2.cpp` (modified, +280/-24)
-```diff
-@@ -28,6 +28,7 @@
- #include <mutex>
- #include <string_view>
- #include <thread>
-+#include <vector>
- 
- #include <folly/ExceptionWrapper.h>
- #include <folly/Random.h>
-@@ -52,6 +53,7 @@
- #include <folly/portability/GMock.h>
- #include <folly/portability/GTest.h>
- #include <folly/portability/Sockets.h>
-+#include <folly/portability/SysUio.h>
- #include <folly/portability/Unistd.h>
- #include <folly/synchronization/Baton.h>
- #include <folly/testing/SocketAddressTestHelper.h>
-@@ -1479,41 +1481,295 @@ TEST_P(AsyncSocketIoUringTest, ConnectWriteZeroCopy) {
-   server.verifyConnection(buf, kLen);
+ template <size_t N>
+ inline std::string getStackTraceStr(
+@@ -382,19 +372,6 @@ inline std::string getStackTraceStr(
+       fa.addresses, fa.frames, fa.frameCount, options);
  }
  
 -/**
-- * Move AsyncSocket between EVBs while a SEND_ZC write is in
-- * flight, validating IoUringSendHandle's detach/clone two-CQE path.
+- * Same as getStackTraceStr(fa, {.show_full_info = showFullInfo, .skip = skip}).
 - */
--TEST_P(AsyncSocketIoUringTest, MoveEventBaseWithInflightZeroCopyWrite) {
-+// Returns a socket connected to `server` that is attached to no EventBase, or
-+// null if the connection failed.
-+AsyncSocket::UniquePtr connectDetachedIoUringSocket(
-+    const TestServer& server,
-+    bool zeroCopy,
-+    const SocketOptionMap& options = emptySocketOptionMap) {
-+  auto evb = makeIoUringEventBase(ioUringOptions);
-+  AsyncSocket::UniquePtr socket(new AsyncSocket(evb.get()));
-+  socket->setZeroCopy(zeroCopy);
-+  ConnCallback ccb;
-+  socket->connect(&ccb, server.getAddress(), 30, options);
-+  evb->loop();
-+  if (ccb.state != STATE_SUCCEEDED) {
-+    return nullptr;
-+  }
-+  socket->detachEventBase();
-+  return socket;
-+}
-+
-+// Spins for up to five seconds until `done()` returns true.
-+template <typename Done>
-+bool waitUntil(Done done) {
-+  const auto deadline =
-+      std::chrono::steady_clock::now() + std::chrono::seconds(5);
-+  while (!done()) {
-+    if (std::chrono::steady_clock::now() >= deadline) {
-+      return false;
-+    }
-+    std::this_thread::yield();
-+  }
-+  return true;
-+}
-+
-+class AsyncSocketIoUringWriteMoveTest : public ::testing::TestWithParam<bool> {
-+ protected:
-+  void SetUp() override {
-+    if (!IoUringBackend::isAvailable()) {
-+      GTEST_SKIP() << "IoUringBackend not available";
-+    }
-+  }
-+
-+  bool zeroCopy() const { return GetParam(); }
-+
-+  WriteFlags writeFlags() const {
-+    return zeroCopy() ? WriteFlags::WRITE_MSG_ZEROCOPY : WriteFlags::NONE;
-+  }
-+
-+  // Moves the socket through `numMoves` EventBases while its write is in
-+  // flight on the first, which processes the write's completions before the
-+  // first attach or after the last.
-+  void moveWithInFlightWrite(size_t numMoves, bool completeBeforeAttach);
-+};
-+
-+INSTANTIATE_TEST_SUITE_P(
-+    WriteModes,
-+    AsyncSocketIoUringWriteMoveTest,
-+    ::testing::Bool(),
-+    [](const ::testing::TestParamInfo<bool>& info) {
-+      return info.param ? "ZeroCopy" : "Copy";
-+    });
-+
-+void AsyncSocketIoUringWriteMoveTest::moveWithInFlightWrite(
-+    size_t numMoves, bool completeBeforeAttach) {
-+  auto evb = makeIoUringEventBase(ioUringOptions);
-+  std::vector<std::unique_ptr<EventBase>> targets;
-+  for (size_t i = 0; i < numMoves; ++i) {
-+    targets.push_back(makeIoUringEventBase(ioUringOptions));
-+  }
-   TestServer server;
--  EventBase& evb = getEventBase();
--  auto evb2 = makeEventBase();
-+  WriteCallback wcb(true /*enableReleaseIOBufCallback*/);
-+  auto socket = connectDetachedIoUringSocket(server, zeroCopy());
-+  ASSERT_TRUE(socket);
-+  socket->attachEventBase(evb.get());
-+
-+  // Each sendmsg() takes at most kIovMax buffers, so part of the write is
-+  // still unsent when the socket moves.
-+  constexpr size_t kNumBuffers = 3 * kIovMax;
-+  const auto expected = makePayload(kNumBuffers);
-+  auto chain = IOBuf::copyBuffer(expected.data(), 1);
-+  for (size_t i = 1; i < kNumBuffers; ++i) {
-+    chain->appendToChain(IOBuf::copyBuffer(&expected[i], 1));
-+  }
-+  socket->writeChain(&wcb, std::move(chain), writeFlags());
-+  ASSERT_TRUE(waitForUnprocessedCqes(*evb, zeroCopy() ? 2 : 1));
-+
-+  for (auto& target : targets) {
-+    ASSERT_TRUE(socket->isDetachable());
-+    socket->detachEventBase();
-+    if (completeBeforeAttach) {
-+      evb->loopOnce(EVLOOP_NONBLOCK);
-+    }
-+    socket->attachEventBase(target.get());
-+  }
-+  evb->loop();
-+  for (auto& target : targets) {
-+    target->loop();
-+  }
+-template <size_t N>
+-FOLLY_ALWAYS_INLINE std::string getStackTraceStr(
+-    FrameArray<N>& fa, bool showFullInfo = false, size_t skip = 0);
+-
+-template <size_t N>
+-inline std::string getStackTraceStr(
+-    FrameArray<N>& fa, bool showFullInfo, size_t skip) {
+-  return getStackTraceStr(fa, {.show_full_info = showFullInfo, .skip = skip});
+-}
+-
+ #if FOLLY_HAVE_SWAPCONTEXT
  
--  std::shared_ptr<AsyncSocket> socket = AsyncSocket::newSocket(&evb);
--  ASSERT_TRUE(socket->setZeroCopy(true));
-+  EXPECT_EQ(wcb.state, STATE_SUCCEEDED);
-+  EXPECT_EQ(wcb.numIoBufCount, kNumBuffers);
-+  socket->close();
-+  server.verifyConnection(expected.data(), expected.size());
-+}
- 
--  ConnCallback ccb;
--  socket->connect(&ccb, server.getAddress(), 30);
--  evb.loop();
--  ASSERT_EQ(ccb.state, STATE_SUCCEEDED);
-+TEST_P(
-+    AsyncSocketIoUringWriteMoveTest,
-+    MoveEventBaseWithInFlightWriteCompletedFirst) {
-+  moveWithInFlightWrite(/*numMoves=*/1, /*completeBeforeAttach=*/true);
-+}
- 
--  constexpr size_t kLen = 128;
--  char buf[kLen];
--  memset(buf, 'a', kLen);
-+TEST_P(
-+    AsyncSocketIoUringWriteMoveTest,
-+    MoveEventBaseWithInFlightWriteCompletedAfterAttach) {
-+  moveWithInFlightWrite(/*numMoves=*/1, /*completeBeforeAttach=
-```
-
-**File**: `folly/io/async/test/BUCK` (modified, +1/-0)
-```diff
-@@ -149,6 +149,7 @@ fb_dirsync_cpp_unittest(
-         "//folly/portability:gmock",
-         "//folly/portability:gtest",
-         "//folly/portability:sockets",
-+        "//folly/portability:sys_uio",
-         "//folly/portability:unistd",
-         "//folly/synchronization:baton",
-         "//folly/synchronization:rw_spin_lock",
-```
-
-**File**: `folly/io/async/test/IoUringTestUtil.cpp` (modified, +1/-0)
-```diff
-@@ -68,6 +68,7 @@ EventBase::Options ioUringEventBaseOptions(
- bool waitForUnprocessedCqes(EventBase& evb, unsigned count) {
-   auto* backend =
-       CHECK_NOTNULL(dynamic_cast<IoUringBackend*>(evb.getBackend()));
-+  backend->submitOutstanding();
-   io_uring_cqe* cqe = nullptr;
-   struct __kernel_timespec timeout{};
-   timeout.tv_sec = 5;
+ /**
 ```
 
 #### Recent Merged Pull Requests:
@@ -3195,29 +2742,42 @@ At detach, a head request that still expects completions (a send in flight or ze
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. AsyncSSLSocket hang on consecutive SSL_ERROR_WANT_ASYNC
+## X. Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and ca
 
 **RULE**:
-When implementing operations in `folly/io/async/AsyncSSLSocket.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/logging/CustomLogFormatter.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e1618be`: AsyncSSLSocket hang on consecutive SSL_ERROR_WANT_ASYNC. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `55ed0c8a`: Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and cap width/precision in CustomLogFormatter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/io/async/AsyncSSLSocket.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/logging/CustomLogFormatter.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      // The engine owns the fd and may return it again for its next wait.
-      asyncPipeReader->setCloseCallback([](NetworkSocket) {});
+  std::size_t modifierNumber = 0;
+            modifierNumber = 0;
+        // the estimatedWidth. Bound numeric width/precision specifiers so a
+        // crafted format such as "{L:1000000000}" cannot trigger gigabyte-scale
+        // allocations on every log message.
+        if (*p >= '0' && *p <= '9') {
+          constexpr size_t kMaxFormatModifierWidth = 1024;
+          modifierNumber = modifierNumber * 10 + static_cast<size_t>(*p - '0');
+          if (modifierNumber > kMaxFormatModifierWidth) {
+            throw std::invalid_argument(
+                "CustomLogFormatter: format width/precision exceeds limit");
+          }
+        } else {
+          modifierNumber = 0;
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        // the estimatedWidth.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e1618be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `55ed0c8a` are properly handled with clean fallback behavior.
