@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T00:28:56.552Z",
+  "last_updated": "2026-12-19T00:43:15.812Z",
   "total_records": 4413,
   "domains": {
     "A": {
@@ -10597,8 +10597,8 @@
       "title": "Research & Knowledge Intelligence: HemmingwayAI/Hemmingway-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-research-knowledge-intelligence-hemmingwayai-hemmingway.md",
       "repository": "HemmingwayAI/Hemmingway-1",
-      "content_hash": "e1dd356bdf5508a4e2c36a206c473e8bdbb496a161eaa679ebd80cbb17c28ff5",
-      "created_at": "2026-12-13T12:23:21.764Z"
+      "content_hash": "990410ac4ca875dcd53474c69a067ea4558fe3e226bfa097d23e0c383b3ca0a0",
+      "created_at": "2026-12-19T00:42:51.740Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants",
@@ -10675,8 +10675,8 @@
       "title": "Research & Knowledge Intelligence: hf-altworld-hemmingway-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-learnings-research-knowledge-intelligence-hf-altworld-h.md",
       "repository": "hf-altworld-hemmingway-1-learnings",
-      "content_hash": "875b70af5666b7308b13d5810204a1f59cb5a3fa0865813c836b2ce0fcf64733",
-      "created_at": "2026-12-13T12:23:26.033Z"
+      "content_hash": "51af4c2e67c4be2ef1c99dbf820e090c424096c355660402c8c4587dc3b0225e",
+      "created_at": "2026-12-19T00:43:12.992Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants",
@@ -14827,8 +14827,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "9d37ed2a038d7c3069296f9ddd483a8e4e6abede7c8622ad3aa6067a3a5ebe4f",
-      "created_at": "2026-12-17T20:53:15.743Z"
+      "content_hash": "0bd8a49165f5ec2a7ba27884dee7312dfffb75d676aa656707ea963c918398fe",
+      "created_at": "2026-12-19T00:43:01.828Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -14938,8 +14938,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "c78f032c3c2dd438d79e94f92a576bcdb7ccb52659efde46cdb02516e90f0aed",
-      "created_at": "2026-12-16T18:14:29.298Z"
+      "content_hash": "9b45d039b6b3fa0dae9decafea0e4984c7ac758d846eabacde75312ae8ef2e5e",
+      "created_at": "2026-12-19T00:43:15.812Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -18566,8 +18566,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "a75a6fede05a4aa0797489c39ff286086c5e4d0be5959fe0377b9914b2fc5bd1",
-      "created_at": "2026-12-17T18:14:23.496Z"
+      "content_hash": "75bf9b898683f0163e590da41299d5b66e41cbb77b60fcf60215e34fb1d06044",
+      "created_at": "2026-12-19T00:43:06.806Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -25407,8 +25407,8 @@
       "title": "Technical Construction Intelligence: medialab/xan Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-medialab-xan-technical-construction-intelligence-medialab-xan-core-invariants.md",
       "repository": "medialab/xan",
-      "content_hash": "4aba5ab2873179eae5bb19c0f381eef0b70bea895a071d9b55a6b575d712a36d",
-      "created_at": "2026-12-12T10:11:44.209Z"
+      "content_hash": "a86d6ed6ebefb9079d36e25de86cec64d0df2159d4d02447ff6d011b25899d3c",
+      "created_at": "2026-12-19T00:42:54.106Z"
     },
     "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-core-invariants",
@@ -25425,8 +25425,8 @@
       "title": "Technical Construction Intelligence: medialab-xan-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-medialab-xan-learnings-technical-construction-intelligence-medialab-xan-learning.md",
       "repository": "medialab-xan-learnings",
-      "content_hash": "3ad14b74008b856cf9a4fab2023826b6c07efdf4392b01612a1dfb62743e32a6",
-      "created_at": "2026-12-12T10:15:54.992Z"
+      "content_hash": "c1f1614cd6c4f7b65a32bc8fa8166db6ab742327fe05b426fdee3bd2e466dd19",
+      "created_at": "2026-12-19T00:43:11.661Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-relayvsr-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-relayvsr-learnings-core-invariants",

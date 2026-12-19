@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T00:28:46.424Z",
+  "last_updated": "2026-12-19T00:43:05.893Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "c7017fb9583d16501bcb357c01506045f3e77374a728f6d2d0f9ec2f9592238e",
-      "verified_at": "2026-12-17T18:14:22.698Z",
+      "content_hash": "010a70e6d59e5984a655e1562858bd5434b9c913f1ab0e0892f306ea6f7ffe82",
+      "verified_at": "2026-12-19T00:43:05.892Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:14:22.698Z"
+      "last_updated": "2026-12-19T00:43:05.892Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",
@@ -10431,14 +10431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-medialab-xan",
-      "content_hash": "a0078852d1b49fac2e9837e755344aae70dc4317c1385f00556fbd742184cd64",
-      "verified_at": "2026-12-17T07:49:35.572Z",
+      "content_hash": "0fbda4c2323330944b29ecd6b4cbff570740c8bafd85ed1896171670009cc9ec",
+      "verified_at": "2026-12-19T00:42:53.172Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T07:49:35.572Z"
+      "last_updated": "2026-12-19T00:42:53.172Z"
     },
     "onejs/one": {
       "repository": "onejs/one",
@@ -10941,14 +10941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-server",
-      "content_hash": "f4e741c2ecbafd49388b75629974cee815405132d5e11a27ab34a9d60e785b64",
-      "verified_at": "2026-12-17T20:53:14.761Z",
+      "content_hash": "f761e881682fbbfdd52bb151e804557dea3d4a1a8914dd7134604f1cd5443a87",
+      "verified_at": "2026-12-19T00:43:00.883Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T20:53:14.761Z"
+      "last_updated": "2026-12-19T00:43:00.883Z"
     },
     "str4d/rage": {
       "repository": "str4d/rage",
@@ -15636,14 +15636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-altworld-hemmingway-1",
-      "content_hash": "7156a637419867768a697a4f874db5b6f0aee709e42bef708344778c20cf8c81",
-      "verified_at": "2026-12-13T12:23:21.315Z",
+      "content_hash": "43f214b4a231d9670c0d7ddcc9a8126740a61e09e67d5455db4023bf8aac139b",
+      "verified_at": "2026-12-19T00:42:51.222Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T12:23:21.315Z"
+      "last_updated": "2026-12-19T00:42:51.222Z"
     },
     "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16": {
       "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",

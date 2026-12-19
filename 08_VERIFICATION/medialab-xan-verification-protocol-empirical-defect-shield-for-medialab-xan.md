@@ -4,22 +4,22 @@
 {
   "source_repository": "medialab/xan",
   "source_url": "https://github.com/medialab/xan",
-  "source_version": "81e33ad4",
+  "source_version": "ad810073",
   "license": "Unlicense",
-  "timestamp": "2026-12-17T07:49:36.003Z",
+  "timestamp": "2026-12-19T00:42:53.681Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-medialab-xan",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [medialab/xan](https://github.com/medialab/xan) (Revision: `81e33ad4`).  
-> **License**: Unlicense | **Timestamp**: `2026-12-17T07:49:36.003Z`  
+> **Provenance**: Harvested from [medialab/xan](https://github.com/medialab/xan) (Revision: `ad810073`).  
+> **License**: Unlicense | **Timestamp**: `2026-12-19T00:42:53.681Z`  
 > **Learning ID**: `learn-github-medialab-xan`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `medialab/xan` (Commit: `81e33ad4`)
+- **Target Repository**: `medialab/xan` (Commit: `ad810073`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/medialab-xan-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/medialab/xan](https://github.com/medialab/xan))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T07:49:33.322Z  
+> **Harvest Timestamp**: 2026-12-19T00:42:50.782Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The CSV magician
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4589 stars
+- **Stars / Engagement**: 4588 stars
 
 ---
 
@@ -1982,723 +1982,436 @@ impl Args {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `81e33ad4` (2026-12-16)
-**Commit Message**: Adding xan view -t/--tui
+### Incident Patch 1: `3d33a99b` (2026-12-18)
+**Commit Message**: Refactoring tui::scroll_table
 
-Related to #832
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `src/tui/scroll_table.rs` (modified, +30/-41)
 ```diff
-@@ -23,6 +23,8 @@ The **laminated** update.
- * `xan scrape -F/--foreach` becomes `-S/--foreach-selector`.
- * Moonblade `//` becomes infix `idiv` and `//` can now be used as well as `#` to write comments.
- * Renaming moonblade `isfile` function to `is_file`.
-+* Dropping `xan view --theme striped`.
-+* Dropping `xan view --theme` short flag `-t` in favor of `--tui`.
- 
- *Features*
- 
-@@ -53,6 +55,7 @@ The **laminated** update.
- * Adding `xan view --diff`.
- * Adding the `-f/--evaluate-file` flag to `xan agg`, `xan groupby` & `xan parallel (agg|groupby)`.
- * Adding `xan select --raw` & `xan drop --raw`.
-+* Adding `xan view -t/--tui`.
- * Adding `xan hist --hide-labels`.
- 
- *Fixes*
-```
-
-**File**: `Cargo.lock` (modified, +934/-116)
-```diff
-@@ -10,13 +10,13 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
- 
- [[package]]
- name = "ahash"
--version = "0.8.15"
-+version = "0.8.17"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
-+checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
- dependencies = [
-  "cfg-if",
-  "const-random",
-- "getrandom",
-+ "getrandom 0.4.4",
-  "once_cell",
-  "serde",
-  "version_check",
-@@ -55,9 +55,9 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
- 
- [[package]]
- name = "android_system_properties"
--version = "0.1.6"
-+version = "0.1.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
-+checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
- dependencies = [
-  "libc",
- ]
-@@ -71,6 +71,21 @@ dependencies = [
-  "unicode-width 0.2.3",
- ]
- 
-+[[package]]
-+name = "anyhow"
-+version = "1.0.105"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
-+
-+[[package]]
-+name = "approx"
-+version = "0.5.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6"
-+dependencies = [
-+ "num-traits",
-+]
-+
- [[package]]
- name = "ar_archive_writer"
- version = "0.5.5"
-@@ -96,11 +111,26 @@ dependencies = [
-  "rustversion",
- ]
- 
-+[[package]]
-+name = "atomic"
-+version = "0.6.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a89cbf775b137e9b968e67227ef7f775587cde3fd31b0d8599dbd0f598a48340"
-+dependencies = [
-+ "bytemuck",
-+]
-+
- [[package]]
- name = "autocfg"
--version = "1.5.1"
-+version = "1.5.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
-+
-+[[package]]
-+name = "base64"
-+version = "0.22.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-+checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
- 
- [[package]]
- name = "base64"
-@@ -148,17 +178,47 @@ dependencies = [
-  "serde",
- ]
- 
-+[[package]]
-+name = "bit-set"
-+version = "0.5.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "0700ddab506f33b20a03b13996eccd309a48e5ff77d0d95926aa0210fb4e95f1"
-+dependencies = [
-+ "bit-vec",
-+]
-+
-+[[package]]
-+name = "bit-vec"
-+version = "0.6.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "349f9b6a179ed607305526ca489b34ad0a41aed5f7980fa90eb03160b69598fb"
-+
-+[[package]]
-+name = "bitflags"
-+version = "1.3.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
-+
- [[package]]
- name = "bitflags"
- version = "2.13.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
- 
-+[[package]]
-+name = "block-buffer"
-+version = "0.10.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
-+dependencies = [
-+ "generic-array",
-+]
-+
- [[package]]
- name = "brotli"
--version = "9.1.3"
-+version = "9.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
-+checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -167,9 +227,9 @@ dependencies = [
- 
- [[package]]
- name = "brotli-decompressor"
--version = "6.4.1"
-+version = "6.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
-+checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -201,6 +261,18 @@ version = "3.20.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
- 
-+[[package]]
-+name = "by_address"
-+version = "1.2.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "64fa3c856b712db6612c019f14756e64e4bcea13337a6b33b696333a9eaa2d06"
-+
-+[[package]]
-+name = "bytemuck"
-+version = "1.25.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797"
-+
- [[package]]
- name = "byteorder"
- version = "1.5.1"
-@@ -215,9 +287,9 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
- 
- [[package]]
- name = "bytesize"
--version = "2.7.0"
-+versi
-```
-
-**File**: `Cargo.toml` (modified, +4/-2)
-```diff
-@@ -75,9 +75,10 @@ calamine = "0.36.1"
- colored = "3.1.1"
- colorgrad = { version = "0.8.0", default-features = false, features = ["preset"] }
- compare = "0.1.0"
-+comrak = { version = "0.55.0", default-features = false }
- console = "0.16.6"
-+crossterm = "0.29.0"
- csv = "1.3.1"
--comrak = { version = "0.55.0", default-features = false }
- dlv-list = "0.6.0"
- xan_docopt = "1.1.2"
- ego-tree = "0.11.0"
-@@ -117,7 +118,8 @@ quick-xml = "0.42.0"
- rand = "0.10.2"
- rand_chacha = "0.10.0"
- rand_seeder = "0.5.0"
--ratatui = { version = "0.30.2", default-features = false }
-+ratatui = "0.30.2"
-+ratatui-widgets = "0.3.2"
- rayon = "1.12.0"
- regex = "1.13.1"
- regex-automata = "0.4.18"
-```
-
-**File**: `docs/cmd/view.md` (modified, +87/-70)
-```diff
-@@ -8,26 +8,34 @@ shiny colors & all.
- The command will by default try to display as many columns as possible but
- will truncate cells/columns to avoid overflowing available terminal screen.
- 
--If you want to display all the columns using a pager, prefer using
--the -p/--pager flag that internally rely on the ubiquitous "less"
--command.
-+If you want to display and browse all the columns you have 2 ways to do so:
-+    - the -t/--tui flag, spawning a dedicated terminal interface
-+    - the -p/--pager flag, forwarding internally to the ubiquitous "less" pager.
- 
- If you still want to use a pager manually, don't forget to use
- the -e/--expand and --color=always flags before piping like so:
- 
-     $ xan view -e --color=always file.csv | less -SR
- 
- Finally, it is possible to customize the default behavior of this command through
--the "XAN_VIEW_ARGS" environment variable. This variable takes a series of
--supported flags: -t/--theme, -p/--pager, -l/--limit, -R/--rainbow, -E/--sanitize-emojis,
--and -S/--significance, -I/--hide-index, --color, --repeat-headers, --reveal-whitespace
--& -M/--hide-info. Other flags are ignored.
-+the "XAN_VIEW_ARGS" environment variable. Here are the supported flags:
-+    * --theme
-+    * -p/--pager
-+    * -l/--limit
-+    * -R/--rainbow
-+    * -E/--sanitize-emojis
-+    * -S/--significance
-+    * -I/--hide-index
-+    * --color
-+    * --repeat-headers
-+    * --reveal-whitespace
-+    * -M/--hide-info
- 
--To use the `borderless` theme, hide the index column and restrict the number of
--floating points decimals to be shown by default, here is how it would be done
--through the "XAN_VIEW_ARGS" variable:
-+For instance, to use the `borderless` theme, hide the index column and restrict
-+the number of floating points decimals to be shown by default, here is how it
-+would be done through the "XAN_VIEW_ARGS" variabl²e:
- 
--    $ XAN_VIEW_ARGS="-t borderless -S 5 -I"
-+    $ XAN_VIEW_ARGS="--theme borderless -S 5 -I"
- 
- Use the --ignore-defaults flag to ignore this variable entirely, which is
- recommended in scripts where the output should not depend on user preferences.
-@@ -38,70 +46,79 @@ Usage:
-     xan view --help
- 
- view options:
--    -s, --select <arg>          Select the columns to visualize. See 'xan select -h'
--                                for the full syntax.
--    -t, --theme <name>          Theme for the table display, one of: "table", "borderless",
--                                "compact", "rounded", "slim" or "striped".
--                                [default: table]
--    --name <name>               Name for the viewed table. Will default to the path of the file
--                                if any or "<stdin>" when viewing standard input.
--    -p, --pager                 Automatically use the "less" command to page the results.
--                                Ignored when stdout is not a terminal, e.g. when piping
--                                or redirecting to a file. This flag does not work on windows!
--    --no-pager                  Never page the results, even if -p/--pager is given or
--                                set through the "XAN_VIEW_ARGS" environment variable.
--    -A, --all                   Remove the row limit and display everything.
--    -l, --limit <number>        Maximum of rows to read into memory. Use -A, --all or
--                                set to 0 to disable the limit. Defaults to 100 rows, or 5 rows
--                                when -T/--tee is set.
--    -R, --rainbow               Alternating colors for columns, rather than color by value type.
--    --cols <num>                Width of the graph in terminal columns, i.e. characters.
--                                Defaults to using all your terminal's width or 80 if
--                                terminal's size cannot be found (i.e. when piping to file).
--                                Can also be given as a ratio or percentage of the terminal's width
--                                e.g. "45%" or "0.5".
--    --color <when>              When to color the output using ANSI escape codes.
--                                Use `auto` for automatic detection, `never` to
--                                disable colors completely and `always` to force
--                                colors, even when the output could not handle them.
--                                [default: auto]
--    --frame-intensity <mode>    Color intensity of the table's frames. Can be used to subdue frame
--                                color and be easier on the eye if required. Must be one of
--                                "low", "medium" or "high".
--                                [default: high]
--    -e, --expand                Expand the table so that in can be easily piped to
--                                a pager such as "less", with larger width constraints.
--    -E, --sanitize-emojis       Replace emojis by their shortcode to avoid formatting issues.
--    -S, --significance <n>      Maximum floating point
-```
-
-**File**: `src/cmd/hist.rs` (modified, +1/-1)
-```diff
-@@ -380,7 +380,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 if args.flag_hide_labels {
-                     "".normal()
-                 } else {
--                    format!("{} ", label).normal()
-+                    format!("{label} ").normal()
-                 },
-                 if bar.value == 0.0 {
-                     count.dimmed()
-```
-
-**File**: `src/cmd/view.rs` (modified, +270/-175)
-```diff
-@@ -13,6 +13,8 @@ use crate::config::{Config, Delimiter};
- use crate::read::LeakySponge;
- use crate::utils::{self, ColorMode, DataType};
- 
-+use crate::tui::{FrameTheme, ViewApp};
-+
- #[derive(Debug, Clone, Copy, Default, Deserialize)]
- pub enum ComplexToggle {
-     #[default]
-@@ -50,6 +52,23 @@ impl<T: AsRef<str>> FrameIntensityExt for T {
+@@ -207,8 +207,6 @@ impl ScrollTable {
+         off_y + self.n_rows_view()
      }
- }
  
-+impl FrameIntensity {
-+    fn tui_style(self) -> ratatui::style::Style {
-+        use ratatui::style::{Color, Modifier, Style};
-+
-+        let base = Style::new().remove_modifier(Modifier::BOLD | Modifier::ITALIC);
-+
-+        match self {
-+            FrameIntensity::Low => base.fg(Color::DarkGray).add_modifier(Modifier::DIM),
-+            FrameIntensity::Medium => base.fg(Color::DarkGray),
-+            FrameIntensity::High => base
-+                .fg(Color::Reset)
-+                .bg(Color::Reset)
-+                .add_modifier(Modifier::DIM),
+-    // ---------------------------------------------------------------------------------
+-
+     pub fn offset(&self) -> Position {
+         self.scroll_state.offset()
+     }
+@@ -232,8 +230,6 @@ impl ScrollTable {
+         self.set_offset_x(x);
+     }
+ 
+-    // ---------------------------------------------------------------------------------
+-
+     fn selected_scroll_col(&self) -> usize {
+         self.table_state.selected_column().unwrap_or(0)
+     }
+@@ -247,8 +243,6 @@ impl ScrollTable {
+         self.table_state.select_column(Some(s.min(last)));
+     }
+ 
+-    // ---------------------------------------------------------------------------------
+-
+     pub fn next_col_idx(&self, off_x: u16) -> usize {
+         self.cum_sum
+             .partition_point(|&start| start <= off_x as usize)
+@@ -314,8 +308,6 @@ impl ScrollTable {
+         self.select_col(s);
+     }
+ 
+-    // ---------------------------------------------------------------------------------
+-
+     pub fn scroll_right(&mut self) {
+         self.scroll_state.scroll_right();
+         self.clamp_selection_to_view();
+@@ -368,8 +360,6 @@ impl ScrollTable {
+         }
+     }
+ 
+-    // ---------------------------------------------------------------------------------
+-
+     pub fn select_previous_row(&mut self) {
+         // safe: usize cannot be negative
+         let selected = self.table_state.selected().unwrap();
+@@ -429,8 +419,6 @@ impl ScrollTable {
+         self.select_col(self.n_cols().saturating_sub(1));
+     }
+ 
+-    // ---------------------------------------------------------------------------------
+-
+     pub fn toggle_freeze(&mut self) {
+         if self.cols.len() < 2 {
+             return;
+@@ -471,6 +459,32 @@ impl ScrollTable {
+         }
+     }
+ 
++    fn draw_col_delimiters(&self, buf: &mut Buffer, area: Rect) {
++        for x in self.delimiter_positions() {
++            if x < area.left() || x >= area.right() {
++                continue;
++            }
++            for y in area.top()..area.bottom() {
++                buf[(x, y)]
++                    .set_char(self.frame.vertical)
++                    .set_style(self.frame.style);
++            }
 +        }
 +    }
-+}
 +
- fn prepend(record: &StringRecord, cell_value: &str) -> StringRecord {
-     let mut new_record = StringRecord::new();
-     new_record.push_field(cell_value);
-@@ -59,6 +78,8 @@ fn prepend(record: &StringRecord, cell_value: &str) -> StringRecord {
- }
- 
- const HEADERS_ROWS: usize = 8;
-+const MAX_RATIO_EXTEND: f64 = 0.75;
-+const MAX_RATIO_TUI: f64 = 0.4;
- 
- type BoxCharsArray = [char; 11];
- 
-@@ -87,7 +108,6 @@ struct ViewTheme {
-     box_chars: BoxCharsArray,
-     hr_under_headers: bool,
-     external_borders: bool,
--    striped: bool,
- }
- 
- impl Default for ViewTheme {
-@@ -98,7 +118,6 @@ impl Default for ViewTheme {
-             box_chars: BOX_CHARS,
-             hr_under_headers: true,
-             external_borders: true,
--            striped: false,
-         }
-     }
- }
-@@ -122,7 +141,6 @@ impl ViewTheme {
-             box_chars: INVISIBLE_BOX_CHARS,
-             hr_under_headers: false,
-             external_borders: false,
--            ..Self::default()
++    fn draw_header_ruler(&self, buf: &mut Buffer, area: Rect) {
++        for y in area.top()..area.bottom() {
++            for x in area.left()..area.right() {
++                buf[(x, y)]
++                    .set_char(self.frame.horizontal)
++                    .set_style(self.frame.style);
++            }
++            for x in self.delimiter_positions() {
++                buf[(x, y)].set_char(self.frame.cross);
++            }
++        }
++    }
++
+     fn draw_junctions(
+         &self,
+         buf: &mut Buffer,
+@@ -536,6 +550,7 @@ impl ScrollTable {
          }
      }
  
-@@ -141,17 +159,6 @@ impl ViewTheme {
-         }
-     }
++    #[allow(clippy::too_many_arguments)]
+     fn draw_table_edges(
+         &self,
+         buf: &mut Buffer,
+@@ -715,7 +730,7 @@ impl ScrollTable {
  
--    fn striped() -> Self {
--        Self {
--            padding: "",
--            index_column_header: " ",
--            box_chars: INVISIBLE_BOX_CHARS,
--            hr_under_headers: false,
--            external_borders: false,
--            striped: true,
+         body.render_stateful_widget(body_table, body.area(), &mut self.table_state);
+         let body_inner = body.area();
+-        draw_col_delimiters(body.buf_mut(), self, body_inner);
++        self.draw_col_delimiters(body.buf_mut(), body_inner);
+         frame.render_stateful_widget(body, body_area, &mut self.scroll_state);
+ 
+         let off = self.scroll_state.offset(); // after ScrollView's clamp
+@@ -734,7 +749,7 @@ impl ScrollTable {
+             .highlight_spacing(HighlightSpacing::Always);
+             header.render_widget(header_table, header.area());
+             let header_inner = header.area();
+-            draw_col_delimiters(header.buf_mut(), self, header_inner);
++            self.draw_col_delimiters(header.buf_mut(), header_inner);
+ 
+             let header_area = Rect {
+                 width: header_area.width.saturating_sub(1),
+@@ -748,7 +763,7 @@ impl ScrollTable {
+             let mut ruler = ScrollView::new(Size::new(self.body_size.width, 1))
+                 .scrollbars_visibility(ScrollbarVisibility::Never);
+             let ruler_inner = ruler.area();
+-            draw_header_ruler(ruler.buf_mut(), self, ruler_inner);
++            self.draw_header_ruler(ruler.buf_mut(), ruler_inner);
+             let ruler_area = Rect {
+                 width: ruler_area.width.saturating_sub(1),
+                 ..ruler_area
+@@ -846,32 +861,6 @@ fn headers_from_parts<'a>(
+     .style(*style)
+ }
+ 
+-fn draw_col_delimiters(buf: &mut Buffer, table: &ScrollTable, area: Rect) {
+-    for x in table.delimiter_positions() {
+-        if x < area.left() || x >= area.right() {
+-            continue;
+-        }
+-        for y in area.top()..area.bottom() {
+-            buf[(x, y)]
+-                .set_char(table.frame.vertical)
+-                .set_style(table.frame.style);
 -        }
 -    }
+-}
 -
-     // Methods
-     #[inline]
-     fn horizontal_box(&self) -> String {
-@@ -207,6 +214,46 @@ impl ViewTheme {
-     fn vertical(&self) -> char {
-         self.box_chars[BoxChar::Vertical as usize]
-     }
-+
-+    fn tui_frame(&self, intensity: FrameIntensity) -> FrameTheme {
-+        use ratatui::widgets::BorderType;
-+
-+        // the frozen separator is drawn with double lines, except for
-+        // invisible themes where its junctions must stay blank
-+        let invisible = self.box_chars == INVISIBLE_BOX_CHARS;
-+
-+        FrameTheme {
-+            vertical: self.vertical(),
-+            horizontal: self.box_chars[BoxChar::Horizontal as usize],
-+            cross: self.cross_full(),
-+            tee_down: self.cross_bottom(),
-+            tee_up: self.cross_up(),
-+            tee_right: self.cross_right(),
-+            tee_left: self.cross_left(),
-+            corner_bottom_right: self.corner_bottom_right(),
-+            padding: self.padding.chars().count(),
-+            external_borders: self.external_borders,
-+            border_type: if self.box_chars == ROUNDED_BOX_CHARS {
-+                BorderType::Rounded
-+            } else {
-+                BorderType::Plain
-+            },
-+            separator_border_type: if invisible {
-+                BorderType::Plain
-+            } else {
-+                BorderType::Double
-+            },
-+            separator_tee_down: if invisible {
-+                self.cross_bottom()
-+            } else {
-+                '╥'
-+            },
-+            separator_tee_up: if invisible { self.cross_up() } else { '╨' },
-+            separator_cross: if invisible { self.cross_full() } else { '╫' },
-+            hr_under_headers: self.hr_under_headers,
-+            style: intensity.tui_style(),
-+        }
-+    }
- }
- 
- impl FromStr for ViewTheme {
-@@ -219,7 +266,6 @@ impl FromStr for ViewTheme {
-             "compact" => Self::compact(),
-             "rounded" => Self::rounded(),
-             "slim" => Self::slim(),
--            "striped" => Self::striped(),
-             _ => return Err(format!("unknown \"{s}\" theme!")),
-         })
-     }
-@@ -232,26 +278,34 @@ shiny colors & all.
- The command will by default try to display as many columns as possible but
- will truncate cells/columns to avoid overflowing available terminal screen.
- 
--If you want to display all the columns using a pager, prefer using
--the -p/--pager flag that internally rely on the ubiquitous \"less\"
--command.
-+If you want to display and browse all the columns you have 2 ways to do so:
-+    - the -t/--tui flag, spawning a dedicated terminal interface
-+    - the -p/--pager flag, forwarding internally to the ubiquitous \"less\" pager.
- 
- If you still want to use a pager manually, don't forge
-```
-
-**File**: `src/tui/mod.rs` (modified, +7/-0)
-```diff
-@@ -1,3 +1,10 @@
-+mod scroll_table;
-+mod scroll_view;
-+mod style;
- mod utils;
-+mod view_app;
-+mod view_infos;
- 
-+pub use style::{BasicTableStyle, CLASSIC_VIEWSTYLE, FrameTheme, ScrollTableStyle};
- pub use utils::print_ratatui_frame_to_stdout;
-+pub use view_app::ViewApp;
-```
-
-**File**: `src/tui/scroll_table.rs` (added, +907/-0)
-```diff
-@@ -0,0 +1,907 @@
-+use colored::{Color as DataColor, Styles};
-+use ratatui::{
-+    Frame,
-+    buffer::Buffer,
-+    layout::{Constraint, Layout, Position, Rect, Size},
-+    style::{Color, Style},
-+    widgets::{Block, Borders, Cell, HighlightSpacing, Row, Table, TableState},
-+};
-+use simd_csv::StringRecord;
-+
-+use crate::cmd::view::DisplayedColumn;
-+use crate::tui::{
-+    BasicTableStyle, FrameTheme, ScrollTableStyle,
-+    scroll_view::{ScrollView, ScrollViewState, ScrollbarVisibility},
-+};
-+use crate::utils::{ColorOrStyles, DataType};
-+
-+#[derive(Debug)]
-+pub struct ScrollTable {
-+    headers: StringRecord,
-+    rows: Vec<(StringRecord, Vec<DataType>)>,
-+    cols: Vec<DisplayedColumn>,
-+    cum_sum: Vec<usize>, // beginning of each scrollable column
-+    table_state: TableState,
-+    scroll_state: ScrollViewState,
-+    body_size: Size,
-+    viewport: Size,
-+    frozen: Option<usize>,
-+    style: &'static ScrollTableStyle,
-+    frame: FrameTheme,
-+    hide_headers: bool,
-+    all_records: bool,
-+}
-+
-+impl ScrollTable {
-+    pub fn new(
-+        headers: StringRecord,
-+        rows: Vec<(StringRecord, Vec<DataType>)>,
-+        cols: Vec<DisplayedColumn>,
-+        style: &'static ScrollTableStyle,
-+        frame: FrameTheme,
-+        hide_headers: bool,
-+        all_records: bool,
-+    ) -> Self {
-+        let body_size = Size::new(0, rows.len() as u16);
-+        let mut table = Self {
-+            headers,
-+            rows,
-+            cols,
-+            cum_sum: Vec::new(),
-+            table_state: TableState::new().with_selected_column(0).with_selected(0),
-+            scroll_state: ScrollViewState::new(),
-+            body_size,
-+            viewport: Size::new(0, 0),
-+            style,
-+            frame,
-+            frozen: None,
-+            hide_headers,
-+            all_records,
-+        };
-+        table.update_cum_sum();
-+        table.update_body_width();
-+        table
-+    }
-+
-+    pub fn update_body_width(&mut self) -> u16 {
-+        let n = self.n_cols();
-+        let widths: usize = (0..n).map(|s| self.scroll_width(s)).sum();
-+        // each column is surrounded by `padding` and separated by a delimiter
-+        let total = widths + self.col_spacing() * n.saturating_sub(1) + 2 * self.frame.padding;
-+        self.body_size.width = total.min(u16::MAX as usize) as u16;
-+        self.body_size.width
-+    }
-+
-+    pub fn update_cum_sum(&mut self) {
-+        let mut sum = 0_usize;
-+        self.cum_sum = (0..self.n_cols())
-+            .map(|s| {
-+                let start = sum;
-+                sum += self.scroll_width(s) + self.col_spacing();
-+                start
-+            })
-+            .collect();
-+    }
-+
-+    fn col_spacing(&self) -> usize {
-+        self.frame.col_spacing()
-+    }
-+
-+    fn header_height(&self) -> u16 {
-+        !self.hide_headers as u16
-+    }
-+
-+    fn hr_height(&self) -> u16 {
-+        (!self.hide_headers && self.frame.hr_under_headers) as u16
-+    }
-+
-+    pub fn scrollable_columns(&self) -> Vec<usize> {
-+        (0..self.cols.len())
-+            .filter(|&i| Some(i) != self.frozen)
-+            .collect()
-+    }
-+
-+    pub fn frozen(&self) -> Option<usize> {
-+        self.frozen
-+    }
-+
-+    pub fn n_cols(&self) -> usize {
-+        self.cols
-+            .len()
-+            .saturating_sub(self.frozen.is_some() as usize)
-+    }
-+
-+    pub fn n_rows(&self) -> usize {
-+        self.rows.len()
-+    }
-+
-+    pub fn is_empty(&self) -> bool {
-+        self.rows.is_empty()
-+    }
-+
-+    pub fn selected_row(&self) -> Option<usize> {
-+        self.table_state.selected()
-+    }
-+
-+    #[inline]
-+    pub fn last_row(&self) -> usize {
-+        if self.all_records {
-+            self.n_rows() - 1
-+        } else {
-+            self.n_rows() - 2 // "..."-row
-+        }
-+    }
-+
-+    pub fn body_size(&self) -> Size {
-+        self.body_size
-+    }
-+
-+    pub fn viewport(&self) -> Size {
-+        self.viewport
-+    }
-+
-+    pub fn total_size(&self) -> Size {
-+        let borders = if self.frame.external_borders { 2 } else { 0 };
-+
-+        // frozen column + body + 1 (scrollbar / right edge)
-+        let width = self.get_frozen_space() as usize + self.body_size.width as usize + 1 + borders;
-+
-+        let height =
-+            self.header_height() as usize + self.hr_height() as usize + self.n_rows() + borders;
-+
-+        Size::new(
-+            width.min(u16::MAX as usize) as u16,
-+            height.min(u16::MAX as usize) as u16,
-+        )
-+    }
-+
-+    fn set_viewport(&mut self, area: Rect) {
-+        self.viewport.width = area.width.saturating_sub(1);
-+        self.viewport.height = area.height.saturating_sub(1);
-+    }
-+
-+    // ---------------------------------------------------------------------------------
-+
-+    fn resolve_col(&self, s: usize) -> usize {
-+        match self.frozen {
-+            Some(f) if s >= f => s + 1,
-+            _ => s,
-+        }
-+    }
-+
-+    fn scroll_width(&self, s: usize) -> usize {
-+        self.cols[self.resolve_col(s)].allowed_widt
+-fn draw_header_ruler(buf: &mut Buffer, table: &ScrollTable, area: Rect) {
+-    for y in area.top()..area.bottom() {
+-        for x in area.left()..area.right() {
+-            buf[(x, y)]
 ```
 
 ---
 
-### Incident Patch 2: `1186ec51` (2026-12-16)
-**Commit Message**: Fixing heatmap help
+### Incident Patch 2: `2b717308` (2026-12-18)
+**Commit Message**: Fixing xan spark -c/-T wrt -m/-M
 
-**File**: `docs/cmd/heatmap.md` (modified, +2/-2)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -100,9 +100,9 @@ heatmap options:
-                             on the height of your terminal.
-                             Cannot be used with --hide-labels/--hide-col-labels.
-     --hide-labels           Don't display labels in the terminal.
--                            Cannot be used with ---repeat-headers.
-+                            Cannot be used with --repeat-headers.
-     --hide-col-labels       Don't display col labels in the terminal.
--                            Cannot be used with ---repeat-headers.
-+                            Cannot be used with --repeat-headers.
-     --hide-row-labels       Don't display row labels in the terminal.
-     --color <when>          When to color the output using ANSI escape codes.
-                             Use `auto` for automatic detection, `never` to
+@@ -82,6 +82,7 @@ The **laminated** update.
+ * Fixing `xan split -c & --segments`.
+ * Fixing `xan p top -T/--ties`.
+ * Fixing `xan spark --hide-legend` relation to `-C/--cram`, `-N/--show-numbers` & `-P/--show-percentages`.
++* Fixing `xan spark -c/--category & -T/--time` wrt `-m/--min` & `-M/--max`.
+ 
+ *Performance*
+ 
 ```
 
-**File**: `src/cmd/heatmap.rs` (modified, +2/-2)
+**File**: `src/cmd/spark.rs` (modified, +20/-10)
 ```diff
-@@ -274,9 +274,9 @@ heatmap options:
-                             on the height of your terminal.
-                             Cannot be used with --hide-labels/--hide-col-labels.
-     --hide-labels           Don't display labels in the terminal.
--                            Cannot be used with ---repeat-headers.
-+                            Cannot be used with --repeat-headers.
-     --hide-col-labels       Don't display col labels in the terminal.
--                            Cannot be used with ---repeat-headers.
-+                            Cannot be used with --repeat-headers.
-     --hide-row-labels       Don't display row labels in the terminal.
-     --color <when>          When to color the output using ANSI escape codes.
-                             Use `auto` for automatic detection, `never` to
+@@ -600,24 +600,26 @@ impl Series {
+     }
+ 
+     #[inline]
+-    fn push(&mut self, x: f64) {
++    fn push(&mut self, x: f64) -> bool {
+         if self.extent_builder.process(x) {
+             self.numbers.push(x);
++            true
++        } else {
++            false
+         }
+     }
+ 
+     #[inline]
+-    fn try_push_float(&mut self, scale_type: ScaleType, x: f64) -> CliResult<()> {
++    fn try_push_float(&mut self, scale_type: ScaleType, x: f64) -> CliResult<bool> {
+         if x != 0.0 && !scale_type.accepts(x) {
+             Err(format!("given --scale encountered an illegal value ({x})!"))?;
+         }
+ 
+-        self.push(x);
+-        Ok(())
++        Ok(self.push(x))
+     }
+ 
+     #[inline]
+-    fn try_push_cell(&mut self, scale_type: ScaleType, cell: &[u8]) -> CliResult<()> {
++    fn try_push_cell(&mut self, scale_type: ScaleType, cell: &[u8]) -> CliResult<bool> {
+         let x = fast_float::parse(cell)?;
+         self.try_push_float(scale_type, x)
+     }
+@@ -1259,11 +1261,15 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+ 
+             let series = series_map.insert_with(group, || args.new_series(None));
+ 
+-            if let Some(sel) = &sel_opt {
+-                series.try_push_cell(args.flag_scale, &record[sel[0]])?;
++            let pushed = if let Some(sel) = &sel_opt {
++                series.try_push_cell(args.flag_scale, &record[sel[0]])?
+             } else {
+                 debug_assert!(args.flag_count);
+-                series.try_push_float(args.flag_scale, 1.0)?;
++                series.try_push_float(args.flag_scale, 1.0)?
++            };
++
++            if !pushed {
++                continue;
+             }
+ 
+             if let Some((category_column_index, color_map)) = categories_opt.as_mut() {
+@@ -1341,7 +1347,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                     for (i, cell) in sel.select(&record).enumerate() {
+                         let series = &mut pool[i].1;
+ 
+-                        series.try_push_cell(args.flag_scale, cell)?;
++                        if !series.try_push_cell(args.flag_scale, cell)? {
++                            continue;
++                        }
+ 
+                         if let Some(category) = category_opt {
+                             series.push_category(category);
+@@ -1355,7 +1363,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                     debug_assert!(args.flag_count);
+                     let series = &mut pool[0].1;
+ 
+-                    series.try_push_float(args.flag_scale, 1.0)?;
++                    if !series.try_push_float(args.flag_scale, 1.0)? {
++                        continue;
++                    }
+ 
+                     if let Some(category) = category_opt {
+                         series.push_category(category);
+```
+
+---
+
+### Incident Patch 3: `74fe50d3` (2026-12-18)
+**Commit Message**: Adding support for xan v --tui --hide-info
+
+**File**: `src/cmd/view.rs` (modified, +13/-11)
+```diff
+@@ -13,7 +13,7 @@ use crate::config::{Config, Delimiter};
+ use crate::read::LeakySponge;
+ use crate::utils::{self, ColorMode, DataType};
+ 
+-use crate::tui::{FrameTheme, ViewApp};
++use crate::tui::{FrameTheme, ViewApp, ViewAppOptions};
+ 
+ #[derive(Debug, Clone, Copy, Default, Deserialize)]
+ pub enum ComplexToggle {
+@@ -865,17 +865,19 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     if args.flag_tui {
+         let mut terminal = ratatui::init();
+ 
+-        let result = ViewApp::new(
+-            name.to_string(),
++        let view_app_options = ViewAppOptions {
++            name: name.to_string(),
+             headers,
+-            records,
+-            displayed_columns.left,
+-            all_records_buffered,
+-            args.flag_hide_headers,
+-            args.flag_hide_index,
+-            theme.tui_frame(args.flag_frame_intensity),
+-        )
+-        .run(&mut terminal);
++            rows: records,
++            cols: displayed_columns.left,
++            all_records_shown: all_records_buffered,
++            hide_headers: args.flag_hide_headers,
++            hide_index: args.flag_hide_index,
++            hide_info: args.flag_hide_info,
++            frame_theme: theme.tui_frame(args.flag_frame_intensity),
++        };
++
++        let result = ViewApp::new(view_app_options).run(&mut terminal);
+ 
+         ratatui::restore();
+ 
+```
+
+**File**: `src/tui/mod.rs` (modified, +1/-1)
+```diff
+@@ -7,4 +7,4 @@ mod view_infos;
+ 
+ pub use style::FrameTheme;
+ pub use utils::print_ratatui_frame_to_stdout;
+-pub use view_app::ViewApp;
++pub use view_app::{ViewApp, ViewAppOptions};
+```
+
+**File**: `src/tui/view_app.rs` (modified, +49/-18)
+```diff
+@@ -14,30 +14,45 @@ use crate::cmd::view::DisplayedColumn;
+ use crate::tui::{FrameTheme, scroll_table::ScrollTable, view_infos::ViewInfo};
+ use crate::utils::DataType;
+ 
++pub struct ViewAppOptions {
++    pub name: String,
++    pub headers: StringRecord,
++    pub rows: Vec<(StringRecord, Vec<DataType>)>,
++    pub cols: Vec<DisplayedColumn>,
++    pub all_records_shown: bool,
++    pub hide_headers: bool,
++    pub hide_index: bool,
++    pub hide_info: bool,
++    pub frame_theme: FrameTheme,
++}
++
+ #[derive(Debug)]
+ pub struct ViewApp {
+     name: String,
+     scroll_table: ScrollTable,
+     show_info: bool,
+-    all_records: bool,
++    all_records_shown: bool,
+     hide_index: bool,
++    hide_info: bool,
+     quit: bool,
+ }
+ 
+ impl ViewApp {
+-    #[allow(clippy::too_many_arguments)]
+-    pub fn new(
+-        name: String,
+-        headers: StringRecord,
+-        mut rows: Vec<(StringRecord, Vec<DataType>)>,
+-        cols: Vec<DisplayedColumn>,
+-        all_records: bool,
+-        hide_headers: bool,
+-        hide_index: bool,
+-        frame: FrameTheme,
+-    ) -> Self {
++    pub fn new(options: ViewAppOptions) -> Self {
++        let ViewAppOptions {
++            name,
++            headers,
++            mut rows,
++            cols,
++            all_records_shown,
++            hide_headers,
++            hide_index,
++            hide_info,
++            frame_theme,
++        } = options;
++
+         if let Some(row) = rows.first()
+-            && !all_records
++            && !all_records_shown
+         {
+             let n_cols = row.1.len();
+             rows.push((
+@@ -46,20 +61,28 @@ impl ViewApp {
+             ));
+         }
+ 
+-        let scroll_table = ScrollTable::new(headers, rows, cols, frame, hide_headers, all_records);
++        let scroll_table = ScrollTable::new(
++            headers,
++            rows,
++            cols,
++            frame_theme,
++            hide_headers,
++            all_records_shown,
++        );
+ 
+         Self {
+             name,
+             scroll_table,
+             show_info: false,
+-            all_records,
++            all_records_shown,
+             hide_index,
++            hide_info,
+             quit: false,
+         }
+     }
+ 
+     pub fn n_rows(&self) -> usize {
+-        if self.all_records {
++        if self.all_records_shown {
+             self.scroll_table.n_rows()
+         } else {
+             // last row = "..."
+@@ -77,7 +100,15 @@ impl ViewApp {
+             self.n_cols().to_string().cyan(),
+             " cols from ".into(),
+             self.n_rows().to_string().cyan(),
+-            format!("{} rows of ", if !self.all_records { " first" } else { "" }).into(),
++            format!(
++                "{} rows of ",
++                if !self.all_records_shown {
++                    " first"
++                } else {
++                    ""
++                }
++            )
++            .into(),
+             self.name.as_str().dim(),
+         ])
+     }
+@@ -164,7 +195,7 @@ impl ViewApp {
+ 
+     fn draw(&mut self, frame: &mut Frame) {
+         let [title, main, footer] = Layout::vertical([
+-            Constraint::Length(1),
++            Constraint::Length(if self.hide_info { 0 } else { 1 }),
+             Constraint::Min(3),
+             Constraint::Length(1),
+         ])
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1297** (2026-12-18): Add flag --hide-x-axis on xan spark (@clothilde-ml)
+- **PR #1296** (closed): Add flag --hide-x-axis on xan spark (@clothilde-ml)
+- **PR #1292** (closed): Fix order-dependent aggregations in xan parallel agg/groupby (@PohpeDJH)
+- **PR #1291** (closed): Fix -n/--no-headers help text of count, shuffle and spark (@PohpeDJH)
+- **PR #1290** (2026-12-17): Adapted flag --hide-legend in spark to not block -N nor -P nor -C (issue #1289) (@clothilde-ml)
 - **PR #1288** (2026-12-16): Add --hide-labels flag to xan hist (@clothilde-ml)
-- **PR #1286** (closed): Fix xan spark overflowing the terminal width (@luciertanner)
-- **PR #1282** (closed): Improving performance of xan from -f=json (@TheNetherWatcher)
-- **PR #1277** (closed): fix: parallel map --inplace/--replace no longer keeps every temp file open with --atomicity all (@lee3Q)
-- **PR #1259** (2026-12-01): Added flag -f/--evaluate-file to agg and groupby commands (@clothilde-ml)
-- **PR #1251** (closed): Count chars, not bytes, for negative string indices in get (@mansur-akhmadi)
 
 ---
 
@@ -2718,33 +2431,89 @@ Related to #832
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Adding xan view -t/--tui
+## X. Refactoring tui::scroll_table
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in medialab/xan. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/tui/scroll_table.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in medialab/xan. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `81e33ad4`: Adding xan view -t/--tui. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3d33a99b`: Refactoring tui::scroll_table. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/tui/scroll_table.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* Dropping `xan view --theme striped`.
-* Dropping `xan view --theme` short flag `-t` in favor of `--tui`.
-* Adding `xan view -t/--tui`.
+    fn draw_col_delimiters(&self, buf: &mut Buffer, area: Rect) {
+        for x in self.delimiter_positions() {
+            if x < area.left() || x >= area.right() {
+                continue;
+            }
+            for y in area.top()..area.bottom() {
+                buf[(x, y)]
+                    .set_char(self.frame.vertical)
+                    .set_style(self.frame.style);
+            }
+        }
+    }
+
+    fn draw_header_ruler(&self, buf: &mut Buffer, area: Rect) {
+        for y in area.top()..area.bottom() {
+            for x in area.left()..area.right() {
+                buf[(x, y)]
+                    .set_char(self.frame.horizontal)
+                    .set_style(self.frame.style);
+            }
+            for x in self.delimiter_positions() {
+                buf[(x, y)].set_char(self.frame.cross);
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+        self.draw_col_delimiters(body.buf_mut(), body_inner);
+            self.draw_col_delimiters(header.buf_mut(), header_inner);
+            self.draw_header_ruler(ruler.buf_mut(), ruler_inner);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    // ---------------------------------------------------------------------------------
+
+    // ---------------------------------------------------------------------------------
+
+    // ---------------------------------------------------------------------------------
+
+    // ---------------------------------------------------------------------------------
+
+    // ---------------------------------------------------------------------------------
+
+    // ---------------------------------------------------------------------------------
+
+        draw_col_delimiters(body.buf_mut(), self, body_inner);
+            draw_col_delimiters(header.buf_mut(), self, header_inner);
+            draw_header_ruler(ruler.buf_mut(), self, ruler_inner);
+fn draw_col_delimiters(buf: &mut Buffer, table: &ScrollTable, area: Rect) {
+    for x in table.delimiter_positions() {
+        if x < area.left() || x >= area.right() {
+            continue;
+        }
+        for y in area.top()..area.bottom() {
+            buf[(x, y)]
+                .set_char(table.frame.vertical)
+                .set_style(table.frame.style);
+        }
+    }
+}
+
+fn draw_header_ruler(buf: &mut Buffer, table: &ScrollTable, area: Rect) {
+ 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `81e33ad4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3d33a99b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

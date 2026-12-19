@@ -20206,3 +20206,7 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9ac4e448` | Multi-dimensional audit evidence | 2026-12-19T00:14:03.782Z |
 | `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-12-19T00:28:31.012Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `7f3bced6` | Multi-dimensional audit evidence | 2026-12-19T00:28:46.411Z |
+| `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-19T00:42:51.197Z |
+| `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `ad810073` | Multi-dimensional audit evidence | 2026-12-19T00:42:53.160Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `99d56b48` | Multi-dimensional audit evidence | 2026-12-19T00:43:00.871Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `5f06cc17` | Multi-dimensional audit evidence | 2026-12-19T00:43:05.880Z |

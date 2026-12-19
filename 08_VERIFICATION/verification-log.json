@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-HKN3",
-    "timestamp": "2026-12-17T04:08:33.471Z",
-    "repository": "crazycodeboy/react-native-splash-screen",
-    "learningId": "learn-github-crazycodeboy-react-native-splash-screen",
-    "contentHash": "94cee57ed05e66cf81ea2027e804125e255716ade72a95e2276c73e446a4c8f3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-HN8C",
-    "timestamp": "2026-12-17T04:08:36.828Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "b479e054e7bc50d10ed1fa1b8f6d686d599ea2748b64fece4f344a319abfc246",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-HQZH",
-    "timestamp": "2026-12-17T04:08:41.693Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "00762de74f8e74d30690152c4896616ebb95acb41d480d9c9f165dac8c92cb74",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-UN5J",
-    "timestamp": "2026-12-17T04:18:43.255Z",
-    "repository": "Comfy-Org/MiniMax-H3-Image",
-    "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
-    "contentHash": "9287b814300c8d45d99cbd4adcaf690a72be67423d2b98f66d388bb62fea8d60",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-UZGV",
     "timestamp": "2026-12-17T04:18:59.215Z",
     "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -7490,6 +7430,66 @@
     "repository": "apple/foundationdb",
     "learningId": "learn-github-apple-foundationdb",
     "contentHash": "8b7f83dfefecb30b54f69c654d08a2567f175b62f70a43661d766a01a91e5d74",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-0QLY",
+    "timestamp": "2026-12-19T00:42:51.190Z",
+    "repository": "HemmingwayAI/Hemmingway-1",
+    "learningId": "learn-huggingface-altworld-hemmingway-1",
+    "contentHash": "43f214b4a231d9670c0d7ddcc9a8126740a61e09e67d5455db4023bf8aac139b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-0S4H",
+    "timestamp": "2026-12-19T00:42:53.153Z",
+    "repository": "medialab/xan",
+    "learningId": "learn-github-medialab-xan",
+    "contentHash": "0fbda4c2323330944b29ecd6b4cbff570740c8bafd85ed1896171670009cc9ec",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-0Y2O",
+    "timestamp": "2026-12-19T00:43:00.864Z",
+    "repository": "nats-io/nats-server",
+    "learningId": "learn-github-nats-io-nats-server",
+    "contentHash": "f761e881682fbbfdd52bb151e804557dea3d4a1a8914dd7134604f1cd5443a87",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-11XU",
+    "timestamp": "2026-12-19T00:43:05.874Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "010a70e6d59e5984a655e1562858bd5434b9c913f1ab0e0892f306ea6f7ffe82",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

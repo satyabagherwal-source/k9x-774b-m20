@@ -415,8 +415,8 @@
     "sourceUrl": "https://huggingface.co/Altworld/Hemmingway-1",
     "sourceVersion": "hf-altworld-hemmingway-1",
     "license": "Open-Source",
-    "contentHash": "7156a637419867768a697a4f874db5b6f0aee709e42bef708344778c20cf8c81",
-    "lastHarvestedAt": "2026-12-13T12:23:21.304Z",
+    "contentHash": "43f214b4a231d9670c0d7ddcc9a8126740a61e09e67d5455db4023bf8aac139b",
+    "lastHarvestedAt": "2026-12-19T00:42:51.197Z",
     "learningId": "learn-huggingface-altworld-hemmingway-1"
   },
   "hf-fastino-gliner2.5-decide": {
@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "bdda1228",
+    "sourceVersion": "5f06cc17",
     "license": "NOASSERTION",
-    "contentHash": "c7017fb9583d16501bcb357c01506045f3e77374a728f6d2d0f9ec2f9592238e",
-    "lastHarvestedAt": "2026-12-17T18:14:22.688Z",
+    "contentHash": "010a70e6d59e5984a655e1562858bd5434b9c913f1ab0e0892f306ea6f7ffe82",
+    "lastHarvestedAt": "2026-12-19T00:43:05.880Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -6913,10 +6913,10 @@
     "repository": "medialab/xan",
     "platform": "github",
     "sourceUrl": "https://github.com/medialab/xan",
-    "sourceVersion": "81e33ad4",
+    "sourceVersion": "ad810073",
     "license": "Unlicense",
-    "contentHash": "a0078852d1b49fac2e9837e755344aae70dc4317c1385f00556fbd742184cd64",
-    "lastHarvestedAt": "2026-12-17T07:49:35.560Z",
+    "contentHash": "0fbda4c2323330944b29ecd6b4cbff570740c8bafd85ed1896171670009cc9ec",
+    "lastHarvestedAt": "2026-12-19T00:42:53.160Z",
     "learningId": "learn-github-medialab-xan"
   },
   "onejs-one": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "29146684",
+    "sourceVersion": "99d56b48",
     "license": "Apache-2.0",
-    "contentHash": "f4e741c2ecbafd49388b75629974cee815405132d5e11a27ab34a9d60e785b64",
-    "lastHarvestedAt": "2026-12-17T20:53:14.748Z",
+    "contentHash": "f761e881682fbbfdd52bb151e804557dea3d4a1a8914dd7134604f1cd5443a87",
+    "lastHarvestedAt": "2026-12-19T00:43:00.871Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {

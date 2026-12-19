@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
-> **Source Version**: `29146684`  
+> **Source Version**: `99d56b48`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T20:53:12.586Z  
+> **Timestamp**: 2026-12-19T00:42:58.692Z  
 > **Learning ID**: `learn-github-nats-io-nats-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T20:53:12.577Z  
+> **Harvest Timestamp**: 2026-12-19T00:42:58.684Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: High-Performance server for NATS.io, the cloud and edge native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 21375 stars
+- **Stars / Engagement**: 21386 stars
 
 ---
 
@@ -2726,486 +2726,1011 @@ func (l *Logger) Tracef(format string, v ...any) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `29146684` (2026-12-17)
-**Commit Message**: [FIXED] DirJWTStore: keep JWT index in sync with files on disk (#9018)
+### Incident Patch 1: `2a5df97f` (2026-12-18)
+**Commit Message**: [FIXED] Prevent double interest removal when UNSUB races with connection close (#9008)
 
-Fixes two ways the `DirJWTStore` index can drift from the `.jwt` files
-on disk, and the problems that follow when it does.
+Resolves #9006
 
-### First Bug: `Reload` racing a delete leaves a ghost index entry
+### Problem
+When a client sends `UNSUB` (or triggers an auto-unsubscribe in
+`deliverMsg`) concurrently with its connection closing, `readLoop`
+(`processUnsub`) and `writeLoop` (`closeConnection` ->
+`clearAccountSubs`) race on the same subscription:
 
-`Reload` clears the index, then walks the directory without the lock. It
-reads each file, then takes the lock to track it. A delete that lands in
-between removes the file and has nothing to untrack, and `Reload` then
-tracks the key anyway.
+* `processUnsub` unlocks `c.mu` before calling `c.unsubscribe`, allowing
+`clearAccountSubs(true)` to collect and remove the subscription in
+between.
+* `clearAccountSubs(true)` marks `sub.close()` but leaves `sub` in
+`c.subs` (for `saveClosedClient`), allowing a subsequent `processUnsub`
+to still find it in `c.subs`.
 
-Because of this:
-- `Hash()` includes the ghost entry, but `Pack` never sends it. Servers
-never converge and do a full pack exchange every interval.
-- `LoadAcc` fails with ENOENT.
-- Storing the same JWT again returns nil but writes nothing, because
-`write()` skips when the hash is unchanged.
+In both windows, the same departing subscription emits `-1` interest
+twice to routes, gateways, and leafnodes. When another local queue
+subscriber remains connected, `acc.rm` and leafnode `smap` counts drop
+from `2 -> 0`, withdrawing remote interest and causing `no responders`
+from routed peers and leafnodes while local publishing still works. The
+same unlock-before-unsubscribe window exists in `processLeafUnsub` and
+`deliverMsg` auto-unsubscribe.
 
-`Reload` runs on every config reload. Deletes come from
-`$SYS.REQ.CLAIMS.DELETE` or from sync.
+### Solution
+Since `c.mu` and `sub.closed` are already there, we can use t
 
-### Second bug: a tracked JWT with a missing file blocks eviction and
-expiration
-
-`write()` LRU eviction and the `startExpiring` loop both give up when
-`os.Remove` fails, including on ENOENT. As a result:
-- every new save fails with "no such file or directory", so a cache
-resolver can't cache any new acco
-
-**File**: `server/dirstore.go` (modified, +32/-20)
+**File**: `server/client.go` (modified, +23/-18)
 ```diff
-@@ -427,23 +427,29 @@ func (store *DirJWTStore) Reload() error {
- 	exp.lru = list.New()
- 	exp.hash = [sha256.Size]byte{}
- 	store.Unlock()
--	return filepath.Walk(store.directory, func(path string, info os.FileInfo, err error) error {
--		if strings.HasSuffix(path, fileExtension) {
--			if theJwt, err := os.ReadFile(path); err == nil {
--				hash := sha256.Sum256(theJwt)
--				_, file := filepath.Split(path)
--				pkey := strings.TrimSuffix(file, fileExtension)
--				notify := isCache // for cache, issue cb even when file not present (may have been evicted)
--				if i, ok := idx[pkey]; ok {
--					notify = !bytes.Equal(i.Value.(*jwtItem).hash[:], hash[:])
--				}
--				store.Lock()
--				exp.track(pkey, &hash, string(theJwt))
--				store.Unlock()
--				if notify && changed != nil {
--					changed(pkey)
--				}
--			}
-+	return filepath.Walk(store.directory, func(path string, _ os.FileInfo, _ error) error {
-+		if !strings.HasSuffix(path, fileExtension) {
-+			return nil
-+		}
-+		// Read and track the file under the lock, so that a concurrent
-+		// delete or update can't leave the index out of sync with the files.
-+		store.Lock()
-+		theJwt, err := os.ReadFile(path)
-+		if err != nil {
-+			store.Unlock()
-+			return nil
-+		}
-+		hash := sha256.Sum256(theJwt)
-+		_, file := filepath.Split(path)
-+		pkey := strings.TrimSuffix(file, fileExtension)
-+		exp.track(pkey, &hash, string(theJwt))
-+		store.Unlock()
-+		notify := isCache // for cache, issue cb even when file not present (may have been evicted)
-+		if i, ok := idx[pkey]; ok {
-+			notify = !bytes.Equal(i.Value.(*jwtItem).hash[:], hash[:])
-+		}
-+		if notify && changed != nil {
-+			changed(pkey)
+@@ -3575,17 +3575,22 @@ func queueMatches(queue string, qsubs [][]*subscription) bool {
+ 	return false
+ }
+ 
+-// Low level unsubscribe for a given client.
+-func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) {
++// Low level unsubscribe for a given client. Returns true if this call
++// unsubscribed the subscription.
++func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) bool {
+ 	if s := c.srv; s != nil && s.isShuttingDown() {
+-		return
++		return false
+ 	}
+ 
+ 	c.mu.Lock()
++	if remove && sub.isClosed() {
++		c.mu.Unlock()
++		return false
++	}
+ 	if !force && sub.max > 0 && sub.nm < sub.max {
+ 		c.Debugf("Deferring actual UNSUB(%s): %d max, %d received", sub.subject, sub.max, sub.nm)
+ 		c.mu.Unlock()
+-		return
++		return false
+ 	}
+ 
+ 	if c.trace {
+@@ -3634,6 +3639,7 @@ func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool
+ 	if acc != nil && !isServiceReply(sub.subject) && !isJSAckSubject(sub.subject) && !hasGWRoutedReplyPrefix(sub.subject) {
+ 		acc.checkForReverseEntry(string(sub.subject), nil, true)
+ 	}
++	return true
+ }
+ 
+ func (c *client) processUnsub(arg []byte) error {
+@@ -3665,7 +3671,7 @@ func (c *client) processUnsub(arg []byte) error {
+ 	var acc *Account
+ 
+ 	updateGWs := false
+-	if sub, ok = c.subs[string(sid)]; ok {
++	if sub, ok = c.subs[string(sid)]; ok && !sub.isClosed() {
+ 		acc = c.acc
+ 		if max > 0 && max > sub.nm {
+ 			sub.max = max
+@@ -3674,17 +3680,16 @@ func (c *client) processUnsub(arg []byte) error {
+ 			sub.max = 0
+ 			unsub = true
  		}
- 		return nil
- 	})
-@@ -519,16 +525,20 @@ func (store *DirJWTStore) write(path string, publicKey string, theJWT string) (b
- 			// this write is an update, move to back
- 			it := v.Value.(*jwtItem)
- 			oldHash := it.hash[:]
-+			// Only skip the write if the file is actually there.
- 			if bytes.Equal(oldHash, newHash[:]) {
--				return false, nil
-+				if _, err := os.Stat(path); err == nil {
-+					return false, nil
-+				}
+-		updateGWs = srv.gateway.enabled
++		updateGWs = srv != nil && srv.gateway.enabled
+ 	}
+ 	c.mu.Unlock()
+ 
+ 	if c.opts.Verbose {
+ 		c.sendOK()
+ 	}
+ 
+-	if unsub {
+-		c.unsubscribe(acc, sub, false, true)
+-		if acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
++	if unsub && c.unsubscribe(acc, sub, false, true) {
++		if srv != nil && acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
+ 			srv.updateRouteSubscriptionMap(acc, sub, -1)
+ 			if updateGWs {
+ 				srv.gatewayUpdateSubInterest(acc.Name, sub, -1)
+@@ -4047,19 +4052,19 @@ func (c *client) deliverMsg(prodIsMQTT bool, sub *subscription, acc *Account, su
+ 			// unsubscribe and drop message on the floor.
+ 			if sub.nm == sub.max {
+ 				client.Debugf("Auto-unsubscribe limit of %d reached for sid '%s'", sub.max, sub.sid)
+-				// Due to defer, reverse the code order so that execution
+-				// is consistent with other cases where we unsubscribe.
+-				if shouldForward {
+-					defer srv.updateRemoteSubscription(client.acc, sub, -1)
+-				}
+-				defer client.unsubscribe(client.acc, sub, true, true)
++				acc := client.acc
++				defer func() {
++					if client.unsubscribe(acc, sub, true, true) && shouldForward {
++						srv.updateRemoteSubscription(acc, sub, -1)
++					}
++				}()
+ 			} else if sub.nm > sub.max {
+ 				client.Debugf("Auto-unsubscribe limit [%d] exceeded", sub.max)
+ 				mt.addEgressEvent(client, sub, errMsgTraceAutoSubExceeded)
++				acc := client.acc
+ 				client.mu.Unlock()
+-				client.unsubscribe(client.acc, sub, true, true)
+-				if shouldForward {
+-					srv.updateRemoteSubscription(client.acc, sub, -1)
++				if client.unsubscribe(acc, sub, true, true) && shouldForward {
++					srv.updateRemoteSubscription(acc, sub, -1)
+ 				}
+ 				return false
  			}
- 		} else if int64(store.expiration.Len()) >= store.expiration.limit {
- 			if !store.expiration.evictOnLimit {
- 				return false, errors.New("jwt store is full")
- 			}
- 			// this write is an add, pick the least recently used value for removal
- 			i := store.expiration.lru.Front().Value.(*jwtItem)
--			if err := os.Remove(store.pathForKey(i.publicKey)); err != nil {
-+			// A missing file was already removed, so just stop tracking it.
-+			if err := os.Remove(store.pathForKey(i.publicKey)); err != nil && !os.IsNotExist(err) {
- 				return false, err
- 			} else {
- 				store.expiration.unTrack(i.publicKey)
-@@ -1011,7 +1021,9 @@ func (store *DirJWTStore) startExpiring(reCheck time.Duration, limit int64, evic
- 			if pq.Len() > 0 {
- 				if it := pq.heap[0]; it.expiration <= now {
- 					path := store.pathForKey(it.publicKey)
--					if err := os.Remove(path); err == nil {
-+					// A missing file was already removed. Untrack it, or it
-+					// would block expiration of all the entries behind it.
-+					if err := os.Remove(path); err == nil || os.IsNotExist(err) {
- 						heap.Pop(pq)
- 						pq.unTrack(it.publicKey)
- 						xorAssign(&pq.hash, it.hash)
 ```
 
-**File**: `server/dirstore_test.go` (modified, +112/-0)
+**File**: `server/leafnode.go` (modified, +11/-10)
 ```diff
-@@ -25,6 +25,7 @@ import (
- 	"path/filepath"
- 	"runtime"
- 	"strings"
-+	"sync"
+@@ -3325,7 +3325,7 @@ func (c *client) processLeafUnsub(arg []byte) error {
+ 	// We store local subs by account and subject and optionally queue name.
+ 	// LS- will have the arg exactly as the key.
+ 	sub, ok := c.subs[string(arg)]
+-	if !ok {
++	if !ok || sub.isClosed() {
+ 		// If not found, don't try to update routes/gws/leaf nodes.
+ 		c.mu.Unlock()
+ 		return nil
+@@ -3336,17 +3336,18 @@ func (c *client) processLeafUnsub(arg []byte) error {
+ 	}
+ 	c.mu.Unlock()
+ 
+-	c.unsubscribe(acc, sub, true, true)
+-	if !spoke {
+-		// If we are routing subtract from the route map for the associated account.
+-		srv.updateRouteSubscriptionMap(acc, sub, -delta)
+-		// Gateways
+-		if srv.gateway.enabled {
+-			srv.gatewayUpdateSubInterest(acc.Name, sub, -delta)
++	if c.unsubscribe(acc, sub, true, true) {
++		if !spoke {
++			// If we are routing subtract from the route map for the associated account.
++			srv.updateRouteSubscriptionMap(acc, sub, -delta)
++			// Gateways
++			if srv.gateway.enabled {
++				srv.gatewayUpdateSubInterest(acc.Name, sub, -delta)
++			}
+ 		}
++		// Now check on leafnode updates for other leaf nodes.
++		acc.updateLeafNodes(sub, -delta)
+ 	}
+-	// Now check on leafnode updates for other leaf nodes.
+-	acc.updateLeafNodes(sub, -delta)
+ 	return nil
+ }
+ 
+```
+
+**File**: `server/leafnode_test.go` (modified, +205/-0)
+```diff
+@@ -34,6 +34,7 @@ import (
+ 	"sync/atomic"
  	"testing"
  	"time"
++	"unique"
  
-@@ -1612,3 +1613,114 @@ func TestDirStoreSaveUpdateRefusesOlderJWT(t *testing.T) {
- 	require_NoError(t, dirStore.saveIfNewer(pubKey, olderJWT))
- 	loaded(newerJWT)
+ 	"github.com/nats-io/nkeys"
+ 
+@@ -15555,3 +15556,207 @@ func (c *failFirstWriteConn) Write(b []byte) (int, error) {
+ 	}
+ 	return c.Conn.Write(b)
  }
 +
-+func TestDirStoreReloadConcurrentDeleteKeepsIndexInSync(t *testing.T) {
-+	for range 50 {
-+		dir := t.TempDir()
-+		store, err := NewExpiringDirJWTStore(dir, false, false, HardDelete, time.Hour, 0, false, 0, nil)
-+		require_NoError(t, err)
-+		jwts := map[string]string{}
-+		for range 50 {
-+			kp, err := nkeys.CreateAccount()
-+			require_NoError(t, err)
-+			pub, err := kp.PublicKey()
-+			require_NoError(t, err)
-+			jwts[pub] = createTestAccount(t, store, 0, kp)
-+		}
++// https://github.com/nats-io/nats-server/issues/9006
++func TestLeafNodeUnsubCloseRace(t *testing.T) {
++	o1 := DefaultOptions()
++	o1.Cluster.Name = "hub"
++	o1.Cluster.Host = "127.0.0.1"
++	o1.Cluster.Port = -1
++	o1.LeafNode.Host = "127.0.0.1"
++	o1.LeafNode.Port = -1
++	h1 := RunServer(o1)
++	defer h1.Shutdown()
 +
-+		var wg sync.WaitGroup
-+		wg.Add(2)
-+		go func() {
-+			defer wg.Done()
-+			store.Reload()
-+		}()
-+		go func() {
-+			defer wg.Done()
-+			for pub := range jwts {
-+				store.delete(pub, time.Now().Unix(), nil)
++	o2 := DefaultOptions()
++	o2.Cluster.Name = "hub"
++	o2.Cluster.Host = "127.0.0.1"
++	o2.Cluster.Port = -1
++	o2.Routes = RoutesFromStr(fmt.Sprintf("nats://127.0.0.1:%d", o1.Cluster.Port))
++	h2 := RunServer(o2)
++	defer h2.Shutdown()
++
++	checkClusterFormed(t, h1, h2)
++
++	stayLeaf, _ := runSolicitLeafServer(o1)
++	defer stayLeaf.Shutdown()
++	checkLeafNodeConnected(t, stayLeaf)
++
++	// Grab the stayLeaf connection on h1 so we can verify its smap count directly.
++	var hubStayLeaf *client
++	checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++		h1.mu.Lock()
++		for _, c := range h1.leafs {
++			c.mu.Lock()
++			ready := c.leaf.smap != nil
++			c.mu.Unlock()
++			if ready {
++				hubStayLeaf = c
++				break
 +			}
-+		}()
-+		wg.Wait()
++		}
++		h1.mu.Unlock()
++		if hubStayLeaf == nil {
++			return fmt.Errorf("stayLeaf not yet registered on hub")
++		}
++		return nil
++	})
 +
-+		files, err := filepath.Glob(filepath.Join(dir, "*"+fileExtension))
++	localPub := natsConnect(t, h1.ClientURL())
++	defer localPub.Close()
++	peerReq := natsConnect(t, h2.ClientURL())
++	defer peerReq.Close()
++	leafReq := natsConnect(t, stayLeaf.ClientURL())
++	defer leafReq.Close()
++
++	const numSubjs = 20
++
++	for iter := range 15 {
++		stay := natsConnect(t, h1.ClientURL())
++
++		u, err := url.Parse(fmt.Sprintf("nats-leaf://%s:%d", o1.LeafNode.Host, o1.LeafNode.Port))
 +		require_NoError(t, err)
-+		store.Lock()
-+		tracked := len(store.expiration.idx)
-+		store.Unlock()
-+		require_Equal(t, tracked, len(files))
++		lo := DefaultOptions()
++		lo.Port = -1
++		lo.LeafNode.ReconnectInterval = 5 * time.Second
++		lo.LeafNode.Remotes = []*RemoteLeafOpts{{URLs: []*url.URL{u}}}
++		leaf := RunServer(lo)
++		checkLeafNodeConnected(t, leaf)
 +
-+		// Storing a deleted JWT again must write it back to disk.
-+		for pub, theJWT := range jwts {
-+			require_NoError(t, store.saveIfNewer(pub, theJWT))
-+			_, err := store.LoadAcc(pub)
-+			require_NoError(t, err)
++		// Grab the spoke's outbound leaf connection to close its socket right after LS-.
++		var spokeConn *client
++		leaf.mu.Lock()
++		for _, c := range leaf.leafs {
++			spokeConn = c
 +			break
 +		}
-+		store.Close()
-+	}
-+}
++		leaf.mu.Unlock()
++		require_NotNil(t, spokeConn)
 +
-+func TestDirStoreEvictionWithMissingFile(t *testing.T) {
-+	dir := t.TempDir()
-+	store, err := NewExpiringDirJWTStore(dir, false, false, HardDelete, time.Hour, 2, true, 0, nil)
-+	require_NoError(t, err)
-+	defer store.Close()
-+
-+	kp1, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	createTestAccount(t, store, 0, kp1)
-+	kp2, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	createTestAccount(t, store, 0, kp2)
-+
-+	// The least recently used JWT is the one to evict, and its file is gone.
-+	pub1, err := kp1.PublicKey()
-+	require_NoError(t, err)
-+	require_NoError(t, os.Remove(filepath.Join(dir, pub1+fileExtension)))
-+
-+	for range 3 {
-+		kp, err := nkeys.CreateAccount()
-+		require_NoError(t, err)
-+		pub, err := kp.PublicKey()
-+		require_NoError(t, err)
-+		theJWT, err := jwt.NewAccountClaims(pub).Encode(kp)
-+		require_NoError(t, err)
-+		require_NoError(t, store.SaveAcc(pub, theJWT))
-+	}
-+}
-+
-+func TestDirStoreExpirationWithMissingFile(t *testing.T) {
-+	dir := t.TempDir()
-+	store, err := NewExpiringDirJWTStore(dir, false, false, HardDelete, 20*time.Millisecond, 10, true, 200*time.Millisecond, nil)
-+	require_NoError(t, err)
-+	defer store.Close()
-+
-+	kp1, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	createTestAccount(t, store, 0, kp1)
-+	time.Sleep(10 * time.Millisecond)
-+	kp2, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	createTestAccount(t, store, 0, kp2)
-+
-+	// The first JWT to expire has its file removed, which must not block
-+	// the expiration of the second one.
-+	pub1, err := kp1.PublicKey()
-+	require_NoError(t, err)
-+	require_NoError(t, os.Remove(filepath.Join(dir, pub1+fileExtension)))
-+
-+	checkFor(t, 2*time.Second, 50*time.Millisecond, func() error {
-+		files, err := filepath.Glob(filepath.Join(dir, "*"+fileExtension))
-+		if err != nil {
-+			return err
++		lc := natsConnect(t, leaf.ClientURL())
++		subjects := make([]string, numSubjs)
++		leafSubs := make([]*nats.Subscription, 0, numSubjs*2)
++		for i := range numSubjs {
++			subj := fmt.Sprintf("leaf.race.%d.%d", iter, i)
++			subjects[i] = subj
++			_, err := stay.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++				_ = m.Respond([]byte("survivor"))
++			})
++			require_NoError(t, err)
++			for range 2 {
++				sub, err := lc.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++					_ = m.Respond([]byte("leaf"))
++				})
++				require_NoError(t, err)
++				leafSubs = append(leafSubs, sub)
++			}
 +		}
-+		if len(files) != 0 {
-+			return fmt.Errorf("JWTs not expired: %v", files)
++		natsFlush(t, stay)
++		natsFlush(t, lc)
++
++		// Find the newly connected leaf client on h1 that owns the subscriptions with qw == 2.
++		var hubLeaf *client
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			h1.mu.Lock()
++			for _, c := range h1.leafs {
++				if c == hubStayLeaf {
++					continue
++				}
++				c.mu.Lock()
++				sub, ok := c.subs[subjects[numSubjs-1]+" q"]
++				ready := ok && sub.qw == 2
++				c.mu.Unlock()
++				if ready {
++					hubLeaf = c
++					break
++				}
++			}
++			h1.mu.Unlock()
++			if hubLeaf == nil {
++				return fmt.Errorf("leaf subs with qw=2 not yet registered on hub")
++			}
++			return nil
++		})
++
++		checkSubInterest(t, h2, globalAccountName, subjects[numSubjs-1], 2*time.Second)
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			hubStayLeaf.mu.Lock()
++			sn := hubStayLeaf.leaf.smap[unique.Make(subjects[numSubjs-1]+" q")]
++			hubStayLeaf.mu.Unlock()
++			if sn != 3 {
++				return fmt.Errorf("expected smap count 3 before race, got %d", sn)
++			}
++			return nil
++		})
++
++		ctx, cancel := context.WithCancel(context.Background())
++		var trafficWG sync.WaitGroup
++		for w := range 2 {
++			trafficWG.Add(1)
++			go func(worker int) {
++				defer trafficWG.Done()
++				i := worker
++				for ctx.Err() == nil {
++					_ = localPub.PublishRequest(subjects[i%len(subjects)], "_INBOX.discard", []byte("req"))
++					i++
++				}
++			}(w)
 +		}
-+		return nil
-+	})
-+	store.Lock()
-+	tracked := len(store.expiration.idx)
-+	store.Unlock()
-+	require_Equal(t, tracked, 0)
++
++		for _, sub := range leafSubs {
++			_ = sub.Unsubscribe()
++		}
++		natsFlush(t, lc)
++		spokeConn.mu.Lock()
++		nc := spokeConn.nc
++		spokeConn.mu.Unlock()
++		if nc != nil {
++			_ = nc.Close()
++		}
++
++		cancel()
++		trafficWG.Wait()
++
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			hubLeaf.mu.Lock()
++			subsCleared := hubLeaf.subs == nil
++			hubLeaf.mu.Unlock()
++			if !subsCleared {
++				hubLeaf.sendRTTPing()
++				return fmt.Errorf("departing leaf still cleaning up subs")
++			}
++			return nil
++		})
++
++		acc := h1.globalAccount()
++		for _, subj := range subjects {
++			checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++				acc.mu.RLock()
++				n := acc.rm[keyRoutedSub+" "+subj+" q"]
++				ac
+```
+
+**File**: `server/routes_test.go` (modified, +140/-0)
+```diff
+@@ -6164,3 +6164,143 @@ func TestRouteSvcImportResponseNotDroppedDueToRouteToRoutePlainSubSuppression(t
+ 		})
+ 	}
+ }
++
++// https://github.com/nats-io/nats-server/issues/9006
++func TestRouteAndLeafQueueUnsubCloseRace(t *testing.T) {
++	o1 := DefaultOptions()
++	o1.Cluster.Name = "hub"
++	o1.Cluster.Host = "127.0.0.1"
++	o1.Cluster.Port = -1
++	o1.LeafNode.Host = "127.0.0.1"
++	o1.LeafNode.Port = -1
++	s1 := RunServer(o1)
++	defer s1.Shutdown()
++
++	o2 := DefaultOptions()
++	o2.Cluster.Name = "hub"
++	o2.Cluster.Host = "127.0.0.1"
++	o2.Cluster.Port = -1
++	o2.Routes = RoutesFromStr(fmt.Sprintf("nats://127.0.0.1:%d", o1.Cluster.Port))
++	s2 := RunServer(o2)
++	defer s2.Shutdown()
++
++	checkClusterFormed(t, s1, s2)
++
++	leaf, _ := runSolicitLeafServer(o1)
++	defer leaf.Shutdown()
++	checkLeafNodeConnected(t, leaf)
++
++	localReq := natsConnect(t, s1.ClientURL())
++	defer localReq.Close()
++	peerReq := natsConnect(t, s2.ClientURL())
++	defer peerReq.Close()
++	leafReq := natsConnect(t, leaf.ClientURL())
++	defer leafReq.Close()
++
++	const (
++		numSubjs = 40
++		iters    = 30
++	)
++
++	for _, mode := range []string{"unsub_then_close", "drain_then_close", "autounsub_then_close"} {
++		t.Run(mode, func(t *testing.T) {
++			for iter := range iters {
++				old := natsConnect(t, s1.ClientURL())
++				stay := natsConnect(t, s1.ClientURL())
++
++				oldCID, err := old.GetClientID()
++				require_NoError(t, err)
++
++				subjects := make([]string, numSubjs)
++				oldSubs := make([]*nats.Subscription, numSubjs)
++				for i := range numSubjs {
++					subj := fmt.Sprintf("rpc.%s.%d.%d", mode, iter, i)
++					subjects[i] = subj
++					oldSubs[i], err = old.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++						_ = m.Respond([]byte("old"))
++					})
++					require_NoError(t, err)
++					_, err = stay.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++						_ = m.Respond([]byte("survivor"))
++					})
++					require_NoError(t, err)
++				}
++				natsFlush(t, old)
++				natsFlush(t, stay)
++
++				checkFor(t, 2*time.Second, 2*time.Millisecond, func() error {
++					for _, idx := range []int{0, numSubjs - 1} {
++						if _, err := peerReq.Request(subjects[idx], nil, 100*time.Millisecond); err != nil {
++							return err
++						}
++						if _, err := leafReq.Request(subjects[idx], nil, 100*time.Millisecond); err != nil {
++							return err
++						}
++					}
++					return nil
++				})
++
++				ctx, cancel := context.WithCancel(context.Background())
++				var trafficWG sync.WaitGroup
++				for w := range 2 {
++					trafficWG.Add(1)
++					go func(worker int) {
++						defer trafficWG.Done()
++						i := worker
++						for ctx.Err() == nil {
++							subj := subjects[i%len(subjects)]
++							i++
++							_ = localReq.PublishRequest(subj, "_INBOX.discard", []byte("req"))
++						}
++					}(w)
++				}
++
++				for _, sub := range oldSubs {
++					switch mode {
++					case "drain_then_close":
++						_ = sub.Drain()
++					case "autounsub_then_close":
++						_ = sub.AutoUnsubscribe(1)
++					default:
++						_ = sub.Unsubscribe()
++					}
++				}
++				old.Close()
++
++				cancel()
++				trafficWG.Wait()
++
++				checkFor(t, 2*time.Second, 2*time.Millisecond, func() error {
++					if c := s1.getClient(oldCID); c != nil {
++						c.sendRTTPing()
++						return fmt.Errorf("client %d still registered", oldCID)
++					}
++					return nil
++				})
++
++				acc := s1.globalAccount()
++				for _, subj := range subjects {
++					checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++						acc.mu.RLock()
++						n := acc.rm[keyRoutedSub+" "+subj+" q"]
++						acc.mu.RUnlock()
++						if n != 1 {
++							return fmt.Errorf("expected route map count 1 for %q, got %d", subj, n)
++						}
++						return nil
++					})
++
++					msg, err := peerReq.Request(subj, nil, time.Second)
++					require_NoError(t, err)
++					require_Equal(t, string(msg.Data), "survivor")
++
++					msg, err = leafReq.Request(subj, nil, time.Second)
++					require_NoError(t, err)
++					require_Equal(t, string(msg.Data), "survivor")
++				}
++
++				stay.Close()
++			}
++		})
++	}
 +}
 ```
 
 ---
 
-### Incident Patch 2: `ae46d7a1` (2026-12-17)
-**Commit Message**: [FIXED] JetStream filestore: avoid self-deadlock in flushStreamStateLoop (#9051)
+### Incident Patch 2: `fe4df977` (2026-12-09)
+**Commit Message**: [FIXED] Prevent double interest removal when UNSUB races with connection close
 
-When writeFullState() returned a permission error inside
-flushStreamStateLoop(), it called fs.srv.ShutdownJetStream()
-synchronously. ShutdownJetStream() stops the filestore, and stop()
-blocks on `<-fs.fsld` waiting for flushStreamStateLoop() to exit and run
-its deferred `close(done)`, causing the goroutine to wait on itself.
+Signed-off-by: Shishir Dommeti <[REDACTED_EMAIL]>
 
-Invoke `fs.srv.ShutdownJetStream()` in a new goroutine (matching
-`handleWritePermissionError()` in `server/jetstream.go`) and return so
-`fs.fsld` closes promptly.
-
-**File**: `server/filestore.go` (modified, +7/-5)
+**File**: `server/client.go` (modified, +23/-18)
 ```diff
-@@ -12703,16 +12703,18 @@ const (
- 	fullStateVersion    = uint8(5) // What is the current version written out to index.db?
- )
+@@ -3575,17 +3575,22 @@ func queueMatches(queue string, qsubs [][]*subscription) bool {
+ 	return false
+ }
  
-+// Make sure we do not try to write full stream state out too fast.
-+var flushStreamStateInterval = 2 * time.Minute
-+
- // This go routine periodically writes out our full stream state index.
- func (fs *fileStore) flushStreamStateLoop(qch, done chan struct{}) {
- 	// Signal we are done on exit.
- 	defer close(done)
+-// Low level unsubscribe for a given client.
+-func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) {
++// Low level unsubscribe for a given client. Returns true if this call
++// unsubscribed the subscription.
++func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) bool {
+ 	if s := c.srv; s != nil && s.isShuttingDown() {
+-		return
++		return false
+ 	}
  
--	// Make sure we do not try to write these out too fast.
- 	// Spread these out for large numbers on a server restart.
--	const writeThreshold = 2 * time.Minute
--	writeJitter := time.Duration(mrand.Int64N(int64(30 * time.Second)))
--	t := time.NewTicker(writeThreshold + writeJitter)
-+	interval := flushStreamStateInterval
-+	writeJitter := time.Duration(mrand.Int64N(int64(max(interval/4, time.Nanosecond))))
-+	t := time.NewTicker(interval + writeJitter)
- 	defer t.Stop()
+ 	c.mu.Lock()
++	if remove && sub.isClosed() {
++		c.mu.Unlock()
++		return false
++	}
+ 	if !force && sub.max > 0 && sub.nm < sub.max {
+ 		c.Debugf("Deferring actual UNSUB(%s): %d max, %d received", sub.subject, sub.max, sub.nm)
+ 		c.mu.Unlock()
+-		return
++		return false
+ 	}
  
- 	for {
-@@ -12723,7 +12725,7 @@ func (fs *fileStore) flushStreamStateLoop(qch, done chan struct{}) {
- 				fs.warn("File system permission denied when flushing stream state, disabling JetStream: %v", err)
- 				// messages in block cache could be lost in the worst case.
- 				// In the clustered mode it is very highly unlikely as a result of replication.
--				fs.srv.ShutdownJetStream()
-+				go fs.srv.ShutdownJetStream()
- 				return
+ 	if c.trace {
+@@ -3634,6 +3639,7 @@ func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool
+ 	if acc != nil && !isServiceReply(sub.subject) && !isJSAckSubject(sub.subject) && !hasGWRoutedReplyPrefix(sub.subject) {
+ 		acc.checkForReverseEntry(string(sub.subject), nil, true)
+ 	}
++	return true
+ }
+ 
+ func (c *client) processUnsub(arg []byte) error {
+@@ -3665,7 +3671,7 @@ func (c *client) processUnsub(arg []byte) error {
+ 	var acc *Account
+ 
+ 	updateGWs := false
+-	if sub, ok = c.subs[string(sid)]; ok {
++	if sub, ok = c.subs[string(sid)]; ok && !sub.isClosed() {
+ 		acc = c.acc
+ 		if max > 0 && max > sub.nm {
+ 			sub.max = max
+@@ -3674,17 +3680,16 @@ func (c *client) processUnsub(arg []byte) error {
+ 			sub.max = 0
+ 			unsub = true
+ 		}
+-		updateGWs = srv.gateway.enabled
++		updateGWs = srv != nil && srv.gateway.enabled
+ 	}
+ 	c.mu.Unlock()
+ 
+ 	if c.opts.Verbose {
+ 		c.sendOK()
+ 	}
+ 
+-	if unsub {
+-		c.unsubscribe(acc, sub, false, true)
+-		if acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
++	if unsub && c.unsubscribe(acc, sub, false, true) {
++		if srv != nil && acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
+ 			srv.updateRouteSubscriptionMap(acc, sub, -1)
+ 			if updateGWs {
+ 				srv.gatewayUpdateSubInterest(acc.Name, sub, -1)
+@@ -4047,19 +4052,19 @@ func (c *client) deliverMsg(prodIsMQTT bool, sub *subscription, acc *Account, su
+ 			// unsubscribe and drop message on the floor.
+ 			if sub.nm == sub.max {
+ 				client.Debugf("Auto-unsubscribe limit of %d reached for sid '%s'", sub.max, sub.sid)
+-				// Due to defer, reverse the code order so that execution
+-				// is consistent with other cases where we unsubscribe.
+-				if shouldForward {
+-					defer srv.updateRemoteSubscription(client.acc, sub, -1)
+-				}
+-				defer client.unsubscribe(client.acc, sub, true, true)
++				acc := client.acc
++				defer func() {
++					if client.unsubscribe(acc, sub, true, true) && shouldForward {
++						srv.updateRemoteSubscription(acc, sub, -1)
++					}
++				}()
+ 			} else if sub.nm > sub.max {
+ 				client.Debugf("Auto-unsubscribe limit [%d] exceeded", sub.max)
+ 				mt.addEgressEvent(client, sub, errMsgTraceAutoSubExceeded)
++				acc := client.acc
+ 				client.mu.Unlock()
+-				client.unsubscribe(client.acc, sub, true, true)
+-				if shouldForward {
+-					srv.updateRemoteSubscription(client.acc, sub, -1)
++				if client.unsubscribe(acc, sub, true, true) && shouldForward {
++					srv.updateRemoteSubscription(acc, sub, -1)
+ 				}
+ 				return false
  			}
+```
+
+**File**: `server/leafnode.go` (modified, +11/-10)
+```diff
+@@ -3325,7 +3325,7 @@ func (c *client) processLeafUnsub(arg []byte) error {
+ 	// We store local subs by account and subject and optionally queue name.
+ 	// LS- will have the arg exactly as the key.
+ 	sub, ok := c.subs[string(arg)]
+-	if !ok {
++	if !ok || sub.isClosed() {
+ 		// If not found, don't try to update routes/gws/leaf nodes.
+ 		c.mu.Unlock()
+ 		return nil
+@@ -3336,17 +3336,18 @@ func (c *client) processLeafUnsub(arg []byte) error {
+ 	}
+ 	c.mu.Unlock()
+ 
+-	c.unsubscribe(acc, sub, true, true)
+-	if !spoke {
+-		// If we are routing subtract from the route map for the associated account.
+-		srv.updateRouteSubscriptionMap(acc, sub, -delta)
+-		// Gateways
+-		if srv.gateway.enabled {
+-			srv.gatewayUpdateSubInterest(acc.Name, sub, -delta)
++	if c.unsubscribe(acc, sub, true, true) {
++		if !spoke {
++			// If we are routing subtract from the route map for the associated account.
++			srv.updateRouteSubscriptionMap(acc, sub, -delta)
++			// Gateways
++			if srv.gateway.enabled {
++				srv.gatewayUpdateSubInterest(acc.Name, sub, -delta)
++			}
+ 		}
++		// Now check on leafnode updates for other leaf nodes.
++		acc.updateLeafNodes(sub, -delta)
+ 	}
+-	// Now check on leafnode updates for other leaf nodes.
+-	acc.updateLeafNodes(sub, -delta)
+ 	return nil
+ }
  
 ```
 
-**File**: `server/filestore_test.go` (modified, +55/-0)
+**File**: `server/leafnode_test.go` (modified, +205/-0)
 ```diff
-@@ -20061,3 +20061,58 @@ func TestFileStoreLogBackedFollowsWriteMode(t *testing.T) {
- 		})
- 	})
+@@ -34,6 +34,7 @@ import (
+ 	"sync/atomic"
+ 	"testing"
+ 	"time"
++	"unique"
+ 
+ 	"github.com/nats-io/nkeys"
+ 
+@@ -15555,3 +15556,207 @@ func (c *failFirstWriteConn) Write(b []byte) (int, error) {
+ 	}
+ 	return c.Conn.Write(b)
  }
 +
-+func TestFileStoreFlushStreamStateLoopPermissionErrorNoDeadlock(t *testing.T) {
-+	if runtime.GOOS == "windows" || os.Geteuid() == 0 {
-+		t.Skip("Requires POSIX directory permission checks")
-+	}
++// https://github.com/nats-io/nats-server/issues/9006
++func TestLeafNodeUnsubCloseRace(t *testing.T) {
++	o1 := DefaultOptions()
++	o1.Cluster.Name = "hub"
++	o1.Cluster.Host = "127.0.0.1"
++	o1.Cluster.Port = -1
++	o1.LeafNode.Host = "127.0.0.1"
++	o1.LeafNode.Port = -1
++	h1 := RunServer(o1)
++	defer h1.Shutdown()
 +
-+	orig := flushStreamStateInterval
-+	flushStreamStateInterval = 10 * time.Millisecond
-+	defer func() { flushStreamStateInterval = orig }()
++	o2 := DefaultOptions()
++	o2.Cluster.Name = "hub"
++	o2.Cluster.Host = "127.0.0.1"
++	o2.Cluster.Port = -1
++	o2.Routes = RoutesFromStr(fmt.Sprintf("nats://127.0.0.1:%d", o1.Cluster.Port))
++	h2 := RunServer(o2)
++	defer h2.Shutdown()
 +
-+	s := RunBasicJetStreamServer(t)
-+	defer s.Shutdown()
++	checkClusterFormed(t, h1, h2)
 +
-+	nc, js := jsClientConnect(t, s)
-+	defer nc.Close()
++	stayLeaf, _ := runSolicitLeafServer(o1)
++	defer stayLeaf.Shutdown()
++	checkLeafNodeConnected(t, stayLeaf)
 +
-+	_, err := js.AddStream(&nats.StreamConfig{
-+		Name:     "TEST",
-+		Subjects: []string{"foo"},
-+		Storage:  nats.FileStorage,
-+	})
-+	require_NoError(t, err)
-+	_, err = js.Publish("foo", []byte("hello"))
-+	require_NoError(t, err)
-+
-+	mset, err := s.GlobalAccount().lookupStream("TEST")
-+	require_NoError(t, err)
-+	fs := mset.store.(*fileStore)
-+	mdir := filepath.Join(fs.fcfg.StoreDir, msgDir)
-+	indexPath := filepath.Join(mdir, streamStreamStateFile)
-+	defer func() {
-+		os.Chmod(mdir, defaultDirPerms)
-+		os.Chmod(indexPath, defaultFilePerms)
-+	}()
-+
-+	fs.mu.RLock()
-+	done := fs.fsld
-+	fs.mu.RUnlock()
-+
-+	require_NoError(t, os.Chmod(mdir, 0o555))
-+	if err := os.Chmod(indexPath, 0o444); err != nil && !os.IsNotExist(err) {
-+		require_NoError(t, err)
-+	}
-+	fs.mu.Lock()
-+	fs.dirty++
-+	fs.mu.Unlock()
-+
-+	require_ChanRead(t, done, 5*time.Second)
-+	checkFor(t, 5*time.Second, 20*time.Millisecond, func() error {
-+		if s.JetStreamEnabled() {
-+			return errors.New("JetStream still enabled")
++	// Grab the stayLeaf connection on h1 so we can verify its smap count directly.
++	var hubStayLeaf *client
++	checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++		h1.mu.Lock()
++		for _, c := range h1.leafs {
++			c.mu.Lock()
++			ready := c.leaf.smap != nil
++			c.mu.Unlock()
++			if ready {
++				hubStayLeaf = c
++				break
++			}
++		}
++		h1.mu.Unlock()
++		if hubStayLeaf == nil {
++			return fmt.Errorf("stayLeaf not yet registered on hub")
 +		}
 +		return nil
 +	})
-+}
-```
-
----
-
-### Incident Patch 3: `0ec3ef3a` (2026-12-17)
-**Commit Message**: [FIXED] JetStream filestore: avoid self-deadlock on permission error in flushStreamStateLoop
-
-When writeFullState() returned a permission error inside
-flushStreamStateLoop(), it called fs.srv.ShutdownJetStream()
-synchronously. ShutdownJetStream() stops the filestore, and stop() blocks
-on <-fs.fsld waiting for flushStreamStateLoop() to exit and run its
-deferred close(done), causing the goroutine to wait on itself.
-
-Invoke fs.srv.ShutdownJetStream() in a new goroutine (matching
-handleWritePermissionError() in server/jetstream.go) and return so
-fs.fsld closes promptly.
-
-Signed-off-by: Jingbo Fan <[REDACTED_EMAIL]>
-
-**File**: `server/filestore.go` (modified, +7/-5)
-```diff
-@@ -12703,16 +12703,18 @@ const (
- 	fullStateVersion    = uint8(5) // What is the current version written out to index.db?
- )
- 
-+// Make sure we do not try to write full stream state out too fast.
-+var flushStreamStateInterval = 2 * time.Minute
 +
- // This go routine periodically writes out our full stream state index.
- func (fs *fileStore) flushStreamStateLoop(qch, done chan struct{}) {
- 	// Signal we are done on exit.
- 	defer close(done)
- 
--	// Make sure we do not try to write these out too fast.
- 	// Spread these out for large numbers on a server restart.
--	const writeThreshold = 2 * time.Minute
--	writeJitter := time.Duration(mrand.Int64N(int64(30 * time.Second)))
--	t := time.NewTicker(writeThreshold + writeJitter)
-+	interval := flushStreamStateInterval
-+	writeJitter := time.Duration(mrand.Int64N(int64(max(interval/4, time.Nanosecond))))
-+	t := time.NewTicker(interval + writeJitter)
- 	defer t.Stop()
- 
- 	for {
-@@ -12723,7 +12725,7 @@ func (fs *fileStore) flushStreamStateLoop(qch, done chan struct{}) {
- 				fs.warn("File system permission denied when flushing stream state, disabling JetStream: %v", err)
- 				// messages in block cache could be lost in the worst case.
- 				// In the clustered mode it is very highly unlikely as a result of replication.
--				fs.srv.ShutdownJetStream()
-+				go fs.srv.ShutdownJetStream()
- 				return
- 			}
- 
++	localPub := natsConnect(t, h1.ClientURL())
++	defer localPub.Close()
++	peerReq := natsConnect(t, h2.ClientURL())
++	defer peerReq.Close()
++	leafReq := natsConnect(t, stayLeaf.ClientURL())
++	defer leafReq.Close()
++
++	const numSubjs = 20
++
++	for iter := range 15 {
++		stay := natsConnect(t, h1.ClientURL())
++
++		u, err := url.Parse(fmt.Sprintf("nats-leaf://%s:%d", o1.LeafNode.Host, o1.LeafNode.Port))
++		require_NoError(t, err)
++		lo := DefaultOptions()
++		lo.Port = -1
++		lo.LeafNode.ReconnectInterval = 5 * time.Second
++		lo.LeafNode.Remotes = []*RemoteLeafOpts{{URLs: []*url.URL{u}}}
++		leaf := RunServer(lo)
++		checkLeafNodeConnected(t, leaf)
++
++		// Grab the spoke's outbound leaf connection to close its socket right after LS-.
++		var spokeConn *client
++		leaf.mu.Lock()
++		for _, c := range leaf.leafs {
++			spokeConn = c
++			break
++		}
++		leaf.mu.Unlock()
++		require_NotNil(t, spokeConn)
++
++		lc := natsConnect(t, leaf.ClientURL())
++		subjects := make([]string, numSubjs)
++		leafSubs := make([]*nats.Subscription, 0, numSubjs*2)
++		for i := range numSubjs {
++			subj := fmt.Sprintf("leaf.race.%d.%d", iter, i)
++			subjects[i] = subj
++			_, err := stay.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++				_ = m.Respond([]byte("survivor"))
++			})
++			require_NoError(t, err)
++			for range 2 {
++				sub, err := lc.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++					_ = m.Respond([]byte("leaf"))
++				})
++				require_NoError(t, err)
++				leafSubs = append(leafSubs, sub)
++			}
++		}
++		natsFlush(t, stay)
++		natsFlush(t, lc)
++
++		// Find the newly connected leaf client on h1 that owns the subscriptions with qw == 2.
++		var hubLeaf *client
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			h1.mu.Lock()
++			for _, c := range h1.leafs {
++				if c == hubStayLeaf {
++					continue
++				}
++				c.mu.Lock()
++				sub, ok := c.subs[subjects[numSubjs-1]+" q"]
++				ready := ok && sub.qw == 2
++				c.mu.Unlock()
++				if ready {
++					hubLeaf = c
++					break
++				}
++			}
++			h1.mu.Unlock()
++			if hubLeaf == nil {
++				return fmt.Errorf("leaf subs with qw=2 not yet registered on hub")
++			}
++			return nil
++		})
++
++		checkSubInterest(t, h2, globalAccountName, subjects[numSubjs-1], 2*time.Second)
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			hubStayLeaf.mu.Lock()
++			sn := hubStayLeaf.leaf.smap[unique.Make(subjects[numSubjs-1]+" q")]
++			hubStayLeaf.mu.Unlock()
++			if sn != 3 {
++				return fmt.Errorf("expected smap count 3 before race, got %d", sn)
++			}
++			return nil
++		})
++
++		ctx, cancel := context.WithCancel(context.Background())
++		var trafficWG sync.WaitGroup
++		for w := range 2 {
++			trafficWG.Add(1)
++			go func(worker int) {
++				defer trafficWG.Done()
++				i := worker
++				for ctx.Err() == nil {
++					_ = localPub.PublishRequest(subjects[i%len(subjects)], "_INBOX.discard", []byte("req"))
++					i++
++				}
++			}(w)
++		}
++
++		for _, sub := range leafSubs {
++			_ = sub.Unsubscribe()
++		}
++		natsFlush(t, lc)
++		spokeConn.mu.Lock()
++		nc := spokeConn.nc
++		spokeConn.mu.Unlock()
++		if nc != nil {
++			_ = nc.Close()
++		}
++
++		cancel()
++		trafficWG.Wait()
++
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			hubLeaf.mu.Lock()
++			subsCleared := hubLeaf.subs == nil
++			hubLeaf.mu.Unlock()
++			if !subsCleared {
++				hubLeaf.sendRTTPing()
++				return fmt.Errorf("departing leaf still cleaning up subs")
++			}
++			return nil
++		})
++
++		acc := h1.globalAccount()
++		for _, subj := range subjects {
++			checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++				acc.mu.RLock()
++				n := acc.rm[keyRoutedSub+" "+subj+" q"]
++				ac
 ```
 
-**File**: `server/filestore_test.go` (modified, +55/-0)
+**File**: `server/routes_test.go` (modified, +140/-0)
 ```diff
-@@ -20061,3 +20061,58 @@ func TestFileStoreLogBackedFollowsWriteMode(t *testing.T) {
+@@ -6164,3 +6164,143 @@ func TestRouteSvcImportResponseNotDroppedDueToRouteToRoutePlainSubSuppression(t
  		})
- 	})
+ 	}
  }
 +
-+func TestFileStoreFlushStreamStateLoopPermissionErrorNoDeadlock(t *testing.T) {
-+	if runtime.GOOS == "windows" || os.Geteuid() == 0 {
-+		t.Skip("Requires POSIX directory permission checks")
++// https://github.com/nats-io/nats-server/issues/9006
++func TestRouteAndLeafQueueUnsubCloseRace(t *testing.T) {
++	o1 := DefaultOptions()
++	o1.Cluster.Name = "hub"
++	o1.Cluster.Host = "127.0.0.1"
++	o1.Cluster.Port = -1
++	o1.LeafNode.Host = "127.0.0.1"
++	o1.LeafNode.Port = -1
++	s1 := RunServer(o1)
++	defer s1.Shutdown()
++
++	o2 := DefaultOptions()
++	o2.Cluster.Name = "hub"
++	o2.Cluster.Host = "127.0.0.1"
++	o2.Cluster.Port = -1
++	o2.Routes = RoutesFromStr(fmt.Sprintf("nats://127.0.0.1:%d", o1.Cluster.Port))
++	s2 := RunServer(o2)
++	defer s2.Shutdown()
++
++	checkClusterFormed(t, s1, s2)
++
++	leaf, _ := runSolicitLeafServer(o1)
++	defer leaf.Shutdown()
++	checkLeafNodeConnected(t, leaf)
++
++	localReq := natsConnect(t, s1.ClientURL())
++	defer localReq.Close()
++	peerReq := natsConnect(t, s2.ClientURL())
++	defer peerReq.Close()
++	leafReq := natsConnect(t, leaf.ClientURL())
++	defer leafReq.Close()
++
++	const (
++		numSubjs = 40
++		iters    = 30
++	)
++
++	for _, mode := range []string{"unsub_then_close", "drain_then_close", "autounsub_then_close"} {
++		t.Run(mode, func(t *testing.T) {
++			for iter := range iters {
++				old := natsConnect(t, s1.ClientURL())
++				stay := natsConnect(t, s1.ClientURL())
++
++				oldCID, err := old.GetClientID()
++				require_NoError(t, err)
++
++				subjects := make([]string, numSubjs)
++				oldSubs := make([]*nats.Subscription, numSubjs)
++				for i := range numSubjs {
++					subj := fmt.Sprintf("rpc.%s.%d.%d", mode, iter, i)
++					subjects[i] = subj
++					oldSubs[i], err = old.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++						_ = m.Respond([]byte("old"))
++					})
++					require_NoError(t, err)
++					_, err = stay.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++						_ = m.Respond([]byte("survivor"))
++					})
++					require_NoError(t, err)
++				}
++				natsFlush(t, old)
++				natsFlush(t, stay)
++
++				checkFor(t, 2*time.Second, 2*time.Millisecond, func() error {
++					for _, idx := range []int{0, numSubjs - 1} {
++						if _, err := peerReq.Request(subjects[idx], nil, 100*time.Millisecond); err != nil {
++							return err
++						}
++						if _, err := leafReq.Request(subjects[idx], nil, 100*time.Millisecond); err != nil {
++							return err
++						}
++					}
++					return nil
++				})
++
++				ctx, cancel := context.WithCancel(context.Background())
++				var trafficWG sync.WaitGroup
++				for w := range 2 {
++					trafficWG.Add(1)
++					go func(worker int) {
++						defer trafficWG.Done()
++						i := worker
++						for ctx.Err() == nil {
++							subj := subjects[i%len(subjects)]
++							i++
++							_ = localReq.PublishRequest(subj, "_INBOX.discard", []byte("req"))
++						}
++					}(w)
++				}
++
++				for _, sub := range oldSubs {
++					switch mode {
++					case "drain_then_close":
++						_ = sub.Drain()
++					case "autounsub_then_close":
++						_ = sub.AutoUnsubscribe(1)
++					default:
++						_ = sub.Unsubscribe()
++					}
++				}
++				old.Close()
++
++				cancel()
++				trafficWG.Wait()
++
++				checkFor(t, 2*time.Second, 2*time.Millisecond, func() error {
++					if c := s1.getClient(oldCID); c != nil {
++						c.sendRTTPing()
++						return fmt.Errorf("client %d still registered", oldCID)
++					}
++					return nil
++				})
++
++				acc := s1.globalAccount()
++				for _, subj := range subjects {
++					checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++						acc.mu.RLock()
++						n := acc.rm[keyRoutedSub+" "+subj+" q"]
++						acc.mu.RUnlock()
++						if n != 1 {
++							return fmt.Errorf("expected route map count 1 for %q, got %d", subj, n)
++						}
++						return nil
++					})
++
++					msg, err := peerReq.Request(subj, nil, time.Second)
++					require_NoError(t, err)
++					require_Equal(t, string(msg.Data), "survivor")
++
++					msg, err = leafReq.Request(subj, nil, time.Second)
++					require_NoError(t, err)
++					require_Equal(t, string(msg.Data), "survivor")
++				}
++
++				stay.Close()
++			}
++		})
 +	}
-+
-+	orig := flushStreamStateInterval
-+	flushStreamStateInterval = 10 * time.Millisecond
-+	defer func() { flushStreamStateInterval = orig }()
-+
-+	s := RunBasicJetStreamServer(t)
-+	defer s.Shutdown()
-+
-+	nc, js := jsClientConnect(t, s)
-+	defer nc.Close()
-+
-+	_, err := js.AddStream(&nats.StreamConfig{
-+		Name:     "TEST",
-+		Subjects: []string{"foo"},
-+		Storage:  nats.FileStorage,
-+	})
-+	require_NoError(t, err)
-+	_, err = js.Publish("foo", []byte("hello"))
-+	require_NoError(t, err)
-+
-+	mset, err := s.GlobalAccount().lookupStream("TEST")
-+	require_NoError(t, err)
-+	fs := mset.store.(*fileStore)
-+	mdir := filepath.Join(fs.fcfg.StoreDir, msgDir)
-+	indexPath := filepath.Join(mdir, streamStreamStateFile)
-+	defer func() {
-+		os.Chmod(mdir, defaultDirPerms)
-+		os.Chmod(indexPath, defaultFilePerms)
-+	}()
-+
-+	fs.mu.RLock()
-+	done := fs.fsld
-+	fs.mu.RUnlock()
-+
-+	require_NoError(t, os.Chmod(mdir, 0o555))
-+	if err := os.Chmod(indexPath, 0o444); err != nil && !os.IsNotExist(err) {
-+		require_NoError(t, err)
-+	}
-+	fs.mu.Lock()
-+	fs.dirty++
-+	fs.mu.Unlock()
-+
-+	require_ChanRead(t, done, 5*time.Second)
-+	checkFor(t, 5*time.Second, 20*time.Millisecond, func() error {
-+		if s.JetStreamEnabled() {
-+			return errors.New("JetStream still enabled")
-+		}
-+		return nil
-+	})
 +}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #9051** (2026-12-17): [FIXED] JetStream filestore: avoid self-deadlock in flushStreamStateLoop (@spoonnotfound)
+- **PR #9049** (2026-12-18): [IMPROVED] Avoid loading pending messages during consumer purge (@sciascid)
 - **PR #9048** (2026-12-16): (2.16) [FIXED] Routing: possible duplicate delivery to plain subscriptions (@kozlovic)
 - **PR #9044** (closed): [FIXED] Prefer OCSP POST requests with GET fallback (@amitamit281)
 - **PR #9043** (2026-12-15): Update RELEASES.md for N-1 patch release changes (@bruth)
 - **PR #9042** (2026-12-16): De-flake TestMQTTClusterRetainedMsg (@ananyasaras)
-- **PR #9041** (2026-12-15): Update dependencies (@neilalexander)
 
 ---
 
@@ -3225,77 +3750,67 @@ Signed-off-by: Jingbo Fan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] DirJWTStore: keep JWT index in sync with files on disk
+## X. [FIXED] Prevent double interest removal when UNSUB races with connection close
 
 **RULE**:
-When implementing operations in `server/dirstore.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `29146684`: [FIXED] DirJWTStore: keep JWT index in sync with files on disk. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a5df97f`: [FIXED] Prevent double interest removal when UNSUB races with connection close. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/dirstore.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	return filepath.Walk(store.directory, func(path string, _ os.FileInfo, _ error) error {
-		if !strings.HasSuffix(path, fileExtension) {
-			return nil
-		}
-		// Read and track the file under the lock, so that a concurrent
-		// delete or update can't leave the index out of sync with the files.
-		store.Lock()
-		theJwt, err := os.ReadFile(path)
-		if err != nil {
-			store.Unlock()
-			return nil
-		}
-		hash := sha256.Sum256(theJwt)
-		_, file := filepath.Split(path)
-		pkey := strings.TrimSuffix(file, fileExtension)
-		exp.track(pkey, &hash, string(theJwt))
-		store.Unlock()
-		notify := isCache // for cache, issue cb even when file not present (may have been evicted)
-		if i, ok := idx[pkey]; ok {
-			notify = !bytes.Equal(i.Value.(*jwtItem).hash[:], hash[:])
-		}
-		if notify && changed != nil {
-			changed(pkey)
-			// Only skip the write if the file is actually there.
-				if _, err := os.Stat(path); err == nil {
-					return false, nil
-				}
-			// A missing file was already removed, so just stop tracking it.
-			if err := os.Remove(store.pathForKey(i.publicKey)); err != nil && !os.IsNotExist(err) {
-					// A missing file was already removed. Untrack it, or it
-					// would block expiration of all t
+// Low level unsubscribe for a given client. Returns true if this call
+// unsubscribed the subscription.
+func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) bool {
+		return false
+	if remove && sub.isClosed() {
+		c.mu.Unlock()
+		return false
+	}
+		return false
+	return true
+	if sub, ok = c.subs[string(sid)]; ok && !sub.isClosed() {
+		updateGWs = srv != nil && srv.gateway.enabled
+	if unsub && c.unsubscribe(acc, sub, false, true) {
+		if srv != nil && acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
+				acc := client.acc
+				defer func() {
+					if client.unsubscribe(acc, sub, true, true) && shouldForward {
+						srv.updateRemoteSubscription(acc, sub, -1)
+					}
+				}()
+				acc := client.acc
+				if client.unsubscribe(acc, sub, true, true) && shouldForward {
+					srv.updateRemoteSubscription(acc, sub, -1)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	return filepath.Walk(store.directory, func(path string, info os.FileInfo, err error) error {
-		if strings.HasSuffix(path, fileExtension) {
-			if theJwt, err := os.ReadFile(path); err == nil {
-				hash := sha256.Sum256(theJwt)
-				_, file := filepath.Split(path)
-				pkey := strings.TrimSuffix(file, fileExtension)
-				notify := isCache // for cache, issue cb even when file not present (may have been evicted)
-				if i, ok := idx[pkey]; ok {
-					notify = !bytes.Equal(i.Value.(*jwtItem).hash[:], hash[:])
+// Low level unsubscribe for a given client.
+func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) {
+		return
+		return
+	if sub, ok = c.subs[string(sid)]; ok {
+		updateGWs = srv.gateway.enabled
+	if unsub {
+		c.unsubscribe(acc, sub, false, true)
+		if acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
+				// Due to defer, reverse the code order so that execution
+				// is consistent with other cases where we unsubscribe.
+				if shouldForward {
+					defer srv.updateRemoteSubscription(client.acc, sub, -1)
 				}
-				store.Lock()
-				exp.track(pkey, &hash, string(theJwt))
-				store.Unlock()
-				if notify && changed != nil {
-					changed(pkey)
-				}
-			}
-				return false, nil
-			if err := os.Remove(store.pathForKey(i.publicKey)); err != nil {
-					if err := os.Remove(path); err == nil {
+				defer client.unsubscribe(client.acc, sub, true, true)
+				client.unsubscribe(client.acc, sub, true, true)
+				if shouldForward {
+					srv.updateRemoteSubscription(client.acc, sub, -1)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `29146684` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a5df97f` are properly handled with clean fallback behavior.

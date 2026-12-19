@@ -20173,3 +20173,7 @@
 | `CYCLE-20261219-ZPQ9` | `2026-12-19T00:14:03.777Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14864` | Yes (`748a4a00...`) |
 | `CYCLE-20261219-IAVX` | `2026-12-19T00:28:31.005Z` | `fastino/GLiNER2.5-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md` | Yes (`1486905b...`) |
 | `CYCLE-20261219-IMRP` | `2026-12-19T00:28:46.405Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14865` | Yes (`8b7f83df...`) |
+| `CYCLE-20261219-0QLY` | `2026-12-19T00:42:51.190Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`43f214b4...`) |
+| `CYCLE-20261219-0S4H` | `2026-12-19T00:42:53.153Z` | `medialab/xan` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14866` | Yes (`0fbda4c2...`) |
+| `CYCLE-20261219-0Y2O` | `2026-12-19T00:43:00.864Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14867` | Yes (`f761e881...`) |
+| `CYCLE-20261219-11XU` | `2026-12-19T00:43:05.874Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`010a70e6...`) |

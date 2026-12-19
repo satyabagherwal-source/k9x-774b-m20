@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T18:14:28.803Z",
+  "timestamp": "2026-12-19T00:43:15.160Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nats-io-nats-server-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nats-io-nats-server-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T18:14:28.803Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T00:43:15.160Z`  
 > **Learning ID**: `LEARN-EVO-nats-io-nats-server-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
-> **Source Version**: `5bae4c0d`  
+> **Source Version**: `99d56b48`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T18:14:12.917Z  
+> **Timestamp**: 2026-12-19T00:42:58.692Z  
 > **Learning ID**: `learn-github-nats-io-nats-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T18:14:12.911Z  
+> **Harvest Timestamp**: 2026-12-19T00:42:58.684Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: High-Performance server for NATS.io, the cloud and edge native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 21369 stars
+- **Stars / Engagement**: 21386 stars
 
 ---
 
@@ -2751,920 +2751,1011 @@ func (l *Logger) Tracef(format string, v ...any) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5bae4c0d` (2026-12-16)
-**Commit Message**: [FIXED] Queue subscriber unsubscribing could lose messages through a stream import (#9017)
+### Incident Patch 1: `2a5df97f` (2026-12-18)
+**Commit Message**: [FIXED] Prevent double interest removal when UNSUB races with connection close (#9008)
 
-When a client unsubscribes, `client.unsubscribe` closes the subscription
-and
-removes its shadow subscriptions from the exporting account's sublist,
-but
-does not mark the shadow subscriptions closed. A shadow subscription is
-a copy
-with its own `closed` flag, so a publisher that matched one just before
-it was
-removed still passes the `isClosed()` check in `deliverMsg` and queues
-the
-message to the leaving client. The message is lost, because the client
-has
-already dropped the subscription and the next member of the queue group
-is
-never tried. Without an import, the same race is caught by
-`sub.isClosed()`.
+Resolves #9006
 
-This closes the shadow subscriptions together with the subscription,
-under
-the same lock.
+### Problem
+When a client sends `UNSUB` (or triggers an auto-unsubscribe in
+`deliverMsg`) concurrently with its connection closing, `readLoop`
+(`processUnsub`) and `writeLoop` (`closeConnection` ->
+`clearAccountSubs`) race on the same subscription:
 
-Testing:
-- Added `TestAccountImportQueueSubUnsubscribeClosesShadowSubs`, which
-checks
-that the shadow subscription is closed once the client unsubscribes. It
-  fails without the change.
-- Ran the reproducer from the issue for 20 seconds against builds with
-and
-without the change. With the members in the importing account, the build
-without the change lost 4 messages and the build with the change lost
+* `processUnsub` unlocks `c.mu` before calling `c.unsubscribe`, allowing
+`clearAccountSubs(true)` to collect and remove the subscription in
+between.
+* `clearAccountSubs(true)` marks `sub.close()` but leaves `sub` in
+`c.subs` (for `saveClosedClient`), allowing a subsequent `processUnsub`
+to still find it in `c.subs`.
 
+In both windows, the same departing subscription emits `-1` interest
+twice to routes, gateways, and leafnodes. When another local queue
+subscriber remains connected, `acc.rm` and leafnode `smap` counts drop
+from `2 -> 0`, withdrawing remote interest and causing `no responders`
+from routed peers and leafnodes while local publishing still works. The
+same unlock-before-unsubscribe window exists in `processLeafUnsub` and
+`deliverMsg` auto-unsubscribe.
 
-**File**: `server/accounts_test.go` (modified, +45/-0)
+### Solution
+Since `c.mu` and `sub.closed` are already there, we can use t
+
+**File**: `server/client.go` (modified, +23/-18)
 ```diff
-@@ -4961,3 +4961,48 @@ func TestAccountUserPermissionsAccountFunctionsNotResolved(t *testing.T) {
- 	require_False(t, c.perms.sub.deny.HasInterest("deny."+hash+".x"))
- 	require_True(t, c.perms.sub.deny.HasInterest("deny.{{account-hash()}}.x"))
+@@ -3575,17 +3575,22 @@ func queueMatches(queue string, qsubs [][]*subscription) bool {
+ 	return false
+ }
+ 
+-// Low level unsubscribe for a given client.
+-func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) {
++// Low level unsubscribe for a given client. Returns true if this call
++// unsubscribed the subscription.
++func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) bool {
+ 	if s := c.srv; s != nil && s.isShuttingDown() {
+-		return
++		return false
+ 	}
+ 
+ 	c.mu.Lock()
++	if remove && sub.isClosed() {
++		c.mu.Unlock()
++		return false
++	}
+ 	if !force && sub.max > 0 && sub.nm < sub.max {
+ 		c.Debugf("Deferring actual UNSUB(%s): %d max, %d received", sub.subject, sub.max, sub.nm)
+ 		c.mu.Unlock()
+-		return
++		return false
+ 	}
+ 
+ 	if c.trace {
+@@ -3634,6 +3639,7 @@ func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool
+ 	if acc != nil && !isServiceReply(sub.subject) && !isJSAckSubject(sub.subject) && !hasGWRoutedReplyPrefix(sub.subject) {
+ 		acc.checkForReverseEntry(string(sub.subject), nil, true)
+ 	}
++	return true
+ }
+ 
+ func (c *client) processUnsub(arg []byte) error {
+@@ -3665,7 +3671,7 @@ func (c *client) processUnsub(arg []byte) error {
+ 	var acc *Account
+ 
+ 	updateGWs := false
+-	if sub, ok = c.subs[string(sid)]; ok {
++	if sub, ok = c.subs[string(sid)]; ok && !sub.isClosed() {
+ 		acc = c.acc
+ 		if max > 0 && max > sub.nm {
+ 			sub.max = max
+@@ -3674,17 +3680,16 @@ func (c *client) processUnsub(arg []byte) error {
+ 			sub.max = 0
+ 			unsub = true
+ 		}
+-		updateGWs = srv.gateway.enabled
++		updateGWs = srv != nil && srv.gateway.enabled
+ 	}
+ 	c.mu.Unlock()
+ 
+ 	if c.opts.Verbose {
+ 		c.sendOK()
+ 	}
+ 
+-	if unsub {
+-		c.unsubscribe(acc, sub, false, true)
+-		if acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
++	if unsub && c.unsubscribe(acc, sub, false, true) {
++		if srv != nil && acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
+ 			srv.updateRouteSubscriptionMap(acc, sub, -1)
+ 			if updateGWs {
+ 				srv.gatewayUpdateSubInterest(acc.Name, sub, -1)
+@@ -4047,19 +4052,19 @@ func (c *client) deliverMsg(prodIsMQTT bool, sub *subscription, acc *Account, su
+ 			// unsubscribe and drop message on the floor.
+ 			if sub.nm == sub.max {
+ 				client.Debugf("Auto-unsubscribe limit of %d reached for sid '%s'", sub.max, sub.sid)
+-				// Due to defer, reverse the code order so that execution
+-				// is consistent with other cases where we unsubscribe.
+-				if shouldForward {
+-					defer srv.updateRemoteSubscription(client.acc, sub, -1)
+-				}
+-				defer client.unsubscribe(client.acc, sub, true, true)
++				acc := client.acc
++				defer func() {
++					if client.unsubscribe(acc, sub, true, true) && shouldForward {
++						srv.updateRemoteSubscription(acc, sub, -1)
++					}
++				}()
+ 			} else if sub.nm > sub.max {
+ 				client.Debugf("Auto-unsubscribe limit [%d] exceeded", sub.max)
+ 				mt.addEgressEvent(client, sub, errMsgTraceAutoSubExceeded)
++				acc := client.acc
+ 				client.mu.Unlock()
+-				client.unsubscribe(client.acc, sub, true, true)
+-				if shouldForward {
+-					srv.updateRemoteSubscription(client.acc, sub, -1)
++				if client.unsubscribe(acc, sub, true, true) && shouldForward {
++					srv.updateRemoteSubscription(acc, sub, -1)
+ 				}
+ 				return false
+ 			}
+```
+
+**File**: `server/leafnode.go` (modified, +11/-10)
+```diff
+@@ -3325,7 +3325,7 @@ func (c *client) processLeafUnsub(arg []byte) error {
+ 	// We store local subs by account and subject and optionally queue name.
+ 	// LS- will have the arg exactly as the key.
+ 	sub, ok := c.subs[string(arg)]
+-	if !ok {
++	if !ok || sub.isClosed() {
+ 		// If not found, don't try to update routes/gws/leaf nodes.
+ 		c.mu.Unlock()
+ 		return nil
+@@ -3336,17 +3336,18 @@ func (c *client) processLeafUnsub(arg []byte) error {
+ 	}
+ 	c.mu.Unlock()
+ 
+-	c.unsubscribe(acc, sub, true, true)
+-	if !spoke {
+-		// If we are routing subtract from the route map for the associated account.
+-		srv.updateRouteSubscriptionMap(acc, sub, -delta)
+-		// Gateways
+-		if srv.gateway.enabled {
+-			srv.gatewayUpdateSubInterest(acc.Name, sub, -delta)
++	if c.unsubscribe(acc, sub, true, true) {
++		if !spoke {
++			// If we are routing subtract from the route map for the associated account.
++			srv.updateRouteSubscriptionMap(acc, sub, -delta)
++			// Gateways
++			if srv.gateway.enabled {
++				srv.gatewayUpdateSubInterest(acc.Name, sub, -delta)
++			}
+ 		}
++		// Now check on leafnode updates for other leaf nodes.
++		acc.updateLeafNodes(sub, -delta)
+ 	}
+-	// Now check on leafnode updates for other leaf nodes.
+-	acc.updateLeafNodes(sub, -delta)
+ 	return nil
+ }
+ 
+```
+
+**File**: `server/leafnode_test.go` (modified, +205/-0)
+```diff
+@@ -34,6 +34,7 @@ import (
+ 	"sync/atomic"
+ 	"testing"
+ 	"time"
++	"unique"
+ 
+ 	"github.com/nats-io/nkeys"
+ 
+@@ -15555,3 +15556,207 @@ func (c *failFirstWriteConn) Write(b []byte) (int, error) {
+ 	}
+ 	return c.Conn.Write(b)
  }
 +
-+func TestAccountImportQueueSubUnsubscribeClosesShadowSubs(t *testing.T) {
-+	conf := createConfFile(t, []byte(`
-+		listen: 127.0.0.1:-1
-+		accounts {
-+			A { users: [{user: a, password: a}], exports: [{stream: "out.>"}] }
-+			B { users: [{user: b, password: b}], imports: [{stream: {account: A, subject: "out.>"}}] }
++// https://github.com/nats-io/nats-server/issues/9006
++func TestLeafNodeUnsubCloseRace(t *testing.T) {
++	o1 := DefaultOptions()
++	o1.Cluster.Name = "hub"
++	o1.Cluster.Host = "127.0.0.1"
++	o1.Cluster.Port = -1
++	o1.LeafNode.Host = "127.0.0.1"
++	o1.LeafNode.Port = -1
++	h1 := RunServer(o1)
++	defer h1.Shutdown()
++
++	o2 := DefaultOptions()
++	o2.Cluster.Name = "hub"
++	o2.Cluster.Host = "127.0.0.1"
++	o2.Cluster.Port = -1
++	o2.Routes = RoutesFromStr(fmt.Sprintf("nats://127.0.0.1:%d", o1.Cluster.Port))
++	h2 := RunServer(o2)
++	defer h2.Shutdown()
++
++	checkClusterFormed(t, h1, h2)
++
++	stayLeaf, _ := runSolicitLeafServer(o1)
++	defer stayLeaf.Shutdown()
++	checkLeafNodeConnected(t, stayLeaf)
++
++	// Grab the stayLeaf connection on h1 so we can verify its smap count directly.
++	var hubStayLeaf *client
++	checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++		h1.mu.Lock()
++		for _, c := range h1.leafs {
++			c.mu.Lock()
++			ready := c.leaf.smap != nil
++			c.mu.Unlock()
++			if ready {
++				hubStayLeaf = c
++				break
++			}
 +		}
-+	`))
-+	s, opts := RunServerWithConfig(conf)
-+	defer s.Shutdown()
-+
-+	nc := natsConnect(t, fmt.Sprintf("nats://b:b@%s:%d", opts.Host, opts.Port))
-+	defer nc.Close()
-+
-+	sub, err := nc.QueueSubscribeSync("out.x", "g")
-+	require_NoError(t, err)
-+	require_NoError(t, nc.Flush())
-+
-+	accA, err := s.lookupAccount("A")
-+	require_NoError(t, err)
-+
-+	shadows := func() []*subscription {
-+		r := accA.sl.Match("out.x")
-+		var subs []*subscription
-+		for _, qsubs := range r.qsubs {
-+			subs = append(subs, qsubs...)
-+		}
-+		return subs
-+	}
-+	stale := shadows()
-+	require_Len(t, len(stale), 1)
-+	require_False(t, stale[0].isClosed())
-+
-+	require_NoError(t, sub.Unsubscribe())
-+	require_NoError(t, nc.Flush())
-+
-+	checkFor(t, time.Second, 10*time.Millisecond, func() error {
-+		if n := len(shadows()); n != 0 {
-+			return fmt.Errorf("expected no shadow subscription, got %d", n)
++		h1.mu.Unlock()
++		if hubStayLeaf == nil {
++			return fmt.Errorf("stayLeaf not yet registered on hub")
 +		}
 +		return nil
 +	})
-+	require_True(t, stale[0].isClosed())
-+}
-```
-
-**File**: `server/client.go` (modified, +3/-0)
-```diff
-@@ -3611,6 +3611,9 @@ func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool
- 		updateRoute = !isSpokeLeaf && (c.kind == CLIENT || c.kind == SYSTEM || c.kind == LEAF || c.kind == JETSTREAM) && c.srv != nil
- 	}
- 	sub.close()
-+	for _, nsub := range shadowSubs {
-+		nsub.close()
-+	}
- 	c.mu.Unlock()
- 
- 	// Process shadow subs if we have them.
-```
-
----
-
-### Incident Patch 2: `8b80fd75` (2026-12-16)
-**Commit Message**: [FIXED] Raft node leaks its transport, queues and WAL when init fails (#8776)
-
-When initRaftNode failed after building the node it only marked the node
-closed, and after a failure restoring the peer state not even that. The
-transport's internal client, its subscriptions and the WAL in cfg.Log
-stayed open, the node's six ipQueues stayed registered, and neither
-setupMetaGroup nor createRaftGroup stopped the WAL when startRaftNode
-returned an error. With the subscriptions still live, the append entries
-and vote requests sent to the group kept piling up in queues that
-nothing drained.
-
-initRaftNode now takes ownership of cfg.Log. On an error after the node
-is built it shuts the node down and releases it as the run goroutine
-does on exit, which stops the WAL. If it fails earlier, for lack of a
-system account, it stops cfg.Log itself. initRaftNode and startRaftNode
-document this, so callers need no cleanup of their own once they have
-called startRaftNode.
-
-Depends on #8722
-
-**File**: `server/raft.go` (modified, +1/-0)
-```diff
-@@ -500,6 +500,7 @@ func (s *Server) initRaftNode(accName string, cfg *RaftConfig, labels pprofLabel
- 	s.mu.RLock()
- 	if s.sys == nil {
- 		s.mu.RUnlock()
-+		cfg.Log.Stop()
- 		return nil, ErrNoSysAccount
- 	}
- 	hash := s.sys.shash
-```
-
-**File**: `server/raft_helpers_test.go` (modified, +18/-2)
-```diff
-@@ -500,13 +500,29 @@ func runServerWaitingForRouting(t *testing.T) *Server {
- 	return RunServer(&o)
- }
- 
--// requireRaftNodeReleased checks that a stopped node closed its WAL and its
--// commit file, if it had one, and is no longer registered with the server.
-+// requireRaftNodeReleased checks that a stopped node closed its transport, WAL
-+// and commit file, if it had one, and is no longer registered with the server,
-+// nor are its queues.
- func requireRaftNodeReleased(t *testing.T, s *Server, n *raft) {
- 	t.Helper()
- 	n.RLock()
-+	tr := n.t.(*defaultTransport)
-+	c, acc := tr.c, tr.acc
- 	fs, cf := n.wal.(*fileStore), n.cf
-+	subjects := []string{n.vsubj, n.vreply, n.asubj, n.areply}
-+	queues := []string{n.reqs.name, n.votes.name, n.prop.name, n.entry.name, n.resp.name, n.apply.name}
- 	n.RUnlock()
-+	require_True(t, c == nil)
-+	// Subscriptions are only removed while the server isn't shutting down.
-+	if acc != nil && !s.isShuttingDown() {
-+		for _, subject := range subjects {
-+			require_Len(t, len(acc.sl.Match(subject).psubs), 0)
++
++	localPub := natsConnect(t, h1.ClientURL())
++	defer localPub.Close()
++	peerReq := natsConnect(t, h2.ClientURL())
++	defer peerReq.Close()
++	leafReq := natsConnect(t, stayLeaf.ClientURL())
++	defer leafReq.Close()
++
++	const numSubjs = 20
++
++	for iter := range 15 {
++		stay := natsConnect(t, h1.ClientURL())
++
++		u, err := url.Parse(fmt.Sprintf("nats-leaf://%s:%d", o1.LeafNode.Host, o1.LeafNode.Port))
++		require_NoError(t, err)
++		lo := DefaultOptions()
++		lo.Port = -1
++		lo.LeafNode.ReconnectInterval = 5 * time.Second
++		lo.LeafNode.Remotes = []*RemoteLeafOpts{{URLs: []*url.URL{u}}}
++		leaf := RunServer(lo)
++		checkLeafNodeConnected(t, leaf)
++
++		// Grab the spoke's outbound leaf connection to close its socket right after LS-.
++		var spokeConn *client
++		leaf.mu.Lock()
++		for _, c := range leaf.leafs {
++			spokeConn = c
++			break
 +		}
-+	}
-+	for _, name := range queues {
-+		_, ok := s.ipQueues.Load(name)
-+		require_False(t, ok)
-+	}
- 	require_True(t, fs.isClosed())
- 	if cf != nil {
- 		_, err := cf.Stat()
-```
-
-**File**: `server/raft_test.go` (modified, +16/-0)
-```diff
-@@ -11280,6 +11280,22 @@ func TestNRGReleasesWALWhenRunNotStarted(t *testing.T) {
- 	requireRaftNodeReleased(t, s, n)
- }
- 
-+func TestNRGReleasesWALOnInitNoSystemAccount(t *testing.T) {
-+	o := DefaultTestOptions
-+	o.Port = -1
-+	o.NoSystemAccount = true
-+	s := RunServer(&o)
-+	defer s.Shutdown()
++		leaf.mu.Unlock()
++		require_NotNil(t, spokeConn)
 +
-+	fs, err := newFileStore(FileStoreConfig{StoreDir: t.TempDir(), srv: s}, StreamConfig{Name: "RAFT", Storage: FileStorage})
-+	require_NoError(t, err)
-+	cfg := &RaftConfig{Name: "TEST", Store: t.TempDir(), Log: fs}
-+
-+	_, err = s.initRaftNode(globalAccountName, cfg, pprofLabels{})
-+	require_Error(t, err, ErrNoSysAccount)
-+	require_True(t, fs.isClosed())
-+}
-+
- // createClusterWithoutJetStream creates a routed cluster without a meta group, which would be slow to elect under long election timeouts.
- func createClusterWithoutJetStream(t *testing.T) *cluster {
- 	modify := func(_, _, _, conf string) string { return strings.Replace(conf, "jetstream:", "#jetstream:", 1) }
-```
-
----
-
-### Incident Patch 3: `87e5bab3` (2026-12-16)
-**Commit Message**: (2.16) [FIXED] Routing: possible duplicate delivery to plain subscriptions (#9048)
-
-This could happen in the following scenario:
-- Server A and B are routed
-- A plain subscription on "foo" and a queue subscription for group "bar"
-exist on A
-- A queue subscription on "foo" group "bar" exists on B
-- A message is published on "foo" with a client connected on server A
-- The message is delivered to the plain subscription, and the remote
-queue is picked as the queue subscriber for the queue group
-- While the message is routed, the queue subscription on server B
-unregisters
-- The server B, when receiving the message on "foo" for the queue "bar"
-doesn't find a queue subscriber on that group, but finds a routed
-interest for that queue group on server A, so it resends the message to
-server A
-- Server A receives this message and delivers to both the plain
-subscriber (causing a duplicate) and the queue subscriber
-
-This fix ensures that when server A receives the resent message, it
-skips processing of plain subscribers and deal only with queue
-subscribers.
-
-Note that if a server with the fix needs to resend a message because
-local interest no longer exists, if the only other servers are from an
-
-**File**: `server/client.go` (modified, +41/-8)
-```diff
-@@ -3734,7 +3734,7 @@ func (s *subscription) importTargetSubject(subj []byte) []byte {
- }
- 
- // Create a message header for routes or leafnodes. Header and origin cluster aware.
--func (c *client) msgHeaderForRouteOrLeaf(subj, reply []byte, rt *routeTarget, acc *Account, noOrigin bool) []byte {
-+func (c *client) msgHeaderForRouteOrLeaf(subj, reply []byte, rt *routeTarget, acc *Account, noOrigin, allowSendFromRouteToRoute bool) []byte {
- 	hasHeader := c.pa.hdr > 0
- 	subclient := rt.sub.client
- 	canReceiveHeader := subclient.headers
-@@ -3782,12 +3782,32 @@ func (c *client) msgHeaderForRouteOrLeaf(subj, reply []byte, rt *routeTarget, ac
- 	mh = append(mh, ' ')
- 
- 	if len(rt.qs) > 0 {
-+		// Unless allowSendFromRouteToRoute is true, if we come from a route and are
-+		// sending to another route, it means that we are re-routing a failed delivery
-+		// to queue subscribers. Therefore we need to make sure that the remote will
-+		// skip processing of plain subscribers (otherwise it would result in duplicate
-+		// deliveries) using a special marker.
-+		// Connections that do not know about these markers should have been already
-+		// excluded by the caller, but just make sure by checking the remote's
-+		// protocol version.
-+		skipPS := !allowSendFromRouteToRoute && c.kind == ROUTER && kind == ROUTER &&
-+			subclient.opts.Protocol >= RouteProtoSkipPlainSubs
- 		if len(reply) > 0 {
--			mh = append(mh, "+ "...) // Signal that there is a reply.
-+			// Signal that there is a reply.
-+			if skipPS {
-+				mh = append(mh, "- "...)
-+			} else {
-+				mh = append(mh, "+ "...)
-+			}
- 			mh = append(mh, reply...)
- 			mh = append(mh, ' ')
- 		} else {
--			mh = append(mh, "| "...) // Only queues
-+			// Only queues names, no reply.
-+			if skipPS {
-+				mh = append(mh, "/ "...)
-+			} else {
-+				mh = append(mh, "| "...)
-+			}
- 		}
- 		mh = append(mh, rt.qs...)
- 	} else if len(reply) > 0 {
-@@ -5648,14 +5668,19 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
- 
- 	mt, traceOnly := c.isMsgTraceEnabled()
- 	importedFromService := flags&pmrMsgImportedFromService != 0
-+	allowSendFromRouteToRoute := flags&pmrAllowSendFromRouteToRoute != 0
- 
-+	// If we are told to skip processing of plain subscribers, jump to queues.
-+	if c.pa.skipPS {
-+		goto processQueues
-+	}
- 	// Loop over all normal subscriptions that match.
- 	for _, sub := range r.psubs {
- 		// Check if this is a send to a ROUTER. We now process
- 		// these after everything else.
- 		switch sub.client.kind {
- 		case ROUTER:
--			if (c.kind != ROUTER && !c.isSpokeLeafNode()) || (flags&pmrAllowSendFromRouteToRoute != 0) {
-+			if (c.kind != ROUTER && !c.isSpokeLeafNode()) || allowSendFromRouteToRoute {
- 				c.addSubToRouteTargets(sub)
- 			}
- 			continue
-@@ -5750,6 +5775,7 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
- 		}
- 	}
- 
-+processQueues:
- 	// Set these up to optionally filter based on the queue lists.
- 	// This is for messages received from routes which will have directed
- 	// guidance on which queue groups we should deliver to.
-@@ -5800,7 +5826,7 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
- 		}
- 
- 	selectQSub:
--		// We will hold onto remote or lead qsubs when we are coming from
-+		// We will hold onto route or leaf qsubs when we are coming from
- 		// a route or a leaf node just in case we can no longer do local delivery.
- 		var rsub, sub *subscription
- 		var _ql [32]*subscription
-@@ -5822,6 +5848,13 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
- 			for i := 0; i < len(qsubs); i++ {
- 				sub = qsubs[i]
- 				if dst := sub.client.kind; dst == LEAF || dst == ROUTER {
-+					// Unless we are explicitly instructed to allow a send from a route to
-+					// route, if we come from a route and about to select a route, make sure
-+					// that the selected route understands the protocol that knows how to skip
-+					// processing of plain subscribers.
-+					if !allowSendFromRouteToRoute && dst == ROUTER && sub.client.opts.Protocol < RouteProtoSkipPlainSubs {
-+						continue
-+					}
- 					if dst == LEAF && c.isIsolatedLeafDelivery(sub, leafOrigin, importedFromService) {
- 						continue
- 					}
-@@ -5874,7 +5907,7 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
- 
- 			// If we are a spoke leaf node make sure to not forward across routes.
- 			// This mimics same behavior for normal subs above.
--			if c.kind == LEAF && c.isSpokeLeafNode() && sub.client.kind == ROUTER {
-+			if src == LEAF && c.isSpokeLeafNode() && sub.client.kind == ROUTER {
- 				continue
- 			}
- 
-@@ -5959,7 +5992,7 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
- 				}
- 
- 				// Make sure deliver is set if inbound from a route.
--				if remapped && (c.kind == GATEWAY || c.kind == ROUTER || c.kind == LEAF) {
-+				if remapped && (src == GATEWAY || src == ROUTER || src == LEAF) {
- 					deliver = subj
- 				}
- 				// If we are mappi
-```
-
-**File**: `server/gateway_test.go` (modified, +228/-0)
-```diff
-@@ -8174,3 +8174,231 @@ func TestGatewayNoAccountUnsubWhileSwitchingToInterestOnlyMode(t *testing.T) {
- 	require_NotNil(t, e)
- 	checkGWInterestOnlyMode(t, sb, "A", globalAccountName)
- }
-+
-+func TestGatewaySvcImportResponseNotDroppedDueToRouteToRoutePlainSubSuppression(t *testing.T) {
-+	for _, test := range []struct {
-+		name    string
-+		s1IsOld bool
-+		s2IsOld bool
-+	}{
-+		{"all new", false, false},
-+		{"s1 is old", true, false},
-+		{"s2 is old", false, true},
-+		{"all old", true, true},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			gwconf := createConfFile(t, []byte(`
-+				server_name: GW
-+				listen: 127.0.0.1:-1
-+				accounts: {
-+					SERVICE {
-+						users [{user: "svc", password: "pwd"}]
-+						exports = [
-+							{service: "req.*"}
-+						]
-+					}
-+					REQUESTOR {
-+						users [{user: "req", password: "pwd"}]
-+						imports = [
-+							{service: {account: "SERVICE", subject: "req.echo"}, to: "request"}
-+						]
-+					}
-+				}
-+				gateway {
-+					listen: 127.0.0.1:-1
-+					name: "GW"
-+				}
-+			`))
-+			gw, gwo := RunServerWithConfig(gwconf)
-+			defer gw.Shutdown()
-+
-+			tmpl := `
-+				server_name: %s
-+				listen: 127.0.0.1:-1
-+				cluster {
-+					name: LOCAL
-+					listen: 127.0.0.1:-1
-+					%s
-+				}
-+				accounts: {
-+					SERVICE {
-+						users [{user: "svc", password: "pwd"}]
-+						exports = [
-+							{service: "req.*"}
-+						]
-+					}
-+					REQUESTOR {
-+						users [{user: "req", password: "pwd"}]
-+						imports = [
-+							{service: {account: "SERVICE", subject: "req.echo"}, to: "request"}
-+						]
-+					}
-+				}
-+				gateway {
-+					name: "LOCAL"
-+					listen: 127.0.0.1:-1
-+					gateways: [
-+						{ name: GW, url: nats://svc:pwd@127.0.0.1:%d }
-+					]
-+				}
-+			`
-+			conf := createConfFile(t, fmt.Appendf(nil, tmpl, "S1", _EMPTY_, gwo.Gateway.Port))
-+			o1 := LoadConfig(conf)
-+			if test.s1IsOld {
-+				o1.overrideProto = setServerProtoForTest(RouteProtoSkipPlainSubs - 1)
-+			}
-+			s1 := RunServer(o1)
-+			defer s1.Shutdown()
-+
-+			waitForInboundGateways(t, s1, 1, time.Second)
-+			waitForOutboundGateways(t, s1, 1, time.Second)
-+			waitForInboundGateways(t, gw, 1, time.Second)
-+			waitForOutboundGateways(t, gw, 1, time.Second)
-+
-+			routes := fmt.Sprintf("routes: [nats://127.0.0.1:%d]", o1.Cluster.Port)
-+			conf = createConfFile(t, fmt.Appendf(nil, tmpl, "S2", routes, gwo.Gateway.Port))
-+			o2 := LoadConfig(conf)
-+			if test.s2IsOld {
-+				o2.overrideProto = setServerProtoForTest(RouteProtoSkipPlainSubs - 1)
-+			}
-+			s2 := RunServer(o2)
-+			defer s2.Shutdown()
-+			checkClusterFormed(t, s1, s2)
-+			waitForInboundGateways(t, gw, 2, time.Second)
-+			waitForOutboundGateways(t, s2, 1, time.Second)
-+
-+			responder := natsConnect(t, gw.ClientURL(), nats.UserInfo("svc", "pwd"))
-+			defer responder.Close()
-+			natsSub(t, responder, "req.echo", func(m *nats.Msg) { m.Respond(m.Data) })
-+			natsFlush(t, responder)
-+
-+			checkGWInterestOnlyModeInterestOn(t, s1, "GW", "SERVICE", "req.echo")
-+			checkGWInterestOnlyModeInterestOn(t, s2, "GW", "SERVICE", "req.echo")
-+
-+			reqOnS1 := natsConnect(t, s1.ClientURL(), nats.UserInfo("req", "pwd"))
-+			defer reqOnS1.Close()
-+			qsub := natsQueueSubSync(t, reqOnS1, "my.replies", "queue")
-+			sub := natsSubSync(t, reqOnS1, "my.replies")
-+			natsFlush(t, reqOnS1)
-+			checkSubInterest(t, s2, "REQUESTOR", "my.replies", time.Second)
-+
-+			requestor := natsConnect(t, s2.ClientURL(), nats.UserInfo("req", "pwd"))
-+			defer requestor.Close()
-+			rsub := natsSubSync(t, requestor, "my.replies")
-+			// Do not flush, do not check interest. We want the case where the
-+			// reply is mapped because the subscription is recent.
-+
-+			natsPubReq(t, requestor, "request", "my.replies", []byte("hello"))
-+
-+			for i, sub := range []*nats.Subscription{rsub, sub, qsub} {
-+				resp, err := sub.NextMsg(time.Second)
-+				if err != nil {
-+					t.Logf("Failed to get message for sub[%d]", i)
-+				}
++		lc := natsConnect(t, leaf.ClientURL())
++		subjects := make([]string, numSubjs)
++		leafSubs := make([]*nats.Subscription, 0, numSubjs*2)
++		for i := range numSubjs {
++			subj := fmt.Sprintf("leaf.race.%d.%d", iter, i)
++			subjects[i] = subj
++			_, err := stay.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++				_ = m.Respond([]byte("survivor"))
++			})
++			require_NoError(t, err)
++			for range 2 {
++				sub, err := lc.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++					_ = m.Respond([]byte("leaf"))
++				})
 +				require_NoError(t, err)
-+				require_Equal(t, "hello", string(resp.Data))
++				leafSubs = append(leafSubs, sub)
++			}
++		}
++		natsFlush(t, stay)
++		natsFlush(t, lc)
++
++		// Find the newly connected leaf client on h1 that owns the subscriptions with qw == 2.
++		var hubLeaf *client
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			h1.mu.Lock()
++			for _, c := range h1.leafs {
++				if c == hubStayLeaf {
++					continue
++				}
++				c.mu.Lock()
++				sub, ok := c.subs[subjects[numSubjs-1]+" q"]
++				ready := ok && sub.qw == 2
++				c.mu.Unlock()
++				if ready {
++					hubLeaf = c
++					break
++				}
++			}
++			h1.mu.Unlock()
++			if hubLeaf == nil {
++				return fmt.Errorf("leaf subs with qw=2 not yet registered on hub")
++			}
++			return nil
++		})
++
++		checkSubInterest(t, h2, globalAccountName, subjects[numSubjs-1], 2*time.Second)
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			hubStayLeaf.mu.Lock()
++			sn := hubStayLeaf.leaf.smap[unique.Make(subjects[numSubjs-1]+" q")]
++			hubStayLeaf.mu.Unlock()
++			if sn != 3 {
++				return fmt.Errorf("expected smap count 3 before race, got %d", sn)
++			}
++			return nil
++		})
++
++		ctx, cancel := context.WithCancel(context.Background())
++		var trafficWG sync.WaitGroup
++		for w := range 2 {
++			trafficWG.Add(1)
++			go func(worker int) {
++				defer trafficWG.Done()
++				i := worker
++				for ctx.Err() == nil {
++					_ = localPub.PublishRequest(subjects[i%len(subjects)], "_INBOX.discard", []byte("req"))
++					i++
++				}
++			}(w)
++		}
++
++		for _, sub := range leafSubs {
++			_ = sub.Unsubscribe()
++		}
++		natsFlush(t, lc)
++		spokeConn.mu.Lock()
++		nc := spokeConn.nc
++		spokeConn.mu.Unlock()
++		if nc != nil {
++			_ = nc.Close()
++		}
++
++		cancel()
++		trafficWG.Wait()
++
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			hubLeaf.mu.Lock()
++			subsCleared := hubLeaf.subs == nil
++			hubLeaf.mu.Unlock()
++			if !subsCleared {
++				hubLeaf.sendRTTPing()
++				return fmt.Errorf("departing leaf still cleaning up subs")
++			}
++			return nil
++		})
++
++		acc := h1.globalAccount()
++		for _, subj := range subjects {
++			checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++				acc.mu.RLock()
++				n := acc.rm[keyRoutedSub+" "+subj+" q"]
++				ac
+```
+
+**File**: `server/routes_test.go` (modified, +140/-0)
+```diff
+@@ -6164,3 +6164,143 @@ func TestRouteSvcImportResponseNotDroppedDueToRouteToRoutePlainSubSuppression(t
+ 		})
+ 	}
+ }
++
++// https://github.com/nats-io/nats-server/issues/9006
++func TestRouteAndLeafQueueUnsubCloseRace(t *testing.T) {
++	o1 := DefaultOptions()
++	o1.Cluster.Name = "hub"
++	o1.Cluster.Host = "127.0.0.1"
++	o1.Cluster.Port = -1
++	o1.LeafNode.Host = "127.0.0.1"
++	o1.LeafNode.Port = -1
++	s1 := RunServer(o1)
++	defer s1.Shutdown()
++
++	o2 := DefaultOptions()
++	o2.Cluster.Name = "hub"
++	o2.Cluster.Host = "127.0.0.1"
++	o2.Cluster.Port = -1
++	o2.Routes = RoutesFromStr(fmt.Sprintf("nats://127.0.0.1:%d", o1.Cluster.Port))
++	s2 := RunServer(o2)
++	defer s2.Shutdown()
++
++	checkClusterFormed(t, s1, s2)
++
++	leaf, _ := runSolicitLeafServer(o1)
++	defer leaf.Shutdown()
++	checkLeafNodeConnected(t, leaf)
++
++	localReq := natsConnect(t, s1.ClientURL())
++	defer localReq.Close()
++	peerReq := natsConnect(t, s2.ClientURL())
++	defer peerReq.Close()
++	leafReq := natsConnect(t, leaf.ClientURL())
++	defer leafReq.Close()
++
++	const (
++		numSubjs = 40
++		iters    = 30
++	)
++
++	for _, mode := range []string{"unsub_then_close", "drain_then_close", "autounsub_then_close"} {
++		t.Run(mode, func(t *testing.T) {
++			for iter := range iters {
++				old := natsConnect(t, s1.ClientURL())
++				stay := natsConnect(t, s1.ClientURL())
++
++				oldCID, err := old.GetClientID()
++				require_NoError(t, err)
++
++				subjects := make([]string, numSubjs)
++				oldSubs := make([]*nats.Subscription, numSubjs)
++				for i := range numSubjs {
++					subj := fmt.Sprintf("rpc.%s.%d.%d", mode, iter, i)
++					subjects[i] = subj
++					oldSubs[i], err = old.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++						_ = m.Respond([]byte("old"))
++					})
++					require_NoError(t, err)
++					_, err = stay.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++						_ = m.Respond([]byte("survivor"))
++					})
++					require_NoError(t, err)
++				}
++				natsFlush(t, old)
++				natsFlush(t, stay)
++
++				checkFor(t, 2*time.Second, 2*time.Millisecond, func() error {
++					for _, idx := range []int{0, numSubjs - 1} {
++						if _, err := peerReq.Request(subjects[idx], nil, 100*time.Millisecond); err != nil {
++							return err
++						}
++						if _, err := leafReq.Request(subjects[idx], nil, 100*time.Millisecond); err != nil {
++							return err
++						}
++					}
++					return nil
++				})
++
++				ctx, cancel := context.WithCancel(context.Background())
++				var trafficWG sync.WaitGroup
++				for w := range 2 {
++					trafficWG.Add(1)
++					go func(worker int) {
++						defer trafficWG.Done()
++						i := worker
++						for ctx.Err() == nil {
++							subj := subjects[i%len(subjects)]
++							i++
++							_ = localReq.PublishRequest(subj, "_INBOX.discard", []byte("req"))
++						}
++					}(w)
++				}
++
++				for _, sub := range oldSubs {
++					switch mode {
++					case "drain_then_close":
++						_ = sub.Drain()
++					case "autounsub_then_close":
++						_ = sub.AutoUnsubscribe(1)
++					default:
++						_ = sub.Unsubscribe()
++					}
++				}
++				old.Close()
++
++				cancel()
++				trafficWG.Wait()
++
++				checkFor(t, 2*time.Second, 2*time.Millisecond, func() error {
++					if c := s1.getClient(oldCID); c != nil {
++						c.sendRTTPing()
++						return fmt.Errorf("client %d still registered", oldCID)
++					}
++					return nil
++				})
++
++				acc := s1.globalAccount()
++				for _, subj := range subjects {
++					checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++						acc.mu.RLock()
++						n := acc.rm[keyRoutedSub+" "+subj+" q"]
++						acc.mu.RUnlock()
++						if n != 1 {
++							return fmt.Errorf("expected route map count 1 for %q, got %d", subj, n)
++						}
++						return nil
++					})
++
++					msg, err := peerReq.Request(subj, nil, time.Second)
++					require_NoError(t, err)
++					require_Equal(t, string(msg.Data), "survivor")
++
++					msg, err = leafReq.Request(subj, nil, time.Second)
++					require_NoError(t, err)
++					require_Equal(t, string(msg.Data), "survivor")
++				}
++
++				stay.Close()
 +			}
 +		})
 +	}
 +}
-+
-+func TestGatewayResponseNotDroppedDueToRouteToRoutePlainSubSuppression(t *testing.T) {
-+	for _, test := range []struct {
-+		name    string
-+		s1IsOld bool
-+		s2IsOld bool
-+	}{
-+		{"all new", false, false},
-+		{"s1 is old", true, false},
-+		{"s2 is old", false, true},
-+		{"all old", true, true},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			gwconf := createConfFile(t, []byte(`
-+				server_name: GW
-+				listen: 127.0.0.1:-1
-+				gateway {
-+					listen: 127.0.0.1:-1
-+					name: "GW"
-+				}
-+			`))
-+			gw, gwo := RunServerWithConfig(gwconf)
-+			defer gw.Shutdown()
-+
-+			tmpl := `
-+				server_name: %s
-+				listen: 127.0.0.1:-1
-+				cluster {
-+					name: LOCAL
-+					listen: 127.0.0.1:-1
-+					%s
-+				}
-+				gateway {
-+					name: "LOCAL"
-+					listen: 127.0.0.1:-1
-+					gateways: [
-+						{ name: GW, url: nats://127.0.0.1:%d }
-+					]
-+				}
-+			`
-+			conf := createConfFile(t, fmt.Appendf(nil, tmpl, "S1", _EMPTY_, gwo.Gateway.Port))
-+			o1 := LoadConfig(conf)
-+			if test.s1IsOld {
-+				o1.overrideProt
 ```
 
-**File**: `server/norace_2_test.go` (modified, +169/-0)
-```diff
-@@ -4066,3 +4066,172 @@ func TestNoRaceNoDroppedMsgOnSubCloseForRouteOrLeafDelivery(t *testing.T) {
- 	check(&qs2Count)
- 	check(&qs3Count)
- }
-+
-+func TestNoRaceNoDuplicateForPlainSubDueToFailedRoutedDeliveryToQSub(t *testing.T) {
-+	tmpl := `
-+		listen: "127.0.0.1:-1"
-+		server_name: "%s"
-+		cluster {
-+			name: "local"
-+			listen: "127.0.0.1:-1"
-+			%s
-+		}
-+	`
-+	for _, test := range []struct {
-+		name      string
-+		oldServer bool
-+	}{
-+		{"same protocol", false},
-+		{"different protocol", true},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			for _, msgsType := range []struct {
-+				name    string
-+				headers bool
-+			}{
-+				{"no headers", false},
-+				{"with headers", true},
-+			} {
-+				t.Run(msgsType.name, func(t *testing.T) {
-+					conf1 := createConfFile(t, fmt.Appendf(nil, tmpl, "A", _EMPTY_))
-+					o1 := LoadConfig(conf1)
-+					if test.oldServer {
-+						o1.overrideProto = setServerProtoForTest(RouteProtoSkipPlainSubs - 1)
-+					}
-+					s1 := RunServer(o1)
-+					defer s1.Shutdown()
-+
-+					conf2 := createConfFile(t, fmt.Appendf(nil, tmpl, "B",
-+						fmt.Sprintf(`routes: ["nats://127.0.0.1:%d"]`, o1.Cluster.Port)))
-+					s2, _ := RunServerWithConfig(conf2)
-+					defer s2.Shutdown()
-+
-+					checkClusterFormed(t, s1, s2)
-+					nc2 := natsConnect(t, s2.ClientURL())
-+					defer nc2.Close()
-+
-+					var recvdLast atomic.Int32
-+					keepTab := func(m *nats.Msg, count *atomic.Int64) {
-+						if m.Subject == "foo.last" {
-+							recvdLast.Add(1)
-+						} else {
-+							count.Add(1)
-+						}
-+					}
-+
-+					var q2SubCount atomic.Int64
-+					qs2 := natsQueueSub(t, nc2, "foo.>", "queue2", func(m *nats.Msg) {
-+						keepTab(m, &q2SubCount)
-+					})
-+					qs2.SetPendingLimits(-1, -1)
-+					natsSubSync(t, nc2, "s2.interest.check")
-+					natsFlush(t, nc2)
-+
-+					checkSubInterest(t, s1, globalAccountName, "s2.interest.check", time.Second)
-+
-+					nc1 := natsConnect(t, s1.ClientURL())
-+					defer nc1.Close()
-+
-+					var q1SubCount atomic.Int64
-+					qs1 := natsQueueSub(t, nc1, "foo.>", "queue1", func(m *nats.Msg) {
-+						keepTab(m, &q1SubCount)
-+					})
-+					qs1.SetPendingLimits(-1, -1)
-+					var q3SubCount atomic.Int64
-+					qs3 := natsQueueSub(t, nc1, "foo.>", "queue3", func(m *nats.Msg) {
-+						keepTab(m, &q3SubCount)
-+					})
-+					qs3.SetPendingLimits(-1, -1)
-+					var plainSubCount atomic.Int64
-+					ps := natsSub(t, nc1, "foo.>", func(m *nats.Msg) {
-+						keepTab(m, &plainSubCount)
-+					})
-+					ps.SetPendingLimits(-1, -1)
-+					natsSubSync(t, nc1, "s1.interest.check")
-+					natsFlush(t, nc1)
-+
-+					checkSubInterest(t, s2, globalAccountName, "s1.interest.check", time.Second)
-+
-+					wg := sync.WaitGroup{}
-+					wg.Add(1)
-+					done := make(chan struct{})
-+					go func() {
-+						defer wg.Done()
-+						for {
-+							select {
-+							case <-done:
-+								nc2.Flush()
-+								return
-+							default:
-+								qs := natsQueueSub(t, nc2, "foo.>", "queue1", func(_ *nats.Msg) {
-+									q1SubCount.Add(1)
-+								})
-+								qs.Drain()
-+							}
-+						}
-+					}()
-+
-+					var payload = []byte("hello")
-+					var total = 10000
-+
-+					for i := 1; i <= total; i++ {
-+						msg := nats.NewMsg(fmt.Sprintf("foo.%d", i))
-+						msg.Data = payload
-+						if msgsType.headers {
-+							msg.Header.Set("SomeHeader", "SomeValue")
-+						}
-+						err := nc1.PublishMsg(msg)
-+						require_NoError(t, err)
-+						natsFlush(t, nc1)
-+						// Message count received by plain sub should never be greater than "i"
-+						if n := int(plainSubCount.Load()); n > i {
-+							total = i
-+							break
-+						}
-+					}
-+
-+					// Stop creation of queue subs on server B.
-+					close(done)
-+					wg.Wait()
-+
-+					// We want to make sure that the remote queue subscriber is fully
-+					// unregistered from S1 before checking the counts.
-+					acc := s1.globalAccount()
-+					checkFor(t, time.Second, 15*time.Millisecond, func() error {
-+						r := acc.sl.Match("foo.1")
-+						for _, qsubs := range r.qsubs {
-+							if string(qsubs[0].queue) == "queue1" && len(qsubs) > 1 {
-+								return errors.New("remote queue still registered")
-+							}
-+						}
-+						return nil
-+					})
-+
-+					natsPub(t, nc1, "foo.last", []byte("last"))
-+					checkFor(t, time.Second, 15*time.Millisecond, func() error {
-+						if n := int(recvdLast.Load()); n != 4 {
-+							return fmt.Errorf("Only %v out of 4 subscriptions have received the last message", n)
-+						}
-+						return nil
-+					})
-+
-+					checkCount := func(count *atomic.Int64) {
-+						t.Helper()
-+						require_Equal(t, int(count.Load()), total)
-+					}
-+					checkCount(&plainSubCount)
-+					checkCount(&q2SubCount)
-+					checkCount(&q3SubCount)
-+					// For q1SubCount, it is possible that we don't get the exact total
-+					// because when a message was assigned to the queue sub on server B
-+					// our test may have called Drain() after the server "picked" the
-+					// queue subscription but before it was enqueued to the connection.
-+					// So just make sure that we get at least 1/2 of the total and that
+---
 
-```
+### Incident Patch 2: `fe4df977` (2026-12-09)
+**Commit Message**: [FIXED] Prevent double interest removal when UNSUB races with connection close
 
-**File**: `server/parser.go` (modified, +2/-1)
+Signed-off-by: Shishir Dommeti <[REDACTED_EMAIL]>
+
+**File**: `server/client.go` (modified, +23/-18)
 ```diff
-@@ -55,6 +55,7 @@ type pubArg struct {
- 	delivered bool // Only used for service imports
- 	jsReply   bool // Only used for service imports, the original reply was a JetStream subject
- 	respGrant bool // Only used for service imports, only allowed as a response by allow_responses
-+	skipPS    bool // Skip delivery to plain subscribers
+@@ -3575,17 +3575,22 @@ func queueMatches(queue string, qsubs [][]*subscription) bool {
+ 	return false
  }
  
- // Parser constants
-@@ -545,7 +546,7 @@ func (c *client) parse(buf []byte) error {
- 			c.pa.arg, c.pa.pacache, c.pa.origin, c.pa.account, c.pa.subject, c.pa.mapped = nil, nil, nil, nil, nil, nil
- 			c.pa.reply, c.pa.hdr, c.pa.size, c.pa.szb, c.pa.hdb, c.pa.queues = nil, -1, 0, nil, nil, nil
- 			c.pa.trace = nil
--			c.pa.delivered, c.pa.jsReply, c.pa.respGrant = false, false, false
-+			c.pa.delivered, c.pa.jsReply, c.pa.respGrant, c.pa.skipPS = false, false, false, false
- 			lmsg = false
- 		case OP_A:
- 			switch b {
-```
-
-**File**: `server/route.go` (modified, +13/-1)
-```diff
-@@ -231,7 +231,7 @@ func (c *client) processRoutedOriginClusterMsgArgs(arg []byte) error {
- 		c.pa.szb = args[5]
- 		c.pa.size = parseSize(args[5])
- 	default:
--		// args[2] is our reply indicator. Should be + or | normally.
-+		// args[3] is our reply indicator. Should be + or | normally.
- 		if len(args[3]) != 1 {
- 			return fmt.Errorf("processRoutedOriginClusterMsgArgs Bad or Missing Reply Indicator: '%s'", args[3])
- 		}
-@@ -240,6 +240,10 @@ func (c *client) processRoutedOriginClusterMsgArgs(arg []byte) error {
- 			c.pa.reply = args[4]
- 		case '|':
- 			c.pa.reply = nil
-+		case '-':
-+			c.pa.reply, c.pa.skipPS = args[4], true
-+		case '/':
-+			c.pa.reply, c.pa.skipPS = nil, true
- 		default:
- 			return fmt.Errorf("processRoutedOriginClusterMsgArgs Bad or Missing Reply Indicator: '%s'", args[3])
- 		}
-@@ -339,6 +343,10 @@ func (c *client) processRoutedHeaderMsgArgs(arg []byte) error {
- 			c.pa.reply = args[3]
- 		case '|':
- 			c.pa.reply = nil
-+		case '-':
-+			c.pa.reply, c.pa.skipPS = args[3], true
-+		case '/':
-+			c.pa.reply, c.pa.skipPS = nil, true
- 		default:
- 			return fmt.Errorf("processRoutedHeaderMsgArgs Bad or Missing Reply Indicator: '%s'", args[2])
- 		}
-@@ -433,6 +441,10 @@ func (c *client) processRoutedMsgArgs(arg []byte) error {
- 			c.pa.reply = args[3]
- 		case '|':
- 			c.pa.reply = nil
-+		case '-':
-+			c.pa.reply, c.pa.skipPS = args[3], true
-+		case '/':
-+			c.pa.reply, c.pa.skipPS = nil, true
- 		default:
- 			return fmt.Errorf("processRoutedMsgArgs Bad or Missing Reply Indicator: '%s'", args[2])
- 		}
-```
-
-**File**: `server/routes_test.go` (modified, +108/-27)
-```diff
-@@ -3596,16 +3596,21 @@ func TestRouteParseOriginClusterMsgArgs(t *testing.T) {
- 		pacache string
- 		reply   string
- 		queues  [][]byte
-+		skipPS  bool
- 	}{
--		{true, "ORIGIN foo 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, nil},
--		{true, "ORIGIN foo bar 12 345\r\n", "MY_ACCOUNT foo", "bar", nil},
--		{true, "ORIGIN foo + bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}},
--		{true, "ORIGIN foo | queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}},
--
--		{false, "ORIGIN MY_ACCOUNT foo 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, nil},
--		{false, "ORIGIN MY_ACCOUNT foo bar 12 345\r\n", "MY_ACCOUNT foo", "bar", nil},
--		{false, "ORIGIN MY_ACCOUNT foo + bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}},
--		{false, "ORIGIN MY_ACCOUNT foo | queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}},
-+		{true, "ORIGIN foo 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, nil, false},
-+		{true, "ORIGIN foo bar 12 345\r\n", "MY_ACCOUNT foo", "bar", nil, false},
-+		{true, "ORIGIN foo + bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}, false},
-+		{true, "ORIGIN foo - bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}, true},
-+		{true, "ORIGIN foo | queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}, false},
-+		{true, "ORIGIN foo / queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}, true},
-+
-+		{false, "ORIGIN MY_ACCOUNT foo 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, nil, false},
-+		{false, "ORIGIN MY_ACCOUNT foo bar 12 345\r\n", "MY_ACCOUNT foo", "bar", nil, false},
-+		{false, "ORIGIN MY_ACCOUNT foo + bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}, false},
-+		{false, "ORIGIN MY_ACCOUNT foo - bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}, true},
-+		{false, "ORIGIN MY_ACCOUNT foo | queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}, false},
-+		{false, "ORIGIN MY_ACCOUNT foo / queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}, true},
- 	} {
- 		t.Run(test.args, func(t *testing.T) {
- 			c := &client{kind: ROUTER, route: &route{}}
-@@ -3615,27 +3620,16 @@ func TestRouteParseOriginClusterMsgArgs(t *testing.T) {
- 			if err := c.processRoutedOriginClusterMsgArgs([]byte(test.args)); err != nil {
- 				t.Fatalf("Error processing: %v", err)
- 			}
--			if string(c.pa.origin) != "ORIGIN" {
--				t.Fatalf("Invalid origin: %q", c.pa.origin)
--			}
--			if string(c.pa.account) != "MY_ACCOUNT" {
--				t.Fatalf("Invalid account: %q", c.pa.account)
--			}
--			if string(c.pa.subject) != "foo" {
--				t.Fatalf("Invalid subject: %q", c.pa.subject)
--			}
--			if string(c.pa.reply) != test.reply {
--				t.Fatalf("Invalid reply: %q", c.pa.reply)
--			}
-+			require_Equal(t, string(c.pa.origin), "ORIGIN")
-+			require_Equal(t, string(c.pa.account), "MY_ACCOUNT")
-+			require_Equal(t, string(c.pa.subject), "foo")
-+			require_Equal(t, string(c.pa.reply), test.reply)
- 			if !reflect.DeepEqual(c.pa.queues, test.queues) {
- 				t.Fatalf("Invalid queues: %v", c.pa.queues)
- 			}
--			if c.pa.hdr != 12 {
--				t.Fatalf("Invalid header size: %v", c.pa.hdr)
--			}
--			if c.pa.size != 345 {
--				t.Fatalf("Invalid size: %v", c.pa.size)
--			}
-+			require_Equal(t, c.pa.hdr, 12)
-+			require_Equal(t, c.pa.size, 345)
-+			require_Equal(t, c.pa.skipPS, test.skipPS)
- 		})
+-// Low level unsubscribe for a given client.
+-func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) {
++// Low level unsubscribe for a given client. Returns true if this call
++// unsubscribed the subscription.
++func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) bool {
+ 	if s := c.srv; s != nil && s.isShuttingDown() {
+-		return
++		return false
  	}
+ 
+ 	c.mu.Lock()
++	if remove && sub.isClosed() {
++		c.mu.Unlock()
++		return false
++	}
+ 	if !force && sub.max > 0 && sub.nm < sub.max {
+ 		c.Debugf("Deferring actual UNSUB(%s): %d max, %d received", sub.subject, sub.max, sub.nm)
+ 		c.mu.Unlock()
+-		return
++		return false
+ 	}
+ 
+ 	if c.trace {
+@@ -3634,6 +3639,7 @@ func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool
+ 	if acc != nil && !isServiceReply(sub.subject) && !isJSAckSubject(sub.subject) && !hasGWRoutedReplyPrefix(sub.subject) {
+ 		acc.checkForReverseEntry(string(sub.subject), nil, true)
+ 	}
++	return true
  }
-@@ -6083,3 +6077,90 @@ func TestRouteCompressionReconnectAfterWriteError(t *testing.T) {
+ 
+ func (c *client) processUnsub(arg []byte) error {
+@@ -3665,7 +3671,7 @@ func (c *client) processUnsub(arg []byte) error {
+ 	var acc *Account
+ 
+ 	updateGWs := false
+-	if sub, ok = c.subs[string(sid)]; ok {
++	if sub, ok = c.subs[string(sid)]; ok && !sub.isClosed() {
+ 		acc = c.acc
+ 		if max > 0 && max > sub.nm {
+ 			sub.max = max
+@@ -3674,17 +3680,16 @@ func (c *client) processUnsub(arg []byte) error {
+ 			sub.max = 0
+ 			unsub = true
+ 		}
+-		updateGWs = srv.gateway.enabled
++		updateGWs = srv != nil && srv.gateway.enabled
+ 	}
+ 	c.mu.Unlock()
+ 
+ 	if c.opts.Verbose {
+ 		c.sendOK()
+ 	}
+ 
+-	if unsub {
+-		c.unsubscribe(acc, sub, false, true)
+-		if acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
++	if unsub && c.unsubscribe(acc, sub, false, true) {
++		if srv != nil && acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
+ 			srv.updateRouteSubscriptionMap(acc, sub, -1)
+ 			if updateGWs {
+ 				srv.gatewayUpdateSubInterest(acc.Name, sub, -1)
+@@ -4047,19 +4052,19 @@ func (c *client) deliverMsg(prodIsMQTT bool, sub *subscription, acc *Account, su
+ 			// unsubscribe and drop message on the floor.
+ 			if sub.nm == sub.max {
+ 				client.Debugf("Auto-unsubscribe limit of %d reached for sid '%s'", sub.max, sub.sid)
+-				// Due to defer, reverse the code order so that execution
+-				// is consistent with other cases where we unsubscribe.
+-				if shouldForward {
+-					defer srv.updateRemoteSubscription(client.acc, sub, -1)
+-				}
+-				defer client.unsubscribe(client.acc, sub, true, true)
++				acc := client.acc
++				defer func() {
++					if client.unsubscribe(acc, sub, true, true) && shouldForward {
++						srv.updateRemoteSubscription(acc, sub, -1)
++					}
++				}()
+ 			} else if sub.nm > sub.max {
+ 				client.Debugf("Auto-unsubscribe limit [%d] exceeded", sub.max)
+ 				mt.addEgressEvent(client, sub, errMsgTraceAutoSubExceeded)
++				acc := client.acc
+ 				client.mu.Unlock()
+-				client.unsubscribe(client.acc, sub, true, true)
+-				if shouldForward {
+-					srv.updateRemoteSubscription(client.acc, sub, -1)
++				if client.unsubscribe(acc, sub, true, true) && shouldForward {
++					srv.updateRemoteSubscription(acc, sub, -1)
+ 				}
+ 				return false
+ 			}
+```
+
+**File**: `server/leafnode.go` (modified, +11/-10)
+```diff
+@@ -3325,7 +3325,7 @@ func (c *client) processLeafUnsub(arg []byte) error {
+ 	// We store local subs by account and subject and optionally queue name.
+ 	// LS- will have the arg exactly as the key.
+ 	sub, ok := c.subs[string(arg)]
+-	if !ok {
++	if !ok || sub.isClosed() {
+ 		// If not found, don't try to update routes/gws/leaf nodes.
+ 		c.mu.Unlock()
+ 		return nil
+@@ -3336,17 +3336,18 @@ func (c *client) processLeafUnsub(arg []byte) error {
+ 	}
+ 	c.mu.Unlock()
+ 
+-	c.unsubscribe(acc, sub, true, true)
+-	if !spoke {
+-		// If we are routing subtract from the route map for the associated account.
+-		srv.updateRouteSubscriptionMap(acc, sub, -delta)
+-		// Gateways
+-		if srv.gateway.enabled {
+-			srv.gatewayUpdateSubInterest(acc.Name, sub, -delta)
++	if c.unsubscribe(acc, sub, true, true) {
++		if !spoke {
++			// If we are routing subtract from the route map for the associated account.
++			srv.updateRouteSubscriptionMap(acc, sub, -delta)
++			// Gateways
++			if srv.gateway.enabled {
++				srv.gatewayUpdateSubInterest(acc.Name, sub, -delta)
++			}
+ 		}
++		// Now check on leafnode updates for other leaf nodes.
++		acc.updateLeafNodes(sub, -delta)
+ 	}
+-	// Now check on leafnode updates for other leaf nodes.
+-	acc.updateLeafNodes(sub, -delta)
+ 	return nil
+ }
+ 
+```
+
+**File**: `server/leafnode_test.go` (modified, +205/-0)
+```diff
+@@ -34,6 +34,7 @@ import (
+ 	"sync/atomic"
+ 	"testing"
+ 	"time"
++	"unique"
+ 
+ 	"github.com/nats-io/nkeys"
+ 
+@@ -15555,3 +15556,207 @@ func (c *failFirstWriteConn) Write(b []byte) (int, error) {
+ 	}
+ 	return c.Conn.Write(b)
+ }
++
++// https://github.com/nats-io/nats-server/issues/9006
++func TestLeafNodeUnsubCloseRace(t *testing.T) {
++	o1 := DefaultOptions()
++	o1.Cluster.Name = "hub"
++	o1.Cluster.Host = "127.0.0.1"
++	o1.Cluster.Port = -1
++	o1.LeafNode.Host = "127.0.0.1"
++	o1.LeafNode.Port = -1
++	h1 := RunServer(o1)
++	defer h1.Shutdown()
++
++	o2 := DefaultOptions()
++	o2.Cluster.Name = "hub"
++	o2.Cluster.Host = "127.0.0.1"
++	o2.Cluster.Port = -1
++	o2.Routes = RoutesFromStr(fmt.Sprintf("nats://127.0.0.1:%d", o1.Cluster.Port))
++	h2 := RunServer(o2)
++	defer h2.Shutdown()
++
++	checkClusterFormed(t, h1, h2)
++
++	stayLeaf, _ := runSolicitLeafServer(o1)
++	defer stayLeaf.Shutdown()
++	checkLeafNodeConnected(t, stayLeaf)
++
++	// Grab the stayLeaf connection on h1 so we can verify its smap count directly.
++	var hubStayLeaf *client
++	checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++		h1.mu.Lock()
++		for _, c := range h1.leafs {
++			c.mu.Lock()
++			ready := c.leaf.smap != nil
++			c.mu.Unlock()
++			if ready {
++				hubStayLeaf = c
++				break
++			}
++		}
++		h1.mu.Unlock()
++		if hubStayLeaf == nil {
++			return fmt.Errorf("stayLeaf not yet registered on hub")
++		}
++		return nil
++	})
++
++	localPub := natsConnect(t, h1.ClientURL())
++	defer localPub.Close()
++	peerReq := natsConnect(t, h2.ClientURL())
++	defer peerReq.Close()
++	leafReq := natsConnect(t, stayLeaf.ClientURL())
++	defer leafReq.Close()
++
++	const numSubjs = 20
++
++	for iter := range 15 {
++		stay := natsConnect(t, h1.ClientURL())
++
++		u, err := url.Parse(fmt.Sprintf("nats-leaf://%s:%d", o1.LeafNode.Host, o1.LeafNode.Port))
++		require_NoError(t, err)
++		lo := DefaultOptions()
++		lo.Port = -1
++		lo.LeafNode.ReconnectInterval = 5 * time.Second
++		lo.LeafNode.Remotes = []*RemoteLeafOpts{{URLs: []*url.URL{u}}}
++		leaf := RunServer(lo)
++		checkLeafNodeConnected(t, leaf)
++
++		// Grab the spoke's outbound leaf connection to close its socket right after LS-.
++		var spokeConn *client
++		leaf.mu.Lock()
++		for _, c := range leaf.leafs {
++			spokeConn = c
++			break
++		}
++		leaf.mu.Unlock()
++		require_NotNil(t, spokeConn)
++
++		lc := natsConnect(t, leaf.ClientURL())
++		subjects := make([]string, numSubjs)
++		leafSubs := make([]*nats.Subscription, 0, numSubjs*2)
++		for i := range numSubjs {
++			subj := fmt.Sprintf("leaf.race.%d.%d", iter, i)
++			subjects[i] = subj
++			_, err := stay.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++				_ = m.Respond([]byte("survivor"))
++			})
++			require_NoError(t, err)
++			for range 2 {
++				sub, err := lc.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++					_ = m.Respond([]byte("leaf"))
++				})
++				require_NoError(t, err)
++				leafSubs = append(leafSubs, sub)
++			}
++		}
++		natsFlush(t, stay)
++		natsFlush(t, lc)
++
++		// Find the newly connected leaf client on h1 that owns the subscriptions with qw == 2.
++		var hubLeaf *client
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			h1.mu.Lock()
++			for _, c := range h1.leafs {
++				if c == hubStayLeaf {
++					continue
++				}
++				c.mu.Lock()
++				sub, ok := c.subs[subjects[numSubjs-1]+" q"]
++				ready := ok && sub.qw == 2
++				c.mu.Unlock()
++				if ready {
++					hubLeaf = c
++					break
++				}
++			}
++			h1.mu.Unlock()
++			if hubLeaf == nil {
++				return fmt.Errorf("leaf subs with qw=2 not yet registered on hub")
++			}
++			return nil
++		})
++
++		checkSubInterest(t, h2, globalAccountName, subjects[numSubjs-1], 2*time.Second)
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			hubStayLeaf.mu.Lock()
++			sn := hubStayLeaf.leaf.smap[unique.Make(subjects[numSubjs-1]+" q")]
++			hubStayLeaf.mu.Unlock()
++			if sn != 3 {
++				return fmt.Errorf("expected smap count 3 before race, got %d", sn)
++			}
++			return nil
++		})
++
++		ctx, cancel := context.WithCancel(context.Background())
++		var trafficWG sync.WaitGroup
++		for w := range 2 {
++			trafficWG.Add(1)
++			go func(worker int) {
++				defer trafficWG.Done()
++				i := worker
++				for ctx.Err() == nil {
++					_ = localPub.PublishRequest(subjects[i%len(subjects)], "_INBOX.discard", []byte("req"))
++					i++
++				}
++			}(w)
++		}
++
++		for _, sub := range leafSubs {
++			_ = sub.Unsubscribe()
++		}
++		natsFlush(t, lc)
++		spokeConn.mu.Lock()
++		nc := spokeConn.nc
++		spokeConn.mu.Unlock()
++		if nc != nil {
++			_ = nc.Close()
++		}
++
++		cancel()
++		trafficWG.Wait()
++
++		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++			hubLeaf.mu.Lock()
++			subsCleared := hubLeaf.subs == nil
++			hubLeaf.mu.Unlock()
++			if !subsCleared {
++				hubLeaf.sendRTTPing()
++				return fmt.Errorf("departing leaf still cleaning up subs")
++			}
++			return nil
++		})
++
++		acc := h1.globalAccount()
++		for _, subj := range subjects {
++			checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++				acc.mu.RLock()
++				n := acc.rm[keyRoutedSub+" "+subj+" q"]
++				ac
+```
+
+**File**: `server/routes_test.go` (modified, +140/-0)
+```diff
+@@ -6164,3 +6164,143 @@ func TestRouteSvcImportResponseNotDroppedDueToRouteToRoutePlainSubSuppression(t
  		})
  	}
  }
 +
-+func TestRouteSvcImportResponseNotDroppedDueToRouteToRoutePlainSubSuppression(t *testing.T) {
-+	tmpl := `
-+		server_name: %s
-+		listen: 127.0.0.1:-1
-+		cluster {
-+			name: local
-+			listen: 127.0.0.1:-1
-+			%s
-+		}
-+		accounts: {
-+			SERVICE {
-+				users [{user: "svc", password: "pwd"}]
-+				exports = [
-+					{service: "req.*"}
-+				]
-+			}
-+			REQUESTOR {
-+				users [{user: "req", password: "pwd"}]
-+				imports = [
-+					{service: {account: "SERVICE", subject: "req.echo"}, to: "request"}
-+				]
-+			}
-+		}
-+	`
-+	for _, test := range []struct {
-+		name    string
-+		s1IsOld bool
-+		s2IsOld bool
-+	}{
-+		{"all new", false, false},
-+		{"s1 is old", true, false},
-+		{"s2 is old", false, true},
-+		{"all old", true, true},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			conf := createConfFile(t, fmt.Appendf(nil, tmpl, "S1", _EMPTY_))
-+			o1 := LoadConfig(conf)
-+			if test.s1IsOld {
-+				o1.overrideProto = setServerProtoForTest(RouteProtoSkipPlainSubs - 1)
-+			}
-+			s1 := RunServer(o1)
-+			defer s1.Shutdown()
++// https://github.com/nats-io/nats-server/issues/9006
++func TestRouteAndLeafQueueUnsubCloseRace(t *testing.T) {
++	o1 := DefaultOptions()
++	o1.Cluster.Name = "hub"
++	o1.Cluster.Host = "127.0.0.1"
++	o1.Cluster.Port = -1
++	o1.LeafNode.Host = "127.0.0.1"
++	o1.LeafNode.Port = -1
++	s1 := RunServer(o1)
++	defer s1.Shutdown()
 +
-+			routes := fmt.Sprintf("routes: [nats://127.0.0.1:%d]", o1.Cluster.Port)
-+			conf = createConfFile(t, fmt.Appendf(nil, tmpl, "S2", routes)
-```
-
-**File**: `server/server.go` (modified, +5/-1)
-```diff
-@@ -77,14 +77,18 @@ const (
- 	RouteProtoV2
- 	// MsgTraceProto indicates that this server understands distributed message tracing.
- 	MsgTraceProto
-+	// RouteProtoSkipPlainSubs signals that the (route) connection knows how to
-+	// handle an incoming message protocol with marker indicating that the server
-+	// must skip processing of the plain subscribers.
-+	RouteProtoSkipPlainSubs
- )
- 
- // Will return the latest server-to-server protocol versions, unless the
- // option to override it is set.
- func (s *Server) getServerProto() int {
- 	opts := s.getOpts()
- 	// Initialize with the latest protocol version.
--	proto := MsgTraceProto
-+	proto := RouteProtoSkipPlainSubs
- 	// For tests, we want to be able to make this server behave
- 	// as an older server so check this option to see if we should override.
- 	if opts.overrideProto < 0 {
++	o2 := DefaultOptions()
++	o2.Cluster.Name = "hub"
++	o2.Cluster.Host = "127.0.0.1"
++	o2.Cluster.Port = -1
++	o2.Routes = RoutesFromStr(fmt.Sprintf("nats://127.0.0.1:%d", o1.Cluster.Port))
++	s2 := RunServer(o2)
++	defer s2.Shutdown()
++
++	checkClusterFormed(t, s1, s2)
++
++	leaf, _ := runSolicitLeafServer(o1)
++	defer leaf.Shutdown()
++	checkLeafNodeConnected(t, leaf)
++
++	localReq := natsConnect(t, s1.ClientURL())
++	defer localReq.Close()
++	peerReq := natsConnect(t, s2.ClientURL())
++	defer peerReq.Close()
++	leafReq := natsConnect(t, leaf.ClientURL())
++	defer leafReq.Close()
++
++	const (
++		numSubjs = 40
++		iters    = 30
++	)
++
++	for _, mode := range []string{"unsub_then_close", "drain_then_close", "autounsub_then_close"} {
++		t.Run(mode, func(t *testing.T) {
++			for iter := range iters {
++				old := natsConnect(t, s1.ClientURL())
++				stay := natsConnect(t, s1.ClientURL())
++
++				oldCID, err := old.GetClientID()
++				require_NoError(t, err)
++
++				subjects := make([]string, numSubjs)
++				oldSubs := make([]*nats.Subscription, numSubjs)
++				for i := range numSubjs {
++					subj := fmt.Sprintf("rpc.%s.%d.%d", mode, iter, i)
++					subjects[i] = subj
++					oldSubs[i], err = old.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++						_ = m.Respond([]byte("old"))
++					})
++					require_NoError(t, err)
++					_, err = stay.QueueSubscribe(subj, "q", func(m *nats.Msg) {
++						_ = m.Respond([]byte("survivor"))
++					})
++					require_NoError(t, err)
++				}
++				natsFlush(t, old)
++				natsFlush(t, stay)
++
++				checkFor(t, 2*time.Second, 2*time.Millisecond, func() error {
++					for _, idx := range []int{0, numSubjs - 1} {
++						if _, err := peerReq.Request(subjects[idx], nil, 100*time.Millisecond); err != nil {
++							return err
++						}
++						if _, err := leafReq.Request(subjects[idx], nil, 100*time.Millisecond); err != nil {
++							return err
++						}
++					}
++					return nil
++				})
++
++				ctx, cancel := context.WithCancel(context.Background())
++				var trafficWG sync.WaitGroup
++				for w := range 2 {
++					trafficWG.Add(1)
++					go func(worker int) {
++						defer trafficWG.Done()
++						i := worker
++						for ctx.Err() == nil {
++							subj := subjects[i%len(subjects)]
++							i++
++							_ = localReq.PublishRequest(subj, "_INBOX.discard", []byte("req"))
++						}
++					}(w)
++				}
++
++				for _, sub := range oldSubs {
++					switch mode {
++					case "drain_then_close":
++						_ = sub.Drain()
++					case "autounsub_then_close":
++						_ = sub.AutoUnsubscribe(1)
++					default:
++						_ = sub.Unsubscribe()
++					}
++				}
++				old.Close()
++
++				cancel()
++				trafficWG.Wait()
++
++				checkFor(t, 2*time.Second, 2*time.Millisecond, func() error {
++					if c := s1.getClient(oldCID); c != nil {
++						c.sendRTTPing()
++						return fmt.Errorf("client %d still registered", oldCID)
++					}
++					return nil
++				})
++
++				acc := s1.globalAccount()
++				for _, subj := range subjects {
++					checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
++						acc.mu.RLock()
++						n := acc.rm[keyRoutedSub+" "+subj+" q"]
++						acc.mu.RUnlock()
++						if n != 1 {
++							return fmt.Errorf("expected route map count 1 for %q, got %d", subj, n)
++						}
++						return nil
++					})
++
++					msg, err := peerReq.Request(subj, nil, time.Second)
++					require_NoError(t, err)
++					require_Equal(t, string(msg.Data), "survivor")
++
++					msg, err = leafReq.Request(subj, nil, time.Second)
++					require_NoError(t, err)
++					require_Equal(t, string(msg.Data), "survivor")
++				}
++
++				stay.Close()
++			}
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9051** (2026-12-17): [FIXED] JetStream filestore: avoid self-deadlock in flushStreamStateLoop (@spoonnotfound)
+- **PR #9049** (2026-12-18): [IMPROVED] Avoid loading pending messages during consumer purge (@sciascid)
 - **PR #9048** (2026-12-16): (2.16) [FIXED] Routing: possible duplicate delivery to plain subscriptions (@kozlovic)
+- **PR #9044** (closed): [FIXED] Prefer OCSP POST requests with GET fallback (@amitamit281)
 - **PR #9043** (2026-12-15): Update RELEASES.md for N-1 patch release changes (@bruth)
 - **PR #9042** (2026-12-16): De-flake TestMQTTClusterRetainedMsg (@ananyasaras)
-- **PR #9041** (2026-12-15): Update dependencies (@neilalexander)
-- **PR #9040** (2026-12-16): Replay purges that keep messages instead of skipping them while recovering (@marios-50)
-- **PR #9038** (2026-12-15): [FIXED] Post-quantum upgrade fixes for callout, deleted accounts, varz (@MauriceVanVeen)
 
 ---
 
@@ -3684,74 +3775,70 @@ local interest no longer exists, if the only other servers are from an
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Queue subscriber unsubscribing could lose messages through a stream impo
+## X. [FIXED] Prevent double interest removal when UNSUB races with connection close
 
 **RULE**:
-When implementing operations in `server/accounts_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5bae4c0d`: [FIXED] Queue subscriber unsubscribing could lose messages through a stream import. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a5df97f`: [FIXED] Prevent double interest removal when UNSUB races with connection close. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/accounts_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-func TestAccountImportQueueSubUnsubscribeClosesShadowSubs(t *testing.T) {
-	conf := createConfFile(t, []byte(`
-		listen: 127.0.0.1:-1
-		accounts {
-			A { users: [{user: a, password: a}], exports: [{stream: "out.>"}] }
-			B { users: [{user: b, password: b}], imports: [{stream: {account: A, subject: "out.>"}}] }
-		}
-	`))
-	s, opts := RunServerWithConfig(conf)
-	defer s.Shutdown()
-
-	nc := natsConnect(t, fmt.Sprintf("nats://b:b@%s:%d", opts.Host, opts.Port))
-	defer nc.Close()
-
-	sub, err := nc.QueueSubscribeSync("out.x", "g")
-	require_NoError(t, err)
-	require_NoError(t, nc.Flush())
-
-	accA, err := s.lookupAccount("A")
-	require_NoError(t, err)
-
-	shadows := func() []*subscription {
-		r := accA.sl.Match("out.x")
-		var subs []*subscription
-		for _, qsubs := range r.qsubs {
-			subs = append(subs, qsubs...)
-		}
-		return subs
+// Low level unsubscribe for a given client. Returns true if this call
+// unsubscribed the subscription.
+func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) bool {
+		return false
+	if remove && sub.isClosed() {
+		c.mu.Unlock()
+		return false
 	}
-	stale := shadows()
-	require_Len(t, len(stale), 1)
-	require_False(t, stale[0].isClosed())
-
-	require_NoError(t, sub.Unsubscribe())
-	require_NoError(t, nc.Flush())
-
-	checkFor(t, time.Second, 10*time.Millisecond, func() error {
-		if n := len(shadows()); n != 0 {
-			return fmt.Errorf("expected no shadow subscription, got %d", n)
-		}
-		return nil
-	})
-	require_True(t, stale[0].
+		return false
+	return true
+	if sub, ok = c.subs[string(sid)]; ok && !sub.isClosed() {
+		updateGWs = srv != nil && srv.gateway.enabled
+	if unsub && c.unsubscribe(acc, sub, false, true) {
+		if srv != nil && acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
+				acc := client.acc
+				defer func() {
+					if client.unsubscribe(acc, sub, true, true) && shouldForward {
+						srv.updateRemoteSubscription(acc, sub, -1)
+					}
+				}()
+				acc := client.acc
+				if client.unsubscribe(acc, sub, true, true) && shouldForward {
+					srv.updateRemoteSubscription(acc, sub, -1)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// Low level unsubscribe for a given client.
+func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool) {
+		return
+		return
+	if sub, ok = c.subs[string(sid)]; ok {
+		updateGWs = srv.gateway.enabled
+	if unsub {
+		c.unsubscribe(acc, sub, false, true)
+		if acc != nil && (kind == CLIENT || kind == SYSTEM || kind == ACCOUNT || kind == JETSTREAM) {
+				// Due to defer, reverse the code order so that execution
+				// is consistent with other cases where we unsubscribe.
+				if shouldForward {
+					defer srv.updateRemoteSubscription(client.acc, sub, -1)
+				}
+				defer client.unsubscribe(client.acc, sub, true, true)
+				client.unsubscribe(client.acc, sub, true, true)
+				if shouldForward {
+					srv.updateRemoteSubscription(client.acc, sub, -1)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5bae4c0d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a5df97f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
