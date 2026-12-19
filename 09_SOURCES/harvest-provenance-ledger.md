@@ -20204,3 +20204,5 @@ Every entry in this ledger must capture:
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `f9626867` | Multi-dimensional audit evidence | 2026-12-19T00:13:56.848Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `56773ff1` | Multi-dimensional audit evidence | 2026-12-19T00:14:01.508Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9ac4e448` | Multi-dimensional audit evidence | 2026-12-19T00:14:03.782Z |
+| `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-12-19T00:28:31.012Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `7f3bced6` | Multi-dimensional audit evidence | 2026-12-19T00:28:46.411Z |

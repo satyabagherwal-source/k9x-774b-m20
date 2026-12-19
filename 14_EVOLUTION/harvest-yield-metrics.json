@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T00:14:03.787Z",
-  "total_cycles_completed": 18965,
-  "total_learnings_persisted": 18965,
-  "total_rules_promoted": 16085,
+  "last_updated": "2026-12-19T00:28:46.419Z",
+  "total_cycles_completed": 18967,
+  "total_learnings_persisted": 18967,
+  "total_rules_promoted": 16086,
   "history": [
-    {
-      "timestamp": "2026-12-18T05:08:19.574Z",
-      "repository": "Amazon-FMR/Ergo",
-      "learningId": "learn-huggingface-amazon-fmr-ergo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T05:08:22.999Z",
-      "repository": "ratatui/ratatui",
-      "learningId": "learn-github-ratatui-ratatui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T05:08:31.368Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-19T00:14:03.787Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T00:28:31.029Z",
+      "repository": "fastino/GLiNER2.5-Decide",
+      "learningId": "learn-huggingface-fastino-gliner2-5-decide",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T00:28:46.419Z",
+      "repository": "apple/foundationdb",
+      "learningId": "learn-github-apple-foundationdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

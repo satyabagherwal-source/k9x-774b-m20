@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T04:42:05.126Z",
+  "timestamp": "2026-12-19T00:28:53.090Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apple-foundationdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apple-foundationdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T04:42:05.126Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T00:28:53.090Z`  
 > **Learning ID**: `LEARN-EVO-apple-foundationdb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source**: github ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
-> **Source Version**: `444d9e00`  
+> **Source Version**: `7f3bced6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T04:41:57.246Z  
+> **Timestamp**: 2026-12-19T00:28:44.205Z  
 > **Learning ID**: `learn-github-apple-foundationdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T04:41:57.240Z  
+> **Harvest Timestamp**: 2026-12-19T00:28:44.198Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16931 stars
+- **Stars / Engagement**: 16942 stars
 
 ---
 
@@ -1975,322 +1975,227 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `444d9e00` (2026-12-14)
-**Commit Message**: bindings/java: Protect Transaction.close in Database.runAsync from cancellation (#13754)
+### Incident Patch 1: `6be21932` (2026-12-17)
+**Commit Message**: Write TraceEvents before co_await where coroutine conversions delayed them (#14883)
 
-FDBDatabase#runAsync returns a future on a complicated chain
-of retry and cleanup logic to create a transaction, run the
-user-supplied closure, commit the transaction, and close it.
-The final future actually returned was the result of
-CompletableFuture#whenComplete(/* close the open transaction */).
+A TraceEvent is written when it is destroyed. In a Flow actor, a non-state
+local was destroyed at the wait(), so these events were written before
+waiting. Since the coroutine conversions, they stay in scope across co_await
+and are written only when their scope ends:
+- RESTClient and the HTTP proxy CONNECT retry write their failure warning
+  after the retry backoff, though the code says "Log the delay then wait."
+- dataDistributionRelocator writes RelocateShardHasDestination when the
+  relocation finishes instead of when the destination is chosen.
+- DDTeamCollection's ServerStatus and the Performance and VersionStamp
+  workloads have the same pattern.
 
-Unfortunately, this means that if the returned future is cancelled,
-the whenComplete callback is also not called, resulting in the
-last-opened transaction not being closed, and in turn
-Transaction not closed warnings appearing on stderr.
+Call log() once each event's details are added, and describe the pattern in
+design/coroutines.md. Follow-up to #14853.
 
-This change fixes that problem by swapping the order of
-CompletableFuture method calls, moving the whenComplete above
-a CompletableFuture#thenApply call that fixes up the return value
-to what runAsync's future is expected to supply. Cancelling that future
-is not a problem, since the fixed-up return value would be clobbered
-by the resulting CancellationException anyway, and CompletableFuture
-cancellation does not propagate to parent futures' tasks.
-
-**File**: `bindings/java/src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java` (added, +86/-0)
+**File**: `design/coroutines.md` (modified, +6/-0)
 ```diff
-@@ -0,0 +1,86 @@
-+/*
-+ * AsyncTransactionCloseTest.java
-+ *
-+ * This source file is part of the FoundationDB open source project
-+ *
-+ * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.apple.foundationdb;
-+
-+import static org.junit.jupiter.api.Assertions.assertTrue;
-+
-+import java.util.List;
-+import java.util.concurrent.CompletableFuture;
-+import java.util.concurrent.Executor;
-+import java.util.concurrent.atomic.AtomicBoolean;
-+import java.util.concurrent.atomic.AtomicReference;
-+
-+import org.junit.jupiter.api.Test;
-+
-+/**
-+ * Tests that transactions opened by `Database#runAsync` are always closed.
-+ *
-+ * These tests do _not_ require a running FDB server to function. Instead, we
-+ * are operating on a good-faith "The underlying native library is correct"
-+ * functionality. For end-to-end tests which require a running server, see the
-+ * src/tests source folder.
-+ */
-+class AsyncTransactionCloseTest {
-+	private static Executor EXECUTOR = new Executor() {
-+			@Override
-+			public void execute(Runnable command) {
-+				command.run();
-+			}
-+		};
-+
-+	private static Database makeFakeDatabase(final AtomicBoolean transactionClosed) {
-+		final AtomicReference<Database> db = new AtomicReference<>();
-+
-+		db.set(new FDBDatabase(0, EXECUTOR) {
-+			@Override
-+			public Transaction createTransaction(final Executor e) {
-+				return new FakeFDBTransaction(List.<KeyValue>of(), 0, db.get(), e) {
-+					@Override
-+					public void close() {
-+						transactionClosed.set(true);
-+					}
-+				};
-+			}
-+
-+			@Override
-+			public void setOption(int code, byte[] value) {
-+			}
-+
-+			@Override
-+			public void closeInternal(long ignored) {
-+			}
-+		});
-+
-+		return db.get();
-+	}
-+
-+	@Test
-+	public void asyncTransactionClose() {
-+		final AtomicBoolean transactionClosed = new AtomicBoolean(false);
-+
-+		final Database db = makeFakeDatabase(transactionClosed);
-+		final CompletableFuture<Void> someLongOperation = new CompletableFuture<>();
-+		final CompletableFuture<Void> runFuture = db.runAsync(t -> someLongOperation);
-+		runFuture.cancel(true);
-+		someLongOperation.complete(null);
-+
-+		assertTrue(transactionClosed.get());
-+	}
-+}
-```
-
-**File**: `bindings/java/src/main/com/apple/foundationdb/FDBDatabase.java` (modified, +2/-2)
-```diff
-@@ -102,8 +102,8 @@ public <T> CompletableFuture<T> runAsync(final Function<? super Transaction, ? e
- 					});
- 				}, e);
- 		}, e)
--		.thenApply(o -> returnValue.get())
--		.whenComplete((v, t) -> trRef.get().close());
-+		.whenComplete((v, t) -> trRef.get().close())
-+		.thenApply(o -> returnValue.get());
- 	}
+@@ -291,6 +291,12 @@ Coroutine locals follow normal C++ scoping rules. A local remains alive across s
+ For objects such as lock releasers, make sure that this is the intended lifetime: retaining a lock across a wait
+ can block other work, while leaving a scope releases it.
  
- 	@Override
++The same applies to `TraceEvent`, which is written when it is destroyed. A named event that is still in scope at
++a `co_await` is written only after the wait, and stamped with that later time. In a Flow actor, a non-`state`
++local was destroyed at the `wait()`, so converting an actor can change when its events are written without any
++visible change to the code. Call `log()` once the event's details are added, or end its scope before the
++`co_await`, unless the event is meant to cover the wait.
++
+ The same rule applies to futures. A future declared inside an `if` or `try` block is destroyed at that block's end.
+ If it is the last reference to pending cancellable work, that work is cancelled. Declare the future in the scope
+ that must retain it, or add it to an `ActorCollection`; observe its result as well as retaining it.
 ```
 
-**File**: `bindings/java/src/main/com/apple/foundationdb/FDBTransaction.java` (modified, +2/-2)
+**File**: `fdbclient/RESTClient.cpp` (modified, +1/-0)
 ```diff
-@@ -738,11 +738,11 @@ public CompletableFuture<Transaction> onError(Throwable e) {
- 			CompletableFuture<Void> f = new FutureVoid(Transaction_onError(getPtr(), ((FDBException) e).getCode()),
- 					executor);
- 			final Transaction tr = transfer();
--			return f.thenApply(v -> tr).whenComplete((v, t) -> {
-+			return f.whenComplete((v, t) -> {
- 				if (t != null) {
- 					tr.close();
+@@ -245,6 +245,7 @@ Future<Reference<HTTP::IncomingResponse>> doRequest_impl(Reference<RESTClient> c
+ 
+ 			// Log the delay then wait.
+ 			event.detail("RetryDelay", delay);
++			event.log();
+ 			co_await ::delay(delay);
+ 		} else {
+ 			// We can't retry, so throw something.
+```
+
+**File**: `fdbrpc/HTTP.cpp` (modified, +1/-0)
+```diff
+@@ -873,6 +873,7 @@ Future<Void> sendProxyConnectRequest(Reference<IConnection> conn, std::string re
+ 
+ 			// Log the delay then wait.
+ 			event.detail("RetryDelay", delay);
++			event.log();
+ 			co_await ::delay(delay);
+ 		} else {
+ 			// We can't retry, so throw something.
+```
+
+**File**: `fdbserver/datadistributor/DDRelocationQueue.cpp` (modified, +2/-0)
+```diff
+@@ -2233,6 +2233,8 @@ Future<Void> dataDistributionRelocator(DDQueue* self,
+ 			TraceEvent ev(relocateShardInterval.severity, "RelocateShardHasDestination", distributorId);
+ 			RelocateDecision decision{ rd, destIds, extraIds, metrics, parentMetrics };
+ 			traceRelocateDecision(ev, relocateShardInterval.pairID, decision);
++			// Write the event now, when the destination is chosen, not when this scope ends after the data move.
++			ev.log();
+ 
+ 			self->serverCounter.increaseForTeam(rd.src, rd.reason, DDQueue::ServerCounter::LaunchedSource);
+ 			self->serverCounter.increaseForTeam(destIds, rd.reason, DDQueue::ServerCounter::LaunchedDest);
+```
+
+**File**: `fdbserver/datadistributor/DDTeamCollection.cpp` (modified, +1/-0)
+```diff
+@@ -3835,6 +3835,7 @@ class DDTeamCollectionImpl {
+ 					e.detail("IsUnhealthy", it->second.isUnhealthy());
+ 					e.detail("Locality", it->second.locality.toString());
  				}
--			});
-+			}).thenApply(v -> tr);
- 		} finally {
- 			pointerReadLock.unlock();
- 			if(!transactionOwner) {
++				e.log();
+ 
+ 				server++;
+ 				if (++traceEventsPrinted % SERVER_KNOBS->DD_TEAMS_INFO_PRINT_YIELD_COUNT == 0) {
 ```
 
-**File**: `bindings/java/src/main/com/apple/foundationdb/MappedRangeQuery.java` (modified, +3/-1)
+**File**: `fdbserver/workloads/Performance.cpp` (modified, +1/-0)
 ```diff
-@@ -89,7 +89,9 @@ public CompletableFuture<List<MappedKeyValue>> asList() {
- 			FutureMappedResults range =
- 			    tr.getMappedRange_internal(this.begin, this.end, this.mapper, this.rowLimit, 0,
- 			                               StreamingMode.EXACT.code(), 1, this.snapshot, this.reverse);
--			return range.thenApply(result -> result.get().values).whenComplete((result, e) -> range.close());
-+			CompletableFuture<List<MappedKeyValue>> future = range.thenApply(result -> result.get().values);
-+			future.whenComplete((result, e) -> range.close());
-+			return future;
- 		}
- 
- 		// If the streaming mode is not EXACT, simply collect the results of an
+@@ -168,6 +168,7 @@ struct PerformanceWorkload : TestWorkload {
+ 					             printable(options[i][j].key) + "=" + printable(options[i][j].value));
+ 				}
+ 			}
++			start.log();
+ 			DistributedTestResults results;
+ 			try {
+ 				TestSpec spec("PerformanceRun"_sr, false, false);
 ```
 
-**File**: `bindings/java/src/main/com/apple/foundationdb/RangeQuery.java` (modified, +3/-2)
+**File**: `fdbserver/workloads/VersionStamp.cpp` (modified, +1/-0)
 ```diff
-@@ -86,8 +86,9 @@ public CompletableFuture<List<KeyValue>> asList() {
- 
- 			FutureResults range = tr.getRange_internal(this.begin, this.end, this.rowLimit, 0,
- 			                                           StreamingMode.EXACT.code(), 1, this.snapshot, this.reverse);
--			return range.thenApply(result -> result.get().values)
--					.whenComplete((result, e) -> range.close());
-+			CompletableFuture<List<KeyValue>> future = range.thenApply(result -> result.get().values);
-+			future.whenComplete((result, e) -> range.close());
-+			return future;
- 		}
- 
- 		// If the streaming mode is not EXACT, simply collect the results of an
-```
-
-**File**: `bindings/java/src/tests.cmake` (modified, +1/-0)
-```diff
-@@ -34,6 +34,7 @@ set(JAVA_JUNIT_TESTS
-   src/junit/com/apple/foundationdb/tuple/TupleSerializationTest.java
-   src/junit/com/apple/foundationdb/RangeQueryTest.java
-   src/junit/com/apple/foundationdb/EventKeeperTest.java
-+  src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java
-   )
- 
- # Resources that are used in unit testing, but are not explicitly test files (JUnit rules, utility
+@@ -444,6 +444,7 @@ struct VersionStampWorkload : TestWorkload {
+ 						event.error(err.get());
+ 					}
+ 					event.detail("Key", printable(key)).detail("VsKey", printable(versionStampKey));
++					event.log();
+ 					if (err.present()) {
+ 						co_await tr.onError(err.get());
+ 					} else {
 ```
 
 ---
 
-### Incident Patch 2: `9dbb94c9` (2026-12-14)
-**Commit Message**: bindings/go: return an error when MoveTo leaves a partition for a shorter path (#14806)
+### Incident Patch 2: `e7f5c6df` (2026-12-18)
+**Commit Message**: check for a null boundary verifier in the btree unit test outside of simulation (#14885)
 
-moveTo sliced newAbsolutePath to the length of the partition path without
-checking that the new path was at least that long. Moving a directory that
-lives inside a partition to a shorter absolute path, such as the root,
-panicked with "slice bounds out of range" instead of returning the
-"cannot move between partitions" error. If the caller's slice had spare
-capacity, the check compared elements past its length and then panicked
-when slicing the remainder.
-
-Check the length before slicing, as the Java binding already does, and add
-a unit test for directorySubspace.MoveTo and directoryPartition.MoveTo.
-Build and run the directory package tests from CMake like the tuple tests.
-
-Co-authored-by: akhandagrwl-29 <[REDACTED_EMAIL]>
-
-**File**: `bindings/go/CMakeLists.txt` (modified, +2/-1)
+**File**: `fdbserver/kvstore/VersionedBTree.cpp` (modified, +3/-2)
 ```diff
-@@ -6,6 +6,7 @@ set(SRCS
-   src/fdb/subspace/subspace.go
-   src/_stacktester/stacktester.go
-   src/fdb/directory/directory.go
-+  src/fdb/directory/directory_test.go
-   src/fdb/doc.go
-   src/fdb/transaction.go
-   src/fdb/directory/directory_layer.go
-@@ -145,7 +146,7 @@ add_dependencies(tuple_go fdb_go)
- build_go_package(LIBRARY NAME subspace_go PATH fdb/subspace)
- add_dependencies(subspace_go tuple_go)
+@@ -10601,6 +10601,7 @@ TEST_CASE("Lredwood/correctness/btree") {
+ 	auto* btree = new VersionedBTree(pager, file, UID(), /*db=*/{});
+ 	co_await btree->init();
  
--build_go_package(LIBRARY NAME directory_go PATH fdb/directory)
-+build_go_package(LIBRARY NAME directory_go PATH fdb/directory INCLUDE_TEST)
- add_dependencies(directory_go tuple_go)
++	// Null outside of simulation, such as when run with -r unittests
+ 	DecodeBoundaryVerifier* pBoundaries = DecodeBoundaryVerifier::getVerifier(file);
+ 	std::map<std::pair<std::string, Version>, Optional<std::string>> written;
+ 	int64_t totalRecordsRead = 0;
+@@ -10670,7 +10671,7 @@ TEST_CASE("Lredwood/correctness/btree") {
+ 					end = *i;
+ 			}
  
- build_go_package(EXECUTABLE NAME fdb_go_tester PATH _stacktester)
+-			if (!pBoundaries->boundarySamples.empty() &&
++			if (pBoundaries && !pBoundaries->boundarySamples.empty() &&
+ 			    deterministicRandom()->random01() < clearKnownNodeBoundaryProbability) {
+ 				start = pBoundaries->getSample();
+ 
+@@ -10680,7 +10681,7 @@ TEST_CASE("Lredwood/correctness/btree") {
+ 				}
+ 			}
+ 
+-			if (!pBoundaries->boundarySamples.empty() &&
++			if (pBoundaries && !pBoundaries->boundarySamples.empty() &&
+ 			    deterministicRandom()->random01() < clearKnownNodeBoundaryProbability) {
+ 				end = pBoundaries->getSample();
+ 			}
 ```
 
-**File**: `bindings/go/src/fdb/directory/directory.go` (modified, +1/-1)
+---
+
+### Incident Patch 3: `10ebf952` (2026-12-18)
+**Commit Message**: Correct the Java getMappedRange transaction requirements (#14880)
+
+* Correct the Java getMappedRange transaction requirements
+
+* Clarify mapped lookup types and secondary limits in the binding documentation
+
+**File**: `bindings/c/test/unit/fdb_api.hpp` (modified, +1/-2)
 ```diff
-@@ -168,7 +168,7 @@ func stringsEqual(a, b []string) bool {
- func moveTo(t fdb.Transactor, dl directoryLayer, path, newAbsolutePath []string) (DirectorySubspace, error) {
- 	partition_len := len(dl.path)
+@@ -283,8 +283,7 @@ class Transaction final {
+ 	                              fdb_bool_t snapshot,
+ 	                              fdb_bool_t reverse);
  
--	if !stringsEqual(newAbsolutePath[:partition_len], dl.path) {
-+	if len(newAbsolutePath) < partition_len || !stringsEqual(newAbsolutePath[:partition_len], dl.path) {
- 		return nil, errors.New("cannot move between partitions")
- 	}
- 
+-	// WARNING: This feature is considered experimental at this time. It is only allowed when using snapshot isolation
+-	// AND disabling read-your-writes. Returns a future which will be set to an FDBKeyValue array.
++	// WARNING: This feature is experimental. It requires serializable isolation with read-your-writes enabled.
+ 	MappedKeyValueArrayFuture get_mapped_range(const uint8_t* begin_key_name,
+ 	                                           int begin_key_name_length,
+ 	                                           fdb_bool_t begin_or_equal,
 ```
 
-**File**: `bindings/go/src/fdb/directory/directory_test.go` (added, +62/-0)
+**File**: `bindings/java/src/main/com/apple/foundationdb/ReadTransaction.java` (modified, +16/-9)
 ```diff
-@@ -0,0 +1,62 @@
-+/*
-+ * directory_test.go
-+ *
-+ * This source file is part of the FoundationDB open source project
-+ *
-+ * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+// FoundationDB Go Directory Layer
-+
-+package directory
-+
-+import (
-+	"testing"
-+)
-+
-+// The partition check in moveTo happens before any database access, so these
-+// cases need no transactor.
-+func TestMoveToShorterPathThanPartition(t *testing.T) {
-+	// A slice with spare capacity whose hidden elements match the partition path.
-+	stale := []string{"org", "tenant"}[:1]
-+
-+	cases := []struct {
-+		name            string
-+		partitionPath   []string
-+		newAbsolutePath []string
-+	}{
-+		{"root", []string{"p"}, nil},
-+		{"empty", []string{"p"}, []string{}},
-+		{"shorter", []string{"org", "tenant"}, []string{"users"}},
-+		{"spare capacity", []string{"org", "tenant"}, stale},
-+	}
-+
-+	for _, c := range cases {
-+		dirPath := append(append([]string{}, c.partitionPath...), "child")
-+
-+		dirSubspace := directorySubspace{dl: directoryLayer{path: c.partitionPath}, path: dirPath}
-+		if _, err := dirSubspace.MoveTo(nil, c.newAbsolutePath); err == nil || err.Error() != "cannot move between partitions" {
-+			t.Errorf("%s: directorySubspace.MoveTo(%q) returned error %v, expected \"cannot move between partitions\"", c.name, c.newAbsolutePath, err)
-+		}
-+
-+		partition := directoryPartition{
-+			directoryLayer:       directoryLayer{path: dirPath},
-+			parentDirectoryLayer: directoryLayer{path: c.partitionPath},
-+		}
-+		if _, err := partition.MoveTo(nil, c.newAbsolutePath); err == nil || err.Error() != "cannot move between partitions" {
-+			t.Errorf("%s: directoryPartition.MoveTo(%q) returned error %v, expected \"cannot move between partitions\"", c.name, c.newAbsolutePath, err)
-+		}
-+	}
-+}
+@@ -425,21 +425,27 @@ AsyncIterable<KeyValue> getRange(Range range,
+ 			int limit, boolean reverse, StreamingMode mode);
+ 
+ 	/**
+-	 * WARNING: This feature is considered experimental at this time. It is only allowed when using snapshot isolation
+-	 * AND disabling read-your-writes.
++	 * WARNING: This feature is experimental.
++	 *
++	 * <p>
++	 * Scans a range and performs a mapped read for each key-value pair.
++	 * Mapped reads require serializable isolation with read-your-writes enabled. If the initial scan or
++	 * a mapped read overlaps an earlier write in this transaction, the operation fails with error 2039
++	 * ({@code get_mapped_range_reads_your_writes}). Use ordinary reads to see pending writes.
++	 * </p>
+ 	 *
+ 	 * @see KeySelector
+ 	 * @see AsyncIterator
+ 	 *
+ 	 * @param begin the beginning of the range (inclusive)
+ 	 * @param end the end of the range (exclusive)
+-	 * @param mapper defines how to map a key-value pair (one of the key-value pairs got
+-	 *  from the first range query) to a GetRange (or GetValue) request.
+-	 *  more details: https://github.com/apple/foundationdb/wiki/Everything-about-GetMappedRange
+-	 * @param limit the maximum number of results to return. Limits results to the
+-	 *  <i>first</i> keys in the range. Pass {@link #ROW_LIMIT_UNLIMITED} if this query
+-	 *  should not limit the number of results. If {@code reverse} is {@code true} rows
+-	 *  will be limited starting at the end of the range.
++	 * @param mapper a packed tuple that maps each key-value pair to a secondary lookup. A trailing
++	 *  {@code "{...}"} requests a prefix range. Without it, the server performs a point lookup.
++	 *  The Java binding only supports range results. See
++	 *  <a href="https://github.com/apple/foundationdb/wiki/Everything-about-GetMappedRange">GetMappedRange</a>.
++	 * @param limit the maximum number of entries to return from the initial scan, or
++	 *  {@link #ROW_LIMIT_UNLIMITED} for no row limit on that scan. The server can apply separate
++	 *  row and byte limits to each secondary range.
+ 	 * @param reverse return results starting at the end of the range in reverse order.
+ 	 *  Reading ranges in reverse is supported natively by the database and should
+ 	 *  have minimal extra cost.
+@@ -457,6 +463,7 @@ AsyncIterable<KeyValue> getRange(Range range,
+ 	 *     To achieve comparable performance when iterating over an entire range without using {@link
+ 	 * AsyncIterable#asList()}, the same streaming mode would need to be used.
+ 	 * </p>
++	 * @throws UnsupportedOperationException if called on a snapshot view
+ 	 * @return a handle to access the results of the asynchronous call
+ 	 */
+ 	AsyncIterable<MappedKeyValue> getMappedRange(KeySelector begin, KeySelector end, byte[] mapper, int limit,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14806** (2026-12-14): bindings/go: return an error when MoveTo leaves a partition for a shorter path (@akhandagrwl-29)
-- **PR #14788** (2026-12-11): fdb-k8s-monitor: fix races in tests of restore and monitor (@ploxiln)
-- **PR #14779** (2026-12-11): Redwood waits for in-flight operations  (@jmslocum16)
-- **PR #14775** (2026-12-11): [release-7.4] Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (#14769) (@shreechaturvedi)
-- **PR #14774** (2026-12-10): [release-8.0] Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (#14769) (@shreechaturvedi)
-- **PR #14770** (2026-12-09): [release-8.0] Rename fdbctl to fdbgrpc (@brownleej)
+- **PR #14885** (2026-12-18): Check for a null boundary verifier in the Redwood btree unit test (@jmslocum16)
+- **PR #14883** (2026-12-17): Write TraceEvents before co_await where coroutine conversions delayed them (@sburkule1)
+- **PR #14880** (2026-12-18): Correct the Java getMappedRange transaction requirements (@arnav-ag)
+- **PR #14877** (2026-12-18): Clarify how to register Kubernetes monitor resources (@arnav-ag)
+- **PR #14871** (2026-12-18): [release-8.0] Use a RHEL 9.6 compatible 7.4 client in the C shim legacy primary test (#14870) (@arnav-ag)
+- **PR #14870** (2026-12-18): Use a RHEL 9.6 compatible 7.4 client in the C shim legacy primary test (@arnav-ag)
 
 ---
 
@@ -2310,55 +2215,26 @@ Co-authored-by: akhandagrwl-29 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bindings/java: Protect Transaction.close in Database.runAsync from cancellation
+## X. Write TraceEvents before co_await where coroutine conversions delayed them
 
 **RULE**:
-When implementing operations in `bindings/java/src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `design/coroutines.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `444d9e00`: bindings/java: Protect Transaction.close in Database.runAsync from cancellation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6be21932`: Write TraceEvents before co_await where coroutine conversions delayed them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/java/src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `design/coroutines.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-/*
- * AsyncTransactionCloseTest.java
- *
- * This source file is part of the FoundationDB open source project
- *
- * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-package com.apple.foundationdb;
+The same applies to `TraceEvent`, which is written when it is destroyed. A named event that is still in scope at
+a `co_await` is written only after the wait, and stamped with that later time. In a Flow actor, a non-`state`
+local was destroyed at the `wait()`, so converting an actor can change when its events are written without any
+visible change to the code. Call `log()` once the event's details are added, or end its scope before the
+`co_await`, unless the event is meant to cover the wait.
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-
-import org.junit.jupiter.api.Test;
-
-/**
- * Tests that transactions opened by `Database#runAsync` are always closed.
- *
- * These tests do _not_ require a
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2368,7 +2244,7 @@ import org.junit.jupiter.api.Test;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `444d9e00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6be21932` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

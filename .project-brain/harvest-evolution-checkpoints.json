@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T00:14:15.297Z",
+  "last_updated": "2026-12-19T00:28:57.832Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T22:44:33.123Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-18T17:22:07.378Z",
+      "processed_at": "2026-12-19T00:28:54.614Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1708,7 +1708,7 @@
       "staged_for_review": 0
     },
     "apple-foundationdb-learnings.md": {
-      "processed_at": "2026-12-15T04:42:04.514Z",
+      "processed_at": "2026-12-19T00:28:51.957Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1933,7 +1933,7 @@
       "staged_for_review": 1
     },
     "hf-fastino-gliner2.5-decide-learnings.md": {
-      "processed_at": "2026-12-13T12:09:23.904Z",
+      "processed_at": "2026-12-19T00:28:50.972Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5063,7 +5063,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11985,
+  "total_dossiers_evaluated": 11988,
   "total_canonical_promoted": 1073,
-  "total_staged_for_review": 8854
+  "total_staged_for_review": 8855
 }

@@ -20171,3 +20171,5 @@
 | `CYCLE-20261219-ZKDJ` | `2026-12-19T00:13:56.839Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14862` | Yes (`21e014ae...`) |
 | `CYCLE-20261219-ZNZ3` | `2026-12-19T00:14:01.503Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14863` | Yes (`4ace6bb8...`) |
 | `CYCLE-20261219-ZPQ9` | `2026-12-19T00:14:03.777Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14864` | Yes (`748a4a00...`) |
+| `CYCLE-20261219-IAVX` | `2026-12-19T00:28:31.005Z` | `fastino/GLiNER2.5-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md` | Yes (`1486905b...`) |
+| `CYCLE-20261219-IMRP` | `2026-12-19T00:28:46.405Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14865` | Yes (`8b7f83df...`) |

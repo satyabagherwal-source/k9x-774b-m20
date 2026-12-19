@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T00:14:03.791Z",
+  "last_updated": "2026-12-19T00:28:46.424Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -515,14 +515,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fastino-gliner2-5-decide",
-      "content_hash": "263a5d67821f7fd6516e6f160cf30fe385f1ff12dc596b416fbebe351d45c70f",
-      "verified_at": "2026-12-13T12:09:02.429Z",
+      "content_hash": "1486905b20d1321a33f3ed79cb02817b1fcdf9ebbb50b57aa7311640461c1182",
+      "verified_at": "2026-12-19T00:28:31.033Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T12:09:02.429Z"
+      "last_updated": "2026-12-19T00:28:31.033Z"
     },
     "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "6bc14170e874419b4a5742c1bb0bccef48c3c0cee0765023f93b149b0db6b3a2",
-      "verified_at": "2026-12-17T17:54:47.763Z",
+      "content_hash": "8b7f83dfefecb30b54f69c654d08a2567f175b62f70a43661d766a01a91e5d74",
+      "verified_at": "2026-12-19T00:28:46.423Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T17:54:47.763Z"
+      "last_updated": "2026-12-19T00:28:46.423Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",

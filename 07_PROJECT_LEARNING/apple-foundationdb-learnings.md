@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source**: github ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
-> **Source Version**: `196a943a`  
+> **Source Version**: `7f3bced6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T17:54:45.640Z  
+> **Timestamp**: 2026-12-19T00:28:44.205Z  
 > **Learning ID**: `learn-github-apple-foundationdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T17:54:45.633Z  
+> **Harvest Timestamp**: 2026-12-19T00:28:44.198Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16934 stars
+- **Stars / Engagement**: 16942 stars
 
 ---
 
@@ -1950,214 +1950,227 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba6ba147` (2026-12-17)
-**Commit Message**: Rebuild cluster health monitor inputs lazily (#14783)
+### Incident Patch 1: `6be21932` (2026-12-17)
+**Commit Message**: Write TraceEvents before co_await where coroutine conversions delayed them (#14883)
 
-registerWorker called updateClusterHealthMonitorInputs() on every registration, and each call copied every worker and storage server. A newly elected cluster controller handling ~860 registrations at once stalled for seconds. Registrations now only mark the inputs stale; the monitor rebuilds them on its next read.
+A TraceEvent is written when it is destroyed. In a Flow actor, a non-state
+local was destroyed at the wait(), so these events were written before
+waiting. Since the coroutine conversions, they stay in scope across co_await
+and are written only when their scope ends:
+- RESTClient and the HTTP proxy CONNECT retry write their failure warning
+  after the retry backoff, though the code says "Log the delay then wait."
+- dataDistributionRelocator writes RelocateShardHasDestination when the
+  relocation finishes instead of when the destination is chosen.
+- DDTeamCollection's ServerStatus and the Performance and VersionStamp
+  workloads have the same pattern.
 
-**File**: `fdbserver/clustercontroller/ClusterController.cpp` (modified, +59/-1)
+Call log() once each event's details are added, and describe the pattern in
+design/coroutines.md. Follow-up to #14853.
+
+**File**: `design/coroutines.md` (modified, +6/-0)
 ```diff
-@@ -132,10 +132,20 @@ ClusterControllerData::ClusterControllerData(ClusterControllerFullInterface cons
+@@ -291,6 +291,12 @@ Coroutine locals follow normal C++ scoping rules. A local remains alive across s
+ For objects such as lock releasers, make sure that this is the intended lifetime: retaining a lock across a wait
+ can block other work, while leaving a scope releases it.
  
- 	specialCounter(clusterControllerMetrics, "ClientCount", [this]() { return db.clientCount; });
- 	clusterHealthWorkerEventProvider->setCoordinators(coordinators);
--	updateClusterHealthMonitorInputs();
-+	clusterHealthWorkerEventProvider->setInputRefresher([this]() {
-+		if (clusterHealthMonitorInputsStale) {
-+			rebuildClusterHealthMonitorInputs();
-+		}
-+	});
- }
- 
- void ClusterControllerData::updateClusterHealthMonitorInputs() {
-+	// Must stay O(1): a newly elected cluster controller can handle all its queued worker registrations in one task.
-+	clusterHealthMonitorInputsStale = true;
-+}
++The same applies to `TraceEvent`, which is written when it is destroyed. A named event that is still in scope at
++a `co_await` is written only after the wait, and stamped with that later time. In a Flow actor, a non-`state`
++local was destroyed at the `wait()`, so converting an actor can change when its events are written without any
++visible change to the code. Call `log()` once the event's details are added, or end its scope before the
++`co_await`, unless the event is meant to cover the wait.
 +
-+void ClusterControllerData::rebuildClusterHealthMonitorInputs() {
-+	clusterHealthMonitorInputsStale = false;
- 	std::vector<WorkerDetails> workers;
- 	workers.reserve(id_worker.size());
- 	for (auto const& [processId, workerInfo] : id_worker) {
-@@ -4029,6 +4039,54 @@ TEST_CASE("/fdbserver/clustercontroller/ratekeeperReplacementRefreshesMonitors")
- 	monitor.cancel();
- }
- 
-+void registerHealthInputTestWorkers(ClusterControllerData& data, std::vector<WorkerInterface>& workers, int count) {
-+	for (int i = 0; i < count; ++i) {
-+		LocalityData locality;
-+		locality.set(LocalityData::keyProcessId, Standalone<StringRef>(format("worker-%d", int(workers.size()))));
-+		WorkerInterface worker(locality);
-+		worker.initEndpoints();
-+		worker.storage.getEndpoint(TaskPriority::Worker);
-+		RegisterWorkerRequest request;
-+		request.wi = worker;
-+		request.initialClass = ProcessClass(ProcessClass::StorageClass, ProcessClass::CommandLineSource);
-+		request.processClass = request.initialClass;
-+		request.recoveredDiskFiles = true;
-+		registerWorker(request, &data);
-+		workers.push_back(worker);
-+	}
-+}
-+
-+// Checks that a health monitor read sends an event request to every worker.
-+Future<Void> checkHealthMonitorReadReachesWorkers(ClusterControllerData* data, std::vector<WorkerInterface> workers) {
-+	auto latestEvents = data->clusterHealthWorkerEventProvider->getLatestEvents("TestEvent");
-+	for (auto& worker : workers) {
-+		auto requestOrTimeout = co_await race(worker.eventLogRequest.getFuture(), delay(2.0));
-+		ASSERT_EQ(requestOrTimeout.index(), 0);
-+		std::get<0>(std::move(requestOrTimeout)).reply.send(TraceEventFields());
-+	}
-+	auto events = co_await latestEvents;
-+	ASSERT(events.present());
-+	ASSERT(events.get().second.empty());
-+}
-+
-+TEST_CASE("/fdbserver/clustercontroller/healthMonitorInputsAfterRegistrationBurst") {
-+	ClusterControllerData data(ClusterControllerFullInterface(),
-+	                           LocalityData(),
-+	                           ServerCoordinators(Reference<IClusterConnectionRecord>(
-+	                               new ClusterConnectionMemoryRecord(ClusterConnectionString()))),
-+	                           makeReference<AsyncVar<Optional<UID>>>());
-+	std::vector<WorkerInterface> workers;
-+	registerHealthInputTestWorkers(data, workers, 4);
-+	co_await checkHealthMonitorReadReachesWorkers(&data, workers);
-+	ASSERT(!data.clusterHealthMonitorInputsStale);
-+
-+	// Registrations only mark the inputs stale; the next read rebuilds them.
-+	registerHealthInputTestWorkers(data, workers, 4);
-+	ASSERT(data.clusterHealthMonitorInputsStale);
-+	co_await checkHealthMonitorReadReachesWorkers(&data, workers);
-+	ASSERT(!data.clusterHealthMonitorInputsStale);
-+}
-+
- TEST_CASE("/fdbserver/clustercontroller/deferCrossDatacenterSingletonHaltsUntilRecovery") {
- 	LocalityData controllerLocality;
- 	controllerLocality.set(LocalityData::keyDcId, "new-primary"_sr);
+ The same rule applies to futures. A future declared inside an `if` or `try` block is destroyed at that block's end.
+ If it is the last reference to pending cancellable work, that work is cancelled. Declare the future in the scope
+ that must retain it, or add it to an `ActorCollection`; observe its result as well as retaining it.
 ```
 
-**File**: `fdbserver/clustercontroller/ClusterController.h` (modified, +4/-0)
+**File**: `fdbclient/RESTClient.cpp` (modified, +1/-0)
 ```diff
-@@ -3663,9 +3663,13 @@ class ClusterControllerData {
- 	                      ServerCoordinators const& coordinators,
- 	                      Reference<AsyncVar<Optional<UID>>> clusterId);
+@@ -245,6 +245,7 @@ Future<Reference<HTTP::IncomingResponse>> doRequest_impl(Reference<RESTClient> c
  
-+	// Marks the cluster health monitor inputs stale. They are rebuilt, over all workers, on the monitor's next read.
- 	void updateClusterHealthMonitorInputs();
-+	void rebuildClusterHealthMonitorInputs();
-+	bool clusterHealthMonitorInputsStale = true;
- 
- 	~ClusterControllerData() {
-+		clusterHealthWorkerEventProvider->setInputRefresher({});
- 		ac.clear(false);
- 		id_worker.clear();
- 	}
+ 			// Log the delay then wait.
+ 			event.detail("RetryDelay", delay);
++			event.log();
+ 			co_await ::delay(delay);
+ 		} else {
+ 			// We can't retry, so throw something.
 ```
 
-**File**: `fdbserver/clustercontroller/ClusterHealthMonitor.cpp` (modified, +17/-0)
+**File**: `fdbrpc/HTTP.cpp` (modified, +1/-0)
 ```diff
-@@ -178,11 +178,23 @@ void WorkerEventProvider::setTLogs(std::vector<TLogInterface> tlogs) {
- 	this->tlogs = std::move(tlogs);
- }
+@@ -873,6 +873,7 @@ Future<Void> sendProxyConnectRequest(Reference<IConnection> conn, std::string re
  
-+void WorkerEventProvider::setInputRefresher(std::function<void()> inputRefresher) {
-+	this->inputRefresher = std::move(inputRefresher);
-+}
-+
-+void WorkerEventProvider::refreshInputs() const {
-+	if (inputRefresher) {
-+		inputRefresher();
-+	}
-+}
-+
- Optional<RecoveryState> WorkerEventProvider::getRecoveryState() const {
-+	refreshInputs();
- 	return recoveryState;
- }
- 
- bool WorkerEventProvider::shouldTreatStorageTeamOneReplicaLeftAsCritical() const {
-+	refreshInputs();
- 	return storageTeamOneReplicaLeftIsCritical;
- }
- 
-@@ -224,10 +236,12 @@ AsyncResult<Optional<bool>> WorkerEventProvider::areAllCoordinatorsReachable() c
- }
- 
- AsyncResult<LatestWorkerEvents> WorkerEventProvider::getLatestEvents(std::string const& eventName) const {
-+	refreshInputs();
- 	return latestEventOnWorkers(workers, eventName);
- }
- 
- AsyncResult<LatestWorkerEvents> WorkerEventProvider::getLatestRatekeeperEvents(std::string const& eventName) const {
-+	refreshInputs();
- 	if (!ratekeeperWorker.present()) {
- 		co_return LatestWorkerEvents();
- 	}
-@@ -236,13 +250,15 @@ AsyncResult<LatestWorkerEvents> WorkerEventProvider::getLatestRatekeeperEvents(s
- 
- AsyncResult<LatestWorkerEvents> WorkerEventProvider::getLatestDataDistributorEvents(
-     std::string const& eventName) const {
-+	refreshInputs();
- 	if (!dataDistributorWorker.present()) {
- 		co_return LatestWorkerEvents();
- 	}
- 	co_return co_await latestEventOnWorker(dataDistributorWorker.get(), eventName);
- }
- 
- AsyncResult<LatestWorkerEvents> WorkerEventProvider::getLatestStorageServerEvents(std::string const& eventName) const {
-+	refreshInputs();
- 	std::unordered_map<NetworkAddress, WorkerInterface> addressWorkers;
- 	addressWorkers.reserve(workers.size());
- 	for (auto const& worker : workers) {
-@@ -252,6 +268,7 @@ AsyncResult<LatestWorkerEvents> WorkerEventProvider::getLatestStorageServerEvent
- }
- 
- AsyncResult<LatestWorkerEvents> WorkerEventProvider::getLatestTLogEvents(std::string const& eventName) const {
-+	refreshInputs();
- 	std::unordered_map<NetworkAddress, WorkerInterface> addressWorkers;
- 	addressWorkers.reserve(workers.size());
- 	for (auto const& worker : workers) {
+ 			// Log the delay then wait.
+ 			event.detail("RetryDelay", delay);
++			event.log();
+ 			co_await ::delay(delay);
+ 		} else {
+ 			// We can't retry, so throw something.
 ```
 
-**File**: `fdbserver/clustercontroller/ClusterHealthMonitor.h` (modified, +7/-0)
+**File**: `fdbserver/datadistributor/DDRelocationQueue.cpp` (modified, +2/-0)
 ```diff
-@@ -20,6 +20,7 @@
+@@ -2233,6 +2233,8 @@ Future<Void> dataDistributionRelocator(DDQueue* self,
+ 			TraceEvent ev(relocateShardInterval.severity, "RelocateShardHasDestination", distributorId);
+ 			RelocateDecision decision{ rd, destIds, extraIds, metrics, parentMetrics };
+ 			traceRelocateDecision(ev, relocateShardInterval.pairID, decision);
++			// Write the event now, when the destination is chosen, not when this scope ends after the data move.
++			ev.log();
  
- #pragma once
+ 			self->serverCounter.increaseForTeam(rd.src, rd.reason, DDQueue::ServerCounter::LaunchedSource);
+ 			self->serverCounter.increaseForTeam(destIds, rd.reason, DDQueue::ServerCounter::LaunchedDest);
+```
+
+**File**: `fdbserver/datadistributor/DDTeamCollection.cpp` (modified, +1/-0)
+```diff
+@@ -3835,6 +3835,7 @@ class DDTeamCollectionImpl {
+ 					e.detail("IsUnhealthy", it->second.isUnhealthy());
+ 					e.detail("Locality", it->second.locality.toString());
+ 				}
++				e.log();
  
-+#include <functional>
- #include <memory>
- #include <string>
- #include <utility>
-@@ -75,6 +76,9 @@ class WorkerEventProvider final : public IWorkerEventProvider, public ReferenceC
- 	Optional<WorkerInterface> dataDistributorWorker;
- 	std::vector<StorageServerInterface> storageServers;
- 	std::vector<TLogInterface> tlogs;
-+	std::function<void()> inputRefresher;
-+
-+	void refreshInputs() const;
+ 				server++;
+ 				if (++traceEventsPrinted % SERVER_KNOBS->DD_TEAMS_INFO_PRINT_YIELD_COUNT == 0) {
+```
+
+**File**: `fdbserver/workloads/Performance.cpp` (modified, +1/-0)
+```diff
+@@ -168,6 +168,7 @@ struct PerformanceWorkload : TestWorkload {
+ 					             printable(options[i][j].key) + "=" + printable(options[i][j].value));
+ 				}
+ 			}
++			start.log();
+ 			DistributedTestResults results;
+ 			try {
+ 				TestSpec spec("PerformanceRun"_sr, false, false);
+```
+
+**File**: `fdbserver/workloads/VersionStamp.cpp` (modified, +1/-0)
+```diff
+@@ -444,6 +444,7 @@ struct VersionStampWorkload : TestWorkload {
+ 						event.error(err.get());
+ 					}
+ 					event.detail("Key", printable(key)).detail("VsKey", printable(versionStampKey));
++					event.log();
+ 					if (err.present()) {
+ 						co_await tr.onError(err.get());
+ 					} else {
+```
+
+---
+
+### Incident Patch 2: `e7f5c6df` (2026-12-18)
+**Commit Message**: check for a null boundary verifier in the btree unit test outside of simulation (#14885)
+
+**File**: `fdbserver/kvstore/VersionedBTree.cpp` (modified, +3/-2)
+```diff
+@@ -10601,6 +10601,7 @@ TEST_CASE("Lredwood/correctness/btree") {
+ 	auto* btree = new VersionedBTree(pager, file, UID(), /*db=*/{});
+ 	co_await btree->init();
  
- public:
- 	void addref() const override { ReferenceCounted<WorkerEventProvider>::addref(); }
-@@ -87,6 +91,9 @@ class WorkerEventProvider final : public IWorkerEventProvider, public ReferenceC
- 	void setDataDistributorWorker(Optional<WorkerInterface> dataDistributorWorker);
- 	void setStorageServers(std::vector<StorageServerInterface> storageServers);
- 	void setTLogs(std::vector<TLogInterface> tlogs);
-+	// Called at the start of every read, so the owner can rebuild stale inputs only when they are used. The owner must
-+	// clear it before it is destroyed, since reads in flight hold references to this provider.
-+	void setInputRefresher(std::function<void()> inputRefresher);
- 	Optional<RecoveryState> getRecoveryState() const override;
- 	bool shouldTreatStorageTeamOneReplicaLeftAsCritical() const override;
- 	AsyncResult<Optional<bool>> areAllCoordinatorsReachable() const override;
++	// Null outside of simulation, such as when run with -r unittests
+ 	DecodeBoundaryVerifier* pBoundaries = DecodeBoundaryVerifier::getVerifier(file);
+ 	std::map<std::pair<std::string, Version>, Optional<std::string>> written;
+ 	int64_t totalRecordsRead = 0;
+@@ -10670,7 +10671,7 @@ TEST_CASE("Lredwood/correctness/btree") {
+ 					end = *i;
+ 			}
+ 
+-			if (!pBoundaries->boundarySamples.empty() &&
++			if (pBoundaries && !pBoundaries->boundarySamples.empty() &&
+ 			    deterministicRandom()->random01() < clearKnownNodeBoundaryProbability) {
+ 				start = pBoundaries->getSample();
+ 
+@@ -10680,7 +10681,7 @@ TEST_CASE("Lredwood/correctness/btree") {
+ 				}
+ 			}
+ 
+-			if (!pBoundaries->boundarySamples.empty() &&
++			if (pBoundaries && !pBoundaries->boundarySamples.empty() &&
+ 			    deterministicRandom()->random01() < clearKnownNodeBoundaryProbability) {
+ 				end = pBoundaries->getSample();
+ 			}
+```
+
+---
+
+### Incident Patch 3: `10ebf952` (2026-12-18)
+**Commit Message**: Correct the Java getMappedRange transaction requirements (#14880)
+
+* Correct the Java getMappedRange transaction requirements
+
+* Clarify mapped lookup types and secondary limits in the binding documentation
+
+**File**: `bindings/c/test/unit/fdb_api.hpp` (modified, +1/-2)
+```diff
+@@ -283,8 +283,7 @@ class Transaction final {
+ 	                              fdb_bool_t snapshot,
+ 	                              fdb_bool_t reverse);
+ 
+-	// WARNING: This feature is considered experimental at this time. It is only allowed when using snapshot isolation
+-	// AND disabling read-your-writes. Returns a future which will be set to an FDBKeyValue array.
++	// WARNING: This feature is experimental. It requires serializable isolation with read-your-writes enabled.
+ 	MappedKeyValueArrayFuture get_mapped_range(const uint8_t* begin_key_name,
+ 	                                           int begin_key_name_length,
+ 	                                           fdb_bool_t begin_or_equal,
+```
+
+**File**: `bindings/java/src/main/com/apple/foundationdb/ReadTransaction.java` (modified, +16/-9)
+```diff
+@@ -425,21 +425,27 @@ AsyncIterable<KeyValue> getRange(Range range,
+ 			int limit, boolean reverse, StreamingMode mode);
+ 
+ 	/**
+-	 * WARNING: This feature is considered experimental at this time. It is only allowed when using snapshot isolation
+-	 * AND disabling read-your-writes.
++	 * WARNING: This feature is experimental.
++	 *
++	 * <p>
++	 * Scans a range and performs a mapped read for each key-value pair.
++	 * Mapped reads require serializable isolation with read-your-writes enabled. If the initial scan or
++	 * a mapped read overlaps an earlier write in this transaction, the operation fails with error 2039
++	 * ({@code get_mapped_range_reads_your_writes}). Use ordinary reads to see pending writes.
++	 * </p>
+ 	 *
+ 	 * @see KeySelector
+ 	 * @see AsyncIterator
+ 	 *
+ 	 * @param begin the beginning of the range (inclusive)
+ 	 * @param end the end of the range (exclusive)
+-	 * @param mapper defines how to map a key-value pair (one of the key-value pairs got
+-	 *  from the first range query) to a GetRange (or GetValue) request.
+-	 *  more details: https://github.com/apple/foundationdb/wiki/Everything-about-GetMappedRange
+-	 * @param limit the maximum number of results to return. Limits results to the
+-	 *  <i>first</i> keys in the range. Pass {@link #ROW_LIMIT_UNLIMITED} if this query
+-	 *  should not limit the number of results. If {@code reverse} is {@code true} rows
+-	 *  will be limited starting at the end of the range.
++	 * @param mapper a packed tuple that maps each key-value pair to a secondary lookup. A trailing
++	 *  {@code "{...}"} requests a prefix range. Without it, the server performs a point lookup.
++	 *  The Java binding only supports range results. See
++	 *  <a href="https://github.com/apple/foundationdb/wiki/Everything-about-GetMappedRange">GetMappedRange</a>.
++	 * @param limit the maximum number of entries to return from the initial scan, or
++	 *  {@link #ROW_LIMIT_UNLIMITED} for no row limit on that scan. The server can apply separate
++	 *  row and byte limits to each secondary range.
+ 	 * @param reverse return results starting at the end of the range in reverse order.
+ 	 *  Reading ranges in reverse is supported natively by the database and should
+ 	 *  have minimal extra cost.
+@@ -457,6 +463,7 @@ AsyncIterable<KeyValue> getRange(Range range,
+ 	 *     To achieve comparable performance when iterating over an entire range without using {@link
+ 	 * AsyncIterable#asList()}, the same streaming mode would need to be used.
+ 	 * </p>
++	 * @throws UnsupportedOperationException if called on a snapshot view
+ 	 * @return a handle to access the results of the asynchronous call
+ 	 */
+ 	AsyncIterable<MappedKeyValue> getMappedRange(KeySelector begin, KeySelector end, byte[] mapper, int limit,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14855** (2026-12-17): Test describeBackup with duplicate partitioned log files after a log gap (@shreechaturvedi)
-- **PR #14849** (2026-12-17): Ensure that the fdb-kubernetes-monitor reads the typed structs (@johscheuer)
-- **PR #14847** (2026-12-16): [release-7.4] Notify FDB storage reviewers on storage-related PRs (@spraza)
-- **PR #14846** (2026-12-16): [release-8.0] Notify FDB storage reviewers on storage-related PRs (@spraza)
-- **PR #14845** (closed): [TEMP_WILL_BE_CLOSED][DO_NOT_MERGE] Test Storage PR 7 (@spraza)
-- **PR #14844** (closed): [TEMP_WILL_BE_CLOSED][DO_NOT_MERGE] Test Storage PR 6 (@spraza)
+- **PR #14885** (2026-12-18): Check for a null boundary verifier in the Redwood btree unit test (@jmslocum16)
+- **PR #14883** (2026-12-17): Write TraceEvents before co_await where coroutine conversions delayed them (@sburkule1)
+- **PR #14880** (2026-12-18): Correct the Java getMappedRange transaction requirements (@arnav-ag)
+- **PR #14877** (2026-12-18): Clarify how to register Kubernetes monitor resources (@arnav-ag)
+- **PR #14871** (2026-12-18): [release-8.0] Use a RHEL 9.6 compatible 7.4 client in the C shim legacy primary test (#14870) (@arnav-ag)
+- **PR #14870** (2026-12-18): Use a RHEL 9.6 compatible 7.4 client in the C shim legacy primary test (@arnav-ag)
 
 ---
 
@@ -2177,56 +2190,33 @@ registerWorker called updateClusterHealthMonitorInputs() on every registration, 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Rebuild cluster health monitor inputs lazily
+## X. Write TraceEvents before co_await where coroutine conversions delayed them
 
 **RULE**:
-When implementing operations in `fdbserver/clustercontroller/ClusterController.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `design/coroutines.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba6ba147`: Rebuild cluster health monitor inputs lazily. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6be21932`: Write TraceEvents before co_await where coroutine conversions delayed them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbserver/clustercontroller/ClusterController.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `design/coroutines.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	clusterHealthWorkerEventProvider->setInputRefresher([this]() {
-		if (clusterHealthMonitorInputsStale) {
-			rebuildClusterHealthMonitorInputs();
-		}
-	});
-	// Must stay O(1): a newly elected cluster controller can handle all its queued worker registrations in one task.
-	clusterHealthMonitorInputsStale = true;
-}
+The same applies to `TraceEvent`, which is written when it is destroyed. A named event that is still in scope at
+a `co_await` is written only after the wait, and stamped with that later time. In a Flow actor, a non-`state`
+local was destroyed at the `wait()`, so converting an actor can change when its events are written without any
+visible change to the code. Call `log()` once the event's details are added, or end its scope before the
+`co_await`, unless the event is meant to cover the wait.
 
-void ClusterControllerData::rebuildClusterHealthMonitorInputs() {
-	clusterHealthMonitorInputsStale = false;
-void registerHealthInputTestWorkers(ClusterControllerData& data, std::vector<WorkerInterface>& workers, int count) {
-	for (int i = 0; i < count; ++i) {
-		LocalityData locality;
-		locality.set(LocalityData::keyProcessId, Standalone<StringRef>(format("worker-%d", int(workers.size()))));
-		WorkerInterface worker(locality);
-		worker.initEndpoints();
-		worker.storage.getEndpoint(TaskPriority::Worker);
-		RegisterWorkerRequest request;
-		request.wi = worker;
-		request.initialClass = ProcessClass(ProcessClass::StorageClass, ProcessClass::CommandLineSource);
-		request.processClass = request.initialClass;
-		request.recoveredDiskFiles = true;
-		registerWorker(request, &data);
-		workers.push_back(worker);
-	}
-}
-
-// Checks that a health monitor read sends an event request to every w
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-	updateClusterHealthMonitorInputs();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba6ba147` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6be21932` are properly handled with clean fallback behavior.

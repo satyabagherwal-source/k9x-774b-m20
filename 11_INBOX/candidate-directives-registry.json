@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T00:14:14.428Z",
+  "last_updated": "2026-12-19T00:28:56.094Z",
   "directives": [
     {
       "id": "CD-001",
@@ -159825,14 +159825,14 @@
       "staged_date": "2026-12-17"
     },
     {
-      "id": "CD-9YQV",
+      "id": "CD-ITIA",
       "directive_title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9YQV-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ITIA-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-18",
+      "date_staged": "2026-12-19",
       "domain_letter": "K"
     },
     {
@@ -159869,14 +159869,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-9YQU",
+      "id": "CD-ITI9",
       "directive_title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9YQU-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ITI9-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-18",
+      "date_staged": "2026-12-19",
       "domain_letter": "G"
     },
     {
@@ -160735,14 +160735,14 @@
       "staged_date": "2026-12-17"
     },
     {
-      "id": "CD-9YQU",
+      "id": "CD-ITI9",
       "directive_title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9YQU-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ITI9-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-18",
+      "date_staged": "2026-12-19",
       "domain_letter": "G"
     },
     {
@@ -165819,6 +165819,26 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-IS3P",
+      "directive_title": "Write TraceEvents before co_await where coroutine conversions delayed them",
+      "source_repo": "apple-foundationdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IS3P-write-traceevents-before-co_await-where-coroutine-conversions-delayed-them.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-159019",
+      "directive_title": "Write TraceEvents before co_await where coroutine conversions delayed them",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apple-foundationdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-159019-write-traceevents-before-co-await-where-.md",
+      "staged_date": "2026-12-19"
     }
   ]
 }

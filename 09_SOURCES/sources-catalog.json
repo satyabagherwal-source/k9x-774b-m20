@@ -425,8 +425,8 @@
     "sourceUrl": "https://huggingface.co/fastino/GLiNER2.5-Decide",
     "sourceVersion": "hf-fastino-gliner2.5-decide",
     "license": "Open-Source",
-    "contentHash": "263a5d67821f7fd6516e6f160cf30fe385f1ff12dc596b416fbebe351d45c70f",
-    "lastHarvestedAt": "2026-12-13T12:09:02.418Z",
+    "contentHash": "1486905b20d1321a33f3ed79cb02817b1fcdf9ebbb50b57aa7311640461c1182",
+    "lastHarvestedAt": "2026-12-19T00:28:31.012Z",
     "learningId": "learn-huggingface-fastino-gliner2-5-decide"
   },
   "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "196a943a",
+    "sourceVersion": "7f3bced6",
     "license": "Apache-2.0",
-    "contentHash": "6bc14170e874419b4a5742c1bb0bccef48c3c0cee0765023f93b149b0db6b3a2",
-    "lastHarvestedAt": "2026-12-17T17:54:47.751Z",
+    "contentHash": "8b7f83dfefecb30b54f69c654d08a2567f175b62f70a43661d766a01a91e5d74",
+    "lastHarvestedAt": "2026-12-19T00:28:46.411Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {
