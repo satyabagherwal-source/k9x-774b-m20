@@ -20282,3 +20282,8 @@
 | `CYCLE-20261219-AZWT` | `2026-12-19T07:50:44.045Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md` | Yes (`e700347f...`) |
 | `CYCLE-20261219-B2AM` | `2026-12-19T07:50:47.134Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14927` | Yes (`777925e4...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T07:51:20.028Z` | `oracle-devrel-oracle-ai-developer-hub` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-DF4D11A9` [Domain D] | Yes (`00db90ef...`) |
+| `CYCLE-20261219-0VQB` | `2026-12-19T08:10:51.683Z` | `meta-llama/Meta-Llama-3-8B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14928, Rule 14929, Rule 14930` | Yes (`3bd36a32...`) |
+| `CYCLE-20261219-11JI` | `2026-12-19T08:10:59.214Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14931, Rule 14932, Rule 14933` | Yes (`e9a28a26...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T08:11:43.937Z` | `tw93-pake` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BA8832B6` [Domain H] | Yes (`85304aab...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T08:12:35.735Z` | `hf-meta-llama-meta-llama-3-8b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-F4F39A13` [Domain J] | Yes (`325bcad9...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T08:13:30.132Z` | `hf-meta-llama-meta-llama-3-8b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-73C9EE62` [Domain J] | Yes (`19856e0a...`) |

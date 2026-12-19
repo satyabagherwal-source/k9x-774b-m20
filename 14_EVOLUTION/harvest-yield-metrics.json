@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T07:50:47.143Z",
-  "total_cycles_completed": 19072,
-  "total_learnings_persisted": 19072,
-  "total_rules_promoted": 16151,
+  "last_updated": "2026-12-19T08:10:59.227Z",
+  "total_cycles_completed": 19074,
+  "total_learnings_persisted": 19074,
+  "total_rules_promoted": 16157,
   "history": [
-    {
-      "timestamp": "2026-12-18T16:47:33.262Z",
-      "repository": "juicedata/juicefs",
-      "learningId": "learn-github-juicedata-juicefs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T17:04:29.662Z",
-      "repository": "facebook/universal-brain-base",
-      "learningId": "learn-huggingface-facebook-universal-brain-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T17:04:32.913Z",
       "repository": "salvo-rs/salvo",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T08:10:51.697Z",
+      "repository": "meta-llama/Meta-Llama-3-8B",
+      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T08:10:59.227Z",
+      "repository": "tw93/Pake",
+      "learningId": "learn-github-tw93-pake",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

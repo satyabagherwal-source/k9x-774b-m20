@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T07:51:23.409Z",
-  "total_records": 4425,
+  "last_updated": "2026-12-19T08:13:42.478Z",
+  "total_records": 4430,
   "domains": {
     "A": {
       "total": 51,
@@ -2473,7 +2473,7 @@
       ]
     },
     "H": {
-      "total": 1192,
+      "total": 1195,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3666,7 +3666,10 @@
         "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-in",
         "domain_intelligence-technical-construction-intelligence-goharbor-harbor-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-meta-llama-meta-llama-3-8b-core-invariants",
+        "DOM-H-BA8832B6",
+        "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core"
       ]
     },
     "I": {
@@ -3936,7 +3939,7 @@
       ]
     },
     "J": {
-      "total": 95,
+      "total": 97,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4032,7 +4035,9 @@
         "DOM-J-9E511092",
         "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-core-invariants",
         "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-learnings-core-invariants",
-        "DOM-J-5F427B09"
+        "DOM-J-5F427B09",
+        "DOM-J-F4F39A13",
+        "DOM-J-73C9EE62"
       ]
     },
     "K": {
@@ -19778,8 +19783,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "3699aef95d0a130c0eb855bd5aff10b0c91be9bcf9f0d89484c969f5f819c8cc",
-      "created_at": "2026-12-17T17:54:38.588Z"
+      "content_hash": "538e0d98364321ae658dd905af6100681bbb9dc7454c3a9e55b3841b71c7e1b4",
+      "created_at": "2026-12-19T08:11:01.065Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -19796,8 +19801,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "b2623e02f48aaaba67d7cc70a1a1740ac289cc95b801337e5d516b208971dad8",
-      "created_at": "2026-12-17T17:54:56.511Z"
+      "content_hash": "363e6269cfca4bbf0ce316708f77e2dbca353daf86b1498a347c12dbde5f1166",
+      "created_at": "2026-12-19T08:11:46.349Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -76209,8 +76214,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "44c480652d4ec04ba89fead07d7a4bc820c9124fee399b5f6510e8bc8b0104e9",
-      "created_at": "2026-12-19T02:56:14.732Z"
+      "content_hash": "ff52997f664facce36e6e6c4c7df86894fa03456ba3ddd8eee8c8df9186af3bc",
+      "created_at": "2026-12-19T08:13:42.478Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -79265,6 +79270,126 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-19T07:51:19.958Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-meta-llama-meta-llama-3-8b-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-meta-llama-meta-llama-3-8b-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-meta-llama-3-8b-technical-construction-intelligence-meta-llama-met.md",
+      "repository": "meta-llama/Meta-Llama-3-8B",
+      "content_hash": "774a858de19088bcfc65a9dffef23b03a9d343b9c15bf0655a5cb4d8754136d1",
+      "created_at": "2026-12-19T08:10:52.721Z"
+    },
+    "DOM-H-BA8832B6": {
+      "record_id": "DOM-H-BA8832B6",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Injected Script Closure Syntax Break via Trailing Single-Line Comments (BUG-INJECT-02)",
+      "content": "In dynamic code generation and AST concatenation, tokens must never be appended inline to un-sanitized source buffers. Every injected payload must be padded with explicit leading and trailing newlines.",
+      "content_hash": "85304aabe3eba154ed127e039097d1b210134435a56d2247780d5fab3324fa07",
+      "summary": "The combiner previously concatenated: `\"window.addEventListener('DOMContentLoaded', (_event) => {\" + fileContent + \"});\"`. Because `fileCont -> In dynamic code generation and AST concatenation, tokens must never be appended inline to un-sanitized source buffers. Every injected payloa",
+      "provenance": {
+        "source_uri": "project://tw93-pake/tw93-pake-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:11:04.913Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tw93-pake)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`bin/utils/combine.ts` line 21-29 comment and commit history:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T08:11:43.856Z"
+    },
+    "DOM-J-F4F39A13": {
+      "record_id": "DOM-J-F4F39A13",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Infinite Autoregressive Loop via Unregistered `<|eot_id|>` (BUG-LL3-01)",
+      "content": "Modern multi-turn architectures must represent sequence termination tokens as non-empty arrays rather than scalar primitives, and decoding loops must validate against scalar-or-set data structures.",
+      "content_hash": "325bcad973194856f1e719802c275d03090ed6bfd11f80d0b49b68e18b54aeab",
+      "summary": "Llama 3 introduced `<|eot_id|>` (End of Turn, ID `128009`) to delineate conversation turns in chat fine-tuning. The downstream Hugging Face  -> Modern multi-turn architectures must represent sequence termination tokens as non-empty arrays rather than scalar primitives, and decoding l",
+      "provenance": {
+        "source_uri": "project://hf-meta-llama-meta-llama-3-8b/hf-meta-llama-meta-llama-3-8b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:11:47.529Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-meta-llama-3-8b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`generation_config.json` discrepancies where `eos_token_id` was configured strictly as integer `128001` (`<|end_of_text|>`) rather than a token list `[128001, 128009]`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T08:12:35.655Z"
+    },
+    "DOM-J-73C9EE62": {
+      "record_id": "DOM-J-73C9EE62",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Numerical Instability in Bfloat16 RMSNorm with Small Epsilon (BUG-LL3-02)",
+      "content": "Variance reductions in RMSNorm MUST force upcasting to `torch.float32` before computing power and mean, then cast down only after the final scaling multiplication.",
+      "content_hash": "19856e0aff9b5153bfbe7a3b40fe3d096345efcca84d69b1c77dcae4f6ea8f24",
+      "summary": "In standard `bfloat16`, the smallest normal positive number is $\\sim 1.17 \\times 10^{-38}$, but the machine epsilon for 8-bit mantissa preci -> Variance reductions in RMSNorm MUST force upcasting to `torch.float32` before computing power and mean, then cast down only after the final ",
+      "provenance": {
+        "source_uri": "project://hf-meta-llama-meta-llama-3-8b/hf-meta-llama-meta-llama-3-8b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:11:47.529Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-meta-llama-3-8b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Parameter settings in `config.json`: `\"rms_norm_eps\": 1e-05`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T08:13:30.047Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-meta-llama-3-8b-learnings-technical-construction-intelligence-hf-m.md",
+      "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
+      "content_hash": "0c8f5649ab167841256b7a148277bdbe19c58145eff6688a931e4c9379c7b341",
+      "created_at": "2026-12-19T08:13:32.403Z"
     }
   }
 }

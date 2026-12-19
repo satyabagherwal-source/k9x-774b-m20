@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T07:51:20.024Z",
+  "updated_at": "2026-12-19T08:13:30.107Z",
   "statistics": {
-    "total_nodes": 1090,
+    "total_nodes": 1093,
     "total_edges": 387,
     "domain_distribution": {
       "D": 532,
       "M": 1,
-      "H": 288,
-      "J": 34,
+      "H": 289,
+      "J": 36,
       "K": 95,
       "L": 30,
       "G": 1,
@@ -24295,6 +24295,72 @@
       ],
       "created_at": "2026-12-19T07:51:20.024Z",
       "updated_at": "2026-12-19T07:51:20.024Z"
+    },
+    "DOM-H-BA8832B6": {
+      "id": "DOM-H-BA8832B6",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Injected Script Closure Syntax Break via Trailing Single-Line Comments (BUG-INJECT-02)",
+      "summary": "The combiner previously concatenated: `\"window.addEventListener('DOMContentLoaded', (_event) => {\" + fileContent + \"});\"`. Because `fileCont -> In dynamic code generation and AST concatenation, tokens must never be appended inline to un-sanitized source buffers. Every injected payloa",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tw93-pake/tw93-pake-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:11:04.913Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tw93-pake)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-19T08:11:43.931Z",
+      "updated_at": "2026-12-19T08:11:43.931Z"
+    },
+    "DOM-J-F4F39A13": {
+      "id": "DOM-J-F4F39A13",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Infinite Autoregressive Loop via Unregistered `<|eot_id|>` (BUG-LL3-01)",
+      "summary": "Llama 3 introduced `<|eot_id|>` (End of Turn, ID `128009`) to delineate conversation turns in chat fine-tuning. The downstream Hugging Face  -> Modern multi-turn architectures must represent sequence termination tokens as non-empty arrays rather than scalar primitives, and decoding l",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-meta-llama-meta-llama-3-8b/hf-meta-llama-meta-llama-3-8b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:11:47.529Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-meta-llama-3-8b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence"
+      ],
+      "created_at": "2026-12-19T08:12:35.729Z",
+      "updated_at": "2026-12-19T08:12:35.729Z"
+    },
+    "DOM-J-73C9EE62": {
+      "id": "DOM-J-73C9EE62",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Numerical Instability in Bfloat16 RMSNorm with Small Epsilon (BUG-LL3-02)",
+      "summary": "In standard `bfloat16`, the smallest normal positive number is $\\sim 1.17 \\times 10^{-38}$, but the machine epsilon for 8-bit mantissa preci -> Variance reductions in RMSNorm MUST force upcasting to `torch.float32` before computing power and mean, then cast down only after the final ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-meta-llama-meta-llama-3-8b/hf-meta-llama-meta-llama-3-8b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:11:47.529Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-meta-llama-3-8b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence"
+      ],
+      "created_at": "2026-12-19T08:13:30.107Z",
+      "updated_at": "2026-12-19T08:13:30.107Z"
     }
   },
   "edges": [

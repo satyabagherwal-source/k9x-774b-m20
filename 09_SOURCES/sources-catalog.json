@@ -815,8 +815,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
     "sourceVersion": "hf-meta-llama-meta-llama-3-8b",
     "license": "Open-Source",
-    "contentHash": "067b47d6d9c2a81ae0c925b807adb8267cf9c43396c0f1414afe1353f5432391",
-    "lastHarvestedAt": "2026-12-13T20:05:58.120Z",
+    "contentHash": "3bd36a327bc05681df4c8845ba13b027e0fcda52e120ab09f533ccde5e514af9",
+    "lastHarvestedAt": "2026-12-19T08:10:51.689Z",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b"
   },
   "hf-microsoft-frognano-4b-2609": {
@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "cbcfd80f",
+    "sourceVersion": "1e269fe3",
     "license": "GPL-3.0",
-    "contentHash": "022b3df29051ea4f10656d94a8fd39f3c46e829b457ea88ce549a02730b94776",
-    "lastHarvestedAt": "2026-12-17T17:54:37.642Z",
+    "contentHash": "e9a28a265d5cfc86abca713e81e4659ad1a950c6ee4d522e1f69917591b3e020",
+    "lastHarvestedAt": "2026-12-19T08:10:59.220Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {

@@ -20315,3 +20315,8 @@ Every entry in this ledger must capture:
 | `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `cd26b61e` | Multi-dimensional audit evidence | 2026-12-19T07:50:44.050Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1d833990` | Multi-dimensional audit evidence | 2026-12-19T07:50:47.138Z |
 | `learn-dom-d-df4d11a9` | `project://oracle-devrel-oracle-ai-developer-hub` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md` | 2026-12-19T07:51:20.028Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-19T08:10:51.689Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `1e269fe3` | Multi-dimensional audit evidence | 2026-12-19T08:10:59.220Z |
+| `learn-dom-h-ba8832b6` | `project://tw93-pake` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md` | 2026-12-19T08:11:43.937Z |
+| `learn-dom-j-f4f39a13` | `project://hf-meta-llama-meta-llama-3-8b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | 2026-12-19T08:12:35.735Z |
+| `learn-dom-j-73c9ee62` | `project://hf-meta-llama-meta-llama-3-8b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | 2026-12-19T08:13:30.132Z |

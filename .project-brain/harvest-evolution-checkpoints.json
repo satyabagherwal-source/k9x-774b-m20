@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T07:51:23.963Z",
+  "last_updated": "2026-12-19T08:13:43.340Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T05:15:22.619Z",
@@ -183,8 +183,8 @@
       "staged_for_review": 1
     },
     "tw93-pake-learnings.md": {
-      "processed_at": "2026-12-17T17:54:54.827Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-19T08:11:43.937Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "caviraoss-longmemory-learnings.md": {
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-19T02:56:13.589Z",
+      "processed_at": "2026-12-19T08:13:33.364Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2258,8 +2258,8 @@
       "staged_for_review": 1
     },
     "hf-meta-llama-meta-llama-3-8b-learnings.md": {
-      "processed_at": "2026-12-13T20:06:12.355Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-19T08:13:30.132Z",
+      "promoted_canonical": 2,
       "staged_for_review": 0
     },
     "hf-openai-whisper-large-v3-learnings.md": {
@@ -5073,7 +5073,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12087,
-  "total_canonical_promoted": 1077,
-  "total_staged_for_review": 8921
+  "total_dossiers_evaluated": 12090,
+  "total_canonical_promoted": 1080,
+  "total_staged_for_review": 8923
 }
