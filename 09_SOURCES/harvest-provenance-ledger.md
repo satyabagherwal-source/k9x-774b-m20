@@ -20344,3 +20344,7 @@ Every entry in this ledger must capture:
 | `learn-dom-k-ecc40ccf` | `project://tuist-tuist` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md` | 2026-12-19T10:00:40.019Z |
 | `learn-dom-b-ccf04f83` | `project://hf-cloudflare-clef-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cloudflare-clef-2-learnings.md` | 2026-12-19T10:01:30.596Z |
 | `learn-dom-h-93278a4f` | `project://hf-cloudflare-clef-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cloudflare-clef-2-learnings.md` | 2026-12-19T10:02:32.148Z |
+| `learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf` | `https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-19T10:25:27.929Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-19T10:25:30.808Z |
+| `learn-github-software-mansion-react-native-screens` | `https://github.com/software-mansion/react-native-screens` | `0854cd97` | Multi-dimensional audit evidence | 2026-12-19T10:25:39.841Z |
+| `learn-dom-d-b45eb658` | `project://hf-unsloth-muse-glimmer-1.5-30b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md` | 2026-12-19T10:26:24.609Z |

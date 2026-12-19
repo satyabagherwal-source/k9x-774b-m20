@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T10:02:33.912Z",
-  "total_records": 4450,
+  "last_updated": "2026-12-19T10:26:30.488Z",
+  "total_records": 4453,
   "domains": {
     "A": {
       "total": 51,
@@ -131,7 +131,7 @@
       ]
     },
     "D": {
-      "total": 1440,
+      "total": 1443,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1572,7 +1572,10 @@
         "domain_intelligence-research-knowledge-intelligence-naklecha-caramel-2-core-invariants",
         "DOM-D-75738E4D",
         "domain_intelligence-research-knowledge-intelligence-hf-naklecha-caramel-2-learnings-core-invariants",
-        "DOM-D-DF4D11A9"
+        "DOM-D-DF4D11A9",
+        "domain_intelligence-research-knowledge-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invariant",
+        "DOM-D-B45EB658",
+        "domain_intelligence-research-knowledge-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-c"
       ]
     },
     "E": {
@@ -14681,8 +14684,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-research-knowledge-intelligence-deepseek-ai-deeps.md",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
-      "content_hash": "10a3b06ec8c8d8296302a9496fcd83a4e1623bfea2c34344d7c67b442676e083",
-      "created_at": "2026-12-13T21:07:51.587Z"
+      "content_hash": "0248453a4dd6e500b12749da33616fe79c2bdf30c097f6e45a4afbc554a03942",
+      "created_at": "2026-12-19T10:25:31.338Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants",
@@ -14768,8 +14771,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-learnings-research-knowledge-intelligence-hf-deep.md",
       "repository": "hf-deepseek-ai-deepseek-v4-pro-learnings",
-      "content_hash": "8a15b3f17603c28439f6f7f0e99dc1d52baa1ec0d6f5092aa24ae4cf04b743b6",
-      "created_at": "2026-12-13T21:08:39.908Z"
+      "content_hash": "de614beff68cc26c2f02a6cd54ee5c6c109247a1a79bf30a7a9602e5cc500c3e",
+      "created_at": "2026-12-19T10:26:26.475Z"
     },
     "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants",
@@ -28075,8 +28078,8 @@
       "title": "Technical Construction Intelligence: software-mansion/react-native-screens Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-screens-technical-construction-intelligence-softwa.md",
       "repository": "software-mansion/react-native-screens",
-      "content_hash": "57c01baebf5c69d4d2228ea1413254febcb71b974367025067048203c456a15c",
-      "created_at": "2026-12-16T01:14:40.415Z"
+      "content_hash": "2cd3768f126eaebf9949303c7116d6f6bacefc290db7869816daa124d23f4e43",
+      "created_at": "2026-12-19T10:25:40.741Z"
     },
     "domain_intelligence-technical-construction-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-koderover-zadig-core-invariants",
@@ -28102,8 +28105,8 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-screens-learnings-technical-construction-intellige.md",
       "repository": "software-mansion-react-native-screens-learnings",
-      "content_hash": "6676335a2ab9cc51a8532b6c0781dd4dcc3978c1f25b96210229ed25958f2ca3",
-      "created_at": "2026-12-16T01:14:55.090Z"
+      "content_hash": "728e6214890b223c3244fa364d5b24768cc1d3a39ae1aa155e82ba1d3b392aaa",
+      "created_at": "2026-12-19T10:26:30.488Z"
     },
     "domain_intelligence-technical-construction-intelligence-koderover-zadig-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-koderover-zadig-learnings-core-invariants",
@@ -79840,6 +79843,66 @@
       "repository": "hf-cloudflare-clef-2-learnings",
       "content_hash": "07d15a20c5b6a0486d8b167f8bd1226b9bd93df251fce16df7924d727ba738e7",
       "created_at": "2026-12-19T10:02:33.912Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invariant": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invariant",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: unsloth/Muse-Glimmer-1.5-30B-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-muse-glimmer-1-5-30b-gguf-research-knowledge-intelligence-unsloth-mus.md",
+      "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "content_hash": "742cf5b2580af178390b07f3bc0cafb539931c40a1afde8b5c3de32d6baebb6e",
+      "created_at": "2026-12-19T10:25:28.449Z"
+    },
+    "DOM-D-B45EB658": {
+      "record_id": "DOM-D-B45EB658",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF))  \n> **Source Version**: `hf-unsloth-m`  \n> **L",
+      "content_hash": "1f1cbd235051e1a10bc557fd7bf8d48750ba139492ca98779645101886d862ae",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md`  \n> **Source**: huggingface ([htt -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md`  \n> **Source**: huggingface ([htt",
+      "provenance": {
+        "source_uri": "project://hf-unsloth-muse-glimmer-1.5-30b-gguf/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T10:25:44.326Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-unsloth-muse-glimmer-1.5-30b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-unsloth-muse-glimmer-1.5-30b-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T10:26:24.529Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-c": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-c",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-research-knowledge-intelligence-h.md",
+      "repository": "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
+      "content_hash": "1a3bc3611ca9ece778216bedb573ea2ebbd418cb46170c85ed5f90cc21d95a50",
+      "created_at": "2026-12-19T10:26:25.399Z"
     }
   }
 }

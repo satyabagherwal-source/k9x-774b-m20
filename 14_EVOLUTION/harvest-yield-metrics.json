@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T09:59:55.903Z",
-  "total_cycles_completed": 19088,
-  "total_learnings_persisted": 19088,
-  "total_rules_promoted": 16191,
+  "last_updated": "2026-12-19T10:25:39.849Z",
+  "total_cycles_completed": 19091,
+  "total_learnings_persisted": 19091,
+  "total_rules_promoted": 16192,
   "history": [
-    {
-      "timestamp": "2026-12-18T18:37:35.526Z",
-      "repository": "facebook/grog3d",
-      "learningId": "learn-huggingface-facebook-grog3d",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T18:37:44.270Z",
-      "repository": "opentofu/opentofu",
-      "learningId": "learn-github-opentofu-opentofu",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T18:37:51.245Z",
-      "repository": "risingwavelabs/risingwave",
-      "learningId": "learn-github-risingwavelabs-risingwave",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T18:52:24.304Z",
       "repository": "temporalio/temporal",
@@ -1403,6 +1382,27 @@
       "repository": "Cloudflare/clef-2",
       "learningId": "learn-huggingface-cloudflare-clef-2",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T10:25:27.947Z",
+      "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "learningId": "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T10:25:30.823Z",
+      "repository": "deepseek-ai/DeepSeek-V4-Pro",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T10:25:39.849Z",
+      "repository": "software-mansion/react-native-screens",
+      "learningId": "learn-github-software-mansion-react-native-screens",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

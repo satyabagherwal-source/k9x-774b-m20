@@ -885,8 +885,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4-pro",
     "license": "Open-Source",
-    "contentHash": "59c0142ce3eaf3c56321c3521a092704e3db0b2a1c43a02d479e444ea0d82375",
-    "lastHarvestedAt": "2026-12-13T21:07:51.202Z",
+    "contentHash": "9737282b0384b86408e05e7776a23e1308456a3b9a89ff90975537fcd8aa54d8",
+    "lastHarvestedAt": "2026-12-19T10:25:30.808Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro"
   },
   "hf-tongyi-mai-z-image-turbo": {
@@ -8463,10 +8463,10 @@
     "repository": "software-mansion/react-native-screens",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-screens",
-    "sourceVersion": "901ad8e2",
+    "sourceVersion": "0854cd97",
     "license": "MIT",
-    "contentHash": "0fc6cf65de3f5aa5088e25553ba842e1a5078d8c7da367c84a19cacd86d07252",
-    "lastHarvestedAt": "2026-12-16T01:14:39.672Z",
+    "contentHash": "213480da9fa43b52441fe40e4e40d7dbb7c84e6c12bfb44cc7ef32f73638f9bc",
+    "lastHarvestedAt": "2026-12-19T10:25:39.841Z",
     "learningId": "learn-github-software-mansion-react-native-screens"
   },
   "speedyapply-jobspy": {
@@ -15098,5 +15098,15 @@
     "contentHash": "98086e4c78806403a1d74dfb534a62490cc8a286938d8097daba083946369152",
     "lastHarvestedAt": "2026-12-19T02:42:38.348Z",
     "learningId": "learn-huggingface-naklecha-caramel-2"
+  },
+  "hf-unsloth-muse-glimmer-1.5-30b-gguf": {
+    "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+    "sourceVersion": "hf-unsloth-muse-glimmer-1.5-30b-gguf",
+    "license": "Open-Source",
+    "contentHash": "dbcc9468ec779db39945013115ccf8f8dccf3ef0ccf551b24cd5d64ad9c8211d",
+    "lastHarvestedAt": "2026-12-19T10:25:27.929Z",
+    "learningId": "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf"
   }
 }

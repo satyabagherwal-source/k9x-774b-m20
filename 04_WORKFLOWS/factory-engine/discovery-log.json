@@ -24472,5 +24472,17 @@
     "downloads": 3690,
     "qualityScore": 4760,
     "discoveredAt": "2026-12-19T02:40:23.823Z"
+  },
+  {
+    "name": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+    "fullName": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+    "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: unsloth/Muse-Glimmer-1.5-30B-GGUF (183 likes, 0 downloads)",
+    "likes": 183,
+    "downloads": 0,
+    "qualityScore": 1830,
+    "discoveredAt": "2026-12-19T10:23:12.797Z"
   }
 ]

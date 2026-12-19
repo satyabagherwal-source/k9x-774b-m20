@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T10:00:00.857Z",
-    "lastVerified": "2026-12-19T10:00:00.857Z",
+    "lastChecked": "2026-12-19T10:25:44.086Z",
+    "lastVerified": "2026-12-19T10:25:44.086Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -242,9 +242,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T08:55:29.271Z",
+    "lastChecked": "2026-12-19T10:25:42.194Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T08:55:29.271Z"
+    "lastVerified": "2026-12-19T10:25:42.194Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -325,9 +325,9 @@
   "pathwaycom-llm-app": {
     "name": "llm-app",
     "officialUrl": "https://github.com/pathwaycom/llm-app",
-    "lastChecked": "2026-12-18T03:49:55.910Z",
+    "lastChecked": "2026-12-19T10:25:39.027Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-18T03:49:55.910Z"
+    "lastVerified": "2026-12-19T10:25:39.027Z"
   },
   "nucleoidai-nucleoid": {
     "name": "Nucleoid",
@@ -2287,8 +2287,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-19T03:10:06.042Z",
-    "lastVerified": "2026-12-19T03:10:06.042Z",
+    "lastChecked": "2026-12-19T10:25:36.698Z",
+    "lastVerified": "2026-12-19T10:25:36.698Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -4297,9 +4297,9 @@
   "go-eagle-eagle": {
     "name": "eagle",
     "officialUrl": "https://github.com/go-eagle/eagle",
-    "lastChecked": "2026-12-18T06:05:17.948Z",
+    "lastChecked": "2026-12-19T10:25:34.297Z",
     "revisionIdentifier": "b1301b09",
-    "lastVerified": "2026-12-18T06:05:17.948Z"
+    "lastVerified": "2026-12-19T10:25:34.297Z"
   },
   "erikgrinaker-toydb": {
     "name": "toydb",
@@ -4581,12 +4581,12 @@
     "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T21:07:50.364Z",
-    "lastVerified": "2026-12-13T21:07:50.364Z",
+    "lastChecked": "2026-12-19T10:25:29.664Z",
+    "lastVerified": "2026-12-19T10:25:29.664Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-    "contentHash": "59c0142ce3eaf3c56321c3521a092704e3db0b2a1c43a02d479e444ea0d82375",
+    "contentHash": "9737282b0384b86408e05e7776a23e1308456a3b9a89ff90975537fcd8aa54d8",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -11987,14 +11987,14 @@
     "officialUrl": "https://github.com/software-mansion/react-native-screens",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T01:14:37.987Z",
-    "lastVerified": "2026-12-16T01:14:37.987Z",
+    "lastChecked": "2026-12-19T10:25:37.524Z",
+    "lastVerified": "2026-12-19T10:25:37.524Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-software-mansion-react-native-screens",
-    "contentHash": "0fc6cf65de3f5aa5088e25553ba842e1a5078d8c7da367c84a19cacd86d07252",
+    "contentHash": "213480da9fa43b52441fe40e4e40d7dbb7c84e6c12bfb44cc7ef32f73638f9bc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -16971,6 +16971,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-naklecha-caramel-2",
     "contentHash": "98086e4c78806403a1d74dfb534a62490cc8a286938d8097daba083946369152",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-unsloth-muse-glimmer-1.5-30b-gguf": {
+    "name": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-19T10:25:26.659Z",
+    "lastVerified": "2026-12-19T10:25:26.659Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf",
+    "contentHash": "dbcc9468ec779db39945013115ccf8f8dccf3ef0ccf551b24cd5d64ad9c8211d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

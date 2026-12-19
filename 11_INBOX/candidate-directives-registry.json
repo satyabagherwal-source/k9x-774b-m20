@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T10:02:33.401Z",
+  "last_updated": "2026-12-19T10:26:30.017Z",
   "directives": [
     {
       "id": "CD-001",
@@ -167641,6 +167641,26 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-VBB5",
+      "directive_title": "Android, Stack v5): add toolbarClipsSubviews header prop",
+      "source_repo": "software-mansion-react-native-screens-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VBB5-android-stack-v5-add-toolbarclipssubviews-header-prop.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-71DCFC",
+      "directive_title": "Android, Stack v5): add toolbarClipsSubviews header prop",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "software-mansion-react-native-screens",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-71DCFC-android-stack-v5-add-toolbarclipssubview.md",
+      "staged_date": "2026-12-19"
     }
   ]
 }

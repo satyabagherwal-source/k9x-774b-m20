@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T10:02:34.774Z",
-  "total_verified_learnings": 9361,
+  "last_updated": "2026-12-19T10:26:30.916Z",
+  "total_verified_learnings": 9362,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38285,
+  "total_items": 38290,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226508,13 +226508,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-reanimated-learnings-verification-protocol-empiric.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
-      "repository": "software-mansion-react-native-reanimated-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-screens-learnings-verification-protocol-empirical-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-screens-learnings",
+      "repository": "software-mansion-react-native-screens-learnings",
       "source_version": "HEAD",
-      "content_hash": "545b1c8830462c147f03dbc2f66f68ca35dbda82d1a505e4cb759fc22321faf3",
+      "content_hash": "0ceaba3a6b4d914e2d1ce093b8422d5fe025e490847c41275f803a7ccef5c811",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T21:01:23.000Z"
+      "persisted_at": "2026-12-19T10:26:30.916Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -226735,7 +226735,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
       "source_version": "hf-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "59c0142ce3eaf3c56321c3521a092704e3db0b2a1c43a02d479e444ea0d82375",
+      "content_hash": "9737282b0384b86408e05e7776a23e1308456a3b9a89ff90975537fcd8aa54d8",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md",
       "promoted_rules": [],
@@ -226744,7 +226744,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T21:07:50.845Z",
+      "verified_at": "2026-12-19T10:25:30.332Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226761,9 +226761,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4-Pro Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
       "source_version": "hf-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "10a3b06ec8c8d8296302a9496fcd83a4e1623bfea2c34344d7c67b442676e083",
+      "content_hash": "0248453a4dd6e500b12749da33616fe79c2bdf30c097f6e45a4afbc554a03942",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T21:07:51.587Z"
+      "persisted_at": "2026-12-19T10:25:31.338Z"
     },
     "learn-github-graphprotocol-graph-node": {
       "learning_id": "learn-github-graphprotocol-graph-node",
@@ -227293,9 +227293,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4-pro-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a15b3f17603c28439f6f7f0e99dc1d52baa1ec0d6f5092aa24ae4cf04b743b6",
+      "content_hash": "de614beff68cc26c2f02a6cd54ee5c6c109247a1a79bf30a7a9602e5cc500c3e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T21:08:39.908Z"
+      "persisted_at": "2026-12-19T10:26:26.475Z"
     },
     "candidate_directive-replication-ignore-401-when-listing-labels-of-a-harbor-registry": {
       "item_id": "candidate_directive-replication-ignore-401-when-listing-labels-of-a-harbor-registry",
@@ -287055,8 +287055,8 @@
       "slug": "software-mansion-react-native-screens",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-screens",
-      "source_version": "901ad8e2",
-      "content_hash": "0fc6cf65de3f5aa5088e25553ba842e1a5078d8c7da367c84a19cacd86d07252",
+      "source_version": "0854cd97",
+      "content_hash": "213480da9fa43b52441fe40e4e40d7dbb7c84e6c12bfb44cc7ef32f73638f9bc",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
       "promoted_rules": [
@@ -287104,6 +287104,11 @@
           "number": 14267,
           "title": "check required tags, tag order and `@platform` in doc comments",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14968,
+          "title": "Android, Stack v5): add toolbarClipsSubviews header prop",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287111,7 +287116,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T01:14:39.306Z",
+      "verified_at": "2026-12-19T10:25:39.359Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287153,10 +287158,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-screens-technical-construction-intelligence-softwa.md",
       "title": "Technical Construction Intelligence: software-mansion/react-native-screens Core Invariants",
       "repository": "software-mansion/react-native-screens",
-      "source_version": "901ad8e2",
-      "content_hash": "57c01baebf5c69d4d2228ea1413254febcb71b974367025067048203c456a15c",
+      "source_version": "0854cd97",
+      "content_hash": "2cd3768f126eaebf9949303c7116d6f6bacefc290db7869816daa124d23f4e43",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T01:14:40.415Z"
+      "persisted_at": "2026-12-19T10:25:40.741Z"
     },
     "rule-8863": {
       "learning_id": "rule-8863",
@@ -287240,9 +287245,9 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
       "repository": "software-mansion-react-native-screens-learnings",
       "source_version": "HEAD",
-      "content_hash": "6676335a2ab9cc51a8532b6c0781dd4dcc3978c1f25b96210229ed25958f2ca3",
+      "content_hash": "728e6214890b223c3244fa364d5b24768cc1d3a39ae1aa155e82ba1d3b392aaa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T01:14:55.090Z"
+      "persisted_at": "2026-12-19T10:26:30.488Z"
     },
     "candidate_directive-helm-prevent-concurrent-chart-download-directory-conflicts": {
       "item_id": "candidate_directive-helm-prevent-concurrent-chart-download-directory-conflicts",
@@ -537249,6 +537254,83 @@
       "content_hash": "dcbf441d9a8a873348d007ffd2be4bfe921925ea15d0e1e5254a676f3e422f6e",
       "domain_letter": "K",
       "persisted_at": "2026-12-19T10:02:34.774Z"
+    },
+    "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf": {
+      "learning_id": "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "slug": "hf-unsloth-muse-glimmer-1.5-30b-gguf",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "source_version": "hf-unsloth-muse-glimmer-1.5-30b-gguf",
+      "content_hash": "dbcc9468ec779db39945013115ccf8f8dccf3ef0ccf551b24cd5d64ad9c8211d",
+      "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-19T10:25:27.438Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invariant": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-muse-glimmer-1-5-30b-gguf-research-knowledge-intelligence-unsloth-mus.md",
+      "title": "Research & Knowledge Intelligence: unsloth/Muse-Glimmer-1.5-30B-GGUF Core Invariants",
+      "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "source_version": "hf-unsloth-muse-glimmer-1.5-30b-gguf",
+      "content_hash": "742cf5b2580af178390b07f3bc0cafb539931c40a1afde8b5c3de32d6baebb6e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T10:25:28.449Z"
+    },
+    "rule-14968": {
+      "learning_id": "rule-14968",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14968,
+      "title": "Android, Stack v5): add toolbarClipsSubviews header prop",
+      "source_url": "https://github.com/software-mansion/react-native-screens",
+      "source_version": "0854cd97",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T10:25:39.359Z"
+    },
+    "candidate_directive-android-stack-v5-add-toolbarclipssubviews-header-prop": {
+      "item_id": "candidate_directive-android-stack-v5-add-toolbarclipssubviews-header-prop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VBB5-android-stack-v5-add-toolbarclipssubviews-header-prop.md",
+      "title": "Android, Stack v5): add toolbarClipsSubviews header prop",
+      "repository": "software-mansion-react-native-screens-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1604bbd0da42e6635b8c5cba1978c1722de602a0f4530976f1abb7017ab8eb3b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T10:26:30.017Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-c": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-c",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-research-knowledge-intelligence-h.md",
+      "title": "Research & Knowledge Intelligence: hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings Core Invariants",
+      "repository": "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1a3bc3611ca9ece778216bedb573ea2ebbd418cb46170c85ed5f90cc21d95a50",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T10:26:25.399Z"
     }
   },
   "ai-builder-brain": {

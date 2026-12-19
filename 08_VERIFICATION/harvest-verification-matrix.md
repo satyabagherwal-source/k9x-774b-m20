@@ -20311,3 +20311,7 @@
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T10:00:40.019Z` | `tuist-tuist` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-ECC40CCF` [Domain K] | Yes (`ba98cb18...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T10:01:30.596Z` | `hf-cloudflare-clef-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-CCF04F83` [Domain B] | Yes (`4f5bea23...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T10:02:32.148Z` | `hf-cloudflare-clef-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-93278A4F` [Domain H] | Yes (`a08c7b0b...`) |
+| `CYCLE-20261219-TZEB` | `2026-12-19T10:25:27.923Z` | `unsloth/Muse-Glimmer-1.5-30B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md` | Yes (`dbcc9468...`) |
+| `CYCLE-20261219-U1M9` | `2026-12-19T10:25:30.801Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`9737282b...`) |
+| `CYCLE-20261219-U8L7` | `2026-12-19T10:25:39.835Z` | `software-mansion/react-native-screens` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14968` | Yes (`213480da...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T10:26:24.609Z` | `hf-unsloth-muse-glimmer-1.5-30b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B45EB658` [Domain D] | Yes (`1f1cbd23...`) |
