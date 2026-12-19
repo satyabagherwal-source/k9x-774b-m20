@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T11:46:44.220Z",
+  "last_updated": "2026-12-19T12:03:16.579Z",
   "total_verified_learnings": 9363,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38324,
+  "total_items": 38329,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229054,7 +229054,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "8a46592dddb317fbaac36b8acd3e268ef7dc0b832f34983452b63119330e6871",
+      "content_hash": "4b03844a231f6f83ba057792ecba2e2c5a4dec98edd68b1c6a76761670501ca1",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "promoted_rules": [
@@ -229079,7 +229079,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T22:13:12.585Z",
+      "verified_at": "2026-12-19T12:02:50.133Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238035,8 +238035,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "17cdb27e",
-      "content_hash": "884934762694f28068f18e8f954ce71d5d2a5418cfa0860baf827ebe85340ad1",
+      "source_version": "b62cf5d6",
+      "content_hash": "3a79d4a280155b75b90d2fef1b1e14db45cea06c0a0eee6839539f065eb15dbc",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238734,6 +238734,11 @@
           "number": 14927,
           "title": "Draft NUC 237 Nil as Null",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14980,
+          "title": "Draft NUC 238 State Output After Runs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238741,7 +238746,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T10:48:13.775Z",
+      "verified_at": "2026-12-19T12:03:07.746Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238783,10 +238788,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1d833990",
-      "content_hash": "1c8790415e94356b3eff8d1be07b2699a7f0bf283faad2b6723f9c3b9cf3a5e3",
+      "source_version": "b62cf5d6",
+      "content_hash": "34fa0018bb92b89022119bdbfcbbcd48edc50a5248ef786e834973ed049cb508",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T07:50:47.757Z"
+      "persisted_at": "2026-12-19T12:03:08.802Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238795,10 +238800,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "17cdb27e",
-      "content_hash": "2324386361a963582758ce49a642e37c4fa8df7af9d1ec0d754db455717189bd",
+      "source_version": "b62cf5d6",
+      "content_hash": "bed6515870ac7ec9a6a9ae41363c3cc539d4b26458daec40c759ce7b2f9e15ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T10:48:15.705Z"
+      "persisted_at": "2026-12-19T12:03:09.129Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240376,9 +240381,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "8adc8ce72a5105d293ffab68c26d950c148ddd0f44d324b8d3b87673bfeb61d7",
+      "content_hash": "b33a226a03e2c8b5a3867d79580604591ab2da8f444472077b8e749ab8ddd0df",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T07:51:23.409Z"
+      "persisted_at": "2026-12-19T12:03:16.287Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -240388,9 +240393,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "85c236e70363f56e7de23e0cd7d8f2034ee7e971f58219aa5fb708e17bc7a7d4",
+      "content_hash": "d75452aae460ce07cc686466db0a604e70abb5d4ec92007871eda6981c0c96ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T10:48:26.380Z"
+      "persisted_at": "2026-12-19T12:03:16.579Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -314844,9 +314849,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "repository": "openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "3952902e626df6cf64b42a76fde81b8374dcf3756508cdb8fdb023f3fa40cced",
+      "content_hash": "98177fd60e918e1c08c5365917f58c492c2e5580ca158812bff20e510f2b8149",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T22:13:13.188Z"
+      "persisted_at": "2026-12-19T12:02:50.882Z"
     },
     "rule-9283": {
       "learning_id": "rule-9283",
@@ -314882,9 +314887,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-20b-learnings",
       "source_version": "HEAD",
-      "content_hash": "5db7e7eb2f2141cffd73bcfdaecc091840e5ef6d024d3126d6d0f97b48982086",
+      "content_hash": "a6c199aa18fee89984dbf020fdac987949f22ff22743ae6b2e53a6d4761c70d5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T22:13:24.916Z"
+      "persisted_at": "2026-12-19T12:03:14.467Z"
     },
     "rule-9284": {
       "learning_id": "rule-9284",
@@ -342596,8 +342601,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "a9d70d86",
-      "content_hash": "53386487d3633748cb4c19047041c24bfa7e2ec6643292bb047fa4b66f9093b9",
+      "source_version": "e225052a",
+      "content_hash": "eaff3128992c7b7d6c8d765eb3c8b510f6b3f323426b6826fa64d238bf5e6211",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -342700,6 +342705,11 @@
           "number": 14663,
           "title": "settle lost external tool returns across Host crashes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14979,
+          "title": "admit Chrome error pages as opaque and stop user_input from killi",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -342707,7 +342717,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T20:53:06.994Z",
+      "verified_at": "2026-12-19T12:02:54.119Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -342749,10 +342759,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "repository": "apache/maka",
-      "source_version": "a9d70d86",
-      "content_hash": "9f28b876354ad3e658d153f27afc9f9f8c8a46b41b442ec7f5cd8f11e901f42f",
+      "source_version": "e225052a",
+      "content_hash": "4708eb183721d6c0bd61539ddf527cec502688b13db53957437ddecc534f80af",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T20:53:08.498Z"
+      "persisted_at": "2026-12-19T12:02:55.176Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka",
@@ -342761,10 +342771,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "a9d70d86",
-      "content_hash": "a8f7d12761fbf897812f7586862a7bdf0546904528ad45ef726b1e0a57896bcb",
+      "source_version": "e225052a",
+      "content_hash": "4ad6070bd4a23043ee91329cc35700831e0ed50b426304507cfb961d7f6de959",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T20:53:08.916Z"
+      "persisted_at": "2026-12-19T12:02:55.508Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -342774,9 +342784,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "9260cc17856a91db2f9d2c0b7dbb24a6c6f49a16495d9df0e7414ea282dd4ce1",
+      "content_hash": "4678081c9d8f9b164df32078a1d7596dec661c2b94b6313043f11d6207d620ce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T20:53:26.643Z"
+      "persisted_at": "2026-12-19T12:03:13.491Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -342786,9 +342796,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ed7401f123e3e793b525a5d08d60905e82f1ada0f4cbe48f72e13f737602b19",
+      "content_hash": "a6b40b9cfeb358f5165b4dee29a72147e56218e6e6af6e1a542ad98e6426aa8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T20:53:27.008Z"
+      "persisted_at": "2026-12-19T12:03:13.784Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -537831,6 +537841,70 @@
       "content_hash": "7a6dddcb1e2d22289b922bcca07f77d7b705d9e1908bac251856b444d9846890",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T11:46:40.336Z"
+    },
+    "rule-14979": {
+      "learning_id": "rule-14979",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14979,
+      "title": "admit Chrome error pages as opaque and stop user_input from killi",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "e225052a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T12:02:54.119Z"
+    },
+    "candidate_directive-admit-chrome-error-pages-as-opaque-and-stop-user_input-from-killi": {
+      "item_id": "candidate_directive-admit-chrome-error-pages-as-opaque-and-stop-user_input-from-killi",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BAX8-admit-chrome-error-pages-as-opaque-and-stop-user_input-from-killi.md",
+      "title": "admit Chrome error pages as opaque and stop user_input from killi",
+      "repository": "apache/maka",
+      "source_version": "e225052a",
+      "content_hash": "1a3dee52e8ba3751c51f355e929e92da818b6aed81e363aa7a117e28856d279e",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-19T12:02:54.862Z"
+    },
+    "rule-14980": {
+      "learning_id": "rule-14980",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14980,
+      "title": "Draft NUC 238 State Output After Runs",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "b62cf5d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T12:03:07.746Z"
+    },
+    "candidate_directive-draft-nuc-238-state-output-after-runs": {
+      "item_id": "candidate_directive-draft-nuc-238-state-output-after-runs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BR7S-draft-nuc-238-state-output-after-runs.md",
+      "title": "Draft NUC 238 State Output After Runs",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dad26323e9863daddeb18347f2e8c994efa82a9aeac5693e2d88f08a4d304877",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T12:03:15.977Z"
+    },
+    "candidate_directive-computer-use-admit-chrome-error-pages-as-opaque-and-stop-user_input-from-killi": {
+      "item_id": "candidate_directive-computer-use-admit-chrome-error-pages-as-opaque-and-stop-user_input-from-killi",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BP2A-computer-use-admit-chrome-error-pages-as-opaque-and-stop-user_input-from-killi.md",
+      "title": "computer-use): admit Chrome error pages as opaque and stop user_input from killi",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f923b0ea2b1115a3368937010530866d69b4fb0041a7900999d1218b6be770a3",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-19T12:03:13.187Z"
     }
   },
   "ai-builder-brain": {

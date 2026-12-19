@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-X3XU",
-    "timestamp": "2026-12-17T17:24:27.570Z",
-    "repository": "oblador/react-native-vector-icons",
-    "learningId": "learn-github-oblador-react-native-vector-icons",
-    "contentHash": "80680909ef40c4135a72847d0284cff6eb292485605da3eab027ed860054634a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-X5HO",
-    "timestamp": "2026-12-17T17:24:29.580Z",
-    "repository": "nginx/kubernetes-ingress",
-    "learningId": "learn-github-nginx-kubernetes-ingress",
-    "contentHash": "74e2cee170f6d7f1eb187532d3d35aba35145757e9ef245cdcc5e10fe451e7ac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-X6M5",
-    "timestamp": "2026-12-17T17:24:31.037Z",
-    "repository": "DefGuard/defguard",
-    "learningId": "learn-github-defguard-defguard",
-    "contentHash": "cd237ee48403f3da619f4aa2a71bb829107b4527da31fa7c25097cf082849c19",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-XBUT",
     "timestamp": "2026-12-17T17:24:37.829Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7445,51 @@
     "repository": "xevrion/hatchzip",
     "learningId": "learn-github-xevrion-hatchzip",
     "contentHash": "3287ed4a85baced394aeab4853252c260dae9c83bd36bb986e11e7e76cec6e2a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-B7K3",
+    "timestamp": "2026-12-19T12:02:50.499Z",
+    "repository": "openai/gpt-oss-20b",
+    "learningId": "learn-huggingface-openai-gpt-oss-20b",
+    "contentHash": "4b03844a231f6f83ba057792ecba2e2c5a4dec98edd68b1c6a76761670501ca1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-BAMW",
+    "timestamp": "2026-12-19T12:02:54.488Z",
+    "repository": "apache/maka",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "eaff3128992c7b7d6c8d765eb3c8b510f6b3f323426b6826fa64d238bf5e6211",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-BL5I",
+    "timestamp": "2026-12-19T12:03:08.118Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "3a79d4a280155b75b90d2fef1b1e14db45cea06c0a0eee6839539f065eb15dbc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

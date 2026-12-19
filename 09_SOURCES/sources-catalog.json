@@ -955,8 +955,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-20b",
     "sourceVersion": "hf-openai-gpt-oss-20b",
     "license": "Open-Source",
-    "contentHash": "8a46592dddb317fbaac36b8acd3e268ef7dc0b832f34983452b63119330e6871",
-    "lastHarvestedAt": "2026-12-13T22:13:12.878Z",
+    "contentHash": "4b03844a231f6f83ba057792ecba2e2c5a4dec98edd68b1c6a76761670501ca1",
+    "lastHarvestedAt": "2026-12-19T12:02:50.505Z",
     "learningId": "learn-huggingface-openai-gpt-oss-20b"
   },
   "hf-meta-llama-llama-2-7b-chat-hf": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "17cdb27e",
+    "sourceVersion": "b62cf5d6",
     "license": "Apache-2.0",
-    "contentHash": "884934762694f28068f18e8f954ce71d5d2a5418cfa0860baf827ebe85340ad1",
-    "lastHarvestedAt": "2026-12-19T10:48:14.255Z",
+    "contentHash": "3a79d4a280155b75b90d2fef1b1e14db45cea06c0a0eee6839539f065eb15dbc",
+    "lastHarvestedAt": "2026-12-19T12:03:08.124Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "a9d70d86",
+    "sourceVersion": "e225052a",
     "license": "Apache-2.0",
-    "contentHash": "53386487d3633748cb4c19047041c24bfa7e2ec6643292bb047fa4b66f9093b9",
-    "lastHarvestedAt": "2026-12-17T20:53:07.605Z",
+    "contentHash": "eaff3128992c7b7d6c8d765eb3c8b510f6b3f323426b6826fa64d238bf5e6211",
+    "lastHarvestedAt": "2026-12-19T12:02:54.494Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

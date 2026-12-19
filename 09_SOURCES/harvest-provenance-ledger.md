@@ -20360,3 +20360,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-19T11:29:16.326Z |
 | `learn-huggingface-zai-org-glm-5-2` | `https://huggingface.co/zai-org/GLM-5.2` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-19T11:46:28.265Z |
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `e268dc21` | Multi-dimensional audit evidence | 2026-12-19T11:46:32.505Z |
+| `learn-huggingface-openai-gpt-oss-20b` | `https://huggingface.co/openai/gpt-oss-20b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-19T12:02:50.505Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `e225052a` | Multi-dimensional audit evidence | 2026-12-19T12:02:54.494Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b62cf5d6` | Multi-dimensional audit evidence | 2026-12-19T12:03:08.124Z |

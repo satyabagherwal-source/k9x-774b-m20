@@ -20327,3 +20327,6 @@
 | `CYCLE-20261219-41EO` | `2026-12-19T11:29:16.320Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14975, Rule 14976, Rule 14977` | Yes (`b68fbb09...`) |
 | `CYCLE-20261219-Q5NM` | `2026-12-19T11:46:28.258Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`da296fa9...`) |
 | `CYCLE-20261219-Q8XE` | `2026-12-19T11:46:32.498Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14978` | Yes (`3287ed4a...`) |
+| `CYCLE-20261219-B7K3` | `2026-12-19T12:02:50.499Z` | `openai/gpt-oss-20b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md` | Yes (`4b03844a...`) |
+| `CYCLE-20261219-BAMW` | `2026-12-19T12:02:54.488Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14979` | Yes (`eaff3128...`) |
+| `CYCLE-20261219-BL5I` | `2026-12-19T12:03:08.118Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14980` | Yes (`3a79d4a2...`) |

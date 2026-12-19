@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T11:46:32.520Z",
+  "last_updated": "2026-12-19T12:03:08.134Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1250,14 +1250,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
-      "content_hash": "8a46592dddb317fbaac36b8acd3e268ef7dc0b832f34983452b63119330e6871",
-      "verified_at": "2026-12-13T22:13:12.886Z",
+      "content_hash": "4b03844a231f6f83ba057792ecba2e2c5a4dec98edd68b1c6a76761670501ca1",
+      "verified_at": "2026-12-19T12:02:50.521Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T22:13:12.886Z"
+      "last_updated": "2026-12-19T12:02:50.521Z"
     },
     "meta-llama/Llama-2-7b-chat-hf": {
       "repository": "meta-llama/Llama-2-7b-chat-hf",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "884934762694f28068f18e8f954ce71d5d2a5418cfa0860baf827ebe85340ad1",
-      "verified_at": "2026-12-19T10:48:14.406Z",
+      "content_hash": "3a79d4a280155b75b90d2fef1b1e14db45cea06c0a0eee6839539f065eb15dbc",
+      "verified_at": "2026-12-19T12:03:08.133Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T10:48:14.406Z"
+      "last_updated": "2026-12-19T12:03:08.133Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -19866,14 +19866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-maka",
-      "content_hash": "53386487d3633748cb4c19047041c24bfa7e2ec6643292bb047fa4b66f9093b9",
-      "verified_at": "2026-12-17T20:53:07.616Z",
+      "content_hash": "eaff3128992c7b7d6c8d765eb3c8b510f6b3f323426b6826fa64d238bf5e6211",
+      "verified_at": "2026-12-19T12:02:54.504Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T20:53:07.616Z"
+      "last_updated": "2026-12-19T12:02:54.504Z"
     },
     "Lakonik/pi-H3": {
       "repository": "Lakonik/pi-H3",

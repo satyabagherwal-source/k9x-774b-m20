@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T11:46:43.832Z",
+  "last_updated": "2026-12-19T12:03:16.287Z",
   "total_records": 4458,
   "domains": {
     "A": {
@@ -17537,8 +17537,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "1c8790415e94356b3eff8d1be07b2699a7f0bf283faad2b6723f9c3b9cf3a5e3",
-      "created_at": "2026-12-19T07:50:47.757Z"
+      "content_hash": "34fa0018bb92b89022119bdbfcbbcd48edc50a5248ef786e834973ed049cb508",
+      "created_at": "2026-12-19T12:03:08.802Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17987,8 +17987,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "8adc8ce72a5105d293ffab68c26d950c148ddd0f44d324b8d3b87673bfeb61d7",
-      "created_at": "2026-12-19T07:51:23.409Z"
+      "content_hash": "b33a226a03e2c8b5a3867d79580604591ab2da8f444472077b8e749ab8ddd0df",
+      "created_at": "2026-12-19T12:03:16.287Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -34472,8 +34472,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-research-knowledge-intelligence-openai-gpt-oss-20b-core-in.md",
       "repository": "openai/gpt-oss-20b",
-      "content_hash": "3952902e626df6cf64b42a76fde81b8374dcf3756508cdb8fdb023f3fa40cced",
-      "created_at": "2026-12-13T22:13:13.188Z"
+      "content_hash": "98177fd60e918e1c08c5365917f58c492c2e5580ca158812bff20e510f2b8149",
+      "created_at": "2026-12-19T12:02:50.882Z"
     },
     "DOM-D-AE671E2B": {
       "record_id": "DOM-D-AE671E2B",
@@ -34523,8 +34523,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-learnings-research-knowledge-intelligence-hf-openai-gpt-os.md",
       "repository": "hf-openai-gpt-oss-20b-learnings",
-      "content_hash": "5db7e7eb2f2141cffd73bcfdaecc091840e5ef6d024d3126d6d0f97b48982086",
-      "created_at": "2026-12-13T22:13:24.916Z"
+      "content_hash": "a6c199aa18fee89984dbf020fdac987949f22ff22743ae6b2e53a6d4761c70d5",
+      "created_at": "2026-12-19T12:03:14.467Z"
     },
     "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants",
@@ -41499,8 +41499,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "9f28b876354ad3e658d153f27afc9f9f8c8a46b41b442ec7f5cd8f11e901f42f",
-      "created_at": "2026-12-17T20:53:08.498Z"
+      "content_hash": "4708eb183721d6c0bd61539ddf527cec502688b13db53957437ddecc534f80af",
+      "created_at": "2026-12-19T12:02:55.176Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -41508,8 +41508,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "9260cc17856a91db2f9d2c0b7dbb24a6c6f49a16495d9df0e7414ea282dd4ce1",
-      "created_at": "2026-12-17T20:53:26.643Z"
+      "content_hash": "4678081c9d8f9b164df32078a1d7596dec661c2b94b6313043f11d6207d620ce",
+      "created_at": "2026-12-19T12:03:13.491Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",

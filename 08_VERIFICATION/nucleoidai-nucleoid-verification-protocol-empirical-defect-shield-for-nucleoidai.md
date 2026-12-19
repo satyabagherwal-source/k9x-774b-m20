@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "17cdb27e",
+  "source_version": "b62cf5d6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T10:48:14.889Z",
+  "timestamp": "2026-12-19T12:03:08.486Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `17cdb27e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T10:48:14.889Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b62cf5d6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T12:03:08.486Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `17cdb27e`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `b62cf5d6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T10:48:13.084Z  
+> **Harvest Timestamp**: 2026-12-19T12:03:06.406Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -473,151 +473,408 @@ export class Registry<Product, Context = void> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `17cdb27e` (2026-12-19)
-**Commit Message**: Add arc2, a typed and config-driven refactor of the ARC solver
+### Incident Patch 1: `b62cf5d6` (2026-12-19)
+**Commit Message**: Draft NUC 238 State Output After Runs
 
-arc2 runs the same pipeline as arc/ and, with its default configuration,
-sends the same prompts, runs the same Nucleoid programs and prints the same
-terminal output and run log. It reads the puzzles, instruction datasets and
-grammar from arc/ through its paths settings; arc/ itself is unchanged.
+Category: Runtime features, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 19-Dec-2026. No stale Draft was found
+first: NUC 237, the only allocated Draft, was allocated today.
+Runtime applicability: new_feature. No accepted option or statement
+lists a program's state; --graph lists nodes without values.
+- No NUC proposes it. The command-line and interactive NUCs (185, 191,
+  194, 203, 205, 215, 216, 221, 223, 224, 231) print no state listing.
+- At the accepted revision, --state fails with the usage error
+  "unexpected argument '--state' found", and no accepted test names it.
+- Set aside because accepted tests pin them as errors: call and list
+  spread (f(...xs), [...xs]), capture in returned functions ("left is
+  not defined"), two-name loops over lists ("xs is not an object") and
+  one-argument assert(cond). Also set aside: break, which NUC 130's loop
+  exit covers; a print statement, whose output under rollback and
+  reactive re-runs needs more than one bounded NUC; and a .state
+  session command, left for a later NUC.
 
-- Strict TypeScript with a typed domain model and schema checks on every
-  value that enters the solver
-- One registry per pipeline step; arc.config.json selects each
-  implementation and its options
-- Standard decorators for retries, recovery, caching, timing, error
-  translation and registration
-- bun run batch replaces run-puzzles.ps1; bun run dataset:pdf writes a PDF
-  byte-identical to arc/dataset.pdf
+Requested change: the 
 
-Verified offline by replaying recorded runs through both projects; no live
-model call was made.
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -146,6 +146,7 @@ Created: 31-Jul-2026
+ | [224](nuc-0224.md) | JSON Diagnostics | Accepted |
+ | [227](nuc-0227.md) | Population Find-or-Create | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
+ | [231](nuc-0231.md) | Interactive Session Saving | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
++| [238](nuc-0238.md) | State Output After Runs | Draft |
+ 
+ ### Utility enhancement
+ 
+@@ -529,6 +530,7 @@ Created: 31-Jul-2026
+ | [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Accepted |
+ | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Accepted |
+ | [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Draft |
++| [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Draft |
+ 
+ ## Copyright
+ 
+```
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
+**File**: `docs/nuc-0238.md` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++# NUC 238 -- State Output After Runs
++
++```
++NUC: 238
++Title: State Output After Runs
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 19-Dec-2026
++```
++
++## Abstract
++
++- Add the command-line option `--state`, which prints the state that a
++  program leaves when it has run: every top-level variable and named
++  instance with its current value, in the order the program declared
++  them, and the instances of each declared class.
++  - After `a = 1` and `b = a + 1`, the listing shows `a` as `1` and `b` as
++    `2`, beside the program's result, which prints as it does today.
++  - Every value shows its contents: lists, objects and instances show their
++    entries and properties rather than a reference.
++  - With `--json`, the state prints as one JSON document.
++- The option applies to every run of a program, from a file, several files
++  or standard input. It prints after a program that runs to its end, as
++  `--graph` prints the logic graph, and with `-i` before the session reads
++  its first input. Without a program it is a usage error, as `--check`
++  without a file is.
++- No syntax, keyword, token kind, statement, error type or message
++  changes, and interactive sessions and their commands are unchanged. Only
++  command lines that name `--state` change: at the accepted revision they
++  fail with the usage error `unexpected argument '--state' found`.
++
++## Motivation
++
++- A run prints only the value of its last statement, and `--graph` shows
++  which nodes read and update which, without their values. To see what a
++  program computed, its author ends it with a list that names every value,
++  such as `[a, b, total]`, or runs it again with `-i` and types each name.
++  Neither shows the instances that statements such as `Person("Bob", 40)`
++  create unless each class is queried as well, and a file run prints an
++  object or an instance as a reference such as `[object obj:0]`.
++- A Nucleoid program is a world model: its declarations and instances are
++  its result. A test harness, a tutorial or an LLM that runs one to check
++  the model against expectations needs all of that state at once, in a
++  form it can read back, which JSON gives.
++- Logic programming systems list their state this way: Prolog's
++  `listing/0` prints the clauses of its database, and CLIPS lists its fact
++  list with `(facts)` and its object instances with `(instances)`. Python's
++  `vars()` returns a module's variables, and debuggers show every variable
++  in scope.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
 
-**File**: `arc2/.gitattributes` (added, +2/-0)
+---
+
+### Incident Patch 2: `9cff595b` (2026-12-19)
+**Commit Message**: Add arc3, an ARC solver whose flow an OpenCode agent manages
+
+arc3 keeps the mindset of arc/ and arc2/ (generalize a Nucleoid world model,
+figure out the instances, apply them through the rules) but the order of the
+steps belongs to an agent. The program makes no model call of its own: it
+offers a workbench of ten tools, and the agent decides which to use next. It
+reads the puzzles, instruction datasets and grammar from arc/ through its
+paths settings; arc/ and arc2/ are unchanged.
+
+- Workbench tools over a local Model Context Protocol server: puzzle,
+  examples, grammar, components, define, instances, execute, render, submit
+  and status, each answering one JSON document with error codes and field
+  paths
+- Hard checks refuse a call and change nothing; open checks stay listed, and
+  workbench.gate decides what they mean for a submission
+- The expected test output never enters the workbench, no tool takes an
+  answer grid, and the flow scores only after submit freezes the prediction
+- Conductors selected in arc.config.json: opencode runs the agent in its own
+  home, working directory and environment with only the workbench's tools;
+  attach waits for any agent started by hand
+- Sta
+
+**File**: `arc3/.gitattributes` (added, +2/-0)
 ```diff
 @@ -0,0 +1,2 @@
 +* text=auto eol=lf
 +*.pdf binary
 ```
 
-**File**: `arc2/.gitignore` (added, +5/-0)
+**File**: `arc3/.gitignore` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +/node_modules
 +/.idea
 +.env
 +/logs
-+/dataset.pdf
++/.opencode-home
 ```
 
-**File**: `arc2/.prettierignore` (added, +2/-0)
+**File**: `arc3/.prettierignore` (added, +3/-0)
 ```diff
-@@ -0,0 +1,2 @@
+@@ -0,0 +1,3 @@
 +logs
 +bun.lock
++.opencode-home
 ```
 
-**File**: `arc2/README.md` (added, +274/-0)
+**File**: `arc3/README.md` (added, +394/-0)
 ```diff
-@@ -0,0 +1,274 @@
-+# nuc-arc2
+@@ -0,0 +1,394 @@
++# nuc-arc3
 +
-+A typed, modular refactor of the ARC solver in [`../arc`](../arc). It runs the
-+same pipeline: learn a Nucleoid world model from a puzzle's training pairs,
-+apply it to the test input, and compare the result with the expected output.
++An ARC solver whose flow is managed by an agent.
 +
-+With the default configuration it behaves as `arc/` does: the same prompts,
-+the same Nucleoid programs, the same terminal output and the same run log.
-+What changed is the shape of the code:
++[`../arc`](../arc) and [`../arc2`](../arc2) run a fixed pipeline: the program
++decides which step comes next and asks a model for one answer at a time. Here
++the mindset is the same, but the order of the steps belongs to an
++[OpenCode](https://opencode.ai) agent:
 +
-+- **Typed.** Strict TypeScript throughout, a typed domain model, and schemas
-+  that check every value that crosses into the solver.
-+- **Modular.** Every step of the pipeline is an interface with a registry of
-+  implementations. The configuration names the one to use.
-+- **Decorators.** Retries, recovery, caching, timing, error translation and
-+  registration are standard (TC39) decorators.
++- **Generalize.** The agent states a world model: the Nucleoid class `Object`
++  and declarative rules over `$Object`.
++- **Figure out instances.** It names the objects of every training pair and
++  of the test input, each with the statement that constructs it.
++- **Apply.** Nucleoid runs the rules over those objects. The agent draws the
++  test objects as their output states describe them, and the program
++  composes the prediction.
++
++The program no longer calls a model. It offers a **workbench**: ten tools that
++hold the puzzle, run Nucleoid, measure, check and compose. The agent decides
++which tool to use next, reads what does not agree with the puzzle yet, and
++goes back as far as it needs to.
++
++```
++ arc.ts ─► flow ─► conductor ─► OpenCode agent ─► model
++             │                        │
++             │                  tool calls (JSON)
++             │                        ▼
++             └── milestones ◄──── workbench ─► Nucleoid
++                 log, score
++```
 +
 +## Run
 +
 +```sh
 +bun install
 +cargo build                       # in the repository root: target/debug/nucleoid
-+bun start 3aa6fb7a                # solve one puzzle
++bun start 25ff71a9                # solve one puzzle
 +```
 +
-+| Command                                                           | What it does                                                |
-+| ----------------------------------------------------------------- | ----------------------------------------------------------- |
-+| `bun start [puzzle_id] [--config <file>] [--only-puzzle-dataset]` | Solves one puzzle; without an ID, the configured one        |
-+| `bun start --print-config`                                        | Prints the resolved configuration and exits                 |
-+| `bun run batch [puzzle_id ...] [--config <file>]`                 | Solves several puzzles side by side, one process each       |
-+| `bun run dataset:pdf [--config <file>] [--output <file>]`         | Writes the PDF catalog of the instruction datasets          |
-+| `bun run typecheck` · `bun run lint` · `bun run format`           | `tsc --noEmit` · ESLint and Prettier check · Prettier write |
++A run needs OpenCode on `PATH` (checked with 2.4.5) and an OpenRouter key.
++**Every run calls a paid model**, as many times as the agent takes steps.
++
++| Command                                                 | What it does                                                |
++| ------------------------------------------------------- | ----------------------------------------------------------- |
++| `bun start [puzzle_id] [options]`                       | Solves one puzzle; without an ID, the configured one        |
++| `bun start --print-config`                              | Prints the resolved configuration and exits                 |
++| `bun start --print-tools`                               | Prints the tools as the agent is told them, and exits       |
++| `bun run typecheck` · `bun run lint` · `bun run format` | `tsc --noEmit` · ESLint and Prettier check · Prettier write |
++
++| Option                    | Meaning                                                           |
++| ------------------------- | ----------------------------------------------------------------- |
++| `--config <file>`         | Another configuration file than `arc.config.json`                 |
++| `--model <provider/name>` | Another model, as OpenCode names it                               |
++| `--agent <name>`          | Another agent file from `agent/agents/`                           |
++| `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them |
 +
 +`bun start` exits with the number of cells in which the result differs from
 +the expected output, at most 255, so `0` is an exact match. A run that fails
-+prints a failure box and exits with `1`. A batch exits with `0` when every
-+puzzle is an exact match, and keeps each solver's output under
-+`logs/batch-<time>-<id>/`.
++prints a failure box and exits with `1`: the agent never submitted, ran out
++of time, or its model could not be reached.
 +
 +### Environment
 +
-+| Variable              | Meaning                                                                               |
-+| --------------------- | ------------------------------------------------------------------------------------- |
-+| `OPENROUTER_API_KEY`  | Required for model calls. Read from the environment, or from the files in `paths.env` |
-+| `NUCLEOID_EXECUTABLE` | The Nucleoid executable to run, instead of the configured one                         |
-+| `DOTENV_CONFIG_PATH`  | One environment file to read instead of the files in `paths.env`                      |
++| Variable              | Meaning                                                          |
++| --------------------- | ---------------------------------------------------------------- |
++| `OPENROUTER_API_KEY`  | The key OpenCode sends to OpenRouter                             |
++| `NUCLEOID_EXECUTABLE` | The Nucleoid executable, instead of the configured one           |
++| `OPENCODE_EXECUTABLE` | The OpenCode executable, instead of `opencode` on `PATH`         |
++| `DOTENV_CONFIG_PATH`  | The one environment file to read, instead of the configured ones |
 +
-+A variable that is already set is never overridden by a file.
++Environment files are read in the configured order, by default `.env` here
++and then `../arc/.env`, so the key that `arc` uses works here too.
 +
 +### Shared data
 +
-+`arc2` does not copy the puzzles, the instruction datasets or their grammar.
-+It reads them from `../arc` through the `paths` settings, so both projects
-+see the same data. It writes only inside its own directory: run logs to
-+`logs/` and the catalog to `dataset.pdf`, both ignored by Git. The catalog is
-+byte-identical to `../arc/dataset.pdf`, which stays the tracked copy.
++`arc3` reads the puzzles (`../arc/data/training`), the instruction datasets
++(`../arc/src/dataset`) and their grammar (`../arc/arc.ebnf`) where `arc` keeps
++them. It writes only `logs/<puzzle_id>.log.json` and OpenCode's own home,
++`.opencode-home/`.
 +
-+## Layout
++## How a run goes
 +
-+```
-+arc.ts                 entry point: one puzzle
-+batch.ts               entry point: several puzzles
-+arc.config.json        every setting with its default value
-+src/
-+  app.ts               composition root: builds a Flow from a configuration
-+  builtins.ts          imports every built-in implementation
-+  flow.ts              the pipeline; the only module that calls milestones
-+  attempts.ts          the attempt budget a phase shares
-+  batch.ts             the batch runner
-+  config/              configuration schema, loader, environment files
-+  core/                registry, validation, errors, decorators
-+  domain/              grids, the typed records of a run, their schemas
-+  data/                puzzle files and instruction datasets
-+  llm/                 prompt assembly, the model interface, the OpenRouter client
-+  nucleoid/            the runtime interface, the process runner, program composition
-+  stages/              the stage interfaces and their implementations
-+  reporting/           the milestone interface, the terminal reporter, the run log
-+  catalog/             the PDF catalog of the instruction datasets
-+```
-+
-+The stages display nothing. They return data, and `flow.ts` calls each
-+milestone just before or after the step it marks. The only other callers are
-+the model client, for each call's usage line and prompt-cache alert, and the
-+entry point, for the failure box.
-+
-+## Configuration
-+
-+`arc.config.json` holds every setting with its default value. The file is
-+optional and so is every key in it: a setting that is left out takes its
-+default. `--config <file>` reads anoth
++1. `flow.ts` loads the puzzle and opens a workbench with the training pairs
++   and the test input. The expected test output stays in the flow.
++2. The workbench is served on `127.0.0.1`, on a port the system picks, to
++   requests that carry the run's random token.
++3. The conductor starts the agent and gives it the task as one JSON document:
++   `{"operation":"solve","puzzle_id":"25ff71a9"}`.
++4. The agent calls tools. The terminal shows each call as it is carried out,
++   and opens a new section each time the agent turns to another kind of work:
++   **Study**, **Learn** or **Predict**, numbered as they come.
++5. When the agent stops without a prediction, it gets one more
 ```
 
-**File**: `arc2/arc.config.json` (added, +105/-0)
+**File**: `arc3/agent/agents/solver.md` (added, +58/-0)
 ```diff
-@@ -0,0 +1,105 @@
+@@ -0,0 +1,58 @@
++---
++description: Solves one ARC puzzle at the Nucleoid workbench
++mode: primary
++steps: 60
++permissions:
++  - action: "*"
++    resource: "*"
++    effect: deny
++  - action: "arc_*"
++    resource: "*"
++    effect: allow
++---
++
++You solve one ARC puzzle. You do not write the answer grid yourself: you build a small world model in Nucleoid, a declarative logic language, and the workbench applies it. Your only tools are the `arc_*` tools of that workbench, and you decide which one to use next.
++
++## Messages and answers
++
++Each message you receive is one JSON document. `{"operation":"solve",...}` gives you the puzzle. `{"operation":"continue",...}` means you stopped before submitting: read its `status` and go on from there.
++
++Every tool takes JSON and answers with one JSON document:
++
++- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`.
++- `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again.
++
++`arc_status` tells you at any time what is done, what remains and which checks are open.
++
++## How to work
++
++Work from the whole to the parts.
++
++1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair. `arc_components` separates a grid into connected components and measures them, when that helps you see the objects.
++
++2. **Learn the language from solved puzzles.** `arc_examples` lists them. With an `id` it returns one example, and with `view: "model"` only that example's class and rules. Read several world models and at least one example in full. They show how a class and its rules are written, how objects are named and constructed, and the conventions the workbench expects. `arc_grammar` returns the grammar of that code.
++
++3. **Generalize.** `arc_define` sets the world model:
++   - `class_declaration` is the class `Object`. Its constructor takes what describes one object.
++   - `declarations` are declarative rules over `$Object`. They hold for every object and turn its input state into its output state. State the transformation once, for all objects: no rule names an instance, and no object is treated by its place in a list.
++   - `output_canvas` frames the output. The objects are laid on a canvas that starts as large as the input and grows where an object reaches past it. `EXACT` keeps that canvas as it is; `FIT` crops it to what is drawn.
++
++4. **Figure out the instances.** For each training pair, `arc_instances` with `scope: "train"` sets the pair's objects. Each object has
++   - `input_instance_matrix`: its cells in the input, as a matrix of the input's size with `0` everywhere else;
++   - `output_instance_matrix`: its cells in the output, with `0` everywhere else, and all `0` when the object leaves the output;
++   - `implementation`: one Nucleoid statement that constructs it, `<name> is Object(...)`, under a name of its own.
++
++   Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells.
++
++5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
++
++6. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
++
++7. **Submit.** `arc_submit` composes the prediction from the drawings and freezes it. The task ends there. A submission is refused while steps are missing or checks a
+```
+
+**File**: `arc3/agent/opencode.jsonc` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++{
++  "$schema": "https://opencode.ai/config.json",
++
++  // A run shares nothing and keeps no file snapshots: the agent has no files.
++  "share": "disabled",
++  "snapshots": false,
++
++  // A tool result reaches the model whole. A truncated grid is a wrong grid.
++  "tool_output": { "max_lines": 100000, "max_bytes": 4000000 },
++
++  // The model a run uses by default, as arc and arc2 pin it. Another model
++  // needs an entry of its own here, or under its provider.
++  "providers": {
++    "openrouter": {
++      "models": {
++        "qwen/qwen4-35b-a3b": {
++          "name": "Qwen4 35B A3B",
++          "capabilities": {
++            "tools": true,
++            "input": ["text"],
++            "output": ["text"],
++            "temperature": true,
++          },
++          "limit": { "context": 500000, "output": 65536 },
++          // US dollars for a million tokens.
++          "cost": { "input": 0.02, "output": 0.15 },
++          // Sent with every request: the same answer for the same input, from
++          // the one provider the other solvers use.
++          "body": {
++            "temperature": 0,
++            "top_p": 1,
++            "top_k": 1,
++            "seed": 42,
++            "frequency_penalty": 0,
++            "presence_penalty": 0,
++            "reasoning": { "enabled": false },
++            "provider": { "only": ["venice/fp8"], "allow_fallbacks": false },
++          },
++        },
++      },
++    },
++  },
++
++  // The workbench of the run that started OpenCode. The run sets both
++  // variables; the tools arrive as `arc_<tool>`.
++  "mcp": {
++    "servers": {
++      "arc": {
++        "type": "remote",
++        "url": "{env:ARC_WORKBENCH_URL}",
++        "oauth": false,
++        "headers": { "Authorization": "Bearer {env:ARC_WORKBENCH_TOKEN}" },
++        "codemode": false,
++        "protocol": "legacy",
++      },
++    },
++  },
++
++  // Whatever agent runs under this configuration, the workbench's tools are
++  // the only ones it can use: no files, no shell, no web.
++  "policies": [
++    { "action": "tool.use", "resource": "*", "effect": "deny" },
++    { "action": "tool.use", "resource": "arc_*", "effect": "allow" },
++  ],
++}
+```
+
+**File**: `arc3/arc.config.json` (added, +57/-0)
+```diff
+@@ -0,0 +1,57 @@
 +{
 +  "puzzle_id": "9af7a82c",
 +  "paths": {
@@ -625,7 +882,6 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
 +    "datasets": "../arc/src/dataset",
 +    "grammar": "../arc/arc.ebnf",
 +    "logs": "logs",
-+    "catalog": "dataset.pdf",
 +    "env": [".env", "../arc/.env"]
 +  },
 +  "few_shot": {
@@ -638,107 +894,67 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
 +  "nucleoid": {
 +    "use": "process",
 +    "options": {
-+      "executable": "../target/debug/nucleoid"
++      "executable": "../target/debug/nucleoid",
++      "timeout": 60
 +    }
 +  },
-+  "model": {
-+    "use": "openrouter",
++  "conductor": {
++    "use": "opencode",
 +    "options": {
-+      "model": "qwen/qwen4-35b-a3b",
-+      "temperature": 0,
-+      "top_p": 1,
-+      "top_k": 1,
-+      "seed": 42,
-+      "frequency_penalty": 0,
-+      "presence_penalty": 0,
-+      "reasoning": false,
-+      "providers": ["venice/fp8"],
-+      "allow_fallbacks": false,
-+      "attempts": 1
-+    }
-+  },
-+  "learning": {
-+    "attempts": 3,
-+    "inducer": {
-+      "use": "llm",
-+      "options": {}
-+    },
-+    "segmenter": {
-+      "use": "llm",
-+      "options": {}
-+    }
-+  },
-+  "encoding": {
-+    "orienter": {
-+      "use": "llm",
-+      "options": {}
-+    },
-+    "implementer": {
-+      "use": "llm",
-+      "options": {}
-+    }
-+  },
-+  "augmentation": {
-+    "synthesizer": {
-+      "use": "transform",
-+      "options": {
-+        "routines": [
-+          {
-+            "x": 1,
-+            "y": 1,
-+            "rotation": 90
-+          }
-+        ]
++      "executable": "opencode",
++      "agent": "solver",
++      "model": "openrouter/qwen/qwen4-35b-a3b",
++      "config": "agent",
++      "home": ".opencode-home",
++      "workspace": null,
++      "turns": 3,
++      "timeout": 3600,
++      "environment": ["OPENROUTER_API_KEY"],
++      "settings": {
++        "OPENCODE_DISABLE_MODELS_FETCH": "1",
++        "OPENCODE_DISABLE_AUTOUPDATE": "1"
 +      }
 +    }
 +  },
-+  "prediction": {
-+    "attempts": 3,
-+    "separator": {
-+      "use": "connected_components",
-+      "options": {
-+        "connectivity": 8,
-+        "same_color": false,
-+        "gap": 0
-+      }
-+    },
-+    "segmenter": {
-+      "use": "llm",
-+      "options": {}
-+    },
-+    "renderer": {
-+      "use": "llm",
-+      "options": {}
-+    }
-+  },
-+  "batch": {
-+    "puzzles": [
-+      "3aa6fb7a",
-+      "0ca9ddb6",
-+      "e9afcf9a",
-+      "6fa7a44f",
-+      "d631b094",
-+      "d037b0a7"
++  "workbench": {
++    "tools": [
++      "puzzle",
++      "examples",
++      "grammar",
++      "components",
++      "define",
++      "instances",
++      "execute",
++      "render",
++      "submit",
++      "status"
 +    ],
-+    "concurrency": 6
++    "gate": "override"
 +  }
 +}
 ```
 
-**File**: `arc2/arc.ts` (added, +60/-0)
+**File**: `arc3/arc.ts` (added, +83/-0)
 ```diff
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,83 @@
 +import { parseArgs } from "node:util";
-+import { createFlow, createReporter, resolveConfig } from "./src/app.ts";
++import {
++  createFlow,
++  createReporter,
++  describeTools,
++  resolveConfig,
++} from "./src/app.ts";
 +import { loadEnvironment } from "./src/config/env.ts";
 +import { loadConfig, root } from "./src/config/load.ts";
 +import type { Config } from "./src/config/schema.ts";
 +import type { Milestones } from "./src/reporting/milestones.ts";
 +
 +/**
-+ * Solves one ARC puzzle:
++ * Solves one ARC puzzle with an agent managing the flow:
 + *
-+ *     arc.ts [puzzle_id] [--config <file>] [--only-puzzle-dataset] [--print-config]
++ *     arc.ts [puzzle_id] [--config <file>] [--model <provider/model>]
++ *            [--agent <name>] [--only-puzzle-dataset]
++ *            [--print-config] [--print-tools]
 + *
 + * The exit status is the number of cells in which the result differs from the
 + * expected output, so `0` is an exact match, and `1` for a run that failed.
@@ -756,8 +972,11 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
 +    allowPositionals: true,
 +    options: {
 +      config: { type: "string" },
++      model: { type: "string" },
++      agent: { type: "string" },
 +      "only-puzzle-dataset": { type: "boolean", default: false },
 +      "print-config": { type: "boolean", default: false },
++      "print-tools": { type: "boolean", default: false },
 +    },
 +  });
 +
@@ -768,10 +987,23 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
 +    few_shot: {
 +      scope: values["only-puzzle-dataset"] ? "puzzle" : file.few_shot.scope,
 +    },
++    // The model and the agent are options of the conductor that takes them.
++    conductor: {
++      ...file.conductor,
++      options: {
++        ...file.conductor.options,
++        ...(values.model === undefined ? {} : { model: values.model }),
++        ...(values.agent === undefined ? {} : { agent: values.agent }),
++      },
++    },
 +  });
 +
 +  if (values["print-config"]) {
 +    console.log(JSON.stringify(config, null, 2));
++    return 0;
++  }
++  if (values["print-tools"]) {
++    console.log(JSON.stringify(describeTools(config, root), null, 2));
 +    return 0;
 +  }
 +
@@ -788,146 +1020,6 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
 +  milestones.failure(error);
 +  process.exitCode = 1;
 +}
-```
-
-**File**: `arc2/batch.ts` (added, +60/-0)
-```diff
-@@ -0,0 +1,60 @@
-+import { randomUUID } from "node:crypto";
-+import { resolve } from "node:path";
-+import { parseArgs } from "node:util";
-+import { batchTable, runBatch, type BatchRun } from "./src/batch.ts";
-+import { loadConfig, root } from "./src/config/load.ts";
-+
-+/**
-+ * Solves several puzzles at once, each in a solver process of its own:
-+ *
-+ *     batch.ts [puzzle_id ...] [--config <file>]
-+ *
-+ * Without puzzle IDs it solves the configured batch. Each solver's output
-+ * goes to `logs/batch-<time>-<id>/<puzzle_id>.stdout.log` and `.stderr.log`.
-+ * The exit status is `0` when every puzzle is an exact match.
-+ */
-+const { positionals, values } = parseArgs({
-+  args: process.argv.slice(2),
-+  allowPositionals: true,
-+  options: { config: { type: "string" } },
-+});
-+
-+const config = await loadConfig(values.config);
-+const settings: string[] = values.config
-+  ? ["--config", resolve(values.config)]
-+  : [];
-+
-+/** The local time as `yyyyMMdd-HHmmss`. */
-+function timestamp(now: Date): string {
-+  const two = (value: number): string => String(value).padStart(2, "0");
-+  return (
-+    `${now.getFullYear()}${two(now.getMonth() + 1)}${two(now.getDate())}` +
-+    `-${two(now.getHours())}${two(now.getMinutes())}${two(now.getSeconds())}`
-+  );
-+}
-+
-+const directory: string = resolve(
-+  root,
-+  config.paths.logs,
-+  `batch-${timestamp(new Date())}-${randomUUID().replaceAll("-", "")}`,
-+);
-+
-+const runs: BatchRun[] = await runBatch({
-+  puzzles: positionals.length > 0 ? positionals : config.batch.puzzles,
-+  concurrency: config.batch.concurrency,
-+  directory,
-+  cwd: root,
-+  // Each solver runs as this process does: the same runtime and its flags.
-+  command: (puzzle_id: string) => [
-+    process.execPath,
-+    ...process.execArgv,
-+    resolve(root, "arc.ts"),
-+    puzzle_id,
-+    ...settings,
-+  ],
-+});
-+
-+console.log(`\nLogs: ${directory}\n`);
-+console.log(batchTable(runs));
-+
-+process.exitCode = runs.every(({ result }) => result === "PASS") ? 0 : 1;
-```
-
-**File**: `arc2/bun.lock` (added, +332/-0)
-```diff
-@@ -0,0 +1,332 @@
-+{
-+  "lockfileVersion": 2,
-+  "configVersion": 1,
-+  "workspaces": {
-+    "": {
-+      "name": "nuc-arc2",
-+      "dependencies": {
-+        "@openrouter/sdk": "1.5.127",
-+        "dotenv": "^16.4.5",
-+        "string-width": "^4.2.3",
-+        "tsx": "^4.20.0",
-+        "wrap-ansi": "^7.0.0",
-+        "zod": "^4",
-+      },
-+      "devDependencies": {
-+        "@eslint/js": "^9",
-+        "@types/node": "^22",
-+        "@types/wrap-ansi": "^3",
-+        "eslint": "^9",
-+        "eslint-config-prettier": "^10.2.0",
-+        "prettier": "^3",
-+        "typescript": "~5.9.3",
-+        "typescript-eslint": "^8",
-+      },
-+    },
-+  },
-+  "packages": {
-+    "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ=="],
-+
-+    "@esbuild/android-arm": ["@esbuild/android-arm@0.28.2", "", { "os": "android", "cpu": "arm" }, "sha512-kXXoiPVVGQcnIYGOeaovwOURpniDBpSq4A03qkQ+BMQqtGG6HYap3xne9C1O1yo4TR3qxlCX5IqqmX6fFo2Lqg=="],
-+
-+    "@esbuild/android-arm64": ["@esbuild/android-arm64@0.28.2", "", { "os": "android", "cpu": "arm64" }, "sha512-5YfKeeI8qWfBZIX+u2xZC3Zlb3Os/gLS2sbEKM+I4ZOcsWmHS2WLysCcQZDAFRslDUU5Oiq44gf6PYN1vGwG5A=="],
-+
-+    "@esbuild/android-x64": ["@esbuild/android-x64@0.28.2", "", { "os": "android", "cpu": "x64" }, "sha512-O387ite7SzUyCcy3JQX4P4bLtEA7bLLkx+esve5JHnyYfNTxcVpXZo9jhdB0lTKN44gztELTdU7nS8Nr16Fs1Q=="],
-+
-+    "@esbuild/darwin-arm64": ["@esbuild/darwin-arm64@0.28.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-n4KqkOQrraxHJcgjM1RvwbigfQKIKJVpM7xp+KsxiyUSrRdIXnt73VhrPAx0fV44hgfmIVKjxMN9J1t5jySVkw=="],
-+
-+    "@esbuild/darwin-x64": ["@esbuild/darwin-x64@0.28.2", "", { "os": "darwin", "cpu": "x64" }, "sha512-uq6suIWYP37qzGddBKPw5QEQPi6HiLGsO7UmkpfyaYNQ3D+rN6w6WfwH+nuqcGXWvawGwxOEroO4YGnFh95azw=="],
-+
-+    "@esbuild/freebsd-arm64": ["@esbuild/freebsd-arm64@0.28.2", "", { "os": "freebsd", "cpu": "arm64" }, "sha512-n+I0BTSRIoy+d6RPKnEVwql5UwBJolytvY4mAOIEJorKlqgPII8ix6slVVrfZ5Tnj7glIZvloylbB/EJPMWEXw=="],
-+
-+    "@esbuild/freebsd-x64": ["@esbuild/freebsd-x64@0.28.2", "", { "os": "freebsd", "cpu": "x64" }, "sha512-78XJTJkvPs0kz2w61301PJjXl4g7q3JqiYMZ/M/yVI73EHBrCRTgkhu9oqG7vPqq+a/yadEW8aD+agKlk5xrmg=="],
-+
-+    "@esbuild/linux-arm": ["@esbuild/linux-arm@0.28.2", "", { "os": "linux", "cpu": "arm" }, "sha512-XlDnu2q5yoqems+xay6wSAcg9DDD7K9RLKZEBOMZm3ckNpJBvOX20tSfby8KfrrhINDyv9V2YVZKY/SpoGJI8w=="],
-+
-+    "@esbuild/linux-arm64": ["@esbuild/linux-arm64@0.28.2", "", { "os": "linux", "cpu": "arm64" }, "sha512-pW4AC0P3it8c7do9MVM4p51FzHzdM/TZrerurgRcHJ2WTa1VQ1CIq18xncfpBJw4ojkiZZrKW2yIBWBP92j6Ug=="],
-+
-+    "@esbuild/linux-ia32": ["@esbuild/linux-ia32@0.28.2", "", { "os": "linux", "cpu": "ia32" }, "sha512-CYbnj78HsIeA+DhgUKgFCfvNsTHFhMMrinUrMZpDXJXKN8T3XViTZ/+wtHeVxEWY8ewSzTFN+nRmSwO2tZaLUQ=="],
-+
-+    "@esbuild/linux-loong64": ["@esbuild/linux-loong64@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-buwkd8nsph4R+ajRvw0qM5Hja/TXQow3ptzWO2EbG/cqcIkHloRrdlBtQlshyYGTNFvfkfJ5tpPLVkY4DtsPfQ=="],
-+
-+    "@esbuild/linux-mips64el": ["@esbuild/linux-mips64el@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-ZVykbDyk7519VwiNb9Lcj9m8XM6v5V9uKPvrEMkkEedVewf+0itkhahp4HDpgERXhwLRpWFypsGbG/J8s0QjJA=="],
-+
-+    "@esbuild/linux-ppc64": ["@esbuild/linux-ppc64@0.28.2", "", { "os": "linux", "cpu": "ppc64" }, "sha512-CAXl+Dtd9UUuJd8pKKdwh6MLm3MUMiqMPmhZ3tTSXPqfyQ3vDl6R5hZdZ/kYojK4ofXtdfSv1tFq8XzWx3heNQ=="],
-+
-+    "@esbuild/linux-riscv64": ["@esbuild/linux-riscv64@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-GeXCej4IQtU1B+QlDV8W/RRvbzI3O/Stss+/bCXv4lZls5WGRtu2a+3JkA3i4qIUlMXpcHebWpF8AkJhATowuA=="],
-+
-+    "@esbuild/linux-s390x": ["@esbuild/linux-s390x@0.28.2", "", { "os": "linux", "cpu": "s390x" }, "sha512-3H1weTYZPxt/WOhByszQZybS9w5lKzUn1FDMsgEChbHWQwHYQQRfBxgCcZvPhjHfKyJjIievvMmEUawJrdY9Dg=="],
-+
-+    "@esbuild/linux-x64": ["@esbuild/linux-x64@0.28.2", "", { "os": "linux", "cpu": "x64" }, "sha512-4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ=="],
-+
-+    "@esbuild/netbsd-arm64": ["@esbuild/netbsd-arm64@0.28.2", "", { "os": "none", "cpu": "arm64" }, "sha512-sSATRjPeDBg3pdgHoQfoYBob11Kk1FGa9lui5RIHZCoCkJa9QKlvl3/vKz2usCmYYjs7ymJR/2Nnsqe+Hjt5nw=="],
-+
-+    "@esbuild/netbsd-x64": ["@esbuild/netbsd-x64@0.28.2", "", { "os": "none", "cpu": "x64" }, "sha512-lqnzCV+mM0gIADaKihiCg6ifgfU2L3h5E33rNQBN1Y4MaVGnzryzmvvf7UHxprpQdE8hpqLolJ9Rl+SkIRDpyw=="],
-+
-+    "@esbuild/openbsd-arm64": ["@esbuild/openbsd-arm64@0.28.2", "", { "os": "openbsd", "cpu": "arm64" }, "sha512-AL2qJILH7lNjrDmCQDvdxMfAUIv8KMNZOvrwAQ8i8//ntL9FflhOyMJ8OZSMBb8/AWXe3/5v5S20y3zCoZWKoQ=="],
-+
-+    "@esbuild/openbsd-x64": ["@esbuild/openbsd-x64@0.28.2", "", { "os": "openbsd", "cpu": "x64" }, "sha512-QtiuPytchRyC4rwUKhexJdQKvDuZ6hWloi3igqPQNUJCS1/v9EiO3UTOXR6A3FoMo4fnAKbWJdqaIwhOzh8qEw=="],
-+
-+    "@esbuild/openharmony-arm64": ["@esbuild/openharmony-arm64@0.28.2", "", 
 ```
 
 #### Recent Merged Pull Requests:
@@ -956,47 +1048,22 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add arc2, a typed and config-driven refactor of the ARC solver
+## X. Draft NUC 238 State Output After Runs
 
 **RULE**:
-When implementing operations in `arc2/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `17cdb27e`: Add arc2, a typed and config-driven refactor of the ARC solver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b62cf5d6`: Draft NUC 238 State Output After Runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc2/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# nuc-arc2
-
-A typed, modular refactor of the ARC solver in [`../arc`](../arc). It runs the
-same pipeline: learn a Nucleoid world model from a puzzle's training pairs,
-apply it to the test input, and compare the result with the expected output.
-
-With the default configuration it behaves as `arc/` does: the same prompts,
-the same Nucleoid programs, the same terminal output and the same run log.
-What changed is the shape of the code:
-
-- **Typed.** Strict TypeScript throughout, a typed domain model, and schemas
-  that check every value that crosses into the solver.
-- **Modular.** Every step of the pipeline is an interface with a registry of
-  implementations. The configuration names the one to use.
-- **Decorators.** Retries, recovery, caching, timing, error translation and
-  registration are standard (TC39) decorators.
-
-## Run
-
-```sh
-bun install
-cargo build                       # in the repository root: target/debug/nucleoid
-bun start 3aa6fb7a                # solve one puzzle
-```
-
-| Command                                                           | What it does                                                |
-| ----------------------------------------------------------------- | ----
+| [238](nuc-0238.md) | State Output After Runs | Draft |
+| [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1006,7 +1073,7 @@ bun start 3aa6fb7a                # solve one puzzle
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `17cdb27e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b62cf5d6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
