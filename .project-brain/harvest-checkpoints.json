@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T14:53:29.571Z",
+  "last_updated": "2026-12-19T15:14:01.541Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1385,14 +1385,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-      "content_hash": "6ebc171a3c1d501e225576301c4dcb2befdcfe75b8d2fc451dbb188628869dfd",
-      "verified_at": "2026-12-14T00:12:10.009Z",
+      "content_hash": "77db795b0064e53165e497b6ab46f4e4a1f10ec15b0a8e7f7de617751eda465d",
+      "verified_at": "2026-12-19T15:13:50.970Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T00:12:10.009Z"
+      "last_updated": "2026-12-19T15:13:50.970Z"
     },
     "pablodawson/MiniMax-H3-360-Orbit-LoRA": {
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "54cd1efe828ce46f8abb1804d6900572e1fa71dc362475ccffe3366cf5d26faa",
-      "verified_at": "2026-12-18T10:02:28.700Z",
+      "content_hash": "b142bc2cb6f417c2965c40e9963a85ba21c4b1afe18fc2bd21fd395e5df6098c",
+      "verified_at": "2026-12-19T15:14:01.540Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T10:02:28.700Z"
+      "last_updated": "2026-12-19T15:14:01.540Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",
@@ -11901,14 +11901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lapce-lapce",
-      "content_hash": "b2d813c7be8bff1ac31d43a5978fe5a17b54408d20e120057138bd7a1599599c",
-      "verified_at": "2026-12-17T22:57:29.271Z",
+      "content_hash": "5fb81d887b088cbce48f77d9a87df6401f2be18bf0bbd021c75dfbe9cbcc89c3",
+      "verified_at": "2026-12-19T15:13:53.266Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T22:57:29.271Z"
+      "last_updated": "2026-12-19T15:13:53.266Z"
     },
     "sindresorhus/Gifski": {
       "repository": "sindresorhus/Gifski",

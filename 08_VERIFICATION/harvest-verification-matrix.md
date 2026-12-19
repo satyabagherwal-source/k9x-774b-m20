@@ -20361,3 +20361,6 @@
 | `CYCLE-20261219-EBSJ` | `2026-12-19T14:53:13.651Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`8816e13e...`) |
 | `CYCLE-20261219-EJ0O` | `2026-12-19T14:53:23.016Z` | `a2ui-project/a2ui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14997` | Yes (`2334c1b3...`) |
 | `CYCLE-20261219-EO27` | `2026-12-19T14:53:29.551Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14998` | Yes (`c2412abb...`) |
+| `CYCLE-20261219-4UHQ` | `2026-12-19T15:13:50.942Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`77db795b...`) |
+| `CYCLE-20261219-4W9P` | `2026-12-19T15:13:53.245Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9437` | Yes (`5fb81d88...`) |
+| `CYCLE-20261219-52NM` | `2026-12-19T15:14:01.522Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14999` | Yes (`b142bc2c...`) |

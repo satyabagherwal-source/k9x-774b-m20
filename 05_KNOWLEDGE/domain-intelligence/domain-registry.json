@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T14:53:42.222Z",
+  "last_updated": "2026-12-19T15:14:11.328Z",
   "total_records": 4466,
   "domains": {
     "A": {
@@ -10344,8 +10344,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "065a5e2ea4fced466e6edb6be892461e0d9a8bbf55eefaae2005afe8f1fbcf0b",
-      "created_at": "2026-12-18T10:02:29.372Z"
+      "content_hash": "71d36eb1b9b440e470c211493e31edb7ebdab28ba9282b1981e1b573f6ba0637",
+      "created_at": "2026-12-19T15:14:02.477Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -10431,8 +10431,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "0b01b8f575bbffbf3afff55232267d3a12bcebb170a5f49153ae962b17dcb547",
-      "created_at": "2026-12-18T10:02:42.186Z"
+      "content_hash": "f02bbd2781dd00aa818e3d88962dcdd63b0924896bbab2a4a72414f499f4f04a",
+      "created_at": "2026-12-19T15:14:11.328Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -16366,8 +16366,8 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-infatoshi-glm-5-3-uncensored-exl3-3-0bpw-research-knowledge-intelligence-infa.md",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-      "content_hash": "b047e14f8c9690c392b9c3f85d5ef9534c4a90d7b46ee38aec0356f93ba5d82f",
-      "created_at": "2026-12-14T00:12:10.431Z"
+      "content_hash": "dc1db3ef426384270b87e10abcc85b71b214fead31cc71de862df84b746d2eee",
+      "created_at": "2026-12-19T15:13:51.512Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-edge0-145b-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-edge0-145b-nvfp4-core-invariants",
@@ -16486,8 +16486,8 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-infatoshi-glm-5-3-uncensored-exl3-3-0bpw-learnings-research-knowledge-intelli.md",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
-      "content_hash": "e36b6cef1511ea1cc66a6f4219432a97a062864b8f569e7812608861345bbe1c",
-      "created_at": "2026-12-14T00:12:31.018Z"
+      "content_hash": "26f120ceacbc6a7816967640ede87ec29405c477ae886f26cc3e5b8b7574d127",
+      "created_at": "2026-12-19T15:14:09.215Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -77582,8 +77582,8 @@
       "title": "Quality & Verification Intelligence: lapce/lapce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lapce-lapce-quality-verification-intelligence-lapce-lapce-core-invariants.md",
       "repository": "lapce/lapce",
-      "content_hash": "227ecc0c1ea43f56bf366b964023565d0bdbb841cae509048bdd606c32edec2b",
-      "created_at": "2026-12-17T22:57:29.933Z"
+      "content_hash": "553509095069988a74bd41bdcaac0644491e9b4840205b56d9e02a26755eedd0",
+      "created_at": "2026-12-19T15:13:54.237Z"
     },
     "domain_intelligence-quality-verification-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -77609,8 +77609,8 @@
       "title": "Quality & Verification Intelligence: lapce-lapce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lapce-lapce-learnings-quality-verification-intelligence-lapce-lapce-learnings-co.md",
       "repository": "lapce-lapce-learnings",
-      "content_hash": "d6d068f9dc32718b592e47da98f26bc213dc1c17642444a1833329641ad60e3a",
-      "created_at": "2026-12-17T22:58:57.093Z"
+      "content_hash": "c02606d3f9d5d7d6018abd387520d6a71aa6b912f12c43d5777a397c01604f7b",
+      "created_at": "2026-12-19T15:14:07.869Z"
     },
     "DOM-F-B2512E73": {
       "record_id": "DOM-F-B2512E73",

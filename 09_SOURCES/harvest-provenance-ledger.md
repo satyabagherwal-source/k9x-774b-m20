@@ -20394,3 +20394,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-19T14:53:13.658Z |
 | `learn-github-a2ui-project-a2ui` | `https://github.com/a2ui-project/a2ui` | `1ff5fdaf` | Multi-dimensional audit evidence | 2026-12-19T14:53:23.023Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `365e5303` | Multi-dimensional audit evidence | 2026-12-19T14:53:29.558Z |
+| `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-19T15:13:50.948Z |
+| `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `49d03a9e` | Multi-dimensional audit evidence | 2026-12-19T15:13:53.252Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `4ce3ff11` | Multi-dimensional audit evidence | 2026-12-19T15:14:01.528Z |

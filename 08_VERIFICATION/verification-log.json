@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-TQG8",
-    "timestamp": "2026-12-17T19:13:48.584Z",
-    "repository": "yyjeqhc/webcodex",
-    "learningId": "learn-github-yyjeqhc-webcodex",
-    "contentHash": "126b58f3239752db622e76c703d1f7c4f77a4e4d0329f2c2c7c6afab0cc38238",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-EJY1",
-    "timestamp": "2026-12-17T19:29:59.929Z",
-    "repository": "SulphurAI/Sulphur-3",
-    "learningId": "learn-huggingface-sulphurai-sulphur-3",
-    "contentHash": "ceec88028062765b758233a709b7f94f24d648eb01ea624e1a056fab18a3cfb7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-EMHL",
-    "timestamp": "2026-12-17T19:30:03.225Z",
-    "repository": "tuist/tuist",
-    "learningId": "learn-github-tuist-tuist",
-    "contentHash": "40cf3e4b31b3ed5fa94e69e95a6614c7448b3f8208fcffebb651f5e4e86f8497",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-EXX1",
     "timestamp": "2026-12-17T19:30:18.037Z",
     "repository": "yugabyte/yugabyte-db",
@@ -7490,6 +7445,51 @@
     "repository": "t8y2/dbx",
     "learningId": "learn-github-t8y2-dbx",
     "contentHash": "c2412abb90e4ae05607184fd66274ce9bd0407ea5f5de438a1cfae7d85d4eb44",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-4UHQ",
+    "timestamp": "2026-12-19T15:13:50.942Z",
+    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
+    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
+    "contentHash": "77db795b0064e53165e497b6ab46f4e4a1f10ec15b0a8e7f7de617751eda465d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-4W9P",
+    "timestamp": "2026-12-19T15:13:53.245Z",
+    "repository": "lapce/lapce",
+    "learningId": "learn-github-lapce-lapce",
+    "contentHash": "5fb81d887b088cbce48f77d9a87df6401f2be18bf0bbd021c75dfbe9cbcc89c3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-52NM",
+    "timestamp": "2026-12-19T15:14:01.522Z",
+    "repository": "encoredev/encore",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "b142bc2cb6f417c2965c40e9963a85ba21c4b1afe18fc2bd21fd395e5df6098c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

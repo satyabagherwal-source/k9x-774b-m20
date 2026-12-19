@@ -4,22 +4,22 @@
 {
   "source_repository": "encoredev/encore",
   "source_url": "https://github.com/encoredev/encore",
-  "source_version": "d5b54503",
+  "source_version": "4ce3ff11",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-18T10:02:29.049Z",
+  "timestamp": "2026-12-19T15:14:02.041Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-encoredev-encore",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `d5b54503`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-18T10:02:29.049Z`  
+> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `4ce3ff11`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-19T15:14:02.041Z`  
 > **Learning ID**: `learn-github-encoredev-encore`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `encoredev/encore` (Commit: `d5b54503`)
+- **Target Repository**: `encoredev/encore` (Commit: `4ce3ff11`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T10:02:26.930Z  
+> **Harvest Timestamp**: 2026-12-19T15:13:59.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1717,578 +1717,1158 @@ impl Variant {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5b54503` (2026-12-18)
-**Commit Message**: fix(mcp): sync signed-out CLI discovery with Cloud telemetry tools (#2888)
+### Incident Patch 1: `4ce3ff11` (2026-12-18)
+**Commit Message**: fix(mcp): recover when validation status updates fail (#2887)
 
-Before sign-in, `encore mcp` clients use a bundled catalog to discover
-Cloud tools. Refresh it from Platform `9a91aed6` so clients can discover
-`linkTarget` on `cloud_telemetry_traces_list` and see when to omit
-`interval` for a whole-window histogram distribution. This also updates
-tool visibility and guidance for telemetry, rollouts and build logs.
+A single lost or rejected status request could leave a validation card
+showing Running indefinitely.
 
-Add a regression check that `cloud_env_list` advertises
-`include_telemetry_version` as an optional boolean. Clients can use it
-to choose the right telemetry tools for each environment. Authentication
-and live tool execution are unchanged.
+Retry reads with backoff, show the last known state if updates stop, and
+let the user retry. Ignore late replies after cancellation or teardown.
 
 ## Verification
 
-- Regenerated the 84-tool catalog twice and confirmed byte-for-byte
-identical output.
-- Ran `cargo test --locked -p encore-cli --bin encore
-mcp_stdio::cloud::tests` locally: all 8 tests passed.
+- All four regression tests fail on the original widget and pass with
+`node --test crates/encore_cli/src/daemon/mcp/apps/validation.test.mjs`.
+- In Chromium with a simulated host, repeated failures showed Not
+updating. Retry fetched the final Passed result.
+- CLI MCP app and routing tests, cargo fmt and Clippy passed.
 
 <!-- codesmith:footer -->
 ---
 <a
-href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800179409&installation_model_id=427204&pr_number=2888&ref=codesmith_pr_footer&repository=encoredev%2Fencore&return_to=https%3A%2F%2Fgithub.com%2Fencoredev%2Fencore%2Fpull%2F2888&variant=prove_it_works&signature=1cdd2
+href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800178562&installation_model_id=427204&pr_number=2887&ref=codesmith_pr_footer&repository=encoredev%2Fencore&return_to=https%3A%2F%2Fgithub.com%2Fencoredev%2Fencore%2Fpull%2F2887&variant=show_it_working&signature=4466dd8b8f85bba1a8f825d4a4762864427e36f8741e9215cf299f192edc3c65"><picture><source
+media="(prefers-color-scheme: dark)"
+srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source
+media="(prefer
 
-**File**: `crates/encore_cli/src/mcp_stdio/cloud/tests.rs` (modified, +17/-0)
+**File**: `crates/encore_cli/src/daemon/mcp/apps/validation.html` (modified, +71/-15)
 ```diff
-@@ -108,6 +108,23 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
-     }));
-     let names: HashSet<_> = listed.iter().map(|t| t["name"].as_str().unwrap()).collect();
-     assert_eq!(listed.len(), names.len());
+@@ -62,11 +62,13 @@
+     <span id="state" class="badge running hidden"></span>
+     <h1 id="title">Validation run</h1>
+     <button id="cancel" class="hidden">Stop</button>
++    <button id="retry" class="hidden">Retry</button>
+     <button id="fullscreen" class="hidden">Full screen</button>
+   </header>
+   <div id="status" class="message">Waiting for the run…</div>
+   <div id="run" class="hidden">
+     <div id="summary" class="summary"></div>
++    <div id="refresh-error" class="message error hidden" role="status"></div>
+     <div id="problems" class="message error problems hidden"></div>
+     <ul id="notes" class="notes hidden"></ul>
+     <div id="tests" class="tests panel hidden"></div>
+@@ -87,7 +89,8 @@ <h1 id="title">Validation run</h1>
+   const $ = (id) => document.getElementById(id);
+   let report = null; // The run's report as last answered.
+   let appRoot = null;
+-  let following = false; // Whether the run is being waited for.
++  let following = null;
++  let tornDown = false;
+   let loading = 0; // Which recording load is current.
+ 
+   function ms(value) {
+@@ -112,6 +115,7 @@ <h1 id="title">Validation run</h1>
+   }
+ 
+   function say(text, error) {
++    for (const id of ["state", "cancel", "retry"]) $(id).classList.add("hidden");
+     $("status").textContent = text;
+     $("status").classList.toggle("error", Boolean(error));
+     $("status").classList.remove("hidden");
+@@ -120,13 +124,17 @@ <h1 id="title">Validation run</h1>
+ 
+   // A tool's answer: the run's report, or why there is none.
+   function render(result) {
++    if (tornDown) return;
++    stopFollowing();
+     const data = result.structuredContent;
+     if (result.isError || !data || !data.id) {
+       say(app.textOf(result) || "Nothing to show.", result.isError);
+       return;
+     }
+     report = data;
+     appRoot = data.app || appRoot;
++    $("refresh-error").classList.add("hidden");
++    $("retry").classList.add("hidden");
+     $("status").classList.add("hidden");
+     $("run").classList.remove("hidden");
+ 
+@@ -188,20 +196,56 @@ <h1 id="title">Validation run</h1>
+     }
+   }
+ 
+-  // Waits for a run under way, a part at a time, showing where it stands.
+-  async function follow() {
+-    if (following || !report) return;
+-    following = true;
++  function stopFollowing() {
++    clearTimeout(following?.timer);
++    following = null;
++  }
 +
-+    let env_list = listed
-+        .iter()
-+        .find(|t| t["name"] == "cloud_env_list")
-+        .unwrap();
-+    let schema = &env_list["inputSchema"];
-+    assert_eq!(
-+        schema["properties"]["include_telemetry_version"]["type"],
-+        "boolean"
-+    );
-+    assert!(
-+        !schema["required"]
-+            .as_array()
-+            .unwrap()
-+            .iter()
-+            .any(|name| name == "include_telemetry_version")
-+    );
-     let call = |name| json!({"id":2,"method":"tools/call","params":{"name":name,"arguments":{"query":"envs"},"_meta":{"private":"local client metadata"}}});
-     assert!(cloud.call(&call("objects_list"), &output).await.is_none());
-     assert!(
++  // Each report replaces the previous wait, including a final report
++  // returned by Stop. Only retry reads, never the cancellation.
++  async function follow(failures = 0) {
++    if (tornDown || !report) return;
++    const wait = {};
++    following = wait;
++    let result;
+     try {
+-      while (report && ["preparing", "running"].includes(report.state)) {
+-        const result = await app.callTool("validation_get", { app: appRoot, id: report.id, wait_seconds: 20 });
+-        if (result.isError) break;
+-        render(result);
+-      }
+-    } catch {}
+-    following = false;
++      // The host can also drop the reply entirely. Give the daemon's
++      // 20-second wait time to finish before retrying the read.
++      result = await Promise.race([
++        app.callTool("validation_get", { app: appRoot, id: report.id, wait_seconds: 20 }),
++        new Promise((_, reject) => {
++          wait.timer = setTimeout(() => reject(new Error("No response from the host.")), 30000);
++        }),
++      ]);
++      if (following !== wait) return;
++      if (result.isError) throw new Error(app.textOf(result) || "Status unavailable");
++      const data = result.structuredContent;
++      if (data?.id !== report.id || !data.state) throw new Error("Invalid validation report");
++    } catch (err) {
++      if (following !== wait) return;
++      clearTimeout(wait.timer);
++      const retry = failures < 3;
++      $("state").textContent = retry ? "Retrying" : "Not updating";
++      $("state").className = "badge warn";
++      $("refresh-error").textContent = `Last known state: ${report.state}. Could not refresh the run. ${err.message}`;
++      $("refresh-error").classList.remove("hidden");
++      $("retry").classList.toggle("hidden", retry);
++      if (retry) wait.timer = setTimeout(() => follow(failures + 1), 2000 * 2 ** failures);
++      return;
++    }
++    render(result);
+   }
+ 
++  $("retry").addEventListener("click", () => {
++    $("retry").classList.add("hidden");
++    $("state").textContent = "Retrying";
++    follow();
++  });
++  app.on("ui/resource-teardown", () => {
++    tornDown = true;
++    stopFollowing();
++  });
++
+   // Plays `test`'s recording: its data read a part at a time, then put in
+   // the viewer.
+   async function play(test, row) {
+@@ -278,9 +322,17 @@ <h1 id="title">Validation run</h1>
+   });
+   $("cancel").addEventListener("click", async () => {
+     if (!report) return;
++    const id = report.id;
+     try {
+-      render(await app.callTool("validation_get", { app: appRoot, id: report.id, cancel: true }));
+-    } catch {}
++      const result = await app.callTool("validation_get", { app: appRoot, id, ca
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/apps/validation.test.mjs` (added, +143/-0)
+```diff
+@@ -0,0 +1,143 @@
++// Run with node --test validation.test.mjs. Exercise the inline script
++// with a host that can lose, delay or reject validation_get replies.
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++import test from "node:test";
++import { setImmediate } from "node:timers/promises";
++import { runInNewContext } from "node:vm";
++
++const page = readFileSync(new URL("validation.html", import.meta.url), "utf8");
++const script = page.match(/<script>([\s\S]*?)<\/script>/)[1];
++const result = (state) => ({
++  structuredContent: { app: "/project", id: "run1", state, lang: "go" }
++});
++
++function view() {
++  const calls = [],
++    timers = new Map(),
++    events = {},
++    elements = {};
++  const document = {
++    getElementById(id) {
++      return (elements[id] ??= {
++        classList: {
++          add() {
++            this.hidden = true;
++          },
++          remove() {
++            this.hidden = false;
++          },
++          toggle(_, hidden) {
++            this.hidden = hidden;
++          }
++        },
++        addEventListener(name, fn) {
++          this[name] = fn;
++        },
++        querySelectorAll: () => []
++      });
++    }
++  };
++  const app = {
++    start: async () => {},
++    canFullscreen: () => false,
++    offers: () => false,
++    on(name, fn) {
++      events[name] = fn;
++    },
++    textOf: (reply) => reply.content[0].text,
++    callTool(name, args) {
++      return new Promise((resolve, reject) =>
++        calls.push({ name, args, resolve, reject })
++      );
++    }
++  };
++  runInNewContext(script, {
++    document,
++    app,
++    esc: String,
++    setTimeout(fn, ms) {
++      timers.set(fn, ms);
++      return fn;
++    },
++    clearTimeout(fn) {
++      timers.delete(fn);
++    }
++  });
++  events["ui/notifications/tool-result"](result("running"));
++  return { calls, timers, events, elements };
++}
++
++test("lost and refused reads back off, then Retry follows the same run", async () => {
++  const { calls, timers, elements } = view();
++  for (const delay of [2000, 4000, 8000]) {
++    calls.at(-1).reject(new Error("offline"));
++    await setImmediate();
++    assert.equal(elements.state.textContent, "Retrying");
++    const [next] = timers.keys();
++    assert.equal(timers.get(next), delay);
++    timers.delete(next);
++    next();
++  }
++  calls
++    .at(-1)
++    .resolve({ isError: true, content: [{ text: "permission denied" }] });
++  await setImmediate();
++  assert.equal(elements.state.textContent, "Not updating");
++  assert.match(elements["refresh-error"].textContent, /permission denied/);
++  assert.equal(timers.size, 0);
++  assert.equal(elements.retry.classList.hidden, false);
++  elements.retry.click();
++  assert.equal(calls.length, 5);
++  for (const { name, args } of calls) {
++    assert.equal(name, "validation_get");
++    assert.deepEqual(structuredClone(args), {
++      app: "/project",
++      id: "run1",
++      wait_seconds: 20
++    });
++  }
++  calls.at(-1).resolve(result("passed"));
++  await setImmediate();
++  assert.equal(elements.state.textContent, "passed");
++  assert.equal(elements["refresh-error"].classList.hidden, true);
++  assert.equal(calls.length, 5);
++});
++
++test("a late wait cannot reverse Stop", async () => {
++  const { calls, elements } = view();
++  const stopped = elements.cancel.click();
++  assert.equal(calls[1].args.cancel, true);
++  calls[1].resolve(result("cancelled"));
++  await stopped;
++  calls[0].resolve(result("running"));
++  await setImmediate();
++  assert.equal(elements.state.textContent, "cancelled");
++  assert.equal(calls.length, 2);
++});
++
++test("a dropped reply times out and a late reply cannot reverse recovery", async () => {
++  const { calls, timers, elements } = view();
++  for (const delay of [30000, 2000]) {
++    const [next] = timers.keys();
++    assert.equal(timers.get(next), delay);
++    timers.delete(next);
++    next();
++    await setImmediate();
++  }
++  calls[1].resolve(result("failed"));
++  await setImmediate();
++  calls[0].resolve(result("running"));
++  await setImmediate();
++  assert.equal(elements.state.textContent, "failed");
++  assert.equal(timers.size, 0);
++});
++
++test("teardown clears a scheduled retry", async () => {
++  const { calls, events, timers } = view();
++  calls[0].reject(new Error("offline"));
++  await setImmediate();
++  assert.equal(timers.size, 1);
++  events["ui/resource-teardown"]();
++  assert.equal(timers.size, 0);
++});
 ```
 
 ---
 
-### Incident Patch 2: `2316735c` (2026-12-17)
-**Commit Message**: feat(mcp)!: prefix proxied Platform tools with cloud_
+### Incident Patch 2: `f1b56a77` (2026-12-18)
+**Commit Message**: fix(mcp): keep local app cards from showing stale results (#2889)
 
-Give deployed operations a consistent name even when local tools change.
-Translate tool references in descriptions and embedded MCP apps and
-keep the upstream names for Platform requests. Refresh the signed-out
-catalogue so it advertises the same tools as live discovery.
+A late reply could replace the metric a developer had just selected.
+Opening a trace or metric could also switch out of the test session, and
+a failed refresh could make a successful secret save look like a failed
+write.
 
-BREAKING CHANGE: Use cloud_ for Platform tools through encore mcp.
-Rename the local cloud_app_link tool to app_link.
+Keep the selected session and filters, date telemetry snapshots, and let
+the developer refresh traces, metrics and secrets. Ignore superseded
+replies and report unconfirmed writes without retrying them.
 
-**File**: `README.md` (modified, +1/-1)
+An unfinished validation report left on disk after a daemon restart
+could also trigger an immediate polling loop. Report that the outcome is
+unknown when there is no live run to wait on. Stop loading recordings
+when the user leaves. Validation status retries remain in #2887.
+
+## Verification
+
+- All 19 simulated-host tests pass with `node --test
+crates/encore_cli/src/daemon/mcp/apps/views.test.mjs`. All 23 passed
+with #2887 applied in a temporary copy.
+- Exercised all five views in Chromium with a simulated host, including
+Back during a read, a failed refresh after a confirmed save, and narrow
+cards.
+- Reproduced the orphaned report through the MCP endpoint. All 61
+focused Rust tests, Clippy, rustfm
+
+**File**: `crates/encore_cli/src/daemon/mcp/apps/ask.html` (modified, +37/-24)
 ```diff
-@@ -178,7 +178,7 @@ Encore integrates with any AI coding agent through skills, language-aware instru
-   encore llm-rules init
-   ```
+@@ -43,6 +43,10 @@ <h1 id="title">Value</h1>
+   let done = false; // Whether the value was set, or the developer declined.
  
--- **Encore MCP:** Configure your client once to launch `encore mcp` over stdio. Local tools work offline. On the first Cloud tool call, the proxy opens Encore’s consent page and returns the link in the tool response. Choose the apps and permissions to grant, then retry the call. The proxy saves this grant separately from your CLI login; run `encore mcp login` to sign in ahead of time or change the granted apps and permissions. For Codex, run `codex mcp add encore -- encore mcp`. For Claude Code, run `claude mcp add --transport stdio --scope user encore -- encore mcp`. Hosted agents can connect directly to the [Cloud MCP server](https://encore.dev/docs/platform/cloud-mcp).
-+- **Encore MCP:** Configure your client once to launch `encore mcp` over stdio. Local tools work offline. The proxy prefixes Platform tools with `cloud_`, so `cron_trigger` runs locally and `cloud_cron_trigger` runs in a deployed environment. On the first Cloud tool call, the proxy opens Encore’s consent page and returns the link in the tool response. Choose the apps and permissions to grant, then retry the call. The proxy saves this grant separately from your CLI login; run `encore mcp login` to sign in ahead of time or change the granted apps and permissions. For Codex, run `codex mcp add encore -- encore mcp`. For Claude Code, run `claude mcp add --transport stdio --scope user encore -- encore mcp`. Hosted agents can connect directly to the [Cloud MCP server](https://encore.dev/docs/platform/cloud-mcp).
+   function say(text, error) {
++    asked = null;
++    $("ask").innerHTML = "";
++    $("title").textContent = "Value";
++    $("summary").textContent = "";
+     $("status").textContent = text;
+     $("status").classList.toggle("error", Boolean(error));
+     $("status").classList.remove("hidden");
+@@ -110,18 +114,19 @@ <h1 id="title">Value</h1>
+     $("title").textContent = config ? `${a.key} · ${a.path}` : a.name;
+     $("summary").textContent = config ? "config value" : "environment variable";
  
- See the [AI integration docs](https://encore.dev/docs/ai-integration) for details.
++    const when = outcome?.saved ? "Saved" : "When asked";
+     const rows = config
+       ? [
+           ["Goes in", `${esc(layerText(a.layer))}${a.file ? ` · <code>${esc(a.file)}</code>` : ""}`],
+           ["Takes", esc(shape(a.schema))],
+-          ["Now", a.now === null
++          [when, a.now === null && !outcome?.saved
+             ? `<span class="muted">not set${a.from ? "" : ": its default in code applies"}</span>`
+             : `<code>${esc(JSON.stringify(a.now))}</code>${a.from ? ` <span class="muted">from ${esc(a.from)}</span>` : ""}`],
+         ]
+       : [
+           ["Goes in", `<code>${esc(a.file)}</code> <span class="muted">· ${a.local ? "your own, usually not committed" : "committed, shared with the team"}</span>`],
+           ["Given to", esc(a.service ? `service ${a.service}` : "every service")],
+-          ["Now", a.here ? "set in this file; saving replaces it"
++          [when, a.here ? (done ? "set in this file" : "set in this file; saving replaces it")
+             : a.elsewhere ? "set by another .env file; this one takes precedence where it applies"
+             : '<span class="muted">not set</span>'],
+         ];
+@@ -197,8 +202,12 @@ <h1 id="title">Value</h1>
+   // Tells the agent, as a message of the developer's where the host takes
+   // one, so that it goes on; else as context for its next turn.
+   function tell(text) {
+-    const sent = app.offers("message") ? app.message(text) : app.tellModel(text);
+-    return sent.catch(() => (app.offers("updateModelContext") ? app.tellModel(text) : undefined)).catch(() => {});
++    const prompt = asked;
++    const context = () => {
++      if (asked === prompt && app.offers("updateModelContext")) app.tellModel(text).catch(() => {});
++    };
++    if (app.offers("message")) app.message(text).catch(context);
++    else context();
+   }
  
-```
-
-**File**: `crates/encore_cli/src/agent_hint.rs` (modified, +1/-1)
-```diff
-@@ -76,7 +76,7 @@ hint: you are running `encore {command}` from {name}. Encore includes an MCP
-     {setup}
- 
-   and starting a new {name} session. The same server also serves the Encore
--  Cloud tools, which need their own browser authorization on first use (not
-+  Cloud tools (prefixed with `cloud_`), which need their own browser authorization on first use (not
-   your Encore CLI login); `encore mcp login` grants or changes it.
- 
- "
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/check.rs` (modified, +1/-1)
-```diff
-@@ -79,7 +79,7 @@ impl Tools {
-             .map_err(|err| err.to_string())?
-             .map_err(|err| match err {
-                 DeployError::NotLinked => {
--                    "this app is not linked to the Encore Platform; run `build_check` for offline checks or link it with `cloud_app_link`".to_string()
-+                    "this app is not linked to the Encore Platform; run `build_check` for offline checks or link it with `app_link`".to_string()
-                 }
-                 other => other.to_string(),
-             })
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/mod.rs` (modified, +6/-8)
-```diff
-@@ -1304,7 +1304,7 @@ impl Tools {
-                 }
-                 Err("the document ended without an exit status".into())
-             }
--            "cloud_app_link" => {
-+            "app_link" => {
-                 let root = self.app_root()?;
-                 let id = text(args, "app_id")
-                     .filter(|s| !s.is_empty())
-@@ -2521,7 +2521,7 @@ pub(crate) fn tools() -> Vec<Value> {
-             "annotations": read_only,
-         }),
-         json!({
--            "name":"cloud_app_link",
-+            "name":"app_link",
-             "description":"Link this Git checkout to an existing Encore Platform app using the local signed-in identity. Verifies the configured source and build directory, records the app's slug in the app manifest, and adds a missing deployment remote. A conflicting binding returns an error.",
-             "inputSchema":{"type":"object","properties":{"app_id":{"type":"string","description":"The existing Cloud app's slug or ID."}},"required":["app_id"]},
-             "annotations":{"readOnlyHint":false,"destructiveHint":false,"idempotentHint":true,"openWorldHint":true}
-@@ -2741,7 +2741,7 @@ fn with_confirmation_guidance(mut tool: Value) -> Value {
-         "clickhouse_reset" | "postgres_reset" => {
-             "Before resetting, confirm which local databases will lose data"
-         }
--        "cloud_app_link" => "Before linking, confirm the checkout and Cloud app",
-+        "app_link" => "Before linking, confirm the checkout and Cloud app",
-         "config_set" => {
-             "Before overwriting a value, confirm the target and field without displaying sensitive values"
-         }
-@@ -5213,11 +5213,9 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(os.environ["PORT"])), Handler)
+   async function save() {
+@@ -212,43 +221,47 @@ <h1 id="title">Value</h1>
+       : { app: a.app, name: a.name, file: a.local ? ".env.local" : ".env", value: got.value };
+     if (!config && a.service) args.service = a.service;
+     busy(true);
++    let said;
+     try {
+-      const result = await app.callTool(tool, args);
++      const result = await app.callLatest(tool, args);
++      if (!result) return;
+       if (result.isError) {
+         busy(false);
+         draw({ ok: false, text: app.textOf(result) });
+         return;
+       }
+-      done = true;
+-      const said = app.textOf(result);
+-      // Written, but the config's files are not all valid now (config_set
+-      // says so after what it did): the value may not fit the rest of it.
+-      const problems = config && said.includes("still have problems");
+-      if (config) {
+-        a.now = got.value;
+-        a.from = null;
+-      } else {
+-        a.here = true;
+-      }
+-      draw({ ok: !problems, warn: problems, text: said });
+-      tell(config
+-        ? `I set \`${a.path}\` of the config ${a.key} to ${JSON.stringify(got.value)}, in its ${a.layer} layer, in the form.${problems ? ` config_set said:\n${said}` : ""}`
+-        : `I set ${a.name} in ${a.file}, in the form. (Its value isn't shared here.)`);
+-    } catch (err) {
+-      busy(false);
+-      draw({ ok: false, text: `Could not save it: ${err.message}` });
++      said = app.textOf(result);
++      if (!said) throw new Error("Missing confirmation");
++    } catch {
++      draw({ ok: false, warn: true, text: "Could not confirm the save. Check the file before trying again." });
++      return;
++    }
++    done = true;
++    // Written, but the config's files are not all valid now (config_set
++    // says so after what it did): the value may not fit the rest of it.
++    const problems = config && said.includes("still have problems");
++    if (config) {
++      a.now = got.value;
++      a.from = null;
++    } else {
++      a.here = true;
      }
++    draw({ ok: !problems, warn: problems, saved: true, text: said });
++    tell(config
++      ? `I set \`${a.path}\` of the config ${a.key} to ${JSON.stringify(got.value)}, in its ${a.layer} layer, in the form.${problems ? ` config_set said:\n${said}` : ""}`
++      : `I set ${a.name} in ${a.file}, in the form. (Its value isn't shared here.)`);
+   }
  
-     #[tokio::test]
--    async fn cloud_app_link_requires_an_explicit_cloud_app() {
-+    async fn app_link_requires_an_explicit_cloud_app() {
-         let server = Server::new().await;
--        let reply = server
--            .call("cloud_app_link", json!({"app":server.root}))
--            .await;
-+        let reply = server.call("app_link", json!({"app":server.root})).await;
-         assert_eq!(reply["isError"], true, "{reply}");
-         assert!(
-             reply["content"][0]["text"]
-@@ -5240,7 +5238,7 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(os.environ["PORT"])), Handler)
-         let out = reply["content"][0]["text"].as_str().unwrap();
-         assert!(out.contains("build check"), "{out}");
+   function decline() {
+     const a = asked;
+     done = true;
+-    draw({ ok: false, text: "Not set." });
++    draw({ ok: false, text: "No changes made." });
+     tell(a.view === "config"
+       ?
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/apps/metrics.html` (modified, +64/-15)
+```diff
+@@ -7,6 +7,7 @@
+ <!-- encore:shared -->
+ <style>
+   :root { --line: var(--blue); }
++  #total { white-space: normal; }
  
--        // Unlinked app returns an actionable error pointing to `build_check` / `cloud_app_link`.
-+        // Unlinked app returns an actionable error pointing to `build_check` / `app_link`.
-         let reply = server
-             .call("deploy_check", json!({ "app": server.root }))
+   /* Six columns in a narrow frame: tighter cells, and the services wrap. */
+   #metrics th, #metrics td, #exemplar th, #exemplar td { padding-left: 8px; padding-right: 8px; }
+@@ -55,6 +56,7 @@
+     <button id="back" class="hidden" title="Back to the list of metrics">← Metrics</button>
+     <h1 id="title">Metrics</h1>
+     <span id="total" class="muted"></span>
++    <button id="refresh" class="hidden">Refresh</button>
+     <button id="fullscreen" class="hidden">Full screen</button>
+   </header>
+   <div id="status" class="message">Waiting for the metrics…</div>
+@@ -66,7 +68,7 @@ <h1 id="title">Metrics</h1>
+   const $ = (id) => document.getElementById(id);
+   let args = {}; // The arguments of the call shown: its app and window.
+   let list = null; // The listing last shown, to go back to.
+-  let picked = null; // The name of the metric picked from the list.
++  let picked = null; // The query for the metric picked from the list.
+ 
+   const compact = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 4, notation: "compact" });
+   function num(n) {
+@@ -187,6 +189,16 @@ <h1 id="title">Metrics</h1>
+       </svg>`;
+   }
+ 
++  function reset() {
++    list = null;
++    picked = null;
++    shownMetric = null;
++    $("title").textContent = "Metrics";
++    $("total").textContent = "";
++    $("back").classList.add("hidden");
++    $("refresh").classList.add("hidden");
++  }
++
+   // A tool's answer: the list of metrics, one metric's series, or why
+   // there is neither.
+   function render(result) {
+@@ -197,6 +209,7 @@ <h1 id="title">Metrics</h1>
+     }
+     if (Array.isArray(data.metrics)) renderList(data);
+     else if (Array.isArray(data.series)) renderMetric(data);
++    else say("Invalid metric data.", true);
+   }
+ 
+   // The attributes a metric's series are told apart by: each key's values
+@@ -210,11 +223,19 @@ <h1 id="title">Metrics</h1>
+     return keys.length ? `<div class="attrs muted">${esc(keys.join(" · "))}</div>` : "";
+   }
+ 
++  // A saved card can be days old. Its window starts at the time returned
++  // by the tool, even after going back from a more recent detail query.
++  function windowLabel(data) {
++    const start = new Date(data.start).toLocaleString();
++    return args.app ? `${args.since || "5m"} from ${start}` : `Window starting ${start}`;
++  }
++
+   function renderList(data) {
+     list = data;
+     picked = null;
+     $("title").textContent = "Metrics";
+-    $("total").textContent = `since ${time(Date.parse(data.start))}`;
++    $("refresh").classList.toggle("hidden", !args.app);
++    $("total").textContent = windowLabel(data);
+     $("back").classList.add("hidden");
+     if (!data.metrics.length) {
+       say("The app has no metrics in the window.");
+@@ -243,26 +264,39 @@ <h1 id="title">Metrics</h1>
+ 
+   // A listed metric's series: of its one service when only one records it,
+   // as a row is listed for each service recording a metric of its own.
+-  async function openMetric(metric) {
+-    const name = metric.name;
+-    say(`Loading ${name}…`);
+-    const call = { app: args.app, name };
++  function openMetric(metric) {
++    const call = { app: args.app, test_session: args.test_session, name: metric.name };
+     if (args.since) call.since = args.since;
+     const services = metric.services || [];
+     if (services.length === 1) call.attributes = { "service.name": services[0] };
++    picked = call;
++    load();
++  }
++
++  async function load() {
++    const call = picked || args;
++    $("back").classList.toggle("hidden", !picked);
++    $("total").textContent = "";
++    $("refresh").classList.add("hidden");
++    say(call.name ? `Loading ${call.name}…` : "Refreshing metrics…");
+     try {
+-      const result = await app.callTool("metrics_get", call);
+-      picked = name;
++      const result = await app.callLatest(call.name ? "metrics_get" : "metrics_list", call);
++      if (!result) return;
++      $("refresh").classList.remove("hidden");
+       render(result);
+     } catch (err) {
+-      say(`Could not load the metric: ${err.message}`, true);
++      $("refresh").classList.remove("hidden");
++      say(`Could not load the metrics: ${err.message}`, true);
+     }
+   }
+ 
++  $("refresh").addEventListener("click", load);
++
+   function renderMetric(data) {
+     shownMetric = data;
+-    $("title").textContent = picked || args.name || "Metric";
+-    $("total").textContent = `${data.series.length} series · since ${time(Date.parse(data.start))}`;
++    $("title").textContent = picked?.name || args.name || "Metric";
++    $("refresh").classList.toggle("hidden", !args.app || !(picked || args.name));
++    $("total").textContent = `${data.series.length} series · ${windowLabel(data)}`;
+     $("back").classList.toggle("hidden", !list);
+     if (!data.series.length) {
+       say("It has no series in the window.");
+@@ -309,7 +343,8 @@ <h2>${esc(label)}</h2>
+     box.innerHTML = '<span class="mute
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/apps/secrets.html` (modified, +74/-20)
+```diff
+@@ -41,6 +41,7 @@
+   <header>
+     <h1 id="title">Secrets</h1>
+     <span id="summary" class="muted"></span>
++    <button id="refresh" class="hidden">Refresh</button>
+   </header>
+   <div id="status" class="message">Waiting for the secrets…</div>
+   <div id="list" class="hidden"></div>
+@@ -56,7 +57,15 @@ <h1 id="title">Secrets</h1>
+   let note = null;
+   let appRoot = null; // The app the secrets are of: what a tool call names.
+   let editing = null; // The index of the row being set, if one is.
+-  let outcome = null; // What the last attempt to set one came to: { i, ok, text }.
++  let outcome = null; // The last save, identified by name and service across list reads.
++
++  function reset() {
++    editing = outcome = appRoot = null;
++    secrets = [];
++    $("summary").textContent = "";
++    $("refresh").classList.add("hidden");
++    $("list").innerHTML = "";
++  }
+ 
+   function say(text, error) {
+     $("status").textContent = text;
+@@ -80,19 +89,24 @@ <h1 id="title">Secrets</h1>
+   }
+ 
+   function render(result) {
++    reset();
+     const data = result.structuredContent;
+-    if (result.isError || !data) {
++    if (result.isError || !Array.isArray(data?.secrets)) {
+       say(app.textOf(result) || "Nothing to show.", result.isError);
+       return;
+     }
+     secrets = data.secrets;
+     note = data.note;
+-    appRoot = data.app || appRoot;
++    appRoot = data.app;
+     draw();
+   }
+ 
+   function draw() {
++    $("refresh").classList.toggle("hidden", !appRoot);
++    $("refresh").disabled = editing !== null;
+     if (!secrets.length) {
++      $("summary").textContent = "";
++      $("list").innerHTML = "";
+       say("The app declares no secrets.");
+       return;
+     }
+@@ -121,7 +135,7 @@ <h1 id="title">Secrets</h1>
+             <button type="button" id="cancel">Cancel</button>
+           </div>
+         </td></tr>`;
+-      const done = outcome && outcome.i === i
++      const done = outcome && outcome.secret.name === s.name && outcome.secret.service === s.service
+         ? `<tr><td colspan="4"><div class="outcome ${outcome.ok ? "success" : "danger"}">${esc(outcome.text)}</div></td></tr>`
+         : "";
+       return row + form + done;
+@@ -156,38 +170,78 @@ <h1 id="title">Secrets</h1>
+     }
+   }
+ 
++  function busy() {
++    $("refresh").disabled = true;
++    for (const button of $("list").querySelectorAll("button[data-set]")) button.disabled = true;
++    for (const control of $("list").querySelectorAll(".form input, .form button")) control.disabled = true;
++  }
++
++  // A failed read says nothing about whether the preceding write succeeded.
++  async function refresh() {
++    busy();
++    try {
++      const result = await app.callLatest("secrets_list", { app: appRoot });
++      if (!result) return;
++      const data = result.structuredContent;
++      if (result.isError || !Array.isArray(data?.secrets)) throw new Error(app.textOf(result) || "No list returned.");
++      secrets = data.secrets;
++      note = data.note;
++      draw();
++    } catch (err) {
++      draw();
++      $("status").textContent = `Could not refresh the list. Values may have changed. ${err.message}`;
++      $("status").classList.add("error");
++      $("status").classList.remove("hidden");
++    }
++  }
++
++  $("refresh").addEventListener("click", () => {
++    outcome = null;
++    refresh();
++  });
++
+   async function save(i) {
+     const secret = secrets[i];
+     const input = $("value");
+     const value = input.value;
+     if (!value) return;
+-    for (const control of $("list").querySelectorAll(".form input, .form button")) control.disabled = true;
++    busy();
+     const args = { app: appRoot, name: secret.name, value };
+     if (secret.service) args.service = secret.service;
+     input.value = "";
+     try {
+-      const result = await app.callTool("secrets_set", args);
++      const result = await app.callLatest("secrets_set", args);
++      if (!result) return;
+       if (result.isError) {
+-        outcome = { i, ok: false, text: app.textOf(result) };
+-      } else {
+-        outcome = { i, ok: true, text: "Saved on this machine. A service that is running reads it once it restarts." };
+-        editing = null;
+-        // Whatever is next in the conversation knows it is set, but not to what.
+-        if (app.offers("updateModelContext")) app.tellModel(`The developer set the secret ${secret.name} (${scope(secret)}) on this machine, in the secrets form. Its value was not shared with you.`).catch(() => {});
+-        const listed = await app.callTool("secrets_list", { app: appRoot });
+-        if (!listed.isError && listed.structuredContent) {
+-          secrets = listed.structuredContent.secrets;
+-          note = listed.structuredContent.note;
+-        }
++        outcome = { secret, ok: false, text: app.textOf(result) || "Could not save it." };
++        draw();
++        return;
+       }
+-    } catch (err) {
+-      outcome = { i, ok: false, text: `Could not save it: ${err.message}` };
++      if (!app.textOf(result)) throw new Error("Missing c
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/apps/trace.html` (modified, +75/-43)
+```diff
+@@ -89,10 +89,17 @@
+     <button id="back" class="hidden" title="Back to the list of traces">← Traces</button>
+     <h1 id="title">Trace</h1>
+     <span id="total" class="muted mono"></span>
++    <button id="refresh" class="hidden">Refresh</button>
+     <button id="fullscreen" class="hidden">Full screen</button>
+   </header>
+   <div id="status" class="message">Waiting for the trace…</div>
+-  <div id="traces" class="panel hidden"></div>
++  <div id="traces" class="panel hidden">
++    <table>
++      <thead><tr><th>Request</th><th>Service</th><th class="num">Took</th><th class="num">Spans</th><th class="num">Started</th></tr></thead>
++      <tbody id="trace-rows"></tbody>
++    </table>
++    <p id="pagination" class="hidden"><button id="older">Older traces</button></p>
++  </div>
+   <div id="trace" class="hidden"></div>
+   <section id="detail" class="detail panel hidden"></section>
+ </main>
+@@ -110,14 +117,6 @@ <h1 id="title">Trace</h1>
+     return `${value.toFixed(1)} ms`;
+   }
+ 
+-  function ago(unixMs) {
+-    const secs = Math.max(0, (Date.now() - unixMs) / 1000);
+-    if (secs < 60) return `${Math.floor(secs)}s ago`;
+-    if (secs < 3600) return `${Math.floor(secs / 60)}m ago`;
+-    if (secs < 86400) return `${Math.floor(secs / 3600)}h ago`;
+-    return `${Math.floor(secs / 86400)}d ago`;
+-  }
+-
+   // Runs `act` when `el` is clicked, or Enter or Space is pressed on it.
+   function activate(el, act) {
+     el.addEventListener("click", act);
+@@ -138,6 +137,15 @@ <h1 id="title">Trace</h1>
+     show(["status"]);
+   }
+ 
++  function reset() {
++    list = null;
++    shown = null;
++    $("title").textContent = "Trace";
++    $("total").textContent = "";
++    $("back").classList.add("hidden");
++    $("refresh").classList.add("hidden");
++  }
++
+   // A tool's answer: the list of traces, one trace, or why there is neither.
+   function render(result) {
+     const data = result.structuredContent;
+@@ -147,12 +155,14 @@ <h1 id="title">Trace</h1>
+     }
+     if (Array.isArray(data.traces)) renderList(data);
+     else if (Array.isArray(data.spans)) renderTrace(data);
++    else say("Invalid trace data.", true);
+   }
+ 
+   function renderList(data) {
+     list = data;
+     shown = null;
+-    $("title").textContent = "Recent traces";
++    $("title").textContent = "Traces";
++    $("refresh").classList.toggle("hidden", !args.app);
+     $("total").textContent = "";
+     $("back").classList.add("hidden");
+     if (!data.traces.length) {
+@@ -163,43 +173,54 @@ <h1 id="title">Trace</h1>
+       say(filtered ? "No stored trace matches." : "No traces are stored for this app yet.");
+       return;
+     }
+-    const rows = data.traces.map((t, i) => `
+-      <tr data-i="${i}" tabindex="0" class="${t.error ? "failed" : ""}">
+-        <td class="root">${t.error ? '<span class="dot error"></span> ' : ""}${esc(t.root || t.trace_id)}</td>
+-        <td class="muted">${esc(t.service)}</td>
+-        <td class="num">${ms(t.duration_ms)}</td>
+-        <td class="num">${t.spans}</td>
+-        <td class="num muted">${t.started ? ago(Date.parse(t.started)) : ""}</td>
+-      </tr>`).join("");
+-    $("traces").innerHTML = `
+-      <table>
+-        <thead><tr><th>Request</th><th>Service</th><th class="num">Took</th><th class="num">Spans</th><th class="num">When</th></tr></thead>
+-        <tbody>${rows}</tbody>
+-      </table>
+-      ${data.next ? '<p><button id="older">Older traces</button></p>' : ""}`;
+-    for (const tr of $("traces").querySelectorAll("tbody tr")) {
+-      activate(tr, () => openTrace(data.traces[Number(tr.dataset.i)].trace_id));
++    const rows = $("trace-rows");
++    rows.replaceChildren();
++    for (const t of data.traces) {
++      const row = rows.insertRow();
++      row.tabIndex = 0;
++      const cell = (className, text) => {
++        const td = row.insertCell();
++        td.className = className;
++        td.textContent = text;
++        return td;
++      };
++      const root = cell("root", t.root || t.trace_id);
++      if (t.error) {
++        row.className = "failed";
++        const dot = document.createElement("span");
++        dot.className = "dot error";
++        root.prepend(dot, " ");
++      }
++      cell("muted", t.service);
++      cell("num", ms(t.duration_ms));
++      cell("num", t.spans);
++      cell("num muted", t.started ? new Date(t.started).toLocaleString() : "");
++      activate(row, () => openTrace(t.trace_id));
+     }
+-    if ($("older")) $("older").addEventListener("click", () => older(data.next));
++    $("pagination").classList.toggle("hidden", !data.next);
+     show(["traces"]);
+   }
+ 
+-  async function older(before) {
+-    say("Loading older traces…");
++  // Keep the way back while the host reads a page or a trace, including
++  // when the read fails. Refresh repeats the original list query.
++  async function load(tool, call, message) {
++    $("back").classList.toggle("hidden", !list);
++    $("refresh").classList.add("hidden");
++    say(message);
+     try {
+-      render(await app.callTool("traces_list", { ...args, b
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/apps/validation.html` (modified, +17/-5)
+```diff
+@@ -143,7 +143,7 @@ <h1 id="title">Validation run</h1>
+     const facts = [
+       `${data.lang}`,
+       tests.length ? `${tests.length} test${tests.length === 1 ? "" : "s"}: ${passed} passed${failed ? `, ${failed} failed` : ""}` : null,
+-      took !== null ? `took ${ms(took)}` : "running…",
++      took !== null ? `took ${ms(took)}` : "",
+       data.exit_code !== undefined && data.exit_code !== null ? `exit code ${data.exit_code}` : null,
+       data.file ? data.file.split("/").slice(-1)[0] : null,
+     ].filter(Boolean);
+@@ -211,12 +211,14 @@ <h1 id="title">Validation run</h1>
+     $("playing").textContent = `Loading the recording of ${test.name}…`;
+     $("stage").innerHTML = "";
+     const call = async (args) => {
+-      const result = await app.callTool("validation_recording", { app: appRoot, id: report.id, test_id: test.test_id, ...args });
+-      if (result.isError) throw new Error(app.textOf(result));
++      const result = await app.callLatest("validation_recording", { app: appRoot, id: report.id, test_id: test.test_id, ...args });
++      if (!result) return null;
++      if (result.isError || !result.structuredContent) throw new Error(app.textOf(result) || "Missing recording data.");
+       return result.structuredContent;
+     };
+     try {
+       const overview = await call({});
++      if (!overview) return;
+       const pages = [];
+       for (let i = 0; i < overview.pages.length; i++) {
+         const events = [];
+@@ -225,6 +227,7 @@ <h1 id="title">Validation run</h1>
+           if (mine !== loading) return;
+           $("playing").textContent = `Loading the recording of ${test.name}: page ${i + 1} of ${overview.pages.length}, ${events.length} of ${overview.pages[i].events} events…`;
+           const part = await call({ page: i, offset });
++          if (!part) return;
+           events.push(...part.events);
+           offset = part.next;
+         }
+@@ -233,7 +236,9 @@ <h1 id="title">Validation run</h1>
+       const screenshots = [];
+       for (let i = 0; i < overview.screenshots.length; i++) {
+         if (mine !== loading) return;
+-        screenshots.push(await call({ screenshot: i }));
++        const shot = await call({ screenshot: i });
++        if (!shot) return;
++        screenshots.push(shot);
+       }
+       if (mine !== loading) return;
+       const data = { meta: overview.meta, rows: overview.rows, truncated: overview.truncated, pages, screenshots };
+@@ -258,11 +263,18 @@ <h1 id="title">Validation run</h1>
+     }
+   }
+ 
+-  $("close").addEventListener("click", () => {
++  function closeRecording() {
+     loading++;
+     $("player").classList.add("hidden");
+     $("stage").innerHTML = "";
+     for (const r of $("tests").querySelectorAll(".test")) r.classList.remove("selected");
++  }
++  app.on("ui/notifications/tool-input", closeRecording);
++  app.on("ui/notifications/tool-result", closeRecording);
++  app.on("ui/notifications/tool-cancelled", closeRecording);
++  $("close").addEventListener("click", () => {
++    app.stopWaiting();
++    closeRecording();
+   });
+   $("cancel").addEventListener("click", async () => {
+     if (!report) return;
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/apps/views.test.mjs` (added, +507/-0)
+```diff
+@@ -0,0 +1,507 @@
++// Run with node --test views.test.mjs. Use the real postMessage bridge so the
++// host can drop, reorder or reject individual requests by their JSON-RPC id.
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++import test from "node:test";
++import { setImmediate } from "node:timers/promises";
++import { runInNewContext } from "node:vm";
++
++const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
++const bridge = read("../../../../../../pkg/mcpapps/bridge.js");
++const app = "/project";
++const result = (structuredContent) => ({ structuredContent });
++const saved = { isError: false, content: [{ type: "text", text: "Saved." }] };
++const refused = { isError: true, content: [{ type: "text", text: "offline" }] };
++
++async function view(name, args, data) {
++  const page = read(name + ".html");
++  const elements = {},
++    events = {},
++    calls = [],
++    timers = new Set();
++  function element(id, dataset = {}) {
++    const classes = new Set();
++    if (page.includes(`id="${id}" class="hidden"`)) classes.add("hidden");
++    return (elements[id] ??= {
++      dataset,
++      focus() {},
++      replaceChildren() {
++        this.rows = [];
++      },
++      insertRow() {
++        const row = element(`row-${this.rows.length}`);
++        row.cells = [];
++        this.rows.push(row);
++        return row;
++      },
++      insertCell() {
++        const cell = { prepend() {} };
++        this.cells.push(cell);
++        return cell;
++      },
++      classList: {
++        add: (c) => classes.add(c),
++        remove: (c) => classes.delete(c),
++        toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)),
++        contains: (c) => classes.has(c)
++      },
++      addEventListener(type, fn) {
++        this[type] = fn;
++      },
++      querySelector: (selector) =>
++        selector === ".form" && elements.list.innerHTML.includes('class="form"')
++          ? element("form", { i: "0" })
++          : null,
++      querySelectorAll(selector) {
++        if (selector === "a[data-trace]")
++          return Array.from(
++            this.innerHTML.matchAll(/data-trace="([^"]+)"/g),
++            ([, trace]) => element(trace, { trace })
++          );
++        if (selector === "tbody tr") return [element("row", { i: "0" })];
++        if (selector === "button[data-set]")
++          return [
++            element("first", { set: "0" }),
++            element("second", { set: "1" })
++          ];
++        return [];
++      }
++    });
++  }
++  const parent = {
++    postMessage: (msg) => {
++      if (msg.id !== undefined && msg.method) calls.push(structuredClone(msg));
++    }
++  };
++  const send = (msg) =>
++    events.message({
++      source: parent,
++      data: structuredClone({ jsonrpc: "2.0", ...msg })
++    });
++  const notify = (method, params) =>
++    send({ method: "ui/notifications/" + method, params });
++  const reply = async (call, result, error) => {
++    send({ id: call.id, result, error });
++    await setImmediate();
++  };
++  runInNewContext(
++    bridge + "\n" + page.match(/<script>([\s\S]*?)<\/script>/)[1],
++    {
++      window: {
++        parent,
++        addEventListener(type, fn) {
++          events[type] = fn;
++        }
++      },
++      document: {
++        body: {},
++        createElement: () => ({}),
++        getElementById: element,
++        querySelector: () => ({ clientWidth: 500 })
++      },
++      ResizeObserver: class {
++        observe() {}
++        disconnect() {}
++      },
++      setTimeout(fn) {
++        timers.add(fn);
++        return fn;
++      },
++      clearTimeout(fn) {
++        timers.delete(fn);
++      }
++    }
++  );
++  await reply(calls.shift(), {});
++  notify("tool-input", { arguments: args });
++  notify("tool-result", result(data));
++  return {
++    elements,
++    calls,
++    timers,
++    reply,
++    notify,
++    teardown: () => send({ method: "ui/resource-teardown", id: 100 }),
++    async timeout() {
++      assert.equal(timers.size, 1);
++      const [fn] = timers;
++      timers.delete(fn);
++      fn();
++      await setImmediate();
++    }
++  };
++}
++
++const input = { app, test_session: true };
++const traces = {
++  traces: [
++    {
++      trace_id: "abc",
++      root: "Orders",
++      started: "2025-01-03T10:00:00Z",
++      spans: 1
++    }
++  ],
++  next: "older"
++};
++const metrics = {
++  start: "2025-01-03T10:00:00Z",
++  step_ms: 15000,
++  metrics: [{ name: "hits", services: ["api"] }]
++};
++const metric = { start: metrics.start, series: [] };
++
++test("a trace keeps its session and Back supersedes a pending detail", async () => {
++  const { elements: e, calls, reply } = await view("trace", input, traces);
++  e["trace-rows"].rows[0].click();
++  assert.deepEqual(calls[0].params, {
++    name: "traces_get",
++    arguments: { ...input, trace_id: "abc" }
++  });
++  assert.equal(e.back.classList.contains("hidden"), false);
++  e.back.click();
++  await reply(calls[0], result({ trace_id: "abc", spans: [] }));
++  assert.equal(e.traces.classList.conta
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/mod.rs` (modified, +36/-0)
+```diff
+@@ -4783,6 +4783,42 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(os.environ["PORT"])), Handler)
              .await;
-```
-
-**File**: `crates/encore_cli/src/mcp_stdio/catalog/export_test.go.in` (modified, +2/-1)
-```diff
-@@ -9,12 +9,13 @@ import (
- 	"encore.build/platform/cmd/encored/deps"
- 	"encore.build/platform/pkg/eid"
- 	"encore.build/platform/server/api/tool"
-+	"encore.build/platform/server/api/tool/infradeps"
- 	"encore.build/platform/server/api/tool/registry"
- 	"encore.build/platform/server/authz/principal"
- )
- 
- func TestExportUnifiedCatalog(t *testing.T) {
--	reg := registry.NewRegistryFromDeps(&tool.ToolDeps{})
-+	reg := registry.NewRegistryFromDeps(&infradeps.Deps{ToolDeps: &tool.ToolDeps{}})
- 	m := &MCPAPI{common: &common{Deps: &deps.Deps{Svcs: &deps.Services{ToolRegistry: reg}}}}
- 	ctx := principal.WithContext(t.Context(), principal.NewUser(eid.Gen[eid.User](), principal.CLIUserAgentType))
- 	resp := m.handleToolsList(ctx, &jsonRPCRequest{ID: json.RawMessage("1")})
-```
-
-**File**: `crates/encore_cli/src/mcp_stdio/cloud.rs` (modified, +76/-31)
-```diff
-@@ -37,7 +37,7 @@ use oauth::OAuth;
- use serde_json::{Map, Value, json};
- 
- const LOGIN: &str = "The Encore MCP connection requires browser authorization.";
--const INSTRUCTIONS: &str = "Encore Platform tools are labeled in their descriptions. The first cloud call starts browser authorization. If consent is required, show the user the authorization link and retry after they approve.";
-+const INSTRUCTIONS: &str = "Encore Platform tool names start with cloud_. Local tool names have no cloud_ prefix. The first cloud call starts browser authorization. If consent is required, show the user the authorization link and retry after they approve.";
- 
- /// How long telling the daemon of a Platform tool call may take before it
- /// is given up.
-@@ -145,13 +145,71 @@ struct Handshake {
- #[derive(Default)]
- struct Routes {
-     tools: HashMap<String, String>,
-+    aliases: HashMap<String, String>,
-     resources: HashSet<String>,
- }
- 
-+impl Routes {
-+    fn register_tool(&mut self, name: &str) {
-+        if self.aliases.contains_key(name) {
-+            return;
-+        }
-+        let mut alias = name.to_owned();
-+        // Keep existing cloud_ names. If Platform also adds the bare spelling,
-+        // never redirect an alias that a client may already have cached.
-+        if !alias.starts_with("cloud_") {
-+            alias = format!("cloud_{name}");
-+        }
-+        while self.tools.contains_key(&alias) {
-+            alias = format!("cloud_{alias}");
-+        }
-+        self.tools.insert(alias.clone(), name.to_owned());
-+        self.aliases.insert(name.to_owned(), alias);
-+    }
-+
-+    // Platform descriptions and MCP app HTML refer to tools by their upstream
-+    // names. Match whole identifiers so e.g. config_list stays distinct from
-+    // cloud_config_list. Never rewrite tool arguments or returned app data.
-+    fn rewrite_refs(&self, text: &str) -> String {
-+        let mut out = String::with_capacity(text.len());
-+        let mut start = 0;
-+        for (i, sep) in text.match_indices(|c: char| !c.is_ascii_alphanumeric() && c != '_') {
-+            let word = &text[start..i];
-+            out.push_str(self.aliases.get(word).map_or(word, String::as_str));
-+            out.push_str(sep);
-+            start = i + sep.len();
-+        }
-+        let word = &text[start..];
-+        out.push_str(self.aliases.get(word).map_or(word, String::as_str));
-+        out
-+    }
-+
-+    fn rewrite_descriptions(&self, schema: &mut Value) {
-+        match schema {
-+            Value::Object(fields) => {
-+                for (key, value) in fields {
-+                    if key == "description"
-+                        && let Value::String(text) = value
-+                    {
-+                        *text = self.rewrite_refs(text);
-+                    } else {
-+                        self.rewrite_descriptions(value);
-+                    }
-+                }
-+            }
-+            Value::Array(items) => {
-+                for item in items {
-+                    self.rewrite_descriptions(item);
-+                }
-+            }
-+            _ => {}
-+        }
-+    }
-+}
-+
- pub(super) struct Cloud {
-     connection: Result<Arc<Connection>, String>,
-     bundled: Vec<Value>,
--    local_names: HashSet<String>,
-     local_resources: HashSet<String>,
-     routes: RwLock<Routes>,
-     /// Where the Platform tools called are sent, for the daemon to be told
-@@ -225,10 +283,6 @@ impl Cloud {
-     pub(super) fn new() -> anyhow::Result<Self> {
-         let bundled = serde_json::from_str(include_str!("cloud_tools.json"))?;
-         let local_tools = crate::daemon::mcp::tools();
--        let local_names = local_tools
--            .iter()
--            .filter_map(|tool| tool["name"].as_str().map(str::to_owned))
--            .collect();
-         let local_resources = local_tools
-             .iter()
-             .filter_map(|tool| {
-@@ -240,7 +294,6 @@ impl Cloud {
-         let cloud = Self {
-             connection: Connection::new().map(Arc::new).map_err(|e| e.to_string()),
-             bundled,
--            local_names,
-             local_resources,
-             routes: RwLock::default(),
-             recorder: None,
-@@ -265,28 +318,6 @@ impl Cloud {
-         self
      }
  
--    fn exposed(&self, name: &str) -> String {
--        // Assign the nth spelling in a prefix chain to the nth free name.
--        // Only local tools reserve slots, regardless of the Cloud name's length.
--        const PREFIX: &str = "cloud_";
--        let base = name.trim_start_matches(PREFIX);
--        let mut depth = (name.len() - base.len()) / PREFIX.len();
--        let mut reserved: Vec<_> = self
--            .local_names
--            .iter()
--            .filter(|local| local.trim_start_matches(PREFIX) == base)
--            .map(|local| (local.len() - base.len()) / PREFIX.len())
--            .collect();
--        reserved.sort_unstable();
--        for occupied in reserved {
--            if occupied > depth {
--                break;
--            }
--          
-```
-
-**File**: `crates/encore_cli/src/mcp_stdio/cloud/tests.rs` (modified, +52/-23)
-```diff
-@@ -29,15 +29,15 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
-         }
-         assert!(msg["params"].get("_meta").is_none());
-         let result = match msg["method"].as_str().unwrap() {
--            "tools/list" => json!({"tools":[{"name":"objects_list","inputSchema":{"type":"object"},"description":"Scoped description"}]}),
-+            "tools/list" => json!({"tools":[{"name":"objects_list","inputSchema":{"type":"object"},"description":"See app_list and cloud_objects_list."}]}),
-             "tools/call" if msg["params"]["name"] == "objects_list" => json!({"structuredContent":{"query":msg["params"]["arguments"]["query"]},"content":[]}),
-             "tools/call" if msg["params"]["name"] == "rollout_abort" => return Ok((
-                 StatusCode::FORBIDDEN,
-                 [("www-authenticate", r#"Bearer error="insufficient_scope", scope="rollouts.cancel""#)],
-             ).into_response()),
-             "tools/call" => return Err(StatusCode::FORBIDDEN),
-             "resources/list" => json!({"resources":[{"uri":"ui://encore/rollout-watch"},{"uri":"encore://apps/private"}]}),
--            "resources/read" => json!({"contents":[{"uri":"ui://encore/rollout-watch","text":"Cloud UI"}]}),
-+            "resources/read" => json!({"contents":[{"uri":"ui://encore/rollout-watch","mimeType":"text/html;profile=mcp-app","text":r#"app.callTool("cron_trigger", args)"#}]}),
-             other => panic!("unexpected Cloud request: {other}")
-         };
-         Ok(Json(json!({"jsonrpc":"2.0","id":msg["id"],"result":result})).into_response())
-@@ -170,9 +170,10 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
-     cloud.extend(&list, &mut reply).await;
-     let tools = reply["result"]["tools"].as_array().unwrap();
-     assert_eq!(tools.len(), 2);
-+    assert_eq!(tools[1]["name"], "cloud_objects_list");
-     assert_eq!(
-         tools[1]["description"],
--        "Encore Platform. Scoped description"
-+        "Encore Platform. See cloud_app_list and cloud_objects_list."
-     );
-     assert_eq!(
-         cloud
-@@ -182,10 +183,16 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
-         "envs"
-     );
-     assert_eq!(
--        cloud.call(&call("env_create"), &output).await.unwrap()["result"]["structuredContent"]["code"],
-+        cloud
-+            .call(&call("cloud_env_create"), &output)
-+            .await
-+            .unwrap()["result"]["structuredContent"]["code"],
-         "permission_denied"
-     );
--    let step_up = cloud.call(&call("rollout_abort"), &output).await.unwrap();
-+    let step_up = cloud
-+        .call(&call("cloud_rollout_abort"), &output)
-+        .await
-+        .unwrap();
-     let error = &step_up["result"]["structuredContent"];
-     assert_eq!(error["code"], "login_required");
-     let url = Url::parse(
-@@ -224,7 +231,7 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
-         StatusCode::BAD_GATEWAY
-     );
-     // A successful token exchange with narrower scopes also preserves the usable grant.
--    let mut watch = call("rollout_watch");
-+    let mut watch = call("cloud_rollout_watch");
-     watch["params"]["_meta"]["progressToken"] = json!("watch");
-     let reply = tokio::time::timeout(Duration::from_secs(3), cloud.call(&watch, &output))
-         .await
-@@ -256,38 +263,60 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
-             .call(&read("ui://encore/rollout-watch"), &output)
-             .await
-             .unwrap()["result"]["contents"][0]["text"],
--        "Cloud UI"
-+        r#"app.callTool("cloud_cron_trigger", args)"#
-     );
- 
-     server.abort();
-     let _ = server.await;
-     assert_eq!(
--        cloud.call(&call("env_create"), &output).await.unwrap()["result"]["structuredContent"]["code"],
-+        cloud
-+            .call(&call("cloud_env_create"), &output)
-+            .await
-+            .unwrap()["result"]["structuredContent"]["code"],
-         "cloud_unavailable"
-     );
- }
- 
- #[test]
--fn cloud_aliases_skip_reserved_slots_in_order() {
--    let mut cloud = Cloud::new().unwrap();
--    cloud.local_names = ["foo", "cloud_cloud_foo"].map(str::to_owned).into();
--    assert_eq!(cloud.exposed("foo"), "cloud_foo");
--    assert_eq!(cloud.exposed("cloud_foo"), "cloud_cloud_cloud_foo");
-+fn cloud_names_are_reserved_and_round_trip() {
-+    let cloud = Cloud::new().unwrap();
-+    let local = crate::daemon::mcp::tools();
-+    assert!(local.iter().any(|t| t["name"] == "app_link"));
-+    assert!(
-+        local
-+            .iter()
-+            .all(|t| !t["name"].as_str().unwrap().starts_with("cloud_"))
-+    );
-+    let routes = cloud.routes.read().unwrap();
-+    assert_eq!(routes.tools.len(), cloud.bundled.len());
-+    for (alias, name) in &routes.tools {
-+        assert!(alias.starts_with("cloud_"));
-+        assert!(!alias.starts_with("cloud_cloud_"));
-+        assert_eq!(&routes.aliases[name], alias);
-+    }
-     assert_eq!(
--        cloud.exposed("cloud_cloud_foo"),
--        "clou
-```
-
----
-
-### Incident Patch 3: `3beebb9f` (2026-12-17)
-**Commit Message**: sdk/ts-api: avoid discarded validation work on nullable arrays
-
-Accept null immediately for generated nullable schemas and skip the second traversal of arrays whose elements have no formatting or transformation rules.
-
-**File**: `crates/encore_appconfig/src/validate.rs` (modified, +37/-0)
-```diff
-@@ -295,6 +295,17 @@ impl<'a> Validator<'a> {
-     }
- 
-     fn any_of(&mut self, branches: &'a [Value], value: &Value, at: &str, partial: bool) {
-+        // A generated nullable field puts T before {"type": "null"}. For
-+        // null, avoid building diagnostics for T (possibly a whole enum)
-+        // that the null branch will discard. Extra keywords can reject null.
-+        if value.is_null()
-+            && let [_, Value::Object(last)] = branches
-+            && last.len() == 1
-+            && last.get("type").is_some_and(|t| t == "null")
-+        {
-+            return;
-+        }
-+
-         // A single primary branch (e.g. T in T | null) explains a failure.
-         let mut primary = branches.iter().enumerate().filter(|(_, b)| {
-             b["type"] != "null"
-@@ -1079,6 +1090,32 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn nullable_enum_skips_the_enum_for_null() {
-+        let options: Vec<_> = (0..128).collect();
-+        let schema = json!({
-+            "$defs": {"code": {"enum": options}},
-+            "items": {"anyOf": [{"$ref": "#/$defs/code"}, {"type": "null"}]}
-+        });
-+        let patterns = PatternCache::default();
-+        let mut v = patterns.validator(&schema, &[]);
-+        v.check(&schema, &json!([null, null]), "", false);
-+        assert!(v.errors.is_empty());
-+        // Visiting the large enum would have started tracking comparisons.
-+        assert!(v.enums.is_empty());
-+    }
-+
-+    #[test]
-+    fn null_must_still_satisfy_other_constraints() {
-+        let constrained = json!({"anyOf": [
-+            {"type": "string"}, {"type": "null", "enum": [false]}
-+        ]});
-+        let sibling = json!({"anyOf": [{"type": "string"}, {"type": "null"}], "const": true});
-+        for schema in [constrained, sibling] {
-+            assert!(!validate(&schema, &Value::Null, Mode::Full).is_empty());
-+        }
-+    }
-+
-     #[test]
-     fn enum_trials_keep_detailed_errors_when_they_are_reported() {
-         let schema = json!({"properties": {
-```
-
-**File**: `sdk/ts-api/src/decode.rs` (modified, +30/-0)
-```diff
-@@ -871,6 +871,9 @@ impl<'a> Walk<'a> {
-             Value::String(text) => self.string(s, text),
-             Value::Array(items) => {
-                 if let Some(item_schema) = s.get("items") {
-+                    if items.len() > 1 && self.plain_items(item_schema, items.len()) {
-+                        return;
-+                    }
-                     for (i, item) in items.iter_mut().enumerate() {
-                         self.path.push(i.to_string());
-                         self.depth += 1;
-@@ -903,6 +906,33 @@ impl<'a> Walk<'a> {
-         }
-     }
- 
-+    // Validation already checked these keywords. A plain item or a union
-+    // of plain branches needs no stripping, format checks or date conversion.
-+    // Check once per array instead of matching each item against the enum again.
-+    fn plain_items(&self, schema: &'a Value, count: usize) -> bool {
-+        // An item and its union branch each consume one level in walk.
-+        if self.depth + 2 > MAX_DEPTH {
-+            return false;
-+        }
-+        let plain = |s: &Map<String, Value>| {
-+            s.keys()
-+                .all(|k| matches!(k.as_str(), "type" | "const" | "enum"))
-+        };
-+        let Some(Value::Object(s)) = self.resolve(schema) else {
-+            return false;
-+        };
-+        if s.len() == 1
-+            && let Some(Value::Array(branches)) = s.get("anyOf")
-+        {
-+            // Avoid inspecting a large union for just a few items.
-+            return branches.len() <= count
-+                && branches.iter().all(
-+                    |branch| matches!(self.resolve(branch), Some(Value::Object(b)) if plain(b)),
++    #[tokio::test]
++    async fn a_saved_validation_without_a_live_run_does_not_keep_the_view_polling() {
++        let server = Server::new().await;
++        let id = "vabc1234";
++        let dir = crate::daemon::validate::run_dir(Path::new(&server.root), id).unwrap();
++        std::fs::create_dir_all(&dir).unwrap();
++        for state in ["preparing", "running", "passed"] {
++            let report = json!({
++                "id": id, "app": server.root, "lang": "go", "suite": "suite",
++                "file": "", "state": state, "started_unix_ms": 1, "tests": []
++            });
++            std::fs::write(dir.join("result.json"), report.to_string()).unwrap();
++            let result = server
++                .call(
++                    "validation_get",
++                    json!({"app": server.root, "id": id, "wait_seconds": 20}),
++                )
++                .await;
++            assert_eq!(result["isError"], false, "{result}");
++            let data = &result["structuredContent"];
++            assert_eq!(data["id"], id);
++            assert!(data.get("next").is_none());
++            if state == "passed" {
++                assert_eq!(data["state"], state);
++            } else {
++                assert_eq!(data["state"], "error");
++                assert!(data.get("ended_unix_ms").is_none());
++                let message = data["problems"].as_str().unwrap();
++                assert!(
++                    message.contains(state) && message.contains("unknown"),
++                    "{message}"
 +                );
-+        }
-+        plain(s)
-+    }
-+
-     fn string(&mut self, s: &Map<String, Value>, text: &str) {
-         let is_date = s.get("x-encore-date").and_then(Value::as_bool) == Some(true);
-         let format = s.get("format").and_then(Value::as_str);
-```
-
-**File**: `sdk/ts-api/src/decode/tests.rs` (modified, +34/-0)
-```diff
-@@ -707,3 +707,37 @@ fn a_value_nested_past_the_limit_is_refused() {
-     let e = err(&d, Req::new("POST").body(body));
-     assert!(e.contains("nested too deeply"), "{e}");
- }
-+
-+#[test]
-+fn nullable_arrays_keep_validation_and_walk_nontrivial_branches() {
-+    let d = decoder(json!({
-+        "methods": ["POST"], "params": [],
-+        "schema": {
-+            "$defs": {
-+                "code": {"enum": ["GBP", "USD"]},
-+                "profile": {"type": "object", "properties": {"name": {"type": "string"}}},
-+                "email": {"type": "string", "format": "email"}
-+            },
-+            "properties": {
-+                "codes": {"items": {"anyOf": [{"$ref": "#/$defs/code"}, {"type": "null"}]}},
-+                "profiles": {"items": {"anyOf": [{"$ref": "#/$defs/profile"}, {"type": "null"}]}},
-+                "emails": {"items": {"anyOf": [{"$ref": "#/$defs/email"}, {"type": "null"}]}}
 +            }
 +        }
-+    }));
-+    let body = r#"{"codes":["USD",null],"profiles":[null,{"name":"ada","extra":1}]}"#;
-+    assert_eq!(
-+        ok(&d, Req::new("POST").body(body)),
-+        json!({"codes": ["USD", null], "profiles": [null, {"name": "ada"}]})
-+    );
-+    let invalid = err(&d, Req::new("POST").body(r#"{"codes":[null,"bad"]}"#));
-+    assert!(
-+        invalid.contains("codes[1]") && invalid.contains("GBP"),
-+        "{invalid}"
-+    );
-+    let invalid = err(&d, Req::new("POST").body(r#"{"emails":[null,"bad"]}"#));
-+    assert!(
-+        invalid.contains("emails[1]") && invalid.contains("email address"),
-+        "{invalid}"
-+    );
-+}
++    }
++
+     #[tokio::test]
+     async fn a_host_that_shows_apps_finds_each_tools_view() {
+         let server = Server::new().await;
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/validate.rs` (modified, +14/-1)
+```diff
+@@ -72,7 +72,20 @@ impl Tools {
+         let wait = number(args, "wait_seconds").map_or(Duration::ZERO, Duration::from_secs);
+         match validations.get(&app_root, &id) {
+             Some(Ok(run)) => Ok(answer(run.wait(wait.min(MAX_WAIT)).await)),
+-            Some(Err(report)) => Ok(answer(report)),
++            Some(Err(mut report)) => {
++                // After a restart a saved report can still say "running".
++                // There is no live run to wait on. Give the view a terminal
++                // report without guessing an end time or changing the file.
++                if !report.state.is_done() {
++                    report.problems = format!(
++                        "This daemon is not tracking validation run {id:?}. Its last saved state was {}. \
++                         The final outcome is unknown.",
++                        json!(report.state)
++                    );
++                    report.state = validate::State::Error;
++                }
++                Ok(answer(report))
++            }
+             None => Err(format!("the app has no validation run {id:?}")),
+         }
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2890** (2026-12-18): parser: index TypeScript package and config lookups (@eandre)
+- **PR #2889** (2026-12-18): fix(mcp): keep local app cards from showing stale results (@simon-johansson)
 - **PR #2888** (2026-12-18): fix(mcp): sync signed-out CLI discovery with Cloud telemetry tools (@ngalaiko)
+- **PR #2887** (2026-12-18): fix(mcp): recover when validation status updates fail (@simon-johansson)
 - **PR #2886** (2026-12-18): feat(mcp)!: prefix proxied Platform tools with cloud_ (@jaglyserx)
 - **PR #2885** (2026-12-17): Look up SDK members by qualified name in CLI and MCP docs search (@simon-johansson)
-- **PR #2882** (closed): go-api: test that a DELETE carries its untagged fields in the query (@Trenyx)
-- **PR #2879** (2026-12-17): Focus Context7 on the Cloud SDK and its public documentation (@marcuskohlberg)
-- **PR #2869** (2026-12-17): parser: look up ignore rules by ancestor directory (@eandre)
 
 ---
 
@@ -2308,47 +2888,73 @@ Accept null immediately for generated nullable schemas and skip the second trave
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): sync signed-out CLI discovery with Cloud telemetry tools
+## X. mcp): recover when validation status updates fail
 
 **RULE**:
-When implementing operations in `crates/encore_cli/src/mcp_stdio/cloud/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/encore_cli/src/daemon/mcp/apps/validation.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5b54503`: mcp): sync signed-out CLI discovery with Cloud telemetry tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4ce3ff11`: mcp): recover when validation status updates fail. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/mcp_stdio/cloud/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/daemon/mcp/apps/validation.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
+    <button id="retry" class="hidden">Retry</button>
+    <div id="refresh-error" class="message error hidden" role="status"></div>
+  let following = null;
+  let tornDown = false;
+    for (const id of ["state", "cancel", "retry"]) $(id).classList.add("hidden");
+    if (tornDown) return;
+    stopFollowing();
+    $("refresh-error").classList.add("hidden");
+    $("retry").classList.add("hidden");
+  function stopFollowing() {
+    clearTimeout(following?.timer);
+    following = null;
+  }
 
-    let env_list = listed
-        .iter()
-        .find(|t| t["name"] == "cloud_env_list")
-        .unwrap();
-    let schema = &env_list["inputSchema"];
-    assert_eq!(
-        schema["properties"]["include_telemetry_version"]["type"],
-        "boolean"
-    );
-    assert!(
-        !schema["required"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .any(|name| name == "include_telemetry_version")
-    );
+  // Each report replaces the previous wait, including a final report
+  // returned by Stop. Only retry reads, never the cancellation.
+  async function follow(failures = 0) {
+    if (tornDown || !report) return;
+    const wait = {};
+    following = wait;
+    let result;
+      // The host can also drop the reply entirely. Give the daemon's
+      // 20-second wait time to finish before retrying the read.
+      result = await Promise.race([
+        app.callTool("validation_get", { app: appRoot, id: report.id, wait_seconds: 20 }),
+        new Promise((_, reject) => {
+          wait.timer = setTimeout(() => reject(new Error("No response from the host.")), 30000);
+        }),
+      ]);
+      if (following !==
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  let following = false; // Whether the run is being waited for.
+  // Waits for a run under way, a part at a time, showing where it stands.
+  async function follow() {
+    if (following || !report) return;
+    following = true;
+      while (report && ["preparing", "running"].includes(report.state)) {
+        const result = await app.callTool("validation_get", { app: appRoot, id: report.id, wait_seconds: 20 });
+        if (result.isError) break;
+        render(result);
+      }
+    } catch {}
+    following = false;
+      render(await app.callTool("validation_get", { app: appRoot, id: report.id, cancel: true }));
+    } catch {}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5b54503` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4ce3ff11` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

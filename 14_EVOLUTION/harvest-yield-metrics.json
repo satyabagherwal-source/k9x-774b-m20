@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T14:53:29.566Z",
-  "total_cycles_completed": 19132,
-  "total_learnings_persisted": 19132,
-  "total_rules_promoted": 16225,
+  "last_updated": "2026-12-19T15:14:01.536Z",
+  "total_cycles_completed": 19135,
+  "total_learnings_persisted": 19135,
+  "total_rules_promoted": 16227,
   "history": [
-    {
-      "timestamp": "2026-12-18T21:46:57.872Z",
-      "repository": "openziti/zrok",
-      "learningId": "learn-github-openziti-zrok",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T21:47:00.250Z",
-      "repository": "slatedb/slatedb",
-      "learningId": "learn-github-slatedb-slatedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T22:02:49.473Z",
-      "repository": "XingChen-AGI/TeleOCR",
-      "learningId": "learn-huggingface-xingchen-agi-teleocr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T22:02:59.722Z",
       "repository": "projectcontour/contour",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-19T14:53:29.566Z",
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T15:13:50.966Z",
+      "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
+      "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T15:13:53.262Z",
+      "repository": "lapce/lapce",
+      "learningId": "learn-github-lapce-lapce",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T15:14:01.536Z",
+      "repository": "encoredev/encore",
+      "learningId": "learn-github-encoredev-encore",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

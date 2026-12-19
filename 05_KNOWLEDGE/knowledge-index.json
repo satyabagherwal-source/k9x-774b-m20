@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T14:53:42.670Z",
+  "last_updated": "2026-12-19T15:14:11.716Z",
   "total_verified_learnings": 9364,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38378,
+  "total_items": 38381,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112370,10 +112370,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "d5b54503",
-      "content_hash": "065a5e2ea4fced466e6edb6be892461e0d9a8bbf55eefaae2005afe8f1fbcf0b",
+      "source_version": "4ce3ff11",
+      "content_hash": "71d36eb1b9b440e470c211493e31edb7ebdab28ba9282b1981e1b573f6ba0637",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T10:02:29.372Z"
+      "persisted_at": "2026-12-19T15:14:02.477Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112394,10 +112394,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "d5b54503",
-      "content_hash": "0d925e497b758da89bb0f08ca7b4bcf174e2b3dfeb4bf3f720d963ee42ae2ea2",
+      "source_version": "4ce3ff11",
+      "content_hash": "1d9b1b9904bbb0715561453685b1ac2317a42e64b2e7555ce7d85db65cd52d37",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T10:02:29.660Z"
+      "persisted_at": "2026-12-19T15:14:02.949Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -112515,9 +112515,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b01b8f575bbffbf3afff55232267d3a12bcebb170a5f49153ae962b17dcb547",
+      "content_hash": "f02bbd2781dd00aa818e3d88962dcdd63b0924896bbab2a4a72414f499f4f04a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T10:02:42.186Z"
+      "persisted_at": "2026-12-19T15:14:11.328Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112539,9 +112539,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbe6bf0dbdb16083388030fa6daca78ec74a5c5f21487fea5a07353c263adcef",
+      "content_hash": "bbc52f0056e5490d5288e652723195e1d6104c1773657976100c92f1de6e20c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T10:02:42.479Z"
+      "persisted_at": "2026-12-19T15:14:11.716Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -233980,7 +233980,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "6ebc171a3c1d501e225576301c4dcb2befdcfe75b8d2fc451dbb188628869dfd",
+      "content_hash": "77db795b0064e53165e497b6ab46f4e4a1f10ec15b0a8e7f7de617751eda465d",
       "dossier_path": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "promoted_rules": [],
@@ -233989,7 +233989,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T00:12:09.482Z",
+      "verified_at": "2026-12-19T15:13:50.471Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234006,9 +234006,9 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "b047e14f8c9690c392b9c3f85d5ef9534c4a90d7b46ee38aec0356f93ba5d82f",
+      "content_hash": "dc1db3ef426384270b87e10abcc85b71b214fead31cc71de862df84b746d2eee",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T00:12:10.431Z"
+      "persisted_at": "2026-12-19T15:13:51.512Z"
     },
     "learn-huggingface-edge0-edge0-145b-nvfp4": {
       "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
@@ -234208,9 +234208,9 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
       "source_version": "HEAD",
-      "content_hash": "e36b6cef1511ea1cc66a6f4219432a97a062864b8f569e7812608861345bbe1c",
+      "content_hash": "26f120ceacbc6a7816967640ede87ec29405c477ae886f26cc3e5b8b7574d127",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T00:12:31.018Z"
+      "persisted_at": "2026-12-19T15:14:09.215Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -321533,26 +321533,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9437,
       "title": "Empirical Invariant Guard in tests.rs",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "590bfc1f",
+      "source_url": "https://github.com/lapce/lapce",
+      "source_version": "49d03a9e",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-19T20:24:26.329Z"
+      "verified_at": "2026-12-19T15:13:52.774Z"
     },
     "candidate_directive-empirical-invariant-guard-in-tests-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-tests-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DOJ3-empirical-invariant-guard-in-tests-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-577L-empirical-invariant-guard-in-tests-rs.md",
       "title": "Empirical Invariant Guard in tests.rs",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "lapce-lapce-learnings",
       "source_version": "HEAD",
-      "content_hash": "224e2155f9e740a0e3ce094b67d4e0c58b8f6aca6fd8fd96274028cf64acf4c5",
+      "content_hash": "332b27b4e44c06b2977ce68b5746e88261ebf8b6a953eafb50e1f180a68903f2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-19T20:34:31.419Z"
+      "persisted_at": "2026-12-19T15:14:07.426Z"
     },
     "rule-9438": {
       "learning_id": "rule-9438",
@@ -321993,11 +321993,16 @@
       "slug": "lapce-lapce",
       "platform": "github",
       "source_url": "https://github.com/lapce/lapce",
-      "source_version": "c3657fbc",
-      "content_hash": "b2d813c7be8bff1ac31d43a5978fe5a17b54408d20e120057138bd7a1599599c",
+      "source_version": "49d03a9e",
+      "content_hash": "5fb81d887b088cbce48f77d9a87df6401f2be18bf0bbd021c75dfbe9cbcc89c3",
       "dossier_path": "07_PROJECT_LEARNING/lapce-lapce-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lapce-lapce-learnings.md",
       "promoted_rules": [
+        {
+          "number": 9437,
+          "title": "Empirical Invariant Guard in tests.rs",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 9446,
           "title": "reset diff views when swapping documents",
@@ -322034,7 +322039,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T22:57:28.892Z",
+      "verified_at": "2026-12-19T15:13:52.774Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322088,10 +322093,10 @@
       "relative_path": "08_VERIFICATION/lapce-lapce-verification-protocol-empirical-defect-shield-for-lapce-lapce.md",
       "title": "Verification Protocol: Empirical Defect Shield for lapce/lapce",
       "repository": "lapce/lapce",
-      "source_version": "c3657fbc",
-      "content_hash": "3aca6d5b6298acf8e0c8e1dc2529717a194c3295b89302cf3ec601c75ad52be3",
+      "source_version": "49d03a9e",
+      "content_hash": "889c932e4845a5f2c21398b62d328e04486e3ba2185040ad690d74ea6176d548",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:57:30.264Z"
+      "persisted_at": "2026-12-19T15:13:54.658Z"
     },
     "rule-9447": {
       "learning_id": "rule-9447",
@@ -322177,9 +322182,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lapce-lapce-learnings",
       "repository": "lapce-lapce-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbf1e8580d00e0bce6ff1a1220c2dd352af0e58c27da48a7bca2728770e1b05e",
+      "content_hash": "d00b40d21d8448faf39fae0d2a3487f4878e3d21e4d320d6e34d826760f4fb98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:58:57.398Z"
+      "persisted_at": "2026-12-19T15:14:08.254Z"
     },
     "candidate_directive-scheduler-add-listpeers-and-paginate-listpeers-and-listhosts": {
       "item_id": "candidate_directive-scheduler-add-listpeers-and-paginate-listpeers-and-listhosts",
@@ -356141,8 +356146,8 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "d5b54503",
-      "content_hash": "54cd1efe828ce46f8abb1804d6900572e1fa71dc362475ccffe3366cf5d26faa",
+      "source_version": "4ce3ff11",
+      "content_hash": "b142bc2cb6f417c2965c40e9963a85ba21c4b1afe18fc2bd21fd395e5df6098c",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
@@ -356225,6 +356230,11 @@
           "number": 14776,
           "title": "sync signed-out CLI discovery with Cloud telemetry tools",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14999,
+          "title": "recover when validation status updates fail",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -356232,7 +356242,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T10:02:28.268Z",
+      "verified_at": "2026-12-19T15:14:01.046Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -527225,10 +527235,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lapce-lapce-quality-verification-intelligence-lapce-lapce-core-invariants.md",
       "title": "Quality & Verification Intelligence: lapce/lapce Core Invariants",
       "repository": "lapce/lapce",
-      "source_version": "c3657fbc",
-      "content_hash": "227ecc0c1ea43f56bf366b964023565d0bdbb841cae509048bdd606c32edec2b",
+      "source_version": "49d03a9e",
+      "content_hash": "553509095069988a74bd41bdcaac0644491e9b4840205b56d9e02a26755eedd0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:57:29.933Z"
+      "persisted_at": "2026-12-19T15:13:54.237Z"
     },
     "rule-14686": {
       "learning_id": "rule-14686",
@@ -527368,9 +527378,9 @@
       "title": "Quality & Verification Intelligence: lapce-lapce-learnings Core Invariants",
       "repository": "lapce-lapce-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6d068f9dc32718b592e47da98f26bc213dc1c17642444a1833329641ad60e3a",
+      "content_hash": "c02606d3f9d5d7d6018abd387520d6a71aa6b912f12c43d5777a397c01604f7b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:58:57.093Z"
+      "persisted_at": "2026-12-19T15:14:07.869Z"
     },
     "candidate_directive-group-constrained-sigmoid-moe-routing-with-fp32-normalization": {
       "item_id": "candidate_directive-group-constrained-sigmoid-moe-routing-with-fp32-normalization",
@@ -538640,6 +538650,44 @@
       "content_hash": "c5cb7a28b8b2499bca3fa4666d52f9ff942f126607f3e81c07ed961b8b7c7570",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T14:53:42.222Z"
+    },
+    "rule-14999": {
+      "learning_id": "rule-14999",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14999,
+      "title": "recover when validation status updates fail",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "4ce3ff11",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T15:14:01.046Z"
+    },
+    "candidate_directive-recover-when-validation-status-updates-fail": {
+      "item_id": "candidate_directive-recover-when-validation-status-updates-fail",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5320-recover-when-validation-status-updates-fail.md",
+      "title": "recover when validation status updates fail",
+      "repository": "encoredev/encore",
+      "source_version": "4ce3ff11",
+      "content_hash": "7e1d4f83d151201406b3fe372ce03693baa4c71793e9e7c90b4d583cf90da400",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T15:14:02.042Z"
+    },
+    "candidate_directive-mcp-recover-when-validation-status-updates-fail": {
+      "item_id": "candidate_directive-mcp-recover-when-validation-status-updates-fail",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-59VO-mcp-recover-when-validation-status-updates-fail.md",
+      "title": "mcp): recover when validation status updates fail",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ca8cf18775d6e6f5b2eb4add76ecf7ec695401c5a21a4bc1610e72d98e17a730",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T15:14:10.885Z"
     }
   },
   "ai-builder-brain": {
