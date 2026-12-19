@@ -575,8 +575,8 @@
     "sourceUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "69e3c7defbce69b1ec0229756a2ffd3d7f2da24519f568b4df1e596727288c1f",
-    "lastHarvestedAt": "2026-12-13T15:49:34.024Z",
+    "contentHash": "2ae151c90d07c76712b8e9bb024f0d7e4da7fa4ea5effc70ba22851f767d5ccd",
+    "lastHarvestedAt": "2026-12-19T03:48:51.232Z",
     "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2": {
@@ -3763,10 +3763,10 @@
     "repository": "microsoft/Security-101",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/Security-101",
-    "sourceVersion": "a197597e",
+    "sourceVersion": "c0b437cb",
     "license": "CC0-1.0",
-    "contentHash": "8dba188f22e55b8ff9748937781f93a6145654d2cfc4a76c11e5c3cca58b92d0",
-    "lastHarvestedAt": "2026-12-18T21:20:35.606Z",
+    "contentHash": "861f007ac7aa63f8ed2488281db3a260b44e547d7cb5ddfe18b5c8f65beef52a",
+    "lastHarvestedAt": "2026-12-19T03:49:04.309Z",
     "learningId": "learn-github-microsoft-security-101"
   },
   "risingwavelabs-risingwave": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T03:34:51.671Z",
+  "last_updated": "2026-12-19T03:49:19.514Z",
   "total_records": 4419,
   "domains": {
     "A": {
@@ -12013,8 +12013,8 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-uki.md",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "6f103b84305f7c2c936f88eb6b1f847485f069d3c091b71d59e5b1614a14ab75",
-      "created_at": "2026-12-11T20:15:15.153Z"
+      "content_hash": "725678d873b3d1ffa0d6bf3e1fca55579e3ed01e749a3ee97d2ede5ef1a8b757",
+      "created_at": "2026-12-19T03:48:51.769Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria",
@@ -12073,8 +12073,8 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "6bdae3f2edb33fbfe2c68a73ae8a4e1f9199c495c88960ee5053bf368570bb01",
-      "created_at": "2026-12-13T15:50:27.145Z"
+      "content_hash": "fff56c9c334a1585a98e384d163ca535d3057b40cbf75803fe0db9ac954a29cf",
+      "created_at": "2026-12-19T03:49:09.859Z"
     },
     "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants",
@@ -55208,8 +55208,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "185f9fcbb244afac9e53ccfed5bd1a0dfa6be36b2e5c75e138f274358a1b17ff",
-      "created_at": "2026-12-19T02:03:49.468Z"
+      "content_hash": "4ea6b0e74a302b4f7f9fea8cc6a6cfa712674f3444779ae151d58e4361430983",
+      "created_at": "2026-12-19T03:49:19.514Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",
@@ -78858,8 +78858,8 @@
       "title": "Content & Information Intelligence: microsoft/Security-101 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-microsoft-security-101-content-information-intelligence-microsoft-security-101-c.md",
       "repository": "microsoft/Security-101",
-      "content_hash": "91bfb633cb48f3dab633320da25f940025aceb3ab4831c5c6e185aed99ae75ed",
-      "created_at": "2026-12-18T21:20:36.250Z"
+      "content_hash": "6e2abc597f8fbde3a9a3e202391b0904dce671a1762efd8297300fe0a3bec81b",
+      "created_at": "2026-12-19T03:49:05.270Z"
     },
     "domain_intelligence-content-information-intelligence-microsoft-security-101-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-microsoft-security-101-learnings-core-invariant",
@@ -78867,8 +78867,8 @@
       "title": "Content & Information Intelligence: microsoft-security-101-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-microsoft-security-101-learnings-content-information-intelligence-microsoft-secu.md",
       "repository": "microsoft-security-101-learnings",
-      "content_hash": "4a3c1c49e10534739193eabacfbade275368b1236f6bf6c9afa9170f60e060d6",
-      "created_at": "2026-12-18T21:20:43.617Z"
+      "content_hash": "0f6968edf1816c20c42a5b2e812880927389b129f1bca3d82f294fc629d32088",
+      "created_at": "2026-12-19T03:49:15.827Z"
     },
     "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-core-invaria": {
       "record_id": "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-core-invaria",

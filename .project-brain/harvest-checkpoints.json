@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T03:34:43.225Z",
+  "last_updated": "2026-12-19T03:49:04.322Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -725,14 +725,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-      "content_hash": "69e3c7defbce69b1ec0229756a2ffd3d7f2da24519f568b4df1e596727288c1f",
-      "verified_at": "2026-12-13T15:49:34.033Z",
+      "content_hash": "2ae151c90d07c76712b8e9bb024f0d7e4da7fa4ea5effc70ba22851f767d5ccd",
+      "verified_at": "2026-12-19T03:48:51.254Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T15:49:34.033Z"
+      "last_updated": "2026-12-19T03:48:51.254Z"
     },
     "PSRben/VisionHOPE": {
       "repository": "PSRben/VisionHOPE",
@@ -5766,14 +5766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-security-101",
-      "content_hash": "8dba188f22e55b8ff9748937781f93a6145654d2cfc4a76c11e5c3cca58b92d0",
-      "verified_at": "2026-12-18T21:20:35.615Z",
+      "content_hash": "861f007ac7aa63f8ed2488281db3a260b44e547d7cb5ddfe18b5c8f65beef52a",
+      "verified_at": "2026-12-19T03:49:04.321Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T21:20:35.615Z"
+      "last_updated": "2026-12-19T03:49:04.321Z"
     },
     "risingwavelabs/risingwave": {
       "repository": "risingwavelabs/risingwave",

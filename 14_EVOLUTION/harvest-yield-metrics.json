@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T03:34:43.221Z",
-  "total_cycles_completed": 19011,
-  "total_learnings_persisted": 19011,
-  "total_rules_promoted": 16112,
+  "last_updated": "2026-12-19T03:49:04.317Z",
+  "total_cycles_completed": 19013,
+  "total_learnings_persisted": 19013,
+  "total_rules_promoted": 16113,
   "history": [
-    {
-      "timestamp": "2026-12-18T09:09:49.192Z",
-      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T09:23:37.860Z",
-      "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
-      "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T09:23:46.116Z",
       "repository": "aws/aws-cdk",
@@ -1403,6 +1389,20 @@
       "repository": "iziz/libPhoneNumber-iOS",
       "learningId": "learn-github-iziz-libphonenumber-ios",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T03:48:51.249Z",
+      "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T03:49:04.317Z",
+      "repository": "microsoft/Security-101",
+      "learningId": "learn-github-microsoft-security-101",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

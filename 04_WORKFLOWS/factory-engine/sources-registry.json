@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T03:34:47.583Z",
-    "lastVerified": "2026-12-19T03:34:47.583Z",
+    "lastChecked": "2026-12-19T03:49:08.984Z",
+    "lastVerified": "2026-12-19T03:49:08.984Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T02:56:06.944Z",
-    "lastVerified": "2026-12-19T02:56:06.944Z",
+    "lastChecked": "2026-12-19T03:49:02.429Z",
+    "lastVerified": "2026-12-19T03:49:02.429Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -209,15 +209,15 @@
     "name": "microsoft/Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
     "sourceType": "github",
-    "technology": "HTML",
-    "lastChecked": "2026-12-18T21:20:33.925Z",
-    "lastVerified": "2026-12-18T21:20:33.925Z",
+    "technology": "Python",
+    "lastChecked": "2026-12-19T03:49:02.163Z",
+    "lastVerified": "2026-12-19T03:49:02.163Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-security-101",
-    "contentHash": "8dba188f22e55b8ff9748937781f93a6145654d2cfc4a76c11e5c3cca58b92d0",
+    "contentHash": "861f007ac7aa63f8ed2488281db3a260b44e547d7cb5ddfe18b5c8f65beef52a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2728,12 +2728,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "easegress-io-easegress": {
-    "name": "easegress-io/easegress",
+    "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T00:12:45.549Z",
-    "lastVerified": "2026-12-18T00:12:45.549Z",
+    "lastChecked": "2026-12-19T03:48:54.936Z",
+    "lastVerified": "2026-12-19T03:48:54.936Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-easegress-io-easegress",
@@ -2742,7 +2742,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1616633b"
   },
   "ontos-ai-knowhere": {
     "name": "Ontos-AI/knowhere",
@@ -3096,11 +3097,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
-    "name": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "name": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
     "officialUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-    "lastChecked": "2026-12-13T15:49:32.984Z",
-    "revisionIdentifier": "hf-ukisai-sw",
-    "lastVerified": "2026-12-13T15:49:32.984Z"
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-19T03:48:50.012Z",
+    "lastVerified": "2026-12-19T03:48:50.012Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "2ae151c90d07c76712b8e9bb024f0d7e4da7fa4ea5effc70ba22851f767d5ccd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "leecade-react-native-swiper": {
     "name": "react-native-swiper",
@@ -6650,9 +6661,9 @@
   "activeloopai-deeplake": {
     "name": "deeplake",
     "officialUrl": "https://github.com/activeloopai/deeplake",
-    "lastChecked": "2026-12-17T21:35:35.317Z",
+    "lastChecked": "2026-12-19T03:48:59.975Z",
     "revisionIdentifier": "f432041f",
-    "lastVerified": "2026-12-17T21:35:35.317Z"
+    "lastVerified": "2026-12-19T03:48:59.975Z"
   },
   "sachaos-viddy": {
     "name": "viddy",
@@ -7716,9 +7727,9 @@
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
     "officialUrl": "https://github.com/bahdotsh/wrkflw",
-    "lastChecked": "2026-12-17T12:17:09.170Z",
+    "lastChecked": "2026-12-19T03:48:47.440Z",
     "revisionIdentifier": "7234f173",
-    "lastVerified": "2026-12-17T12:17:09.170Z"
+    "lastVerified": "2026-12-19T03:48:47.440Z"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
     "name": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -11344,9 +11355,9 @@
   "kartiklabhshetwar-better-shot": {
     "name": "better-shot",
     "officialUrl": "https://github.com/KartikLabhshetwar/better-shot",
-    "lastChecked": "2026-12-15T19:43:05.949Z",
+    "lastChecked": "2026-12-19T03:48:52.856Z",
     "revisionIdentifier": "0e005e9c",
-    "lastVerified": "2026-12-15T19:43:05.949Z"
+    "lastVerified": "2026-12-19T03:48:52.856Z"
   },
   "mozilla-readability": {
     "name": "readability",

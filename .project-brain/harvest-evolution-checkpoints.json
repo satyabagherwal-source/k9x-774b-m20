@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T03:34:52.202Z",
+  "last_updated": "2026-12-19T03:49:20.648Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T03:34:50.746Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-19T02:03:46.937Z",
+      "processed_at": "2026-12-19T03:49:16.995Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3398,7 +3398,7 @@
       "staged_for_review": 0
     },
     "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md": {
-      "processed_at": "2026-12-13T15:50:26.678Z",
+      "processed_at": "2026-12-19T03:49:09.266Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5053,7 +5053,7 @@
       "staged_for_review": 0
     },
     "microsoft-security-101-learnings.md": {
-      "processed_at": "2026-12-18T21:20:42.038Z",
+      "processed_at": "2026-12-19T03:49:10.341Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5073,7 +5073,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12030,
+  "total_dossiers_evaluated": 12033,
   "total_canonical_promoted": 1075,
-  "total_staged_for_review": 8882
+  "total_staged_for_review": 8884
 }

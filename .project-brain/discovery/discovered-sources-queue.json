@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T03:34:49.360Z",
+  "updated_at": "2026-12-19T03:49:14.668Z",
   "stats": {
-    "total_discovered": 20287,
-    "approved_pending_harvest": 19301,
+    "total_discovered": 20306,
+    "approved_pending_harvest": 19320,
     "harvested_count": 0,
     "rejected_count": 986,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19270,
+      "COMMUNITY_AND_EXPERT": 19289,
       "OFFICIAL_DOCUMENTATION": 586,
       "STANDARDS_AND_SPECIFICATIONS": 241,
       "ENGINEERING_BLOGS": 12,
@@ -439442,6 +439442,424 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iziz-libphonenumber-ios-learnings.md",
         "fileName": "iziz-libphonenumber-ios-learnings.md"
+      }
+    },
+    "SRC-82F1D30759E7": {
+      "id": "SRC-82F1D30759E7",
+      "url": "https://github.com/microsoft/Security-101/actions/runs/50382810099",
+      "title": "https://github.com/microsoft/Security-101/actions/runs/50382810099",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:10.522Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-5E9CA05A0FEB": {
+      "id": "SRC-5E9CA05A0FEB",
+      "url": "https://github.com/microsoft/Security-101/actions/runs/50382770627",
+      "title": "https://github.com/microsoft/Security-101/actions/runs/50382770627",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:10.758Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-17EE6A4A9E9D": {
+      "id": "SRC-17EE6A4A9E9D",
+      "url": "https://microsoft.github.io/Security-101/%60",
+      "title": "https://microsoft.github.io/Security-101/%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:10.993Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-27E0DF41D6BB": {
+      "id": "SRC-27E0DF41D6BB",
+      "url": "https://forms.office.com/r/qxyTgYKAg0",
+      "title": "https://forms.office.com/r/qxyTgYKAg0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:11.220Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-06F115E450D5": {
+      "id": "SRC-06F115E450D5",
+      "url": "https://forms.office.com/r/9jSTuNmrRX",
+      "title": "https://forms.office.com/r/9jSTuNmrRX",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:11.449Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-E2C928E6A13D": {
+      "id": "SRC-E2C928E6A13D",
+      "url": "https://forms.office.com/r/x68cFJ4YVG",
+      "title": "https://forms.office.com/r/x68cFJ4YVG",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:11.716Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-DA3A5EB907FB": {
+      "id": "SRC-DA3A5EB907FB",
+      "url": "https://forms.office.com/r/DaDgtLQa93",
+      "title": "https://forms.office.com/r/DaDgtLQa93",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:11.952Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-199D3C1E96AB": {
+      "id": "SRC-199D3C1E96AB",
+      "url": "https://forms.office.com/r/PA60Bbkynv",
+      "title": "https://forms.office.com/r/PA60Bbkynv",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:12.176Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-E7D02C8A89E6": {
+      "id": "SRC-E7D02C8A89E6",
+      "url": "https://forms.office.com/r/VPUZpA8zdm",
+      "title": "https://forms.office.com/r/VPUZpA8zdm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:12.416Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-61233E606ED9": {
+      "id": "SRC-61233E606ED9",
+      "url": "https://forms.office.com/r/JGivLEVjkX",
+      "title": "https://forms.office.com/r/JGivLEVjkX",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:12.631Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-EED57E969D1E": {
+      "id": "SRC-EED57E969D1E",
+      "url": "https://forms.office.com/r/NE9QyazEcy",
+      "title": "https://forms.office.com/r/NE9QyazEcy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:12.853Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-198EB179F0C1": {
+      "id": "SRC-198EB179F0C1",
+      "url": "https://github.com/micr",
+      "title": "https://github.com/micr",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:13.090Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-A69B2E2208FF": {
+      "id": "SRC-A69B2E2208FF",
+      "url": "https://github.com/microsoft/Security-101/blob/main/9.1%20Agent%20identity%20and%20access.md",
+      "title": "https://github.com/microsoft/Security-101/blob/main/9.1%20Agent%20identity%20and%20access.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:13.304Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-6369CA94E987": {
+      "id": "SRC-6369CA94E987",
+      "url": "https://learn-video.azurefd.net/vod/player?id=d4c2f633-fa6a-4a3d-8d41-7a1d71189832",
+      "title": "https://learn-video.azurefd.net/vod/player?id=d4c2f633-fa6a-4a3d-8d41-7a1d71189832",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:13.529Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-E5C49C58A808": {
+      "id": "SRC-E5C49C58A808",
+      "url": "https://learn-video.azurefd.net/vod/player?id=12bdcffa-12b7-44ef-b44d-882602ca7a38",
+      "title": "https://learn-video.azurefd.net/vod/player?id=12bdcffa-12b7-44ef-b44d-882602ca7a38",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:13.773Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-1A88BF2EE686": {
+      "id": "SRC-1A88BF2EE686",
+      "url": "https://learn-video.azurefd.net/vod/player?id=e8efc6f3-eab3-421b-aec7-dcc0244bd8f1",
+      "title": "https://learn-video.azurefd.net/vod/player?id=e8efc6f3-eab3-421b-aec7-dcc0244bd8f1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:13.985Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-72BCD3DCABA8": {
+      "id": "SRC-72BCD3DCABA8",
+      "url": "https://learn-video.azurefd.net/vod/player?id=fb8667f3-a627-495a-9fa1-6a7aa9dcf07e",
+      "title": "https://learn-video.azurefd.net/vod/player?id=fb8667f3-a627-495a-9fa1-6a7aa9dcf07e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:14.213Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-2371D3E19151": {
+      "id": "SRC-2371D3E19151",
+      "url": "https://learn-video.azurefd.net/vod/player?id=ee1551cc-e7a5-4db6-a897-c286abe68a69",
+      "title": "https://learn-video.azurefd.net/vod/player?id=ee1551cc-e7a5-4db6-a897-c286abe68a69",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:14.458Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-9035943F1C91": {
+      "id": "SRC-9035943F1C91",
+      "url": "https://learn-video.azurefd.net/vod/player?id=20bf114b-e90d-428e-ae62-81aa9e9a7175",
+      "title": "https://learn-video.azurefd.net/vod/player?id=20bf114b-e90d-428e-ae62-81aa9e9a7175",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T03:49:14.668Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
       }
     }
   }
