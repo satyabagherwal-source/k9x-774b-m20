@@ -1205,8 +1205,8 @@
     "sourceUrl": "https://huggingface.co/intfloat/multilingual-e5-small",
     "sourceVersion": "hf-intfloat-multilingual-e5-small",
     "license": "Open-Source",
-    "contentHash": "7224921062ba2bd28d555f9e69bf043bce903dcea2454f8f025707a9ae73a010",
-    "lastHarvestedAt": "2026-12-14T02:49:20.736Z",
+    "contentHash": "5810bf2bd1f2e973ec51778f87dcceaf7336ed1d8aa531097c5fb8a748118db1",
+    "lastHarvestedAt": "2026-12-19T18:51:41.943Z",
     "learningId": "learn-huggingface-intfloat-multilingual-e5-small"
   },
   "hf-argmaxinc-whisperkit-coreml": {
@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "302b74f7",
+    "sourceVersion": "52214924",
     "license": "MIT",
-    "contentHash": "5837c15cb15d0f48e3107e2590e9cfa38ba2f3bb6e1e92ec5559c6662ce960d9",
-    "lastHarvestedAt": "2026-12-18T01:19:55.240Z",
+    "contentHash": "5d6b5374b59c271a1e29746338b77cb49fbe90755a94de1931cae3615f5cd5ce",
+    "lastHarvestedAt": "2026-12-19T18:51:44.258Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -13493,10 +13493,10 @@
     "repository": "oshai/kotlin-logging",
     "platform": "github",
     "sourceUrl": "https://github.com/oshai/kotlin-logging",
-    "sourceVersion": "eebf59ec",
+    "sourceVersion": "17b14c41",
     "license": "Apache-2.0",
-    "contentHash": "711383e83a1e9264a5cca2530272ac12915ad922c55451527d7610f4b19a0f85",
-    "lastHarvestedAt": "2026-12-16T07:13:50.491Z",
+    "contentHash": "4f0fb5f784a4d682aad289ec7e7b4d03ff95bfb52ee11365495f9e88c095addb",
+    "lastHarvestedAt": "2026-12-19T18:51:48.558Z",
     "learningId": "learn-github-oshai-kotlin-logging"
   },
   "nexu-io-openmotion": {

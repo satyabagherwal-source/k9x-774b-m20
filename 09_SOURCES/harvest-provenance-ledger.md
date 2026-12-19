@@ -20440,3 +20440,6 @@ Every entry in this ledger must capture:
 | `learn-github-alejandrobujan-tendedero` | `https://github.com/alejandrobujan/tendedero` | `e22a63f7` | Multi-dimensional audit evidence | 2026-12-19T18:39:35.100Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `73851134` | Multi-dimensional audit evidence | 2026-12-19T18:39:43.151Z |
 | `learn-dom-d-5271dd03` | `project://hf-generalreasoning-relic-y2k-20b-chat` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md` | 2026-12-19T18:40:15.784Z |
+| `learn-huggingface-intfloat-multilingual-e5-small` | `https://huggingface.co/intfloat/multilingual-e5-small` | `hf-intfloa` | Multi-dimensional audit evidence | 2026-12-19T18:51:41.943Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `52214924` | Multi-dimensional audit evidence | 2026-12-19T18:51:44.258Z |
+| `learn-github-oshai-kotlin-logging` | `https://github.com/oshai/kotlin-logging` | `17b14c41` | Multi-dimensional audit evidence | 2026-12-19T18:51:48.558Z |

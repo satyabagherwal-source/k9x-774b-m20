@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T18:40:19.764Z",
+  "last_updated": "2026-12-19T18:52:00.640Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38466,
+  "total_items": 38469,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239574,7 +239574,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "7224921062ba2bd28d555f9e69bf043bce903dcea2454f8f025707a9ae73a010",
+      "content_hash": "5810bf2bd1f2e973ec51778f87dcceaf7336ed1d8aa531097c5fb8a748118db1",
       "dossier_path": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "promoted_rules": [],
@@ -239583,7 +239583,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T02:49:20.285Z",
+      "verified_at": "2026-12-19T18:51:41.490Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239600,9 +239600,9 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "repository": "intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "2144f61ca843948042736ebc7e35365942160951ba0649a380d70de7cb12b67a",
+      "content_hash": "725c1f92514a3d77045f32bb3dc08ff5a6ada36d42c39e7af971d792c956cea5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T02:49:21.145Z"
+      "persisted_at": "2026-12-19T18:51:42.298Z"
     },
     "learn-github-agent-of-empires-agent-of-empires": {
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
@@ -240337,9 +240337,9 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc6c76aae2125182e60b11795bb059591e10661f9f184a3e71f9294d88c05e6b",
+      "content_hash": "9bb0cec1fa9e82e83929f174d4710989d4d444d1165b84a2bdf0a9ce8e29d467",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T02:49:32.667Z"
+      "persisted_at": "2026-12-19T18:51:56.507Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",
@@ -241139,13 +241139,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "5d00df61",
-      "content_hash": "81e03dc0dacaee269db31cf33914164ab771f662a0505766a078c82e2ba6d332",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "52214924",
+      "content_hash": "5d6b5374b59c271a1e29746338b77cb49fbe90755a94de1931cae3615f5cd5ce",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -241400,7 +241400,7 @@
         {
           "number": 14901,
           "title": "document the default catalog lift and repair its tests",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241408,7 +241408,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T05:15:10.282Z",
+      "verified_at": "2026-12-19T18:51:43.807Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241447,37 +241447,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "5d00df61",
-      "content_hash": "60a5d48dd0d63c5debdda1f54fdbada33ed920e81cb134af2e3f1b756b6ebf62",
+      "source_version": "52214924",
+      "content_hash": "1fb927ba0a6c2748250a478c0060e19bb1c57d1a63e4379485b6e5cf505cea02",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T05:15:11.907Z"
+      "persisted_at": "2026-12-19T18:51:44.921Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "5d00df61",
-      "content_hash": "41dfb776dc1ab3166c1e3d8dceacc94b0f11271803c40591fd134c4e93443de6",
+      "source_version": "52214924",
+      "content_hash": "661611b9dc61c961595654860ca88eba106bc744636784091fa2b67f9c6a5f29",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T05:15:12.407Z"
+      "persisted_at": "2026-12-19T18:51:45.325Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "5d00df61",
-      "content_hash": "c26fb1f269dc9b4fbe2cd854f58e213081ae42214f87a99c11ea4be0cf55bd46",
+      "source_version": "52214924",
+      "content_hash": "b0a2d261ea9bb9e22ecf68950d81cc297b8856544d6f5f4e3080c05db55bc68b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T05:15:12.759Z"
+      "persisted_at": "2026-12-19T18:51:45.572Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -253890,9 +253890,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e41284654666f29b2238a93c9b1b6f4e055296a93fae0850654a8fffd251135",
+      "content_hash": "c741b5602b07d1928d6777fe14a8cb5718962a4b5e00177451bd3aee252704a2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:20:15.716Z"
+      "persisted_at": "2026-12-19T18:51:55.366Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -253914,9 +253914,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c33a097bb42a341e53d299a75046fc6bb5405c6d545b492a25556d7308271387",
+      "content_hash": "799430fad6c12cdfcca7eeaf203884be821787c909c28bf0ffa5487bfec87855",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:20:16.129Z"
+      "persisted_at": "2026-12-19T18:51:55.631Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -253926,9 +253926,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fbf1076d0e06fc8d4fb1e2e30de2052c6a1a170f05737d441969a57d5e09779",
+      "content_hash": "88912b61e163057f69a89b23668c95542160ac297fa2c750e76970b7740d5ac0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:20:16.508Z"
+      "persisted_at": "2026-12-19T18:51:55.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -372487,8 +372487,8 @@
       "slug": "oshai-kotlin-logging",
       "platform": "github",
       "source_url": "https://github.com/oshai/kotlin-logging",
-      "source_version": "eebf59ec",
-      "content_hash": "711383e83a1e9264a5cca2530272ac12915ad922c55451527d7610f4b19a0f85",
+      "source_version": "17b14c41",
+      "content_hash": "4f0fb5f784a4d682aad289ec7e7b4d03ff95bfb52ee11365495f9e88c095addb",
       "dossier_path": "07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
       "promoted_rules": [
@@ -372511,6 +372511,11 @@
           "number": 14333,
           "title": "bump org.jetbrains.dokka from 2.3.0 to 2.3.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15025,
+          "title": "bump gradle-wrapper from 8.14.8 to 8.14.9",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -372518,7 +372523,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T07:13:50.126Z",
+      "verified_at": "2026-12-19T18:51:48.038Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -372560,10 +372565,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oshai-kotlin-logging-quality-verification-intelligence-oshai-kotlin-logging-core.md",
       "title": "Quality & Verification Intelligence: oshai/kotlin-logging Core Invariants",
       "repository": "oshai/kotlin-logging",
-      "source_version": "eebf59ec",
-      "content_hash": "60e044f1775d187a32ae34c3e2063aab8a2d9ea73421898745107613041d36b8",
+      "source_version": "17b14c41",
+      "content_hash": "e80315bac6ef990813204a2cf20dde62eb59170a48654bf1828b93f17a0e62b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:13:51.124Z"
+      "persisted_at": "2026-12-19T18:51:49.248Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-oshai-kotlin-logging": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oshai-kotlin-logging",
@@ -372572,10 +372577,10 @@
       "relative_path": "08_VERIFICATION/oshai-kotlin-logging-verification-protocol-empirical-defect-shield-for-oshai-kot.md",
       "title": "Verification Protocol: Empirical Defect Shield for oshai/kotlin-logging",
       "repository": "oshai/kotlin-logging",
-      "source_version": "eebf59ec",
-      "content_hash": "672b9e1ea4ba8058cb4a4f3229a970fa735341b72f6446ca26c7cc46fbeeddb2",
+      "source_version": "17b14c41",
+      "content_hash": "54481d7261399bffdcee6ad458f5de48196922f19ac1b9df89aade78aff893fd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:13:51.471Z"
+      "persisted_at": "2026-12-19T18:51:49.522Z"
     },
     "candidate_directive-ci-harden-workflow-token-permissions-and-update-security-maven-docs": {
       "item_id": "candidate_directive-ci-harden-workflow-token-permissions-and-update-security-maven-docs",
@@ -372597,9 +372602,9 @@
       "title": "Quality & Verification Intelligence: oshai-kotlin-logging-learnings Core Invariants",
       "repository": "oshai-kotlin-logging-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdf3d938a1f3bfcb398ede7cf266df68924f3d08def06397dc9f4a2a91ef3447",
+      "content_hash": "e825535260af29d55724034455680a74b0cb3bf9338121ebd4ab1f7ce523600d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:14:07.022Z"
+      "persisted_at": "2026-12-19T18:52:00.360Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-oshai-kotlin-logging-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oshai-kotlin-logging-learnings",
@@ -372609,9 +372614,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oshai-kotlin-logging-learnings",
       "repository": "oshai-kotlin-logging-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7ea90fc1210cd62ee183c50f1b9576a25ba166bcc303f4f92baf17dd1dd321b",
+      "content_hash": "2bc152b8bf770308eb38ba6ff1898f6f324689ca29ae3f443213909b9dd7719f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:14:07.303Z"
+      "persisted_at": "2026-12-19T18:52:00.640Z"
     },
     "rule-10616": {
       "learning_id": "rule-10616",
@@ -535356,38 +535361,38 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 14901,
       "title": "document the default catalog lift and repair its tests",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "5d00df61",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "52214924",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-19T05:15:10.282Z"
+      "verified_at": "2026-12-19T18:51:43.807Z"
     },
     "candidate_directive-document-the-default-catalog-lift-and-repair-its-tests": {
       "item_id": "candidate_directive-document-the-default-catalog-lift-and-repair-its-tests",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QYUB-document-the-default-catalog-lift-and-repair-its-tests.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X27I-document-the-default-catalog-lift-and-repair-its-tests.md",
       "title": "document the default catalog lift and repair its tests",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "5d00df61",
-      "content_hash": "a0867fc5eef06e4b08f2e08005fbfcfcfaa2d97d2561f8e72ccc2d73baea314d",
+      "source_version": "52214924",
+      "content_hash": "b8a03b778a63c1314e6acd6c17647d677146373471f82848c04b3f98990532cf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T05:15:11.461Z"
+      "persisted_at": "2026-12-19T18:51:44.623Z"
     },
     "candidate_directive-skills-document-the-default-catalog-lift-and-repair-its-tests": {
       "item_id": "candidate_directive-skills-document-the-default-catalog-lift-and-repair-its-tests",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-R5EQ-skills-document-the-default-catalog-lift-and-repair-its-tests.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XA8H-skills-document-the-default-catalog-lift-and-repair-its-tests.md",
       "title": "skills): document the default catalog lift and repair its tests",
-      "repository": "codewhale-hq-codewhale-learnings",
+      "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2eb3b9e7876829157b180b3e83d46120a1077af330b3f5c8963e5e53e96372c",
+      "content_hash": "04f706385f13b2cca57733a6d482ec39a42319e9f75b3ea874f50a18d47387e0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T05:15:19.983Z"
+      "persisted_at": "2026-12-19T18:51:55.027Z"
     },
     "rule-14902": {
       "learning_id": "rule-14902",
@@ -539959,6 +539964,44 @@
       "content_hash": "9e701a04517321e11ae1e6c801fbb5ea976d7cc6112362bcf05adc5a43cba012",
       "domain_letter": "D",
       "persisted_at": "2026-12-19T18:40:16.363Z"
+    },
+    "rule-15025": {
+      "learning_id": "rule-15025",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15025,
+      "title": "bump gradle-wrapper from 8.14.8 to 8.14.9",
+      "source_url": "https://github.com/oshai/kotlin-logging",
+      "source_version": "17b14c41",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T18:51:48.038Z"
+    },
+    "candidate_directive-bump-gradle-wrapper-from-8-14-8-to-8-14-9": {
+      "item_id": "candidate_directive-bump-gradle-wrapper-from-8-14-8-to-8-14-9",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X5JG-bump-gradle-wrapper-from-8-14-8-to-8-14-9.md",
+      "title": "bump gradle-wrapper from 8.14.8 to 8.14.9",
+      "repository": "oshai/kotlin-logging",
+      "source_version": "17b14c41",
+      "content_hash": "ccec65bd8e0623e81e443be9fe2af224084c002cc06a7ba3560ec8e2e42a0b37",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T18:51:48.941Z"
+    },
+    "candidate_directive-deps-bump-gradle-wrapper-from-8-14-8-to-8-14-9": {
+      "item_id": "candidate_directive-deps-bump-gradle-wrapper-from-8-14-8-to-8-14-9",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XE39-deps-bump-gradle-wrapper-from-8-14-8-to-8-14-9.md",
+      "title": "deps): bump gradle-wrapper from 8.14.8 to 8.14.9",
+      "repository": "oshai-kotlin-logging-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9e2af3f82e7337b04e869e08a76282d125e42f586a47c82618b01ab604d15c2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T18:52:00.022Z"
     }
   },
   "ai-builder-brain": {

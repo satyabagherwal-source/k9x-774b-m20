@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T01:20:15.099Z",
+  "timestamp": "2026-12-19T18:51:54.870Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hmbown-codewhale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hmbown-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T01:20:15.099Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T18:51:54.870Z`  
 > **Learning ID**: `LEARN-EVO-hmbown-codewhale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
-> **Source Version**: `302b74f7`  
+> **Source Version**: `52214924`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T01:19:53.888Z  
+> **Timestamp**: 2026-12-19T18:51:43.009Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T01:19:53.880Z  
+> **Harvest Timestamp**: 2026-12-19T18:51:43.004Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41271 stars
+- **Stars / Engagement**: 41282 stars
 
 ---
 
@@ -1920,1625 +1920,850 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40ed89c5` (2026-12-17)
-**Commit Message**: fix(engine): scope the rate-limit notice to the active provider
+### Incident Patch 1: `695df9f1` (2026-12-19)
+**Commit Message**: fix(skills): document the default catalog lift and repair its tests
 
-Review follow-up to the #7812 and #7810 fixes.
+The parent commit lifts the default skill listing budget so every skill
+keeps a shortened description (#7432), but it was pushed before it was
+compiled. On it, scripts/dev-test.sh skills ran 208 tests: 205 passed and
+3 failed, all because they still assumed the unlifted 2,400-character
+default:
 
-The saved rate-limit notice counted 429s from every provider in the process and
-its latch reset each turn. After a long retry-after from one provider, a session
-on another provider would have saved a new notice every user turn, and saved
-text is never withdrawn. Pressure is now tracked per rate_limit_scope(), so only
-the active provider counts. A session gets one notice per burst, and a resumed
-or forked session recognizes the notice already in its history. The text names
-the provider and how long it stays valid, and the Fleet prompt tells the
-coordinator to ignore it after that.
+- render_available_skills_context_keeps_every_name_when_descriptions_overflow
+  and tier3_names_only_preserves_skill_paths_when_budget_allows cover the
+  names-only tiers, so they now set an explicit 0.002 fraction like the
+  other names-only fixtures.
+- render_skills_block_holds_budget_with_five_digit_omission_counts now
+  renders 15,000 skills and warnings twice: at the explicit 2,400 floor and
+  with the default lift, which must stop at the 40,000-character ceiling.
 
-Chats without tools and isolated chats get no harness notice. The context notice
-is skipped in Plan mode, where a prune cannot be applied, and says that only the
-root session can prune and how to find the tool. Forked children keep the
-notice, because dropping it would break the prefix they share with the parent. A
-direct call to a disabled prune_context now names [tools.overrides].
-docs/CACHE.md names the one request-scoped exception, the reasoning-only nudge.
+The explicit-budget fixtures now build their config through
+SkillListingConfig::from_config with listing_budget_fraction set, the path
+a user's config takes, so the test-only with_explicit_budget helper goes.
+default_budget_keeps_a_description_for_every_skill now measures each row's
+description without its "(file: ...)" suffix; the suffix alone was long
+eno
 
-The wire test now compares seria
-
-**File**: `changes/one-answer-per-request.md` (modified, +1/-1)
+**File**: `crates/skills/src/lib.rs` (modified, +2/-9)
 ```diff
-@@ -3,4 +3,4 @@ section: Fixed
- issues: #7812
- credit: @LmeSzinc
- ---
--Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Provider rate limits and high context use are now reported once, as saved session history.
-+Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Rate limits on the provider in use and high context use are now reported once, as saved session history.
-```
-
-**File**: `crates/engine/src/core/engine/host_profile.rs` (modified, +8/-6)
-```diff
-@@ -277,10 +277,8 @@ impl Engine {
+@@ -81,8 +81,8 @@ const MIN_AVAILABLE_SKILLS_CHARS: usize = 2_400;
+ /// Ceiling for the index budget: past this, `load_skill name="list"` is a
+ /// better deal than the preview page even on a 1M window.
+ const MAX_AVAILABLE_SKILLS_CHARS_CEILING: usize = 40_000;
+-/// Share of the context window the catalog preview may take. Conservative on
+-/// purpose — the index is routing metadata, not the work.
++/// Default share of the context window for the catalog preview. Conservative
++/// on purpose — the index is routing metadata, not the work.
+ const SKILL_BUDGET_CONTEXT_PERCENT: f64 = 0.2;
+ /// Chars-per-token estimate for the budget; matches the conservative
+ /// estimator used by the context report.
+@@ -137,13 +137,6 @@ impl SkillListingConfig {
          }
      }
  
--    pub(super) fn surface_denied_tools(&self) -> Option<Vec<String>> {
--        let mut denied = self.config.disallowed_tools.clone();
--        let prune_disabled = self
--            .api_config
-+    pub(super) fn prune_context_turned_off(&self) -> bool {
-+        self.api_config
-             .tools
-             .as_ref()
-             .and_then(|tools| tools.overrides.as_ref())
-@@ -289,8 +287,12 @@ impl Engine {
-                     name.eq_ignore_ascii_case(codewhale_tools::names::PRUNE_CONTEXT_NAME)
-                         && matches!(value, codewhale_runtime::config::ToolOverride::Disabled)
-                 })
--            });
--        if prune_disabled {
-+            })
-+    }
-+
-+    pub(super) fn surface_denied_tools(&self) -> Option<Vec<String>> {
-+        let mut denied = self.config.disallowed_tools.clone();
-+        if self.prune_context_turned_off() {
-             denied
-                 .get_or_insert_default()
-                 .push(codewhale_tools::names::PRUNE_CONTEXT_NAME.to_string());
+-    #[cfg(any(test, feature = "test-support"))]
+-    pub const fn with_explicit_budget(mut self, budget_fraction: f64) -> Self {
+-        self.budget_fraction = budget_fraction;
+-        self.keep_every_description = false;
+-        self
+-    }
+-
+     pub const fn max_description_chars(self) -> usize {
+         self.max_description_chars
+     }
 ```
 
-**File**: `crates/engine/src/core/engine/tests/turn_wire_shape.rs` (modified, +333/-67)
+**File**: `crates/skills/src/tests.rs` (modified, +47/-25)
 ```diff
-@@ -100,6 +100,29 @@ fn history_blocks(body: &Value) -> Vec<(String, Value)> {
-         .collect()
- }
+@@ -763,10 +763,9 @@ fn render_available_skills_context_keeps_every_name_when_descriptions_overflow()
+         create_skill_dir(&tmpdir, &format!("skill-{i:03}"), &body);
+     }
  
-+fn serialized(blocks: &[(String, Value)]) -> Vec<String> {
-+    blocks
-+        .iter()
-+        .map(|(role, block)| format!("{role} {block}"))
-+        .collect()
-+}
-+
-+fn history_cache_breakpoint(body: &Value) -> Option<(usize, String)> {
-+    let mut index = 0;
-+    let mut found = None;
-+    for message in body["messages"].as_array()? {
-+        for block in message["content"].as_array()? {
-+            if block.get("cache_control").is_some() {
-+                let mut block = block.clone();
-+                block.as_object_mut()?.remove("cache_control");
-+                found = Some((index, block.to_string()));
-+            }
-+            index += 1;
-+        }
-+    }
-+    found
-+}
-+
- fn is_tool_result((role, block): &(String, Value)) -> bool {
-     role == "tool" || block["type"] == "tool_result" || block["type"] == "function_call_output"
- }
-@@ -185,84 +208,148 @@ async fn tool_steps_end_on_the_tool_result_and_extend_the_previous_request() {
-             );
-         }
-         for (index, pair) in bodies.windows(2).enumerate() {
--            let (before, after) = (history_blocks(&pair[0]), history_blocks(&pair[1]));
-+            let before = serialized(&history_blocks(&pair[0]));
-+            let after = serialized(&history_blocks(&pair[1]));
-             assert!(
-                 after.len() > before.len() && after.starts_with(&before),
--                "{route:?} request {} does not extend request {index}",
-+                "{route:?} request {} does not extend request {index} byte for byte",
-                 index + 1
-             );
-+            for header in ["system", "instructions", "tools"] {
-+                assert_eq!(
-+                    pair[0].get(header).map(Value::to_string),
-+                    pair[1].get(header).map(Value::to_string),
-+                    "{route:?} request {} moved {header}",
-+                    index + 1
-+                );
-+            }
-+            if route.3 == WireDialect::AnthropicMessages {
-+                let (position, block) = history_cache_breakpoint(&pair[0])
-+                    .expect("the history breakpoint sits on a message block");
-+                assert_eq!(
-+                    history_blocks(&pair[1])[position].1.to_string(),
-+                    block,
-+                    "request {} dropped the block request {index} cached up to",
-+                    index + 1
-+                );
-+            }
-         }
+-    let rendered = crate::render_available_skills_context(&tmpdir.path().join("skills"))
+-        .expect("skill context");
++    let rendered = explicit_budget_index(&tmpdir.path().join("skills"));
+ 
+-    // 100 × 100 chars of description is ~10k, far over the default budget:
++    // 100 × 100 chars of description is ~10k, far over the 2,400-char budget:
+     // tier 1 cannot fit, so descriptions shrink or names stand alone.
+     for i in 0..100 {
+         let name = format!("- skill-{i:03}");
+@@ -814,9 +813,16 @@ fn mixed_description_lengths_share_the_shortened_budget_without_losing_rows() {
      }
  }
  
--async fn half_full_turn(overrides: &[&str]) -> (Vec<MessageRequest>, Vec<Message>, Vec<String>) {
--    const WINDOW: u32 = 128_000;
--    codewhale_runtime::retry_status::clear_rate_limit();
--    let workspace = tempdir().unwrap();
--    for n in 0..2 {
--        fs::write(workspace.path().join(format!("note-{n}.md")), "note").unwrap();
-+struct NoticeTurns {
-+    mode: AppMode,
-+    half_full: bool,
-+    disable_prune: bool,
-+    isolated: bool,
-+    toolless: bool,
-+    first_call: &'static str,
-+    prompts: &'static [&'static str],
-+    history: Vec<Message>,
++fn explicit_budget_config() -> super::SkillListingConfig {
++    super::SkillListingConfig::from_config(&codewhale_runtime::config::SkillsConfig {
++        listing_budget_fraction: Some(0.002),
++        ..Default::default()
++    })
 +}
 +
-+impl Default for NoticeTurns {
-+    fn default() -> Self {
-+        Self {
-+            mode: AppMode::Agent,
-+            half_full: false,
-+            disable_prune: false,
-+            isolated: false,
-+            toolless: false,
-+            first_call: "read",
-+            prompts: &["Read both notes."],
-+            history: Vec::new(),
-+        }
+ fn explicit_budget_index(root: &std::path::Path) -> String {
+     let registry = super::SkillRegistry::discover(root);
+-    let config = super::SkillListingConfig::default().with_explicit_budget(0.002);
++    let config = explicit_budget_config();
+     super::render_skills_block_with_configured_root(
+         &registry,
+         "en",
+@@ -848,6 +854,7 @@ fn default_budget_keeps_a_description_for_every_skill() {
+     assert_eq!(rows.len(), 65, "{rendered}");
+     for row in rows {
+         let (_, description) = row.split_once(": ").expect(row);
++        let (description, _) = description.rsplit_once(" (file: ").expect(row);
+         assert!(
+             description.chars().count() >= super::MIN_SHORTENED_DESCRIPTION_CHARS - 1,
+             "{row}"
+@@ -1025,27 +1032,42 @@ fn render_skills_block_holds_budget_with_five_digit_omission_counts() {
+         registry.warnings.push(format!("warning {i:05}"));
      }
-+}
-+
-+struct NoticeRun {
-+    requests: Vec<MessageRequest>,
-+    history: Vec<Message>,
-+    catalog: Vec<String>,
-+}
-+
-+fn notice_config(options: &NoticeTurns) -> Config {
-+    let _ = rustls::crypto::ring::default_provider().install_default();
-     let mut config = Config::default();
-     config.provider = Some("deepseek".to_string());
-     let mut providers = ProvidersConfig::default();
--    providers.deepseek.context_window = Some(WINDOW);
-+    providers.deepseek.api_key = Some("sk-test-harness-notices".to_string());
-+    providers.deepseek.context_window = Some(128_000);
-     config.providers = Some(providers);
--    if !overrides.is_empty() {
-+    config.runtime_chat_isolated = options.isolated;
-+    if options.disable_prune {
-         config.tools = Some(
--            serde_json::from_value(json!({
--                "overrides": overrides
--                    .iter()
--                    .map(|name| ((*name).to_string(), json!({"type": "disabled"})))
--                    .collect::<serde_json::Map<_, _>>(),
--            }))
--            .unwrap(),
-+            serde_json::from_value(json!({"overrides": {"prune_context": {"type": "disabled"}}}))
-+                .unwrap(),
-         );
-     }
--    let read = |n: usize| {
--        canned::tool_call_turn(
--            &format!("read-{n}"),
--            "read",
--            &json!({"path": format!("note-{n}.md")}).to_string(),
--        )
--    };
--    let mock = std::sync::Arc::new(MockLlmClient::new(vec![
--        read(0),
--        read(1),
--    
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop.rs` (modified, +4/-3)
-```diff
-@@ -65,7 +65,6 @@ struct TurnLoopProgress {
-     stream_open_timeout_retry_budget: StreamRetryBudget,
-     stream_unknown_outcome_retry_budget: StreamRetryBudget,
-     image_omission_notified: bool,
--    rate_limit_noticed: bool,
-     child_request_retries: crate::tools::subagent::engine::ChildRequestRetries,
- }
  
-@@ -2039,7 +2038,6 @@ impl Engine {
-         // The user hears about images the route cannot see once per turn,
-         // not once per step and not for images replayed from history.
-         let image_omission_notified = false;
--        let rate_limit_noticed = false;
+-    let rendered =
+-        super::render_skills_block(&registry, "en", tmpdir.path()).expect("skill context");
+-    let omitted_skills = rendered
+-        .lines()
+-        .find(|line| line.contains("additional skills omitted"))
+-        .and_then(|line| line.split_whitespace().nth(2))
+-        .and_then(|count| count.parse::<usize>().ok())
+-        .expect("skill omission count");
+-    let omitted_warnings = rendered
+-        .lines()
+-        .find(|line| line.contains("additional warnings omitted"))
+-        .and_then(|line| line.split_whitespace().nth(2))
+-        .and_then(|count| count.parse::<usize>().ok())
+-        .expect("warning omission count");
++    for (config, budget) in [
++        (explicit_budget_config(), super::MIN_AVAILABLE_SKILLS_CHARS),
++        (
++            super::SkillListingConfig::default(),
++            super::MAX_AVAILABLE_SKILLS_CHARS_CEILING,
++        ),
++    ] {
++        let rendered = super::render_skills_block_with_configured_root(
++            &registry,
++            "en",
++            tmpdir.path(),
++            None,
++            config,
++            config.budget_chars(None),
++        )
++        .expect("skill context");
++        let omitted_skills = rendered
++            .lines()
++            .find(|line| line.contains("additional skills omitted"))
++            .and_then(|line| line.split_whitespace().nth(2))
++            .and_then(|count| count.parse::<usize>().ok())
++            .expect("skill omission count");
++        let omitted_warnings = rendered
++            .lines()
++            .find(|line| line.contains("additional warnings omitted"))
++            .and_then(|line| line.split_whitespace().nth(2))
++            .and_then(|count| count.parse::<usize>().ok())
++            .expect("warning omission count");
  
-         let mut progress = TurnLoopProgress {
-             prune_anchor: turn.unanswered_user_message.clone(),
-@@ -2066,7 +2064,6 @@ impl Engine {
-             stream_open_timeout_retry_budget,
-             stream_unknown_outcome_retry_budget,
-             image_omission_notified,
--            rate_limit_noticed,
-             child_request_retries: Default::default(),
-         };
- 
-@@ -2420,6 +2417,10 @@ impl Engine {
-             if blocked_error.is_none() && tool_policy.denies_call(&tool_name, &tool_input) {
-                 blocked_error = Some(if McpPool::is_mcp_tool(&tool_name) {
-                     ToolError::not_available(format!("Unknown MCP tool name: {tool_name}"))
-+                } else if tool_name == PRUNE_CONTEXT_NAME && self.prune_context_turned_off() {
-+                    ToolError::permission_denied(
-+                        "Tool 'prune_context' is turned off in [tools.overrides]",
-+                    )
-                 } else {
-                     ToolError::permission_denied(format!(
-                         "Tool '{tool_name}' is in the disallowed-tools list"
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop/preparation.rs` (modified, +63/-96)
-```diff
-@@ -507,16 +507,16 @@ impl Engine {
-             )
-             .await;
-         }
--        self.record_harness_notices(
--            turn,
--            &mut progress.rate_limit_noticed,
--            estimated_input,
--            route_window_tokens,
--            !zero_tool_turn
-+        if !zero_tool_turn
-+            && !self.api_config.runtime_chat_isolated
-+            && turn.last_compaction_step != Some(turn.step)
-+        {
-+            let can_prune = progress.mode != AppMode::Plan
-                 && tool_policy.allows_tool(codewhale_tools::names::PRUNE_CONTEXT_NAME)
--                && self.root_session_can_prune(Some(&tool_policy.registry)),
--        )
--        .await;
-+                && self.root_session_can_prune(Some(&tool_policy.registry));
-+            self.record_harness_notices(estimated_input, route_window_tokens, can_prune)
-+                .await;
-+        }
- 
-         // Three-zone prefix contract (#2264): freeze baseline on first
-         // turn, verify against it on subsequent turns. Operates alongside
-@@ -992,23 +992,16 @@ impl Engine {
- 
-     async fn record_harness_notices(
-         &mut self,
--        turn: &TurnContext,
--        rate_limit_noticed: &mut bool,
-         estimated_input: usize,
-         window_tokens: Option<u64>,
--        prune_eligible: bool,
-+        can_prune: bool,
-     ) {
--        if turn.last_compaction_step == Some(turn.step) || harness_notices_disabled() {
-+        if harness_notices_disabled() {
-             return;
-         }
--        let pressure = codewhale_runtime::retry_status::recent_rate_limit_pressure();
--        let pressure_started = pressure.is_some() && !*rate_limit_noticed;
--        *rate_limit_noticed = pressure.is_some();
-         let mut notices = Vec::new();
--        if let Some((hits, backoff)) = pressure.filter(|_| pressure_started) {
--            notices.push(rate_limit_notice(hits, backoff));
--        }
--        if prune_eligible
-+        notices.extend(self.take_rate_limit_notice());
-+        if can_prune
-             && let Some(notice) = high_context_notice(estimated_input as u64, window_tokens)
-             && !self
-                 .session
-@@ -1025,6 +1018,38 @@ impl Engine {
-             .await;
-         }
-     }
-+
-+    fn take_rate_limit_notice(&mut self) -> Option<String> {
-+        let scope = self.codewhale_client.as_ref()?.rate_limit_scope();
-+        let pressure = codewhale_runtime::retry_status::rate_limit_pressure(&scope);
-+        let prefix = crate::runtime_handoff::rate_limit_notice_prefix(
-+            scope
-+                .rsplit_once('@')
-+                .map_or(scope.as_str(), |(route, _)| route),
+-    assert!(omitted_skills > 9_999, "fixture must exercise five digits");
+-    assert!(
+-        omitted_warnings > 9_999,
+-        "fixture must exercise five digits"
+-    );
+-    assert!(rendered.chars().count() <= super::MAX_AVAILABLE_SKILLS_CHARS);
++        assert!(omitted_skills > 9_999, "fixture must exercise five digits");
++        assert!(
++            omitted_warnings > 9_999,
++            "fixture must exercise five digits"
 +        );
-+        let same_session = self
-+            .session
-+            .rate_limit_bursts_noticed
-+            .as_ref()
-+            .is_some_and(|(session, _)| *session == self.session.id);
-+        if !same_session {
-+            let mut bursts = std::collections::HashMap::new();
-+            if let Some(pressure) = pressure
-+                && self
-+                    .session
-+                    .messages
-+                    .iter()
-+                    .any(|message| crate::runtime_handoff::is_harness_notice(message, &prefix))
-+            {
-+                bursts.insert(scope.clone(), pressure.since);
-+            }
-+            self.session.rate_limit_bursts_noticed = Some((self.session.id.clone(), bursts));
-+        }
-+        let pressure = pressure?;
-+        let (_, bursts) = self.session.rate_limit_bursts_noticed.as_mut()?;
-+        (bursts.insert(scope, pressure.since) != Some(pressure.since))
-+            .then(|| rate_limit_notice(&prefix, pressure.hits, pressure.expires_in))
++        assert!(rendered.chars().count() <= budget, "{budget}");
 +    }
  }
  
- const HIGH_CONTEXT_NOTICE_PERCENT: u64 = 50;
-@@ -1040,20 +1065,25 @@ fn harness_notices_disabled() -> bool {
-     std::env::var("CODEWHALE_HARNESS_METER").is_ok_and(|raw| is_disabled_env_value(&raw))
+ #[test]
+@@ -3453,7 +3475,7 @@ fn tier3_names_only_preserves_skill_paths_when_budget_allows() {
+         "en",
+         tmpdir.path(),
+         None,
+-        super::SkillListingConfig::default(),
++        explicit_budget_config(),
+         3_000,
+     )
+     .expect("skill context");
+```
+
+**File**: `docs/CONFIGURATION.md` (modified, +1/-1)
+```diff
+@@ -3035,7 +3035,7 @@ deferred follow-up.
+ - `[skills.bundled].install` (`"auto"` default, `"all"`, `"none"`): controls bundle writes independently of discovery. `auto` keeps deletion-as-opt-out and disables installation when `skills_dir` is set. `all` repairs enabled missing skills into `$CODEWHALE_HOME/skills/.system` (normally `~/.codewhale/skills/.system`) even with a discovery override. `none` writes nothing and leaves the marker untouched. Modified and managed bodies are preserved in every mode. The six starters share one content fingerprint.
+ - `[skills.bundled].selected` / `disabled` / `explicit_only` (arrays of names, default `[]`): selection limits installation and discovery; empty selects the whole bundle. Disabled wins and reveals lower-root copies. Explicit-only retains user invocation while removing the shipped copy from the model index and model loading. Aliases share canonical policy. These settings affect recognized global bundle copies only and never delete files. Profile fields merge separately; `[]` clears an inherited list. `doctor` warns about unknown/ignored entries and `/skills inspect` reports per-path reasons. See [bundled skills](SKILLS.md#bundled-skills).
+ - `[skills].listing_max_description_chars` (integer, default `120`, range `1..=40000`): description cap for the once-per-session `<codewhale:runtime_event kind="skills_context">` catalog (and `/context` / `doctor --context-json` preview), the description warning in `/skills inspect`, and the descriptions in the `load_skill` list. Unknown `[skills]` keys are rejected.
+-- `[skills].listing_budget_fraction` (finite number, default `0.002`, greater than `0` and at most `1`): share of the route window for the bounded 3-tier `<codewhale:runtime_event kind="skills_context">` listing, estimated at four characters per token and clamped to `2400..=40000` characters. Installed skills (trusted project roots, `~/.codewhale/skills`, enabled plugins with descriptions, and compatible roots excluding Cursor/Claude vendor defaults under `/.cursor/` and `/.claude/`) are surfaced once per parent session in that history message — keeping the static system prompt cache-stable and re-injecting automatically after `/compact` — while sub-agents continue loading skills on demand through [`load_skill`](SKILLS.md#config-knobs). Explicit profile fields override inherited values independently.
++- `[skills].listing_budget_fraction` (finite number, default `0.002`, greater than `0` and at most `1`): share of the route window for the bounded 3-tier `<codewhale:runtime_event kind="skills_context">` listing, estimated at four characters per token and clamped to `2400..=40000` characters. When the key is unset, the listing grows past that share, up to 40,000 characters, until every skill keeps at least 40 characters of its description (or all of a shorter one); a value you set, including `0.002`, is applied exactly. Installed skills (trusted project roots, `~/.codewhale/skills`, enabled plugins with descriptions, and compatible roots excluding Cursor/Claude vendor defaults under `/.cursor/` and `/.claude/`) are surfaced once per parent session in that history message — keeping the static system prompt cache-stable and re-injecting automatically after `/compact` — while sub-agents continue loading skills on demand through [`load_skill`](SKILLS.md#config-knobs). Explicit profile fields override inherited values independently.
+ - `[skills].always_load` (array of skill names, default `[]`): preloads the full body of each named skill into the session's `skills_context` message at session start (mirroring `[tools] always_load`). An unavailable or model-ineligible skill produces a status warning and the turn continues. A user-owned override keeps its own invocation policy. Preloaded bodies are capped at 64 KiB per skill and 128 KiB total, with a warning on truncation.
+ - Skill manifests may declare named tool and MCP dependencies in `agents/openai.yaml`. Explicit user mentions can activate enabled lazy servers already approved in MCP configuration, subject to the turn’s tool restrictions.
+ - `[skills].scan_codewhale_only` (bool, default `false`): when `true`, session
+```
+
+**File**: `docs/SKILLS.md` (modified, +2/-2)
+```diff
+@@ -364,7 +364,7 @@ Installed skills from trusted project roots, `~/.codewhale/skills`, enabled plug
+ 
+ Bundled policy governs installed copies only: discovery applies `disabled` and `selected` to a shipped copy, identified by its path and a byte-for-byte body match, so a skill you wrote yourself survives them. `always_load` sees the result rather than re-deciding it — a name the registry carries is preloaded as-is, and only a name the registry does not carry is reported against the bundled list that excludes it. Naming your own skill in both `always_load` and `disabled` is therefore not a configuration error; the entry loads. Preloaded bodies are capped at 64 KiB per skill and 128 KiB total with a warning if truncated.
+ 
+-For a large catalog, tune both settings together. Raising only the description cap can still leave too little room for the full list. For example, a cap of `400` and a fraction of `0.05` allow up to 25,600 characters for the whole index on a 128,000-token route. Check the result with `codewhale doctor --context-json`. When the full list exceeds its budget, the renderer reserves up to 40 characters per description before sharing the remaining space. If even those previews cannot fit, it lists names. Automatic compaction retains the latest catalog or its withdrawal.
++For a large catalog, tune both settings together. Raising only the description cap can still leave too little room for the full list. For example, a cap of `400` and a fraction of `0.05` allow up to 25,600 characters for the whole index on a 128,000-token route. Check the result with `codewhale doctor --context-json`. When the full list exceeds its budget, the renderer reserves up to 40 characters per description before sharing the remaining space. If `listing_budget_fraction` is unset, the budget first grows, up to 40,000 characters, until those previews fit; a fraction you set, including `0.002`, is applied exactly. If even those previews cannot fit, it lists names. Automatic compaction retains the latest catalog or its withdrawal.
+ 
+ The preview favors trigger clauses (`Use when:` and localized markers such as `Триггеры:` or `触发条件：`) and shortens descriptions before falling back to names; the names-only tier keeps a skill's path when it fits. When descriptions are shortened, the context report includes a count in the preview detail. Descriptions exceeding the configured cap without a recognized trigger produce a load warning. `/skills inspect` shows a localized note with the same effective cap.
+ 
+@@ -386,7 +386,7 @@ skills_dir = "/path/to/skills"
+ # Owned Codewhale roots and an explicit skills_dir override still apply.
+ scan_codewhale_only = false
+ listing_max_description_chars = 120
+-listing_budget_fraction = 0.002
++# listing_budget_fraction = 0.002
+ always_load = []
+ 
+ # Optional registry / install size overrides used by --remote, sync, and install.
+```
+
+---
+
+### Incident Patch 2: `871b9ef0` (2026-12-19)
+**Commit Message**: fix(custom-models): address review findings on output window sharing, host exclusions, and codex cap
+
+1. Trigger `shares_context_window` when `output_declared` is true even if
+   `context_tokens` is `None` (and `output_tokens > window / 2`), preventing
+   output-only `[[custom_models]].limit.output = 128000` declarations from
+   reserving the full fallback window and collapsing `input_budget_ceiling` to
+   1,024 tokens. Reservation stays `(window / 4).clamp(1, 65_536)` and
+   `request_output_cap_for_input` shrinks cleanly to fit remaining room.
+   Added regression assertions for `Custom` (128K fallback) and `Ollama` (8K
+   fallback) with `context_tokens: None, output_tokens: Some(128_000),
+   output_declared: true`.
+
+2. Exclude official first-party `api.openai.com`, `api.x.ai`,
+   `api.{,eu.,us.}mistral.ai`, and DashScope/Model Studio `compatible-mode/v1`
+   and `coding-intl.dashscope.aliyuncs.com/v1` hosts in
+   `is_observed_reasoning_excluded_host` regardless of `ProviderKind` (covering
+   `ProviderKind::Custom` and `*Anthropic` routes on those endpoints). Added
+   regression assertions in `observed_reasoning_content_replays_on_custom_and_compat_routes_without_placeholders`.
+
+3. 
+
+**File**: `crates/engine/src/client/chat.rs` (modified, +44/-16)
+```diff
+@@ -4152,22 +4152,6 @@ fn should_replay_reasoning_content_for_provider(
+     should_replay_reasoning_content_for_provider_on_route(provider, "", model, effort)
  }
  
--fn rate_limit_notice(hits: u32, backoff: Option<Duration>) -> String {
-+fn rate_limit_notice(prefix: &str, hits: u32, expires_in: Duration) -> String {
-     let hit_label = if hits == 1 { "429" } else { "429s" };
--    let backoff = backoff.map_or_else(String::new, |delay| {
--        format!(", {}s backoff", delay.as_secs().max(1))
--    });
--    format!("Provider rate limits: {hits} recent {hit_label}{backoff}. Throttle parallel spawns.")
-+    let seconds = expires_in.as_secs().max(1);
-+    let lifetime = if seconds < 120 {
-+        format!("{seconds} seconds")
-+    } else {
-+        format!("{} minutes", seconds.div_ceil(60))
+-/// Route-aware reasoning replay policy.
+-///
+-/// Keep the bare K3 identifier out of the global model catalog: direct
+-/// Moonshot and arbitrary OpenAI-compatible routes can also expose a `k3`
+-/// model name, but only Kimi Code's exact membership-plan endpoint has this
+-/// replay contract.
+-///
+-/// The K3.1 family spellings inherit the K3 replay contract verbatim through
+-/// their own arm below — always-reasoning, so like bare K3 the arm precedes
+-/// the effort check. All four spellings replay on both vendor routes (the
+-/// membership and direct-platform endpoints, including the overseas
+-/// `api.kimi.ai` alias); models-overview documents the K3-series constraints
+-/// as shared with `kimi-k3`, and the API answers HTTP 400 — "thinking is
+-/// enabled but reasoning_content is missing in assistant tool call message" —
+-/// when a later tool turn's assistant message lost the field
+-/// (<https://www.kimi.com/code/docs/kimi-code/error-reference.html>).
+ #[derive(Clone, Copy, PartialEq, Eq)]
+ enum ReasoningReplayMode {
+     None,
+@@ -4185,6 +4169,33 @@ impl ReasoningReplayMode {
+     }
+ }
+ 
++fn is_observed_reasoning_excluded_host(base_url: &str) -> bool {
++    let trimmed = base_url.trim().trim_end_matches('/').to_ascii_lowercase();
++    let Some(rest) = trimmed.strip_prefix("https://") else {
++        return false;
 +    };
-+    format!(
-+        "{prefix}{hits} recent {hit_label}. For about the next {lifetime}, hold new parallel spawns on this provider. After that this notice has expired; ignore it."
-+    )
++    let rest = rest
++        .split(['?', '#'])
++        .next()
++        .unwrap_or(rest)
++        .trim_end_matches('/');
++    let (host, path) = rest.split_once('/').unwrap_or((rest, ""));
++    let host = host.strip_suffix(":443").unwrap_or(host);
++    matches!(
++        host,
++        "api.openai.com"
++            | "api.x.ai"
++            | "api.mistral.ai"
++            | "api.eu.mistral.ai"
++            | "api.us.mistral.ai"
++    ) || (host.ends_with(".maas.aliyuncs.com") && path == "compatible-mode/v1")
++        || (host == "coding-intl.dashscope.aliyuncs.com" && path == "v1")
++        || (matches!(
++            host,
++            "dashscope.aliyuncs.com" | "dashscope-intl.aliyuncs.com"
++        ) && path == "compatible-mode/v1")
++}
++
+ fn reasoning_replay_mode_for_route(
+     provider: ProviderKind,
+     base_url: &str,
+@@ -4196,6 +4207,7 @@ fn reasoning_replay_mode_for_route(
+     }
+     if !effort_explicitly_disables_thinking(effort)
+         && !is_exact_modelstudio_chat_route(provider, base_url)
++        && !is_observed_reasoning_excluded_host(base_url)
+         && !matches!(
+             provider,
+             ProviderKind::Openai
+@@ -4209,6 +4221,22 @@ fn reasoning_replay_mode_for_route(
+     ReasoningReplayMode::None
  }
  
- fn high_context_notice(estimated_input: u64, window_tokens: Option<u64>) -> Option<String> {
-     let window = window_tokens.filter(|&window| window > 0)?;
-     let percent = (estimated_input.saturating_mul(100) / window).min(100);
-     (percent >= HIGH_CONTEXT_NOTICE_PERCENT).t
++/// Route-aware reasoning replay policy.
++///
++/// Keep the bare K3 identifier out of the global model catalog: direct
++/// Moonshot and arbitrary OpenAI-compatible routes can also expose a `k3`
++/// model name, but only Kimi Code's exact membership-plan endpoint has this
++/// replay contract.
++///
++/// The K3.1 family spellings inherit the K3 replay contract verbatim through
++/// their own arm below — always-reasoning, so like bare K3 the arm precedes
++/// the effort check. All four spellings replay on both vendor routes (the
++/// membership and direct-platform endpoints, including the overseas
++/// `api.kimi.ai` alias); models-overview documents the K3-series constraints
++/// as shared with `kimi-k3`, and the API answers HTTP 400 — "thinking is
++/// enabled but reasoning_content is missing in assistant tool call message" —
++/// when a later tool turn's assistant message lost the field
++/// (<https://www.kimi.com/code/docs/kimi-code/error-reference.html>).
+ fn should_replay_reasoning_content_for_provider_on_route(
+     provider: ProviderKind,
+     base_url: &str,
 ```
 
-**File**: `crates/engine/src/core/session.rs` (modified, +5/-0)
+**File**: `crates/engine/src/client/test_cases_04.rs` (modified, +36/-0)
 ```diff
-@@ -479,6 +479,10 @@ pub struct Session {
-     /// boundaries so the next send can compact on last-turn pressure
-     /// (#5577). Cleared when history is rewritten (compaction, restore).
-     pub latest_parent_input_tokens: Option<u32>,
-+    pub rate_limit_bursts_noticed: Option<(
-+        String,
-+        std::collections::HashMap<String, std::time::Instant>,
-+    )>,
- 
-     pub last_request_tools: Option<Vec<codewhale_models::Tool>>,
- 
-@@ -556,6 +560,7 @@ impl Session {
-             tool_activation_cache: ToolActivationCache::default(),
-             messages_revision: 0,
-             latest_parent_input_tokens: None,
-+            rate_limit_bursts_noticed: None,
-             last_request_tools: None,
-             agent_preset: None,
+@@ -951,6 +951,42 @@
+             );
          }
+ 
++        for (provider, base_url) in [
++            (ProviderKind::Custom, "https://api.openai.com/v1"),
++            (ProviderKind::Custom, "https://api.x.ai/v1"),
++            (ProviderKind::Custom, "https://api.mistral.ai/v1"),
++            (
++                ProviderKind::Custom,
++                "https://dashscope.aliyuncs.com/compatible-mode/v1",
++            ),
++            (
++                ProviderKind::Custom,
++                "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
++            ),
++            (
++                ProviderKind::Custom,
++                "https://coding-intl.dashscope.aliyuncs.com/v1",
++            ),
++            (
++                ProviderKind::Custom,
++                "https://workspace-123.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
++            ),
++            (
++                ProviderKind::ModelstudioTokenPlanAnthropic,
++                "https://dashscope.aliyuncs.com/compatible-mode/v1",
++            ),
++        ] {
++            let stripped = super::chat::build_chat_messages_for_request_and_provider_and_route(
++                &with_thinking,
++                provider,
++                base_url,
++            );
++            assert!(
++                find_assistant(&stripped).get("reasoning_content").is_none(),
++                "{provider:?} {base_url}"
++            );
++        }
++
+         let mut deepseek_on_custom = without_thinking.clone();
+         deepseek_on_custom.model = "deepseek-v4-flash".to_string();
+         let placeholder = super::chat::build_chat_messages_for_request_and_provider_and_route(
 ```
 
-**File**: `crates/engine/src/runtime_handoff.rs` (modified, +10/-2)
+**File**: `crates/engine/src/route_budget.rs` (modified, +56/-3)
 ```diff
-@@ -212,6 +212,10 @@ const HARNESS_NOTICE_EVENT_PREFIX: &str = concat!(
- );
- pub const HIGH_CONTEXT_NOTICE_PREFIX: &str = "Context is ";
+@@ -407,7 +407,8 @@ fn effective_max_output_tokens_for_route_with_cap(
+     // yields to the window-relative reservation.
+     // Explicit requests and documented ceilings retain their existing rules.
+     let explicit_override = explicit_max_output_tokens_override();
+-    let declared_route_override = route_limits.is_some_and(|limits| limits.output_declared);
++    let declared_route_override = provider != ProviderKind::OpenaiCodex
++        && route_limits.is_some_and(|limits| limits.output_declared);
+     let model_only_cap = if let Some(tokens) = explicit_override {
+         tokens
+     } else if let Some(route_cap) = route_cap.filter(|_| declared_route_override) {
+@@ -565,9 +566,11 @@ pub fn route_output_reservation_with_window(
+ }
  
-+pub fn rate_limit_notice_prefix(provider: &str) -> String {
-+    format!("Rate limits on {}: ", sanitize_mcp_server_name(provider))
-+}
+ fn shares_context_window(route_limits: Option<RouteLimits>, window: u32) -> bool {
+-    route_limits
++    let window_known = route_limits
+         .and_then(|limits| limits.context_tokens)
+-        .is_some_and(|tokens| (1..=u64::from(u32::MAX)).contains(&tokens))
++        .is_some_and(|tokens| (1..=u64::from(u32::MAX)).contains(&tokens));
++    let output_declared = route_limits.is_some_and(|limits| limits.output_declared);
++    (window_known || output_declared)
+         && explicit_max_output_tokens_override().is_none()
+         && route_output_limit_tokens(route_limits).is_some_and(|cap| cap > window / 2)
+ }
+@@ -1554,6 +1557,56 @@ mod tests {
+             ),
+             32_000
+         );
++        drop(_env_lower);
 +
- pub fn harness_notice_runtime_message(notice: &str) -> Message {
-     runtime_handoff_message_with_meta(
-         format!("{HARNESS_NOTICE_EVENT_PREFIX}{notice}\n</codewhale:runtime_event>"),
-@@ -220,13 +224,17 @@ pub fn harness_notice_runtime_message(notice: &str) -> Message {
- }
- 
- pub fn is_high_context_notice(message: &Message) -> bool {
-+    is_harness_notice(message, HIGH_CONTEXT_NOTICE_PREFIX)
-+}
-+
-+pub fn is_harness_notice(message: &Message, prefix: &str) -> bool {
-     message.role == Role::User
-         && matches!(
-             message.content.first(),
-             Some(ContentBlock::Text { text, .. })
-                 if text
-                     .strip_prefix(HARNESS_NOTICE_EVENT_PREFIX)
--                    .is_some_and(|notice| notice.starts_with(HIGH_CONTEXT_NOTICE_PREFIX))
-+                    .is_some_and(|notice| notice.starts_with(prefix))
-         )
-         && codewhale_models::turn_classify::is_runtime_owned_user_message(message)
- }
-@@ -324,7 +332,7 @@ fn fleet_coordination_event_body(enabled: bool) -> &'static str {
-             "`action=\"status\"`/`action=\"peek\"`/`action=\"message\"`/`action=\"followup\"`/`action=\"claim\"`/`action=\"release\"`/`action=\"interrupt\"`/`action=\"cancel\"`). ",
-             "Check `action=\"read_board\"` (`include_status: true`) or `action=\"status\"` before starting more workers and never spawn duplicate or overlapping ",
-             "workers for the same scope; steer or wait on existing workers instead. ",
--            "When `[harness]` reports provider rate limits (`429`), throttle new parallel spawns, wait for in-flight workers to settle, or use `switch_model`. ",
-+            "While a `[harness]` notice of provider rate limits (`429`) is current, hold new parallel spawns on that provider, wait for in-flight workers to settle, or use `switch_model`; once the time it states has passed, ignore it. ",
-             "Include relevant context in worker briefs, collect real verification evidence before posting a final `[done]` summary on the board and synthesizing one clear answer here. ",
-             "Joining Fleet mode grants no new filesystem, provider, or tool permissions; report unavailable capabilities or missing evidence plainly.",
-         )
-```
-
-**File**: `crates/runtime/src/retry_status.rs` (modified, +75/-33)
-```diff
-@@ -40,7 +40,8 @@ use std::time::{Duration, Instant};
- #[derive(Default)]
- struct RateLimitState {
-     pauses: HashMap<String, (Instant, Duration)>,
--    recent_hits: Vec<Instant>,
-+    recent_hits: Vec<(String, Instant)>,
-+    pressure_since: HashMap<String, Instant>,
- }
- 
- const RATE_LIMIT_PRESSURE_WINDOW: Duration = Duration::from_secs(60);
-@@ -187,6 +188,10 @@ pub fn note_rate_limit(scope: &str, delay: Duration) {
-     let delay = delay.min(MAX_PROVIDER_PAUSE);
-     with_rate_limit(|state| {
-         let now = Instant::now();
-+        let mut since = std::mem::take(&mut state.pressure_since);
-+        since.retain(|scope, _| state.pressure(scope, now).is_some());
-+        since.entry(scope.to_string()).or_insert(now);
-+        state.pressure_since = since;
-         state.pauses.retain(|_, (observed, delay)| {
-             !delay
-                 .saturating_sub(now.saturating_duration_since(*observed))
-@@ -205,8 +210,8 @@ pub fn note_rate_limit(scope: &str, delay: Duration) {
-         }
-         state
-             .recent_hits
--            .retain(|ts| now.saturating_duration_since(*ts) <= RATE_LIMIT_PRESSURE_WINDOW);
--        state.recent_hits.push(now);
-+            .retain(|(_, at)| now.saturating_duration_since(*at) < RATE_LIMIT_PRESSURE_WINDOW);
-+        state.recent_hits.push((scope.to_string(), now));
-         if state.recent_hits.len() > MAX_RECENT_RATE_LIMIT_HITS {
-             let excess = state.recent_hits.len() - MAX_RECENT_RATE_LIMIT_HITS;
-             state.recent_hits.drain(0..excess);
-@@ -230,30 +235,42 @@ pub fn rate_limit_remaining(scope: &str) -> Option<Duration> {
-     })
- }
- 
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub struct RateLimitPressure {
-+    pub hits: u32,
-+    pub since: Instant,
-+    pub expires_in: Duration,
-+}
-+
-+impl RateLimitState {
-+    fn pressure(&self, scope: &str, now: Instant) -> Option<RateLimitPressure> {
-+        let ages = || {
-+            self.recent_hits
-+                .iter()
-+                .filter(|(hit_scope, _)| hit_scope == scope)
-+                .map(|(_, at)| now.saturating_duration_since(*at))
-+                .filter(|age| *age < RATE_LIMIT_PRESSURE_WINDOW)
++        let output_only = RouteLimits {
++            context_tokens: None,
++            output_tokens: Some(128_000),
++            output_declared: true,
++            ..RouteLimits::default()
 +        };
-+        let window_left = ages()
-+            .min()
-+            .map(|age| RATE_LIMIT_PRESSURE_WINDOW.saturating_sub(age));
-+        let pause_left = self
-+            .pauses
-+            .get(scope)
-+            .map(|(observed, delay)| delay.saturating_sub(now.saturating_duration_since(*observed)))
-+            .filter(|left| !left.is_zero());
-+        Some(RateLimitPressure {
-+            hits: u32::try_from(ages().count()).unwrap_or(u32::MAX).max(1),
-+            since: self.pressure_since.get(scope).copied().unwrap_or(now),
-+            expires_in: window_left.max(pause_left)?,
-+        })
-+    }
-+}
++        let custom_reservation =
++            route_output_reservation(ProviderKind::Custom, model, Some(output_only));
++        let custom_budget = route_context_budget(ProviderKind::Custom, model, Some(output_only), 0)
++            .expect("output-only custom route budget");
++        assert_eq!(custom_reservation, 32_000);
++        assert!(custom_budget.input_budget_ceiling > 1_024);
++        assert_eq!(
++            request_output_cap_for_input(
++                ProviderKind::Custom,
++                model,
++                Some(output_only),
++                125_952,
++                80_000
++            ),
++            Some(46_976)
++        );
 +
- #[must_use]
--pub fn recent_rate_limit_pressure() -> Option<(u32, Option<Duration>)> {
-+pub fn rate_limit_pressure(scope: &str) -> Option<RateLimitPressure> {
-     let now = Instant::now();
--    with_rate_limit(|state| {
--        state
--            .recent_hits
--            .retain(|ts| now.saturating_duration_since(*ts) <= RATE_LIMIT_PRESSURE_WINDOW);
--        let mut max_remaining: Option<Duration> = None;
--        state.pauses.retain(|_, (observed, delay)| {
--            let remaining = delay.saturating_sub(now.saturating_duration_since(*observed));
--            if remaining.is_zero() {
--                false
--            } else {
--                max_remaining = Some(max_remaining.map_or(remaining, |cur| cur.max(remaining)));
--                true
--            }
--        });
--        let count = u32::try_from(state.recent_hits.len()).unwrap_or(u32::MAX);
--        if count == 0 && max_remaining.is_none() {
--            None
--        } else {
--            Some((count.max(1), max_remaining))
--        }
--    })
-+    with_rate_limit(|state| state.pressure(scope, now))
- }
- 
- /// Mark an in-flight retry. `attempt` is the number of the *upcoming*
-@@ -297,6 +314,7 @@ pub fn clear_rate_limit() {
-     with_rate_limit(|state| {
-         state.pauses.clear();
-         state.recent_hits.clear();
-+        state.pressure_since.clear();
-     });
- }
- 
-@@ -413,16 +431,40 @@ mod tests {
++        let ollama_reservation =
++            route_output_reservation(ProviderKind::Ollama, model, Some(output_only));
++        let ollama_budget = route_context_budget(ProviderKind::Ollama, model, Some(output_only), 0)
++            .expect("output-only ollama route budget");
++        assert_eq!(ollama_reservation, 2_048);
++        assert!(ollama_budget.input_budget_ceiling > 1_024);
++
++        let codex_declared = RouteLimits {
++            context_tokens: Some(1_000_000),
++            output_tokens: Some(128_000),
++            output_declared: true,
++            ..RouteLimits::default()
++        };
++        assert_eq!(
++            effective_max_output_tokens_for_route(
++                ProviderKind::OpenaiCodex,
++                "gpt-5.5",
++                Some(codex_declared)
++            ),
++            CODEX_OAUTH_MAX_OUTPUT_TOKENS
++        );
++        assert_eq!(
++            route_output_reservation(ProviderKind::OpenaiCodex, "gpt-5.5", Some(codex_declared)),
++            CODEX_OAUTH_MAX_OUTPUT_TOKENS
++        );
      }
  
      #[test]
--    fn recent_rate_limit_pressure_tracks_hits_and_clears() {
-+    fn rate_limit_pressure_is_per_provider_and_keeps_one_start_per_burst() {
-         let _g = setup();
--        assert_eq!(recent_rate_limit_pressure(), None);
-+        clear_rate_limit();
-+        assert_eq!(rate_limit_pressure("provider-a"), None);
-+        note_rate_limit("provider-a", Duration::from_secs(4));
-+        let first = rate_limit_pressure("provider-a").expect("pressure");
-+        assert_eq!(first.hits, 1);
-+        assert!(first.expires_in > Duration::from_secs(50));
-+        assert!(first.expires_in <= RATE_LIMIT_PRESSURE_WINDOW);
-+        assert_eq!(
-+            rate_limit_pressure("provider-b"),
-+            None,
-+            "another provider's 429 is not pressure here"
-+        );
-+
-+     
 ```
 
 ---
 
-### Incident Patch 2: `28129cd0` (2026-12-17)
-**Commit Message**: fix: search with the provider that permission was given for
+### Incident Patch 3: `687d2cdb` (2026-12-19)
+**Commit Message**: feat(tui): add workbar drag-to-dock grip and raise resize stretch ceilings
 
-A saved `[search] provider` with no `third_party` key permits third-party
-search. Sessions re-read that permission from config.toml before each search
-but kept the provider they had started with, so saving Bing could send the
-next query to Firecrawl: from a sub-agent while the search card's answer was
-still on its way, during a turn after `/config search.provider … --save`,
-and from every other Runtime thread, running or loaded later.
+Raise work_surface_top_height max from 16 to 40 (60% of terminal height,
+still bounded by rail_budget) and work_surface_side_width max from 80 to
+120 (60% of host width, preserving SIDE_RAIL_MIN_CHAT_WIDTH). Share the
+side-width constants from codewhale-runtime so settings, schema, and TUI
+stay aligned.
 
-- Permission and provider now come from one read and are stored together.
-  The request checks both, so a provider that no longer matches the
-  permission is refused.
-- A provider set for one session only still wins. The saved provider does
-  not replace, or grant permission past, CODEWHALE_SEARCH_PROVIDER, a
-  profile or a managed `[search]` table.
-- The session's unsaved answer and its hold are shared by sub-agents at
-  every depth. A grandchild asked its direct parent before, and missed a
-  hold or a decline when that parent was idle.
-- GET /v1/config reports the saved provider, and saving the built-in default
-  over another saved provider works again. It was refused as "already the
-  de
+Add a top-left dock grip handle (⠿ in Unicode, :: in ASCII-safe mode) on
+framed workbars >= 16 columns wide without shifting the resize divider
+or overlapping tab hitboxes. Dragging past a 2-cell threshold previews
+the target edge (Top/Bottom/Left/Right with narrow-terminal fallback)
+with a static contrast-safe outline; MouseUp commits and persists via
+Settings::transact, and Esc or clicking without dragging cancels.
 
-**File**: `changes/saved-search-provider.md` (added, +5/-0)
+Update stale doc comments in mod.rs/model.rs and keep grandfathered
+files within budget. Update dock_80x24 golden and ascii-safe border
+assertion for the new grip handle.
+
+Checks:
+- scripts/dev-test.sh crates/tui/src/tui/work_surface/mod.rs work_surface: 174 passed, 2 failed initially (dock_80x24 golden & ascii border col 1); both updated and re-run: 1/1 and 1/1 passed
+- scripts/dev-test.sh cr
+
+**File**: `changes/workbar-drag-dock-and-stretch.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+section: Fixed
-+issues: #7795
++section: Added
 +---
-+A web search provider you save, on the search card or with `/config search.provider … --save`, now applies to every running session and its sub-agents from their next search, and to sessions opened later. Before, a search could be allowed by that choice but still go to the previous provider. Sub-agents at any depth also follow the main session's current answer.
++
++- Drag the workbar's top-left grip handle (`⠿` / `::`) to dock it to the Top, Bottom, Left, or Right edge with a static edge preview, and stretch Bottom/Top bars up to 40 rows (60% of terminal height) and Left/Right rails up to 120 columns (60% of terminal width).
 ```
 
-**File**: `crates/app-server/src/runtime_api.rs` (modified, +9/-22)
+**File**: `crates/runtime/src/config_keys.rs` (modified, +2/-1)
 ```diff
-@@ -16421,7 +16421,9 @@ async fn get_config(
-         .map_err(ApiError::bad_request)?;
-     let default_model = deepseek_config.default_model();
-     let base_url = config.active_route_base_url().to_string();
--    let search_third_party = search_third_party_view(&config, state.config_path.as_deref());
-+    let search_third_party =
-+        config.live_search_third_party_resolution(state.config_path.as_deref());
-+    let search_provider = config.live_search_provider_resolution(state.config_path.as_deref());
- 
-     Ok(Json(GuiConfigResponse {
-         model,
-@@ -16465,12 +16467,8 @@ async fn get_config(
-             .unwrap_or_else(|| "workspace-write".to_string()),
-         strict_tool_mode: config.strict_tool_mode.unwrap_or(false),
-         memory_enabled: config.memory_enabled(),
--        search_provider: config.search_provider().as_str().to_string(),
--        search_provider_source: config
--            .search_provider_resolution()
--            .source
--            .as_str()
--            .to_string(),
-+        search_provider: search_provider.provider.as_str().to_string(),
-+        search_provider_source: search_provider.source.as_str().to_string(),
-         search_third_party: search_third_party.value.as_str().to_string(),
-         search_third_party_source: search_third_party.source.as_str().to_string(),
-         search_providers: config.search_provider_options(),
-@@ -16487,20 +16485,6 @@ async fn get_config(
-     }))
+@@ -482,7 +482,8 @@ mod tests {
+         assert_eq!(properties["max_input_history"]["type"], "integer");
+         assert_eq!(properties["max_input_history"]["minimum"], 0);
+         assert_eq!(properties["work_surface_top_height"]["minimum"], 5);
+-        assert_eq!(properties["work_surface_side_width"]["maximum"], 80);
++        assert_eq!(properties["work_surface_top_height"]["maximum"], 40);
++        assert_eq!(properties["work_surface_side_width"]["maximum"], 120);
+         assert_eq!(properties["auto_compact_threshold_percent"]["maximum"], 100);
+         assert!(!properties.contains_key("max_history"));
+         assert!(!properties.contains_key("provider"));
+```
+
+**File**: `crates/runtime/src/settings.rs` (modified, +3/-3)
+```diff
+@@ -26,9 +26,9 @@ use codewhale_config::settings_schema::DEFAULT_TUI_THEME;
+ /// keyboard state. Older releases accepted two rows, which left only one
+ /// content row and could hide every actionable item behind the goal title.
+ pub const WORK_SURFACE_TOP_HEIGHT_MIN: u16 = 5;
+-pub const WORK_SURFACE_TOP_HEIGHT_MAX: u16 = 16;
+-pub(crate) const WORK_SURFACE_SIDE_WIDTH_MIN: u16 = 26;
+-pub(crate) const WORK_SURFACE_SIDE_WIDTH_MAX: u16 = 80;
++pub const WORK_SURFACE_TOP_HEIGHT_MAX: u16 = 40;
++pub const WORK_SURFACE_SIDE_WIDTH_MIN: u16 = 26;
++pub const WORK_SURFACE_SIDE_WIDTH_MAX: u16 = 120;
+ pub(crate) const THINKING_PREVIEW_LINES_MAX: usize = 40;
+ pub(crate) const COMPACT_THRESHOLD_MIN: u8 = 10;
+ pub(crate) const COMPACT_THRESHOLD_MAX: u8 = 100;
+```
+
+**File**: `crates/runtime/src/settings/tests.rs` (modified, +6/-1)
+```diff
+@@ -497,8 +497,13 @@ fn work_surface_drag_sizes_round_trip_with_bounded_values() {
+     let restored: Settings = toml::from_str(&body).expect("restore settings");
+     assert_eq!(restored.work_surface_top_height, 9);
+     assert_eq!(restored.work_surface_side_width, 54);
+-    assert!(settings.set("work_surface_top_height", "17").is_err());
++    settings.set("work_surface_top_height", "40").unwrap();
++    settings.set("work_surface_side_width", "120").unwrap();
++    assert_eq!(settings.work_surface_top_height, 40);
++    assert_eq!(settings.work_surface_side_width, 120);
++    assert!(settings.set("work_surface_top_height", "41").is_err());
+     assert!(settings.set("work_surface_top_height", "4").is_err());
++    assert!(settings.set("work_surface_side_width", "121").is_err());
+     assert!(settings.set("work_surface_side_width", "25").is_err());
  }
  
--fn search_third_party_view(
--    config: &codewhale_runtime::config::Config,
--    config_path: Option<&std::path::Path>,
--) -> codewhale_runtime::config::SearchThirdPartyResolution {
--    let persisted = codewhale_runtime::config_persistence::config_toml_path(config_path)
--        .ok()
--        .and_then(|path| codewhale_runtime::config::read_persisted_search_choice(&path).ok());
--    codewhale_runtime::config::SearchThirdPartyResolution::with_persisted(
--        persisted,
--        config.search.as_ref().and_then(|search| search.third_party),
--        config.search_consent_implied(),
--    )
--}
--
- fn set_search_choice(
-     config_path: Option<&std::path::Path>,
-     key: &str,
-@@ -16916,7 +16900,10 @@ async fn set_config(
-                 // would flip the source to `config` and permanently block a
-                 // later Tavily key. A POST that differs from the resolved
-                 // provider is an explicit change and still persists.
--                let resolution = state.config.read().search_provider_resolution();
-+                let resolution = state
-+                    .config
-+                    .read()
-+                    .live_search_provider_resolution(config_path);
-                 let posted = codewhale_runtime::config::SearchProvider::parse(&normalized);
-                 if posted == Some(resolution.provider)
-                     && matches!(
 ```
 
-**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +7/-0)
+**File**: `crates/tui/src/tui/goldens/dock_80x24.txt` (modified, +1/-1)
 ```diff
-@@ -14507,6 +14507,13 @@ async fn search_third_party_config_round_trips_and_any_removes_the_pin() -> Resu
-     let body = get_config_json(&client, &addr).await;
-     assert_eq!(body["search_third_party"], "on", "{body}");
-     assert_eq!(body["search_third_party_source"], "implied", "{body}");
-+    assert_eq!(body["search_provider"], "bing", "{body}");
-+    assert_eq!(body["search_provider_source"], "config", "{body}");
-+    let (status, body) =
-+        post_set_config(&client, &addr, "search_provider", "firecrawl", true).await;
-+    assert_eq!(status, StatusCode::OK, "{body}");
-+    assert_eq!(body["persisted"], true, "{body}");
-+    assert!(fs::read_to_string(&config_file)?.contains("provider = \"firecrawl\""));
- 
-     let (status, body) = post_set_config(&client, &addr, "search_provider", "any", true).await;
-     assert_eq!(status, StatusCode::OK, "{body}");
+@@ -1,4 +1,4 @@
+-╭─ Tasks 3 ── Fleet 1 ── Terminal ── Context ── Git ── Cost ──────────────── × ╮
++╭⠿ ─ Tasks 3 ── Fleet 1 ── Terminal ── Context ── Git ── Cost ────────────── × ╮
+ │ To-do · 0/3 · 3 left                                                         │
+ │ 1 · ▸ work item 0                                                in progress │
+ │ 2 · ○ work item 1                                                    pending │
 ```
 
-**File**: `crates/engine/src/core/engine.rs` (modified, +1/-12)
+**File**: `crates/tui/src/tui/ui/frame.rs` (modified, +1/-0)
 ```diff
-@@ -1086,8 +1086,6 @@ pub fn project_history_for_restore(
- pub struct Engine {
-     rlm_host: Option<rlm_host::RlmHostState>,
-     third_party_search: crate::tools::web::consent::ThirdPartySearchPermit,
--    search_third_party_unsaved: Option<codewhale_runtime::config::SearchThirdParty>,
--    search_consent_held: std::sync::atomic::AtomicBool,
-     host_profile: EngineHostProfile,
-     owner_surface_attached: bool,
-     turn_run_origin: RunOrigin,
-@@ -2983,8 +2981,6 @@ impl Engine {
-         let engine = Engine {
-             rlm_host,
-             third_party_search: crate::tools::web::consent::ThirdPartySearchPermit::default(),
--            search_third_party_unsaved: None,
--            search_consent_held: std::sync::atomic::AtomicBool::new(false),
-             config,
-             api_config: api_config.clone(),
-             instruction_settings,
-@@ -5567,14 +5563,7 @@ impl Engine {
-                             tracing::info!(target: "advisor", "advisor watcher {state}");
-                         }
-                         Op::SetSearchProvider { provider } => {
--                            self.config.pin_search_provider(provider);
--                            self.config.search_consent_implied = true;
--                            self.third_party_search.choose(Some(
--                                crate::tools::web::consent::ChosenSearch {
--                                    provider,
--                                    native_off: self.config.search_native == Some(false),
--                                },
--                            ));
-+                            self.set_search_provider(provider);
-                         }
-                         Op::Shutdown => {
-                             break;
+@@ -2363,6 +2363,7 @@ pub(crate) fn render(f: &mut Frame, app: &mut App, _config: &Config) -> Option<(
+         app.effective_low_motion_for_status(),
+         &app.ui_theme,
+     );
++    crate::tui::work_surface::render_dock_preview(f, shell_area, app);
+     if !app.view_stack.is_empty() {
+         // The live transcript overlay snapshots the app's history + active
+         // cell on each render so streaming mutations propagate. Other views
 ```
 
-**File**: `crates/engine/src/core/engine/search_consent.rs` (modified, +104/-49)
+**File**: `crates/tui/src/tui/work_surface/dock_drag.rs` (added, +508/-0)
 ```diff
-@@ -1,18 +1,18 @@
- use codewhale_runtime::config::{
-     PersistedSearchChoice, SEARCH_PROVIDER_ANY, SearchProvider, SearchThirdParty,
--    SearchThirdPartyResolution, SearchThirdPartySource, read_persisted_search_choice,
--    search_provider_options,
-+    SearchThirdPartyResolution, read_persisted_search_choice, search_provider_options,
- };
- use serde_json::{Value, json};
--use std::sync::atomic::Ordering;
- 
- use super::approval::ApprovalResult;
- use super::{Engine, Event};
- use crate::approval_log::ApprovalDecider;
- use crate::core::authority::RunOrigin;
- use crate::tools::ToolContext;
- use crate::tools::spec::{ToolError, ToolResult};
--use crate::tools::web::consent::{self, ChosenSearch, ThirdPartySearch, ThirdPartySearchPermit};
-+use crate::tools::web::consent::{
-+    self, ChosenSearch, SearchGrant, SessionSearch, ThirdPartySearch, ThirdPartySearchPermit,
+@@ -0,0 +1,508 @@
++use ratatui::{
++    Frame,
++    layout::Rect,
++    style::{Modifier, Style},
++    widgets::{Block, BorderType, Borders, Widget},
 +};
- 
- pub(super) const CONSENT_NEEDS_PERSON: &str = "Third-party web search needs the person's own answer on its card; a remembered grant or an automatic posture cannot give it. The search did not run.";
- 
-@@ -51,23 +51,41 @@ impl Engine {
-         }
-     }
- 
--    pub(super) fn search_third_party_resolution(&self) -> SearchThirdPartyResolution {
--        let persisted = self.persisted_search_choice();
--        if let Some(value) = self.search_third_party_unsaved
--            && persisted.is_none_or(|choice| {
-+    fn applicable_search_choice(&self) -> Option<PersistedSearchChoice> {
-+        self.persisted_search_choice()
-+            .map(|choice| self.api_config.applicable_search_choice(choice))
++
++use crate::tui::app::{App, StatusToastLevel};
++
++use super::model::{SIDE_WIDTH_MIN, TOP_HEIGHT_MIN, WorkSurfacePlacement};
++use super::render::layout::effective_placement;
++
++pub(super) const GRIP_WIDTH: u16 = 2;
++pub(super) const GRIP_MIN_BAR_WIDTH: u16 = 16;
++const DRAG_THRESHOLD_CELLS: u16 = 2;
++
++#[derive(Debug, Clone, Default)]
++pub(super) struct DockDragState {
++    pub(super) active: bool,
++    pub(super) hovered: bool,
++    pub(super) grip_area: Option<Rect>,
++    pub(super) viewport: Option<Rect>,
++    pub(super) start_column: u16,
++    pub(super) start_row: u16,
++    pub(super) target: Option<WorkSurfacePlacement>,
++}
++
++impl DockDragState {
++    pub(super) fn cancel(&mut self) {
++        self.active = false;
++        self.target = None;
 +    }
 +
-+    fn session_search(&self) -> SessionSearch {
-+        if self.child_host.is_none() {
-+            let can_ask = self.search_consent_can_prompt();
-+            self.third_party_search.update_session(|session| {
-+                session.loaded = self.config.search_third_party;
-+                session.implied = self.config.search_consent_implied;
-+                session.can_ask = can_ask;
-+            });
++    pub(super) fn clear_all(&mut self) {
++        self.active = false;
++        self.hovered = false;
++        self.grip_area = None;
++        self.target = None;
++    }
++}
++
++pub(super) fn grip_rect(area: Rect, framed: bool) -> Option<Rect> {
++    if framed && area.width >= GRIP_MIN_BAR_WIDTH && area.height >= 3 {
++        Some(Rect::new(area.x.saturating_add(1), area.y, GRIP_WIDTH, 1))
++    } else {
++        None
++    }
++}
++
++pub(super) fn moved_past_threshold(drag: &DockDragState, column: u16, row: u16) -> bool {
++    let dx = column.abs_diff(drag.start_column);
++    let dy = row.abs_diff(drag.start_row);
++    dx.saturating_add(dy) >= DRAG_THRESHOLD_CELLS
++}
++
++pub(super) fn target_edge(viewport: Rect, column: u16, row: u16) -> WorkSurfacePlacement {
++    if viewport.width == 0 || viewport.height == 0 {
++        return WorkSurfacePlacement::Bottom;
++    }
++    let clamped_x = column.clamp(viewport.left(), viewport.right().saturating_sub(1));
++    let clamped_y = row.clamp(viewport.top(), viewport.bottom().saturating_sub(1));
++
++    let norm_x = f32::from(clamped_x.saturating_sub(viewport.left()))
++        / f32::from(viewport.width.saturating_sub(1).max(1));
++    let norm_y = f32::from(clamped_y.saturating_sub(viewport.top()))
++        / f32::from(viewport.height.saturating_sub(1).max(1));
++
++    let dist_left = norm_x;
++    let dist_right = 1.0 - norm_x;
++    let dist_top = norm_y;
++    let dist_bottom = 1.0 - norm_y;
++
++    let min_vertical = dist_top.min(dist_bottom);
++    let min_horizontal = dist_left.min(dist_right);
++
++    let candidate = if min_horizontal < min_vertical {
++        if dist_left <= dist_right {
++            WorkSurfacePlacement::Left
++        } else {
++            WorkSurfacePlacement::Right
 +        }
-+        self.third_party_search.session()
-+    }
-+
-+    fn search_third_party_choice(
-+        &self,
-+        session: &SessionSearch,
-+        saved: Option<PersistedSearchChoice>,
-+    ) -> SearchThirdParty {
-+        if let Some(value) = session.unsaved
-+            && saved.is_none_or(|choice| {
-                 matches!(choice.third_party, None | Some(SearchThirdParty::Ask))
-             })
-         {
--            return SearchThirdPartyResolution {
--                value,
--                source: SearchThirdPartySource::Config,
--            };
-+            return value;
-         }
-         SearchThirdPartyResolution::with_persisted(
--            persisted,
--            self.config.search_third_party,
--            self.config.search_consent_implied,
-+            saved,
-+            session.loaded.or(self.config.search_third_party),
-+            session.implied || self.config.search_consent_implied,
-         )
-+        .value
-     }
- 
-     fn search_consent_can_prompt(&self) -> bool {
-@@ -77,38 +95,56 @@ impl Engine {
-             && !self.is_acp_turn()
-     }
- 
--    fn parent_third_party_search(&self) -> Option<ThirdPartySearch> {
--        self.child_host
--            .as_ref()
--            .map(|child| child.authority.runtime.context.third_party_search.get())
--    }
--
--    fn third_party_search_now(&self) -> ThirdPartySearch {
--        match self.search_third_party_resolution().value {
-+    fn search_grant_now(&self) -> SearchGrant {
-+        let session = self.session_search();
-+        let saved = self.applicable_search_choice();
-+        let value = match self.search_third_party_choice(&session, saved) {
-             SearchThirdParty::On => ThirdPartySearch::Allowed,
-             SearchThirdParty::Off => ThirdPartySearch::Declined,
--            SearchThirdParty::Ask if self.search_consent_can_prompt() => {
--                self.search_consent_held.store(true, Ordering::SeqCst);
--                ThirdPartySearch::Withheld
-+            SearchThirdParty::Ask => {
-+                if self.search_consent_can_prompt() {
-+                    self.third_party_search
-+                        .update_session(|session| session.held = true);
-+                }
-+                session.unanswered()
-             }
--            SearchThirdParty::Ask => self.parent_third_party_search().unwrap_or(
--                if self.search_consent_held.load(Ordering::SeqCst) {
--                    ThirdPartySearch::Withheld
--                } else {
--                    ThirdPartySearch::Allowed
--                },
--            ),
-+        };
-+        SearchGrant {
-+            value,
-+            saved: saved
-+                .and_then(|choice| choice.provider)
-+                .map(|provider| self.chosen_search(provider)),
-+        }
-+    }
-+
-+    fn chosen_search(&self, provider: SearchProvider) -> ChosenSearch {
-+        ChosenSearch {
-+            provider,
-+            native_off: self.config.search_native != Some(true),
-         }
-     }
- 
-     
-```
-
-**File**: `crates/engine/src/core/engine/tests/child_host.rs` (modified, +177/-114)
-```diff
-@@ -84,6 +84,8 @@ fn admitted_child(workspace: &Path, api: &Config, authority: Arc<ChildAuthority>
-         EngineConfig {
-             workspace: workspace.into(),
-             model: DEFAULT_TEXT_MODEL.into(),
-+            search_third_party: api.search.as_ref().and_then(|search| search.third_party),
-+            search_consent_implied: api.search_consent_implied(),
-             ..Default::default()
-         },
-         api,
-@@ -3086,7 +3088,12 @@ async fn children_of_an_interactive_session_wait_for_the_persons_search_choice()
-         (ThirdPartySearch::Declined, None, ThirdPartySearch::Declined),
-         (ThirdPartySearch::Allowed, None, ThirdPartySearch::Allowed),
-     ] {
--        parent.set(parent_state);
-+        parent.update_session(|session| {
-+            session.implied = false;
-+            session.held = parent_state == ThirdPartySearch::Withheld;
-+            session.unsaved =
-+                (parent_state == ThirdPartySearch::Declined).then_some(SearchThirdParty::Off);
-+        });
-         engine.config.search_third_party = saved;
-         let mut context = engine.build_tool_context_for_turn(&policy, &route);
-         assert_eq!(
-@@ -3134,7 +3141,10 @@ async fn a_withheld_child_search_is_refused_before_its_own_card() {
-         .runtime
-         .context
-         .third_party_search
--        .set(ThirdPartySearch::Withheld);
-+        .update_session(|session| {
-+            session.implied = false;
-+            session.held = true;
-+        });
-     let policy = TurnAuthority::from_effective_fields(
-         AppMode::Agent,
-         true,
-@@ -3228,18 +3238,10 @@ async fn a_background_parent_turn_does_not_lift_the_hold_on_its_children() {
-         true,
-         ApprovalMode::Suggest,
-     );
--    child.child_host.as_mut().unwrap().authority = {
--        let parent_context = parent.build_tool_context_for_turn(&policy, &route);
--        let mut authority = child
--            .child_host
--            .as_ref()
--            .unwrap()
--            .authority
--            .as_ref()
--            .clone();
--        authority.runtime.context.third_party_search = parent_context.third_party_search.clone();
--        Arc::new(authority)
--    };
-+    child.third_party_search = parent
-+        .build_tool_context_for_turn(&policy, &route)
-+        .third_party_search
-+        .for_child();
-     child.config.search_consent_implied = false;
-     child.config.search_native = Some(false);
-     let child_permit = |child: &Engine| {
-@@ -3316,125 +3318,183 @@ async fn child_engine_inherits_the_native_search_setting() {
-     assert!(native_search_available(Some(true)));
-     assert!(!native_search_available(Some(false)));
- 
--    authority.runtime.context.third_party_search.choose(Some(
-+    authority.runtime.context.third_party_search.pin(
-         crate::tools::web::consent::ChosenSearch {
-             provider: codewhale_runtime::config::SearchProvider::DuckDuckGo,
-             native_off: true,
-         },
--    ));
-+        true,
-+    );
-     assert!(
-         !native_search_available(None),
-         "a search choice made in the parent session reaches later children"
-     );
- }
- 
-+pub(super) const SEARCH_ENV: [&str; 5] = [
-+    "CODEWHALE_SEARCH_PROVIDER",
-+    "DEEPSEEK_SEARCH_PROVIDER",
-+    "CODEWHALE_SEARCH_API_KEY",
-+    "TAVILY_API_KEY",
-+    "FIRECRAWL_API_KEY",
-+];
-+
-+pub(super) struct SearchSession {
-+    pub(super) api: Config,
-+    pub(super) config_path: PathBuf,
-+    pub(super) engine: Engine,
-+    route: TurnRouteContext,
-+    policy: TurnAuthority,
-+    _handle: EngineHandle,
-+}
-+
-+impl SearchSession {
-+    pub(super) fn open(dir: &Path, api: Config) -> Self {
-+        use codewhale_net::network_policy::{DecisionToml, NetworkPolicy, NetworkPolicyDecider};
-+
-+        let (mut engine, handle) = Engine::new(
-+            EngineConfig {
-+                workspace: dir.into(),
-+                session_id: Some("origin-session".into()),
-+                snapshots_enabled: false,
-+                memory_enabled: false,
-+                search_provider: api.search_provider(),
-+                search_native: api.search_native(),
-+                search_third_party: api.search.as_ref().and_then(|search| search.third_party),
-+                search_consent_implied: api.search_consent_implied(),
-+                network_policy: Some(NetworkPolicyDecider::new(
-+                    NetworkPolicy {
-+                        default: DecisionToml::Deny,
-+                        audit: false,
-+                        ..NetworkPolicy::default()
-+                    },
-+                    None,
-+                )),
-+                ..Default::default()
-+            },
-+            &api,
-+        );
-+        engine.turn_owner_present = true;
-+        engine.turn_run_origin = RunOrigin::Interactive;
-+        let route = TurnRouteContext {
-+            provider: ProviderKind::Deepseek,
-+            model: DEFAULT_TEXT_MODEL.into(),
-+            capabilities: codewhale_config::route::RouteCapabilities {
-+          
-```
-
-**File**: `crates/engine/src/core/engine/tests/third_party_search.rs` (modified, +308/-33)
-```diff
-@@ -2,13 +2,16 @@ use super::*;
- use crate::approval_log::ApprovalDecider;
- use crate::llm_client::mock::{MockLlmClient, canned};
- use crate::tools::web::consent::{
--    CONSENT_APPROVAL_KEY_PREFIX, CONSENT_MARKER_KEY, DECLINED_MESSAGE,
-+    self, CONSENT_APPROVAL_KEY_PREFIX, CONSENT_MARKER_KEY, DECLINED_MESSAGE, ThirdPartySearch,
-+    WITHHELD_MESSAGE,
- };
- use codewhale_net::network_policy::{DecisionToml, NetworkPolicy, NetworkPolicyDecider};
- use codewhale_runtime::config::{
-     PersistedSearchChoice, SearchProvider, SearchThirdParty, read_persisted_search_choice,
- };
- 
-+use super::child_host::{SEARCH_ENV, SearchSession};
-+
- const SEARCH_CALL: &str = "call-search";
- const SEARCH_INPUT: &str = r#"{"action":"search","query":"rust let chains"}"#;
- const SEARCH: [(&str, &str, &str); 1] = [(SEARCH_CALL, "Web", SEARCH_INPUT)];
-@@ -21,11 +24,18 @@ enum Answer {
-     AllowBy(ApprovalDecider),
- }
- 
-+#[derive(Clone, Copy)]
-+struct ConfigCommand {
-+    provider: SearchProvider,
-+    saved: bool,
-+}
-+
- struct Scenario<'a> {
-     config_toml: &'a str,
-     interactive: bool,
-     approval_mode: ApprovalMode,
-     pin_before_answer: Option<SearchProvider>,
-+    config_command: Option<ConfigCommand>,
-     answer: Answer,
-     ordinary: Answer,
-     calls: &'a [(&'a str, &'a str, &'a str)],
-@@ -39,6 +49,7 @@ impl Default for Scenario<'_> {
-             interactive: true,
-             approval_mode: ApprovalMode::Suggest,
-             pin_before_answer: None,
-+            config_command: None,
-             answer: Answer::Allow,
-             ordinary: Answer::Allow,
-             calls: &SEARCH,
-@@ -179,6 +190,7 @@ async fn run_search(scenario: Scenario<'_>) -> Run {
-     let mut cards = Vec::new();
-     let mut results = HashMap::new();
-     let mut statuses = Vec::new();
-+    let mut config_command = scenario.config_command;
-     let mut rx = handle.rx_event.write().await;
-     loop {
-         let event = tokio::time::timeout(model_turn_event_timeout(), rx.recv())
-@@ -220,6 +232,21 @@ async fn run_search(scenario: Scenario<'_>) -> Run {
-                     )
-                     .expect("pin provider");
-                 }
-+                if let Some(ConfigCommand { provider, saved }) = config_command.take() {
-+                    if saved {
-+                        codewhale_runtime::config_persistence::persist_table_string_key(
-+                            Some(&config_path),
-+                            "search",
-+                            "provider",
-+                            provider.as_str(),
-+                        )
-+                        .expect("save provider");
-+                    }
-+                    handle
-+                        .send(Op::SetSearchProvider { provider })
-+                        .await
-+                        .expect("queue the provider change");
-+                }
-                 match answer {
-                     Answer::Allow => handle.approve_tool_call(id).await.expect("allow"),
-                     Answer::Deny => handle.deny_tool_call(id).await.expect("deny"),
-@@ -649,43 +676,291 @@ async fn a_failed_save_overrides_a_hand_written_ask() {
-     assert_eq!(run.persisted.third_party, Some(SearchThirdParty::Ask));
- }
- 
-+const NATIVE_OFF: &str = "[search]\nnative = false\n";
-+
-+async fn search_with(context: &crate::tools::ToolContext) -> String {
-+    use crate::tools::spec::ToolSpec as _;
-+
-+    match crate::tools::web_search::WebSearchTool
-+        .execute(json!({"query": "rust let chains"}), context)
-+        .await
-+    {
-+        Ok(answer) => answer.content,
-+        Err(error) => error.to_string(),
-+    }
-+}
-+
-+async fn assert_searches(
-+    session: &SearchSession,
-+    agents: &[(&str, &Engine)],
-+    expected: &str,
-+    when: &str,
-+) {
-+    for (who, agent) in agents {
-+        let outcome = search_with(&session.context_of(agent)).await;
-+        assert!(outcome.contains(expected), "{when}, {who}: {outcome}");
-+        if expected != "firecrawl" {
-+            assert!(!outcome.contains("firecrawl"), "{when}, {who}: {outcome}");
-+        }
-+    }
-+}
-+
- #[tokio::test]
--async fn the_chosen_provider_is_known_before_consent_is_saved() {
--    let _lock = lock_test_env();
-+async fn a_provider_saved_from_the_card_applies_with_the_permission_it_gives() {
-     let dir = tempdir().expect("tempdir");
--    let _home = EnvVarGuard::set("CODEWHALE_HOME", dir.path());
--    let config_path = dir.path().join("config.toml");
--    fs::write(&config_path, "[search]\nprovider = \"bing\"\n").expect("config.toml");
--    let mut api_config = Config::default();
--    api_config.loaded_config_path = Some(config_path.clone());
--    let (mut engine, _handle) = Engine::new(
--        EngineConfig {
--            workspace: dir.path().to_path_buf(),
--            snapshots_enabled: false,
--            memory_enabled: false,
--            search_provider: SearchProvider::Firecrawl,
--            search_consent_implied: false,
--            ..EngineConfig::default()
--        },
--        &api_config,
-
-```
-
-**File**: `crates/engine/src/tools/web/backend.rs` (modified, +1/-1)
-```diff
-@@ -136,7 +136,7 @@ impl<'a> SearchBackendChain<'a> {
-     #[must_use]
-     pub fn from_context(context: &'a ToolContext) -> Self {
-         let selected = context.search_provider;
--        let third_party_allowed = context.third_party_search.get().allows_third_party();
-+        let third_party_allowed = context.third_party_search.admits(selected);
-         let admitted = |provider: SearchProvider| {
-             third_party_allowed || !super::consent::backend_is_third_party(context, provider)
-         };
-```
-
----
-
-### Incident Patch 3: `f316754b` (2026-12-17)
-**Commit Message**: fix(engine): end tool steps on the tool result again
-
-0.10.5 appended a `[harness]` status line to every request as new user text
-after the tool result, and left it out of saved history. Reported in #7812 as
-one request being answered several times.
-
-Request bodies from a loopback provider show that line is the only
-message-level change that repeats at every step between v0.10.4 and v0.10.5, on
-Chat Completions, Responses and Anthropic Messages. Running v0.10.5 with the
-meter off restores the v0.10.4 step shape. Because the line vanished from the
-next request, no request after a metered one extended the previous one, and the
-Anthropic history breakpoint sat on a block the next request did not contain.
-
-Ordinary steps now add nothing after the tool result. `<turn_meta>` already
-reports the context figure once per user turn. Rate limits and passing half the
-context window are each reported once, as saved runtime messages, so requests
-stay append-only and replayable. The base prompt describes those notices and no
-longer carries the `prune_context` advice. The `harness_meter` receipt field is
-removed because no request carries unsaved meter text.
-`CODEWHALE_HARNESS_METER=0` still turns
-
-**File**: `changes/one-answer-per-request.md` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+---
-+section: Fixed
-+issues: #7812
-+credit: @LmeSzinc
-+---
-+Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Provider rate limits and high context use are now reported once, as saved session history.
-```
-
-**File**: `crates/engine/src/core/engine/review.rs` (modified, +0/-1)
-```diff
-@@ -423,7 +423,6 @@ impl Engine {
-             invoked: true,
-             turn_id: turn.id.clone(),
-             request_index: turn.stop_diagnostics.model_requests_started,
--            harness_meter: None,
-             prefix_check: serde_json::json!({
-                 "review_request_fingerprint": fingerprint(request)?, "model": self.session.model,
-                 "max_tokens": cap, "reasoning_effort": core.reasoning_effort,
-```
-
-**File**: `crates/engine/src/core/engine/tests.rs` (modified, +3/-0)
-```diff
-@@ -41,6 +41,9 @@ mod profile_constitution;
- #[path = "tests/child_host.rs"]
- mod child_host;
- 
-+#[path = "tests/turn_wire_shape.rs"]
-+mod turn_wire_shape;
-+
- include!("tests/test_cases_01.rs");
- 
- mod compaction;
-```
-
-**File**: `crates/engine/src/core/engine/tests/test_cases_13.rs` (modified, +3/-9)
-```diff
-@@ -1717,15 +1717,9 @@ async fn todo_reminder_reaches_the_model_once_as_persisted_runtime_history() {
-         assert_eq!(visible.len(), usize::from(index >= 9), "request {index}");
-         if let Some(message) = visible.first() {
-             assert_eq!(message.role, reminders[0].role);
--            let suffix = message
--                .content
--                .strip_prefix(reminders[0].content.as_slice())
--                .expect("the entire persisted reminder must reach the model");
--            assert!(
--                suffix.is_empty()
--                    || (index == 9
--                        && matches!(suffix, [ContentBlock::Text { text, .. }] if text.starts_with("\n[harness] "))),
--                "unexpected reminder suffix on request {index}"
-+            assert_eq!(
-+                message.content, reminders[0].content,
-+                "request {index} must carry the persisted reminder unchanged"
-             );
-         }
-     }
-```
-
-**File**: `crates/engine/src/core/engine/tests/turn_wire_shape.rs` (added, +196/-0)
-```diff
-@@ -0,0 +1,196 @@
-+use super::*;
-+use crate::client::{CodewhaleClient, WireDialect};
-+use crate::llm_client::mock::{MockLlmClient, canned};
-+use codewhale_models::MessageRequest;
-+use codewhale_runtime::config::{ProviderConfig, ProvidersConfig};
-+
-+const ROUTES: [(&str, &str, &str, WireDialect); 4] = [
-+    (
-+        "anthropic",
-+        "https://api.anthropic.com",
-+        "claude-sonnet-4-6",
-+        WireDialect::AnthropicMessages,
-+    ),
-+    (
-+        "responses-relay",
-+        "https://api.openai.com/v1",
-+        "gpt-5.5",
-+        WireDialect::OpenAiResponses,
-+    ),
-+    (
-+        "deepseek",
-+        "https://api.deepseek.com",
-+        "deepseek-v4-flash",
-+        WireDialect::OpenAiResponses,
-+    ),
-+    (
-+        "deepseek",
-+        "https://api.deepseek.com",
-+        "deepseek-v4-pro",
-+        WireDialect::ChatCompletions,
-+    ),
-+];
-+
-+fn wire_body(
-+    (provider, base_url, model, dialect): (&str, &str, &str, WireDialect),
-+    request: &MessageRequest,
-+) -> Value {
-+    let _ = rustls::crypto::ring::default_provider().install_default();
-+    let entry = ProviderConfig {
-+        api_key: Some("sk-test-turn-wire-shape".to_string()),
-+        base_url: Some(base_url.to_string()),
-+        model: Some(model.to_string()),
-+        ..ProviderConfig::default()
++    } else if dist_top <= dist_bottom {
++        WorkSurfacePlacement::Top
++    } else {
++        WorkSurfacePlacement::Bottom
 +    };
-+    let mut providers = ProvidersConfig::default();
-+    match provider {
-+        "anthropic" => providers.anthropic = entry,
-+        "deepseek" => providers.deepseek = entry,
-+        custom => {
-+            providers.custom.insert(
-+                custom.to_string(),
-+                ProviderConfig {
-+                    kind: Some("openai-compatible".to_string()),
-+                    wire: Some("responses".to_string()),
-+                    ..entry
-+                },
-+            );
++
++    let resolved = effective_placement(candidate, viewport.width);
++    if resolved != candidate {
++        if dist_top <= dist_bottom {
++            WorkSurfacePlacement::Top
++        } else {
++            WorkSurfacePlacement::Bottom
 +        }
-+    }
-+    let mut config = Config::default();
-+    config.provider = Some(provider.to_string());
-+    config.providers = Some(providers);
-+    let prepared = CodewhaleClient::new(&config)
-+        .expect("route client")
-+        .prepare_outbound_request(
-+            MessageRequest {
-+                model: model.to_string(),
-+                max_tokens: 4096,
-+                ..request.clone()
-+            },
-+            true,
-+        )
-+        .expect("wire body");
-+    assert_eq!(prepared.dialect, dialect, "{provider}/{model}");
-+    prepared.body
-+}
-+
-+fn history_blocks(body: &Value) -> Vec<(String, Value)> {
-+    let items = body
-+        .get("messages")
-+        .or_else(|| body.get("input"))
-+        .and_then(Value::as_array)
-+        .expect("wire history");
-+    items
-+        .iter()
-+        .flat_map(|item| {
-+            let role = item["role"].as_str().or(item["type"].as_str()).unwrap();
-+            match item["content"].as_array() {
-+                Some(blocks) if item.get("role").is_some() => blocks
-+                    .iter()
-+                    .map(|block| {
-+                        let mut block = block.clone();
-+                        block.as_object_mut().unwrap().remove("cache_control");
-+                        (role.to_string(), block)
-+                    })
-+                    .collect(),
-+                _ => vec![(role.to_string(), item.clone())],
-+            }
-+        })
-+        .collect()
-+}
-+
-+fn is_tool_result((role, block): &(String, Value)) -> bool {
-+    role == "tool" || block["type"] == "tool_result" || block["type"] == "function_call_output"
-+}
-+
-+async fn run_turn(handle: &EngineHandle, prompt: &str) {
-+    handle
-+        .send(external_user_message_op(
-+            prompt,
-+            AppMode::Agent,
-+            &Config::default(),
-+        ))
-+        .await
-+        .unwrap();
-+    let mut rx = handle.rx_event.write().await;
-+    loop {
-+        let event = tokio::time::timeout(model_turn_event_timeout(), rx.recv())
-+            .await
-+            .unwrap()
-+            .unwrap();
-+        if let Event::TurnComplete { status, error, .. } = event {
-+            assert_eq!(status, TurnOutcomeStatus::Completed, "{error:?}");
-+            break;
-+        }
++    } else {
++        candidate
 +    }
 +}
 +
-+async fn captured_tool_turns() -> (Vec<MessageRequest>, Vec<Message>) {
-+    let workspace = tempdir().unwrap();
-+    let read = |n: usize| {
-+        let path = format!("note-{n}.md");
-+        fs::write(workspace.path().join(&path), format!("note {n}")).unwrap();
-+        canned::tool_call_turn(
-+            &format!("read-{n}"),
-+            "read",
-+            &json!({"path": path}).to_string(),
-+        )
-+    };
-+    let mock = std::sync::Arc::new(MockLlmClient::new(vec![
-+        read(0),
-+        read(1),
-+        read(2),
-+        canned::simple_text_turn("First summary."),
-+        read(3),
-+        canned::simple_text_turn("Second summary."),
-+    ]));
-+    let (engine, handle) = Engine::new_with_model_client(
-+        deterministic_engine_config(workspace.path()),
-+        &Config::default(),
-+        mock.clone(),
-+    );
-+    let task = tokio::spawn(engine.run());
-+    run_turn
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop.rs` (modified, +3/-9)
-```diff
-@@ -65,6 +65,7 @@ struct TurnLoopProgress {
-     stream_open_timeout_retry_budget: StreamRetryBudget,
-     stream_unknown_outcome_retry_budget: StreamRetryBudget,
-     image_omission_notified: bool,
-+    rate_limit_noticed: bool,
-     child_request_retries: crate::tools::subagent::engine::ChildRequestRetries,
- }
- 
-@@ -77,7 +78,6 @@ enum PhaseResult<T> {
- 
- struct PreparedModelStep {
-     request_nudge: Option<String>,
--    harness_meter: Option<String>,
-     prefix_check: serde_json::Value,
-     request: codewhale_models::MessageRequest,
-     zero_tool_turn: bool,
-@@ -95,7 +95,6 @@ pub(super) struct PendingProviderRequestReceipt {
-     pub(super) invoked: bool,
-     pub(super) turn_id: String,
-     pub(super) request_index: u32,
--    pub(super) harness_meter: Option<String>,
-     pub(super) prefix_check: serde_json::Value,
-     pub(super) reused_preparation: bool,
-     pub(super) wire: crate::llm_client::OutboundWireObservations,
-@@ -2040,6 +2039,7 @@ impl Engine {
-         // The user hears about images the route cannot see once per turn,
-         // not once per step and not for images replayed from history.
-         let image_omission_notified = false;
-+        let rate_limit_noticed = false;
- 
-         let mut progress = TurnLoopProgress {
-             prune_anchor: turn.unanswered_user_message.clone(),
-@@ -2066,6 +2066,7 @@ impl Engine {
-             stream_open_timeout_retry_budget,
-             stream_unknown_outcome_retry_budget,
-             image_omission_notified,
-+            rate_limit_noticed,
-             child_request_retries: Default::default(),
-         };
- 
-@@ -6625,9 +6626,6 @@ impl Engine {
-             "elapsed_ms": u64::try_from(pending.started_at.elapsed().as_millis()).unwrap_or(u64::MAX),
-             "cache_attribution": "Local prefix changes and wire schema measurements are context for reported usage, not proof that eviction caused a miss or that unreported retries were free.",
-         });
--        if let Some(meter) = pending.harness_meter {
--            receipt["harness_meter"] = json!(meter);
--        }
-         if let Some(cause) = cause {
-             receipt["cause"] = json!(cause);
-         }
-@@ -10368,7 +10366,6 @@ mod tests {
-             invoked: true,
-             turn_id: "turn-accounting-err".to_string(),
-             request_index: 1,
--            harness_meter: Some("[harness] step 3".into()),
-             prefix_check: json!({ "outcome": "stable" }),
-             reused_preparation: false,
-             wire: retry_observation.wire_observations.clone(),
-@@ -10398,7 +10395,6 @@ mod tests {
-         let Event::ProviderRequestReceipt { receipt } = event else {
-             panic!("expected ProviderRequestReceipt, got {event:?}");
-         };
--        assert_eq!(receipt["harness_meter"], "[harness] step 3");
-         assert_eq!(receipt["accounting_error"].as_str(), Some(err.as_str()));
-         assert!(
-             receipt.get("cause").is_none(),
-@@ -10433,7 +10429,6 @@ mod tests {
-             invoked: true,
-             turn_id: "turn-open-failed".to_string(),
-             request_index: 1,
--            harness_meter: None,
-             prefix_check: json!({ "outcome": "stable" }),
-             reused_preparation: false,
-             wire: retry_observation.wire_observations.clone(),
-@@ -10463,7 +10458,6 @@ mod tests {
-         let Event::ProviderRequestReceipt { receipt } = event else {
-             panic!("expected ProviderRequestReceipt, got {event:?}");
-         };
--        assert!(receipt.get("harness_meter").is_none());
-         assert_eq!(receipt["outcome"], "open_failed");
-         assert_eq!(receipt["cause"]["code"], "llm_network_error");
-         assert_eq!(receipt["cause"]["category"], "network");
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop/model_step.rs` (modified, +0/-2)
-```diff
-@@ -14,7 +14,6 @@ impl Engine {
-         let _timing = codewhale_runtime::logging::PhaseTimer::start("model_step");
-         let PreparedModelStep {
-             request_nudge,
--            harness_meter,
-             prefix_check,
-             request: stream_request,
-             zero_tool_turn,
-@@ -142,7 +141,6 @@ impl Engine {
-                 .stop_diagnostics
-                 .model_requests_started
-                 .saturating_add(1),
--            harness_meter,
-             prefix_check,
-             reused_preparation: false,
-             wire: retry_observation.wire_observations.clone(),
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop/preparation.rs` (modified, +127/-366)
-```diff
-@@ -533,6 +533,14 @@ impl Engine {
-             )
-             .await;
-         }
-+        self.record_harness_notices(
-+            turn,
-+            &mut progress.rate_limit_noticed,
-+            estimated_input,
-+            route_window_tokens,
-+            !zero_tool_turn && tool_policy.allows_tool(codewhale_tools::names::PRUNE_CONTEXT_NAME),
-+        )
-+        .await;
- 
-         // Three-zone prefix contract (#2264): freeze baseline on first
-         // turn, verify against it on subsequent turns. Operates alongside
-@@ -592,12 +600,6 @@ impl Engine {
-         // helper that seeded this turn and that `/preview-request`
-         // reports, so a deferred tool activated mid-turn is reflected
-         // identically in both places.
--        let harness_meter = self.render_turn_harness_meter(
--            turn,
--            estimated_input,
--            route_window_tokens,
--            !zero_tool_turn && tool_policy.allows_tool(codewhale_tools::names::PRUNE_CONTEXT_NAME),
--        );
-         let mut request = prepare_primary_turn_request(PrimaryTurnRequest {
-             model: self.session.model.clone(),
-             messages: {
-@@ -608,9 +610,6 @@ impl Engine {
-                         UserInputProvenance::Runtime,
-                     ));
-                 }
--                if let Some(meter) = &harness_meter {
--                    append_harness_meter_to_messages(&mut messages, meter.clone());
--                }
-                 messages
-             },
-             max_tokens: crate::route_budget::effective_max_output_tokens_for_turn_with_window(
-@@ -781,7 +780,6 @@ impl Engine {
- 
-         PhaseResult::Ready(PreparedModelStep {
-             request_nudge,
--            harness_meter,
-             prefix_check,
-             request: stream_request,
-             zero_tool_turn,
-@@ -1009,415 +1007,178 @@ impl Engine {
-             .await;
-         PhaseResult::Ready(PreparedModelStep {
-             request_nudge: None,
--            harness_meter: None,
-             prefix_check: json!({"outcome": "unavailable", "surface": "rlm"}),
-             request,
-             zero_tool_turn: true,
-             fleet_report_response: false,
-         })
-     }
- 
--    fn render_turn_harness_meter(
--        &self,
-+    async fn record_harness_notices(
-+        &mut self,
-         turn: &TurnContext,
-+        rate_limit_noticed: &mut bool,
-         estimated_input: usize,
-         window_tokens: Option<u64>,
-         prune_eligible: bool,
--    ) -> Option<String> {
--        if harness_meter_disabled() {
--            return None;
-+    ) {
-+        if turn.last_compaction_step == Some(turn.step) || harness_notices_disabled() {
-+            return;
-         }
--        if turn.last_compaction_step == Some(turn.step) {
--            return None;
-+        let pressure = codewhale_runtime::retry_status::recent_rate_limit_pressure();
-+        let pressure_started = pressure.is_some() && !*rate_limit_noticed;
-+        *rate_limit_noticed = pressure.is_some();
-+        let mut notices = Vec::new();
-+        if let Some((hits, backoff)) = pressure.filter(|_| pressure_started) {
-+            notices.push(rate_limit_notice(hits, backoff));
-         }
--        let rate_limit_pressure = codewhale_runtime::retry_status::recent_rate_limit_pressure();
--        if turn.step == 0
--            && self.session.total_usage.input_tokens == 0
--            && self.session.total_usage.output_tokens == 0
--            && rate_limit_pressure.is_none()
-+        if prune_eligible
-+            && let Some(notice) = high_context_notice(estimated_input as u64, window_tokens)
-+            && !self
-+                .session
-+                .messages
-+                .iter()
-+                .any(crate::runtime_handoff::is_high_context_notice)
-         {
--            return None;
-+            notices.push(notice);
++pub(super) fn preview_rect(
++    viewport: Rect,
++    target: WorkSurfacePlacement,
++    top_height: u16,
++    side_width: u16,
++) -> Option<Rect> {
++    if viewport.width < 4 || viewport.height < 3 {
++        return None;
++    }
++    match target {
++        WorkSurfacePlacement::Top => {
++            let h = top_height
++                .max(TOP_HEIGHT_MIN)
++                .min(viewport.height.saturating_div(2).max(3))
++                .min(viewport.height);
++            Some(Rect::new(viewport.x, viewport.y, viewport.width, h))
 +        }
-+        for notice in notices {
-+            self.add_session_message(crate::runtime_handoff::harness_notice_runtime_message(
-+                &notice,
++        WorkSurfacePlacement::Bottom => {
++            let h = top_height
++                .max(TOP_HEIGHT_MIN)
++                .min(viewport.height.saturating_div(2).max(3))
++                .min(viewport.height);
++            Some(Rect::new(
++                viewport.x,
++                viewport.bottom().saturating_sub(h),
++                viewport.width,
++                h,
 +            ))
-+            .await;
++        }
++        WorkSurfacePlacement::Left => {
++            let w = side_width
++                .max(SIDE_WIDTH_MIN)
++                .min(viewport.width.saturating_div(2).max(4))
++                .min(viewport.width);
++            Some(Rect::new(viewport.x, viewport.y, w, viewport.height))
++        }
++        WorkSurfacePlacement::Right => {
++            let w = side_width
++                .max(SIDE_WIDTH_MIN)
++                .min(viewport.width.saturating_div(2).max(4))
++                .min(viewport.width);
++            Some(Rect::new(
++                viewport.right().saturating_sub(w),
++                viewport.y,
++                w,
++                viewport.height,
++            ))
++        }
++        WorkSurfacePlacement::Off => None,
++    }
++}
++
++pub(super) fn render_grip(frame: &mut Frame, grip: Rect, app: &App, ascii: bool) {
++    let active = app.work_surface.dock_drag.active || app.work_surface.dock_drag.hovere
+```
+
+**File**: `crates/tui/src/tui/work_surface/input.rs` (modified, +87/-5)
+```diff
+@@ -102,6 +102,11 @@ pub fn handle_key(app: &mut App, key: KeyEvent) -> Option<Option<SidebarRowActio
          }
--
--        let cumulative_input = self
--            .session
--            .total_usage
--            .input_tokens
--            .saturating_add(u64::from(turn.usage.input_tokens));
--        let cumulative_output = self
--            .session
--            .total_usage
--            .output_tokens
--            .saturating_add(u64::from(turn.usage.output_tokens));
--        let cumulative_cached = match (
--            self.session.total_usage.cache_read_input_tokens,
--            turn.usage.prompt_cache_hit_tokens,
--        ) {
--            (Some(a), Some(b)) => Some(a.saturating_add(u64::from(b))),
--            (Some(a), None) => Some(a),
--            (None, Some(b)) => Some(u64::from(b)),
--            (None, None) => None,
--        };
--        let cumulative_cache_write = match (
--            self.session.total_usage.cache_creation_input_tokens,
--            turn.usage.prompt_cache_write_tokens,
--        ) {
--            (Some(a), Some(b)) 
+         return None;
+     }
++    if app.work_surface.dock_drag.active && key.code == KeyCode::Esc {
++        app.work_surface.dock_drag.cancel();
++        app.needs_redraw = true;
++        return Some(None);
++    }
+     if app.focus() == crate::tui::shell_key_routing::Focus::TerminalPanel {
+         return super::terminal::handle_key(app, key).then_some(None);
+     }
+@@ -235,7 +240,12 @@ pub fn handle_mouse(app: &mut App, mouse: MouseEvent) -> MouseOutcome {
+     };
+     let placement = app.work_surface.effective_placement;
+     let framed = area.width >= 4 && area.height >= 3;
+-    let on_divider = if framed {
++    let on_grip = app
++        .work_surface
++        .dock_drag
++        .grip_area
++        .is_some_and(|grip| grip.contains((mouse.column, mouse.row).into()));
++    let on_divider = if framed && !on_grip {
+         match placement {
+             WorkSurfacePlacement::Off => false,
+             WorkSurfacePlacement::Top => {
+@@ -263,13 +273,85 @@ pub fn handle_mouse(app: &mut App, mouse: MouseEvent) -> MouseOutcome {
+         false
+     };
+ 
+-    if matches!(mouse.kind, MouseEventKind::Moved) && app.work_surface.divider_hovered != on_divider
+-    {
+-        app.work_surface.divider_hovered = on_divider;
+-        app.needs_redraw = true;
++    if matches!(mouse.kind, MouseEventKind::Moved) {
++        let mut changed = false;
++        if app.work_surface.dock_drag.hovered != on_grip {
++            app.work_surface.dock_drag.hovered = on_grip;
++            changed = true;
++        }
++        if app.work_surface.divider_hovered != on_divider {
++            app.work_surface.divider_hovered = on_divider;
++            changed = true;
++        }
++        if changed {
++            app.needs_redraw = true;
++        }
+     }
+ 
+     match mouse.kind {
++        MouseEventKind::Moved if on_grip => {
++            if app.work_surface.hovered_tab.take().is_some()
++                || app.work_surface.hovered.take().is_some()
++            {
++                app.needs_redraw = true;
++            }
++            return MouseOutcome {
++                consumed: true,
++                action: None,
++            };
++        }
++        MouseEventKind::Down(MouseButton::Left) if on_grip => {
++            app.work_surface.hovered_tab = None;
++            app.work_surface.hovered = None;
++            app.work_surface.divider_hovered = false;
++            app.work_surface.dock_drag.active = true;
++            app.work_surface.dock_drag.hovered = true;
++            app.work_surface.dock_drag.start_column = mouse.column;
++            app.work_surface.dock_drag.start_row = mouse.row;
++            app.work_surface.dock_drag.target = None;
++            app.needs_redraw = true;
++            return MouseOutcome {
++                consumed: true,
++                action: None,
++            };
++        }
++        MouseEventKind::Drag(MouseButton::Left) if app.work_surface.dock_drag.active => {
++            let viewport = app.work_surface.dock_drag.viewport.unwrap_or(area);
++            let target = if super::dock_drag::moved_past_threshold(
++                &app.work_surface.dock_drag,
++                mouse.column,
++                mouse.row,
++            ) {
++                Some(super::dock_drag::target_edge(
++                    viewport,
++                    mouse.column,
++                    mouse.row,
++                ))
++            } else {
++                None
++            };
++            if app.work_surface.dock_drag.target != target {
++                app.work_surface.dock_drag.target = target;
++                app.needs_redraw = true;
++            }
++            return MouseOutcome {
++                consumed: true,
++                action: None,
++            };
++        }
++        MouseEventKind::Up(MouseButton::Left) if app.work_surface.dock_drag.active => {
++            let target = app.work_surface.dock_drag.target.take();
++            app.work_surface.dock_drag.active = false;
++            app.work_surface.dock_drag.hovered = on_grip;
++            if let Some(target) = target {
++                super::dock_drag::commit_placement(app, target);
++            }
++            app.needs_redraw = true;
++            return MouseOutcome {
++                consumed: true,
++                action: None,
++            };
++        }
+         MouseEventKind::Moved if on_divider => {
+             if app.work_surface.hovered_tab.take().is_some()
+                 || app.work_surface.hovered.take().is_some()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7814** (2026-12-17): fix(engine): keep git status probes single-flight (#7809) (@SparkofSpike)
-- **PR #7805** (2026-12-16): fix(tui): distinguish skills history from catalog previews (@Hmbown)
-- **PR #7804** (2026-12-16): Windows fixes for 0.10.5: plugin snapshots, PowerShell off PATH, Python checker (@Hmbown)
-- **PR #7801** (2026-12-16): fix(runtime): enforce blocking tool hooks for ACP turns (@Hmbown)
-- **PR #7800** (2026-12-16): docs(zh_hans): cover the desktop app and bring 19 pages up to date (@Hmbown)
-- **PR #7799** (2026-12-16): fix(engine): preserve parent tool controls in child sessions (@Hmbown)
+- **PR #7867** (2026-12-19): fix(engine): keep isolated envelope timeouts out of foreground retry state (@Hmbown)
+- **PR #7859** (2026-12-19): fix(skills): keep a description for every skill under the default budget (@Hmbown)
+- **PR #7858** (2026-12-19): fix(engine): bound blocking Gemini calls across SSE keepalives (@Hmbown)
+- **PR #7856** (closed): Preserve an explicit search restriction across configuration refreshes (@Hmbown)
+- **PR #7855** (closed): Expect the app's own MCP path in the reload failure test (@Hmbown)
+- **PR #7854** (closed): Keep delegated configuration consistent across session changes (@Hmbown)
 
 ---
 
@@ -3558,31 +2783,40 @@ removed because no request carries unsaved meter text.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine): scope the rate-limit notice to the active provider
+## X. skills): document the default catalog lift and repair its tests
 
 **RULE**:
-When implementing operations in `changes/one-answer-per-request.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/skills/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40ed89c5`: engine): scope the rate-limit notice to the active provider. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `695df9f1`: skills): document the default catalog lift and repair its tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changes/one-answer-per-request.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/skills/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Rate limits on the provider in use and high context use are now reported once, as saved session history.
+/// Default share of the context window for the catalog preview. Conservative
+/// on purpose — the index is routing metadata, not the work.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Provider rate limits and high context use are now reported once, as saved session history.
+/// Share of the context window the catalog preview may take. Conservative on
+/// purpose — the index is routing metadata, not the work.
+    #[cfg(any(test, feature = "test-support"))]
+    pub const fn with_explicit_budget(mut self, budget_fraction: f64) -> Self {
+        self.budget_fraction = budget_fraction;
+        self.keep_every_description = false;
+        self
+    }
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40ed89c5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `695df9f1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

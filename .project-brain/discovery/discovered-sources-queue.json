@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T18:40:15.866Z",
+  "updated_at": "2026-12-19T18:51:59.587Z",
   "stats": {
-    "total_discovered": 20497,
-    "approved_pending_harvest": 19502,
+    "total_discovered": 20512,
+    "approved_pending_harvest": 19517,
     "harvested_count": 0,
     "rejected_count": 995,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19465,
-      "OFFICIAL_DOCUMENTATION": 596,
+      "COMMUNITY_AND_EXPERT": 19479,
+      "OFFICIAL_DOCUMENTATION": 597,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 157,
@@ -443999,6 +443999,336 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md",
         "fileName": "hf-generalreasoning-relic-y2k-20b-chat-learnings.md"
+      }
+    },
+    "SRC-3927E7D9DE89": {
+      "id": "SRC-3927E7D9DE89",
+      "url": "https://www.kimi.com/code/docs/kimi-code/error-reference.html",
+      "title": "https://www.kimi.com/code/docs/kimi-code/error-reference.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:53.837Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+        "fileName": "hmbown-codewhale-learnings.md"
+      }
+    },
+    "SRC-E7CE1B2FEC6E": {
+      "id": "SRC-E7CE1B2FEC6E",
+      "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "title": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:54.215Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+        "fileName": "hmbown-codewhale-learnings.md"
+      }
+    },
+    "SRC-2A631EAE5632": {
+      "id": "SRC-2A631EAE5632",
+      "url": "https://coding-intl.dashscope.aliyuncs.com/v1",
+      "title": "https://coding-intl.dashscope.aliyuncs.com/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:54.423Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+        "fileName": "hmbown-codewhale-learnings.md"
+      }
+    },
+    "SRC-9A9AD0B62A69": {
+      "id": "SRC-9A9AD0B62A69",
+      "url": "https://workspace-123.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+      "title": "https://workspace-123.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:54.572Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+        "fileName": "hmbown-codewhale-learnings.md"
+      }
+    },
+    "SRC-A4462349EAC1": {
+      "id": "SRC-A4462349EAC1",
+      "url": "https://github.com/FasterXML/jackson-core/commit/bbf2184c3016bb0bbd8cf718ce7d935a42a9a776",
+      "title": "https://github.com/FasterXML/jackson-core/commit/bbf2184c3016bb0bbd8cf718ce7d935a42a9a776",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:57.025Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-98B74DE9E497": {
+      "id": "SRC-98B74DE9E497",
+      "url": "https://github.com/FasterXML/jackson-core/commit/1dbb570b9006adc9bbe55955cee8a9494fa3685e",
+      "title": "https://github.com/FasterXML/jackson-core/commit/1dbb570b9006adc9bbe55955cee8a9494fa3685e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:57.181Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-1A75197284E8": {
+      "id": "SRC-1A75197284E8",
+      "url": "https://github.com/FasterXML/jackson-core/commit/f815cb72e0d7f82e4ed26174e5aeaa5eeb3f8ab4",
+      "title": "https://github.com/FasterXML/jackson-core/commit/f815cb72e0d7f82e4ed26174e5aeaa5eeb3f8ab4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:57.323Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-442983E91A91": {
+      "id": "SRC-442983E91A91",
+      "url": "https://github.com/FasterXML/jackson-core/commit/34cd3daf0ff568118a5d6a7de8875eefebfc6a36",
+      "title": "https://github.com/FasterXML/jackson-core/commit/34cd3daf0ff568118a5d6a7de8875eefebfc6a36",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:57.480Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-76634177864C": {
+      "id": "SRC-76634177864C",
+      "url": "https://github.com/FasterXML/jackson-core/commit/75a113243c0236ed92bd6a090ad9d51fb3d95746",
+      "title": "https://github.com/FasterXML/jackson-core/commit/75a113243c0236ed92bd6a090ad9d51fb3d95746",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:57.638Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-03B9A235DD53": {
+      "id": "SRC-03B9A235DD53",
+      "url": "https://github.com/FasterXML/jackson-core/commit/8c77e418b4587f4d7b338284e7a3bea7ae49ad47",
+      "title": "https://github.com/FasterXML/jackson-core/commit/8c77e418b4587f4d7b338284e7a3bea7ae49ad47",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:57.779Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-B597A5214A12": {
+      "id": "SRC-B597A5214A12",
+      "url": "https://github.com/FasterXML/jackson-core/commit/cd837b93961395f09645d5a1312556523a8cc849",
+      "title": "https://github.com/FasterXML/jackson-core/commit/cd837b93961395f09645d5a1312556523a8cc849",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:57.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-A02F88CE4652": {
+      "id": "SRC-A02F88CE4652",
+      "url": "https://github.com/FasterXML/jackson-core/commit/ceaf387281763ff3889904ef244a5cc976605e16",
+      "title": "https://github.com/FasterXML/jackson-core/commit/ceaf387281763ff3889904ef244a5cc976605e16",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:58.092Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-EA79ED0D9722": {
+      "id": "SRC-EA79ED0D9722",
+      "url": "https://docs.gradle.org/8.14.9/release-notes.html",
+      "title": "https://docs.gradle.org/8.14.9/release-notes.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:58.370Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-CBD5A8BB9102": {
+      "id": "SRC-CBD5A8BB9102",
+      "url": "https://github.com/gradle/gradle/compare/v8.14.8...v8.14.9",
+      "title": "https://github.com/gradle/gradle/compare/v8.14.8...v8.14.9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:59.241Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-D2B493546C2D": {
+      "id": "SRC-D2B493546C2D",
+      "url": "https://github.com/github/codeql-action/compare/915412ff23e8b7659517e607487dbeae018f2934...536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
+      "title": "https://github.com/github/codeql-action/compare/915412ff23e8b7659517e607487dbeae018f2934...536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T18:51:59.586Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
       }
     }
   }

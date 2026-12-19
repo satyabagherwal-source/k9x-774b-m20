@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T18:40:19.434Z",
+  "last_updated": "2026-12-19T18:52:00.360Z",
   "total_records": 4482,
   "domains": {
     "A": {
@@ -17804,8 +17804,8 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-intfloat-multilingual-e5-small-research-knowledge-intelligence-intfloat-multi.md",
       "repository": "intfloat/multilingual-e5-small",
-      "content_hash": "2144f61ca843948042736ebc7e35365942160951ba0649a380d70de7cb12b67a",
-      "created_at": "2026-12-14T02:49:21.145Z"
+      "content_hash": "725c1f92514a3d77045f32bb3dc08ff5a6ada36d42c39e7af971d792c956cea5",
+      "created_at": "2026-12-19T18:51:42.298Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-core-invariants",
@@ -17891,8 +17891,8 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-intfloat-multilingual-e5-small-learnings-research-knowledge-intelligence-hf-i.md",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
-      "content_hash": "cc6c76aae2125182e60b11795bb059591e10661f9f184a3e71f9294d88c05e6b",
-      "created_at": "2026-12-14T02:49:32.667Z"
+      "content_hash": "9bb0cec1fa9e82e83929f174d4710989d4d444d1165b84a2bdf0a9ce8e29d467",
+      "created_at": "2026-12-19T18:51:56.507Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",
@@ -18321,10 +18321,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "60a5d48dd0d63c5debdda1f54fdbada33ed920e81cb134af2e3f1b756b6ebf62",
-      "created_at": "2026-12-19T05:15:11.907Z"
+      "content_hash": "1fb927ba0a6c2748250a478c0060e19bb1c57d1a63e4379485b6e5cf505cea02",
+      "created_at": "2026-12-19T18:51:44.921Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -20814,8 +20814,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "3e41284654666f29b2238a93c9b1b6f4e055296a93fae0850654a8fffd251135",
-      "created_at": "2026-12-18T01:20:15.716Z"
+      "content_hash": "c741b5602b07d1928d6777fe14a8cb5718962a4b5e00177451bd3aee252704a2",
+      "created_at": "2026-12-19T18:51:55.366Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -47688,8 +47688,8 @@
       "title": "Quality & Verification Intelligence: oshai/kotlin-logging Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oshai-kotlin-logging-quality-verification-intelligence-oshai-kotlin-logging-core.md",
       "repository": "oshai/kotlin-logging",
-      "content_hash": "60e044f1775d187a32ae34c3e2063aab8a2d9ea73421898745107613041d36b8",
-      "created_at": "2026-12-16T07:13:51.124Z"
+      "content_hash": "e80315bac6ef990813204a2cf20dde62eb59170a48654bf1828b93f17a0e62b3",
+      "created_at": "2026-12-19T18:51:49.248Z"
     },
     "domain_intelligence-quality-verification-intelligence-oshai-kotlin-logging-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oshai-kotlin-logging-learnings-core-invariants",
@@ -47697,8 +47697,8 @@
       "title": "Quality & Verification Intelligence: oshai-kotlin-logging-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oshai-kotlin-logging-learnings-quality-verification-intelligence-oshai-kotlin-lo.md",
       "repository": "oshai-kotlin-logging-learnings",
-      "content_hash": "fdf3d938a1f3bfcb398ede7cf266df68924f3d08def06397dc9f4a2a91ef3447",
-      "created_at": "2026-12-16T07:14:07.022Z"
+      "content_hash": "e825535260af29d55724034455680a74b0cb3bf9338121ebd4ab1f7ce523600d",
+      "created_at": "2026-12-19T18:52:00.360Z"
     },
     "domain_intelligence-technical-construction-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-sozercan-kaset-core-invariants",

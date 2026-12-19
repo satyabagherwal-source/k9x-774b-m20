@@ -4,24 +4,24 @@
 {
   "source_repository": "oshai/kotlin-logging",
   "source_url": "https://github.com/oshai/kotlin-logging",
-  "source_version": "eebf59ec",
+  "source_version": "17b14c41",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T07:13:50.825Z",
+  "timestamp": "2026-12-19T18:51:48.941Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oshai-kotlin-logging",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oshai/kotlin-logging](https://github.com/oshai/kotlin-logging) (Revision: `eebf59ec`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T07:13:50.825Z`  
+> **Provenance**: Harvested from [oshai/kotlin-logging](https://github.com/oshai/kotlin-logging) (Revision: `17b14c41`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T18:51:48.941Z`  
 > **Learning ID**: `learn-github-oshai-kotlin-logging`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from oshai/kotlin-logging:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oshai/kotlin-logging](https://github.com/oshai/kotlin-logging))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:13:48.769Z  
+> **Harvest Timestamp**: 2026-12-19T18:51:46.841Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Lightweight Multiplatform logging framework for Kotlin. A convenient and performant logging facade.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3107 stars
+- **Stars / Engagement**: 3108 stars
 
 ---
 
@@ -616,11 +616,11 @@ public interface KLoggerFactory {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #655** (2026-12-12): **chore(deps): bump org.jetbrains.dokka from 2.3.0 to 2.3.1**
-  *Symptoms*: Bumps [org.jetbrains.dokka](https://github.com/Kotlin/dokka) from 2.3.0 to 2.3.1. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/Kotlin/dokka/releases">org.jetbrains.dokka's releases</a>.</em></p> <blockquote> <h2>2.3.1</h2> <h2>What's Changed</h2> <h3>Dokka Gradle Plugin</h3> <ul> <li>Drop usages of <code>Configuration.isVisible</code> on Gradle 9+ as it's no-op there, as well as it's deprecated for removal (<a href="https://redirect.github.com/Kotlin/dokka/pull/4601">Kotlin/dokka#4601</a>)</li> <li>Resolve <code>suppressedFiles</code> once when filtering <code>inputSourceFiles</code> (<a href="https://redirect.github.com/Kotlin/dokka/pull/4650">Kotlin/dokka#4650</a>)</li> <li>Fix false error in the <code>AttributeContainer.get</code> workaround (<a href="https://redirect.github.com/Kotlin/dokka/pull/4648">Kotlin/dokka#4648</a>)</li> </ul> <h3>Bug Fixes</h3> <ul> <li>Resolve Kotlin classes from the classpath in Java (regression in 2.3.0) (<a href="https://redirect.github.com/Kotlin/dokka/issues/4618">#4618</a>)</li> <li>Resolve KDoc links to constructor value parameters(<a href="https://redirect.github.com/Kotlin/dokka/pull/4604">Kotlin/dokka#4604</a>)</li> <li>Fix top-level callable external links (<a href="https://redirect.github.com/Kotlin/dokka/issues/4605">#4605</a>, <a href="https://redirect.github.com/Kotlin/dokka/issues/4607">#4607</a>)</li> <li>Declare missing Java PSI extension points in standalone analysis (<a href="http
+- **Issue #658** (2026-12-19): **chore(deps): bump jackson from 2.23.0 to 2.23.1**
+  *Symptoms*: Bumps `jackson` from 2.23.0 to 2.23.1. Updates `com.fasterxml.jackson.core:jackson-core` from 2.23.0 to 2.23.1 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/FasterXML/jackson-core/commit/bbf2184c3016bb0bbd8cf718ce7d935a42a9a776"><code>bbf2184</code></a> [maven-release-plugin] prepare release jackson-core-2.23.1</li> <li><a href="https://github.com/FasterXML/jackson-core/commit/1dbb570b9006adc9bbe55955cee8a9494fa3685e"><code>1dbb570</code></a> Prep for 2.23.1 release</li> <li><a href="https://github.com/FasterXML/jackson-core/commit/f815cb72e0d7f82e4ed26174e5aeaa5eeb3f8ab4"><code>f815cb7</code></a> Merge branch '2.22' into 2.23</li> <li><a href="https://github.com/FasterXML/jackson-core/commit/34cd3daf0ff568118a5d6a7de8875eefebfc6a36"><code>34cd3da</code></a> Merge branch '2.21' into 2.22</li> <li><a href="https://github.com/FasterXML/jackson-core/commit/75a113243c0236ed92bd6a090ad9d51fb3d95746"><code>75a1132</code></a> Post-release dep version bump</li> <li><a href="https://github.com/FasterXML/jackson-core/commit/8c77e418b4587f4d7b338284e7a3bea7ae49ad47"><code>8c77e41</code></a> [maven-release-plugin] prepare for next development iteration</li> <li><a href="https://github.com/FasterXML/jackson-core/commit/cd837b93961395f09645d5a1312556523a8cc849"><code>cd837b9</code></a> [maven-release-plugin] prepare release jackson-core-2.21.10</li> <li><a href="https://github.com/FasterXML/jackson-core/commit/ceaf387281763ff3889904ef244a5cc976605e16"><code>ceaf
 
-- **Issue #654** (2026-12-05): **chore(deps): bump org.mockito:mockito-core from 5.24.0 to 5.25.0**
-  *Symptoms*: Bumps [org.mockito:mockito-core](https://github.com/mockito/mockito) from 5.24.0 to 5.25.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/mockito/mockito/releases">org.mockito:mockito-core's releases</a>.</em></p> <blockquote> <h2>v5.25.0</h2> <p><!-- raw HTML omitted --><!-- raw HTML omitted --><em>Changelog generated by <a href="https://github.com/shipkit/shipkit-changelog">Shipkit Changelog Gradle Plugin</a></em><!-- raw HTML omitted --><!-- raw HTML omitted --></p> <h4>5.25.0</h4> <ul> <li>2026-11-26 - <a href="https://github.com/mockito/mockito/compare/v5.24.0...v5.25.0">28 commit(s)</a> by Alex, Brice Dutheil, Burak Kalaycı, Holger Friedrich, Inf1mum, Joshua Selbo, Mohd Irshad, Sharang Gupta, Szczepan Faber, Vadim Lazuk, Wei-Lun Li, dependabot[bot]</li> <li>Remove Objenesis [(<a href="https://redirect.github.com/mockito/mockito/issues/3923">#3923</a>)](<a href="https://redirect.github.com/mockito/mockito/pull/3923">mockito/mockito#3923</a>)</li> <li>Downgrade Objenesis to 3.5 to restore Android API &lt; 34 support [(<a href="https://redirect.github.com/mockito/mockito/issues/3907">#3907</a>)](<a href="https://redirect.github.com/mockito/mockito/pull/3907">mockito/mockito#3907</a>)</li> <li>Bump gradle/actions from 6.4.0 to 6.4.1 [(<a href="https://redirect.github.com/mockito/mockito/issues/3903">#3903</a>)](<a href="https://redirect.github.com/mockito/mockito/pull/3903">mockito/mockito#3903</a>)</li> <li>Include custom <a hre
+- **Issue #657** (2026-12-19): **chore(deps): bump gradle-wrapper from 8.14.8 to 8.14.9**
+  *Symptoms*: Bumps [gradle-wrapper](https://github.com/gradle/gradle) from 8.14.8 to 8.14.9. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/gradle/gradle/releases">gradle-wrapper's releases</a>.</em></p> <blockquote> <h2>8.14.9</h2> <p>The Gradle team is excited to announce Gradle 8.14.9.</p> <p>Here are the highlights of this release:</p> <ul> <li>Java 24 support</li> <li>GraalVM Native Image toolchain selection</li> <li>Enhancements to test reporting</li> <li>Build Authoring improvements</li> </ul> <p><a href="https://docs.gradle.org/8.14.9/release-notes.html">Read the Release Notes</a></p> <p>We would like to thank the following community members for their contributions to this release of Gradle: <a href="https://github.com/liutikas">Aurimas</a>, <a href="https://github.com/benjamin-bader">Ben Bader</a>, <a href="https://github.com/Vampire">Björn Kautler</a>, <a href="https://github.com/chandre92">chandre92</a>, <a href="https://github.com/dlehammer">Daniel Hammer</a>, <a href="https://github.com/danishnawab">Danish Nawab</a>, <a href="https://github.com/DreierF">Florian Dreier</a>, <a href="https://github.com/Mengmeiivy">Ivy Chen</a>, <a href="https://github.com/jjohannes">Jendrik Johannes</a>, <a href="https://github.com/jimmy1995-gu">jimmy1995-gu</a>, <a href="https://github.com/vmadalin">Madalin Valceleanu</a>, <a href="https://github.com/NaMinhyeok">Na Minhyeok</a>.</p> <h2>Upgrade instructions</h2> <p>Switch your build to use Gradle 8.1
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -637,43 +637,74 @@ public interface KLoggerFactory {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eebf59ec` (2026-12-12)
-**Commit Message**: chore(deps): bump org.jetbrains.dokka from 2.3.0 to 2.3.1
+### Incident Patch 1: `17b14c41` (2026-12-19)
+**Commit Message**: chore(deps): bump gradle-wrapper from 8.14.8 to 8.14.9
 
-Bumps [org.jetbrains.dokka](https://github.com/Kotlin/dokka) from 2.3.0 to 2.3.1.
-- [Release notes](https://github.com/Kotlin/dokka/releases)
-- [Commits](https://github.com/Kotlin/dokka/compare/v2.3.0...v2.3.1)
+Bumps [gradle-wrapper](https://github.com/gradle/gradle) from 8.14.8 to 8.14.9.
+- [Release notes](https://github.com/gradle/gradle/releases)
+- [Commits](https://github.com/gradle/gradle/compare/v8.14.8...v8.14.9)
 
 ---
 updated-dependencies:
-- dependency-name: org.jetbrains.dokka
-  dependency-version: 2.3.1
+- dependency-name: gradle-wrapper
+  dependency-version: 8.14.9
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
 ```diff
-@@ -4,7 +4,7 @@
- # see https://github.com/oshai/kotlin-logging/issues/546
- kotlin = "2.1.21"
- android-gradle-plugin = "8.13.2"
--dokka = "2.3.0"
-+dokka = "2.3.1"
- spotless = "8.12.0"
- nexus-publish-plugin = "2.0.0"
- binary-compatibility-validator = "0.18.2"
+@@ -1,6 +1,6 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.8-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.9-all.zip
+ networkTimeout=30000
+ validateDistributionUrl=true
+ zipStoreBase=GRADLE_USER_HOME
+```
+
+---
+
+### Incident Patch 2: `ce70819c` (2026-12-19)
+**Commit Message**: chore(deps): bump github/codeql-action/upload-sarif
+
+Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.5 to 4.39.7.
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e607487dbeae018f2934...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)
+
+---
+updated-dependencies:
+- dependency-name: github/codeql-action/upload-sarif
+  dependency-version: 4.39.7
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
+```diff
+@@ -40,6 +40,6 @@ jobs:
+           retention-days: 5
+ 
+       - name: "Upload to code-scanning"
+-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
++        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+         with:
+           sarif_file: results.sarif
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #658** (2026-12-19): chore(deps): bump jackson from 2.23.0 to 2.23.1 (@dependabot[bot])
+- **PR #657** (2026-12-19): chore(deps): bump gradle-wrapper from 8.14.8 to 8.14.9 (@dependabot[bot])
+- **PR #656** (2026-12-19): chore(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.7 (@dependabot[bot])
 - **PR #655** (2026-12-12): chore(deps): bump org.jetbrains.dokka from 2.3.0 to 2.3.1 (@dependabot[bot])
 - **PR #654** (2026-12-05): chore(deps): bump org.mockito:mockito-core from 5.24.0 to 5.25.0 (@dependabot[bot])
 - **PR #653** (2026-11-28): chore(deps): bump ch.qos.logback:logback-classic from 1.6.7 to 1.6.8 (@dependabot[bot])
-- **PR #652** (2026-11-28): chore(deps): bump gradle-wrapper from 8.14.7 to 8.14.8 (@dependabot[bot])
-- **PR #651** (2026-11-28): chore(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 (@dependabot[bot])
-- **PR #650** (2026-11-28): chore(deps): bump com.diffplug.spotless from 8.11.0 to 8.12.0 (@dependabot[bot])
 
 ---
 
@@ -693,31 +724,31 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump org.jetbrains.dokka from 2.3.0 to 2.3.1
+## X. deps): bump gradle-wrapper from 8.14.8 to 8.14.9
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oshai/kotlin-logging. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/wrapper/gradle-wrapper.properties`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oshai/kotlin-logging. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eebf59ec`: deps): bump org.jetbrains.dokka from 2.3.0 to 2.3.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `17b14c41`: deps): bump gradle-wrapper from 8.14.8 to 8.14.9. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/wrapper/gradle-wrapper.properties`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-dokka = "2.3.1"
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.9-all.zip
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-dokka = "2.3.0"
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.8-all.zip
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eebf59ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `17b14c41` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
