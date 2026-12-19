@@ -515,8 +515,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4.1-flash",
     "license": "Open-Source",
-    "contentHash": "2d13e860b2fbdd55d0f4a3bf5ff06441a66ca36201f867cdb4089822273b95f2",
-    "lastHarvestedAt": "2026-12-13T14:17:19.507Z",
+    "contentHash": "9b50ef74f8e7bfadb22ea376a6ad97866450c6fb7b203b81ce248ad9ce02da1d",
+    "lastHarvestedAt": "2026-12-19T02:30:09.990Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash"
   },
   "hf-akatz-ai-minimax-h3-character-swap-lora": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a8d70b61",
+    "sourceVersion": "071be521",
     "license": "Apache-2.0",
-    "contentHash": "cdac4abf893f9a70b85d1bd0cf839a6ea2d021e95a5d1c1bc56da19c045f2df8",
-    "lastHarvestedAt": "2026-12-18T23:43:58.527Z",
+    "contentHash": "fbd94e0832a750d66d6a9fd59644d7e1ee42c92a0cdad64212bb8eaee7d48f67",
+    "lastHarvestedAt": "2026-12-19T02:30:27.314Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "344004b8",
+    "sourceVersion": "d524b1aa",
     "license": "MIT",
-    "contentHash": "a38fa355eeb7d087d57835144b311db583ddaa01374d3dd4024efdfd64f99370",
-    "lastHarvestedAt": "2026-12-18T19:54:39.280Z",
+    "contentHash": "4098bcd434cdd2d897b08cf0f65ec03fcad408bd5a027fb98d77f50f5c799512",
+    "lastHarvestedAt": "2026-12-19T02:30:21.484Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {

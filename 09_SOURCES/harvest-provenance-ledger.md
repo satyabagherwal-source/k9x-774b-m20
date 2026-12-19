@@ -20235,3 +20235,6 @@ Every entry in this ledger must capture:
 | `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `a6ebcf48` | Multi-dimensional audit evidence | 2026-12-19T02:17:55.816Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `8d2c7619` | Multi-dimensional audit evidence | 2026-12-19T02:18:03.868Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `d3355ddf` | Multi-dimensional audit evidence | 2026-12-19T02:18:09.595Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-19T02:30:09.990Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `d524b1aa` | Multi-dimensional audit evidence | 2026-12-19T02:30:21.484Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `071be521` | Multi-dimensional audit evidence | 2026-12-19T02:30:27.314Z |

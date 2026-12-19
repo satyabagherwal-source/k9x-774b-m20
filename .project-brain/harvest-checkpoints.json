@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T02:18:09.609Z",
+  "last_updated": "2026-12-19T02:30:27.324Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -635,14 +635,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-      "content_hash": "2d13e860b2fbdd55d0f4a3bf5ff06441a66ca36201f867cdb4089822273b95f2",
-      "verified_at": "2026-12-13T14:17:19.516Z",
+      "content_hash": "9b50ef74f8e7bfadb22ea376a6ad97866450c6fb7b203b81ce248ad9ce02da1d",
+      "verified_at": "2026-12-19T02:30:10.007Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T14:17:19.516Z"
+      "last_updated": "2026-12-19T02:30:10.007Z"
     },
     "akatz-ai/MiniMax-H3-Character-Swap-LoRA": {
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "cdac4abf893f9a70b85d1bd0cf839a6ea2d021e95a5d1c1bc56da19c045f2df8",
-      "verified_at": "2026-12-18T23:43:58.634Z",
+      "content_hash": "fbd94e0832a750d66d6a9fd59644d7e1ee42c92a0cdad64212bb8eaee7d48f67",
+      "verified_at": "2026-12-19T02:30:27.323Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T23:43:58.634Z"
+      "last_updated": "2026-12-19T02:30:27.323Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "a38fa355eeb7d087d57835144b311db583ddaa01374d3dd4024efdfd64f99370",
-      "verified_at": "2026-12-18T19:54:39.290Z",
+      "content_hash": "4098bcd434cdd2d897b08cf0f65ec03fcad408bd5a027fb98d77f50f5c799512",
+      "verified_at": "2026-12-19T02:30:21.494Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T19:54:39.290Z"
+      "last_updated": "2026-12-19T02:30:21.494Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",

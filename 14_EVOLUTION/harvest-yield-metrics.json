@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T02:18:09.603Z",
-  "total_cycles_completed": 18995,
-  "total_learnings_persisted": 18995,
-  "total_rules_promoted": 16105,
+  "last_updated": "2026-12-19T02:30:27.320Z",
+  "total_cycles_completed": 18998,
+  "total_learnings_persisted": 18998,
+  "total_rules_promoted": 16107,
   "history": [
-    {
-      "timestamp": "2026-12-18T07:19:25.831Z",
-      "repository": "Qwen/Qwen4-35B-A3B",
-      "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T07:19:27.988Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T07:19:32.413Z",
-      "repository": "jellyfin/Swiftfin",
-      "learningId": "learn-github-jellyfin-swiftfin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T07:34:10.952Z",
       "repository": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-19T02:18:09.603Z",
       "repository": "ydb-platform/ydb",
       "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T02:30:10.004Z",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T02:30:21.491Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T02:30:27.320Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

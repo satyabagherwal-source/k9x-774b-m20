@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "a8d70b61",
+  "source_version": "071be521",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T23:43:59.061Z",
+  "timestamp": "2026-12-19T02:30:27.688Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `a8d70b61`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T23:43:59.061Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `071be521`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T02:30:27.688Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), C (Market & Business Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T23:43:57.587Z  
+> **Harvest Timestamp**: 2026-12-19T02:30:25.545Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1746,425 +1746,570 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a8d70b61` (2026-12-18)
-**Commit Message**: NUC 233 Reactive Common Divisors and Multiples
+### Incident Patch 1: `071be521` (2026-12-19)
+**Commit Message**: Draft NUC 235 Count Descriptions
 
-Accepted under the automatic acceptance rule, in a continuous cycle: a
-Utility enhancement drawn uniformly from the five automatically
-selectable categories, neither ARC- nor user-requested. Every hard
-criterion passes, and so does every policy check: the independent
-evaluation's overall decision is Accepted, with four informational
-findings and none against the candidate; the token comparison passed;
-and counterpart fairness passed.
+Category: Reasoning enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 3 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 19-Dec-2026. No stale Draft
+was found first; every allocated NUC on main has its outcome.
+- No NUC proposes it. NUC 176's counting quantifiers compare the
+  number of matching members with a bound but never give it, NUC 228's
+  plural description gives the list, and NUC 73's count query takes a
+  callback that cannot read enclosing binders, parameters or this.
+- No accepted test, case or record pins count NAME in COLLECTION: as
+  an error; every colon form fails to parse at the accepted revision
+  with SyntaxError("Unexpected keyword 'in'"). NUC 75 keeps count of xs
+  a syntax error and tests/noun_queries.rs keeps count out of the noun
+  queries; both stay.
+- Set aside, as earlier cycles did: an infix implies, since
+  r = a implies b parses as juxtaposed statements.
 
-The change: Math.gcd(value, ...) and Math.lcm(value, ...), the greatest
-common divisor and the least common multiple of the absolute values of
-their arguments, as Python's math.gcd and math.lcm compute them.
-- Math.gcd(12, 18) is 6, Math.lcm(4, 6) is 12, Math.gcd() is 0 and
-  Math.lcm() is 1; neither result is negative or -0.
-- Arguments convert as those of Math.max do, and a NaN, infinite or
-  fractional argument makes the result NaN.
-- Math.gcd is exact for every integer. Math.lcm divides before it
-  multiplies, rounding once per step, with Infinity sticky. Euclid's
-  loop is bounded by Lame's theorem (EUCLID_STEPS = 1476).
-- A call stays live with its arguments' dependencies, and an undefined
-  argume
+Requested change: count NAME in COLLECTION: CONDITION gives the number
+of members of the collection whose condition holds, the members that
+(those NAME in COLLECTION: CONDITION) lists.
+- The collection and t
 
-**File**: `FEATURES.md` (modified, +30/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -1272,6 +1272,36 @@ assert(balance, 800)
-   raise a negative base. See the
-   [root contract](nucleoid.spec.md#exponentiation).
+@@ -239,6 +239,7 @@ Created: 31-Jul-2026
+ | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
+ | [228](nuc-0228.md) | Plural Descriptions | Accepted |
+ | [232](nuc-0232.md) | First and Last Descriptions | Accepted |
++| [235](nuc-0235.md) | Count Descriptions | Draft |
  
-+## Reactive common divisors and multiples
+ ### Language compatibility
+ 
+@@ -523,6 +524,7 @@ Created: 31-Jul-2026
+ | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Accepted |
+ | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Accepted |
+ | [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
++| [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0235.md` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++# NUC 235 -- Count Descriptions
 +
-+**Math.lcm and Math.gcd keep a sum of fractions in lowest terms**
-+
-+```nuc
-+x = 6
-+y = 3
-+den = Math.lcm(x, y)
-+num = den / x + den / y
-+unit = Math.gcd(num, den)
-+sum = [num / unit, den / unit]
-+assert: [den, sum], [6, [1, 2]]
-+y = 4
-+[den, sum]
-+# return: [12,[5,12]]
++```
++NUC: 235
++Title: Count Descriptions
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Reasoning enhancement
++Created: 19-Dec-2026
 +```
 +
-+- [NUC 233](docs/nuc-0233.md) adds `Math.gcd(value, ...)` and
-+  `Math.lcm(value, ...)`, the greatest common divisor and the least common
-+  multiple of any number of integers, as Python's `math.gcd` and
-+  `math.lcm` compute them. Signs do not matter, `Math.gcd()` is `0`,
-+  `Math.lcm()` is `1`, and a NaN, infinite or fractional argument gives
-+  NaN.
-+- `x` and `y` are the denominators of `1/x + 1/y`. `den` is their least
-+  common denominator, `num` the numerator over it and `unit` the common
-+  factor that reduces the sum, so `sum` holds the reduced numerator and
-+  denominator. Both follow `x` and `y`: 1/6 + 1/3 is 1/2 over a common
-+  denominator of 6, and 1/6 + 1/4 is 5/12 over 12. See the
-+  [root contract](nucleoid.spec.md#reactive-common-divisors-and-multiples).
++## Abstract
 +
- ## Hypotheticals
- 
- **Suppose blocks answer what-if questions without changing the model**
++- Add the count description `count NAME in COLLECTION: CONDITION`, the
++  number of members of the collection whose condition holds, beside
++  [NUC 198](nuc-0198.md)'s definite description `the`,
++  [NUC 228](nuc-0228.md)'s plural description `those` and
++  [NUC 232](nuc-0232.md)'s `first` and `last`.
++  - With `xs = [1, 5, 2, 7]`, `count v in xs: v > 4` is `2`, and it is `0`
++    when no member meets the condition.
++  - It counts the members that `(those NAME in COLLECTION: CONDITION)`
++    lists, without building the list.
++- The collection and the condition read as the other descriptions read
++  them: lists and class populations, with the condition evaluated in place.
++  So the condition reads function parameters, enclosing binders and
++  `this`, which the callback of [NUC 73](nuc-0073.md)'s `count` query
++  cannot read.
++- Declarations and class-level rules that hold a count description are
++  live, and `why` explains them: `busy = count w in Worker: w.hours > 40`
++  rises when a worker with more than 40 hours is created, and
++  `$Team.size = count w in Worker: w.team == $Team` keeps every team's size.
++- No keyword or token kind is added. `count` stays an ordinary name and
++  NUC 73's `count` query is unchanged; `count of xs` stays the syntax error
++  that [NUC 75](nuc-0075.md) keeps, and `n = count v in xs`, without a
++  colon, keeps its accepted parse. Only programs that fail to parse at the
++  accepted revision change.
++
++## Motivation
++
++- A world model asks how many things stand in a relation: how many workers
++  a team has, how many open orders a courier carries, how many readings
++  exceed a threshold. Counting the solutions of a query is the basic
++  aggregate of logic programming and of the query languages beside it.
++- Accepted Nucleoid counts with NUC 73's `count` query and a callback,
++  `Worker.count(w -> w.hours > 40)`, which spends a call, an arrow and a
++  closing parenthesis around the condition. Every call starts from a fresh
++  scope, so the callback cannot read:
++  - an enclosing binder: `all t in Team: Worker.count(w -> w.team == t) > 0`
++    raises `ReferenceError("t is not defined")`;
++  - a function's parameter: after `def above(n) => xs.count(x -> x > n)`,
++    `above(4)` raises `ReferenceError("n is not defined")`;
++  - a method's receiver: `items.count(x -> x > self.limit)` in a method
++    raises `ReferenceError("this is not defined")`.
++- NUC 228's plural description reads all three in place, but counts only
++  through a list and its length: `(those w in Worker: w.team == t).length`
++  builds the list of members to read one number from it, and spends
++  parentheses, a dot and `length` around the description. NUC 176's
++  counting quantifiers compare the number with a bound but never give it.
++- A count description gives the number directly, in the form that the
++  other descriptions read: `count w in Worker: w.team == t`.
++- **Prior art.** The following is cited from memory and was not fetched
++  for this allocation.
++  - Prolog's `aggregate_all(count, Goal, Count)` counts the solutions of a
++    goal, and Datalog engines add count aggregates over rule bodies.
++  - Alloy writes the cardinality of a set comprehension as
++    `#{x: S | p}`, and TLA+ as `Cardinality({x \in S : p})`.
++  - SQL counts with `SELECT COUNT(*) FROM t WHERE p`, C#'s LINQ with
++    `Count(predicate)` and Kotlin with `count { predicate }`.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +10/-6)
+---
+
+### Incident Patch 2: `c63276f5` (2026-12-19)
+**Commit Message**: NUC 234 Python-Style True and False
+
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Language compatibility,
+drawn uniformly; its token comparison is skipped entirely, which is not
+a failed policy check.
+
+The change: Python's True and False read as the booleans where nothing
+binds the names.
+- A value read of True gives true, and of False false, exactly where
+  the accepted runtime raised ReferenceError("True is not defined") or
+  ReferenceError("False is not defined"): after every binding of the
+  name and after the accepted deferred reads of a deleted or pending
+  name. The read records no dependency, so after x = True a later
+  True = 0 leaves x true.
+- Word positions keep the text, so x is True still stores "True" and
+  flag is True compares with the text; calls such as True() keep their
+  error.
+- Literal positions, parameter defaults, class and initializing
+  parameters and enum member values, take True and False as the
+  lowercase literals; signed forms keep their error.
+- No keywo
+
+**File**: `FEATURES.md` (modified, +27/-0)
 ```diff
-@@ -1067,9 +1067,13 @@
- {"id":"spec-1067","description":"Nucleoid fills nullish values with one-shot assignments","code":"source = 5\nchosen = null\nchosen ??:= source\nassert(chosen, 5)\nsource = 9\nassert(chosen, 5)\nchosen = 0\nchosen ??:= missing\nassert(chosen, 0)\nchosen = false\nchosen ??:= missing\nassert(chosen, false)\nchosen = \"\"\nchosen ??:= missing\nassert(chosen, \"\")\nchosen = null\nchosen ??:= 99\nassert(chosen, 99)\n1","return":"1"}
- {"id":"spec-1068","description":"Nucleoid counts direct inputs in reasoning selections","code":"price = 3\nquantity = 4\nsubtotal = price * quantity\ntax = subtotal / 10\ntotal = subtotal + tax\ncounts = total |> why |> indegrees\nassert(counts, [2, 2, 1, 0, 0])\nprice = 5\nassert(counts, [2, 2, 1, 0, 0])\ntax = price * quantity\nassert(counts, [2, 2, 2, 0, 0])\ntax = 0\nassert(counts, [2, 2, 0, 0, 0])\ntotal = subtotal\nassert(counts, [1, 2, 0, 0])\nsubtotal = price\nassert(counts, [1, 1, 0])\n1","return":"1"}
- {"id":"spec-1069","description":"Nucleoid keeps cubes reactive","code":"sample = {amplitude: 3}\noffset = 2\ncubed = Math.cube(sample.amplitude + offset)\nassert(cubed, 125)\nsample.amplitude = -4\nassert(cubed, -8)\noffset = 1\nassert(cubed, -27)\nsample.amplitude = 0\nassert(cubed, 1)\noffset = -1\nassert(cubed, -1)\nsample.amplitude = 3\nassert(cubed, 8)\n1","return":"1"}
--{"id":"spec-1070","description":"Nucleoid runs deferred suites on block exit","code":"audit = []\ndef complete(value):\n    defer:\n        audit.push(value)\n    if value > 0:\n        return value * 2\n    if value < 0:\n        return -value\n    return 0\nassert(complete(3), 6)\nassert(audit, [3])\nassert(complete(-4), 4)\nassert(audit, [3, -4])\nassert(complete(0), 0)\nassert(audit, [3, -4, 0])\n1","return":"1"}
--{"id":"spec-1071","description":"Nucleoid separates list elements on new lines","code":"seed = 2\nreadings = [\n    seed\n    seed + 1\n    seed * 2\n]\nassert(readings, [2, 3, 4])\nassert(readings.length, 3)\nassert(readings[0], 2)\nseed = 5\nassert(readings, [5, 6, 10])\nassert(readings.length, 3)\nassert(readings[2], 10)\n1","return":"1"}
--{"id":"spec-1072","description":"Nucleoid writes truthy values with one-shot assignments","code":"input = 3\nslot = input + 1\nslot &&:= 9\nassert(slot, 9)\ninput = 7\nassert(slot, 9)\nempty = 0\nempty &&:= missing\nassert(empty, 0)\nactive = true\nactive &&:= 5\nassert(active, 5)\ntext = \"\"\ntext &&:= missing\nassert(text, \"\")\nassert(input, 7)\n1","return":"1"}
--{"id":"spec-1073","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
--{"id":"spec-1074","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
--{"id":"spec-1075","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
-+{"id":"spec-1070","description":"Nucleoid reduces a live ratio with Math.gcd","code":"cement = 300\nsand = 600\ngravel = 1200\nunit = Math.gcd(cement, sand, gravel)\nratio = [cement / unit, sand / unit, gravel / unit]\nassert: unit, 300\nsand = 750\nratio","return":"[2,5,8]"}
-+{"id":"spec-1071","description":"Nucleoid finds when live cycles meet with Math.lcm","code":"bus = 12\ntram = 18\ntogether = Math.lcm(bus, tram)\nassert: together, 36\ntram = 8\ntogether","return":"24"}
-+{"id":"spec-1072","description":"Nucleoid takes any number of integers in Math.gcd and Math.lcm and gives NaN outside them","code":"[Math.gcd(12, 18, 27), Math.gcd(4, -6), Math.gcd(0, 5), Math.gcd(), Math.lcm(2, 3, 4), Math.lcm(-4, 6), Math.lcm(0, 5), Math.lcm(), Number.isNaN(Math.gcd(1.5, 3)), Number.isNaN(Math.lcm(0, 1 / 0)), Number.isNaN(Math.gcd(\"a\", 4))]","return":"[3,2,5,0,12,12,0,1,true,true,true]"}
-+{"id":"spec-1073","description":"Nucleoid rolls back failed updates through Math.gcd and Math.lcm","code":"depth = 18\ntile = Math.gcd(12, depth)\nspan = Math.lcm(8, depth)\ntry: depth = 20; assert: [tile, span], [4, 40]; throw \"UNDO\" catch: [tile, span]","return":"[6,72]"}
-+{"id":"spec-
+@@ -2111,6 +2111,33 @@ assert([a.color, b.color], [null, "red"])
+   before. See the
+   [root contract](nucleoid.spec.md#any-and-all-class-references).
+ 
++## Python-style True and False
++
++**True and False keep a feature switch's theme and features live**
++
++```nuc
++dark = False
++beta = True
++theme = "dark" if dark else "light"
++features = ["search", "chat"].filter(name => beta)
++assert([theme, features], ["light", ["search", "chat"]])
++dark = True
++beta = False
++[theme, features]
++# return: ["dark",[]]
++```
++
++- [NUC 234](docs/nuc-0234.md) reads Python's `True` and `False` as the
++  booleans `true` and `false`, as `None` already reads as `null`. They stay
++  names, so a variable, parameter, class, enum or function named `True`
++  keeps its reading, and only reads that raised
++  `ReferenceError("True is not defined")` change.
++- `theme` and `features` are declarations, so the flipped switches derive
++  them again. Parameter defaults and enum member values take the two names
++  as literals, as in `def toggle(flag = False)`, while `x is True` keeps
++  the word `"True"`. See the
++  [root contract](nucleoid.spec.md#python-style-true-and-false).
++
+ ## List and population sorting by key
+ 
+ **Sorting by key keeps a live agenda while the list keeps its order**
 ```
 
-**File**: `dataset/nucleoid.synth.233.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.234.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-233-0001","description":"Math.gcd gives the greatest common divisor of two integers","code":"Math.gcd(84, 36)","return":"12"}
-+{"id":"synth-233-0002","description":"Math.lcm gives the least common multiple of any number of integers","code":"Math.lcm(4, 6, 10)","return":"60"}
-+{"id":"synth-233-0003","description":"A declaration that calls Math.gcd stays live on the amounts it reads","code":"flour = 400\nsugar = 150\nshare = Math.gcd(flour, sugar)\nsugar = 250\nshare","return":"50"}
-+{"id":"synth-233-0004","description":"Math.lcm keeps when two repeating timers next fire together live","code":"blink = 4\nbeep = 6\nboth = Math.lcm(blink, beep)\nbeep = 10\nboth","return":"20"}
-+{"id":"synth-233-0005","description":"A class-level rule keeps each wheel's alignment period with Math.lcm","code":"class Wheel\n$Wheel.period = Math.lcm($Wheel.spokes, 6)\nfront = Wheel(spokes=4)\nback = Wheel(spokes=9)\nback.spokes = 10\n[front.period, back.period]","return":"[12,30]"}
-+{"id":"synth-233-0006","description":"A mapping reduces every fraction of a list to lowest terms with Math.gcd","code":"fractions = [[6, 8], [10, 25]]\nreduced = fractions.map(f -> [f[0] / Math.gcd(f[0], f[1]), f[1] / Math.gcd(f[0], f[1])])\nfractions.push([9, 12])\nreduced","return":"[[3,4],[2,5],[3,4]]"}
-+{"id":"synth-233-0007","description":"A fold with Math.lcm keeps the common period of every instance live","code":"class Signal\nSignal(every=3)\nSignal(every=4)\ncommon = Signal.reduce((m, s) -> Math.lcm(m, s.every), 1)\nSignal(every=10)\ncommon","return":"60"}
-+{"id":"synth-233-0008","description":"Signs do not change Math.gcd or Math.lcm, and their empty calls give 0 and 1","code":"[Math.gcd(-12, 18), Math.lcm(-4, -6), Math.gcd(), Math.lcm()]","return":"[6,12,0,1]"}
-+{"id":"synth-233-0009","description":"A zero argument makes Math.lcm zero while Math.gcd keeps the other number","code":"[Math.gcd(0, 9), Math.lcm(0, 9), Math.gcd(0, 0)]","return":"[9,0,0]"}
-+{"id":"synth-233-0010","description":"A fractional, infinite or non-numeric argument makes Math.gcd and Math.lcm NaN","code":"[Number.isNaN(Math.gcd(2.5, 5)), Number.isNaN(Math.lcm(4, 1 / 0)), Number.isNaN(Math.gcd(\"ten\", 5))]","return":"[true,true,true]"}
-+{"id":"synth-233-0011","description":"Math.gcd and Math.lcm convert their arguments as Math.max does","code":"[Math.gcd(\"24\", 36), Math.lcm(true, 7), Math.gcd([15], 25)]","return":"[12,7,5]"}
-+{"id":"synth-233-0012","description":"A thrown block rolls back the writes that a Math.gcd declaration followed","code":"width = 48\nheight = 36\ntile = Math.gcd(width, height)\ntry:\n    width = 60\n    throw \"cancel\"\ncatch error:\n    note = error\n[tile, width, note]","return":"[12,48,\"cancel\"]"}
++{"id":"synth-234-0001","description":"Python's True and False read as the booleans true and false","code":"x = True\ny = False\n[x, y, typeof x]","return":"[true,false,\"boolean\"]"}
++{"id":"synth-234-0002","description":"A Python-style function returns True or False from a conditional expression","code":"def is_even(n):\n    return True if n % 2 == 0 else False\n[is_even(4), is_even(7)]","return":"[true,false]"}
++{"id":"synth-234-0003","description":"A while loop runs until its flag becomes False","code":"count = 0\nrunning = True\nwhile running:\n    count = count + 1\n    if count == 3:\n        running = False\ncount","return":"3"}
++{"id":"synth-234-0004","description":"A parameter default of False is used when the argument is omitted","code":"def greet(name, loud = False):\n    return name.upper() if loud else name\n[greet(\"ada\"), greet(\"ada\", True)]","return":"[\"ada\",\"ADA\"]"}
++{"id":"synth-234-0005","description":"Enum members take True and False as their values","code":"enum Switch: ON = True, OFF = False\n[Switch.ON, Switch.OFF]","return":"[true,false]"}
++{"id":"synth-234-0006","description":"An initializing class parameter defaults to True","code":"class Lamp(this.on = True)\n[Lamp().on, Lamp(False).on]","return":"[true,false]"}
++{"id":"synth-234-0007","description":"A class level rule gives each task an open flag from True and False","code":"class Task(this.done)\n$Task.open = False if $Task.done else True\ntask = Task(False)\nassert(task.open, true)\ntask.done = True\ntask.open","return":"false"}
++{"id":"synth-234-0008","description":"A declaration with a True condition keeps following its list","code":"xs = [1, 2, 3]\ndoubled = [x * 2 for x in xs if True]\nxs.push(4)\ndoubled","return":"[2,4,6,8]"}
++{"id":"synth-234-0009","description":"True and False equal the lowercase booleans with == and ===","code":"[True == true, False === false, True != False, True === 1]","return":"[true,true,true,false]"}
++{"id":"synth-234-0010","description":"A variable named True shadows the boolean, and deleting it nulls its dependents while True reads true again","code":"True = 42\nshadowed = True + 1\ndelete True\n[shadowed, True]","return":"[null,true]"}
++{"id":"synth-234-0011","description":"An is assignment keeps the word True as its text","code":"answer is True\ncheck = (true is True)\n[answer, check, true is true]","return":"[\"True\",false,true]"}
++{"id":"synth-234-0012","description":"F-strings and templates render True and False as true and false","code":"on = True\n[f\"on={on}\", `off=${False}`]","return":"[\"on=true\",\"off=false\"]"}
 ```
 
-**File**: `docs/README.md` (modified, +43/-0)
+**File**: `docs/README.md` (modified, +46/-1)
 ```diff
-@@ -3867,6 +3867,25 @@ Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md)
-   syntax is added. See the
-   [hypotenuse contract](../nucleoid.spec.md#reactive-hypotenuse).
+@@ -787,7 +787,10 @@ Full detail: [NUC 2](nuc-0002.md).
+ - A quoted string also reads `{{expression}}` as an f-string reads
+   `{expression}`; see
+   [Mustache string interpolation](#mustache-string-interpolation-nuc-187).
+-- `true`, `false`, `null`.
++- `true`, `false`, `null`. Python's `True` and `False` read as `true` and
++  `false` where nothing binds the name
++  ([Python-style True and False](#python-style-true-and-false)), and `None`
++  is `null`.
+ - Lists in brackets, whose rows a semicolon may separate, as in `[a, b; c, d]`
+   ([Semicolon-separated list rows](#semicolon-separated-list-rows)); objects in
+   braces, with quoted or bare keys.
+@@ -2023,6 +2026,45 @@ counter.doubled()
+   [Python-style self parameters](../nucleoid.spec.md#python-style-self-parameters)
+   section.
  
-+- [NUC 233](nuc-0233.md) adds native static `Math.gcd(value, ...)` and
-+  `Math.lcm(value, ...)`, the greatest common divisor and the least common
-+  multiple of their arguments, as Python's `math.gcd` and `math.lcm`
-+  compute them for integers. Both take any number of arguments, and
-+  `Math.gcd()` is `0` and `Math.lcm()` is `1`. The arguments evaluate
-+  once, left to right, the supplied-Undefined gate applies, and every
-+  argument then converts as the arguments of `Math.max` do, none ignored.
-+  A NaN, infinite or fractional argument gives NaN, whatever the others
-+  are. Signs do not matter, so `Math.gcd(-4, 6)` is `2` and
-+  `Math.lcm(-4, 6)` is `12`; a zero argument makes `Math.lcm` `0`, and
-+  neither result is ever `-0`. `Math.gcd` is exact for every integer,
-+  however large, and `Math.lcm` is exact below 2^53; beyond that each of
-+  its multiplications rounds as IEEE multiplication does, so the result
-+  can depend on the order of the arguments, up to `Infinity`.
-+  Dependencies, live-null deferral and rollback are those of every Math
-+  call, and native `Math.gcd` and `Math.lcm` value reads stay Undefined.
-+  No alias, receiver method or syntax is added. See the
-+  [common divisors and multiples contract](../nucleoid.spec.md#reactive-common-divisors-and-multiples).
-+
- ### Reactive hypotenuse
- 
- ```
-@@ -3886,6 +3905,28 @@ speed + ground
-   program in `tests/reference.md`, without title or expected-return metadata;
-   its expected return is `29`.
- 
-+### Reactive common divisors and multiples
++### Python-style True and False
 +
 +```
-+class Gear
-+$Gear.cycle = Math.lcm($Gear.teeth, 12)
-+small = Gear(teeth=8)
-+large = Gear(teeth=18)
-+train = Math.lcm(small.cycle, large.cycle)
-+assert: [small.cycle, large.cycle, train], [24, 36, 72]
-+large.teeth = 15
-+[large.cycle, train]
++ready = True
++done = False
++status = "go" if ready and not done else "wait"
++def toggle(flag = False) => not flag
++assert([status, toggle(), toggle(True)], ["go", true, false])
++done = True
++assert(status, "wait")
++True = "yes"
++assert([ready, True], [true, "yes"])
++delete True
++[True, typeof False]
 +```
 +
-+- This is the complete `Nucleoid keeps common multiples of gears live with Math.lcm`
-+  program in `tests/reference.md`, without title or expected-return metadata;
-+  its expected return is `[60,120]`.
-+- Each gear's class-level rule keeps the number of teeth after which it
-+  meets a 12-tooth driver at its first contact again, and `train` is the
-+  least common multiple of the two gears' cycles, after which the whole
-+  train returns to its first contact. Changing a gear's teeth
-+  re-evaluates its cycle and `train`.
++- [NUC 234](nuc-0234.md) reads Python's `True` and `False` as the booleans
++  `true` and `false`, as `None` already reads as `null`. They stay names:
++  a read gives the boolean exactly where it would otherwise raise
++  `ReferenceError("True is not defined")`, in every value position, so
++  `typeof True` is `"boolean"` and `True == true` is `true`.
++- Every binding wins, as for any name: parameters, loop names, variables,
++  classes, enums and functions named `True` or `False`. After
++  `True = "yes"`, `True` reads `"yes"` until `delete True`, while `ready`,
++  declared from the boolean, keeps `true`: the read records no dependency.
++  Properties such as `o.True` and `{True: 1}` keys are not names.
++- Parameter defaults and enum member values take them as literals, even
++  when a binding named `True` exists: `def toggle(flag = False)`,
++  `class Flag(this.on = True)` and `enum Mode: ON = True, OFF = False`.
++- Word positions keep their text: `state is True` stores `"True"`, and
++  `flag is True` compares with that text, so it is `false` for every
++  boolean. Write `flag is true` or `flag == True` there.
++- This is the executable entry
++  `Nucleoid reads Python's True and False as booleans until a binding takes the name`
++  in `tests/reference.md`; it returns `[true, "boolean"]`. The
++  [root contract](../nucleoid.spec.md#python-style-true-and-false) and its
++  five entries define deferred reads, other paths such as `True()` and
++  `$True`, which keep their errors, and the near misses.
 +
- ### Reactive cubing argument dependencies
+ ### Instance keywords
  
- ```
-@@ -8605,6 +8646,8 @@ Math.copySign(value, sign)               static magnitude with the converted non
- Math.square(value)                       static intrinsic first-value multiplication by itself (NUC 143)
- Math.cube(value)                         ordered square-then-multiply of the intrinsic first value (NUC 146 candidate)
- Math.hypot(value, ...)                   static square root of the sum of the squares, without overflow (NUC 159)
-+Math.gcd(value, ...)                     static greatest common divisor of integers, always exact; NaN outside the integers (NUC 233)
-+Math.lcm(value, ...)                     static least common multiple of integers, exact below 2^53; NaN outside the integers (NUC 233)
- Name[0]  Name["id"]  Name.find(...)    address an instance
- value[start:end]  value[-n:]           slice, negative counts from the end
- Name[start:end]  Name[:]  Name[-n:]    instance list range (NUC 61)
+ - `this` and `self` are interchangeable keywords for the current instance in constructors, methods, and class-level rules.
+@@ -8531,6 +8573,9 @@ consequent if condition else alternate same expression, Python spelling
+ [a, b if condition, c]                 b is an item only while condition holds (NUC 222)
+ {a: x, b: y if condition}              b is an entry only while condition holds (NUC 222)
+ left ?? right                          left unless it is null, else right (NUC 60)
++True  False                            true and false where nothing binds the name (NUC 234)
++def f(on = True)  enum E: A = False    literal defaults and enum values take them too
++if flag is True:                       a word: compares with the text "True"; write true or ==
+ if value is "EXACT":                   value == "EXACT" in a condition or other enclosed position (NUC 86)
+ if value is EXACT:                     a bare word reads its variable, else its own text "EXACT" (NUC 86)
+ flag = (value is not EXACT)            != with the same word rule; bare at statement level is a name (NUC 86)
 ```
 
-**File**: `docs/examples.md` (modified, +23/-0)
+**File**: `docs/examples.md` (modified, +28/-0)
 ```diff
-@@ -2768,6 +2768,29 @@ total
- - See [NUC 64](nuc-0064.md) and the
-   [root contract](../nucleoid.spec.md#exponentiation).
+@@ -3742,6 +3742,34 @@ all Shelf is tracked
+   `$Shelf.tracked = true` for every shelf. See [NUC 104](nuc-0104.md) and the
+   [root contract](../nucleoid.spec.md#any-and-all-class-references).
  
-+## Reactive common divisors and multiples
++## Python-style True and False
 +
-+**Math.gcd keeps the largest square tile of every room live**
++**Python's booleans keep every room's heating decision live**
 +
 +```nuc
-+depth = 240
-+widths = [360, 300]
-+tiles = widths.map(width -> Math.gcd(width, depth))
-+assert: tiles, [120, 60]
-+widths.push(400)
-+tiles
-+# return: [120,60,80]
++class Room(name, temp, away = False):
++    this.name = name
++    this.temp = temp
++    this.away = away
++$Room.heat = True if $Room.temp < 18 and not $Room.away else False
++kitchen = Room("kitchen", 16)
++office = Room("office", 15, True)
++assert([kitchen.heat, office.heat], [true, false])
++kitchen.temp = 21
++office.away = False
++[kitchen.heat, office.heat]
++# return: [false,true]
 +```
 +
-+- The rooms share a depth of 240. The largest square tile that covers a
-+  room without cutting is as wide as the greatest common divisor of the
-+  room's width and depth, so a 360-wide room takes tiles of 120 and a
-+  300-wide room tiles of 60.
-+- `tiles` maps every width, so a room pushed later, 400 wide, gets its tile
-+  of 80 at once.
-+  See [NUC 233](nuc-0233.md) and the
-+  [root contract](../nucleoid.spec.md#reactive-common-divisors-and-multiples).
++- Each room is written with Python's `True` and `False`: the class
++  parameter `away = False` is a literal default, and the class-level
++  rule `$Room.heat` gives `True` or `False` from the room's own
++  temperature and presence.
++- A warmer kitchen stops its heating and an occupied office starts it, as
++  the same rule written with `true` and `false` would. See
++  [NUC 234](nuc-0234.md) and the
++  [root contract](../nucleoid.spec.md#python-style-true-and-false).
 +
- ## Hypotheticals
+ ## List and population sorting by key
  
- **Suppose blocks test restocking plans without committing them**
+ **Sorting by key keeps every courier's route in order of distance**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -198,7 +198,7 @@ Created: 31-Jul-2026
- | [208](nuc-0208.md) | List and Population Running Sums | Accepted |
- | [209](nuc-0209.md) | List and Population Leading Runs | Accepted |
- | [211](nuc-0211.md) | List and Population Rotation | Accepted |
--| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Draft |
-+| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Accepted |
+@@ -277,7 +277,7 @@ Created: 31-Jul-2026
+ | [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
+ | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
+ | [225](nuc-0225.md) | Character List Method Aliases | Accepted |
+-| [234](nuc-0234.md) | Python-Style True and False | Draft |
++| [234](nuc-0234.md) | Python-Style True and False | Accepted |
  
- ### Reasoning enhancement
+ ### Documentation
  
-@@ -521,7 +521,7 @@ Created: 31-Jul-2026
- | [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Accepted |
+@@ -522,7 +522,7 @@ Created: 31-Jul-2026
  | [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
  | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Accepted |
--| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Draft |
-+| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Accepted |
- | [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Draft |
+ | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Accepted |
+-| [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Draft |
++| [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
  
  ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0233.md` (modified, +1232/-27)
+**File**: `docs/nuc-0234.md` (modified, +923/-10)
 ```diff
-@@ -4,28 +4,31 @@
- NUC: 233
- Title: Reactive Common Divisors and Multiples
+@@ -4,7 +4,7 @@
+ NUC: 234
+ Title: Python-Style True and False
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Utility enhancement
+ Category: Language compatibility
  Created: 18-Dec-2026
- ```
+@@ -30,8 +30,10 @@ Created: 18-Dec-2026
+     properties named `True` or `False` keep their accepted readings. So
+     `enum True: A, B` stays an enum named `True`, as
+     `tests/enum_declarations.rs` requires, and `True = 1` binds a variable.
+-  - The `null` reads of a deleted name, which the dependents of a deleted
+-    `True` take, are unchanged.
++  - The reads that the accepted runtime defers are unchanged: the `null`
++    reads of a deleted name, which the dependents of a deleted `True` take,
++    and the reads of a name that a word reading, below, made a statement
++    depend on, when a later propagation re-evaluates that statement.
+   - Like the built-in globals such as `Math`, the read records no
+     dependency: a declaration that read the boolean keeps it when a later
+     statement binds the name.
+@@ -45,8 +47,10 @@ Created: 18-Dec-2026
+   - `def greet(name, loud = False)` and `class Flag(on = True)` read as
+     their lowercase spellings.
+   - At the accepted revision they raise
+-    `SyntaxError("Expected a scalar literal parameter default")`, and enum
+-    members raise `SyntaxError("Expected a scalar literal enum member value")`.
++    `SyntaxError("Expected a scalar literal parameter default")`, or
++    `SyntaxError("Expected a parameter but found keyword 'this'")` after a
++    method's `self` receiver, and enum members raise
++    `SyntaxError("Expected a scalar literal enum member value")`.
+ - No keyword, token kind or global name is added. The lexer still reads
+   `True` as an identifier, so `True / 2` divides as names do. Only programs
+   that raised a `ReferenceError` or a `SyntaxError` at the accepted revision
+@@ -85,23 +89,932 @@ Created: 18-Dec-2026
  
- ## Abstract
+ ## Rationale
  
--- Add `Math.gcd(value, ...)`, the greatest common divisor of the absolute
--  values of its arguments, and `Math.lcm(value, ...)`, their least common
--  multiple, as Python's `math.gcd` and `math.lcm` compute them.
-+- Add `Math.gcd(value, ...)`, the greatest common divisor of its
-+  arguments, and `Math.lcm(value, ...)`, their least common multiple, as
-+  Python's `math.gcd` and `math.lcm` compute them for integers.
-   `Math.gcd(12, 18)` is `6`, `Math.gcd(-4, 6)` is `2`,
-   `Math.gcd(12, 18, 27)` is `3` and `Math.gcd(0, 5)` is `5`;
-   `Math.lcm(4, 6)` is `12`, `Math.lcm(-4, 6)` is `12`,
-   `Math.lcm(2, 3, 4)` is `12` and `Math.lcm(0, 5)` is `0`. With no
--  arguments `Math.gcd()` is `0` and `Math.lcm()` is `1`.
-+  arguments `Math.gcd()` is `0` and `Math.lcm()` is `1`. Neither result is
-+  ever negative or `-0`.
- - Every argument converts as the arguments of `Math.max` do. Both need
-   integers: when a converted argument is `NaN`, infinite or has a
-   fractional part, the result is `NaN`, as Math gives `NaN` outside a
--  function's domain. `Math.gcd` is exact for every integer argument,
--  however large. `Math.lcm` is exact while its result stays below 2^53 and
--  otherwise rounds as IEEE multiplication does, up to `Infinity`.
-+  function's domain, where Python raises `TypeError`. `Math.gcd` is exact
-+  for every integer argument, however large. `Math.lcm` is exact while its
-+  result stays below 2^53; beyond that each multiplication of its fold
-+  rounds as IEEE multiplication does, so the result can depend on the
-+  order of the arguments, up to `Infinity`.
- - A declaration or class-level rule that calls either stays live with the
-   dependencies of its arguments, as every Math call does, and an undefined
-   argument makes the call undefined, as Math's gate does for every
-@@ -37,10 +40,14 @@ Created: 18-Dec-2026
-   A bare `Math.gcd` or `Math.lcm` read stays undefined, as the read of
-   every Math function does.
- - This continuous Utility enhancement runs the token comparison: each new
--  case is paired with its most compact fair accepted spelling, such as a
--  helper that runs Euclid's algorithm with `%`,
--  `def gcd(a, b) => b ? gcd(b, a % b) : a`, and the least common multiple
--  built from it, `a / gcd(a, b) * b`.
-+  case is paired with its most compact fair accepted spelling, a helper
-+  that runs Euclid's algorithm with `%`, `def g a b => b ? g(b, a % b) : a`,
-+  and the least common multiple built from it, `a / g(a, b) * b`, or a
-+  search over a range literal, such as `(1..=1e5).find(* a % b == 0) * a`
-+  for the least common multiple, with its statements juxtaposed and its
-+  list items separated by line breaks.
-+- The authoritative contract is
-+  [Reactive common divisors and multiples](../nucleoid.spec.md#reactive-common-divisors-and-multiples).
- 
- ## Motivation
- 
-@@ -49,44 +56,1242 @@ Created: 18-Dec-2026
-   period 3 and 4 tile together every 12 cells, gears of 12 and 18 teeth
-   return to their first contact after 36 teeth, and a 1920 by 1080 screen
-   has the aspect 16:9. Today a program writes Euclid's algorithm by hand,
--  `def gcd(a, b) => b ? gcd(b, a % b) : a`, whose result can be negative
--  when an argument is unless it adds `Math.abs`, builds the least common
--  multiple from it as `a / gcd(a, b) * b`, and folds both by hand over
--  more than two values.
--- Python (`math.gcd` and `math.lcm`, over any number of arguments since
--  3.9), C++17 (`std::gcd` and `std::lcm`), Ruby (`Integer#gcd` and
--  `Integer#lcm`), Java (`BigInteger.gcd`) and Go (`big.Int.GCD`) name
--  these operations, so programmers and language models reach for them.
-+  `def gcd(a, b) => b ? gcd(b, a % b) : a`, and folds it by hand over more
-+  than two values. Its result takes the sign of an argument unless it adds
-+  `Math.abs`: `gcd(4, -6)` is `-2`. The least common multiple built from
-+  it, `a / gcd(a, b) * b`, is `-12` for `(-4, 6)` and NaN for `(0, 0)`,
-+  and outside the integers the helper answers without a sign of trouble:
-+  `gcd(1.5, 3)` is `1.5` and `gcd("a", 4)` is `4`.
-+- Python (`math.gcd`, since 3.5 and over any number of arguments since
-+  3.9, and `math.lcm`, since 3.9; Python 3.15 also names them
-+  `math.integer.gcd` and `math.integer.lcm`), C++17 (`std::gcd` and
-+  `std::lcm`), Ruby (`Integer#gcd` and `Integer#lcm`), Java
-+  (`BigInteger.gcd`) and Go (`big.Int.GCD`) name these operations, so
-+  programmers and language models reach for them. Java and Go name only
-+  the divisor.
- - At the accepted revision `Math.gcd(12, 18)` raises
-   `TypeError("Math.gcd is not a function")` at column 1 of its statement,
-   `Math.lcm(4, 6)` raises `TypeError("Math.lcm is not a function")`, and
-   both read as undefined without a call, as `Math.sqrt` does. No document
-   c
+-- Pending: the proposer completes this section.
++- **Category and mode.** A uniform draw over the five automatically
++  selectable categories of [NUC 1](nuc-0001.md)'s registry chose Language
++  compatibility, with probability 1/5 and no redraw, in a continuous cycle.
++  NUC 1's matrix skips the token comparison entirely for this category, so
++  this proposal claims no token result; the skip is not a passing gate.
++- **Prior art.** The following, like the prior art in Motivation, is cited
++  from the proposer's knowledge of the languages' documentation; no page
++  was fetched for this preparation.
++  - Python 2.2.1 added `True` and `False` as built-in names, and Python 2.3
++    made them the two values of the new `bool` type (PEP 285). They were
++    ordinary names in the built-in scope, so an assignment such as
++    `True = 0` rebound them, and a local binding shadowed them. Python 3
++    made `True`, `False` and `None` keywords, so they can no longer be
++    assigned.
++  - Haskell's `Bool` is `data Bool = False | True`, and Elm's `Bool` has the
++    same two constructors: capitalized names, which pattern matches and
++    expressions spell as Python does.
++  - Visual Basic spells its boolean literals `True` and `False`; the
++    language is case-insensitive, so `true` and `TRUE` are the same words
++    there.
++  - JavaScript's `undefined` is a property of the global object rather than
++    a keyword: a parameter or local variable named `undefined` shadows it,
++    and since ECMAScript 5 the global property itself is not writable.
++- **Names, not keywords.** Nucleoid follows Python 2 and JavaScript's
++  `undefined`: the two spellings are names that the runtime reads as the
++  booleans when nothing else binds them.
++  - A keyword would break accepted programs. `tests/enum_declarations.rs`
++    keeps `enum True: A, B` an enum named `True`, and every program that
++    binds the names, as a variable, parameter, binder, function, class,
++    enum or property, runs at the accepted revision.
++  - The token stream stays as it is: no keyword, token kind, grammar token
++    or lexer rule is added, so `--check`, layout, the multi-run parser and
++    every contextual reading see the same tokens.
++  - A `/` after a name divides, while a `/` after the keywords `true` and
++    `false` begins a regular expression: `x = true / 2 / 1` reads
++    `/ 2 /`. As names, `True / 2` divides, as Python's `True / 2` does.
++- **The fallback comes last.** The boolean is the value of the final
++  `ReferenceError` of an identifier read, after everything that the
++  accepted runtime finds first. Every scope entry, variable, class,
++  function and built-in global keeps its reading, and so does every read
++  that the accepted runtime defers.
++  - The deferred reads must stay. The program `q = 1`,
++    `x = q > 1 ? True : (q is True)`, `q = 2`, `x` returns `null` at the
++    accepted revision: the word reading made `x` depend on the unbound
++    name, and the propagation of `q = 2` deferred the read of the `True`
++    branch. A fallback before t
 ```
 
-**File**: `nucleoid.spec.md` (modified, +111/-0)
+**File**: `docs/nucleoid.ebnf` (modified, +11/-1)
 ```diff
-@@ -38104,6 +38104,41 @@ assert(cubed, 8)
- 1
- # return: 1
- ---
-+# Nucleoid reduces a live ratio with Math.gcd
-+
-+cement = 300
-+sand = 600
-+gravel = 1200
-+unit = Math.gcd(cement, sand, gravel)
-+ratio = [cement / unit, sand / unit, gravel / unit]
-+assert: unit, 300
-+sand = 750
-+ratio
-+# return: [2,5,8]
-+---
-+# Nucleoid finds when live cycles meet with Math.lcm
-+
-+bus = 12
-+tram = 18
-+together = Math.lcm(bus, tram)
-+assert: together, 36
-+tram = 8
-+together
-+# return: 24
-+---
-+# Nucleoid takes any number of integers in Math.gcd and Math.lcm and gives NaN outside them
-+
-+[Math.gcd(12, 18, 27), Math.gcd(4, -6), Math.gcd(0, 5), Math.gcd(), Math.lcm(2, 3, 4), Math.lcm(-4, 6), Math.lcm(0, 5), Math.lcm(), Number.isNaN(Math.gcd(1.5, 3)), Number.isNaN(Math.lcm(0, 1 / 0)), Number.isNaN(Math.gcd("a", 4))]
-+# return: [3,2,5,0,12,12,0,1,true,true,true]
-+---
-+# Nucleoid rolls back failed updates through Math.gcd and Math.lcm
-+
-+depth = 18
-+tile = Math.gcd(12, depth)
-+span = Math.lcm(8, depth)
-+try: depth = 20; assert: [tile, span], [4, 40]; throw "UNDO" catch: [tile, span]
-+# return: [6,72]
-+---
- # Nucleoid runs deferred suites on block exit
+@@ -51,6 +51,13 @@
+  *   REGEX, ')', ']', '}' or THIS token. After any other token, TRUE, FALSE
+  *   and NULL included, or at the start of the input, a '/' is in operand
+  *   position: 'x = true / 2 / 1' reads the regular expression '/ 2 /'.
++ * - 'True' and 'False' are NAME tokens, never spellings of TRUE and FALSE,
++ *   while 'None' is a spelling of NULL (NUC 234). A '/' after them follows
++ *   a name, so 'True / 2' divides. A read of either name gives the boolean
++ *   true or false where nothing binds the name and the runtime would
++ *   otherwise raise "<name> is not defined"; every binding, word position
++ *   and deferred read keeps its reading. A scalarLiteral takes them as
++ *   TRUE and FALSE.
+  * - C-style comments win over regular expressions and division. Line
+  *   comments start with '//'; block comments end at the first star-slash, do
+  *   not nest, and fail when unterminated. So '//' is a comment, never an
+@@ -478,13 +485,16 @@ enumMember
+ /* A STRING here is its decoded text, braces included (NUC 187). A
+    STRING_TEMPLATE here is the text its quoted string decodes to, with '$'
+    and '${' as text, as before NUC 177. An FSTRING is not a scalar
+-   literal. */
++   literal. The NAMEs 'True' and 'False' are the booleans of TRUE and FALSE
++   here, whatever binds those names, and take no sign (NUC 234). */
+ scalarLiteral
+     ::= (MINUS | PLUS)? NUMBER
+       | STRING
+       | STRING_TEMPLATE
+       | TRUE
+       | FALSE
++      | 'True'                            /* ParameterDefault::Bool(true) */
++      | 'False'                           /* ParameterDefault::Bool(false) */
+       | NULL
  
- audit = []
-@@ -38854,6 +38889,82 @@ assert(solo.map(s -> s.node), ["alone"])
-   through `Nucleoid rolls back failed updates through Math.hypot` specify
-   the executable behavior. `tests/math_hypot.rs` executes the rest.
+ ifStmt
+```
+
+**File**: `nucleoid.spec.md` (modified, +199/-2)
+```diff
+@@ -6813,6 +6813,103 @@ statement positions; caught values and transaction recovery are unchanged.
+   `Nucleoid rolls back failed self parameter method calls and constructions`
+   specify the executable behavior.
  
-+## Reactive common divisors and multiples
++## Python-style True and False
 +
-+- [NUC 233](docs/nuc-0233.md) adds `Math.gcd(value, ...)`, the greatest
-+  common divisor of its arguments, and `Math.lcm(value, ...)`, their least
-+  common multiple, as Python's `math.gcd` and `math.lcm` compute them for
-+  integers. `Math.gcd(12, 18)` is `6`, `Math.gcd(12, 18, 27)` is `3`,
-+  `Math.gcd(-4, 6)` is `2` and `Math.gcd(0, 5)` is `5`; `Math.lcm(4, 6)`
-+  is `12`, `Math.lcm(2, 3, 4)` is `12`, `Math.lcm(-4, 6)` is `12` and
-+  `Math.lcm(0, 5)` is `0`. No token, keyword, syntax tree node, error type
-+  or message is added.
-+- **Arguments.** Each takes any number of arguments, none included. They
-+  are evaluated once, left to right, as for every Math call, and an
-+  argument's error propagates before the call runs. Then Math's undefined
-+  gate applies: any undefined argument, such as a missing property, makes
-+  the call undefined. Otherwise every argument converts as the arguments of
-+  `Math.max` do, and none is ignored: `null` and an empty or blank string
-+  are `0`, booleans `0` and `1`, a numeric string its trimmed value, an
-+  empty list `0`, a one-item list its item, a date its milliseconds, and
-+  everything else, such as `"x"`, a longer list, an object or a function,
-+  NaN. The keyword `undefined` reads as `null`, so it converts to `0`.
-+- **Integers only.** When any converted argument is NaN, infinite or has a
-+  fractional part, the result is NaN, whatever the other arguments are:
-+  `Math.gcd(1.5, 3)`, `Math.gcd("a", 4)` and `Math.lcm(0, 1 / 0)` are NaN.
-+  Every other number is an integer, however large, and `-0` is zero. A NaN
-+  result is a value, not an error.
-+- **Greatest common divisor.** `Math.gcd()` is `0` and `Math.gcd(x)` is the
-+  magnitude of `x`. Otherwise the result is the largest integer that
-+  divides every argument, or `0` when every argument is zero. It is never
-+  negative and never `-0`: `1 / Math.gcd(-0)` is `Infinity`.
-+- **Least common multiple.** `Math.lcm()` is `1` and `Math.lcm(x)` is the
-+  magnitude of `x`. Any zero argument makes the result `0`, never `-0`:
-+  `1 / Math.lcm(-0, 3)` is `Infinity`. Otherwise the result is the
-+  smallest positive integer that every argument divides.
-+- **Exactness.** `Math.gcd` is exact for every integer argument, however
-+  large, because every divisor of an integer that a number holds is held
-+  exactly too: `Math.gcd(2 ** 60, 3 * 2 ** 59) == 2 ** 59` is `true`.
-+  `Math.lcm` folds its arguments from the left: it divides the multiple so
-+  far by its greatest common divisor with the magnitude of the next
-+  argument, which is exact, and multiplies the quotient by that magnitude,
-+  which rounds as IEEE multiplication does. The result is exact whenever
-+  it is below 2^53, and beyond that whenever each product is held exactly,
-+  as `Math.lcm(2 ** 60, 3) == 3 * 2 ** 60` is `true`. Otherwise a rounded
-+  multiple can lose a factor that a later argument does not restore, so
-+  the result depends on the order of the arguments:
-+  `Math.lcm(2 ** 53 - 1, 3, 2)` is `27021597764222972`, while
-+  `Math.lcm(2, 3, 2 ** 53 - 1)` is `54043195528445944`, the number nearest
-+  to their least common multiple. A multiple beyond the largest number
-+  makes the result `Infinity`: `Math.lcm(2 ** 1023, 3)` is `Infinity`.
-+- **Live.** A declaration or class-level rule that calls `Math.gcd` or
-+  `Math.lcm` depends on what its arguments read, as every Math call does:
-+  `unit = Math.gcd(cement, sand, gravel)` follows writes of each variable,
-+  and `$Gear.cycle = Math.lcm($Gear.teeth, 12)` follows each gear. A
-+  mapping or fold that calls them follows it
++- [NUC 234](docs/nuc-0234.md) reads Python's `True` and `False` as the
++  booleans `true` and `false`, as the lexer already reads Python's `None` as
++  `null`. They stay names: the lexer reads each as a NAME token, and no
++  token, keyword, global name, error type or message is added.
++- **Meaning.** A read of the name `True` or `False` gives `true` or `false`
++  exactly where the accepted runtime raises
++  `ReferenceError("True is not defined")` or
++  `ReferenceError("False is not defined")` for that read: where nothing
++  binds the name and no deferred read applies. Every value position reads
++  them so: declarations, returns, list items, object values, arguments,
++  conditions of `if` and `while`, `?:` and Python-style conditionals,
++  comprehensions, lambda and function bodies, `not`, `and` and `or`, the
++  interpolations of f-strings, templates and quoted strings, `typeof`,
++  which gives `"boolean"`, and `.value`. `True == true` and
++  `False === false` are `true`, and the values are ordinary booleans, which
++  print and serialize as `true` and `false`. A rendering of source keeps
++  the name as written: the rule that `why` names for
++  `$Human.mortal = True` is `"$Human.mortal = True"`.
++- **Bindings win.** A binding of the name keeps its reading, as for any
++  other name: parameters, loop names, comprehension binders, destructured
++  names, variables, classes, enums, functions and the built-in globals.
++  After `True = 0`, `True` reads `0` until `delete True`; `enum True: A, B`
++  declares an enum named `True`; and in `def pick(True): return True` the
++  parameter wins. Properties are not names: `o.True`, the key of
++  `{True: 1}` and the implicit receiver `.True` keep their readings.
++- **No dependency.** The read records no dependency, as a read of a
++  built-in global records none: after `x = True`, a later `True = 0`
++  leaves `x` `true`, while reads written after the binding give `0`.
++  Because of that, `True += 1` reads `true` and binds `True` to `2`.
++- **Deferred reads are unchanged.** Where the accepted runtime defers a read
++  of the unbound name and gives undefined, the read is still deferred:
++  - while the propagation of `delete True` runs, reads of the name give
++    undefined, so after `True = 0`, `x = True` and `delete True`, `x` is
++    `null`, and reads after the deletion give `true` again;
++  - a statement whose word reading of the name, as below, made it depend on
++    the name reads the name undefined when a propagation re-evaluates it,
++    as at the accepted revision: after `q = 1` and
++    `x = q > 1 ? True : (q is True)`, writing `q = 2` makes `x` `null`, and
++    after `x = [q, q is True, True]` it makes `x` `[2, false, undefined]`.
++    The same holds for a class-level rule with such a word reading when a
++    change re-applies it. A statement whose evaluation reads the name only
++    in value positions is never deferred so.
++- **Word positions keep their text.** A bare name in a word position reads
++  its binding, and otherwise its own text, as before: the right operand of
++  NUC 86's `is` and `is not` comparisons, NUC 93's word values, NUC 94's
++  conditional words and NUC 95's item words. So `state is True` stores the
++  string `"True"`, `flag is True` compares with that text and is `false`
++  for every boolean, and `flag is not False` is `true` for every boolean.
++  To compare with a boolean there, write `true`, `false` or `==`:
++  `flag is true` and `flag == True`. A statement-level `x is not True` is
++  NUC 93's is assignment of `not True`, so it stores `false`.
++- **Literal positions.** Parameter defaults and enum member values, which
++  take only scalar literals, take `True` and `False` as `true` and `false`:
++  `def greet(name, loud = False)`, `(text, loud = True) => ...`,
++  `function f(on = True) {...}`, `class Flag(this.on = False)`,
++  `def __init__(self, on = True)`, `enum Mode: ON = True, OFF = False` and
++  its indented form. A scalar literal reads no names, so these are the
++  booleans even when a binding named `True` exists. A sign keeps its
++  accepted error, as it does before `true`: `def f(a = -True)` raises
++  `SyntaxError("Expected a scalar literal parameter default")`. Bare and
++  comma-free signatures and Python-style lambdas still take no defaults.
++- **Other reads.** Only the identifier read changes:
++  - a call `True()` keeps `ReferenceError("True is not defined")`;
++  - `$True` and `every True` read a class, `why True` and `affects True`
++    explain a node and `True |> isolated` selects one, and each keeps
++    `ReferenceError("True is not defined")`;
++  - `delete True` still returns `false`, and `True@first` still reads
++    undefined;
++  - member reads and writes act on the boolean: `True.value`
 ```
 
 #### Recent Merged Pull Requests:
@@ -2193,50 +2338,22 @@ their arguments, as Python's math.gcd and math.lcm compute them.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 233 Reactive Common Divisors and Multiples
+## X. Draft NUC 235 Count Descriptions
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a8d70b61`: NUC 233 Reactive Common Divisors and Multiples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `071be521`: Draft NUC 235 Count Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Reactive common divisors and multiples
-
-**Math.lcm and Math.gcd keep a sum of fractions in lowest terms**
-
-```nuc
-x = 6
-y = 3
-den = Math.lcm(x, y)
-num = den / x + den / y
-unit = Math.gcd(num, den)
-sum = [num / unit, den / unit]
-assert: [den, sum], [6, [1, 2]]
-y = 4
-[den, sum]
-# return: [12,[5,12]]
-```
-
-- [NUC 233](docs/nuc-0233.md) adds `Math.gcd(value, ...)` and
-  `Math.lcm(value, ...)`, the greatest common divisor and the least common
-  multiple of any number of integers, as Python's `math.gcd` and
-  `math.lcm` compute them. Signs do not matter, `Math.gcd()` is `0`,
-  `Math.lcm()` is `1`, and a NaN, infinite or fractional argument gives
-  NaN.
-- `x` and `y` are the denominators of `1/x + 1/y`. `den` is their least
-  common denominator, `num` the numerator over it and `unit` the common
-  factor that reduces the sum, so `sum` holds the reduced numerator and
-  denominator. Both follow `x` and `y`: 1/6 + 1/3 is 1/2 over a common
-  denominator of 6, and 1/6 + 1/4 is 5/12 over 12. See the
-  [root contract](nucleoid.spec.md#reactive-common-divisors-and-multiples).
-
+| [235](nuc-0235.md) | Count Descriptions | Draft |
+| [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2246,7 +2363,7 @@ y = 4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a8d70b61` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `071be521` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

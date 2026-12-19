@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T02:18:20.079Z",
+  "last_updated": "2026-12-19T02:30:34.910Z",
   "total_records": 4416,
   "domains": {
     "A": {
@@ -11356,8 +11356,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-research-knowledge-intelligence-deepseek-ai-d.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "content_hash": "52e7bfc1036f34e0d439f72095143690755bc13cd374a49735678dd03977c6ee",
-      "created_at": "2026-12-13T14:17:19.822Z"
+      "content_hash": "4ea4d52cd9a796d74bf3f06309293524c07beb12882bcb37b702bbd39bc8becb",
+      "created_at": "2026-12-19T02:30:10.378Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants",
@@ -11425,8 +11425,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
-      "content_hash": "c90b85e604a13096824a3ba52516b77643fac796ed27e4ac1b713276aee4e51b",
-      "created_at": "2026-12-13T14:17:38.751Z"
+      "content_hash": "49da913f568d9dfe579010db030bf505e0e8f26388bdb4058758aeaeeca2fa93",
+      "created_at": "2026-12-19T02:30:31.746Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -17495,8 +17495,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "09056fe758f3b1a270b2a9e4d6ff0c4be5127aeb904a06b7842e3fec25dcee68",
-      "created_at": "2026-12-18T23:43:59.429Z"
+      "content_hash": "97834511670d04c0d60c57cdb14a3d0015dc75fa1d2e108765c3e488d0edbb38",
+      "created_at": "2026-12-19T02:30:28.013Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17765,8 +17765,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "c5defb5e70b164d7089f307bb8a8da9085322daaeb77f6af385e1d4910a6a621",
-      "created_at": "2026-12-18T19:54:39.971Z"
+      "content_hash": "c7f97cf60f05748ae4cf92ef1205c33f6ebe142092e6a8c0835b5421c53318a6",
+      "created_at": "2026-12-19T02:30:22.182Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -17945,8 +17945,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "76b7628cf6e5b9b61040ad35d66008dc1c29fce9f894d568bf9539205108add3",
-      "created_at": "2026-12-18T23:44:39.556Z"
+      "content_hash": "296df974287690b21e5b4f19917e923ff9e00518876e39759e23b80c7dc2cb07",
+      "created_at": "2026-12-19T02:30:34.910Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -22314,8 +22314,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "bf8a1346a1cbf15bc8559a39761f85666e3f3b9d9954e8aeee1969f6e97167c7",
-      "created_at": "2026-12-18T19:54:45.028Z"
+      "content_hash": "8926b2b0c84f3682dea36ae2e1296fe6feabb9d3b489f1b64c3a9319dc688f8e",
+      "created_at": "2026-12-19T02:30:32.890Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",

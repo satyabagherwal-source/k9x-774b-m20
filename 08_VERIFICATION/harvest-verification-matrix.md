@@ -20202,3 +20202,6 @@
 | `CYCLE-20261219-F0BL` | `2026-12-19T02:17:55.809Z` | `ouch-org/ouch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14879` | Yes (`90a59307...`) |
 | `CYCLE-20261219-F6J9` | `2026-12-19T02:18:03.861Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14880` | Yes (`f96f990a...`) |
 | `CYCLE-20261219-FAYC` | `2026-12-19T02:18:09.589Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14881` | Yes (`8de3a959...`) |
+| `CYCLE-20261219-UQTC` | `2026-12-19T02:30:09.984Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`9b50ef74...`) |
+| `CYCLE-20261219-UZOM` | `2026-12-19T02:30:21.478Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14882` | Yes (`4098bcd4...`) |
+| `CYCLE-20261219-V46K` | `2026-12-19T02:30:27.308Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14883` | Yes (`fbd94e08...`) |
