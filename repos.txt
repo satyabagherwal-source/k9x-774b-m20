@@ -6048,3 +6048,7 @@ https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
 # --- Automatically Discovered by AI Scout Engine [2026-12-19T01:24:30.990Z] ---
 # [HUGGINGFACE-AI-MODELS] Comfy-Org/Direct3D-v3 (5580 score) - Verified Hugging Face Model: Comfy-Org/Direct3D-v3 (358 likes, 62918 downloads)
 https://huggingface.co/Comfy-Org/Direct3D-v3
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-19T02:42:31.631Z] ---
+# [HUGGINGFACE-AI-MODELS] naklecha/caramel-2 (4760 score) - Verified Hugging Face Model: naklecha/caramel-2 (276 likes, 3690 downloads)
+https://huggingface.co/naklecha/caramel-2

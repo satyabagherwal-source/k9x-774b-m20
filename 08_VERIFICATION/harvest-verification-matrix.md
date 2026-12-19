@@ -20205,3 +20205,7 @@
 | `CYCLE-20261219-UQTC` | `2026-12-19T02:30:09.984Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`9b50ef74...`) |
 | `CYCLE-20261219-UZOM` | `2026-12-19T02:30:21.478Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14882` | Yes (`4098bcd4...`) |
 | `CYCLE-20261219-V46K` | `2026-12-19T02:30:27.308Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14883` | Yes (`fbd94e08...`) |
+| `CYCLE-20261219-AS93` | `2026-12-19T02:42:38.343Z` | `naklecha/caramel-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md` | Yes (`98086e4c...`) |
+| `CYCLE-20261219-AU72` | `2026-12-19T02:42:40.862Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`60fe0957...`) |
+| `CYCLE-20261219-B2DU` | `2026-12-19T02:42:51.474Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md` | Yes (`efbe907c...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T02:43:30.499Z` | `hf-naklecha-caramel-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-75738E4D` [Domain D] | Yes (`18852993...`) |

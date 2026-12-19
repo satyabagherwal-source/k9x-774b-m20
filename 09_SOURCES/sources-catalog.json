@@ -525,8 +525,8 @@
     "sourceUrl": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
     "sourceVersion": "hf-akatz-ai-minimax-h3-character-swap-lora",
     "license": "Open-Source",
-    "contentHash": "2f3795fe4761e72aa25039af989016d82278b022595db21410d50d11b219bac5",
-    "lastHarvestedAt": "2026-12-13T14:35:46.899Z",
+    "contentHash": "60fe0957555259448c21a5eb3d05944118bf1ff238e90aa1c0305b353ae1a881",
+    "lastHarvestedAt": "2026-12-19T02:42:40.868Z",
     "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "1b6c76a7",
+    "sourceVersion": "bb97c3e2",
     "license": "AGPL-3.0",
-    "contentHash": "daf649c03b35b6a54f7509df319602c20f498015bc42588263b6c48d70d19b0d",
-    "lastHarvestedAt": "2026-12-16T23:43:45.451Z",
+    "contentHash": "efbe907cfeb3ed8e1733b8a2c39ba31d0b8e4adc97e96256c8d70e7fe50b9aa8",
+    "lastHarvestedAt": "2026-12-19T02:42:51.480Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -15088,5 +15088,15 @@
     "contentHash": "61a63236df1e3cfa2306cde2cf4213cce34c01137de64864912e07f077f180a6",
     "lastHarvestedAt": "2026-12-19T01:24:37.968Z",
     "learningId": "learn-huggingface-comfy-org-direct3d-v3"
+  },
+  "hf-naklecha-caramel-2": {
+    "repository": "naklecha/caramel-2",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/naklecha/caramel-2",
+    "sourceVersion": "hf-naklecha-caramel-2",
+    "license": "Open-Source",
+    "contentHash": "98086e4c78806403a1d74dfb534a62490cc8a286938d8097daba083946369152",
+    "lastHarvestedAt": "2026-12-19T02:42:38.348Z",
+    "learningId": "learn-huggingface-naklecha-caramel-2"
   }
 }

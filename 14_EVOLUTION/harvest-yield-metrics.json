@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T02:30:27.320Z",
-  "total_cycles_completed": 18998,
-  "total_learnings_persisted": 18998,
+  "last_updated": "2026-12-19T02:42:51.495Z",
+  "total_cycles_completed": 19001,
+  "total_learnings_persisted": 19001,
   "total_rules_promoted": 16107,
   "history": [
-    {
-      "timestamp": "2026-12-18T07:34:10.952Z",
-      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
-      "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T07:34:25.573Z",
-      "repository": "alibaba/zvec",
-      "learningId": "learn-github-alibaba-zvec",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T07:48:18.886Z",
-      "repository": "Qwen/Qwen4-35B-A3B-FP8",
-      "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T07:48:33.297Z",
       "repository": "langchain4j/langchain4j",
@@ -1403,6 +1382,27 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T02:42:38.364Z",
+      "repository": "naklecha/caramel-2",
+      "learningId": "learn-huggingface-naklecha-caramel-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T02:42:40.883Z",
+      "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+      "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T02:42:51.495Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

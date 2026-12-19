@@ -24460,5 +24460,17 @@
     "downloads": 62918,
     "qualityScore": 5580,
     "discoveredAt": "2026-12-19T01:22:22.731Z"
+  },
+  {
+    "name": "naklecha/caramel-2",
+    "fullName": "naklecha/caramel-2",
+    "url": "https://huggingface.co/naklecha/caramel-2",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: naklecha/caramel-2 (276 likes, 3690 downloads)",
+    "likes": 276,
+    "downloads": 3690,
+    "qualityScore": 4760,
+    "discoveredAt": "2026-12-19T02:40:23.823Z"
   }
 ]

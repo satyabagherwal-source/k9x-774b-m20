@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T01:25:34.941Z",
+  "updated_at": "2026-12-19T02:43:30.491Z",
   "statistics": {
-    "total_nodes": 1087,
-    "total_edges": 384,
+    "total_nodes": 1088,
+    "total_edges": 385,
     "domain_distribution": {
-      "D": 530,
+      "D": 531,
       "M": 1,
       "H": 288,
       "J": 34,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 371,
+      "CONSTRAINED_BY_ARCHITECTURE": 372,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -24226,6 +24226,29 @@
       ],
       "created_at": "2026-12-19T01:25:34.941Z",
       "updated_at": "2026-12-19T01:25:34.941Z"
+    },
+    "DOM-D-75738E4D": {
+      "id": "DOM-D-75738E4D",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): naklecha/caramel-2",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md`  \n> **Source**: huggingface ([https://huggingfac -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md`  \n> **Source**: huggingface ([https://huggingfac",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-naklecha-caramel-2/hf-naklecha-caramel-2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T02:42:55.680Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-naklecha-caramel-2)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-19T02:43:30.490Z",
+      "updated_at": "2026-12-19T02:43:30.490Z"
     }
   },
   "edges": [
@@ -28068,6 +28091,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-3BA60B5D [D] with Domain M",
       "created_at": "2026-12-19T01:25:34.941Z"
+    },
+    {
+      "id": "EDGE-3A8D7C05FBC2",
+      "sourceId": "DOM-D-75738E4D",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-75738E4D [D] with Domain M",
+      "created_at": "2026-12-19T02:43:30.491Z"
     }
   ]
 }

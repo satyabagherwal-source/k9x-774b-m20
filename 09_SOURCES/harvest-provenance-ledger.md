@@ -20238,3 +20238,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-19T02:30:09.990Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `d524b1aa` | Multi-dimensional audit evidence | 2026-12-19T02:30:21.484Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `071be521` | Multi-dimensional audit evidence | 2026-12-19T02:30:27.314Z |
+| `learn-huggingface-naklecha-caramel-2` | `https://huggingface.co/naklecha/caramel-2` | `hf-naklech` | Multi-dimensional audit evidence | 2026-12-19T02:42:38.348Z |
+| `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-19T02:42:40.868Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `bb97c3e2` | Multi-dimensional audit evidence | 2026-12-19T02:42:51.480Z |
+| `learn-dom-d-75738e4d` | `project://hf-naklecha-caramel-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md` | 2026-12-19T02:43:30.499Z |

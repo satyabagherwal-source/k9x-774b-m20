@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T02:30:27.324Z",
+  "last_updated": "2026-12-19T02:42:51.500Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -650,14 +650,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "2f3795fe4761e72aa25039af989016d82278b022595db21410d50d11b219bac5",
-      "verified_at": "2026-12-13T14:35:46.911Z",
+      "content_hash": "60fe0957555259448c21a5eb3d05944118bf1ff238e90aa1c0305b353ae1a881",
+      "verified_at": "2026-12-19T02:42:40.886Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T14:35:46.911Z"
+      "last_updated": "2026-12-19T02:42:40.886Z"
     },
     "unsloth/Qwen-Image-2.1-GGUF": {
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "daf649c03b35b6a54f7509df319602c20f498015bc42588263b6c48d70d19b0d",
-      "verified_at": "2026-12-16T23:43:45.462Z",
+      "content_hash": "efbe907cfeb3ed8e1733b8a2c39ba31d0b8e4adc97e96256c8d70e7fe50b9aa8",
+      "verified_at": "2026-12-19T02:42:51.499Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:43:45.462Z"
+      "last_updated": "2026-12-19T02:42:51.499Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -22844,6 +22844,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-19T01:24:37.989Z"
+    },
+    "naklecha/caramel-2": {
+      "repository": "naklecha/caramel-2",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-naklecha-caramel-2",
+      "content_hash": "98086e4c78806403a1d74dfb534a62490cc8a286938d8097daba083946369152",
+      "verified_at": "2026-12-19T02:42:38.368Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-19T02:42:38.368Z"
     }
   },
   "repos": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "1b6c76a7",
+  "source_version": "bb97c3e2",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-16T23:43:45.840Z",
+  "timestamp": "2026-12-19T02:42:51.944Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `1b6c76a7`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T23:43:45.840Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `bb97c3e2`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-19T02:42:51.944Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `1b6c76a7`)
+- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `bb97c3e2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:43:43.529Z  
+> **Harvest Timestamp**: 2026-12-19T02:42:50.478Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30105 stars
+- **Stars / Engagement**: 30197 stars
 
 ---
 
@@ -1210,20 +1210,657 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b6c76a7` (2026-12-16)
-**Commit Message**: added "/" to sentry verifier, was missing from verification endpoint, caused missed verification (#5728)
+### Incident Patch 1: `bb97c3e2` (2026-12-18)
+**Commit Message**: fix(twilio): universal account verification, full-URI verifier endpoints, and endpoint customization (#5436)
 
-**File**: `pkg/detectors/sentryorgtoken/sentryorgtoken.go` (modified, +1/-1)
+* fix(twilio): use universal account verification and enable custom endpoints
+
+Update twilio (Account SID + Auth Token) to verify via the universal
+Core REST API (api.twilio.com), and modernize twilioapikey (API Key + Secret)
+with endpoint customization and robust error handling.
+
+Changes:
+- twilio: Verify Account SID + Auth Token via
+  GET /2010-04-01/Accounts/{AccountSid}.json on https://api.twilio.com.
+  Extract real account friendly_name, status (active/suspended/closed),
+  and tier (Trial/Full).
+- twilioapikey: Retain single-request verification via https://verify.twilio.com/v2/Services
+  to verify Standard and Main API keys with 1 request per candidate, avoiding
+  excessive traffic and 401 permission errors on /Accounts.json.
+- Both detectors embed detectors.EndpointSetter and implement detectors.EndpointCustomizer
+  and detectors.CloudProvider, enabling custom verification endpoints via --verifier.
+- Wrap clients with s.VerificationClient(...) to support verifier auth.
+- Track verification errors across endpoints with lastErr so transient
+  failures on early endpoint
+
+**File**: `pkg/detectors/twilio/twilio.go` (modified, +78/-29)
 ```diff
-@@ -75,7 +75,7 @@ func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (result
+@@ -1,12 +1,14 @@
+ package twilio
  
- // docs: https://docs.sentry.io/account/auth-tokens/#organization-auth-tokens
- func verifySentryOrgToken(ctx context.Context, client *http.Client, token string) (bool, error) {
--	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate", nil)
-+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate/", nil)
+ import (
++	"cmp"
+ 	"context"
+ 	"encoding/json"
+ 	"fmt"
+ 	"io"
+ 	"maps"
+ 	"net/http"
++	"strings"
+ 
+ 	regexp "github.com/wasilibs/go-re2"
+ 
+@@ -17,34 +19,35 @@ import (
+ 
+ type Scanner struct {
+ 	detectors.DefaultMultiPartCredentialProvider
++	detectors.EndpointSetter
+ 	client *http.Client
+ }
+ 
+ // Ensure the Scanner satisfies the interface at compile time.
+-var _ detectors.Detector = (*Scanner)(nil)
++var (
++	_ detectors.Detector           = (*Scanner)(nil)
++	_ detectors.EndpointCustomizer = (*Scanner)(nil)
++	_ detectors.CloudProvider      = (*Scanner)(nil)
++)
++
++func (Scanner) CloudEndpoint() string { return "https://api.twilio.com" }
+ 
+ var (
+ 	defaultClient = detectors.NewClientWithDedup(common.RetryableHTTPClient())
+ 	sidPat        = regexp.MustCompile(`\bAC[0-9a-f]{32}\b`)
+ 	keyPat        = regexp.MustCompile(`\b[0-9a-f]{32}\b`)
+ )
+ 
+-type serviceResponse struct {
+-	Services []service `json:"services"`
+-}
+-
+-type service struct {
+-	FriendlyName string `json:"friendly_name"` // friendly name of a service
+-	SID          string `json:"sid"`           // object id of service
+-	AccountSID   string `json:"account_sid"`   // account sid
++type accountResponse struct {
++	SID             string `json:"sid"`
++	OwnerAccountSID string `json:"owner_account_sid"`
++	FriendlyName    string `json:"friendly_name"`
++	Status          string `json:"status"`
++	Type            string `json:"type"`
+ }
+ 
+ func (s Scanner) getClient() *http.Client {
+-	if s.client != nil {
+-		return s.client
+-	}
+-
+-	return defaultClient
++	return s.VerificationClient(cmp.Or(s.client, defaultClient))
+ }
+ 
+ // Keywords are used for efficiently pre-filtering chunks.
+@@ -81,11 +84,25 @@ func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (result
+ 			}
+ 
+ 			if verify {
+-				extraData, isVerified, verificationErr := verifyTwilio(ctx, s.getClient(), key, sid)
+-				s1.Verified = isVerified
+-				s1.SetVerificationError(verificationErr)
+-
+-				maps.Copy(s1.ExtraData, extraData)
++				var lastErr error
++				for _, baseURL := range s.Endpoints() {
++					extraData, isVerified, verificationErr := verifyTwilio(ctx, s.getClient(), key, sid, baseURL)
++					s1.Verified = isVerified
++					if verificationErr != nil {
++						lastErr = verificationErr
++					}
++					maps.Copy(s1.ExtraData, extraData)
++					if isVerified {
++						lastErr = nil
++						break
++					}
++					if strings.EqualFold(extraData["status"], "closed") {
++						s1.Verified = false
++						lastErr = nil
++						break
++					}
++				}
++				s1.SetVerificationError(lastErr, key)
+ 			}
+ 
+ 			results = append(results, s1)
+@@ -103,16 +120,27 @@ func (s Scanner) Description() string {
+ 	return "Twilio is a cloud communications platform that allows software developers to programmatically make and receive phone calls, send and receive text messages, and perform other communication functions using its web service APIs."
+ }
+ 
+-func verifyTwilio(ctx context.Context, client *http.Client, key, sid string) (map[string]string, bool, error) {
+-	req, err := http.NewRequestWithContext(ctx, "GET", "https://verify.twilio.com/v2/Services", nil)
++func verifyTwilio(ctx context.Context, client *http.Client, key, sid, baseURL string) (map[string]string, bool, error) {
++	baseURL = strings.TrimRight(baseURL, "/")
++	var reqURL string
++	switch {
++	case strings.HasSuffix(baseURL, fmt.Sprintf("/2010-04-01/Accounts/%s.json", sid)):
++		reqURL = baseURL
++	case strings.HasSuffix(baseURL, "/2010-04-01/Accounts.json"):
++		reqURL = strings.TrimSuffix(baseURL, ".json") + fmt.Sprintf("/%s.json", sid)
++	case strings.HasSuffix(baseURL, "/2010-04-01/Accounts"):
++		reqURL = fmt.Sprintf("%s/%s.json", baseURL, sid)
++	default:
++		reqURL = fmt.Sprintf("%s/2010-04-01/Accounts/%s.json", baseURL, sid)
++	}
++	req, err := http.NewRequestWithContext(ctx, http.MethodGet, reqURL, nil)
  	if err != nil {
- 		return false, err
+ 		return nil, false, err
  	}
+ 
+-	req.Header.Add("Content-Type", "application/x-www-form-urlencoded")
+-	req.Header.Add("Accept", "*/*")
++	req.Header.Add("Accept", "application/json")
+ 	req.SetBasicAuth(sid, key)
+-	resp, err := detectors.DoWithDedup(client, detector_typepb.DetectorType_Twilio, sid+key, req)
++	resp, err := detectors.DoWithDedup(client, detector_typepb.DetectorType_Twilio, sid+key+baseURL, req)
+ 	if err != nil {
+ 		return nil, false, err
+ 	}
+@@ -123,13 +151,34 @@ func verifyTwilio(ctx context.Context, client *http.Client, key, sid string) (ma
+ 
+ 	switch resp.StatusCode {
+ 	case http.StatusOK:
++		var account accountResponse
++		err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&account)
++		if err != nil {
++			return nil, false, fmt.Errorf("unexpected response payload from verifier endpoint: %w", err)
++		}
++
++		if account.SID == "" || !strings.HasPrefix(account.SID, "AC") || account.SID != sid {
++			return nil, false, fmt.Errorf("unexpected response payload from verifier endpoint: SID mismatch or invalid")
++		}
++
+ 		extraData := make(map[string]string)
+-		var serviceResponse serviceRespo
+```
+
+**File**: `pkg/detectors/twilio/twilio_integration_test.go` (modified, +2/-0)
+```diff
+@@ -143,6 +143,8 @@ func TestTwilio_FromChunk(t *testing.T) {
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
++			tt.s.SetCloudEndpoint(tt.s.CloudEndpoint())
++			tt.s.UseCloudEndpoint(true)
+ 			got, err := tt.s.FromData(tt.args.ctx, tt.args.verify, tt.args.data)
+ 			if (err != nil) != tt.wantErr {
+ 				t.Errorf("Twilio.FromData() error = %v, wantErr %v", err, tt.wantErr)
+```
+
+**File**: `pkg/detectors/twilio/twilio_test.go` (modified, +538/-3)
+```diff
+@@ -27,6 +27,13 @@ var (
+ 	keyword    = "twilio"
+ )
+ 
++func newTestScanner(client *http.Client) Scanner {
++	s := Scanner{client: client}
++	s.SetCloudEndpoint(s.CloudEndpoint())
++	s.UseCloudEndpoint(true)
++	return s
++}
++
+ func TestTwilio_Pattern(t *testing.T) {
+ 	d := Scanner{}
+ 	ahoCorasickCore := ahocorasick.NewAhoCorasickCore([]detectors.Detector{d})
+@@ -109,9 +116,15 @@ func TestTwilio_VerificationDeterminacy(t *testing.T) {
+ 			wantVerified:        false,
+ 			wantVerificationErr: false,
+ 		},
++		{
++			name:                "forbidden_rejection_is_determinate",
++			client:              common.ConstantResponseHttpClient(http.StatusForbidden, ""),
++			wantVerified:        false,
++			wantVerificationErr: false,
++		},
+ 		{
+ 			name:                "success is determinate",
+-			client:              common.ConstantResponseHttpClient(http.StatusOK, `{"services":[{"friendly_name":"n","sid":"s","account_sid":"a"}]}`),
++			client:              common.ConstantResponseHttpClient(http.StatusOK, fmt.Sprintf(`{"sid":"%s","friendly_name":"Prod Account","status":"active","type":"Full"}`, validSid)),
+ 			wantVerified:        true,
+ 			wantVerificationErr: false,
+ 		},
+@@ -143,7 +156,7 @@ func TestTwilio_VerificationDeterminacy(t *testing.T) {
+ 
+ 	for _, test := range tests {
+ 		t.Run(test.name, func(t *testing.T) {
+-			results, err := Scanner{client: test.client}.FromData(context.Background(), true, data)
++			results, err := newTestScanner(test.client).FromData(context.Background(), true, data)
+ 			if err != nil {
+ 				t.Fatalf("FromData() error = %v", err)
+ 			}
+@@ -186,7 +199,7 @@ func TestTwilio_RetryExhaustionIsIndeterminate(t *testing.T) {
+ 	}
+ 
+ 	data := []byte(fmt.Sprintf("twilio sid %s key %s", validSid, validKey))
+-	results, err := Scanner{client: retryClient.StandardClient()}.FromData(context.Background(), true, data)
++	results, err := newTestScanner(retryClient.StandardClient()).FromData(context.Background(), true, data)
+ 	if err != nil {
+ 		t.Fatalf("FromData() error = %v", err)
+ 	}
+@@ -204,3 +217,525 @@ func TestTwilio_RetryExhaustionIsIndeterminate(t *testing.T) {
+ 		t.Error("VerificationError() = nil; a throttled credential would be recorded as rotated")
+ 	}
+ }
++
++func TestTwilio_Verification_HappyPath_ActiveAccount(t *testing.T) {
++	data := []byte(fmt.Sprintf("twilio sid %s key %s", validSid, validKey))
++	mockBody := fmt.Sprintf(`{"sid":"%s","friendly_name":"Production Account","status":"active","type":"Full"}`, validSid)
++
++	client := common.ConstantResponseHttpClient(http.StatusOK, mockBody)
++	results, err := newTestScanner(client).FromData(context.Background(), true, data)
++	if err != nil {
++		t.Fatalf("FromData() error = %v", err)
++	}
++	if len(results) != 1 {
++		t.Fatalf("expected 1 result, got %d", len(results))
++	}
++
++	got := results[0]
++	if !got.Verified {
++		t.Errorf("Verified = %v, want true", got.Verified)
++	}
++	if got.VerificationError() != nil {
++		t.Errorf("VerificationError() = %v, want nil", got.VerificationError())
++	}
++	if got.ExtraData["account_sid"] != validSid {
++		t.Errorf("ExtraData[account_sid] = %q, want %q", got.ExtraData["account_sid"], validSid)
++	}
++	if got.ExtraData["friendly_name"] != "Production Account" {
++		t.Errorf("ExtraData[friendly_name] = %q, want 'Production Account'", got.ExtraData["friendly_name"])
++	}
++	if got.ExtraData["status"] != "active" {
++		t.Errorf("ExtraData[status] = %q, want 'active'", got.ExtraData["status"])
++	}
++	if got.ExtraData["type"] != "Full" {
++		t.Errorf("ExtraData[type] = %q, want 'Full'", got.ExtraData["type"])
++	}
++}
++
++func TestTwilio_Verification_HappyPath_SuspendedAccount(t *testing.T) {
++	data := []byte(fmt.Sprintf("twilio sid %s key %s", validSid, validKey))
++	mockBody := fmt.Sprintf(`{"sid":"%s","friendly_name":"Old Sandbox","status":"suspended","type":"Full"}`, validSid)
++
++	client := common.ConstantResponseHttpClient(http.StatusOK, mockBody)
++	results, err := newTestScanner(client).FromData(context.Background(), true, data)
++	if err != nil {
++		t.Fatalf("FromData() error = %v", err)
++	}
++	if len(results) != 1 {
++		t.Fatalf("expected 1 result, got %d", len(results))
++	}
++
++	got := results[0]
++	if !got.Verified {
++		t.Errorf("Verified = %v, want true", got.Verified)
++	}
++	if got.ExtraData["status"] != "suspended" {
++		t.Errorf("ExtraData[status] = %q, want 'suspended'", got.ExtraData["status"])
++	}
++}
++
++func TestTwilio_EndpointCustomization(t *testing.T) {
++	data := []byte(fmt.Sprintf("twilio sid %s key %s", validSid, validKey))
++
++	t.Run("default_cloud_endpoint", func(t *testing.T) {
++		var requestedURL string
++		client := &http.Client{
++			Transport: common.FakeTransport{
++				CreateResponse: func(req *http.Request) (*http.Response, error) {
++					requestedURL = req.URL.String()
++					return &http.Response{
++						StatusCode: http.StatusOK,
++						Body:       io.NopCloser(strings.NewReader(fmt.Sprintf(`{"sid":"%s","status":"active"}`, validSid))),
++					}, nil
++				},
++			},
++		}
++
++		s := newTestScanner(client)
++		results, err := s.F
+```
+
+**File**: `pkg/detectors/twilioapikey/twilioapikey.go` (modified, +137/-34)
+```diff
+@@ -1,12 +1,14 @@
+ package twilioapikey
+ 
+ import (
++	"cmp"
+ 	"context"
+ 	"encoding/json"
+ 	"fmt"
+ 	"io"
+ 	"maps"
+ 	"net/http"
++	"strings"
+ 
+ 	regexp "github.com/wasilibs/go-re2"
+ 
+@@ -17,32 +19,27 @@ import (
+ 
+ type Scanner struct {
+ 	detectors.DefaultMultiPartCredentialProvider
++	detectors.EndpointSetter
+ 	client *http.Client
+ }
+ 
+ // Ensure the Scanner satisfies the interface at compile time.
+-var _ detectors.Detector = (*Scanner)(nil)
++var (
++	_ detectors.Detector           = (*Scanner)(nil)
++	_ detectors.EndpointCustomizer = (*Scanner)(nil)
++	_ detectors.CloudProvider      = (*Scanner)(nil)
++)
++
++func (Scanner) CloudEndpoint() string { return "https://verify.twilio.com/v2/Services" }
+ 
+ var (
+ 	defaultClient = detectors.NewClientWithDedup(common.SaneHttpClient())
+ 	apiKeyPat     = regexp.MustCompile(`\bSK[a-zA-Z0-9]{32}\b`)
+ 	secretPat     = regexp.MustCompile(`\b[0-9a-zA-Z]{32}\b`)
+ )
+ 
+-type serviceResponse struct {
+-	Services []struct {
+-		FriendlyName string `json:"friendly_name"` // friendly name of a service
+-		SID          string `json:"sid"`           // object id of service
+-		AccountSID   string `json:"account_sid"`   // account sid
+-	} `json:"services"`
+-}
+-
+ func (s Scanner) getClient() *http.Client {
+-	if s.client != nil {
+-		return s.client
+-	}
+-
+-	return defaultClient
++	return s.VerificationClient(cmp.Or(s.client, defaultClient))
+ }
+ 
+ // Keywords are used for efficiently pre-filtering chunks.
+@@ -60,27 +57,41 @@ func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (result
+ 		uniqueAPIKeys[k] = struct{}{}
+ 	}
+ 	uniqueSecrets := make(map[string]struct{})
+-	for _, s := range secretPat.FindAllString(dataStr, -1) {
+-		uniqueSecrets[s] = struct{}{}
++	for _, sec := range secretPat.FindAllString(dataStr, -1) {
++		uniqueSecrets[sec] = struct{}{}
+ 	}
+ 
+ 	for apiKey := range uniqueAPIKeys {
+ 		for secret := range uniqueSecrets {
+ 			s1 := detectors.Result{
+-				DetectorType: detector_typepb.DetectorType_Twilio,
++				DetectorType: s.Type(),
+ 				Raw:          []byte(apiKey),
+ 				RawV2:        []byte(apiKey + secret),
+ 				Redacted:     secret[:5] + "...",
+ 				ExtraData:    make(map[string]string),
+-				SecretParts:  map[string]string{"key": apiKey, "sid": secret},
++				SecretParts:  map[string]string{"key": apiKey, "secret": secret},
+ 			}
+ 
+ 			if verify {
+-				extraData, isVerified, verificationErr := verifyTwilioAPIKey(ctx, s.getClient(), apiKey, secret)
+-				s1.Verified = isVerified
+-				s1.SetVerificationError(verificationErr)
+-
+-				maps.Copy(s1.ExtraData, extraData)
++				var lastErr error
++				for _, endpointURL := range s.Endpoints() {
++					extraData, isVerified, verificationErr := verifyTwilioAPIKey(ctx, s.getClient(), apiKey, secret, endpointURL)
++					s1.Verified = isVerified
++					if verificationErr != nil {
++						lastErr = verificationErr
++					}
++					maps.Copy(s1.ExtraData, extraData)
++					if isVerified {
++						lastErr = nil
++						break
++					}
++					if strings.EqualFold(extraData["status"], "closed") {
++						s1.Verified = false
++						lastErr = nil
++						break
++					}
++				}
++				s1.SetVerificationError(lastErr, secret)
+ 			}
+ 
+ 			results = append(results, s1)
+@@ -98,17 +109,16 @@ func (s Scanner) Description() string {
+ 	return "Twilio is a cloud communications platform that allows software developers to programmatically make and receive phone calls, send and receive text messages, and perform other communication functions using its web service APIs."
+ }
+ 
+-func verifyTwilioAPIKey(ctx context.Context, client *http.Client, apiKey, secret string) (map[string]string, bool, error) {
+-	req, err := http.NewRequestWithContext(ctx, "GET", "https://verify.twilio.com/v2/Services", nil)
++func verifyTwilioAPIKey(ctx context.Context, client *http.Client, apiKey, secret, endpointURL string) (map[string]string, bool, error) {
++	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpointURL, nil)
+ 	if err != nil {
+ 		return nil, false, err
+ 	}
+ 
+-	req.Header.Add("Content-Type", "application/x-www-form-urlencoded")
+-	req.Header.Add("Accept", "*/*")
++	req.Header.Add("Accept", "application/json")
+ 	req.SetBasicAuth(apiKey, secret)
+ 
+-	resp, err := detectors.DoWithDedup(client, detector_typepb.DetectorType_TwilioApiKey, apiKey+secret, req)
++	resp, err := detectors.DoWithDedup(client, detector_typepb.DetectorType_TwilioApiKey, apiKey+secret+endpointURL, req)
+ 	if err != nil {
+ 		return nil, false, err
+ 	}
+@@ -119,13 +129,21 @@ func verifyTwilioAPIKey(ctx context.Context, client *http.Client, apiKey, secret
+ 
+ 	switch resp.StatusCode {
+ 	case http.StatusOK:
+-		extraData := make(map[string]string)
+-		var serviceResponse serviceResponse
++		bodyBytes, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
++		if err != nil {
++			return nil, false, err
++		}
++
++		extraData, ok := parseTwilioPayload(bodyBytes)
++		// Require a confirmed Twilio service or account structure to verify the credential.
++		// This prevents generic 200 OK responses (e.g. health check endpoints or a
+```
+
+**File**: `pkg/detectors/twilioapikey/twilioapikey_integration_test.go` (modified, +4/-2)
+```diff
+@@ -52,7 +52,7 @@ func TestTwilioAPIKey_FromChunk(t *testing.T) {
+ 			},
+ 			want: []detectors.Result{
+ 				{
+-					DetectorType: detector_typepb.DetectorType_Twilio,
++					DetectorType: detector_typepb.DetectorType_TwilioApiKey,
+ 					Verified:     true,
+ 					Redacted:     secret,
+ 					RawV2:        []byte(apiKey + secret),
+@@ -74,7 +74,7 @@ func TestTwilioAPIKey_FromChunk(t *testing.T) {
+ 			},
+ 			want: []detectors.Result{
+ 				{
+-					DetectorType: detector_typepb.DetectorType_Twilio,
++					DetectorType: detector_typepb.DetectorType_TwilioApiKey,
+ 					Verified:     false,
+ 					Redacted:     secretInactive,
+ 					RawV2:        []byte(apiKey + secretInactive),
+@@ -97,6 +97,8 @@ func TestTwilioAPIKey_FromChunk(t *testing.T) {
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
++			tt.s.SetCloudEndpoint(tt.s.CloudEndpoint())
++			tt.s.UseCloudEndpoint(true)
+ 			got, err := tt.s.FromData(tt.args.ctx, tt.args.verify, tt.args.data)
+ 			if (err != nil) != tt.wantErr {
+ 				t.Errorf("Twilio.FromData() error = %v, wantErr %v", err, tt.wantErr)
+```
+
+**File**: `pkg/detectors/twilioapikey/twilioapikey_test.go` (modified, +769/-1)
+```diff
+@@ -4,6 +4,7 @@ import (
+ 	"context"
+ 	"errors"
+ 	"fmt"
++	"io"
+ 	"net/http"
+ 	"strings"
+ 	"testing"
+@@ -23,6 +24,13 @@ var (
+ 	keyword       = "twilio"
+ )
+ 
++func newTestScanner(client *http.Client) Scanner {
++	s := Scanner{client: client}
++	s.SetCloudEndpoint(s.CloudEndpoint())
++	s.UseCloudEndpoint(true)
++	return s
++}
++
+ func TestTwilioAPIKey_Pattern(t *testing.T) {
+ 	d := Scanner{}
+ 	ahoCorasickCore := ahocorasick.NewAhoCorasickCore([]detectors.Detector{d})
+@@ -126,6 +134,12 @@ func TestTwilioAPIKey_VerificationDeterminacy(t *testing.T) {
+ 			wantVerified:        false,
+ 			wantVerificationErr: false,
+ 		},
++		{
++			name:                "forbidden_rejection_is_determinate",
++			client:              common.ConstantResponseHttpClient(http.StatusForbidden, ""),
++			wantVerified:        false,
++			wantVerificationErr: false,
++		},
+ 		{
+ 			name:                "success is determinate",
+ 			client:              common.ConstantResponseHttpClient(http.StatusOK, `{"services":[{"friendly_name":"n","sid":"s","account_sid":"a"}]}`),
+@@ -160,7 +174,7 @@ func TestTwilioAPIKey_VerificationDeterminacy(t *testing.T) {
+ 
+ 	for _, test := range tests {
+ 		t.Run(test.name, func(t *testing.T) {
+-			results, err := Scanner{client: test.client}.FromData(context.Background(), true, data)
++			results, err := newTestScanner(test.client).FromData(context.Background(), true, data)
+ 			if err != nil {
+ 				t.Fatalf("FromData() error = %v", err)
+ 			}
+@@ -182,3 +196,757 @@ func TestTwilioAPIKey_VerificationDeterminacy(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestTwilioAPIKey_Verification_HappyPath(t *testing.T) {
++	data := []byte(fmt.Sprintf("twilio %s %s", validAPIKey, validSecret))
++	mockBody := `{"services":[{"friendly_name":"Production Service","sid":"VA123","account_sid":"AC123"}]}`
++
++	client := common.ConstantResponseHttpClient(http.StatusOK, mockBody)
++	results, err := newTestScanner(client).FromData(context.Background(), true, data)
++	if err != nil {
++		t.Fatalf("FromData() error = %v", err)
++	}
++	if len(results) != 1 {
++		t.Fatalf("expected 1 result, got %d", len(results))
++	}
++
++	got := results[0]
++	if !got.Verified {
++		t.Errorf("Verified = %v, want true", got.Verified)
++	}
++	if got.VerificationError() != nil {
++		t.Errorf("VerificationError() = %v, want nil", got.VerificationError())
++	}
++	if got.ExtraData["account_sid"] != "AC123" {
++		t.Errorf("ExtraData[account_sid] = %q, want 'AC123'", got.ExtraData["account_sid"])
++	}
++	if got.ExtraData["friendly_name"] != "Production Service" {
++		t.Errorf("ExtraData[friendly_name] = %q, want 'Production Service'", got.ExtraData["friendly_name"])
++	}
++}
++
++func TestTwilioAPIKey_CloudEndpoint_ReturnsFullURI(t *testing.T) {
++	want := "https://verify.twilio.com/v2/Services"
++	got := Scanner{}.CloudEndpoint()
++	if got != want {
++		t.Errorf("Scanner{}.CloudEndpoint() = %q, want %q", got, want)
++	}
++}
++
++func TestTwilioAPIKey_DefaultVerification_HitsFullURI(t *testing.T) {
++	data := []byte(fmt.Sprintf("twilio %s %s", validAPIKey, validSecret))
++	var requestedURL string
++	client := &http.Client{
++		Transport: common.FakeTransport{
++			CreateResponse: func(req *http.Request) (*http.Response, error) {
++				requestedURL = req.URL.String()
++				return &http.Response{
++					StatusCode: http.StatusOK,
++					Body:       io.NopCloser(strings.NewReader(`{"services":[]}`)),
++				}, nil
++			},
++		},
++	}
++
++	s := newTestScanner(client)
++	results, err := s.FromData(context.Background(), true, data)
++	if err != nil {
++		t.Fatalf("FromData() error = %v", err)
++	}
++	if len(results) != 1 || !results[0].Verified {
++		t.Fatalf("expected verified result, got %+v", results)
++	}
++
++	wantURL := "https://verify.twilio.com/v2/Services"
++	if requestedURL != wantURL {
++		t.Errorf("requestedURL = %q, want %q", requestedURL, wantURL)
++	}
++}
++
++func TestTwilioAPIKey_CustomEndpoint_ExactURIPreserved(t *testing.T) {
++	data := []byte(fmt.Sprintf("twilio %s %s", validAPIKey, validSecret))
++	var requestedURL string
++	client := &http.Client{
++		Transport: common.FakeTransport{
++			CreateResponse: func(req *http.Request) (*http.Response, error) {
++				requestedURL = req.URL.String()
++				return &http.Response{
++					StatusCode: http.StatusOK,
++					Body:       io.NopCloser(strings.NewReader(`{"services":[]}`)),
++				}, nil
++			},
++		},
++	}
++
++	s := Scanner{client: client}
++	err := s.SetConfiguredEndpoints("https://authproxy.corp.internal/v2/Services")
++	if err != nil {
++		t.Fatalf("SetConfiguredEndpoints error = %v", err)
++	}
++
++	results, err := s.FromData(context.Background(), true, data)
++	if err != nil {
++		t.Fatalf("FromData() error = %v", err)
++	}
++	if len(results) != 1 || !results[0].Verified {
++		t.Fatalf("expected verified result, got %+v", results)
++	}
++
++	wantURL := "https://authproxy.corp.internal/v2/Services"
++	if requestedURL != wantURL {
++		t.Errorf("requestedURL = %q, want %q", requestedURL, wantURL)
++	}
++}
++
++func TestTwilioAPIKey_CustomEndpoint_CustomPathPreserved(t *testing.T) {
++	data := []byte(fmt.Sprintf("tw
 ```
 
 #### Recent Merged Pull Requests:
@@ -1252,31 +1889,91 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. added "/" to sentry verifier, was missing from verification endpoint, caused mis
+## X. twilio): universal account verification, full-URI verifier endpoints, and endpoi
 
 **RULE**:
-When implementing operations in `pkg/detectors/sentryorgtoken/sentryorgtoken.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/detectors/twilio/twilio.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b6c76a7`: added "/" to sentry verifier, was missing from verification endpoint, caused missed verification. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bb97c3e2`: twilio): universal account verification, full-URI verifier endpoints, and endpoint customization. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/sentryorgtoken/sentryorgtoken.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/twilio/twilio.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate/", nil)
+	"cmp"
+	"strings"
+	detectors.EndpointSetter
+var (
+	_ detectors.Detector           = (*Scanner)(nil)
+	_ detectors.EndpointCustomizer = (*Scanner)(nil)
+	_ detectors.CloudProvider      = (*Scanner)(nil)
+)
+
+func (Scanner) CloudEndpoint() string { return "https://api.twilio.com" }
+type accountResponse struct {
+	SID             string `json:"sid"`
+	OwnerAccountSID string `json:"owner_account_sid"`
+	FriendlyName    string `json:"friendly_name"`
+	Status          string `json:"status"`
+	Type            string `json:"type"`
+	return s.VerificationClient(cmp.Or(s.client, defaultClient))
+				var lastErr error
+				for _, baseURL := range s.Endpoints() {
+					extraData, isVerified, verificationErr := verifyTwilio(ctx, s.getClient(), key, sid, baseURL)
+					s1.Verified = isVerified
+					if verificationErr != nil {
+						lastErr = verificationErr
+					}
+					maps.Copy(s1.ExtraData, extraData)
+					if isVerified {
+						lastErr = nil
+						break
+					}
+					if strings.EqualFold(extraData["status"], "closed") {
+						s1.Verified = false
+						lastErr = nil
+						break
+					}
+				}
+				s1.SetVerificationError(lastErr, key)
+func verifyTwilio(ctx context.Context, client *http.Client, key, sid, baseURL s
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate", nil)
+var _ detectors.Detector = (*Scanner)(nil)
+type serviceResponse struct {
+	Services []service `json:"services"`
+}
+
+type service struct {
+	FriendlyName string `json:"friendly_name"` // friendly name of a service
+	SID          string `json:"sid"`           // object id of service
+	AccountSID   string `json:"account_sid"`   // account sid
+	if s.client != nil {
+		return s.client
+	}
+
+	return defaultClient
+				extraData, isVerified, verificationErr := verifyTwilio(ctx, s.getClient(), key, sid)
+				s1.Verified = isVerified
+				s1.SetVerificationError(verificationErr)
+
+				maps.Copy(s1.ExtraData, extraData)
+func verifyTwilio(ctx context.Context, client *http.Client, key, sid string) (map[string]string, bool, error) {
+	req, err := http.NewRequestWithContext(ctx, "GET", "https://verify.twilio.com/v2/Services", nil)
+	req.Header.Add("Content-Type", "application/x-www-form-urlencoded")
+	req.Header.Add("Accept", "*/*")
+	resp, err := detectors.DoWithDedup(client, detector_typepb.DetectorType_Twilio, sid+key, req)
+		var serviceResponse serviceRespo
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b6c76a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bb97c3e2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

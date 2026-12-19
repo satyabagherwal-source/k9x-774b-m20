@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T02:30:35.443Z",
+  "last_updated": "2026-12-19T02:43:38.191Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T22:44:33.123Z",
@@ -103,7 +103,7 @@
       "staged_for_review": 1
     },
     "trufflesecurity-trufflehog-learnings.md": {
-      "processed_at": "2026-12-16T01:54:24.451Z",
+      "processed_at": "2026-12-19T02:43:34.269Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2028,7 +2028,7 @@
       "staged_for_review": 0
     },
     "hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md": {
-      "processed_at": "2026-12-13T14:36:04.993Z",
+      "processed_at": "2026-12-19T02:43:31.755Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5066,9 +5066,14 @@
       "processed_at": "2026-12-19T01:25:34.949Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-naklecha-caramel-2-learnings.md": {
+      "processed_at": "2026-12-19T02:43:30.499Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12015,
-  "total_canonical_promoted": 1074,
-  "total_staged_for_review": 8872
+  "total_dossiers_evaluated": 12018,
+  "total_canonical_promoted": 1075,
+  "total_staged_for_review": 8873
 }

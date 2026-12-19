@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T02:30:34.910Z",
-  "total_records": 4416,
+  "last_updated": "2026-12-19T02:43:37.503Z",
+  "total_records": 4419,
   "domains": {
     "A": {
       "total": 49,
@@ -126,7 +126,7 @@
       ]
     },
     "D": {
-      "total": 1436,
+      "total": 1439,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1563,7 +1563,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-glimmer-1-5-30b-learnings-co",
         "domain_intelligence-research-knowledge-intelligence-comfy-org-direct3d-v3-core-invariants",
         "DOM-D-3BA60B5D",
-        "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-direct3d-v3-learnings-core-invarian"
+        "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-direct3d-v3-learnings-core-invarian",
+        "domain_intelligence-research-knowledge-intelligence-naklecha-caramel-2-core-invariants",
+        "DOM-D-75738E4D",
+        "domain_intelligence-research-knowledge-intelligence-hf-naklecha-caramel-2-learnings-core-invariants"
       ]
     },
     "E": {
@@ -11512,8 +11515,8 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akatz-ai-minimax-h3-character-swap-lora-research-knowledge-intelligence-akatz.md",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
-      "content_hash": "a4b66e9c13b301142203db3b75ce3194f64a43c63ac06aec2496eecc819e6f70",
-      "created_at": "2026-12-13T14:35:47.323Z"
+      "content_hash": "45d7acb5795c9b9e5f6bb6cd76961a4baaef0aa96f41adc91a7256219d13c32b",
+      "created_at": "2026-12-19T02:42:41.319Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-core-invariants",
@@ -11572,8 +11575,8 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akatz-ai-minimax-h3-character-swap-lora-learnings-research-knowledge-intellig.md",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
-      "content_hash": "3fc2e6ef9f52a01ce4e947339709f74691da2aa11f0958a3f1b7aa8ceb8dc43d",
-      "created_at": "2026-12-13T14:36:05.476Z"
+      "content_hash": "2f8535995aad7195bcb4b16de269d5370c0e023d12d25caa9e7df6f427ae6b49",
+      "created_at": "2026-12-19T02:43:32.336Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -15130,8 +15133,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "523a021a2f4aa1d2db53e56ba577d8c5904a3bd9fdd0d6b6acb17b2283d85c37",
-      "created_at": "2026-12-16T23:43:46.240Z"
+      "content_hash": "0349d2d4085e827d2ac71bd7c7e60695fea02ca8f2922fedf0c843bf55b50ca0",
+      "created_at": "2026-12-19T02:42:52.323Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -24874,8 +24877,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "1b5f441cc54eadf2738648d480b9d0855581a320d1a217974eeca4b8cabced56",
-      "created_at": "2026-12-16T01:54:26.251Z"
+      "content_hash": "84bbe160ce7f7e6660eec58a6dd7ef3070f04e99b874a630db12f2f286d66e0b",
+      "created_at": "2026-12-19T02:43:37.503Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -79070,6 +79073,66 @@
       "repository": "hf-comfy-org-direct3d-v3-learnings",
       "content_hash": "b39ca73e8d31fb7364e486498363ca47445a0583925c007ecc0dc3b5d040704f",
       "created_at": "2026-12-19T01:25:35.755Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-naklecha-caramel-2-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-naklecha-caramel-2-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: naklecha/caramel-2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naklecha-caramel-2-research-knowledge-intelligence-naklecha-caramel-2-core-in.md",
+      "repository": "naklecha/caramel-2",
+      "content_hash": "27ec9aa38be72b1966fd98666e7e0776ab5122148e79afa67a07be5328e73b5e",
+      "created_at": "2026-12-19T02:42:38.813Z"
+    },
+    "DOM-D-75738E4D": {
+      "record_id": "DOM-D-75738E4D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): naklecha/caramel-2",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/naklecha/caramel-2](https://huggingface.co/naklecha/caramel-2))  \n> **Source Version**: `hf-naklecha-`  \n> **License**: Open-Source  \n> **Synthesized By**:",
+      "content_hash": "18852993f4d0c2be74e83bbe1b4f1ed0165e9954bc14be0e2fe8b70ec65c0ccd",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md`  \n> **Source**: huggingface ([https://huggingfac -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md`  \n> **Source**: huggingface ([https://huggingfac",
+      "provenance": {
+        "source_uri": "project://hf-naklecha-caramel-2/hf-naklecha-caramel-2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T02:42:55.680Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-naklecha-caramel-2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-naklecha-caramel-2"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T02:43:30.404Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-naklecha-caramel-2-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-naklecha-caramel-2-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-naklecha-caramel-2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naklecha-caramel-2-learnings-research-knowledge-intelligence-hf-naklecha-cara.md",
+      "repository": "hf-naklecha-caramel-2-learnings",
+      "content_hash": "3335b05cbbc5e2ae312f204282a588c871810793e88bc1b1e6790593cc728ed9",
+      "created_at": "2026-12-19T02:43:31.244Z"
     }
   }
 }
