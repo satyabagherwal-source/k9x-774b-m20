@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T17:12:41.861Z",
+  "updated_at": "2026-12-19T17:54:51.902Z",
   "stats": {
-    "total_discovered": 20495,
-    "approved_pending_harvest": 19500,
+    "total_discovered": 20496,
+    "approved_pending_harvest": 19501,
     "harvested_count": 0,
     "rejected_count": 995,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19463,
+      "COMMUNITY_AND_EXPERT": 19464,
       "OFFICIAL_DOCUMENTATION": 596,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -443955,6 +443955,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
         "fileName": "metrolistgroup-metrolist-learnings.md"
+      }
+    },
+    "SRC-496E24F30549": {
+      "id": "SRC-496E24F30549",
+      "url": "https://github.com/anthropics/rattle",
+      "title": "https://github.com/anthropics/rattle",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T17:54:51.902Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
+        "fileName": "databendlabs-databend-learnings.md"
       }
     }
   }

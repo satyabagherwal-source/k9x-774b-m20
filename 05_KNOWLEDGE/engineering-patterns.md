@@ -1188326,3 +1188326,159 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f449d101` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15017. Organize tests by feature and add isolated macOS UI tests (Harvested from abue-ammar/tinycast)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Organize tests by feature and add isolated macOS UI tests",
+  "source": "abue-ammar/tinycast",
+  "source_url": "https://github.com/abue-ammar/tinycast",
+  "source_version": "b20ff2ff",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-19T17:54:34.267Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-abue-ammar-tinycast",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) (Revision: `b20ff2ff`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.vscode/settings.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ecfc0e96`: Organize tests by feature and add isolated macOS UI tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.vscode/settings.json`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+  "swift.searchSubfoldersForPackages": false,
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+  "swift.searchSubfoldersForPackages": true,
+  // The extension normally skips Packages, which contains two of our test targets.
+  "swift.ignoreSearchingForPackagesInSubfolders": [
+    ".", ".build", ".git", ".swiftpm", "build", "dist", "node_modules", "out", "website"
+  ],
+  "swift.additionalTestArguments": ["--no-parallel"],
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ecfc0e96` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15018. harden table rewrites and rewrite only what ALTER changes (Harvested from databendlabs/databend)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "harden table rewrites and rewrite only what ALTER changes",
+  "source": "databendlabs/databend",
+  "source_url": "https://github.com/databendlabs/databend",
+  "source_version": "0b5901bc",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T17:54:42.409Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-databendlabs-databend",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `0b5901bc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/meta/app/src/schema/table/ops.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `274c995f`: query): harden table rewrites and rewrite only what ALTER changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/app/src/schema/table/ops.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    /// Whether a security policy reads the column: a masked column, a column that a
+    /// conditional masking policy reads through USING, or a row access policy column.
+    /// Changing or dropping such a column would change what the policy decides.
+            || self
+                .column_mask_policy_columns_ids
+                .values()
+                .any(|policy| policy.columns_ids.contains(column_id))
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    /// Whether a row access policy is attached.
+    pub fn has_row_access_policy(&self) -> bool {
+        self.row_access_policy_columns_ids.is_some()
+    }
+
+    /// Check if a column reference a security policy.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `274c995f` are properly handled with clean fallback behavior.

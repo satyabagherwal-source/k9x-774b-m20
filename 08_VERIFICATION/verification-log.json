@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-VRH0",
-    "timestamp": "2026-12-17T21:07:21.684Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "3637f091777d7e555ad7e3ea1e93a3b9e18ef0d15a7b4f9d91c71a17e9a16549",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-VRKJ",
-    "timestamp": "2026-12-17T21:07:21.811Z",
-    "repository": "apache/incubator-pegasus",
-    "learningId": "learn-github-apache-incubator-pegasus",
-    "contentHash": "f4bfe40e5a0e3ff78b8668552e1cfb7db3d8e69af7b488b3de81f1461f369f61",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-B91H",
-    "timestamp": "2026-12-17T21:19:24.293Z",
-    "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
-    "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-    "contentHash": "cb25374a73383845065867532d29f961ed091b23750579393fd4fbff40289c67",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-BCIZ",
     "timestamp": "2026-12-17T21:19:28.811Z",
     "repository": "indexable-inc/blaze",
@@ -7490,6 +7445,51 @@
     "repository": "Kianuni/Erosion-CN",
     "learningId": "learn-github-kianuni-erosion-cn",
     "contentHash": "f9b432617c47e16903d4483091754538c9686bcc2ed6dbce174c2a4248b22f0e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-VF0K",
+    "timestamp": "2026-12-19T17:54:28.676Z",
+    "repository": "openai-community/gpt2",
+    "learningId": "learn-huggingface-openai-community-gpt2",
+    "contentHash": "e0f651baa37e4179787d996e3a3f7e84ede6ccbfa96c0188a81391515c23ec48",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-VK3Q",
+    "timestamp": "2026-12-19T17:54:35.270Z",
+    "repository": "abue-ammar/tinycast",
+    "learningId": "learn-github-abue-ammar-tinycast",
+    "contentHash": "9095aa9f5bb0cef804858ca31912c94cfe94dcc8279ad98b39911c4d8f317a58",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-VQD5",
+    "timestamp": "2026-12-19T17:54:43.385Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "815c2bc41ff15c57833c0bf65b0e4803f028d96a065c9682982f5df76223924c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

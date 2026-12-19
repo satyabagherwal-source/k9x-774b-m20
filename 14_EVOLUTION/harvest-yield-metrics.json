@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T17:40:34.772Z",
-  "total_cycles_completed": 19162,
-  "total_learnings_persisted": 19162,
-  "total_rules_promoted": 16246,
+  "last_updated": "2026-12-19T17:54:43.396Z",
+  "total_cycles_completed": 19165,
+  "total_learnings_persisted": 19165,
+  "total_rules_promoted": 16248,
   "history": [
-    {
-      "timestamp": "2026-12-19T00:13:56.854Z",
-      "repository": "goharbor/harbor",
-      "learningId": "learn-github-goharbor-harbor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T00:14:01.514Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T00:14:03.787Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T00:28:31.029Z",
       "repository": "fastino/GLiNER2.5-Decide",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-19T17:40:34.772Z",
       "repository": "Kianuni/Erosion-CN",
       "learningId": "learn-github-kianuni-erosion-cn",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T17:54:28.697Z",
+      "repository": "openai-community/gpt2",
+      "learningId": "learn-huggingface-openai-community-gpt2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T17:54:35.283Z",
+      "repository": "abue-ammar/tinycast",
+      "learningId": "learn-github-abue-ammar-tinycast",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T17:54:43.396Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

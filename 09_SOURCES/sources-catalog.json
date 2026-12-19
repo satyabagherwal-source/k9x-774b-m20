@@ -1145,8 +1145,8 @@
     "sourceUrl": "https://huggingface.co/openai-community/gpt2",
     "sourceVersion": "hf-openai-community-gpt2",
     "license": "Open-Source",
-    "contentHash": "332d96e2c5836ab7ad6aeb85be37e07b036185110a37ea4eeae6974c0d76e8f6",
-    "lastHarvestedAt": "2026-12-14T02:00:26.589Z",
+    "contentHash": "e0f651baa37e4179787d996e3a3f7e84ede6ccbfa96c0188a81391515c23ec48",
+    "lastHarvestedAt": "2026-12-19T17:54:28.681Z",
     "learningId": "learn-huggingface-openai-community-gpt2"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "c6fa0dd1",
+    "sourceVersion": "0b5901bc",
     "license": "Apache-2.0",
-    "contentHash": "2c7c47300d666d90b230e8049026396db6ea12c597b9d24f39e64e2cb74a1d14",
-    "lastHarvestedAt": "2026-12-18T09:23:50.859Z",
+    "contentHash": "815c2bc41ff15c57833c0bf65b0e4803f028d96a065c9682982f5df76223924c",
+    "lastHarvestedAt": "2026-12-19T17:54:43.390Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -13183,10 +13183,10 @@
     "repository": "abue-ammar/tinycast",
     "platform": "github",
     "sourceUrl": "https://github.com/abue-ammar/tinycast",
-    "sourceVersion": "ec1dd17d",
+    "sourceVersion": "b20ff2ff",
     "license": "NOASSERTION",
-    "contentHash": "3a900479893c40b9b99a128c178dddbbf45e954278bdbf9aac72fa91bfe70754",
-    "lastHarvestedAt": "2026-12-16T06:26:09.550Z",
+    "contentHash": "9095aa9f5bb0cef804858ca31912c94cfe94dcc8279ad98b39911c4d8f317a58",
+    "lastHarvestedAt": "2026-12-19T17:54:35.276Z",
     "learningId": "learn-github-abue-ammar-tinycast"
   },
   "baarai-artex": {

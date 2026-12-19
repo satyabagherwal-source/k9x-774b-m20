@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/openai-community/gpt2",
   "source_version": "hf-openai-community-gpt2",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T02:00:26.906Z",
+  "timestamp": "2026-12-19T17:54:29.145Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-openai-community-gpt2",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openai-community/gpt2](https://huggingface.co/openai-community/gpt2) (Revision: `hf-openai-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T02:00:26.906Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T17:54:29.145Z`  
 > **Learning ID**: `learn-huggingface-openai-community-gpt2`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/openai-community/gpt2](https://huggingface.co/openai-community/gpt2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T02:00:25.674Z  
+> **Harvest Timestamp**: 2026-12-19T17:54:27.595Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 31354173 downloads | 3809 likes
+- **Stars / Engagement**: 29393240 downloads | 3806 likes
 
 ---
 

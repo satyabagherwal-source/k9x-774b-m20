@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T17:40:34.776Z",
+  "last_updated": "2026-12-19T17:54:43.400Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1520,14 +1520,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-community-gpt2",
-      "content_hash": "332d96e2c5836ab7ad6aeb85be37e07b036185110a37ea4eeae6974c0d76e8f6",
-      "verified_at": "2026-12-14T02:00:26.598Z",
+      "content_hash": "e0f651baa37e4179787d996e3a3f7e84ede6ccbfa96c0188a81391515c23ec48",
+      "verified_at": "2026-12-19T17:54:28.700Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T02:00:26.598Z"
+      "last_updated": "2026-12-19T17:54:28.700Z"
     },
     "Qwen/Qwen3-VL-8B-Instruct": {
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "2c7c47300d666d90b230e8049026396db6ea12c597b9d24f39e64e2cb74a1d14",
-      "verified_at": "2026-12-18T09:23:50.868Z",
+      "content_hash": "815c2bc41ff15c57833c0bf65b0e4803f028d96a065c9682982f5df76223924c",
+      "verified_at": "2026-12-19T17:54:43.400Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T09:23:50.868Z"
+      "last_updated": "2026-12-19T17:54:43.400Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -19896,14 +19896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-abue-ammar-tinycast",
-      "content_hash": "3a900479893c40b9b99a128c178dddbbf45e954278bdbf9aac72fa91bfe70754",
-      "verified_at": "2026-12-16T06:26:09.563Z",
+      "content_hash": "9095aa9f5bb0cef804858ca31912c94cfe94dcc8279ad98b39911c4d8f317a58",
+      "verified_at": "2026-12-19T17:54:35.286Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T06:26:09.563Z"
+      "last_updated": "2026-12-19T17:54:35.286Z"
     },
     "BaaRai/ARTEX": {
       "repository": "BaaRai/ARTEX",

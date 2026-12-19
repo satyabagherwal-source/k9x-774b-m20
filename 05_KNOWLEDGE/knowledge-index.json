@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T17:40:44.903Z",
+  "last_updated": "2026-12-19T17:54:53.275Z",
   "total_verified_learnings": 9367,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38441,
+  "total_items": 38449,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220633,8 +220633,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "c6fa0dd1",
-      "content_hash": "2c7c47300d666d90b230e8049026396db6ea12c597b9d24f39e64e2cb74a1d14",
+      "source_version": "0b5901bc",
+      "content_hash": "815c2bc41ff15c57833c0bf65b0e4803f028d96a065c9682982f5df76223924c",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -220812,6 +220812,11 @@
           "number": 14770,
           "title": "reject unsafe schema changes on tables with security policies",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15018,
+          "title": "harden table rewrites and rewrite only what ALTER changes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220819,7 +220824,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T09:23:50.537Z",
+      "verified_at": "2026-12-19T17:54:42.901Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220873,10 +220878,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "c6fa0dd1",
-      "content_hash": "a4a47f74625049dac8d7bdd406b3a13bfdbb4a9787f32fed7dbdfe0c79ef2300",
+      "source_version": "0b5901bc",
+      "content_hash": "0869019350b730c8a86d10cf711f3a10454fa70908e00297566373585093a2db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T09:23:51.799Z"
+      "persisted_at": "2026-12-19T17:54:44.791Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -237204,7 +237209,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai-community/gpt2",
       "source_version": "hf-openai-community-gpt2",
-      "content_hash": "332d96e2c5836ab7ad6aeb85be37e07b036185110a37ea4eeae6974c0d76e8f6",
+      "content_hash": "e0f651baa37e4179787d996e3a3f7e84ede6ccbfa96c0188a81391515c23ec48",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md",
       "promoted_rules": [],
@@ -237213,7 +237218,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T02:00:26.266Z",
+      "verified_at": "2026-12-19T17:54:28.215Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237230,9 +237235,9 @@
       "title": "Research & Knowledge Intelligence: openai-community/gpt2 Core Invariants",
       "repository": "openai-community/gpt2",
       "source_version": "hf-openai-community-gpt2",
-      "content_hash": "f496eaa703f8b28e3e7986f8ddc21e06ed0f2b4e55a345e4318a84e72d15bafb",
+      "content_hash": "8d7c03b795a80376d5dab3ddce30eceedc3af623bffa6d0ff7e48a948f8b98ce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T02:00:26.907Z"
+      "persisted_at": "2026-12-19T17:54:29.146Z"
     },
     "learn-github-skyhook-io-radar": {
       "learning_id": "learn-github-skyhook-io-radar",
@@ -237492,9 +237497,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-community-gpt2-learnings Core Invariants",
       "repository": "hf-openai-community-gpt2-learnings",
       "source_version": "HEAD",
-      "content_hash": "d89d76b6c8de97ee2cec500573da19a91c97284d72b4e793a82a5ec5c41f4de0",
+      "content_hash": "2887e1770c080f728283c6a62ffa9c080d2f00b28772d45a0dc502f960372d17",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T02:00:48.616Z"
+      "persisted_at": "2026-12-19T17:54:48.502Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants",
@@ -263236,9 +263241,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "81a3ae87320bd724f1d0bc419a83f0e5262f27152e6c2c0bffd3e4f2f7e4c2fb",
+      "content_hash": "a4a66f315ccfd631b33a60b5391ab5c8e74356ba43e9a9a75cd496cbe51e1222",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T09:23:58.429Z"
+      "persisted_at": "2026-12-19T17:54:53.275Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -343735,8 +343740,8 @@
       "slug": "abue-ammar-tinycast",
       "platform": "github",
       "source_url": "https://github.com/abue-ammar/tinycast",
-      "source_version": "ec1dd17d",
-      "content_hash": "3a900479893c40b9b99a128c178dddbbf45e954278bdbf9aac72fa91bfe70754",
+      "source_version": "b20ff2ff",
+      "content_hash": "9095aa9f5bb0cef804858ca31912c94cfe94dcc8279ad98b39911c4d8f317a58",
       "dossier_path": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "promoted_rules": [
@@ -343779,6 +343784,11 @@
           "number": 14328,
           "title": "Retry a release only after GitHub fails to acquire a Mac",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15017,
+          "title": "Organize tests by feature and add isolated macOS UI tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -343786,7 +343796,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T06:26:09.093Z",
+      "verified_at": "2026-12-19T17:54:34.785Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -343840,10 +343850,10 @@
       "relative_path": "08_VERIFICATION/abue-ammar-tinycast-verification-protocol-empirical-defect-shield-for-abue-ammar.md",
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar/tinycast",
       "repository": "abue-ammar/tinycast",
-      "source_version": "ec1dd17d",
-      "content_hash": "e77f027db22915385a104d921e043319316008f335b1d0918c8cfce54141e1b0",
+      "source_version": "b20ff2ff",
+      "content_hash": "b064dde936c9679d73474e66e5a67739adcb8a0e7998c1c28ddf538c98a12cae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T06:26:10.927Z"
+      "persisted_at": "2026-12-19T17:54:36.584Z"
     },
     "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant": {
       "item_id": "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant",
@@ -343877,9 +343887,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar-tinycast-learnings",
       "repository": "abue-ammar-tinycast-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9ba93272e3199c7f007f825b6eac10abecc6a20cd7f2dedfacb63a83c9910e5",
+      "content_hash": "7ee3f594b839f11d153635434038e7dd33013c2f30d61de657ccfa9842526e22",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T06:26:21.673Z"
+      "persisted_at": "2026-12-19T17:54:51.035Z"
     },
     "rule-9924": {
       "learning_id": "rule-9924",
@@ -370952,10 +370962,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-databendlabs-databend-content-information-intelligence-databendlabs-databend-cor.md",
       "title": "Content & Information Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "649d33fa",
-      "content_hash": "4e321a9a094d8116f17062bbc83a74afa0d4921f2a4af6668a8f41059cf0573b",
+      "source_version": "0b5901bc",
+      "content_hash": "04c8c359dedb5961d8885d7b896195296d3ba8816235240fa4a68fb211aa208d",
       "domain_letter": "I",
-      "persisted_at": "2026-11-26T01:08:13.319Z"
+      "persisted_at": "2026-12-19T17:54:44.298Z"
     },
     "learn-github-cloudwego-volo": {
       "learning_id": "learn-github-cloudwego-volo",
@@ -539588,6 +539598,106 @@
       "content_hash": "acd3886a933f0898c87ebc7ca6a8fe9379df664aaff49c588c7fcf6fd6907c99",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T17:40:41.889Z"
+    },
+    "rule-15017": {
+      "learning_id": "rule-15017",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15017,
+      "title": "Organize tests by feature and add isolated macOS UI tests",
+      "source_url": "https://github.com/abue-ammar/tinycast",
+      "source_version": "b20ff2ff",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T17:54:34.785Z"
+    },
+    "candidate_directive-organize-tests-by-feature-and-add-isolated-macos-ui-tests": {
+      "item_id": "candidate_directive-organize-tests-by-feature-and-add-isolated-macos-ui-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VVLQ-organize-tests-by-feature-and-add-isolated-macos-ui-tests.md",
+      "title": "Organize tests by feature and add isolated macOS UI tests",
+      "repository": "abue-ammar-tinycast-learnings",
+      "source_version": "HEAD",
+      "content_hash": "86a37a7d178fb5942967692ed85a15d190f11609b4a02ed1ffe85eadcf13ca6f",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-19T17:54:50.174Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-abue-ammar-tinycast-technical-construction-intelligence-abue-ammar-tinycast-core.md",
+      "title": "Technical Construction Intelligence: abue-ammar/tinycast Core Invariants",
+      "repository": "abue-ammar/tinycast",
+      "source_version": "b20ff2ff",
+      "content_hash": "48d628c526d2053632618cb940c60f19ea21004240873c67b00a1e7b948224ac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T17:54:36.101Z"
+    },
+    "rule-15018": {
+      "learning_id": "rule-15018",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15018,
+      "title": "harden table rewrites and rewrite only what ALTER changes",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "0b5901bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T17:54:42.901Z"
+    },
+    "candidate_directive-harden-table-rewrites-and-rewrite-only-what-alter-changes": {
+      "item_id": "candidate_directive-harden-table-rewrites-and-rewrite-only-what-alter-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VQP9-harden-table-rewrites-and-rewrite-only-what-alter-changes.md",
+      "title": "harden table rewrites and rewrite only what ALTER changes",
+      "repository": "databendlabs/databend",
+      "source_version": "0b5901bc",
+      "content_hash": "74c1833bde42a7ce0b5da4288007ef70ffa5615194ea14659881109836ff4390",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T17:54:43.823Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-learnings-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-abue-ammar-tinycast-learnings-technical-construction-intelligence-abue-ammar-tin.md",
+      "title": "Technical Construction Intelligence: abue-ammar-tinycast-learnings Core Invariants",
+      "repository": "abue-ammar-tinycast-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4bd08968b711876d80589b1001dd424a5416e86722a9f85e850e5c0c6dcd9413",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T17:54:50.602Z"
+    },
+    "candidate_directive-query-harden-table-rewrites-and-rewrite-only-what-alter-changes": {
+      "item_id": "candidate_directive-query-harden-table-rewrites-and-rewrite-only-what-alter-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VXD5-query-harden-table-rewrites-and-rewrite-only-what-alter-changes.md",
+      "title": "query): harden table rewrites and rewrite only what ALTER changes",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2e7a59b003a8310dfff76098b1a27e90d1a2a01a34a88949b9b46e6ca7d2623c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T17:54:52.458Z"
+    },
+    "domain_intelligence-content-information-intelligence-databendlabs-databend-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-databendlabs-databend-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-databendlabs-databend-learnings-content-information-intelligence-databendlabs-da.md",
+      "title": "Content & Information Intelligence: databendlabs-databend-learnings Core Invariants",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c0886a594c2fcd0f1cc0d9f930d42906f1483ec7b4203c880978d0288f510d6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T17:54:52.865Z"
     }
   },
   "ai-builder-brain": {

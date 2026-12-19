@@ -20426,3 +20426,6 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `5da51b07` | Multi-dimensional audit evidence | 2026-12-19T17:27:23.294Z |
 | `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-19T17:40:26.977Z |
 | `learn-github-kianuni-erosion-cn` | `https://github.com/Kianuni/Erosion-CN` | `0ca2f2b1` | Multi-dimensional audit evidence | 2026-12-19T17:40:34.763Z |
+| `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-19T17:54:28.681Z |
+| `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `b20ff2ff` | Multi-dimensional audit evidence | 2026-12-19T17:54:35.276Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `0b5901bc` | Multi-dimensional audit evidence | 2026-12-19T17:54:43.390Z |

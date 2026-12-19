@@ -20393,3 +20393,6 @@
 | `CYCLE-20261219-WKUW` | `2026-12-19T17:27:23.288Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15015` | Yes (`15b4096e...`) |
 | `CYCLE-20261219-DDJT` | `2026-12-19T17:40:26.969Z` | `FacebookAI/xlm-roberta-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md` | Yes (`88afb9f9...`) |
 | `CYCLE-20261219-DJK4` | `2026-12-19T17:40:34.756Z` | `Kianuni/Erosion-CN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15016` | Yes (`f9b43261...`) |
+| `CYCLE-20261219-VF0K` | `2026-12-19T17:54:28.676Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`e0f651ba...`) |
+| `CYCLE-20261219-VK3Q` | `2026-12-19T17:54:35.270Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15017` | Yes (`9095aa9f...`) |
+| `CYCLE-20261219-VQD5` | `2026-12-19T17:54:43.385Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15018` | Yes (`815c2bc4...`) |

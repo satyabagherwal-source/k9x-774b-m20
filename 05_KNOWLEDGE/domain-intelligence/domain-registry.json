@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T17:40:44.563Z",
-  "total_records": 4476,
+  "last_updated": "2026-12-19T17:54:52.865Z",
+  "total_records": 4479,
   "domains": {
     "A": {
       "total": 51,
@@ -2495,7 +2495,7 @@
       ]
     },
     "H": {
-      "total": 1210,
+      "total": 1212,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3706,11 +3706,13 @@
         "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-core-invariants",
         "domain_intelligence-technical-construction-intelligence-meta-llama-meta-llama-3-8b-instruct-core-inv",
         "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-learnings-core-invarian",
-        "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learn"
+        "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learn",
+        "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-learnings-core-invariant"
       ]
     },
     "I": {
-      "total": 262,
+      "total": 263,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3973,7 +3975,8 @@
         "domain_intelligence-content-information-intelligence-microsoft-security-101-learnings-core-invariant",
         "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-core-invaria",
         "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-learnings-co",
-        "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-databendlabs-databend-learnings-core-invariants"
       ]
     },
     "J": {
@@ -17390,8 +17393,8 @@
       "title": "Research & Knowledge Intelligence: openai-community/gpt2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-research-knowledge-intelligence-openai-community-gpt2-c.md",
       "repository": "openai-community/gpt2",
-      "content_hash": "f496eaa703f8b28e3e7986f8ddc21e06ed0f2b4e55a345e4318a84e72d15bafb",
-      "created_at": "2026-12-14T02:00:26.907Z"
+      "content_hash": "8d7c03b795a80376d5dab3ddce30eceedc3af623bffa6d0ff7e48a948f8b98ce",
+      "created_at": "2026-12-19T17:54:29.146Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants",
@@ -17501,8 +17504,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-community-gpt2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-learnings-research-knowledge-intelligence-hf-openai-com.md",
       "repository": "hf-openai-community-gpt2-learnings",
-      "content_hash": "d89d76b6c8de97ee2cec500573da19a91c97284d72b4e793a82a5ec5c41f4de0",
-      "created_at": "2026-12-14T02:00:48.616Z"
+      "content_hash": "2887e1770c080f728283c6a62ffa9c080d2f00b28772d45a0dc502f960372d17",
+      "created_at": "2026-12-19T17:54:48.502Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants",
@@ -47205,8 +47208,8 @@
       "title": "Content & Information Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-databendlabs-databend-content-information-intelligence-databendlabs-databend-cor.md",
       "repository": "databendlabs/databend",
-      "content_hash": "4e321a9a094d8116f17062bbc83a74afa0d4921f2a4af6668a8f41059cf0573b",
-      "created_at": "2026-11-26T01:08:13.319Z"
+      "content_hash": "04c8c359dedb5961d8885d7b896195296d3ba8816235240fa4a68fb211aa208d",
+      "created_at": "2026-12-19T17:54:44.298Z"
     },
     "domain_intelligence-technical-construction-intelligence-cloudwego-volo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cloudwego-volo-core-invariants",
@@ -80354,6 +80357,33 @@
       "repository": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings",
       "content_hash": "aabb7d7e8391e229b5b59be56cd1e12294eb850f6618b68e952ae06a53633757",
       "created_at": "2026-12-19T17:12:39.270Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: abue-ammar/tinycast Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-abue-ammar-tinycast-technical-construction-intelligence-abue-ammar-tinycast-core.md",
+      "repository": "abue-ammar/tinycast",
+      "content_hash": "48d628c526d2053632618cb940c60f19ea21004240873c67b00a1e7b948224ac",
+      "created_at": "2026-12-19T17:54:36.101Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: abue-ammar-tinycast-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-abue-ammar-tinycast-learnings-technical-construction-intelligence-abue-ammar-tin.md",
+      "repository": "abue-ammar-tinycast-learnings",
+      "content_hash": "4bd08968b711876d80589b1001dd424a5416e86722a9f85e850e5c0c6dcd9413",
+      "created_at": "2026-12-19T17:54:50.602Z"
+    },
+    "domain_intelligence-content-information-intelligence-databendlabs-databend-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-databendlabs-databend-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: databendlabs-databend-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-databendlabs-databend-learnings-content-information-intelligence-databendlabs-da.md",
+      "repository": "databendlabs-databend-learnings",
+      "content_hash": "0c0886a594c2fcd0f1cc0d9f930d42906f1483ec7b4203c880978d0288f510d6",
+      "created_at": "2026-12-19T17:54:52.865Z"
     }
   }
 }
