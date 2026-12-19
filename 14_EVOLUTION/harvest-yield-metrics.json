@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T09:17:03.096Z",
-  "total_cycles_completed": 19082,
-  "total_learnings_persisted": 19082,
-  "total_rules_promoted": 16181,
+  "last_updated": "2026-12-19T09:37:52.907Z",
+  "total_cycles_completed": 19085,
+  "total_learnings_persisted": 19085,
+  "total_rules_promoted": 16183,
   "history": [
-    {
-      "timestamp": "2026-12-18T18:05:19.797Z",
-      "repository": "kubeshark/kubeshark",
-      "learningId": "learn-github-kubeshark-kubeshark",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T18:05:22.039Z",
-      "repository": "RustCrypto/hashes",
-      "learningId": "learn-github-rustcrypto-hashes",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T18:19:30.233Z",
-      "repository": "SteelmanLabs/Dexter-1-0.8B",
-      "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T18:19:33.250Z",
       "repository": "NVIDIA/cuda-rust",
@@ -1403,6 +1382,27 @@
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T09:36:38.504Z",
+      "repository": "yyjeqhc/webcodex",
+      "learningId": "learn-github-yyjeqhc-webcodex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T09:36:47.144Z",
+      "repository": "Mintplex-Labs/anything-llm",
+      "learningId": "learn-github-mintplex-labs-anything-llm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T09:37:52.907Z",
+      "repository": "Qwen/Qwen3.8-Flash-Next",
+      "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

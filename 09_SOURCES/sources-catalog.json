@@ -875,8 +875,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
     "sourceVersion": "hf-qwen-qwen3.8-flash-next",
     "license": "Open-Source",
-    "contentHash": "9d9e35dea544dcca4cfe6ede2a3d4ad4b31d33614f37b6f4c6e51e377730ebb3",
-    "lastHarvestedAt": "2026-12-13T20:56:08.004Z",
+    "contentHash": "bfdc5fb6c657b103cad94d64b0be8ce764cc5b8abddd53ae59f60bd37807a500",
+    "lastHarvestedAt": "2026-12-19T09:37:52.890Z",
     "learningId": "learn-huggingface-qwen-qwen3-8-flash-next"
   },
   "hf-deepseek-ai-deepseek-v4-pro": {
@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "f4634c2a",
+    "sourceVersion": "72c99d3b",
     "license": "MIT",
-    "contentHash": "9a264b42398936c59e49e20ccb8df1ba3e5b210fcfa38ffbeac5bc552df60e3e",
-    "lastHarvestedAt": "2026-12-18T03:22:46.273Z",
+    "contentHash": "bf4e0f5388205ba23c784ee13e17fe1803db9bfc450dd81d095630096bec62a5",
+    "lastHarvestedAt": "2026-12-19T09:36:47.136Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {
@@ -12303,10 +12303,10 @@
     "repository": "yyjeqhc/webcodex",
     "platform": "github",
     "sourceUrl": "https://github.com/yyjeqhc/webcodex",
-    "sourceVersion": "816c81d2",
+    "sourceVersion": "f202bc7f",
     "license": "Apache-2.0",
-    "contentHash": "126b58f3239752db622e76c703d1f7c4f77a4e4d0329f2c2c7c6afab0cc38238",
-    "lastHarvestedAt": "2026-12-17T19:13:48.589Z",
+    "contentHash": "5044d8bb31f006632b3cf6662fbde883477a79870c68aab76c4aa4952344ea72",
+    "lastHarvestedAt": "2026-12-19T09:36:38.496Z",
     "learningId": "learn-github-yyjeqhc-webcodex"
   },
   "hf-minimaxai-minimax-h3-image": {

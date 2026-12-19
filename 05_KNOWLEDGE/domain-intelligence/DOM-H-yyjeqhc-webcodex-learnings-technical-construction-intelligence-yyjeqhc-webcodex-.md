@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T19:13:59.128Z",
+  "timestamp": "2026-12-19T09:37:57.038Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yyjeqhc-webcodex-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yyjeqhc-webcodex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T19:13:59.128Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T09:37:57.038Z`  
 > **Learning ID**: `LEARN-EVO-yyjeqhc-webcodex-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yyjeqhc-webcodex-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source**: github ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
-> **Source Version**: `816c81d2`  
+> **Source Version**: `f202bc7f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T19:13:46.694Z  
+> **Timestamp**: 2026-12-19T09:36:36.247Z  
 > **Learning ID**: `learn-github-yyjeqhc-webcodex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T19:13:46.688Z  
+> **Harvest Timestamp**: 2026-12-19T09:36:30.272Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Give cloud AI agents a real development environment on your own machines.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2646 stars
+- **Stars / Engagement**: 2654 stars
 
 ---
 
@@ -2226,1006 +2226,869 @@ impl DesktopCore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ab459330` (2026-12-17)
-**Commit Message**: fix(cloudflare): report forwarding probe and version check failures (#1504)
+### Incident Patch 1: `f202bc7f` (2026-12-18)
+**Commit Message**: Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness failures (#1511)
 
-Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src-tauri/src/error.rs` (modified, +9/-0)
+**File**: `apps/desktop/src/App.test.tsx` (modified, +48/-23)
 ```diff
-@@ -248,6 +248,7 @@ impl ErrorDiagnostic {
-             "cloudflare_proxy_invalid" => (Tunnel, UserAction, OpenNetworkSettings, false),
-             "cloudflare_storage_unavailable"
-             | "cloudflare_verification_failed"
-+            | "cloudflare_version_check_failed"
-             | "cloudflare_version_unsupported"
-             | "cloudflare_platform_unsupported"
-             | "cloudflare_extraction_failed" => (Tunnel, UserAction, OpenDiagnostics, false),
-@@ -256,6 +257,14 @@ impl ErrorDiagnostic {
-             | "cloudflare_start_failed"
-             | "cloudflare_binary_unavailable"
-             | "cloudflare_discovery_unavailable"
-+            | "cloudflare_probe_unavailable"
-+            | "cloudflare_probe_redirect"
-+            | "cloudflare_probe_denied"
-+            | "cloudflare_probe_http_404"
-+            | "cloudflare_probe_http_502"
-+            | "cloudflare_probe_http_503"
-+            | "cloudflare_probe_http_530"
-+            | "cloudflare_probe_http_error"
-             | "cloudflare_forwarding_timeout"
-             | "cloudflare_forwarding_mismatch" => (Tunnel, UserAction, CheckConnection, true),
-             "cloudflare_environment_required" => (Tunnel, UserAction, OpenSetup, false),
+@@ -226,11 +226,28 @@ function renderApp() {
+ }
+ 
+ describe("semantic Desktop UI", () => {
+-  async function changeServerConnection() {
+-  fireEvent.click(screen.getByRole("button", { name: "设置" }));
+-  fireEvent.click(screen.getByRole("tab", { name: "Runtime 与服务" }));
+-  fireEvent.click(screen.getByRole("button", { name: "更改 Server 连接" }));
+-}
++  // Avoid computing accessible names for every button in the application
++  // on each step of a multi-page flow. Check the matched control itself.
++  function labeledButton(label: string, name: string | RegExp = label) {
++    const button = screen.getByText(label, { selector: "button, button *" }).closest("button");
++    expect(button).toHaveRole("button");
++    expect(button).toHaveAccessibleName(name);
++    expect(button).toBeVisible();
++    return button!;
++  }
++
++  function navigate(name: string) {
++    fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name }));
++  }
++
++  function changeServerConnection() {
++    navigate("设置");
++    fireEvent.click(screen.getByRole("tab", { name: "Runtime 与服务" }));
++    const advanced = screen.getByText("更改 Server 连接").closest("details")!;
++    fireEvent.click(within(advanced).getByText("高级", { selector: "summary" }));
++    fireEvent.click(labeledButton("更改 Server 连接"));
++  }
++
+ async function advancedFreshSetup() {
+   await screen.findByRole("button", {name: "开始使用"});
+   fireEvent.click(screen.getByRole("button", {name: "设置"}));
+@@ -314,19 +331,25 @@ beforeEach(() => {
+     expect(api.resumeSavedConnections).not.toHaveBeenCalled();
+   });
+ 
+-  it("opens the relevant activity tab from home and projects without changing normal navigation", async () => {
++  it("opens service events from home", async () => {
+     api.getState.mockResolvedValue(readyState);
+     renderApp();
+     fireEvent.click(await screen.findByRole("button", {name: /服务事件/}));
+     expect(screen.getByRole("tab", {name: "服务事件", selected: true})).toBeVisible();
+-    fireEvent.click(screen.getByRole("button", {name: "项目"}));
++  });
++
++  it("opens project sessions without changing the default Activity tab", async () => {
++    api.getState.mockResolvedValue(readyState);
++    renderApp();
++    await screen.findByRole("heading", { level: 1, name: "概览" });
++    navigate("项目");
+     fireEvent.click(await screen.findByRole("button", {name: "repo · 工作会话"}));
+     expect(screen.getByRole("button", {name: /项目.*repo/})).toBeVisible();
+-    fireEvent.click(screen.getByRole("button", {name: "项目"}));
+-    fireEvent.click(screen.getByRole("button", {name: "工作会话"}));
++    navigate("项目");
++    fireEvent.click(labeledButton("工作会话"));
+     expect(screen.getByRole("tab", {name: "工作会话", selected: true})).toBeVisible();
+-    fireEvent.click(screen.getByRole("button", {name: "首页"}));
+-    fireEvent.click(screen.getByRole("button", {name: "活动"}));
++    navigate("首页");
++    navigate("活动");
+     expect(screen.getByRole("tab", {name: "工具调用", selected: true})).toBeVisible();
+   });
+ 
+@@ -355,7 +378,7 @@ beforeEach(() => {
+     api.getState.mockResolvedValue(projectlessReadyState);
+     renderApp();
+     await screen.findByRole("heading", { level: 1, name: "概览" });
+-    await changeServerConnection();
++    changeServerConnection();
+     fireEvent.click(await screen.findByRole("button", { name: /使用这台电脑/ }));
+     fireEvent.click(screen.getByRole("button", {name: "检查并继续"}));
+     fireEvent.click(await screen.findByRole("button", {name: "确认保存并切换服务"}));
+@@ -749,14 +772,14 @@ beforeEach(() => {
+ 
+     renderApp();
+     await screen.findByRole("heading", { level: 1, name: "概览" });
+-    await changeServerConnection();
+-    fireEvent.click(screen.getByRole("button", { name: /连接其他电脑/ }));
++    changeServerConnection();
++    fireEvent.click(labeledButton("连接其他电脑", /连接其他电脑/));
+     expect(screen.getByText("将复用现有连接")).toBeInTheDocument();
+     expect(screen.queryByLabelText("一次性配对码")).not.toBeInTheDocument();
+ 
+     fireEvent.click(screen.getByText("高级"));
+-    expect(screen.getByRole("button", { name: "选择文件夹" })).toBeEnabled();
+-    fireEvent.click(screen.getByRole("button", { name: "连接电脑" }));
++    expect(labeledButton("选择文件夹")).toBeEnabled();
++    fireEvent.click(labeledButton("连接电脑"));
+     await waitFor(() => expect(api.configureEnvironment).toHaveBeenCalledWith(expect.objectContaining({
+       mode: "join", serverUrl, projectPath: null, runner: true, pairingCode: null,
+     })));
+@@ -777,10 +800,10 @@ beforeEach(() => {
+ 
+     renderApp();
+     await screen.findByRole("heading", { level: 1, name: "概览" });
+-    await changeServerConnection();
+-    fireEvent.click(screen.getByRole("button", { name: /使用这台电脑/ }));
++    changeServerConnection();
++    fireEvent.click(labeledButton("使用这台电脑", /使用这台电脑/));
+     expect(screen.queryByRole("checkbox", { name: "配置完成后连接 ChatGPT" })).not.toBeInTheDocument();
+-    fireEvent.click(screen.getByRole("button", { name: "开始配置" }));
++    fireEvent.click(labeledButton("开始配置"));
+ 
+     await waitFor(() => expect(api.configureEnvironment).toHaveBee
 ```
 
-**File**: `apps/desktop/src/features/connection/CloudflareConnectionCard.tsx` (modified, +10/-4)
+**File**: `apps/desktop/src/features/RuntimeShell.test.tsx` (modified, +14/-4)
 ```diff
-@@ -121,7 +121,13 @@ function CloudflareProfile({ ingressPort, profile, canStart, busy, onEdit, onDel
-   const reason = status?.reason_code ?? failureCode;
-   const safeReason = safeIdentifier(reason);
-   const identityRepair = reason === "cloudflare_identity_repair_required" || reason === "cloudflare_owner_repair_required" || reason === "cloudflare_runner_unavailable";
--  const routeMismatch = reason === "cloudflare_forwarding_mismatch" || reason === "cloudflare_forwarding_timeout";
-+  const probeStatus = /^cloudflare_probe_http_(404|502|503|530)$/.exec(reason ?? "")?.[1];
-+  const diagnostic = probeStatus ? c("probeHttp").replace("{status}", probeStatus)
-+    : reason === "cloudflare_probe_denied" || reason === "cloudflare_probe_redirect" ? c("probeAccess")
-+    : reason === "cloudflare_version_check_failed" ? c("versionCheckFailed")
-+    : reason === "cloudflare_probe_unavailable" || reason === "cloudflare_probe_http_error"
-+      || reason === "cloudflare_forwarding_mismatch" || reason === "cloudflare_forwarding_timeout" ? t("gemini.forwardFailure")
-+    : null;
-   const discoveryRetry = reason === "cloudflare_discovery_unavailable";
-   const verifying = reason === "cloudflare_discovery_pending";
-   const registrationUnavailable = dcr && running && !verifying && !status.registration_available;
-@@ -134,20 +140,19 @@ function CloudflareProfile({ ingressPort, profile, canStart, busy, onEdit, onDel
-     </div>;
-   const advanced = dcr || Boolean(onEnableRegistration);
-   const awaitingGeminiUrl = Boolean(onEnableRegistration || dcr) && !origin;
--  const missingUrlReason = reason && cloudflarePreparationMessages[reason] ? t(cloudflarePreparationMessages[reason])
-+  const missingUrlReason = diagnostic ?? (reason && cloudflarePreparationMessages[reason] ? t(cloudflarePreparationMessages[reason])
-     : reason === "cloudflare_revision_conflict" ? t("gemini.applyConnection")
-     : onEnableRegistration && !dcr ? c("publicUrlRegistration")
-     : !canStart ? c("publicUrlServer")
-     : ingressNotApplied || profile.server_restart_required ? c("serverRestartHelp")
--    : routeMismatch ? t("gemini.forwardFailure")
-     : reason === "cloudflare_runner_unavailable" ? t("gemini.runnerOffline")
-     : identityRepair ? c("cloudflareIdentityRepair")
-     : reason === "cloudflare_binary_unavailable" ? c("installCloudflared")
-     : reason === "cloudflare_discovery_unavailable" || verifying || status?.lifecycle === "starting" || actionPending ? c("publicUrlPending")
-     : registrationUnavailable ? c("registrationUnavailable")
-     : status?.lifecycle === "disconnected" ? c("publicUrlDisconnected")
-     : status?.lifecycle === "stopped" ? c("publicUrlStopped")
--    : c("publicUrlWaiting");
-+    : c("publicUrlWaiting"));
-   const stateText = actionPending === "stop" ? c("stopping")
-     : actionPending || verifying || status?.lifecycle === "starting" ? p("starting")
-     : profile.server_restart_required || ingressNotApplied ? c("pendingServerRestart")
-@@ -176,6 +181,7 @@ function CloudflareProfile({ ingressPort, profile, canStart, busy, onEdit, onDel
-     {!(origin && status?.observed_tool_call) && ((origin && dcr) || !advanced) && <p>{status?.observed_authorization ? c("oauthObserved") : c(dcr ? "awaitAuthorization" : "oauthNotObserved")}</p>}
-     {origin && status?.observed_tool_call && <p>{c("toolObserved")}</p>}
-     {registrationUnavailable && <p role="status">{c(discoveryRetry ? "discoveryRetry" : "registrationUnavailable")}</p>}
-+    {!awaitingGeminiUrl && diagnostic && <p role="alert">{diagnostic}</p>}
-     {!awaitingGeminiUrl && reason === "cloudflare_binary_unavailable" && <p role="alert">{c("installCloudflared")}</p>}
-     {reason === "cloudflare_already_active" && <p role="alert">{c("otherCloudflareActive")}</p>}
-     {profile.server_restart_required && <p role="status">{c("profileRestartHelp")}</p>}
-```
-
-**File**: `apps/desktop/src/features/connection/CloudflareConnections.test.tsx` (modified, +16/-0)
-```diff
-@@ -93,6 +93,16 @@ describe("Cloudflare connection configuration",()=>{
+@@ -538,10 +538,16 @@ describe("Diagnostics are explicit and secret-free", () => {
+   });
  });
  
- describe("Cloudflare private native controls and OAuth handoff",()=>{
-+  it.each([
-+    ["cloudflare_probe_http_503", "HTTP 503"],
-+    ["cloudflare_probe_denied", "/.well-known/webcodex-connection"],
-+    ["cloudflare_version_check_failed", "WEBCODEX_CLOUDFLARED_BIN"],
-+  ])("explains %s without publishing a URL", async (reason_code, hint) => {
-+    api.cloudflareConnection.mockResolvedValue({...status, lifecycle:"error", public_origin:null, reason_code});
-+    render(wrap(<CloudflareConnectionCard profile={connectionFixture({id:"cf",revision:4,provider:{kind:"cloudflare_quick"}})} canStart busy={false} onEdit={vi.fn()} onDelete={vi.fn()} />));
-+    expect(await screen.findByRole("alert")).toHaveTextContent(hint);
-+    expect(screen.queryByRole("button", {name:"Copy MCP address"})).toBeNull();
-+  });
-   it("routes an incorrect Runner owner to explicit Runtime repair",async()=>{
-     const repair=vi.fn();
-     api.cloudflareConnection.mockResolvedValue({...status,lifecycle:"error",public_origin:null,reason_code:"cloudflare_owner_repair_required"});
-@@ -291,6 +301,12 @@ describe("Cloudflare private native controls and OAuth handoff",()=>{
-     await waitFor(() => expect(screen.queryByText("https://current.example/mcp")).toBeNull());
-     expect(clipboard.writeText).not.toHaveBeenCalled();
-   });
-+  it("shows the probe status in Gemini setup without offering a public URL", async () => {
-+    api.cloudflareConnection.mockResolvedValue({...status, lifecycle: "error", public_origin: null, reason_code: "cloudflare_probe_http_502"});
-+    render(wrap(<CloudflareConnectionCard profile={gemini} canStart busy={false} onEdit={vi.fn()} onDelete={vi.fn()} onEnableRegistration={vi.fn()} />));
-+    expect(await screen.findByText(/forwarding probe returned HTTP 502/)).toBeInTheDocument();
-+    expect(screen.queryByRole("button", {name:"Copy MCP address"})).toBeNull();
-+  });
-   it("provides a concrete Runtime owner-repair reason instead of implying that a public URL exists", async () => {
-     const repair = vi.fn();
-     api.cloudflareConnection.mockResolvedValue({...status, lifecycle: "error", public_origin: null, reason_code: "cloudflare_owner_repair_required"});
-```
-
-**File**: `apps/desktop/src/i18n/connections-tools.ts` (modified, +27/-0)
-```diff
-@@ -13,6 +13,33 @@ export const CONNECTIONS_TOOLS_MESSAGES = {
-   sharedRuntimeHelp: ["ChatGPT and Gemini share one local Server and Runner. Set up this computer once, then connect either app or both.","可以连接 ChatGPT、Gemini，或同时使用两者。","ChatGPT und Gemini teilen sich einen lokalen Server und Runner. Richte diesen Computer einmal ein und verbinde danach eine oder beide Apps.","ChatGPT et Gemini partagent un Server et un Runner locaux. Préparez cet ordinateur une fois, puis connectez une ou les deux applis.","ChatGPT と Gemini は同じローカル Server と Runner を共有します。このコンピューターを一度準備すれば、片方または両方に接続できます。","ChatGPT와 Gemini는 로컬 Server와 Runner 한 쌍을 공유합니다. 이 컴퓨터를 한 번 준비한 뒤 원하는 앱 하나 또는 둘 다 연결하세요.","ChatGPT 和 Gemini 共用本機的一組 Server 與 Runner。只需準備一次本機環境，即可連線其中一個或同時連線兩個應用程式。"],
-   registrationOff: ["App registration is off", "应用注册已关闭", "App-Registrierung deaktiviert", "Inscription des applis désactivée", "アプリ登録は無効です", "앱 등록 꺼짐", "應用程式註冊已關閉"],
-   preparingConnection: ["Preparing connection…", "正在准备连接…", "Verbindung wird vorbereitet…", "Préparation de la connexion…", "接続を準備中…", "연결 준비 중…", "正在準備連線…"],
-+  probeHttp: [
-+    "The forwarding probe returned HTTP {status}. Check the tunnel and its local target.",
-+    "转发探针收到 HTTP {status}。请检查隧道和本地转发目标。",
-+    "Die Weiterleitungsprüfung ergab HTTP {status}. Prüfe Tunnel und lokales Ziel.",
-+    "La vérification du transfert a renvoyé HTTP {status}. Vérifiez le tunnel et sa destination locale.",
-+    "転送確認で HTTP {status} が返されました。トンネルとローカル転送先を確認してください。",
-+    "전달 검사에서 HTTP {status} 응답을 받았습니다. 터널과 로컬 대상을 확인하세요.",
-+    "轉送探針收到 HTTP {status}。請檢查通道和本機轉送目標。",
-+  ],
-+  probeAccess: [
-+    "Check access rules and redirects for /.well-known/webcodex-connection.",
-+    "请检查 /.well-known/webcodex-connection 的访问规则和重定向。",
-+    "Prüfe Zugriffsregeln und Weiterleitungen für /.well-known/webcodex-connection.",
-+    "Vérifiez les règles d’accès et les redirections pour /.well-known/webcodex-connection.",
-+    "/.well-known/webcodex-connection のアクセス規則とリダイレクトを確認してください。",
-+    "/.well-known/webcodex-connection 접근 규칙과 리디렉션을 확인하세요.",
-+    "請檢查 /.well-known/webcodex-connection 的存取規則和重新導向。",
-+  ],
-+  versionCheckFailed: [
-+    "Could not check the cloudflared version. Check execution permissions and WEBCODEX_CLOUDFLARED_BIN.",
-+    "无法检查 cloudflared 版本。请检查执行权限和 WEBCODEX_CLOUDFLARED_BIN 设置。",
-+    "Die cloudflared-Version konnte nicht geprüft werden. Prüfe Ausführungsrechte und WEBCODEX_CLOUDFLARED_BIN.",
-+    "Impossible de vérifier la version de cloudflared. Vérifiez les droits d’exécution et WEBCODEX_CLOUDFLARED_BIN.",
-+    "cloudflared のバージョンを確認できません。実行権限と WEBCODEX_CLOUDFLARED_BIN を確認してください。",
-+    "cloudflared 버전을 확인할 수 없습니다. 실행 권한과 WEBCODEX_CLOUDFLARED_BIN 설정을 확인하세요.",
-+    "無法檢查 cloudflared 版本。請檢查執行權限和 WEBCODEX_CLOUDFLARED_BIN 設定。",
-+  ],
-   publicUrlMissing: ["No verified public MCP address yet", "尚无可用于 Gemini 的公网 MCP 地址", "Noch keine verifizierte öffentliche MCP-Adresse", "Aucune adresse MCP publique vérifiée", "検証済みの公開 MCP アドレスはまだありません", "검증된 공개 MCP 주소가 아직 없습니다", "尚無可用於 Gemini 的公網 MCP 位址"],
-   publicUrlReadyLabel: ["Gemini MCP address (copy the full URL)", "Gemini MCP 地址（复制完整网址）", "Gemini MCP-Adresse (vollständige URL kopieren)", "Adresse MCP Gemini (copier l’URL entière)", "Gemini MCP アドレス（URL 全体をコピー）", "Gemini MCP 주소 (전체 URL 복사)", "Gemini MCP 位址（複製完整網址）"],
-   startPublicTunnel: ["Start public connection", "启动公网连接", "Öffentliche Verbindung starten", "Démarrer la connexion publique", "公開接続を開始", "공개 연결 시작", "啟動公網連線"],
-```
-
-**File**: `docs/CLOUDFLARE_CONNECTIONS.md` (modified, +15/-0)
-```diff
-@@ -69,6 +69,21 @@ routing. Activation requires a round-trip probe proving the exact Server,
- profile, process generation and unpredictable nonce. A different WebCodex Server
- or a generic successful HTTP response cannot satisfy the probe.
- 
-+During startup, HTTP 503 on `/mcp` or OAuth discovery is expected until
-+admission opens. WebCodex checks `/.well-known/webcodex-connection` separately.
-+Use `cloudflare-status PROFILE --json` to inspect the embedded attempt's
-+`reason_code`. Avoid sharing the probe response, which contains a nonce.
+-it("keeps the seven localized navigation labels and task-based Settings categories", async () => {
++it("keeps the seven localized navigation labels and console shortcut", () => {
+   localStorage.setItem("webcodex.desktop.locale", "zh-CN");
+-  render(wrap(<><Sidebar navigation="settings" setNavigation={vi.fn()} state={state} /><SettingsPanel state={state} onState={vi.fn()} onChangeSetup={vi.fn()} /></>));
++  render(wrap(<Sidebar navigation="settings" setNavigation={vi.fn()} state={state} />));
+   for (const label of ["首页", "项目", "活动", "连接", "扩展", "设置"]) expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
++  expect(screen.getByRole("button", { name: "运行控制台" })).toHaveAttribute("aria-keyshortcuts", "Control+7 Meta+7");
++});
 +
-+| Reason | What to check |
-+| --- | --- |
-+| `cloudflare_probe_http_404`, `_502`, `_503`, `_530` | The last completed probe received that HTTP status. Check the public hostname, connector and local target. A 503 alone does not identify which service returned it. |
-+| `cloudflare_probe_redirect`, `cloudflare_probe_denied` | Check redirect and access rules for the probe path. The probe does not follow redirects. |
-+| `cloudflare_probe_http_error` | The probe received another unsuccessful HTTP status. Check the upstream service. |
-+| `cloudflare_probe_unavailable` | Check DNS, TLS and connectivity from the Server account. The probe could not complete the request or read the response. |
-+| `cloudflare_forwarding_timeout` | No probe completed within the startup window. Check connectivity from the Server. |
-+| `cloudflare_forwarding_mismatch` | Check for a wrong target, cached reply or invalid response. WebCodex stops immediately when the response fails validation. |
-+| `cloudflare_version_check_failed` | The isolated version check failed before tunnel launch. Check execution permissions and any `WEBCODEX_CLOUDFLARED_BIN` override under the service account. |
++it("opens localized diagnostics and Runtime settings from the general category", async () => {
++  localStorage.setItem("webcodex.desktop.locale", "zh-CN");
++  render(wrap(<SettingsPanel state={state} onState={vi.fn()} onChangeSetup={vi.fn()} />));
+   expect(screen.getByRole("heading", { name: "Desktop 设置" })).toBeInTheDocument();
+   expect(await screen.findByRole("checkbox", { name: "登录时启动 WebCodex" })).toBeInTheDocument();
+   for (const label of ["文件访问与权限", "故障排查", "Runtime 与服务", "网络", "关于与更新"]) {
+@@ -556,7 +562,6 @@ it("keeps the seven localized navigation labels and task-based Settings categori
+   expect(diagnosticsPanel).not.toHaveAttribute("role", "region");
+   expect(screen.queryByRole("checkbox", { name: "登录时启动 WebCodex" })).not.toBeInTheDocument();
+   expect(await screen.findByRole("combobox", { name: "工具请求追踪" })).toBeInTheDocument();
+-  expect(screen.getByRole("button", { name: "运行控制台" })).toHaveAttribute("aria-keyshortcuts", "Control+7 Meta+7");
+   expect(screen.getByRole("button", { name: "复制诊断报告" })).toBeInTheDocument();
+ 
+   const runtimeTab = screen.getByRole("tab", { name: "Runtime 与服务" });
+@@ -589,13 +594,18 @@ it("preserves network and tracing drafts while categories change without applyin
+   expect(api.switchRuntime).not.toHaveBeenCalled();
+ });
+ 
+-it("opens requested recovery categories and supports keyboard category navigation", async () => {
++it("opens requested recovery categories when initialSection changes", async () => {
+   const view = render(wrap(<SettingsPanel state={state} onState={vi.fn()} initialSection="diagnostics" />));
+   expect(screen.getByRole("tab", { name: "Troubleshooting" })).toHaveAttribute("aria-selected", "true");
+   await screen.findByRole("combobox", { name: "Tool request tracing" });
+   view.rerender(wrap(<SettingsPanel state={state} onState={vi.fn()} initialSection="runtime" />));
+   const runtimeTab = screen.getByRole("tab", { name: "Runtime & services" });
+   expect(runtimeTab).toHaveAttribute("aria-selected", "true");
++});
 +
- For Gemini, follow [Connect Gemini on the web](desktop-guide.md#connect-gemini-on-the-web), or enable DCR on this profile with `--oauth-dcr true` at configuration time. New and legacy profiles default to disabled. The native `save_tunnel_profile` request accepts optional `oauth_dynamic_registration_enabled` and the observed `expected_revision`. Omitting the flag on edit retains its value. Read the saved selection from the profile snapshot (an absent flag means false). Apply the returned owner action, then connect Gemini using the public MCP URL. [Desktop Cloudflare setup and registration limits](MCP.md#desktop-cloudflare-setup)
- 
- For manual OAuth, copy the ready MCP address (`https://<origin>/mcp`) into ChatGPT's OAuth connection
++it("supports keyboard navigation between Settings categories", async () => {
++  render(wrap(<SettingsPanel state={state} onState={vi.fn()} initialSection="runtime" />));
++  const runtimeTab = screen.getByRole("tab", { name: "Runtime & services" });
+   fireEvent.keyDown(runtimeTab, { key: "ArrowDown" });
+   const configurationTab = screen.getByRole("tab", { name: "Configuration & data" });
+   expect(configurationTab).toHaveFocus();
 ```
 
-**File**: `src/cloudflare_host.rs` (modified, +5/-3)
+**File**: `crates/webcodex-runner/src/webcodex_runner/coding_agent/tests/diagnostics.rs` (modified, +6/-14)
 ```diff
-@@ -1,5 +1,7 @@
- //! Standalone transport owner. Admission and grants remain in the Server.
--use crate::project_entry::cloudflare_transport::{prepare_cloudflared, CloudflareTransport};
-+use crate::project_entry::cloudflare_transport::{
-+    prepare_cloudflared, start_failure_code, CloudflareTransport,
-+};
- use serde_json::{json, Value};
- use std::{
-     path::PathBuf,
-@@ -107,12 +109,12 @@ pub async fn run_cloudflare_tunnel_with_stop(
-                     deadline,
-                 )
-                 .await
--                .map_err(|_| "cloudflare_start_failed".to_owned())?,
-+                .map_err(|error| start_failure_code(error).to_owned())?,
-             ),
-             TunnelProvider::CloudflareQuick => {
-                 CloudflareTransport::start_quick(&binary, &profile.local_target, deadline)
-                     .await
--                    .map_err(|_| "cloudflare_start_failed".to_owned())?
-+                    .map_err(|error| start_failure_code(error).to_owned())?
-             }
-             _ => return Err("cloudflare_provider_invalid".to_owned()),
-         };
+@@ -145,7 +145,7 @@ fn process_exit_requires_pre_cleanup_exit_evidence() {
+ #[cfg(unix)]
+ fn diagnostic_agent(temp: &TempDir, stage: &str, fault: &str) -> (String, Vec<String>) {
+     let path = temp.path().join("diagnostic-acp.py");
+-    let script = r#"#!/usr/bin/env python3
++    let script = r#"
+ import json, os, sys
+ stage, fault = sys.argv[1:3]
+ secret = 'synthetic-secret-/private/operator/auth-session'
+@@ -180,11 +180,7 @@ for line in sys.stdin:
+  elif method == 'session/prompt': send({'jsonrpc':'2.0','id':rid,'result':{'stopReason':'end_turn'}})
+ "#;
+     fs::write(&path, script).unwrap();
+-    fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+-    (
+-        path.to_string_lossy().into_owned(),
+-        vec![stage.into(), fault.into()],
+-    )
++    python_agent(&path, &[stage, fault])
+ }
+ 
+ #[test]
+@@ -300,7 +296,7 @@ fn explicit_path_mapping_restores_an_interpreter_outside_default_search_paths()
+         .run("inherited", || {
+             let temp = crate::tests::executable_tempdir();
+             let runtime = PathBuf::from(std::env::var_os("ACP_TEST_RUNTIME_PATH").unwrap());
+-            let (exe, args) = fake_agent(&temp, "end");
++            let path = temp.path().join("path-lookup.py");
+             // A unique interpreter name prevents system Node from masking this
+             // /usr/bin/env lookup regression on CI hosts.
+             let interpreter = format!("wc-acp-node-{}", Uuid::new_v4().simple());
+@@ -309,15 +305,11 @@ fn explicit_path_mapping_restores_an_interpreter_outside_default_search_paths()
+                 .find(|path| path.is_file())
+                 .expect("existing ACP fixtures require Python");
+             std::os::unix::fs::symlink(python, runtime.join(&interpreter)).unwrap();
+-            let script = fs::read_to_string(&exe).unwrap().replacen(
+-                "#!/usr/bin/env python3",
+-                &format!("#!/usr/bin/env {interpreter}"),
+-                1,
+-            );
+-            fs::write(&exe, script).unwrap();
++            fs::write(&path, format!("#!/usr/bin/env {interpreter}\n{FAKE_ACP}")).unwrap();
++            fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+             let projects = project_fixture(&temp);
+             let root = temp.path().join("repo");
+-            let mut cfg = fake_config(exe, args);
++            let mut cfg = fake_config(path.to_string_lossy().into_owned(), vec!["end".into()]);
+             let manager =
+                 CodingAgentManager::with_store(&cfg, temp.path().join("unmapped-store")).unwrap();
+             let run = "wc_agent_run_unmappedruntime01";
 ```
 
-**File**: `src/cloudflare_ingress.rs` (modified, +36/-42)
+**File**: `crates/webcodex-runner/src/webcodex_runner/coding_agent/tests/mod.rs` (modified, +35/-10)
 ```diff
-@@ -1,6 +1,6 @@
- //! The Server owns public admission even when a separate service owns cloudflared.
- use crate::project_entry::cloudflare_transport::{
--    prepare_cloudflared, prepare_cloudflared_interactive, CloudflareTransport,
-+    prepare_cloudflared, prepare_cloudflared_interactive, start_failure_code, CloudflareTransport,
- };
- use crate::public_ingress_auth::{ClientIngressGate, PublicIngressRequest};
- use salvo::conn::{Listener, TcpListener};
-@@ -15,7 +15,8 @@ use webcodex_environment::EnvironmentStore;
- use webcodex_environment::{CloudflareTunnelRuntimeProfile, TunnelHostMode, TunnelProvider};
- use webcodex_store::{PublicIngressEntry, PublicIngressEntrySpec, PublicIngressMode};
- 
--const PROBE_PATH: &str = "/.well-known/webcodex-connection";
-+const FORWARDING_PROBE_ROUTE: crate::route_metadata::RouteId =
-+    crate::route_metadata::RouteId::CloudflareForwardingProbe;
- const START_TIMEOUT: Duration = Duration::from_secs(60);
- // A fresh Quick hostname may remain unavailable to the local resolver after
- // the connector registers. Keep its exact forwarding proof pending long enough
-@@ -702,24 +703,12 @@ impl CloudflareControl {
-                             deadline,
-                         )
-                         .await
--                        .map_err(|error| {
--                            if error.code == "tunnel_unavailable" {
--                                "cloudflare_start_failed"
--                            } else {
--                                error.code
--                            }
--                        })?,
-+                        .map_err(start_failure_code)?,
-                     ),
-                     TunnelProvider::CloudflareQuick => {
-                         CloudflareTransport::start_quick(&binary, &profile.local_target, deadline)
-                             .await
--                            .map_err(|error| {
--                                if error.code == "tunnel_unavailable" {
--                                    "cloudflare_start_failed"
--                                } else {
--                                    error.code
--                                }
--                            })?
-+                            .map_err(start_failure_code)?
-                     }
-                     _ => return Err("cloudflare_provider_invalid"),
-                 };
-@@ -767,14 +756,24 @@ async fn probe_json<T: serde::de::DeserializeOwned>(
-     origin: &str,
-     path: &str,
-     limit: usize,
--) -> Result<Option<T>, &'static str> {
-+) -> Result<T, &'static str> {
-     let mut response = client
-         .get(format!("{origin}{path}"))
-         .send()
-         .await
-         .map_err(|_| "cloudflare_probe_unavailable")?;
-     if !response.status().is_success() {
--        return Ok(None);
-+        // A status is evidence about this request only. Never retain the
-+        // response body, redirect target or arbitrary upstream text.
-+        return Err(match response.status().as_u16() {
-+            300..=399 => "cloudflare_probe_redirect",
-+            401 | 403 => "cloudflare_probe_denied",
-+            404 => "cloudflare_probe_http_404",
-+            502 => "cloudflare_probe_http_502",
-+            503 => "cloudflare_probe_http_503",
-+            530 => "cloudflare_probe_http_530",
-+            _ => "cloudflare_probe_http_error",
-+        });
+@@ -75,10 +75,44 @@ fn fake_config(executable: String, args: Vec<String>) -> AcpConfig {
      }
-     if response
-         .content_length()
-@@ -793,9 +792,7 @@ async fn probe_json<T: serde::de::DeserializeOwned>(
-         }
-         bytes.extend_from_slice(&chunk);
-     }
--    serde_json::from_slice(&bytes)
--        .map(Some)
--        .map_err(|_| "cloudflare_forwarding_mismatch")
-+    serde_json::from_slice(&bytes).map_err(|_| "cloudflare_forwarding_mismatch")
  }
  
- fn discovery_matches(
-@@ -829,18 +826,16 @@ async fn verify_discovery(origin: &str) -> bool {
-             16 * 1024
-         ),
-     );
--    matches!((resource, server), (Ok(Some(resource)), Ok(Some(server))) if discovery_matches(origin, &resource, &server))
-+    matches!((resource, server), (Ok(resource), Ok(server)) if discovery_matches(origin, &resource, &server))
- }
- 
- async fn forwarding_matches(
-     client: &reqwest::Client,
-     origin: &str,
-     prepared: &PreparedIngress,
--) -> Result<bool, &'static str> {
--    let Some(observed) = probe_json::<PreparedIngress>(client, origin, PROBE_PATH, 4096).await?
--    else {
--        return Ok(false);
--    };
-+) -> Result<(), &'static str> {
-+    let path = crate::route_metadata::spec(FORWARDING_PROBE_ROUTE).path;
-+    let observed = probe_json::<PreparedIngress>(client, origin, path, 4096).await?;
-     if observed.profile_id != prepared.profile_id
-         || observed.server_instance_id != prepared.server_instance_id
-         || observed.process_generation != prepared.process_generation
-@@ -851,7 +846,7 @@ async fn forwarding_matches(
-     {
-         return Err("cloudflare_forwarding_mismatch");
-     }
--    Ok(true)
-+    Ok(())
- }
- 
- fn forwarding_timeout(provider: &TunnelProvider, host_mode: &T
-```
-
-**File**: `src/cloudflare_ingress/tests.rs` (modified, +94/-11)
-```diff
-@@ -458,15 +458,19 @@ async fn oauth_configuration_rejects_recreated_profile_before_old_lease_expires(
-     assert_stale_oauth_configuration_preserves_current_grants(true).await;
- }
- 
--async fn probe_response(body: Vec<u8>, prepared: &PreparedIngress) -> Result<bool, &'static str> {
-+async fn probe_response(
-+    status: u16,
-+    body: Vec<u8>,
-+    prepared: &PreparedIngress,
-+) -> Result<(), &'static str> {
-     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-     let addr = listener.local_addr().unwrap();
-     let task = tokio::spawn(async move {
-         let (mut stream, _) = listener.accept().await.unwrap();
-         let mut request = [0u8; 2048];
-         let _ = stream.read(&mut request).await.unwrap();
-         let header = format!(
--            "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
-+            "HTTP/1.1 {status} Test\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
-             body.len()
-         );
-         stream.write_all(header.as_bytes()).await.unwrap();
-@@ -492,9 +496,23 @@ async fn probe_requires_exact_server_profile_generation_and_nonce_and_bounds_bod
-         probe_nonce: "random-nonce".into(),
-     };
-     assert_eq!(
--        probe_response(serde_json::to_vec(&prepared).unwrap(), &prepared).await,
--        Ok(true)
-+        probe_response(200, serde_json::to_vec(&prepared).unwrap(), &prepared).await,
-+        Ok(())
-     );
-+    for (status, reason) in [
-+        (302, "cloudflare_probe_redirect"),
-+        (403, "cloudflare_probe_denied"),
-+        (404, "cloudflare_probe_http_404"),
-+        (502, "cloudflare_probe_http_502"),
-+        (503, "cloudflare_probe_http_503"),
-+        (530, "cloudflare_probe_http_530"),
-+        (599, "cloudflare_probe_http_error"),
-+    ] {
-+        assert_eq!(
-+            probe_response(status, b"untrusted".to_vec(), &prepared).await,
-+            Err(reason)
++#[cfg(unix)]
++fn python_agent(path: &std::path::Path, params: &[&str]) -> (String, Vec<String>) {
++    // Resolve the interpreter before the run deadline starts. On macOS the
++    // system python3 can be a developer-tools shim. The provider also runs
++    // with a cleared environment, so don't rely on its PATH or site packages.
++    static PYTHON: std::sync::OnceLock<String> = std::sync::OnceLock::new();
++    let python = PYTHON.get_or_init(|| {
++        let output = Command::new("python3")
++            .args([
++                "-IS",
++                "-c",
++                "import json, subprocess, sys; print(sys.executable)",
++            ])
++            .stdin(Stdio::null())
++            .output()
++            .expect("fake ACP provider requires python3");
++        assert!(
++            output.status.success(),
++            "python3 fixture initialization failed"
 +        );
-+    }
-     for field in [
-         "profile_id",
-         "server_instance_id",
-@@ -508,12 +526,12 @@ async fn probe_requires_exact_server_profile_generation_and_nonce_and_bounds_bod
-             json!("stale")
-         };
-         assert_eq!(
--            probe_response(serde_json::to_vec(&value).unwrap(), &prepared).await,
-+            probe_response(200, serde_json::to_vec(&value).unwrap(), &prepared).await,
-             Err("cloudflare_forwarding_mismatch")
-         );
-     }
-     assert_eq!(
--        probe_response(vec![b'x'; 4097], &prepared).await,
-+        probe_response(200, vec![b'x'; 4097], &prepared).await,
-         Err("cloudflare_forwarding_mismatch")
-     );
- }
-@@ -535,27 +553,27 @@ async fn embedded_quick_forwarding_waits_for_resolution_without_extending_other_
-         (
-             named.clone(),
-             TunnelHostMode::Embedded,
--            Err("cloudflare_forwarding_timeout"),
-+            Err("cloudflare_probe_unavailable"),
-             60,
-         ),
-         (
-             TunnelProvider::CloudflareQuick,
-             TunnelHostMode::Standalone,
--            Err("cloudflare_forwarding_timeout"),
-+            Err("cloudflare_probe_unavailable"),
-             60,
-         ),
-         (
-             named,
-             TunnelHostMode::Standalone,
--            Err("cloudflare_forwarding_timeout"),
-+            Err("cloudflare_probe_unavailable"),
-             60,
-         ),
-     ] {
-         let started = tokio::time::Instant::now();
-         let ready_at = started + Duration::from_secs(75);
-         let result = wait_for_forwarding(forwarding_timeout(&provider, &host_mode), || {
-             std::future::ready(if tokio::time::Instant::now() >= ready_at {
--                Ok(true)
-+                Ok(())
-             } else {
-                 Err("cloudflare_probe_unavailable")
-             })
-@@ -581,7 +599,7 @@ async fn quick_forwarding_deadline_cancels_a_pending_probe() {
-             forwarding_timeout(&TunnelProvider::CloudflareQuick, &TunnelHostMode::Embedded),
-             || async {
-                 let _drop = ProbeDrop(&dropped);
--                std::future::pending::<Result<bool, &'static str>>().await
-+                std::future::pending::<Result<(), &'static str>>().await
-             }
-         )
-         .await,
-@@ -958,3 +976,68 @@ async fn configured_listener_port_conflict_is_explicit_and_never_reallocated() {
- }
- 
- mod registration;
-+
-+#[tokio::test]
-+async fn starting_exposes_only_the_current_probe_before_admission() {
-+    use salvo::test::{ResponseExt, TestClient};
-+    let fixture = Fixture::new();
-+    let control = &fixture.control;
-+    let service = Service::new(CloudflareOwner::router(
-+        control.clone(),
-+        Arc::new(crate::tool_runtime::ToolRuntime::new_for_tests()),
-+        Arc::new(crate::oauth_http::AuthorizeSessionStore::new()),
-+        Arc::new(crate::server_shutdown::ShutdownCoordinator::default()),
-+    ));
-+    let url = "https://fixture.trycloudflare.com/.well-known/webcodex-connection";
-+    assert_eq!(
-+        TestClient::get(url).send(&
-```
-
----
-
-### Incident Patch 2: `816c81d2` (2026-12-17)
-**Commit Message**: fix(mcp): accept cached ChatGPT diagnostic names before canonical admission (#1506)
-
-Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
-
-**File**: `crates/webcodex-runner/src/webcodex_runner/job_manager_tests.rs` (modified, +21/-13)
-```diff
-@@ -6036,6 +6036,26 @@ fn job_manager_stop_all_clears_queue_and_requests_running_stop() {
-         "queued job started during shutdown"
-     );
- 
-+    // Delivery uses the current sink asynchronously. Observe the queued
-+    // job's terminal update before enqueue replaces that sink.
-+    let assert_shutdown = |rx: &mut tokio::sync::mpsc::Receiver<RunnerEnvelope>,
-+                           expected_id: &str| {
-+        let rejected = (0..2)
-+            .find_map(
-+                |_| match wait_for_job_envelope(rx, "shutdown update was sent") {
-+                    RunnerEnvelope::JobUpdate { payload } if payload.finished => Some(payload),
-+                    RunnerEnvelope::JobUpdate { .. } => None,
-+                    other => panic!("expected job_update, got {:?}", other.kind()),
-+                },
-+            )
-+            .expect("shutdown rejection terminal update was sent");
-+        assert_eq!(rejected.job_id, expected_id);
-+        assert_eq!(rejected.status, "failed");
-+        assert!(rejected.finished);
-+        assert_eq!(rejected.error.as_deref(), Some("runner is shutting down"));
-+    };
-+    assert_shutdown(&mut rx, "queued-job");
-+
-     let (rejected_sink, mut rejected_rx) = ws_sink("ws-client");
-     jobs.enqueue(
-         rejected_sink,
-@@ -6049,19 +6069,7 @@ fn job_manager_stop_all_clears_queue_and_requests_running_stop() {
-         ),
-     );
-     assert!(jobs.queued.lock().unwrap().is_empty());
--    let rejected = (0..2)
--        .find_map(
--            |_| match wait_for_job_envelope(&mut rejected_rx, "shutdown update was sent") {
--                RunnerEnvelope::JobUpdate { payload } if payload.finished => Some(payload),
--                RunnerEnvelope::JobUpdate { .. } => None,
--                other => panic!("expected job_update, got {:?}", other.kind()),
--            },
--        )
--        .expect("shutdown rejection terminal update was sent");
--    assert_eq!(rejected.job_id, "job-after-shutdown");
--    assert_eq!(rejected.status, "failed");
--    assert!(rejected.finished);
--    assert_eq!(rejected.error.as_deref(), Some("runner is shutting down"));
-+    assert_shutdown(&mut rejected_rx, "job-after-shutdown");
- }
- 
- fn decoded_job_operation(request: RunnerRequest) -> RunnerJobOperation {
-```
-
-**File**: `docs/compatibility-policy.md` (modified, +12/-1)
-```diff
-@@ -20,7 +20,18 @@ coverage. State intentional surface changes in upgrade notes; MCP clients refres
- 
- This rule does not preserve every old model tool name. v0.5 intentionally changes
- the model/API surface: clients refresh the advertised MCP schema and use the new
--canonical tools. Retired tool names and App resource versions fail closed.
-+canonical tools. Retired tool names and App resource versions fail closed
-+except for the following narrow MCP input compatibility case.
-+
-+[ChatGPT sessions with cached diagnostic names](https://github.com/yyjeqhc/webcodex/pull/1506)
-+can send `runtime_status` or `tool_manifest` after a schema refresh becomes
-+unavailable within a session. Adaptive MCP accepts these two spellings for
-+direct calls and exact manifest lookups from any client on that surface.
-+It resolves them to `get_runtime_status` and `read_tool_manifest` before
-+the usual admission and validation checks. Discovery, CLI and gateway targets
-+remain canonical. Revisit this exception when affected clients refresh their
-+tool inventory within the session.
-+
- Persisted installation identity, credentials, saved history, Runner wire
- contracts, and negotiated Desktop management contracts are separate concerns.
- See [the API transition](implementation/v05-tool-surface.md) and
-```
-
-**File**: `docs/implementation/v05-tool-surface.md` (modified, +7/-6)
-```diff
-@@ -6,9 +6,10 @@
- 
- This is a breaking model/API contract change, not a published release. Existing
- package versions and the separate v0.4.4 release branch are not changed here.
--There is no production old-name map, alias registry, redirect, downgrade mode or
--compatibility Cargo feature. Clients must refresh the advertised MCP schema and
--use the new canonical names. Cached old tool invocations fail closed.
-+Clients must refresh the advertised MCP schema and use the new canonical names.
-+The [compatibility policy](../compatibility-policy.md#rule-and-support-boundary)
-+documents the two cached diagnostic names accepted by direct Adaptive MCP calls
-+and exact manifest lookups. Other cached old tool invocations fail closed.
- 
- ## Removed integration
- 
-@@ -50,11 +51,11 @@ argument/result field names are separate contracts and are not globally renamed.
- For example `ssh_resource` remains an argument field; `manage_ssh_resource` is
- its tool. Native wire `job_write_input` remains distinct from the model tool
- `write_job_input`, which keeps its existing **Direct** policy and effect hints.
--This preserves transport semantics without accepting old model tool names.
-+This preserves transport semantics independently of MCP naming.
- 
- Historical audit/measurement reports describe their original versions and are
- not silently rewritten as observations of v0.5. Retained old recipe text is not
--an executable alias; current parser/admission still rejects retired tool names.
-+an executable alias. The runtime parser still requires canonical names.
- No migration of saved Jobs, request intent, context, or input replay IDs occurs.
- 
- ## Rename table
-@@ -214,7 +215,7 @@ Two disposable real MCP/WebSocket smoke scripts passed:
- - `e2e_job_input_ws.py`: new Direct input and exact gateway replay, short Project
-   and Session references, batch read/edit and revision rejection, compound search,
-   native PNG delivery, keyed input/EOF, cancellation/timeout, Server-only recovery,
--  and Runner replacement. Old names are absent/rejected; the three retired HTTP
-+  and Runner replacement. Discovery omits old names, the gateway rejects them, and the three retired HTTP
-   routes return 404. No production process or configuration is involved.
- - `e2e_session_continuity_ws.py`: saved notes survive a temporary Server restart,
-   exact authorized Session recovery works, both model API modes run through the
-```
-
-**File**: `src/mcp/tools/call.rs` (modified, +22/-0)
-```diff
-@@ -203,6 +203,16 @@ pub(in crate::mcp) async fn handle_call(
-     prepared.run(&context, &mut diagnostics).await
- }
- 
-+// Some ChatGPT sessions retain diagnostic names after discovery changes.
-+// Only direct Adaptive calls and their exact manifest lookups use this map.
-+fn cached_diagnostic_name(name: &str) -> Option<&'static str> {
-+    match name {
-+        "runtime_status" => Some("get_runtime_status"),
-+        "tool_manifest" => Some("read_tool_manifest"),
-+        _ => None,
-+    }
++        let executable = String::from_utf8(output.stdout).unwrap().trim().to_owned();
++        assert!(std::path::Path::new(&executable).is_absolute());
++        executable
++    });
++    let mut args = vec!["-IS".to_string(), path.to_string_lossy().into_owned()];
++    args.extend(params.iter().map(|s| s.to_string()));
++    (python.clone(), args)
 +}
 +
- impl ParsedCall {
-     async fn prepare(
-         context: &CallContext<'_>,
-@@ -262,6 +272,18 @@ impl ParsedCall {
-         // adapter-owned invocation metadata is removed. Specialized gateways keep
-         // their existing bounded audit projections below.
-         let raw_mcp_arguments = params.arguments.clone();
-+        if context.surface == crate::mcp::request_policy::McpSurface::Adaptive {
-+            if let Some(name) = cached_diagnostic_name(&params.name) {
-+                params.name = name.into();
-+            }
-+            if params.name == "read_tool_manifest" {
-+                if let Some(Value::String(target)) = params.arguments.get_mut("tool_name") {
-+                    if let Some(name) = cached_diagnostic_name(target) {
-+                        *target = name.into();
-+                    }
-+                }
-+            }
-+        }
-         let via_adaptive_runtime_gateway = params.name == ADAPTIVE_RUNTIME_GATEWAY_TOOL_NAME;
-         if cli && params.arguments.get("_wc").is_some() {
-             return Err(McpOutcome::BadRequest(rpc_error(
-```
-
-**File**: `src/mcp_tests/cli.rs` (modified, +2/-0)
-```diff
-@@ -499,6 +499,8 @@ async fn cli_rejects_apps_hidden_tools_and_sidecars_through_both_routes() {
-         Arc::new(test_runtime()),
-     ));
-     for name in [
-+        "runtime_status",
-+        "tool_manifest",
-         "present_work_result",
-         "present_agent_continuation",
-         "open_webcodex_workbench",
-```
-
-**File**: `src/mcp_tests/http_transport.rs` (modified, +30/-0)
-```diff
-@@ -605,6 +605,36 @@ async fn stateless_full_trace_correlates_only_hashed_openai_window_body() {
-     );
- }
- 
-+#[tokio::test]
-+async fn chatgpt_cached_diagnostic_names_use_canonical_tools() {
-+    let (_tmp, db) = test_db();
-+    let service = Service::new(build_test_router(
-+        test_config(Some("secret")),
-+        db,
-+        Arc::new(test_runtime()),
-+    ));
-+    for (name, args) in [
-+        ("runtime_status", json!({"compact":true})),
-+        ("tool_manifest", json!({"tool_name":"runtime_status"})),
-+    ] {
-+        let mut resp = TestClient::post("http://localhost/mcp")
-+            .bearer_auth("secret")
-+            .json(&json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":name,"arguments":args}}))
-+            .send(&service).await;
-+        let body: Value = resp.take_json().await.unwrap();
-+        assert_eq!(
-+            body["result"]["structuredContent"]["success"], true,
-+            "{name}: {body}"
-+        );
-+        if name == "tool_manifest" {
-+            assert_eq!(
-+                body["result"]["structuredContent"]["output"]["name"],
-+                "get_runtime_status"
-+            );
-+        }
-+    }
-+}
-+
- #[tokio::test]
- async fn mcp_tools_call_writes_a_summary_action_audit_row() {
-     // Use a canonical Adaptive direct tool so this test isolates ActionAudit behavior.
-```
-
-**File**: `src/mcp_tests/tools.rs` (modified, +39/-2)
-```diff
-@@ -47,8 +47,8 @@ async fn mcp_route_recovery_rejects_unavailable_tools_without_gateway_retry() {
-     let runtime = test_runtime_with_mcp_settings(true, false);
-     for stateless in [false, true] {
-         for name in [
--            "tool_manifest",
--            "runtime_status",
-+            "job_write_input",
-+            "session_handoff_summary",
-             "unknown_tool_name",
-             "get_work_result_state",
-         ] {
-@@ -73,6 +73,43 @@ async fn mcp_route_recovery_rejects_unavailable_tools_without_gateway_retry() {
-     }
- }
- 
-+#[tokio::test]
-+async fn cached_diagnostic_names_are_direct_only_in_both_protocols() {
-+    let runtime = test_runtime_with_mcp_settings(true, false);
-+    for stateless in [false, true] {
-+        for (name, canonical) in [
-+            ("runtime_status", "get_runtime_status"),
-+            ("tool_manifest", "read_tool_manifest"),
-+        ] {
-+            let call = |params| {
-+                let params = if stateless {
-+                    mcp_2026_params(params)
-+                } else {
-+                    params
-+                };
-+                handle_mcp_request(&runtime, rpc("tools/call", Some(json!(8100)), params), None)
-+            };
-+            let McpOutcome::Ok(value) = call(json!({
-+                "name": "read_tool_manifest", "arguments": {"tool_name": name}
-+            }))
-+            .await
-+            else {
-+                panic!("manifest lookup failed for {name}")
-+            };
-+            assert_eq!(
-+                value["result"]["structuredContent"]["output"]["name"],
-+                canonical
-+            );
-+            let McpOutcome::Ok(value) =
-+                call(adaptive_runtime_gateway_params(name, json!({}))).await
-+            else {
-+                panic!("expected gateway rejection for {name}")
-+            };
-+            assert_eq!(value["result"]["structuredContent"]["success"], false);
-+        }
-+    }
-+}
-+
- #[tokio::test]
- async fn mcp_route_recovery_suggests_gateway_only_with_current_scope() {
-     let runtime = test_runtime_with_mcp_settings(true, false);
-```
-
----
-
-### Incident Patch 3: `c6ae9395` (2026-12-17)
-**Commit Message**: fix(tunnel): distinguish reused macOS PIDs during durable tunnel recovery (#1505)
-
-**File**: `crates/webcodex-environment/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -41,6 +41,7 @@ pub mod service;
- pub mod session_service;
- mod storage;
- mod tunnel;
-+pub mod tunnel_process;
- mod tunnel_recovery;
- pub use tunnel_recovery::{TunnelRecoveryObservation, TunnelRecoveryRequest};
- mod types;
-```
-
-**File**: `crates/webcodex-environment/src/tunnel_process.rs` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+//! Process identity shared by embedded restart and explicit tunnel recovery.
-+/// Darwin process birth time in microseconds. Missing or incomplete BSD
-+/// information is never evidence that an owner has exited.
-+#[cfg(target_os = "macos")]
-+pub fn macos_process_start(pid: u32) -> Option<u64> {
-+    let native = i32::try_from(pid).ok().filter(|v| *v > 0)?;
-+    let mut info = std::mem::MaybeUninit::<libc::proc_bsdinfo>::uninit();
-+    let size = std::mem::size_of_val(&info) as libc::c_int;
-+    // SAFETY: the buffer is sized and aligned for PROC_PIDTBSDINFO.
-+    let bytes = unsafe {
-+        libc::proc_pidinfo(
-+            native,
-+            libc::PROC_PIDTBSDINFO,
-+            0,
-+            info.as_mut_ptr().cast(),
-+            size,
-+        )
-+    };
-+    if bytes != size {
-+        return None;
-+    }
-+    // SAFETY: Darwin returned the entire requested structure.
-+    let info = unsafe { info.assume_init() };
-+    if info.pbi_pid != pid || info.pbi_start_tvsec == 0 || info.pbi_start_tvusec >= 1_000_000 {
-+        return None;
-+    }
-+    info.pbi_start_tvsec
-+        .checked_mul(1_000_000)?
-+        .checked_add(info.pbi_start_tvusec)
+ #[cfg(unix)]
+ fn fake_agent(temp: &TempDir, scenario: &str) -> (String, Vec<String>) {
+     let path = temp.path().join("fake-acp.py");
+-    let script = r#"#!/usr/bin/env python3
++    fs::write(&path, FAKE_ACP).unwrap();
++    python_agent(&path, &[scenario])
 +}
 +
 +#[cfg(unix)]
-+pub fn unix_owner_absent(pid: u32, started: Option<u64>) -> bool {
-+    let Ok(native) = i32::try_from(pid) else {
-+        return false;
-+    };
-+    if native <= 0 {
-+        return false;
-+    }
-+    // Signal zero probes existence only. EPERM and other errors are inconclusive.
-+    if unsafe { libc::kill(native, 0) } == -1 {
-+        return std::io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH);
-+    }
-+    #[cfg(target_os = "macos")]
-+    return started
-+        .filter(|v| *v != 0)
-+        .zip(macos_process_start(pid))
-+        .is_some_and(|(old, now)| old != now);
-+    #[cfg(not(target_os = "macos"))]
-+    {
-+        let _ = started;
-+        false
-+    }
-+}
++const FAKE_ACP: &str = r#"
+ import json,os,sys,time,subprocess
+ scenario=sys.argv[1]
+ config_values={'one':'a','two':'a','three':'a','four':'a','mode':'agent','model':'default-model','reasoning_effort':'medium','feature_flag':False}
+@@ -189,15 +223,6 @@ for line in sys.stdin:
+    stop={'end':'end_turn','spawn_descendant':'end_turn','cancelled':'cancelled','max_tokens':'max_tokens','max_turn_requests':'max_turn_requests','refusal':'refusal','unknown':'future_reason'}.get(scenario,'end_turn')
+    send({'jsonrpc':'2.0','id':rid,'result':{'stopReason':stop}})
+ "#;
+-    fs::write(&path, script).unwrap();
+-    let mut perms = fs::metadata(&path).unwrap().permissions();
+-    perms.set_mode(0o755);
+-    fs::set_permissions(&path, perms).unwrap();
+-    (
+-        path.to_string_lossy().to_string(),
+-        vec![scenario.to_string()],
+-    )
+-}
+ 
+ #[cfg(unix)]
+ fn project_fixture(temp: &TempDir) -> PathBuf {
 ```
 
-**File**: `crates/webcodex-environment/src/tunnel_recovery.rs` (modified, +15/-20)
+**File**: `crates/webcodex-runner/src/webcodex_runner/coding_agent/tests/protocol.rs` (modified, +4/-3)
 ```diff
-@@ -38,21 +38,14 @@ fn error(code: &str) -> SetupDiagnostic {
-         _ => "Re-run read-only recovery diagnosis for this Environment and Profile; retain the fence/archive and do not replay uncertain writes",
+@@ -587,16 +587,17 @@ fn forced_config_is_reasserted_after_caller_side_effects() {
+ fn global_forced_config_is_multi_provider_admission_policy() {
+     let temp = crate::tests::executable_tempdir();
+     let (exe, args) = fake_agent(&temp, "forced_configs");
+-    let mut cfg = fake_config(exe.clone(), args);
++    let mut cfg = fake_config(exe, args);
++    let (limited_exe, limited_args) = fake_agent(&temp, "end");
+     cfg.forced_config.insert(
+         "model".to_string(),
+         CodingAgentConfigValue::String("policy-model".to_string()),
+     );
+     cfg.agents.push(AcpAgentConfig {
+         id: "limited".to_string(),
+         name: "Limited".to_string(),
+-        executable: exe,
+-        args: vec!["end".to_string()],
++        executable: limited_exe,
++        args: limited_args,
+         env_from_env: BTreeMap::new(),
+         allowed_config_options: vec!["mode".to_string()],
+     });
+```
+
+**File**: `src/project_entry_setup.rs` (modified, +17/-4)
+```diff
+@@ -189,6 +189,17 @@ struct ProjectRegistration {
+ }
+ 
+ pub(crate) fn setup(options: &ProjectCommandOptions) -> Result<SetupReport, ProductError> {
++    setup_with_port_probe(options, project_port_available)
++}
++
++pub(super) fn project_port_available(port: u16) -> bool {
++    TcpListener::bind(("127.0.0.1", port)).is_ok()
++}
++
++pub(super) fn setup_with_port_probe(
++    options: &ProjectCommandOptions,
++    port_available: impl FnMut(u16) -> bool,
++) -> Result<SetupReport, ProductError> {
+     let (mut expected, paths) = ProjectConfig::resolve(options)?;
+     // Establish the private-state boundary before reading or creating any
+     // project/share state. On Windows this replaces inherited broad DACLs with
+@@ -202,7 +213,7 @@ pub(crate) fn setup(options: &ProjectCommandOptions) -> Result<SetupReport, Prod
+             existing
+         }
+         None => {
+-            expected.port = select_available_project_port(expected.port)?;
++            expected.port = select_available_project_port(expected.port, port_available)?;
+             expected
+         }
+     };
+@@ -327,14 +338,16 @@ pub(crate) fn setup(options: &ProjectCommandOptions) -> Result<SetupReport, Prod
      })
  }
--fn owner_absent(pid: u32) -> bool {
-+fn owner_absent(pid: u32, started: Option<u64>) -> bool {
-     #[cfg(unix)]
-     {
--        let Ok(pid) = i32::try_from(pid) else {
--            return false;
--        };
--        // EPERM, a reused PID, or any unknown result must remain occupied.
--        unsafe {
--            libc::kill(pid, 0) == -1
--                && std::io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH)
--        }
-+        crate::tunnel_process::unix_owner_absent(pid, started)
+ 
+-fn select_available_project_port(primary: u16) -> Result<u16, ProductError> {
++fn select_available_project_port(
++    primary: u16,
++    mut port_available: impl FnMut(u16) -> bool,
++) -> Result<u16, ProductError> {
+     let primary_offset = u32::from(primary.saturating_sub(PROJECT_PORT_BASE));
+     for attempt in 0..PROJECT_PORT_PROBE_LIMIT {
+         let offset = (primary_offset + (attempt as u32).saturating_mul(PROJECT_PORT_PROBE_STEP))
+             % PROJECT_PORT_COUNT;
+         let port = PROJECT_PORT_BASE + offset as u16;
+-        if let Ok(listener) = TcpListener::bind(("127.0.0.1", port)) {
+-            drop(listener);
++        if port_available(port) {
+             return Ok(port);
+         }
      }
-     #[cfg(not(unix))]
-     {
--        let _ = pid;
-+        let _ = (pid, started);
-         false
-     }
+```
+
+**File**: `src/project_entry_tests.rs` (modified, +28/-14)
+```diff
+@@ -471,22 +471,33 @@ fn setup_client_ids_include_project_grant_identity() {
+     );
  }
-@@ -72,7 +65,7 @@ trait RecoveryServices {
-         &self,
-         spec: &service::ServiceSpec,
-     ) -> Result<Option<u32>, service::ServiceError>;
--    fn owner_absent(&self, pid: u32) -> bool;
-+    fn owner_absent(&self, pid: u32, started: Option<u64>) -> bool;
+ 
++#[test]
++fn setup_probe_rejects_an_occupied_loopback_port() {
++    let occupied = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
++    assert!(!setup_service::project_port_available(
++        occupied.local_addr().unwrap().port()
++    ));
++}
++
+ #[test]
+ fn setup_selects_stable_fallback_port_and_persists_it() {
+     let (_temp, root, state) = repo("port-collision");
+     let options = options(root, state.clone());
+     let (expected, _) = ProjectConfig::resolve(&options).unwrap();
+-    let occupied = std::net::TcpListener::bind(("127.0.0.1", expected.port)).unwrap();
+-
+-    setup(&options).unwrap();
++    // Both the primary and the first fallback can be occupied on a shared host.
++    let candidate = |attempt: u32| {
++        20_000 + ((u32::from(expected.port - 20_000) + attempt * 7_919) % 20_000) as u16
++    };
++    let mut probes = Vec::new();
++    setup_service::setup_with_port_probe(&options, |port| {
++        probes.push(port);
++        port == candidate(2)
++    })
++    .unwrap();
++    assert_eq!(probes, [expected.port, candidate(1), candidate(2)]);
+     let persisted: ProjectConfig =
+         toml::from_str(&fs::read_to_string(state.join("project.toml")).unwrap()).unwrap();
+-    assert_ne!(persisted.port, expected.port);
+-    assert_eq!(
+-        persisted.port,
+-        20_000 + ((u32::from(expected.port - 20_000) + 7_919) % 20_000) as u16
+-    );
+-    drop(occupied);
++    assert_eq!(persisted.port, candidate(2));
+ 
+     let second = setup(&options).unwrap();
+     assert_eq!(second.status, "already_configured");
+@@ -496,20 +507,23 @@ fn setup_selects_stable_fallback_port_and_persists_it() {
  }
- struct NativeRecoveryServices;
- impl RecoveryServices for NativeRecoveryServices {
-@@ -94,8 +87,8 @@ impl RecoveryServices for NativeRecoveryServices {
-     ) -> Result<Option<u32>, service::ServiceError> {
-         ServiceManager::running_pid(spec)
-     }
--    fn owner_absent(&self, pid: u32) -> bool {
--        owner_absent(pid)
-+    fn owner_absent(&self, pid: u32, started: Option<u64>) -> bool {
-+        owner_absent(pid, started)
+ 
+ #[test]
+-fn setup_does_not_replace_persisted_port_when_temporarily_occupied() {
++fn setup_does_not_probe_or_replace_a_persisted_port() {
+     let (_temp, root, state) = repo("stable-port");
+     let options = options(root, state.clone());
+     setup(&options).unwrap();
+     let config_path = state.join("project.toml");
+     let before = fs::read(&config_path).unwrap();
+     let config: ProjectConfig = toml::from_str(std::str::from_utf8(&before).unwrap()).unwrap();
+-    let occupied = std::net::TcpListener::bind(("127.0.0.1", config.port)).unwrap();
+-
+-    let report = setup(&options).unwrap();
++    let report = setup_service::setup_with_port_probe(&options, |port| {
++        panic!(
++            "persisted port {} must not be probed again (got {port})",
++            config.port
++        )
++    })
++    .unwrap();
+ 
+     assert_eq!(report.status, "already_configured");
+     assert_eq!(fs::read(config_path).unwrap(), before);
+-    drop(occupied);
+ }
+ 
+ #[test]
+```
+
+---
+
+### Incident Patch 2: `a61a509a` (2026-12-18)
+**Commit Message**: fix(mcp): mirror JSON for Claude Custom Connector requests (#1509)
+
+**File**: `docs/MCP.md` (modified, +1/-1)
+```diff
+@@ -599,7 +599,7 @@ For standard-client command failures (`isError=true`, `tool_failure=false`, and
+ 
+ Ordinary clients retain standard MCP `isError` behavior. For requests whose `_meta["io.modelcontextprotocol/clientInfo"].name` is exactly `openai-mcp` (any version), the MCP adapter applies an **OpenAI structured-failure compatibility projection**: WebCodex-owned canonical `ToolResult` failures use `isError=false`, while `structuredContent.success=false` remains authoritative and the complete output/error is preserved. The current OpenAI Host promotes `isError=true` to an exception without exposing `structuredContent`; this projection preserves machine-actionable failure and recovery data and can be removed when that Host behavior changes. JSON-RPC/protocol errors remain errors, and upstream third-party MCP/Plugin passthrough results retain provider semantics.
+ 
+-Gemini may expose only the text of a tool result to the model. On the Adaptive surface, a `tools/call` request with the HTTP header `User-Agent: Google` receives the complete `structuredContent` JSON in `content[0].text` for ordinary WebCodex tools. The adapter checks the current request, including calls without `_meta`. This header selects only the text format. ChatGPT, other clients and requests without a User-Agent receive the usual concise text by default.
++Gemini and Claude Custom Connectors may expose only the text of a tool result to the model. On the Adaptive surface, a `tools/call` request with a single `User-Agent` header matching `Google` or `Claude-User` receives the complete `structuredContent` JSON in `content[0].text` for ordinary WebCodex tools. The adapter checks the current request, including calls without `_meta`. This header selects only the text format. ChatGPT, other clients and requests without a User-Agent receive the usual concise text by default.
+ 
+ Leave `WEBCODEX_MCP_TEXT_JSON_COMPAT` unset or set it to `false` for automatic selection. Set it to `true` to force the JSON text copy for ordinary tool results across clients, for example when serving a Claude Custom Connector that hides structured results. Native images, resource links, App-specific content and third-party passthrough use their own framing.
+ 
+```
+
+**File**: `docs/MCP.zh-CN.md` (modified, +1/-1)
+```diff
+@@ -492,7 +492,7 @@ schema 详略，`WEBCODEX_MCP_APPS_ENABLED` 独立控制 App 准入，两者都
+ 
+ 普通 client 保持标准 MCP `isError` 语义。对于 `_meta["io.modelcontextprotocol/clientInfo"].name` 精确等于 `openai-mcp`（不限版本）的请求，MCP adapter 会对 WebCodex-owned canonical `ToolResult` failure 应用 **OpenAI structured-failure compatibility projection**：presentation 使用 `isError=false`，但 `structuredContent.success=false` 仍是业务结果的 authoritative truth，完整 output/error 也继续保留。当前 OpenAI Host 会把 `isError=true` 提升成异常而不暴露 `structuredContent`；该兼容层用于保留 machine-actionable failure/recovery data，Host 行为修复后即可移除。JSON-RPC/protocol error 仍然是真错误，第三方 MCP/Plugin passthrough result 也继续保留 provider 自己的语义。
+ 
+-Gemini 可能只向模型展示工具结果中的文本。在默认 Adaptive surface 上，当次 `tools/call` 请求的 HTTP 头为 `User-Agent: Google` 时，普通 WebCodex 工具会将完整的 `structuredContent` JSON 同时写入 `content[0].text`。即使请求没有 `_meta`，适配器也能按当次请求选择格式。该请求头仅用于文本呈现。ChatGPT、其他客户端及未发送 User-Agent 的请求默认收到简短文本。
++Gemini 和 Claude Custom Connector 可能只向模型展示工具结果中的文本。在默认 Adaptive surface 上，当次 `tools/call` 请求的唯一 `User-Agent` 请求头的值为 `Google` 或 `Claude-User` 时，普通 WebCodex 工具会将完整的 `structuredContent` JSON 同时写入 `content[0].text`。即使请求没有 `_meta`，适配器也能按当次请求选择格式。该请求头仅用于文本呈现。ChatGPT、其他客户端及未发送 User-Agent 的请求默认收到简短文本。
+ 
+ 将 `WEBCODEX_MCP_TEXT_JSON_COMPAT` 留空（未设置）或设为 `false` 即可启用自动选择。设为 `true` 会强制为所有客户端的普通工具结果附加 JSON 文本副本，适用于隐藏结构化结果的 Claude Custom Connector 等场景。原生图片、资源链接、App 专用内容和第三方透传使用各自的封装。
+ 
+```
+
+**File**: `src/mcp/request_policy.rs` (modified, +5/-2)
+```diff
+@@ -28,11 +28,14 @@ pub(super) fn resolve_surface(headers: &HeaderMap) -> Result<McpSurface, &'stati
      }
  }
  
-@@ -144,12 +137,13 @@ async fn recover(
-         Ok(Some(identity)) => {
-             observation.run_id = Some(identity.run_id.clone());
-             observation.owner_pid = Some(identity.owner_pid);
--            observation.status = if services.owner_absent(identity.owner_pid) {
--                "tunnel_restart_uncertain"
--            } else {
--                "tunnel_owner_active"
--            }
--            .into();
-+            observation.status =
-+                if services.owner_absent(identity.owner_pid, identity.owner_started) {
-+                    "tunnel_restart_uncertain"
-+                } else {
-+                    "tunnel_owner_active"
-+                }
-+                .into();
-             observation.next_action = "Reconcile prior effects, stop the exact owner using the existing service lifecycle, then apply with the observed Environment ID, revision, run ID and --accept-uncertain-effects".into();
+-/// Gemini's observed User-Agent selects a text copy for this request only.
++/// Observed Gemini and Claude connector User-Agents select a text copy for this request only.
+ pub(super) fn text_json_compat(headers: &HeaderMap, surface: McpSurface, force_json: bool) -> bool {
+     force_json
+         || (surface == McpSurface::Adaptive
+-            && matches!(singleton(headers, "user-agent"), Ok(Some("Google"))))
++            && matches!(
++                singleton(headers, "user-agent"),
++                Ok(Some("Google" | "Claude-User"))
++            ))
+ }
+ 
+ pub(super) fn resolve_default_project(
+```
+
+**File**: `src/mcp_tests/request_policy.rs` (modified, +7/-3)
+```diff
+@@ -16,12 +16,16 @@ fn deployment() -> McpHostRuntimePolicy {
+ }
+ 
+ #[test]
+-fn json_text_auto_selection_requires_the_single_gemini_user_agent() {
++fn json_text_auto_selection_requires_a_single_known_user_agent() {
+     use crate::mcp::request_policy::{text_json_compat, McpSurface};
+ 
+-    for (values, gemini) in [
++    for (values, expected) in [
+         (vec![], false),
+         (vec!["Google"], true),
++        (vec!["Claude-User"], true),
++        (vec!["Claude-User/1.0"], false),
++        (vec!["ClaudeBot"], false),
++        (vec!["Claude-User", "Google"], false),
+         (vec!["Googlebot"], false),
+         (vec!["Google/1.0"], false),
+         (vec!["google"], false),
+@@ -34,7 +38,7 @@ fn json_text_auto_selection_requires_the_single_gemini_user_agent() {
          }
-         Err(code) => {
-@@ -220,7 +214,8 @@ async fn recover(
-         binding.tunnel_id.expose(),
-         &identity.run_id,
-         |pid| {
--            services.owner_absent(pid)
-+            pid == identity.owner_pid
-+                && services.owner_absent(pid, identity.owner_started)
-                 && services.inspect(&owner).is_ok_and(|s| stopped_owned(&s))
-                 && (profile.host_mode != TunnelHostMode::Embedded
-                     || services
+         assert_eq!(
+             text_json_compat(&headers, McpSurface::Adaptive, false),
+-            gemini
++            expected
+         );
+         assert!(text_json_compat(&headers, McpSurface::Adaptive, true));
+         assert!(!text_json_compat(&headers, McpSurface::Cli, false));
 ```
 
-**File**: `crates/webcodex-environment/src/tunnel_recovery/tests.rs` (modified, +2/-2)
+**File**: `src/mcp_tests/structured_failure/client_contract.rs` (modified, +7/-2)
 ```diff
-@@ -52,7 +52,7 @@ impl RecoveryServices for FixtureServices {
-             .get()
-             .then(|| std::process::id() + u32::from(self.change_pid && calls > 0)))
-     }
--    fn owner_absent(&self, _: u32) -> bool {
-+    fn owner_absent(&self, _: u32, _: Option<u64>) -> bool {
-         true
-     }
- }
-@@ -214,5 +214,5 @@ async fn changed_pid_during_readiness_verification_cannot_report_success() {
-     assert_eq!(error.code, "tunnel_recovery_owner_changed");
-     assert_eq!(services.starts.get(), 1);
-     assert!(!marker_present(&root)); // Original evidence remains in the archive.
--    assert!(!owner_absent(std::process::id()));
-+    assert!(!owner_absent(std::process::id(), None));
- }
+@@ -146,14 +146,18 @@ async fn http_json_text_compat_is_selected_per_call_after_initialize() {
+             for ua in [
+                 Some("openai-mcp/1.0.0"),
+                 Some("Google"),
++                Some("Claude-User"),
+                 None,
+                 Some("other-client"),
+                 Some("Google"),
+             ] {
+                 let (status, body) =
+                     http_request(&service, "tools/call", params.clone(), ua, false).await;
+                 assert_eq!(status, StatusCode::OK, "{body}");
+-                assert_success_text(&body["result"], force_json || ua == Some("Google"));
++                assert_success_text(
++                    &body["result"],
++                    force_json || matches!(ua, Some("Google" | "Claude-User")),
++                );
+                 crate::tool_runtime::startup_brief::validate_schema_instance_for_test(
+                     &body["result"]["structuredContent"],
+                     &crate::tool_runtime::registry::output_schema_for_tool(tool),
+@@ -169,6 +173,7 @@ async fn http_json_text_compat_is_selected_per_call_after_initialize() {
+         let mut expected = None;
+         for (ua, openai_meta) in [
+             ("Google", false),
++            ("Claude-User", false),
+             ("openai-mcp/1.0.0", true),
+             ("openai-mcp/1.0.0", false),
+         ] {
+@@ -186,7 +191,7 @@ async fn http_json_text_compat_is_selected_per_call_after_initialize() {
+             let result = &body["result"];
+             let structured = &result["structuredContent"];
+             let text = result["content"][0]["text"].as_str().unwrap();
+-            if force_json || ua == "Google" {
++            if force_json || matches!(ua, "Google" | "Claude-User") {
+                 assert_eq!(serde_json::from_str::<Value>(text).unwrap(), *structured);
+             } else {
+                 assert_eq!(text, structured["error"].as_str().unwrap());
 ```
 
-**File**: `src/project_entry_openai_tunnel.rs` (modified, +6/-8)
+---
+
+### Incident Patch 3: `2dd6bad4` (2026-12-18)
+**Commit Message**: fix(windows): guard Desktop replacement and reconcile Runtime startup (#1510)
+
+**File**: `crates/webcodex-environment/src/service/windows_user.ps1` (modified, +6/-2)
 ```diff
-@@ -351,7 +351,11 @@ fn current_owner_started() -> Option<u64> {
-     {
-         process_instance(std::process::id()).ok().flatten()
+@@ -303,13 +303,17 @@ public static class WebCodexTaskProcessWait {
+                 throw 'task exited during start'
+             }
+             if ($observed.State -eq 4) {
+-                $process = Read-ActionProcess $observed
++                # A CIM query can fail while the hosted worker is appearing.
++                # Re-observe the same accepted instance within the original
++                # deadline. Never repeat Run or accept Scheduler state alone.
++                try { $process = Read-ActionProcess $observed }
++                catch [Microsoft.Management.Infrastructure.CimException] { $process = $null }
+                 if ($null -ne $process) {
+                     if ($process.instance_guid -cne $instanceGuid) { throw 'task process changed during start' }
+                     return $observed
+                 }
+             }
+-            if ($observed.State -notin @(2,3,4) -or [DateTime]::UtcNow -ge $deadline) { throw 'start outcome unknown' }
++            if ($observed.State -notin @(0,2,3,4) -or [DateTime]::UtcNow -ge $deadline) { throw 'start outcome unknown' }
+             Start-Sleep -Milliseconds 100
+         }
      }
--    #[cfg(not(windows))]
-+    #[cfg(target_os = "macos")]
-+    {
-+        webcodex_environment::tunnel_process::macos_process_start(std::process::id())
-+    }
-+    #[cfg(not(any(windows, target_os = "macos")))]
-     {
-         None
-     }
-@@ -374,13 +378,7 @@ fn owner_absent(identity: &webcodex_openai_tunnel::run_fence::RunIdentity) -> bo
-     }
-     #[cfg(unix)]
-     {
--        let Ok(pid) = i32::try_from(pid) else {
--            return false;
--        };
--        unsafe {
--            libc::kill(pid, 0) == -1
--                && std::io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH)
--        }
-+        webcodex_environment::tunnel_process::unix_owner_absent(pid, identity.owner_started)
-     }
-     #[cfg(not(any(windows, unix)))]
-     {
 ```
 
-**File**: `src/project_entry_openai_tunnel_tests.rs` (modified, +40/-0)
+**File**: `crates/webcodex-environment/src/service/windows_user_lifecycle_tests.ps1` (modified, +16/-1)
 ```diff
-@@ -235,6 +235,15 @@ fn automatic_recovery_never_treats_the_live_host_or_zero_pid_as_absent() {
-     assert!(!owner_absent(&identity));
-     identity.owner_pid = std::process::id();
-     assert!(!owner_absent(&identity));
-+    #[cfg(target_os = "macos")]
-+    {
-+        let started = identity.owner_started.take().expect("Darwin birth time");
-+        assert!(!owner_absent(&identity), "legacy marker without birth time");
-+        identity.owner_started = Some(started - 1);
-+        assert!(owner_absent(&identity), "reused PID");
-+        identity.owner_pid = u32::MAX;
-+        assert!(!owner_absent(&identity), "invalid PID");
-+    }
-     #[cfg(windows)]
-     {
-         let started = identity
-@@ -462,3 +471,34 @@ async fn dropping_owner_retains_restart_marker() {
-         "tunnel_restart_uncertain"
-     );
- }
-+
-+#[cfg(target_os = "macos")]
-+#[test]
-+fn durable_restart_archives_reused_pid_only_after_lock_release() {
-+    use webcodex_openai_tunnel::run_fence::RunIdentity;
-+    let tmp = tempfile::tempdir().unwrap();
-+    let root = tmp.path().canonicalize().unwrap();
-+    let start = || prepared_client(&root, "fixture-local", OpenAiTunnelRecovery::Durable);
-+    let (client, guard) = start().unwrap();
-+    let marker = guard.path().to_owned();
-+    let read = || serde_json::from_slice::<RunIdentity>(&std::fs::read(&marker).unwrap()).unwrap();
-+    let mut prior = read();
-+    let birth = prior.owner_started.unwrap();
-+    assert_eq!(Some(birth), current_owner_started());
-+    drop(client);
-+    drop(guard);
-+    assert!(start().is_err(), "same live process still owns the marker");
-+    prior.owner_started = Some(birth - 1);
-+    let stale = serde_json::to_vec(&prior).unwrap();
-+    std::fs::write(&marker, &stale).unwrap();
-+    let (client, guard) = start().unwrap();
-+    assert_ne!(read().run_id, prior.run_id);
-+    assert_eq!(read().owner_started, Some(birth));
-+    assert_eq!(
-+        std::fs::read(marker.with_extension("active.recovered").join(prior.run_id)).unwrap(),
-+        stale
-+    );
-+    assert!(start().is_err(), "another owner cannot acquire the lock");
-+    drop(client);
-+    guard.finish().unwrap();
+@@ -34,6 +34,7 @@ function Reset-Fixture {
+     $script:replaceDuringStop=$false
+     $script:delayInstanceRetirement=$false
+     $script:failDuringStart=$false
++    $script:unknownDuringStart=$false
+     $script:replaceDuringStart=$false
+     $script:reuseInstance=$false
+     $script:task=[pscustomobject]@{Owned=$true;Enabled=$true;State=4}
+@@ -82,6 +83,9 @@ function Read-ActionProcess($value) {
+         instance_guid=$script:currentInstance.InstanceGuid;instance=$script:currentInstance
+     }
+     if ($script:phase -eq 'starting') {
++        if ($script:unknownDuringStart -and $script:startPolls -eq 2) {
++            throw [Microsoft.Management.Infrastructure.CimException]::new("transient observation")
++        }
+         $observation.process_id=202
+         $observation.action_process_id=201
+     }
+@@ -116,7 +120,9 @@ function Start-Sleep {
+         if ($script:replaceDuringStop) { $script:task.Owned=$false }
+     } elseif ($script:phase -eq 'starting') {
+         $script:startPolls+=1
+-        if ($script:failDuringStart) {
++        if ($script:unknownDuringStart -and $script:startPolls -eq 1) {
++            $script:task.State=0
++        } elseif ($script:failDuringStart) {
+             $script:task.State=3
+             $script:instances.Count=0
+         } else { $script:task.State=4 }
+@@ -141,6 +147,15 @@ if ($result.State -ne 4 -or $script:stopCalls -ne 1 -or $script:runCalls -ne 1 -
+ Assert-HandlesClosed
+ $cases+=1
+ 
++Reset-Fixture
++$script:unknownDuringStart=$true
++$result=Restart-OwnedTask $script:task ([DateTime]::UtcNow.AddSeconds(10))
++if ($result.State -ne 4 -or $script:runCalls -ne 1 -or $script:startPolls -ne 3) {
++    throw 'transient unknown status did not converge on the accepted task instance'
 +}
++Assert-HandlesClosed
++$cases+=1
++
+ Reset-Fixture
+ $script:delayInstanceRetirement=$true
+ $result=Restart-OwnedTask $script:task ([DateTime]::UtcNow.AddSeconds(10))
+```
+
+**File**: `docs/DESKTOP_DEVELOPMENT.md` (modified, +2/-0)
+```diff
+@@ -376,6 +376,8 @@ The installer is under:
+ target\desktop-local-tauri\release\bundle\nsis\
+ ```
+ 
++Before installing over an existing Desktop, finish active work, stop the local Runtime through its service manager and quit Desktop. The standalone Desktop installer aborts if it cannot open an existing executable for replacement. After installation, resume the saved Runtime and check that its Runner reconnects.
++
+ Use the native host that matches the package:
+ 
+ | Host | Package value used by smoke/release evidence |
+```
+
+**File**: `docs/DESKTOP_DEVELOPMENT.zh-CN.md` (modified, +2/-0)
+```diff
+@@ -341,6 +341,8 @@ installer 位于：
+ target\desktop-local-tauri\release\bundle\nsis\
+ ```
+ 
++覆盖安装前，先完成正在运行的任务，通过原有服务管理器停止本机 Runtime，再退出 Desktop。独立 Desktop 安装包无法打开待替换的可执行文件时会中止安装。安装完成后，恢复已保存的 Runtime 并检查 Runner 是否重新连接。
++
+ native host 与 smoke/release platform 对应关系：
+ 
+ | 主机 | platform |
+```
+
+**File**: `scripts/desktop_install_windows_smoke.ps1` (modified, +10/-0)
+```diff
+@@ -222,6 +222,16 @@ try {
+         }
+     }
+ 
++    # Simulate a background task holding the Desktop host without starting
++    # a real service. The silent update must fail before replacing any file.
++    $lockedHost = [IO.File]::Open($desktopExe, 'Open', 'Read', 'Read')
++    try {
++        $update = Start-Process -FilePath $Installer -ArgumentList @("/S", "/UPDATE", "/D=$installedDir") -Wait -PassThru
++        if ($update.ExitCode -eq 0) { throw "Desktop update reported success with the host locked" }
++    } finally {
++        $lockedHost.Dispose()
++    }
++
+     Write-Output "Desktop install smoke passed: $installedDir"
+     Write-Output "Bundled runtime: $runtimeDir"
+ } finally {
+```
+
+**File**: `scripts/desktop_windows_installer.nsh` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++; A skipped executable can leave Desktop and Runtime on different versions.
++AllowSkipFiles off
++
++!macro WebCodexCheckWritable RELATIVE
++  ${If} ${FileExists} "$INSTDIR\${RELATIVE}"
++    ; OPEN_EXISTING, GENERIC_WRITE, no truncation. Never terminate a process
++    ; by name: Desktop can also be the host of a managed user task.
++    System::Call 'kernel32::CreateFileW(w "$INSTDIR\${RELATIVE}", i 0x40000000, i 7, p 0, i 3, i 0, p 0) p.r0'
++    ${If} $0 == -1
++      MessageBox MB_ICONSTOP "Cannot replace ${RELATIVE}. Stop the local Runtime and quit WebCodex Desktop before trying again. Check installation folder permissions if this persists." /SD IDOK
++      SetErrorLevel 1
++      Abort
++    ${EndIf}
++    System::Call 'kernel32::CloseHandle(p r0)'
++  ${EndIf}
++!macroend
++
++!macro NSIS_HOOK_PREINSTALL
++  Push $0
++  !insertmacro WebCodexCheckWritable "WebCodex.exe"
++  !insertmacro WebCodexCheckWritable "webcodex-runtime\webcodex.exe"
++  !insertmacro WebCodexCheckWritable "webcodex-runtime\webcodex-server.exe"
++  !insertmacro WebCodexCheckWritable "webcodex-runtime\webcodex-runner.exe"
++  Pop $0
++!macroend
+```
+
+**File**: `scripts/prepare_desktop_bundle.ps1` (modified, +1/-0)
+```diff
+@@ -97,6 +97,7 @@ try {
+             windows = [ordered]@{
+                 nsis = [ordered]@{
+                     installMode = "currentUser"
++                    installerHooks = (Join-Path $PSScriptRoot "desktop_windows_installer.nsh")
+                 }
+             }
+         }
+```
+
+**File**: `src/cloudflare_ingress.rs` (modified, +60/-11)
+```diff
+@@ -566,30 +566,64 @@ impl CloudflareControl {
+     async fn verify_owner(
+         &self,
+         profile: &CloudflareTunnelRuntimeProfile,
++    ) -> Result<(), &'static str> {
++        self.wait_for_owner(profile, Duration::from_secs(10)).await
++    }
++
++    async fn wait_for_owner(
++        &self,
++        profile: &CloudflareTunnelRuntimeProfile,
++        budget: Duration,
+     ) -> Result<(), &'static str> {
+         let client_id = profile
+             .runner_client_id
+             .as_deref()
+             .ok_or("cloudflare_identity_repair_required")?;
+-        let deadline = Instant::now() + Duration::from_secs(10);
++        let deadline = tokio::time::Instant::now() + budget;
+         loop {
+-            let runners = self.registry.list_runners_for_auth(None).await;
+-            if let Some(runner) = runners.iter().find(|runner| runner.client_id == client_id) {
++            if let Some(runner) = self
++                .registry
++                .get_runner_view_for_auth(client_id, None)
++                .await
++            {
+                 if runner.owner.as_deref() != Some(profile.owner_username.as_str()) {
+                     return Err("cloudflare_owner_repair_required");
+                 }
+                 if runner.connected {
+                     break;
+                 }
+             }
+-            if Instant::now() >= deadline {
++            if tokio::time::Instant::now() >= deadline {
+                 return Err("cloudflare_runner_unavailable");
+             }
+             tokio::time::sleep(Duration::from_millis(100)).await;
+         }
+         Ok(())
+     }
+ 
++    // Upgrade restoration starts Server before Runner. Keep one cancellable
++    // attempt pending through that handoff, before launching any transport.
++    async fn verify_autostart_owner(
++        &self,
++        profile: &CloudflareTunnelRuntimeProfile,
++        generation: i64,
++    ) -> Result<(), &'static str> {
++        self.wait_for_owner(profile, START_TIMEOUT).await?;
++        let current = self.profile(&profile.profile_id)?;
++        if !current.autostart
++            || current.host_mode != TunnelHostMode::Embedded
++            || current.configuration_id != profile.configuration_id
++            || current.revision != profile.revision
++            || current.runtime_revision != profile.runtime_revision
++            || current.runner_client_id != profile.runner_client_id
++            || current.owner_username != profile.owner_username
++            || !self.current(&profile.profile_id, &self.instance_id, generation)
++        {
++            return Err("cloudflare_stale_attempt");
++        }
++        Ok(())
++    }
++
+     fn stop(
+         &self,
+         id: &str,
+@@ -635,7 +669,7 @@ impl CloudflareControl {
+         self: &Arc<Self>,
+         id: &str,
+         revision: u64,
+-        allow_install: bool,
++        interactive: bool,
+         expected_generation: Option<i64>,
+         expected_configuration_id: Option<&str>,
+     ) -> Result<(), &'static str> {
+@@ -646,7 +680,14 @@ impl CloudflareControl {
+             expected_generation,
+             expected_configuration_id,
+         )?;
+-        let profile = match self.profile(id) {
++        let profile = match self.profile(id).and_then(|profile| {
++            if profile.revision != revision
++                || expected_configuration_id.is_some_and(|id| id != profile.configuration_id)
++            {
++                return Err("cloudflare_revision_conflict");
++            }
++            Ok(profile)
++        }) {
+             Ok(profile) => profile,
+             Err(reason) => {
+                 let _ = self.stop(
+@@ -663,7 +704,11 @@ impl CloudflareControl {
+         let task = tokio::spawn(async move {
+             let result: Result<(), &'static str> = async {
+                 let control = weak.upgrade().ok_or("cloudflare_stopped")?;
+-                control.verify_owner(&profile).await?;
++                if interactive {
++                    control.verify_owner(&profile).await?;
++                } else {
++                    control.verify_autostart_owner(&profile, generation).await?;
++                }
+                 drop(control);
+                 let progress = |stage: &'static str| {
+                     if let Some(control) = weak.upgrade() {
+@@ -677,7 +722,7 @@ impl CloudflareControl {
+                         };
+                     }
+                 };
+-                let binary = if allow_install {
++                let binary = if interactive {
+                     prepare_cloudflared_interactive(progress).await
+                 } else {
+                     prepare_cloudflared().await
+@@ -1634,9 +1679,13 @@ impl CloudflareOwner {
+             for profile in profiles.into_iter().filter(|profile| {
+                 profile.autostart && profile.host_mode == TunnelHostMode::Embedded
+             }) {
+-                let _ =
+-                    self.control
+-                        .start(&profile.profile_id, profile.revision, false, None, None
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1511** (2026-12-18): Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness failures (@yyjeqhc)
+- **PR #1510** (2026-12-18): fix(windows): guard Desktop replacement and reconcile Runtime startup (@yyjeqhc)
+- **PR #1509** (2026-12-18): fix(mcp): mirror JSON for Claude Custom Connector requests (@yyjeqhc)
 - **PR #1506** (2026-12-17): fix(mcp): accept cached ChatGPT diagnostic names before canonical admission (@qbcyt)
 - **PR #1505** (2026-12-17): fix(tunnel): distinguish reused macOS PIDs during durable tunnel recovery (@qbcyt)
 - **PR #1504** (2026-12-17): fix(cloudflare): report forwarding probe and version check failures (@swjnxyf)
-- **PR #1503** (2026-12-15): feat(cloudflare): allow Named tunnels to select HTTP/2 or QUIC (@swjnxyf)
-- **PR #1502** (2026-12-15): fix(hygiene): keep Git status independent of tracked inventory capture (@swjnxyf)
-- **PR #1501** (2026-12-15): feat(audit): clean up historical runtime status snapshots offline (@swjnxyf)
 
 ---
 
@@ -3245,39 +3108,77 @@ Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cloudflare): report forwarding probe and version check failures
+## X. Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness 
 
 **RULE**:
-When implementing operations in `apps/desktop/src-tauri/src/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/App.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ab459330`: cloudflare): report forwarding probe and version check failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f202bc7f`: Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src-tauri/src/error.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            | "cloudflare_version_check_failed"
-            | "cloudflare_probe_unavailable"
-            | "cloudflare_probe_redirect"
-            | "cloudflare_probe_denied"
-            | "cloudflare_probe_http_404"
-            | "cloudflare_probe_http_502"
-            | "cloudflare_probe_http_503"
-            | "cloudflare_probe_http_530"
-            | "cloudflare_probe_http_error"
+  // Avoid computing accessible names for every button in the application
+  // on each step of a multi-page flow. Check the matched control itself.
+  function labeledButton(label: string, name: string | RegExp = label) {
+    const button = screen.getByText(label, { selector: "button, button *" }).closest("button");
+    expect(button).toHaveRole("button");
+    expect(button).toHaveAccessibleName(name);
+    expect(button).toBeVisible();
+    return button!;
+  }
+
+  function navigate(name: string) {
+    fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name }));
+  }
+
+  function changeServerConnection() {
+    navigate("设置");
+    fireEvent.click(screen.getByRole("tab", { name: "Runtime 与服务" }));
+    const advanced = screen.getByText("更改 Server 连接").closest("details")!;
+    fireEvent.click(within(advanced).getByText("高级", { selector: "summary" }));
+    fireEvent.click(labeledButton("更改 Server 连接"));
+  }
+
+  it("opens service events from home", async () => {
+  });
+
+  it("opens project sessions without changing the default Activity tab", async () => {
+    api.getState.mockResolvedValue(readyState);
+    renderApp();
+    await screen.findByRole("heading", { level: 1, 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  async function changeServerConnection() {
+  fireEvent.click(screen.getByRole("button", { name: "设置" }));
+  fireEvent.click(screen.getByRole("tab", { name: "Runtime 与服务" }));
+  fireEvent.click(screen.getByRole("button", { name: "更改 Server 连接" }));
+}
+  it("opens the relevant activity tab from home and projects without changing normal navigation", async () => {
+    fireEvent.click(screen.getByRole("button", {name: "项目"}));
+    fireEvent.click(screen.getByRole("button", {name: "项目"}));
+    fireEvent.click(screen.getByRole("button", {name: "工作会话"}));
+    fireEvent.click(screen.getByRole("button", {name: "首页"}));
+    fireEvent.click(screen.getByRole("button", {name: "活动"}));
+    await changeServerConnection();
+    await changeServerConnection();
+    fireEvent.click(screen.getByRole("button", { name: /连接其他电脑/ }));
+    expect(screen.getByRole("button", { name: "选择文件夹" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "连接电脑" }));
+    await changeServerConnection();
+    fireEvent.click(screen.getByRole("button", { name: /使用这台电脑/ }));
+    fireEvent.click(screen.getByRole("button", { name: "开始配置" }));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ab459330` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f202bc7f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

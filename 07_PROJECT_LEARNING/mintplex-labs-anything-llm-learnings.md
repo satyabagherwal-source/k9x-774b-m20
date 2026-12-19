@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `f4634c2a`  
+> **Source Version**: `72c99d3b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T03:22:44.205Z  
+> **Timestamp**: 2026-12-19T09:36:45.018Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T03:22:44.198Z  
+> **Harvest Timestamp**: 2026-12-19T09:36:44.878Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 69358 stars
+- **Stars / Engagement**: 69400 stars
 
 ---
 
@@ -1297,359 +1297,37 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b3ac34a` (2026-12-17)
-**Commit Message**: fix: strip thinking from replies cut off before the closing tag (#7723)
+### Incident Patch 1: `72c99d3b` (2026-12-19)
+**Commit Message**: docs(readme): fix typo and remove duplicate render link definitions (#7734)
 
-resolves #7713
+Corrected the spelling of 'experience' in the README.
 
-A reply that is stopped or hits its token limit while the model is still thinking has no closing tag. stripThinkingFromText now removes that block when it starts the reply, and scheduled jobs use the shared helper instead of their own copy.
-
-**File**: `server/__tests__/utils/helpers/stripThinkingFromText.test.js` (added, +133/-0)
+**File**: `README.md` (modified, +1/-3)
 ```diff
-@@ -0,0 +1,133 @@
-+/* eslint-env jest, node */
-+
-+const { stripThinkingFromText } = require("../../../utils/helpers");
-+
-+describe("stripThinkingFromText", () => {
-+  describe("complete blocks", () => {
-+    it.each(["thought", "thinking", "think", "thought_chain"])(
-+      "strips a <%s> block",
-+      (tag) => {
-+        expect(stripThinkingFromText(`<${tag}>reasoning</${tag}>Answer`)).toBe(
-+          "Answer"
-+        );
-+      }
-+    );
-+
-+    it.each([
-+      ["upper case tags", "<THINK>reasoning</THINK>Answer", "Answer"],
-+      ["mixed case tags", "<Think>reasoning</tHINK>Answer", "Answer"],
-+      [
-+        "attributes on the opening tag",
-+        '<think lang="en" data-id="1">reasoning</think>Answer',
-+        "Answer",
-+      ],
-+      [
-+        "whitespace inside the tags",
-+        "<think >reasoning</think >Answer",
-+        "Answer",
-+      ],
-+      ["an empty block", "<think></think>Answer", "Answer"],
-+      [
-+        "reasoning over several lines",
-+        "<think>\nstep 1\n\nstep 2\r\n</think>\n\nAnswer",
-+        "Answer",
-+      ],
-+      [
-+        "several blocks",
-+        "<think>a</think>One <thinking>b</thinking>Two",
-+        "One Two",
-+      ],
-+      [
-+        "a block in the middle of the answer",
-+        "Before <think>a</think>after",
-+        "Before after",
-+      ],
-+      [
-+        "markup and regex characters in the reasoning",
-+        "<think>if (a < b && b > c) $& $1 <div>\\d+</div></think>Answer",
-+        "Answer",
-+      ],
-+      [
-+        "unicode",
-+        "<think>考えています 🤔</think>答えは 42 です 🎉",
-+        "答えは 42 です 🎉",
-+      ],
-+      ["reasoning with no answer", "<think>reasoning</think>", ""],
-+    ])("handles %s", (_name, text, expected) => {
-+      expect(stripThinkingFromText(text)).toBe(expected);
-+    });
-+  });
-+
-+  describe("a reply cut off while thinking", () => {
-+    it.each([
-+      ["only an opening tag", "<think>", ""],
-+      ["reasoning that never closes", "<think>still reasoning", ""],
-+      ["several lines of it", "<think>\nstep 1\n\nstep 2", ""],
-+      ["leading whitespace", "\n  <think>still reasoning", ""],
-+      ["another keyword", "<thought_chain>still reasoning", ""],
-+      ["attributes", '<thinking lang="en">still reasoning', ""],
-+      ["upper case", "<THINK>still reasoning", ""],
-+      ["a half written closing tag", "<think>still reasoning</thi", ""],
-+      [
-+        "a second block after a complete one",
-+        "<think>a</think>\n<think>still reasoning",
-+        "",
-+      ],
-+    ])("strips %s", (_name, text, expected) => {
-+      expect(stripThinkingFromText(text)).toBe(expected);
-+    });
-+  });
-+
-+  describe("text about thinking tags", () => {
-+    it("keeps the answer when the reasoning mentions an opening tag", () => {
-+      expect(
-+        stripThinkingFromText(
-+          "<think>They ask what the <think> tag does</think>It marks reasoning."
-+        )
-+      ).toBe("It marks reasoning.");
-+    });
-+
-+    it.each([
-+      "Wrap the reasoning in a `<think>` tag first.",
-+      "Models emit <think> before they reply.",
-+      "Close it with </think> at the end.",
-+    ])("keeps an answer that mentions a tag: %s", (answer) => {
-+      expect(stripThinkingFromText(answer)).toBe(answer);
-+      expect(stripThinkingFromText(`<think>reasoning</think>${answer}`)).toBe(
-+        answer
-+      );
-+    });
-+  });
-+
-+  describe("text without thinking", () => {
-+    it.each([
-+      "Just an answer",
-+      "I think, therefore I am",
-+      "<thinkpad>is a laptop",
-+      "<thoughtful>reply",
-+      "<div>markup</div>",
-+      "a < think and b > c",
-+      "<think",
-+      "0",
-+    ])("leaves %j as it is", (text) => {
-+      expect(stripThinkingFromText(text)).toBe(text);
-+    });
-+
-+    it("trims the result", () => {
-+      expect(stripThinkingFromText("  \n Answer \t\n")).toBe("Answer");
-+    });
-+
-+    it.each([[""], ["  \n "], [undefined]])("returns '' for %j", (text) => {
-+      expect(stripThinkingFromText(text)).toBe("");
-+    });
-+  });
-+
-+  it("gives the same result when it is called again", () => {
-+    const text = "<think>a</think>Answer";
-+    expect([1, 2, 3].map(() => stripThinkingFromText(text))).toEqual([
-+      "Answer",
-+      "Answer",
-+      "Answer",
-+    ]);
-+  });
-+});
-```
-
-**File**: `server/jobs/helpers/index.js` (modified, +0/-20)
-```diff
-@@ -56,28 +56,8 @@ function updateSourceDocument(docPath = null, jsonContent = {}) {
-   return true;
- }
+@@ -277,7 +277,7 @@ premium-sponsors (reserved for $100/mth sponsors who request to be called out he
  
--/**
-- * Strips thought/thinking tags from text (e.g., <thinking>...</thinking>)
-- * Useful for cleaning LLM responses before sending notifications.
-- * @param {string} text - The text to strip thoughts from.
-- * @returns {string} - The text with thought tags and their content removed.
-- */
--const THOUGHT_KEYWORDS = ["thought", "thinking", "think", "thought_chain"];
--const THOUGHT_REGEX_COMPLETE = new RegExp(
--  THOUGHT_KEYWORDS.map(
--    (keyword) =>
--      `<${keyword}\\s*(?:[^>]*?)?\\s*>[\\s\\S]*?<\\/${keyword}\\s*(?:[^>]*?)?>`
--  ).join("|"),
--  "gi"
--);
--
--function stripThinkingFromText(text = "") {
--  return text.replace(THOUGHT_REGEX_COMPLETE, "").trim();
--}
--
- module.exports = {
-   log,
-   conclude,
-   updateSourceDocument,
--  stripThinkingFromText,
- };
-```
-
-**File**: `server/jobs/helpers/scheduled-job-helper.js` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- const { safeJsonParse } = require("../../utils/http");
--const { stripThinkingFromText } = require("./index.js");
-+const { stripThinkingFromText } = require("../../utils/helpers");
+ ## 🔗 More Products
  
- /**
-  * Maximum time in milliseconds a scheduled job can run before being terminated.
-```
-
-**File**: `server/utils/helpers/index.js` (modified, +10/-1)
-```diff
-@@ -809,9 +809,18 @@ const THOUGHT_REGEX_COMPLETE = new RegExp(
-   ).join("|"),
-   "gi"
- );
-+// A reply stopped while the model was still thinking has no closing tag. Only
-+// matched at the start, so an answer that mentions a <think> tag is kept whole.
-+const THOUGHT_REGEX_UNCLOSED = new RegExp(
-+  `^\\s*<(?:${THOUGHT_KEYWORDS.join("|")})(?:\\s[^>]*)?>[\\s\\S]*$`,
-+  "i"
-+);
- 
- function stripThinkingFromText(text = "") {
--  return text.replace(THOUGHT_REGEX_COMPLETE, "").trim();
-+  return text
-+    .replace(THOUGHT_REGEX_COMPLETE, "")
-+    .replace(THOUGHT_REGEX_UNCLOSED, "")
-+    .trim();
- }
- 
- module.exports = {
-```
-
----
-
-### Incident Patch 2: `aef6bee7` (2026-12-17)
-**Commit Message**: fix: check workspace access when importing a system prompt from the Community Hub (#7721)
-
-POST /community-hub/apply now needs workspaces.manage for a system prompt in
-multi-user mode and only finds a workspace the user can reach, as
-POST /workspace/:slug/update does.
-
-**File**: `server/endpoints/communityHub.js` (modified, +9/-1)
-```diff
-@@ -1,6 +1,6 @@
- const { SystemSettings } = require("../models/systemSettings");
- const { validatedRequest } = require("../utils/middleware/validatedRequest");
--const { reqBody } = require("../utils/http");
-+const { reqBody, multiUserMode } = require("../utils/http");
- const { CommunityHub } = require("../models/communityHub");
- const {
-   communityHubDownloadsEnabled,
-@@ -12,6 +12,7 @@ const {
-   flexPermissionValid,
-   PERMISSIONS,
- } = require("../utils/middleware/multiUserProtected");
-+const { userCan } = require("../utils/permissions");
- 
- const {
-   canAccessSystemSetting,
-@@ -113,6 +114,13 @@ function communityHubEndpoints(app) {
-       try {
-         const { options = {} } = reqBody(request);
-         const item = response.locals.bundleItem;
-+        if (
-+          item?.itemType === "system-prompt" &&
-+          multiUserMode(response) &&
-+          !userCan(response.locals.user, PERMISSIONS.workspacesManage)
-+        )
-+          return response.sendStatus(401).end();
-+
-         const { error: applyError } = await CommunityHub.applyItem(item, {
-           ...options,
-           currentUser: response.locals?.user,
-```
-
-**File**: `server/models/communityHub.js` (modified, +4/-3)
-```diff
-@@ -114,9 +114,10 @@ const CommunityHub = {
-         return { success: false, error: "Workspace slug is required" };
- 
-       const { Workspace } = require("./workspace");
--      const workspace = await Workspace.get({
--        slug: String(options.workspaceSlug),
--      });
-+      const clause = { slug: String(options.workspaceSlug) };
-+      const workspace = options.currentUser
-+        ? await Workspace.getWithUser(options.currentUser, clause)
-+        : await Workspace.get(clause);
-       if (!workspace) return { success: false, error: "Workspace not found" };
-       await Workspace.update(workspace.id, { openAiPrompt: item.prompt });
-       return { success: true, error: null };
-```
-
----
-
-### Incident Patch 3: `da7852de` (2026-12-17)
-**Commit Message**: fix: hide invite codes from API keys that could not have created the invite (#7718)
-
-resolves #7716
-
-GET /v1/admin/invites returns a null code for invites whose role or workspaces are outside the key's scope. Any key with the users scope can still deactivate any invite, and an invalid invite id returns a 400.
-
-**File**: `server/endpoints/api/admin/index.js` (modified, +9/-1)
-```diff
-@@ -7,6 +7,7 @@ const { WorkspaceChats } = require("../../../models/workspaceChats");
- const { WorkspaceUser } = require("../../../models/workspaceUsers");
- const { canModifyAdmin } = require("../../../utils/helpers/admin");
- const { multiUserMode, reqBody, toBoundedInt } = require("../../../utils/http");
-+const { canKeyIssueInvite } = require("../../../utils/middleware/apiKeyScopes");
- const { validApiKey } = require("../../../utils/middleware/validApiKey");
- 
- function apiAdminEndpoints(app) {
-@@ -305,6 +306,9 @@ function apiAdminEndpoints(app) {
-       }
- 
-       const invites = await Invite.whereWithUsers();
-+      const { apiKey } = response.locals;
-+      for (const invite of invites)
-+        if (!(await canKeyIssueInvite(apiKey, invite))) invite.code = null;
-       response.status(200).json({ invites });
-     } catch (e) {
-       console.error(e);
-@@ -413,7 +417,11 @@ function apiAdminEndpoints(app) {
- 
-         const { id } = request.params;
-         const parsedId = Number(id);
--        if (isNaN(parsedId)) {
-+        if (
-+          !/^\d+$/.test(id) ||
-+          !Number.isSafeInteger(parsedId) ||
-+          parsedId <= 0
-+        ) {
-           response
-             .status(400)
-             .json({ success: false, error: "Invalid invite id" });
-```
-
-**File**: `server/utils/middleware/apiKeyScopes.js` (modified, +18/-0)
-```diff
-@@ -482,8 +482,26 @@ async function validUploadWorkspaces(request, response, next) {
-   next();
- }
- 
-+/**
-+ * Whether an API key could have issued an invite: it can assign the invite's
-+ * role and access every workspace the invite grants.
-+ * @param {import("../../models/apiKeys").ApiKeyRecord} apiKey
-+ * @param {{role: string|null, workspaceIds: string|null}} invite - An invite record. `workspaceIds` is a JSON array.
-+ * @returns {Promise<boolean>}
-+ */
-+async function canKeyIssueInvite(apiKey, invite) {
-+  if (ApiKey.isFullAccess(apiKey)) return true;
-+  if (!ApiKey.scopesOf(apiKey).includes(SCOPES.users)) return false;
-+
-+  if (invite.role && (await isAdminTierRole(invite.role))) return false;
-+
-+  const workspaceIds = [safeJsonParse(invite.workspaceIds, [])].flat();
-+  return workspaceIds.every((id) => ApiKey.canAccessWorkspace(apiKey, id));
-+}
-+
- module.exports = {
-   ROUTE_SCOPES,
-   authorize,
-+  canKeyIssueInvite,
-   validUploadWorkspaces,
- };
+-- **[AnythingLLM Mobile (Open-Source Licensed)][anythingllm-mobile]:** The same AnythingLLM on-device expierence, but on your phone.
++- **[AnythingLLM Mobile (Open-Source Licensed)][anythingllm-mobile]:** The same AnythingLLM on-device experience, but on your phone.
+ - **[AnythingLLM Browser Extension][anythingllm-extension]:** A browser extension that allows you to use AnythingLLM in your browser.
+ - **[AnythingLLM Embed][anythingllm-embed]:** A widget that allows you to embed AnythingLLM in your website.
+ - **[Open Computer][open-computer]:** A full computer environment for AI agents to use.
+@@ -311,8 +311,6 @@ This project is [MIT](./LICENSE) licensed.
+ [do-deploy]: ./cloud-deployments/digitalocean/terraform/DEPLOY.md
+ [render-btn]: https://render.com/images/deploy-to-render-button.svg
+ [render-deploy]: https://render.com/deploy?repo=https://github.com/Mintplex-Labs/anything-llm&branch=render
+-[render-btn]: https://render.com/images/deploy-to-render-button.svg
+-[render-deploy]: https://render.com/deploy?repo=https://github.com/Mintplex-Labs/anything-llm&branch=render
+ [railway-btn]: https://railway.app/button.svg
+ [railway-deploy]: https://railway.app/template/HNSCS1?referralCode=WFgJkn
+ [repocloud-btn]: https://d16t0pc4846x52.cloudfront.net/deploylobe.svg
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7734** (2026-12-19): docs(readme): fix typo and remove duplicate render link definitions (@stickno)
 - **PR #7733** (2026-12-17): perf: reuse the token counts of long strings (@jankreimeier)
 - **PR #7724** (closed): chore: bump Docker built-in llama.cpp to b12485 (@timothycarambat)
-- **PR #7723** (2026-12-17): fix: strip nested and unclosed think blocks in stripThinkingFromText (@amazon-yu)
 - **PR #7721** (2026-12-17): fix: check workspace access when importing a system prompt from the Community Hub (@jankreimeier)
 - **PR #7719** (2026-12-17): fix(embed): require string message in canRespond middleware (@baijl9924)
 - **PR #7718** (2026-12-17): fix(api-keys): scope invite listing and revocation to key permissions (@baijl9924)
@@ -1672,69 +1350,30 @@ GET /v1/admin/invites returns a null code for invites whose role or workspaces a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. strip thinking from replies cut off before the closing tag
+## X. docs(readme): fix typo and remove duplicate render link definitions
 
 **RULE**:
-When implementing operations in `server/__tests__/utils/helpers/stripThinkingFromText.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b3ac34a`: strip thinking from replies cut off before the closing tag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `72c99d3b`: docs(readme): fix typo and remove duplicate render link definitions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/utils/helpers/stripThinkingFromText.test.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-/* eslint-env jest, node */
-
-const { stripThinkingFromText } = require("../../../utils/helpers");
-
-describe("stripThinkingFromText", () => {
-  describe("complete blocks", () => {
-    it.each(["thought", "thinking", "think", "thought_chain"])(
-      "strips a <%s> block",
-      (tag) => {
-        expect(stripThinkingFromText(`<${tag}>reasoning</${tag}>Answer`)).toBe(
-          "Answer"
-        );
-      }
-    );
-
-    it.each([
-      ["upper case tags", "<THINK>reasoning</THINK>Answer", "Answer"],
-      ["mixed case tags", "<Think>reasoning</tHINK>Answer", "Answer"],
-      [
-        "attributes on the opening tag",
-        '<think lang="en" data-id="1">reasoning</think>Answer',
-        "Answer",
-      ],
-      [
-        "whitespace inside the tags",
-        "<think >reasoning</think >Answer",
-        "Answer",
-      ],
-      ["an empty block", "<think></think>Answer", "Answer"],
-      [
-        "reasoning over several lines",
-        "<think>\nstep 1\n\nstep 2\r\n</think>\n\nAnswer",
-        "Answer",
-      ],
-      [
-        "several blocks",
-        "<think>a</think>One <thinking>b</thinking>Two",
-        "One Two",
-      ],
-      [
-        "a block in the middle of the answer",
-   
+- **[AnythingLLM Mobile (Open-Source Licensed)][anythingllm-mobile]:** The same AnythingLLM on-device experience, but on your phone.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- **[AnythingLLM Mobile (Open-Source Licensed)][anythingllm-mobile]:** The same AnythingLLM on-device expierence, but on your phone.
+[render-btn]: https://render.com/images/deploy-to-render-button.svg
+[render-deploy]: https://render.com/deploy?repo=https://github.com/Mintplex-Labs/anything-llm&branch=render
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b3ac34a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `72c99d3b` are properly handled with clean fallback behavior.

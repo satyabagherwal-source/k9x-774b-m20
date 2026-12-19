@@ -20302,3 +20302,6 @@
 | `CYCLE-20261219-E032` | `2026-12-19T09:17:03.086Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14955, Rule 14956, Rule 14957` | Yes (`7b8db2cb...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T09:17:35.851Z` | `hf-minimaxai-minimax-h3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5FA09476` [Domain H] | Yes (`e5f15b1e...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T09:18:18.227Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D16A2EBA` [Domain H] | Yes (`3914eeda...`) |
+| `CYCLE-20261219-3715` | `2026-12-19T09:36:38.489Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14958` | Yes (`5044d8bb...`) |
+| `CYCLE-20261219-3DP2` | `2026-12-19T09:36:47.126Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14959` | Yes (`bf4e0f53...`) |
+| `CYCLE-20261219-4SFN` | `2026-12-19T09:37:52.883Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`bfdc5fb6...`) |

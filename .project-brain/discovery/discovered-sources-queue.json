@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T09:17:35.998Z",
+  "updated_at": "2026-12-19T09:38:01.135Z",
   "stats": {
-    "total_discovered": 20386,
-    "approved_pending_harvest": 19397,
+    "total_discovered": 20391,
+    "approved_pending_harvest": 19402,
     "harvested_count": 0,
     "rejected_count": 989,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19358,
+      "COMMUNITY_AND_EXPERT": 19363,
       "OFFICIAL_DOCUMENTATION": 595,
       "STANDARDS_AND_SPECIFICATIONS": 243,
       "ENGINEERING_BLOGS": 12,
@@ -441599,6 +441599,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
         "fileName": "hf-minimaxai-minimax-h3-learnings.md"
+      }
+    },
+    "SRC-BFDC448DE7F7": {
+      "id": "SRC-BFDC448DE7F7",
+      "url": "https://render.com/images/deploy-to-render-button.svg",
+      "title": "https://render.com/images/deploy-to-render-button.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T09:38:00.314Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
+        "fileName": "mintplex-labs-anything-llm-learnings.md"
+      }
+    },
+    "SRC-582E3D751055": {
+      "id": "SRC-582E3D751055",
+      "url": "https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FMintplex-Labs%2Fanything-llm&branch=render",
+      "title": "https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FMintplex-Labs%2Fanything-llm&branch=render",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T09:38:00.573Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
+        "fileName": "mintplex-labs-anything-llm-learnings.md"
+      }
+    },
+    "SRC-F25F5FBD6456": {
+      "id": "SRC-F25F5FBD6456",
+      "url": "https://railway.app/button.svg",
+      "title": "https://railway.app/button.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T09:38:00.755Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
+        "fileName": "mintplex-labs-anything-llm-learnings.md"
+      }
+    },
+    "SRC-EDCE4803BB67": {
+      "id": "SRC-EDCE4803BB67",
+      "url": "https://railway.app/template/HNSCS1?referralCode=WFgJkn",
+      "title": "https://railway.app/template/HNSCS1?referralCode=WFgJkn",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T09:38:00.937Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
+        "fileName": "mintplex-labs-anything-llm-learnings.md"
+      }
+    },
+    "SRC-93A0703F1B29": {
+      "id": "SRC-93A0703F1B29",
+      "url": "https://d16t0pc4846x52.cloudfront.net/deploylobe.svg",
+      "title": "https://d16t0pc4846x52.cloudfront.net/deploylobe.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T09:38:01.135Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
+        "fileName": "mintplex-labs-anything-llm-learnings.md"
       }
     }
   }

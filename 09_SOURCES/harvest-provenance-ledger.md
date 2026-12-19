@@ -20335,3 +20335,6 @@ Every entry in this ledger must capture:
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `54543f75` | Multi-dimensional audit evidence | 2026-12-19T09:17:03.091Z |
 | `learn-dom-h-5fa09476` | `project://hf-minimaxai-minimax-h3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | 2026-12-19T09:17:35.851Z |
 | `learn-dom-h-d16a2eba` | `project://projectdiscovery-nuclei` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-19T09:18:18.227Z |
+| `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `f202bc7f` | Multi-dimensional audit evidence | 2026-12-19T09:36:38.496Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `72c99d3b` | Multi-dimensional audit evidence | 2026-12-19T09:36:47.136Z |
+| `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-19T09:37:52.890Z |

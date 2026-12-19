@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T09:18:22.574Z",
+  "last_updated": "2026-12-19T09:38:01.640Z",
   "directives": [
     {
       "id": "CD-001",
@@ -167524,6 +167524,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-4VT6",
+      "directive_title": "Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness",
+      "source_repo": "yyjeqhc-webcodex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4VT6-stabilize-desktop-ui-acp-startup-and-project-port-tests-after-v0-5-2-readiness.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-4Z6V",
+      "directive_title": "docs(readme): fix typo and remove duplicate render link definitions",
+      "source_repo": "mintplex-labs-anything-llm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4Z6V-docs-readme-fix-typo-and-remove-duplicate-render-link-definitions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-8D4612",
+      "directive_title": "Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yyjeqhc-webcodex",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8D4612-stabilize-desktop-ui-acp-startup-and-pro.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-5D9D6D",
+      "directive_title": "docs(readme): fix typo and remove duplicate render link definitions",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mintplex-labs-anything-llm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5D9D6D-docs-readme-fix-typo-and-remove-duplicat.md",
+      "staged_date": "2026-12-19"
     }
   ]
 }

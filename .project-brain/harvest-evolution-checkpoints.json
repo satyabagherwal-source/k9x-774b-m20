@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T09:18:26.854Z",
+  "last_updated": "2026-12-19T09:38:02.973Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T08:35:24.497Z",
@@ -18,7 +18,7 @@
       "staged_for_review": 1
     },
     "yyjeqhc-webcodex-learnings.md": {
-      "processed_at": "2026-12-17T19:13:57.850Z",
+      "processed_at": "2026-12-19T09:37:56.556Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1998,7 +1998,7 @@
       "staged_for_review": 0
     },
     "mintplex-labs-anything-llm-learnings.md": {
-      "processed_at": "2026-12-18T03:22:54.688Z",
+      "processed_at": "2026-12-19T09:37:59.636Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2298,7 +2298,7 @@
       "staged_for_review": 0
     },
     "hf-qwen-qwen3.8-flash-next-learnings.md": {
-      "processed_at": "2026-12-13T20:56:19.582Z",
+      "processed_at": "2026-12-19T09:37:58.627Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5073,7 +5073,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12099,
+  "total_dossiers_evaluated": 12102,
   "total_canonical_promoted": 1087,
-  "total_staged_for_review": 8927
+  "total_staged_for_review": 8929
 }
