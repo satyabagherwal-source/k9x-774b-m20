@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T05:40:44.748Z",
+  "last_updated": "2026-12-19T05:52:53.050Z",
   "total_records": 4424,
   "domains": {
     "A": {
@@ -12858,8 +12858,8 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-research-knowledge-intelligence-google-elec.md",
       "repository": "google/electra-base-discriminator",
-      "content_hash": "323f77da1b1b409656c40abf57dbfc9e49656dd6fdf16abd0210c64178749276",
-      "created_at": "2026-12-13T17:55:09.570Z"
+      "content_hash": "db30b21333c56d44220e363f99bb9735e8a38f63ba86eeee22e050797739f82d",
+      "created_at": "2026-12-19T05:52:36.867Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants",
@@ -12936,8 +12936,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-google-electra-base-discriminator-learnings",
-      "content_hash": "c66c85593048d1f238f579738c4ea341b6ad06871435da13eab4f46943571af0",
-      "created_at": "2026-12-13T17:55:28.671Z"
+      "content_hash": "40e9796c3e4184c68cdcfb4a0586c1b072762b96dc5cba76e62449e2f38a75a6",
+      "created_at": "2026-12-19T05:52:51.833Z"
     },
     "DOM-H-169AAD95": {
       "record_id": "DOM-H-169AAD95",
@@ -13815,8 +13815,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "259d8acf4e53af93d75721338cb4eb18926807ee05a250c5f3a32a624ddef452",
-      "created_at": "2026-12-19T01:38:06.909Z"
+      "content_hash": "d4bf878697505d0b28e14779b6b720fcaaee0591815866ada473c772d9912f69",
+      "created_at": "2026-12-19T05:52:53.050Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -18769,8 +18769,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "94a01145aa6c8579ca005d139101463e6e9a3bebe84dabfaa523ce42ab5bda71",
-      "created_at": "2026-12-17T15:07:51.005Z"
+      "content_hash": "7c0554f09a4dd468dd8a6cf5d1f68414c95f8d9da7cc59fdf91c2ab82efdb15c",
+      "created_at": "2026-12-19T05:52:39.649Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -18778,8 +18778,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "ad730771e7c3827daf9eef67e29ea1e0c9e149df509d243463a94c99085f35d3",
-      "created_at": "2026-12-17T15:10:15.023Z"
+      "content_hash": "e5ff8acaf9ffa6f587e5688f6ded8e7df0c73edb49957371ebe4fc8270c12c32",
+      "created_at": "2026-12-19T05:52:50.890Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",

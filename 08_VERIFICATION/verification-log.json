@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-QMVP",
-    "timestamp": "2026-12-17T11:43:30.133Z",
-    "repository": "zenbu-labs/terminal-browser",
-    "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "c0b16e2d36b5db6a2b1453e6375538a87421c346e892ee1a1d52e2e9e3990768",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-QR6C",
-    "timestamp": "2026-12-17T11:43:35.700Z",
-    "repository": "kotest/kotest",
-    "learningId": "learn-github-kotest-kotest",
-    "contentHash": "c66d2764462c400816711dede4fb6fe7e1e34eb9089d3a554ccdb4ec5c009ada",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-QZ46",
     "timestamp": "2026-12-17T11:43:45.990Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "ClickHouse/ClickHouse",
     "learningId": "learn-github-clickhouse-clickhouse",
     "contentHash": "2c0ec7f351a38935eb3f941f0effb55c814fff87baf0b4f3d358c665d72cdcac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-3346",
+    "timestamp": "2026-12-19T05:52:36.486Z",
+    "repository": "google/electra-base-discriminator",
+    "learningId": "learn-huggingface-google-electra-base-discriminator",
+    "contentHash": "b44501178a75756591349dab5fe0fddaa6f193d1932b3c0691f4039e6213f72a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-3517",
+    "timestamp": "2026-12-19T05:52:38.971Z",
+    "repository": "zed-industries/zed",
+    "learningId": "learn-github-zed-industries-zed",
+    "contentHash": "c70e0fd5d3e96acc33426964049ef644d35cadc1c9e8c41acd196a69b8266667",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

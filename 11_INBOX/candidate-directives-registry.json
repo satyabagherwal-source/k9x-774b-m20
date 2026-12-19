@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T05:40:44.355Z",
+  "last_updated": "2026-12-19T05:52:52.715Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-ZSSA",
+      "id": "CD-3FMZ",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZSSA-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3FMZ-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
@@ -166775,6 +166775,35 @@
       "source_repo": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F152F5-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-3DZP",
+      "directive_title": "relative line numbers across folded excerpts",
+      "source_repo": "zed-industries-zed-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3DZP-relative-line-numbers-across-folded-excerpts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-67652D",
+      "directive_title": "relative line numbers across folded excerpts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zed-industries-zed",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-67652D-relative-line-numbers-across-folded-exce.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-AF3194",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AF3194-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-19"
     }
   ]

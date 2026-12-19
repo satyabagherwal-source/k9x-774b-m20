@@ -20280,3 +20280,5 @@ Every entry in this ledger must capture:
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `9c2aca20` | Multi-dimensional audit evidence | 2026-12-19T05:39:55.779Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `1f744884` | Multi-dimensional audit evidence | 2026-12-19T05:40:08.545Z |
 | `learn-dom-l-2e1648bd` | `project://clickhouse-clickhouse` | `1f744884` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md` | 2026-12-19T05:40:43.173Z |
+| `learn-huggingface-google-electra-base-discriminator` | `https://huggingface.co/google/electra-base-discriminator` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-19T05:52:36.492Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `ea378e1a` | Multi-dimensional audit evidence | 2026-12-19T05:52:38.977Z |

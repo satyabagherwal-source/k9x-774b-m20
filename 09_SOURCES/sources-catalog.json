@@ -725,8 +725,8 @@
     "sourceUrl": "https://huggingface.co/google/electra-base-discriminator",
     "sourceVersion": "hf-google-electra-base-discriminator",
     "license": "Open-Source",
-    "contentHash": "da6b35faa7ef309037f870ce4a5893004bdaf16ff549e6736283af552053a5c8",
-    "lastHarvestedAt": "2026-12-13T17:55:09.126Z",
+    "contentHash": "b44501178a75756591349dab5fe0fddaa6f193d1932b3c0691f4039e6213f72a",
+    "lastHarvestedAt": "2026-12-19T05:52:36.492Z",
     "learningId": "learn-huggingface-google-electra-base-discriminator"
   },
   "hf-baai-bge-m3": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "729ff577",
+    "sourceVersion": "ea378e1a",
     "license": "NOASSERTION",
-    "contentHash": "20852a6deebba2e25d14117890868ddac2cb8d1ad045a2a75eff8c568ffe3e20",
-    "lastHarvestedAt": "2026-12-17T15:07:50.112Z",
+    "contentHash": "c70e0fd5d3e96acc33426964049ef644d35cadc1c9e8c41acd196a69b8266667",
+    "lastHarvestedAt": "2026-12-19T05:52:38.977Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {

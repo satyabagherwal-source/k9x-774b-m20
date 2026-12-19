@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T05:40:12.294Z",
-    "lastVerified": "2026-12-19T05:40:12.294Z",
+    "lastChecked": "2026-12-19T05:52:47.869Z",
+    "lastVerified": "2026-12-19T05:52:47.869Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -241,9 +241,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T04:58:25.526Z",
+    "lastChecked": "2026-12-19T05:52:47.860Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T04:58:25.526Z"
+    "lastVerified": "2026-12-19T05:52:47.860Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -936,9 +936,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-18T23:30:14.799Z",
+    "lastChecked": "2026-12-19T05:52:42.951Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-18T23:30:14.799Z"
+    "lastVerified": "2026-12-19T05:52:42.951Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -3289,9 +3289,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-18T02:40:02.764Z",
+    "lastChecked": "2026-12-19T05:52:40.526Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-18T02:40:02.764Z"
+    "lastVerified": "2026-12-19T05:52:40.526Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -3641,12 +3641,12 @@
     "officialUrl": "https://huggingface.co/google/electra-base-discriminator",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T17:55:08.015Z",
-    "lastVerified": "2026-12-13T17:55:08.015Z",
+    "lastChecked": "2026-12-19T05:52:35.618Z",
+    "lastVerified": "2026-12-19T05:52:35.618Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-google-electra-base-discriminator",
-    "contentHash": "da6b35faa7ef309037f870ce4a5893004bdaf16ff549e6736283af552053a5c8",
+    "contentHash": "b44501178a75756591349dab5fe0fddaa6f193d1932b3c0691f4039e6213f72a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7301,8 +7301,8 @@
     "officialUrl": "https://github.com/libsql/libsql",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-17T23:44:24.637Z",
-    "lastVerified": "2026-12-17T23:44:24.637Z",
+    "lastChecked": "2026-12-19T05:52:45.361Z",
+    "lastVerified": "2026-12-19T05:52:45.361Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-libsql",
@@ -8244,14 +8244,14 @@
     "officialUrl": "https://github.com/zed-industries/zed",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T15:07:47.883Z",
-    "lastVerified": "2026-12-17T15:07:47.883Z",
+    "lastChecked": "2026-12-19T05:52:37.239Z",
+    "lastVerified": "2026-12-19T05:52:37.239Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zed-industries-zed",
-    "contentHash": "20852a6deebba2e25d14117890868ddac2cb8d1ad045a2a75eff8c568ffe3e20",
+    "contentHash": "c70e0fd5d3e96acc33426964049ef644d35cadc1c9e8c41acd196a69b8266667",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11592,9 +11592,9 @@
   "pointfreeco-sqlite-data": {
     "name": "sqlite-data",
     "officialUrl": "https://github.com/pointfreeco/sqlite-data",
-    "lastChecked": "2026-12-15T21:48:02.032Z",
+    "lastChecked": "2026-12-19T05:52:38.002Z",
     "revisionIdentifier": "e72164ce",
-    "lastVerified": "2026-12-15T21:48:02.032Z"
+    "lastVerified": "2026-12-19T05:52:38.002Z"
   },
   "evanw-esbuild": {
     "name": "esbuild",

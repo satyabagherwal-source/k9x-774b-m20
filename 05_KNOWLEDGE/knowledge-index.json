@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T05:40:45.047Z",
+  "last_updated": "2026-12-19T05:52:53.329Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38128,
+  "total_items": 38130,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217734,7 +217734,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/electra-base-discriminator",
       "source_version": "hf-google-electra-base-discriminator",
-      "content_hash": "da6b35faa7ef309037f870ce4a5893004bdaf16ff549e6736283af552053a5c8",
+      "content_hash": "b44501178a75756591349dab5fe0fddaa6f193d1932b3c0691f4039e6213f72a",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md",
       "promoted_rules": [],
@@ -217743,7 +217743,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T17:55:08.704Z",
+      "verified_at": "2026-12-19T05:52:36.129Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217760,9 +217760,9 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "repository": "google/electra-base-discriminator",
       "source_version": "hf-google-electra-base-discriminator",
-      "content_hash": "323f77da1b1b409656c40abf57dbfc9e49656dd6fdf16abd0210c64178749276",
+      "content_hash": "db30b21333c56d44220e363f99bb9735e8a38f63ba86eeee22e050797739f82d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T17:55:09.570Z"
+      "persisted_at": "2026-12-19T05:52:36.867Z"
     },
     "learn-github-react-navigation-react-navigation": {
       "learning_id": "learn-github-react-navigation-react-navigation",
@@ -218620,9 +218620,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "repository": "hf-google-electra-base-discriminator-learnings",
       "source_version": "HEAD",
-      "content_hash": "c66c85593048d1f238f579738c4ea341b6ad06871435da13eab4f46943571af0",
+      "content_hash": "40e9796c3e4184c68cdcfb4a0586c1b072762b96dc5cba76e62449e2f38a75a6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T17:55:28.671Z"
+      "persisted_at": "2026-12-19T05:52:51.833Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-learnings-core-invar": {
       "item_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-learnings-core-invar",
@@ -222680,9 +222680,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "259d8acf4e53af93d75721338cb4eb18926807ee05a250c5f3a32a624ddef452",
+      "content_hash": "d4bf878697505d0b28e14779b6b720fcaaee0591815866ada473c772d9912f69",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T01:38:06.909Z"
+      "persisted_at": "2026-12-19T05:52:53.050Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222692,9 +222692,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "05371c8872f7c80b68df44968092a4aca4f32c0564aef94bfcf04700402fdf28",
+      "content_hash": "9e7811fb20db3a6a4978574ca0f0ae686a9fcbb1e94927346194d49368bf0b45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T01:38:07.193Z"
+      "persisted_at": "2026-12-19T05:52:53.329Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -243559,8 +243559,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "729ff577",
-      "content_hash": "20852a6deebba2e25d14117890868ddac2cb8d1ad045a2a75eff8c568ffe3e20",
+      "source_version": "ea378e1a",
+      "content_hash": "c70e0fd5d3e96acc33426964049ef644d35cadc1c9e8c41acd196a69b8266667",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -243688,6 +243688,11 @@
           "number": 14613,
           "title": "Fix invalid anchor panic after edits with no net text change",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14907,
+          "title": "relative line numbers across folded excerpts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243695,7 +243700,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T15:07:49.578Z",
+      "verified_at": "2026-12-19T05:52:38.616Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243737,10 +243742,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "729ff577",
-      "content_hash": "94a01145aa6c8579ca005d139101463e6e9a3bebe84dabfaa523ce42ab5bda71",
+      "source_version": "ea378e1a",
+      "content_hash": "7c0554f09a4dd468dd8a6cf5d1f68414c95f8d9da7cc59fdf91c2ab82efdb15c",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T15:07:51.005Z"
+      "persisted_at": "2026-12-19T05:52:39.649Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -243749,10 +243754,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "729ff577",
-      "content_hash": "74dd3dd21d8208fd57cab1a69da323d6d24d78e83d860f14958a291e473eac80",
+      "source_version": "ea378e1a",
+      "content_hash": "7d1dbca25f882af2f06bec33c6adaffd8640f49f6e60f192e5320eae8d2cef35",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:07:51.587Z"
+      "persisted_at": "2026-12-19T05:52:39.993Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -243774,9 +243779,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad730771e7c3827daf9eef67e29ea1e0c9e149df509d243463a94c99085f35d3",
+      "content_hash": "e5ff8acaf9ffa6f587e5688f6ded8e7df0c73edb49957371ebe4fc8270c12c32",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T15:10:15.023Z"
+      "persisted_at": "2026-12-19T05:52:50.890Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -243786,9 +243791,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "3560aabd4369649c49bb3560b15dcbdf3adbeff01f97fc0d2fa6c222eee1f99b",
+      "content_hash": "a300292285b63fb4756eb984c28bd3badd91cb2df777b067e7be9bd4d1a03d87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:10:15.355Z"
+      "persisted_at": "2026-12-19T05:52:51.176Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -481066,13 +481071,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZSSA-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3FMZ-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3c1b1ec5702c6a2cc1f17b5c922e6411541a2445f144a5ee7ccbd9b6a2866f3",
+      "content_hash": "eb8a891ce97fb1f9b5e542df0547aa01479798d0c6dc628655edbacf03c6fdfe",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T01:38:06.587Z"
+      "persisted_at": "2026-12-19T05:52:52.715Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -534935,6 +534940,32 @@
       "content_hash": "d575a3978d670646ac42f1dfe811f6658ca16d26db42fb4ce50ae077e5c8bb08",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T05:40:13.606Z"
+    },
+    "rule-14907": {
+      "learning_id": "rule-14907",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14907,
+      "title": "relative line numbers across folded excerpts",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "ea378e1a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T05:52:38.616Z"
+    },
+    "candidate_directive-relative-line-numbers-across-folded-excerpts": {
+      "item_id": "candidate_directive-relative-line-numbers-across-folded-excerpts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3DZP-relative-line-numbers-across-folded-excerpts.md",
+      "title": "relative line numbers across folded excerpts",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce46a4f56a90e2a77a3fccbad07a42800e1aca19ad9fafc8dcb9df2074cf38e0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T05:52:50.582Z"
     }
   },
   "ai-builder-brain": {
