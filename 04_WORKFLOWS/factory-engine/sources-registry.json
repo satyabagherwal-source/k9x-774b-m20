@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-19T05:29:23.233Z",
-    "lastVerified": "2026-12-19T05:29:23.233Z",
+    "lastChecked": "2026-12-19T06:18:57.583Z",
+    "lastVerified": "2026-12-19T06:18:57.583Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T06:04:52.763Z",
-    "lastVerified": "2026-12-19T06:04:52.763Z",
+    "lastChecked": "2026-12-19T06:19:01.057Z",
+    "lastVerified": "2026-12-19T06:19:01.057Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1111,9 +1111,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-18T23:56:15.867Z",
+    "lastChecked": "2026-12-19T06:18:52.584Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-18T23:56:15.867Z"
+    "lastVerified": "2026-12-19T06:18:52.584Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -3413,14 +3413,14 @@
     "officialUrl": "https://github.com/skyhook-io/radar",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T03:08:38.489Z",
-    "lastVerified": "2026-12-18T03:08:38.489Z",
+    "lastChecked": "2026-12-19T06:18:54.281Z",
+    "lastVerified": "2026-12-19T06:18:54.281Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "dab01bc7b713d4fca1f48e228d6adde45452f2930af99b970a8a5eba074881ad",
+    "contentHash": "f560ec0520167157fd5ff5510738aaad02c4cf682b813d7d4540261f05058066",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3793,12 +3793,12 @@
     "officialUrl": "https://huggingface.co/BAAI/bge-m3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T18:24:31.941Z",
-    "lastVerified": "2026-12-13T18:24:31.941Z",
+    "lastChecked": "2026-12-19T06:18:45.042Z",
+    "lastVerified": "2026-12-19T06:18:45.042Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baai-bge-m3",
-    "contentHash": "e2adf794b657bb1633f9c055bdebdecc5b226da8cfef8cab8b14ea817b9f92b7",
+    "contentHash": "29686b5e41bb21990dd8e398c0433f3245d14431f67fcdfe99c64a6634bde7cd",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7451,9 +7451,9 @@
   "open-source-legal-opencontracts": {
     "name": "OpenContracts",
     "officialUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "lastChecked": "2026-12-18T00:12:47.152Z",
+    "lastChecked": "2026-12-19T06:18:54.925Z",
     "revisionIdentifier": "5ae9e6d9",
-    "lastVerified": "2026-12-18T00:12:47.152Z"
+    "lastVerified": "2026-12-19T06:18:54.925Z"
   },
   "bgreenwell-doxx": {
     "name": "doxx",
@@ -8332,22 +8332,21 @@
     "lastVerified": "2026-12-17T18:57:22.107Z"
   },
   "tokio-rs-tokio": {
-    "name": "tokio",
+    "name": "tokio-rs/tokio",
     "officialUrl": "https://github.com/tokio-rs/tokio",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T15:42:00.038Z",
-    "lastVerified": "2026-12-17T15:42:00.038Z",
+    "lastChecked": "2026-12-19T06:18:46.334Z",
+    "lastVerified": "2026-12-19T06:18:46.334Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tokio-rs-tokio",
-    "contentHash": "642a13efcf2a22ecf0103551b9a7525bea4564903a0e79a21b373cb4b554cbbe",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 1,
+    "contentHash": "cd76ebfc84d83c06ec060c2d4822910c7f7101b89d6e40af574cde5f276b8f26",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c0187b1b"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-speridlabs-iris-3b": {
     "name": "speridlabs/iris-3b",
@@ -11620,9 +11619,9 @@
   "zekunyan-ttgtagcollectionview": {
     "name": "TTGTagCollectionView",
     "officialUrl": "https://github.com/zekunyan/TTGTagCollectionView",
-    "lastChecked": "2026-12-15T22:15:13.489Z",
+    "lastChecked": "2026-12-19T06:18:47.944Z",
     "revisionIdentifier": "cad737af",
-    "lastVerified": "2026-12-15T22:15:13.489Z"
+    "lastVerified": "2026-12-19T06:18:47.944Z"
   },
   "tanstack-router": {
     "name": "TanStack/router",

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-YC30",
-    "timestamp": "2026-12-17T12:17:29.004Z",
-    "repository": "HelixDB/helix-db",
-    "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "bdce9d2947a63afa2f79f26a9aef35ac3d1657dbf26f9c7b4ce8b5653ab2b29c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-YDFX",
-    "timestamp": "2026-12-17T12:17:30.765Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "e999a833874d45d113ed5480bfdaea60d59de77aaa5de9ab70c15446dfc59b24",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-DU40",
-    "timestamp": "2026-12-17T12:29:32.208Z",
-    "repository": "sensenova/SenseNova-Loop-9B",
-    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
-    "contentHash": "5abc7a915d26bf7a2d7dc970447ec334f550d7b4da7db9957af4116094e268eb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-DWOY",
     "timestamp": "2026-12-17T12:29:35.554Z",
     "repository": "agent-of-empires/agent-of-empires",
@@ -7492,6 +7447,51 @@
     "contentHash": "5d8462e35959f01203627d119a096f36bf7a627b512bf22e87e77d07f52cfa1a",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-0QB4",
+    "timestamp": "2026-12-19T06:18:46.192Z",
+    "repository": "BAAI/bge-m3",
+    "learningId": "learn-huggingface-baai-bge-m3",
+    "contentHash": "29686b5e41bb21990dd8e398c0433f3245d14431f67fcdfe99c64a6634bde7cd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-0S41",
+    "timestamp": "2026-12-19T06:18:48.529Z",
+    "repository": "tokio-rs/tokio",
+    "learningId": "learn-github-tokio-rs-tokio",
+    "contentHash": "cd76ebfc84d83c06ec060c2d4822910c7f7101b89d6e40af574cde5f276b8f26",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-0Y6I",
+    "timestamp": "2026-12-19T06:18:56.394Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "f560ec0520167157fd5ff5510738aaad02c4cf682b813d7d4540261f05058066",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

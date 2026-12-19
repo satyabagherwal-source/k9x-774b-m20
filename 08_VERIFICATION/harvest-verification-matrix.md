@@ -20254,3 +20254,6 @@
 | `CYCLE-20261219-IN41` | `2026-12-19T06:04:42.241Z` | `kumahq/kuma` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kumahq-kuma-learnings.md` | Yes (`0444205b...`) |
 | `CYCLE-20261219-IREU` | `2026-12-19T06:04:47.814Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14909` | Yes (`6a091934...`) |
 | `CYCLE-20261219-IS90` | `2026-12-19T06:04:48.900Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`5d8462e3...`) |
+| `CYCLE-20261219-0QB4` | `2026-12-19T06:18:46.192Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`29686b5e...`) |
+| `CYCLE-20261219-0S41` | `2026-12-19T06:18:48.529Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14910` | Yes (`cd76ebfc...`) |
+| `CYCLE-20261219-0Y6I` | `2026-12-19T06:18:56.394Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14911` | Yes (`f560ec05...`) |

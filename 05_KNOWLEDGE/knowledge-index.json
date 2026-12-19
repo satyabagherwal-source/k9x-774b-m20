@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T06:04:58.285Z",
+  "last_updated": "2026-12-19T06:19:06.900Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38137,
+  "total_items": 38142,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219105,7 +219105,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "e2adf794b657bb1633f9c055bdebdecc5b226da8cfef8cab8b14ea817b9f92b7",
+      "content_hash": "29686b5e41bb21990dd8e398c0433f3245d14431f67fcdfe99c64a6634bde7cd",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "promoted_rules": [
@@ -219130,7 +219130,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T18:24:32.490Z",
+      "verified_at": "2026-12-19T06:18:45.718Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219147,9 +219147,9 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "repository": "BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "b1ea45c3ebd2c5085d218c4b4764d2481489d4e00f7f0d6145f920a589af159d",
+      "content_hash": "11876024a469cfc51be4408ed24b24b908462a696ebbba6e85509a30b06e7130",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T18:24:33.151Z"
+      "persisted_at": "2026-12-19T06:18:46.742Z"
     },
     "learn-github-nvidia-cuda-rust": {
       "learning_id": "learn-github-nvidia-cuda-rust",
@@ -219920,9 +219920,9 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "repository": "hf-baai-bge-m3-learnings",
       "source_version": "HEAD",
-      "content_hash": "413a3c956396eb76e95af63a490525009e7fd15d533729c75dfd0c873ca8476c",
+      "content_hash": "fe2d411fb4f4b5ab5000bf3b492b7a6cf77ebc26357a30a8b27654462d02c0ae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T18:24:44.697Z"
+      "persisted_at": "2026-12-19T06:19:04.253Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -237098,8 +237098,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "aa6674cd",
-      "content_hash": "dab01bc7b713d4fca1f48e228d6adde45452f2930af99b970a8a5eba074881ad",
+      "source_version": "40048773",
+      "content_hash": "f560ec0520167157fd5ff5510738aaad02c4cf682b813d7d4540261f05058066",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -237257,6 +237257,11 @@
           "number": 14716,
           "title": "share single Canvas2D context and ResizeObserver across MiddleEllipsis",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14911,
+          "title": "Show live GPU compute and memory on the GPUs Devices and Workloads tabs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237264,7 +237269,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T03:08:39.954Z",
+      "verified_at": "2026-12-19T06:18:55.935Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237306,10 +237311,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "aa6674cd",
-      "content_hash": "007b7d125e5a08dc82262d44f04da7a8921d9110ec7bc95f6c1b21e7bb909940",
+      "source_version": "40048773",
+      "content_hash": "0afea795136ca74eef347d2d25d49f7eca2a397a88ef4198ca86598ad18ecdb9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T03:08:41.283Z"
+      "persisted_at": "2026-12-19T06:18:57.367Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -237318,10 +237323,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "aa6674cd",
-      "content_hash": "7cbcf32f2fc333b48a8bc7d14691feb42c597d322e0f1779073814884f1de52c",
+      "source_version": "40048773",
+      "content_hash": "9dcc5100c3961a12568eb538f7c638a13c2a6b31b6783f3063e04b208dea4b16",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T03:08:41.772Z"
+      "persisted_at": "2026-12-19T06:18:58.180Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -237355,9 +237360,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "00b9559b5f9fa972731dfc9922424eeb5ca99be81d30722e95aa2d25df31c330",
+      "content_hash": "7c0b8856b449c8ec8188948800dd5d40a00145f988716187115aff66d4aeb06e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T21:10:07.440Z"
+      "persisted_at": "2026-12-19T06:19:06.178Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -237367,9 +237372,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b7039d656b28133bd324fddf69011e0b78ce362db182a13f5e6949a284b7e2d",
+      "content_hash": "2c146e78ef470d865bcad59c622f551a4df7be3c1fedba0811b7c0aef836c4f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:44:01.376Z"
+      "persisted_at": "2026-12-19T06:19:06.900Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -244200,8 +244205,8 @@
       "slug": "tokio-rs-tokio",
       "platform": "github",
       "source_url": "https://github.com/tokio-rs/tokio",
-      "source_version": "c0187b1b",
-      "content_hash": "642a13efcf2a22ecf0103551b9a7525bea4564903a0e79a21b373cb4b554cbbe",
+      "source_version": "acee7320",
+      "content_hash": "cd76ebfc84d83c06ec060c2d4822910c7f7101b89d6e40af574cde5f276b8f26",
       "dossier_path": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "promoted_rules": [
@@ -244289,6 +244294,11 @@
           "number": 13971,
           "title": "Asynchronous Caller-Tracking Hygiene Across Combinator Closures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14910,
+          "title": "preserve deferred wakes when a current-thread poll hook panics",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244296,7 +244306,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T10:45:50.808Z",
+      "verified_at": "2026-12-19T06:18:48.067Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244338,10 +244348,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "repository": "tokio-rs/tokio",
-      "source_version": "c0187b1b",
-      "content_hash": "17644df9937ead79b255f45ac92a8d0ebfcde1bda288827c8dddac6d2d4a4dac",
+      "source_version": "acee7320",
+      "content_hash": "f7b2f50e0a525d6d49f4ca87b0bfaed386ecada76ee6fd492b17b02f008a935a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T10:45:52.239Z"
+      "persisted_at": "2026-12-19T06:18:49.480Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio",
@@ -244350,10 +244360,10 @@
       "relative_path": "08_VERIFICATION/tokio-rs-tokio-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio.md",
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs/tokio",
       "repository": "tokio-rs/tokio",
-      "source_version": "c0187b1b",
-      "content_hash": "a3abd83307afdc2a1b130f47eab827a96059e7d272cbbda2727eae854961fcf6",
+      "source_version": "acee7320",
+      "content_hash": "e19092dfa8262d1be4f43b9b9572492b9dab9191130344ad827eccb7847237d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T10:45:52.531Z"
+      "persisted_at": "2026-12-19T06:18:49.994Z"
     },
     "learn-github-starrocks-starrocks": {
       "learning_id": "learn-github-starrocks-starrocks",
@@ -244693,9 +244703,9 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "b611a9b61a4695043f94c3bed9d8c0a66f89160b409d731ae1a998f1fd2a3fbf",
+      "content_hash": "e598c7e755c29b960c2a2be1597778dafc91bf62919a4dce1d11cfd9012f36a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T10:47:45.479Z"
+      "persisted_at": "2026-12-19T06:19:02.932Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings",
@@ -244705,9 +244715,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs-tokio-learnings",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd5ad62cbd75d4f1d510033792c4fb818f02e1cb966def02053f6e2cdff7ad11",
+      "content_hash": "5dabed4307a34ee9f64663e75dcd0a9e8684877812fe225b9b6c9c476460b10d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T10:47:45.752Z"
+      "persisted_at": "2026-12-19T06:19:03.318Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant",
@@ -267720,10 +267730,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/skyhook-io-radar-agent-contract-skyhook-io-radar-autonomous-specialist-persona.md",
       "title": "Agent Contract: skyhook-io/radar Autonomous Specialist Persona",
       "repository": "skyhook-io/radar",
-      "source_version": "6acffa52",
-      "content_hash": "6efeada0759a5caf8b73343fa77cd9e698955d4e941c4f0b109b764dbf0de9e3",
+      "source_version": "40048773",
+      "content_hash": "ecbeb126a7f18fa52840bcc407762398b5bca5acaa4503971aaaf99c9df01d64",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T20:22:52.835Z"
+      "persisted_at": "2026-12-19T06:18:57.836Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv",
@@ -304481,9 +304491,9 @@
       "title": "Agent Contract: skyhook-io-radar-learnings Autonomous Specialist Persona",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "483265a90b254af25c4942551b185cae1b6106c269c17ed30095f590f92e1c68",
+      "content_hash": "46dd61bf16315a0f4cc09fbba7897e2ab6f363ef228b34ae6c3d217de5e5879f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T20:23:02.416Z"
+      "persisted_at": "2026-12-19T06:19:06.558Z"
     },
     "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo": {
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
@@ -535064,6 +535074,70 @@
       "content_hash": "3597fa4646a5ead89bd91113808a84d9d17520f9eb7cb493fb6b6097dceabfb4",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T06:04:57.677Z"
+    },
+    "rule-14910": {
+      "learning_id": "rule-14910",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14910,
+      "title": "preserve deferred wakes when a current-thread poll hook panics",
+      "source_url": "https://github.com/tokio-rs/tokio",
+      "source_version": "acee7320",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T06:18:48.067Z"
+    },
+    "candidate_directive-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics": {
+      "item_id": "candidate_directive-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0SII-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics.md",
+      "title": "preserve deferred wakes when a current-thread poll hook panics",
+      "repository": "tokio-rs/tokio",
+      "source_version": "acee7320",
+      "content_hash": "d13e7a475716876dca00280b0a2e96e28ef0c829167064846aea8cf1e71a19d6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T06:18:49.052Z"
+    },
+    "rule-14911": {
+      "learning_id": "rule-14911",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14911,
+      "title": "Show live GPU compute and memory on the GPUs Devices and Workloads tabs",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "40048773",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T06:18:55.935Z"
+    },
+    "candidate_directive-show-live-gpu-compute-and-memory-on-the-gpus-devices-and-workloads-tabs": {
+      "item_id": "candidate_directive-show-live-gpu-compute-and-memory-on-the-gpus-devices-and-workloads-tabs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-15EI-show-live-gpu-compute-and-memory-on-the-gpus-devices-and-workloads-tabs.md",
+      "title": "Show live GPU compute and memory on the GPUs Devices and Workloads tabs",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9db398ad890891b31dfea94b3fd54d3a9d9f90c39d6cfb8ac75e158bbe12e5df",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T06:19:05.756Z"
+    },
+    "candidate_directive-rt-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics": {
+      "item_id": "candidate_directive-rt-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-12VZ-rt-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics.md",
+      "title": "rt: preserve deferred wakes when a current-thread poll hook panics",
+      "repository": "tokio-rs-tokio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d6db88a1caff99e9fa6111280f9a4433bfd5ba40690e21950bca9c9d914e5af2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T06:19:02.496Z"
     }
   },
   "ai-builder-brain": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "aa6674cd",
+  "source_version": "40048773",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T03:08:40.847Z",
+  "timestamp": "2026-12-19T06:18:56.916Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `aa6674cd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T03:08:40.847Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `40048773`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T06:18:56.916Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), E (Creative Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io/radar:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T03:08:38.489Z  
+> **Harvest Timestamp**: 2026-12-19T06:18:54.281Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4482 stars
+- **Stars / Engagement**: 4487 stars
 
 ---
 
@@ -2347,868 +2347,1353 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21d07f26` (2026-12-17)
-**Commit Message**: perf(ui): share single Canvas2D context and ResizeObserver across MiddleEllipsis (#3305)
+### Incident Patch 1: `ddff8f03` (2026-12-18)
+**Commit Message**: Show live GPU compute and memory on the GPUs Devices and Workloads tabs (#3224)
 
-## Summary
-`MiddleEllipsis` previously created a new offscreen `<canvas>`
-(`CanvasRenderingContext2D`) and `ResizeObserver` for every mounted
-instance. On views with many rows (for example, Home's Active Issues
-list with ~100 issues × 2 `MiddleEllipsis` instances per row), that
-allocated **200+ live `CanvasRenderingContext2D` objects** and **400+
-Blink/WebKit text-shaping font hash tables (~5–6 MiB native heap in
-Chromium alone)**.
+## What this adds
 
-Sharing one lazy module-level Canvas2D context and one shared
-`ResizeObserver` across all `MiddleEllipsis` instances eliminates that
-O(N) native memory overhead with zero visual or behavioral change.
+The GPUs workspace showed how many GPUs each Node has and each workload
+requests, but not whether those GPUs are doing anything. This adds two
+live columns, **Compute** and **GPU memory**, to the Devices and
+Workloads tabs, read from NVIDIA DCGM Exporter metrics in the connected
+Prometheus.
 
-## What changed
-- **`packages/k8s-ui/src/components/ui/MiddleEllipsis.tsx`**:
-- Added a lazy module-level `sharedMeasureCtx` (`getMeasureCtx()`)
-reused across all `MiddleEllipsis` instances instead of calling
-`document.createElement('canvas').getContext('2d')` inside every
-`useEffect`. Only live, non-null contexts (`!isContextLost?.()`) are
-cached so a transient failure retries on subsequent mounts.
-- Reset `ctx.font` to `'10px sans-serif'` before assigning the comput
+- **Devices:** per Node row, the average compute over the GPUs that
+reported (on one DCGM compute metric; GPUs on a lesser one are noted as
+not included), with "3 of 4 reporting", and memory used / total. MIG
+profiles, physical GPUs and other vendors' rows are never mixed.
+- **Workloads:** per workload, the same figures from readings attributed
+to that workload's own Pods. A Pod on a shared GPU (time-sliced, MPS,
+HAMi) gets no number of its own, because the GPU's reading includes the
+other tenants; the cell says "Shared GPU".
+- Missing data never shows as 0%. Each gap is named ("No Prometheus",
+"No DCGM", "Not measured" for non-NVIDIA accelerators, "No reading",
+"Not scheduled", "Withheld") with the reason on hover, and partial
+coverage is spelled out ("1 of 4 GPUs", "1 Pod without a reading",
+"n
 
-**File**: `packages/k8s-ui/src/components/ui/MiddleEllipsis.test.tsx` (added, +274/-0)
+**File**: `docs/gpu-telemetry.md` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,274 @@
-+// @vitest-environment jsdom
-+import { act } from 'react'
-+import { createRoot, type Root } from 'react-dom/client'
-+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+@@ -18,6 +18,8 @@ All routes accept an optional `?range=10m|30m|1h|3h|6h|12h|24h|48h|7d|14d` query
+ | `GET /api/prometheus/gpu/nodes/{name}` | `get nodes` | Same per-namespace Pod redaction as cluster scope. |
+ | `GET /api/prometheus/gpu/workloads/{kind}/{namespace}/{name}` | `get <kind>` in `{namespace}` (+ `list pods` in `{namespace}` for controller kinds) | Accepts `Pod`, `Deployment`, `StatefulSet`, `DaemonSet`, `ReplicaSet`, `Job`, `CronJob` (case-insensitive; canonical casing echoed in `target.kind`). Controller kinds resolve current owned Pods (capped at 500): `pods` reports the selected Pod count (including explicit `0`, populated before backend/scope checks), and `podsTotal` is emitted for any positive workload scope total (not only when capped). |
+ 
++The `/gpus` Devices and Workloads columns read `GET /api/gpus/telemetry`, which runs the cluster read under Radar's identity (memoized per connection for 30 seconds) and projects it per caller instead of applying this route's gate; see [gpus.md](gpus.md#api-contract-featurecapabilitiesgpuworkspace).
 +
-+vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
-+
-+class MockResizeObserver {
-+  static instances: MockResizeObserver[] = []
-+  observed = new Set<Element>()
-+  private cb: ResizeObserverCallback
-+
-+  constructor(cb: ResizeObserverCallback) {
-+    this.cb = cb
-+    MockResizeObserver.instances.push(this)
-+  }
-+
-+  observe(el: Element) {
-+    this.observed.add(el)
-+  }
-+
-+  unobserve(el: Element) {
-+    this.observed.delete(el)
-+  }
-+
-+  disconnect() {
-+    this.observed.clear()
-+  }
-+
-+  trigger(target: Element) {
-+    this.cb([{ target } as ResizeObserverEntry], this as unknown as ResizeObserver)
-+  }
-+
-+  triggerBatch(targets: Element[]) {
-+    this.cb(targets.map((target) => ({ target } as ResizeObserverEntry)), this as unknown as ResizeObserver)
-+  }
-+}
-+
-+function makeMockCtx(rejectFont?: (font: string) => boolean) {
-+  let currentFont = '10px sans-serif'
-+  return {
-+    get font() {
-+      return currentFont
-+    },
-+    set font(v: string) {
-+      if (rejectFont?.(v)) return
-+      currentFont = v
-+    },
-+    // Fixed 10px per character so width math is deterministic.
-+    measureText: (s: string) => ({ width: s.length * 10 }) as TextMetrics,
-+  } as unknown as CanvasRenderingContext2D
-+}
-+
-+let root: Root | undefined
-+let host: HTMLDivElement | undefined
-+let origResizeObserver: typeof globalThis.ResizeObserver | undefined
-+let origGetContext: typeof HTMLCanvasElement.prototype.getContext
-+
-+beforeEach(() => {
-+  vi.resetModules()
-+  MockResizeObserver.instances = []
-+  origResizeObserver = globalThis.ResizeObserver
-+  origGetContext = HTMLCanvasElement.prototype.getContext
-+  globalThis.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver
-+})
-+
-+afterEach(() => {
-+  act(() => root?.unmount())
-+  host?.remove()
-+  root = undefined
-+  host = undefined
-+  if (origResizeObserver === undefined) {
-+    delete (globalThis as { ResizeObserver?: unknown }).ResizeObserver
-+  } else {
-+    globalThis.ResizeObserver = origResizeObserver
-+  }
-+  HTMLCanvasElement.prototype.getContext = origGetContext
-+  vi.restoreAllMocks()
-+})
-+
-+describe('MiddleEllipsis shared resources', () => {
-+  it('shares one Canvas2D context and one ResizeObserver across many instances and cleans up on unmount', async () => {
-+    const getContextSpy = vi.fn(() => makeMockCtx())
-+    HTMLCanvasElement.prototype.getContext = getContextSpy as unknown as typeof HTMLCanvasElement.prototype.getContext
-+
-+    const widths = new WeakMap<Element, number>()
-+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
-+      const w = widths.get(this) ?? 60
-+      return { width: w, height: 16, top: 0, left: 0, right: w, bottom: 16, x: 0, y: 0, toJSON: () => ({}) } as DOMRect
-+    })
-+
-+    const { MiddleEllipsis } = await import('./MiddleEllipsis')
-+
-+    host = document.createElement('div')
-+    document.body.appendChild(host)
-+    root = createRoot(host)
-+
-+    act(() => {
-+      root!.render(
-+        <div>
-+          <MiddleEllipsis key="alpha" text="alpha-long-resource-name" />
-+          <MiddleEllipsis key="bravo" text="bravo-long-resource-name" />
-+          <MiddleEllipsis key="charlie" text="charlie-long-resource-name" />
-+        </div>,
-+      )
-+    })
-+
-+    expect(getContextSpy).toHaveBeenCalledTimes(1)
-+    expect(MockResizeObserver.instances).toHaveLength(1)
-+
-+    const observer = MockResizeObserver.instances[0]
-+    const [alphaEl, bravoEl, charlieEl] = [...host.querySelectorAll('div > span')] as HTMLElement[]
-+    expect([alphaEl, bravoEl, charlieEl]).toHaveLength(3)
-+    expect(observer.observed.size).toBe(3)
-+
-+    // Each starts truncated at 60px (6 chars at 10px/char).
-+    expect(alphaEl.lastElementChild?.textContent).toContain('…')
-+
-+    // Unmount the first instance while preserving sibling identities; only the
-+    // unmounted element is unobserved and resizing a surviving sibling still updates it.
-+    act(() => {
-+      root!.render(
-+        <div>
-+          <MiddleEllipsis key="bravo" text="bravo-long-resource-name" />
-+          <MiddleEllipsis key="charlie" text="charlie-long-resource-name" />
-+        </div>,
-+      )
-+    })
-+    expect(observer.observed.has(alphaEl)).toBe(false)
-+    expect(observer.observed.has(bravoEl)).toBe(true)
-+    expect(observer.observed.has(charlieEl)).toBe(true)
-+    expect(observer.observed.size).toBe(2)
-+
-+    const remaining = [...host.querySelectorAll('div > span')] as HTMLElement[]
-+    expect(remaining[0]).toBe(bravoEl)
-+    expect(remaining[1]).toBe(charlieEl)
-+    widths.set(bravoEl, 300)
-+    act(() => observer.trigger(bravoEl))
-+    expect(bravoEl.lastElementChild?.textContent).toBe('bravo-long-resource-name')
-+    expect(charlieEl.lastElementChild?.textContent).toContain('…')
-+  })
-+
-+  it(
+ AI clients read the Node and workload routes through MCP `get_resource` with `include=gpu`: the same handler serves it, so the body under `gpu` (an instant read, no `range`), its states and its gate are the route's own. `get_resource`'s own read gate applies first. MCP adds two things: a target that cannot be using a GPU is answered `no_gpu_requested` without querying (decided from the Pods the read would query, or the Node's GPU signals; the REST routes never return this state), and the device list is bounded with a summary over all devices. See [mcp.md](mcp.md).
+ 
+ ## Response states
 ```
 
-**File**: `packages/k8s-ui/src/components/ui/MiddleEllipsis.tsx` (modified, +56/-11)
+**File**: `docs/gpus.md` (modified, +6/-0)
 ```diff
-@@ -25,6 +25,53 @@ import { useEffect, useRef, useState } from 'react'
+@@ -50,3 +50,9 @@ Operator CRDs alone (`ClusterPolicy`, `NVIDIADriver`, `DeviceConfig`), zero-node
+ - `GET /api/gpus/workspace?view=sidebar` (`GPUWorkspaceSidebarResponse`): minimal discovery-only DTO (`context`, `discovered`) with early positive exit and without issue composition, ownership walks, or telemetry probes.
+ - `GET /api/gpus/devices?class=&q=&limit=&offset=`: bounded (`limit` default 50, max 200; `offset` 0-based), searchable (Node, pool, `sliceName`, product, resource key, sharing, MIG profile), paginated `DeviceRow` list ordered problems first (with DRA `taintedCount` and `sliceName` separate from extended-resource `notAllocatable`, plus `nodeReadOnly` / `sliceReadOnly`), and unfiltered `classes` catalog.
+ - `GET /api/gpus/workloads?namespaces=&class=&q=&limit=&offset=`: bounded, searchable, paginated `GPUWorkloadRow` list (`status: running | pending | degraded`; `nodes` holds a 5-node preview while `nodeCount` reports all distinct bound nodes and `?q=` searches the full node set), plus `visibleTotal`, `selectedNamespaces`, `unresolvedDemand`, and unfiltered `classes` catalog. A row carries the root's `uid`, and `kueueWorkload` (a name in the root's namespace) with its `kueueWorkloadUid` when the root is the controller owner of exactly one unfinished, undeleted Kueue Workload the caller can list.
++- `GET /api/gpus/telemetry?namespaces=` (`FeatureCapabilities.gpuFleetTelemetry`): live **Compute** and **GPU memory** for the Devices and Workloads tabs. One instant cluster DCGM read under Radar's identity, shared by every request on the connection for 30 seconds, then projected per caller:
++  - `nodes`: per Node, measurement unit (`physical_gpu`, `mig_slice`, `mig_compute_instance`, never mixed) and MIG profile, the mean compute over GPUs with a fresh reading of the most preferred DCGM compute metric present (GPUs reporting only a less preferred one are counted in `computeOtherFamilyDevices` and left out, so one mean never blends two metrics), framebuffer used/total summed over GPUs reporting both, how many reported, and `expectedDevices` (the Node's provable physical GPU count, physical GPUs on a Node without MIG only). Empty with `nodesWithheld: true` when the caller cannot list Nodes.
++  - `workloads`: one entry per `/api/gpus/workloads` row ID (with the row's root `uid`) with a scheduled Pod, from the caller's readable GPU Pods within the Namespace Picker. `reading` covers only readings attributed to the workload's own Pods on unshared GPUs (`provenance` is `pod_label_only` when any was matched by Pod name without a UID; a reading recorded for another UID, or a name-matched one taken before the Pod was created, is dropped). `scheduledPods` and `readingPods` say how many of its scheduled GPU Pods have a reading, and `expectedDevices` how many whole NVIDIA GPUs the reading Pods request. A Pod on a shared GPU counts in `sharedPods` and gets no number of its own; `sharedDevices` (the shared GPUs' whole-device readings) is sent only to callers who can list Nodes.
++  - `?view=nodes` (the Devices tab) skips the Pod reads and returns `workloads: []`.
++  - A caller who can list neither Nodes nor Pods in any namespace gets `status: "access_denied"` (HTTP 200) with empty lists, and Radar does not run the read, so they learn nothing about whether GPU metrics exist.
++  - `status`/`reason` are the fleet read's telemetry state (see [gpu-telemetry.md](gpu-telemetry.md#response-states)); the cluster-scope details are not sent and `scope_unprovable` carries a generic reason, since they can name the store's partition labels; `nodes` and `workloads` are empty unless `available`. The UI names each missing state and never shows it as 0%; on a Radar without the flag the two columns are hidden.
+```
+
+**File**: `internal/k8s/capabilities.go` (modified, +4/-1)
+```diff
+@@ -362,8 +362,11 @@ type FeatureCapabilities struct {
+ 	// /api/prometheus/gpu/nodes/{name}/advisory, served only while
+ 	// Capabilities.GPUAdvisory is on.
+ 	GPUAdvisory bool `json:"gpuAdvisory"`
+-	// GET /api/gpus/advisories, served only while Capabilities.GPUAdvisory is on.
++	// GET /api/gpus/advisories.
+ 	GPUAdvisoryFleet bool `json:"gpuAdvisoryFleet"`
++	// GET /api/gpus/telemetry: live Compute and GPU memory for the /gpus
++	// Devices and Workloads tabs.
++	GPUFleetTelemetry bool `json:"gpuFleetTelemetry"`
  
- const ELLIPSIS = '…'
+ 	// Capabilities' impersonation and reasons, error_code radar_ceiling,
+ 	// impersonation_identity_unsupported and impersonation_unavailable, and
+```
+
+**File**: `internal/prometheus/client.go` (modified, +1/-0)
+```diff
+@@ -117,6 +117,7 @@ type Client struct {
+ 	cache            *k8s.ResourceCache
+ 	scans            *RightsizingScanManager
+ 	gpuAdvisoryFleet *gpuAdvisoryFleet
++	gpuFleet         gpuFleetMemo
+ 	unsubscribe      func()
  
-+// Single shared offscreen Canvas 2D context for text measurement.
-+// Creating a new canvas per MiddleEllipsis instance allocates a full
-+// CanvasRenderingContext2D + Blink/WebKit HarfBuzz/PlainText font cache
-+// (~25–30 KiB native heap each — 200+ instances on Home = ~5–6 MiB).
-+// Cache only a live, non-null context so a transient failure (or a jsdom
-+// worker before a test mocks getContext) retries on the next mount.
-+let sharedMeasureCtx: CanvasRenderingContext2D | null = null
-+function getMeasureCtx(): CanvasRenderingContext2D | null {
-+  if (sharedMeasureCtx && !sharedMeasureCtx.isContextLost?.()) {
-+    return sharedMeasureCtx
-+  }
-+  sharedMeasureCtx = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d')
-+  return sharedMeasureCtx
+ 	// K8s clients for discovery
+```
+
+**File**: `internal/prometheus/gpu_fleet.go` (added, +440/-0)
+```diff
+@@ -0,0 +1,440 @@
++package prometheus
++
++import (
++	"cmp"
++	"context"
++	"errors"
++	"fmt"
++	"slices"
++	"strings"
++	"sync"
++	"time"
++
++	"github.com/skyhook-io/radar/internal/k8s"
++	"github.com/skyhook-io/radar/internal/portforward"
++	"github.com/skyhook-io/radar/pkg/accelerators"
++	"golang.org/x/sync/singleflight"
++	corev1 "k8s.io/api/core/v1"
++	"k8s.io/apimachinery/pkg/types"
++)
++
++// GPUMeasurementUnit names what one telemetry device row measures, so
++// physical GPUs, MIG slices and MIG compute instances are never averaged or
++// summed together.
++type GPUMeasurementUnit string
++
++const (
++	GPUMeasurementUnitPhysicalGPU        GPUMeasurementUnit = "physical_gpu"
++	GPUMeasurementUnitMIGSlice           GPUMeasurementUnit = "mig_slice"
++	GPUMeasurementUnitMIGComputeInstance GPUMeasurementUnit = "mig_compute_instance"
++)
++
++func gpuDeviceMeasurementUnit(d GPUDeviceTelemetry) GPUMeasurementUnit {
++	if strings.TrimSpace(d.MIGComputeInstanceID) != "" {
++		return GPUMeasurementUnitMIGComputeInstance
++	}
++	if strings.TrimSpace(d.MIGProfile) != "" || strings.TrimSpace(d.MIGInstanceID) != "" {
++		return GPUMeasurementUnitMIGSlice
++	}
++	return GPUMeasurementUnitPhysicalGPU
 +}
 +
-+// Single shared ResizeObserver across all MiddleEllipsis instances.
-+const resizeCallbacks = new WeakMap<Element, () => void>()
-+let sharedResizeObserver: ResizeObserver | null = null
-+let sharedResizeObserverCtor: typeof ResizeObserver | null = null
-+function observeResize(el: Element, cb: () => void): () => void {
-+  if (typeof ResizeObserver === 'undefined') return () => {}
-+  // Recreate if the global constructor changed (e.g. shared jsdom test workers stubbing ResizeObserver).
-+  if (!sharedResizeObserver || sharedResizeObserverCtor !== ResizeObserver) {
-+    sharedResizeObserverCtor = ResizeObserver
-+    sharedResizeObserver = new ResizeObserver((entries) => {
-+      for (const entry of entries) {
-+        try {
-+          resizeCallbacks.get(entry.target)?.()
-+        } catch (err) {
-+          // Isolate per-instance callback errors so one failing listener
-+          // (e.g. onTruncatedChange) cannot skip sibling resize updates.
-+          if (typeof reportError === 'function') reportError(err)
-+          else console.error(err)
-+        }
-+      }
-+    })
-+  }
-+  const observer = sharedResizeObserver
-+  resizeCallbacks.set(el, cb)
-+  observer.observe(el)
-+  return () => {
-+    resizeCallbacks.delete(el)
-+    // Optional call: several jsdom test stubs implement only observe() and disconnect().
-+    observer.unobserve?.(el)
-+  }
++// GPUReadingSummary rolls up the latest fresh readings of devices of one
++// unit. A device without a fresh reading counts in Devices only, so a mean is
++// never taken over missing data and is absent when no device reported.
++type GPUReadingSummary struct {
++	// Devices counts the devices the read returned.
++	Devices int `json:"devices"`
++	// ComputeDevices counts the devices behind ComputeMeanPercent.
++	ComputeDevices     int      `json:"computeDevices"`
++	ComputeMeanPercent *float64 `json:"computeMeanPercent,omitempty"`
++	// ComputeOtherFamilyDevices counts fresh devices whose compute comes from
++	// a less preferred DCGM metric family than the best one present. They are
++	// left out of ComputeMeanPercent, so a mean never blends two metrics.
++	ComputeOtherFamilyDevices int `json:"computeOtherFamilyDevices,omitempty"`
++	// MemoryDevices counts the devices with both framebuffer used and total,
++	// the ones behind FBUsedBytes and FBTotalBytes.
++	MemoryDevices int    `json:"memoryDevices"`
++	FBUsedBytes   *int64 `json:"fbUsedBytes,omitempty"`
++	FBTotalBytes  *int64 `json:"fbTotalBytes,omitempty"`
 +}
 +
- export interface MiddleEllipsisProps {
-   text: string
-   className?: string
-@@ -51,7 +98,7 @@ export function MiddleEllipsis({ text, className, title, onTruncatedChange }: Mi
-   useEffect(() => {
-     const node = wrapperRef.current
-     if (!node || typeof window === 'undefined') return
--    const ctx = document.createElement('canvas').getContext('2d')
-+    const ctx = getMeasureCtx()
-     if (!ctx) {
-       setDisplay(text)
-       return
-@@ -81,13 +128,13 @@ export function MiddleEllipsis({ text, className, title, onTruncatedChange }: Mi
-       const width = scaleX > 0 ? rawWidth / scaleX : rawWidth
-       const cs = window.getComputedStyle(node)
-       // Include fontStyle in the shorthand so italic faces measure correctly.
--      // If the assignment ever silently fails (malformed family quoting,
--      // exotic computed values), the browser leaves ctx.font at its previous
--      // value — on first call that's the default `10px sans-serif`, which
--      // under-measures and would cause over-truncation. Detect by reading
--      // back: if ctx.font normalised to the default but we didn't ask for
--      // it, bail to full-text render (clipped by overflow:hidden) rather
--      // than render a wrongly-truncated string.
-+      // Reset to the default before assigning on the shared context: if the
-+      // assignment silently fails (malformed family quoting, exotic computed
-+      // values), the browser leaves ctx.font at `10px sans-serif` instead of
-+      // inheriting another element's font. Detect by reading back: if ctx.font
-+      // stayed at the default when we didn't ask for it, bail to full-text
-+      // render (clipped by overflow:hidden) rather than over-truncate.
-+      ctx.font = '10px sans-serif'
-       ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
-       if (ctx.font === '10px sans-serif' && cs.fontSize !== '10px') {
-         setDisplay(text)
-@@ -103,9 +150,7 @@ export function MiddleEllipsis({ text, className, title, onTruncatedChange }: Mi
-     }
++func summarizeGPUReadings(devices []GPUDeviceTelemetry) GPUReadingSummary {
++	var s GPUReadingSummary
++	var computeSum float64
++	var used, total int64
++	best := len(dcgmMetrics)
++	for _, d := range devices {
++		if d.Fresh && d.ComputePercent != nil {
++			best = min(best, computeFamilyRank(d.ComputeMetricFamily))
++		}
++	}
++	for _, d := range devices {
++		s.Devices++
++		if !d.Fresh {
++			continue
++		}
++		if d.ComputePercent != nil {
++			if computeFamilyRank(d.ComputeMetricFamily) == best {
++				s.ComputeDevices++
++				computeSum += *d.ComputePercent
++			} else {
++				s.ComputeOtherFamilyDevices++
++			}
++		}
++		if d.FBUsedBytes != nil && d.FBTotalBytes != nil {
++			s.MemoryDevices++
++			used += *d.FBUsedBytes
++			total += *d.FBTotalBytes
++		}
++	}
++	if s.ComputeDevices > 0 {
++		mean := computeSum / float64(s.ComputeDevices)
++		s.ComputeMeanPercent = &mean
++	}
++	if s.MemoryDevices > 0 {
++		s.FBUsedBytes, s.FBTotalBytes = &used, &total
++	}
++	return s
++}
++
++// computeFamilyRank orders compute families as dcgmMetrics prefers them; an
++// unrecorded family ranks last.
++func computeFamilyRank(f GPUMetricFamily) int {
++	for i, spec := range dcgmMetrics {
++		if spec.kind == dcgmKindCompute && spec.family == f {
++			return i
++		}
++	}
++	return len(dcgmMetrics)
++}
++
++// GPUFleetNodeTelemetry is one Node's readings of one unit, for callers who
++// can list Nodes. It names no Pod.
++type GPUFleetNodeTelemetry struct {
++	Node string             `json:"node"`
++	Unit GPUMeasurementUnit `json:"unit"`
++	// MIGProfile keeps each MIG profile apart, as the Devices tab lists them.
++	MIGProfile string `json:"migProfile,omitempty"`
++	// Sharing is the devices' common sharing mode, or unknown when they differ.
++	Sharing accelerators.SharingMode `json:"sharing"`
++	// ExpectedDevices is the Node's provable physical GPU count, set only for
++	// physical GPUs on a Node without MIG, so a UI can say "3 of 4 reporting".
++	ExpectedDevices *int `json:"expectedDevices,omitempty"`
++	GPUReadingSummary
++}
++
++// GPUFleetNodes projects a fleet read onto the given Nodes, one entry per
++// Node and unit that has readings. Readings of Nodes not in the list are
++// dropped, so the caller's Node list bounds the answer.
++func GPUFleetNodes(resp GPUTelemetryResponse, nodes []*corev1.Node) []GPUFleetNodeTelemetry {
++	out := []GPUFleetNodeTelemetry{}
++	if resp.Status != GPUTelemetryAvailable {
++		return out
++	}
++	byName := make(map[string]*corev1.Node, len(nodes))
++	for _, n := range nodes {
++		if n != nil {
++			byName[n.Name] = n
++		}
++	}
++	type key struct {
++		node, profile string
++		unit          GPUMeasurementUnit
++	}
++	// A partitioned card's parent row can keep a metric its slices lack; it
+
+```
+
+**File**: `internal/prometheus/gpu_fleet_test.go` (added, +290/-0)
+```diff
+@@ -0,0 +1,290 @@
++package prometheus
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"strconv"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	corev1 "k8s.io/api/core/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++)
++
++func fmtPercent(p *float64) string {
++	if p == nil {
++		return "-"
++	}
++	return strconv.FormatFloat(*p, 'f', 1, 64)
++}
++
++func fmtBytes(p *int64) string {
++	if p == nil {
++		return "-"
++	}
++	return strconv.FormatInt(*p, 10)
++}
++
++func fmtInt(p *int) string {
++	if p == nil {
++		return "-"
++	}
++	return strconv.Itoa(*p)
++}
++
++// The fleet read is the cluster read under Radar's identity; its projections
++// over the demo fixture give each case the cell the UI shows.
++func TestGPUFleetProjectionsOverDemoFixture(t *testing.T) {
++	now := time.Now().Truncate(time.Second)
++	st, nodes, pods := loadGPUDemoFixture(t, now)
++	objs := make([]runtime.Object, 0, len(nodes)+len(pods))
++	for _, n := range nodes {
++		objs = append(objs, n)
++	}
++	for _, p := range pods {
++		objs = append(objs, p)
++	}
++	cache := initGPUCache(t, objs...)
++	deps := gpuDeps{q: st.querier(t, now), resolve: singleClusterScopeResolver(), cache: cache}
++	opts := gpuTelemetryOptions{now: now, canReadNode: true, canReadPod: podReadableInCache(cache, nil)}
++	resp, err := collectGPUTelemetry(context.Background(), deps, GPUTarget{Scope: GPUTargetScopeCluster}, opts)
++	if err != nil || resp.Status != GPUTelemetryAvailable {
++		t.Fatalf("fleet read: %v %s", err, resp.Status)
++	}
++	const w = "radar-gpu-metrics-demo-worker"
++	const mib = 1 << 20
++
++	got := map[string]string{}
++	for _, n := range GPUFleetNodes(resp, nodes) {
++		got[n.Node+" "+string(n.Unit)] = fmt.Sprintf("%s %s/%d compute %s over %d fb %s/%s", n.Sharing, fmtInt(n.ExpectedDevices), n.Devices,
++			fmtPercent(n.ComputeMeanPercent), n.ComputeDevices, fmtBytes(n.FBUsedBytes), fmtBytes(n.FBTotalBytes))
++	}
++	want := map[string]string{
++		// GPU 3's reading is stale, so the instant read has 3 of the 4 GPUs.
++		w + " physical_gpu": fmt.Sprintf("exclusive 4/3 compute 41.7 over 3 fb %d/%d", int64(64424509440+17179869184+524288000),
++			int64(64424509440+21096300544+17179869184+68340940800+524288000+84996521984)),
++		w + "2 physical_gpu":         fmt.Sprintf("time_sliced 1/1 compute 57.0 over 1 fb %d/%d", 9216*mib, (9216+13812)*mib),
++		w + "3 mig_compute_instance": fmt.Sprintf("mig -/1 compute 35.0 over 1 fb %d/%d", 2147483648, 2147483648+2952790016),
++		w + "4 physical_gpu":         fmt.Sprintf("hami 1/1 compute 24.0 over 1 fb %d/%d", 4000*mib, (4000+19028)*mib),
++	}
++	for k, v := range want {
++		if got[k] != v {
++			t.Errorf("node %s:\n got  %q\n want %q", k, got[k], v)
++		}
++	}
++	if len(got) != len(want) {
++		t.Errorf("node entries %v, want exactly %d (worker5 has no exporter, so no entry)", got, len(want))
++	}
++
++	// A caller's Node list bounds the node projection.
++	if only := GPUFleetNodes(resp, nodes[:1]); len(only) != 1 || only[0].Node != w {
++		t.Errorf("projection over one Node: %+v", only)
++	}
++
++	view := NewGPUFleetPodView(resp)
++	podCell := func(p *corev1.Pod) string {
++		attributed, shared := view.For(p.Namespace, p.Name, p.UID, p.CreationTimestamp.Time)
++		switch r := SummarizeGPUWorkloadReadings(attributed); {
++		case r != nil:
++			return fmt.Sprintf("%s %s compute %s", r.Unit, r.Provenance, fmtPercent(r.ComputeMeanPercent))
++		case len(shared) > 0:
++			d := SummarizeGPUDevices(shared)
++			return fmt.Sprintf("shared device compute %s", fmtPercent(d.ComputeMeanPercent))
++		}
++		return "none"
++	}
++	wantPods := map[string]string{
++		"train-uid":   "physical_gpu uid_verified compute 83.0",
++		"infer-name":  "physical_gpu pod_label_only compute 42.0",
++		"idle-zero":   "physical_gpu pod_label_only compute 0.0", // measured 0%, not missing
++		"ts-a":        "shared device compute 57.0",
++		"ts-b":        "shared device compute 57.0",
++		"mig-slice":   "mig_compute_instance pod_label_only compute 35.0",
++		"hami-vgpu":   "shared device compute 24.0",
++		"no-exporter": "none",
++	}
++	for _, p := range pods {
++		if g := podCell(p); g != wantPods[p.Name] {
++			t.Errorf("pod %s: got %q, want %q", p.Name, g, wantPods[p.Name])
++		}
++	}
++
++	// A recreated Pod of the same name does not inherit its predecessor's reading.
++	for _, p := range pods {
++		if p.Name == "train-uid" {
++			if attributed, _ := view.For(p.Namespace, p.Name, "uid-other", p.CreationTimestamp.Time); len(attributed) != 0 {
++				t.Errorf("a different UID must not match train-uid's reading: %+v", attributed)
++			}
++		}
++		// Without a UID, a reading taken before the Pod existed is a predecessor's.
++		if p.Name == "infer-name" {
++			if attributed, _ := view.For(p.Namespace, p.Name, p.UID, now.Add(time.Minute)); len(attributed) != 0 {
++				t.Errorf("a name-matched reading older than the Pod must not match: %+v", attributed)
++			}
++		}
++	}
++
++	// An unavailable read projects to nothing, never to zeros.
++	empty := GPUTelemetryResponse{Status: GPUTelemetryNoDCGMSeries, Devices: resp.Devices}
++	if n := GPUFleetNodes(empty, nodes); len(
+```
+
+**File**: `internal/server/gpus_telemetry.go` (added, +248/-0)
+```diff
+@@ -0,0 +1,248 @@
++package server
++
++import (
++	"context"
++	"errors"
++	"net/http"
++	"slices"
++	"sort"
++
++	corev1 "k8s.io/api/core/v1"
++
++	"github.com/skyhook-io/radar/internal/connectionruntime"
++	"github.com/skyhook-io/radar/internal/gpus"
++	prometheuspkg "github.com/skyhook-io/radar/internal/prometheus"
++	"github.com/skyhook-io/radar/pkg/accelerators"
++	"k8s.io/apimachinery/pkg/types"
++)
++
++// GPUWorkloadTelemetry is the live GPU reading of one /gpus/workloads row,
++// joined by ID. Every row with a scheduled Pod has an entry while the fleet
++// read is available; an entry with neither a reading nor shared Pods means
++// DCGM attributes no GPU reading to its Pods.
++type GPUWorkloadTelemetry struct {
++	ID string `json:"id"`
++	// UID is the root's, as on the row, so a UI can refuse to join a reading
++	// to a same-name replacement.
++	UID types.UID `json:"uid,omitempty"`
++	// Reading covers only readings attributed to the workload's own Pods on
++	// GPUs they do not share.
++	Reading *prometheuspkg.GPUWorkloadReading `json:"reading,omitempty"`
++	// SharedPods counts the workload's Pods on a shared GPU without a reading
++	// of their own: a shared GPU's reading is every tenant's activity.
++	SharedPods int `json:"sharedPods,omitempty"`
++	// SharedDevices summarizes those shared GPUs' device readings, for callers
++	// who can list Nodes, as the Devices tab shows them.
++	SharedDevices *prometheuspkg.GPUReadingSummary `json:"sharedDevices,omitempty"`
++	// ScheduledPods counts the workload's scheduled GPU Pods; those neither in
++	// ReadingPods nor SharedPods have no reading at all.
++	ScheduledPods int `json:"scheduledPods"`
++	ReadingPods   int `json:"readingPods"`
++	// ExpectedDevices is the whole NVIDIA GPUs the reading Pods request, so a
++	// Pod reporting one of its four GPUs reads as partial; absent when unknown.
++	ExpectedDevices int `json:"expectedDevices,omitempty"`
++}
++
++// GPUFleetTelemetryResponse is GET /api/gpus/telemetry.
++type GPUFleetTelemetryResponse struct {
++	// Status is the fleet read's telemetry state; nodes and workloads are
++	// empty unless it is "available", and missing data never reads as 0%.
++	Status      prometheuspkg.GPUTelemetryState `json:"status"`
++	Reason      string                          `json:"reason,omitempty"`
++	EvaluatedAt int64                           `json:"evaluatedAt"`
++	// NodesWithheld is true when the caller cannot list Nodes: nodes is empty
++	// and shared GPUs carry no device reading.
++	NodesWithheld      bool                                  `json:"nodesWithheld,omitempty"`
++	Nodes              []prometheuspkg.GPUFleetNodeTelemetry `json:"nodes"`
++	Workloads          []GPUWorkloadTelemetry                `json:"workloads"`
++	SelectedNamespaces []string                              `json:"selectedNamespaces"`
++}
++
++// gpuFleetTelemetryRead is the memoized fleet read; tests replace it.
++var gpuFleetTelemetryRead = func(ctx context.Context) (prometheuspkg.GPUTelemetryResponse, error) {
++	client, err := connectionruntime.Capture(ctx).MetricsClient()
++	if errors.Is(err, prometheuspkg.ErrPrometheusUnavailable) {
++		return prometheuspkg.GPUTelemetryResponse{Status: prometheuspkg.GPUTelemetryPrometheusUnavailable, Reason: err.Error()}, nil
++	}
++	if err != nil {
++		return prometheuspkg.GPUTelemetryResponse{}, err
++	}
++	return client.GPUFleetTelemetry(ctx)
++}
++
++// handleGPUsTelemetry serves GET /api/gpus/telemetry?namespaces=: live
++// Compute and GPU memory for the Devices and Workloads tabs, from one instant
++// cluster read under Radar's identity (memoized per connection) projected
++// for the caller. Nodes appear only for callers who can list Nodes; a caller
++// who can list neither Nodes nor Pods in any namespace gets access_denied
++// without the read. Workloads
++// come from the caller's /gpus Pods within the Namespace Picker, grouped by
++// the same roots as /api/gpus/workloads; a Pod on a shared GPU gets no
++// number of its own.
++func (s *Server) handleGPUsTelemetry(w http.ResponseWriter, r *http.Request) {
++	if !s.requireConnected(w) {
++		return
++	}
++	snap, ok := captureGPUClusterSnapshot(r)
++	if !ok {
++		s.writeError(w, http.StatusServiceUnavailable, "Resource cache not available")
++		return
++	}
++	selected, refused := clampViewNamespaces(parseNamespaces(r.URL.Query()), snap.forcedNamespace)
++	if refused {
++		s.writeError(w, http.StatusForbidden, "namespace is outside Radar's namespace scope")
++		return
++	}
++	nodesOnly := r.URL.Query().Get("view") == "nodes"
++	snap.nodes, snap.nodesState, _ = s.readGPUNodes(r, snap.cache)
++	if snap.nodesState == gpus.SourceDenied {
++		// A caller denied Node list gets nothing from view=nodes; for workloads,
++		// not even whether GPU metrics exist is told to a caller who could see
++		// none of them.
++		anyPods := false
++		if !nodesOnly {
++			_, _, _, anyPods = s.listScopeWithCandidates(r, snap.clusterScope, "", "pods", gpuKnownNamespaces(snap.cache))
++		}
++		if nodesOnly || !anyPods {
++			reason := "Live GPU readings need per
+```
+
+**File**: `internal/server/gpus_telemetry_test.go` (added, +289/-0)
+```diff
+@@ -0,0 +1,289 @@
++package server
++
++import (
++	"context"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++
++	appsv1 "k8s.io/api/apps/v1"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++
++	"github.com/skyhook-io/radar/internal/auth"
++	prometheuspkg "github.com/skyhook-io/radar/internal/prometheus"
++	"github.com/skyhook-io/radar/pkg/accelerators"
++)
++
++func stubGPUFleetRead(t *testing.T, resp prometheuspkg.GPUTelemetryResponse) {
++	t.Helper()
++	prev := gpuFleetTelemetryRead
++	gpuFleetTelemetryRead = func(context.Context) (prometheuspkg.GPUTelemetryResponse, error) { return resp, nil }
++	t.Cleanup(func() { gpuFleetTelemetryRead = prev })
++}
++
++// seedGPUTelemetryCluster: a Deployment's Pod and a bare notebook Pod on an
++// exclusive two-GPU Node, two Pods from different namespaces on a
++// time-sliced GPU, and the fleet read Radar would see for them.
++func seedGPUTelemetryCluster(t *testing.T) prometheuspkg.GPUTelemetryResponse {
++	t.Helper()
++	controller := true
++	deploy := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Namespace: "ml", Name: "trainer", UID: "uid-deploy-trainer"}}
++	rs := &appsv1.ReplicaSet{ObjectMeta: metav1.ObjectMeta{
++		Namespace: "ml", Name: "trainer-abc", UID: "uid-rs-trainer",
++		OwnerReferences: []metav1.OwnerReference{{APIVersion: "apps/v1", Kind: "Deployment", Name: "trainer", UID: "uid-deploy-trainer", Controller: &controller}},
++	}}
++	rsOwner := &metav1.OwnerReference{APIVersion: "apps/v1", Kind: "ReplicaSet", Name: "trainer-abc", UID: "uid-rs-trainer", Controller: &controller}
++	exclusive := gpuTestNode("gpu-1", map[string]string{
++		"nvidia.com/gpu.product": "NVIDIA-L4", "nvidia.com/gpu.count": "2", "nvidia.com/gpu.replicas": "1",
++	}, map[string]string{"nvidia.com/gpu": "2"}, true)
++	exclusive.Status.Capacity = exclusive.Status.Allocatable
++	shared := gpuTestNode("gpu-ts", map[string]string{
++		"nvidia.com/gpu.product": "NVIDIA-A10G-SHARED", "nvidia.com/gpu.count": "1", "nvidia.com/gpu.replicas": "4",
++		"nvidia.com/gpu.sharing-strategy": "time-slicing",
++	}, map[string]string{"nvidia.com/gpu": "4"}, true)
++	shared.Status.Capacity = shared.Status.Allocatable
++	gpu := map[string]string{"nvidia.com/gpu": "1"}
++	objs := []runtime.Object{
++		exclusive, shared, deploy, rs,
++		&corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: "ml"}},
++		&corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: "research"}},
++		gpuTestPod("ml", "trainer-abc-0", "gpu-1", corev1.PodRunning, gpu, rsOwner),
++		gpuTestPod("research", "notebook-0", "gpu-1", corev1.PodRunning, gpu, nil),
++		gpuTestPod("ml", "ts-a", "gpu-ts", corev1.PodRunning, gpu, nil),
++		gpuTestPod("research", "ts-b", "gpu-ts", corev1.PodRunning, gpu, nil),
++		gpuTestPod("ml", "waiting", "", corev1.PodPending, gpu, nil),
++	}
++	seedGPUsTestCluster(t, objs, nil)
++
++	pct := func(v float64) *float64 { return &v }
++	b := func(v int64) *int64 { return &v }
++	return prometheuspkg.GPUTelemetryResponse{
++		Status: prometheuspkg.GPUTelemetryAvailable,
++		Devices: []prometheuspkg.GPUDeviceTelemetry{
++			{
++				Node: "gpu-1", GPU: "0", UUID: "GPU-0", Sharing: accelerators.SharingExclusive, Fresh: true,
++				ReadingScope: prometheuspkg.GPUReadingScopePod, Provenance: prometheuspkg.GPUProvenanceUIDVerified,
++				Pod:            &prometheuspkg.GPUPodRef{Namespace: "ml", Name: "trainer-abc-0", UID: "uid-ml-trainer-abc-0"},
++				ComputePercent: pct(80), FBUsedBytes: b(30), FBTotalBytes: b(100),
++			},
++			{
++				Node: "gpu-1", GPU: "1", UUID: "GPU-1", Sharing: accelerators.SharingExclusive, Fresh: true,
++				ReadingScope: prometheuspkg.GPUReadingScopePod, Provenance: prometheuspkg.GPUProvenancePodLabelOnly,
++				Pod:            &prometheuspkg.GPUPodRef{Namespace: "research", Name: "notebook-0"},
++				ComputePercent: pct(10), FBUsedBytes: b(10), FBTotalBytes: b(100),
++			},
++			{
++				Node: "gpu-ts", GPU: "0", UUID: "GPU-TS", Sharing: accelerators.SharingTimeSliced, Fresh: true,
++				ReadingScope: prometheuspkg.GPUReadingScopeDevice, Provenance: prometheuspkg.GPUProvenanceDeviceOnly,
++				CoResidentPods: []prometheuspkg.GPUPodRef{
++					{Namespace: "ml", Name: "ts-a", UID: "uid-ml-ts-a"},
++					{Namespace: "research", Name: "ts-b", UID: "uid-research-ts-b"},
++				},
++				ComputePercent: pct(50), FBUsedBytes: b(40), FBTotalBytes: b(200),
++			},
++		},
++	}
++}
++
++func telemetryByID(resp GPUFleetTelemetryResponse) map[string]GPUWorkloadTelemetry {
++	out := map[string]GPUWorkloadTelemetry{}
++	for _, w := range resp.Workloads {
++		out[w.ID] = w
++	}
++	return out
++}
++
++func TestGPUsTelemetryProjectsPerWorkloadAndNode(t *testing.T) {
++	stubGPUFleetRead(t, seedGPUTelemetryCluster(t))
++	s := newTestServer(t)
++
++	resp := getGPUsJSON[GPUFleetTelemetryResponse](t, s.handleGPUsTelemetry, httptest.NewRequest(http.MethodGet, "/api/gpus/telemetry", nil))
++	if resp.Status != prometheuspkg.GPUTelemetryAvailable || resp.NodesWithheld || len(resp.Nodes) != 2 {
++		t.Fatalf("status %s withheld %v node
+```
+
+---
+
+### Incident Patch 2: `75da459b` (2026-12-18)
+**Commit Message**: fix(cnpg): clear the copy button's Copied timer on unmount (#3349)
+
+## Description
+
+The CloudNativePG connect section's copy buttons start a 2-second timer
+that turns "Copied" back into the copy icon, and never cancel it when
+the section unmounts. When the test worker shuts down inside those 2
+seconds, the timer fires into a torn-down jsdom environment ("window is
+not defined"), and the k8s-ui job fails without any failing test.
+
+The button now clears its timer on unmount, and a repeat click restarts
+the 2 seconds instead of stacking another timer, the same pattern
+`HostLinkActions` uses. No visible change for users.
+
+## Testing
+
+- The existing connect-section test now checks that no timer is pending
+after unmount. It failed before the fix (7 pending, one per copy click)
+and passes after.
+- k8s-ui suite: 521 files, 8,702 tests, no unhandled errors. `make tsc`
+clean.
+
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGConnectSection.test.tsx` (modified, +17/-0)
+```diff
+@@ -9,6 +9,7 @@ const cluster = { metadata: { name: 'orders', namespace: 'radar-cnpg-prod' }, sp
+ ;(globalThis as any).IS_REACT_ACT_ENVIRONMENT = true
  
-     recompute()
--    const observer = new ResizeObserver(recompute)
--    observer.observe(node)
--    return () => observer.disconnect()
-+    return observeResize(node, recompute)
-   }, [text, onTruncatedChange])
+ it('pairs a namespace-qualified port-forward with matching loopback templates and copies each', async () => {
++  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+   const writeText = vi.fn().mockResolvedValue(undefined)
+   Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+   const host = document.createElement('div'); const root = createRoot(host)
+@@ -36,6 +37,22 @@ it('pairs a namespace-qualified port-forward with matching loopback templates an
+     ['connection string', 'postgresql://app:<password>@orders-rw.radar-cnpg-prod.svc:5432/appdb'],
+   ])
+   act(() => root.unmount())
++  expect(vi.getTimerCount()).toBe(0)
++  vi.useRealTimers()
++})
++
++it('arms no Copied timer when the copy finishes after the section unmounts', async () => {
++  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
++  let finish!: () => void
++  const writeText = vi.fn(() => new Promise<void>((resolve) => { finish = resolve }))
++  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
++  const host = document.createElement('div'); const root = createRoot(host)
++  act(() => root.render(<CNPGConnectSection cluster={cluster} />))
++  act(() => host.querySelector<HTMLButtonElement>('[aria-label="Copy password command"]')!.click())
++  act(() => root.unmount())
++  await act(async () => finish())
++  expect(vi.getTimerCount()).toBe(0)
++  vi.useRealTimers()
+ })
  
+ it('uses one three-column grid with every explanation under its own host', () => {
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGConnectSection.tsx` (modified, +7/-4)
+```diff
+@@ -1,5 +1,5 @@
+ import type { CNPGClusterHA } from './ha'
+-import { useState, type ReactNode } from 'react'
++import { useEffect, useState, type ReactNode } from 'react'
+ import { Check, Copy } from 'lucide-react'
+ import { Tooltip } from '../ui/Tooltip'
+ import { CNPG_GROUP } from '../resources/resource-utils-cnpg'
+@@ -11,11 +11,14 @@ import { copyText } from '../../utils/clipboard'
+ 
+ function CopyButton({ text, label }: { text: string; label: string }) {
+   const [copied, setCopied] = useState(false)
++  useEffect(() => {
++    if (!copied) return
++    const timer = setTimeout(() => setCopied(false), 2000)
++    return () => clearTimeout(timer)
++  }, [copied])
+   const copy = () => {
+     void copyText(text).then((ok) => {
+-      if (!ok) return
+-      setCopied(true)
+-      setTimeout(() => setCopied(false), 2000)
++      if (ok) setCopied(true)
+     })
+   }
    return (
 ```
 
 ---
 
-### Incident Patch 2: `58e48b51` (2026-12-17)
-**Commit Message**: fix(gitops): read Flux Operator objects' and suspended notifications' health in the tree (#3288)
-
-## Description
-
-The GitOps tree reads a nested object's own verdict for Argo CD
-Applications, Flux reconcilers, sources and ArtifactGenerators. Two Flux
-families were left out and read as Unknown:
-
-- **Flux Operator reconcilers**: ResourceSet, ResourceSetInputProvider
-and FluxInstance now report `FluxStatus` from their conditions (Healthy
-/ Degraded / Progressing / Unknown before the first reconcile), and
-`fluxcd.controlplane.io/reconcile: disabled` reads as Suspended,
-matching their drawers. FluxReport stays without health (it is a summary
-the operator writes, not a reconciler).
-- **Alert, Provider**: no status since notification v1beta3, so
-`spec.suspend: true` is the only state they have; it now reads
-Suspended. One that isn't suspended still has no health (see the
-question in #3287).
-
-`docs/gitops.md` (Per-resource health) gains a paragraph on how Flux
-nodes get their health.
-
-Screenshots: kind with Flux and flux-operator CRDs (controllers stopped,
-statuses set by hand), a Kustomization whose inventory holds a Ready
-ResourceSet and ResourceSetInputProvider, a suspended Alert, anoth
-
-**File**: `docs/gitops.md` (modified, +2/-0)
-```diff
-@@ -127,6 +127,8 @@ Two things follow from that. A resource Argo has no health check for (so Argo ig
- 
- To see Argo's per-resource verdicts instead of Radar's read, connect Radar to your Argo CD server in Settings (the notice links there), or set `controller.resource.health.persist: "true"` in `argocd-cmd-params-cm` and restart the application controller. Radar switches to Argo's values automatically either way.
- 
-+Flux records no health per object in its inventory. A managed object that is itself a Flux reconciler reports its own verdict from its conditions, as on its own page: a Kustomization, HelmRelease, source, ArtifactGenerator, or a Flux Operator ResourceSet, ResourceSetInputProvider or FluxInstance. A Flux Operator object with `fluxcd.controlplane.io/reconcile: disabled` reads as Suspended. Alerts and Providers have had no status since notification v1beta3, so they show a health only when `spec.suspend` is set (Suspended); otherwise they have none.
-+
- ## Lifecycle awareness
- 
- When a GitOps resource is being deleted (`metadata.deletionTimestamp` set), its Sync and Health values are leftovers from the last reconcile *before* deletion was triggered. Showing them as if they're current produces contradictory state ("Syncing · Progressing · Terminating") that misleads operators into trying to fix routine sync problems on a resource the cluster is actively tearing down.
-```
-
-**File**: `pkg/gitops/tree/graph.go` (modified, +13/-1)
-```diff
-@@ -396,7 +396,8 @@ func Summarize(nodes []Node) Summary {
- 
- // ownHealth is a nested GitOps object's own controller verdict: an Argo CD
- // Application's status.health, or a Flux reconciler's, source's or artifact
--// generator's conditions and pause. Empty for anything else.
-+// generator's conditions and pause, a Flux Operator reconciler's conditions and
-+// reconcile annotation, or a suspended notification object. Empty for anything else.
- func ownHealth(obj *unstructured.Unstructured) string {
- 	if obj == nil {
- 		return ""
-@@ -414,6 +415,17 @@ func ownHealth(obj *unstructured.Unstructured) string {
- 			return "Suspended"
- 		}
- 		return gitops.FluxStatus(obj).Health
-+	case "fluxcd.controlplane.io/ResourceSet", "fluxcd.controlplane.io/ResourceSetInputProvider",
-+		"fluxcd.controlplane.io/FluxInstance":
-+		if obj.GetAnnotations()["fluxcd.controlplane.io/reconcile"] == "disabled" {
-+			return "Suspended"
-+		}
-+		return gitops.FluxStatus(obj).Health
-+	case "notification.toolkit.fluxcd.io/Alert", "notification.toolkit.fluxcd.io/Provider":
-+		// No status since v1beta3, so suspension is the only state they have.
-+		if suspended, _, _ := unstructured.NestedBool(obj.Object, "spec", "suspend"); suspended {
-+			return "Suspended"
-+		}
- 	}
- 	return ""
- }
-```
-
-**File**: `pkg/gitops/tree/graph_ownhealth_test.go` (modified, +54/-0)
-```diff
-@@ -19,3 +19,57 @@ func TestOwnHealthReadsAPausedArtifactGenerator(t *testing.T) {
- 		t.Errorf("ownHealth(Deployment) = %q, want empty", got)
- 	}
- }
-+
-+func fluxOperatorObject(kind string, annotations map[string]any, conditions ...map[string]any) *unstructured.Unstructured {
-+	conds := make([]any, len(conditions))
-+	for i, c := range conditions {
-+		conds[i] = c
-+	}
-+	return &unstructured.Unstructured{Object: map[string]any{
-+		"apiVersion": "fluxcd.controlplane.io/v1", "kind": kind,
-+		"metadata": map[string]any{"name": "wrappers", "namespace": "flux-system", "generation": int64(2), "annotations": annotations},
-+		"status":   map[string]any{"conditions": conds},
-+	}}
-+}
-+
-+func TestOwnHealthReadsFluxOperatorKinds(t *testing.T) {
-+	ready := map[string]any{"type": "Ready", "status": "True", "reason": "ReconciliationSucceeded", "observedGeneration": int64(2)}
-+	failed := map[string]any{"type": "Ready", "status": "False", "reason": "BuildFailed", "observedGeneration": int64(2)}
-+	stalled := map[string]any{"type": "Stalled", "status": "True", "reason": "BuildFailed"}
-+	cases := []struct {
-+		name string
-+		obj  *unstructured.Unstructured
-+		want string
-+	}{
-+		{"ResourceSet ready", fluxOperatorObject("ResourceSet", nil, ready), "Healthy"},
-+		{"ResourceSetInputProvider failed", fluxOperatorObject("ResourceSetInputProvider", nil, failed), "Degraded"},
-+		{"FluxInstance stalled", fluxOperatorObject("FluxInstance", nil, stalled), "Degraded"},
-+		{"ResourceSet reconcile disabled", fluxOperatorObject("ResourceSet", map[string]any{"fluxcd.controlplane.io/reconcile": "disabled"}, ready), "Suspended"},
-+		{"ResourceSet before its first reconcile", fluxOperatorObject("ResourceSet", nil), "Unknown"},
-+		// FluxReport is a read-only summary the operator writes, not a reconciler.
-+		{"FluxReport", fluxOperatorObject("FluxReport", nil, ready), ""},
-+	}
-+	for _, tc := range cases {
-+		if got := ownHealth(tc.obj); got != tc.want {
-+			t.Errorf("%s: ownHealth = %q, want %q", tc.name, got, tc.want)
-+		}
-+	}
-+}
-+
-+func TestOwnHealthReadsASuspendedNotification(t *testing.T) {
-+	for _, kind := range []string{"Alert", "Provider"} {
-+		obj := &unstructured.Unstructured{Object: map[string]any{
-+			"apiVersion": "notification.toolkit.fluxcd.io/v1beta3", "kind": kind,
-+			"metadata": map[string]any{"name": "github-status", "namespace": "flux-system"},
-+			"spec":     map[string]any{"suspend": true},
-+		}}
-+		if got := ownHealth(obj); got != "Suspended" {
-+			t.Errorf("suspended %s: ownHealth = %q, want Suspended", kind, got)
-+		}
-+		// Notification objects carry no status since v1beta3: nothing to report.
-+		unstructured.RemoveNestedField(obj.Object, "spec", "suspend")
-+		if got := ownHealth(obj); got != "" {
-+			t.Errorf("%s: ownHealth = %q, want empty", kind, got)
-+		}
-+	}
-+}
-```
-
----
-
-### Incident Patch 3: `8d87d0d0` (2026-12-17)
-**Commit Message**: perf(ui): lazy-load resourceHosts kind lists and detail panels out of ResourcesView (#3337)
+### Incident Patch 3: `652be441` (2026-12-18)
+**Commit Message**: fix(portforward): prefer remote local ports and apply edits on blur (#3248)
 
 ## Summary
 
-Decouples `ResourcesView` from the static `resourceHosts` registry so
-opening standard resource tables (Pods, Deployments, Services, etc.) no
-longer eagerly fetches and parses ~2.3 MB of CRD detail renderers and
-custom kind-list views (`resourceHosts`, `AgentSandboxTables`,
-`JobSetAdmission`, `WorkloadView`, `ResourceDetailDrawer`).
+Fixes #3236.
 
-### Changes
-- **Single authoritative lazy kind-list registry
-(`web/src/integrations/resourceHostMeta.ts`)**:
-- Consolidates all 12 custom kind-list registrations (CNPG, Velero,
-Substrate, Agent Sandbox, kagent) with duplicate-kind collision checks
-and `lazyNamed` + `Suspense` rendering (`renderResourceKindList`,
-`resourceKindListMode`, `resourceKindListTitle`,
-`resourceKindListNamespaceFilterTooltip`, `useResourceHostFeatures`).
-- Removes the redundant `kindLists` registrations from `ResourceHost`
-and the 5 integration host files and removes the duplicate helper
-functions from `resourceHosts.tsx`.
-- Updates `web/src/components/resources/ResourcesView.tsx` to import
-`renderResourceKindList`, `resourceKindListMode`, and
-`useResourceHostFeatures` from 
+Starting a local forward without a local port always picked a random
+ephemeral port, and the inline port editor applied only on Enter. Tab or
+a click elsewhere silently discarded the typed value.
 
-**File**: `web/src/App.tsx` (modified, +19/-2)
+- When `localPort` is omitted, try the requested remote port on the
+selected listen address first, matching `kubectl port-forward`. A
+service request keeps the picked service port as the preferred local
+port before its target port is resolved. If the local port is busy or
+cannot be bound, fall back to an ephemeral port as before.
+- Add an explicit inline `LocalPortEditor` with Enter, check/cancel
+buttons, and apply-on-blur. Moving focus to another control keeps the
+edit open with its value, so copy, network-toggle, and stop actions
+cannot race a DELETE+POST port restart. Invalid input reports an error
+and never replaces the running forward.
+- Add tests for the preferred/busy/empty remote port cases and for
+keyboard, blur, and button behavior in the editor.
+
+## Testing
+
+- `go test ./internal/server -count=1` (213s)
+- `go test ./internal/server -run TestFindLocalPort -count=1 -v`
+- `go vet
+
+**File**: `internal/server/portforward.go` (modified, +70/-13)
 ```diff
-@@ -99,7 +99,14 @@ const AuditView = lazyNamed(() => import('./components/audit/AuditView'), 'Audit
- const IssuesPane = lazyNamed(() => import('./components/issues/IssuesPane'), 'IssuesPane')
- const WorkloadViewRoute = lazyNamed(() => import('./components/workload/WorkloadView'), 'WorkloadViewRoute')
- const CompareViewRoute = lazyNamed(() => import('./components/compare/CompareViewRoute'), 'CompareViewRoute')
--const ResourceDetailDrawer = lazyNamed(() => import('./components/resources/ResourceDetailDrawer'), 'ResourceDetailDrawer')
-+let resourceDetailDrawerPromise: Promise<typeof import('./components/resources/ResourceDetailDrawer')> | null = null
-+function loadResourceDetailDrawer() {
-+  return (resourceDetailDrawerPromise ??= import('./components/resources/ResourceDetailDrawer').catch((err) => {
-+    resourceDetailDrawerPromise = null
-+    throw err
-+  }))
-+}
-+const ResourceDetailDrawer = lazyNamed(loadResourceDetailDrawer, 'ResourceDetailDrawer')
- const HelmReleaseDrawer = lazyNamed(() => import('./components/helm/HelmReleaseDrawer'), 'HelmReleaseDrawer')
- const DiagnoseSurface = lazyNamed(() => import('./components/diagnose/DiagnoseSurface'), 'DiagnoseSurface')
- const BottomDock = lazyNamed(() => import('./components/dock/BottomDock'), 'BottomDock')
-@@ -2374,7 +2381,17 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
-       {/* inert while a fullscreen detail overlay covers the views — keeps the
-           retained background list out of the focus order + a11y tree (the visual
-           cover already blocks pointer events). */}
--      {(contentReady || shellDuringSync) && <div className={phoneScroll ? 'flex-1 flex overflow-x-auto overflow-y-hidden' : 'flex-1 flex overflow-hidden'} inert={expandedView}>
-+      {(contentReady || shellDuringSync) && <div
-+        className={phoneScroll ? 'flex-1 flex overflow-x-auto overflow-y-hidden' : 'flex-1 flex overflow-hidden'}
-+        inert={expandedView}
-+        onPointerDownCapture={(e) => {
-+          if (resourceDetailDrawerPromise || mainView !== 'resources') return
-+          if (e.pointerType === 'touch' || e.button !== 0) return
-+          if (!(e.target instanceof Element)) return
-+          if (!e.target.closest('tbody tr') || e.target.closest('button, a, input, [role="checkbox"]')) return
-+          void loadResourceDetailDrawer().catch(() => {})
-+        }}
-+      >
-         {/* A view without a phone layout keeps its desktop width on a phone and
-             scrolls sideways; `contents` leaves every other layout untouched. */}
-         <div className={phoneScroll ? 'flex flex-1 min-h-0 min-w-[800px]' : 'contents'}>
-```
-
-**File**: `web/src/components/agentsandbox/host.test.ts` (modified, +4/-2)
-```diff
-@@ -1,20 +1,22 @@
- import { describe, expect, it } from 'vitest'
- import { composeResourceHosts } from '../../integrations/resourceHost'
- import { resourceHosts } from '../../integrations/resourceHosts'
-+import { resourceHostMetaList } from '../../integrations/resourceHostMeta'
- import { agentSandboxResourceHost } from './host'
- import { agentSandboxWorkspaceRoute } from './workspaceRoute'
- 
- describe('Agent Sandbox registration', () => {
-   it('owns the three kind lists without colliding with another host', () => {
-     expect(resourceHosts).toContain(agentSandboxResourceHost)
-     expect(() => composeResourceHosts(resourceHosts)).not.toThrow()
--    expect(agentSandboxResourceHost.kindLists?.map((l) => `${l.kind.group}/${l.kind.name}`)).toEqual([
-+    const sandboxMeta = resourceHostMetaList.find((h) => h.id === 'agent-sandbox')
-+    expect(sandboxMeta?.kindLists?.map((l) => `${l.kind.group}/${l.kind.name}`)).toEqual([
-       'agents.x-k8s.io/sandboxes',
-       'extensions.agents.x-k8s.io/sandboxclaims',
-       'extensions.agents.x-k8s.io/sandboxwarmpools',
-     ])
-     // Read from the generic lists every Radar serves: no capability decides them.
--    for (const list of agentSandboxResourceHost.kindLists ?? []) expect(list.mode('unsupported', false)).toBe('view')
-+    for (const list of sandboxMeta?.kindLists ?? []) expect(list.mode('unsupported', false)).toBe('view')
-   })
- 
-   it('applies the namespace filter and owns only its own path', () => {
-```
-
-**File**: `web/src/components/agentsandbox/host.tsx` (modified, +37/-23)
-```diff
-@@ -1,15 +1,18 @@
-+import { Suspense } from 'react'
- import { Link, useLocation } from 'react-router-dom'
-+import { PaneLoader } from '@skyhook-io/k8s-ui'
- import type { DetailSlots, HostResource, ResourceHost } from '../../integrations/resourceHost'
-+import { lazyNamed } from '../../utils/lazyNamed'
- import type { SelectedResource } from '../../types'
- import { kindToPluralWithGroup, withCrossViewParams } from '../../utils/navigation'
- import { DrawerTrailBack } from '../workspace/DrawerTrailBack'
--import { AgentSandboxDrawerActions, AgentSandboxStatusBadge, AgentSandboxSummary, type AgentSandboxSummaryKind } from './AgentSandboxSummary'
--import { SandboxClaimsKindList, SandboxWarmPoolsKindList, SandboxesKindList } from './AgentSandboxKindLists'
-+import type { AgentSandboxSummaryKind } from './AgentSandboxSummary'
- import { AGENT_SANDBOX_OVERVIEW, SANDBOX_CLAIM_KIND, SANDBOX_KIND, SANDBOX_TEMPLATE_KIND, SANDBOX_WARM_POOL_KIND, SANDBOXES_PATH, SANDBOX_CLAIMS_PATH, SANDBOX_WARM_POOLS_PATH, ownsAgentSandboxPath } from './routes'
- 
--// Read client-side from the generic list endpoint every Radar serves, so no
--// capability gates them.
--const always = () => 'view' as const
-+const loadAgentSandboxSummary = () => import('./AgentSandboxSummary')
-+const LazyAgentSandboxSummary = lazyNamed(loadAgentSandboxSummary, 'AgentSandboxSummary')
-+const LazyAgentSandboxStatusBadge = lazyNamed(loadAgentSandboxSummary, 'AgentSandboxStatusBadge')
-+const LazyAgentSandboxDrawerActions = lazyNamed(loadAgentSandboxSummary, 'AgentSandboxDrawerActions')
- 
- const KIND_BY_PLURAL: Record<string, string> = Object.fromEntries(
-   [SANDBOX_KIND, SANDBOX_CLAIM_KIND, SANDBOX_WARM_POOL_KIND, SANDBOX_TEMPLATE_KIND].map((k) => [k.name, k.kind]),
-@@ -62,28 +65,39 @@ export const agentSandboxResourceHost: ResourceHost = {
-       breadcrumb: <AgentSandboxBreadcrumb kind={kind} />,
-       renderSummary: ({ apiKind, group, namespace, name, resource: data, context, onNavigate, leadContent }) =>
-         data?.kind === kind ? (
--          <AgentSandboxSummary
--            kind={kind}
--            apiKind={apiKind}
--            group={group}
--            namespace={namespace}
--            name={name}
--            resource={data}
--            framed={context === 'expanded'}
--            onNavigate={onNavigate}
--            leadContent={leadContent}
--          />
-+          <Suspense fallback={<PaneLoader label="Loading summary…" className="h-40" />}>
-+            <LazyAgentSandboxSummary
-+              kind={kind}
-+              apiKind={apiKind}
-+              group={group}
-+              namespace={namespace}
-+              name={name}
-+              resource={data}
-+              framed={context === 'expanded'}
-+              onNavigate={onNavigate}
-+              leadContent={leadContent}
-+            />
-+          </Suspense>
-         ) : null,
--      renderStatusBadge: (data: any) => <AgentSandboxStatusBadge data={data} />,
-+      renderStatusBadge: (data: any) => (
-+        <Suspense fallback={null}>
-+          <LazyAgentSandboxStatusBadge data={data} />
-+        </Suspense>
-+      ),
-       renderHeaderActions: ({ resource: data, context, onNavigate }) =>
-         context === 'drawer' && data?.kind === kind ? (
--          <AgentSandboxDrawerActions kind={kind} apiKind={kindToPluralWithGroup(resource.kind, resource.group ?? '')} group={resource.group} namespace={resource.namespace} name={resource.name} resource={data} onNavigate={onNavigate} />
-+          <Suspense fallback={null}>
-+            <LazyAgentSandboxDrawerActions
-+              kind={kind}
-+              apiKind={kindToPluralWithGroup(resource.kind, resource.group ?? '')}
-+              group={resource.group}
-+              namespace={resource.namespace}
-+              name={resource.name}
-+              resource={data}
-+              onNavigate={onNavigate}
-+            />
-+          </Suspense>
-         ) : null,
-     }
-   },
--  kindLists: [
--    { kind: SANDBOX_KIND, title: 'Sandboxes', mode: always, Component: SandboxesKindList },
--    { kind: SANDBOX_CLAIM_KIND, title: 'Sandbox claims', mode: always, Component: SandboxClaimsKindList },
--    { kind: SANDBOX_WARM_POOL_KIND, title: 'Sandbox warm pools', mode: always, Component: SandboxWarmPoolsKindList },
--  ],
+@@ -9,6 +9,7 @@ import (
+ 	"log"
+ 	"net"
+ 	"net/http"
++	"strconv"
+ 	"strings"
+ 	"sync"
+ 	"time"
+@@ -100,6 +101,33 @@ func (m *PortForwardManager) listForAdmission(admissionID string) []*PortForward
+ 	return sessions
  }
-```
-
-**File**: `web/src/components/cnpg/CNPGKindList.tsx` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+import { useState } from 'react'
-+import type { KindListProps } from '../../integrations/resourceHost'
-+import { CNPGClustersKindView } from './CNPGClustersKindView'
-+import { CNPGCreateClusterDialog } from './CNPGCreateClusterDialog'
+ 
++// holdsLocalPort reports whether a live forward owns the local port,
++// including one still starting that has not bound it yet.
++func (m *PortForwardManager) holdsLocalPort(port int) bool {
++	if m == nil {
++		return false
++	}
++	m.mu.RLock()
++	defer m.mu.RUnlock()
++	for _, session := range m.sessions {
++		if session.LocalPort == port && (session.Status == "starting" || session.Status == "running") {
++			return true
++		}
++	}
++	return false
++}
 +
-+export function CNPGKindList(props: KindListProps) {
-+  const [creating, setCreating] = useState(false)
-+  return (
-+    <>
-+      <CNPGClustersKindView {...props} onCreate={() => setCreating(true)} />
-+      {creating && (
-+        <CNPGCreateClusterDialog
-+          namespaces={props.namespaces}
-+          onClose={() => setCreating(false)}
-+          onCreated={props.onInspect}
-+        />
-+      )}
-+    </>
-+  )
++// autoLocalPort picks the local port for a forward that did not ask for one:
++// the remote port when free (see findLocalPort), otherwise an ephemeral one.
++// A forward binds only after its Kubernetes connection is set up, so a port
++// another forward has chosen can still look free to the probe.
++func (m *PortForwardManager) autoLocalPort(remotePort int, listenAddr string) (int, error) {
++	if m.holdsLocalPort(remotePort) {
++		remotePort = 0
++	}
++	return findLocalPort(remotePort, listenAddr)
 +}
-```
-
-**File**: `web/src/components/cnpg/CNPGSummaryHost.tsx` (modified, +6/-12)
-```diff
-@@ -22,7 +22,6 @@ import {
-   FactSource,
-   FactValue,
-   PaneLoader,
--  isApiGroup,
-   refToSelectedResource,
-   type NavigateToRef,
-   type ResourceRef,
-@@ -40,7 +39,7 @@ import { CNPGMaintenanceBanner } from './actions/CNPGMaintenanceBanner'
- import { CNPG_CONNECT_PARAM, cnpgConnectParamValue } from './actions/CNPGConnectButton'
- import { CNPGOperatorBanner } from './CNPGOperatorBanner'
- import { cnpgClusterFullPath, cnpgDimensionPath, cnpgDimensionTabLabel, cnpgWithinDetail } from './paths'
--import { cnpgScreenPath } from './routes'
-+import { cnpgScreenPath, cnpgSummaryGroup } from './routes'
- import { currentPageLabel, issuesPathForSubject } from '../../utils/page-links'
- import { useFromDrawerState } from '../workspace/useCollapseToDrawer'
- import { CNPGRestoreProgress } from './recovery/CNPGRestoreProgress'
-@@ -242,17 +241,8 @@ function PoolerSummaryHost({ ctx }: { ctx: SummaryContext }) {
-   return <CNPGPoolerSummary resource={ctx.resource} workspace={workspace} onNavigate={go} live={live} lead={<RefreshFailedNotice queries={queries} />} />
- }
++
+ func (m *PortForwardManager) stopForAdmission(sessionID, admissionID string) bool {
+ 	if m == nil || admissionID == "" {
+ 		return false
+@@ -288,23 +316,27 @@ func (s *Server) handleStartPortForward(w http.ResponseWriter, r *http.Request)
+ 		scheme = podScheme
+ 	}
  
--// The object's own apiVersion decides: Velero also ships a Backup kind.
--function groupOf(ctx: SummaryContext): string | undefined {
--  const apiVersion = ctx.resource?.apiVersion
--  if (typeof apiVersion !== 'string') return ctx.group
--  if (isApiGroup(apiVersion, CNPG_GROUP)) return CNPG_GROUP
--  if (isApiGroup(apiVersion, CNPG_BARMAN_OBJECTSTORE_GROUP)) return CNPG_BARMAN_OBJECTSTORE_GROUP
--  return undefined
--}
+-	// Find available local port if not specified
++	listenAddr, err := normalizePortForwardAddress(req.ListenAddress)
++	if err != nil {
++		s.writeError(w, http.StatusBadRequest, err.Error())
++		return
++	}
++
++	// If no local port was requested, mirror kubectl port-forward and use the
++	// remote port the user picked when it is available on this machine. This
++	// keeps the common case (for example 9898 -> 9898) from needing an edit
++	// after the forward starts. Fall back to an ephemeral port when the local
++	// port is already taken or cannot be bound.
+ 	localPort := req.LocalPort
+ 	if localPort == 0 {
+-		port, err := findFreePort()
++		port, err := s.portForwards.autoLocalPort(req.PodPort, listenAddr)
+ 		if err != nil {
+ 			s.writeError(w, http.StatusInternalServerError, "Failed to find free port")
+ 			return
+ 		}
+ 		localPort = port
+ 	}
+ 
+-	listenAddr, err := normalizePortForwardAddress(req.ListenAddress)
+-	if err != nil {
+-		s.writeError(w, http.StatusBadRequest, err.Error())
+-		return
+-	}
 -
- function renderSummaryFor(ctx: SummaryContext): ReactNode {
--  const group = groupOf(ctx)
-+  const group = cnpgSummaryGroup(ctx.resource?.apiVersion, ctx.group)
-   const kind = ctx.resource?.kind
-   if (group === CNPG_BARMAN_OBJECTSTORE_GROUP && kind === 'ObjectStore') {
-     return <ObjectSummaryHost ctx={ctx} Summary={CNPGObjectStoreSummary} />
-@@ -273,6 +263,10 @@ export function renderCNPGSummary(ctx: SummaryContext): ReactNode {
-   return summary ? <IssueLinks>{summary}</IssueLinks> : null
+ 	admission, ok := k8s.AdmissionFrom(r.Context())
+ 	if !ok {
+ 		s.writeErrorCode(w, http.StatusServiceUnavailable, errCodeClusterUnavailable,
+@@ -582,13 +614,15 @@ func podPortScheme(pod *corev1.Pod, port int) (string, bool) {
+ 	return "", false
  }
  
-+export function CNPGSummarySlot(ctx: SummaryContext) {
-+  return <>{renderCNPGSummary(ctx)}</>
+-func findFreePort() (int, error) {
+-	addr, err := net.ResolveTCPAddr("tcp", "localhost:0")
+-	if err != nil {
+-		return 0, err
++// findLocalPort returns preferred when nothing on this machine holds it and an
++// ephemeral port otherwise. The probe listeners are closed before returning so
++// the forwarder can bind the selected port itself.
++func findLocalPort(preferred int, listenAddr string) (int, error) {
++	if preferred > 0 && preferred <= 65535 && localPortFree(preferred, listenAddr) {
++		return preferred, nil
+ 	}
+ 
+-	l, err := net.ListenTCP("tcp", addr)
++	l, err := net.Listen("tcp", net.JoinHostPort(listenAddr, "0"))
+ 	if err != nil {
+ 		return 0, err
+ 	}
+@@ -597,6 +631,29 @@ func findFreePort() (int, error) {
+ 	return l.Addr().(*net.TCPAddr).Port, nil
+ }
+ 
++// localPortFree reports whether port can be bound on listenAddr and is not
++// held on another local address. A bind on 127.0.0.1 succeeds even while a
++// process (a Docker-published port, a dev server on ::1) listens on the
++// wildcard or on ::1, and that process would then answer some connections to
++// localhost:<port>. A machine without IPv6 loopback skips the ::1 check.
++func localPortFree(port int, listenAddr string) bool {
++	for _, addr := range []string{listenAddr, "127.0.0.1", "0.0.0.0", "::1"} {
++		if !canListen(addr, port) && (addr != "::1" || canListen(addr, 0)) {
++			return false
++		}
++	}
++	return true
 +}
 +
- // "See in Issues →" on every CNPG problem: the Issues page narrowed to the
- // problem's subject (it has no link to a single issue). Omitted where the host
- // takes Issues over, since its page does not read the subject.
++func canListen(addr string, port int) bool {
++	l, err := net.Listen("tcp", net.JoinHostPort(addr, strconv.Itoa(port)))
++	if err != nil {
++		return false
++	}
++	_ = l.Close()
++	return true
++}
++
+ // AvailablePort represents a port that can be forwarded
+ type AvailablePort struct {
+ 	Port          int    `json:"port"`
 ```
 
-**File**: `web/src/components/cnpg/host.tsx` (modified, +22/-24)
+**File**: `internal/server/portforward_local_port_test.go` (added, +117/-0)
 ```diff
-@@ -1,16 +1,13 @@
-+import { Suspense } from 'react'
- import { useRadarFeature } from '../../api/client'
--import { useState } from 'react'
--import { isApiGroup } from '@skyhook-io/k8s-ui'
-+import { isApiGroup, PaneLoader } from '@skyhook-io/k8s-ui'
- import type { RenderDiagnoseAction } from '../../context/DiagnoseCustomization'
--import { CNPGClustersKindView } from './CNPGClustersKindView'
--import { CNPGCreateClusterDialog } from './CNPGCreateClusterDialog'
--import { CNPGClusterLogs } from './CNPGClusterLogs'
-+import { lazyNamed } from '../../utils/lazyNamed'
- import { CNPGDrawerTrailBack } from './CNPGDrawerTrail'
- import { CNPGInvestigationAction } from './CNPGClusterTabs'
--import { renderCNPGSummary } from './CNPGSummaryHost'
- import { renderCNPGHeaderActions } from './actions/renderCNPGHeaderActions'
--import { CNPG_CLUSTER_KIND, CNPG_DETAIL_KINDS, cnpgClusterKindListMode, cnpgDetailKindFor, cnpgDetailPath } from './routes'
--import type { DetailSlots, HostResource, KindListProps, ResourceHost } from '../../integrations/resourceHost'
-+import { CNPG_CLUSTER_KIND, CNPG_DETAIL_KINDS, cnpgDetailKindFor, cnpgDetailPath, hasCNPGSummary } from './routes'
-+import type { DetailSlots, HostResource, ResourceHost } from '../../integrations/resourceHost'
- import { kindToPluralWithGroup } from '../../utils/navigation'
- import { CNPGObjectStoreRenderer } from '../resources/renderers/CNPGObjectStoreRenderer'
- import { CNPGClusterRenderer } from '../resources/renderers/CNPGClusterRenderer'
-@@ -21,6 +18,9 @@ import {
-   CNPGSubscriptionRenderer,
- } from '../resources/renderers/CNPGDeclarativeRenderer'
- 
-+const LazyCNPGSummarySlot = lazyNamed(() => import('./CNPGSummaryHost'), 'CNPGSummarySlot')
-+const LazyCNPGClusterLogs = lazyNamed(() => import('./CNPGClusterLogs'), 'CNPGClusterLogs')
+@@ -0,0 +1,117 @@
++package server
 +
- export const cnpgHost = {
-   clusterKind: CNPG_CLUSTER_KIND,
- 
-@@ -42,7 +42,14 @@ export const cnpgHost = {
-   detailSlots(namespace: string, name: string, group?: string): DetailSlots {
-     return {
-       renderHeaderActions: ({ resource, context, onNavigate }) => renderCNPGHeaderActions({ resource, namespace, name, compact: context === 'drawer', onNavigate }),
--      renderSummary: (props) => renderCNPGSummary({ ...props, group }),
-+      renderSummary: (props) => {
-+        if (!hasCNPGSummary(props.resource, group)) return null
-+        return (
-+          <Suspense fallback={<PaneLoader label="Loading summary…" className="h-40" />}>
-+            <LazyCNPGSummarySlot {...props} group={group} />
-+          </Suspense>
-+        )
-+      },
-     }
-   },
- 
-@@ -53,7 +60,12 @@ export const cnpgHost = {
-   },
- 
-   logs(kind: string, resource: { apiVersion?: string } | null | undefined, namespace: string, name: string) {
--    return kind === 'Cluster' && isApiGroup(resource?.apiVersion, 'postgresql.cnpg.io') ? <CNPGClusterLogs namespace={namespace} name={name} /> : null
-+    if (kind !== 'Cluster' || !isApiGroup(resource?.apiVersion, 'postgresql.cnpg.io')) return null
-+    return (
-+      <Suspense fallback={<PaneLoader label="Loading…" className="flex-1" />}>
-+        <LazyCNPGClusterLogs namespace={namespace} name={name} />
-+      </Suspense>
++import (
++	"net"
++	"strconv"
++	"testing"
++)
++
++func TestFindLocalPortPrefersRemotePort(t *testing.T) {
++	reserved, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatalf("reserve a free port: %v", err)
++	}
++	preferred := reserved.Addr().(*net.TCPAddr).Port
++	if err := reserved.Close(); err != nil {
++		t.Fatalf("release the reserved port: %v", err)
++	}
++
++	got, err := findLocalPort(preferred, "127.0.0.1")
++	if err != nil {
++		t.Fatalf("findLocalPort(%d): %v", preferred, err)
++	}
++	if got != preferred {
++		t.Fatalf("findLocalPort(%d) = %d, want the preferred port", preferred, got)
++	}
++}
++
++func TestFindLocalPortFallsBackWhenRemotePortIsBusy(t *testing.T) {
++	occupied, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatalf("listen on the preferred port: %v", err)
++	}
++	defer occupied.Close()
++	busyPort := occupied.Addr().(*net.TCPAddr).Port
++
++	got, err := findLocalPort(busyPort, "127.0.0.1")
++	if err != nil {
++		t.Fatalf("findLocalPort(%d): %v", busyPort, err)
++	}
++	if got <= 0 || got > 65535 {
++		t.Fatalf("findLocalPort(%d) = %d, want a usable port", busyPort, got)
++	}
++	if got == busyPort {
++		t.Fatalf("findLocalPort(%d) returned the busy port", busyPort)
++	}
++
++	probe, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", strconv.Itoa(got)))
++	if err != nil {
++		t.Fatalf("fallback port %d is not available: %v", got, err)
++	}
++	_ = probe.Close()
++}
++
++func TestFindLocalPortUsesEphemeralPortWhenNoRemotePortIsGiven(t *testing.T) {
++	got, err := findLocalPort(0, "127.0.0.1")
++	if err != nil {
++		t.Fatalf("findLocalPort(0): %v", err)
++	}
++	if got <= 0 || got > 65535 {
++		t.Fatalf("findLocalPort(0) = %d, want a usable port", got)
++	}
++}
++
++func TestFindLocalPortFallsBackWhenAnotherLocalAddressHoldsThePort(t *testing.T) {
++	for _, holder := range []string{"127.0.0.1", "0.0.0.0", "::", "::1"} {
++		for _, listenAddr := range []string{"127.0.0.1", "0.0.0.0"} {
++			t.Run(holder+"/"+listenAddr, func(t *testing.T) {
++				occupied, err := net.Listen("tcp", net.JoinHostPort(holder, "0"))
++				if err != nil {
++					t.Skipf("cannot listen on %s: %v", holder, err)
++				}
++				defer occupied.Close()
++				busyPort := occupied.Addr().(*net.TCPAddr).Port
++
++				got, err := findLocalPort(busyPort, listenAddr)
++				if err != nil {
++					t.Fatalf("findLocalPort(%d, %s): %v", busyPort, listenAddr, err)
++				}
++				if got == busyPort {
++					t.Fatalf("findLocalPort(%d, %s) returned the port %s holds", busyPort, listenAddr, holder)
++				}
++			})
++		}
++	}
++}
++
++func TestAutoLocalPortSkipsAPortAStartingForwardHolds(t *testing.T) {
++	reserved, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatalf("reserve a free port: %v", err)
++	}
++	port := reserved.Addr().(*net.TCPAddr).Port
++	_ = reserved.Close()
++
++	// The first forward has chosen port but not bound it yet: its Kubernetes
++	// connection is still being set up.
++	m := &PortForwardManager{sessions: map[string]*PortForwardSession{
++		"pf-1": {ID: "pf-1", LocalPort: port, Status: "starting"},
++	}}
++
++	got, err := m.autoLocalPort(port, "127.0.0.1")
++	if err != nil {
++		t.Fatalf("autoLocalPort(%d): %v", port, err)
++	}
++	if got == port {
++		t.Fatalf("autoLocalPort(%d) returned the port a starting forward holds", port)
++	}
++
++	m.sessions["pf-1"].Status = "stopped"
++	got, err = m.autoLocalPort(port, "127.0.0.1")
++	if err != nil {
++		t.Fatalf("autoLocalPort(%d): %v", port, err)
++	}
++	if got != port {
++		t.Fatalf("autoLocalPort(%d) = %d after the forward stopped, want the remote port", port, got)
++	}
++}
+```
+
+**File**: `web/src/components/portforward/LocalPortEditor.test.tsx` (added, +158/-0)
+```diff
+@@ -0,0 +1,158 @@
++// @vitest-environment jsdom
++import { act } from 'react'
++import { createRoot, type Root } from 'react-dom/client'
++import { afterEach, beforeEach, expect, test, vi } from 'vitest'
++import { LocalPortEditor } from './LocalPortEditor'
++
++let container: HTMLDivElement
++let root: Root
++const interaction = vi.fn()
++const invalid = vi.fn()
++const apply = vi.fn()
++const cancel = vi.fn()
++
++beforeEach(() => {
++  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
++  vi.clearAllMocks()
++  container = document.createElement('div')
++  document.body.appendChild(container)
++  root = createRoot(container)
++  act(() =>
++    root.render(
++      <LocalPortEditor
++        listenAddress="127.0.0.1"
++        initialPort={8080}
++        onInteraction={interaction}
++        onInvalid={invalid}
++        onApply={apply}
++        onCancel={cancel}
++      />,
++    ),
++  )
++})
++
++afterEach(() => {
++  act(() => root.unmount())
++  container.remove()
++  vi.unstubAllGlobals()
++})
++
++const input = () => container.querySelector<HTMLInputElement>('input')!
++const button = (label: string) =>
++  container.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)!
++
++function type(value: string) {
++  act(() => {
++    const setter = Object.getOwnPropertyDescriptor(
++      HTMLInputElement.prototype,
++      'value',
++    )!.set!
++    setter.call(input(), value)
++    input().dispatchEvent(new Event('input', { bubbles: true }))
++  })
++}
++
++function key(name: string) {
++  act(() => {
++    input().dispatchEvent(
++      new KeyboardEvent('keydown', {
++        key: name,
++        bubbles: true,
++        cancelable: true,
++      }),
 +    )
-   },
- }
- 
-@@ -64,14 +76,6 @@ function CNPGDiagnoseForServer({ render, context }: { render: RenderDiagnoseActi
-     : render(context)
- }
- 
--function CNPGKindList(props: KindListProps) {
--  const [creating, setCreating] = useState(false)
--  return <>
--    <CNPGClustersKindView {...props} onCreate={() => setCreating(true)} />
--    {creating && <CNPGCreateClusterDialog namespaces={props.namespaces} onClose={() => setCreating(false)} onCreated={props.onInspect} />}
--  </>
--}
--
- export const cnpgResourceHost: ResourceHost = {
-   id: 'cnpg',
-   renderers: {
-@@ -90,10 +94,4 @@ export const cnpgResourceHost: ResourceHost = {
-     ownsPath: pathname => pathname === '/cnpg' || pathname.startsWith('/cnpg/'),
-     Component: CNPGDrawerTrailBack,
-   },
--  kindLists: [{
--    kind: cnpgHost.clusterKind,
--    title: 'CloudNativePG Clusters',
--    mode: (support, pending) => cnpgClusterKindListMode(cnpgHost.clusterKind, support, pending),
--    Component: CNPGKindList,
--  }],
- }
-```
-
-**File**: `web/src/components/cnpg/routes.ts` (modified, +20/-0)
-```diff
-@@ -1,4 +1,5 @@
- import { CNPG_KIND_BY_KEY, type CNPGWorkspaceKey } from '@skyhook-io/k8s-ui'
-+import { isApiGroup } from '@skyhook-io/k8s-ui/components/resources/resource-primitives'
- import type { RadarFeatureSupport } from '../../api/radarFeatures'
- 
- export type CNPGScreen = 'overview' | 'protection' | 'declarations' | 'pooling' | 'operator'
-@@ -124,3 +125,22 @@ export function cnpgDetailPath(target: Omit<CNPGDetailTarget, 'group'>, ctx?: st
- export function cnpgScreenPath(screen: CNPGScreen): string {
-   return CNPG_SCREENS.find((s) => s.id === screen)?.path ?? '/cnpg'
- }
-+
-+const CNPG_DETAIL_ENTRIES = Object.values(CNPG_DETAIL_KINDS)
-+
-+/** Resolves the CNPG API group for an object, preferring its observed apiVersion over the route group. */
-+export function cnpgSummaryGroup(apiVersion: unknown, fallbackGroup: string | undefined): string | undefined {
-+  if (typeof apiVersion !== 'string') return fallbackGroup
-+  for (const spec of CNPG_DETAIL_ENTRIES) {
-+    if (isApiGroup(apiVersion, spec.group)) return spec.group
-+  }
-+  return undefined
++  })
 +}
 +
-+/** Whether a CNPG object has a composed Overview summary in CNPGSummaryHost. */
-+export function hasCNPGSummary(resource: { apiVersion?: unknown; kind?: unknown } | null | undefined, fallbackGroup: string | undefined): boolean {
-+  const group = cnpgSummaryGroup(resource?.apiVersion, fallbackGroup)
-+  const kind = resource?.kind
-+  if (!group || typeof kind !== 'string') return false
-+  return CNPG_DETAIL_ENTRIES.some((spec) => spec.group === group && spec.kind === kind)
-+}
++test('losing focus keeps the edit open without applying or discarding it', () => {
++  type('18080')
++  act(() => {
++    input().focus()
++    input().blur()
++  })
++  expect(apply).not.toHaveBeenCalled()
++  expect(cancel).not.toHaveBeenCalled()
++  expect(input().value).toBe('18080')
++
++  act(() => button('Apply local port').click())
++  expect(apply).toHaveBeenCalledWith(18080)
++})
++
++test('applies the typed port with Enter', () => {
++  type('18080')
++  act(() => input().focus())
++  key('Enter')
++  expect(apply).toHaveBeenCalledWith(18080)
++  expect(interaction).toHaveBeenCalled()
++})
++
++test('the check button applies the typed port', () => {
++  type('18080')
++  act(() => button('Apply local port').click())
++  expect(apply).toHaveBeenCalledWith(18080)
++})
++
++test('the cancel button discards the typed port', () => {
++  type('18080')
++  act(() => button('Cancel local port edit').click())
++  expect(cancel).toHaveBeenCalledOnce()
++  expect(apply).not.toHaveBeenCalled()
++})
++
++test('Escape discards the typed port', () => {
++  type('18080')
++  key('Escape')
++  expect(cancel).toHaveBeenCalledOnce()
++  expect(apply).not.toHaveBeenCalled()
++})
++
++test('an invalid port on Enter reports it and keeps the editor open', () => {
++  type('70000')
++  key('Enter')
++  expect(invalid).toHaveBeenCalledOnce()
++  expect(cancel).not.toHaveBeenCalled()
++  expect(apply).not.toHaveBeenCalled()
++  expect(container.contains(input())).toBe(true)
++})
++
++test('a port is applied only once if the check button follows Enter', () => {
++  type('18080')
++  act(() => input().focus())
++  key('Enter')
++  act(() => button('Apply local port').click())
++  expect(apply).toHaveBeenCalledOnce()
++  expect(apply).toHaveBeenCalledWith(18080)
++})
++
++test('moving focus to the editor buttons does not apply before a button is pressed', () => {
++  type('18080')
++  act(() => {
++    input().focus()
++    button('Apply local port').focus()
++  })
++  expect(apply).not.toHaveBeenCalled()
++  expect(cancel).not.toHaveBeenCalled()
++
++  act(() => button('Apply local port').click())
++  expect(apply).toHaveBeenCalledWith(18080)
++})
++
++test('moving focus to another control keeps the edit open until the user applies it', () => {
++  const other = document.createElement('button')
++  document.body.appendChild(other)
++  try {
++    type('18080')
++    act(() => {
++      input().focus()
++      other.focus()
++    })
++    expect(apply).not.toHaveBeenCalled()
++    expect(cancel).not.toHaveBeenCalled()
++    expect(input().value).toBe('18080')
++
++    act(() => button('Apply local port').click())
++    expect(apply).toHaveBeenCalledWith(18080)
++  } finally {
++    other.remove()
++  }
++})
 ```
 
-**File**: `web/src/components/kagent/KagentKindLists.tsx` (added, +59/-0)
+**File**: `web/src/components/portforward/LocalPortEditor.tsx` (added, +114/-0)
 ```diff
-@@ -0,0 +1,59 @@
-+import type { KindListProps } from '../../integrations/resourceHost'
-+import { refToSelectedResource } from '../../utils/navigation'
-+import { useConnection } from '../../context/ConnectionContext'
-+import { useCapabilities, useRadarFeature } from '../../api/client'
-+import { useKagentWorkspace, type KagentRef } from '../../api/kagent'
-+import { useWorkspaceNavigate } from '../workspace/useWorkspaceNavigate'
-+import { RefreshFailedNotice, ScreenBody } from '../workspace/layout'
-+import { KagentAgentsTable, KagentMCPServers, KagentModels } from './KagentLists'
-+import { CoverageNotice, KagentGate, useKagentRuntime } from './shared'
-+import { kagentPath } from './routes'
+@@ -0,0 +1,114 @@
++import { useRef, useState } from 'react'
++import { Check, X } from 'lucide-react'
++import { Tooltip } from '../ui/Tooltip'
 +
-+function KagentKindList({ screen, namespaces, onInspect }: KindListProps & { screen: 'agents' | 'mcpservers' | 'models' }) {
-+  const feature = useRadarFeature('kagentWorkspace')
-+  const { isPending: checking } = useCapabilities()
-+  const query = useKagentWorkspace(namespaces)
-+  const runtime = useKagentRuntime(namespaces, screen === 'agents')
-+  const navigate = useWorkspaceNavigate()
-+  const { connection } = useConnection()
-+  const onOpen = (ref: KagentRef) => {
-+    const path = kagentPath(ref, connection.context)
-+    if (path) navigate(path)
-+    else onInspect(refToSelectedResource(ref))
++interface LocalPortEditorProps {
++  listenAddress: string
++  initialPort: number
++  onInteraction: () => void
++  onInvalid: () => void
++  onApply: (port: number) => void
++  onCancel: () => void
++}
++
++function parsePort(value: string): number | null {
++  if (value.trim() === '') return null
++  const port = Number(value)
++  if (!Number.isInteger(port) || port < 1 || port > 65535) return null
++  return port
++}
++
++// Inline local-port editor for a running forward. Enter and the check button
++// apply the value; Escape and the cancel button discard it. Losing focus does
++// neither: Safari and Firefox on macOS don't focus a clicked button, so a blur
++// can't tell a click on Stop from a click on empty space, and applying there
++// would race that button's own restart of the same forward.
++export function LocalPortEditor({
++  listenAddress,
++  initialPort,
++  onInteraction,
++  onInvalid,
++  onApply,
++  onCancel,
++}: LocalPortEditorProps) {
++  const [value, setValue] = useState(String(initialPort))
++  const settledRef = useRef(false)
++
++  const cancel = () => {
++    if (settledRef.current) return
++    settledRef.current = true
++    onCancel()
 +  }
++
++  const apply = () => {
++    if (settledRef.current) return
++    const port = parsePort(value)
++    if (port === null) {
++      onInvalid()
++      return
++    }
++    settledRef.current = true
++    onApply(port)
++  }
++
 +  return (
-+    <KagentGate
-+      support={feature.support}
-+      checking={checking}
-+      loading={query.isPending}
-+      error={query.error && !query.data ? query.error : undefined}
-+      installed={query.data?.installed}
++    <div
++      className="flex items-center gap-1 text-xs"
++      onKeyDown={(event) => {
++        if (event.key === 'Escape') {
++          event.stopPropagation()
++          cancel()
++        }
++      }}
 +    >
-+      {query.data && (
-+        <ScreenBody>
-+          <RefreshFailedNotice queries={[query]} />
-+          <CoverageNotice coverage={query.data.coverage} />
-+          {screen === 'agents' ? (
-+            <KagentAgentsTable data={query.data} runtime={runtime} onOpen={onOpen} />
-+          ) : screen === 'mcpservers' ? (
-+            <KagentMCPServers data={query.data} onOpen={onOpen} />
-+          ) : (
-+            <KagentModels data={query.data} onOpen={onOpen} />
-+          )}
-+        </ScreenBody>
-+      )}
-+    </KagentGate>
++      <div className="flex items-center bg-theme-base rounded text-accent-text font-mono">
++        <span className="pl-2 py-1 text-theme-text-disabled select-none">
++          {listenAddress === '0.0.0.0' ? '0.0.0.0' : 'localhost'}:
++        </span>
++        <input
++          type="number"
++          autoFocus
++          min={1}
++          max={65535}
++          inputMode="numeric"
++          aria-label="Local port"
++          value={value}
++          onChange={(e) => {
++            // Any keystroke is a deliberate user action — keep the panel open.
++            onInteraction()
++            setValue(e.target.value)
++          }}
++          onKeyDown={(e) => {
++            if (e.key === 'Enter') {
++              e.preventDefault()
++              apply()
++            }
++          }}
++          className="w-16 bg-transparent border-none px-0 pr-2 py-1 text-accent-text font-mono text-xs outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
++        />
++      </div>
++      <Tooltip content="Apply (Enter)" delay={300} position="bottom">
++      <button
++        type="button"
++        aria-label="Apply local port"
++        onMouseDown={(e) => e.preventDefault()}
++        onClick={() => apply()}
++        className="p-1 rounded text-green-400 hover:bg-theme-hover"
++      >
++        <Check className="w-3.5 h-3.5" />
++      </button>
++      </Tooltip>
++      <Tooltip content="Cancel (Esc)" delay={300} position="bottom">
++      <button
++        type="button"
++        aria-label="Cancel local port edit"
++        onMouseDown={(e) => e.preventDefault()}
++        onClick={cancel}
++        className="p-1 rounded text-theme-text-disabled hover:text-theme-text-primary hover:bg-theme-hover"
++      >
++        <X className="w-3.5 h-3.5" />
++      </button>
++      </Tooltip>
++    </div>
 +  )
 +}
-+
-+export function KagentAgentsKindList(props: KindListProps) {
-+  return <KagentKindList {...props} screen="agents" />
-+}
-+
-+export function KagentMCPServersKindList(props: KindListProps) {
-+  return <KagentKindList {...props} screen="mcpservers" />
-+}
-+
-+export function KagentModelsKindList(props: KindListProps) {
-+  return <KagentKindList {...props} screen="models" />
-+}
+```
+
+**File**: `web/src/components/portforward/PortForwardManager.tsx` (modified, +16/-43)
+```diff
+@@ -34,6 +34,7 @@ import { apiUrl } from '../../api/config'
+ import { apiFetch, useCapabilities } from '../../api/client'
+ import { pluralize } from '@skyhook-io/k8s-ui'
+ import { Collapse } from '@skyhook-io/k8s-ui/components/ui/Collapse'
++import { LocalPortEditor } from './LocalPortEditor'
+ 
+ // --- Types -------------------------------------------------------------------
+ 
+@@ -397,7 +398,6 @@ export function PortForwardPanel() {
+ 
+   const [copiedId, setCopiedId] = useState<string | null>(null)
+   const [editingPortId, setEditingPortId] = useState<string | null>(null)
+-  const [editPortValue, setEditPortValue] = useState('')
+   const [changingPortId, setChangingPortId] = useState<string | null>(null)
+   const [togglingId, setTogglingId] = useState<string | null>(null)
+   // Per-session stop tracking — allows stopping multiple forwards simultaneously
+@@ -819,47 +819,21 @@ export function PortForwardPanel() {
+                   <div className="pt-0.5 flex items-center justify-between gap-2">
+                     <div className="flex items-center gap-1.5 min-w-0">
+                       {editingPortId === session.id ? (
+-                          <div className="flex items-center text-xs bg-theme-base rounded text-accent-text font-mono">
+-                            <span className="pl-2 py-1 text-theme-text-disabled select-none">
+-                              {session.listenAddress === '0.0.0.0' ? '0.0.0.0' : 'localhost'}:
+-                            </span>
+-                            <input
+-                              type="number"
+-                              autoFocus
+-                              min={1}
+-                              max={65535}
+-                              value={editPortValue}
+-                              onChange={(e) => {
+-                                // Any keystroke is a deliberate user action — keep the panel open.
+-                                commitInteraction()
+-                                setEditPortValue(e.target.value)
+-                              }}
+-                              onKeyDown={(e) => {
+-                                if (e.key === 'Enter') {
+-                                  const val = Number(editPortValue)
+-                                  if (
+-                                    isNaN(val) ||
+-                                    val < 1 ||
+-                                    val > 65535 ||
+-                                    !Number.isInteger(val)
+-                                  ) {
+-                                    commitInteraction()
+-                                    showError(
+-                                      'Invalid port',
+-                                      'Port must be a number between 1 and 65535'
+-                                    )
+-                                    return
+-                                  }
+-                                  changeLocalPort(session, val)
+-                                } else if (e.key === 'Escape') {
+-                                  commitInteraction()
+-                                  setEditingPortId(null)
+-                                }
+-                              }}
+-                              onBlur={() => setEditingPortId(null)}
+-                              className="w-16 bg-transparent border-none pr-2 py-1 text-accent-text font-mono text-xs outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+-                            />
+-                          </div>
++                          <LocalPortEditor
++                            key={session.id}
++                            listenAddress={session.listenAddress}
++                            initialPort={session.localPort}
++                            onInteraction={commitInteraction}
++                            onInvalid={() => {
++                              commitInteraction()
++                              showError(
++                                'Invalid port',
++                                'Port must be a number between 1 and 65535'
++                              )
++                            }}
++                            onApply={(port) => changeLocalPort(session, port)}
++                            onCancel={() => setEditingPortId(null)}
++                          />
+                         ) : (
+                           <>
+                           <Tooltip content="Click to change local port" delay={300} position="bottom" disabled={!isPanelOpen}>
+@@ -874,7 +848,6 @@ export function PortForwardPanel() {
+                               if (changingPortId || togglingId) return
+                               commitInteraction()
+                               setEditingPortId(session.id)
+-                              setEditPortValue(String(session.localPort))
+                             }}
+                           >
+                             {changingPortId === session.id && (
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3349** (2026-12-18): fix(cnpg): clear the copy button's Copied timer on unmount (@arlenvasconcelos)
 - **PR #3347** (2026-12-18): perf(ui): remove permanent idle animate-pulse on connected FreshnessControl and PortForward indicator (@nadaverell)
 - **PR #3346** (2026-12-18): perf(web): skip idle ConnectionContext, ContextSwitchContext, and timeline ring poll re-renders (@nadaverell)
 - **PR #3345** (2026-12-17): perf(web): eliminate idle SSE re-renders, ChangesCard layout thrash, and Cloud listener churn (@nadaverell)
 - **PR #3344** (2026-12-17): Enable GPU efficiency advisories by default (remove RADAR_GPU_ADVISORY gate) (@nadaverell)
-- **PR #3340** (2026-12-17): feat(redact): add RedactKnownSecrets, without the base64 catch-all (@nadaverell)
-- **PR #3339** (2026-12-17): feat(mcp): improve kind-discovery hints, CEL search coverage clarity, and CRD summaries (@nadaverell)
+- **PR #3341** (2026-12-18): docs(chart): constrained impersonation's secrets grant doesn't limit viewing credential-holding kinds (@hisco)
 
 ---
 
@@ -3228,69 +3713,22 @@ functions from `resourceHosts.tsx`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): share single Canvas2D context and ResizeObserver across MiddleEllipsis
+## X. Show live GPU compute and memory on the GPUs Devices and Workloads tabs
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/ui/MiddleEllipsis.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/gpu-telemetry.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21d07f26`: ui): share single Canvas2D context and ResizeObserver across MiddleEllipsis. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ddff8f03`: Show live GPU compute and memory on the GPUs Devices and Workloads tabs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/ui/MiddleEllipsis.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/gpu-telemetry.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// @vitest-environment jsdom
-import { act } from 'react'
-import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+The `/gpus` Devices and Workloads columns read `GET /api/gpus/telemetry`, which runs the cluster read under Radar's identity (memoized per connection for 30 seconds) and projects it per caller instead of applying this route's gate; see [gpus.md](gpus.md#api-contract-featurecapabilitiesgpuworkspace).
 
-vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
-
-class MockResizeObserver {
-  static instances: MockResizeObserver[] = []
-  observed = new Set<Element>()
-  private cb: ResizeObserverCallback
-
-  constructor(cb: ResizeObserverCallback) {
-    this.cb = cb
-    MockResizeObserver.instances.push(this)
-  }
-
-  observe(el: Element) {
-    this.observed.add(el)
-  }
-
-  unobserve(el: Element) {
-    this.observed.delete(el)
-  }
-
-  disconnect() {
-    this.observed.clear()
-  }
-
-  trigger(target: Element) {
-    this.cb([{ target } as ResizeObserverEntry], this as unknown as ResizeObserver)
-  }
-
-  triggerBatch(targets: Element[]) {
-    this.cb(targets.map((target) => ({ target } as ResizeObserverEntry)), this as unknown as ResizeObserver)
-  }
-}
-
-function makeMockCtx(rejectFont?: (font: string) => boolean) {
-  let currentFont = '10px sans-serif'
-  return {
-    get font() {
-      return currentFont
-    },
-    set font(v: string) {
-      if (rejectFont?.(v)) return
-      currentFont = v
-    },
-    // Fixed 10px per ch
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3300,7 +3738,7 @@ function makeMockCtx(rejectFont?: (font: string) => boolean) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21d07f26` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ddff8f03` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

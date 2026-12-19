@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T06:04:49.011Z",
-  "total_cycles_completed": 19045,
-  "total_learnings_persisted": 19045,
-  "total_rules_promoted": 16133,
+  "last_updated": "2026-12-19T06:18:56.408Z",
+  "total_cycles_completed": 19048,
+  "total_learnings_persisted": 19048,
+  "total_rules_promoted": 16135,
   "history": [
-    {
-      "timestamp": "2026-12-18T13:54:44.669Z",
-      "repository": "octodns/octodns",
-      "learningId": "learn-github-octodns-octodns",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T14:13:32.272Z",
-      "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
-      "learningId": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T14:13:35.030Z",
-      "repository": "actix/actix-web",
-      "learningId": "learn-github-actix-actix-web",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T14:13:39.275Z",
       "repository": "prof18/feed-flow",
@@ -1403,6 +1382,27 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T06:18:46.216Z",
+      "repository": "BAAI/bge-m3",
+      "learningId": "learn-huggingface-baai-bge-m3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T06:18:48.543Z",
+      "repository": "tokio-rs/tokio",
+      "learningId": "learn-github-tokio-rs-tokio",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T06:18:56.408Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

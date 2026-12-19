@@ -735,8 +735,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-m3",
     "sourceVersion": "hf-baai-bge-m3",
     "license": "Open-Source",
-    "contentHash": "e2adf794b657bb1633f9c055bdebdecc5b226da8cfef8cab8b14ea817b9f92b7",
-    "lastHarvestedAt": "2026-12-13T18:24:32.825Z",
+    "contentHash": "29686b5e41bb21990dd8e398c0433f3245d14431f67fcdfe99c64a6634bde7cd",
+    "lastHarvestedAt": "2026-12-19T06:18:46.198Z",
     "learningId": "learn-huggingface-baai-bge-m3"
   },
   "hf-qwen-qwen3-0.6b": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "aa6674cd",
+    "sourceVersion": "40048773",
     "license": "Apache-2.0",
-    "contentHash": "dab01bc7b713d4fca1f48e228d6adde45452f2930af99b970a8a5eba074881ad",
-    "lastHarvestedAt": "2026-12-18T03:08:40.412Z",
+    "contentHash": "f560ec0520167157fd5ff5510738aaad02c4cf682b813d7d4540261f05058066",
+    "lastHarvestedAt": "2026-12-19T06:18:56.400Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -7763,10 +7763,10 @@
     "repository": "tokio-rs/tokio",
     "platform": "github",
     "sourceUrl": "https://github.com/tokio-rs/tokio",
-    "sourceVersion": "c0187b1b",
+    "sourceVersion": "acee7320",
     "license": "MIT",
-    "contentHash": "642a13efcf2a22ecf0103551b9a7525bea4564903a0e79a21b373cb4b554cbbe",
-    "lastHarvestedAt": "2026-12-14T10:45:51.121Z",
+    "contentHash": "cd76ebfc84d83c06ec060c2d4822910c7f7101b89d6e40af574cde5f276b8f26",
+    "lastHarvestedAt": "2026-12-19T06:18:48.535Z",
     "learningId": "learn-github-tokio-rs-tokio"
   },
   "simonschubert-linuxcommandlibrary": {

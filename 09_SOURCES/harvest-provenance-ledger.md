@@ -20287,3 +20287,6 @@ Every entry in this ledger must capture:
 | `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `e40278b7` | Multi-dimensional audit evidence | 2026-12-19T06:04:42.247Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `fec4b648` | Multi-dimensional audit evidence | 2026-12-19T06:04:47.820Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e3720bb2` | Multi-dimensional audit evidence | 2026-12-19T06:04:48.908Z |
+| `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-19T06:18:46.198Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `acee7320` | Multi-dimensional audit evidence | 2026-12-19T06:18:48.535Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `40048773` | Multi-dimensional audit evidence | 2026-12-19T06:18:56.400Z |

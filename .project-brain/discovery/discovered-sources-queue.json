@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T06:04:55.138Z",
+  "updated_at": "2026-12-19T06:19:01.878Z",
   "stats": {
-    "total_discovered": 20356,
-    "approved_pending_harvest": 19368,
+    "total_discovered": 20357,
+    "approved_pending_harvest": 19369,
     "harvested_count": 0,
     "rejected_count": 988,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19331,
+      "COMMUNITY_AND_EXPERT": 19332,
       "OFFICIAL_DOCUMENTATION": 594,
       "STANDARDS_AND_SPECIFICATIONS": 241,
       "ENGINEERING_BLOGS": 12,
@@ -440946,6 +440946,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
         "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-B02E1A5BD4F4": {
+      "id": "SRC-B02E1A5BD4F4",
+      "url": "https://github.com/tokio-rs/tokio/pull/8479",
+      "title": "https://github.com/tokio-rs/tokio/pull/8479",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:19:01.878Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
+        "fileName": "tokio-rs-tokio-learnings.md"
       }
     }
   }

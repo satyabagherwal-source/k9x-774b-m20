@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T06:04:58.005Z",
+  "last_updated": "2026-12-19T06:19:06.178Z",
   "total_records": 4424,
   "domains": {
     "A": {
@@ -13143,8 +13143,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-research-knowledge-intelligence-baai-bge-m3-core-invariants.md",
       "repository": "BAAI/bge-m3",
-      "content_hash": "b1ea45c3ebd2c5085d218c4b4764d2481489d4e00f7f0d6145f920a589af159d",
-      "created_at": "2026-12-13T18:24:33.151Z"
+      "content_hash": "11876024a469cfc51be4408ed24b24b908462a696ebbba6e85509a30b06e7130",
+      "created_at": "2026-12-19T06:18:46.742Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants",
@@ -13239,8 +13239,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-learnings-research-knowledge-intelligence-hf-baai-bge-m3-learning.md",
       "repository": "hf-baai-bge-m3-learnings",
-      "content_hash": "413a3c956396eb76e95af63a490525009e7fd15d533729c75dfd0c873ca8476c",
-      "created_at": "2026-12-13T18:24:44.697Z"
+      "content_hash": "fe2d411fb4f4b5ab5000bf3b492b7a6cf77ebc26357a30a8b27654462d02c0ae",
+      "created_at": "2026-12-19T06:19:04.253Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -17347,8 +17347,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "007b7d125e5a08dc82262d44f04da7a8921d9110ec7bc95f6c1b21e7bb909940",
-      "created_at": "2026-12-18T03:08:41.283Z"
+      "content_hash": "0afea795136ca74eef347d2d25d49f7eca2a397a88ef4198ca86598ad18ecdb9",
+      "created_at": "2026-12-19T06:18:57.367Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -17458,8 +17458,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "00b9559b5f9fa972731dfc9922424eeb5ca99be81d30722e95aa2d25df31c330",
-      "created_at": "2026-12-15T21:10:07.440Z"
+      "content_hash": "7c0b8856b449c8ec8188948800dd5d40a00145f988716187115aff66d4aeb06e",
+      "created_at": "2026-12-19T06:19:06.178Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -18976,8 +18976,8 @@
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "repository": "tokio-rs/tokio",
-      "content_hash": "17644df9937ead79b255f45ac92a8d0ebfcde1bda288827c8dddac6d2d4a4dac",
-      "created_at": "2026-12-14T10:45:52.239Z"
+      "content_hash": "f7b2f50e0a525d6d49f4ca87b0bfaed386ecada76ee6fd492b17b02f008a935a",
+      "created_at": "2026-12-19T06:18:49.480Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants",
@@ -19003,8 +19003,8 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-learnings-technical-construction-intelligence-tokio-rs-tokio-lear.md",
       "repository": "tokio-rs-tokio-learnings",
-      "content_hash": "b611a9b61a4695043f94c3bed9d8c0a66f89160b409d731ae1a998f1fd2a3fbf",
-      "created_at": "2026-12-14T10:47:45.479Z"
+      "content_hash": "e598c7e755c29b960c2a2be1597778dafc91bf62919a4dce1d11cfd9012f36a3",
+      "created_at": "2026-12-19T06:19:02.932Z"
     },
     "DOM-D-65E545AD": {
       "record_id": "DOM-D-65E545AD",
