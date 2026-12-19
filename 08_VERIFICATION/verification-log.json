@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-CRZX",
-    "timestamp": "2026-12-17T07:20:47.037Z",
-    "repository": "neuron-core/neuron-ai",
-    "learningId": "learn-github-neuron-core-neuron-ai",
-    "contentHash": "e6418374c5ed944a8ed22510b700ac803435f2419ef5b67904d10dce93e10859",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-U67B",
-    "timestamp": "2026-12-17T07:34:18.599Z",
-    "repository": "adventists-ai/Sophon-Realtime-v1",
-    "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-    "contentHash": "d34dd560652a91678a7e71505c7dc64dcd95e134a10a8c6103c7258443bcb3de",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-UIHU",
     "timestamp": "2026-12-17T07:34:34.530Z",
     "repository": "matrixorigin/matrixone",
@@ -7490,6 +7460,36 @@
     "repository": "ytsaurus/ytsaurus",
     "learningId": "learn-github-ytsaurus-ytsaurus",
     "contentHash": "447aa356b5829040662f8639286b62a6ebb60ed1e40199c43e87713057dc2104",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-O110",
+    "timestamp": "2026-12-19T03:20:55.860Z",
+    "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+    "contentHash": "6f6229a27476bf33ba15c225a66bb126b8fa7277ffa194cd9eeee2b36dc482f3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-O2HI",
+    "timestamp": "2026-12-19T03:20:57.750Z",
+    "repository": "zenbu-labs/terminal-browser",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "f00094139b032e34621fb9f2a72b065f3825c4b5c78bc8aab372b92df4284be1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -555,8 +555,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
     "sourceVersion": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "acfb27f06c4899aa0eb77b594c05da36c38922bc7646f4e687810081d92368f6",
-    "lastHarvestedAt": "2026-12-13T15:21:12.290Z",
+    "contentHash": "6f6229a27476bf33ba15c225a66bb126b8fa7277ffa194cd9eeee2b36dc482f3",
+    "lastHarvestedAt": "2026-12-19T03:20:55.865Z",
     "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf"
   },
   "hf-alissonerdx-bfs-best-face-swap": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "53032be0",
+    "sourceVersion": "47fa297e",
     "license": "MIT",
-    "contentHash": "c0b16e2d36b5db6a2b1453e6375538a87421c346e892ee1a1d52e2e9e3990768",
-    "lastHarvestedAt": "2026-12-17T11:43:30.139Z",
+    "contentHash": "f00094139b032e34621fb9f2a72b065f3825c4b5c78bc8aab372b92df4284be1",
+    "lastHarvestedAt": "2026-12-19T03:20:57.755Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {

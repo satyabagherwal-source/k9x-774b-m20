@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `53032be0`  
+> **Source Version**: `47fa297e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T11:43:28.402Z  
+> **Timestamp**: 2026-12-19T03:20:56.197Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T11:43:28.396Z  
+> **Harvest Timestamp**: 2026-12-19T03:20:56.192Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5423 stars
+- **Stars / Engagement**: 5442 stars
 
 ---
 
@@ -1032,6 +1032,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             max,
             offset_x,
             max_x,
+            following,
         } => json!({
             "type": "scroll",
             "view": view,
@@ -1041,6 +1042,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "max": max,
             "offsetX": offset_x,
             "maxX": max_x,
+            "following": following,
         }),
         EngineEvent::Stick {
             view,
@@ -1161,10 +1163,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "focused": focused,
         }),
         EngineEvent::PasteImage {
-            view,
-            node,
-            key,
-        
+  
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1411,7 +1410,11 @@ const SYSTEM_UI_FONTS: &[&str] = &[
 ];
 
 fn load_font(candidates: &[&str], fallback: &'static [u8]) -> fontdue::Font {
-    let parse = |bytes: &[u8]| fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default());
+    let parse = |bytes: &[u8]| {
+        let font = fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default())?;
+        pixel_core::kerning::remember(bytes, &font);
+        Ok::<_, &str>(font)
+    };
     if cfg!(target_os = "macos") {
         for path in candidates {
             if let Ok(bytes) = std::fs::read(path)
@@ -1527,338 +1530,325 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23dca7d5` (2026-12-16)
-**Commit Message**: Let Markdown take layout sizes, list markers, copy labels and block renderers (#499)
+### Incident Patch 1: `47fa297e` (2026-12-18)
+**Commit Message**: pixel: let recording text markup skip its scrim (#513)
 
-* Let Markdown take layout sizes, list markers, copy labels and block renderers
-
-* Keep Markdown defaults for undefined layout values, draw text from renderBlock, and rerender blocks that move
-
-* Key plain text from renderBlock like the block it replaces
-
-**File**: `pixel/AGENT-DOCS.md` (modified, +1/-1)
+**File**: `pixel/engine/crates/pixel-node/src/record.rs` (modified, +8/-1)
 ```diff
-@@ -229,7 +229,7 @@ Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/p
- | `Path` | `PathProps` `:144`. SVG path data. `d`, `viewBox`, `stroke: { width, color, cap?, join? }`, `onClick`, `onDrag`, `glyph` (the character a device that draws text, not paths, shows, e.g. `"›"`; without it nothing is drawn there) |
- | `MarkedText` | `MarkedTextProps` `:255`. `text`, `marks`, `renderMark`, `serializeMark` |
- | `Link` | `packages/pixel/src/react/link.tsx`. `href`, `children`, `style`, `onClick(ClickEvent)`. Opens `href` in the default browser on click (`onClick` replaces that), shows the pointer cursor on hover. String children render as `Text` with `style`; use `style.hoverColor` for a hover state |
--| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`) |
-+| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`), `layout: Partial<MarkdownLayout>` (sizes in multiples of `rem`, merged over `MARKDOWN_LAYOUT`: `blockGap`, `quoteGap`, `quoteBarWidth`, `listIndent`, `markerWidth`, `codePaddingX`, `codePaddingY`, `codeRadius`, `cellPaddingX`, `cellPaddingY`, `imageMaxHeight`, `imageRadius`, `headingScale`), `marker(block)` (the text before a list item), `labels: { copy, copied }` (the code block copy button), `renderBlock(block, index, draw)` (draws a block in place of the default; `undefined` keeps the default and `draw()` returns it for wrapping; list markers, indents and the search highlight still surround the result) |
- | `WebView` | see WebView |
- | `Video` | `packages/pixel/src/video.tsx`. `src`, `fit: "contain" \| "cover" \| "fill"`, `muted`, `loop`, `rate`, `volume`, `range`, `onReady`, `onTime`, `onState`, `ref` → `VideoHandle`, plus `Box` props except `surface` and `children`. See Video |
- | `DevTools` | `packages/pixel/src/devtools.tsx:100`. `target: RefObject<WebViewHandle> \| WebViewHandle`, `dock: "bottom" \| "right"`, `panel`, `onAction("close" \| "dock-bottom" \| "dock-right")`, `style`, `keepFrame` |
-```
-
-**File**: `pixel/packages/pixel/src/index.ts` (modified, +3/-0)
-```diff
-@@ -45,6 +45,7 @@ export {
-   Path,
-   PasteEvent,
-   Markdown,
-+  MARKDOWN_LAYOUT,
-   Link,
-   appLog,
-   useTerminalColors,
-@@ -143,6 +144,8 @@ export type {
-   CaptureStats,
-   CaptureFrameMeta,
-   CaptureIndex,
-+  MarkdownLabels,
-+  MarkdownLayout,
-   MarkdownProps,
-   MarkdownShader,
-   MarkdownTheme,
-```
-
-**File**: `pixel/packages/pixel/src/react/core.ts` (modified, +2/-2)
-```diff
-@@ -142,8 +142,8 @@ export type {
-   CaptureFrameMeta,
-   CaptureIndex,
- } from "./surface";
--export { Markdown } from "./markdown";
--export type { MarkdownProps, MarkdownShader, MarkdownTheme } from "./markdown";
-+export { Markdown, MARKDOWN_LAYOUT } from "./markdown";
-+export type { MarkdownLabels, MarkdownLayout, MarkdownProps, MarkdownShader, MarkdownTheme } from "./markdown";
- export { openDevtools, closeDevtools, toggleDevtools, requestLayout, engineOp };
- 
- export function requestClipboardImage(): void {
-```
-
-**File**: `pixel/packages/pixel/src/react/markdown.tsx` (modified, +117/-54)
-```diff
-@@ -26,6 +26,50 @@ export interface MarkdownTheme {
-   syntax: Record<string, Color | undefined>;
+@@ -192,9 +192,15 @@ enum Markup {
+         #[serde(rename = "fontPx")]
+         font_px: f32,
+         color: String,
++        #[serde(default = "scrim_default")]
++        scrim: bool,
+     },
  }
  
-+// fixme: placeholder copy
-+/** Sizes and spacing of a Markdown render, each a multiple of `rem`. */
-+export interface MarkdownLayout {
-+  /** Space between blocks, and between blocks inside a quote. */
-+  blockGap: number;
-+  /** Space between a quote's bars and its text. */
-+  quoteGap: number;
-+  quoteBarWidth: number;
-+  /** Indent added per level of list nesting. */
-+  listIndent: number;
-+  /** Width of the column that holds a list item's marker. */
-+  markerWidth: number;
-+  codePaddingX: number;
-+  codePaddingY: number;
-+  codeRadius: number;
-+  cellPaddingX: number;
-+  cellPaddingY: number;
-+  imageMaxHeight: number;
-+  imageRadius: number;
-+  /** Font size of headings by level, starting at level 1. */
-+  headingScale: readonly number[];
++fn scrim_default() -> bool {
++    true
 +}
 +
-+export const MARKDOWN_LAYOUT: MarkdownLayout = {
-+  blockGap: 0.55,
-+  quoteGap: 0.6,
-+  quoteBarWidth: 0.18,
-+  listIndent: 1.3,
-+  markerWidth: 1.4,
-+  codePaddingX: 0.75,
-+  codePaddingY: 0.5,
-+  codeRadius: 0.35,
-+  cellPaddingX: 0.6,
-+  cellPaddingY: 0.35,
-+  imageMaxHeight: 20,
-+  imageRadius: 0.4,
-+  headingScale: [1.7, 1.4, 1.2, 1.05, 1, 1],
-+};
-+
-+export interface MarkdownLabels {
-+  copy: string;
-+  copied: string;
-+}
-+
- export interface MarkdownProps {
-   text: string;
-   theme: MarkdownTheme;
-@@ -50,6 +94,18 @@ export interface MarkdownProps {
-   id?: string;
-   /** Span shaders on ranges of the rendered text, in the same keys and byte ranges selection parts report. */
-   shaders?: MarkdownShader[];
-+  // fixme: placeholder copy
-+  /** Overrides any of the sizes in `MARKDOWN_LAYOUT`. */
-+  layout?: Partial<MarkdownLayout>;
-+  // fixme: placeholder copy
-+  /** The marker drawn before a list item. Defaults to "•", "1." for ordered items and "☑"/"□" for tasks. */
-+  marker?: (block: MarkdownBlock) => string;
-+  // fixme: placeholder copy
-+  /** Text of the copy button on code blocks. */
-+  labels?: MarkdownLabels;
-+  // fixme: placeholder copy
-+  /** Draws a block in place of the default. Return `undefined` to keep the default, or call `draw()` to wrap it. List markers, indents and the search highlight still surround what it returns. */
-+  renderBlock?: (block: MarkdownBlock, index: number, draw: () => ReactNode) => ReactNode | undefined;
- }
- 
- /** A span shader on bytes `start`..`end` of the text node `key`, as a selection part names them. */
-@@ -60,12 +116,11 @@ export interface MarkdownShader {
-   shader: ShaderUse;
- }
- 
--const CODE_COPY = { copy: "copy", copied: "copied" };
-+// fixme: placeholder copy
-+const CODE_COPY: MarkdownLabels = { copy: "copy", copied: "copied" };
- const COPIED_MS = 1200;
- const DRAG_SLOP_REM = 0.5;
- 
--const HEADING_SCALE = [1.7, 1.4, 1.2, 1.05, 1, 1] as const;
--
- type Anchors = MutableRefObject<Map<string, NodeHandle>>;
- 
- interface Nav {
-@@ -81,6 +136,7 @@ interface Nav {
-   copy: (code: string) => void;
-   imageClick: MutableRefObject<((src: string) => void) | undefined>;
-   renderImage: (src: string, alt: string) => ReactNode | null;
-+  renderBlock?: MarkdownProps["renderBlock"];
- }
- 
- export function Markdown({
-@@ -102,7 +158,13 @@ export function Markdown({
-   highlightBg,
-   id,
-   shaders,
-+  layout: layoutOverrides,
-+  marker = defaultMarker,
-+  labels = CODE_COPY,
-+  renderBlock,
- }: MarkdownProps) {
-+  const overrides = definedLayout(layoutOverrides);
-+  const layout = useMemo(() => ({ ...MARKDOWN_LAYOUT, ...overrides }), [JSON.stringify(overrides)]);
-   const ownId = useId();
-   const prefix = id ?? ownId;
-   const blocks = useMemo(() => parseMarkdown(text, streaming), [text, streaming]);
-@@ -168,8 +230,9 @@ export function Markdown({
-       copy: (code) => copyCode.current?.(code),
-       imageClick,
-       renderImage: (src, alt) => renderImage?.(src, alt) ?? null,
-+      renderBlock,
-     };
--  }, [contextEnabled, dragEnabled, renderImage, linkUnderline]);
-+  }, [contextEnabled, dragEnabled, renderImage, renderBlock, linkUnderline]);
-   const highlighted = (block: MarkdownBlock) =>
-     highlight != null && block.sourceEnd > highlight.start && block.sourceStart < highlight.end;
-   const firstHighlighted = useRef<NodeHandle | null>(null);
-@@ -184,6 +247,10 @@ export function Markdown({
-     const key = textKey(prefix, index);
-     return {
-       block,
-+      index,
-+      layout,
-+      marker,
-+      labels,
-       textKey: key,
-       shaders: shaders?.filter((s) => s.key === key || s.key.startsWith(`${key}:`)),
-       slug: slugs.get(index),
-@@ -197,17 +264,17 @@ export function Markdown({
-     };
-   };
-   return (
--    <Box style={{ flexDirection: "column", gap: rem * 0.55 }}>
-+    <Box style={{ flexDirection: "column", gap: rem * layout.blockGap }}>
-       {groups.map((group, i) =>
-         group.quote > 0 ? (
--          <Box key={i} style={{ gap: rem * 0.6 }}>
-+          <Box key={i} style={{ gap: rem * layout.quoteGap }}>
-             {Array.from({ length: group.quote }, (_, bar) => (
-             
+ #[derive(Deserialize, Clone, Copy)]
+ struct Vec2 {
+     x: f32,
+@@ -924,11 +930,12 @@ fn composite(canvas: &mut Canvas, objects: &[Markup], font: &pixel_core::fonts::
+                 pos,
+                 font_px,
+                 color,
++                scrim,
+             } => {
+                 let Some(metrics) = font.horizontal_line_metrics(*font_px) else {
+                     continue;
+                 };
+-                if !text.is_empty() {
++                if *scrim && !text.is_empty() {
+                     draw_text_scrim(canvas, text, *pos, *font_px, &metrics, font);
+                 }
+                 let mut baseline = pos.y + metrics.ascent;
 ```
 
-**File**: `pixel/packages/pixel/test/markdown.test.js` (added, +128/-0)
+**File**: `pixel/engine/crates/pixel-node/src/record/source_file_tests.rs` (modified, +27/-1)
 ```diff
-@@ -0,0 +1,128 @@
-+const test = require("node:test");
-+const assert = require("node:assert/strict");
-+const React = require("react");
-+
-+require("../dist/react/node-binding.js");
-+const { createRoot, Box, Text, Markdown, MARKDOWN_LAYOUT } = require("../dist/core.js");
-+
-+const h = React.createElement;
-+const THEME = { fg: "#ffffff", muted: "#888888", link: "#5555ff", inlineCode: "#ffcc00", codeBg: "#222222", separator: "#444444", syntax: {} };
-+
-+function fakeEngine() {
-+  const engine = {
-+    ops: [],
-+    send: null,
-+    info: () =>
-+      JSON.stringify({
-+        width: 800,
-+        height: 600,
-+        cellWidth: 8,
-+        cellHeight: 16,
-+        basePx: 14,
-+        device: { name: "pixels", lattice: [1, 1], colors: "truecolor", pointer: "fine" },
-+        kittyKeyboard: false,
-+        hosted: false,
-+        colors: { foreground: null, background: null, palette: [] },
-+      }),
-+    applyOps(json) {
-+      engine.ops.push(...JSON.parse(json).ops);
-+    },
-+    updateSurface() {},
-+    removeSurface() {},
-+    surfaceStats: () => "{}",
-+    setKeyEventTypes() {},
-+    start(callback) {
-+      engine.send = (event) => callback(null, JSON.stringify(event));
-+    },
-+    stop() {},
-+  };
-+  return engine;
+@@ -533,4 +533,30 @@ fn exports_a_video_file_inside_a_region_with_keyframes_found_by_time() {
+     assert_eq!(source.times.len(), 60);
+     assert_eq!(track.sample_count() as usize, build_samples(&parsed, &source.times).len());
+     fs::remove_dir_all(&dir).unwrap();
+-}
+\ No newline at end of file
 +}
-+
-+const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
-+
-+async function until(check) {
-+  for (let i = 0; i < 200 && !check(); i++) await settle();
-+  assert.ok(check(), "timed out");
++#[test]
++fn text_without_a_scrim_leaves_the_image_around_its_glyphs() {
++    let dir = Scratch::new("text-scrim");
++    let page = [200, 210, 220, 255];
++    let source = dir.path("page.png");
++    RgbaImage::from_pixel(160, 60, Rgba(page)).save(&source).unwrap();
++    let text = |scrim: Option<bool>| {
++        let mut object = json!({ "kind": "text", "color": "#000000", "text": "hi", "pos": { "x": 20.0, "y": 20.0 }, "fontPx": 20.0 });
++        if let Some(scrim) = scrim {
++            object["scrim"] = json!(scrim);
++        }
++        object
++    };
++    let render = |name: &str, scrim: Option<bool>| {
++        let out = dir.path(&format!("edit/{name}.png"));
++        let markup = json!([{ "atMs": 0, "untilMs": 1, "objects": [text(scrim)] }]);
++        run(&image_job(&dir, &source, markup, json!([crop(0, &out, [0.0, 0.0, 160.0, 60.0])])).to_string(), &|_| {}).unwrap();
++        open_png(&out)
++    };
++    let corner = (16, 16);
++    let boxed = render("boxed", None);
++    assert!(!near(boxed.get_pixel(corner.0, corner.1).0, page, 8), "text keeps its scrim by default");
++    let plain = render("plain", Some(false));
++    assert_eq!(plain.get_pixel(corner.0, corner.1).0, page, "the page shows where the scrim would be");
++    assert!(plain.pixels().any(|pixel| near(pixel.0, [0, 0, 0, 255], 40)), "the glyphs are still drawn");
 +}
+```
+
+---
+
+### Incident Patch 2: `6b7835f8` (2026-12-17)
+**Commit Message**: Let end-anchored boxes glide to new content (#508)
+
+* Let an end-anchored scroll box glide to its new end
+
+* Let a hidden box anchored to its end follow its content without taking the wheel
+
+* Start a wheel tick from where a follow glide is, finish glides that stop making progress, and skip hidden boxes with nothing to scroll when revealing a caret
+
+* Keep following the end when a downward wheel tick interrupts a glide
+
+**File**: `pixel/AGENT-DOCS.md` (modified, +3/-2)
+```diff
+@@ -185,7 +185,8 @@ Text names fonts by family, as in CSS. `FontFace` is `{ family, src, weight?, st
+ | `overflow` | `"visible" \| "hidden" \| "scroll"` (scrolls up and down) |
+ | `overflowX` | `"visible" \| "hidden" \| "scroll"` (scrolls sideways, with its bar along the bottom; trackpads scroll it with a sideways swipe and mouse wheels with shift held; the box keeps its own width and its content can be wider. For rows that all run as wide as the longest one, put them in a column with `flexShrink: 0, minWidth: "100%"` inside it) |
+ | `layout` | `"flex" \| "list"`, see Long lists |
+-| `scrollAnchor` | `"auto" \| "end"` (`"end"`: a scroll box at its end stays at its end as its content grows) |
++| `scrollAnchor` | `"auto" \| "end"` (`"end"`: a scroll box at its end stays at its end as its content grows. On an `overflow: "hidden"` box, `"end"` keeps its content scrolled to the end the same way, with no scrollbar and without taking the wheel, so a clipped tail of growing content can follow with `scrollFollow` while the wheel scrolls whatever is behind it) |
++| `scrollFollow` | `"snap" \| { smooth: ms }` (how `scrollAnchor: "end"` follows growth: `"snap"`, the default, jumps to the new end in the same frame; `{ smooth: ms }` glides there with a time constant of `ms` milliseconds, and jumps straight there when the end is more than a screen away. Following is decided by where the scroll is headed, so a glide in progress still counts as at the end; scrolling away stops it) |
+ | `justifyContent` | `"start" \| "center" \| "end" \| "space-between"` |
+ | `alignItems` | `"start" \| "center" \| "end" \| "stretch"` |
+ | `background` | `Color \| { from: [x, y], to: [x, y], stops: [{ at, color }] }` |
+@@ -222,7 +223,7 @@ Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/p
+ 
+ | component | props (file:line) |
+ | --- | --- |
+-| `Box` | `BoxProps` `:123`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; it bubbles like other pointer events, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it; pointer events stop bubbling at it, but key events from a focused input inside it still reach `onKey`/`onKeyCapture` on its ancestors), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave` (a layout change under a still pointer fires leave, never enter), `onMouseDown(MouseDownEvent)`, `onKey(KeyEvent)`, the `on…Capture` variants, `onMouseMove({ x, y, offset })` (`offset` is the character under the pointer when it is over text), `onDrag(DragEvent)`, `onScroll(ScrollEvent)` (called when the offset moves and when `max` changes under a still offset, such as content growing, shrinking or the box resizing), `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `onCopy(CopyEvent)` (after a copy of a selection inside this box, or from an `Input` inside it; bubbles from the innermost box holding everything copied up to the root option, see `RootOptions.onCopy`), `contentHeight`, `surface: Surface`, `shader: ShaderUse`, `onShaderEnd(id)` (see Shaders) |
++| `Box` | `BoxProps` `:123`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; it bubbles like other pointer events, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it; pointer events stop bubbling at it, but key events from a focused input inside it still reach `onKey`/`onKeyCapture` on its ancestors), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave` (a layout change under a still pointer fires leave, never enter), `onMouseDown(MouseDownEvent)`, `onKey(KeyEvent)`, the `on…Capture` variants, `onMouseMove({ x, y, offset })` (`offset` is the character under the pointer when it is over text), `onDrag(DragEvent)`, `onScroll(ScrollEvent)` (called when the offset moves and when `max` changes under a still offset, such as content growing, shrinking or the box resizing; `following` is true while a `scrollAnchor: "end"` box follows its end, including during a `scrollFollow` glide), `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `onCopy(CopyEvent)` (after a copy of a selection inside this box, or from an `Input` inside it; bubbles from the innermost box holding everything copied up to the root option, see `RootOptions.onCopy`), `contentHeight`, `surface: Surface`, `shader: ShaderUse`, `onShaderEnd(id)` (see Shaders) |
+ | `Text` | `TextProps` `:166`. children must be strings or numbers. `spans: { start, end, color?, background?, bold?, i
+```
+
+**File**: `pixel/engine/crates/pixel-bridge/src/events.rs` (modified, +2/-0)
+```diff
+@@ -195,6 +195,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
+             max,
+             offset_x,
+             max_x,
++            following,
+         } => json!({
+             "type": "scroll",
+             "view": view,
+@@ -204,6 +205,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
+             "max": max,
+             "offsetX": offset_x,
+             "maxX": max_x,
++            "following": following,
+         }),
+         EngineEvent::Stick {
+             view,
+```
+
+**File**: `pixel/engine/crates/pixel-bridge/src/ops.rs` (modified, +3/-1)
+```diff
+@@ -5,7 +5,7 @@ use pixel_core::{
+     Align, Axis, BlendMode, Border, BorderSide, Color, Dimension, Edges, Engine, FlexDirection, Gutter,
+     HighlightArea, ImageProps, InputProps, Inset, InsetValue, Justify, LineCap, LineJoin,
+     CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, NodeId, Paint, StopAt,
+-    Overflow, Position, Props, ScrollAnchor, ScrollbarStyle, SelectionMode, ShapeProps, ShapeStroke,
++    Overflow, Position, Props, ScrollAnchor, ScrollFollow, ScrollbarStyle, SelectionMode, ShapeProps, ShapeStroke,
+     SlotKind, Style, TextLink, TextSpan, Tree, parse_path_data,
+ };
+ use serde::Deserialize;
+@@ -827,6 +827,7 @@ struct StyleDto {
+     overflow_x: Option<String>,
+     layout: Option<String>,
+     scroll_anchor: Option<String>,
++    scroll_follow: Option<f32>,
+     justify_content: Option<String>,
+     align_items: Option<String>,
+     background: Option<PaintDto>,
+@@ -961,6 +962,7 @@ impl StyleDto {
+                 Some("end") => ScrollAnchor::End,
+                 _ => ScrollAnchor::Auto,
+             },
++            scroll_follow: self.scroll_follow.map_or(ScrollFollow::Snap, |ms| ScrollFollow::Smooth(ms.max(1.0) / 1000.0)),
+             justify_content: self.justify_content.as_deref().and_then(|j| match j {
+                 "start" => Some(Justify::Start),
+                 "center" => Some(Justify::Center),
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/doc.rs` (modified, +1/-0)
+```diff
+@@ -227,6 +227,7 @@ impl Engine {
+         let tree = &self.comp.views[view].tree;
+         tree.scrollers_topmost_first().into_iter().find(|&id| {
+             !tree.inert(id)
++                && tree.get(id).is_some_and(|node| node.user_scrolls(Axis::Y))
+                 && tree.scroll_max(id, Axis::Y) > 0.0
+                 && tree.scroll_area(id).is_some_and(|area| area.rect.contains(local.0, local.1))
+         })
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +1/-0)
+```diff
+@@ -148,6 +148,7 @@ pub enum EngineEvent {
+         max: f32,
+         offset_x: f32,
+         max_x: f32,
++        following: bool,
+     },
+     Stick {
+         view: usize,
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/scroll.rs` (modified, +1/-0)
+```diff
+@@ -266,6 +266,7 @@ impl Engine {
+                     max: emit.max,
+                     offset_x: emit.offset_x,
+                     max_x: emit.max_x,
++                    following: emit.following,
+                 });
+             }
+         }
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -48,7 +48,7 @@ pub use scrollbar::ScrollbarRects;
+ pub use selection::{DocPos, DocSelection};
+ pub use style::{
+     Align, BlendMode, Border, BorderSide, Color, Dimension, Edges, FlexDirection, Inset, InsetValue, Justify,
+-    CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, MaskSampler, StopAt, Overflow, Paint, Position, ScrollAnchor, ScrollbarStyle, SelectionMode, Style,
++    CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, MaskSampler, StopAt, Overflow, Paint, Position, ScrollAnchor, ScrollFollow, ScrollbarStyle, SelectionMode, Style,
+ };
+ pub use backend::{Backend, Event, HostColors, Metrics, ProgramStatus, Waker};
+ pub use input::{Key, KeyEvent, KeyKind, Mods, Mouse, MouseButton, MouseKind};
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/scroll/mod.rs` (modified, +52/-6)
+```diff
+@@ -23,13 +23,17 @@ pub struct ScrollState {
+     pub velocity: f32,
+     pub anchored: i64,
+     pub reveal: bool,
++    pub follow: Option<f32>,
+     idle: f32,
+ }
+ 
+ impl ScrollState {
+     pub fn tick<P: ScrollProfile + ?Sized>(&mut self, profile: &P, delta: f32, max: f32) {
+         self.idle = 0.0;
+         self.reveal = true;
++        if self.follow.take().is_some() && delta < 0.0 {
++            self.target = self.position;
++        }
+         profile.land(self, max);
+         self.target = (self.target + delta).clamp(0.0, max);
+         profile.tick(self, delta, max);
+@@ -38,6 +42,7 @@ impl ScrollState {
+     pub fn set_target(&mut self, pos: f32) {
+         self.target = pos.max(0.0);
+         self.velocity = 0.0;
++        self.follow = None;
+     }
+ 
+     pub fn shown(&self) -> f32 {
+@@ -51,21 +56,32 @@ impl ScrollState {
+     pub fn step<P: ScrollProfile + ?Sized>(&mut self, profile: &P, dt: f32, max: f32) -> bool {
+         let before = self.position;
+         self.idle += dt;
+-        profile.step(self, dt, max);
++        match self.follow {
++            Some(tau) => {
++                self.velocity = 0.0;
++                self.chase(tau, dt);
++            }
++            None => profile.step(self, dt, max),
++        }
+         self.position != before
+     }
+ 
+     pub fn idle(&self) -> f32 {
+         self.idle
+     }
+ 
++    pub fn glide_to_end(&mut self, tau: f32, end: f32, view: f32) {
++        self.target = end;
++        if self.position > end || end - self.position > view {
++            self.position = end;
++        }
++        self.follow = Some(tau);
++    }
 +
-+const created = (engine) => engine.ops.filter((op) => op.op === "create");
-+const texts = (engine) => created(engine).flatMap((op) => (typeof op.props.text === "string" ? [op.props.text] : []));
+     pub fn chase(&mut self, tau: f32, dt: f32) {
+         let gap = self.target - self.position;
+-        self.position = if gap.abs() < 0.5 {
+-            self.target
+-        } else {
+-            self.position + gap * (1.0 - (-dt / tau).exp())
+-        };
++        let next = self.position + gap * (1.0 - (-dt / tau).exp());
++        self.position = if gap.abs() < 0.5 || next == self.position { self.target } else { next };
+     }
+ }
+ 
+@@ -82,6 +98,36 @@ pub(crate) fn settle(state: &mut ScrollState, profile: &dyn ScrollProfile, max:
+ 
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn a_wheel_tick_during_a_follow_glide_moves_from_where_the_box_is() {
++        let notch = crate::scroll::profiles::Notch { rows: 1.0, tau: 0.05 };
++        let mut state = ScrollState { position: 320.0, target: 400.0, follow: Some(0.06), ..ScrollState::default() };
++        state.tick(&notch, -20.0, 400.0);
++        assert_eq!(state.target, 300.0);
++        assert_eq!(state.follow, None);
++    }
 +
-+test("layout overrides the default sizes and keeps the rest", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
-+  root.render(h(Markdown, { text: "first\n\n- item", theme: THEME, rem: 10, layout: { blockGap: 1.2, markerWidth: 2 } }));
-+  await until(() => texts(engine).includes("item"));
-+  const styles = created(engine).map((op) => op.props.style);
-+  assert.ok(styles.some((style) => style.flexDirection === "column" && style.gap === 12));
-+  assert.ok(styles.some((style) => style.minWidth === 20));
-+  assert.ok(styles.some((style) => style.margin?.left === 0));
-+  assert.equal(MARKDOWN_LAYOUT.blockGap, 0.55);
-+  root.stop();
-+});
++    #[test]
++    fn a_downward_wheel_tick_during_a_follow_glide_keeps_heading_for_the_end() {
++        let notch = crate::scroll::profiles::Notch { rows: 1.0, tau: 0.05 };
++        let mut state = ScrollState { position: 320.0, target: 400.0, follow: Some(0.06), ..ScrollState::default() };
++        state.tick(&notch, 20.0, 400.0);
++        assert_eq!(state.target, 400.0);
++    }
 +
-+test("marker draws the list item markers", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
-+  root.render(h(Markdown, { text: "- one\n- two\n\n1. three", theme: THEME, rem: 10, marker: (block) => (block.ordinal != null ? `${block.ordinal})` : "▪") }));
-+  await until(() => texts(engine).includes("three"));
-+  const markers = texts(engine).filter((text) => !["one", "two", "three"].includes(text));
-+  assert.deepEqual(markers.sort(), ["1)", "▪", "▪"]);
-+  root.stop();
-+});
++    #[test]
++    fn a_slow_glide_far_down_a_long_list_settles_on_its_target() {
++        let profile = crate::scroll::profiles::Smooth { tau: 0.08, brake: 0.025 };
++        let mut state = ScrollState { position: 439_400.0, target: 439_444.0, follow: Some(2.0), ..ScrollState::default() };
++        let mut steps = 0;
++        while !state.settled() {
++            state.step(&profile, 0.001, 500_000.0);
++            steps += 1;
++            assert!(steps < 100_000, "never settled at {}", state.position);
++        }
++        assert_eq!(state.position, 439_444.0);
++    }
 +
-+test("renderBlock replaces or wraps a block, and undefined keeps the default", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
-+  const seen = [];
-+  const renderBlock = (block, index, draw) => {
-+    seen.push([block.kind, index]);
-+    if (block.text === "swap") return h(Text, {}, "swapped");
-+    if (block.text === "wrap") return h(Box, { id: "wrapper" }, draw(), h(Text, {}, "after"));
-+    return undefined;
-+  };
-+  root.render(h(Markdown, { text: "swap\n\nwrap\n\n- keep", theme: THEME, rem: 10, renderBlock }));
-+  await until(() => texts(engine).includes("keep"));
-+  const drawn = texts(engine);
-+  assert.ok(drawn.includes("swapped"));
-+  assert.ok(!drawn.includes("swap"));
-+  assert.ok(drawn.includes("wrap") && drawn.includes("after"));
-+  assert.ok(drawn.includes("•"), "a list item keeps its marker around the default body");
-+  assert.deepEqual(seen.slice(0, 3), [["paragraph", 0], ["paragraph", 1], ["paragraph", 2]]);
-+  root.stop();
-+});
-+
-+test("a layout value left undefined keeps its default", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
-+  root.render(h(Markdown, { text: "# Title", theme: THEME, rem: 10, layout: { headingScale: undefined, blockGap: undefined } }));
-+  await until(() => texts(engine).includes("Title"));
-+  assert.ok(created(engine).some((op) => op.props.style.fontSize === 17));
-+  root.stop();
-+});
-+
-+test("renderBlock can return plain text", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
-+  root.render(h(Markdown, { id: "doc", text: "# Title", theme: THEME, rem: 10, renderBlock: (block) => block.text.toUpperCase() }));
-+  await until(() => texts(engine).includes("TITLE"));
-+  assert.equal(created(engine).find((op) => op.props.text === "TITLE").props.key, "doc:0");
-+  root.stop();
-+});
-+
-+test("renderBlock sees a block's new source range after earlier text grows", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
-+  const starts 
+     use super::profiles::Smooth;
+     use super::*;
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #513** (2026-12-18): pixel: fix png export consistency (@RobPruzan)
+- **PR #508** (2026-12-17): Let end-anchored boxes glide to new content (@RobPruzan)
 - **PR #505** (2026-12-16): Keep three layout cache entries per slot (@RobPruzan)
+- **PR #501** (2026-12-17): Kern proportional text and place glyphs at quarter-pixel positions (@RobPruzan)
 - **PR #500** (2026-12-16): Return the first frame for video stills requested before it (@RobPruzan)
 - **PR #499** (2026-12-16): Let Markdown take layout sizes, list markers, copy labels and block renderers (@RobPruzan)
-- **PR #498** (2026-12-16): Let markdown links be dragged (@RobPruzan)
-- **PR #497** (2026-12-16): fix table rendering inside list (@RobPruzan)
-- **PR #496** (2026-12-15): Paint an input edit together with the app's onChange update (@RobPruzan)
 
 ---
 
@@ -1878,28 +1868,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Let Markdown take layout sizes, list markers, copy labels and block renderers
+## X. pixel: let recording text markup skip its scrim
 
 **RULE**:
-When implementing operations in `pixel/AGENT-DOCS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/engine/crates/pixel-node/src/record.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23dca7d5`: Let Markdown take layout sizes, list markers, copy labels and block renderers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47fa297e`: pixel: let recording text markup skip its scrim. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/AGENT-DOCS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-node/src/record.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`), `layout: Partial<MarkdownLayout>` (sizes in multiples of `rem`, merged over `MARKDOWN_LAYOUT`: `blockGap`, `quoteGap`, `quoteBarWidth`, `listIndent`, `markerWidth`, `codePaddingX`, `codePaddingY`, `codeRadius`, `cellPaddingX
+        #[serde(default = "scrim_default")]
+        scrim: bool,
+fn scrim_default() -> bool {
+    true
+}
+
+                scrim,
+                if *scrim && !text.is_empty() {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`) |
+                if !text.is_empty() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23dca7d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47fa297e` are properly handled with clean fallback behavior.

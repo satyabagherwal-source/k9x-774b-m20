@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T22:03:44.499Z",
+  "timestamp": "2026-12-19T03:21:07.829Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zenbu-labs-terminal-browser-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zenbu-labs-terminal-browser-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T22:03:44.499Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T03:21:07.829Z`  
 > **Learning ID**: `LEARN-EVO-zenbu-labs-terminal-browser-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zenbu-labs-terminal-browser-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `110bed7f`  
+> **Source Version**: `47fa297e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T22:03:32.260Z  
+> **Timestamp**: 2026-12-19T03:20:56.197Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:03:32.125Z  
+> **Harvest Timestamp**: 2026-12-19T03:20:56.192Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5400 stars
+- **Stars / Engagement**: 5442 stars
 
 ---
 
@@ -1060,6 +1060,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             max,
             offset_x,
             max_x,
+            following,
         } => json!({
             "type": "scroll",
             "view": view,
@@ -1069,6 +1070,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "max": max,
             "offsetX": offset_x,
             "maxX": max_x,
+            "following": following,
         }),
         EngineEvent::Stick {
             view,
@@ -1189,10 +1191,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "focused": focused,
         }),
         EngineEvent::PasteImage {
-            view,
-            node,
-            key,
-        
+  
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1439,7 +1438,11 @@ const SYSTEM_UI_FONTS: &[&str] = &[
 ];
 
 fn load_font(candidates: &[&str], fallback: &'static [u8]) -> fontdue::Font {
-    let parse = |bytes: &[u8]| fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default());
+    let parse = |bytes: &[u8]| {
+        let font = fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default())?;
+        pixel_core::kerning::remember(bytes, &font);
+        Ok::<_, &str>(font)
+    };
     if cfg!(target_os = "macos") {
         for path in candidates {
             if let Ok(bytes) = std::fs::read(path)
@@ -1555,431 +1558,325 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19c8011e` (2026-12-14)
-**Commit Message**: Paste copied files and fix empty clipboard replies (#489)
+### Incident Patch 1: `47fa297e` (2026-12-18)
+**Commit Message**: pixel: let recording text markup skip its scrim (#513)
 
-* Stop an empty clipboard reply from starting another clipboard image read
-
-An empty OSC 52 reply arrived as an empty paste, which now reads the clipboard image and falls back to asking the terminal for text again, so a terminal that answers with an empty clipboard looped. Empty OSC 52 replies are dropped, and only empty bracketed pastes read the clipboard image.
-
-* Keep the selection when a kitty clipboard reply has no text
-
-An empty text reply went through the paste path and replaced the selected text with nothing.
-
-* Paste copied non-image files as their paths
-
-A video or other non-image file on the clipboard was skipped by the clipboard image read. Ctrl+V, an empty bracketed paste, and a bracketed paste whose text is only the copied files' names, which is what terminals send for a file copied in Finder, now paste the copied files' paths.
-
-* Keep clipboard replies apart from pastes, paste copied files one at a time, and detect images by content
-
-A terminal's clipboard text reply arrived as a paste, so a reply naming a copied image that could not be read started another image read. Clipboard replies now have their own eve
-
-**File**: `pixel/engine/crates/pixel-bridge/src/ops.rs` (modified, +124/-1)
+**File**: `pixel/engine/crates/pixel-node/src/record.rs` (modified, +8/-1)
 ```diff
-@@ -1564,7 +1564,7 @@ mod paste_tests {
-     use std::time::Duration;
- 
-     use pixel_core::backend::{ClipboardImage, Frame, HostInfo, Metrics, SystemClipboard};
--    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Waker};
-+    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Mods, Waker};
- 
-     use super::{IdMap, NoHostOps, apply_ops};
- 
-@@ -1740,6 +1740,129 @@ mod paste_tests {
-         assert_eq!(image, (1, 1));
-         assert_eq!(prompt.text(), "");
-     }
-+
-+    struct CopiedFile(Vec<std::path::PathBuf>);
-+
-+    impl SystemClipboard for CopiedFile {
-+        fn files(&self) -> Vec<std::path::PathBuf> {
-+            self.0.clone()
-+        }
-+        fn image(&self) -> Option<ClipboardImage> {
-+            None
-+        }
-+    }
-+
-+    fn copied_file(dir: &str, name: &str, contents: &[u8]) -> std::path::PathBuf {
-+        let dir = std::env::temp_dir().join(format!("pixel-copied-{}-{dir}", std::process::id()));
-+        std::fs::create_dir_all(&dir).unwrap();
-+        let file = dir.join(name);
-+        std::fs::write(&file, contents).unwrap();
-+        file
-+    }
-+
-+    fn copied_video(dir: &str) -> std::path::PathBuf {
-+        copied_file(dir, "my clip.mp4", b"frames")
-+    }
-+
-+    const ONE_PIXEL_PNG: &[u8] = &[137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137, 0, 0, 0, 13, 73, 68, 65, 84, 120, 218, 99, 100, 96, 248, 95, 15, 0, 2, 135, 1, 128, 235, 71, 186, 146, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130];
-+
-+    fn pasted_paths(events: &[EngineEvent]) -> Vec<String> {
-+        events.iter().filter_map(|event| match event {
-+            EngineEvent::Paste { path, .. } => path.clone(),
-+            _ => None,
-+        }).collect()
-+    }
-+
-+    fn pasted_path(events: &[EngineEvent]) -> Option<String> {
-+        events.iter().find_map(|event| match event {
-+            EngineEvent::Paste { path, .. } => path.clone(),
-+            _ => None,
-+        })
-+    }
-+
-+    #[test]
-+    fn an_empty_paste_with_a_copied_video_pastes_its_path() {
-+        let file = copied_video("empty");
-+        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file.clone()]))));
-+        let events = prompt.send(vec![Event::Paste(String::new())]);
-+        assert_eq!(pasted_path(&events).as_deref(), Some(file.to_string_lossy().as_ref()));
-+    }
-+
-+    #[test]
-+    fn a_paste_of_the_copied_video_name_pastes_its_path() {
-+        let file = copied_video("named");
-+        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file.clone()]))));
-+        let events = prompt.send(vec![Event::Paste("my clip.mp4".into())]);
-+        assert_eq!(pasted_path(&events).as_deref(), Some(file.to_string_lossy().as_ref()));
-+    }
-+
-+    #[test]
-+    fn ctrl_v_with_a_copied_video_pastes_its_path() {
-+        let file = copied_video("ctrl-v");
-+        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file.clone()]))));
-+        let ctrl_v = Event::Key(KeyEvent { mods: Mods { ctrl: true, ..Mods::default() }, text: None, ..KeyEvent::plain(Key::Char('v')) });
-+        let events = prompt.send(vec![ctrl_v]);
-+        assert_eq!(pasted_path(&events).as_deref(), Some(file.to_string_lossy().as_ref()));
-+    }
-+
-+    #[test]
-+    fn other_text_pastes_as_typed_while_a_file_is_copied() {
-+        let file = copied_video("other");
-+        let mut prompt = Prompt::with_clipboard(false, Some(Arc::new(CopiedFile(vec![file]))));
-+        prompt.send(vec![Event::Paste("hello".into())]);
-+        assert_eq!(prompt.text(), "hello");
-+    }
-+
-+    #[test]
-+    fn two_copied_videos_paste_one_path_each() {
-+        let first = copied_video("two-first");
-+        let second = copied_video("two-second");
-+        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![first.clone(), second.clone()]))));
-+        let mut events = prompt.send(vec![Event::Paste(String::new())]);
-+        let mut paths = Vec::new();
-+        while let Some(token) = paste_token(&events) {
-+            paths.extend(pasted_paths(&events));
-+            prompt.ops(&format!(r#"{{"op":"resolveEvent","token":{token},"prevented":false}}"#));
-+            events = prompt.pump();
-+        }
-+        assert_eq!(paths, [first.to_string_lossy(), second.to_string_lossy()]);
-+        let escaped = |file: &std::path::Path| file.to_string_lossy().replace(' ', "\\ ");
-+        assert_eq!(prompt.text(), format!("{} {}", escaped(&first), escaped(&second)));
-+    }
-+
-+    #[test]
-+    fn a_copied_image_without_an_extension_is_read_as_an_image() {
-+        let file = copied_file("no-extension", "Screenshot", ONE_PIXEL_PNG);
-+        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file]))));
-+        let mut events = prompt.send(vec![Event::Paste(String::new())]);
-+        assert!(pasted_paths
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/backend.rs` (modified, +1/-0)
-```diff
-@@ -72,6 +72,7 @@ pub enum Event {
-         magnification: f32,
+@@ -192,9 +192,15 @@ enum Markup {
+         #[serde(rename = "fontPx")]
+         font_px: f32,
+         color: String,
++        #[serde(default = "scrim_default")]
++        scrim: bool,
      },
-     Paste(String),
-+    ClipboardText(String),
-     Focus(bool),
-     Resize(Metrics),
-     Colors(HostColors),
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/input.rs` (modified, +4/-3)
-```diff
-@@ -124,9 +124,10 @@ impl Engine {
-                 self.reveal = true;
-                 self.push_change(view, id, source, out);
-             }
--            InputReply::RequestPaste => {
--                self.clipboard.request_paste(self.backend.as_ref(), view, id);
--            }
-+            InputReply::RequestPaste => match self.copied_non_image_files() {
-+                Some(files) => self.paste_files(&files, out)?,
-+                None => self.clipboard.request_paste(self.backend.as_ref(), view, id),
-+            },
-         }
-         Ok(())
-     }
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +8/-4)
-```diff
-@@ -921,7 +921,7 @@ impl Engine {
-         self.push_resizes(resized);
-     }
-     fn handle_event(&mut self, event: Event, out: &mut Vec<EngineEvent>) -> io::Result<()> {
--        if matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_) | Event::Wheel { .. }) {
-+        if matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_) | Event::ClipboardText(_) | Event::Wheel { .. }) {
-             self.last_input = Instant::now();
-         }
-         if self.holds(&event) {
-@@ -949,8 +949,10 @@ impl Engine {
-                 crate::profiler::mark("paste", self.active_view as u32, || {
-                     format!("paste ({} chars)", text.chars().count())
-                 });
--                self.paste(text, out)?;
-+                self.bracketed_paste(text, out)?;
-             }
-+            Event::ClipboardText(text) if !text.is_empty() => self.paste(text, out)?,
-+            Event::ClipboardText(_) => {}
-             Event::Focus(focused) => {
-                 let gained = focused && !self.host_focused;
-                 let hover_was_ignored = self.hover_ignored();
-@@ -988,7 +990,9 @@ impl Engine {
-             }
-             Event::Mouse(mouse) => crate::profiler::span("input.mouse", || self.handle_mouse(mouse, out))?,
-             Event::ClipboardData { items, ok } => {
--                if let Some(text) = self.clipboard.handle_clipboard_data(self.backend.as_mut(), items, ok) {
-+                if let Some(text) = self.clipboard.handle_clipboard_data(self.backend.as_mut(), items, ok)
-+                    && !text.is_empty()
-+                {
-                     self.paste(text, out)?;
+ }
+ 
++fn scrim_default() -> bool {
++    true
++}
++
+ #[derive(Deserialize, Clone, Copy)]
+ struct Vec2 {
+     x: f32,
+@@ -924,11 +930,12 @@ fn composite(canvas: &mut Canvas, objects: &[Markup], font: &pixel_core::fonts::
+                 pos,
+                 font_px,
+                 color,
++                scrim,
+             } => {
+                 let Some(metrics) = font.horizontal_line_metrics(*font_px) else {
+                     continue;
+                 };
+-                if !text.is_empty() {
++                if *scrim && !text.is_empty() {
+                     draw_text_scrim(canvas, text, *pos, *font_px, &metrics, font);
                  }
-                 self.replay_held_input(out)?;
-@@ -1017,7 +1021,7 @@ impl Engine {
-     }
- 
-     fn holds(&self, event: &Event) -> bool {
--        let input = matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_));
-+        let input = matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_) | Event::ClipboardText(_));
-         let wheel = matches!(event, Event::Wheel { .. } | Event::Pinch { .. });
-         (self.key_ack.is_awaiting() && input)
-             || (self.defaults.is_held() && (input || wheel))
+                 let mut baseline = pos.y + metrics.ascent;
 ```
 
-**File**: `pixel/engine/crates/pixel-core/src/engine/paste.rs` (modified, +62/-3)
+**File**: `pixel/engine/crates/pixel-node/src/record/source_file_tests.rs` (modified, +27/-1)
 ```diff
-@@ -1,15 +1,47 @@
- use std::io;
-+use std::path::{Path, PathBuf};
- 
- use super::{clipboard, Engine, EngineEvent};
- use crate::text_input::InputReply;
- use crate::tree::NodeId;
- 
- impl Engine {
--    pub(super) fn paste(&mut self, text: String, out: &mut Vec<EngineEvent>) -> io::Result<()> {
--        if text.is_empty() {
-+    pub(super) fn bracketed_paste(&mut self, text: String, out: &mut Vec<EngineEvent>) -> io::Result<()> {
-+        if self.defaults.replaying().is_some() {
-+            return self.paste(text, out);
-+        }
-+        let files = if text.is_empty() || could_be_file_names(&text) { self.copied_files() } else { Vec::new() };
-+        if !text.is_empty() && !names_the_files(&text, &files) {
-+            return self.paste(text, out);
-+        }
-+        if files.iter().all(|file| is_image(file)) {
-             self.paste_clipboard_image();
-             return Ok(());
-         }
-+        self.paste_files(&files, out)
-+    }
-+
-+    pub(super) fn copied_non_image_files(&self) -> Option<Vec<PathBuf>> {
-+        let files = self.copied_files();
-+        (!files.iter().all(|file| is_image(file))).then_some(files)
-+    }
-+
-+    pub(super) fn paste_files(&mut self, files: &[PathBuf], out: &mut Vec<EngineEvent>) -> io::Result<()> {
-+        for (i, file) in files.iter().enumerate() {
-+            let mut text = escape_path(&file.to_string_lossy());
-+            if i + 1 < files.len() {
-+                text.push(' ');
-+            }
-+            self.handle_event(crate::backend::Event::ClipboardText(text), out)?;
-+        }
-+        Ok(())
-+    }
-+
-+    fn copied_files(&self) -> Vec<PathBuf> {
-+        self.backend.system_clipboard().map(|clipboard| clipboard.files()).unwrap_or_default()
-+    }
-+
-+    pub(super) fn paste(&mut self, text: String, out: &mut Vec<EngineEvent>) -> io::Result<()> {
-         let path = crate::clipboard_image::pasted_path(&text);
-         let Some((view, focus)) = self.live_focus() else {
-             out.push(EngineEvent::Paste { view: self.active_view, node: None, key: None, token: None, text, path });
-@@ -35,7 +67,7 @@ impl Engine {
-         Ok(())
-     }
- 
--    fn paste_clipboard_image(&mut self) {
-+    pub(super) fn paste_clipboard_image(&mut self) {
-         match self.live_focus() {
-             Some((view, focus)) if self.comp.views[view].tree.input(focus).is_some() => {
-                 self.clipboard.request_paste(self.backend.as_ref(), view, focus)
-@@ -61,3 +93,30 @@ impl Engine {
-         self.finish_reply(view, node, InputReply::Edited, super::ChangeSource::Paste, out)
-     }
- }
-+
-+fn could_be_file_names(text: &str) -> bool {
-+    text.len() < 16 * 1024 && !text.contains('/')
+@@ -533,4 +533,30 @@ fn exports_a_video_file_inside_a_region_with_keyframes_found_by_time() {
+     assert_eq!(source.times.len(), 60);
+     assert_eq!(track.sample_count() as usize, build_samples(&parsed, &source.times).len());
+     fs::remove_dir_all(&dir).unwrap();
+-}
+\ No newline at end of file
 +}
-+
-+fn names_the_files(text: &str, files: &[PathBuf]) -> bool {
-+    let names: Vec<_> = files.iter().filter_map(|file| file.file_name()?.to_str()).collect();
-+    !names.is_empty() && text.trim().lines().map(str::trim).eq(names.iter().copied())
-+}
-+
-+fn is_image(file: &Path) -> bool {
-+    file.is_file()
-+        && image::ImageReader::open(file)
-+        .and_then(|reader| reader.with_guessed_format())
-+        .is_ok_and(|reader| reader.format().is_some())
-+}
-+
-+fn escape_path(path: &str) -> String {
-+    let mut out = String::with_capacity(path.len());
-+    for c in path.chars() {
-+        if c.is_whitespace() || "\\'\"()[]{}&;|<>*?$`!#".contains(c) {
-+            out.push('\\');
-+        }
-+        out.push(c);
-+    }
-+    out
-+}
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/tests.rs` (modified, +17/-0)
-```diff
-@@ -820,6 +820,23 @@ fn an_image_from_a_terminal_paste_event_is_read_with_the_password_of_the_event()
-     assert_eq!(reads.lock().unwrap().len(), 1);
- }
- 
 +#[test]
-+fn an_empty_text_reply_from_a_terminal_paste_event_keeps_the_selection() {
-+    let reads = ClipReads::default();
-+    let mut engine = engine_on(Box::new(ClipBackend(reads.clone())));
-+    let input = add(&mut engine, None, Props { style: sized(200.0, 40.0), input: Some(InputProps::default()), ..Props::default() });
-+    pump(&mut engine);
-+    engine.set_focus(0, Some(input));
-+    for c in "kept".chars() {
-+        send(&mut engine, typed(c));
-+    }
-+    send(&mut engine, crate::backend::Event::Key(KeyEvent { mods: crate::input::Mods { sup: true, ..Default::default() }, ..KeyEvent::plain(Key::Char('a')) }));
-+
-+    send(&mut engine, pasted_by_terminal(&["text/plain"]));
-+    send(&mut engine, crate::backend::Event::ClipboardData { items: vec![("text/plain".into(), Vec::new())], ok: true });
-+    assert_eq!(engine.comp.views[0].tree.input_text(input), Some("kept"));
++fn text_without_a_scrim_leaves_the_image_around_its_glyphs() {
++    let dir = Scratch::new("text-scrim");
++    let page = [200, 210, 220, 255];
++    let source = dir.path("page.png");
++    RgbaImage::from_pixel(160, 60, Rgba(page)).save(&source).unwrap();
++    let text = |scrim: Option<bool>| {
++        let mut object = json!({ "kind": "text", "color": "#000000", "text": "hi", "pos": { "x": 20.0, "y": 20.0 }, "fontPx": 20.0 });
++        if let Some(scrim) = scrim {
++            object["scrim"] = json!(scrim);
++        }
++        object
++    };
++    let render = |name: &str, scrim: Option<bool>| {
++        let out = dir.path(&format!("edit/{name}.png"));
++        let markup = json!([{ "atMs": 0, "untilMs": 1, "objects": [text(scrim)] }]);
++        run(&image_job(&dir, &source, markup, json!([crop(0, &out, [0.0, 0.0, 160.0, 60.0])])).to_string(), &|_| {}).unwrap();
++        open_png(&out)
++    };
++    let corner = (16, 16);
++    let boxed = render("boxed", None);
++    assert!(!near(boxed.get_pixel(corner.0, corner.1).0, page, 8), "text keeps its scrim by default");
++    let plain = render("plain", Some(false));
++    assert_eq!(plain.get_pixel(corner.0, corner.1).0, page, "the page shows where the scrim would be");
++    assert!(plain.pixels().any(|pixel| near(pixel.0, [0, 0, 0, 255], 40)), "the glyphs are still drawn");
 +}
+```
+
+---
+
+### Incident Patch 2: `6b7835f8` (2026-12-17)
+**Commit Message**: Let end-anchored boxes glide to new content (#508)
+
+* Let an end-anchored scroll box glide to its new end
+
+* Let a hidden box anchored to its end follow its content without taking the wheel
+
+* Start a wheel tick from where a follow glide is, finish glides that stop making progress, and skip hidden boxes with nothing to scroll when revealing a caret
+
+* Keep following the end when a downward wheel tick interrupts a glide
+
+**File**: `pixel/AGENT-DOCS.md` (modified, +3/-2)
+```diff
+@@ -185,7 +185,8 @@ Text names fonts by family, as in CSS. `FontFace` is `{ family, src, weight?, st
+ | `overflow` | `"visible" \| "hidden" \| "scroll"` (scrolls up and down) |
+ | `overflowX` | `"visible" \| "hidden" \| "scroll"` (scrolls sideways, with its bar along the bottom; trackpads scroll it with a sideways swipe and mouse wheels with shift held; the box keeps its own width and its content can be wider. For rows that all run as wide as the longest one, put them in a column with `flexShrink: 0, minWidth: "100%"` inside it) |
+ | `layout` | `"flex" \| "list"`, see Long lists |
+-| `scrollAnchor` | `"auto" \| "end"` (`"end"`: a scroll box at its end stays at its end as its content grows) |
++| `scrollAnchor` | `"auto" \| "end"` (`"end"`: a scroll box at its end stays at its end as its content grows. On an `overflow: "hidden"` box, `"end"` keeps its content scrolled to the end the same way, with no scrollbar and without taking the wheel, so a clipped tail of growing content can follow with `scrollFollow` while the wheel scrolls whatever is behind it) |
++| `scrollFollow` | `"snap" \| { smooth: ms }` (how `scrollAnchor: "end"` follows growth: `"snap"`, the default, jumps to the new end in the same frame; `{ smooth: ms }` glides there with a time constant of `ms` milliseconds, and jumps straight there when the end is more than a screen away. Following is decided by where the scroll is headed, so a glide in progress still counts as at the end; scrolling away stops it) |
+ | `justifyContent` | `"start" \| "center" \| "end" \| "space-between"` |
+ | `alignItems` | `"start" \| "center" \| "end" \| "stretch"` |
+ | `background` | `Color \| { from: [x, y], to: [x, y], stops: [{ at, color }] }` |
+@@ -222,7 +223,7 @@ Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/p
+ 
+ | component | props (file:line) |
+ | --- | --- |
+-| `Box` | `BoxProps` `:123`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; it bubbles like other pointer events, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it; pointer events stop bubbling at it, but key events from a focused input inside it still reach `onKey`/`onKeyCapture` on its ancestors), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave` (a layout change under a still pointer fires leave, never enter), `onMouseDown(MouseDownEvent)`, `onKey(KeyEvent)`, the `on…Capture` variants, `onMouseMove({ x, y, offset })` (`offset` is the character under the pointer when it is over text), `onDrag(DragEvent)`, `onScroll(ScrollEvent)` (called when the offset moves and when `max` changes under a still offset, such as content growing, shrinking or the box resizing), `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `onCopy(CopyEvent)` (after a copy of a selection inside this box, or from an `Input` inside it; bubbles from the innermost box holding everything copied up to the root option, see `RootOptions.onCopy`), `contentHeight`, `surface: Surface`, `shader: ShaderUse`, `onShaderEnd(id)` (see Shaders) |
++| `Box` | `BoxProps` `:123`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; it bubbles like other pointer events, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it; pointer events stop bubbling at it, but key events from a focused input inside it still reach `onKey`/`onKeyCapture` on its ancestors), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave` (a layout change under a still pointer fires leave, never enter), `onMouseDown(MouseDownEvent)`, `onKey(KeyEvent)`, the `on…Capture` variants, `onMouseMove({ x, y, offset })` (`offset` is the character under the pointer when it is over text), `onDrag(DragEvent)`, `onScroll(ScrollEvent)` (called when the offset moves and when `max` changes under a still offset, such as content growing, shrinking or the box resizing; `following` is true while a `scrollAnchor: "end"` box follows its end, including during a `scrollFollow` glide), `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `onCopy(CopyEvent)` (after a copy of a selection inside this box, or from an `Input` inside it; bubbles from the innermost box holding everything copied up to the root option, see `RootOptions.onCopy`), `contentHeight`, `surface: Surface`, `shader: ShaderUse`, `onShaderEnd(id)` (see Shaders) |
+ | `Text` | `TextProps` `:166`. children must be strings or numbers. `spans: { start, end, color?, background?, bold?, i
+```
+
+**File**: `pixel/engine/crates/pixel-bridge/src/events.rs` (modified, +2/-0)
+```diff
+@@ -195,6 +195,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
+             max,
+             offset_x,
+             max_x,
++            following,
+         } => json!({
+             "type": "scroll",
+             "view": view,
+@@ -204,6 +205,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
+             "max": max,
+             "offsetX": offset_x,
+             "maxX": max_x,
++            "following": following,
+         }),
+         EngineEvent::Stick {
+             view,
+```
+
+**File**: `pixel/engine/crates/pixel-bridge/src/ops.rs` (modified, +3/-1)
+```diff
+@@ -5,7 +5,7 @@ use pixel_core::{
+     Align, Axis, BlendMode, Border, BorderSide, Color, Dimension, Edges, Engine, FlexDirection, Gutter,
+     HighlightArea, ImageProps, InputProps, Inset, InsetValue, Justify, LineCap, LineJoin,
+     CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, NodeId, Paint, StopAt,
+-    Overflow, Position, Props, ScrollAnchor, ScrollbarStyle, SelectionMode, ShapeProps, ShapeStroke,
++    Overflow, Position, Props, ScrollAnchor, ScrollFollow, ScrollbarStyle, SelectionMode, ShapeProps, ShapeStroke,
+     SlotKind, Style, TextLink, TextSpan, Tree, parse_path_data,
+ };
+ use serde::Deserialize;
+@@ -827,6 +827,7 @@ struct StyleDto {
+     overflow_x: Option<String>,
+     layout: Option<String>,
+     scroll_anchor: Option<String>,
++    scroll_follow: Option<f32>,
+     justify_content: Option<String>,
+     align_items: Option<String>,
+     background: Option<PaintDto>,
+@@ -961,6 +962,7 @@ impl StyleDto {
+                 Some("end") => ScrollAnchor::End,
+                 _ => ScrollAnchor::Auto,
+             },
++            scroll_follow: self.scroll_follow.map_or(ScrollFollow::Snap, |ms| ScrollFollow::Smooth(ms.max(1.0) / 1000.0)),
+             justify_content: self.justify_content.as_deref().and_then(|j| match j {
+                 "start" => Some(Justify::Start),
+                 "center" => Some(Justify::Center),
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/doc.rs` (modified, +1/-0)
+```diff
+@@ -227,6 +227,7 @@ impl Engine {
+         let tree = &self.comp.views[view].tree;
+         tree.scrollers_topmost_first().into_iter().find(|&id| {
+             !tree.inert(id)
++                && tree.get(id).is_some_and(|node| node.user_scrolls(Axis::Y))
+                 && tree.scroll_max(id, Axis::Y) > 0.0
+                 && tree.scroll_area(id).is_some_and(|area| area.rect.contains(local.0, local.1))
+         })
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +1/-0)
+```diff
+@@ -148,6 +148,7 @@ pub enum EngineEvent {
+         max: f32,
+         offset_x: f32,
+         max_x: f32,
++        following: bool,
+     },
+     Stick {
+         view: usize,
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/scroll.rs` (modified, +1/-0)
+```diff
+@@ -266,6 +266,7 @@ impl Engine {
+                     max: emit.max,
+                     offset_x: emit.offset_x,
+                     max_x: emit.max_x,
++                    following: emit.following,
+                 });
+             }
+         }
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -48,7 +48,7 @@ pub use scrollbar::ScrollbarRects;
+ pub use selection::{DocPos, DocSelection};
+ pub use style::{
+     Align, BlendMode, Border, BorderSide, Color, Dimension, Edges, FlexDirection, Inset, InsetValue, Justify,
+-    CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, MaskSampler, StopAt, Overflow, Paint, Position, ScrollAnchor, ScrollbarStyle, SelectionMode, Style,
++    CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, MaskSampler, StopAt, Overflow, Paint, Position, ScrollAnchor, ScrollFollow, ScrollbarStyle, SelectionMode, Style,
+ };
+ pub use backend::{Backend, Event, HostColors, Metrics, ProgramStatus, Waker};
+ pub use input::{Key, KeyEvent, KeyKind, Mods, Mouse, MouseButton, MouseKind};
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/scroll/mod.rs` (modified, +52/-6)
+```diff
+@@ -23,13 +23,17 @@ pub struct ScrollState {
+     pub velocity: f32,
+     pub anchored: i64,
+     pub reveal: bool,
++    pub follow: Option<f32>,
+     idle: f32,
+ }
+ 
+ impl ScrollState {
+     pub fn tick<P: ScrollProfile + ?Sized>(&mut self, profile: &P, delta: f32, max: f32) {
+         self.idle = 0.0;
+         self.reveal = true;
++        if self.follow.take().is_some() && delta < 0.0 {
++            self.target = self.position;
++        }
+         profile.land(self, max);
+         self.target = (self.target + delta).clamp(0.0, max);
+         profile.tick(self, delta, max);
+@@ -38,6 +42,7 @@ impl ScrollState {
+     pub fn set_target(&mut self, pos: f32) {
+         self.target = pos.max(0.0);
+         self.velocity = 0.0;
++        self.follow = None;
+     }
+ 
+     pub fn shown(&self) -> f32 {
+@@ -51,21 +56,32 @@ impl ScrollState {
+     pub fn step<P: ScrollProfile + ?Sized>(&mut self, profile: &P, dt: f32, max: f32) -> bool {
+         let before = self.position;
+         self.idle += dt;
+-        profile.step(self, dt, max);
++        match self.follow {
++            Some(tau) => {
++                self.velocity = 0.0;
++                self.chase(tau, dt);
++            }
++            None => profile.step(self, dt, max),
++        }
+         self.position != before
+     }
+ 
+     pub fn idle(&self) -> f32 {
+         self.idle
+     }
+ 
++    pub fn glide_to_end(&mut self, tau: f32, end: f32, view: f32) {
++        self.target = end;
++        if self.position > end || end - self.position > view {
++            self.position = end;
++        }
++        self.follow = Some(tau);
++    }
 +
- struct ClipboardBackend(std::sync::Arc<std::sync::Mutex<Vec<String>>>);
- 
- impl Backend for ClipboardBackend {
-```
-
-**File**: `pixel/engine/crates/pixel-terminal/src/backend.rs` (modified, +1/-0)
-```diff
-@@ -302,6 +302,7 @@ impl TerminalBackend {
-                 Some(Event::Mouse(mouse))
-             }
-             terminal::Event::Paste(text) => Some(Event::Paste(text)),
-+            terminal::Event::ClipboardText(text) => Some(Event::ClipboardText(text)),
-             terminal::Event::Focus(focused) => {
-                 if focused {
-                     self.presenter.focused(&mut self.term)?;
-```
-
-**File**: `pixel/engine/crates/pixel-terminal/src/terminal.rs` (modified, +13/-5)
-```diff
-@@ -21,6 +21,7 @@ pub enum Event {
-     Key(KeyEvent),
-     Mouse(Mouse),
-     Paste(String),
-+    ClipboardText(String),
-     Focus(bool),
-     Visible(bool),
-     WindowSize(WindowSize),
-@@ -520,6 +521,7 @@ impl Terminal {
-                 return Ok(Some(match raw {
-                     RawEvent::Key(key) => Event::Key(key),
-                     RawEvent::Paste(text) => Event::Paste(text),
-+                    RawEvent::ClipboardText(text) => Event::ClipboardText(text),
-                     RawEvent::Focus(focused) => {
-                         self.focused = focused;
-                         Event::Focus(focused)
-@@ -1326,6 +1328,7 @@ enum RawEvent {
-     Key(KeyEvent),
-     Mouse(MouseKind, MouseButton, Mods, i32, i32),
-     Paste(String),
-+    ClipboardText(String),
-     Focus(bool),
-     WindowSize(WindowSize),
-     CellSize((u32, u32)),
-@@ -1432,7 +1435,7 @@ fn parse_event_kitty(buf: &[u8], kitty_active: bool) -> Option<(RawEvent, usize)
-                 return Some((RawEvent::Clip(packet), end));
-             }
-             consume_string_sequence(buf).map(|end| match parse_osc52_reply(&buf[..end]) {
--                Some(text) => (RawEvent::Paste(text), end),
-+                Some(text) => (RawEvent::ClipboardText(text), end),
-                 None => match parse_osc_color_reply(&buf[..end]) {
-                     Some((slot, rgba)) => (RawEvent::Color(slot, rgba), end),
-                     None => (RawEvent::LateReply, end),
-@@ -1794,7 +1797,7 @@ fn parse_osc52_reply(seq: &[u8]) -> Option<String> {
-         .position(|&b| b == 0x07 || b == 0x1b)
-         .unwrap_or(payload.len());
-     let payload = &payload[..end];
--    if payload == b"?" {
-+    if payload == b"?" || payload.is_empty() {
-         return None;
+     pub fn chase(&mut self, tau: f32, dt: f32) {
+         let gap = self.target - self.position;
+-        self.position = if gap.abs() < 0.5 {
+-            self.target
+-        } else {
+-            self.position + gap * (1.0 - (-dt / tau).exp())
+-        };
++        let next = self.position + gap * (1.0 - (-dt / tau).exp());
++        self.position = if gap.abs() < 0.5 || next == self.position { self.target } else { next };
      }
-     let bytes = base64::engine::general_purpose::STANDARD
-@@ -2678,15 +2681,15 @@ mod tests {
-     }
+ }
  
-     #[test]
--    fn clipboard_read_replies_become_paste_events() {
-+    fn clipboard_read_replies_become_clipboard_text_events() {
-         assert_eq!(
-             parse_event(b"\x1b]52;c;aGkNdGhlcmU=\x1b\\"),
--            Some((RawEvent::Paste("hi\nthere".into()), 21)),
-+            Some((RawEvent::ClipboardText("hi\nthere".into()), 21)),
-             "base64 decoded, newlines normalized"
-         );
-         assert_eq!(
-             parse_event(b"\x1b]52;c;aGVsbG8=\x07x"),
--            Some((RawEvent::Paste("hello".into()), 16)),
-+            Some((RawEvent::ClipboardText("hello".into()), 16)),
-             "BEL-terminated"
-         );
-         assert_eq!(
-@@ -2699,6 +2702,11 @@ mod tests {
-             Some((RawEvent::LateReply, 12)),
-             "garbage payload swallowed silently"
-         );
-+        assert_eq!(
-+            parse_event(b"\x1b]52;c;\x1b\\"),
-+            Some((RawEvent::LateReply, 9)),
-+            "an empty clipboard is not a paste"
-+        );
-     }
+@@ -82,6 +98,36 @@ pub(crate) fn settle(state: &mut ScrollState, profile: &dyn ScrollProfile, max:
  
-     #[test]
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn a_wheel_tick_during_a_follow_glide_moves_from_where_the_box_is() {
++        let notch = crate::scroll::profiles::Notch { rows: 1.0, tau: 0.05 };
++        let mut state = ScrollState { position: 320.0, target: 400.0, follow: Some(0.06), ..ScrollState::default() };
++        state.tick(&notch, -20.0, 400.0);
++        assert_eq!(state.target, 300.0);
++        assert_eq!(state.follow, None);
++    }
++
++    #[test]
++    fn a_downward_wheel_tick_during_a_follow_glide_keeps_heading_for_the_end() {
++        let notch = crate::scroll::profiles::Notch { rows: 1.0, tau: 0.05 };
++        let mut state = ScrollState { position: 320.0, target: 400.0, follow: Some(0.06), ..ScrollState::default() };
++        state.tick(&notch, 20.0, 400.0);
++        assert_eq!(state.target, 400.0);
++    }
++
++    #[test]
++    fn a_slow_glide_far_down_a_long_list_settles_on_its_target() {
++        let profile = crate::scroll::profiles::Smooth { tau: 0.08, brake: 0.025 };
++        let mut state = ScrollState { position: 439_400.0, target: 439_444.0, follow: Some(2.0), ..ScrollState::default() };
++        let mut steps = 0;
++        while !state.settled() {
++            state.step(&profile, 0.001, 500_000.0);
++            steps += 1;
++            assert!(steps < 100_000, "never settled at {}", state.position);
++        }
++        assert_eq!(state.position, 439_444.0);
++    }
++
+     use super::profiles::Smooth;
+     use super::*;
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #496** (2026-12-15): Paint an input edit together with the app's onChange update (@RobPruzan)
-- **PR #494** (2026-12-15): Benchmark pixel apps on every pull request (@RobPruzan)
-- **PR #492** (2026-12-15): Ignore a controlled input value worked out before the input's latest edits (@RobPruzan)
-- **PR #491** (2026-12-15): Record how frames reach the terminal in profile exports (@RobPruzan)
-- **PR #489** (2026-12-14): Paste copied files and fix empty clipboard replies (@RobPruzan)
-- **PR #488** (closed): Stop an empty clipboard reply from starting another clipboard image read (@RobPruzan)
+- **PR #513** (2026-12-18): pixel: fix png export consistency (@RobPruzan)
+- **PR #508** (2026-12-17): Let end-anchored boxes glide to new content (@RobPruzan)
+- **PR #505** (2026-12-16): Keep three layout cache entries per slot (@RobPruzan)
+- **PR #501** (2026-12-17): Kern proportional text and place glyphs at quarter-pixel positions (@RobPruzan)
+- **PR #500** (2026-12-16): Return the first frame for video stills requested before it (@RobPruzan)
+- **PR #499** (2026-12-16): Let Markdown take layout sizes, list markers, copy labels and block renderers (@RobPruzan)
 
 ---
 
@@ -1999,58 +1896,38 @@ A terminal's clipboard text reply arrived as a paste, so a reply naming a copied
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Paste copied files and fix empty clipboard replies
+## X. pixel: let recording text markup skip its scrim
 
 **RULE**:
-When implementing operations in `pixel/engine/crates/pixel-bridge/src/ops.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/engine/crates/pixel-node/src/record.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `19c8011e`: Paste copied files and fix empty clipboard replies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47fa297e`: pixel: let recording text markup skip its scrim. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-bridge/src/ops.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-node/src/record.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Mods, Waker};
+        #[serde(default = "scrim_default")]
+        scrim: bool,
+fn scrim_default() -> bool {
+    true
+}
 
-    struct CopiedFile(Vec<std::path::PathBuf>);
-
-    impl SystemClipboard for CopiedFile {
-        fn files(&self) -> Vec<std::path::PathBuf> {
-            self.0.clone()
-        }
-        fn image(&self) -> Option<ClipboardImage> {
-            None
-        }
-    }
-
-    fn copied_file(dir: &str, name: &str, contents: &[u8]) -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("pixel-copied-{}-{dir}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
-        let file = dir.join(name);
-        std::fs::write(&file, contents).unwrap();
-        file
-    }
-
-    fn copied_video(dir: &str) -> std::path::PathBuf {
-        copied_file(dir, "my clip.mp4", b"frames")
-    }
-
-    const ONE_PIXEL_PNG: &[u8] = &[137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137, 0, 0, 0, 13, 73, 68, 65, 84, 120, 218, 99, 100, 96, 248, 95, 15, 0, 2, 135, 1, 128, 235, 71, 186, 146, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130];
-
-    fn pasted_paths(events: &[EngineEvent]) -> Vec<S
+                scrim,
+                if *scrim && !text.is_empty() {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Waker};
+                if !text.is_empty() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19c8011e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47fa297e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

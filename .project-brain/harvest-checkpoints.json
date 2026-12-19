@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T03:10:18.156Z",
+  "last_updated": "2026-12-19T03:20:57.764Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -695,14 +695,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-      "content_hash": "acfb27f06c4899aa0eb77b594c05da36c38922bc7646f4e687810081d92368f6",
-      "verified_at": "2026-12-13T15:21:12.302Z",
+      "content_hash": "6f6229a27476bf33ba15c225a66bb126b8fa7277ffa194cd9eeee2b36dc482f3",
+      "verified_at": "2026-12-19T03:20:55.880Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T15:21:12.302Z"
+      "last_updated": "2026-12-19T03:20:55.880Z"
     },
     "Alissonerdx/BFS-Best-Face-Swap": {
       "repository": "Alissonerdx/BFS-Best-Face-Swap",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "c0b16e2d36b5db6a2b1453e6375538a87421c346e892ee1a1d52e2e9e3990768",
-      "verified_at": "2026-12-17T11:43:30.147Z",
+      "content_hash": "f00094139b032e34621fb9f2a72b065f3825c4b5c78bc8aab372b92df4284be1",
+      "verified_at": "2026-12-19T03:20:57.764Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T11:43:30.147Z"
+      "last_updated": "2026-12-19T03:20:57.764Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",

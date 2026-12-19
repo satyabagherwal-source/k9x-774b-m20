@@ -20248,3 +20248,5 @@ Every entry in this ledger must capture:
 | `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `3a8f0947` | Multi-dimensional audit evidence | 2026-12-19T03:10:08.322Z |
 | `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `c1987b6b` | Multi-dimensional audit evidence | 2026-12-19T03:10:10.082Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `f6d891a6` | Multi-dimensional audit evidence | 2026-12-19T03:10:18.146Z |
+| `learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf` | `https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-19T03:20:55.865Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `47fa297e` | Multi-dimensional audit evidence | 2026-12-19T03:20:57.755Z |

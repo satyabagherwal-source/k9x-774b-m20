@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T03:10:25.480Z",
+  "last_updated": "2026-12-19T03:21:10.736Z",
   "total_records": 4419,
   "domains": {
     "A": {
@@ -11872,8 +11872,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-research-knowledge-intelligenc.md",
       "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-      "content_hash": "53f5a7aa31aee56b0269047d9c8697c3745f5504b732a9248ba3536a363ced71",
-      "created_at": "2026-12-13T15:21:12.735Z"
+      "content_hash": "55d939039eaed8bb6ff94ba24aa32aa2cabb217337e1a8f2e43475a9dc381244",
+      "created_at": "2026-12-19T03:20:56.234Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants",
@@ -11908,8 +11908,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings-research-knowledge-i.md",
       "repository": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings",
-      "content_hash": "e2af6f83be83b996c8b822012b82fd59f2b66a0fbccd2ef576eff65dd1eff85a",
-      "created_at": "2026-12-13T15:21:25.570Z"
+      "content_hash": "e6a909a6f633b827e6718b61629c7852f623dfb5c9e6676ce0400309a26392ff",
+      "created_at": "2026-12-19T03:21:09.311Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants",
@@ -17210,8 +17210,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "279017c1ceb8209e44b85a7eb85aed7fca728f602fd44549d43d2b6d69604379",
-      "created_at": "2026-12-18T21:32:33.046Z"
+      "content_hash": "0aeb4b1eae98f48c0c9ec7efefd143ca5284567ab255eea6a6e9eeaebc0ecfed",
+      "created_at": "2026-12-19T03:21:10.736Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -17471,8 +17471,8 @@
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "6526bde13ac1818e1193c8966603cb37e371ea65ab19c3fbb64fbb05991c7132",
-      "created_at": "2026-12-15T22:03:34.951Z"
+      "content_hash": "af3a6959c554ba59ef6877828a3dfdaad3a55f89b8b25d2ccb535a0184af031f",
+      "created_at": "2026-12-19T03:20:58.453Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants",
@@ -17507,8 +17507,8 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-learnings-architecture-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "f4c24df98494e6954dca43f5d3ed3d0db21fe3a013d78c62513f24684259ee76",
-      "created_at": "2026-12-15T22:03:45.077Z"
+      "content_hash": "cb8683f0edc125cb805d0b8097cc06c6cb37551e81cba4f9eb8a2a19cfbb171d",
+      "created_at": "2026-12-19T03:21:08.337Z"
     },
     "DOM-D-2F30EB65": {
       "record_id": "DOM-D-2F30EB65",
