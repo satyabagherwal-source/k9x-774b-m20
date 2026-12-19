@@ -20453,3 +20453,5 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `79716625` | Multi-dimensional audit evidence | 2026-12-19T19:20:06.482Z |
 | `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-19T19:34:59.814Z |
 | `learn-github-gee1k-upic` | `https://github.com/gee1k/uPic` | `495b66b1` | Multi-dimensional audit evidence | 2026-12-19T19:35:07.686Z |
+| `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-19T19:48:35.816Z |
+| `learn-github-uzairansaruzi-hermex` | `https://github.com/uzairansaruzi/hermex` | `cadd8344` | Multi-dimensional audit evidence | 2026-12-19T19:48:43.064Z |

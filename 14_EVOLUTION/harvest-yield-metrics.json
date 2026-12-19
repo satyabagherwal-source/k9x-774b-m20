@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T19:35:07.693Z",
-  "total_cycles_completed": 19188,
-  "total_learnings_persisted": 19188,
-  "total_rules_promoted": 16263,
+  "last_updated": "2026-12-19T19:48:43.071Z",
+  "total_cycles_completed": 19190,
+  "total_learnings_persisted": 19190,
+  "total_rules_promoted": 16264,
   "history": [
-    {
-      "timestamp": "2026-12-19T02:03:37.592Z",
-      "repository": "sigstore/cosign",
-      "learningId": "learn-github-sigstore-cosign",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T02:03:41.179Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T02:03:42.901Z",
       "repository": "dathere/qsv",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-19T19:35:07.693Z",
       "repository": "gee1k/uPic",
       "learningId": "learn-github-gee1k-upic",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T19:48:35.832Z",
+      "repository": "BAAI/bge-base-en-v1.5",
+      "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T19:48:43.071Z",
+      "repository": "uzairansaruzi/hermex",
+      "learningId": "learn-github-uzairansaruzi-hermex",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

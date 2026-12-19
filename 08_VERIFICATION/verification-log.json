@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-TDWO",
-    "timestamp": "2026-12-17T22:57:29.256Z",
-    "repository": "lapce/lapce",
-    "learningId": "learn-github-lapce-lapce",
-    "contentHash": "b2d813c7be8bff1ac31d43a5978fe5a17b54408d20e120057138bd7a1599599c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-TGS7",
-    "timestamp": "2026-12-17T22:57:32.983Z",
-    "repository": "ParthJadhav/app-store-screenshots",
-    "learningId": "learn-github-parthjadhav-app-store-screenshots",
-    "contentHash": "f8da3196f104b3d94e42a46381cf2d53d2974377431e595ae65f2c7b33163520",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-TN53",
     "timestamp": "2026-12-17T22:57:41.223Z",
     "repository": "dragonflydb/dragonfly",
@@ -7490,6 +7460,36 @@
     "repository": "gee1k/uPic",
     "learningId": "learn-github-gee1k-upic",
     "contentHash": "12e46ec9d1c262e0d3d5a4e981f662acda2150e3dcb8c544aa2ff265e4964f2c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-Y6AQ",
+    "timestamp": "2026-12-19T19:48:35.810Z",
+    "repository": "BAAI/bge-base-en-v1.5",
+    "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
+    "contentHash": "15e37e18cd70b59b24cdcb3da43e4ef49f9775c9936f7ba5bb821ec4d6abf97b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-YBW2",
+    "timestamp": "2026-12-19T19:48:43.058Z",
+    "repository": "uzairansaruzi/hermex",
+    "learningId": "learn-github-uzairansaruzi-hermex",
+    "contentHash": "feacc9f005e8f971543803583af83e0e185a6687bc6e4710125d6a4b412611dc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T19:35:11.495Z",
-    "lastVerified": "2026-12-19T19:35:11.495Z",
+    "lastChecked": "2026-12-19T19:48:47.381Z",
+    "lastVerified": "2026-12-19T19:48:47.381Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T18:51:53.324Z",
+    "lastChecked": "2026-12-19T19:48:47.182Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T18:51:53.324Z"
+    "lastVerified": "2026-12-19T19:48:47.182Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -311,8 +311,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-19T11:46:35.179Z",
-    "lastVerified": "2026-12-19T11:46:35.179Z",
+    "lastChecked": "2026-12-19T19:48:42.031Z",
+    "lastVerified": "2026-12-19T19:48:42.031Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -1559,8 +1559,8 @@
     "officialUrl": "https://github.com/watchexec/watchexec",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T02:20:39.054Z",
-    "lastVerified": "2026-12-18T02:20:39.054Z",
+    "lastChecked": "2026-12-19T19:48:32.044Z",
+    "lastVerified": "2026-12-19T19:48:32.044Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-watchexec-watchexec",
@@ -2900,9 +2900,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-12-18T12:11:55.214Z",
+    "lastChecked": "2026-12-19T19:48:44.926Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-12-18T12:11:55.214Z"
+    "lastVerified": "2026-12-19T19:48:44.926Z"
   },
   "xampprocky-tokei": {
     "name": "tokei",
@@ -6349,9 +6349,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-18T15:45:04.546Z",
+    "lastChecked": "2026-12-19T19:48:39.524Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-18T15:45:04.546Z"
+    "lastVerified": "2026-12-19T19:48:39.524Z"
   },
   "olric-data-olric": {
     "name": "olric",
@@ -6624,12 +6624,12 @@
     "officialUrl": "https://huggingface.co/BAAI/bge-base-en-v1.5",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T03:36:17.140Z",
-    "lastVerified": "2026-12-14T03:36:17.140Z",
+    "lastChecked": "2026-12-19T19:48:34.641Z",
+    "lastVerified": "2026-12-19T19:48:34.641Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
-    "contentHash": "ee1b0add32281a8d134490fa564f9f8a3ad055f899e20e6672f996c9afda3b9f",
+    "contentHash": "15e37e18cd70b59b24cdcb3da43e4ef49f9775c9936f7ba5bb821ec4d6abf97b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -12955,14 +12955,14 @@
     "officialUrl": "https://github.com/uzairansaruzi/hermex",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-16T08:15:08.993Z",
-    "lastVerified": "2026-12-16T08:15:08.993Z",
+    "lastChecked": "2026-12-19T19:48:41.159Z",
+    "lastVerified": "2026-12-19T19:48:41.159Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-uzairansaruzi-hermex",
-    "contentHash": "c6c1979e7d8c1662eb8a7d822dc777d402b9da49867106f4d6eae89d1e9e0c86",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 8,
+    "contentHash": "feacc9f005e8f971543803583af83e0e185a6687bc6e4710125d6a4b412611dc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

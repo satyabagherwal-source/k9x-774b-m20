@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T19:35:07.696Z",
+  "last_updated": "2026-12-19T19:48:43.075Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1655,14 +1655,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-base-en-v1-5",
-      "content_hash": "ee1b0add32281a8d134490fa564f9f8a3ad055f899e20e6672f996c9afda3b9f",
-      "verified_at": "2026-12-14T03:36:18.016Z",
+      "content_hash": "15e37e18cd70b59b24cdcb3da43e4ef49f9775c9936f7ba5bb821ec4d6abf97b",
+      "verified_at": "2026-12-19T19:48:35.835Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T03:36:18.016Z"
+      "last_updated": "2026-12-19T19:48:35.835Z"
     },
     "sentence-transformers/paraphrase-multilingual-mpnet-base-v2": {
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -21516,14 +21516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-uzairansaruzi-hermex",
-      "content_hash": "c6c1979e7d8c1662eb8a7d822dc777d402b9da49867106f4d6eae89d1e9e0c86",
-      "verified_at": "2026-12-16T08:16:22.071Z",
+      "content_hash": "feacc9f005e8f971543803583af83e0e185a6687bc6e4710125d6a4b412611dc",
+      "verified_at": "2026-12-19T19:48:43.074Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T08:16:22.071Z"
+      "last_updated": "2026-12-19T19:48:43.074Z"
     },
     "Minglink/dsh-infinite-gen-5": {
       "repository": "Minglink/dsh-infinite-gen-5",
