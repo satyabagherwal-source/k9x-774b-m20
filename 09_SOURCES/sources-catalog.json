@@ -605,8 +605,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
     "license": "Open-Source",
-    "contentHash": "b0892474787e4bf8ecf52ddf0b8b7299cfce681d83498bf94baa8d8517ba6390",
-    "lastHarvestedAt": "2026-12-13T16:24:30.462Z",
+    "contentHash": "6812b7f7637b7ee0b70cc5cb96a7805b21f45a0e0371537be5aef4d4e59351d7",
+    "lastHarvestedAt": "2026-12-19T04:16:42.498Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "8d8301cf",
+    "sourceVersion": "9565d2d8",
     "license": "Apache-2.0",
-    "contentHash": "97386bf560e96e0f41315c2312fbbaaf0245d9d90465dd76d70564d42c000ff3",
-    "lastHarvestedAt": "2026-12-16T21:50:32.461Z",
+    "contentHash": "07c565fb643e45c422fb207790563d52ed64bf7f8c4a54df72f7a27ad74aa740",
+    "lastHarvestedAt": "2026-12-19T04:16:53.518Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "23b99435",
+    "sourceVersion": "ea2259a4",
     "license": "Apache-2.0",
-    "contentHash": "8163f945e48021b7b53bbded78f41e342ab0bcdf21e6184fa2d9cb124806e2a6",
-    "lastHarvestedAt": "2026-12-17T22:02:57.477Z",
+    "contentHash": "2457b4c9e488607a394f487a101d09b54193c2b9ea69360433bf5b9c005276ac",
+    "lastHarvestedAt": "2026-12-19T04:16:59.193Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -7473,10 +7473,10 @@
     "repository": "pamburus/hl",
     "platform": "github",
     "sourceUrl": "https://github.com/pamburus/hl",
-    "sourceVersion": "59281003",
+    "sourceVersion": "91bb2888",
     "license": "MIT",
-    "contentHash": "1425b5207d9edc31b8e8120115473b63fea6ca716e2193e0f4e20715ccbde9f4",
-    "lastHarvestedAt": "2026-12-15T22:54:04.210Z",
+    "contentHash": "5bb0e216bd9c0f2f9d1034cbf3413dd202a76c71dcfe7a904d39e9e717a3d3d9",
+    "lastHarvestedAt": "2026-12-19T04:16:45.243Z",
     "learningId": "learn-github-pamburus-hl"
   },
   "linkwarden-linkwarden": {

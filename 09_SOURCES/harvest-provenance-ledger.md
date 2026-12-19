@@ -20257,3 +20257,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-19T04:02:21.688Z |
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `c53df8e8` | Multi-dimensional audit evidence | 2026-12-19T04:02:25.276Z |
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `852f8fbf` | Multi-dimensional audit evidence | 2026-12-19T04:02:37.177Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-19T04:16:42.498Z |
+| `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `91bb2888` | Multi-dimensional audit evidence | 2026-12-19T04:16:45.243Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `9565d2d8` | Multi-dimensional audit evidence | 2026-12-19T04:16:53.518Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `ea2259a4` | Multi-dimensional audit evidence | 2026-12-19T04:16:59.193Z |

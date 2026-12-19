@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T04:02:44.500Z",
+  "last_updated": "2026-12-19T04:17:07.673Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166455,6 +166455,68 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CA77F8-server-audit-included-alter-user-stateme.md",
       "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-O8HC",
+      "directive_title": "build(deps): activate lockfile-first Cargo updates on master",
+      "source_repo": "pamburus-hl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O8HC-build-deps-activate-lockfile-first-cargo-updates-on-master.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-O077",
+      "directive_title": "sort selected workloads so endpoint order is stable",
+      "source_repo": "kgateway-dev/kgateway",
+      "source_commit": "9565d2d8",
+      "staged_file": "11_INBOX/candidate-directives/CD-O077-sort-selected-workloads-so-endpoint-order-is-stable.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-O4KR",
+      "directive_title": "Empirical Invariant Guard in Connection.java",
+      "source_repo": "vespa-engine/vespa",
+      "source_commit": "ea2259a4",
+      "staged_file": "11_INBOX/candidate-directives/CD-O4KR-empirical-invariant-guard-in-connection-java.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-5A1295",
+      "directive_title": "build(deps): activate lockfile-first Cargo updates on master",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pamburus-hl",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5A1295-build-deps-activate-lockfile-first-cargo.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-7B973B",
+      "directive_title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7B973B-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-OAQH",
+      "directive_title": "serviceentry): sort selected workloads so endpoint order is stable",
+      "source_repo": "kgateway-dev-kgateway-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OAQH-serviceentry-sort-selected-workloads-so-endpoint-order-is-stable.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
     }
   ]
 }

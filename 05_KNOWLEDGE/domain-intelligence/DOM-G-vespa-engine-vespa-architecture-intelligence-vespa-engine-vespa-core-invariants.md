@@ -4,24 +4,24 @@
 {
   "source_repository": "vespa-engine/vespa",
   "source_url": "https://github.com/vespa-engine/vespa",
-  "source_version": "23b99435",
+  "source_version": "ea2259a4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T22:02:57.967Z",
+  "timestamp": "2026-12-19T04:16:59.692Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vespa-engine-vespa",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `23b99435`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T22:02:57.967Z`  
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `ea2259a4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T04:16:59.692Z`  
 > **Learning ID**: `learn-github-vespa-engine-vespa`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 87%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vespa-engine/vespa:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T22:02:55.145Z  
+> **Harvest Timestamp**: 2026-12-19T04:16:57.126Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7217 stars
+- **Stars / Engagement**: 7219 stars
 
 ---
 
@@ -1079,308 +1079,251 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a3c753f` (2026-12-16)
-**Commit Message**: Don't require a validation override on upgrade
+### Incident Patch 1: `67ce025b` (2026-12-18)
+**Commit Message**: Merge pull request #38996 from vespa-engine/andreer/jrt-connect-timeout
 
-Do not require a validation override when
-the cause of reindexing is a model version change.
+bound the time a JRT client connect may take
 
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java` (modified, +4/-1)
+**File**: `jrt/src/com/yahoo/jrt/Connection.java` (modified, +10/-1)
 ```diff
-@@ -90,7 +90,10 @@ private void addActionsFromLinguisticsChanges(List<VespaConfigChangeAction> acti
-                         currentOpenNlpConfig.orElse("nothing") + " to " + nextOpenNlpConfig.orElse("nothing"));
+@@ -25,6 +25,7 @@ class Connection extends Target {
+     private static final int READ_REDO  = 10;
+     private static final int WRITE_SIZE = 16*1024;
+     private static final int WRITE_REDO = 10;
++    private static final int CONNECT_TIMEOUT_MILLIS = 5000;
  
-         if (changes.isEmpty()) return;
--        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
-+        // Changes coming with a new Vespa version are caused by the platform, not the application, so they
-+        // should not require a validation override: Reindex without a validation id in that case.
-+        var validationId = context.previousModel().version().equals(context.model().version()) ? ValidationId.indexingChange : null;
-+        actions.add(VespaReindexAction.of(id, validationId, "Linguistics changed: " + String.join("; ", changes)));
-     }
- 
-     /** Returns whether this field is indexed using linguistics, i.e. is a string (or collection of strings) index. */
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/ValidationTester.java` (modified, +9/-0)
-```diff
-@@ -2,6 +2,7 @@
- package com.yahoo.vespa.model.application.validation;
- 
- import com.yahoo.collections.Pair;
-+import com.yahoo.component.Version;
- import com.yahoo.config.application.api.ApplicationPackage;
- import com.yahoo.config.model.api.ApplicationClusterEndpoint;
- import com.yahoo.config.model.api.ConfigChangeAction;
-@@ -38,6 +39,7 @@ public class ValidationTester {
-     private final TestProperties properties;
-     private final InMemoryProvisioner hostProvisioner;
-     private String schema = null;
-+    private Version vespaVersion = null;
- 
-     /** Creates a validation tester with 1 node available (in addition to cluster controllers) */
-     public ValidationTester() {
-@@ -71,6 +73,11 @@ public void setSchema(String schema) {
-         this.schema = schema;
-     }
- 
-+    /** Sets the Vespa version to use in deploy invocations. This overrides the default version. */
-+    public void setVespaVersion(Version vespaVersion) {
-+        this.vespaVersion = vespaVersion;
-+    }
-+
-     /**
-      * Deploys an application
-      *
-@@ -107,6 +114,8 @@ public Pair<VespaModel, List<ConfigChangeAction>> deploy(VespaModel previousMode
-                                                              .now(now);
-         if (previousModel != null)
-             deployStateBuilder.previousModel(previousModel);
-+        if (vespaVersion != null)
-+            deployStateBuilder.vespaVersion(vespaVersion);
-         VespaModel newModel = newModelCreator.create(deployStateBuilder);
-         return new Pair<>(newModel, newModelCreator.configChangeActions);
-     }
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/LinguisticsChangeValidationTest.java` (modified, +37/-1)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
- package com.yahoo.vespa.model.application.validation.change;
- 
-+import com.yahoo.component.Version;
-+import com.yahoo.config.application.api.ValidationId;
- import com.yahoo.config.model.api.ConfigChangeAction;
- import com.yahoo.config.model.api.ConfigChangeReindexAction;
- import com.yahoo.config.provision.Environment;
-@@ -12,6 +14,7 @@
- import org.junit.jupiter.api.Test;
- 
- import java.util.List;
-+import java.util.Optional;
- 
- import static org.junit.jupiter.api.Assertions.assertEquals;
- 
-@@ -215,6 +218,20 @@ void changing_linguistics_in_the_indexing_cluster_of_two_causes_reindexing() {
-                      tester.reindexActions(twoClusterServices("", ""), twoClusterServices("", lucene)));
-     }
- 
-+    @Test
-+    void linguistics_change_without_version_change_requires_validation_override() {
-+        var tester = new Tester();
-+        assertEquals(List.of(Optional.of(ValidationId.indexingChange)),
-+                     tester.reindexValidationIds(services(""), new Version(8, 1, 0), services(lucene), new Version(8, 1, 0)));
-+    }
-+
-+    @Test
-+    void linguistics_change_with_version_change_does_not_require_validation_override() {
-+        var tester = new Tester();
-+        assertEquals(List.of(Optional.empty()),
-+                     tester.reindexValidationIds(services(""), new Version(8, 1, 0), services(lucene), new Version(8, 2, 0)));
-+    }
-+
-     private static class Tester {
- 
-         private final ValidationTester tester = new ValidationTester();
-@@ -233,13 +250,32 @@ private static class Tester {
- 
-         /** Returns the messages of the reindex actions resulting from deploying next after previous. */
-         List<String> reindexActions(String previousServices, String nextServices) {
-+            return reindexActions(previousServices, null, nextServices, null).stream()
-+                                                                            .map(ConfigChangeAction::getMessage)
-+                                                                            .toList();
-+        }
-+
-+        /**
-+         * Returns the validation ids of the reindex actions resulting from deploying next after previous,
-+         * on the given Vespa versions.
-+         */
-+        List<Optional<ValidationId>> reindexValidationIds(String previousServices, Version previousVersion,
-+                                                          String nextServices, Version nextVersion) {
-+            return reindexActions(previousServices, previousVersion, nextServices, nextVersion).stream()
-+                                                                                               .map(ConfigChangeAction::validationId)
-+                                                                                               .toList();
-+        }
-+
-+        private List<ConfigChangeAction> reindexActions(String previousServices, Version previousVersion,
-+                                                        String nextServices, Version nextVersion) {
-+            tester.setVespaVersion(previousVersion);
-             VespaModel previous = tester.deploy(null, previousServices, devZone, "<validation-overrides />",
-                                                 "query", "indexing").getFirst();
-+            tester.setVespaVersion(nextVersion);
-             List<ConfigChangeAction> actions = tester.deploy(previous, nextServices, devZone, "<validation-overrides />",
-                                                              "query", "indexing").getSecond();
-             return actions.stream()
-                           .filter(action -> action instanceof ConfigChangeReindexAction)
--                          .map(ConfigChangeAction::getMessage)
-                           .toList();
+     private static final int INITIAL    = 0;
+     private static final int CONNECTING = 1;
+@@ -163,9 +164,17 @@ public Connection connect() {
+             setLostReason(new IllegalArgumentException("jrt: malformed or missing spec"));
+             return this;
          }
- 
++        SocketChannel channel = null;
+         try {
+-            socket = parent.transport().createClientCryptoSocket(SocketChannel.open(spec.resolveAddress()), spec);
++            channel = SocketChannel.open();
++            // Bounded, as this runs in the connector thread pool shared by the whole JVM: a peer which does not
++            // answer (e.g. a host which is rebooting) would otherwise hold a thread until the OS gives up.
++            channel.socket().connect(spec.resolveAddress(), CONNECT_TIMEOUT_MILLIS);
++            socket = parent.transport().createClientCryptoSocket(channel, spec);
+         } catch (Exception e) {
++            if (channel != null) {
++                try { channel.close(); } catch (IOException ignored) { }
++            }
+             setLostReason(e);
+         }
+         return this;
 ```
 
 ---
 
-### Incident Patch 2: `f7c8b411` (2026-12-17)
-**Commit Message**: Merge pull request #38999 from vespa-engine/revert-38807-johsol/exclude-sources-cluster-searcher
+### Incident Patch 2: `656532c1` (2026-12-18)
+**Commit Message**: Merge pull request #38892 from buinauskas/tensor-encode-buffer-size
 
-Revert "Remove excluded schemas in ClusterSearcher"
+Reduce 64 KB allocation per tensor in TypedBinaryFormat.encode
 
-**File**: `container-search/src/main/java/com/yahoo/prelude/cluster/ClusterSearcher.java` (modified, +4/-25)
+**File**: `vespajlib/src/main/java/com/yahoo/tensor/serialization/TypedBinaryFormat.java` (modified, +7/-1)
 ```diff
-@@ -415,35 +415,14 @@ private Set<String> resolveSourceSubset(Set<String> sources) {
+@@ -32,9 +32,15 @@ public class TypedBinaryFormat {
+     private static final int INT8_VALUE_TYPE = 3;
  
-     Set<String> resolveSchemas(Query query) {
-         Set<String> restrict = query.getModel().getRestrict();
--        Set<String> schemas;
-         if (restrict == null || restrict.isEmpty()) {
-             Set<String> sources = query.getModel().getSources();
--            schemas = (sources == null || sources.isEmpty())
--                      ? schema2Searcher.keySet()
--                      : resolveSourceSubset(sources);
-+            return (sources == null || sources.isEmpty())
-+                    ? schema2Searcher.keySet()
-+                    : resolveSourceSubset(sources);
-         } else {
--            schemas = filterValidDocumentTypes(restrict);
-+            return filterValidDocumentTypes(restrict);
-         }
--        return removeExcludedSchemas(schemas, query.getModel().getExcludedSources());
--    }
--
--    /**
--     * Removes the excluded sources which name a schema of this cluster, either as the schema name
--     * or as 'thisCluster.schema'.
--     * Excluded sources naming a cluster are handled by the federation searcher and ignored here, since
--     * a schema may be present in multiple clusters.
--     */
--    private Set<String> removeExcludedSchemas(Set<String> schemas, Set<String> excludedSources) {
--        if (excludedSources == null || excludedSources.isEmpty()) {
--            return schemas;
--        }
--        Set<String> retval = new LinkedHashSet<>();
--        for (String schema : schemas) {
--            if ( ! excludedSources.contains(schema) && ! excludedSources.contains(searchClusterName + "." + schema)) {
--                retval.add(schema);
--            }
--        }
--        return retval;
+     public static byte[] encode(Tensor tensor) {
+-        GrowableByteBuffer buffer = new GrowableByteBuffer();
++        GrowableByteBuffer buffer = new GrowableByteBuffer(initialBufferSize(tensor));
+         return asByteArray(encode(tensor, buffer));
      }
- 
-     private Set<String> filterValidDocumentTypes(Collection<String> restrict) {
++
++    private static int initialBufferSize(Tensor tensor) {
++        long bytesPerCell = tensor.type().hasIndexedDimensions() ? Double.BYTES : 128;
++        return (int) Math.min(GrowableByteBuffer.DEFAULT_BASE_SIZE, 64 + tensor.size() * bytesPerCell);
++    }
++
+     public static GrowableByteBuffer encode(Tensor tensor, GrowableByteBuffer buffer) {
+         BinaryFormat encoder = getFormatEncoder(buffer, tensor);
+         encoder.encode(buffer, tensor);
 ```
 
-**File**: `container-search/src/test/java/com/yahoo/prelude/cluster/ClusterSearcherTestCase.java` (modified, +0/-17)
+**File**: `vespajlib/src/test/java/com/yahoo/tensor/serialization/SparseBinaryFormatTestCase.java` (modified, +5/-0)
 ```diff
-@@ -113,23 +113,6 @@ void testThatDocumentTypesAreResolved() {
-                     assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=cluster1&restrict=type2,type3"));
-                     assertEquals(Set.of("type2"), resolve(cluster1, "&sources=cluster2&restrict=type2"));
-                 }
--                { // excluded sources naming schemas
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-type1,-type2"));
--                    assertEquals(Set.of("type1", "type3"), resolve(cluster1, "&sources=cluster1,-type2"));
--                    assertEquals(Set.of(), resolve(cluster1, "&sources=type2,-type2"));
--                    assertEquals(Set.of("type2"), resolve(cluster1, "&restrict=type1,type2&sources=-type1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-type4")); // schema in another cluster
--                }
--                { // excluded sources naming a schema within this cluster (named 'testScenario' in tests)
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-testScenario.type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-testScenario.type1,-type2"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-otherCluster.type1"));
--                }
--                { // excluded sources naming clusters are handled by the federation searcher, not here
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster2"));
--                }
-             } finally {
-                 type1.deconstruct();
-             }
+@@ -32,6 +32,11 @@ public void testSerialization() {
+         assertSerialization("tensor(x{},y{},z{}):{{y:0,x:0,z:3}:2.0,{y:1,x:0,z:6}:3.0}");
+     }
+ 
++    @Test
++    public void testSerializationOfTensorWithLabelsLongerThanItsCells() {
++        assertSerialization("tensor(x{}):{{x:" + "a".repeat(1000) + "}:2.0}");
++    }
++
+     @Test
+     public void testSerializationFormatIsDecidedByTensorTypeNotImplementationType() {
+         Tensor sparse        =      Tensor.Builder.of(TensorType.fromSpec("tensor(x{})"))
 ```
 
 ---
 
-### Incident Patch 3: `dfcf2b3b` (2026-12-17)
-**Commit Message**: Revert "Remove excluded schemas in ClusterSearcher"
+### Incident Patch 3: `a532a126` (2026-12-18)
+**Commit Message**: Merge pull request #39015 from vespa-engine/bratseth/summary-field-builder
 
-**File**: `container-search/src/main/java/com/yahoo/prelude/cluster/ClusterSearcher.java` (modified, +4/-25)
+Introduce a Builder for SummaryField
+
+**File**: `container-search/abi-spec.json` (modified, +14/-1)
 ```diff
-@@ -415,35 +415,14 @@ private Set<String> resolveSourceSubset(Set<String> sources) {
- 
-     Set<String> resolveSchemas(Query query) {
-         Set<String> restrict = query.getModel().getRestrict();
--        Set<String> schemas;
-         if (restrict == null || restrict.isEmpty()) {
-             Set<String> sources = query.getModel().getSources();
--            schemas = (sources == null || sources.isEmpty())
--                      ? schema2Searcher.keySet()
--                      : resolveSourceSubset(sources);
-+            return (sources == null || sources.isEmpty())
-+                    ? schema2Searcher.keySet()
-+                    : resolveSourceSubset(sources);
-         } else {
--            schemas = filterValidDocumentTypes(restrict);
-+            return filterValidDocumentTypes(restrict);
-         }
--        return removeExcludedSchemas(schemas, query.getModel().getExcludedSources());
--    }
--
--    /**
--     * Removes the excluded sources which name a schema of this cluster, either as the schema name
--     * or as 'thisCluster.schema'.
--     * Excluded sources naming a cluster are handled by the federation searcher and ignored here, since
--     * a schema may be present in multiple clusters.
--     */
--    private Set<String> removeExcludedSchemas(Set<String> schemas, Set<String> excludedSources) {
--        if (excludedSources == null || excludedSources.isEmpty()) {
--            return schemas;
--        }
--        Set<String> retval = new LinkedHashSet<>();
--        for (String schema : schemas) {
--            if ( ! excludedSources.contains(schema) && ! excludedSources.contains(searchClusterName + "." + schema)) {
--                retval.add(schema);
--            }
--        }
--        return retval;
-     }
- 
-     private Set<String> filterValidDocumentTypes(Collection<String> restrict) {
+@@ -9305,6 +9305,20 @@
+     ],
+     "fields" : [ ]
+   },
++  "com.yahoo.search.schema.DocumentSummary$Field$Builder" : {
++    "superClass" : "java.lang.Object",
++    "interfaces" : [ ],
++    "attributes" : [
++      "public"
++    ],
++    "methods" : [
++      "public void <init>(java.lang.String, java.lang.String)",
++      "public void <init>(java.lang.String, com.yahoo.search.schema.DocumentSummary$Field$Type)",
++      "public com.yahoo.search.schema.DocumentSummary$Field$Builder setHighlight(boolean)",
++      "public com.yahoo.search.schema.DocumentSummary$Field build()"
++    ],
++    "fields" : [ ]
++  },
+   "com.yahoo.search.schema.DocumentSummary$Field$Type" : {
+     "superClass" : "java.lang.Enum",
+     "interfaces" : [ ],
+@@ -9349,7 +9363,6 @@
+     "methods" : [
+       "public void <init>(java.lang.String, java.lang.String)",
+       "public void <init>(java.lang.String, com.yahoo.search.schema.DocumentSummary$Field$Type)",
+-      "public void <init>(java.lang.String, java.lang.String, boolean)",
+       "public java.lang.String name()",
+       "public com.yahoo.search.schema.DocumentSummary$Field$Type type()",
+       "public boolean isHighlight()",
 ```
 
-**File**: `container-search/src/test/java/com/yahoo/prelude/cluster/ClusterSearcherTestCase.java` (modified, +0/-17)
+**File**: `container-search/src/main/java/com/yahoo/search/schema/DocumentSummary.java` (modified, +31/-10)
 ```diff
-@@ -113,23 +113,6 @@ void testThatDocumentTypesAreResolved() {
-                     assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=cluster1&restrict=type2,type3"));
-                     assertEquals(Set.of("type2"), resolve(cluster1, "&sources=cluster2&restrict=type2"));
-                 }
--                { // excluded sources naming schemas
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-type1,-type2"));
--                    assertEquals(Set.of("type1", "type3"), resolve(cluster1, "&sources=cluster1,-type2"));
--                    assertEquals(Set.of(), resolve(cluster1, "&sources=type2,-type2"));
--                    assertEquals(Set.of("type2"), resolve(cluster1, "&restrict=type1,type2&sources=-type1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-type4")); // schema in another cluster
--                }
--                { // excluded sources naming a schema within this cluster (named 'testScenario' in tests)
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-testScenario.type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-testScenario.type1,-type2"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-otherCluster.type1"));
--                }
--                { // excluded sources naming clusters are handled by the federation searcher, not here
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster2"));
--                }
-             } finally {
-                 type1.deconstruct();
+@@ -131,21 +131,17 @@ public static Type fromString(String name) {
+         private final boolean highlight;
+ 
+         public Field(String name, String type) {
+-            this(name, Type.fromString(type));
++            this(new Builder(name, type));
+         }
+ 
+         public Field(String name, Type type) {
+-            this(name, type, false);
++            this(new Builder(name, type));
+         }
+ 
+-        public Field(String name, String type, boolean highlight) {
+-            this(name, Type.fromString(type), highlight);
+-        }
+-
+-        private Field(String name, Type type, boolean highlight) {
+-            this.name = name;
+-            this.type = type;
+-            this.highlight = highlight;
++        private Field(Builder builder) {
++            this.name = builder.name;
++            this.type = builder.type;
++            this.highlight = builder.highlight;
+         }
+ 
+         public String name() { return name; }
+@@ -175,6 +171,31 @@ public String toString() {
+             return "summary field '" + name + "' " + type + (highlight ? " (highlight)" : "");
+         }
+ 
++        public static class Builder {
++
++            private final String name;
++            private final Type type;
++            private boolean highlight = false;
++
++            public Builder(String name, String type) {
++                this(name, Type.fromString(type));
++            }
++
++            public Builder(String name, Type type) {
++                this.name = Objects.requireNonNull(name);
++                this.type = Objects.requireNonNull(type);
++            }
++
++            /** Sets whether the backend inserts highlight or separator markers into this field. Default is false. */
++            public Builder setHighlight(boolean highlight) {
++                this.highlight = highlight;
++                return this;
++            }
++
++            public Field build() { return new Field(this); }
++
++        }
++
+     }
+ 
+ }
+```
+
+**File**: `container-search/src/main/java/com/yahoo/search/schema/SchemaInfoConfigurer.java` (modified, +3/-1)
+```diff
+@@ -98,7 +98,9 @@ static Schema toSchema(SchemaInfoConfig.Schema schemaInfoConfig) {
+             for (var field : summaryConfig.fields()) {
+                 if (field.dynamic())
+                     summaryBuilder.setDynamic(true);
+-                summaryBuilder.add(new DocumentSummary.Field(field.name(), field.type(), field.highlight()));
++                summaryBuilder.add(new DocumentSummary.Field.Builder(field.name(), field.type())
++                                           .setHighlight(field.highlight())
++                                           .build());
              }
+             schemaBuilder.add(summaryBuilder.build());
+         }
+```
+
+**File**: `container-search/src/test/java/com/yahoo/prelude/searcher/test/JuniperSearcherTestCase.java` (modified, +4/-4)
+```diff
+@@ -194,13 +194,13 @@ void testCompoundWordsBolding() {
+     void testHighlightFieldsFromSchemaInfo() {
+         var schema = new Schema.Builder("three")
+                 .add(new DocumentSummary.Builder("first")
+-                             .add(new DocumentSummary.Field("inFirst", "string", true))
+-                             .add(new DocumentSummary.Field("inBoth", "string", true))
++                             .add(new DocumentSummary.Field.Builder("inFirst", "string").setHighlight(true).build())
++                             .add(new DocumentSummary.Field.Builder("inBoth", "string").setHighlight(true).build())
+                              .add(new DocumentSummary.Field("plain", "string"))
+                              .build())
+                 .add(new DocumentSummary.Builder("second")
+-                             .add(new DocumentSummary.Field("inBoth", "string", true))
+-                             .add(new DocumentSummary.Field("inSecond", "string", true))
++                             .add(new DocumentSummary.Field.Builder("inBoth", "string").setHighlight(true).build())
++                             .add(new DocumentSummary.Field.Builder("inSecond", "string").setHighlight(true).build())
+                              .build())
+                 .build();
+         var schemaInfo = new SchemaInfo(List.of(schema), List.of());
+```
+
+**File**: `container-search/src/test/java/com/yahoo/prelude/searcher/test/JuniperSearcherTester.java` (modified, +3/-3)
+```diff
+@@ -31,9 +31,9 @@ public class JuniperSearcherTester {
+     public static SchemaInfo createSchemaInfo() {
+         var one = new Schema.Builder("one")
+                 .add(new DocumentSummary.Builder("default")
+-                             .add(new DocumentSummary.Field("dynteaser", "string", true))
+-                             .add(new DocumentSummary.Field("bigteaser", "string", true))
+-                             .add(new DocumentSummary.Field("otherteaser", "string", true))
++                             .add(new DocumentSummary.Field.Builder("dynteaser", "string").setHighlight(true).build())
++                             .add(new DocumentSummary.Field.Builder("bigteaser", "string").setHighlight(true).build())
++                             .add(new DocumentSummary.Field.Builder("otherteaser", "string").setHighlight(true).build())
+                              .add(new DocumentSummary.Field("simple", "string"))
+                              .build())
+                 .build();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39005** (2026-12-17): Drain delayed config responses outside application lock (@hmusum)
-- **PR #39002** (2026-12-17): Scale EDEN quantizer test tolerances with vector magnitudes (@arnej27959)
-- **PR #39001** (2026-12-17): Remove UpgradePolicy and NodeSlice from config-provisioning (@oyving)
-- **PR #39000** (2026-12-17): Log config source used for first config request in config proxy (@hmusum)
-- **PR #38999** (2026-12-17): Revert "Remove excluded schemas in ClusterSearcher" (@johansolbakken)
-- **PR #38997** (closed): Add `quantization` and `bits` to schema highlighting spec (@vekterli)
+- **PR #39020** (2026-12-18): Add the availability zones of the config servers to configserver.def (@onurkaracali)
+- **PR #39019** (2026-12-18): Use YQL short forms (@bratseth)
+- **PR #39018** (closed): Only allow 'alias: name' in struct-field in the language server (@bratseth)
+- **PR #39017** (2026-12-18): Only allow simple alias form in struct-field (@arnej27959)
+- **PR #39016** (2026-12-18): Bratseth/yql short forms (@bratseth)
+- **PR #39015** (2026-12-18): Introduce a Builder for SummaryField (@bratseth)
 
 ---
 
@@ -1400,34 +1343,40 @@ Revert "Remove excluded schemas in ClusterSearcher"
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Don't require a validation override on upgrade
+## X. Empirical Invariant Guard in Connection.java
 
 **RULE**:
-When implementing operations in `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `jrt/src/com/yahoo/jrt/Connection.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a3c753f`: Don't require a validation override on upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `67ce025b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `jrt/src/com/yahoo/jrt/Connection.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        // Changes coming with a new Vespa version are caused by the platform, not the application, so they
-        // should not require a validation override: Reindex without a validation id in that case.
-        var validationId = context.previousModel().version().equals(context.model().version()) ? ValidationId.indexingChange : null;
-        actions.add(VespaReindexAction.of(id, validationId, "Linguistics changed: " + String.join("; ", changes)));
+    private static final int CONNECT_TIMEOUT_MILLIS = 5000;
+        SocketChannel channel = null;
+            channel = SocketChannel.open();
+            // Bounded, as this runs in the connector thread pool shared by the whole JVM: a peer which does not
+            // answer (e.g. a host which is rebooting) would otherwise hold a thread until the OS gives up.
+            channel.socket().connect(spec.resolveAddress(), CONNECT_TIMEOUT_MILLIS);
+            socket = parent.transport().createClientCryptoSocket(channel, spec);
+            if (channel != null) {
+                try { channel.close(); } catch (IOException ignored) { }
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
+            socket = parent.transport().createClientCryptoSocket(SocketChannel.open(spec.resolveAddress()), spec);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a3c753f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `67ce025b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

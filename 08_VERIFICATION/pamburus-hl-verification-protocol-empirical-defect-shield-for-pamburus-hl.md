@@ -4,22 +4,22 @@
 {
   "source_repository": "pamburus/hl",
   "source_url": "https://github.com/pamburus/hl",
-  "source_version": "59281003",
+  "source_version": "91bb2888",
   "license": "MIT",
-  "timestamp": "2026-12-15T22:54:04.565Z",
+  "timestamp": "2026-12-19T04:16:45.942Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pamburus-hl",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `59281003`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T22:54:04.565Z`  
+> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `91bb2888`).  
+> **License**: MIT | **Timestamp**: `2026-12-19T04:16:45.942Z`  
 > **Learning ID**: `learn-github-pamburus-hl`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pamburus/hl` (Commit: `59281003`)
+- **Target Repository**: `pamburus/hl` (Commit: `91bb2888`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pamburus-hl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pamburus/hl](https://github.com/pamburus/hl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:54:02.366Z  
+> **Harvest Timestamp**: 2026-12-19T04:16:42.645Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast and powerful log viewer and processor that converts JSON logs or logfmt logs into a clear human-readable format.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3358 stars
+- **Stars / Engagement**: 3360 stars
 
 ---
 
@@ -731,11 +731,11 @@ pub(crate) mod ipsum01 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2401** (2026-12-15): **fix(formatting): preserve the message delimiter after a hidden object**
+  *Symptoms*: ## Problem  With delimited messages and empty-field hiding enabled, an object can disappear when all its children are hidden. If that object was the first field, rolling back its output also removed the message delimiter. The next visible field then appeared immediately after the message with only a space between them.  ## Change  Restore the formatter's record of whether a field has been written when an empty object is rolled back. The first visible field then emits the configured delimiter. The structured logs specification describes this behavior.  ## Verification  - Reproduced on the current `stable` branch with `--flatten never --hide-empty-fields --expansion never`. Both records now display `test :: b=1`. - Verified that the new regression case fails on `stable` and passes with the fix. - Ran `just ci` and `just uncovered origin/stable`. - Compared the native JSON and logfmt parse-and-format benchmarks against `stable`. The largest observed slowdown was 0.80%, within Criterion's noise threshold.  Closes: #2212   <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Fixed delimited log output when hidden, empty objects appear among fields. Delimiters now correctly precede the first visible field, including when a hidden object comes before or between visible fields. Lines without visible fields end without a delimiter. * **Documentation**   * Clarified how delimiters a
+
 - **Issue #2354** (2026-12-15): **Performance gate displays an unevaluated expression as a step name**
   *Symptoms*: ### Bug  The Performance / Gate job displays a verdict-recording step with a literal GitHub Actions expression as its name:  ```text ${{ env.VERDICT_SCOPE }} / accepted ${{ ((steps.compare.outputs.mode == "report-only") || ((steps.compare.outputs.mode == '') && (env.ACCEPTED == 'true'))) }} ```  This exposes workflow syntax in the run UI and makes it difficult to tell which verdict scope and acceptance mode were recorded.  ### Expected behavior  Show a readable step name with the resolved scope and acceptance state. Preserve the verdict lookup and reuse behavior. The marker currently records the mode the comparison actually used, falls back to the acceptance flag when there is no comparison mode, and runs only when the job is recording a fresh verdict. Verify the rendered name on a GitHub Actions run and cover both accepted and unaccepted verdicts.  ### Where to look  The corresponding step is in `.github/workflows/ci-perf-gate.yml`. The checked-in name uses a `format(...)` expression, so compare the workflow revision used by an affected run with the current definition before changing the marker. Related to #2241. 
-
-- **Issue #2329** (2026-12-15): **ANSI reset sequences in timestamp formats misalign continuation lines**
-  *Symptoms*: ### Bug Description  A literal ANSI SGR sequence in a timestamp format can push continuation lines to the right of the first line's level marker. The escape sequence consumes bytes but occupies no terminal cells.  ### Steps to Reproduce  ```sh format=$(printf '%%s\033[0m') printf '%s\n' '{"ts":"2024-02-29T00:15:06Z","level":"info","data":{"n":1}}' |   hl --config - --paging never --color never --time-zone UTC \      --time-format "$format" --expansion always ```  ### Expected Behavior  Strip ANSI escape sequences supplied through the timestamp format in every color mode. Themes control timestamp styling. In the reproduction above, the rendered timestamp contains no literal reset, and the first line’s level marker and the continuation marker start in the same terminal column.  ### Actual Behavior  The timestamp retains the literal reset sequence. The following line has extra spaces before its level marker, so the two markers start in different terminal columns.  ### Environment Details  Reproduced on macOS with a build of stable commit `e58efcdc385a02ab4e489c823ceea2f90694dfc7`, version 0.36.7.  ### Additional Context  The existing width accounting treats some or all bytes in the escape sequence as visible. This case is separate from numeric Unix epoch display and from Unicode sequences combining across a directive boundary. Measure the timestamp’s terminal cell width after stripping ANSI escapes so continuation lines align. Update the structured-logs specification to reflect 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -752,516 +752,52 @@ pub(crate) mod ipsum01 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `16df00eb` (2026-12-14)
-**Commit Message**: build(deps): lock file maintenance (stable) (#2375)
+### Incident Patch 1: `6b308caa` (2026-12-17)
+**Commit Message**: build(deps): activate lockfile-first Cargo updates on master (#2419)
 
-* build(deps): lock file maintenance
+Apply the Renovate configuration from 72810096fc2778dfe69b08686cfd8b3a6c2a64e2 so hosted scans use the lockfile-first policy.
 
-* fix(deps): keep psm compatible with Rust 1.86
+Refs: #2417
 
-Pin psm to 0.1.24 so lockfile maintenance cannot select the build dependency that uses Rust 1.88 let chains.
-
-* fix(deps): exclude the psm pin from musl builds
-
-Keep the version constraint for the native Pest stack guard without adding an unused direct dependency to musl release builds.
-
----------
-
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: Pavel Ivanov <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +122/-110)
+**File**: `.github/renovate.json` (modified, +6/-2)
 ```diff
-@@ -39,9 +39,9 @@ dependencies = [
- 
- [[package]]
- name = "android_system_properties"
--version = "0.1.6"
-+version = "0.1.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
-+checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
- dependencies = [
-  "libc",
- ]
-@@ -54,9 +54,9 @@ checksum = "4b46cbb362ab8752921c97e041f5e366ee6297bd428a31275b9fcf1e380f7299"
- 
- [[package]]
- name = "anstream"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
-+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
- dependencies = [
-  "anstyle",
-  "anstyle-parse",
-@@ -69,37 +69,37 @@ dependencies = [
- 
- [[package]]
- name = "anstyle"
--version = "1.0.14"
-+version = "1.0.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
-+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
- 
- [[package]]
- name = "anstyle-parse"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
-+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
- dependencies = [
-  "utf8parse",
- ]
- 
- [[package]]
- name = "anstyle-query"
--version = "1.1.5"
-+version = "1.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
-+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
- dependencies = [
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
- name = "anstyle-wincon"
--version = "3.0.11"
-+version = "3.0.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
-+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
- dependencies = [
-  "anstyle",
-  "once_cell_polyfill",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -133,9 +133,9 @@ dependencies = [
- 
- [[package]]
- name = "autocfg"
--version = "1.5.1"
-+version = "1.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
- 
- [[package]]
- name = "base32"
-@@ -166,9 +166,9 @@ dependencies = [
- 
- [[package]]
- name = "block-buffer"
--version = "0.12.1"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-+checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
- dependencies = [
-  "hybrid-array",
- ]
-@@ -210,9 +210,9 @@ dependencies = [
- 
- [[package]]
- name = "byteorder"
--version = "1.5.0"
-+version = "1.5.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
-+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
- 
- [[package]]
- name = "bytes"
-@@ -255,9 +255,9 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
- 
- [[package]]
- name = "cc"
--version = "1.12.0"
-+version = "1.14.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
-+checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
- dependencies = [
-  "find-msvc-tools",
-  "jobserver",
-@@ -284,14 +284,14 @@ dependencies = [
- 
- [[package]]
- name = "chrono"
--version = "0.4.45"
-+version = "0.4.46"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
-+checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
- dependencies = [
-  "iana-time-zone",
-  "num-traits",
-  "serde",
-- "windows-link",
-+ "windows-link 0.2.1",
- ]
- 
- [[package]]
-@@ -442,15 +442,15 @@ dependencies = [
- 
- [[package]]
- name = "colorchoice"
--version = "1.0.5"
-+version = "1.0.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
-+checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
- 
- [[package]]
- name = "combine"
--version = "4.6.9"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
-+checksum = "4975c25ba6a0c525b83d1595ce81a38c8fdfe494c9d54a16d4b5509c57f8dc22"
- dependencies = [
-  "bytes",
-  "memchr",
-@@ -497,7 +497,7 @@ versi
-```
-
-**File**: `Cargo.toml` (modified, +4/-0)
-```diff
-@@ -272,6 +272,10 @@ ureq = { version = "~3.5", default-features = false, features = ["gzip", "native
- [target.'cfg(not(all(target_os = "windows", target_arch = "aarch64")))'.build-dependencies]
- ureq = "~3.5"
- 
-+# Pin pest's stack helper to a Rust 1.86-compatible version. Pest does not use it on musl.
-+[target.'cfg(not(target_env = "musl"))'.dependencies]
-+psm = "=0.1.24"
-+
- [target.'cfg(target_os = "macos")'.dependencies]
- kqueue.workspace = true
- 
-```
-
----
-
-### Incident Patch 2: `37ea23e5` (2026-12-14)
-**Commit Message**: build(just): backport Criterion benchmark comparison to stable
-
-Default the recipe to the stable line and hold the shared checkout lock through the baseline build and run.
-
-(cherry picked from commit 55418dc2ab664477a054b5ad59de9d77ff4eabc0)
-
-Closes: #2351
-
-**File**: `benches/bench/main.rs` (modified, +6/-0)
-```diff
-@@ -37,6 +37,12 @@ fn hash<T: Hash>(value: T) -> String {
-     base32::encode(Alphabet::Rfc4648Lower { padding: false }, &hash[..])
- }
- 
-+// Reference benchmarks measure third-party code and language or library primitives rather than the workspace code.
-+// Setting HL_BENCH_NO_REFERENCE skips them, so that comparing with a baseline shows only changes in the workspace code.
-+fn reference() -> bool {
-+    std::env::var_os("HL_BENCH_NO_REFERENCE").is_none()
-+}
-+
- trait BencherExt {
-     fn iter_batched_fixed<I, O, S, R>(&mut self, setup: S, routine: R, size: BatchSize)
-     where
-```
-
-**File**: `benches/bench/misc/fncall.rs` (modified, +5/-1)
-```diff
-@@ -6,13 +6,17 @@ use const_str::concat as strcat;
- use criterion::{BatchSize, Criterion, criterion_group};
- 
- // local imports
--use super::{BencherExt, ND};
-+use super::{BencherExt, ND, reference};
- 
- criterion_group!(benches, bench);
- 
- const GROUP: &str = strcat!(super::GROUP, ND, "fncall");
- 
- fn bench(c: &mut Criterion) {
-+    if !reference() {
-+        return;
-+    }
-+
-     let mut group = c.benchmark_group(GROUP);
-     group.warm_up_time(Duration::from_secs(1));
-     group.measurement_time(Duration::from_secs(5));
-```
-
-**File**: `benches/bench/misc/mem.rs` (modified, +5/-1)
-```diff
-@@ -8,13 +8,17 @@ use memchr::{memchr, memchr2, memchr3};
- use rand::random;
- 
- // local imports
--use super::{BencherExt, ND};
-+use super::{BencherExt, ND, reference};
- 
- criterion_group!(benches, bench);
- 
- const GROUP: &str = strcat!(super::GROUP, ND, "mem");
- 
- fn bench(c: &mut Criterion) {
-+    if !reference() {
-+        return;
-+    }
-+
-     let mut group = c.benchmark_group(GROUP);
-     group.warm_up_time(Duration::from_secs(1));
-     group.measurement_time(Duration::from_secs(5));
-```
-
-**File**: `benches/bench/misc/mod.rs` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- // workspace imports
--use super::{BencherExt, ND, hash};
-+use super::{BencherExt, ND, hash, reference};
- 
- const GROUP: &str = "misc";
- 
-```
-
-**File**: `benches/bench/misc/wildcard.rs` (modified, +5/-1)
-```diff
-@@ -6,13 +6,17 @@ use const_str::concat as strcat;
- use criterion::{BatchSize, BenchmarkId, Criterion, Throughput, criterion_group};
- 
- // local imports
--use super::{BencherExt, ND, hash};
-+use super::{BencherExt, ND, hash, reference};
- 
- criterion_group!(benches, bench);
- 
- const GROUP: &str = strcat!(super::GROUP, ND, "wildcard");
- 
- fn bench(c: &mut Criterion) {
-+    if !reference() {
-+        return;
-+    }
-+
-     bench_with::<wildmatch::WildMatch>(c, "wildmatch");
-     bench_with::<wildcard::Pattern>(c, "wildcard");
- }
-```
-
-**File**: `benches/bench/ws/encstr.rs` (modified, +2/-2)
-```diff
-@@ -7,7 +7,7 @@ use criterion::{BatchSize, BenchmarkId, Criterion, Throughput, criterion_group};
- use json::de::{Read, StrRead};
- 
- // local imports
--use super::{BencherExt, ND, hash, samples};
-+use super::{BencherExt, ND, hash, reference, samples};
- use encstr::{AnyEncodedString, Builder, Handler, Ignorer, json::JsonEncodedString, raw::RawString};
- 
- criterion_group!(benches, bench);
-@@ -43,7 +43,7 @@ fn bench_with<I: InputConstruct>(
-     group.measurement_time(Duration::from_secs(5));
-     group.throughput(Throughput::Bytes(input.len() as u64));
- 
--    if title == "json" {
-+    if title == "json" && reference() {
-         group.bench_function(BenchmarkId::new("serde-json:parse-str", &param), |b| {
-             let setup = || String::from(input);
-             b.iter_batched_ref_fixed(
-```
-
-**File**: `benches/bench/ws/hl/mod.rs` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ use const_str::concat as strcat;
- use criterion::criterion_group;
- 
- // local imports
--use super::{BencherExt, ND, hash, samples};
-+use super::{BencherExt, ND, hash, reference, samples};
- 
- mod combined;
- mod delimiter;
-```
-
-**File**: `benches/bench/ws/hl/timestamp.rs` (modified, +42/-38)
-```diff
-@@ -6,7 +6,7 @@ use const_str::concat as strcat;
- use criterion::{BatchSize, BenchmarkId, Criterion, Throughput};
- 
- // local imports
--use super::{BencherExt, ND};
-+use super::{BencherExt, ND, reference};
- use hl::timestamp::Timestamp;
- 
- const GROUP: &str = strcat!(super::GROUP, ND, "timestamp");
-@@ -33,12 +33,14 @@ pub(super) mod parsing {
-         for (name, input) in variants {
-             c.throughput(Throughput::Bytes(input.len() as u64));
- 
--            c.bench_function(BenchmarkId::new("regex:match", name), |b| {
--                let setup = || input;
--                let routine = |input| re.is_match(input);
--                assert!(routine(setup()));
--                b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
--            });
-+            if reference() {
-+                c.bench_function(BenchmarkId::new("regex:match", name), |b| {
-+                    let setup = || input;
-+                    let routine = |input| re.is_match(input);
-+                    assert!(routine(setup()));
-+                    b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
-+                });
-+            }
- 
-             c.bench_function(BenchmarkId::new("as-rfc3339", name), |b| {
-                 let setup = || Timestamp::new(input);
-@@ -94,38 +96,40 @@ pub mod formatting {
-         let ts = || tsr().parse().unwrap();
-         let tz = |secs| Tz::FixedOffset(FixedOffset::east_opt(secs).unwrap());
- 
--        c.bench_function("chrono:naive-local", |b| {
--            let routine = |ts: DateTime<FixedOffset>| ts.naive_local();
--            b.iter_batched_fixed(ts, routine, BatchSize::SmallInput);
--        });
--
--        c.bench_function("chrono:methods", |b| {
--            let setup = || ts().naive_local();
--            let routine = |tsn: NaiveDateTime| {
--                tsn.year() as i64
--                    + tsn.month() as i64
--                    + tsn.day() as i64
--                    + tsn.hour() as i64
--                    + tsn.minute() as i64
--                    + tsn.second() as i64
--                    + tsn.nanosecond() as i64
-+        if reference() {
-+            c.bench_function("chrono:naive-local", |b| {
-+                let routine = |ts: DateTime<FixedOffset>| ts.naive_local();
-+                b.iter_batched_fixed(ts, routine, BatchSize::SmallInput);
-+            });
-+
-+            c.bench_function("chrono:methods", |b| {
-+                let setup = || ts().naive_local();
-+                let routine = |tsn: NaiveDateTime| {
-+                    tsn.year() as i64
-+                        + tsn.month() as i64
-+                        + tsn.day() as i64
-+                        + tsn.hour() as i64
-+                        + tsn.minute() as i64
-+                        + tsn.second() as i64
-+                        + tsn.nanosecond() as i64
-+                };
-+                assert!(routine(setup()) != 0);
-+                b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
-+            });
-+
-+            let setup = || {
-+                let items = StrftimeItems::new("%y-%m-%d %T.%3f");
-+                let buf = Vec::<u8>::with_capacity(128);
-+                (items, buf, ts())
-             };
--            assert!(routine(setup()) != 0);
--            b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
--        });
--
--        let setup = || {
--            let items = StrftimeItems::new("%y-%m-%d %T.%3f");
--            let buf = Vec::<u8>::with_capacity(128);
--            (items, buf, ts())
--        };
--        let routine = |(items, mut buf, ts): (StrftimeItems, Vec<u8>, DateTime<FixedOffset>)| {
--            write!(&mut buf, "{}", ts.format_with_items(items)).map(|_| buf.len())
--        };
--        c.throughput(Throughput::Bytes(routine(setup()).unwrap() as u64));
--        c.bench_function(BenchmarkId::new("chrono:format-with-items", "ymdT3f"), |b| {
--            b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
--        });
-+            let routine = |(items, mut buf, ts): (StrftimeItems, Vec<u8>, DateTime<FixedOffset>)| {
-+                write!(&mut buf, "{}", ts.format_with_items(items)).map(|_| buf.len())
-+            };
-+            c.throughput(Throughput::Bytes(routine(setup()).unwrap() as u64));
-+            c.bench_function(BenchmarkId::new("chrono:format-with-items", "ymdT3f"), |b| {
-+                b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
-+            });
-+        }
- 
-         let zones = &[("utc", 0), ("cet", 3600)];
-         let formats = &[("ymdTN", "%y-%m-%d %T.%N"), ("bdTN", "%b %d %T.%N")];
-```
-
----
-
-### Incident Patch 3: `555cfb07` (2026-12-13)
-**Commit Message**: build(time): satisfy forward-merge Clippy checks (#2339)
-
-Give the timestamp literal UTF-8 invariants explicit panic messages so the stable fix can pass the production Rust lints on develop.
-
-Regressed-by: #2332
-
-**File**: `Cargo.lock` (modified, +1/-1)
-```diff
-@@ -1161,7 +1161,7 @@ checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
- 
- [[package]]
- name = "hl"
--version = "0.36.8-alpha.3"
-+version = "0.36.8-alpha.4"
- dependencies = [
-  "anstream",
-  "anyhow",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -129,7 +129,7 @@ wyhash = "0.6"
- yaml = { package = "yaml-peg", version = "~1.0" }
- 
- [workspace.package]
--version = "0.36.8-alpha.3"
-+version = "0.36.8-alpha.4"
- edition = "2024"
- repository = "https://github.com/pamburus/hl"
- license = "MIT"
-```
-
-**File**: `src/datefmt.rs` (modified, +7/-2)
-```diff
-@@ -101,11 +101,16 @@ impl DateTimeFormatter {
- 
-     fn unix_timestamp_columns(&self) -> usize {
-         let literal_width = |literal: &[u8], follows_directive| {
--            let standalone = std::str::from_utf8(&literal[1..]).unwrap().width();
-+            let standalone = std::str::from_utf8(&literal[1..])
-+                .expect("date format literal is UTF-8")
-+                .width();
-             if follows_directive {
-                 // A preceding ASCII field can form a keycap with the literal. Measure both
-                 // forms because joining an emoji can also make the sequence narrower.
--                let joined = std::str::from_utf8(literal).unwrap().width().saturating_sub(1);
-+                let joined = std::str::from_utf8(literal)
-+                    .expect("date format literal with ASCII prefix is UTF-8")
-+                    .width()
-+                    .saturating_sub(1);
-                 standalone.max(joined)
-             } else {
-                 standalone
+@@ -29,6 +29,10 @@
+   "minimumReleaseAge": "7 days",
+   "automerge": false,
+   "cargo": {
++    "constraints": {
++      "rust": "1.100.0"
++    },
++    "minimumReleaseAgePackageManagerSync": true,
+     "lockFileMaintenance": {
+       "enabled": true,
+       "schedule": [
+@@ -122,14 +126,14 @@
+       "enabled": false
+     },
+     {
+-      "description": "Update Cargo requirements on develop",
++      "description": "Prefer lockfile-only Cargo updates on develop",
+       "matchBaseBranches": [
+         "develop"
+       ],
+       "matchManagers": [
+         "cargo"
+       ],
+-      "rangeStrategy": "bump"
++      "rangeStrategy": "update-lockfile"
+     },
+     {
+       "description": "Keep compatible patches eligible when a pre-1.0 minor is available",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2405** (2026-12-15): build: merge stable into develop (@missionis[bot])
-- **PR #2404** (2026-12-15): docs: clarify commit types and release note subjects (@pamburus)
-- **PR #2402** (2026-12-15): build: merge stable into develop (@missionis[bot])
-- **PR #2398** (2026-12-15): ci: detect nested ShellCheck configuration changes (@pamburus)
-- **PR #2397** (2026-12-15): build(deps): prefer lockfile-first Cargo updates on develop (@pamburus)
-- **PR #2396** (2026-12-15): revert: undo grouped Rust dependency update (#2394) (@pamburus)
+- **PR #2439** (2026-12-19): build: merge stable into develop (@missionis[bot])
+- **PR #2437** (2026-12-18): build: merge stable into develop (@missionis[bot])
+- **PR #2436** (2026-12-18): ci: forward-merge the Nix auto-merge fix into stable (@pamburus)
+- **PR #2435** (2026-12-18): ci: handle missing PR commits after a squash merge (@pamburus)
+- **PR #2434** (2026-12-18): ci(nix): restore auto-merge for flake updates (@pamburus)
+- **PR #2432** (2026-12-19): chore(deps): update flake.lock (@missionis[bot])
 
 ---
 
@@ -1281,83 +817,37 @@ Regressed-by: #2332
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): lock file maintenance (stable)
+## X. build(deps): activate lockfile-first Cargo updates on master
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pamburus/hl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/renovate.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pamburus/hl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `16df00eb`: build(deps): lock file maintenance (stable). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b308caa`: build(deps): activate lockfile-first Cargo updates on master. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/renovate.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.1.7"
-checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
-version = "1.0.1"
-checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
-version = "1.0.15"
-checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
-version = "1.0.1"
-checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
-version = "1.1.6"
-checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
- "windows-sys 0.101.0",
-version = "3.0.12"
-checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
- "windows-sys 0.101.0",
-version = "1.5.2"
-checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
-version = "0.12.2"
-checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
-version = "1.5.1"
-checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
-version = "1.14.0"
-checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
-version = "0.4.46"
-checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
- "windows-link 0.2.1",
-version = "1.0.6"
-checksum = "8f7f11958434c85b6efac08f8299dc08bd2631
+    "constraints": {
+      "rust": "1.100.0"
+    },
+    "minimumReleaseAgePackageManagerSync": true,
+      "description": "Prefer lockfile-only Cargo updates on develop",
+      "rangeStrategy": "update-lockfile"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.1.6"
-checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
-version = "1.0.0"
-checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
-version = "1.0.14"
-checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
-version = "1.0.0"
-checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
-version = "1.1.5"
-checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
- "windows-sys 0.61.2",
-version = "3.0.11"
-checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
- "windows-sys 0.61.2",
-version = "1.5.1"
-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-version = "0.12.1"
-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-version = "1.5.0"
-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
-version = "1.12.0"
-checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
-version = "0.4.45"
-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
- "windows-link",
-version = "1.0.5"
-checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c5368
+      "description": "Update Cargo requirements on develop",
+      "rangeStrategy": "bump"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `16df00eb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b308caa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

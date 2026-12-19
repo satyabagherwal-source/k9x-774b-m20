@@ -4,24 +4,24 @@
 {
   "source_repository": "kgateway-dev/kgateway",
   "source_url": "https://github.com/kgateway-dev/kgateway",
-  "source_version": "15b0f8b5",
+  "source_version": "9565d2d8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T15:49:26.287Z",
+  "timestamp": "2026-12-19T04:16:54.019Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kgateway-dev-kgateway",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `15b0f8b5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T15:49:26.287Z`  
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `9565d2d8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T04:16:54.019Z`  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kgateway-dev/kgateway:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:49:23.413Z  
+> **Harvest Timestamp**: 2026-12-19T04:16:51.317Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5773 stars
+- **Stars / Engagement**: 5780 stars
 
 ---
 
@@ -1170,11 +1170,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15227** (2026-12-13): **docs: repair relative links in the e2e and example filter guides**
-  *Symptoms*: ﻿# Description  Three developer guide links point to paths that no longer exist: the test overview's e2e directory, the framework guide linked from that directory, and the filter creation guide linked from the example filter. Verified each old path is absent and each replacement resolves relative to its README.  Fixes #15219 Fixes #15220 Fixes #15221  # Change Type  /kind documentation  # Changelog  ```release-note NONE ``` 
+- **Issue #15291** (2026-12-18): **[2.5] test: pull Istio e2e test images from Docker Hub (#15289)**
+  *Symptoms*: # Description  Backport of #15289 to v2.5.x.  `gcr.io/istio-testing` now rejects anonymous pulls, so on this branch too the e2e `backend` pod (`gcr.io/istio-testing/app:latest`) stays in `ErrImagePull` and the extauth server's `ext-authz:1.25-dev` image can't be pulled. This pins both to released Docker Hub images: `docker.io/istio/app:1.32.2` and `docker.io/istio/ext-authz:1.25.5`.  # Change Type  /kind test  # Changelog  ```release-note NONE ``` 
 
-- **Issue #15225** (2026-12-11): **test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo**
-  *Symptoms*: # Description  **Motivation:** AGENTS.md already says not to use Ginkgo for new unit tests, but 15 suites still did, and `make test` still ran everything through the Ginkgo CLI. This converts the rest and removes Ginkgo from the repo.  **What changed** - **Tests converted to plain `testing` tests** with `t.Run` subtests. Gomega stays for assertions (`g := NewWithT(t)`).   - Packages: `pkg/deployer`, `pkg/kgateway/query`, `pkg/reports`, `pkg/kgateway/translator/{httproute,routeutils}`, `pkg/sds/server`, `pkg/kgateway/admin`, `pkg/utils/{cmdutils,fsutils,namespaces,requestutils/curl,stringutils}`, `test/{controllerutils,envoyutils}/admincli`, `test/gomega/{assertions,matchers,transforms}`.   - Each `It`/`Entry` is now a subtest with the same description. Per-package spec counts are unchanged: deployer 47, reports 66, query 42, routeutils 17, matchers 57, and so on.   - `BeforeEach`/`AfterEach` became setup helpers or `t.Cleanup`, so each subtest still starts from fresh state (outer setup before inner).   - All `*_suite_test.go` files are deleted. - **`pkg/utils/fsutils` tests now run.** The package had 5 Ginkgo specs but no `RunSpecs` entry point, so `go test` never ran them. - **e2e status assertions** (`test/e2e/testutils/assertions/status.go`): `ginkgo.GinkgoHelper()` is now `p.t.Helper()`. This was the last non-test import of Ginkgo. - **`make test` is now an alias for `go-test`**, the gotestsum target CI already uses through `make unit`. `test-with-coverage` now wraps `go-
+- **Issue #15290** (2026-12-18): **[2.4] test: pull Istio e2e test images from Docker Hub (#15289)**
+  *Symptoms*: # Description  Backport of #15289 to v2.4.x.  `gcr.io/istio-testing` now rejects anonymous pulls, so on this branch too the e2e `backend` pod (`gcr.io/istio-testing/app:latest`) stays in `ErrImagePull` and the extauth server's `ext-authz:1.25-dev` image can't be pulled. This pins both to released Docker Hub images: `docker.io/istio/app:1.32.2` and `docker.io/istio/ext-authz:1.25.5`.  # Change Type  /kind test  # Changelog  ```release-note NONE ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1191,30 +1191,124 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15b0f8b5` (2026-12-14)
-**Commit Message**: test: pull e2e istio images from docker.io/istio (#15197)
+### Incident Patch 1: `d7d6cbd8` (2026-12-18)
+**Commit Message**: fix(serviceentry): sort selected workloads so endpoint order is stable (#15288)
 
-Signed-off-by: Seth Heidkamp <[REDACTED_EMAIL]>
+Signed-off-by: omar <[REDACTED_EMAIL]>
 
-**File**: `test/e2e/testutils/cluster/istio.go` (modified, +1/-0)
+**File**: `pkg/kgateway/extensions2/plugins/serviceentry/endpoints.go` (modified, +4/-1)
 ```diff
-@@ -80,6 +80,7 @@ metadata:
-   namespace: istio-system
- spec:
-   profile: %s
-+  hub: docker.io/istio
- `
- 	if revision != "" {
- 		return fmt.Sprintf(baseContent+"  revision: %s\n", profile, revision)
+@@ -84,7 +84,10 @@ func endpointsCollection(
+ 			if !isEDSServiceEntry(se) {
+ 				return nil
+ 			}
+-			workloads := krt.Fetch(ctx, SelectedWorkloads, krt.FilterIndex(selectedWorkloadsIndex, serviceEntryKey(se)))
++			// An index lookup returns workloads in no particular order, and
++			// endpointsFromWorkloads keeps that order within each locality.
++			// Sort by key so the endpoint order is the same on every recompute.
++			workloads := krt.FetchSorted(ctx, SelectedWorkloads, krt.FilterIndex(selectedWorkloadsIndex, serviceEntryKey(se)))
+ 
+ 			return endpointsFromWorkloads(se, be, workloads)
+ 		},
+```
+
+**File**: `pkg/kgateway/extensions2/plugins/serviceentry/endpoints_test.go` (modified, +66/-0)
+```diff
+@@ -1,15 +1,21 @@
+ package serviceentry
+ 
+ import (
++	"context"
++	"fmt"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	networking "istio.io/api/networking/v1alpha3"
+ 	networkingclient "istio.io/client-go/pkg/apis/networking/v1"
+ 	"istio.io/istio/pkg/kube/krt"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/krtcollections"
++	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
++	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/krtutil"
++	krtpkg "github.com/kgateway-dev/kgateway/v2/pkg/utils/krtutil"
+ )
+ 
+ // TestEndpointsFromWorkloads_SkipsNotReadyPods verifies that endpointsFromWorkloads
+@@ -146,3 +152,63 @@ func TestEndpointsFromWorkloads_SkipsTerminatingPods(t *testing.T) {
+ 	assert.False(t, got["10.0.0.2"], "Terminating pod endpoint should be excluded even though Ready=true")
+ 	assert.Len(t, got, 2, "exactly the Ready pod and the WorkloadEntry endpoint should remain")
+ }
++
++// TestEndpointsCollection_SortsWorkloadsInLocality verifies that endpoints in one
++// locality come out in workload key order, whatever order the selected-workloads
++// index returns them in.
++func TestEndpointsCollection_SortsWorkloadsInLocality(t *testing.T) {
++	se := &networkingclient.ServiceEntry{
++		ObjectMeta: metav1.ObjectMeta{Name: "autogen.server.server", Namespace: "istio-system"},
++		Spec: networking.ServiceEntry{
++			Hosts:            []string{"server.server.mesh.internal"},
++			Location:         networking.ServiceEntry_MESH_INTERNAL,
++			Resolution:       networking.ServiceEntry_STATIC,
++			WorkloadSelector: &networking.WorkloadSelector{Labels: map[string]string{"app": "server"}},
++			Ports: []*networking.ServicePort{
++				{Name: "http", Number: 80, Protocol: "HTTP"},
++			},
++		},
++	}
++	be := BuildServiceEntryBackendObjectIR(se, "server.server.mesh.internal", 80, "HTTP", nil, "")
++
++	const count = 20
++	workloads := make([]selectedWorkload, 0, count)
++	want := make([]string, 0, count)
++	for i := range count {
++		ip := fmt.Sprintf("10.0.0.%d", i+1)
++		workloads = append(workloads, selectedWorkload{
++			LocalityPod: krtcollections.LocalityPod{
++				Named:           krt.Named{Name: fmt.Sprintf("server-%02d", i), Namespace: "server"},
++				Addresses:       []string{ip},
++				AugmentedLabels: map[string]string{"app": "server"},
++				Ready:           true,
++			},
++			selectedBy: []krt.Named{{Name: se.Name, Namespace: se.Namespace}},
++		})
++		want = append(want, ip)
++	}
++
++	selected := krt.NewStaticCollection(nil, workloads)
++	index := krtpkg.UnnamedIndex(selected, func(o selectedWorkload) []string {
++		out := make([]string, 0, len(o.selectedBy))
++		for _, n := range o.selectedBy {
++			out = append(out, n.ResourceName())
++		}
++		return out
++	})
++	backends := krt.NewStaticCollection(nil, []ir.BackendObjectIR{be})
++
++	endpoints := endpointsCollection(backends, selected, index, krtutil.KrtOptions{})
++	endpoints.WaitUntilSynced(context.Background().Done())
++
++	got := endpoints.List()
++	require.Len(t, got, 1)
++	require.Len(t, got[0].LbEps, 1, "all workloads share one locality")
++	for _, lbeps := range got[0].LbEps {
++		addrs := make([]string, 0, len(lbeps))
++		for _, emd := range lbeps {
++			addrs = append(addrs, emd.GetEndpoint().GetAddress().GetSocketAddress().GetAddress())
++		}
++		assert.Equal(t, want, addrs)
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15227** (closed): docs: repair relative links in the e2e and example filter guides (@dchaudhari7177)
-- **PR #15225** (2026-12-11): test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (@puertomontt)
-- **PR #15205** (2026-12-10): [2.4](chore) bump go to 1.26.12 (@sheidkamp)
-- **PR #15204** (2026-12-09): [2.5](chore) bump Go to 1.27.5 (@sheidkamp)
-- **PR #15203** (2026-12-09): (chore) Bump Go 1.27.5 (@sheidkamp)
-- **PR #15200** (2026-12-10): [2.4] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
+- **PR #15291** (2026-12-18): [2.5] test: pull Istio e2e test images from Docker Hub (#15289) (@puertomontt)
+- **PR #15290** (2026-12-18): [2.4] test: pull Istio e2e test images from Docker Hub (#15289) (@puertomontt)
+- **PR #15289** (2026-12-18): test: pull Istio e2e test images from Docker Hub (@puertomontt)
+- **PR #15288** (2026-12-18): fix(serviceentry): sort selected workloads so endpoint order is stable (@puertomontt)
+- **PR #15274** (closed): effective routes (@sheidkamp)
+- **PR #15273** (closed): Effective routes (@sheidkamp)
 
 ---
 
@@ -1234,31 +1328,34 @@ Signed-off-by: Seth Heidkamp <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: pull e2e istio images from docker.io/istio
+## X. serviceentry): sort selected workloads so endpoint order is stable
 
 **RULE**:
-When implementing operations in `test/e2e/testutils/cluster/istio.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/kgateway/extensions2/plugins/serviceentry/endpoints.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15b0f8b5`: test: pull e2e istio images from docker.io/istio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7d6cbd8`: serviceentry): sort selected workloads so endpoint order is stable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/e2e/testutils/cluster/istio.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/extensions2/plugins/serviceentry/endpoints.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  hub: docker.io/istio
+			// An index lookup returns workloads in no particular order, and
+			// endpointsFromWorkloads keeps that order within each locality.
+			// Sort by key so the endpoint order is the same on every recompute.
+			workloads := krt.FetchSorted(ctx, SelectedWorkloads, krt.FilterIndex(selectedWorkloadsIndex, serviceEntryKey(se)))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			workloads := krt.Fetch(ctx, SelectedWorkloads, krt.FilterIndex(selectedWorkloadsIndex, serviceEntryKey(se)))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15b0f8b5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7d6cbd8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

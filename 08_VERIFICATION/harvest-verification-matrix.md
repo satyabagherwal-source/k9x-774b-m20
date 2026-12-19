@@ -20224,3 +20224,7 @@
 | `CYCLE-20261219-5B3M` | `2026-12-19T04:02:21.682Z` | `PSRben/VisionHOPE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | Yes (`6b47a05a...`) |
 | `CYCLE-20261219-5DVA` | `2026-12-19T04:02:25.271Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14890` | Yes (`03f7fa4d...`) |
 | `CYCLE-20261219-5N1V` | `2026-12-19T04:02:37.171Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14891` | Yes (`57dc007b...`) |
+| `CYCLE-20261219-NRAZ` | `2026-12-19T04:16:42.491Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md` | Yes (`6812b7f7...`) |
+| `CYCLE-20261219-NTF9` | `2026-12-19T04:16:45.237Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14892` | Yes (`5bb0e216...`) |
+| `CYCLE-20261219-NZT4` | `2026-12-19T04:16:53.512Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14893` | Yes (`07c565fb...`) |
+| `CYCLE-20261219-O46R` | `2026-12-19T04:16:59.187Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14894` | Yes (`2457b4c9...`) |
