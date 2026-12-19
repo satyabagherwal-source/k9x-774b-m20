@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T17:12:43.230Z",
+  "last_updated": "2026-12-19T17:27:38.175Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-19T15:36:08.864Z",
+      "processed_at": "2026-12-19T17:27:36.212Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -293,7 +293,7 @@
       "staged_for_review": 1
     },
     "max-sixty-worktrunk-learnings.md": {
-      "processed_at": "2026-12-17T23:59:20.427Z",
+      "processed_at": "2026-12-19T17:27:32.981Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2518,7 +2518,7 @@
       "staged_for_review": 0
     },
     "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md": {
-      "processed_at": "2026-12-14T01:37:48.116Z",
+      "processed_at": "2026-12-19T17:27:35.158Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5103,7 +5103,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12168,
+  "total_dossiers_evaluated": 12171,
   "total_canonical_promoted": 1095,
-  "total_staged_for_review": 8969
+  "total_staged_for_review": 8972
 }

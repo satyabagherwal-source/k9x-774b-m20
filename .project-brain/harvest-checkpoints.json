@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T17:12:10.608Z",
+  "last_updated": "2026-12-19T17:27:23.306Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1490,14 +1490,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "36a273379b531d0543b28b2ec07ba853c1129cfd323031ad1ba855b2f7bd25ec",
-      "verified_at": "2026-12-14T01:37:34.288Z",
+      "content_hash": "485c176cd25bd1046951cbbf6fb0ea7d975040f7c8603b7e9ad909eb074c1735",
+      "verified_at": "2026-12-19T17:27:21.519Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T01:37:34.288Z"
+      "last_updated": "2026-12-19T17:27:21.519Z"
     },
     "FacebookAI/xlm-roberta-base": {
       "repository": "FacebookAI/xlm-roberta-base",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "1b1cdf04c59bac25dc1ad40d50f05b88b11029571ccb3675253c7e83c64bf3b0",
-      "verified_at": "2026-12-17T23:59:02.118Z",
+      "content_hash": "15b4096e25738f6c21a858d64aaa31663ac6e002d8621d26e1b26f3db1e67bdd",
+      "verified_at": "2026-12-19T17:27:23.305Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T23:59:02.118Z"
+      "last_updated": "2026-12-19T17:27:23.305Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",

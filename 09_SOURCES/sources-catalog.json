@@ -1125,8 +1125,8 @@
     "sourceUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "sourceVersion": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
     "license": "Open-Source",
-    "contentHash": "36a273379b531d0543b28b2ec07ba853c1129cfd323031ad1ba855b2f7bd25ec",
-    "lastHarvestedAt": "2026-12-14T01:37:34.277Z",
+    "contentHash": "485c176cd25bd1046951cbbf6fb0ea7d975040f7c8603b7e9ad909eb074c1735",
+    "lastHarvestedAt": "2026-12-19T17:27:21.496Z",
     "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese"
   },
   "hf-facebookai-xlm-roberta-base": {
@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "7b983960",
+    "sourceVersion": "5da51b07",
     "license": "Apache-2.0",
-    "contentHash": "1b1cdf04c59bac25dc1ad40d50f05b88b11029571ccb3675253c7e83c64bf3b0",
-    "lastHarvestedAt": "2026-12-17T23:59:02.107Z",
+    "contentHash": "15b4096e25738f6c21a858d64aaa31663ac6e002d8621d26e1b26f3db1e67bdd",
+    "lastHarvestedAt": "2026-12-19T17:27:23.294Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {

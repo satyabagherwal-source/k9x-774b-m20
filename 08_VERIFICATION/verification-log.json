@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-DLYS",
-    "timestamp": "2026-12-17T20:53:14.740Z",
-    "repository": "nats-io/nats-server",
-    "learningId": "learn-github-nats-io-nats-server",
-    "contentHash": "f4e741c2ecbafd49388b75629974cee815405132d5e11a27ab34a9d60e785b64",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-DNGV",
-    "timestamp": "2026-12-17T20:53:16.687Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "346af2c0f9718846fdcecdd1ebe4b49eb0906263534430be017038d6366e6dbd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-DQYM",
     "timestamp": "2026-12-17T20:53:21.214Z",
     "repository": "ytsaurus/ytsaurus",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "820d73aa7ec4b8f4155cd569f3f359df81105e52be02508f9c6e660b24ca7b94",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-WJGX",
+    "timestamp": "2026-12-19T17:27:21.489Z",
+    "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+    "contentHash": "485c176cd25bd1046951cbbf6fb0ea7d975040f7c8603b7e9ad909eb074c1735",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-WKUW",
+    "timestamp": "2026-12-19T17:27:23.288Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "15b4096e25738f6c21a858d64aaa31663ac6e002d8621d26e1b26f3db1e67bdd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

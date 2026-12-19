@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T17:12:42.975Z",
+  "last_updated": "2026-12-19T17:27:37.839Z",
   "total_verified_learnings": 9367,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38436,
+  "total_items": 38439,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "933e74d9ffc12a36ac6f11a1de7d36c605842ba83be32d3dd8fbda3162e1cd5b",
+      "content_hash": "68f4063c6e3c11f430d1e6c8e2c59a71aaacd45935394a2ad6a3b451611a9288",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T15:36:10.542Z"
+      "persisted_at": "2026-12-19T17:27:37.839Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -236576,7 +236576,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "36a273379b531d0543b28b2ec07ba853c1129cfd323031ad1ba855b2f7bd25ec",
+      "content_hash": "485c176cd25bd1046951cbbf6fb0ea7d975040f7c8603b7e9ad909eb074c1735",
       "dossier_path": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "promoted_rules": [],
@@ -236585,7 +236585,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T01:37:33.853Z",
+      "verified_at": "2026-12-19T17:27:21.018Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236602,9 +236602,9 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "d4c732573318b9054407209851c18cd3dec015400c57bc718217c0017858ede8",
+      "content_hash": "6f49d706586f37fbfd861a0fedacdf3c51666734687efd7834faeab4ae5d1629",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T01:37:34.738Z"
+      "persisted_at": "2026-12-19T17:27:22.031Z"
     },
     "learn-huggingface-laion-clap-htsat-fused": {
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
@@ -236665,9 +236665,9 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e69a8649ae6e82344d60dc34dd7e8a2fcd18355a5c9a0d68a83c1d69a584b2a",
+      "content_hash": "04e15c39f0b30c46612d4d9334cf880b744f56b6623d9dbf500b2f0585d137c8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T01:37:48.632Z"
+      "persisted_at": "2026-12-19T17:27:35.722Z"
     },
     "learn-huggingface-facebookai-xlm-roberta-base": {
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
@@ -251776,8 +251776,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "7b983960",
-      "content_hash": "1b1cdf04c59bac25dc1ad40d50f05b88b11029571ccb3675253c7e83c64bf3b0",
+      "source_version": "5da51b07",
+      "content_hash": "15b4096e25738f6c21a858d64aaa31663ac6e002d8621d26e1b26f3db1e67bdd",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -251930,6 +251930,11 @@
           "number": 14696,
           "title": "fix the PowerShell completion check and reuse shared PTY env and SignalJob",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15015,
+          "title": "retry a directory read interrupted by EINTR",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251937,7 +251942,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T23:59:01.652Z",
+      "verified_at": "2026-12-19T17:27:22.825Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251979,10 +251984,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "7b983960",
-      "content_hash": "566672292a54a66acc3be4874f1207f40b7823628bcabdf8ea548c176f969e9e",
+      "source_version": "5da51b07",
+      "content_hash": "082133433651ebdbdc78b09a236e58401bed2f257039f6f18c5a97a5e7581de4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T23:59:03.007Z"
+      "persisted_at": "2026-12-19T17:27:24.231Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -251991,10 +251996,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "7b983960",
-      "content_hash": "5f523b76de661fa74fe5ccf21a3ece7bb6854c4aee9a51b3ed86922f3ac85f21",
+      "source_version": "5da51b07",
+      "content_hash": "59a9680dee317ca317f74b8dee8ed8c369a00ab5062534f80247591c6357b5df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T23:59:03.470Z"
+      "persisted_at": "2026-12-19T17:27:24.703Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -252016,9 +252021,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "92d800b143a9c7bd981876437dac51aa6f47ec69827a88179131a1106d0d4f48",
+      "content_hash": "f014168bcf2abc4fee81f0c1c5a2100756e0112bb9078c1096302918d00f0712",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T23:59:22.130Z"
+      "persisted_at": "2026-12-19T17:27:34.349Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -252028,9 +252033,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff31ea7c54e7a066f13c56b7319422b2833ef58b0f7d000600d03866f9ba84d0",
+      "content_hash": "881a5ead34250e8a7506eb23a38fcf4621502bb34a4bf185ac85567d10dbacb7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T23:59:22.489Z"
+      "persisted_at": "2026-12-19T17:27:34.735Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -311631,9 +311636,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "838012a262b01d206096ace71ffd48bfb5878d45fc47399ed5c69ec1b9806b02",
+      "content_hash": "01a910f2d3e53a11e88f9c6ae4c077d2e8e89853c29c0192f68940bc1d87e391",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T15:36:10.157Z"
+      "persisted_at": "2026-12-19T17:27:37.464Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -517788,13 +517793,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XJI3-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WVGN-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bcca5f6f4df0cf703bc5a463937c2ae877a536a2fa2fbe63c8979221ab3321e",
+      "content_hash": "7fe41c2c294fd3ab14016243491ca9635e517896864d1d2f2046094afb916b8c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T15:36:09.723Z"
+      "persisted_at": "2026-12-19T17:27:37.031Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -539514,6 +539519,44 @@
       "content_hash": "8a2cbd852b34d37442f06fe34777f1a090bb7a778963cc02ba20e6cae0ff7bb8",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T17:12:42.317Z"
+    },
+    "rule-15015": {
+      "learning_id": "rule-15015",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15015,
+      "title": "retry a directory read interrupted by EINTR",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "5da51b07",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T17:27:22.825Z"
+    },
+    "candidate_directive-retry-a-directory-read-interrupted-by-eintr": {
+      "item_id": "candidate_directive-retry-a-directory-read-interrupted-by-eintr",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WL97-retry-a-directory-read-interrupted-by-eintr.md",
+      "title": "retry a directory read interrupted by EINTR",
+      "repository": "max-sixty/worktrunk",
+      "source_version": "5da51b07",
+      "content_hash": "1802c7e28580889e1c2502098711c51e73950ffe70fbf7ab6091a4eb40720f6b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T17:27:23.805Z"
+    },
+    "candidate_directive-copy-retry-a-directory-read-interrupted-by-eintr": {
+      "item_id": "candidate_directive-copy-retry-a-directory-read-interrupted-by-eintr",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WT24-copy-retry-a-directory-read-interrupted-by-eintr.md",
+      "title": "copy): retry a directory read interrupted by EINTR",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "36945ca2561f1da0e598233483437f84447ed3b59d414ff51b5615b4a94a87bf",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T17:27:33.917Z"
     }
   },
   "ai-builder-brain": {

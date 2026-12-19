@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T17:12:42.640Z",
+  "last_updated": "2026-12-19T17:27:37.464Z",
   "total_records": 4476,
   "domains": {
     "A": {
@@ -17129,8 +17129,8 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-research-knowledge-intelligenc.md",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "d4c732573318b9054407209851c18cd3dec015400c57bc718217c0017858ede8",
-      "created_at": "2026-12-14T01:37:34.738Z"
+      "content_hash": "6f49d706586f37fbfd861a0fedacdf3c51666734687efd7834faeab4ae5d1629",
+      "created_at": "2026-12-19T17:27:22.031Z"
     },
     "domain_intelligence-research-knowledge-intelligence-laion-clap-htsat-fused-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-laion-clap-htsat-fused-core-invariants",
@@ -17198,8 +17198,8 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings-research-knowledge-i.md",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
-      "content_hash": "9e69a8649ae6e82344d60dc34dd7e8a2fcd18355a5c9a0d68a83c1d69a584b2a",
-      "created_at": "2026-12-14T01:37:48.632Z"
+      "content_hash": "04e15c39f0b30c46612d4d9334cf880b744f56b6623d9dbf500b2f0585d137c8",
+      "created_at": "2026-12-19T17:27:35.722Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebookai-xlm-roberta-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebookai-xlm-roberta-base-core-invariants",
@@ -20433,8 +20433,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "566672292a54a66acc3be4874f1207f40b7823628bcabdf8ea548c176f969e9e",
-      "created_at": "2026-12-17T23:59:03.007Z"
+      "content_hash": "082133433651ebdbdc78b09a236e58401bed2f257039f6f18c5a97a5e7581de4",
+      "created_at": "2026-12-19T17:27:24.231Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -20442,8 +20442,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "92d800b143a9c7bd981876437dac51aa6f47ec69827a88179131a1106d0d4f48",
-      "created_at": "2026-12-17T23:59:22.130Z"
+      "content_hash": "f014168bcf2abc4fee81f0c1c5a2100756e0112bb9078c1096302918d00f0712",
+      "created_at": "2026-12-19T17:27:34.349Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -33572,8 +33572,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "838012a262b01d206096ace71ffd48bfb5878d45fc47399ed5c69ec1b9806b02",
-      "created_at": "2026-12-19T15:36:10.157Z"
+      "content_hash": "01a910f2d3e53a11e88f9c6ae4c077d2e8e89853c29c0192f68940bc1d87e391",
+      "created_at": "2026-12-19T17:27:37.464Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

@@ -1188134,3 +1188134,105 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `ad3831f0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15015. retry a directory read interrupted by EINTR (Harvested from max-sixty/worktrunk)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "retry a directory read interrupted by EINTR",
+  "source": "max-sixty/worktrunk",
+  "source_url": "https://github.com/max-sixty/worktrunk",
+  "source_version": "5da51b07",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T17:27:22.203Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-max-sixty-worktrunk",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `5da51b07`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/copy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a846ce9a`: copy): retry a directory read interrupted by EINTR. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/copy.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        let entries = match retry_interrupted(|| {
+            fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
+        }) {
+/// Runs `op` again while it fails with `EINTR`, as std's own read and write
+/// loops do.
+///
+/// A directory read on macOS has failed with `EINTR` while several
+/// background copies ran at once (#5185); reading the directory again from
+/// the start is safe. A signal that cancels the command stops the retries, so
+/// Ctrl-C still ends the copy.
+pub(crate) fn retry_interrupted<T>(mut op: impl FnMut() -> io::Result<T>) -> io::Result<T> {
+    loop {
+        match op() {
+            Err(e) if e.kind() == ErrorKind::Interrupted => {
+                #[cfg(unix)]
+                if crate::signal_forwarder::operation_interrupt_signal().is_some() {
+                    return Err(e);
+                }
+                tracing::debug!("retrying interrupted read: {e}");
+            }
+            result => return result,
+        }
+    }
+}
+
+    #[test]
+    fn test_retry_interrupted_retries_eintr_only() {
+        let mut calls = 0;
+        let result = retry_interrupted(|| {
+            calls += 1;
+            if calls < 3 {
+                Err(io::
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        let entries = match fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
+        {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a846ce9a` are properly handled with clean fallback behavior.

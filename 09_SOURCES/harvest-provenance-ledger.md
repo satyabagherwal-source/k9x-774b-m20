@@ -20422,3 +20422,5 @@ Every entry in this ledger must capture:
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `8a64fdd5` | Multi-dimensional audit evidence | 2026-12-19T17:12:08.351Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ad3831f0` | Multi-dimensional audit evidence | 2026-12-19T17:12:10.600Z |
 | `learn-dom-d-a54b6e65` | `project://hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md` | 2026-12-19T17:12:38.689Z |
+| `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-12-19T17:27:21.496Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `5da51b07` | Multi-dimensional audit evidence | 2026-12-19T17:27:23.294Z |

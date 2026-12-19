@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
   "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T01:37:34.737Z",
+  "timestamp": "2026-12-19T17:27:22.030Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jonatasgrosman/wav2vec2-large-xlsr-53-japanese](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese) (Revision: `hf-jonatas`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T01:37:34.737Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T17:27:22.030Z`  
 > **Learning ID**: `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T01:37:33.129Z  
+> **Harvest Timestamp**: 2026-12-19T17:27:20.264Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 16178930 downloads | 68 likes
+- **Stars / Engagement**: 16575690 downloads | 70 likes
 
 ---
 

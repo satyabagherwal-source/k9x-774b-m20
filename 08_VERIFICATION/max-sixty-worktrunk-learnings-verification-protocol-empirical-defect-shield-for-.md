@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T23:59:21.417Z",
+  "timestamp": "2026-12-19T17:27:33.704Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-max-sixty-worktrunk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [max-sixty-worktrunk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T23:59:21.417Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T17:27:33.704Z`  
 > **Learning ID**: `LEARN-EVO-max-sixty-worktrunk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `7b983960`  
+> **Source Version**: `5da51b07`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T23:58:59.862Z  
+> **Timestamp**: 2026-12-19T17:27:21.077Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T23:58:59.854Z  
+> **Harvest Timestamp**: 2026-12-19T17:27:21.069Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13069 stars
+- **Stars / Engagement**: 13083 stars
 
 ---
 
@@ -2039,839 +2039,129 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ea9e6d0` (2026-12-17)
-**Commit Message**: test: fix the PowerShell completion check and reuse shared PTY env and SignalJob helpers (#5182)
+### Incident Patch 1: `a846ce9a` (2026-12-18)
+**Commit Message**: fix(copy): retry a directory read interrupted by EINTR (#5186)
 
-Follow-ups from tonight's review of the recent test commits
-(#5176–#5179). The one fix: the PowerShell completion check in
-`test_powershell_completion_registered` could never pass. The rest are
-cleanups that move three tests onto the shared helpers those commits
-introduced.
+`copy_dir_recursive_with_mode` read each source directory with
+`fs::read_dir(..).collect()`, and std retries neither the open nor the
+iterator's reads on `EINTR`. In #5185 one of three concurrent `wt step
+copy-ignored` post-start hooks on macOS got `Interrupted system call (os
+error 4)` reading `.venv/.../__pycache__`, so the walk aborted and left
+an empty `.venv`. The directory read now runs through a small
+`retry_interrupted` helper that re-reads the directory while it fails
+with `EINTR`, and stops retrying once wt itself has received a
+cancelling signal, so Ctrl-C still ends the copy.
 
-- **PowerShell completion check.** The script called
-`Get-ArgumentCompleter -Native`, but PowerShell has no such cmdlet, so
-it always printed `COMPLETION_NOT_REGISTERED`. The old assertion
-(`exit_code == 0 || contains("COMPLETION")`) passed anyway. The one
-#5179 tightened it to fails every time. CI doesn't run the test (it's
-`#[ignore]`d and Windows-only), so nothing is red today. The script now
-asks `TabExpansion2` to complete `wt sw` and expects `switch`. I checked
-this with pwsh 7.6 on Linux against `wt config shell init powershell`:
-it prints `COMPLETION_REGISTERED` with the init sourced and
-`COMPLETION_NOT_REGISTERED` without it. The test itself still needs
-Windows ConPTY, so it went unrun here.
-- **Stale test name.**
-`test_switch_with_post_start_command_no_directive_leak` has asserted the
-final directory sinc
+Verification: `test_retry_interrupted_retries_eintr_only` covers the
+helper (retries `Interrupted`, returns any other error on the first
+call). The macOS `EINTR` itself can't be produced on the Linux CI
+runner, so the fix rests on the error kind in the reporter's log rather
+than on a reproduction.
 
-**File**: `tests/integration_tests/for_each.rs` (modified, +25/-62)
+What this leaves from #5185: the report also asks that a failed
+background hook be visible to `wt switch`/`wt list`. #3859 implemented a
+next-command warning for that and was closed unmerged, so it remains a
+maintainer decision. The third a
+
+**File**: `src/copy.rs` (modified, +47/-2)
 ```diff
-@@ -402,26 +402,9 @@ fn test_for_each_json_preserves_caught_exit_on_controller_term(
-     repo: TestRepo,
-     #[case] exit_code: i32,
- ) {
--    use nix::sys::signal::{Signal, kill, killpg};
-+    use nix::sys::signal::{Signal, kill};
-     use nix::unistd::Pid;
--    use std::os::unix::process::CommandExt;
--    use std::process::{Child, Command, Stdio};
--
--    struct OwnedJob {
--        keeper: Child,
--        child: Option<Child>,
--    }
--    impl Drop for OwnedJob {
--        fn drop(&mut self) {
--            // The keeper is never reaped before this signal: its PID reserves
--            // the group even if wt has already exited and been collected.
--            let _ = killpg(Pid::from_raw(self.keeper.id() as i32), Signal::SIGKILL);
--            if let Some(child) = &mut self.child {
--                let _ = child.wait();
--            }
--            let _ = self.keeper.wait();
--        }
--    }
-+    use std::process::Stdio;
+@@ -674,8 +674,9 @@ pub fn copy_dir_recursive_with_mode(
  
-     let markers = worktrunk::testing::tempdir().unwrap();
-     let ready = markers.path().join("ready");
-@@ -436,51 +419,34 @@ while True:
-     signal.pause()
- "#;
+         // Read the source before creating the destination directory, so a
+         // subtree that vanished leaves no empty directory behind.
+-        let entries = match fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
+-        {
++        let entries = match retry_interrupted(|| {
++            fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
++        }) {
+             Ok(entries) => entries,
+             Err(e) if e.kind() == ErrorKind::NotFound && !is_root => {
+                 tracing::debug!(path = %src_dir.display(), "skipping vanished directory: {}", src_dir.display());
+@@ -817,10 +818,54 @@ fn create_symlink(target: &Path, src_path: &Path, dest_path: &Path) -> anyhow::R
+     Ok(())
+ }
  
--    let mut job = OwnedJob {
--        keeper: Command::new("sleep")
--            .arg("300")
--            .stdin(Stdio::null())
--            .stdout(Stdio::null())
--            .stderr(Stdio::null())
--            .process_group(0)
--            .spawn()
--            .unwrap(),
--        child: None,
--    };
--    job.child = Some(
--        repo.wt_command()
--            .args([
--                "-vv",
--                "step",
--                "for-each",
--                "--format=json",
--                "--",
--                "python3",
--                "-c",
--            ])
--            .arg(worker)
--            .arg(&ready)
--            .arg(exit_code.to_string())
--            .env("RUST_LOG", crate::common::FOREGROUND_TRACE_FILTER)
--            .stdin(Stdio::null())
--            .stdout(Stdio::piped())
--            .stderr(Stdio::piped())
--            .process_group(job.keeper.id() as i32)
--            .spawn()
--            .unwrap(),
--    );
-+    let mut command = repo.wt_command();
-+    command
-+        .args([
-+            "-vv",
-+            "step",
-+            "for-each",
-+            "--format=json",
-+            "--",
-+            "python3",
-+            "-c",
-+        ])
-+        .arg(worker)
-+        .arg(&ready)
-+        .arg(exit_code.to_string())
-+        .stdin(Stdio::null())
-+        .stdout(Stdio::piped())
-+        .stderr(Stdio::piped());
-+    let mut job =
-+        crate::common::SignalJob::spawn_command(&repo, command, markers.path().join("release"));
- 
-     crate::common::wait_for("for-each command readiness", || {
--        assert!(
--            job.child.as_mut().unwrap().try_wait().unwrap().is_none(),
--            "wt exited before its command became ready"
--        );
-+        assert!(job.running(), "wt exited before its command became ready");
-         std::fs::read_dir(&ready).unwrap().next().is_some()
-     });
-     let entry = std::fs::read_dir(&ready).unwrap().next().unwrap().unwrap();
-     let metadata: serde_json::Value =
-         serde_json::from_slice(&std::fs::read(entry.path()).unwrap()).unwrap();
--    let controller = job.child.as_ref().unwrap().id() as i32;
-+    let controller = job.pid().as_raw();
-     assert_eq!(metadata["parent"], controller);
-     crate::common::wait_for_foreground_admission(
-         &repo,
-@@ -491,14 +457,11 @@ while True:
-             Pid::from_raw(metadata["pid"].as_i64().unwrap() as i32)
-         ))
-         .unwrap(),
--        Pid::from_raw(job.keeper.id() as i32),
-+        job.group(),
-     );
-     kill(Pid::from_raw(controller), Signal::SIGTERM).unwrap();
- 
--    crate::common::wait_for("cancelled for-each completion", || {
--        job.child.as_mut().unwrap().try_wait().unwrap().is_some()
--    });
--    let output = job.child.take().unwrap().wait_with_output().unwrap();
-+    let output = job.output();
-     assert_eq!(crate::common::shell_exit_code(&output.status), Some(143));
-     let json: serde_json::Value = serde_json::from_slice(&output.stdout)
-         .unwrap_or_else(|e| panic!("cancelled run must emit JSON: {e}\n{output:?}"));
-```
-
-**File**: `tests/integration_tests/foreground_jobs.rs` (modified, +3/-1)
-```diff
-@@ -33,7 +33,9 @@ impl Shell {
-         command.env("PS1", "job-test> ");
-         command.env("TERM", "dumb");
-         command.env("WT_JOB_TEST_BINARY", wt_bin());
--        command.env("WORKTRUNK_CONFIG_PATH", repo.test_config_path());
-+        for (key, value) in repo.test_env_vars() {
-+            command.env(key, value);
++/// Runs `op` again while it fails with `EINTR`, as std's own read and write
++/// loops do.
++///
++/// A directory read on macOS has failed with `EINTR` while several
++/// background copies ran at once (#5185); reading the directory again from
++/// the start is safe. A signal that cancels the command stops the retries, so
++/// Ctrl-C still ends the copy.
++pub(crate) fn retry_interrupted<T>(mut op: impl FnMut() -> io::Result<T>) -> io::Result<T> {
++    loop {
++        match op() {
++            Err(e) if e.kind() == ErrorKind::Interrupted => {
++                #[cfg(unix)]
++                if crate::signal_forwarder::operation_interrupt_signal().is_some() {
++                    return Err(e);
++                }
++                tracing::debug!("retrying interrupted read: {e}");
++            }
++            result => return result,
 +        }
-         let pair = open_pty();
-         let child = pair.slave.spawn_command(command).unwrap();
-         drop(pair.slave);
-```
-
-**File**: `tests/integration_tests/shell_wrapper.rs` (modified, +10/-33)
-```diff
-@@ -1645,9 +1645,8 @@ approved-commands = [
-     // ========================================================================
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
  
-     #[rstest]
--    fn test_switch_with_post_start_command_no_directive_leak(repo: TestRepo) {
--        // Configure a post-start command in the project config (this is where the bug manifests)
--        // The println! in handle_post_start_commands causes directive leaks
-+    fn test_switch_with_post_start_command_changes_directory(repo: TestRepo) {
-+        // A post-start hook prints while the wrapper waits to apply the cd
-         let config_dir = repo.root_path().join(".config");
-         fs::create_dir_all(&config_dir).unwrap();
-         fs::write(
-@@ -2042,34 +2041,12 @@ cargo [run] [--bin] [wt] [--quiet] [--] [list] [--source]
-             _ => format!("( {} ) 2>&1", script),
-         };
- 
--        let config_path = repo.test_config_path().to_string_lossy().to_string();
--        let approvals_path = repo.test_approvals_path().to_string_lossy().to_string();
--        let stub_marker_path = stub_marker.to_string_lossy().to_string();
--        let fixture_home = repo.home_path().to_string_lossy().to_string();
--        let xdg_config = repo
--            .home_path()
--            .join(".config")
--            .to_string_lossy()
--            .to_string();
--        let env_vars: Vec<(&str, &str)> = vec![
--            ("HOME", &fixture_home),
--            ("XDG_CONFIG_HOME", &xdg_config),
--            ("PATH", &stub_path),
--            ("WORKTRUNK_TEST_CARGO_STUB_MARKER", &stub_marker_path),
--            ("CLICOLOR_FORCE", "1"),
--            ("WORKTRUNK_CONFIG_PATH", &config_path),
--            ("WORKTRUNK_APPROVALS_PATH", &approvals_path),
--            ("TERM", "xterm"),
--            ("GIT_AUTHOR_NAME", "Test User"),
--            ("GIT_AUTHOR_EMAIL", "test@example.com"),
--            ("GIT_COMMITTER_NAME", "Test User"),
--            ("GIT_COMMITTER_EMAIL", "test@example.com"),
--            ("GIT_AUTHOR_DATE", "2025-01-01T00:00:00Z"),
--            ("GIT_COMMITTER_DATE", "2025-01-01T00:00:00Z"),
--            ("LANG", "C"),
--            ("LC_ALL", "C"),
--            ("WORKTRUNK_TEST_EPOCH", "1735776000"),
--        ];
-+        let mut env_vars = build_test_env_vars(&repo);
-+        env_vars.push(("PATH".to_string(), stub_path));
-+        env_vars.push((
-+            "WORKTRUNK_TEST_CARGO_STUB_MARKER".to_string(),
-+            stub_marker.to_string_lossy().to_string(),
-+        ));
- 
-         // Run non-interactively: this test only checks that the `--source`
-         // branch forwards wt's error, never job-control output. Skipping `-i`
-@@ -4239,8 +4216,8 @@ mod windows_tests {
-              $env:WORKTRUNK_CONFIG_PATH = {}\n\
-              $env:WORKTRUNK_APPROVALS_PATH = {}\n\
-              {}\n\
--             $completers = Get-ArgumentCompleter -Native\n\
--             if ($completers | Where-Object {{ $_.CommandName -eq 'wt' }}) {{\n\
-+             $completion = TabExpansion2 -inputScript 'wt sw' -cursorColumn 5\n\
-+             if ($completion.CompletionMatches | Where-Object {{ $_.CompletionText -eq 'switch' }}) {{\n\
-                  Write-Host 'COMPLETION_REGISTERED'\n\
-                  exit 0\n\
-              }} else {{\n\
-```
-
----
-
-### Incident Patch 2: `4889c5a6` (2026-12-16)
-**Commit Message**: test: use shared helpers for signal jobs, removal waits, detaches and shell init; fix stale comments (#5178)
-
-This PR replaces the integration tests' local copies of shared test
-helpers with the helpers themselves, and corrects stale comments. These
-are the "Duplicated helpers and stale comments" findings in #5174. Of
-the 15 findings, 10 held up and are fixed here. The other 5 turned out
-to be local copies that differ on purpose, so they stay, and the table
-below says why.
-
-**Changes**
-- **`SignalJob` gains `spawn_command` and `output()`** in
-`tests/common/mod.rs`. That lets step_prune.rs drop `PruneSignalJob`,
-which copied its process-group setup and teardown but needed a command
-the caller builds and captured output. The SIGINT/SIGTERM tests in
-user_hooks.rs also move onto `SignalJob`. For the prune tests the hang
-timeout drops from 60s to `SignalJob`'s 20s, and they now get its hang
-report.
-- **Removal waits and detaches.** user_hooks.rs's two hand-written
-removal polls now call `wait_for_worktree_removed`. The detaches in
-step_promote.rs, statusline.rs and repository.rs call
-`repo.detach_head*()`; the step_promote.rs and statusline.rs copies used
-to ignore git's exit status.
-- 
-
-**File**: `tests/common/mod.rs` (modified, +24/-6)
-```diff
-@@ -78,6 +78,23 @@ pub struct SignalJob {
- #[cfg(unix)]
- impl SignalJob {
-     pub fn spawn(repo: &TestRepo, args: &[&str], stderr: std::process::Stdio) -> Self {
-+        let mut command = repo.wt_command();
-+        command
-+            .args(args)
-+            .current_dir(repo.root_path())
-+            .stdout(std::process::Stdio::null())
-+            .stderr(stderr);
-+        Self::spawn_command(repo, command, repo.root_path().join("release"))
++    #[test]
++    fn test_retry_interrupted_retries_eintr_only() {
++        let mut calls = 0;
++        let result = retry_interrupted(|| {
++            calls += 1;
++            if calls < 3 {
++                Err(io::Error::from(ErrorKind::Interrupted))
++            } else {
++                Ok(calls)
++            }
++        });
++        assert_eq!(result.unwrap(), 3);
++
++        let mut calls = 0;
++        let result: io::Result<()> = retry_interrupted(|| {
++            calls += 1;
++            Err(io::Error::from(ErrorKind::PermissionDenied))
++        });
++        assert_eq!(result.unwrap_err().kind(), ErrorKind::PermissionDenied);
++        assert_eq!(calls, 1);
 +    }
 +
-+    /// Run a caller-built wt command, such as one with a PATH wrapper, as the
-+    /// job. Dropping the job writes `release`, so a fixture barrier outside
-+    /// the group opens even when an assertion fails first.
-+    pub fn spawn_command(
-+        repo: &TestRepo,
-+        mut command: std::process::Command,
-+        release: std::path::PathBuf,
-+    ) -> Self {
-         use std::os::unix::process::CommandExt;
-         // This owned, unreaped child reserves the caller group's numeric ID
-         // even after wt finishes or a group interrupt kills the keeper.
-@@ -92,16 +109,11 @@ impl SignalJob {
-         let mut job = Self {
-             child: None,
-             keeper,
--            release: repo.root_path().join("release"),
-+            release,
-             trace: resolve_git_common_dir(repo.root_path()).join("wt/logs/trace.jsonl"),
-         };
--        let mut command = repo.wt_command();
--        command.args(args);
-         command
--            .current_dir(repo.root_path())
-             .env("RUST_LOG", crate::common::FOREGROUND_TRACE_FILTER)
--            .stdout(std::process::Stdio::null())
--            .stderr(stderr)
-             .process_group(job.group().as_raw());
-         job.child = Some(command.spawn().unwrap());
-         job
-@@ -137,6 +149,12 @@ impl SignalJob {
-         nix::sys::signal::killpg(self.group(), nix::sys::signal::Signal::SIGINT).unwrap();
-     }
+     #[test]
+     fn test_remove_if_exists_nonexistent() {
+         // NotFound is silently ignored, and reported as "nothing removed"
+```
+
+**File**: `src/signal_forwarder.rs` (modified, +10/-0)
+```diff
+@@ -768,6 +768,16 @@ mod tests {
+         drop(foreground);
+         assert_eq!(operation.interrupt_signal(), Some(SIGINT));
  
-+    /// Wait for wt, then collect what its piped streams captured.
-+    pub fn output(mut self) -> std::process::Output {
-+        self.wait();
-+        self.child.take().unwrap().wait_with_output().unwrap()
-+    }
++        // A copy stops retrying an interrupted directory read.
++        let mut reads = 0;
++        let error = crate::copy::retry_interrupted(|| -> std::io::Result<()> {
++            reads += 1;
++            Err(std::io::ErrorKind::Interrupted.into())
++        })
++        .unwrap_err();
++        assert_eq!(error.kind(), std::io::ErrorKind::Interrupted);
++        assert_eq!(reads, 1);
 +
-     pub fn wait(&mut self) -> std::process::ExitStatus {
-         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
-         loop {
-```
-
-**File**: `tests/integration_tests/repository.rs` (modified, +1/-4)
-```diff
-@@ -1197,10 +1197,7 @@ fn test_branch_returns_none_for_detached_head() {
-     let repo = TestRepo::with_initial_commit();
-     let root = repo.root_path().to_path_buf();
- 
--    // Detach HEAD by checking out a specific commit
--    let sha = repo.git_output(&["rev-parse", "HEAD"]);
--
--    repo.run_git(&["checkout", "--detach", &sha]);
-+    repo.detach_head();
- 
-     // Create a fresh repository instance to avoid cached result
-     let repository = Repository::at(&root).unwrap();
-```
-
-**File**: `tests/integration_tests/shell_integration_prompt.rs` (modified, +0/-1)
-```diff
-@@ -759,7 +759,6 @@ mod pty_tests {
-         fs::write(&legacy_file, "wt config shell init fish | source").unwrap();
- 
-         let mut env_vars = repo.test_env_vars();
--        env_vars.retain(|(k, _)| k != "WORKTRUNK_DIRECTIVE_FILE");
-         env_vars.push(("SHELL".to_string(), "/bin/bash".to_string()));
- 
-         let cmd = build_pty_command(
-```
-
-**File**: `tests/integration_tests/shell_wrapper.rs` (modified, +10/-39)
-```diff
-@@ -31,8 +31,11 @@
- // =============================================================================
- 
- // Shared imports (both platforms)
--use crate::common::{TestRepo, shell::shell_binary, wt_bin};
--use std::process::Command;
-+use crate::common::{
-+    TestRepo,
-+    shell::{generate_init_code as generate_wrapper, shell_binary},
-+    wt_bin,
-+};
- 
- use worktrunk::shell;
- 
-@@ -41,7 +44,7 @@ use worktrunk::shell;
- use {
-     crate::common::{add_pty_filters, canonicalize, wait_for_file_content},
-     insta::assert_snapshot,
--    std::{fs, path::PathBuf, sync::LazyLock},
-+    std::{fs, path::PathBuf, process::Command, sync::LazyLock},
- };
- 
- /// Output from executing a command through a shell wrapper
-@@ -132,38 +135,6 @@ fn shell_wrapper_settings() -> insta::Settings {
-     settings
- }
- 
--/// Generate a shell wrapper script using the actual `wt config shell init` command
--fn generate_wrapper(repo: &TestRepo, shell: &str) -> String {
--    let wt_bin = wt_bin();
--
--    let mut cmd = Command::new(&wt_bin);
--    cmd.arg("config").arg("shell").arg("init").arg(shell);
--
--    // Configure environment
--    repo.configure_wt_cmd(&mut cmd);
--
--    let output = cmd.output().unwrap_or_else(|e| {
--        panic!(
--            "Failed to run wt config shell init {}: {} (binary: {})",
--            shell,
--            e,
--            wt_bin.display()
--        )
--    });
--
--    if !output.status.success() {
--        panic!(
--            "wt config shell init {} failed with exit code: {:?}\nOutput:\n{}",
--            shell,
--            output.status.code(),
--            String::from_utf8_lossy(&output.stderr)
--        );
--    }
--
--    String::from_utf8(output.stdout)
--        .unwrap_or_else(|_| panic!("wt config shell init {} produced invalid UTF-8", shell))
--}
--
- /// Generate shell completions script for the given shell
- ///
- /// Note: Fish completions are custom (use $WORKTRUNK_BIN to bypass shell wrapper).
-@@ -194,7 +165,9 @@ fn quote_arg(arg: &str) -> String {
- }
- 
- /// Always quote a string for shell use, properly escaping single quotes.
--/// Handles paths like `/path/to/worktrunk.'∅'/target/debug/wt`
-+/// Handles paths like `/path/to/worktrunk.'∅'/target/debug/wt`. Unlike
-+/// `shell_escape`, it quotes plain paths too, which Nushell's `$env.KEY = …`
-+/// assignments in `wrapper_env_vars` need.
- fn shell_quote(s: &str) -> String {
-     format!("'{}'", s.replace('\'', r"'\''"))
- }
-@@ -346,8 +319,6 @@ fn build_shell_script(shell: &str, repo: &TestRepo, subcommand: &str, args: &[&s
-     match shell {
-         "fish" => {
-             // Fish uses begin...end for grouping
--            // Note: This exposes a Fish wrapper buffering bug where child output appears out of order
--            // (see templates/fish.fish - psub causes buffering). Tests document current behavior.
-             format!("begin\n{}\nend 2>&1", script)
-         }
-         "nu" => {
-@@ -3946,7 +3917,7 @@ mod windows_tests {
-     // redirected. This is a known Windows limitation documented in:
-     // https://github.com/microsoft/terminal/issues/11276
-     //
--    // The simplified PowerShell template (`& $wtBin @Arguments`) works correctly
-+    // The simplified PowerShell template (`& $wtBin @args`) works correctly
-     // in normal terminal usage. Only the test harness is affected because cargo
-     // test redirects stdout to capture test output.
-     //
-```
-
-**File**: `tests/integration_tests/statusline.rs` (modified, +1/-5)
-```diff
-@@ -574,11 +574,7 @@ fn test_statusline_detached_head(mut repo: TestRepo) {
-     let feature_path = repo.add_worktree("feature");
- 
-     // Detach HEAD
--    repo.git_command()
--        .args(["checkout", "--detach"])
--        .current_dir(&feature_path)
--        .run()
--        .unwrap();
-+    repo.detach_head_in_worktree("feature");
- 
-     // Verify the statusline names a detached worktree the way its `wt list`
-     // row does — by the abbreviated HEAD — and not by the prior branch name.
-```
-
-**File**: `tests/integration_tests/step_alias.rs` (modified, +2/-4)
-```diff
-@@ -1036,12 +1036,10 @@ echo-stdin = "cat"
-         "wt step echo-stdin failed: stdout={stdout}\nstderr={stderr}",
-     );
- 
--    // stderr carries the "Running alias" banner; the alias body's stdout is
--    // redirected to stderr for deterministic ordering (see
--    // `execute_shell_command`). Check the combined output.
-+    // An alias body's stdout passes through to wt's stdout (#2478).
-     let combined = format!("{stdout}{stderr}");
-     assert!(
--        combined.contains(sentinel),
-+        stdout.contains(sentinel),
-         "alias body should read the parent's stdin ({sentinel} expected), \
-          got stdout={stdout:?} stderr={stderr:?}",
-     );
-```
-
-**File**: `tests/integration_tests/step_promote.rs` (modified, +2/-26)
-```diff
-@@ -422,19 +422,7 @@ fn test_promote_detached_head_main(mut repo: TestRepo) {
-     let _feature_path = repo.add_worktree("feature");
- 
-     // Detach HEAD in main worktree
--    let sha = repo
--        .git_command()
--        .args(["rev-parse", "HEAD"])
--        .current_dir(repo.root_path())
--        .run()
--        .unwrap();
--    let sha = String::from_utf8_lossy(&sha.stdout).trim().to_string();
--
--    repo.git_command()
--        .args(["checkout", "--detach", &sha])
--        .current_dir(repo.root_path())
--        .run()
--        .unwrap();
-+    repo.detach_head();
- 
-     // Promote should fail due to detached HEAD
-     assert_cmd_snapshot!(make_snapshot_cmd(
-@@ -1131,19 +1119,7 @@ fn test_promote_detached_head_linked(mut repo: TestRepo) {
-     let feature_path = repo.add_worktree("feature");
- 
-     // Detach HEAD in the linked worktree
--    let sha = repo
--        .git_command()
--        .args(["rev-parse", "HEAD"])
--        .current_dir(&feature_path)
--        .run()
--        .unwrap();
--    let sha = String::from_utf8_lossy(&sha.stdout).trim().to_string();
--
--    repo.git_command()
--        .args(["checkout", "--detach", &sha])
--        .current_dir(&feature_path)
--        .run()
--        .unwrap();
-+    repo.detach_head_in_worktree("feature");
- 
-     // No-arg promote from linked worktree should fail due to detached HEAD
-     assert_cmd_snapshot!(make_snapshot_cmd(
-```
-
-**File**: `tests/integration_tests/step_prune.rs` (modified, +20/-82)
-```diff
-@@ -135,9 +135,9 @@ fn test_prune_skips_unmerged(mut repo: TestRepo) {
- 
- /// Min-age guard: worktrees younger than threshold are skipped.
- ///
--/// With test epoch (Jan 2025) and real file creation (Feb 2026), epoch_now()
--/// returns a time before the file was created, so age is 0 — always younger
--/// than any positive threshold. This verifies the guard works.
-+/// With test epoch (Jan 2025) and real file creation (the current time),
-+/// epoch_now() returns a time before the file was created, so age is 0 — always
-+/// younger than any positive threshold. This verifies the guard works.
- #[rstest]
- fn test_prune_min_age_skips_young(mut repo: TestRepo) {
-     repo.commit("initial");
-@@ -465,7 +465,7 @@ fn test_prune_orphan_branches(mut repo: TestRepo) {
- /// Orphan branches (no worktree) respect the min-age guard via reflog timestamps.
- ///
- /// The branch is created at GIT_COMMITTER_DATE=2025-01-01T00:00:00Z, so its
--/// reflog entry is epoch 1735689600, and TEST_EPOCH 30 minutes later
-+/// reflog entry is epoch 1735689600, and a test epoch 30 minutes later
- /// (1735691400) makes it 30 minutes old, younger than the default 1d. The
- /// commit it points at is a month older: the guard ages the branch, not the
- /// commit, so `git branch <name> main` on a days-old tip still counts as new.
-@@ -911,16 +911,16 @@ fn test_prune_keeps_stale_entries_holding_work(mut repo: TestRepo) {
- 
- /// Min-age check passes when worktrees are old enough.
- ///
--/// Uses a far-future epoch (2030) so real worktrees (created Feb 2026) appear
--/// ~4 years old, passing the default 1d min-age. This exercises the age
--/// fall-through path that `--min-age=0s` bypasses entirely.
-+/// Uses a far-future epoch (2030) so real worktrees (created at the current
-+/// time) appear years old, passing the default 1d min-age. This exercises the
-+/// age fall-through path that `--min-age=0s` bypasses entirely.
- #[rstest]
- fn test_prune_min_age_passes(mut repo: TestRepo) {
-     repo.commit("initial");
- 
-     repo.add_worktree("old-merged");
- 
--    // Far-future epoch: worktrees appear ~4 years old
-+    // Far-future epoch: worktrees appear years old
-     let mut cmd = make_snapshot_cmd(&repo, "step", &["prune", "--dry-run"], None);
-     cmd.env("WORKTRUNK_TEST_EPOCH", "1893456000"); // 2030-01-01
- 
-@@ -2487,68 +2487,6 @@ touch {0}/completed-{{{{ branch }}}}
-     }
- }
- 
--#[cfg(unix)]
--struct PruneSignalJob {
--    keeper: std::process::Child,
--    child: Option<std::process::Child>,
--    release: std::path::PathBuf,
--}
--
--#[cfg(unix)]
--impl PruneSignalJob {
--    fn spawn(mut cmd: std::process::Command, release: std::path::PathBuf) -> Self {
--        use std::os::unix::process::CommandExt;
--        use std::process::{Command, Stdio};
--
--        let mut job = Self {
--            keeper: Command::new("sleep")
--                .arg("300")
--                .stdin(Stdio::null())
--                .stdout(Stdio::null())
--                .stderr(Stdio::null())
--                .process_group(0)
--                .spawn()
--                .unwrap(),
--            child: None,
--            release,
--        };
--        job.child = Some(
--            cmd.stdin(Stdio::null())
--                .stdout(Stdio::piped())
--                .stderr(Stdio::piped())
--                .process_group(job.keeper.id() as i32)
--                .spawn()
--                .unwrap(),
--        );
--        job
--    }
--
--    fn output(mut self) -> std::process::Output {
--        crate::common::wait_for("parallel prune completion", || {
--            self.child.as_mut().unwrap().try_wait().unwrap().is_some()
--        });
--        self.child.take().unwrap().wait_with_output().unwrap()
--    }
--}
--
--#[cfg(unix)]
--impl Drop for PruneSignalJob {
--    fn drop(&mut self) {
--        use nix::sys::signal::{Signal, killpg};
--        use nix::unistd::Pid;
--
--        // Captured Git commands own separate groups. Release their fixture
--        // barriers even when an assertion prevents the normal path.
--        let _ = std::fs::write(&self.release, "");
--        // The unreaped keeper reserves the group even if wt was collected.
--        let _ = killpg(Pid::from_raw(self.keeper.id() as i32), Signal::SIGKILL);
--        if let Some(child) = &mut self.child {
--            let _ = child.wait();
--        }
--        let _ = self.keeper.wait();
--    }
--}
--
- /// A signal wt receives cancels the operation before the running hooks finish.
- /// Release a later worktree's scan once wt has the signal, while one hook of
- /// the earlier worktree is still running.
-@@ -2622,8 +2560,10 @@ esac
-     crate::common::prepend_path(&mut cmd, &wrapper);
-     cmd.args(["-vv", "step", "prune", "--yes", "--min-age=0s"])
-         .env("RAYON_NUM_THREADS", "2")
--        .env("RUST_LOG", "worktrunk::wt_trace=debug");
--    let job = PruneSignalJob::spawn(cmd, barriers.join("release-c"));
-+        .stdin(std::process::Stdio::null())
-+        .stdout(std::process::Stdio::piped())
-+        .stderr(std::process::Stdio::piped());
-+   
-```
-
----
-
-### Incident Patch 3: `7b983960` (2026-12-17)
-**Commit Message**: docs: fix stale references in repo skills, clawpatch specs and cloud.sh (#5183)
-
-Tonight's rolling survey checked the repo-local skills,
-`.codex/cloud.sh` and the clawpatch feature specs, and found text that
-no longer matches the code. Each edit is the smallest change that makes
-the text true again. No code changes.
-
-- **`.codex/cloud.sh`**: the comment pointed at a standing TODO in
-`approval_pty.rs`, which #5164 removed. It now gives a grep that finds
-the tests that skip or adjust under root, since there is no shared
-helper to point at.
-- **`writing-user-outputs`**: it said `RAW_STDERR_ALLOWED_PATHS` lists
-only `progress.rs`, but the list in `output_system_guard.rs` also has
-`git/merge_tree_probe.rs`. The wording no longer claims the list is
-complete. Its two mentions of `-vv` logging now say `tracing::debug!`:
-`src/` has 127 `tracing::debug!` sites and 11 `log::debug!`.
-- **`release` and `running-tend/references/review-pr.md`**: the lists of
-shipped automation to check for destructive changes left out the Codex
-plugins' inline hooks (`plugins/*/.codex-plugin/plugin.json`) and the
-`wt.cmd` Windows shims.
-- **`release`**: it credited AGENTS.md › Project Status with "maturing
-mode" 
-
-**File**: `.claude/skills/release/SKILL.md` (modified, +3/-3)
-```diff
-@@ -95,7 +95,7 @@ Give each a distinct charter. At least two receive no grep and no keyword list,
- 
- - **Behavioral (no grep):** read each change and ask what it could destroy: files, branches, worktrees, uncommitted or untracked work, committed-but-unpushed commits. Flag any change whose worst case is lost user data.
- - **Blast-radius (no grep):** for every function and file the diff touches, trace callers and callees. Flag any path that can now reach a destructive primitive (branch deletion, worktree removal, filesystem removal, history rewrite), even when that call sits outside the diff.
--- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
-+- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `plugins/*/.codex-plugin/plugin.json` (inline hooks), `plugins/*/hooks/wt.sh`, `plugins/*/hooks/wt.cmd`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
- - **Keyword scan (grep):** one finder runs the pattern filter over the full diff as a cross-check, never as the primary method. It takes no pathspec; a path allowlist would recreate the blind spots the no-grep finders exist to avoid (the densest destructive code, the tree walk in `src/remove_dir.rs`, sits outside `src/git/`).
-   ```bash
-   git log v<last-version>..HEAD -p \
-@@ -367,11 +367,11 @@ Recommendation: Minor release (0.3.0) — new features, no breaking changes
- - **Second digit** (0.1.0 → 0.2.0): Backward incompatible changes
- - **Third digit** (0.1.0 → 0.1.1): Everything else
- 
--Current project status: maturing mode (see [AGENTS.md › Project Status](../../../AGENTS.md)). External interfaces — the config file format (`wt.toml`, user config) and CLI flags/arguments — carry compatibility weight, so breaks there need justification (a real improvement, not cleanup) and prefer deprecation warnings over silent breaks. Everything else, including the internal and library APIs, stays flexible: worktrunk ships breaking library changes freely and bumps the version each time, putting no weight on the existing internal APIs.
-+Per [AGENTS.md › Project Status](../../../AGENTS.md), config formats (`wt.toml`, user config), CLI arguments and exit statuses are protected interfaces. They carry compatibility weight, so breaks there need justification (a real improvement, not cleanup) and prefer deprecation warnings over silent breaks. Everything else, including the internal and library APIs, stays flexible: worktrunk ships breaking library changes freely and bumps the version each time, putting no weight on the existing internal APIs.
- 
- ## Library API Compatibility
- 
--Worktrunk is a CLI tool. The `[lib]` crate in `Cargo.toml` does expose a public API, but it is **not a compatibility surface** — per [AGENTS.md › Project Status](../../../AGENTS.md) there are no Rust library compatibility concerns, and the project ships breaking library changes freely, bumping the version each time (see the "Breaking library API" entries in `CHANGELOG.md`). Downstream crates are expected to pin.
-+Worktrunk is a CLI tool. The `[lib]` crate in `Cargo.toml` does expose a public API, but it is **not a compatibility surface** — [AGENTS.md › Project Status](../../../AGENTS.md) lists internal APIs as flexible, and the project ships breaking library changes freely, bumping the version each time (see the "Breaking library API" entries in `CHANGELOG.md`). Downstream crates are expected to pin.
- 
- `cargo-semver-checks` is therefore an **advisory bump-level input**, not a gate that commits us to keeping the API stable for downstream crates. It compares the current public API against the last version published to crates.io and reports semver-relevant changes — a useful signal for choosing the bump:
- 
-```
-
-**File**: `.claude/skills/running-tend/SKILL.md` (modified, +2/-2)
-```diff
-@@ -65,8 +65,8 @@ Don't try to `cargo install` them in the sandbox — past attempts at
- source-compiling installs cascaded into bash-tool interrupts that blocked
- even `pwd` and `echo`. Instead, query Codecov directly, following
- `tests/AGENTS.md` → **Coverage Investigation** for the endpoints and their
--traps. The scratch paths there and below go to `${TMPDIR:-/tmp}` — write new
--ones the same way.
-+traps. The scratch paths below go to `${TMPDIR:-/tmp}` — write new ones the
-+same way.
- 
- If the Codecov API markers aren't enough, download the `code-coverage-report`
- artifact from the PR head's `coverage` workflow run — it contains a
-```
-
-**File**: `.claude/skills/running-tend/references/review-pr.md` (modified, +2/-1)
-```diff
-@@ -16,7 +16,8 @@ lets `wt remove` delete a branch. Deletions include:
- - `git reset --hard`, `git checkout -f`, `git clean` with `-f` / `-d` / `-x`
- - `rm -rf`, `std::fs::remove_dir_all`, `std::fs::remove_file`
- - shipped automation that runs the above: `plugins/*/hooks/hooks.json`,
--  `plugins/*/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy
-+  `plugins/*/hooks.json`, `plugins/*/.codex-plugin/plugin.json` (inline hooks),
-+  `plugins/*/hooks/wt.sh`, `plugins/*/hooks/wt.cmd`, and skill or alias examples users copy
- 
- The hold is for what a user can't get back: a worktree, a repository, a branch,
- uncommitted work, or a file worktrunk writes on their behalf (its own config and
-```
-
-**File**: `.claude/skills/writing-user-outputs/SKILL.md` (modified, +4/-4)
-```diff
-@@ -84,8 +84,8 @@ right where std's macro is right throughout.
- A write that names no macro misses that scan entirely, since the scan looks for
- the name: `writeln!(std::io::stderr(), …)`, `std::io::stderr().write_all(…)`, a
- locked handle, a bound one. `check_raw_stderr_writes_go_through_anstream`
--refuses those shapes too, with its own `RAW_STDERR_ALLOWED_PATHS` — currently
--just `progress.rs`, whose spinner holds one lock across a frame (anstream's
-+refuses those shapes too, with its own `RAW_STDERR_ALLOWED_PATHS` — such as
-+`progress.rs`, whose spinner holds one lock across a frame (anstream's
- `stderr()` has none) and is tty-gated, so nothing of its output ever reaches a
- redirected stderr. The shape to watch for is a message rendered in one place
- and printed several layers below, where the printer has no idea it is handling
-@@ -1066,7 +1066,7 @@ In a command pipeline the executor already separates the block from the next
- output, so the expansion adds nothing.
- 
- **`-vv` (debug):** Developer-facing logging output. MAY violate these guidelines.
--Uses `log::debug!()` with structured format for deep debugging. Not intended for
-+Uses `tracing::debug!()` with structured format for deep debugging. Not intended for
- regular users.
- 
- ## Path Formatting
-@@ -1122,7 +1122,7 @@ eprintln!("{}", success_message(format!(
- - Dry-run previews
- 
- **Exceptions:**
--- Debug logging (`log::debug!`) — full paths help debugging
-+- Debug logging (`tracing::debug!`) — full paths help debugging
- - Paths passed to git commands — must be real paths
- 
- ## Table Column Alignment
-```
-
-**File**: `.codex/cloud.sh` (modified, +3/-2)
-```diff
-@@ -14,8 +14,9 @@
- # needs. `setup` installs them; `maintain` re-warms the toolchain and caches for
- # an environment restored from cache. Both run as root, which is how Codex Cloud
- # runs the agent — so the tests that need an unprivileged uid skip, as they
--# already do under `task setup-web`. The standing TODO is in
--# tests/integration_tests/approval_pty.rs.
-+# already do under `task setup-web`. There is no shared helper; each such test
-+# probes whether mode bits restrict it, and
-+# `grep -rniE 'elevated privileges|root ignores' src tests` finds them.
- #
- # The gate runs `--all-features`, so nu and pwsh drive PTY snapshots their own
- # versions can move. cargo-insta, cargo-nextest, and nu are kept level with the
-```
-
-**File**: `.config/clawpatch/features/feat_custom_approval_gate.json` (modified, +5/-1)
-```diff
-@@ -2,7 +2,7 @@
-   "schemaVersion": 1,
-   "featureId": "feat_custom_approval_gate",
-   "title": "Project-command approval gate and command execution",
--  "summary": "Worktrunk runs arbitrary project-defined hook commands, alias steps, and --execute bodies. These must only run after the approval gate (`Approvals` + `approve_command_batch` / `approve_or_skip`) clears them. Bypassing the gate = remote code execution on `wt switch`. Also handles cancellation: a Ctrl-C wt receives while a command runs aborts the pipeline rather than running the next step. See AGENTS.md > Project Commands Run Only After Approval and Signal Handling.",
-+  "summary": "Worktrunk runs arbitrary project-defined hook commands, alias steps, and --execute bodies. These must only run after the approval gate (`Approvals` + `approve_command_batch` / `approve_or_skip`) clears them; an operation that mutates state between approval and execution runs only the `ApprovedHookPlan` it selected once. Bypassing the gate = remote code execution on `wt switch`. Also handles cancellation: a Ctrl-C wt receives while a command runs aborts the pipeline rather than running the next step. See AGENTS.md > Project Commands Run Only After Approval and Signal Handling.",
-   "kind": "library",
-   "source": "manual",
-   "confidence": "high",
-@@ -23,6 +23,10 @@
-       "path": "src/commands/command_executor.rs",
-       "reason": "hook/alias/pipeline execution and signal forwarding"
-     },
-+    {
-+      "path": "src/commands/hook_plan.rs",
-+      "reason": "approve-once hook plans (ApprovedHookPlan)"
-+    },
-     {
-       "path": "src/commands/for_each.rs",
-       "reason": "per-worktree loop signal handling"
-```
-
-**File**: `.config/clawpatch/features/feat_custom_config_deprecation.json` (modified, +5/-1)
-```diff
-@@ -2,7 +2,7 @@
-   "schemaVersion": 1,
-   "featureId": "feat_custom_config_deprecation",
-   "title": "Config loading, deprecation, and migration",
--  "summary": "Pre-deserialization TOML migration rewrites deprecated patterns into canonical form. A silent migration bug here changes user-facing behavior without warning. Must: emit warnings exactly once per process, never drop unknown keys silently, and produce a stable .new file. Config format is an external interface (AGENTS.md > Project Status). See AGENTS.md > Config Deprecation.",
-+  "summary": "Pre-deserialization TOML migration rewrites deprecated patterns into canonical form. A silent migration bug here changes user-facing behavior without warning. Must: never drop a key silently, warn at most once per config path per process, fire a warning exactly when `wt config update` would change the file, and leave updated output that loads without deprecation or unknown-field warnings. Config format is an external interface (AGENTS.md > Project Status). See AGENTS.md > Config Deprecation.",
-   "kind": "library",
-   "source": "manual",
-   "confidence": "high",
-@@ -58,6 +58,10 @@
-     {
-       "path": "tests/integration_tests/config_show.rs",
-       "command": "cargo test --test integration config_"
-+    },
-+    {
-+      "path": "src/config/deprecation.rs",
-+      "command": "cargo test --lib config::deprecation"
-     }
-   ],
-   "tags": [
+         // The scope that received the signal has retired. A new scope must
+         // still refuse work from the same cancelled operation.
+         let error = Cmd::new("sh")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5189** (2026-12-19): ci: set the Windows D: temp directory in test-setup instead of each job (@worktrunk-bot)
+- **PR #5188** (closed): Offer Throng for commit generation when detected on PATH (@Mattbusel)
+- **PR #5186** (2026-12-18): fix(copy): retry a directory read interrupted by EINTR (@worktrunk-bot)
+- **PR #5184** (2026-12-18): chore: remove .config/insta.yaml, whose only setting insta never reads (@worktrunk-bot)
 - **PR #5183** (2026-12-17): docs: fix stale references in repo skills, clawpatch specs and cloud.sh (@worktrunk-bot)
 - **PR #5182** (2026-12-17): test: fix the PowerShell completion check and reuse shared PTY env and SignalJob helpers (@worktrunk-bot)
-- **PR #5181** (2026-12-17): chore: update tend workflows (0.3.33 → 0.3.34) (@worktrunk-bot)
-- **PR #5179** (2026-12-16): test: make 18 checks that couldn't fail able to fail (@worktrunk-bot)
-- **PR #5178** (2026-12-16): test: use shared helpers for signal jobs, removal waits, detaches and shell init; fix stale comments (@worktrunk-bot)
-- **PR #5177** (2026-12-16): test: run shell-wrapper, PowerShell and hook test children in the test environment (@worktrunk-bot)
 
 ---
 
@@ -2891,93 +2181,63 @@ mode"
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: fix the PowerShell completion check and reuse shared PTY env and SignalJob
+## X. copy): retry a directory read interrupted by EINTR
 
 **RULE**:
-When implementing operations in `tests/integration_tests/for_each.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/copy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ea9e6d0`: test: fix the PowerShell completion check and reuse shared PTY env and SignalJob helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a846ce9a`: copy): retry a directory read interrupted by EINTR. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration_tests/for_each.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/copy.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    use nix::sys::signal::{Signal, kill};
-    use std::process::Stdio;
-    let mut command = repo.wt_command();
-    command
-        .args([
-            "-vv",
-            "step",
-            "for-each",
-            "--format=json",
-            "--",
-            "python3",
-            "-c",
-        ])
-        .arg(worker)
-        .arg(&ready)
-        .arg(exit_code.to_string())
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
-    let mut job =
-        crate::common::SignalJob::spawn_command(&repo, command, markers.path().join("release"));
-        assert!(job.running(), "wt exited before its command became ready");
-    let controller = job.pid().as_raw();
-        job.group(),
-    let output = job.output();
+        let entries = match retry_interrupted(|| {
+            fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
+        }) {
+/// Runs `op` again while it fails with `EINTR`, as std's own read and write
+/// loops do.
+///
+/// A directory read on macOS has failed with `EINTR` while several
+/// background copies ran at once (#5185); reading the directory again from
+/// the start is safe. A signal that cancels the command stops the retries, so
+/// Ctrl-C still ends the copy.
+pub(crate) fn retry_interrupted<T>(mut op: impl FnMut() -> io::Result<T>) -> io::Result<T> {
+    loop {
+        match op() {
+            Err(e) if e.kind() == ErrorKind::Interrupted => {
+                #[cfg(unix)]
+                if crate::signal_forwarder::operation_interrupt_signal().is_some() {
+                    return Err(e);
+                }
+                tracing::debug!("retrying interrupted read: {e}");
+            }
+            result => return result,
+        }
+    }
+}
+
+    #[test]
+    fn test_retry_interrupted_retries_eintr_only() {
+        let mut calls = 0;
+        let result = retry_interrupted(|| {
+            calls += 1;
+            if calls < 3 {
+                Err(io::
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    use nix::sys::signal::{Signal, kill, killpg};
-    use std::os::unix::process::CommandExt;
-    use std::process::{Child, Command, Stdio};
-
-    struct OwnedJob {
-        keeper: Child,
-        child: Option<Child>,
-    }
-    impl Drop for OwnedJob {
-        fn drop(&mut self) {
-            // The keeper is never reaped before this signal: its PID reserves
-            // the group even if wt has already exited and been collected.
-            let _ = killpg(Pid::from_raw(self.keeper.id() as i32), Signal::SIGKILL);
-            if let Some(child) = &mut self.child {
-                let _ = child.wait();
-            }
-            let _ = self.keeper.wait();
-        }
-    }
-    let mut job = OwnedJob {
-        keeper: Command::new("sleep")
-            .arg("300")
-            .stdin(Stdio::null())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .process_group(0)
-            .spawn()
-            .unwrap(),
-        child: None,
-    };
-    job.child = Some(
-        repo.wt_command()
-            .args([
-                "-vv",
-                "step",
-                "for-each",
-                "--format=json",
-                "--",
-                "python3",
+        let entries = match fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
+        {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ea9e6d0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a846ce9a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
