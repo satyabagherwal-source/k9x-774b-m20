@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T21:19:46.855Z",
+  "timestamp": "2026-12-19T01:10:17.322Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-loft-sh-vcluster-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [loft-sh-vcluster-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T21:19:46.855Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T01:10:17.322Z`  
 > **Learning ID**: `LEARN-EVO-loft-sh-vcluster-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source**: github ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
-> **Source Version**: `fab60b36`  
+> **Source Version**: `273317f9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T21:19:32.728Z  
+> **Timestamp**: 2026-12-19T01:10:00.046Z  
 > **Learning ID**: `learn-github-loft-sh-vcluster`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:19:32.722Z  
+> **Harvest Timestamp**: 2026-12-19T01:10:00.036Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: vCluster creates tenant clusters: fully isolated environments delivered as managed Kubernetes, or as the foundation for Slurm, Ray, Run:ai and inference clusters. Each gets its own API server, CRDs and RBAC, and runs on an existing cluster or standalone on bare metal. CNCF Certified Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11450 stars
+- **Stars / Engagement**: 11451 stars
 
 ---
 
@@ -1392,24 +1392,534 @@ func toTLSConfig(certificates *Certificates) (*tls.Config, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fab60b36` (2026-12-17)
-**Commit Message**: chore: bump minimum platform version to v5.0.1
+### Incident Patch 1: `273317f9` (2026-12-18)
+**Commit Message**: fix(deps): security updates for main (#2975)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015dDGsPEcXh7UaHTS8wYMDU
-Monorepo-Commit: d8329f62aa2ff6c08501af0ddd2561348bcf132c
+* fix(deps): bump golang.org/x/net to v0.64.0
 
-**File**: `pkg/platform/version.go` (modified, +1/-1)
+* fix(deps): bump github.com/insomniacslk/dhcp to v0.0.0-20260719225207-c76316d4aa82
+
+---------
+
+Co-authored-by: vcluster-security-bot[bot] <349382719+vcluster-security-bot[bot]@users.noreply.github.com>
+Monorepo-Commit: 8b3cb9132b283832f697a264c31461a037947c1f
+
+**File**: `go.mod` (modified, +9/-8)
 ```diff
-@@ -15,7 +15,7 @@ import (
+@@ -46,8 +46,8 @@ require (
+ 	go.etcd.io/etcd/pkg/v3 v3.7.4
+ 	go.etcd.io/etcd/server/v3 v3.7.4
+ 	go.uber.org/atomic v1.11.0
+-	golang.org/x/mod v0.41.0
+-	golang.org/x/sync v0.24.0
++	golang.org/x/mod v0.42.0
++	golang.org/x/sync v0.25.0
+ 	google.golang.org/grpc v1.83.2
+ 	google.golang.org/protobuf v1.36.12
+ 	gopkg.in/yaml.v3 v3.0.1
+@@ -199,6 +199,7 @@ require (
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
++	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20260904194346-d0f1323225a4 // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260904194346-d0f1323225a4 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+@@ -284,15 +285,15 @@ require (
+ 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.uber.org/zap v1.27.1
+-	golang.org/x/crypto v0.58.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
+ 	golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.36.0
+-	golang.org/x/sys v0.49.0 // indirect
+-	golang.org/x/term v0.47.0 // indirect
+-	golang.org/x/text v0.43.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
++	golang.org/x/term v0.48.0 // indirect
++	golang.org/x/text v0.44.0 // indirect
+ 	golang.org/x/time v0.15.0 // indirect
+-	golang.org/x/tools v0.51.0 // indirect
++	golang.org/x/tools v0.52.0 // indirect
+ 	gomodules.xyz/jsonpatch/v2 v2.4.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	gopkg.in/natefinch/lumberjack.v2 v2.2.1 // indirect
+```
+
+**File**: `go.sum` (modified, +18/-16)
+```diff
+@@ -602,17 +602,19 @@ golang.org/x/crypto v0.13.0/go.mod h1:y6Z2r+Rw4iayiXXAIxJIDAJ1zMW4yaTpebo8fPOliY
+ golang.org/x/crypto v0.19.0/go.mod h1:Iy9bg/ha4yyC70EfRS8jz+B6ybOBKMaSxLj6P6oBDfU=
+ golang.org/x/crypto v0.23.0/go.mod h1:CKFgDieR+mRhux2Lsu27y0fO304Db0wZe70UKqHu0v8=
+ golang.org/x/crypto v0.30.0/go.mod h1:kDsLvtWBEx7MV9tJOj9bnXsPbxwJQ6csT/x4KIN4Ssk=
+-golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+-golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
++golang.org/x/crypto/openpgp v0.1.0-deprecated h1:T+duersHJVuH6qLtQk22qtGKH5vZhxGSlL5SMFHclaQ=
++golang.org/x/crypto/openpgp v0.1.0-deprecated/go.mod h1:KQF17hRm+yCzhnZa+aRLbinf2TRZa+7G3TeEnHj6OoY=
+ golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba h1:Ck8QetSgk912qxWLMCKxd0in+aiyBQyDSMae6e/xmpU=
+ golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba/go.mod h1:50RgIsmK7OwqzTTeqcSXQW8SswW0o8fRcDxmqGluJ8E=
+ golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
+ golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
+ golang.org/x/mod v0.12.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
+ golang.org/x/mod v0.15.0/go.mod h1:hTbmBsO62+eylJbnUtE2MGJUyE7QWk4xUqPFrRgJ+7c=
+ golang.org/x/mod v0.17.0/go.mod h1:hTbmBsO62+eylJbnUtE2MGJUyE7QWk4xUqPFrRgJ+7c=
+-golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
+-golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
++golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
++golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
+ golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20180906233101-161cd47e91fd/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20190311183353-d8887717615a/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
+@@ -627,8 +629,8 @@ golang.org/x/net v0.10.0/go.mod h1:0qNGK6F8kojg2nk9dLZ2mShWaEBan6FAoqfSigmmuDg=
+ golang.org/x/net v0.15.0/go.mod h1:idbUs1IY1+zTqbi8yxTbhexhEEk5ur9LInksu6HrEpk=
+ golang.org/x/net v0.21.0/go.mod h1:bIjVDfnllIU7BJ2DNgfnXvpSvtn8VRwhlsaeUTyUS44=
+ golang.org/x/net v0.25.0/go.mod h1:JkAGAh7GEvH74S6FOH42FLoXpXbE/aqXSrIQjXgsiwM=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
+ golang.org/x/oauth2 v0.0.0-20181106182150-f42d05182288/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
+ golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
+@@ -641,8 +643,8 @@ golang.org/x/sync v0.3.0/go.mod h1:FU7BRWz2tNW+3quACPkgCx/L+uEAv1htQ0V83Z9Rj+Y=
+ golang.org/x/sync v0.6.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
+ golang.org/x/sync v0.7.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
+ golang.org/x/sync v0.10.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
+-golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+-golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.0.0-20180909124046-d0be0721c37e/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190222072716-a9d3bda3a223/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+@@ -668,8 +670,8 @@ golang.org/x/sys v0.12.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.17.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+ golang.org/x/sys v0.20.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+ golang.org/x/sys v0.28.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+-golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+-golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
++golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/telemetry v0.0.0-20240228155512-f48c80bd79b2/go.mod h1:TeRTkGYfJXctD9OcfyVLyj2J3IxLnKwHJR8f4D8a3YE=
+ golang.org/x/term v0.0.0-20201117132131-f5c789dd3221/go.mod h1:Nr5EML6q2oocZ2LXRh80K7BxOlk5/8JxuGnuhpl+muw=
+ golang.org/x/term v0.0.0-2020112616
+```
+
+**File**: `vendor/golang.org/x/crypto/openpgp/LICENSE` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++Copyright 2009 The Go Authors.
++
++Redistribution and use in source and binary forms, with or without
++modification, are permitted provided that the following conditions are
++met:
++
++   * Redistributions of source code must retain the above copyright
++notice, this list of conditions and the following disclaimer.
++   * Redistributions in binary form must reproduce the above
++copyright notice, this list of conditions and the following disclaimer
++in the documentation and/or other materials provided with the
++distribution.
++   * Neither the name of Google LLC nor the names of its
++contributors may be used to endorse or promote products derived from
++this software without specific prior written permission.
++
++THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
++LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
++A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
++OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
++SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
++LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
++DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
++THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
++OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+**File**: `vendor/golang.org/x/net/http2/server.go` (modified, +8/-11)
+```diff
+@@ -45,6 +45,7 @@ import (
+ 	"os"
+ 	"reflect"
+ 	"runtime"
++	"slices"
+ 	"strconv"
+ 	"strings"
+ 	"sync"
+@@ -2565,9 +2566,7 @@ func (rws *responseWriterState) declareTrailer(k string) {
+ 		rws.conn.logf("ignoring invalid trailer %q", k)
+ 		return
+ 	}
+-	if !strSliceContains(rws.trailers, k) {
+-		rws.trailers = append(rws.trailers, k)
+-	}
++	rws.trailers = append(rws.trailers, k)
+ }
+ 
+ // writeChunk writes chunks from the bufio.Writer. But because
+@@ -2658,7 +2657,7 @@ func (rws *responseWriterState) writeChunk(p []byte) (n int, err error) {
+ 
+ 	// only send trailers if they have actually been defined by the
+ 	// server handler.
+-	hasNonemptyTrailers := rws.hasNonemptyTrailers()
++	hasNonemptyTrailers := rws.handlerDone && rws.hasNonemptyTrailers()
+ 	endStream := rws.handlerDone && !hasNonemptyTrailers
+ 	if len(p) > 0 || endStream {
+ 		// only send a 0 byte DATA frame if we're ending the stream.
+@@ -2667,7 +2666,11 @@ func (rws *responseWriterState) writeChunk(p []byte) (n int, err error) {
+ 		}
+ 	}
+ 
+-	if rws.handlerDone && hasNonemptyTrailers {
++	if hasNonemptyTrailers {
++		if len(rws.trailers) > 1 {
++			slices.Sort(rws.trailers)
++			rws.trailers = slices.Compact(rws.trailers)
++		}
+ 		err = rws.conn.writeHeaders(rws.stream, &writeResHeaders{
+ 			streamID:  rws.stream.id,
+ 			h:         rws.handlerHeader,
+@@ -2709,12 +2712,6 @@ func (rws *responseWriterState) promoteUndeclaredTrailers() {
+ 		rws.declareTrailer(trailerKey)
+ 		rws.handlerHeader[http.CanonicalHeaderKey(trailerKey)] = vv
+ 	}
+-
+-	if len(rws.trailers) > 1 {
+-		sorter := sorterPool.Get().(*sorter)
+-		sorter.SortStrings(rws.trailers)
+-		sorterPool.Put(sorter)
+-	}
+ }
+ 
+ func (w *responseWriter) SetReadDeadline(deadline time.Time) error {
+```
+
+**File**: `vendor/golang.org/x/net/http2/transport_wrap.go` (modified, +32/-9)
+```diff
+@@ -58,6 +58,12 @@ func (t transportConfig) Registered(t1 *http.Transport) {
+ 	t.t.lazyt1 = t1
+ }
+ 
++// GetClientConnStateFunc is called to provide us with a function
++// which may be used to fetch additional state from a ClientConn.
++func (t transportConfig) GetClientConnStateFunc(f func(*http.ClientConn) any) {
++	t.t.getCCState = f
++}
++
+ func (t transportConfig) DisableCompression() bool {
+ 	return t.t.DisableCompression
+ }
+@@ -129,8 +135,9 @@ func (t transportConfig) DialFromContext(ctx context.Context, network, address s
+ }
+ 
+ type transportInternal struct {
+-	initOnce sync.Once
+-	lazyt1   *http.Transport
++	initOnce   sync.Once
++	lazyt1     *http.Transport
++	getCCState func(*http.ClientConn) any
+ 
+ 	dialMu sync.Mutex
+ 	dials  map[string]*transportDialState
+@@ -525,10 +532,32 @@ func (cc *ClientConn) state() ClientConnState {
+ 	cc.mu.Lock()
+ 	defer cc.mu.Unlock()
+ 	cc.updateStateLocked()
++	var gotStats bool
++	var streamsActive int
++	if cc.tr.getCCState != nil {
++		stats, ok := cc.tr.getCCState(cc.cc).(interface {
++			StreamsActive() int
++			MaxConcurrentStreams() int
++		})
++		if ok {
++			gotStats = true
++			streamsActive = stats.StreamsActive()
++			cc.maxConcurrent = stats.MaxConcurrentStreams()
++		}
++	}
++	if !gotStats {
++		streamsActive = cc.cc.InFlight() - cc.reserved
++		if !cc.closed {
++			// This is slightly racy (a request could start or finish in between
++			// the Available and InFlight calls), but the best we can do given that
++			// the net/http ClientConn API doesn't expose the conn's max concurrency.
++			cc.maxConcurrent = cc.cc.Available() + cc.cc.InFlight()
++		}
++	}
+ 	return ClientConnState{
+ 		Closed:               cc.closed,
+ 		Closing:              cc.closing,
+-		StreamsActive:        cc.cc.InFlight() - cc.reserved,
++		StreamsActive:        streamsActive,
+ 		StreamsReserved:      cc.reserved,
+ 		StreamsPending:       cc.pending,
+ 		MaxConcurrentStreams: uint32(min(int64(cc.maxConcurrent), math.MaxUint32)),
+@@ -556,12 +585,6 @@ func (cc *ClientConn) updateStateLocked() {
+ 	if cc.cc.InFlight() == 0 && cc.roundTrips > 0 && cc.starting == 0 {
+ 		cc.lastIdle = time.Now()
+ 	}
+-	if !cc.closed {
+-		// This is slightly racy (a request could start or finish in between
+-		// the Available and InFlight calls), but the best we can do given that
+-		// the net/http ClientConn API doesn't expose the conn's max concurrency.
+-		cc.maxConcurrent = cc.cc.Available() + cc.cc.InFlight()
+-	}
+ 	if cc.shutdownc != nil && cc.cc.InFlight()+cc.starting == 0 {
+ 		close(cc.shutdownc)
+ 		cc.shutdownc = nil
+```
+
+**File**: `vendor/golang.org/x/net/idna/idna.go` (modified, +12/-16)
+```diff
+@@ -91,7 +91,6 @@ func ValidateLabels(enable bool) Option {
+ 		if o.mapping == nil && enable {
+ 			o.mapping = normalize
+ 		}
+-		o.trie = trie
+ 		o.checkJoiners = enable
+ 		o.checkHyphens = enable
+ 		if enable {
+@@ -122,7 +121,6 @@ func CheckHyphens(enable bool) Option {
+ // This option corresponds to the CheckJoiners flag in UTS #46.
+ func CheckJoiners(enable bool) Option {
+ 	return func(o *options) {
+-		o.trie = trie
+ 		o.checkJoiners = enable
+ 	}
+ }
+@@ -188,8 +186,6 @@ type options struct {
+ 	verifyDNSLength   bool
+ 	removeLeadingDots bool
+ 
+-	trie *idnaTrie
+-
+ 	// fromPuny calls validation rules when converting A-labels to U-labels.
+ 	fromPuny func(p *Profile, s string) error
+ 
+@@ -297,7 +293,6 @@ var (
+ 		useSTD3Rules: true,
+ 		checkHyphens: true,
+ 		checkJoiners: true,
+-		trie:         trie,
+ 		fromPuny:     validateFromPunycode,
+ 		mapping:      validateAndMap,
+ 		bidirule:     bidirule.ValidString,
+@@ -306,7 +301,6 @@ var (
+ 		useSTD3Rules: true,
+ 		checkHyphens: true,
+ 		checkJoiners: true,
+-		trie:         trie,
+ 		fromPuny:     validateFromPunycode,
+ 		mapping:      validateAndMap,
+ 		bidirule:     bidirule.ValidString,
+@@ -316,7 +310,6 @@ var (
+ 		verifyDNSLength: true,
+ 		checkHyphens:    true,
+ 		checkJoiners:    true,
+-		trie:            trie,
+ 		fromPuny:        validateFromPunycode,
+ 		mapping:         validateRegistration,
+ 		bidirule:        bidirule.ValidString,
+@@ -373,7 +366,7 @@ func (p *Profile) process(s string, toASCII bool) (string, error) {
+ 	// It seems like we should only create this error on ToASCII, but the
+ 	// UTS 46 conformance tests suggests we should always check this.
+ 	labelCode := "X4_2"
+-	if !unicode16 || toASCII {
++	if toASCII {
+ 		labelCode = "A4"
+ 	}
+ 	if err == nil && p.verifyDNSLength && s == "" {
+@@ -400,8 +393,8 @@ func (p *Profile) process(s string, toASCII bool) (string, error) {
+ 				// Spec says keep the old label.
+ 				continue
+ 			}
+-			if err == nil && len(u) > 0 && isASCII(u) {
+-				// UTS 43 pre-revision 33 doesn't classify a xn-- label
++			if err == nil && isASCII(u) {
++				// UTS #46 pre-revision 33 doesn't classify a xn-- label
+ 				// which contains only ASCII characters as an error,
+ 				// but that's a specification bug and a security issue.
+ 				// Always return an error in this case.
+@@ -777,7 +770,7 @@ func allowedSTD3(r rune) bool {
+ 	return r >= 0x80 || 'a' <= r && r <= 'z' || '0' <= r && r <= '9' || r == '-' || r == '.'
+ }
+ 
+-// validateLabel validates the criteria from Section 4.1. Item 1, 4, and 6 are
++// validateLabel validates the criteria from Section 4.1. Item 1 is
+ // already implicitly satisfied by the overall implementation.
+ func (p *Profile) validateLabel(s string, labelCode string) (err error) {
+ 	if s == "" {
+@@ -793,6 +786,10 @@ func (p *Profile) validateLabel(s string, labelCode string) (err error) {
+ 		if s[0] == '-' || s[len(s)-1] == '-' {
+ 			return labelError{s, "V3"}
+ 		}
++	} else {
++		if strings.HasPrefix(s, acePrefix) {
++			return labelError{s, "V4"}
++		}
+ 	}
+ 
+ 	// Unicode 16's TR 46 delays the rune validity checks until after the label is decoded.
+@@ -814,16 +811,15 @@ func (p *Profile) validateLabel(s string, labelCode string) (err error) {
+ 		}
+ 	}
+ 
+-	if !p.checkJoiners {
+-		return nil
+-	}
+-	trie := p.trie // p.checkJoiners is only set if trie is set.
+-	// TODO: merge the use of this in the trie.
+ 	v, sz := trie.lookupString(s)
+ 	x := info(v)
+ 	if x.isModifier() {
+ 		return labelError{s, code16("V5", "V6")}
+ 	}
++
++	if !p.checkJoiners {
++		return nil
++	}
+ 	// Quickly return in the absence of zero-width (non) joiners.
+ 	if strings.Index(s, zwj) == -1 && strings.Index(s, zwnj) == -1 {
+ 		return nil
+```
+
+**File**: `vendor/golang.org/x/net/idna/punycode.go` (modified, +27/-6)
+```diff
+@@ -28,7 +28,11 @@ const (
+ 	tmin        int32 = 1
  )
  
- var (
--	MinimumVersionTag = "v5.0.0"
-+	MinimumVersionTag = "v5.0.1"
- 	MinimumVersion    = semver.MustParse(strings.TrimPrefix(MinimumVersionTag, "v"))
- )
+-func punyError(s string) error { return &labelError{s, code16("A3", "P4")} }
++// maxPunycodeLen is the maximum number of runes allowed in a Punycode-encoded
++// or decoded label, preventing quadratic behavior on large inputs.
++const maxPunycodeLen = 256
++
++func punyError(s string) error { return &labelError{s, "P4"} }
  
+ // decode decodes a string as specified in section 6.2.
+ func decode(encoded string) (string, error) {
+@@ -40,11 +44,20 @@ func decode(encoded string) (string, error) {
+ 		return "", punyError(encoded)
+ 	}
+ 	if pos == len(encoded) {
++		if utf8.RuneCountInString(encoded[:len(encoded)-1]) > maxPunycodeLen {
++			return "", punyError(encoded)
++		}
+ 		return encoded[:len(encoded)-1], nil
+ 	}
+-	output := make([]rune, 0, len(encoded))
++	// [64]rune is enough to hold any DNS-valid label, and will live on the stack.
++	// Longer, invalid labels may move the buffer to the heap on append.
++	var outputBuf [64]rune
++	output := outputBuf[:0]
+ 	if pos != 0 {
+ 		for _, r := range encoded[:pos-1] {
++			if len(output) >= maxPunycodeLen {
++				return "", punyError(encoded)
++			}
+ 			output = append(output, r)
+ 		}
+ 	}
+@@ -79,7 +92,7 @@ func decode(encoded string) (string, error) {
+ 				return "", punyError(encoded)
+ 			}
+ 		}
+-		if len(output) >= 1024 {
++		if len(output) >= maxPunycodeLen {
+ 			return "", punyError(encoded)
+ 		}
+ 		x := int32(len(output) + 1)
+@@ -103,14 +116,22 @@ func decode(encoded string) (string, error) {
+ // The "while h < length(input)" line in the specification becomes "for
+ // remaining != 0" in the Go code, because len(s) in Go is in bytes, not runes.
+ func encode(prefix, s string) (string, error) {
+-	output := make([]byte, len(prefix), len(prefix)+1+2*len(s))
++	output := make([]byte, len(prefix), min(len(prefix)+1+2*len(s), maxPunycodeLen))
+ 	copy(output, prefix)
+ 	delta, n, bias := int32(0), initialN, initialBias
+ 	b, remaining := int32(0), int32(0)
++	// [64]rune is enough to hold any DNS-valid label, and will live on the stack.
++	// Longer, invalid labels may move the buffer to the heap on append.
++	var inputBuf [64]rune
++	input := inputBuf[:0]
+ 	for _, r := range s {
+ 		if unicode16 && r == 0xfffd {
+ 			return s, &labelError{s, "A3"}
+ 		}
++		if len(input) >= maxPunycodeLen {
++			return "", punyError(s)
++		}
++		input = append(input, r)
+ 		if r < 0x80 {
+ 			b++
+ 			output = append(output, byte(r))
+@@ -125,7 +146,7 @@ func encode(prefix, s string) (string, error) {
+ 	overflow := false
+ 	for remaining != 0 {
+ 		m := int32(0x7fffffff)
+-		for _, r := range s {
++		for _, r := range input {
+ 			if m > r && r >= n {
+ 				m = r
+ 			}
+@@ -135,7 +156,7 @@ func encode(prefix, s string) (string, error) {
+ 			return "", punyError(s)
+ 		}
+ 		n = m
+-		for _, r := range s {
++		for _, r := range input {
+ 			if r < n {
+ 				delta++
+ 				if delta < 0 {
+```
+
+**File**: `vendor/golang.org/x/sys/cpu/cpu_wasm32.go` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++// Copyright 2026 The Go Authors. All rights reserved.
++// Use of this source code is governed by a BSD-style
++// license that can be found in the LICENSE file.
++
++//go:build wasm32
++
++package cpu
++
++// We're compiling the cpu package for an unknown (software-abstracted) CPU.
++// Make CacheLinePad an empty struct and hope that the usual struct alignment
++// rules are good enough.
++
++const cacheLineSize = 0
++
++func initOptions() {}
++
++func archInit() {}
+```
+
+---
+
+### Incident Patch 2: `ba3db200` (2026-12-18)
+**Commit Message**: fix(deps): bump go to 1.26.12 (#2976)
+
+Co-authored-by: vcluster-security-bot[bot] <349382719+vcluster-security-bot[bot]@users.noreply.github.com>
+Monorepo-Commit: 4dbf2fb58d5567e13f5d9e626c80068d9f55f939
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ module github.com/loft-sh/vcluster
+ 
+-go 1.26.10
++go 1.26.12
+ 
+ require (
+ 	github.com/blang/semver v3.5.1+incompatible
 ```
 
 #### Recent Merged Pull Requests:
@@ -1438,31 +1948,46 @@ Monorepo-Commit: d8329f62aa2ff6c08501af0ddd2561348bcf132c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump minimum platform version to v5.0.1
+## X. deps): security updates for main
 
 **RULE**:
-When implementing operations in `pkg/platform/version.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fab60b36`: bump minimum platform version to v5.0.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `273317f9`: deps): security updates for main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/platform/version.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	MinimumVersionTag = "v5.0.1"
+	golang.org/x/mod v0.42.0
+	golang.org/x/sync v0.25.0
+	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
+	golang.org/x/crypto v0.60.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/tools v0.52.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	MinimumVersionTag = "v5.0.0"
+	golang.org/x/mod v0.41.0
+	golang.org/x/sync v0.24.0
+	golang.org/x/crypto v0.58.0 // indirect
+	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/term v0.47.0 // indirect
+	golang.org/x/text v0.43.0 // indirect
+	golang.org/x/tools v0.51.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fab60b36` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `273317f9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

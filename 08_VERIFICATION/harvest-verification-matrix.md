@@ -20181,3 +20181,7 @@
 | `CYCLE-20261219-H6DE` | `2026-12-19T00:55:38.114Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14868` | Yes (`b6481d05...`) |
 | `CYCLE-20261219-HELS` | `2026-12-19T00:55:48.784Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14869` | Yes (`608f23f6...`) |
 | `CYCLE-20261219-HFUD` | `2026-12-19T00:55:50.389Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14870` | Yes (`0ba79b13...`) |
+| `CYCLE-20261219-ZGSA` | `2026-12-19T01:09:51.418Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`6cfc8491...`) |
+| `CYCLE-20261219-ZN8A` | `2026-12-19T01:09:59.770Z` | `StikDebug/StikDebug` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14871` | Yes (`8d8a1ade...`) |
+| `CYCLE-20261219-ZONS` | `2026-12-19T01:10:01.624Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`93ea3046...`) |
+| `CYCLE-20261219-ZUEP` | `2026-12-19T01:10:09.073Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14872` | Yes (`6724e229...`) |

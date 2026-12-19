@@ -445,8 +445,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
     "sourceVersion": "hf-orcarouter-orcasaq-2-27b",
     "license": "Open-Source",
-    "contentHash": "723e904cc1070ef514ec9587a032de40839d538040ae8420d3a86e67abb7cb52",
-    "lastHarvestedAt": "2026-12-13T12:52:17.722Z",
+    "contentHash": "6cfc8491bc4becf3bf8e7145c278aeceff14af73f9e9c587bc7ee2b1ae766eef",
+    "lastHarvestedAt": "2026-12-19T01:09:51.426Z",
     "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "9ac4e448",
+    "sourceVersion": "e7f79a11",
     "license": "NOASSERTION",
-    "contentHash": "748a4a00832b4d90364bd6aa1bbf7cc21944d2a6f0b0a7f57d290f60520a0626",
-    "lastHarvestedAt": "2026-12-19T00:14:03.782Z",
+    "contentHash": "6724e229555acae2d37f7960d64e9c5e4192264888d013ad057a2fcc8d6b8ec3",
+    "lastHarvestedAt": "2026-12-19T01:10:09.079Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "fab60b36",
+    "sourceVersion": "273317f9",
     "license": "Apache-2.0",
-    "contentHash": "4f59a9cb16a89113ae33076f37d747d11bf10e934e575c15341d1f60f4484e05",
-    "lastHarvestedAt": "2026-12-17T21:19:34.360Z",
+    "contentHash": "93ea30468f97d7064af0b2d01d7621044875efb304bd03b2d195aa5fd132e789",
+    "lastHarvestedAt": "2026-12-19T01:10:01.630Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
@@ -9503,10 +9503,10 @@
     "repository": "StikDebug/StikDebug",
     "platform": "github",
     "sourceUrl": "https://github.com/StikDebug/StikDebug",
-    "sourceVersion": "1a3b13dc",
+    "sourceVersion": "a70698fb",
     "license": "AGPL-3.0",
-    "contentHash": "f4f6d238d1a7820b4b483f1d3b4c3fd641b2ffc63b4eb14b759fe84a15e75448",
-    "lastHarvestedAt": "2026-12-15T16:23:53.476Z",
+    "contentHash": "8d8a1ade6a5b567ea4ef17ebf70f1bdc82db1ceff2e7026483b30dca3cd7054e",
+    "lastHarvestedAt": "2026-12-19T01:09:59.776Z",
     "learningId": "learn-github-stikdebug-stikdebug"
   },
   "remarkjs-remark": {

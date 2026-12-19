@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T00:55:59.260Z",
+  "last_updated": "2026-12-19T01:10:17.962Z",
   "total_records": 4413,
   "domains": {
     "A": {
@@ -10816,8 +10816,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-research-knowledge-intelligence-orcarouter-orcasaq-2.md",
       "repository": "orcarouter/OrcaSAQ-2-27B",
-      "content_hash": "38ec2264776cb88ec7115d96f77a5ddee4928904177e66d6c21c3448ea335e01",
-      "created_at": "2026-12-13T12:52:18.209Z"
+      "content_hash": "05a50ac9b631fbb4e87916982752f6fe92785113cf82e21d0b172b7c4ac291f1",
+      "created_at": "2026-12-19T01:09:51.940Z"
     },
     "DOM-D-1FD73085": {
       "record_id": "DOM-D-1FD73085",
@@ -10867,8 +10867,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-learnings-research-knowledge-intelligence-hf-orcarou.md",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
-      "content_hash": "667d6d69b6d91dc036ec1f9eb3a8e9953fb26eb5473e169e57afcc8c104e3ad7",
-      "created_at": "2026-12-13T12:52:38.727Z"
+      "content_hash": "c1816180bd031890dcc54cbc33ccf3010d8521198b1c0e235c09e1fe27f74ca6",
+      "created_at": "2026-12-19T01:10:14.216Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -14470,8 +14470,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "17498825a6bf0936d79338b04251f0144dc3cb14d7356005b8f42b25f4c53572",
-      "created_at": "2026-12-19T00:14:04.543Z"
+      "content_hash": "3fbcaceff12dee4fcdc77c6e811cc3ab7adde2b143044dbc2eea4ed458160fdd",
+      "created_at": "2026-12-19T01:10:10.021Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15022,8 +15022,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "a3e7e9cf4088965882e680a1a79b410222ca5686a12bed9314522d2bf27bd1e2",
-      "created_at": "2026-12-17T21:19:35.012Z"
+      "content_hash": "af3ad295f05d5b88892b37556bba2154614476f8eb339d2b5120bbc79ee46aaa",
+      "created_at": "2026-12-19T01:10:02.600Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -15091,8 +15091,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "02cedbedbb390065cdb4f3d139e8405ee57ad16c9ae93827b855a95ad79931de",
-      "created_at": "2026-12-17T21:19:47.325Z"
+      "content_hash": "cfb8a1dfa0e1a2e51b4a2c66be8d94084b577ca155aeabfc4b978df3a22a2780",
+      "created_at": "2026-12-19T01:10:17.962Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -64331,8 +64331,8 @@
       "title": "Architecture Intelligence: StikDebug/StikDebug Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stikdebug-stikdebug-architecture-intelligence-stikdebug-stikdebug-core-invariant.md",
       "repository": "StikDebug/StikDebug",
-      "content_hash": "a19013ffc4c530a80c42bcc2f7eb36d4f2382c28015f6a6385387219d80e9138",
-      "created_at": "2026-12-15T16:23:54.385Z"
+      "content_hash": "398821a61f021b947b1454d13556acf8c62433600d2fd2dcf8d326e438fdb595",
+      "created_at": "2026-12-19T01:10:00.793Z"
     },
     "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin": {
       "record_id": "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin",
@@ -64383,8 +64383,8 @@
       "title": "Architecture Intelligence: stikdebug-stikdebug-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stikdebug-stikdebug-learnings-architecture-intelligence-stikdebug-stikdebug-lear.md",
       "repository": "stikdebug-stikdebug-learnings",
-      "content_hash": "4ebf0a5a4f2452af8537a5b844ad6ab638bd4ee26caaa9af898572b52aaff3ba",
-      "created_at": "2026-12-15T16:24:09.940Z"
+      "content_hash": "134bbfadf48da2d0eb7e66d48a5726435fab6ec1a057a2a3c4cd94393a29d85c",
+      "created_at": "2026-12-19T01:10:15.668Z"
     },
     "DOM-D-C062E52C": {
       "record_id": "DOM-D-C062E52C",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T00:55:50.419Z",
+  "last_updated": "2026-12-19T01:10:09.092Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -545,14 +545,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcasaq-2-27b",
-      "content_hash": "723e904cc1070ef514ec9587a032de40839d538040ae8420d3a86e67abb7cb52",
-      "verified_at": "2026-12-13T12:52:17.735Z",
+      "content_hash": "6cfc8491bc4becf3bf8e7145c278aeceff14af73f9e9c587bc7ee2b1ae766eef",
+      "verified_at": "2026-12-19T01:09:51.447Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T12:52:17.735Z"
+      "last_updated": "2026-12-19T01:09:51.447Z"
     },
     "TaichuAI/ZDTaichu5.0-9B": {
       "repository": "TaichuAI/ZDTaichu5.0-9B",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "748a4a00832b4d90364bd6aa1bbf7cc21944d2a6f0b0a7f57d290f60520a0626",
-      "verified_at": "2026-12-19T00:14:03.790Z",
+      "content_hash": "6724e229555acae2d37f7960d64e9c5e4192264888d013ad057a2fcc8d6b8ec3",
+      "verified_at": "2026-12-19T01:10:09.091Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T00:14:03.790Z"
+      "last_updated": "2026-12-19T01:10:09.091Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "4f59a9cb16a89113ae33076f37d747d11bf10e934e575c15341d1f60f4484e05",
-      "verified_at": "2026-12-17T21:19:34.368Z",
+      "content_hash": "93ea30468f97d7064af0b2d01d7621044875efb304bd03b2d195aa5fd132e789",
+      "verified_at": "2026-12-19T01:10:01.642Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:19:34.368Z"
+      "last_updated": "2026-12-19T01:10:01.642Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",
@@ -14301,14 +14301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-stikdebug-stikdebug",
-      "content_hash": "f4f6d238d1a7820b4b483f1d3b4c3fd641b2ffc63b4eb14b759fe84a15e75448",
-      "verified_at": "2026-12-15T16:23:53.487Z",
+      "content_hash": "8d8a1ade6a5b567ea4ef17ebf70f1bdc82db1ceff2e7026483b30dca3cd7054e",
+      "verified_at": "2026-12-19T01:09:59.788Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T16:23:53.487Z"
+      "last_updated": "2026-12-19T01:09:59.788Z"
     },
     "remarkjs/remark": {
       "repository": "remarkjs/remark",

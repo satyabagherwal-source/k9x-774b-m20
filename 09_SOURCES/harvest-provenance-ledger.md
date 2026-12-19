@@ -20214,3 +20214,7 @@ Every entry in this ledger must capture:
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `6b118f69` | Multi-dimensional audit evidence | 2026-12-19T00:55:38.119Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `d0bbaba8` | Multi-dimensional audit evidence | 2026-12-19T00:55:48.790Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `9981c301` | Multi-dimensional audit evidence | 2026-12-19T00:55:50.408Z |
+| `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-19T01:09:51.426Z |
+| `learn-github-stikdebug-stikdebug` | `https://github.com/StikDebug/StikDebug` | `a70698fb` | Multi-dimensional audit evidence | 2026-12-19T01:09:59.776Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `273317f9` | Multi-dimensional audit evidence | 2026-12-19T01:10:01.630Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e7f79a11` | Multi-dimensional audit evidence | 2026-12-19T01:10:09.079Z |

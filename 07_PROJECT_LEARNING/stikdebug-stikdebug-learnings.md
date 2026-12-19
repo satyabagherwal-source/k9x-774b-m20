@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md`  
 > **Source**: github ([https://github.com/StikDebug/StikDebug](https://github.com/StikDebug/StikDebug))  
-> **Source Version**: `1a3b13dc`  
+> **Source Version**: `a70698fb`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T16:23:51.275Z  
+> **Timestamp**: 2026-12-19T01:09:57.560Z  
 > **Learning ID**: `learn-github-stikdebug-stikdebug`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StikDebug/StikDebug](https://github.com/StikDebug/StikDebug))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T16:23:51.086Z  
+> **Harvest Timestamp**: 2026-12-19T01:09:57.552Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An on-device debugger/JIT enabler for iOS versions 17.4+, powered by idevice.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3551 stars
+- **Stars / Engagement**: 3585 stars
 
 ---
 
@@ -272,7 +272,7 @@ struct KeepAliveWidget: Widget {
             Text(detail)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-                .lineLimit(context.state.work == .pairingSetup ? 3 : 1)
+                .lineLimit(context.state.work == .pairingSetup || context.state.work == .vpnConnect ? 3 : 1)
                 .privacySensitive(context.state.work.isDebugging)
         } else if let detail = context.state.work.detail,
                   !context.state.work.hasFailed, context.state.work != .scriptStopped {
@@ -367,9 +367,7 @@ struct KeepAliveWidget: Widget {
             if context.state.work == .route, context.state.routeProgress != 1 {
                 let paused = context.state.isPaused == true
                 Button(intent: KeepAliveControlIntent(paused ? .resume : .pause, activityID: context.activityID)) {
-                    Label(paused ? "Resume" : "Pause", systemImage: paused ? "play.fill" : "pause.fill")
-                }
-             
+                    Label(paused ? "Resume" : "Pause", systemImage: paused ? "play.fill" : "pause.f
 ```
 
 ### Core Architecture Module: `StikDebug/App/AppBootstrapper.swift`
@@ -716,68 +714,14 @@ struct EnableJITIntent: AppIntent, ForegroundContinuableIntent {
             return .result(value: "Select an app to enable JIT for.")
         }
 
-        let keepAliveLease = DebugKeepAliveLease(usesBackgroundRuntime: KeepAliveLiveActivity.isStandalone)
-        defer { keepAliveLease.invalidate() }
-        await ensureTunnel()
-
-        var scriptData: Data? = nil
-        var scriptName: String? = nil
-        if let preferred = ScriptStore.preferredScript(for: bundleID) {
-            scriptData = preferred.data
-            scriptName = preferred.name
-        }
-
-        var callback: DebugAppCallback? = nil
-        if ProcessInfo.processInfo.hasTXM, let sd = scriptData {
-            let name = scriptName ?? bundleID
-            callback = { pid, debugProxyHandle, remoteServerHandle, semaphore in
-                var scriptSucceeded = false
-                let model = RunJSViewModel(
-                    pid: Int(pid),
-                    debugProxy: debugProxyHandle,
-                    remoteServer: remoteServerHandle,
-                    semaphore: semaphore
-                )
-                keepAliveLease.scriptDidStart(model, name: name)
-                defer {
-                    keepAliveLease.scriptDidFinish(succeeded: scriptSucceeded, output: model.activityOutput,
-                                                  attachUnconfirmed: model.attachUnconfirmed)
-                }
-                DispatchQueue.main.async {
-                    NotificationCenter.default.post(
-                        name: .intentJSScriptReady,
-                        object: nil,
-                        userInfo: ["model": model, "scriptData": sd, "scriptName": name]
-                    )
-                }
-                do {
-                    scriptSucceeded = try model.runScript(
-                        data: sd,
-                        name: name,
-                        onOutput: KeepAliveLiveActivity.isEnabled ? keepAliveLease.scriptDidLog : nil
-                    )
-                } catch {
-                    semaphore.signal()
-                    LogManager.shared.addErrorLog("Script error: \(error.localizedDescription)")
-                }
-                return model.didConfirmDetach
-            }
-        }
-
-        let logger: LogFunc = { message in
-            if let message { LogManager.shared.addInfoLog(message) }
-        }
-
         let target = app?.displayName ?? bundleID
-        do {
-            try JITEnableContext.shared.debugApp(withBundleID: bundleID, logger: logger, jsCallback: callback)
-            let (outcome, _) = keepAliveLease.complete()
-            return .result(value: "\(outcome.title) · \(target)")
-        } catch {
-            LogManager.shared.addErrorLog(error.localizedDescription)
-            let (outcome, _) = keepAliveLease.complete(error: error)
-            return .result(value: "\(outcome.title) · \(target)\n\(error.localizedDescription)")
-        }
+        let result = await Task.detached(priority: .userInitiated) {
+            JITExecution.run(bundleID: bundleID, usesBackgroundRuntime: KeepAliveLiveActivity.isStandalone) { model in
+                NotificationCenter.default.post(name: .intentJSScriptReady, object: nil, userInfo: ["model": model])
+            }
+        }.value
+        let detail = result.error.map { "\n\($0.localizedDescription)" } ?? ""
+        return .result(value: "\(result.work.title) · \(target)\(detail)")
     }
 }
 
@@ -830,7 +774,60 @@ struct KillProcessIntent: AppIntent {
             LogManager.shared.addInfoLog("Killed \(targetName) via Shortcut")
             return .result(value: "Successfully killed \(targetName).")
         } else {
-            l
+            let reason = err?.localizedDescription ?? "Unknown error"
+            LogManager.shared.addErrorLog("Failed to kill \(targetName) via Shortcut: \(reason)")
+            return .result(value: "Failed to kill \(targetName): \(reason)")
+        }
+    }
+}
+
+// MARK: - Shortcuts Provider
+
+struct StikDebugShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(
+            intent: EnableJITIntent(),
+            phrases: [
+                "Enable JIT for \(\.$app) with \(.applicationName)",
+                "Enable JIT for \(\.$app) using \(.applicationName)",
+                "Enable JIT for \(\.$app) in \(.applicationName)",
+                "\(.applicationName) enable JIT for \(\.$app)",
+                "\(.applicationName) enable JIT",
+                "Use \(.applicationName) to enable JIT for \(\.$app)",
+                "Use \(.applicationName) to enable JIT"
+            ],
+            shortTitle: "Enable JIT",
+            systemImageName: "bolt.fill"
+        )
+        AppShortcut(
+            intent: KillProcessIntent(),
+            phrases: [
+                "Kill \(\.$process) with \(.applicationName)",
+                "Kill \(\.$process) using \(.applicationName)",
+                "Kill \(\.$process) in \(.applicationName)",
+                "\(.applicationName) kill \(\.$process)",
+                "\(.applicationName) kill process",
+                "Use \(.applicationName) to kill \(\.$process)",
+                "Use \(.applicationName) to stop \(\.$process)"
+            ],
+            shortTitle: "Kill Process",
+            systemImageName: "xmark.circle.fill"
+        )
+    }
+}
+
+// MARK: - Shared Tunnel Helper
+
+func ensureTunnel() async {
+    let isConnecting = await MainActor.run {
+        startTunnelInBackground(showErrorUI: false)
+        return TunnelManager.shared.isStarting
+    }
+    if isConnecting {
+        try? await Task.sleep(nanoseconds: 1_000_000_000)
+    }
+}
+
 ```
 
 ### Core Architecture Module: `StikDebug/App/StikDebugApp.swift`
@@ -857,9 +854,6 @@ struct StikDebugApp: App {
     var body: some Scene {
         WindowGroup {
             MainTabView()
-                .task {
-                    await downloadMissingDeveloperDiskImageFiles()
-                }
                 .onChange(of: scenePhase) { _, newPhase in
                     handleScenePhaseChange(newPhase)
                 }
@@ -871,6 +865,7 @@ struct StikDebugApp: App {
         case .background:
             shouldAttemptTunnelReconnect = true
         case .active:
+            KeepAliveLiveActivity.endVPNHandoff()
             if KeepAliveMethod.current == .liveActivities, !KeepAliveLiveActivity.isAvailable {
                 KeepAliveMethod.select(.silentAudio)
             }
@@ -883,21 +878,6 @@ struct StikDebugApp: App {
             }
         default:
             break
-        }
-    }
-
-    private func downloadMissingDeveloperDiskImageFiles() async {
-        do {
-            try await DeveloperDiskImageService.shared.downloadMissingFiles()
-            MountingProgress.shared.pubMount()
-        } catch {
-            await MainActor.run {
-                showAlert(
-                    title: "An Error has Occurred".localized,
-                    message: "[Download DDI Error]: \(error.localizedDescription)",
-                    showOk: true
-                )
-            }
         }
     }
 }
@@ -917,6 +897,27 @@ import Foundation
 
 enum DeviceConnectionContext {
     static let defaultTargetIPAddress = "10.7.0.1"
+
+    struct Configuration: Equatable {
+        let targetIPAddress: String
+        let portOverride: String
+        let pairingFileURL: URL
+        private let fileNumber: UInt64?
+        private let modificationDate: Date?
+        private let fileSize: UInt64?
+
+        init() {
+            targetIPAddress = DeviceConnectionContext.targetIPAddress
+            portOverride = UserDefaults.standard.string(forKey: UserDefaults.Keys.remotePairingPort)?
+                .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let url = PairingFileStore.prepareURL()
+            pairingFileURL = url
+            let attributes = try? FileManager.default.attributesOfItem(atPath: url.path)
+            fileNumber = (attributes?[.systemFileNumber] as? NSNumber)?.uint64Value
+            modificationDate = attributes?[.modificationDate] as? Date
+            fileSize = (attributes?[.size] as? NSNumber)?.uint64Value
+        }
+    }
 
     static var targetIPAddress: String {
         let stored = UserDefaults.standard
@@ -1477,25 +1478,21 @@ private enum IdeviceBridge {
 }
 
 extension JITEnableContext {
-    func isDeveloperDiskImageMounted() throws -> Bool {
-        try IdeviceBridge.withTunnelHandles(for: self) { adapter, handshake in
-            var cryptexQuerySucceeded = false
-            var cryptexQueryError: NSError?
-            if DeveloperDiskImageService.usesCryptexDDI {
-                var installed: UnsafeMutablePointer<InstalledCryptexC>?
-                defer { cryptexd_free_installed_cryptex(installed) }
-                if let ffiError = cryptexd_installed_ddi(adapter, handshake, &installed) {
-                    cryptexQueryError = IdeviceBridge.consumeFFIError(ffiError, fallback: "Failed to query installed DDI cryptex")
-                } else {
-                    cryptexQuerySucceeded = true
-                    if installed != nil {
-                        return true
+    func developerDiskImage(for configuration: DeviceConnectionContext.Configuration) throws -> DeveloperDiskImage {
+        try cachedDeveloperDiskImage(for: configuration) { adapter, handshake in
+            try IdeviceBridge.withConnectedClient(
+                fallback: "Failed to connect to lockdownd",
+                missingClientMessage: "Lockdownd client was not created",
+                connect: { lockdownd_connect_rsd(adapter, handshake, $0) },
+                cleanup: { lockdownd_client_free($0) }
+            ) { client in
+                func value(for key: String) throws -> String? {
+                    var plist: plist_t?
+                    defer { plist_free(plist) }
+                    if let error = lockdownd_get_value(client, key, nil, &plist) {
+                        throw IdeviceBridge.consumeFFIError(error, fallback: "Failed to query \(key)")
                     }
-                }
-            }
-
-            do {
-                return try IdeviceBridge.w
+            
 ```
 
 
@@ -1504,11 +1501,11 @@ extension JITEnableContext {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #506** (2026-12-13): **Can’t enable JIT: ServerNotFound Error**
-  *Symptoms*: ### Description  Can't enable JIT, it shows a `ServerNotFound` error.  ### JIT - Affected App and IPA Source  LiveContainer  ### Steps to Reproduce  1. start StikDebug / StikJit 2. start JIT for any app 3. show `ServerNotFound` Error  ### Expected Behavior  start JIT normally  ### iOS / iPadOS Version  iPadOS 27.3 Beta 2 24C5049i  ### Device  iPad Air (M4)  ### StikDebug Version  3.2.2  ### Are you running StikDebug inside LiveContainer?  No  ### Logs  ```shell === DEVICE INFORMATION === Version: 27.3 Name: iPad Model: iPad StikDebug Version: App Version: 1.0  === LOG ENTRIES === [20:09:03] [INFO]         } [20:09:03] [INFO]       }, [20:09:03] [INFO]       CFBundleSupportedPlatforms: [ [20:09:03] [INFO]         "iPhoneOS" [20:09:03] [INFO]       ], [20:09:03] [INFO]       IsUpgradeable: true, [20:09:03] [INFO]       UIRequiresFullScreen: true, [20:09:03] [INFO]       ITSAppUsesNonExemptEncryption: false, [20:09:03] [INFO]       NSBluetoothPeripheralUsageDescription: "是否允许是否允许ToDesk访问您的蓝牙播放声音？", [20:09:03] [INFO]       CFBundleShortVersionString: "5.4.1", [20:09:03] [INFO]       NSLocalNetworkUsageDescription: "是否允许ToDesk访问本地网络", [20:09:03] [INFO]       UIBackgroundModes: [ [20:09:03] [INFO]         "audio", [20:09:03] [INFO]         "voip" [20:09:03] [INFO]       ], [20:09:03] [INFO]       UIRequiredDeviceCapabilities: [ [20:09:03] [INFO]         "arm64" [20:09:03] [INFO]       ], [20:09:03] [INFO]       CFBundleExecutable: "ToDesk", [20:09:03] [INFO]       ApplicationType: 
+- **Issue #509** (2026-12-16): **sing-box error when starting StikDebug’s loopback**
+  *Symptoms*: ### Description  When trying to enable sing-boxes loopback for StikDebug, an error occurs. I’m not sure if it’s an error more for sin-box than StikDebug, but I made this issue just in case.  ### JIT - Affected App and IPA Source  _No response_  ### Steps to Reproduce  1. Import loopback profile from StikDebug to sing-box 2. Press play button in lower right corner 3. see error  ### Expected Behavior  The loopback should be enabled normally  ### iOS / iPadOS Version  iOS 27.2.1  ### Device  iPhone 12 Pro  ### StikDebug Version  3.3.0  ### Are you running StikDebug inside LiveContainer?  Yes  ### Logs  ```shell Failed to start service (packet-tunnel) error: start service: start or reload service: initialize inbound[0]: `loopback_address` is not available in App Store builds ```  ### Screenshots  _No response_
 
-- **Issue #504** (2026-12-13): **Code 16, can’t connect to LocalDevVPN**
-  *Symptoms*: ### Description  I’m experiencing the same TLS tunnel timeout described in issue #471.  Device: iPhone 15 Pro iOS: 27.2.1 StikDebug: 3.2.2 LocalDevVPN: Connected Target: 10.7.0.1:49152  On-device pairing completes successfully, but StikDebug immediately displays:  Code 16: Failed to create tunnel: InternalError(“TLS tunnel: Operation Timeout”)  I’ve also tried iLoader pairing, on-device pairing, completely deleting and reinstalling StikDebug, and restarting/re-pairing.  Could this be an unresolved iOS 27.2 tunnel compatibility issue?  <img width="590" height="1278" alt="image" src="https://github.com/user-attachments/assets/982f6b9f-7897-4c07-8bd5-261c88b210bf" />  <img width="590" height="1278" alt="image" src="https://github.com/user-attachments/assets/450eca70-d606-4b94-9a45-5c414531ae28" />  ### JIT - Affected App and IPA Source  _No response_  ### Steps to Reproduce  Opened StikDebug as one would, wait a few seconds, it gives the error (localdevvpn is enabled as required )  ### Expected Behavior  Connect and run as intended  ### iOS / iPadOS Version  iOS 27.2.1  ### Device  iPhone 15 Pro  ### StikDebug Version  3.2.2  ### Are you running StikDebug inside LiveContainer?  No  ### Logs  ```shell  ```  ### Screenshots  _No response_
+- **Issue #507** (2026-12-16): **Location Simulation Bug/Error**
+  *Symptoms*: ### Description  Issue 1: Cannot pick new location after completed a route. Issue 2: Background keep alive only one option enabled instead able to enable both like version 3.2.2   Version 3.3.0  Description: After completing a route, location is holding but cannot tap anywhere to simulate new location position or exit out of the route mode nor switch the tab on the top left between route and static picker. The only way to exit the route and pick new location position is to hit the stop button, but then the location revert from simulated to real location immediately. Version 3.2.2 work perfectly switching between route and picker mode with no issue. The new option more walk run and walk is lovely in new 3.3.0 version but would need fixing switching between route and picker mode. Also the background keep alive portion in settings only able to enable one at a time instead of both like previous version, not sure if that is limitation of the system or just developer choice, but if able to enable both to keep the process alive even after leaving the app and lock the phone that will be great. It will allow help keep the spoofed location alove alive as well. Thank you so much for such amazing app!!  Posible glitch: maybe the two markers to beginning and end destination interfere with the location picker marker.  Suggesting for features: stationary micro movement drifting, add sub meter jittering movements while stationary at spoofed pin/location and maybe on route as well.  ### JIT -
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1525,1042 +1522,1009 @@ extension JITEnableContext {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4883789` (2026-12-10)
-**Commit Message**: fix: use sing-box MT for the loopback VPN
+### Incident Patch 1: `3ddd8750` (2026-12-13)
+**Commit Message**: fix: allow location changes after a route ends
 
-**File**: `README.md` (modified, +5/-4)
+**File**: `StikDebug/Services/LocationSimulationSession.swift` (modified, +13/-1)
 ```diff
-@@ -54,21 +54,22 @@ StikDebug enables **JIT** for sideloaded apps on iOS 17.4+ without needing a com
- - StikDebug installed (via AltSource, direct .ipa, or self-built)
- - A valid **pairing file** (.plist / .mobiledevicepairing) for your device
- - SideStore / AltStore / similar sideload tool (for app refreshing)
--- A loopback VPN such as [LocalDevVPN](https://apps.apple.com/us/app/localdevvpn/id6755608044)
-+- [sing-box MT](https://apps.apple.com/app/sing-box-mt/id6785326793) with the [Loopback profile](https://github.com/CelloSerenity/sing-box-MT-loopback/tree/main)
- 
- ### Steps
- 1. **Obtain a pairing file**  
-    - Detailed guide: [Pairing File Instructions](PAIRING.md) (or ask in Discord).
- 
- 2. **Set up VPN**  
--   - Launch LocalDevVPN and enable the VPN.
-+   - In StikDebug, open **Settings → Set Up Loopback VPN** to download sing-box MT and import the profile.
-+   - In sing-box MT, select **Loopback** and tap **Play**. Allow iOS to add the VPN configuration if prompted, then return to StikDebug.
- 
--4. **Enable JIT for an app**  
-+3. **Enable JIT for an app**
-    - Launch StikDebug and tap the `Enable JIT` button.
-    - Select your sideloaded app from the list in StikDebug.  
- 
- **Troubleshooting**  
--- "Connection dropped" or loopback errors → Check iOS version compatibility / beta warnings.  
-+- Loopback VPN errors → Check that the **Loopback** profile is selected and running in sing-box MT.
- - Heartbeat errors → Ensure that the VPN is on and that you are connected to Wi-Fi. It may be a pairing file issue.
- - Pairing file issues → Replace file with device unlocked & trusted.  
- - Still stuck? Join the [Discord](https://discord.gg/ZnNcrRT3M8) with logs/screenshots.
-```
-
-**File**: `StikDebug/Device/DeviceConnectionContext.swift` (modified, +6/-0)
-```diff
-@@ -19,4 +19,10 @@ enum DeviceConnectionContext {
-         }
-         return stored
+@@ -12,6 +12,7 @@ final class LocationSimulationSession: ObservableObject {
+     private(set) var routeTravelMode: RouteTravelMode = .driving
+     private(set) var routeSegmentSpeeds: [CLLocationSpeed]?
+     private var resendTimer: Timer?
++    private var resendOperation: (() -> Void)?
+     private var routeID: UUID?
+     private var resumeRoute: CheckedContinuation<Bool, Never>?
+     private var isPaused = false
+@@ -54,7 +55,8 @@ final class LocationSimulationSession: ObservableObject {
      }
+ 
+     private func repeatLocationUpdate(_ operation: @escaping () -> Void) {
+-        resendTimer?.invalidate()
++        pauseResending()
++        resendOperation = operation
+         let timer = Timer(timeInterval: 4, repeats: true) { _ in operation() }
+         RunLoop.main.add(timer, forMode: .common)
+         resendTimer = timer
+@@ -63,6 +65,9 @@ final class LocationSimulationSession: ObservableObject {
+     func startRoute(at coordinate: CLLocationCoordinate2D, coordinates: [CLLocationCoordinate2D],
+                     travelMode: RouteTravelMode, segmentSpeeds: [CLLocationSpeed]?,
+                     distance: CLLocationDistance, duration: TimeInterval) -> UUID {
++        pauseResending()
++        resendOperation = nil
++        hasReachedRouteDestination = false
+         let routeID = UUID()
+         self.routeID = routeID
+         routeTravelMode = travelMode
+@@ -96,6 +101,12 @@ final class LocationSimulationSession: ObservableObject {
+         resendTimer = nil
+     }
+ 
++    func resumeResending() {
++        guard isActive, let resendOperation else { return }
++        resendOperation()
++        repeatLocationUpdate(resendOperation)
++    }
 +
-+    static func recordSuccessfulLoopbackConnection(to targetIP: String) {
-+        let key = UserDefaults.Keys.hasConnectedThroughLoopbackVPN
-+        guard targetIP == defaultTargetIPAddress, !UserDefaults.standard.bool(forKey: key) else { return }
-+        UserDefaults.standard.set(true, forKey: key)
-+    }
- }
+     @MainActor
+     func waitUntilPlaying(_ routeID: UUID) async -> Bool {
+         guard isCurrentRoute(routeID) else { return false }
+@@ -147,6 +158,7 @@ final class LocationSimulationSession: ObservableObject {
+ 
+     func stop() {
+         pauseResending()
++        resendOperation = nil
+         clearRoute()
+         guard isActive else { return }
+         isActive = false
 ```
 
-**File**: `StikDebug/Device/IdeviceFFIBridge.swift` (modified, +1/-0)
+**File**: `StikDebug/Views/MapSelectionView.swift` (modified, +49/-22)
 ```diff
-@@ -929,6 +929,7 @@ func simulate_location(_ deviceIP: String, _ latitude: Double, _ longitude: Doub
-         return LocationSimulationStatus.locationSet
+@@ -889,6 +889,8 @@ struct LocationSimulationView: View {
+     @State private var savedDrivingRoute: LocationBookmark.DrivingRoute?
+     @State private var routePlaybackCoordinate: CLLocationCoordinate2D?
+     @State private var simulatedCoordinate: CLLocationCoordinate2D?
++    @State private var isShowingCompletedRoute = false
++    @State private var hasRestoredSimulation = false
+     @State private var routeRequestID = UUID()
+ 
+     private static let routeDurationFormatter: DateComponentsFormatter = {
+@@ -930,7 +932,7 @@ struct LocationSimulationView: View {
      }
  
-+    DeviceConnectionContext.recordSuccessfulLoopbackConnection(to: deviceIP)
-     let conditions = deviceIP == DeviceConnectionContext.defaultTargetIPAddress ? ConnectionDiagnostics.networkConditions() : nil
-     let notice = ConnectionDiagnostics.connectedNotice(targetIP: deviceIP, conditions: conditions)
-     NotificationCenter.default.post(name: .locationTunnelConnected, object: notice)
-```
-
-**File**: `StikDebug/Services/ConnectionDiagnostics.swift` (modified, +70/-50)
-```diff
-@@ -21,8 +21,8 @@ struct ConnectionDiagnosis: Equatable {
-         case .developerService: return String(localized: "Developer service unavailable")
-         case .cellular: return String(localized: "Enable Airplane Mode")
-         case .networkUnavailable: return String(localized: "Disable Airplane Mode")
--        case .noVPN: return String(localized: "Connect LocalDevVPN")
--        case .vpnUnresponsive: return String(localized: "LocalDevVPN is unavailable")
-+        case .noVPN: return String(localized: "Start the Loopback VPN")
-+        case .vpnUnresponsive: return String(localized: "Loopback VPN is unavailable")
-         case .serviceUnreachable: return String(localized: "Device isn’t reachable")
-         case .connectionRefused: return String(localized: "Connection refused")
-         case .unknown: return String(localized: "Couldn’t connect to the device")
-@@ -51,7 +51,7 @@ struct ConnectionDiagnosis: Equatable {
-         switch problem {
-         case .cellular: return "Cellular"
-         case .networkUnavailable: return "No Wi-Fi or cellular connection"
--        case .noVPN: return "LocalDevVPN disconnected"
-+        case .noVPN: return "Loopback VPN disconnected"
-         case .unknown: return nil
-         default: return title
+     private var isRouteRunning: Bool {
+-        routePlaybackTask != nil || simulationSession.routeCoordinates != nil
++        routePlaybackTask != nil || (simulationSession.routeCoordinates != nil && !simulationSession.hasReachedRouteDestination)
+     }
+ 
+     private var displayedRouteCoordinate: CLLocationCoordinate2D? {
+@@ -951,10 +953,10 @@ struct LocationSimulationView: View {
+     }
+ 
+     private var routeStatusText: String {
+-        if simulationSession.hasReachedRouteDestination {
++        if isShowingCompletedRoute, simulationSession.hasReachedRouteDestination {
+             return "Destination reached. Holding location."
          }
-@@ -73,16 +73,16 @@ struct ConnectionDiagnosis: Equatable {
-         case .developerService:
-             return String(localized: "Check that Developer Mode is enabled. Try reconnecting; if the service is still unavailable, redownload the developer disk image in Settings.")
-         case .cellular:
--            return String(localized: "Keep LocalDevVPN connected. Enable Airplane Mode by swiping down from the top-right corner of your screen and tapping the airplane icon, then return here.")
-+            return String(localized: "Keep the Loopback VPN connected. Enable Airplane Mode by swiping down from the top-right corner of your screen and tapping the airplane icon, then return here.")
-         case .networkUnavailable:
-             return String(localized: "Disable Airplane Mode by swiping down from the top-right corner of your screen and tapping the airplane icon, then return here.")
-         case .noVPN:
--            return String(localized: "Connect LocalDevVPN, then return to StikDebug and try again.")
-+            return String(localized: "In sing-box MT, select Loopback and tap Play, then return here.")
-         case .vpnUnresponsive:
--            return String(localized: "Connect the VPN, then return here.")
-+            return String(localized: "Check that the Loopback profile is selected and running in sing-box MT, then return here.")
-         case .serviceUnreachable:
-             return isLocal
--                ? String(localized: "The device’s pairing service isn’t reachable. Check Remote Pairing Port in Settings. If it still fails, restart the device and reconnect LocalDevVPN.")
-+                ? String(localized: "The device’s pairing service isn’t reachable. Check Remote Pairing Port in Settings. If it still fails, restart the device and start the Loopback profile in sing-box MT again.")
-                 : String(localized: "Check Target Device IP and Remote Pairing Port in Settings, and make sure the target device is reachable on your network.")
-         case .connectionRefused:
-             return String(localized: "Restart the target device, then try again.")
-@@ -119,10 +119,10 @@ enum ConnectionDiagnostics {
-         let port = (error.userInfo["ConnectionPort"] as? Int).flatMap(UInt16.init(exactly:))
-         let conditions = isLocal ? networkConditions() : nil
-         let usesCellular = conditions.map { $0.cellular && !$0.wifi } ?? false
--        let interfaces = isLocal ? activeTunnelAddresses() : nil
--        let loopback = interfaces.map { !$0.isEmpty && testLoopback(targetIP: target, interfaces: $0) }
-         let reachable = port.map { testService(targetIP: target, port: $0) }
--        return assessment(isLocal: isLocal, cellular: usesCellular, hasVPN: interfaces.map { !$0.isEmpty }, loopback: loopback, reachable: reachable, networkUnavailable: conditions.map { !$0.wifi && !$0.cellular } ?? false)
-+        let hasVPN = isLocal ? hasActiveTunnel() : nil
-+        let loopback = hasVPN == true && reachable != true ? testLoopback(targetIP: target) : nil
-+        return assessment(isLocal: isLocal, cellular: usesCellular, hasVPN: hasVPN, loopback: loopback, reachable: reachable, networkUnavailable: conditions.map { !$0.wifi && !$0.cellular } ?? false)
-     }
- 
-     static func knownProblem(_ error: NSError) -> ConnectionDiagnosis.Problem? {
-@@ -187,63 +187,83 @@ enum ConnectionDiagnostics {
-         return queue.sync { conditions }
-     }
- 
--    private static func activeTunnelAddresses() -> Set<in_addr_t>? {
-+    private static func hasActiveTunnel() -> Bool? {
-         var first: UnsafeMutablePointer<ifaddrs>?
-         guard getifaddrs(&first) == 0 else { return nil }
-         defer { freeifaddrs(first) }
--        var addresses: Set<in
-```
-
-**File**: `StikDebug/Services/TunnelManager.swift` (modified, +7/-3)
-```diff
-@@ -82,7 +82,7 @@ final class TunnelManager: ObservableObject {
- 
-             DispatchQueue.main.async {
-                 if FileManager.default.fileExists(atPath: PairingFileStore.url.path) {
--                    self.finishStart(result, diagnosis: diagnosis, notice: notice, showErrorUI: showErrorUI)
-+                    self.finishStart(result, targetIP: targetIP, diagnosis: diagnosis, notice: notice, showErrorUI: showErrorUI)
-                 } else {
-                     self.finishMissingPairingFile(targetIP: targetIP, showErrorUI: showErrorUI)
+-        if simulationSession.routeCoordinates != nil {
++        if isRouteRunning {
+             return "Route simulation active."
+         }
+         if isLoadingRoute {
+@@ -1181,6 +1183,7 @@ struct LocationSimulationView: View {
+         .onChange(of: simulationSession.isActive) { _, isActive in
+             guard !isActive else { return }
+             simulatedCoordinate = nil
++            isShowingCompletedRoute = false
+             cancelRoutePlayback(resetMarker: true)
+             endBackgroundTask()
+             locationConnectionNotice = nil
+@@ -1256,8 +1259,9 @@ struct LocationSimulationView: View {
+         }
+         .onAppear {
+             loadBookmarks()
+-            if let routeCoordinates = simulationSession.routeCoordinates {
++            if let routeCoordinates = simulationSession.routeCoordinates, isRouteRunning || !hasRestoredSimulation {
+                 isRouteMode = true
++                isShowingCompletedRoute = simulationSession.hasReachedRouteDestination
+                 travelMode = simulationSession.routeTravelMode
+                 routePolyline = makeRoutePolyline(for: routeCoordinates)
+                 if routeStartSelection == nil, let first = routeCoordinates.first {
+@@ -1272,14 +1276,17 @@ struct LocationSimulationView: View {
+                     position = .rect(routePolyline.boundingMapRect)
                  }
-@@ -107,7 +107,8 @@ final class TunnelManager: ObservableObject {
-         }
-     }
- 
--    private func finishStart(_ result: Result<Void, NSError>, diagnosis: ConnectionDiagnosis?, notice: String? = nil, showErrorUI: Bool) {
-+    private func finishStart(_ result: Result<Void, NSError>, targetIP: String, diagnosis: ConnectionDiagnosis?,
-+                             notice: String? = nil, showErrorUI: Bool) {
-         isStarting = false
-         if restartPending {
-             restartPending = false
-@@ -117,6 +118,7 @@ final class TunnelManager: ObservableObject {
- 
-         switch result {
-         case .success:
-+            DeviceConnectionContext.recordSuccessfulLoopbackConnection(to: targetIP)
-             lastError = nil
-             lastDiagnosis = nil
-             hasConnectedThisSession = true
-@@ -143,7 +145,9 @@ final class TunnelManager: ObservableObject {
-             }
-         }
-         let error = ConnectionDiagnostics.annotate(NSError(domain: "StikDebug", code: -17, userInfo: [NSLocalizedDescriptionKey: "Pairing file not found."]), stage: .pairingFile, targetIP: targetIP)
--        finishStart(.failure(error), diagnosis: ConnectionDiagnosis(problem: .pairingFile, isLocal: targetIP == DeviceConnectionContext.defaultTargetIPAddress), showErrorUI: showErrorUI)
-+        finishStart(.failure(error), targetIP: targetIP,
-+                    diagnosis: ConnectionDiagnosis(problem: .pairingFile, isLocal: targetIP == DeviceConnectionContext.defaultTargetIPAddress),
-+                    showErrorUI: showErrorUI)
-     }
- 
-     private func setConnectionNotice(_ notice: String?) {
-```
-
-**File**: `StikDebug/Support/DeviceConnectionStatusView.swift` (modified, +20/-3)
-```diff
-@@ -2,8 +2,11 @@ import SwiftUI
- import UIKit
- 
- struct DeviceConnectionStatusView: View {
-+    @Environment(\.openURL) private var openURL
-     @ObservedObject private var tunnel = TunnelManager.shared
-+    @AppStorage(UserDefaults.Keys.hasConnectedThroughLoopbackVPN) private var hasConnectedThroughLoopbackVPN = false
-     @State private var didCopy = false
-+    @State private var isShowingLoopbackVPNSetup = false
-     var isReadingApps = false
-     var hasConfirmedApps = true
-     var errorMessage: String?
-@@ -50,15 +53,16 @@ struct DeviceConnectionStatusView: View {
-             VStack(alignment: .leading, spacing: 4) {
-                 diagnosisSummary
-                 if !isWorking, diagnosis?.canConnectVPN == true {
--                    Button(action: connectLocalDevVPN) {
--                        Text("Tap here to connect the VPN")
-+                    Button {
-+                        openLoopbackVPN()
-+                    } label: {
-+                        Text(hasConnectedThroughLoopbackVPN ? "Open sing-box MT" : "Loopback VPN Setup")
-                             .font(.subheadline)
-                             .foregroundStyle(.tint)
-                             .multilineTextAlignment(.leading)
-                             .fixedSize(horizontal: false, vertical: true)
-                     }
-                     .buttonStyle(.borderless)
--                    .accessibilityHint("Opens LocalDevVPN")
+             } else {
+-                if let activeCoordinate = simulationSession.coordinate {
++                if let activeCoordinate = simulationSession.coordinate,
++                   !hasRestoredSimulation || simulationSession.routeCoordinates == nil {
+                     simulatedCoordinate = activeCoordinate
+                     if !isRouteMode { selectPin(activeCoordinate) }
                  }
-                 if !isWorking, tunnel.isConnected, errorMessage == nil, let notice = tunnel.connectionNotice {
-                     Text(notice)
-@@ -92,9 +96,22 @@ struct DeviceConnectionStatusView: View {
+-                if isRouteMode, routePlaybackSamples.isEmpty, routeStartSelection != nil, routeEndSelection != nil {
++                if isRouteMode, !isShowingCompletedRoute, routePlaybackSamples.isEmpty,
++                   routeStartSelection != nil, routeEndSelection != nil {
+                     refreshRoute(savedDrivingRoute: savedDrivingRoute)
                  }
              }
-         }
-+        .sheet(isPresented: $isShowingLoopbackVPNSetup) {
-+            LoopbackVPNSetupView()
-+        }
-         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-             tunnel.refreshDiagnosis()
-         }
-         .onChange(of: errorDetail) { _, _ in didCopy = false }
-     }
-+
-+    private func openLoopbackVPN() {
-+        guard hasConnectedThroughLoopbackVPN else {
-+            isShowingLoopbackVPNSetup = true
-+            return
-+        }
-+        openURL(URL(string: "sing-box://")!) { accepted in
-+            if !accepted { isShowingLoopbackVPNSetup = true }
-+        }
-+    }
- }
-```
-
-**File**: `StikDebug/Support/UserDefaults+Keys.swift` (modified, +1/-0)
-```diff
-@@ -16,6 +16,7 @@ extension UserDefaults {
-         static let defaultScriptName = "DefaultScriptName"
-         static let defaultScriptNameValue = ""
-         static let targetDeviceIP = "TunnelDeviceIP"
-+        static let hasConnectedThroughLoopbackVPN = "hasConnectedThroughLoopbackVPN"
-         /// Attaches processes with MallocGuardEdges and MallocScribble.
-         static let mallocDebug = "enableMallocDebug"
-         static let mallocGuardEdges = "enableMallocGuardEdges"
-```
-
-**File**: `StikDebug/Views/OnDevicePairingView.swift` (modified, +1/-1)
-```diff
-@@ -252,7 +252,7 @@ private struct PairingFilePlacementView: View {
-                     Text("Choose an App")
-                 } footer: {
-                     Text(target == nil
--                         ? "LocalDevVPN must be enabled. Only apps with known Remote Pairing file destinations are listed. The selected app must allow access to its Documents folder."
-+                         ? "Start the Loopback profile in sing-box MT. Only apps with known Remote Pairing file destinations are listed. The selected app must allow access to its Documents folder."
-                          : "Keep both devices on the same Wi-Fi network. Apps are read from the paired device. The selected app must allow access to its Documents folder.")
-                 }
-                 if let placingApp {
-```
-
----
-
-### Incident Patch 2: `4819b29c` (2026-12-10)
-**Commit Message**: fix: reuse device connections and align location controls
-
-**File**: `StikDebug/App/Intents.swift` (modified, +5/-3)
-```diff
-@@ -311,9 +311,11 @@ struct StikDebugShortcuts: AppShortcutsProvider {
- // MARK: - Shared Tunnel Helper
- 
- func ensureTunnel() async {
--    await MainActor.run {
--        markTunnelDisconnected()
-+    let isConnecting = await MainActor.run {
-         startTunnelInBackground(showErrorUI: false)
-+        return TunnelManager.shared.isStarting
-+    }
-+    if isConnecting {
-+        try? await Task.sleep(nanoseconds: 1_000_000_000)
-     }
--    try? await Task.sleep(nanoseconds: 1_000_000_000)
- }
-```
-
-**File**: `StikDebug/App/StikDebugApp.swift` (modified, +3/-2)
-```diff
-@@ -39,9 +39,10 @@ struct StikDebugApp: App {
-             }
-             let pairingFileRemoved = TunnelManager.shared.isConnected &&
-                 !FileManager.default.fileExists(atPath: PairingFileStore.url.path)
--            if shouldAttemptTunnelReconnect || pairingFileRemoved {
-+            let shouldRefreshConnection = shouldAttemptTunnelReconnect
-+            if shouldRefreshConnection || pairingFileRemoved {
-                 shouldAttemptTunnelReconnect = false
--                startTunnelInBackground(showErrorUI: false)
-+                startTunnelInBackground(showErrorUI: false, reconnect: shouldRefreshConnection)
-             }
-         default:
-             break
-```
-
-**File**: `StikDebug/Services/TunnelManager.swift` (modified, +8/-4)
-```diff
-@@ -10,6 +10,7 @@ final class TunnelManager: ObservableObject {
-     static let shared = TunnelManager()
- 
-     @Published private(set) var isConnected = false
-+    @Published private(set) var hasConnectedThisSession = false
- 
-     @Published private(set) var isStarting = false
-     @Published private(set) var lastError: NSError?
-@@ -40,10 +41,10 @@ final class TunnelManager: ObservableObject {
-         }
-     }
- 
--    func start(showErrorUI: Bool = true) {
-+    func start(showErrorUI: Bool = true, reconnect: Bool = false) {
-         guard Thread.isMainThread else {
-             DispatchQueue.main.async {
--                self.start(showErrorUI: showErrorUI)
-+                self.start(showErrorUI: showErrorUI, reconnect: reconnect)
-             }
-             return
-         }
-@@ -55,6 +56,7 @@ final class TunnelManager: ObservableObject {
-             finishMissingPairingFile(targetIP: targetIP, showErrorUI: showErrorUI)
-             return
-         }
-+        guard reconnect || !isConnected else { return }
- 
-         lastError = nil
-         lastDiagnosis = nil
-@@ -117,12 +119,14 @@ final class TunnelManager: ObservableObject {
-         case .success:
-             lastError = nil
-             lastDiagnosis = nil
-+            hasConnectedThisSession = true
-             isConnected = true
-             setConnectionNotice(notice)
-             LogManager.shared.addInfoLog("Tunnel connected successfully")
-             mountDeveloperDiskImageIfNeeded()
-         case .failure(let error):
-             setConnectionNotice(nil)
-+            hasConnectedThisSession = false
-             lastDiagnosis = diagnosis
-             lastError = error
-             isConnected = false
-@@ -205,8 +209,8 @@ final class TunnelManager: ObservableObject {
-     }
- }
- 
--func startTunnelInBackground(showErrorUI: Bool = true) {
--    TunnelManager.shared.start(showErrorUI: showErrorUI)
-+func startTunnelInBackground(showErrorUI: Bool = true, reconnect: Bool = false) {
-+    TunnelManager.shared.start(showErrorUI: showErrorUI, reconnect: reconnect)
- }
- 
- func markTunnelDisconnected() {
-```
-
-**File**: `StikDebug/Views/HomeView.swift` (modified, +0/-1)
-```diff
-@@ -397,7 +397,6 @@ struct HomeView: View {
-         AccessibilityAnnouncer.announce(startingMessage)
- 
-         if triggeredByURLScheme {
--            markTunnelDisconnected()
-             startTunnelInBackground(showErrorUI: false)
-         }
- 
-```
-
-**File**: `StikDebug/Views/MapSelectionView.swift` (modified, +64/-36)
-```diff
-@@ -838,12 +838,18 @@ final class LocationSearchCompleter: NSObject, ObservableObject, MKLocalSearchCo
- 
- struct LocationSimulationView: View {
-     @ObservedObject private var tunnel = TunnelManager.shared
--    @State private var showConnectedStatus = true
-+    @State private var showConnectedStatus = false
-     @State private var locationConnectionNotice: String?
-     @State private var connectionErrorMessage: String?
-     private var isDeviceConnected: Bool {
-         tunnel.isConnected && !tunnel.isStarting && tunnel.lastError == nil && connectionErrorMessage == nil
-     }
-+    private var needsConnectionStatus: Bool {
-+        if tunnel.isStarting {
-+            return !tunnel.hasConnectedThisSession || connectionErrorMessage != nil
-+        }
-+        return !isDeviceConnected
-+    }
-     @ObservedObject private var simulationSession = LocationSimulationSession.shared
-     @State private var coordinate: CLLocationCoordinate2D?
-     @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
-@@ -968,7 +974,10 @@ struct LocationSimulationView: View {
-         if searchRequests[.start] != nil || searchRequests[.end] != nil {
-             return "Finding locations…"
-         }
--        return "Choose a start and destination."
-+        if routeStartSelection == nil {
-+            return String(localized: "Tap the map or search for a start.")
-+        }
-+        return String(localized: "Tap the map or search for a destination.")
-     }
- 
-     private var routeAttributionLink: some View {
-@@ -1134,7 +1143,8 @@ struct LocationSimulationView: View {
-         }
-         .safeAreaInset(edge: .top) {
-             VStack(spacing: 8) {
--                if locationConnectionNotice != nil || !isDeviceConnected || showConnectedStatus || tunnel.connectionNotice != nil {
-+                if locationConnectionNotice != nil || needsConnectionStatus ||
-+                    (showConnectedStatus && isDeviceConnected) || tunnel.connectionNotice != nil {
-                     Group {
-                         if let notice = locationConnectionNotice {
-                             Label(notice, systemImage: "airplane")
-@@ -1156,13 +1166,14 @@ struct LocationSimulationView: View {
-             .padding(.horizontal)
-             .padding(.top, 4)
-         }
--        .task(id: isDeviceConnected) {
--            showConnectedStatus = true
--            guard isDeviceConnected else { return }
--            do {
--                try await Task.sleep(for: .seconds(3))
--                showConnectedStatus = false
--            } catch {}
-+        .onChange(of: needsConnectionStatus) { wasVisible, isVisible in
-+            showConnectedStatus = wasVisible && !isVisible && isDeviceConnected
-+        }
-+        .task(id: showConnectedStatus) {
-+            guard showConnectedStatus else { return }
-+            try? await Task.sleep(for: .seconds(3))
-+            guard !Task.isCancelled else { return }
-+            showConnectedStatus = false
-         }
-         .onReceive(NotificationCenter.default.publisher(for: .locationTunnelConnected).receive(on: DispatchQueue.main)) { notification in
-             locationConnectionNotice = notification.object as? String
-@@ -1271,6 +1282,7 @@ struct LocationSimulationView: View {
-             }
++            hasRestoredSimulation = true
          }
          .onDisappear {
-+            showConnectedStatus = false
-             locationConnectionNotice = nil
-             searchRequests.removeAll()
-             dismissLocationSearch()
-@@ -1691,30 +1703,33 @@ struct LocationSimulationView: View {
-             Text(String(format: "%.6f, %.6f", coord.latitude, coord.longitude))
-                 .font(.footnote.monospaced())
-                 .foregroundStyle(.secondary)
-+        } else {
-+            Text("Tap the map or search for a location.")
-+                .font(.footnote)
-+                .foregroundStyle(.secondary)
-+        }
+             showConnectedStatus = false
+@@ -1310,11 +1317,14 @@ struct LocationSimulationView: View {
+     private func addBookmark() {
+         let name = newBookmarkName.trimmingCharacters(in: .whitespacesAndNewlines)
+         if isRouteMode, let start = routeStartSelection, let end = routeEndSelection {
+-            let track = importedTrack ?? (routePlan == nil ? simulationSession.routeCoordinates : nil)
++            let usesSessionRoute = isRouteRunning || isShowingCompletedRoute
++            let sessionTrack = usesSessionRoute ? simulationSession.routeCoordinates : nil
++            let sessionSpeeds = usesSessionRoute ? simulationSession.routeSegmentSpeeds : nil
++            let track = importedTrack ?? (routePlan == nil ? sessionTrack : nil)
+             let drivingRoute: LocationBookmark.DrivingRoute?
+             if travelMode == .driving,
+-               let path = routePlan?.displayCoordinates ?? simulationSession.routeCoordinates,
+-               let speeds = routeSegmentSpeeds ?? simulationSession.routeSegmentSpeeds {
++               let path = routePlan?.displayCoordinates ?? sessionTrack,
++               let speeds = routeSegmentSpeeds ?? sessionSpeeds {
+                 drivingRoute = .init(track: path.map(LocationBookmark.Point.init), segmentSpeeds: speeds)
+             } else {
+                 drivingRoute = nil
+@@ -1807,12 +1817,11 @@ struct LocationSimulationView: View {
  
--            HStack(spacing: 12) {
--                Button("Stop", action: clear)
--                    .buttonStyle(.bordered)
--                    .tint(.red)
--                    .disabled(!pairingExists || isBusy || !hasActiveSimulation)
-+        HStack(spacing: 12) {
-+            Button("Stop", action: clear)
-+                .buttonStyle(.bordered)
-+                .tint(.red)
-+                .disabled(!pairingExists || isBusy || !hasActiveSimulation)
- 
--                Button("Simulate Location", action: simulate)
--                    .buttonStyle(.borderedProminent)
--                    .disabled(!pairingExists || isBusy || isLoadingRoute)
-+            Button("Simulate Location", action: simulate)
-+                .buttonStyle(.borderedProminent)
-+                .disabled(coordinate == nil || !pairingExists || isBusy || isLoadingRoute)
- 
--                Button {
--                    showSaveBookmark = true
--                } label: {
--                    Image(systemName: "bookmark")
--                }
--                .buttonStyle(.bordered)
--                .tint(.blue)
--                .
-```
+     private func simulate() {
+         guard pairingExists, let coord = coordinate, !isBusy else { return }
 
-**File**: `StikDebug/Views/SettingsView.swift` (modified, +1/-1)
-```diff
-@@ -264,7 +264,7 @@ struct SettingsView: View {
-                     try PairingFileStore.importFromPicker(url, fileManager: fileManager)
-                     isImportingFile = false
-                     pairingImportMessage = (String(localized: "Imported successfully"), false)
--                    startTunnelInBackground()
-+                    TunnelManager.shared.restart()
-                     schedulePairingStatusDismiss()
-                 } catch {
-                     isImportingFile = false
 ```
 
 ---
 
-### Incident Patch 3: `e9b70428` (2026-12-10)
-**Commit Message**: fix: report debugger outcomes and pairing instructions
+### Incident Patch 2: `b4688c26` (2026-12-16)
+**Commit Message**: fix: coordinate JIT readiness and retry loopback connections
 
-**File**: `KeepAliveWidget/KeepAliveWidget.swift` (modified, +7/-7)
+**File**: `StikDebug/App/Intents.swift` (modified, +7/-61)
 ```diff
-@@ -89,8 +89,14 @@ struct KeepAliveWidget: Widget {
-                     .font(.subheadline)
-                     .foregroundStyle(.secondary)
-             }
-+        } else if let detail = context.state.detail {
-+            Text(detail)
-+                .font(.subheadline)
-+                .foregroundStyle(.secondary)
-+                .lineLimit(context.state.work == .pairingSetup ? 3 : 1)
-+                .privacySensitive(context.state.work.isDebugging)
-         } else if let detail = context.state.work.detail,
--                  context.state.work != .scriptFailed, context.state.work != .scriptStopped {
-+                  !context.state.work.hasFailed, context.state.work != .scriptStopped {
-             Text(detail)
-                 .font(.subheadline)
-                 .foregroundStyle(.secondary)
-@@ -99,12 +105,6 @@ struct KeepAliveWidget: Widget {
-                 .font(.subheadline)
-                 .foregroundStyle(.secondary)
-         }
--        if !context.isStale, let detail = context.state.detail {
--            Text(detail)
--                .font(context.state.work.isDebugging ? .caption.monospaced() : .subheadline.monospacedDigit())
--                .lineLimit(2)
--                .privacySensitive()
--        }
-         if !context.isStale, let destination = context.state.destination {
-             Text("Heading to \(destination)")
-                 .font(.caption)
-```
-
-**File**: `StikDebug/App/Intents.swift` (modified, +17/-14)
-```diff
-@@ -152,8 +152,8 @@ struct EnableJITIntent: AppIntent, ForegroundContinuableIntent {
+@@ -152,68 +152,14 @@ struct EnableJITIntent: AppIntent, ForegroundContinuableIntent {
              return .result(value: "Select an app to enable JIT for.")
          }
  
--        let keepAliveLease = KeepAliveLiveActivity.isStandalone ? DebugKeepAliveLease() : nil
--        defer { keepAliveLease?.invalidate() }
-+        let keepAliveLease = DebugKeepAliveLease(usesBackgroundRuntime: KeepAliveLiveActivity.isStandalone)
-+        defer { keepAliveLease.invalidate() }
-         await ensureTunnel()
- 
-         var scriptData: Data? = nil
-@@ -174,8 +174,11 @@ struct EnableJITIntent: AppIntent, ForegroundContinuableIntent {
-                     remoteServer: remoteServerHandle,
-                     semaphore: semaphore
-                 )
--                keepAliveLease?.scriptDidStart(model)
--                defer { keepAliveLease?.scriptDidFinish(succeeded: scriptSucceeded, output: model.activityOutput) }
-+                keepAliveLease.scriptDidStart(model, name: name)
-+                defer {
-+                    keepAliveLease.scriptDidFinish(succeeded: scriptSucceeded, output: model.activityOutput,
-+                                                  attachUnconfirmed: model.attachUnconfirmed)
-+                }
-                 DispatchQueue.main.async {
-                     NotificationCenter.default.post(
-                         name: .intentJSScriptReady,
-@@ -187,12 +190,13 @@ struct EnableJITIntent: AppIntent, ForegroundContinuableIntent {
-                     scriptSucceeded = try model.runScript(
-                         data: sd,
-                         name: name,
--                        onOutput: KeepAliveLiveActivity.isEnabled ? keepAliveLease?.scriptDidLog : nil
-+                        onOutput: KeepAliveLiveActivity.isEnabled ? keepAliveLease.scriptDidLog : nil
-                     )
-                 } catch {
-                     semaphore.signal()
-                     LogManager.shared.addErrorLog("Script error: \(error.localizedDescription)")
-                 }
-+                return model.didConfirmDetach
-             }
-         }
- 
-@@ -201,15 +205,14 @@ struct EnableJITIntent: AppIntent, ForegroundContinuableIntent {
-         }
- 
-         let target = app?.displayName ?? bundleID
--        let success = JITEnableContext.shared.debugApp(withBundleID: bundleID, logger: logger, jsCallback: callback)
+-        let keepAliveLease = DebugKeepAliveLease(usesBackgroundRuntime: KeepAliveLiveActivity.isStandalone)
+-        defer { keepAliveLease.invalidate() }
+-        await ensureTunnel()
 -
--        if success {
--            keepAliveLease?.invalidate(jitCompleted: true)
--            LogManager.shared.addInfoLog("JIT enabled for \(target) via Shortcut")
--            return .result(value: "Successfully enabled JIT for \(target).")
--        } else {
--            LogManager.shared.addErrorLog("Failed to enable JIT for \(target) via Shortcut")
--            return .result(value: "Failed to enable JIT for \(target).")
-+        do {
-+            try JITEnableContext.shared.debugApp(withBundleID: bundleID, logger: logger, jsCallback: callback)
-+            let (outcome, _) = keepAliveLease.complete()
-+            return .result(value: "\(outcome.title) · \(target)")
-+        } catch {
-+            LogManager.shared.addErrorLog(error.localizedDescription)
-+            let (outcome, _) = keepAliveLease.complete(error: error)
-+            return .result(value: "\(outcome.title) · \(target)\n\(error.localizedDescription)")
-         }
-     }
- }
-```
-
-**File**: `StikDebug/Device/JITEnableContext.swift` (modified, +49/-31)
-```diff
-@@ -229,10 +229,21 @@ final class PairedDeviceDiscovery: NSObject, NetServiceBrowserDelegate, NetServi
- }
- 
- typealias LogFunc = (String?) -> Void
--typealias DebugAppCallback = (_ pid: Int32, _ debugProxy: OpaquePointer?, _ remoteServer: OpaquePointer?, _ semaphore: DispatchSemaphore) -> Void
-+typealias DebugAppCallback = (_ pid: Int32, _ debugProxy: OpaquePointer?, _ remoteServer: OpaquePointer?, _ semaphore: DispatchSemaphore) -> Bool
- typealias SyslogLineHandler = (String) -> Void
- typealias SyslogErrorHandler = (NSError?) -> Void
- 
-+enum DebugSessionFailure: LocalizedError, Equatable {
-+    case attach
-+    case detach
-+
-+    var errorDescription: String? {
-+        switch self {
-+        case .attach: return String(localized: "The debugger could not confirm attachment to the app.")
-+        case .detach: return String(localized: "The debugger could not confirm that it detached from the app.")
-+        }
-+    }
-+}
- final class JITEnableContext {
-     static let shared = JITEnableContext()
- 
-@@ -810,7 +821,7 @@ final class JITEnableContext {
-         remoteServer: OpaquePointer,
-         logger: LogFunc?,
-         callback: DebugAppCallback?
--    ) {
-+    ) throws {
-         debug_proxy_send_ack(debugProxy)
-         debug_proxy_send_ack(debugProxy)
- 
-@@ -842,8 +853,9 @@ final class JITEnableContext {
-             }
- 
-             let semaphore = DispatchSemaphore(value: 0)
--            callback(pid, debugProxy, remoteServer, semaphore)
-+            let didConfirmDetach = callback(pid, debugProxy, remoteServer, semaphore)
-             semaphore.wait()
-+            if didConfirmDetach { return }
- 
-             var breakByte: UInt8 = 0x03
-             if let ffiError = debug_proxy_send_raw(debugProxy, &breakByte, 1) {
-@@ -853,25 +865,35 @@ final class JITEnableContext {
-         } else {
-             let attachCommand = "vAttach;\(String(UInt32(pid), radix: 16))"
-             do {
--                let response = try sendDebugCommand(attachCommand, debugProxy: debugProxy) ?? "<nil>"
--                emitLog("Attach response: \(response)", logger: logger)
-+                let response = try sendDebugCommand(attachCommand, debugProxy: debugProxy)
-+                emitLog("Attach response: \(response ?? "<nil>")", logger: logger)
-+                guard Self.isConfirmedDebugAttach(response) else { throw DebugSessionFailure.attach }
-             } catch {
-                 emitLog(error.localizedDescription, logger: logger)
-+                throw DebugSessionFailure.attach
-             }
-         }
- 
-         do {
-             let response = try sendDebugCommand("D", debugProxy: debugProxy)
--            if let response {
--                emitLog("Detach response: \(response)", logger: logger)
+-        var scriptData: Data? = nil
+-        var scriptName: String? = nil
+-        if let preferred = ScriptStore.preferredScript(for: bundleID) {
+-            scriptData = preferred.data
+-            scriptName = preferred.name
+-        }
+-
+-        var callback: DebugAppCallback? = nil
+-        if ProcessInfo.processInfo.hasTXM, let sd = scriptData {
+-            let name = scriptName ?? bundleID
+-            callback = { pid, debugProxyHandle, remoteServerHandle, semaphore in
+-                var scriptSucceeded = false
+-                let model = RunJSViewModel(
+-                    pid: Int(pid),
+-                    debugProxy: debugProxyHandle,
+-                    remoteServer: remoteServerHandle,
+-                    semaphore: semaphore
+-                )
+-                keepAliveLease.scriptDidStart(model, name: name)
+-                defer {
+-                    keepAliveLease.scriptDidFinish(succeeded: scriptSucceeded, output: model.activityOutput,
+-                                                  attachUnconfirmed: model.attachUnconfirmed)
+-                }
+-                DispatchQueue.main.async {
+-                    NotificationCenter.default.post(
+-                        name: .intentJSScriptReady,
+-                        object: nil,
+-                        userInfo: ["model": model, "scriptData": sd, "scriptName": name]
+-                    )
+-                }
+-                do {
+-                    scriptSucceeded = try model.runScript(
+-                        data: sd,
+-                        name: name,
+-                        onOutput: KeepAliveLiveActivity.isEnabled ? keepAliveLease.scriptDidLog : nil
+-                    )
+-                } catch {
+-                    semaphore.signal()
+-                    LogManager.shared.addErrorLog("Script error: \(error.localizedDescription)")
+-                }
+-                return model.didConfirmDetach
 -            }
-+            emitLog("Detach response: \(response ?? "<nil>")", logger: logger)
-+            guard response == "OK" else { throw DebugSessionFailure.detach }
+-        }
+-
+-        let logger: LogFunc = { message in
+-            if let message { LogManager.shared.addInfoLog(message) }
+-        }
+-
+         let target = app?.displayName ?? bundleID
+-        do {
+-            try JITEnableContext.shared.debugApp(withBundleID: bundleID, logger: logger, jsCallback: callback)
+-            let (outcome, _) = keepAliveLease.complete()
+-            return .result(value: "\(outcome.title) · \(target)")
+-        } catch {
+-            LogManager.shared.addErrorLog(error.localizedDescription)
+-            let (outcome, _) = keepAliveLease.complete(error: error)
+-            return .result(value: "\(outcome.title) · \(target)\n\(error.localizedDescription)")
+-        }
++        let result = await Task.detached(priority: .userInitiated) {
++            JITExecution.run(bundleID: bundleID, usesBackgroundRuntime: KeepAliveLiveActivity.isStandalone) { model in
++                NotificationCenter.default.post(name: .intentJSScriptReady, object: nil, userInfo: ["model": model])
++            }
++        }.value
++        let detail = result.error.map { "\n\($0.localizedDescription)" } ?? ""
++        return .result(value: "\(result.work.title) · \(target)\(detail)")
+     }
+ }
+ 
+```
+
+**File**: `StikDebug/Device/DeviceConnectionContext.swift` (modified, +21/-0)
+```diff
+@@ -10,6 +10,27 @@ import Foundation
+ enum DeviceConnectionContext {
+     static let defaultTargetIPAddress = "10.7.0.1"
+ 
++    struct Configuration: Equatable {
++        let targetIPAddress: String
++        let portOverride: String
++        let pairingFileURL: URL
++        private let fileNumber: UInt64?
++        private let modificationDate: Date?
++        private let fileSize: UInt64?
++
++        init() {
++            targetIPAddress = DeviceConnectionContext.targetIPAddress
++            portOverride = UserDefaults.standard.string(forKey: UserDefaults.Keys.remotePairingPort)?
++                .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
++            let url = PairingFileStore.prepareURL()
++            pairingFileURL = url
++            let attributes = try? FileManager.default.attributesOfItem(atPath: url.path)
++            fileNumber = (attributes?[.systemFileNumber] as? NSNumber)?.uint64Value
++            modificationDate = attributes?[.modificationDate] as? Date
++            fileSize = (attributes?[.size] as? NSNumber)?.uint64Value
++        }
++    }
++
+     static var targetIPAddress: String {
+         let stored = UserDefaults.standard
+             .string(forKey: UserDefaults.Keys.targetDeviceIP)?
+```
+
+**File**: `StikDebug/Device/JITEnableContext.swift` (modified, +94/-71)
+```diff
+@@ -12,7 +12,6 @@ import Network
+ 
+ final class RemotePairingPortResolver {
+     static let fallback: UInt16 = 49152
+-    private static let overrideKey = "TunnelRemotePairingPort"
+     private static let stateLock = NSLock()
+     private static var selectedEndpoint = "Not attempted yet"
+ 
+@@ -40,8 +39,9 @@ final class RemotePairingPortResolver {
+     private var resolvedPort: UInt16?
+     private var finished = false
+ 
+-    static func resolve(targetIPAddress: String = DeviceConnectionContext.targetIPAddress, timeout: TimeInterval = 5) -> UInt16 {
+-        let override = (UserDefaults.standard.string(forKey: overrideKey) ?? "")
++    static func resolve(targetIPAddress: String = DeviceConnectionContext.targetIPAddress,
++                        portOverride: String? = nil, timeout: TimeInterval = 5) -> UInt16 {
++        let override = portOverride ?? (UserDefaults.standard.string(forKey: UserDefaults.Keys.remotePairingPort) ?? "")
+             .trimmingCharacters(in: .whitespacesAndNewlines)
+         if !override.isEmpty, let port = UInt16(override), port != 0 {
+             record(targetIPAddress: targetIPAddress, port: port, source: "Manual")
+@@ -298,9 +298,19 @@ final class JITEnableContext {
+     private var handshake: OpaquePointer?
+ 
+     private let tunnelLock = NSLock()
+-    private var tunnelConnecting = false
+-    private var tunnelSemaphore: DispatchSemaphore?
+-    private var lastTunnelError: NSError?
++    private var tunnelAttempt: TunnelAttempt?
++    private var tunnelConfiguration: DeviceConnectionContext.Configuration?
++
++    private final class TunnelAttempt {
++        let configuration: DeviceConnectionContext.Configuration
++        let completion = DispatchGroup()
++        var error: Error?
++
++        init(configuration: DeviceConnectionContext.Configuration) {
++            self.configuration = configuration
++            completion.enter()
++        }
++    }
+ 
+     private let syslogQueue = DispatchQueue(label: "com.stik.syslogrelay.queue")
+     private var syslogStreaming = false
+@@ -372,9 +382,7 @@ final class JITEnableContext {
+         logger?(message)
+     }
+ 
+-    private func getPairingFile(at url: URL? = nil) throws -> OpaquePointer {
+-        let pairingFileURL = url ?? PairingFileStore.prepareURL()
+-
++    private func getPairingFile(at pairingFileURL: URL) throws -> OpaquePointer {
+         guard FileManager.default.fileExists(atPath: pairingFileURL.path) else {
+             throw makeError("Pairing file not found.", code: -17)
+         }
+@@ -395,11 +403,12 @@ final class JITEnableContext {
+         return pairingFile
+     }
+ 
+-    private func createTunnel(hostname: String, target: PairingPlacementTarget? = nil) throws -> TunnelHandles {
+-        let deviceIP = target.flatMap { PairedDeviceDiscovery.numericHost($0.address) } ?? DeviceConnectionContext.targetIPAddress
++    private func createTunnel(hostname: String, target: PairingPlacementTarget? = nil,
++                              configuration: DeviceConnectionContext.Configuration = .init()) throws -> TunnelHandles {
++        let deviceIP = target.flatMap { PairedDeviceDiscovery.numericHost($0.address) } ?? configuration.targetIPAddress
+         let pairingFile: OpaquePointer
+         do {
+-            pairingFile = try getPairingFile(at: target?.pairingFileURL)
++            pairingFile = try getPairingFile(at: target?.pairingFileURL ?? configuration.pairingFileURL)
          } catch {
-             emitLog(error.localizedDescription, logger: logger)
-+            throw DebugSessionFailure.detach
+             throw ConnectionDiagnostics.annotate(error as NSError, stage: .pairingFile, targetIP: deviceIP)
          }
+@@ -417,7 +426,7 @@ final class JITEnableContext {
+             guard parseResult == 1 else {
+                 throw ConnectionDiagnostics.annotate(makeError("Failed to parse target IP address.", code: -18), stage: .targetAddress, targetIP: deviceIP)
+             }
+-            let port = RemotePairingPortResolver.resolve(targetIPAddress: deviceIP)
++            let port = RemotePairingPortResolver.resolve(targetIPAddress: deviceIP, portOverride: configuration.portOverride)
+             remotePairingPort = port
+             addr.sin_port = port.bigEndian
+             address = withUnsafeBytes(of: &addr) { Data($0) }
+@@ -460,81 +469,88 @@ final class JITEnableContext {
+         return tunnel
      }
  
--    func debugApp(withBundleID bundleID: String, logger: LogFunc?, jsCallback: DebugAppCallback?) -> Bool {
--        runDebugSession(logger: logger, callback: jsCallback) { remoteServer in
-+    static func isConfirmedDebugAttach(_ response: String?) -> Bool {
-+        guard let response else { return false }
-+        if response == "OK" { return true }
-+        guard let kind = response.first, kind == "S" || kind == "T" else { return false }
-+        let signal = response.dropFirst().prefix(2)
-+        return signal.count == 2 && UInt8(signal, radix: 16) != nil
+-    func startTunnel() throws {
++    private func openLocalTunnel(hostname: String, configuration: DeviceConnectionContext.Configuration) throws -> TunnelHandles {
++        var retries = 0
++        while true {
++            guard configuration == .init() else { throw CancellationError() }
++            var tunnel: TunnelHandles
++            do {
++                tunnel = try createTunnel(hostname: hostname, configuration: configuration)
++            } catch {
++                guard let delay = ConnectionDiagnostics.loopbackRetryDelay(
++                    for: error as NSError, targetIP: configuration.targetIPAddress, retries: retries
++                ) else { throw error }
++                retries += 1
++                Thread.sleep
+```
+
+**File**: `StikDebug/Device/MountingProgress.swift` (modified, +29/-16)
+```diff
+@@ -10,7 +10,12 @@ final class MountingProgress: ObservableObject {
+     static let shared = MountingProgress()
+ 
+     @Published private(set) var mountingThread: Thread?
+-    @Published private(set) var coolisMounted: Bool = false
++    @Published private var mountedConnectionID: UUID?
++
++    var coolisMounted: Bool {
++        TunnelManager.shared.isConnected && mountedConnectionID != nil &&
++            mountedConnectionID == TunnelManager.shared.connectionID
 +    }
-+
-+    func debugApp(withBundleID bundleID: String, logger: LogFunc?, jsCallback: DebugAppCallback?) throws {
-+        try runDebugSession(logger: logger, callback: jsCallback) { remoteServer in
-             try withProcessControl(remoteServer: remoteServer) { processControl in
-                 var pid: UInt64 = 0
-                 let ffiError = bundleID.withCString { bundleID in
-@@ -884,13 +906,16 @@ final class JITEnableContext {
-                     throw error(from: ffiError, fallback: "Failed to launch app")
-                 }
  
--                return Int32(pid)
-+                guard let targetPID = Int32(exactly: pid), targetPID > 0 else {
-+                    throw makeError("The device did not return a valid process ID.")
-+                }
-+                return targetPID
-             }
-         }
-     }
+     private let mountCheckLock = NSLock()
+     private var mountCheckInProgress = false
+@@ -20,7 +25,8 @@ final class MountingProgress: ObservableObject {
+     private init() {}
  
--    func debugApp(withPID pid: Int32, logger: LogFunc?, jsCallback: DebugAppCallback?) -> Bool {
--        runDebugSession(logger: logger, callback: jsCallback) { _ in pid }
-+    func debugApp(withPID pid: Int32, logger: LogFunc?, jsCallback: DebugAppCallback?) throws {
-+        try runDebugSession(logger: logger, callback: jsCallback) { _ in pid }
-     }
+     func checkforMounted() {
+-        guard TunnelManager.shared.isConnected else { return }
++        guard TunnelManager.shared.isConnected,
++              let connectionID = TunnelManager.shared.connectionID else { return }
  
-     func launchAppWithoutDebug(_ bundleID: String, logger: LogFunc?) -> Bool {
-@@ -1046,25 +1071,18 @@ final class JITEnableContext {
-         logger: LogFunc?,
-         callb
-```
-
-**File**: `StikDebug/JSSupport/RunJSView.swift` (modified, +13/-2)
-```diff
-@@ -20,6 +20,8 @@ final class RunJSViewModel: ObservableObject, Identifiable, @unchecked Sendable
-     private let interruptionLock = NSLock()
-     private var executionInterrupted = false
-     private(set) var activityOutput: String?
-+    private(set) var didConfirmDetach = false
-+    private(set) var attachUnconfirmed = false
-     var pid: Int
-     var debugProxy: OpaquePointer?
-     var remoteServer: OpaquePointer?
-@@ -56,6 +58,8 @@ final class RunJSViewModel: ObservableObject, Identifiable, @unchecked Sendable
-     @discardableResult
-     func runScript(data: Data, name: String? = nil, onOutput: ((String) -> Void)? = nil) throws -> Bool {
-         activityOutput = nil
-+        didConfirmDetach = false
-+        attachUnconfirmed = false
-         let displayName = name ?? "Script"
-         DispatchQueue.main.async {
-             self.scriptName = displayName
-@@ -80,8 +84,15 @@ final class RunJSViewModel: ObservableObject, Identifiable, @unchecked Sendable
-             guard !self.checkForInterruption() else { return "" }
- 
-             let response = handleJSContextSendDebugCommand(self.context, commandStr, self.debugProxy) ?? ""
--
--
-+            if commandStr.hasPrefix("vAttach;") {
-+                self.didConfirmDetach = false
-+                self.attachUnconfirmed = !JITEnableContext.isConfirmedDebugAttach(response)
-+                if self.attachUnconfirmed {
-+                    self.raiseException(DebugSessionFailure.attach.localizedDescription)
-+                }
-+            } else if commandStr == "D", response == "OK" {
-+                self.didConfirmDetach = true
-+            }
-             return response
-         }
-         
-```
-
-**File**: `StikDebug/Services/DebugKeepAliveLease.swift` (modified, +36/-12)
-```diff
-@@ -16,20 +16,37 @@ final class DebugKeepAliveLease {
-     private var activityEnd: Task<Void, Never>?
-     private var scriptCompletion: KeepAliveLiveActivity.Work?
-     private var scriptOutput: String?
-+    private var scriptName: String?
-     private weak var scriptModel: RunJSViewModel?
-     private var stopRequested = false
- 
--    init() {
--        activate()
-+    init(usesBackgroundRuntime: Bool = true) {
-+        if usesBackgroundRuntime { activate() }
-+    }
-+
-+    func complete(error: Error? = nil) -> (KeepAliveLiveActivity.Work, Task<Void, Never>?) {
-+        runOnMain {
-+            let outcome: KeepAliveLiveActivity.Work
-+            if self.scriptCompletion == .attachFailed || (error as? DebugSessionFailure) == .attach {
-+                outcome = .attachFailed
-+            } else if (error as? DebugSessionFailure) == .detach {
-+                outcome = .detachFailed
-+            } else if error != nil {
-+                outcome = .jitFailed
-+            } else {
-+                outcome = self.scriptCompletion ?? .jitComplete
-+            }
-+            return (outcome, self.invalidate(completion: outcome))
-+        }
-     }
- 
-     @discardableResult
--    func invalidate(jitCompleted: Bool = false) -> Task<Void, Never>? {
-+    func invalidate(completion: KeepAliveLiveActivity.Work? = nil) -> Task<Void, Never>? {
-         runOnMain {
-             self.stopKeepAliveWorkers()
-             self.unregisterScript()
--            let completion = jitCompleted ? self.scriptCompletion ?? .jitComplete : nil
--            if let end = KeepAliveLiveActivity.end(self.activity, completion: completion, detail: self.scriptOutput) {
-+            let detail = self.scriptOutput ?? self.scriptName
-+            if let end = KeepAliveLiveActivity.end(self.activity, completion: completion, detail: detail) {
-                 self.activity = nil
-                 self.activityEnd = end
-                 Task { @MainActor in
-@@ -45,13 +62,14 @@ final class DebugKeepAliveLease {
-         }
-     }
- 
--    func scriptDidStart(_ model: RunJSViewModel) {
-+    func scriptDidStart(_ model: RunJSViewModel, name: String) {
-         runOnMain {
-             self.scriptModel = model
-+            self.scriptName = String(name.unicodeScalars.prefix(160))
-             if self.activity == nil, UIApplication.shared.applicationState == .active {
--                self.activity = KeepAliveLiveActivity.start(.script)
-+                self.activity = KeepAliveLiveActivity.start(.script, detail: self.scriptName)
-             } else {
--                KeepAliveLiveActivity.update(self.activity, work: .script)
-+                KeepAliveLiveActivity.update(self.activity, work: .script, detail: self.scriptName)
-             }
-             if self.activity != nil {
-                 Self.activeScripts[ObjectIdentifier(self)] = self
-@@ -66,7 +84,7 @@ final class DebugKeepAliveLease {
-               !lease.stopRequested else { return }
-         lease.stopRequested = true
-         model.requestStop()
--        KeepAliveLiveActivity.update(lease.activity, work: .stoppingScript)
-+        KeepAliveLiveActivity.update(lease.activity, work: .stoppingScript, detail: lease.scriptName)
-     }
- 
-     func scriptDidLog(_ detail: String) {
-@@ -76,13 +94,19 @@ final class DebugKeepAliveLease {
-         }
-     }
- 
--    func scriptDidFinish(succeeded: Bool, output: String?) {
-+    func scriptDidFinish(succeeded: Bool, output: String?, attachUnconfirmed: Bool) {
-         runOnMain {
-             self.stopKeepAliveWorkers()
-             self.unregisterScript()
--            self.scriptCompletion = self.stopRequested ? .scriptStopped : (succeeded ? .scriptFinished : .scriptFailed)
-+            if self.stopRequested {
-+                self.scriptCompletion = .scriptStopped
-+            } else if attachUnconfirmed {
-+                self.scriptCompletion = .attachFailed
-+            } else {
-+                self.scriptCompletion = succeeded ? .scriptFinished : .scriptFailed
-+            }
-             self.scriptOutput = output
--            KeepAliveLiveActivity.update(self.activity, work: .finishingJIT, detail: output)
-+            KeepAliveLiveActivity.update(self.activity, work: .finishingJIT, detail: output ?? self.scriptName)
-         }
-     }
- 
-```
-
-**File**: `StikDebug/Services/OnDevicePairingService.swift` (modified, +4/-1)
-```diff
-@@ -550,7 +550,10 @@ final class OnDevicePairingService: ObservableObject {
- 
-     private func startPairingActivity() {
-         endBackgroundTask()
--        pairingActivity = KeepAliveLiveActivity.start(.pairingSetup)
-+        pairingActivity = KeepAliveLiveActivity.start(
-+            .pairingSetup,
-+            detail: String(localized: "In Settings, go to Privacy & Security → Developer Mode. Then tap “Pair with \(hostname)”.")
-+        )
-         if KeepAliveLiveActivity.isEnabled {
-             backgroundTaskID = UIApplication.shared.beginBackgroundTask(withName: "StikDebugPairing") { [weak self] in
-                 self?.endBackgroundTask()
-```
-
-**File**: `StikDebug/Support/KeepAliveActivityAttributes.swift` (modified, +13/-5)
-```diff
-@@ -4,7 +4,8 @@ import Foundation
- struct KeepAliveActivityAttributes: ActivityAttributes {
-     enum Work: String, Codable, Hashable {
-         case pairing, pairingSetup, pairingDevice, pairingConfirmation, appleTVCode, paired
--        case jit, script, stoppingScript, finishingJIT, jitComplete, scriptFinished, scriptFailed, scriptStopped
-+        case jit, script, stoppingScript, finishingJIT, jitComplete, jitFailed, attachFailed, detachFailed
-+        case scriptFinished, scriptFailed, scriptStopped
-         case location, route
- 
-         var title: String {
-@@ -18,6 +19,9 @@ struct KeepAliveActivityAttributes: ActivityAttributes {
-             case .stoppingScript: return String(localized: "Stopping Script")
-             case .finishingJIT: return String(localized: "Finishing JIT")
-             case .jitComplete: return String(localized: "JIT request complete")
-+            case .jitFailed: return String(localized: "JIT failed")
-+            case .attachFailed: return String(localized: "Debugger attach unconfirmed")
-+            case .detachFailed: return String(localized: "Detach unconfirmed")
-             case .scriptFinished: return String(localized: "Script finished")
-             case .scriptFailed: return String(localized: "Script failed")
-             case .scriptStopped: return String(localized: "Script stopped")
-@@ -30,7 +34,7 @@ struct KeepAliveActivityAttributes: ActivityAttributes {
-             switch self {
-             case .pairing, .pairingSetup, .pairingDevice, .pairingConfirmation, .appleTVCode: return "link"
-             case .paired, .jitComplete, .scriptFinished: return "checkmark.circle.fill"
--            case .scriptFailed: return "exclamationmark.circle.fill"
-+            case .jitFailed, .attachFailed, .detachFailed, .scriptFailed: return "exclamationmark.circle.fill"
-             case .jit, .finishingJIT: return "bolt.fill"
-             case .script, .stoppingScript: return "terminal.fill"
-             case .scriptStopped: return "stop.circle.fill"
-@@ -47,7 +51,7 @@ struct KeepAliveActivityAttributes: ActivityAttributes {
-                 return String(localized: "Follow the prompts in Settings. Enter your device passcode there if asked.")
-             case .appleTVCode:
-                 return String(localized: "Enter the code shown on your Apple TV in StikDebug.")
--            case .paired, .scriptFailed, .scriptStopped:
-+            case .paired, .jitFailed, .attachFailed, .detachFailed, .scriptFailed, .scriptStopped:
-                 return String(localized: "Return to StikDebug.")
-             case .jitComplete, .scriptFinished:
-                 return String(localized: "You can now use the app.")
-@@ -58,19 +62,23 @@ struct KeepAliveActivityAttributes: ActivityAttributes {
- 
-         var isComplete: Bool {
-             switch self {
--            case .paired, .jitComplete, .scriptFinished, .scriptFailed, .scriptStopped: return true
-+            case .paired, .jitComplete, .jitFailed, .attachFailed, .detachFailed, .scriptFinished, .scriptFailed, .scriptStopped: return true
-             default: return false
-             }
-         }
- 
-         var isDebugging: Bool {
-             switch self {
--            case .jit, .script, .stoppingScript, .finishingJIT, .jitComplete, .scriptFinished, .scriptFailed, .scriptStopped:
-+            case .jit, .script, .stoppingScript, .finishingJIT, .jitComplete, .jitFailed, .attachFailed, .detachFailed, .scriptFinished, .scriptFailed, .scriptStopped:
-                 return true
-             default:
-                 return false
-             }
-         }
-+
-+        var hasFailed: Bool {
-+            self == .jitFailed || self == .attachFailed || self == .detachFailed || self == .scriptFailed
-+        }
-     }
- 
-     struct ContentState: Codable, Hashable {
-```
-
-**File**: `StikDebug/Views/HomeView.swift` (modified, +41/-34)
-```diff
-@@ -363,8 +363,11 @@ struct HomeView: View {
-                                        remoteServer: remoteServerHandle,
-                                        semaphore: semaphore,
-                                        resumeBundleID: resumeBundleID)
--            keepAliveLease.scriptDidStart(model)
--            defer { keepAliveLease.scriptDidFinish(succeeded: scriptSucceeded, output: model.activityOutput) }
-+            keepAliveLease.scriptDidStart(model, name: name ?? "Script")
-+            defer {
-+                keepAliveLease.scriptDidFinish(succeeded: scriptSucceeded, output: model.activityOutput,
-+                                              attachUnconfirmed: model.attachUnconfirmed)
-+            }
+         mountCheckLock.lock()
+         guard !mountCheckInProgress else {
+@@ -38,15 +44,18 @@ final class MountingProgress: ObservableObject {
+             self.mountCheckLock.unlock()
  
              DispatchQueue.main.async {
-                 scriptRunModel = model
-@@ -378,10 +381,9 @@ struct HomeView: View {
-                 )
-             } catch {
-                 semaphore.signal()
--                DispatchQueue.main.async {
--                    showAlert(title: "Error Occurred While Executing Script.".localized, message: error.localizedDescription, showOk: true)
--                }
-+                LogManager.shared.addErrorLog("Script error: \(error.localizedDescription)")
+-                if status != .unreachable {
+-                    self.coolisMounted = status == .mounted
++                if TunnelManager.shared.isConnected, TunnelManager.shared.connectionID == connectionID,
++                   status != .unreachable {
++                    self.mountedConnectionID = status == .mounted ? connectionID : nil
+                 }
              }
-+            return model.didConfirmDetach
          }
      }
  
-@@ -404,6 +406,7 @@ struct HomeView: View {
-             defer { keepAliveLease.invalidate() }
+     func pubMount() {
+-        guard TunnelManager.shared.isConnected, DeveloperDiskImageService.filesAreReady else { return }
++        guard TunnelManager.shared.isConnected, DeveloperDiskImageService.filesAreReady,
++              let configuration = TunnelManager.shared.connectedConfiguration,
++              let connectionID = TunnelManager.shared.connectionID else { return }
  
-             if triggeredByURLScheme, !waitForJITPrerequisites() {
-+                keepAliveLease.invalidate(completion: .jitFailed)
-                 DispatchQueue.main.async {
-                     withAnimation {
-                         debugFeedback = nil
-@@ -417,12 +420,10 @@ struct HomeView: View {
-                 return
-             }
+         mountLock.lock()
+         guard !mountInProgress else {
+@@ -57,7 +66,7 @@ final class MountingProgress: ObservableObject {
+         mountLock.unlock()
  
--            let finishProcessing: (Bool, String?) -> Void = { success, detail in
-+            let finishProcessing: (KeepAliveLiveActivity.Work, String?) -> Void = { outcome, detail in
-                 DispatchQueue.main.async {
--                    let message = success
--                        ? String(format: "JIT request completed for %@".localized, targetName)
--                        : String(format: "JIT failed for %@".localized, targetName)
--                    let feedback = DebugFeedback(message: message, isError: !success, isWorking: false)
-+                    let message = "\(outcome.title) · \(targetName)"
-+                    let feedback = DebugFeedback(message: message, isError: outcome.hasFailed, isWorking: false)
-                     withAnimation {
-                         debugFeedback = feedback
-                     }
-@@ -436,9 +437,9 @@ struct HomeView: View {
-                         }
-                     }
+         let thread = Thread { [weak self] in
+-            self?.mount()
++            self?.mount(configuration: configuration, connectionID: connectionID)
+         }
+         thread.qualityOfService = .background
+         thread.name = "mounting"
+@@ -67,30 +76,30 @@ final class MountingProgress: ObservableObject {
+         thread.start()
+     }
  
--                    if !success {
--                        let failureMessage = detail ?? "StikDebug could not launch or attach to the selected app. Check that the VPN is enabled, the pairing file is current, and the app is still installed.".localized
--                        showAlert(title: "Failed to Enable JIT".localized, message: failureMessage, showOk: true)
-+                    if outcome.hasFailed {
-+                        let failureMessage = detail ?? String(localized: "Open the script log for details.")
-+                        showAlert(title: outcome.title, message: failureMessage, showOk: true)
-                     }
-                 }
+-    private func mount() {
++    private func mount(configuration: DeviceConnectionContext.Configuration, connectionID: UUID) {
+         switch checkMountStatus() {
+         case .mounted:
+-            finishMount {
+-                self.coolisMounted = true
++            finishMount(connectionID: connectionID) {
++                self.mountedConnectionID = connectionID
              }
-@@ -464,35 +465,41 @@ struct HomeView: View {
-                 )
-             }
+             return
+         case .unreachable:
+-            finishMount()
++            finishMount(connectionID: connectionID)
+             return
+         case .notMounted:
+             break
+         }
  
--            var lastDebugMessage: String?
-             let logger: LogFunc = { message in
-                 if let message {
--                    lastDebugMessage = message
-                     LogManager.shared.addInfoLog(message)
-                 }
-             }
--            var success: Bool
--            if let pid {
--                success = JITEnableContext.shared.debugApp(withPID: Int32(pid), logger: logger, jsCallback: callback)
--            } else if let bundleID {
--                success = JITEnableContext.shared.debugApp(withBundleID: bundleID, logger: logger, jsCallback: callback)
--            } else {
--                lastDebugMessage = "Either bundle ID or PID should be specified.".localized
--                success = false
--            }
--
--            if success {
--                let activityEnd = keepAliveLease.invalidate(jitCompleted: true)
--                Task { @MainActor in
--                    LogManager.shared.addInfoLog("Debug process completed for \(bundleID ?? String(pid ?? 0))")
--
--                    if doAutoQuitAfterEnablingJIT {
--                        await activityEnd?.value
--                        exit(0)
+-        guard isPairing() else {
+-            finishMount()
++        guard configuration == .init(), isPairing() else {
++            finishMount(connectionID: connectionID)
+             return
+         }
+ 
+         let mountError = mountDeveloperDiskImage(from: DeveloperDiskImageService.directoryURL.path)
+         let mounted = mountError == nil || checkMountStatus() == .mounted
+-        finishMount {
++        finishMount(connectionID: connectionID) {
+             if mounted {
+-                self.coolisMounted = true
++                self.mountedConnectionID = connectionID
+                 self.checkforMounted()
+             } else if let mountError {
+                 LogManager.shared.addErrorLog("Failed to mount DDI: \(mountError)")
+@@ -103,13 +112,17 @@ final class MountingProgress: ObservableObject {
+         }
+     }
+ 
+-    private func finishMount(_ completion: @escaping () -> Void = {}) {
++    private func finishMount(connectionID: UUID, _ completion: @escaping () -> Void = {}) {
+         DispatchQueue.main.async {
+             self.mountingThread = nil
+             self.mountLock.lock()
+             self.mountInProgress = false
+             self.mountLock.unlock()
+-            completion()
++            if TunnelManager.shared.connectionID == connectionID, TunnelManager.shared.isConnected {
++                completion()
++            } else {
++                self.pubMount()
++            }
+         }
+     }
+ }
+```
+
+**File**: `StikDebug/Services/ConnectionDiagnostics.swift` (modified, +29/-3)
+```diff
+@@ -5,7 +5,7 @@ import Network
+ struct ConnectionDiagnosis: Equatable {
+     enum Problem {
+         case pairingFile, invalidAddress, pairingRejected, deviceLocked, developerMode
+-        case developerService, cellular, networkUnavailable, noVPN, vpnUnresponsive, serviceUnreachable, connectionRefused, unknown
++        case developerService, cellular, networkUnavailable, noVPN, vpnUnresponsive, loopbackInterrupted, serviceUnreachable, connectionRefused, unknown
+     }
+ 
+     let problem: Problem
+@@ -23,6 +23,7 @@ struct ConnectionDiagnosis: Equatable {
+         case .networkUnavailable: return String(localized: "Disable Airplane Mode")
+         case .noVPN: return String(localized: "Start the Loopback VPN")
+         case .vpnUnresponsive: return String(localized: "Loopback VPN is unavailable")
++        case .loopbackInterrupted: return String(localized: "Loopback connection interrupted")
+         case .serviceUnreachable: return String(localized: "Device isn’t reachable")
+         case .connectionRefused: return String(localized: "Connection refused")
+         case .unknown: return String(localized: "Couldn’t connect to the device")
+@@ -38,7 +39,7 @@ struct ConnectionDiagnosis: Equatable {
+         case .developerService: return "externaldrive.badge.exclamationmark"
+         case .cellular, .networkUnavailable: return "airplane"
+         case .noVPN, .vpnUnresponsive: return "shield.slash"
+-        case .serviceUnreachable, .connectionRefused: return "antenna.radiowaves.left.and.right.slash"
++        case .loopbackInterrupted, .serviceUnreachable, .connectionRefused: return "antenna.radiowaves.left.and.right.slash"
+         case .unknown: return "exclamationmark.triangle"
+         }
+     }
+@@ -80,6 +81,8 @@ struct ConnectionDiagnosis: Equatable {
+             return String(localized: "Turn on your loopback VPN, then return here.")
+         case .vpnUnresponsive:
+             return String(localized: "Check that your loopback VPN is running, then return here.")
++        case .loopbackInterrupted:
++            return String(localized: "Check that your loopback VPN is still connected.")
+         case .serviceUnreachable:
+             return isLocal
+                 ? String(localized: "The device’s pairing service isn’t reachable. Check Remote Pairing Port in Settings. If it still fails, restart the device and start your loopback VPN again.")
+@@ -122,7 +125,11 @@ enum ConnectionDiagnostics {
+         let reachable = port.map { testService(targetIP: target, port: $0) }
+         let hasVPN = isLocal ? hasActiveTunnel() : nil
+         let loopback = hasVPN == true && reachable != true ? testLoopback(targetIP: target) : nil
+-        return assessment(isLocal: isLocal, cellular: usesCellular, hasVPN: hasVPN, loopback: loopback, reachable: reachable, networkUnavailable: conditions.map { !$0.wifi && !$0.cellular } ?? false)
++        let diagnosis = assessment(isLocal: isLocal, cellular: usesCellular, hasVPN: hasVPN, loopback: loopback, reachable: reachable, networkUnavailable: conditions.map { !$0.wifi && !$0.cellular } ?? false)
++        if isLocal, diagnosis.problem == .unknown, isDeviceSocketFailure(error) {
++            return ConnectionDiagnosis(problem: .loopbackInterrupted, isLocal: true)
++        }
++        return diagnosis
+     }
+ 
+     static func knownProblem(_ error: NSError) -> ConnectionDiagnosis.Problem? {
+@@ -148,6 +155,25 @@ enum ConnectionDiagnostics {
+         return nil
+     }
+ 
++    static func loopbackRetryDelay(for error: NSError, targetIP: String, retries: Int) -> TimeInterval? {
++        guard targetIP == DeviceConnectionContext.defaultTargetIPAddress,
++              error.userInfo["ConnectionStage"] as? String == Stage.tunnel.rawValue else { return nil }
++        if retries == 1, isDeviceSocketFailure(error) { return 1.5 }
++        if retries == 2, isDeviceSocketFailure(error) { return 3 }
++        guard retries == 0 else { return nil }
++        let problem = knownProblem(error)
++        if problem == nil || problem == .connectionRefused ||
++            error.localizedDescription.localizedCaseInsensitiveContains("connection reset by peer") {
++            return 0.6
++        }
++        return nil
++    }
++
++    private static func isDeviceSocketFailure(_ error: NSError) -> Bool {
++        error.userInfo["ConnectionStage"] as? String == Stage.tunnel.rawValue &&
++            error.localizedDescription.localizedCaseInsensitiveContains("connect: device socket io failed")
++    }
++
+     static func assessment(isLocal: Bool, cellular: Bool, hasVPN: Bool?, loopback: Bool?, reachable: Bool?, networkUnavailable: Bool = false) -> ConnectionDiagnosis {
+         let problem: ConnectionDiagnosis.Problem
+         if reachable == true {
+```
+
+**File**: `StikDebug/Services/JITExecution.swift` (added, +109/-0)
+```diff
+@@ -0,0 +1,109 @@
++import Foundation
++
++enum JITExecution {
++    struct Outcome {
++        let work: KeepAliveLiveActivity.Work
++        let error: Error?
++        let activityEnd: Task<Void, Never>?
++    }
++
++    static func run(
++        bundleID: String?,
++        pid: Int? = nil,
++        scriptData: Data? = nil,
++        scriptName: String? = nil,
++        usesBackgroundRuntime: Bool = true,
++        onScriptReady: @escaping (RunJSViewModel) -> Void
++    ) -> Outcome {
++        let keepAlive = DebugKeepAliveLease(usesBackgroundRuntime: usesBackgroundRuntime)
++        defer { keepAlive.invalidate() }
++        let failure: Error?
++        do {
++            let configuration = try waitForDevice()
++            let script = scriptData.map { (data: $0, name: scriptName ?? bundleID ?? "Script") }
++                ?? bundleID.flatMap { ScriptStore.preferredScript(for: $0) }
++            let callback: DebugAppCallback? = if ProcessInfo.processInfo.hasTXM, let script {
++                scriptCallback(data: script.data, name: script.name, resumeBundleID: pid == nil ? nil : bundleID,
++                               keepAlive: keepAlive, onScriptReady: onScriptReady)
++            } else {
++                nil
++            }
++            let logger: LogFunc = { message in
++                if let message { LogManager.shared.addInfoLog(message) }
++            }
++            if let pid {
++                guard let targetPID = Int32(exactly: pid), targetPID > 0 else {
++                    throw NSError(domain: "StikDebug", code: -1, userInfo: [
++                        NSLocalizedDescriptionKey: String(localized: "Enter a valid process ID.")
++                    ])
++                }
++                try JITEnableContext.shared.debugApp(withPID: targetPID, configuration: configuration,
++                                                     logger: logger, jsCallback: callback)
++            } else if let bundleID {
++                try JITEnableContext.shared.debugApp(withBundleID: bundleID, configuration: configuration,
++                                                     logger: logger, jsCallback: callback)
++            } else {
++                throw NSError(domain: "StikDebug", code: -1, userInfo: [
++                    NSLocalizedDescriptionKey: String(localized: "Select an app or enter a valid PID.")
++                ])
++            }
++            failure = nil
++        } catch is CancellationError {
++            failure = NSError(domain: "StikDebug", code: -1, userInfo: [
++                NSLocalizedDescriptionKey: String(localized: "The device connection settings changed. Try again.")
++            ])
++        } catch {
++            LogManager.shared.addErrorLog(error.localizedDescription)
++            failure = error
++        }
++        let (work, activityEnd) = keepAlive.complete(error: failure)
++        return Outcome(work: work, error: failure, activityEnd: activityEnd)
++    }
++
++    private static func scriptCallback(data: Data, name: String, resumeBundleID: String?,
++                                       keepAlive: DebugKeepAliveLease,
++                                       onScriptReady: @escaping (RunJSViewModel) -> Void) -> DebugAppCallback {
++        { pid, debugProxy, remoteServer, semaphore in
++            let model = RunJSViewModel(pid: Int(pid), debugProxy: debugProxy, remoteServer: remoteServer,
++                                       semaphore: semaphore, resumeBundleID: resumeBundleID)
++            var succeeded = false
++            keepAlive.scriptDidStart(model, name: name)
++            defer {
++                keepAlive.scriptDidFinish(succeeded: succeeded, output: model.activityOutput,
++                                           attachUnconfirmed: model.attachUnconfirmed)
++            }
++            DispatchQueue.main.async { onScriptReady(model) }
 +            do {
-+                if let pid {
-+                    guard let targetPID = Int32(exactly: pid), targetPID > 0 else {
-+                        throw NSError(domain: "StikDebug", code: -1, userInfo: [
-+                            NSLocalizedDescriptionKey: String(localized: "Enter a valid process ID.")
-+                        ])
++                succeeded = try model.runScript(data: data, name: name,
++                                               onOutput: KeepAliveLiveActivity.isEnabled ? keepAlive.scriptDidLog : nil)
++            } catch {
++                semaphore.signal()
++                LogManager.shared.addErrorLog("Script error: \(error.localizedDescription)")
++            }
++            return model.didConfirmDetach
++        }
++    }
++
++    private static func waitForDevice() throws -> DeviceConnectionContext.Configuration {
++        let configuration = DispatchQueue.main.sync {
++            let configuration = DeviceConnectionContext.Configuration()
++            startTunnelInBackground(showErrorUI: false)
++            return configuration
++        }
++        let deadline = ContinuousClock.now.advanced(by: .seconds(20))
++        repeat {
++            let state = DispatchQueue.main.sync {
++                let tunnel = TunnelManager.shared
++                return (ready: MountingProgress.shared.coolisMounted && tunnel.connectedConfiguration == configuration,
++                        error: tunnel.lastError)
++            }
++            guard con
+```
+
+**File**: `StikDebug/Services/TunnelManager.swift` (modified, +41/-11)
+```diff
+@@ -13,12 +13,15 @@ final class TunnelManager: ObservableObject {
+     @Published private(set) var hasConnectedThisSession = false
+ 
+     @Published private(set) var isStarting = false
++    @Published private(set) var isRetrying = false
+     @Published private(set) var lastError: NSError?
+     @Published private(set) var lastDiagnosis: ConnectionDiagnosis?
+     @Published private(set) var connectionNotice: String?
+     private var noticeDismissal: DispatchWorkItem?
+     private var restartPending = false
+     private var isRefreshingDiagnosis = false
++    private(set) var connectedConfiguration: DeviceConnectionContext.Configuration?
++    private(set) var connectionID: UUID?
+ 
+     private init() {}
+ 
+@@ -42,21 +45,26 @@ final class TunnelManager: ObservableObject {
+     }
+ 
+     func start(showErrorUI: Bool = true, reconnect: Bool = false) {
++        start(showErrorUI: showErrorUI, reconnect: reconnect, allowsDelayedRetry: true)
++    }
++
++    private func start(showErrorUI: Bool, reconnect: Bool, allowsDelayedRetry: Bool) {
+         guard Thread.isMainThread else {
+             DispatchQueue.main.async {
+-                self.start(showErrorUI: showErrorUI, reconnect: reconnect)
++                self.start(showErrorUI: showErrorUI, reconnect: reconnect, allowsDelayedRetry: allowsDelayedRetry)
+             }
+             return
+         }
+ 
+         guard !isStarting else { return }
+-        let targetIP = DeviceConnectionContext.targetIPAddress
+-        let pairingFileURL = PairingFileStore.prepareURL()
++        let configuration = DeviceConnectionContext.Configuration()
++        let targetIP = configuration.targetIPAddress
++        let pairingFileURL = configuration.pairingFileURL
+         guard FileManager.default.fileExists(atPath: pairingFileURL.path) else {
+             finishMissingPairingFile(targetIP: targetIP, showErrorUI: showErrorUI)
+             return
+         }
+-        guard reconnect || !isConnected else { return }
++        guard reconnect || !isConnected || connectedConfiguration != configuration else { return }
+ 
+         lastError = nil
+         lastDiagnosis = nil
+@@ -68,23 +76,43 @@ final class TunnelManager: ObservableObject {
+             let result: Result<Void, NSError>
+             let diagnosis: ConnectionDiagnosis?
+             let notice: String?
++            let settingsChanged: Bool
+             do {
+-                try JITEnableContext.shared.startTunnel()
++                try JITEnableContext.shared.startTunnel(configuration: configuration)
+                 result = .success(())
+                 diagnosis = nil
++                settingsChanged = false
+                 let conditions = targetIP == DeviceConnectionContext.defaultTargetIPAddress ? ConnectionDiagnostics.networkConditions() : nil
+                 notice = ConnectionDiagnostics.connectedNotice(targetIP: targetIP, conditions: conditions)
+             } catch {
+                 result = .failure(error as NSError)
+-                diagnosis = ConnectionDiagnostics.diagnose(error as NSError, targetIP: targetIP)
++                settingsChanged = error is CancellationError
++                diagnosis = settingsChanged ? nil : ConnectionDiagnostics.diagnose(error as NSError, targetIP: targetIP)
+                 notice = nil
+             }
+ 
+             DispatchQueue.main.async {
+-                if FileManager.default.fileExists(atPath: PairingFileStore.url.path) {
+-                    self.finishStart(result, targetIP: targetIP, diagnosis: diagnosis, notice: notice, showErrorUI: showErrorUI)
++                let current = DeviceConnectionContext.Configuration()
++                if !FileManager.default.fileExists(atPath: current.pairingFileURL.path) {
++                    self.finishMissingPairingFile(targetIP: current.targetIPAddress, showErrorUI: showErrorUI)
++                } else if current != configuration || settingsChanged || self.restartPending {
++                    self.isStarting = false
++                    self.restartPending = false
++                    self.start(showErrorUI: showErrorUI, reconnect: true)
++                } else if allowsDelayedRetry, diagnosis?.problem == .loopbackInterrupted {
++                    self.isRetrying = true
++                    DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
++                        let settingsChanged = DeviceConnectionContext.Configuration() != configuration || self.restartPending
++                        self.restartPending = false
++                        self.isStarting = false
++                        self.start(showErrorUI: showErrorUI, reconnect: true, allowsDelayedRetry: settingsChanged)
 +                    }
-+              
+                 } else {
+-                    self.finishMissingPairingFile(targetIP: targetIP, showErrorUI: showErrorUI)
++                    if case .success = result {
++                        self.connectedConfiguration = configuration
++                        self.connectionID = UUID()
++                    }
++                  
+```
+
+**File**: `StikDebug/Support/DeviceConnectionStatusView.swift` (modified, +13/-1)
+```diff
+@@ -3,14 +3,21 @@ import UIKit
+ 
+ struct DeviceConnectionStatusView: View {
+     @ObservedObject private var tunnel = TunnelManager.shared
++    @ObservedObject private var mounting = MountingProgress.shared
+     @AppStorage(UserDefaults.Keys.hasConnectedThroughLoopbackVPN) private var hasConnectedThroughLoopbackVPN = false
+     @State private var didCopy = false
+     @State private var isShowingLoopbackVPNSetup = false
+     var isReadingApps = false
+     var hasConfirmedApps = true
+     var errorMessage: String?
++    var requiresJIT = false
+ 
+-    private var isWorking: Bool { tunnel.isStarting || isReadingApps }
++    private var isPreparingJIT: Bool {
++        requiresJIT && tunnel.isConnected && !mounting.coolisMounted &&
++            (mounting.mountingThread != nil || !DeveloperDiskImageService.filesAreReady)
++    }
++
++    private var isWorking: Bool { tunnel.isStarting || isReadingApps || isPreparingJIT }
+ 
+     private var errorDetail: String? {
+         tunnel.lastError.map { "Code \($0.code): \($0.localizedDescription)" } ?? errorMessage
+@@ -21,12 +28,17 @@ struct DeviceConnectionStatusView: View {
+     }
+ 
+     private var title: String {
++        if tunnel.isRetrying { return String(localized: "Retrying connection…") }
+         if tunnel.isStarting { return String(localized: "Connecting…") }
+         if let diagnosis { return diagnosis.title }
+         if !tunnel.isConnected { return String(localized: "Device not connected") }
+         if isReadingApps { return String(localized: "Connecting…") }
+         if errorMessage != nil { return String(localized: "Connection error") }
+         if !hasConfirmedApps { return String(localized: "App list unavailable") }
++        if isPreparingJIT { return String(localized: "Preparing Developer Disk Image…") }
++        if requiresJIT {
++            return mounting.coolisMounted ? String(localized: "Ready to enable JIT") : String(localized: "Developer Disk Image not ready")
++        }
+         return String(localized: "Device connected")
+     }
+ 
+```
+
+---
+
+### Incident Patch 3: `bf3b3c60` (2026-12-14)
+**Commit Message**: feat: surface Live Activity instructions when leaving StikDebug
+
+**File**: `KeepAliveWidget/KeepAliveWidget.swift` (modified, +1/-1)
+```diff
+@@ -121,7 +121,7 @@ struct KeepAliveWidget: Widget {
+             Text(detail)
+                 .font(.subheadline)
+                 .foregroundStyle(.secondary)
+-                .lineLimit(context.state.work == .pairingSetup ? 3 : 1)
++                .lineLimit(context.state.work == .pairingSetup || context.state.work == .vpnConnect ? 3 : 1)
+                 .privacySensitive(context.state.work.isDebugging)
+         } else if let detail = context.state.work.detail,
+                   !context.state.work.hasFailed, context.state.work != .scriptStopped {
+```
+
+**File**: `StikDebug/Services/KeepAliveLiveActivity.swift` (modified, +43/-3)
+```diff
+@@ -11,6 +11,9 @@ enum KeepAliveLiveActivity {
+     final class Session: NSObject {
+         fileprivate var content: ActivityContent<KeepAliveActivityAttributes.ContentState>
+         fileprivate var activity: SystemActivity?
++        private var handoffAlertPending = false
++        fileprivate var firstBackgroundAlertPending = false
++        private var isInBackground = false
+         var id: String? { activity?.id }
+ 
+         fileprivate init(content: ActivityContent<KeepAliveActivityAttributes.ContentState>) {
+@@ -19,6 +22,8 @@ enum KeepAliveLiveActivity {
+             let notifications = NotificationCenter.default
+             notifications.addObserver(self, selector: #selector(present(_:)),
+                                       name: UIApplication.willResignActiveNotification, object: nil)
++            notifications.addObserver(self, selector: #selector(didEnterBackground(_:)),
++                                      name: UIApplication.didEnterBackgroundNotification, object: nil)
+             notifications.addObserver(self, selector: #selector(dismiss(_:)),
+                                       name: UIApplication.willEnterForegroundNotification, object: nil)
+             notifications.addObserver(self, selector: #selector(dismiss(_:)),
+@@ -36,11 +41,35 @@ enum KeepAliveLiveActivity {
+         }
+ 
+         @objc private func dismiss(_ notification: Notification) {
++            isInBackground = false
++            handoffAlertPending = false
+             guard let activity else { return }
+             self.activity = nil
+             Task { await activity.end(nil, dismissalPolicy: .immediate) }
+         }
+ 
++        @objc private func didEnterBackground(_ notification: Notification) {
++            isInBackground = true
++            presentHandoffAlertIfReady()
++        }
++
++        fileprivate func requestHandoffAlert() {
++            handoffAlertPending = true
++            presentHandoffAlertIfReady()
++        }
++
++        private func presentHandoffAlertIfReady() {
++            guard handoffAlertPending || firstBackgroundAlertPending, isInBackground, let activity else { return }
++            handoffAlertPending = false
++            firstBackgroundAlertPending = false
++            let content = self.content
++            let work = content.state.work
++            guard let detail = content.state.detail ?? work.detail else { return }
++            let alert = AlertConfiguration(title: "\(work.title)", body: "\(detail)", sound: .default)
++            let timestamp = Date.now
++            Task { await activity.update(content, alertConfiguration: alert, timestamp: timestamp) }
++        }
++
+         fileprivate func finish() -> SystemActivity? {
+             NotificationCenter.default.removeObserver(self)
+             defer { activity = nil }
+@@ -64,12 +93,15 @@ enum KeepAliveLiveActivity {
+     }
+ 
+     @MainActor
+-    static func openVPN(_ url: URL, work: Work, onFailure: @escaping () -> Void) {
++    static func openVPN(_ url: URL, work: Work, detail: String? = nil, onFailure: @escaping () -> Void) {
+         endVPNHandoff()
+-        let session = start(work)
++        let session = start(work, detail: detail)
+         vpnHandoff = session
+         UIApplication.shared.open(url) { accepted in
+-            guard !accepted else { return }
++            if accepted {
++                requestHandoffAlert(session)
++                return
++            }
+             if vpnHandoff === session { endVPNHandoff() }
+             onFailure()
+         }
+@@ -81,6 +113,14 @@ enum KeepAliveLiveActivity {
+         vpnHandoff = nil
+     }
+ 
++    static func requestHandoffAlert(_ session: Session?) {
++        session?.requestHandoffAlert()
++    }
++
++    static func requestFirstBackgroundAlert(_ session: Session?) {
++        session?.firstBackgroundAlertPending = true
++    }
++
+     static func start(_ work: Work, detail: String? = nil, routeProgress: Double? = nil,
+                       routeMetrics: KeepAliveActivityAttributes.RouteMetrics? = nil) -> Session? {
+         guard isEnabled else { return nil }
+```
+
+**File**: `StikDebug/Services/LocationSimulationSession.swift` (modified, +1/-0)
+```diff
+@@ -37,6 +37,7 @@ final class LocationSimulationSession: ObservableObject {
+             BackgroundAudioManager.shared.requestStart()
+             BackgroundLocationManager.shared.requestStart()
+         }
++        KeepAliveLiveActivity.requestFirstBackgroundAlert(activity)
+     }
+ 
+     func startResending(at coordinate: CLLocationCoordinate2D, _ operation: @escaping () -> Void) {
+```
+
+**File**: `StikDebug/Services/OnDevicePairingService.swift` (modified, +4/-0)
+```diff
+@@ -548,6 +548,10 @@ final class OnDevicePairingService: ObservableObject {
+         BackgroundLocationManager.shared.requestStop()
+     }
+ 
++    func didOpenPairingSettings() {
++        KeepAliveLiveActivity.requestHandoffAlert(pairingActivity)
++    }
++
+     private func startPairingActivity() {
+         endBackgroundTask()
+         pairingActivity = KeepAliveLiveActivity.start(
+```
+
+**File**: `StikDebug/Support/DeviceConnectionStatusView.swift` (modified, +10/-2)
+```diff
+@@ -111,8 +111,16 @@ struct DeviceConnectionStatusView: View {
+         }
+         let callbackScheme = KeepAliveLiveActivity.isStandalone ? "stikdebug" : "livecontainer"
+         KeepAliveLiveActivity.openVPN(URL(string: "clashmi://connect")!, work: .vpnConnect) {
+-            KeepAliveLiveActivity.openVPN(URL(string: "localdevvpn://enable?scheme=\(callbackScheme)")!, work: .vpnConnect) {
+-                KeepAliveLiveActivity.openVPN(URL(string: "sing-box://")!, work: .vpnConnect) {
++            KeepAliveLiveActivity.openVPN(
++                URL(string: "localdevvpn://enable?scheme=\(callbackScheme)")!,
++                work: .vpnConnect,
++                detail: String(localized: "Allow the VPN connection if prompted, then return to StikDebug.")
++            ) {
++                KeepAliveLiveActivity.openVPN(
++                    URL(string: "sing-box://")!,
++                    work: .vpnConnect,
++                    detail: String(localized: "Select Loopback and tap the play icon in sing-box MT, then return.")
++                ) {
+                     isShowingLoopbackVPNSetup = true
+                 }
+             }
+```
+
+**File**: `StikDebug/Support/KeepAliveActivityAttributes.swift` (modified, +4/-2)
+```diff
+@@ -56,9 +56,11 @@ struct KeepAliveActivityAttributes: ActivityAttributes {
+             case .appleTVCode:
+                 return String(localized: "Enter the code shown on your Apple TV in StikDebug.")
+             case .vpnSetup:
+-                return String(localized: "Save and select loopback.yaml in Clash Mi. Turn on the VPN, then return to StikDebug.")
++                return String(localized: "Save and select loopback.yaml in Clash Mi. Enable the connection toggle, then return.")
+             case .vpnConnect:
+-                return String(localized: "If the VPN stays disconnected, turn it on, then return to StikDebug.")
++                return String(localized: "If needed, enable the connection toggle in Clash Mi, then return to StikDebug.")
++            case .route:
++                return String(localized: "View route progress and controls in the Live Activity.")
+             case .paired, .jitFailed, .attachFailed, .detachFailed, .scriptFailed, .scriptStopped:
+                 return String(localized: "Return to StikDebug.")
+             case .jitComplete, .scriptFinished:
+```
+
+**File**: `StikDebug/Views/OnDevicePairingView.swift` (modified, +1/-0)
+```diff
+@@ -182,6 +182,7 @@ struct OnDevicePairingView: View {
+             ]
+             for destination in destinations {
+                 if let url = URL(string: destination), await UIApplication.shared.open(url) {
++                    service.didOpenPairingSettings()
+                     return
+                 }
+             }
 ```
 
 #### Recent Merged Pull Requests:
@@ -2589,35 +2553,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use sing-box MT for the loopback VPN
+## X. allow location changes after a route ends
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StikDebug/StikDebug. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `StikDebug/Services/LocationSimulationSession.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StikDebug/StikDebug. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4883789`: use sing-box MT for the loopback VPN. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3ddd8750`: allow location changes after a route ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `StikDebug/Services/LocationSimulationSession.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-- [sing-box MT](https://apps.apple.com/app/sing-box-mt/id6785326793) with the [Loopback profile](https://github.com/CelloSerenity/sing-box-MT-loopback/tree/main)
-   - In StikDebug, open **Settings → Set Up Loopback VPN** to download sing-box MT and import the profile.
-   - In sing-box MT, select **Loopback** and tap **Play**. Allow iOS to add the VPN configuration if prompted, then return to StikDebug.
-3. **Enable JIT for an app**
-- Loopback VPN errors → Check that the **Loopback** profile is selected and running in sing-box MT.
+    private var resendOperation: (() -> Void)?
+        pauseResending()
+        resendOperation = operation
+        pauseResending()
+        resendOperation = nil
+        hasReachedRouteDestination = false
+    func resumeResending() {
+        guard isActive, let resendOperation else { return }
+        resendOperation()
+        repeatLocationUpdate(resendOperation)
+    }
+
+        resendOperation = nil
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-- A loopback VPN such as [LocalDevVPN](https://apps.apple.com/us/app/localdevvpn/id6755608044)
-   - Launch LocalDevVPN and enable the VPN.
-4. **Enable JIT for an app**  
-- "Connection dropped" or loopback errors → Check iOS version compatibility / beta warnings.  
+        resendTimer?.invalidate()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4883789` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3ddd8750` are properly handled with clean fallback behavior.
