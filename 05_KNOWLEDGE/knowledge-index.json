@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T20:30:00.548Z",
+  "last_updated": "2026-12-19T20:42:50.197Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc4a445ffbb2f1bd81273ae1179228cad2da3200bb47370698c1804f84c32c7e",
+      "content_hash": "f8705c7d318acf1856152961fb63f33adc1e641e577b7bc8b42e16819d8d1829",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T20:15:25.405Z"
+      "persisted_at": "2026-12-19T20:42:49.818Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "55e6cd41c69f191ff93ed19aa96b24b8f8e5adc48dc7b74044864ec3d579e080",
+      "content_hash": "78260880af9a77a9830784a0b71f643fa34b4a1d56a0d055379e96aa76d5045a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:15:25.796Z"
+      "persisted_at": "2026-12-19T20:42:50.197Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ebcb959b0b018dc940faacdf046cf739a7b31ff987e1e56460df769df032c26",
+      "content_hash": "81aa7e2d7b88780913a541fb9170a3aec6130c3370a3a84e84ca4597299d660e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:15:22.328Z"
+      "persisted_at": "2026-12-19T20:42:46.629Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -242068,7 +242068,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
       "source_version": "hf-lilylilith-qi_2.1_anyangle",
-      "content_hash": "fb413724251efaa93af37aac8f35cbdff3d164e69acb19bbdf4b577baac1d42f",
+      "content_hash": "0168e79b182b8ce2dc6120a577175a77f6d1f5a5e82b9ea36133641664a12fca",
       "dossier_path": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
       "promoted_rules": [
@@ -242088,7 +242088,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T04:23:58.945Z",
+      "verified_at": "2026-12-19T20:42:32.539Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242105,9 +242105,9 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "repository": "lilylilith/QI_2.1_AnyAngle",
       "source_version": "hf-lilylilith-qi_2.1_anyangle",
-      "content_hash": "5c43fd6817a291fec12799791cf018a562ecf32bc3a67280180032708c6c8db8",
+      "content_hash": "7a323b371ee3d25935c888f38f1160dd749bc469fafe38aa220f01e32415308b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T04:23:59.765Z"
+      "persisted_at": "2026-12-19T20:42:33.720Z"
     },
     "learn-github-biomejs-biome": {
       "learning_id": "learn-github-biomejs-biome",
@@ -311696,9 +311696,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d92f6da0e99336100b240a79effe0cb55969fd0956313f85d98f95fb60e770a",
+      "content_hash": "967cc4b8630d318f6db8b18a349a13f1dc48a84af824fc958d6a4a342ca2ebb8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T20:15:21.914Z"
+      "persisted_at": "2026-12-19T20:42:46.194Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -317273,9 +317273,9 @@
       "title": "Research & Knowledge Intelligence: hf-lilylilith-qi_2.1_anyangle-learnings Core Invariants",
       "repository": "hf-lilylilith-qi_2.1_anyangle-learnings",
       "source_version": "HEAD",
-      "content_hash": "3835036759fa1eae20d55c8a1fafd4a04bfa8330537568aaff7e9a42037a71f2",
+      "content_hash": "0311e1f2a671a30ccb14550cc040e83fe13b66fcbc5ec2ba26c05aecd5a8bf39",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T04:24:21.809Z"
+      "persisted_at": "2026-12-19T20:42:44.575Z"
     },
     "rule-9332": {
       "learning_id": "rule-9332",
@@ -414242,9 +414242,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef316e4aedd316ab673ade115efe9a81fe12b949aa17804c2d83b0003af65efd",
+      "content_hash": "902062860329a56638c10fd3f14e0a2d4e546cc5fdc79547d3496f76ed3708f2",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T20:15:25.055Z"
+      "persisted_at": "2026-12-19T20:42:49.347Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -517893,13 +517893,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WL9O-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VTYL-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a6ef84cfb68d6788f87632429ac1f3356f314c2a35d3f1b0cbf781b90d634bf",
+      "content_hash": "a646f43036847c6a0a3f1e23a44e3f1bc729c6debcd8e2982b31a3874fb98dcf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T20:15:21.517Z"
+      "persisted_at": "2026-12-19T20:42:45.742Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -534553,13 +534553,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WNLQ-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VWCH-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d702c3f4373f5f392f1f7aff9cba9a016cc60cf16313e346f4f4e5a97ba0fc6",
+      "content_hash": "1d0b50e8ff6295dd44a12234bc61dbcc43713c35ea1f14ed5955c870c230a20e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T20:15:24.543Z"
+      "persisted_at": "2026-12-19T20:42:48.834Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",

@@ -20465,3 +20465,4 @@ Every entry in this ledger must capture:
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `95dc1215` | Multi-dimensional audit evidence | 2026-12-19T20:29:32.013Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `4ee94f32` | Multi-dimensional audit evidence | 2026-12-19T20:29:40.376Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `b52ab61c` | Multi-dimensional audit evidence | 2026-12-19T20:29:47.092Z |
+| `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-19T20:42:33.244Z |

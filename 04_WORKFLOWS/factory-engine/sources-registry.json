@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T20:29:51.388Z",
-    "lastVerified": "2026-12-19T20:29:51.388Z",
+    "lastChecked": "2026-12-19T20:42:43.845Z",
+    "lastVerified": "2026-12-19T20:42:43.845Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T19:48:47.182Z",
+    "lastChecked": "2026-12-19T20:42:43.833Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T19:48:47.182Z"
+    "lastVerified": "2026-12-19T20:42:43.833Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -692,9 +692,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-19T12:51:30.043Z",
+    "lastChecked": "2026-12-19T20:42:38.858Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-19T12:51:30.043Z"
+    "lastVerified": "2026-12-19T20:42:38.858Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -1907,12 +1907,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "unhappychoice-gitlogue": {
-    "name": "unhappychoice/gitlogue",
+    "name": "gitlogue",
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T03:22:32.017Z",
-    "lastVerified": "2026-12-18T03:22:32.017Z",
+    "lastChecked": "2026-12-19T20:42:28.839Z",
+    "lastVerified": "2026-12-19T20:42:28.839Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-unhappychoice-gitlogue",
@@ -1921,7 +1921,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8901f30a"
   },
   "hf-apple-lensvlm-9b": {
     "name": "apple/LensVLM-9B",
@@ -3142,8 +3143,8 @@
     "officialUrl": "https://github.com/xerj-org/xerj",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T13:39:40.542Z",
-    "lastVerified": "2026-12-18T13:39:40.542Z",
+    "lastChecked": "2026-12-19T20:42:41.333Z",
+    "lastVerified": "2026-12-19T20:42:41.333Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xerj-org-xerj",
@@ -6578,12 +6579,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "juicedata-juicefs": {
-    "name": "juicedata/juicefs",
+    "name": "juicefs",
     "officialUrl": "https://github.com/juicedata/juicefs",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T16:47:30.642Z",
-    "lastVerified": "2026-12-18T16:47:30.642Z",
+    "lastChecked": "2026-12-19T20:42:36.601Z",
+    "lastVerified": "2026-12-19T20:42:36.601Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-juicedata-juicefs",
@@ -6592,7 +6593,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "787c8c52"
   },
   "startrail-org-leann": {
     "name": "LEANN",
@@ -6894,12 +6896,12 @@
     "officialUrl": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T04:23:58.345Z",
-    "lastVerified": "2026-12-14T04:23:58.345Z",
+    "lastChecked": "2026-12-19T20:42:31.910Z",
+    "lastVerified": "2026-12-19T20:42:31.910Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
-    "contentHash": "fb413724251efaa93af37aac8f35cbdff3d164e69acb19bbdf4b577baac1d42f",
+    "contentHash": "0168e79b182b8ce2dc6120a577175a77f6d1f5a5e82b9ea36133641664a12fca",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -13070,9 +13072,9 @@
   "mengangs-ipadn": {
     "name": "ipadn",
     "officialUrl": "https://github.com/mengangs/ipadn",
-    "lastChecked": "2026-12-16T09:34:37.974Z",
+    "lastChecked": "2026-12-19T20:42:34.041Z",
     "revisionIdentifier": "40aa8ddc",
-    "lastVerified": "2026-12-16T09:34:37.974Z"
+    "lastVerified": "2026-12-19T20:42:34.041Z"
   },
   "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf": {
     "name": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",

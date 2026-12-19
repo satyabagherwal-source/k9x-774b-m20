@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T20:30:00.169Z",
+  "last_updated": "2026-12-19T20:42:49.347Z",
   "total_records": 4489,
   "domains": {
     "A": {
@@ -18495,8 +18495,8 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-research-knowledge-intelligence-lilylilith-qi_2-1_.md",
       "repository": "lilylilith/QI_2.1_AnyAngle",
-      "content_hash": "5c43fd6817a291fec12799791cf018a562ecf32bc3a67280180032708c6c8db8",
-      "created_at": "2026-12-14T04:23:59.765Z"
+      "content_hash": "7a323b371ee3d25935c888f38f1160dd749bc469fafe38aa220f01e32415308b",
+      "created_at": "2026-12-19T20:42:33.720Z"
     },
     "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants",
@@ -33585,8 +33585,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "7d92f6da0e99336100b240a79effe0cb55969fd0956313f85d98f95fb60e770a",
-      "created_at": "2026-12-19T20:15:21.914Z"
+      "content_hash": "967cc4b8630d318f6db8b18a349a13f1dc48a84af824fc958d6a4a342ca2ebb8",
+      "created_at": "2026-12-19T20:42:46.194Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -35160,8 +35160,8 @@
       "title": "Research & Knowledge Intelligence: hf-lilylilith-qi_2.1_anyangle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-learnings-research-knowledge-intelligence-hf-lilyl.md",
       "repository": "hf-lilylilith-qi_2.1_anyangle-learnings",
-      "content_hash": "3835036759fa1eae20d55c8a1fafd4a04bfa8330537568aaff7e9a42037a71f2",
-      "created_at": "2026-12-14T04:24:21.809Z"
+      "content_hash": "0311e1f2a671a30ccb14550cc040e83fe13b66fcbc5ec2ba26c05aecd5a8bf39",
+      "created_at": "2026-12-19T20:42:44.575Z"
     },
     "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants",
@@ -55278,8 +55278,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ef316e4aedd316ab673ade115efe9a81fe12b949aa17804c2d83b0003af65efd",
-      "created_at": "2026-12-19T20:15:25.055Z"
+      "content_hash": "902062860329a56638c10fd3f14e0a2d4e546cc5fdc79547d3496f76ed3708f2",
+      "created_at": "2026-12-19T20:42:49.347Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-HJBK",
-    "timestamp": "2026-12-17T23:44:15.632Z",
-    "repository": "KRAFTON/Raon-1-mini",
-    "learningId": "learn-huggingface-krafton-raon-1-mini",
-    "contentHash": "e11e7ec2164548b3205f3f726b9aabe480923ff508ee07c325520f0310df9cc7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-HKTZ",
     "timestamp": "2026-12-17T23:44:17.591Z",
     "repository": "Automattic/harper",
@@ -7492,6 +7477,21 @@
     "contentHash": "786432cb8c3996b8bbea3e3715f5c1f652a1075d9ca851958f6fc5ede376d7a7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-VKBB",
+    "timestamp": "2026-12-19T20:42:33.239Z",
+    "repository": "lilylilith/QI_2.1_AnyAngle",
+    "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
+    "contentHash": "0168e79b182b8ce2dc6120a577175a77f6d1f5a5e82b9ea36133641664a12fca",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
