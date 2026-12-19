@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-OVNV",
-    "timestamp": "2026-12-17T18:14:02.827Z",
-    "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-    "learningId": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview",
-    "contentHash": "cddfed278c1fbab2ebc3c8cc6d519af25d814926f9b8ba7963f3a48879ca9244",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-OXLB",
-    "timestamp": "2026-12-17T18:14:05.327Z",
-    "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
-    "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
-    "contentHash": "7ddcf4261a5fc381f24ea831a3ffc6a4b94bc3547bc103126330ba79f41e95d8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-P6NH",
     "timestamp": "2026-12-17T18:14:17.069Z",
     "repository": "projectcontour/contour",
@@ -7492,6 +7462,36 @@
     "contentHash": "cbe3693140732340c97f34a5c8e45a2212ae40bdbc7a8f1e9cc13a8067b914c3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-YV2N",
+    "timestamp": "2026-12-19T13:17:13.295Z",
+    "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
+    "contentHash": "fdbf551e009281b4449bec0567b9b08aa64fe8abbb245507c290a55adfbd043c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-Z7ND",
+    "timestamp": "2026-12-19T13:17:29.593Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "353fa4cc647c325025b2aaf4821883e06b50b9a66748a78fe8d98744e440817f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

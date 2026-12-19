@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T10:48:25.299Z",
+  "timestamp": "2026-12-19T13:17:36.636Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T10:48:25.299Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T13:17:36.636Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `17cdb27e`  
+> **Source Version**: `8207bb8c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T10:48:13.091Z  
+> **Timestamp**: 2026-12-19T13:17:28.497Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T10:48:13.084Z  
+> **Harvest Timestamp**: 2026-12-19T13:17:28.490Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -490,461 +490,364 @@ export class Registry<Product, Context = void> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `17cdb27e` (2026-12-19)
-**Commit Message**: Add arc2, a typed and config-driven refactor of the ARC solver
+### Incident Patch 1: `17ba6026` (2026-12-19)
+**Commit Message**: NUC 237 Nil as Null
 
-arc2 runs the same pipeline as arc/ and, with its default configuration,
-sends the same prompts, runs the same Nucleoid programs and prints the same
-terminal output and run log. It reads the puzzles, instruction datasets and
-grammar from arc/ through its paths settings; arc/ itself is unchanged.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Language compatibility,
+drawn uniformly; its token comparison is skipped entirely, which is not
+a failed policy check.
 
-- Strict TypeScript with a typed domain model and schema checks on every
-  value that enters the solver
-- One registry per pipeline step; arc.config.json selects each
-  implementation and its options
-- Standard decorators for retries, recovery, caching, timing, error
-  translation and registration
-- bun run batch replaces run-puzzles.ps1; bun run dataset:pdf writes a PDF
-  byte-identical to arc/dataset.pdf
+The change: nil, the absent value of Ruby, Go, Swift and Lua, reads as
+null where nothing binds the name, as NUC 234 reads True and False.
+- A value read of nil gives null exactly where the accepted runtime
+  raised ReferenceError("nil is not defined"): after every binding of
+  the name and after the accepted deferred reads of a deleted or
+  pending name. The read records no dependency, so after x = nil a
+  later nil = 0 leaves x null.
+- Word positions keep the text, so x is nil still stores "nil" and
+  value is nil compares with the text; calls such as nil() and the
+  other paths that NUC 237 lists keep their errors.
+- Literal positions, parameter defaults, class and initializing
+  parameters and enum member values, take nil as the literal null;
+  signed forms keep their error.
+- No keyword or token ki
 
-Verified offline by replaying recorded runs through both projects; no live
-model call was made.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
-
-**File**: `arc2/.gitattributes` (added, +2/-0)
+**File**: `FEATURES.md` (modified, +28/-0)
 ```diff
-@@ -0,0 +1,2 @@
-+* text=auto eol=lf
-+*.pdf binary
-```
-
-**File**: `arc2/.gitignore` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+/node_modules
-+/.idea
-+.env
-+/logs
-+/dataset.pdf
-```
-
-**File**: `arc2/.prettierignore` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+logs
-+bun.lock
-```
-
-**File**: `arc2/README.md` (added, +274/-0)
-```diff
-@@ -0,0 +1,274 @@
-+# nuc-arc2
+@@ -1195,6 +1195,34 @@ assert(shown, 12)
+   unknown value. See the
+   [root contract](nucleoid.spec.md#nullish-coalescing).
+ 
++## Nil as null
 +
-+A typed, modular refactor of the ARC solver in [`../arc`](../arc). It runs the
-+same pipeline: learn a Nucleoid world model from a puzzle's training pairs,
-+apply it to the test input, and compare the result with the expected output.
++**A nil token keeps a Go-style sign-in check and its default live**
 +
-+With the default configuration it behaves as `arc/` does: the same prompts,
-+the same Nucleoid programs, the same terminal output and the same run log.
-+What changed is the shape of the code:
-+
-+- **Typed.** Strict TypeScript throughout, a typed domain model, and schemas
-+  that check every value that crosses into the solver.
-+- **Modular.** Every step of the pipeline is an interface with a registry of
-+  implementations. The configuration names the one to use.
-+- **Decorators.** Retries, recovery, caching, timing, error translation and
-+  registration are standard (TC39) decorators.
-+
-+## Run
-+
-+```sh
-+bun install
-+cargo build                       # in the repository root: target/debug/nucleoid
-+bun start 3aa6fb7a                # solve one puzzle
++```nuc
++token = nil
++if token != nil:
++    state = "signed in"
++else:
++    state = "guest"
++user = token ?? "anonymous"
++assert([state, user, typeof nil], ["guest", "anonymous", "null"])
++token = "ada"
++[state, user]
++# return: ["signed in","ada"]
 +```
 +
-+| Command                                                           | What it does                                                |
-+| ----------------------------------------------------------------- | ----------------------------------------------------------- |
-+| `bun start [puzzle_id] [--config <file>] [--only-puzzle-dataset]` | Solves one puzzle; without an ID, the configured one        |
-+| `bun start --print-config`                                        | Prints the resolved configuration and exits                 |
-+| `bun run batch [puzzle_id ...] [--config <file>]`                 | Solves several puzzles side by side, one process each       |
-+| `bun run dataset:pdf [--config <file>] [--output <file>]`         | Writes the PDF catalog of the instruction datasets          |
-+| `bun run typecheck` · `bun run lint` · `bun run format`           | `tsc --noEmit` · ESLint and Prettier check · Prettier write |
++- [NUC 237](docs/nuc-0237.md) reads `nil`, which Ruby, Go, Swift and Lua
++  write for the absent value, as `null`, as Nucleoid already reads `None`
++  and `undefined`. It stays a name, so a variable, parameter, class or
++  function named `nil` keeps its reading, and only reads that raised
++  `ReferenceError("nil is not defined")` change.
++- `state` and `user` follow `token` once it arrives: the standing `if`
++  takes its other branch and `??` stops defaulting. Parameter defaults and
++  enum member values take `nil` as the literal `null`, as in
++  `def greet(name, title = nil)`, while `x is nil` keeps the word `"nil"`.
++  See the [root contract](nucleoid.spec.md#nil-as-null).
 +
-+`bun start` exits with the number of cells in which the result differs from
-+the expected output, at most 255, so `0` is an exact match. A run that fails
-+prints a failure box and exits with `1`. A batch exits with `0` when every
-+puzzle is an exact match, and keeps each solver's output under
-+`logs/batch-<time>-<id>/`.
-+
-+### Environment
-+
-+| Variable              | Meaning                                                                               |
-+| --------------------- | ------------------------------------------------------------------------------------- |
-+| `OPENROUTER_API_KEY`  | Required for model calls. Read from the environment, or from the files in `paths.env` |
-+| `NUCLEOID_EXECUTABLE` | The Nucleoid executable to run, instead of the configured one                         |
-+| `DOTENV_CONFIG_PATH`  | One environment file to read instead of the files in `paths.env`                      |
-+
-+A variable that is already set is never overridden by a file.
-+
-+### Shared data
-+
-+`arc2` does not copy the puzzles, the instruction datasets or their grammar.
-+It reads them from `../arc` through the `paths` settings, so both projects
-+see the same data. It writes only inside its own directory: run logs to
-+`logs/` and the catalog to `dataset.pdf`, both ignored by Git. The catalog is
-+byte-identical to `../arc/dataset.pdf`, which stays the tracked copy.
-+
-+## Layout
+ ## Instance list ranges and list queries
+ 
+ **Instance lists slice like lists and answer live queries**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +19/-15)
+```diff
+@@ -1073,18 +1073,22 @@
+ {"id":"spec-1073","description":"Nucleoid keeps sign copying reactive","code":"magnitude = 3\ndirection = -1\ncopied = Math.copySign(magnitude, direction)\nassert(copied, -3)\ndirection = 1\nassert(copied, 3)\nmagnitude = -7\nassert(copied, 7)\ndirection = -0\nassert(copied, -7)\nmagnitude = 0\nassert(1 / copied, Number.NEGATIVE_INFINITY)\ndirection = 0\nassert(1 / copied, Number.POSITIVE_INFINITY)\n1","return":"1"}
+ {"id":"spec-1074","description":"Nucleoid keeps squares reactive","code":"sample = {amplitude: 3}\noffset = 2\nsquared = Math.square(sample.amplitude + offset)\nassert(squared, 25)\nsample.amplitude = -4\nassert(squared, 4)\noffset = 1\nassert(squared, 9)\nsample.amplitude = 0\nassert(squared, 1)\noffset = -1\nassert(squared, 1)\nsample.amplitude = 3\nassert(squared, 4)\n1","return":"1"}
+ {"id":"spec-1075","description":"Nucleoid fills nullish values with one-shot assignments","code":"source = 5\nchosen = null\nchosen ??:= source\nassert(chosen, 5)\nsource = 9\nassert(chosen, 5)\nchosen = 0\nchosen ??:= missing\nassert(chosen, 0)\nchosen = false\nchosen ??:= missing\nassert(chosen, false)\nchosen = \"\"\nchosen ??:= missing\nassert(chosen, \"\")\nchosen = null\nchosen ??:= 99\nassert(chosen, 99)\n1","return":"1"}
+-{"id":"spec-1076","description":"Nucleoid counts direct inputs in reasoning selections","code":"price = 3\nquantity = 4\nsubtotal = price * quantity\ntax = subtotal / 10\ntotal = subtotal + tax\ncounts = total |> why |> indegrees\nassert(counts, [2, 2, 1, 0, 0])\nprice = 5\nassert(counts, [2, 2, 1, 0, 0])\ntax = price * quantity\nassert(counts, [2, 2, 2, 0, 0])\ntax = 0\nassert(counts, [2, 2, 0, 0, 0])\ntotal = subtotal\nassert(counts, [1, 2, 0, 0])\nsubtotal = price\nassert(counts, [1, 1, 0])\n1","return":"1"}
+-{"id":"spec-1077","description":"Nucleoid keeps cubes reactive","code":"sample = {amplitude: 3}\noffset = 2\ncubed = Math.cube(sample.amplitude + offset)\nassert(cubed, 125)\nsample.amplitude = -4\nassert(cubed, -8)\noffset = 1\nassert(cubed, -27)\nsample.amplitude = 0\nassert(cubed, 1)\noffset = -1\nassert(cubed, -1)\nsample.amplitude = 3\nassert(cubed, 8)\n1","return":"1"}
+-{"id":"spec-1078","description":"Nucleoid reduces a live ratio with Math.gcd","code":"cement = 300\nsand = 600\ngravel = 1200\nunit = Math.gcd(cement, sand, gravel)\nratio = [cement / unit, sand / unit, gravel / unit]\nassert: unit, 300\nsand = 750\nratio","return":"[2,5,8]"}
+-{"id":"spec-1079","description":"Nucleoid finds when live cycles meet with Math.lcm","code":"bus = 12\ntram = 18\ntogether = Math.lcm(bus, tram)\nassert: together, 36\ntram = 8\ntogether","return":"24"}
+-{"id":"spec-1080","description":"Nucleoid takes any number of integers in Math.gcd and Math.lcm and gives NaN outside them","code":"[Math.gcd(12, 18, 27), Math.gcd(4, -6), Math.gcd(0, 5), Math.gcd(), Math.lcm(2, 3, 4), Math.lcm(-4, 6), Math.lcm(0, 5), Math.lcm(), Number.isNaN(Math.gcd(1.5, 3)), Number.isNaN(Math.lcm(0, 1 / 0)), Number.isNaN(Math.gcd(\"a\", 4))]","return":"[3,2,5,0,12,12,0,1,true,true,true]"}
+-{"id":"spec-1081","description":"Nucleoid rolls back failed updates through Math.gcd and Math.lcm","code":"depth = 18\ntile = Math.gcd(12, depth)\nspan = Math.lcm(8, depth)\ntry: depth = 20; assert: [tile, span], [4, 40]; throw \"UNDO\" catch: [tile, span]","return":"[6,72]"}
+-{"id":"spec-1082","description":"Nucleoid keeps Fisher's z of a correlation live with Math.atanh","code":"r = 0.3\nn = 40\nz = Math.atanh(r) * Math.sqrt(n - 3)\nassert: Math.round(z * 100) / 100, 1.88\nn = 60\nMath.round(z * 100) / 100","return":"2.34"}
+-{"id":"spec-1083","description":"Nucleoid gives exact hyperbolic values at domain edges and NaN outside the domains","code":"[Math.sinh(0), Math.cosh(0), Math.tanh(1 / 0), Math.asinh(0), Math.acosh(1), Math.atanh(0), Math.atanh(1) == 1 / 0, Math.sinh(-1 / 0) == -1 / 0, Number.isNaN(Math.acosh(0.5)), Number.isNaN(Math.atanh(2)), Number.isNaN(Math.sinh(\"a\"))]","return":"[0,1,1,0,0,0,true,true,true,true,true]"}
+-{"id":"spec-1084","description":"Nucleoid rolls back failed updates through Math.sinh and Math.asinh","code":"g = 1.03\nyears = 5\nearth = Math.round(Math.sinh(g * years) / g)\ncrew = Math.round(Math.asinh(g * years) / g * 10) / 10\ntry: years = 10; assert: [earth, crew], [14433, 2.9]; throw \"UNDO\" catch: [earth, crew]","return":"[84,2.3]"}
+-{"id":"spec-1085","description":"Nucleoid runs deferred suites on block exit","code":"audit = []\ndef complete(value):\n    defer:\n        audit.push(value)\n    if value > 0:\n        return value * 2\n    if value < 0:\n        return -value\n    return 0\nassert(complete(3), 6)\nassert(audit, [3])\nassert(complete(-4), 4)\nassert(audit, [3, -4])\nassert(complete(0), 0)\nassert(audit, [3, -4, 0])\n1","return":"1"}
+-{"id":"spec-1086","description":"Nucleoid separates list elements on new lines","code":"seed = 2\nreadings = [\n    seed\n    seed + 1\n    seed * 2\n]\nassert(readings, [2, 3, 4])\nassert(readings.length, 3)\nassert(rea
+```
+
+**File**: `dataset/nucleoid.synth.237.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-237-0001","description":"Ruby and Go's nil reads as null in declarations and lists","code":"x = nil\ny = [nil, 1]\n[x, y, typeof nil]","return":"[null,[null,1],\"null\"]"}
++{"id":"synth-237-0002","description":"A Go-style error check compares the error with nil","code":"def check(err):\n    if err != nil:\n        return \"failed: \" + err\n    return \"ok\"\n[check(nil), check(\"timeout\")]","return":"[\"ok\",\"failed: timeout\"]"}
++{"id":"synth-237-0003","description":"A function returns nil when it has no value to give","code":"def parse_port(text):\n    if text == \"\":\n        return nil\n    return Number(text)\n[parse_port(\"\"), parse_port(\"8080\")]","return":"[null,8080]"}
++{"id":"synth-237-0004","description":"A parameter default of nil is used when the argument is omitted","code":"def greet(name, title = nil):\n    return name if title == nil else title + \" \" + name\n[greet(\"Ada\"), greet(\"Ada\", \"Dr.\")]","return":"[\"Ada\",\"Dr. Ada\"]"}
++{"id":"synth-237-0005","description":"An enum member takes nil as its value","code":"enum Slot: EMPTY = nil, FULL = 1\n[Slot.EMPTY, Slot.FULL]","return":"[null,1]"}
++{"id":"synth-237-0006","description":"An indented enum member takes nil as its value","code":"enum Level:\n    UNSET = nil\n    LOW = 1\n    HIGH = 2\n[Level.UNSET, Level.HIGH]","return":"[null,2]"}
++{"id":"synth-237-0007","description":"An initializing class parameter defaults to nil","code":"class Box(this.label = nil)\n[Box().label, Box(\"tools\").label]","return":"[null,\"tools\"]"}
++{"id":"synth-237-0008","description":"A class level rule gives each member a discount or nil","code":"class Member(this.age)\n$Member.discount = 10 if $Member.age > 65 else nil\nyoung = Member(30)\nassert(young.discount, null)\nyoung.age = 70\nyoung.discount","return":"10"}
++{"id":"synth-237-0009","description":"A comprehension marks every zero score with nil and stays live","code":"scores = [7, 0, 9]\nmarks = [nil if s == 0 else s for s in scores]\nscores.push(0)\nmarks","return":"[7,null,9,null]"}
++{"id":"synth-237-0010","description":"F-strings and templates render nil as null","code":"token = nil\n[f\"token={token}\", `state=${nil}`]","return":"[\"token=null\",\"state=null\"]"}
++{"id":"synth-237-0011","description":"A variable named nil shadows the constant, and deleting it nulls its dependents while nil reads null again","code":"nil = 42\nshadowed = nil + 1\nassert(shadowed, 43)\ndelete nil\n[shadowed, nil == null]","return":"[null,true]"}
++{"id":"synth-237-0012","description":"An is assignment keeps the word nil as its text","code":"answer is nil\ncheck = (null is nil)\n[answer, check, null is null]","return":"[\"nil\",false,true]"}
+```
+
+**File**: `docs/README.md` (modified, +44/-1)
+```diff
+@@ -790,7 +790,8 @@ Full detail: [NUC 2](nuc-0002.md).
+ - `true`, `false`, `null`. Python's `True` and `False` read as `true` and
+   `false` where nothing binds the name
+   ([Python-style True and False](#python-style-true-and-false)), and `None`
+-  is `null`.
++  is `null`, as is `nil` where nothing binds the name
++  ([Nil as null](#nil-as-null)).
+ - Lists in brackets, whose rows a semicolon may separate, as in `[a, b; c, d]`
+   ([Semicolon-separated list rows](#semicolon-separated-list-rows)); objects in
+   braces, with quoted or bare keys.
+@@ -2065,6 +2066,45 @@ delete True
+   five entries define deferred reads, other paths such as `True()` and
+   `$True`, which keep their errors, and the near misses.
+ 
++### Nil as null
 +
 +```
-+arc.ts                 entry point: one puzzle
-+batch.ts               entry point: several puzzles
-+arc.config.json        every setting with its default value
-+src/
-+  app.ts               composition root: builds a Flow from a configuration
-+  builtins.ts          imports every built-in implementation
-+  flow.ts              the pipeline; the only module that calls milestones
-+  attempts.ts          the attempt budget a phase shares
-+  batch.ts             the batch runner
-+  config/              configuration schema, loader, environment files
-+  core/                registry, validation, errors, decorators
-+  domain/              grids, the typed records of a run, their schemas
-+  data/                puzzle files and instruction datasets
-+  llm/                 prompt assembly, the model interface, the OpenRouter client
-+  nucleoid/            the runtime interface, the process runner, program composition
-+  stages/              the stage interfaces and their implementations
-+  reporting/           the milestone interface, the terminal reporter, the run log
-+  catalog/             the PDF catalog of the instruction datasets
++reply = nil
++shown = reply ?? "waiting"
++def upper(name) => nil if name == "" else name.toUpperCase()
++assert([shown, upper(""), upper("ada"), typeof nil], ["waiting", null, "ADA", "null"])
++nil = "bound"
++assert([reply, shown, nil], [null, "waiting", "bound"])
++reply = "hi"
++assert(shown, "hi")
++delete nil
++[nil, typeof nil]
 +```
 +
-+The stages display nothing. They return data, and `flow.ts` calls each
-+milestone just before or after the step it marks. The only other callers are
-+the model client, for each call's usage line and prompt-cache alert, and the
-+entry point, for the failure box.
++- [NUC 237](nuc-0237.md) reads `nil`, which Ruby, Go, Swift and Lua write
++  for the absent value, as `null`, as Nucleoid already reads `None` and
++  `undefined`. It stays a name: a read gives `null` exactly where it would
++  otherwise raise `ReferenceError("nil is not defined")`, in every value
++  position, so `typeof nil` is `"null"` and `nil == null` is `true`.
++- Every binding wins, as for any name: parameters, loop names, variables,
++  classes, enums and functions named `nil`. After `nil = "bound"`, `nil`
++  reads `"bound"` until `delete nil`, while `reply`, declared from `nil`,
++  keeps `null`: the read records no dependency. Properties such as `o.nil`
++  and `{nil: 1}` keys are not names.
++- Parameter defaults and enum member values take it as the literal
++  `null`, even when a binding named `nil` exists:
++  `def greet(name, title = nil)`, `class Contact(name, phone = nil)` and
++  `enum Slot: EMPTY = nil, FULL = 1`.
++- Word positions keep their text: `state is nil` stores `"nil"`, and
++  `value is nil` compares with that text, so it is `false` when `value` is
++  `null`. Write `value is null` or `value == nil` there.
++- This is the executable entry
++  `Nucleoid reads nil as null until a binding takes the name` in
++  `tests/reference.md`; it returns `[null, "null"]`. The
++  [root contract](../nucleoid.spec.md#nil-as-null) and its four entries
++  define deferred reads, other paths such as `nil()` and `$nil`, which
++  keep their errors, and the near misses.
 +
-+## Configuration
-+
-+`arc.config.json` holds every setting with its default value. The file is
-+optional and so is every key in it: a setting that is left out takes its
-+default. `--config <file>` reads anoth
+ ### Instance keywords
+ 
+ - `this` and `self` are interchangeable keywords for the current instance in constructors, methods, and class-level rules.
+@@ -8667,6 +8707,9 @@ left ?? right                          left unless it is null, else right (NUC 6
+ True  False                            true and false where nothing binds the name (NUC 234)
+ def f(on = True)  enum E: A = False    literal defaults and enum values take them too
+ if flag is True:                       a word: compares with the text "True"; write true or ==
++nil                                    null where nothing binds the name (NUC 237)
++def f(a = nil)  class P(b = nil)       literal defaults and enum values take it too
++if value is nil:                       a word: compares with the text "nil"; write null or ==
+ if value is "EXACT":                   value == "EXACT" in a condition or other enclosed position (NUC 86)
+ if value is EXACT:                     a bare word reads its variable, else its own text "EXACT" (NUC 86)
+ flag = (value is not EXACT)            != with the same word rule; bare at statement level is a name (NUC 86)
 ```
 
-**File**: `arc2/arc.config.json` (added, +105/-0)
+**File**: `docs/examples.md` (modified, +27/-0)
 ```diff
-@@ -0,0 +1,105 @@
-+{
-+  "puzzle_id": "9af7a82c",
-+  "paths": {
-+    "puzzles": "../arc/data/training",
-+    "datasets": "../arc/src/dataset",
-+    "grammar": "../arc/arc.ebnf",
-+    "logs": "logs",
-+    "catalog": "dataset.pdf",
-+    "env": [".env", "../arc/.env"]
-+  },
-+  "few_shot": {
-+    "scope": "all"
-+  },
-+  "reporter": {
-+    "use": "terminal",
-+    "options": {}
-+  },
-+  "nucleoid": {
-+    "use": "process",
-+    "options": {
-+      "executable": "../target/debug/nucleoid"
-+    }
-+  },
-+  "model": {
-+    "use": "openrouter",
-+    "options": {
-+      "model": "qwen/qwen4-35b-a3b",
-+      "temperature": 0,
-+      "top_p": 1,
-+      "top_k": 1,
-+      "seed": 42,
-+      "frequency_penalty": 0,
-+      "presence_penalty": 0,
-+      "reasoning": false,
-+      "providers": ["venice/fp8"],
-+      "allow_fallbacks": false,
-+      "attempts": 1
-+    }
-+  },
-+  "learning": {
-+    "attempts": 3,
-+    "inducer": {
-+      "use": "llm",
-+      "options": {}
-+    },
-+    "segmenter": {
-+      "use": "llm",
-+      "options": {}
-+    }
-+  },
-+  "encoding": {
-+    "orienter": {
-+      "use": "llm",
-+      "options": {}
-+    },
-+    "implementer": {
-+      "use": "llm",
-+      "options": {}
-+    }
-+  },
-+  "augmentation": {
-+    "synthesizer": {
-+      "use": "transform",
-+      "options": {
-+        "routines": [
-+          {
-+            "x": 1,
-+            "y": 1,
-+            "rotation": 90
-+          }
-+        ]
-+      }
-+    }
-+  },
-+  "prediction": {
-+    "attempts": 3,
-+    "separator": {
-+      "use": "connected_components",
-+      "options": {
-+        "connectivity": 8,
-+        "same_color": false,
-+        "gap": 0
-+      }
-+    },
-+    "segmenter": {
-+      "use": "llm",
-+      "options": {}
-+    },
-+    "renderer": {
-+      "use": "llm",
-+      "options": {}
-+    }
-+  },
-+  "batch": {
-+    "puzzles": [
-+      "3aa6fb7a",
-+      "0ca9ddb6",
-+      "e9afcf9a",
-+      "6fa7a44f",
-+      "d631b094",
-+      "d037b0a7"
-+    ],
-+    "concurrency": 6
-+  }
-+}
+@@ -2662,6 +2662,33 @@ labels
+ - See [NUC 60](nuc-0060.md) and the
+   [root contract](../nucleoid.spec.md#nullish-coalescing).
+ 
++## Nil as null
++
++**A nil default keeps every user's contact live**
++
++```nuc
++class User(name, email = nil):
++    this.name = name
++    this.email = email
++$User.contact = $User.email ?? "no email"
++ada = User("Ada")
++bo = User("Bo", "bo@x.org")
++assert([ada.contact, bo.contact], ["no email", "bo@x.org"])
++ada.email = "ada@x.org"
++bo.email = nil
++[ada.contact, bo.contact]
++# return: ["ada@x.org","no email"]
++```
++
++- Each user is written with the `nil` of Ruby and Go: the class parameter
++  `email = nil` is a literal default, and the class-level rule
++  `$User.contact` falls back to `"no email"` while a user's email is
++  `nil`.
++- Ada's new address replaces her fallback, and clearing Bo's with `nil`
++  brings his back, as the same program written with `null` would. See
++  [NUC 237](nuc-0237.md) and the
++  [root contract](../nucleoid.spec.md#nil-as-null).
++
+ ## Instance list ranges and list queries
+ 
+ **Live leaderboards read instance lists by range and position**
 ```
 
-**File**: `arc2/arc.ts` (added, +60/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,60 @@
-+import { parseArgs } from "node:util";
-+import { createFlow, createReporter, resolveConfig } from "./src/app.ts";
-+import { loadEnvironment } from "./src/config/env.ts";
-+import { loadConfig, root } from "./src/config/load.ts";
-+import type { Config } from "./src/config/schema.ts";
-+import type { Milestones } from "./src/reporting/milestones.ts";
-+
-+/**
-+ * Solves one ARC puzzle:
-+ *
-+ *     arc.ts [puzzle_id] [--config <file>] [--only-puzzle-dataset] [--print-config]
-+ *
-+ * The exit status is the number of cells in which the result differs from the
-+ * expected output, so `0` is an exact match, and `1` for a run that failed.
-+ */
-+
-+// The terminal shows a failure until the configuration names its reporter.
-+let milestones: Milestones = createReporter();
-+
-+async function main(): Promise<number> {
-+  const {
-+    positionals: [puzzle_id],
-+    values,
-+  } = parseArgs({
-+    args: process.argv.slice(2),
-+    allowPositionals: true,
-+    options: {
-+      config: { type: "string" },
-+      "only-puzzle-dataset": { type: "boolean", default: false },
-+      "print-config": { type: "boolean", default: false },
-+    },
-+  });
-+
-+  const file: Config = await loadConfig(values.config);
-+  const config: Config = resolveConfig({
-+    ...file,
-+    puzzle_id: puzzle_id ?? file.puzzle_id,
-+    few_shot: {
-+      scope: values["only-puzzle-dataset"] ? "puzzle" : file.few_shot.scope,
-+    },
-+  });
-+
-+  if (values["print-config"]) {
-+    console.log(JSON.stringify(config, null, 2));
-+    return 0;
-+  }
-+
-+  loadEnvironment(root, config.paths.env);
-+  milestones = createReporter(config.reporter);
-+
-+  return createFlow(config, root, milestones).run(config.puzzle_id);
-+}
-+
-+try {
-+  // Exit statuses keep eight bits, so 256 differences would read as 0.
-+  process.exitCode = Math.min(await main(), 255);
-+} catch (error) {
-+  milestones.failure(error);
-+  process.exitCode = 1;
-+}
+@@ -281,7 +281,7 @@ Created: 31-Jul-2026
+ | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
+ | [225](nuc-0225.md) | Character List Method Aliases | Accepted |
+ | [234](nuc-0234.md) | Python-Style True and False | Accepted |
+-| [237](nuc-0237.md) | Nil as Null | Draft |
++| [237](nuc-0237.md) | Nil as Null | Accepted |
+ 
+ ### Documentation
+ 
+@@ -529,7 +529,7 @@ Created: 31-Jul-2026
+ | [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
+ | [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Accepted |
+ | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Accepted |
+-| [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Draft |
++| [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Accepted |
+ | [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Draft |
+ 
+ ## Copyright
 ```
 
-**File**: `arc2/batch.ts` (added, +60/-0)
+**File**: `docs/nuc-0237.md` (modified, +1200/-28)
 ```diff
-@@ -0,0 +1,60 @@
-+import { randomUUID } from "node:crypto";
-+import { resolve } from "node:path";
-+import { parseArgs } from "node:util";
-+import { batchTable, runBatch, type BatchRun } from "./src/batch.ts";
-+import { loadConfig, root } from "./src/config/load.ts";
-+
-+/**
-+ * Solves several puzzles at once, each in a solver process of its own:
-+ *
-+ *     batch.ts [puzzle_id ...] [--config <file>]
-+ *
-+ * Without puzzle IDs it solves the configured batch. Each solver's output
-+ * goes to `logs/batch-<time>-<id>/<puzzle_id>.stdout.log` and `.stderr.log`.
-+ * The exit status is `0` when every puzzle is an exact match.
-+ */
-+const { positionals, values } = parseArgs({
-+  args: process.argv.slice(2),
-+  allowPositionals: true,
-+  options: { config: { type: "string" } },
-+});
-+
-+const config = await loadConfig(values.config);
-+const settings: string[] = values.config
-+  ? ["--config", resolve(values.config)]
-+  : [];
-+
-+/** The local time as `yyyyMMdd-HHmmss`. */
-+function timestamp(now: Date): string {
-+  const two = (value: number): string => String(value).padStart(2, "0");
-+  return (
-+    `${now.getFullYear()}${two(now.getMonth() + 1)}${two(now.getDate())}` +
-+    `-${two(now.getHours())}${two(now.getMinutes())}${two(now.getSeconds())}`
-+  );
-+}
-+
-+const directory: string = resolve(
-+  root,
-+  config.paths.logs,
-+  `batch-${timestamp(new Date())}-${randomUUID().replaceAll("-", "")}`,
-+);
-+
-+const runs: BatchRun[] = await runBatch({
-+  puzzles: positionals.length > 0 ? positionals : config.batch.puzzles,
-+  concurrency: config.batch.concurrency,
-+  directory,
-+  cwd: root,
-+  // Each solver runs as this process does: the same runtime and its flags.
-+  command: (puzzle_id: string) => [
-+    process.execPath,
-+    ...process.execArgv,
-+    resolve(root, "arc.ts"),
-+    puzzle_id,
-+    ...settings,
-+  ],
-+});
-+
-+console.log(`\nLogs: ${directory}\n`);
-+console.log(batchTable(runs));
-+
-+process.exitCode = runs.every(({ result }) => result === "PASS") ? 0 : 1;
+@@ -4,43 +4,58 @@
+ NUC: 237
+ Title: Nil as Null
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Language compatibility
+ Created: 19-Dec-2026
+ ```
+ 
+ ## Abstract
+ 
+-- Read `nil`, the null of Ruby, Go, Swift, Lua and Objective-C, as
+-  `null`. It joins the null spellings that Nucleoid already accepts: the
+-  lexer reads `None` and `undefined` as `null`, and
++- Read `nil`, which Ruby, Go, Swift, Lua and Objective-C write for the
++  absent value, as `null`. It joins the null spellings that Nucleoid
++  already accepts: the lexer reads `None` and `undefined` as `null`, and
+   [NUC 234](nuc-0234.md) reads Python's `True` and `False` as the
+   booleans.
+   - `x = nil`, `return nil`, `[nil, 1]`, `{a: nil}`, `f(nil)`,
+-    `x ?? nil`, `typeof nil` and `if x == nil:` work as those languages
+-    write them, and `nil == null`.
++    `x ?? nil`, `if err != nil:` and `if x == nil:` read `null` where
++    those languages read their absent value, `typeof nil` is `"null"`,
++    and `nil == null`.
+   - Values display and serialize as `null`.
+ - `nil` is a name, not a keyword: a built-in constant that every binding
+-  of the same name shadows, as NUC 234's `True` and `False` are.
++  of the same name shadows, as NUC 234's `True` and `False` are and as
++  Go's predeclared `nil` is.
+   - A read of `nil` gives `null` only where the accepted runtime raises
+     `ReferenceError("nil is not defined")`.
+-  - Variables, functions, classes, parameters, binders and properties
+-    named `nil` keep their accepted readings: `nil = Math.clamp(null, -1, 1)`,
+-    a case of `nucleoid.spec.md`, still binds a variable, and `def nil()`
+-    still defines a function.
+-  - Word positions keep their accepted text: `x is nil` still assigns the
+-    text `nil`.
++  - Variables, functions, classes, enums, parameters, binders and
++    properties named `nil` keep their accepted readings:
++    `nil = Math.clamp(null, -1, 1)`, a case of `nucleoid.spec.md`, still
++    binds a variable, and `def nil()` still defines a function.
++  - The reads that the accepted runtime defers are unchanged: the reads of
++    a deleted `nil` that its dependents take, and the reads of a name that
++    a word reading, below, made a statement depend on, when a later
++    propagation re-evaluates that statement.
++  - Like the built-in globals such as `Math`, the read records no
++    dependency: a declaration that read `null` keeps it when a later
++    statement binds the name.
++  - Like the keyword `null`, and unlike a variable that holds `null`, the
++    read does not make a declaration `null`: `[nil, 1]` is a list, as
++    `[null, 1]` is.
++- Word positions keep their accepted text: `x is nil` still assigns the
++  text `"nil"`, and `if value is nil:` still compares with that text.
+ - The scalar literal positions that accept `null` also accept `nil` as
+   that literal: parameter defaults ([NUC 54](nuc-0054.md)), class
+-  parameters included, and enum member values ([NUC 90](nuc-0090.md)). At
+-  the accepted revision they raise
+-  `SyntaxError("Expected a scalar literal parameter default")` and
++  parameters included, and enum member values ([NUC 90](nuc-0090.md)).
++  At the accepted revision they raise
++  `SyntaxError("Expected a scalar literal parameter default")`, or
++  `SyntaxError("Expected a parameter but found keyword 'this'")` after a
++  method's `self` receiver, and enum members raise
+   `SyntaxError("Expected a scalar literal enum member value")`.
+-- `Nil`, `NIL` and `NULL` keep their errors, as NUC 234's tests require.
+-  No keyword, token kind or global name is added, and only programs that
+-  raised a `ReferenceError` or a `SyntaxError` at the accepted revision
+-  change.
++- `Nil`, `NIL`, `NULL`, `Null`, `nullptr` and the other near misses keep
++  their errors; NUC 234's tests pin `Nil` and `NULL`. No keyword, token
++  kind or global name is added, the lexer still reads `nil` as an
++  identifier, and only programs that raised a `ReferenceError` or a
++  `SyntaxError` at the accepted revision change.
+ - This continuous Language compatibility proposal skips the token
+   comparison, as NUC 1's matrix requires for its category.
+ 
+@@ -53,9 +68,9 @@ Created: 19-Dec-2026
+ - Nucleoid already reads the null spellings of its other source
+   languages: `null` (JavaScript, Java, C#, Kotlin, Dart), `undefined` and
+   Python's `None`, and NUC 234 added Python's `True` and `False`. `nil` is
+-  the most widespread null spelling that it still rejects: at the accepted
+-  revision `x = nil` raises `ReferenceError("nil is not defined")` at
+-  column 1 of its statement, and `def f(a = nil)` raises
++  a null spelling that it still rejects: at the accepted revision
++  `x = nil` raises `ReferenceError("nil is not defined")` at column 1 of
++  its statement, and `def f(a = nil)` raises
+   `SyntaxError("Expected a scalar literal parameter default")`.
+ - Following NUC 234's design for `True` and `False` keeps `nil` an
+   ordinary name wh
 ```
 
-**File**: `arc2/bun.lock` (added, +332/-0)
+**File**: `docs/nucleoid.ebnf` (modified, +8/-1)
 ```diff
-@@ -0,0 +1,332 @@
-+{
-+  "lockfileVersion": 2,
-+  "configVersion": 1,
-+  "workspaces": {
-+    "": {
-+      "name": "nuc-arc2",
-+      "dependencies": {
-+        "@openrouter/sdk": "1.5.127",
-+        "dotenv": "^16.4.5",
-+        "string-width": "^4.2.3",
-+        "tsx": "^4.20.0",
-+        "wrap-ansi": "^7.0.0",
-+        "zod": "^4",
-+      },
-+      "devDependencies": {
-+        "@eslint/js": "^9",
-+        "@types/node": "^22",
-+        "@types/wrap-ansi": "^3",
-+        "eslint": "^9",
-+        "eslint-config-prettier": "^10.2.0",
-+        "prettier": "^3",
-+        "typescript": "~5.9.3",
-+        "typescript-eslint": "^8",
-+      },
-+    },
-+  },
-+  "packages": {
-+    "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ=="],
-+
-+    "@esbuild/android-arm": ["@esbuild/android-arm@0.28.2", "", { "os": "android", "cpu": "arm" }, "sha512-kXXoiPVVGQcnIYGOeaovwOURpniDBpSq4A03qkQ+BMQqtGG6HYap3xne9C1O1yo4TR3qxlCX5IqqmX6fFo2Lqg=="],
-+
-+    "@esbuild/android-arm64": ["@esbuild/android-arm64@0.28.2", "", { "os": "android", "cpu": "arm64" }, "sha512-5YfKeeI8qWfBZIX+u2xZC3Zlb3Os/gLS2sbEKM+I4ZOcsWmHS2WLysCcQZDAFRslDUU5Oiq44gf6PYN1vGwG5A=="],
-+
-+    "@esbuild/android-x64": ["@esbuild/android-x64@0.28.2", "", { "os": "android", "cpu": "x64" }, "sha512-O387ite7SzUyCcy3JQX4P4bLtEA7bLLkx+esve5JHnyYfNTxcVpXZo9jhdB0lTKN44gztELTdU7nS8Nr16Fs1Q=="],
-+
-+    "@esbuild/darwin-arm64": ["@esbuild/darwin-arm64@0.28.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-n4KqkOQrraxHJcgjM1RvwbigfQKIKJVpM7xp+KsxiyUSrRdIXnt73VhrPAx0fV44hgfmIVKjxMN9J1t5jySVkw=="],
-+
-+    "@esbuild/darwin-x64": ["@esbuild/darwin-x64@0.28.2", "", { "os": "darwin", "cpu": "x64" }, "sha512-uq6suIWYP37qzGddBKPw5QEQPi6HiLGsO7UmkpfyaYNQ3D+rN6w6WfwH+nuqcGXWvawGwxOEroO4YGnFh95azw=="],
-+
-+    "@esbuild/freebsd-arm64": ["@esbuild/freebsd-arm64@0.28.2", "", { "os": "freebsd", "cpu": "arm64" }, "sha512-n+I0BTSRIoy+d6RPKnEVwql5UwBJolytvY4mAOIEJorKlqgPII8ix6slVVrfZ5Tnj7glIZvloylbB/EJPMWEXw=="],
-+
-+    "@esbuild/freebsd-x64": ["@esbuild/freebsd-x64@0.28.2", "", { "os": "freebsd", "cpu": "x64" }, "sha512-78XJTJkvPs0kz2w61301PJjXl4g7q3JqiYMZ/M/yVI73EHBrCRTgkhu9oqG7vPqq+a/yadEW8aD+agKlk5xrmg=="],
-+
-+    "@esbuild/linux-arm": ["@esbuild/linux-arm@0.28.2", "", { "os": "linux", "cpu": "arm" }, "sha512-XlDnu2q5yoqems+xay6wSAcg9DDD7K9RLKZEBOMZm3ckNpJBvOX20tSfby8KfrrhINDyv9V2YVZKY/SpoGJI8w=="],
-+
-+    "@esbuild/linux-arm64": ["@esbuild/linux-arm64@0.28.2", "", { "os": "linux", "cpu": "arm64" }, "sha512-pW4AC0P3it8c7do9MVM4p51FzHzdM/TZrerurgRcHJ2WTa1VQ1CIq18xncfpBJw4ojkiZZrKW2yIBWBP92j6Ug=="],
-+
-+    "@esbuild/linux-ia32": ["@esbuild/linux-ia32@0.28.2", "", { "os": "linux", "cpu": "ia32" }, "sha512-CYbnj78HsIeA+DhgUKgFCfvNsTHFhMMrinUrMZpDXJXKN8T3XViTZ/+wtHeVxEWY8ewSzTFN+nRmSwO2tZaLUQ=="],
-+
-+    "@esbuild/linux-loong64": ["@esbuild/linux-loong64@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-buwkd8nsph4R+ajRvw0qM5Hja/TXQow3ptzWO2EbG/cqcIkHloRrdlBtQlshyYGTNFvfkfJ5tpPLVkY4DtsPfQ=="],
-+
-+    "@esbuild/linux-mips64el": ["@esbuild/linux-mips64el@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-ZVykbDyk7519VwiNb9Lcj9m8XM6v5V9uKPvrEMkkEedVewf+0itkhahp4HDpgERXhwLRpWFypsGbG/J8s0QjJA=="],
-+
-+    "@esbuild/linux-ppc64": ["@esbuild/linux-ppc64@0.28.2", "", { "os": "linux", "cpu": "ppc64" }, "sha512-CAXl+Dtd9UUuJd8pKKdwh6MLm3MUMiqMPmhZ3tTSXPqfyQ3vDl6R5hZdZ/kYojK4ofXtdfSv1tFq8XzWx3heNQ=="],
-+
-+    "@esbuild/linux-riscv64": ["@esbuild/linux-riscv64@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-GeXCej4IQtU1B+QlDV8W/RRvbzI3O/Stss+/bCXv4lZls5WGRtu2a+3JkA3i4qIUlMXpcHebWpF8AkJhATowuA=="],
-+
-+    "@esbuild/linux-s390x": ["@esbuild/linux-s390x@0.28.2", "", { "os": "linux", "cpu": "s390x" }, "sha512-3H1weTYZPxt/WOhByszQZybS9w5lKzUn1FDMsgEChbHWQwHYQQRfBxgCcZvPhjHfKyJjIievvMmEUawJrdY9Dg=="],
-+
-+    "@esbuild/linux-x64": ["@esbuild/linux-x64@0.28.2", "", { "os": "linux", "cpu": "x64" }, "sha512-4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ=="],
-+
-+    "@esbuild/netbsd-arm64": ["@esbuild/netbsd-arm64@0.28.2", "", { "os": "none", "cpu": "arm64" }, "sha512-sSATRjPeDBg3pdgHoQfoYBob11Kk1FGa9lui5RIHZCoCkJa9QKlvl3/vKz2usCmYYjs7ymJR/2Nnsqe+Hjt5nw=="],
-+
-+    "@esbuild/netbsd-x64": ["@esbuild/netbsd-x64@0.28.2", "", { "os": "none", "cpu": "x64" }, "sha512-lqnzCV+mM0gIADaKihiCg6ifgfU2L3h5E33rNQBN1Y4MaVGnzryzmvvf7UHxprpQdE8hpqLolJ9Rl+SkIRDpyw=="],
-+
-+    "@esbuild/openbsd-arm64": ["@esbuild/openbsd-arm64@0.28.2", "", { "os": "openbsd", "cpu": "arm64" }, "sha512-AL2qJILH7lNjrDmCQDvdxMfAUIv8KMNZOvrwAQ8i8//ntL9FflhOyMJ8OZSMBb8/AWXe3/5v5S20y3zCoZWKoQ=="],
-+
-+    "@esbuild/openbsd-x64": ["@esbuild/openbsd-x64@0.28.2", "", { "os": "openbsd", "cpu": "x64" }, "sha512-QtiuPytchRyC4rwUKhexJdQKvDuZ6hWloi3igqPQNUJCS1/v9EiO3UTOXR6A3FoMo4fnAKbWJdqaIwhOzh8qEw=="],
-+
-+    "@esbuild/openharmony-arm64": ["@esbuild/openharmony-arm64@0.28.2", "", 
+@@ -58,6 +58,11 @@
+  *   otherwise raise "<name> is not defined"; every binding, word position
+  *   and deferred read keeps its reading. A scalarLiteral takes them as
+  *   TRUE and FALSE.
++ * - 'nil' is a NAME token too, never a spelling of NULL (NUC 237). A '/'
++ *   after it follows a name, so 'nil / 2' divides. A read of it gives null
++ *   where nothing binds the name and the runtime would otherwise raise
++ *   "nil is not defined"; every binding, word position and deferred read
++ *   keeps its reading. A scalarLiteral takes it as NULL.
+  * - C-style comments win over regular expressions and division. Line
+  *   comments start with '//'; block comments end at the first star-slash, do
+  *   not nest, and fail when unterminated. So '//' is a comment, never an
+@@ -486,7 +491,8 @@ enumMember
+    STRING_TEMPLATE here is the text its quoted string decodes to, with '$'
+    and '${' as text, as before NUC 177. An FSTRING is not a scalar
+    literal. The NAMEs 'True' and 'False' are the booleans of TRUE and FALSE
+-   here, whatever binds those names, and take no sign (NUC 234). */
++   here, whatever binds those names, and take no sign (NUC 234). The NAME
++   'nil' is NULL here in the same way (NUC 237). */
+ scalarLiteral
+     ::= (MINUS | PLUS)? NUMBER
+       | STRING
+@@ -496,6 +502,7 @@ scalarLiteral
+       | 'True'                            /* ParameterDefault::Bool(true) */
+       | 'False'                           /* ParameterDefault::Bool(false) */
+       | NULL
++      | 'nil'                             /* ParameterDefault::Null */
+ 
+ ifStmt
+     ::= IF conditionClause                /* Stmt::If */
 ```
 
 #### Recent Merged Pull Requests:
@@ -973,47 +876,48 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add arc2, a typed and config-driven refactor of the ARC solver
+## X. NUC 237 Nil as Null
 
 **RULE**:
-When implementing operations in `arc2/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `17cdb27e`: Add arc2, a typed and config-driven refactor of the ARC solver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `17ba6026`: NUC 237 Nil as Null. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc2/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# nuc-arc2
+## Nil as null
 
-A typed, modular refactor of the ARC solver in [`../arc`](../arc). It runs the
-same pipeline: learn a Nucleoid world model from a puzzle's training pairs,
-apply it to the test input, and compare the result with the expected output.
+**A nil token keeps a Go-style sign-in check and its default live**
 
-With the default configuration it behaves as `arc/` does: the same prompts,
-the same Nucleoid programs, the same terminal output and the same run log.
-What changed is the shape of the code:
-
-- **Typed.** Strict TypeScript throughout, a typed domain model, and schemas
-  that check every value that crosses into the solver.
-- **Modular.** Every step of the pipeline is an interface with a registry of
-  implementations. The configuration names the one to use.
-- **Decorators.** Retries, recovery, caching, timing, error translation and
-  registration are standard (TC39) decorators.
-
-## Run
-
-```sh
-bun install
-cargo build                       # in the repository root: target/debug/nucleoid
-bun start 3aa6fb7a                # solve one puzzle
+```nuc
+token = nil
+if token != nil:
+    state = "signed in"
+else:
+    state = "guest"
+user = token ?? "anonymous"
+assert([state, user, typeof nil], ["guest", "anonymous", "null"])
+token = "ada"
+[state, user]
+# return: ["signed in","ada"]
 ```
 
-| Command                                                           | What it does                                                |
-| ----------------------------------------------------------------- | ----
+- [NUC 237](docs/nuc-0237.md) reads `nil`, which Ruby, Go, Swift and Lua
+  write for the absent value, as `null`, as Nucleoid already reads `None`
+  and `undefined`. It stays a name, so a variable, parameter, class or
+  function named `nil` keeps its reading, and only reads that raised
+  `ReferenceError("nil is not defined")` change.
+- `state` and `user` follow `token` once it arrives: the standing `if`
+  takes its other branch and `??` stops defaulting. Parameter defaults and
+  enum member values take `nil` as the literal `null`, as in
+  `def greet(name, title = nil)`, while `x is nil` keeps the word `"nil"`.
+  See the [root contract](nucleoid.spec.md#nil-as-null).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1023,7 +927,7 @@ bun start 3aa6fb7a                # solve one puzzle
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `17cdb27e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `17ba6026` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

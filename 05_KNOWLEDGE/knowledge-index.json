@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T12:51:48.290Z",
+  "last_updated": "2026-12-19T13:17:39.847Z",
   "total_verified_learnings": 9363,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38341,
+  "total_items": 38342,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3395199d697c3f9c9567b726f5a7b7c78e238d26bd918fbc514a31df52a94298",
+      "content_hash": "cf9e3986a4f62063072613e1edb35aa7887092ad27759876b1e633264fdfd866",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T11:46:44.220Z"
+      "persisted_at": "2026-12-19T13:17:39.847Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -230963,7 +230963,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
       "source_version": "hf-mistralai-mixtral-8x7b-instruct-v0.1",
-      "content_hash": "47c3d09eece74f7f75eaa0e02e3d8b45e2a3f9790aa17c6f6ca4c5715db595ca",
+      "content_hash": "fdbf551e009281b4449bec0567b9b08aa64fe8abbb245507c290a55adfbd043c",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md",
       "promoted_rules": [],
@@ -230972,7 +230972,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T22:57:17.921Z",
+      "verified_at": "2026-12-19T13:17:12.820Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230989,9 +230989,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mixtral-8x7B-Instruct-v0.1 Core Invariants",
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
       "source_version": "hf-mistralai-mixtral-8x7b-instruct-v0.1",
-      "content_hash": "2a8772d825d12ebe048727de327edb06b99f4a97fec9af20d919a445a19b9ea5",
+      "content_hash": "51dc097875d1da7504fc6356f2c3b9a3fbd70917e94dbb13e0411fac51eb6690",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T22:57:18.548Z"
+      "persisted_at": "2026-12-19T13:17:13.854Z"
     },
     "learn-github-domcyrus-rustnet": {
       "learning_id": "learn-github-domcyrus-rustnet",
@@ -231311,9 +231311,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings Core Invariants",
       "repository": "hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4d221c0a048fa5b217ed3c54713b96421d22dba5d964ab3cb22754be769c340",
+      "content_hash": "5fee637566df0a9c6dd4e94cb8a7b4457e62ae685bc5549772c293ef9d0382ce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T22:57:30.083Z"
+      "persisted_at": "2026-12-19T13:17:34.909Z"
     },
     "candidate_directive-e2e-disable-pinpoint-backed-e2e-tests": {
       "item_id": "candidate_directive-e2e-disable-pinpoint-backed-e2e-tests",
@@ -238035,8 +238035,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "b62cf5d6",
-      "content_hash": "3a79d4a280155b75b90d2fef1b1e14db45cea06c0a0eee6839539f065eb15dbc",
+      "source_version": "8207bb8c",
+      "content_hash": "353fa4cc647c325025b2aaf4821883e06b50b9a66748a78fe8d98744e440817f",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238746,7 +238746,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T12:03:07.746Z",
+      "verified_at": "2026-12-19T13:17:29.123Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238800,10 +238800,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b62cf5d6",
-      "content_hash": "bed6515870ac7ec9a6a9ae41363c3cc539d4b26458daec40c759ce7b2f9e15ec",
+      "source_version": "8207bb8c",
+      "content_hash": "971d305860f71bc27103072e5de9eb1e965b8a0f1e39c449fb114b20a3fa48ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T12:03:09.129Z"
+      "persisted_at": "2026-12-19T13:17:31.098Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240393,9 +240393,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "d75452aae460ce07cc686466db0a604e70abb5d4ec92007871eda6981c0c96ed",
+      "content_hash": "30fe950174ddce698d2e8620481243e71b20b81b1449890587ecf8ac75f95fd2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T12:03:16.579Z"
+      "persisted_at": "2026-12-19T13:17:37.687Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -240964,10 +240964,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "17cdb27e",
-      "content_hash": "eda8353e5c014e803712298a58a1e261e723bd8cea1a9704f391df6b293db746",
+      "source_version": "8207bb8c",
+      "content_hash": "0d39586e30208fd1fa42edc475b42804a43a30cfb22036979fbc0c806cc244d7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T10:48:15.320Z"
+      "persisted_at": "2026-12-19T13:17:30.700Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -240989,9 +240989,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bb80a60a2334beb57983af649afa6d47682a48b07d5ce98f0f4da8d8a5326ac",
+      "content_hash": "5f36aef5566f5e4581e3d4146c165ea2f3a1cd2da674e2067e080f357fa48bea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T10:48:25.996Z"
+      "persisted_at": "2026-12-19T13:17:37.293Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -311495,9 +311495,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "99eec37c002398e030715bc2042e05381129bfea99097f37556d2cf0dae82c46",
+      "content_hash": "218526cd4d39728391bd0a65e1566622593593e759672692104c0632a5ae1657",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T11:46:43.832Z"
+      "persisted_at": "2026-12-19T13:17:39.449Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -517637,13 +517637,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QHB0-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZEWG-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d385237da9ce1cbe8c373d302bff842557618e3f695527a6921ba9feb6eb6cb",
+      "content_hash": "299a99300fdd255185de88a15dfea9271a9921fdbc7496bfd74683018f7a8c7a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T11:46:43.357Z"
+      "persisted_at": "2026-12-19T13:17:38.992Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -538089,6 +538089,18 @@
       "content_hash": "4a880f95db9703e62c4a01c49775426e5bf57ba191c66f87195b8c1389bf810f",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T12:51:47.504Z"
+    },
+    "candidate_directive-nuc-237-nil-as-null": {
+      "item_id": "candidate_directive-nuc-237-nil-as-null",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZD94-nuc-237-nil-as-null.md",
+      "title": "NUC 237 Nil as Null",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3fe3084dafa80e4d1ede2e5aec4915c2662486078dd61f658452d04e770aa166",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T13:17:36.857Z"
     }
   },
   "ai-builder-brain": {

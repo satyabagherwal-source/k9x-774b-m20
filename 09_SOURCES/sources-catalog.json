@@ -985,8 +985,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
     "sourceVersion": "hf-mistralai-mixtral-8x7b-instruct-v0.1",
     "license": "Open-Source",
-    "contentHash": "47c3d09eece74f7f75eaa0e02e3d8b45e2a3f9790aa17c6f6ca4c5715db595ca",
-    "lastHarvestedAt": "2026-12-13T22:57:18.241Z",
+    "contentHash": "fdbf551e009281b4449bec0567b9b08aa64fe8abbb245507c290a55adfbd043c",
+    "lastHarvestedAt": "2026-12-19T13:17:13.302Z",
     "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1"
   },
   "hf-deepseek-ai-deepseek-v3": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b62cf5d6",
+    "sourceVersion": "8207bb8c",
     "license": "Apache-2.0",
-    "contentHash": "3a79d4a280155b75b90d2fef1b1e14db45cea06c0a0eee6839539f065eb15dbc",
-    "lastHarvestedAt": "2026-12-19T12:03:08.124Z",
+    "contentHash": "353fa4cc647c325025b2aaf4821883e06b50b9a66748a78fe8d98744e440817f",
+    "lastHarvestedAt": "2026-12-19T13:17:29.600Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {

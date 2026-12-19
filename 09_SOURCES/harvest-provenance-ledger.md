@@ -20373,3 +20373,5 @@ Every entry in this ledger must capture:
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `b3909da5` | Multi-dimensional audit evidence | 2026-12-19T12:51:26.371Z |
 | `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `15ad14bd` | Multi-dimensional audit evidence | 2026-12-19T12:51:32.176Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `9ad68ee6` | Multi-dimensional audit evidence | 2026-12-19T12:51:38.132Z |
+| `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-19T13:17:13.302Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8207bb8c` | Multi-dimensional audit evidence | 2026-12-19T13:17:29.600Z |

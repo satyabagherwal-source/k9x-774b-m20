@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T12:51:41.983Z",
-    "lastVerified": "2026-12-19T12:51:41.983Z",
+    "lastChecked": "2026-12-19T13:17:34.018Z",
+    "lastVerified": "2026-12-19T13:17:34.018Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -335,14 +335,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T12:03:06.406Z",
-    "lastVerified": "2026-12-19T12:03:06.406Z",
+    "lastChecked": "2026-12-19T13:17:28.490Z",
+    "lastVerified": "2026-12-19T13:17:28.490Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3a79d4a280155b75b90d2fef1b1e14db45cea06c0a0eee6839539f065eb15dbc",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "353fa4cc647c325025b2aaf4821883e06b50b9a66748a78fe8d98744e440817f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -786,8 +786,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T05:15:14.047Z",
-    "lastVerified": "2026-12-19T05:15:14.047Z",
+    "lastChecked": "2026-12-19T13:17:19.544Z",
+    "lastVerified": "2026-12-19T13:17:19.544Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -1039,9 +1039,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-18T05:42:00.685Z",
+    "lastChecked": "2026-12-19T13:17:22.083Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-18T05:42:00.685Z"
+    "lastVerified": "2026-12-19T13:17:22.083Z"
   },
   "sharkdp-bat": {
     "name": "bat",
@@ -4879,9 +4879,9 @@
   "hashicorp-terraform": {
     "name": "terraform",
     "officialUrl": "https://github.com/hashicorp/terraform",
-    "lastChecked": "2026-12-18T08:00:25.113Z",
+    "lastChecked": "2026-12-19T13:17:17.129Z",
     "revisionIdentifier": "ff79b3b4",
-    "lastVerified": "2026-12-18T08:00:25.113Z"
+    "lastVerified": "2026-12-19T13:17:17.129Z"
   },
   "vlcn-io-cr-sqlite": {
     "name": "cr-sqlite",
@@ -5152,12 +5152,12 @@
     "officialUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T22:57:17.337Z",
-    "lastVerified": "2026-12-13T22:57:17.337Z",
+    "lastChecked": "2026-12-19T13:17:12.112Z",
+    "lastVerified": "2026-12-19T13:17:12.112Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-    "contentHash": "47c3d09eece74f7f75eaa0e02e3d8b45e2a3f9790aa17c6f6ca4c5715db595ca",
+    "contentHash": "fdbf551e009281b4449bec0567b9b08aa64fe8abbb245507c290a55adfbd043c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -9308,9 +9308,9 @@
   "1password-typeshare": {
     "name": "typeshare",
     "officialUrl": "https://github.com/1Password/typeshare",
-    "lastChecked": "2026-12-17T21:46:54.313Z",
+    "lastChecked": "2026-12-19T13:17:09.551Z",
     "revisionIdentifier": "7d3189c9",
-    "lastVerified": "2026-12-17T21:46:54.313Z"
+    "lastVerified": "2026-12-19T13:17:09.551Z"
   },
   "addy0-com-free-open-technical-seo-crawler": {
     "name": "free-open-technical-SEO-crawler",
@@ -12237,9 +12237,9 @@
   "margelo-react-native-blur": {
     "name": "react-native-blur",
     "officialUrl": "https://github.com/margelo/react-native-blur",
-    "lastChecked": "2026-12-16T03:09:23.727Z",
+    "lastChecked": "2026-12-19T13:17:14.976Z",
     "revisionIdentifier": "7edfaa0f",
-    "lastVerified": "2026-12-16T03:09:23.727Z"
+    "lastVerified": "2026-12-19T13:17:14.976Z"
   },
   "pallets-flask": {
     "name": "flask",

@@ -20340,3 +20340,5 @@
 | `CYCLE-20261219-1PGB` | `2026-12-19T12:51:26.363Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14984` | Yes (`511689f1...`) |
 | `CYCLE-20261219-1TXL` | `2026-12-19T12:51:32.169Z` | `makecindy/cindy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14985` | Yes (`68120865...`) |
 | `CYCLE-20261219-1YJ1` | `2026-12-19T12:51:38.125Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11591` | Yes (`cbe36931...`) |
+| `CYCLE-20261219-YV2N` | `2026-12-19T13:17:13.295Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`fdbf551e...`) |
+| `CYCLE-20261219-Z7ND` | `2026-12-19T13:17:29.593Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`353fa4cc...`) |
