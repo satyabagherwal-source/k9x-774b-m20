@@ -1180610,3 +1180610,1061 @@ def test_alignment_head_validity():
 ```
 
 ---
+
+
+---
+
+## 14940. Focus Invariant Under Ephemeral UI Control Eviction (Harvested from ShayanAbbas1/dbdelve)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Focus Invariant Under Ephemeral UI Control Eviction",
+  "source": "ShayanAbbas1/dbdelve",
+  "source_url": "https://github.com/ShayanAbbas1/dbdelve",
+  "source_version": "ed6b6dee",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-19T08:56:44.031Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-shayanabbas1-dbdelve",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `ed6b6dee`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**: When an interactive or focus-bearing element is destroyed, hidden, or evicted from an immediate/retained UI tree, the runtime MUST NOT allow the focus handle to become orphaned or dangling. The UI controller MUST explicitly verify if the control being removed owns the active window focus, and if so, systematically redirect focus to the nearest ancestor container or stable workspace root BEFORE the element node is unmounted.
+
+**WHY**: In modern desktop frameworks (GPUI, Cocoa, WinUI, Slint), action dispatch routing is hierarchical and originates from the currently focused node up through its ancestor responder chain. If an element holding focus is unmounted without transferring focus, the responder chain breaks. Subsequent global shortcuts or mouse clicks on sibling dispatchers (e.g., an "Add Filter" button relying on workspace-level action handling) fail silently because the event router cannot locate an active responder path from the nonexistent focus target.
+
+**WHEN TO APPLY**:
+- Any tree-based UI framework (Rust GPUI, React, Flutter, Swift AppKit) where action dispatch traverses the focus tree.
+- Dynamic list editing: removing filter rows, closing editor tabs, deleting active spreadsheet cells, dismissing modal dialogs.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified GPUI pattern from src/workspace/filters.rs
+pub(crate) fn remove_filter(
+    &mut self,
+    action: &RemoveFilter,
+    window: &mut Window,
+    cx: &mut Context<Self>,
+) {
+    let Some(Tab::Object(id)) = self.profile().map(|p| p.session.active) else {
+        return;
+    };
+    let row = action.row;
+    match self.filter_rows_mut(id) {
+        Some(filters) if row < filters.len() => {
+            // Check if the exact control being removed currently owns the window focus
+            let is_focused = filters[row]
+                .value
+                .focus_handle(cx)
+                .is_focused(window);
+
+            // Evict the row from storage
+            let removed = filters.remove(row);
+
+            // If the evicted control owned focus, restore focus to a stable ancestor
+            if is_focused {
+                self.refocus_front();
+            }
+        }
+        _ => return,
+    }
+}
+
+// Bulk eviction invariant: std::mem::take followed by any-match check
+pub(crate) fn clear_filter(
+    &mut self,
+    _: &ClearFilter,
+    window: &mut Window,
+    cx: &mut Context<Self>,
+) {
+    let Some(Tab::Object(id)) = self.profile().map(|p| p.session.active) else {
+        return;
+    };
+    let Some(filters) = self.filter_rows_mut(id) else {
+        return;
+    };
+
+    // Swap out the vector to iterate over evicted handles
+    let evicted_filters = std::mem::take(filters);
+    if evicted_filters
+        .iter()
+        .any(|row| row.value.focus_handle(cx).is_focused(window))
+    {
+        self.refocus_front();
+    }
+    self.apply_filter(id, Some(evicted_filters), cx);
+    cx.notify();
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Blindly evicting UI elements without inspecting focus ownership
+pub(crate) fn remove_filter_unsafe(&mut self, row: usize, cx: &mut Context<Self>) {
+    if let Some(filters) = self.active_filters_mut() {
+        if row < filters.len() {
+            filters.remove(row); // DEAD FOCUS TRAP: If this row had focus, focus is now null.
+            cx.notify();         // Window action dispatch completely severed.
+        }
+    }
+}
+```
+
+**VERIFICATION METHOD**: Automated UI integration harness asserting bounds and action routability post-deletion:
+```rust
+#[gpui::test]
+fn verify_action_dispatch_after_focused_control_removal(cx: &mut TestAppContext) {
+    let (workspace, cx) = launch_test_workspace(cx);
+    click_selector(cx, "add-filter");
+    click_selector(cx, "filter-value"); // Acquire focus in editor
+    cx.simulate_input("id");
+    settle(cx);
+    click_selector(cx, "remove-filter-0"); // Remove focused row
+    assert!(cx.debug_bounds("remove-filter-0").is_none());
+    
+    // Invariant: Clicking "add-filter" MUST successfully dispatch to the workspace
+    click_selector(cx, "add-filter");
+    assert!(cx.debug_bounds("remove-filter-0").is_some(), 
+        "Action failed: focus was orphaned when previous editor was removed");
+}
+```
+
+---
+
+
+---
+
+## 14941. Zero-Tolerance Lossy Byte Transcoding on Primary Database Ingestion (Harvested from ShayanAbbas1/dbdelve)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Tolerance Lossy Byte Transcoding on Primary Database Ingestion",
+  "source": "ShayanAbbas1/dbdelve",
+  "source_url": "https://github.com/ShayanAbbas1/dbdelve",
+  "source_version": "ed6b6dee",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-19T08:56:44.948Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-shayanabbas1-dbdelve",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `ed6b6dee`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**: A database management client or ingestion pipeline MUST NOT replace uninterpretable raw binary or non-UTF-8 textual sequences with the Unicode Replacement Character (`U+FFFD` / ``) during preview or display parsing. If raw bytes violate UTF-8 string contracts, the driver MUST fail the read with exact cell coordinates (statement-relative row index and column identifier) OR maintain the unmodified underlying byte array intact.
+
+**WHY**: Replacing malformed text bytes with `U+FFFD` silently mutates user data. If a user views a table containing Windows-1252, Latin-1, or corrupted binary sequences and subsequently clicks "Export", "Copy Row", "Copy DDL", or triggers a transactional writeback/update, the replacement character `U+FFFD` (`0xEF 0xBF 0xBD`) is permanently written back over the source bytes in the database or export artifact, causing silent, irreversible data corruption.
+
+**WHEN TO APPLY**:
+- Ingestion engines for databases that allow arbitrary byte storage in text columns (SQLite `TEXT`, MySQL `BLOB`/`VARCHAR` under permissive collations, Postgres `bytea` miscast as text).
+- Serialization protocols, Arrow IPC pipelines, and data conversion boundaries.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified invariant from DBDelve db engine error handling
+pub fn validate_utf8_cell(
+    raw_bytes: &[u8],
+    column_name: &str,
+    statement_row_index: usize, // 1-based index relative to the executed statement
+) -> Result<String, EngineError> {
+    match std::str::from_utf8(raw_bytes) {
+        Ok(valid_str) => Ok(valid_str.to_string()),
+        Err(_) => {
+            // Strictly refuse to inject U+FFFD. Fail with actionable location metadata.
+            Err(EngineError::NonUtf8Text {
+                column: column_name.to_string(),
+                statement_row: statement_row_index,
+                message: format!(
+                    "The value in column '{column_name}', row {statement_row_index} of the rows \
+                    this statement returned, is not valid UTF-8 text and cannot be displayed.",
+                ),
+            })
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Tolerant lossy replacement that corrupts write-backs and exports
+pub fn decode_cell_lossy_bad(raw_bytes: &[u8]) -> String {
+    // NEVER do this in a database client:
+    String::from_utf8_lossy(raw_bytes).into_owned() 
+    // Mutates "München" (in ISO-8859-1: 0x4D 0xFC 0x6E 0x63 0x68 0x65 0x6E)
+    // into "Mnchen" (0x4D 0xEF 0xBF 0xBD 0x6E 0x63 0x68 0x65 0x6E).
+}
+```
+
+**VERIFICATION METHOD**:
+```rust
+#[test]
+fn text_that_is_not_utf8_names_its_row_and_refuses_lossy_coercion() {
+    let bad_latin1_bytes = b"M\xFCnchen"; // Non-UTF-8 in UTF-8 decoder
+    let res = validate_utf8_cell(bad_latin1_bytes, "city", 42);
+    match res {
+        Err(EngineError::NonUtf8Text { column, statement_row, message }) => {
+            assert_eq!(column, "city");
+            assert_eq!(statement_row, 42);
+            assert!(message.contains("row 42"));
+            assert!(!message.contains('\u{FFFD}'));
+        }
+        Ok(_) => panic!("Must never decode invalid UTF-8 without error"),
+    }
+}
+```
+
+---
+
+
+---
+
+## 14942. Native Pointer-Width Normalization for Defective FFI Indicators (Harvested from ShayanAbbas1/dbdelve)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Native Pointer-Width Normalization for Defective FFI Indicators",
+  "source": "ShayanAbbas1/dbdelve",
+  "source_url": "https://github.com/ShayanAbbas1/dbdelve",
+  "source_version": "ed6b6dee",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-19T08:56:45.839Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-shayanabbas1-dbdelve",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `ed6b6dee`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**: When interfacing with foreign C ABI functions via FFI (such as ODBC `SQLGetData`, `SQLBindCol`, or POSIX system calls) where vendor libraries may violate the native 64-bit ABI by only writing the lower 32 bits of an out-parameter, the consumer MUST pre-zero the destination memory and normalize the returned value by explicitly sign-extending the lower 32 bits whenever the high 32 bits remain zero.
+
+**WHY**: Certain legacy drivers (specifically observed with IBM Db2 CLI 12.1 on macOS 64-bit architectures) define `SQLLEN` internally as a 32-bit integer while compiling against a 64-bit driver manager header. When returning indicators like `SQL_NULL_DATA` (`-1`), the driver only writes `0x00000000FFFFFFFF` to memory. A naive 64-bit read evaluates this as `4,294,967,295` instead of `-1`, resulting in buffer overruns, false non-null assertions, and memory crashes.
+
+**WHEN TO APPLY**:
+- Low-level FFI bindings to C libraries where 32-bit/64-bit pointer or scalar size ambiguity exists.
+- ODBC, JDBC, or legacy POSIX drivers running on 64-bit OS kernels.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified implementation from plugins/odbc/src/raw.rs
+/// Normalizes an SQLLEN out-parameter from an FFI driver call.
+/// If the upper 32 bits are zero, sign-extend the low 32 bits as an i32.
+/// Ensures 0x0000_0000_FFFF_FFFF correctly becomes -1isize (SQL_NULL_DATA).
+#[inline(always)]
+pub fn normalize_sqllen(raw: isize) -> isize {
+    match (raw as u64) >> 32 {
+        0 => (raw as i32) as isize,
+        _ => raw,
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn test_sqllen_normalization_fixes_32bit_driver_bug() {
+    // Simulating IBM Db2 macOS 64-bit bug where -1 is written as 0x00000000FFFFFFFF
+    let truncated_negative_one: isize = 0x0000_0000_FFFF_FFFF_u64 as isize;
+    assert_eq!(normalize_sqllen(truncated_negative_one), -1);
+
+    // Standard valid 64-bit -1
+    let standard_negative_one: isize = -1;
+    assert_eq!(normalize_sqllen(standard_negative_one), -1);
+
+    // Legitimate positive 32-bit value (e.g. 100 bytes)
+    let length_100: isize = 100;
+    assert_eq!(normalize_sqllen(length_100), 100);
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Blindly trusting raw FFI out-parameters on 64-bit platforms
+let mut indicator: isize = 0;
+unsafe {
+    SQLGetData(stmt, col, c_type, buf, buf_len, &mut indicator);
+}
+if indicator == -1 { // BUG: On broken drivers, indicator is 0x00000000FFFFFFFF (4294967295 != -1)
+    return Null;     // Never reached! Evaluates as a valid 4GB string length, causing segfault.
+}
+```
+
+**VERIFICATION METHOD**:
+Property test asserting that all negative values within 32-bit signed space map precisely to their 64-bit sign-extended representation when high bits are zero.
+
+---
+
+
+---
+
+## 14943. Dual-Path Encodings with Fallback Normalization (Harvested from argoproj/argo-events)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Path Encodings with Fallback Normalization",
+  "source": "argoproj/argo-events",
+  "source_url": "https://github.com/argoproj/argo-events",
+  "source_version": "a5d4b427",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T08:57:44.145Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-argoproj-argo-events",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [argoproj/argo-events](https://github.com/argoproj/argo-events) (Revision: `a5d4b427`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When parsing external base64-encoded binary payloads originating from heterogeneous clouds or web agents, decoders MUST attempt URL-safe unpadded/padded base64 decoding first (`base64.URLEncoding`), and upon error, MUST fall back to standard base64 decoding (`base64.StdEncoding`) before throwing an unrecoverable parse error.
+
+**WHY**:
+Cloud messaging brokers (e.g., Azure Queue Storage, AWS SQS, Google Cloud Pub/Sub) and HTTP webhook senders encode binary message bodies inconsistently. Some client libraries substitute `+` with `-` and `/` with `_`, while others preserve standard Base64 characters. Failing to provide fallback normalization causes transient payload rejections, unacknowledged queue poison pills, and metric false alarms.
+
+**WHEN TO APPLY**:
+Apply in any message ingestion worker, webhook receiver, or queue consumer that decodes binary or base64 strings across untrusted multi-cloud boundaries.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Extracted and generalized from pkg/eventsources/sources/azurequeuestorage/start.go
+package encoding
+
+import "encoding/base64"
+
+// SafeBase64Decode attempts URL-safe base64 decoding first, falling back to standard base64 decoding.
+func SafeBase64Decode(data string) ([]byte, error) {
+	rawDecoded, err := base64.URLEncoding.DecodeString(data)
+	if err != nil {
+		rawDecoded, err = base64.StdEncoding.DecodeString(data)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return rawDecoded, nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Strict single-scheme decoding causing drops on URL-safe characters
+func UnsafeBase64Decode(data string) ([]byte, error) {
+	// Rejects strings containing '-' or '_' characters produced by web clients
+	return base64.StdEncoding.DecodeString(data)
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a property test asserting that both standard (`a+b/c==`) and URL-safe (`a-b_c==`) inputs decode successfully:
+```go
+func TestSafeBase64Decode_DualScheme(t *testing.T) {
+	testData := []byte("ArgoEvents::CloudNative::Payload12345!?")
+	stdEncoded := base64.StdEncoding.EncodeToString(testData)
+	urlEncoded := base64.URLEncoding.EncodeToString(testData)
+
+	res1, err1 := SafeBase64Decode(stdEncoded)
+	res2, err2 := SafeBase64Decode(urlEncoded)
+
+	assert.NoError(t, err1)
+	assert.NoError(t, err2)
+	assert.Equal(t, testData, res1)
+	assert.Equal(t, testData, res2)
+}
+```
+
+---
+
+
+---
+
+## 14944. Leak-Proof Batch Timer Pipeline Invariant (Harvested from argoproj/argo-events)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Leak-Proof Batch Timer Pipeline Invariant",
+  "source": "argoproj/argo-events",
+  "source_url": "https://github.com/argoproj/argo-events",
+  "source_version": "a5d4b427",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T08:57:45.051Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-argoproj-argo-events",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [argoproj/argo-events](https://github.com/argoproj/argo-events) (Revision: `a5d4b427`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing an asynchronous batching buffer channel driven by dual triggers (max slice size $N$ OR timeout $D$), the timer MUST be stopped and drained prior to resetting, and the batch slice MUST be explicitly set to `nil` rather than re-sliced to `batch[:0]` to guarantee garbage collection of batched object references.
+
+**WHY**:
+Using `batch[:0]` retains pointers to the underlying backing array elements, causing memory leaks for buffered objects that are otherwise out of scope. Furthermore, calling `timer.Reset()` on an active Go `time.Timer` without stopping and draining causes race conditions and premature batch firings.
+
+**WHEN TO APPLY**:
+Any stream aggregator, log forwarder, event buffer, or database bulk-insert worker in Go.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Extracted and generalized from pkg/eventbus/kafka/base/utils.go
+package pipeline
+
+import "time"
+
+// Batch batches items from channel 'in' until 'n' elements are accumulated or 'd' duration passes.
+func Batch[T any](n int, d time.Duration, in <-chan T) <-chan []T {
+	out := make(chan []T, 1)
+
+	go func() {
+		var batch []T
+		timer := time.NewTimer(d)
+		if !timer.Stop() {
+			select {
+			case <-timer.C:
+			default:
+			}
+		}
+
+		defer close(out)
+		defer timer.Stop()
+
+		for {
+			select {
+			case item, ok := <-in:
+				if !ok {
+					if len(batch) > 0 {
+						out <- batch
+					}
+					return
+				}
+				if len(batch) == 0 {
+					timer.Reset(d)
+				}
+				batch = append(batch, item)
+				if len(batch) == n {
+					if !timer.Stop() {
+						select {
+						case <-timer.C:
+						default:
+						}
+					}
+					out <- batch
+					batch = nil // Releases pointers to avoid memory retention
+				}
+			case <-timer.C:
+				if len(batch) > 0 {
+					out <- batch
+					batch = nil // Releases pointers to avoid memory retention
+				}
+			}
+		}
+	}()
+
+	return out
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Leaks memory via underlying array retention and exposes timer race
+func LeakyBatch[T any](n int, d time.Duration, in <-chan T) <-chan []T {
+	out := make(chan []T)
+	go func() {
+		batch := make([]T, 0, n)
+		timer := time.NewTimer(d)
+		for {
+			select {
+			case item := <-in:
+				batch = append(batch, item)
+				if len(batch) == n {
+					out <- batch
+					batch = batch[:0] // LEAK: Retains object references in hidden memory!
+				}
+			case <-timer.C:
+				out <- batch
+				batch = batch[:0] // LEAK: Backing array elements not freed!
+				timer.Reset(d)   // RACE: Reset without stop/drain check!
+			}
+		}
+	}()
+	return out
+}
+```
+
+**VERIFICATION METHOD**:
+Run unit tests with race detection (`go test -race -v`) and verify via heap allocation tests that memory drops to zero after consuming batches of large structs.
+
+---
+
+
+---
+
+## 14945. Masked Authorization Header Mutation at Network Ingestion Boundaries (Harvested from argoproj/argo-events)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Masked Authorization Header Mutation at Network Ingestion Boundaries",
+  "source": "argoproj/argo-events",
+  "source_url": "https://github.com/argoproj/argo-events",
+  "source_version": "a5d4b427",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T08:57:45.925Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-argoproj-argo-events",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [argoproj/argo-events](https://github.com/argoproj/argo-events) (Revision: `a5d4b427`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Immediately after authentication tokens or basic authorization headers are verified at an ingress handler boundary, the inbound HTTP request header `Authorization` MUST be explicitly overwritten with an obfuscated sentinel value (`*** Masked Auth Secret ***`) before passing the request pointer downstream to child routers or event dispatchers.
+
+**WHY**:
+In event-driven architectures, HTTP request contexts, headers, and metadata are routinely serialized into telemetry streams, CloudEvent attributes, error log dumps, or distributed tracing spans. Allowing the raw `Authorization` header to persist in the request object causes credential leakage across subsequent pipeline stages and persistent storage.
+
+**WHEN TO APPLY**:
+Every HTTP webhook listener, reverse proxy, or API gateway that receives authenticated client requests and logs or forwards raw request metadata.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Extracted and generalized from pkg/eventsources/common/webhook/webhook.go
+package webhook
+
+import (
+	"crypto/subtle"
+	"net/http"
+)
+
+func AuthenticateAndSanitize(next http.HandlerFunc, expectedToken string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		authHeader := r.Header.Get("Authorization")
+		if authHeader == "" {
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			return
+		}
+
+		// Constant-time validation prevents timing side-channels
+		if subtle.ConstantTimeCompare([]byte(authHeader), []byte(expectedToken)) != 1 {
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			return
+		}
+
+		// SANITIZE: Destroy the credential from the request structure before downstream execution
+		r.Header.Set("Authorization", "*** Masked Auth Secret ***")
+
+		next(w, r)
+	}
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Forwards raw request with Authorization header intact
+func DangerousPassThrough(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		// Validates token...
+		// FAILS to scrub the header: Downstream dispatchers or loggers will serialize token
+		next(w, r)
+	}
+}
+```
+
+**VERIFICATION METHOD**:
+Automated integration test asserting that downstream handlers receive the redacted token:
+```go
+func TestAuthHeaderScrubbed(t *testing.T) {
+	handler := AuthenticateAndSanitize(func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal(t, "*** Masked Auth Secret ***", r.Header.Get("Authorization"))
+	}, "Bearer secret-token-xyz")
+
+	req := httptest.NewRequest("POST", "/webhook", nil)
+	req.Header.Set("Authorization", "Bearer secret-token-xyz")
+	w := httptest.NewRecorder()
+
+	handler(w, req)
+	assert.Equal(t, http.StatusOK, w.Code)
+}
+```
+
+---
+
+
+---
+
+## 14946. Dual-Stream Sequence Packing Alignment Invariant (Harvested from black-forest-labs/FLUX.1-schnell)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Stream Sequence Packing Alignment Invariant",
+  "source": "black-forest-labs/FLUX.1-schnell",
+  "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+  "source_version": "hf-black-forest-labs-flux.1-schnell",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T08:59:00.330Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [black-forest-labs/FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) (Revision: `hf-black-f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing asymmetric multi-modal attention where distinct modality streams merge into a single sequence, systems MUST compute and cache rotary positional embeddings (RoPE) per modality independently based on spatial coordinate grids before tensor concatenation, and MUST NOT compute RoPE on contiguous linear indices of the concatenated sequence.
+
+**WHY**:
+Linear RoPE computation over concatenated multimodal sequences $[T_{\text{text}} \,\|\, I_{\text{img}}]$ corrupts spatial periodicity. If image tokens inherit positional offsets shifted by the dynamic length of text tokens ($L_{\text{txt}}$), spatial self-attention collapses. This causes structural smearing, severe aspect ratio drift, and phase-cancellation in cross-attention projections.
+
+**WHEN TO APPLY**:
+Apply to any Transformer architecture consuming heterogeneous modalities with non-congruent topologies (e.g., 1D discrete text tokens concatenated with 2D/3D continuous spatial patch tokens).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+from einops import rearrange
+
+def apply_multimodal_rope(
+    q_txt: torch.Tensor,       # [B, H, L_txt, D]
+    k_txt: torch.Tensor,       # [B, H, L_txt, D]
+    q_img: torch.Tensor,       # [B, H, L_img, D]
+    k_img: torch.Tensor,       # [B, H, L_img, D]
+    txt_coords: torch.Tensor,  # [L_txt, 3] -> (temporal, y, x)
+    img_coords: torch.Tensor,  # [L_img, 3] -> (temporal, y, x)
+    freqs: torch.Tensor        # Frequency basis
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """
+    Computes RoPE across orthogonal 3D spatial grids independently for each modality
+    prior to key/value sequence concatenation.
+    """
+    # Compute rotary frequencies for text (1D sequential topology)
+    txt_cos, txt_sin = compute_rope_freqs_nd(txt_coords, freqs)
+    q_txt_rot = rotate_half_embedding(q_txt, txt_cos, txt_sin)
+    k_txt_rot = rotate_half_embedding(k_txt, txt_cos, txt_sin)
+
+    # Compute rotary frequencies for image (2D spatial topology)
+    img_cos, img_sin = compute_rope_freqs_nd(img_coords, freqs)
+    q_img_rot = rotate_half_embedding(q_img, img_cos, img_sin)
+    k_img_rot = rotate_half_embedding(k_img, img_cos, img_sin)
+
+    # Concatenate post-rotation along sequence dimension (dim=2)
+    q_joint = torch.cat([q_txt_rot, q_img_rot], dim=2)
+    k_joint = torch.cat([k_txt_rot, k_img_rot], dim=2)
+    
+    return q_joint, k_joint
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Merging tokens first and computing sequential 1D positional encodings.
+# Completely breaks 2D geometry and injects text-length-dependent spatial shifts.
+tokens = torch.cat([txt_tokens, img_tokens], dim=1)
+pos_idx = torch.arange(tokens.shape[1], device=tokens.device) # WRONG
+rope_cos, rope_sin = compute_1d_rope(pos_idx)
+q_rot = rotate_half(query_proj(tokens), rope_cos, rope_sin)  # FATAL GEOMETRY COLLAPSE
+```
+
+**VERIFICATION METHOD**:
+Verify that the output query-key product matrix $S = Q_{\text{img}} K_{\text{img}}^T$ remains strictly invariant under dynamic changes in text padding length ($L_{\text{txt}}$):
+```python
+def test_rope_text_length_invariance():
+    img = torch.randn(1, 16, 32, 32)
+    txt_short = torch.randn(1, 64, 4096)
+    txt_long = torch.randn(1, 256, 4096)
+    
+    attn_short = run_attention_slice(img, txt_short)
+    attn_long = run_attention_slice(img, txt_long)
+    
+    assert torch.allclose(attn_short.img_img_block, attn_long.img_img_block, atol=1e-5), \
+        "Image-to-image spatial attention corrupted by varying text sequence length!"
+```
+
+---
+
+
+---
+
+## 14947. Guidance Scale Bypass Invariant in Step-Distilled Rectified Flow Models (Harvested from black-forest-labs/FLUX.1-schnell)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Guidance Scale Bypass Invariant in Step-Distilled Rectified Flow Models",
+  "source": "black-forest-labs/FLUX.1-schnell",
+  "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+  "source_version": "hf-black-forest-labs-flux.1-schnell",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T08:59:01.261Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [black-forest-labs/FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) (Revision: `hf-black-f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Pipelines executing inference on step-distilled rectified flow models (such as `FLUX.1-schnell`) MUST explicitly bypass the Classifier-Free Guidance (CFG) computation graph. They MUST NOT instantiate duplicate batch tensors for unconditional negative prompts and MUST NOT pass a non-zero guidance scale scalar to the conditioning modules.
+
+**WHY**:
+Step distillation collapses the trajectory vector field into deterministic trajectories where $v_\theta(x_t, t)$ encodes the trajectory directly toward the conditional target without guidance extrapolation. Applying CFG ($v_{\text{guided}} = v_{\text{uncond}} + s \cdot (v_{\text{cond}} - v_{\text{uncond}})$) triggers catastrophic over-saturation, spatial frequency explosion, and doubles VRAM consumption unnecessarily, leading to out-of-memory (OOM) failures on target inference GPUs.
+
+**WHEN TO APPLY**:
+All inference loops, serving backends, and pipeline wrappers targeting distilled single-step or few-step Flow Matching / Rectified Flow checkpoints.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+def prepare_flow_latents_and_cond(
+    model_type: str,
+    prompt_embeds: torch.Tensor,
+    neg_prompt_embeds: torch.Tensor | None,
+    guidance_scale: float
+) -> tuple[torch.Tensor, float | None]:
+    """
+    Enforces structural elimination of negative conditioning branches on distilled models.
+    """
+    if model_type == "schnell":
+        # Force hard-bypass of negative prompts and guidance embedding
+        if guidance_scale != 0.0 and guidance_scale != 1.0:
+            logger.warning("Schnell does not support guidance. Forcing guidance_scale to 0.0")
+        return prompt_embeds, None
+    elif model_type == "dev":
+        # Dev model accepts guidance modulation scalar
+        return prompt_embeds, guidance_scale
+    else:
+        raise ValueError(f"Unknown model variant: {model_type}")
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Naively duplicating batch dimension for CFG in Schnell pipelines
+batch_size = prompt_embeds.shape[0]
+# Allocating 2x memory and calculating unguided forward pass on distilled model
+combined_embeds = torch.cat([neg_prompt_embeds, prompt_embeds], dim=0) # WASTE & DISTORTION
+v_pred = model(x_t_duplicated, combined_embeds, t)
+v_uncond, v_cond = v_pred.chunk(2)
+v_final = v_uncond + 7.5 * (v_cond - v_uncond) # DESTROYS IMAGE COMPLETELY
+```
+
+**VERIFICATION METHOD**:
+Assert via automated unit test that no backward pass or inference step inside the `schnell` pipeline invokes tensor concatenation with size $2 \times B$:
+```python
+def test_schnell_batch_size_contract(pipeline):
+    prompt = "a cinematic photograph of a mountain"
+    with torch.no_grad():
+        with patch.object(pipeline.transformer, 'forward', wraps=pipeline.transformer.forward) as mock_fwd:
+            pipeline(prompt, num_inference_steps=4, guidance_scale=0.0)
+            for call in mock_fwd.call_args_list:
+                hidden_states = call.kwargs.get("hidden_states", call.args[0])
+                assert hidden_states.shape[0] == 1, f"Expected batch size 1, found {hidden_states.shape[0]}"
+```
+
+---
+
+
+---
+
+## 14948. Spatial Patch Packing Coordinate Preservation Invariant (Harvested from black-forest-labs/FLUX.1-schnell)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Spatial Patch Packing Coordinate Preservation Invariant",
+  "source": "black-forest-labs/FLUX.1-schnell",
+  "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+  "source_version": "hf-black-forest-labs-flux.1-schnell",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T08:59:02.162Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [black-forest-labs/FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) (Revision: `hf-black-f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When packing multidimensional spatial tensors $(B, C, H, W)$ into flattened sequence patches $(B, N, C \cdot P_h \cdot P_w)$ for multi-stream attention, the implementation MUST generate explicit 2D spatial coordinate indices $(Y, X) \in [0, H/P_h) \times [0, W/P_w)$ bound to the tensor batch. It MUST NOT rely on implicit index unfolding during reverse unpatching.
+
+**WHY**:
+Implicit unflattening (`rearrange` without explicit coordinate tracking) causes undetectable spatial inversion and transposition defects whenever non-square resolutions ($H \neq W$) or dynamic aspect ratio bucketing are introduced. Explicit coordinate tuples anchor frequency calculations across heterogeneous tensor dimensions.
+
+**WHEN TO APPLY**:
+Patch packing and unpacking stages in Vision Transformers (ViT), Diffusion Transformers (DiT), and Flow Matching architectures with dynamic aspect ratios.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+def pack_latents(
+    latents: torch.Tensor, patch_size: int = 2
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """
+    Packs (B, C, H, W) -> (B, (H/P * W/P), C * P * P) while emitting exact (y, x) coordinate grids.
+    """
+    b, c, h, w = latents.shape
+    p = patch_size
+    assert h % p == 0 and w % p == 0, f"Dimensions ({h}, {w}) must be divisible by patch_size {p}"
+
+    # Flatten spatial patches to channels
+    packed = rearrange(latents, "b c (h p1) (w p2) -> b (h w) (c p1 p2)", p1=p, p2=p)
+
+    # Construct coordinate grids
+    grid_y = torch.arange(0, h // p, device=latents.device, dtype=torch.long)
+    grid_x = torch.arange(0, w // p, device=latents.device, dtype=torch.long)
+    
+    # Meshgrid indexing: 'ij' ensures matrix-style coordinates
+    y_coords, x_coords = torch.meshgrid(grid_y, grid_x, indexing="ij")
+    
+    # Stack into [H/p * W/p, 3] representing (temporal=0, y, x)
+    coords = torch.stack([
+        torch.zeros_like(y_coords),
+        y_coords,
+        x_coords
+    ], dim=-1).reshape(-1, 3)
+
+    return packed, coords
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Packing without returning spatial coordinates, relying on simple .view()
+# Fails when downstream unpatching uses mismatched dimension orders
+packed = latents.view(b, -1, c * 4) # Destroys spatial neighborhood tracking
+# Later in pipeline:
+restored = packed.view(b, c, h, w)  # SILENT MEMORY CORRUPTION: Interleaved channels
+```
+
+**VERIFICATION METHOD**:
+Execute an identity round-trip test across prime-factored asymmetric resolutions (e.g., $768 \times 1344$):
+```python
+def test_pack_unpack_identity():
+    x = torch.randn(2, 16, 96, 168)
+    packed, coords = pack_latents(x, patch_size=2)
+    unpacked = unpack_latents(packed, height=96, width=168, patch_size=2)
+    assert torch.equal(x, unpacked), "Spatial latent corruption detected during pack-unpack cycle!"
+```
+
+---

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T08:35:25.239Z",
+  "last_updated": "2026-12-19T09:01:35.044Z",
   "directives": [
     {
       "id": "CD-001",
@@ -167351,6 +167351,92 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-369F4A-email-mirror-fix-the-text-of-attached-em.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-U3BL",
+      "directive_title": "Zero-Tolerance Lossy Byte Transcoding on Primary Database Ingestion",
+      "source_repo": "shayanabbas1-dbdelve-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-U3BL-zero-tolerance-lossy-byte-transcoding-on-primary-database-ingestion.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NXVR",
+      "directive_title": "Zero-Tolerance Lossy Byte Transcoding on Primary Database Ingestion",
+      "source_repo": "ShayanAbbas1/dbdelve",
+      "source_commit": "ed6b6dee",
+      "staged_file": "11_INBOX/candidate-directives/CD-NXVR-zero-tolerance-lossy-byte-transcoding-on-primary-database-ingestion.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-U3BM",
+      "directive_title": "Native Pointer-Width Normalization for Defective FFI Indicators",
+      "source_repo": "shayanabbas1-dbdelve-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-U3BM-native-pointer-width-normalization-for-defective-ffi-indicators.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TYKA",
+      "directive_title": "Leak-Proof Batch Timer Pipeline Invariant",
+      "source_repo": "argoproj-argo-events-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TYKA-leak-proof-batch-timer-pipeline-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TYKB",
+      "directive_title": "Masked Authorization Header Mutation at Network Ingestion Boundaries",
+      "source_repo": "argoproj-argo-events-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TYKB-masked-authorization-header-mutation-at-network-ingestion-boundaries.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RP1K",
+      "directive_title": "Guidance Scale Bypass Invariant in Step-Distilled Rectified Flow Models",
+      "source_repo": "hf-black-forest-labs-flux.1-schnell-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RP1K-guidance-scale-bypass-invariant-in-step-distilled-rectified-flow-models.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-RP1L",
+      "directive_title": "Spatial Patch Packing Coordinate Preservation Invariant",
+      "source_repo": "hf-black-forest-labs-flux.1-schnell-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RP1L-spatial-patch-packing-coordinate-preservation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-D919CC",
+      "directive_title": "Engineering Pattern: Unix FD Remapping Boundary",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "shayanabbas1-dbdelve",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D919CC-engineering-pattern-unix-fd-remapping-bo.md",
       "staged_date": "2026-12-19"
     }
   ]

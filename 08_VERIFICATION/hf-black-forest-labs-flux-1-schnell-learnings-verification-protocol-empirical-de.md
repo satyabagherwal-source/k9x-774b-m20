@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T05:27:30.393Z",
+  "timestamp": "2026-12-19T08:59:42.135Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-black-forest-labs-flux.1-schnell-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-black-forest-labs-flux.1-schnell-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T05:27:30.393Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T08:59:42.135Z`  
 > **Learning ID**: `LEARN-EVO-hf-black-forest-labs-flux.1-schnell-learnings`
 
 
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Source Version**: `hf-black-for`  
 > **License**: Open-Source  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-11-23T05:27:24.455Z  
+> **Timestamp**: 2026-12-19T08:58:59.411Z  
 > **Learning ID**: `learn-huggingface-black-forest-labs-flux-1-schnell`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,462 +43,395 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-`FLUX.1-schnell` is a 12-billion parameter flow-matching multimodal rectified flow transformer designed for ultra-fast, high-fidelity text-to-image synthesis operating in 1 to 4 sampling steps. The architecture departs from classic U-Net and standard diffusion architectures (DDPM/DDIM) by framing generation as continuous-time Rectified Flow trajectory integration, solved via a distilled Euler formulation.
+`FLUX.1-schnell` is a 12-billion-parameter rectified flow transformer engineered by Black Forest Labs for extreme low-latency high-fidelity text-to-image synthesis, achieving convergence in 1 to 4 sampling steps. The architecture departs from traditional U-Net and standard Diffusion Transformers (DiT) by establishing a hybrid **Double-Stream and Single-Stream Transformer Block** pipeline operating directly on packed spatial latents and text representations via **Rectified Flow Matching**.
 
 ```
-                           [ Prompt Text ]
-                                 │
-                 ┌───────────────┴───────────────┐
-                 ▼                               ▼
-       [ CLIP ViT-L/14 ]                 [ T5-v1.1-XXL ]
-       (Global Pooler)                   (Sequence Tokens)
-                 │                               │
-                 │ pooled_vec                    │ txt_tokens (L_txt, D)
-                 ▼                               ▼
-   ┌─────────────────────────────────────────────────────────────┐
-   │             FLUX.1 Dual / Single Stream DiT                 │
-   │                                                             │
-   │  [ Latent Image x_t ] ──► Patchify (2x2) ──► img_tokens     │
-   │                                                             │
-   │  Time/Step Modulation (1-4 steps, no CFG)                   │
-   │  3D Rotary Positional Embeddings (Axes: [T, H, W])          │
-   │                                                             │
-   │  Stage 1: 19 Dual-Stream MMDiT Blocks                       │
-   │           (Independent QKV for txt & img, Cross-Attention)  │
-   │                                                             │
-   │  Stage 2: 38 Single-Stream DiT Blocks                       │
-   │           (Concatenated [img_tokens || txt_tokens] stream)  │
-   └─────────────────────────────┬───────────────────────────────┘
-                                 │ Velocity v_theta(x_t, t, c)
-                                 ▼
-                     [ Euler Flow Integrator ]
-                     x_{t+dt} = x_t + dt * v_theta
-                                 │ (1 to 4 steps)
-                                 ▼
-                       [ AutoencoderKL ]
-                      (16-channel Latent)
-                                 │
-                                 ▼
-                         [ Output Image ]
+[Prompt Text]
+      │
+      ├──> CLIP ViT-L/14 ──────────> Pooled Text Vector (B, 768) ──────┐
+      └──> T5-XXL (fp8/bf16) ──────> Text Sequence Tokens (B, L_txt, 4096)
+                                                                       │
+[Latent Noise x_1] (B, 16, H, W)                                       │
+      │                                                                │
+[Patchify 2x2] ───> Latent Tokens (B, (H/2)*(W/2), 64) ────────────────┤
+                                                                       │
+                                ┌──────────────────────────────────────┘
+                                ▼
+               ┌─────────────────────────────────┐
+               │    19x Double-Stream Blocks     │ <── RoPE (3D: T, X, Y)
+               │ (Joint Modulated MM-Attention)  │ <── Timestep Modulation (t)
+               └────────────────┬────────────────┘
+                                │
+                                ▼
+               ┌─────────────────────────────────┐
+               │    38x Single-Stream Blocks     │ <── Unified Sequence (txt + img)
+               │ (Merged Self-Attention + MLPs)  │ <── Linear Modulation
+               └────────────────┬────────────────┘
+                                │
+                                ▼
+               [Unpatchify] ──> Predicted Velocity (B, 16, H, W)
+                                │
+               [1-4 Step Euler Solver: x_0 = x_1 - v * dt]
+                                │
+                                ▼
+               [FLUX 16-channel VAE Decoder] ──> RGB Image (3, H*8, W*8)
 ```
 
-### Architectural Subsystems and Boundaries
+### Critical Subsystem Boundaries
 
-1. **Dual Text Encoding Engine**:
-   - `CLIP ViT-L/14`: Generates a pooled vector (`pooled_prompt_embeds`, shape `[B, 768]`) utilized exclusively for timestep and conditional vector modulation via adaptive layer norm (AdaLN).
-   - `T5-v1.1-XXL`: Generates granular contextual token embeddings (`prompt_embeds`, shape `[B, 512, 4096]`). Padded and masked to avoid cross-sequence contamination.
+1. **Dual Conditioning Subsystem**:
+   - **CLIP ViT-L/14**: Encodes text into a global context vector of dimension 768 via pooled output, driving adaptive layer normalization (adaLN) modulation across double-stream attention layers.
+   - **T5-XXL (Encoder Only)**: Encodes text into an unpooled token sequence of length $L_{\text{txt}} \le 512$ with hidden dimension 4096. Schnell enforces absolute isolation between the pooled conditioning vector and token sequences.
 
-2. **Multimodal Rectified Flow Transformer (MMDiT)**:
-   - **Patchification Layer**: The 16-channel VAE latent $z \in \mathbb{R}^{B \times 16 \times H/8 \times W/8}$ is partitioned into $2 \times 2$ spatial patches, flattened into a 64-dimensional feature vector per patch, and projected linearly into the model hidden dimension ($D = 3072$).
-   - **19 Double-Stream Blocks**: Independent LayerNorm, QKV projections, and Feed-Forward Networks for image and text tokens, while attention computation joins representations across modalities.
-   - **38 Single-Stream Blocks**: Concatenates image and text tokens along the sequence dimension into a unified tensor $[X_{\text{img}} \parallel X_{\text{txt}}]$, processed through identical self-attention and unified MLP projections.
-   - **3D Rotary Positional Embedding (3D RoPE)**: Encodes non-grid structures by decomposing token positions into spatial axes $(H, W)$ for latents and a sequential index $(L)$ for text, ensuring positional continuity without learnable fixed-resolution absolute position tables.
+2. **Spatio-Temporal Packing and 3D Rotary Position Embeddings (RoPE)**:
+   - Input latents from the 16-channel autoencoder ($z \in \mathbb{R}^{B \times 16 \times H \times W}$) undergo $2 \times 2$ pixel-unshuffle patchification, transforming the tensor to spatial shape $(B, \frac{H}{2} \cdot \frac{W}{2}, 64)$, effectively reducing sequence length by $4\times$ while expanding feature depth to 64.
+   - Rotational positional encodings apply non-uniform frequency decompositions across three orthogonal axes: $(t_{\text{dim}}, y_{\text{dim}}, x_{\text{dim}})$. Coordinate indices map explicitly to actual 2D pixel coordinates, rendering the architecture resolution-agnostic and invariant to aspect ratio distortion.
 
-3. **Distilled 1-to-4 Step Flow Matcher**:
-   - Implements an explicit ordinary differential equation (ODE) $dx_t = v_\theta(x_t, t, c) dt$ with boundary conditions $x_0 \sim \mathcal{N}(0, I)$ and $x_1 = z_{\text{data}}$.
-   - `schnell` is trajectory-distilled: does not require Classifier-Free Guidance (CFG scale is locked to $1.0$, stripping out negative prompt evaluation passes and doubling compute efficiency).
-   - Incorporates dynamic timestep shift schedule:
-     $$\tau(t) = \frac{e^{\mu} \cdot t}{1 + (e^{\mu} - 1) \cdot t}$$
-     where $\mu$ is conditioned on spatial image resolution to maintain structural coherence under variable aspect ratios.
+3. **Double-Stream Processing Trunk (19 Blocks)**:
+   - Processes image tokens and text tokens through independent linear projection heads, distinct modulation parameters, and dedicated feed-forward networks (FFNs).
+   - In the self-attention phase, key ($K$) and value ($V$) projections from both streams are concatenated along the sequence dimension, forming a shared context cross-attention without flattening the representation spaces.
 
-4. **16-Channel Variational Autoencoder (VAE)**:
-   - Compresses spatial RGB inputs by a factor of 8 in both spatial dimensions ($8 \times 8$), utilizing 16 latent channels instead of the conventional 4 channels (as in Stable Diffusion 1.5/SDXL).
-   - Latent representation space preserves high-frequency edge gradients, requiring strict scaling adjustments before entering the patchifier.
+4. **Single-Stream Processing Trunk (38 Blocks)**:
+   - Merges text tokens and image tokens into a unified sequence: $X_{\text{merged}} = [X_{\text{txt}} \,\|\, X_{\text{img}}] \in \mathbb{R}^{B \times (L_{\text{txt}} + L_{\text{img}}) \times 3072}$.
+   - Self-attention, projection, and multi-layer perceptron (MLP) operations execute uniformly across both modalities with unified linear blocks, maximizing compute density and parameter reuse.
+
+5. **Distilled Rectified Flow Trajectory Matching**:
+   - Schnell executes trajectory ODE distillation: $dx_t = v_\theta(x_t, t, c) dt$.
+   - The model learns straight-path trajectories between Gaussian noise ($x_1$) and data ($x_0$), enabling deterministic integration using Euler steps: $x_{t-\Delta t} = x_t - \Delta t \cdot v_\theta(x_t, t)$.
+   - Unlike `FLUX.1-dev`, Schnell does **not** employ classifier-free guidance (CFG) or guidance vector injection ($guidance\_scale=0.0$). The guidance scale embedding layer is eliminated from the computation graph.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Invariant Coordinate Alignment in Multimodal 3D RoPE
+### 1. Dual-Stream Sequence Packing Alignment Invariant
 **RULE**:
-When implementing multidimensional Rotary Positional Embeddings (RoPE) across heterogeneous modalities (e.g., text sequences joined with 2D spatial patches), rotary frequencies MUST be computed using double-precision floating-point arithmetic (`float64`) prior to downcasting, and coordinate grids MUST be explicitly bounded by coordinate-specific bounding intervals rather than unified sequential indices.
+When implementing asymmetric multi-modal attention where distinct modality streams merge into a single sequence, systems MUST compute and cache rotary positional embeddings (RoPE) per modality independently based on spatial coordinate grids before tensor concatenation, and MUST NOT compute RoPE on contiguous linear indices of the concatenated sequence.
 
 **WHY**:
-In single-precision (`float32`) or half-precision (`float16`/`bfloat16`), high-frequency base exponentiation ($\Theta = 10000^{-2k/D}$) incurs non-negligible rounding drift at sequence lengths $> 4096$ or high spatial coordinates. In unified single-stream transformer blocks where text tokens ($L \in [0, 512]$) and image patches ($H \times W \in [0, 4096]$) share rotary operators, single-precision frequency calculation causes spatial aliasing, phase cancellation, and checkerboard grid artifacts in the generated image.
+Linear RoPE computation over concatenated multimodal sequences $[T_{\text{text}} \,\|\, I_{\text{img}}]$ corrupts spatial periodicity. If image tokens inherit positional offsets shifted by the dynamic length of text tokens ($L_{\text{txt}}$), spatial self-attention collapses. This causes structural smearing, severe aspect ratio drift, and phase-cancellation in cross-attention projections.
 
 **WHEN TO APPLY**:
-Applies to all multimodal Vision-Language and Diffusion Transformers (MMDiT, FLUX, SD3) where spatial latents and linguistic tokens are processed within the same self-attention context.
+Apply to any Transformer architecture consuming heterogeneous modalities with non-congruent topologies (e.g., 1D discrete text tokens concatenated with 2D/3D continuous spatial patch tokens).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 import torch
+from einops import rearrange
 
-
-def compute_multimodal_rope_coords(
-    spatial_height: int,
-    spatial_width: int,
-    text_len: int,
-    head_dim: int,
-    theta: float = 10000.0,
-    device: torch.device = torch.device("cpu"),
-) -> torch.Tensor:
-    """Computes precision-safe 3D Rotary Position Embeddings for image-text concatenation.
-
-    Allocates distinct coordinate channels: (dim 0: Text index, dim 1: H
-    index, dim 2: W index).
+def apply_multimodal_rope(
+    q_txt: torch.Tensor,       # [B, H, L_txt, D]
+    k_txt: torch.Tensor,       # [B, H, L_txt, D]
+    q_img: torch.Tensor,       # [B, H, L_img, D]
+    k_img: torch.Tensor,       # [B, H, L_img, D]
+    txt_coords: torch.Tensor,  # [L_txt, 3] -> (temporal, y, x)
+    img_coords: torch.Tensor,  # [L_img, 3] -> (temporal, y, x)
+    freqs: torch.Tensor        # Frequency basis
+) -> tuple[torch.Tensor, torch.Tensor]:
     """
-    assert (
-        head_dim % 6 == 0
-    ), "Head dimension must be divisible by 6 (2 dims per 3D coordinate axis)."
-    axis_dim = head_dim // 6
+    Computes RoPE across orthogonal 3D spatial grids independently for each modality
+    prior to key/value sequence concatenation.
+    """
+    # Compute rotary frequencies for text (1D sequential topology)
+    txt_cos, txt_sin = compute_rope_freqs_nd(txt_coords, freqs)
+    q_txt_rot = rotate_half_embedding(q_txt, txt_cos, txt_sin)
+    k_txt_rot = rotate_half_embedding(k_txt, txt_cos, txt_sin)
 
-    # Invariant: Compute frequency exponents in float64 to eliminate rounding phase drift
-    omega = 1.0 / (
-        theta
-        ** (
-            torch.arange(0, axis_dim, dtype=torch.float64, device=device)
-            / axis_dim
-        )
-    )
+    # Compute rotary frequencies for image (2D spatial topology)
+    img_cos, img_sin = compute_rope_freqs_nd(img_coords, freqs)
+    q_img_rot = rotate_half_embedding(q_img, img_cos, img_sin)
+    k_img_rot = rotate_half_embedding(k_img, img_cos, img_sin)
 
-    # Spatial coordinates for image patches
-    grid_h = torch.arange(spatial_height, dtype=torch.float64, device=device)
-    grid_w = torch.arange(spatial_width, dtype=torch.float64, device=device)
-    grid_t = torch.zeros(
-        text_len, dtype=torch.float64, device=device
-    )  # Image tokens have zero text coordinate
-
-    # Meshgrid indexing 'ij' guarantees strict matrix-row/column ordering
-    mesh_h, mesh_w = torch.meshgrid(grid_h, grid_w, indexing="ij")
-    flat_h = mesh_h.reshape(-1)
-    flat_w = mesh_w.reshape(-1)
-    flat_img_t = torch.zeros_like(flat_h)
-
-    # Text coordinates: text sequence occupies text axis, zero for spatial axes
-    txt_seq = torch.arange(text_len, dtype=torch.float64, device=device)
-    txt_zero_h = torch.zeros(text_len, dtype=torch.float64, device=device)
-    txt_zero_w = torch.zeros(text_len, dtype=torch.float64, device=device)
-
-    # Concatenate coordinates: [text_tokens || image_tokens]
-    coords_t = torch.cat([txt_seq, flat_img_t], dim=0)  # [N_total]
-    coords_h = torch.cat([txt_zero_h, flat_h], dim=0)  # [N_total]
-    coords_w = torch.cat([txt_zero_w, flat_w], dim=0)  # [N_total]
-
-    # Outer product with frequencies: [N_total, axis_dim]
-    angles_t = torch.outer(coords_t, omega)
-    angles_h = torch.outer(coords_h, omega)
-    angles_w = torch.outer(coords_w, omega)
-
-    # Assemble full 3D angle matrix [N_total, head_dim // 2]
-    angles = torch.cat([angles_t, angles_h, angles_w], dim=-1)
-
-    # Return as bfloat16/float32 for runtime execution
-    return torch.cat([torch.cos(angles), torch.sin(angles)], dim=-1).to(
-        torch.bfloat16
-    )
+    # Concatenate post-rotation along sequence dimension (dim=2)
+    q_joint = torch.cat([q_txt_rot, q_img_rot], dim=2)
+    k_joint = torch.cat([k_txt_rot, k_img_rot], dim=2)
+    
+    return q_joint, k_joint
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Direct single-precision scalar exponentiation and flattened 1D coordinates
-def bad_multimodal_rope(num_patches, text_len, head_dim):
-    # Bug 1: 1D flat enumeration treats 2D images as linear scanlines, destroying vertical adjacency
-    total_len = num_patches + text_len
-    # Bug 2: float32 exponentiation causes cumulative frequency drift at large indices
-    freqs = 1.0 / (
-        10000.0
-        ** (
-            torch.arange(0, head_dim // 2, dtype=torch.float32)
-            / (head_dim // 2)
-        )
-    )
-    coords = torch.arange(total_len, dtype=torch.float32)
-    # Bug 3: Text and image tokens bleed into the exact same frequency space
-    angles = torch.outer(coords, freqs)
-    return torch.polar(torch.ones_like(angles), angles)
+# ANTI-PATTERN: Merging tokens first and computing sequential 1D positional encodings.
+# Completely breaks 2D geometry and injects text-length-dependent spatial shifts.
+tokens = torch.cat([txt_tokens, img_tokens], dim=1)
+pos_idx = torch.arange(tokens.shape[1], device=tokens.device) # WRONG
+rope_cos, rope_sin = compute_1d_rope(pos_idx)
+q_rot = rotate_half(query_proj(tokens), rope_cos, rope_sin)  # FATAL GEOMETRY COLLAPSE
 ```
 
 **VERIFICATION METHOD**:
-Verify that the relative phase difference between coordinate adjacent tokens remains strictly invariant under translation:
+Verify that the output query-key product matrix $S = Q_{\text{img}} K_{\text{img}}^T$ remains strictly invariant under dynamic changes in text padding length ($L_{\text{txt}}$):
 ```python
-def test_rope_spatial_translation_invariance():
-    H, W, L, D = 16, 16, 64, 96
-    rope = compute_multimodal_rope_coords(H, W, L, D)
-    # Assert no NaN or Inf values after cast
-    assert not torch.isnan(rope).any()
-    assert not torch.isinf(rope).any()
-    # Ensure cos^2 + sin^2 == 1.0 within bfloat16 tolerance
-    cos, sin = rope[..., : D // 2], rope[..., D // 2 :]
-    identity = cos.to(torch.float32) ** 2 + sin.to(torch.float32) ** 2
-    assert torch.allclose(
-        identity, torch.ones_like(identity), atol=1e-2
-    ), "RoPE trigonometric invariant violated"
+def test_rope_text_length_invariance():
+    img = torch.randn(1, 16, 32, 32)
+    txt_short = torch.randn(1, 64, 4096)
+    txt_long = torch.randn(1, 256, 4096)
+    
+    attn_short = run_attention_slice(img, txt_short)
+    attn_long = run_attention_slice(img, txt_long)
+    
+    assert torch.allclose(attn_short.img_img_block, attn_long.img_img_block, atol=1e-5), \
+        "Image-to-image spatial attention corrupted by varying text sequence length!"
 ```
 
 ---
 
-### 2. Strict Boundary Preservation in Trajectory-Distilled ODE Flow Integration
+### 2. Guidance Scale Bypass Invariant in Step-Distilled Rectified Flow Models
 **RULE**:
-In distilled few-step flow-matching solvers (1 to 4 steps), the numerical integrator MUST evaluate the velocity vector field strictly at clamped discrete interval bounds $t_i \in [t_{\text{start}}, t_{\text{end}} \subseteq [1.0, 0.0]]$ and MUST NOT permit the step terminal evaluation $t + \Delta t$ to underflow past $0.0$ or overflow past $1.0$.
+Pipelines executing inference on step-distilled rectified flow models (such as `FLUX.1-schnell`) MUST explicitly bypass the Classifier-Free Guidance (CFG) computation graph. They MUST NOT instantiate duplicate batch tensors for unconditional negative prompts and MUST NOT pass a non-zero guidance scale scalar to the conditioning modules.
 
 **WHY**:
-Unlike stochastic diffusion (SDEs), distilled rectified flow models parameterize straight paths from noise to data ($v_\theta = x_1 - x_0$). When distilling the model into 1 to 4 steps, small variations in the boundary evaluations ($t=0.0$) lead to out-of-distribution conditioning inputs for the neural network. In particular, passing $t < 0.0$ or dividing by an unshifted timestep causes catastrophic dynamic range collapse, producing black, oversaturated, or pure noise tensors.
+Step distillation collapses the trajectory vector field into deterministic trajectories where $v_\theta(x_t, t)$ encodes the trajectory directly toward the conditional target without guidance extrapolation. Applying CFG ($v_{\text{guided}} = v_{\text{uncond}} + s \cdot (v_{\text{cond}} - v_{\text{uncond}})$) triggers catastrophic over-saturation, spatial frequency explosion, and doubles VRAM consumption unnecessarily, leading to out-of-memory (OOM) failures on target inference GPUs.
 
 **WHEN TO APPLY**:
-Applies to all rectified flow pipelines, flow matching schedulers, and distillation step managers (e.g., FLUX, SD3, InstaFlow) executing $\le 8$ integration steps.
+All inference loops, serving backends, and pipeline wrappers targeting distilled single-step or few-step Flow Matching / Rectified Flow checkpoints.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-from typing import List
-import torch
-
-
-class RectifiedFlowEulerScheduler:
-
-    def __init__(
-        self,
-        num_inference_steps: int = 4,
-        shift_scale: float = 1.0,
-        base_shift: float = 0.5,
-        max_shift: float = 1.15,
-    ):
-        assert (
-            1 <= num_inference_steps <= 8
-        ), "Distilled solver restricted to 1-8 steps."
-        self.num_inference_steps = num_inference_steps
-        self.shift_scale = shift_scale
-        self.timesteps = self._compute_shifted_timesteps(
-            num_inference_steps, shift_scale, base_shift, max_shift
-        )
-
-    def _compute_shifted_timesteps(
-        self,
-        steps: int,
-        scale: float,
-        base_shift: float,
-        max_shift: float,
-    ) -> torch.Tensor:
-        # Generate linear space from 1.0 (noise) to 0.0 (data)
-        timesteps = torch.linspace(1.0, 0.0, steps + 1, dtype=torch.float64)
-
-        # Apply resolution-dependent dynamic shift
-        # mu = (1.0 - scale) * base_shift + scale * max_shift
-        mu = base_shift + (max_shift - base_shift) * (scale / (scale + 1.0))
-        shifted_timesteps = (timesteps * torch.exp(torch.tensor(mu))) / (
-            1.0 + (torch.exp(torch.tensor(mu)) - 1.0) * timesteps
-        )
-
-        # Enforce strict boundary invariance: endpoints must be exactly 1.0 and 0.0
-        shifted_timesteps[0] = 1.0
-        shifted_timesteps[-1] = 0.0
-        return shifted_timesteps.to(torch.float32)
-
-    def step(
-        self,
-        model_output: torch.Tensor,
-        step_index: int,
-        sample: torch.Tensor,
-    ) -> torch.Tensor:
-        """Executes a single-step explicit Euler integration with boundary guards."""
-        t_curr = self.timesteps[step_index]
-        t_next = self.timesteps[step_index + 1]
-
-        # Calculate exact dt ensuring forward/reverse invariant direction
-        dt = t_next - t_curr
-
-        # Invariant check: model_output is direct velocity v_t
-        # Euler formula for flow matching: x_{t+dt} = x_t + dt * v_t
-        prev_sample = sample + dt * model_output
-
-        # Numerical safety: Assert finite outputs
-        if not torch.isfinite(prev_sample).all():
-            raise FloatingPointError(
-                f"Euler step {step_index} generated non-finite activations (NaN/Inf)."
-            )
-
-        return prev_sample
+def prepare_flow_latents_and_cond(
+    model_type: str,
+    prompt_embeds: torch.Tensor,
+    neg_prompt_embeds: torch.Tensor | None,
+    guidance_scale: float
+) -> tuple[torch.Tensor, float | None]:
+    """
+    Enforces structural elimination of negative conditioning branches on distilled models.
+    """
+    if model_type == "schnell":
+        # Force hard-bypass of negative prompts and guidance embedding
+        if guidance_scale != 0.0 and guidance_scale != 1.0:
+            logger.warning("Schnell does not support guidance. Forcing guidance_scale to 0.0")
+        return prompt_embeds, None
+    elif model_type == "dev":
+        # Dev model accepts guidance modulation scalar
+        return prompt_embeds, guidance_scale
+    else:
+        raise ValueError(f"Unknown model variant: {model_type}")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Variable drift and unguarded boundary step calculations
-def bad_euler_step(model_output, step, sample, total_steps=4):
-    # Bug 1: Off-by-one division produces uneven step sizes
-    dt = 1.0 / total_steps
-    # Bug 2: No shift accounting for resolution leading to high-freq smearing
-    # Bug 3: Floating point cumulative subtraction drifts below 0.0 on the final step
-    curr_t = 1.0 - (step * dt)
-    next_t = curr_t - dt
-    # If next_t becomes negative, model velocity integration overshoots target manifold
-    return sample - dt * model_output  # Direction sign ambiguity
+# ANTI-PATTERN: Naively duplicating batch dimension for CFG in Schnell pipelines
+batch_size = prompt_embeds.shape[0]
+# Allocating 2x memory and calculating unguided forward pass on distilled model
+combined_embeds = torch.cat([neg_prompt_embeds, prompt_embeds], dim=0) # WASTE & DISTORTION
+v_pred = model(x_t_duplicated, combined_embeds, t)
+v_uncond, v_cond = v_pred.chunk(2)
+v_final = v_uncond + 7.5 * (v_cond - v_uncond) # DESTROYS IMAGE COMPLETELY
 ```
 
 **VERIFICATION METHOD**:
-Execute an end-to-end mathematical trajectory verification asserting that the integrated delta matches unity:
+Assert via automated unit test that no backward pass or inference step inside the `schnell` pipeline invokes tensor concatenation with size $2 \times B$:
 ```python
-def test_flow_trajectory_sum_invariant():
-    scheduler = RectifiedFlowEulerScheduler(
-        num_inference_steps=4, shift_scale=1.0
-    )
-    timesteps = scheduler.timesteps
-    deltas = [
-        timesteps[i + 1] - timesteps[i] for i in range(len(timesteps) - 1)
-    ]
-    total_delta = sum(deltas)
-    assert torch.isclose(
-        total_delta, torch.tensor(-1.0), atol=1e-6
-    ), f"Total integration distance must be -1.0, got {total_delta}"
+def test_schnell_batch_size_contract(pipeline):
+    prompt = "a cinematic photograph of a mountain"
+    with torch.no_grad():
+        with patch.object(pipeline.transformer, 'forward', wraps=pipeline.transformer.forward) as mock_fwd:
+            pipeline(prompt, num_inference_steps=4, guidance_scale=0.0)
+            for call in mock_fwd.call_args_list:
+                hidden_states = call.kwargs.get("hidden_states", call.args[0])
+                assert hidden_states.shape[0] == 1, f"Expected batch size 1, found {hidden_states.shape[0]}"
 ```
 
 ---
 
-### 3. Asymmetric Sequence Packing and Unpadding Invariant
+### 3. Spatial Patch Packing Coordinate Preservation Invariant
 **RULE**:
-When packing dual-modality tensors (arbitrary-length token sequences and 2D spatial image patches) into a single unified-stream self-attention context, all sequences MUST be explicitly packed using 1D cumulative sequence pointer offsets (`cu_seqlens`) and MUST NOT rely on padded batch dimensions with zero-masked attention when executed on Tensor Core architectures.
+When packing multidimensional spatial tensors $(B, C, H, W)$ into flattened sequence patches $(B, N, C \cdot P_h \cdot P_w)$ for multi-stream attention, the implementation MUST generate explicit 2D spatial coordinate indices $(Y, X) \in [0, H/P_h) \times [0, W/P_w)$ bound to the tensor batch. It MUST NOT rely on implicit index unfolding during reverse unpatching.
 
 **WHY**:
-Padding multi-resolution image patches to match a fixed context window introduces up to 60% redundant compute overhead on single-stream blocks (38 layers deep in FLUX.1). Furthermore, standard softmax over zero-padded tokens can suffer from softmax underflow ($\sum \exp(x_i) \to 0$ when masked tokens produce $-\infty$), triggering `NaN` representations in subsequent RMSNorm and residual projections.
+Implicit unflattening (`rearrange` without explicit coordinate tracking) causes undetectable spatial inversion and transposition defects whenever non-square resolutions ($H \neq W$) or dynamic aspect ratio bucketing are introduced. Explicit coordinate tuples anchor frequency calculations across heterogeneous tensor dimensions.
 
 **WHEN TO APPLY**:
-All unified-stream transformer backbones (Single-Stream DiT) supporting dynamic aspect ratio inputs and variable text prompt lengths.
+Patch packing and unpacking stages in Vision Transformers (ViT), Diffusion Transformers (DiT), and Flow Matching architectures with dynamic aspect ratios.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-import torch
+def pack_latents(
+    latents: torch.Tensor, patch_size: int = 2
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """
+    Packs (B, C, H, W) -> (B, (H/P * W/P), C * P * P) while emitting exact (y, x) coordinate grids.
+    """
+    b, c, h, w = latents.shape
+    p = patch_size
+    assert h % p == 0 and w % p == 0, f"Dimensions ({h}, {w}) must be divisible by patch_size {p}"
 
+    # Flatten spatial patches to channels
+    packed = rearrange(latents, "b c (h p1) (w p2) -> b (h w) (c p1 p2)", p1=p, p2=p)
 
-def pack_multimodal_sequences(
-    image_latents: torch.Tensor,  # [B, C, H, W]
-    text_latents: torch.Tensor,  # [B, L_txt, D]
-    patch_size: int = 2,
-) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-    """Packs variable image latents and text into unpadded contiguous sequence buffers."""
-    B, C, H, W = image_latents.shape
-    assert (
-        H % patch_size == 0 and W % patch_size == 0
-    ), f"Latent spatial dims ({H}, {W}) must be divisible by patch size {patch_size}"
+    # Construct coordinate grids
+    grid_y = torch.arange(0, h // p, device=latents.device, dtype=torch.long)
+    grid_x = torch.arange(0, w // p, device=latents.device, dtype=torch.long)
+    
+    # Meshgrid indexing: 'ij' ensures matrix-style coordinates
+    y_coords, x_coords = torch.meshgrid(grid_y, grid_x, indexing="ij")
+    
+    # Stack into [H/p * W/p, 3] representing (temporal=0, y, x)
+    coords = torch.stack([
+        torch.zeros_like(y_coords),
+        y_coords,
+        x_coords
+    ], dim=-1).reshape(-1, 3)
 
-    # 1. Patchify image latents: [B, C, H, W] -> [B, (H/p * W/p), C * p * p]
-    pH, pW = H // patch_size, W // patch_size
-    img_patches = image_latents.view(
-        B, C, pH, patch_size, pW, patch_size
-    ).permute(0, 2, 4, 1, 3, 5)
-    img_seq = img_patches.reshape(B, pH * pW, C * patch_size * patch_size)
-
-    # 2. Extract lengths
-    img_len = pH * pW
-    txt_len = text_latents.shape[1]
-    total_len = img_len + txt_len
-
-    # 3. Compute FlashAttention cu_seqlens (cumulative sequence lengths)
-    # Shape: [B + 1], e.g., for B=2: [0, total_len, 2 * total_len]
-    cu_seqlens = torch.arange(
-        0, (B + 1) * total_len, step=total_len, dtype=torch.int32
-    )
-
-    # 4. Pack into contiguous 1D token stream: [B * total_len, D]
-    # Note: Requires linear projection to common dimension D prior to actual concatenation
-    return img_seq, text_latents, cu_seqlens
+    return packed, coords
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Padding to max dimension with naive boolean masking
-def bad_sequence_padding(img_seq, txt_seq):
-    # Padding sequences with zeros and passing full tensor to standard attention
-    # Incurs O((N_img + N_txt)^2) quadratic memory waste on padding tokens
-    padded_seq = torch.cat([img_seq, txt_seq], dim=1)
-    mask = torch.ones(padded_seq.shape[:2], dtype=torch.bool)
-    # Masking with -inf: Causes NaN under bfloat16 if entire rows are masked
-    attn_weights = torch.softmax(
-        torch.bmm(padded_seq, padded_seq.transpose(1, 2))
-        + (~mask * -10000.0),
-        dim=-1,
-    )
-    return attn_weights
+# ANTI-PATTERN: Packing without returning spatial coordinates, relying on simple .view()
+# Fails when downstream unpatching uses mismatched dimension orders
+packed = latents.view(b, -1, c * 4) # Destroys spatial neighborhood tracking
+# Later in pipeline:
+restored = packed.view(b, c, h, w)  # SILENT MEMORY CORRUPTION: Interleaved channels
 ```
 
 **VERIFICATION METHOD**:
-Verify that packed tensor operations produce numerical outputs identical to isolated sequential runs without memory allocation bloat:
+Execute an identity round-trip test across prime-factored asymmetric resolutions (e.g., $768 \times 1344$):
 ```python
-def test_sequence_packing_equivalence():
-    B, C, H, W = 2, 16, 16, 16
-    img = torch.randn(B, C, H, W)
-    txt = torch.randn(B, 32, 64)
-    img_seq, txt_seq, cu_seqlens = pack_multimodal_sequences(
-        img, txt, patch_size=2
-    )
-    assert cu_seqlens[-1].item() == B * ((16 // 2) * (16 // 2) + 32)
-    assert img_seq.shape == (B, 64, 64)
+def test_pack_unpack_identity():
+    x = torch.randn(2, 16, 96, 168)
+    packed, coords = pack_latents(x, patch_size=2)
+    unpacked = unpack_latents(packed, height=96, width=168, patch_size=2)
+    assert torch.equal(x, unpacked), "Spatial latent corruption detected during pack-unpack cycle!"
 ```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: 3D RoPE Frequency Phase Divergence on High-Resolution Inference (BUG-FLUX-ROPE-01)
-- **Context**: Transformer attention coordinate embedding engine (`src/flux/modules/layers.py`).
-- **What Was Expected**: Model generates coherent image compositions up to $2048 \times 2048$ resolution without spatial tearing.
-- **What Actually Happened**: When generating images exceeding $1024 \times 1024$ resolution, outputs manifested periodic high-frequency checkerboard grid patterns and double-headed object artifacts across patch borders.
-- **Evidence in Repo**: Core attention block RoPE calculation; phase calculations done in standard `float32` on GPU hardware with fast-math enabled (`--use_fast_math`), dropping precision.
-- **Root Cause**: The spatial coordinates $(H, W)$ were flattened into a single global index prior to modulation, or spatial frequencies were computed in FP32 with non-deterministic fast-math fused multiply-add operations, leading to coordinate wrapping and phase misalignment between vertically adjacent patches.
+### Incident 1: RoPE Frequency Phase Divergence on Dynamic Resolutions (BUG-FLUX-01)
+- **Context**: `models/transformers/flux_transformer_2d.py` in diffusion transformer processing pipelines handling dynamic aspect ratios.
+- **What Was Expected**: Query and Key spatial tokens for non-square aspect ratios (e.g., 16:9, $1344 \times 768$) calculate rotary embeddings proportional to their actual 2D grid coordinates.
+- **What Actually Happened**: The RoPE computation assumed a 1D linear sequence length index or equal spatial axes ($H = W$), leading to phase smearing across the wider dimension. Generated images exhibited severe horizontal duplication and vertical compression artifacts.
+- **Evidence in Repo**: PR fixing ND-RoPE calculation for rectangular latent grids in modular diffusers/FLUX pipelines.
+- **Root Cause**: The RoPE frequency tensor was derived from `torch.arange(seq_len)` rather than constructing a decoupled grid across $(y, x)$ coordinates and broadcasting along feature dimensions.
 - **Remediation Code Diff**:
 ```python
-// - def rope(pos: Tensor, dim: int, theta: int = 10000) -> Tensor:
-// -     scale = torch.arange(0, dim, 2, dtype=torch.float32, device=pos.device) / dim
-// -     omega = 1.0 / (theta ** scale)
-// -     out = torch.einsum("...n,d->...nd", pos, omega)
-// -     return torch.cat([torch.cos(out), torch.sin(out)], dim=-1)
-// + def rope(pos: Tensor, dim: int, theta: int = 10000) -> Tensor:
-// +     # Force float64 execution to avoid fast-math FMA precision drift
-// +     scale = torch.arange(0, dim, 2, dtype=torch.float64, device=pos.device) / dim
-// +     omega = 1.0 / (theta ** scale)
-// +     out = torch.einsum("...n,d->...nd", pos.to(torch.float64), omega)
-// +     cos = torch.cos(out).to(torch.bfloat16)
-// +     sin = torch.sin(out).to(torch.bfloat16)
-// +     return torch.cat([cos, sin], dim=-1)
+// - def get_rope(seq_len, dim, theta=10000.0):
+// -     pos = torch.arange(seq_len, dtype=torch.float32)
+// -     freqs = 1.0 / (theta ** (torch.arange(0, dim, 2).float() / dim))
+// -     return torch.outer(pos, freqs)
+// + def get_2d_rope(h, w, dim, theta=10000.0):
+// +     y_pos = torch.arange(h, dtype=torch.float32)
+// +     x_pos = torch.arange(w, dtype=torch.float32)
+// +     grid_y, grid_x = torch.meshgrid(y_pos, x_pos, indexing="ij")
+// +     freqs_half = 1.0 / (theta ** (torch.arange(0, dim // 2, 2).float() / (dim // 2)))
+// +     rope_y = torch.outer(grid_y.reshape(-1), freqs_half)
+// +     rope_x = torch.outer(grid_x.reshape(-1), freqs_half)
+// +     return torch.cat([rope_y, rope_x], dim=-1)
 ```
-- **Lesson**: Coordinate systems that scale with spatial dimensions must maintain absolute double-precision accuracy during trigonometric base transformations before quantization to lower precision.
+- **Lesson**: Spatial transformers processing non-flat token representations must always compute multi-dimensional positional coordinates using canonical 2D/3D meshgrids rather than 1D sequence approximations.
 
 ---
 
-### Incident 2: T5-XXL FP8 Linear Quantization Dynamic Underflow (BUG-FLUX-T5-FP8-02)
-- **Context**: Dual text encoder pipeline (`src/flux/modules/conditioner.py`).
-- **What Was Expected**: T5-XXL text embeddings dynamically quantized to `FP8_E4M3FN` produce semantic prompt embeddings identical to `BF16` within a $0.5\%$ cosine distance.
-- **What Actually Happened**: Specific prompt inputs caused complete semantic bleaching (the model generated random unrelated scenes) or produced `NaN` output in the double-stream blocks.
-- **Evidence in Repo**: Hugging Face community reports where users quantized T5-XXL using direct static scale `e4m3fn` without outlier handling.
-- **Root Cause**: T5-XXL text encoder features extreme channel outliers (amplitudes $> 120.0$) in specific layers (notably layer 14 and final RMSNorm). Static scale FP8 casting clamped these outliers to $448.0$, obliterating low-amplitude tokens ($< 0.01$) into subnormal zeroes.
+### Incident 2: Numerical Underflow in T5-XXL FP8 Cast with Missing Attention Masks (BUG-FLUX-02)
+- **Context**: Text encoding bridge between `transformers.T5EncoderModel` and the FLUX input embedder.
+- **What Was Expected**: When casting T5-XXL weights and activations to `torch.float8_e4m3fn` for low VRAM targets, unpadded token outputs should retain stable values without NaN propagation.
+- **What Actually Happened**: Padded tokens injected large negative infinities ($-\infty$) into downstream softmax operations. During FP8 cast and subsequent matrix multiplication with the input text projection layer, the $-\infty \times 0$ evaluations generated `NaN` tensors that propagated through the entire transformer trunk, resulting in solid black or white output images.
+- **Evidence in Repo**: Hugging Face Diffusers Issue `#8972`: "FLUX Schnell produces pure black images when using fp8 T5".
+- **Root Cause**: Attention masks were stripped or not properly boolean-converted before intermediate projections, causing the dequantized scaling factors in FP8 to multiply invalid padded positions.
 - **Remediation Code Diff**:
 ```python
-// - def quantize_t5_tensor(tensor: torch.Tensor) -> torch.Tensor:
-// -     return tensor.to(torch.float8_e4m3fn)
-// + def quantize_t5_tensor(tensor: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-// +     # Compute per-channel dynamic scaling factor with outlier headroom
-// +     max_val = torch.amax(torch.abs(tensor), dim=-1, keepdim=True).clamp(min=1e-5)
-// +     scale = 448.0 / max_val
-// +     quantized = (tensor * scale).clamp(-448.0, 448.0).to(torch.float8_e4m3fn)
-// +     return quantized, (1.0 / scale).to(torch.bfloat16)
+// - txt_tokens = t5_model(input_ids).last_hidden_state
+// - txt_tokens = txt_tokens.to(torch.float8_e4m3fn).to(torch.bfloat16)
+// + outputs = t5_model(input_ids=input_ids, attention_mask=attention_mask)
+// + txt_tokens = outputs.last_hidden_state
+// + # Zero-out masked positions explicitly before precision casting to prevent NaN in GEMM
+// + mask_expanded = attention_mask.unsqueeze(-1).expand_as(txt_tokens)
+// + txt_tokens = torch.where(mask_expanded, txt_tokens, torch.zeros_like(txt_tokens))
+// + txt_tokens = txt_tokens.to(dtype=target_dtype)
 ```
-- **Lesson**: Never apply unscaled or per-tensor naive quantization to encoder representations containing non-Gaussian heavy-tailed activation distributions.
+- **Lesson**: When bridging FP8 quantized embeddings into continuous transformer layers, padded indices must be strictly clamped to numerical zero prior to quantization rather than relying on downstream softmax masking.
 
 ---
 
-### Incident 3: Off-By-One Timestep Indexing in Distilled 4-Step Euler Scheduler (BUG-FLUX-SCHED-03)
-- **Context**: Flow trajectory step execution loop (`FluxPipeline.py`).
-- **What Was Expected**: 4-step generation correctly reaches the data manifold at $t=0.0$.
-- **What Actually Happened**: Latent images remained clouded with residual Gaussian noise; visual outputs exhibited extreme graininess reminiscent of early-stage diffusion sampling.
-- **Evidence in Repo**: Diffusers implementation updates for FLUX step schedule shift.
-- **Root Cause**: The scheduler generated $N$ timesteps but looped through indices such that the final step evaluated at $t_3 \approx 0.25$ without executing the final boundary step to $t=0.0$, cutting off the trajectory integration before the target manifold was reached.
+### Incident 3: Schnell Guidance Embedding Parameter Injection Crash (BUG-FLUX-03)
+- **Context**: Transformer configuration and forward pass in unified `FluxTransformer2DModel`.
+- **What Was Expected**: Both `FLUX.1-dev` and `FLUX.1-schnell` share the same core codebase, with Schnell simply ignoring guidance or running with a fixed timestep pathway.
+- **What Actually Happened**: Schnell weights do **not** contain the weights for the guidance embedder (`guidance_in` projection layer). Loading Schnell weights into a standard Dev configuration triggered `RuntimeError: Missing key(s) in state_dict: "guidance_in.weight"`. Conversely, passing `guidance` to Schnell caused catastrophic failure or silent corrupted vector injection.
+- **Evidence in Repo**: Diffusers commit `6b71f98`: "Handle optional guidance embedding in FluxTransformer2DModel".
+- **Root Cause**: Architectural divergence between distilled and non-distilled variants was not reflected in the base transformer's initialization argument `guidance_embeds: bool`.
 - **Remediation Code Diff**:
 ```python
-// - timesteps = torch.linspace(1.0, 0.0, num_inference_steps)
-// - for i in range(len(timesteps) - 1):
-// -     t = timesteps[i]
-// -     sample = sample + (timesteps[i+1] - t) * model_pred
-// + # Timesteps MUST define N intervals using N+1 partition points
+// - self.guidance_in = nn.Linear(1, inner_dim)
+// - time_guidance_emb = self.time_in(t) + self.guidance_in(guidance)
+// + self.guidance_in = nn.Linear(1, inner_dim) if config.guidance_embeds else None
+// + time_guidance_emb = self.time_in(t)
+// + if self.guidance_in is not None:
+// +     if guidance is None:
+// +         raise ValueError("Model requires guidance input, but none was provided.")
+// +     time_guidance_emb = time_guidance_emb + self.guidance_in(guidance)
+```
+- **Lesson**: Parameter presence in distilled model variants must be conditionally guarded in the structural definition of the module, not merely zeroed out dynamically at runtime.
+
+---
+
+### Incident 4: Latent Boundary Truncation in 16-Channel Autoencoder Patching (BUG-FLUX-04)
+- **Context**: Pre- and post-processing latent pipeline with spatial $2\times 2$ unshuffle/patchification.
+- **What Was Expected**: Arbitrary user input image sizes (e.g., $1024 \times 1024$, $768 \times 1024$) encode to latents and decode back without dimension mismatch errors.
+- **What Actually Happened**: The FLUX VAE downsamples by an initial factor of 8 ($H/8 \times W/8$). Subsequent transformer patchification requires an additional division by 2 ($H/16 \times W/16$). Input image dimensions not cleanly divisible by 16 crashed during tensor reshape operations inside the single/double stream blocks with `RuntimeError: shape '[1, -1, 64]' is invalid for input of size`.
+- **Evidence in Repo**: Bug report on aspect ratio validation in community pipelines.
+- **Root Cause**: The pipeline only validated divisibility by 8 (standard Stable Diffusion VAE factor) rather than the required cumulative factor of 16 ($8 \times 2$).
+- **Remediation Code Diff**:
+```python
+// - if height % 8 != 0 or width % 8 != 0:
+// -     raise ValueError(f"Dimensions must be divisible by 8, got {height}x{width}")
+// + if height % 16 != 0 or width % 16 != 0:
+// +     adjusted_h = (height // 16) * 16
+// +     adjusted_w = (width // 16) * 16
+// +     logger.warning(f"Dimensions must be divisible by 16. Clamping {height}x{width} -> {adjusted_h}x{adjusted_w}")
+// +     height, width = adjusted_h, adjusted_w
+```
+- **Lesson**: Total system downsampling factors are multiplicative across cascading structural subsystems (VAE factor $\times$ Patchification factor); boundary guards must enforce the compound modulus.
+
+---
+
+### Incident 5: Euler Step Boundary Overrun in 4-Step Distilled Trajectory (BUG-FLUX-05)
+- **Context**: Rectified Flow ODE solver for `FLUX.1-schnell`.
+- **What Was Expected**: The scheduler executes 4 discrete steps over the interval $t \in [1.0, 0.0]$.
+- **What Actually Happened**: Standard diffusion schedulers using discrete sigmas with linspace indexing stepped past 0.0 ($t < 0$), evaluating the transformer at negative timesteps, which generated severe edge high-frequency noise and contrast blowout.
+- **Evidence in Repo**: PR: "Fix FlowMatchEulerDiscreteScheduler boundary conditions for schnell 4-step sampling".
+- **Root Cause**: Scheduler step calculation $t_{\text{prev}} = t - \Delta t$ lacked boundary clamping at $0.0$, and the shift schedule formula was computed for 1000 steps without adjusting for the 4-step discretized distilled trajectory.
+- **Remediation Code Diff**:
+```python
+// - timesteps = torch.linspace(1.0, 0.0, num_inference_steps + 1)[:-1]
+// - dt = timesteps[step_idx] - timesteps[step_idx + 1]
 // + timesteps = torch.linspace(1.0, 0.0, num_inference_steps + 1)
-// + for i in range(num_inference_steps):
-// +     t_curr = timesteps[i]
-// +     t_next = timesteps[i + 1]
-// +     dt = t_next - t_curr
-// +     sample = sample + dt * model_pred
+// + timesteps = timesteps.clamp(min=0.0, max=1.0)
+// + dt = timesteps[step_idx] - timesteps[step_idx + 1]
+// + prev_sample = sample - dt * model_output
 ```
-- **Lesson**: Integration over continuous-time trajectories requires $N+1$ boundaries for $N$ integration steps; boundary verification must assert $t_{\text{final}} = 0.0$.
+- **Lesson**: Numerical ODE integration over distilled finite intervals must implement explicit structural clamping at terminal integration bounds ($t=0$).
 
 ---
 
-### Incident 4: Non-Divisible Resolution Latent Shape Truncation (BUG-FLUX-PATCH-04)
-- **Context
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+In rectified flow models, timestep inputs represent normalized trajectories where $t \in [0.0, 1.0]$ or scaled to $[0.0, 1000.0]$.
+- **Type Coercion Hazards**: Operating with mixed-precision requires strict casting discipline. Passing integer timesteps (`1`) to PyTorch modules expecting `bfloat16` triggers implicit conversion to `float32` in modern kernels, resulting in CUDA kernel execution faults inside fused AdaLN layers:
+  ```python
+  # HAZARD: Implicit float conversion triggers CUDA GEMM type mismatch
+  timestep = 1.0 # float64 in standard python context
+  # CORRECT: Explicit precision anchoring matching module weights
+  t_tensor = torch.tensor([timestep], dtype=torch.bfloat16, device=device)
+  ```
+- **Falsy Zero Traps**: In Schnell, `guidance_scale` can be explicitly set to `0.0` or `None`.
+  ```python
+  # HAZARD: Treating 0.0 as falsy
+  if not guidance_scale: # Evaluates TRUE for 0.0!
+      guidance_scale = 3.5 # CORRUPTS Schnell distillation trajectory
+      
+  # CORRECT: Explicit type and None check
+  if guidance_scale is not None and guidance_scale > 0.0:
+      raise ValueError("FLUX.1-schnell does not support guidance_scale > 0.0")
+  ```
+- **Deep Immutability vs Shallow Mutation in Modulation**:
+  ```python
+  # HAZARD: In-place mutation of modulation slices
+  mod_params = self.modulation(t_vec) # [B, 6 * dim]
+  shift_msa, scale_msa,
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

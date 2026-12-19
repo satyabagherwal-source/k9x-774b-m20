@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T08:11:44.239Z",
+  "updated_at": "2026-12-19T09:01:27.223Z",
   "stats": {
-    "total_discovered": 20383,
-    "approved_pending_harvest": 19394,
+    "total_discovered": 20385,
+    "approved_pending_harvest": 19396,
     "harvested_count": 0,
     "rejected_count": 989,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19356,
+      "COMMUNITY_AND_EXPERT": 19357,
       "OFFICIAL_DOCUMENTATION": 595,
-      "STANDARDS_AND_SPECIFICATIONS": 242,
+      "STANDARDS_AND_SPECIFICATIONS": 243,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 156,
       "LEGAL_AND_REGULATORY": 5,
@@ -441533,6 +441533,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
         "fileName": "tw93-pake-learnings.md"
+      }
+    },
+    "SRC-F103B0E0F41B": {
+      "id": "SRC-F103B0E0F41B",
+      "url": "https://github.com/argoproj/argo-workflows/releases/download/$%7BARGO_VERSION",
+      "title": "https://github.com/argoproj/argo-workflows/releases/download/$%7BARGO_VERSION",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T09:01:26.965Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-C6B0DF0D6F9D": {
+      "id": "SRC-C6B0DF0D6F9D",
+      "url": "https://www.rfc-editor.org/rfc/rfc7235",
+      "title": "IETF RFC 7235",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T09:01:27.223Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
       }
     }
   }

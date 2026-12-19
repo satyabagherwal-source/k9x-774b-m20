@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T08:34:03.036Z",
+  "last_updated": "2026-12-19T08:59:03.139Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1100,14 +1100,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
-      "content_hash": "0f9003b97d88dd58ee8020068bed2338dd3201ec4922acd73bdb32171fb2e90d",
-      "verified_at": "2026-12-13T20:32:11.811Z",
+      "content_hash": "9a03fbd5ed0214d571f72e036d1a45c570c6da54f7dda39fea22bb1157b9818f",
+      "verified_at": "2026-12-19T08:59:03.139Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T20:32:11.811Z"
+      "last_updated": "2026-12-19T08:59:03.139Z"
     },
     "MiniMaxAI/MiniMax-H3": {
       "repository": "MiniMaxAI/MiniMax-H3",
@@ -6066,14 +6066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-events",
-      "content_hash": "33dd2aee6914c07f9ccad74900503977c535bdfddef2cc802fe39aa2f2f6cdaa",
-      "verified_at": "2026-12-17T02:04:56.150Z",
+      "content_hash": "5556513511aa8701994aaa65065314a82609142d3797382b15fbab56cb34909d",
+      "verified_at": "2026-12-19T08:57:46.876Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T02:04:56.150Z"
+      "last_updated": "2026-12-19T08:57:46.876Z"
     },
     "HelixDB/helix-db": {
       "repository": "HelixDB/helix-db",
@@ -22371,14 +22371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shayanabbas1-dbdelve",
-      "content_hash": "a5dbab5f286ccb42f19c18baf808113208ac4687b22e90cf886774b9993c0dc5",
-      "verified_at": "2026-12-18T02:55:26.446Z",
+      "content_hash": "ddbe8d095fa583c7ca10555d881cdbd1139df6c811af3239ee5ef318349f474b",
+      "verified_at": "2026-12-19T08:56:46.813Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T02:55:26.446Z"
+      "last_updated": "2026-12-19T08:56:46.813Z"
     },
     "SteelmanLabs/Dexter-1-0.8B": {
       "repository": "SteelmanLabs/Dexter-1-0.8B",

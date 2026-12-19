@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-4DQ3",
-    "timestamp": "2026-12-17T15:10:08.763Z",
-    "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
-    "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
-    "contentHash": "173f7215d1efc124d505e4b71f77e2f9990c4672ae4c8cfdb2b2db8b941cbfcb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-QALU",
-    "timestamp": "2026-12-17T15:27:11.154Z",
-    "repository": "inworld/voice-isolator",
-    "learningId": "learn-huggingface-inworld-voice-isolator",
-    "contentHash": "bc508acd9c8f05afa011f18ca8d142b05d91d9b7b4926b8d50750a698e1f060f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-QDC3",
-    "timestamp": "2026-12-17T15:27:14.691Z",
-    "repository": "astral-sh/ruff",
-    "learningId": "learn-github-astral-sh-ruff",
-    "contentHash": "11e75316acabd9298ed3cdbd450dc731afe30f85768ea86e536915b8fb48bb76",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-QJ4G",
     "timestamp": "2026-12-17T15:27:22.192Z",
     "repository": "k3s-io/k3s",
@@ -7490,6 +7445,51 @@
     "repository": "openai/whisper-large-v3",
     "learningId": "learn-huggingface-openai-whisper-large-v3",
     "contentHash": "0718617a4e076251adb1734669b56000fc4cb6144cced3b5fa30920ff9bede55",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-NXL8",
+    "timestamp": "2026-12-19T08:56:46.796Z",
+    "repository": "ShayanAbbas1/dbdelve",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "ddbe8d095fa583c7ca10555d881cdbd1139df6c811af3239ee5ef318349f474b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-P7XO",
+    "timestamp": "2026-12-19T08:57:46.860Z",
+    "repository": "argoproj/argo-events",
+    "learningId": "learn-github-argoproj-argo-events",
+    "contentHash": "5556513511aa8701994aaa65065314a82609142d3797382b15fbab56cb34909d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-QUS4",
+    "timestamp": "2026-12-19T08:59:03.124Z",
+    "repository": "black-forest-labs/FLUX.1-schnell",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
+    "contentHash": "9a03fbd5ed0214d571f72e036d1a45c570c6da54f7dda39fea22bb1157b9818f",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

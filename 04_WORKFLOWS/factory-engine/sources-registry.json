@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T08:34:07.398Z",
-    "lastVerified": "2026-12-19T08:34:07.398Z",
+    "lastChecked": "2026-12-19T08:59:07.555Z",
+    "lastVerified": "2026-12-19T08:59:07.555Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -241,9 +241,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T07:40:14.129Z",
+    "lastChecked": "2026-12-19T08:55:29.271Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T07:40:14.129Z"
+    "lastVerified": "2026-12-19T08:55:29.271Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1973,8 +1973,8 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T02:17:59.633Z",
-    "lastVerified": "2026-12-19T02:17:59.633Z",
+    "lastChecked": "2026-12-19T08:55:24.298Z",
+    "lastVerified": "2026-12-19T08:55:24.298Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -4016,22 +4016,21 @@
     "revisionIdentifier": "f0f9029c"
   },
   "argoproj-argo-events": {
-    "name": "argo-events",
+    "name": "argoproj/argo-events",
     "officialUrl": "https://github.com/argoproj/argo-events",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T05:20:36.867Z",
-    "lastVerified": "2026-12-18T05:20:36.867Z",
+    "lastChecked": "2026-12-19T08:55:24.733Z",
+    "lastVerified": "2026-12-19T08:55:24.733Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-events",
-    "contentHash": "33dd2aee6914c07f9ccad74900503977c535bdfddef2cc802fe39aa2f2f6cdaa",
-    "promotedRulesCount": 1,
+    "contentHash": "5556513511aa8701994aaa65065314a82609142d3797382b15fbab56cb34909d",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e860af89"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
@@ -4391,13 +4390,13 @@
     "officialUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T20:32:10.611Z",
-    "lastVerified": "2026-12-13T20:32:10.611Z",
+    "lastChecked": "2026-12-19T08:55:16.738Z",
+    "lastVerified": "2026-12-19T08:55:16.738Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
-    "contentHash": "0f9003b97d88dd58ee8020068bed2338dd3201ec4922acd73bdb32171fb2e90d",
-    "promotedRulesCount": 0,
+    "contentHash": "9a03fbd5ed0214d571f72e036d1a45c570c6da54f7dda39fea22bb1157b9818f",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -8015,13 +8014,13 @@
     "officialUrl": "https://github.com/ShayanAbbas1/dbdelve",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T02:55:24.198Z",
-    "lastVerified": "2026-12-18T02:55:24.198Z",
+    "lastChecked": "2026-12-19T08:55:29.565Z",
+    "lastVerified": "2026-12-19T08:55:29.565Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "a5dbab5f286ccb42f19c18baf808113208ac4687b22e90cf886774b9993c0dc5",
-    "promotedRulesCount": 1,
+    "contentHash": "ddbe8d095fa583c7ca10555d881cdbd1139df6c811af3239ee5ef318349f474b",
+    "promotedRulesCount": 3,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -8847,12 +8846,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "vercel-labs-agent-desktop": {
-    "name": "vercel-labs/agent-desktop",
+    "name": "agent-desktop",
     "officialUrl": "https://github.com/vercel-labs/agent-desktop",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T18:42:33.980Z",
-    "lastVerified": "2026-12-17T18:42:33.980Z",
+    "lastChecked": "2026-12-19T08:55:14.266Z",
+    "lastVerified": "2026-12-19T08:55:14.266Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vercel-labs-agent-desktop",
@@ -8861,7 +8860,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5cea3a7d"
   },
   "hf-black-forest-labs-flux-3-image-klein": {
     "name": "black-forest-labs/flux-3-image-klein",
@@ -11883,9 +11883,9 @@
   "signerlabs-klee": {
     "name": "Klee",
     "officialUrl": "https://github.com/signerlabs/Klee",
-    "lastChecked": "2026-12-16T00:25:18.540Z",
+    "lastChecked": "2026-12-19T08:55:19.265Z",
     "revisionIdentifier": "8a8ecf52",
-    "lastVerified": "2026-12-16T00:25:18.540Z"
+    "lastVerified": "2026-12-19T08:55:19.265Z"
   },
   "testing-library-dom-testing-library": {
     "name": "dom-testing-library",

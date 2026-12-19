@@ -20324,3 +20324,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-19T08:34:03.026Z |
 | `learn-dom-b-d03760b4` | `project://hf-openai-whisper-large-v3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | 2026-12-19T08:34:39.943Z |
 | `learn-dom-f-f39f085e` | `project://hf-openai-whisper-large-v3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | 2026-12-19T08:35:19.774Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `ed6b6dee` | Multi-dimensional audit evidence | 2026-12-19T08:56:46.802Z |
+| `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `a5d4b427` | Multi-dimensional audit evidence | 2026-12-19T08:57:46.867Z |
+| `learn-huggingface-black-forest-labs-flux-1-schnell` | `https://huggingface.co/black-forest-labs/FLUX.1-schnell` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-19T08:59:03.130Z |
+| `learn-dom-b-c359a14d` | `project://hf-black-forest-labs-flux.1-schnell` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | 2026-12-19T08:59:41.796Z |
+| `learn-dom-k-9386cdbd` | `project://argoproj-argo-events` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md` | 2026-12-19T09:00:28.808Z |
+| `learn-dom-l-b784f369` | `project://argoproj-argo-events` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md` | 2026-12-19T09:01:26.731Z |

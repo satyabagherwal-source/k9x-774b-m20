@@ -2,20 +2,20 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T08:35:19.767Z",
+  "updated_at": "2026-12-19T09:01:26.726Z",
   "statistics": {
-    "total_nodes": 1095,
+    "total_nodes": 1098,
     "total_edges": 387,
     "domain_distribution": {
       "D": 532,
       "M": 1,
       "H": 289,
       "J": 36,
-      "K": 95,
-      "L": 30,
+      "K": 96,
+      "L": 31,
       "G": 1,
       "F": 71,
-      "B": 13,
+      "B": 14,
       "E": 3,
       "I": 22,
       "C": 1,
@@ -24405,6 +24405,72 @@
       ],
       "created_at": "2026-12-19T08:35:19.767Z",
       "updated_at": "2026-12-19T08:35:19.767Z"
+    },
+    "DOM-B-C359A14D": {
+      "id": "DOM-B-C359A14D",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "RoPE Frequency Phase Divergence on Dynamic Resolutions (BUG-FLUX-01)",
+      "summary": "The RoPE frequency tensor was derived from `torch.arange(seq_len)` rather than constructing a decoupled grid across $(y, x)$ coordinates and -> Spatial transformers processing non-flat token representations must always compute multi-dimensional positional coordinates using canonical ",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-black-forest-labs-flux.1-schnell/hf-black-forest-labs-flux.1-schnell-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:59:07.761Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-black-forest-labs-flux.1-schnell)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-19T08:59:41.790Z",
+      "updated_at": "2026-12-19T08:59:41.790Z"
+    },
+    "DOM-K-9386CDBD": {
+      "id": "DOM-K-9386CDBD",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Daylight Saving Time Fall-Back PrevCronTime Infinite Loop (BUG-ARGOEVENTS-01)",
+      "summary": "`schedule.Prev(t)` uses local clock arithmetic. When `t` lands in the ambiguous hour of a DST fall-back transition, subtracting seconds or s -> Never iterate backward or forward over calendar cron expressions without:\n  1. A strict monotonically decreasing/increasing inequality check",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://argoproj-argo-events/argoproj-argo-events-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:59:45.335Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (argoproj-argo-events)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-19T09:00:28.802Z",
+      "updated_at": "2026-12-19T09:00:28.802Z"
+    },
+    "DOM-L-B784F369": {
+      "id": "DOM-L-B784F369",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Secondary Toolchain Stale Binary Supply Chain Vulnerability (BUG-ARGOEVENTS-02)",
+      "summary": "Container image multi-binary assembly gap. Secondary binaries fetched as third-party release assets bypass the build-time compiler environme -> Multi-binary container images MUST execute binary metadata inspection (`go version -m <binary>`) across *every* executable inside the root f",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://argoproj-argo-events/argoproj-argo-events-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T08:59:45.335Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (argoproj-argo-events)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence"
+      ],
+      "created_at": "2026-12-19T09:01:26.726Z",
+      "updated_at": "2026-12-19T09:01:26.726Z"
     }
   },
   "edges": [
