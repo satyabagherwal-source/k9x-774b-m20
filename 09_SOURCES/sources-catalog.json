@@ -635,8 +635,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "985df78cc01225c6c00633751c8b890b1dc8598c83ac93612b5a18971a8027b9",
-    "lastHarvestedAt": "2026-12-13T16:49:19.472Z",
+    "contentHash": "8794629eebf05eb5ffff6ce43879b7e0696dd0e32984432620a2af5e435a0ee0",
+    "lastHarvestedAt": "2026-12-19T04:43:22.165Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf"
   },
   "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
@@ -3023,10 +3023,10 @@
     "repository": "openkruise/kruise",
     "platform": "github",
     "sourceUrl": "https://github.com/openkruise/kruise",
-    "sourceVersion": "dc3c0c1f",
+    "sourceVersion": "01214155",
     "license": "NOASSERTION",
-    "contentHash": "dc88ff85ccb815e0b75639f8fedab12ddf133115928974508884f650d0c5b479",
-    "lastHarvestedAt": "2026-12-18T01:20:03.259Z",
+    "contentHash": "7825b6824a22047c1e9db2036395dc41be40311de87e0ae60250470e7fe54081",
+    "lastHarvestedAt": "2026-12-19T04:43:31.905Z",
     "learningId": "learn-github-openkruise-kruise"
   },
   "callstack-react-native-paper": {
@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "d0a2883e",
+    "sourceVersion": "580b2d7d",
     "license": "Apache-2.0",
-    "contentHash": "3d6c2c607ba0a4aeba377d34e83bd35a617d5143a3469113da507cc89b14fbb6",
-    "lastHarvestedAt": "2026-12-17T22:30:41.290Z",
+    "contentHash": "39679ad2276e65a5057ee060d127fa68aa5ca301152127bc5f5b273e02039b77",
+    "lastHarvestedAt": "2026-12-19T04:43:36.723Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -9823,10 +9823,10 @@
     "repository": "wzh4869/AppPorts",
     "platform": "github",
     "sourceUrl": "https://github.com/wzh4869/AppPorts",
-    "sourceVersion": "3d3951a3",
+    "sourceVersion": "60581a35",
     "license": "Apache-2.0",
-    "contentHash": "eac300523768b86b80e9d91f72be1aa194ad4ceedcbc40803cbb457efe34f66c",
-    "lastHarvestedAt": "2026-12-15T20:36:14.557Z",
+    "contentHash": "02a9d3c757a3103bf66ae6efe80787129f5669bd56fe6c0d24f08a306950f282",
+    "lastHarvestedAt": "2026-12-19T04:43:29.063Z",
     "learningId": "learn-github-wzh4869-appports"
   },
   "andythefactory-newspaper4k": {

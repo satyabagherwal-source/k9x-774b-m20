@@ -4,22 +4,22 @@
 {
   "source_repository": "wzh4869/AppPorts",
   "source_url": "https://github.com/wzh4869/AppPorts",
-  "source_version": "3d3951a3",
+  "source_version": "60581a35",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T20:36:14.892Z",
+  "timestamp": "2026-12-19T04:43:29.425Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-wzh4869-appports",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [wzh4869/AppPorts](https://github.com/wzh4869/AppPorts) (Revision: `3d3951a3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T20:36:14.892Z`  
+> **Provenance**: Harvested from [wzh4869/AppPorts](https://github.com/wzh4869/AppPorts) (Revision: `60581a35`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T04:43:29.425Z`  
 > **Learning ID**: `learn-github-wzh4869-appports`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `wzh4869/AppPorts` (Commit: `3d3951a3`)
+- **Target Repository**: `wzh4869/AppPorts` (Commit: `60581a35`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wzh4869-appports-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wzh4869/AppPorts](https://github.com/wzh4869/AppPorts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T20:36:12.865Z  
+> **Harvest Timestamp**: 2026-12-19T04:43:27.362Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 📦 A macOS utility to seamlessly migrate applications to external storage and reclaim local disk space.【一款 macOS 工具，无缝迁移应用到外部存储并自动建立链接，释放宝贵的本地空间】
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2364 stars
+- **Stars / Engagement**: 2367 stars
 
 ---
 
@@ -1441,8 +1441,8 @@ final class AppIconManager: ObservableObject {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3d3951a3` (2026-12-15)
-**Commit Message**: chore(build): 将构建号更新至 147
+### Incident Patch 1: `60581a35` (2026-12-18)
+**Commit Message**: fix(migration): 修复取消恢复并发替换场景误校验旧目标保护令牌并更新构建号至 162
 
 **File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +2/-2)
 ```diff
@@ -1450,8 +1450,8 @@ Observed empirical fixes and code patches:
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 139;
-+				CURRENT_PROJECT_VERSION = 147;
+-				CURRENT_PROJECT_VERSION = 161;
++				CURRENT_PROJECT_VERSION = 162;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_TEAM = MQ7XG7WM3F;
  				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
@@ -1459,17 +1459,68 @@ Observed empirical fixes and code patches:
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 139;
-+				CURRENT_PROJECT_VERSION = 147;
+-				CURRENT_PROJECT_VERSION = 161;
++				CURRENT_PROJECT_VERSION = 162;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_TEAM = MQ7XG7WM3F;
  				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
 ```
 
+**File**: `AppPorts/Services/AppTransferTransaction.swift` (modified, +17/-10)
+```diff
+@@ -559,29 +559,36 @@ final class AppTransferTransaction {
+     /// closed on them. Only a restore needs this: a migration reads the local app,
+     /// which AppPorts never locks. Record the whole tree's immutable bits first,
+     /// then clear them through the normal suspension path.
+-    private func adoptLegacyLockIfNeeded(for record: AppTransferRecord) throws {
+-        guard record.direction == .restore else { return }
++    @discardableResult
++    private func adoptLegacyLockIfNeeded(for record: AppTransferRecord) throws -> Bool {
++        guard record.direction == .restore else { return false }
+         let source = URL(fileURLWithPath: record.sourcePath)
+         // The root is not a reliable indicator: an app that was updated after
+         // being locked can have an unlocked root with locked children. Record the
+         // whole tree whenever anything in it is still locked.
+         let destination = URL(fileURLWithPath: record.destinationPath)
+-        _ = try protection.adoptLegacyLock(source, evidence: .init(
++        return try protection.adoptLegacyLock(source, evidence: .init(
+             managedLocalEntry: portalMatches(destination, source) ? destination : nil,
+-            sameApplicationSource: nil))
++            sameApplicationSource: nil)) != nil
+     }
+ 
+     private func protectionRecovery(_ journal: Journal) throws -> AppTransferProtectionRecovery {
+         if var recovery = journal.record.protectionRecovery {
+             // A journal written by the first attempt at a v1.9.0-locked tree
+             // recorded empty tokens. An updated app can have an unlocked root
+             // with locked children, so inspect the whole tree rather than gating
+-            // only on the root's `UF_IMMUTABLE` bit.
+-            if journal.record.direction == .restore, recovery.source == nil {
+-                try adoptLegacyLockIfNeeded(for: journal.record)
+-                let refreshed = try captureProtectionRecovery(for: journal.record)
+-                if refreshed.source != nil {
+-                    recovery = refreshed
++            // only on the root's `UF_IMMUTABLE` bit. Only capture a new source
++            // token when adoption actually recorded a legacy lock; calling
++            // `captureProtectionRecovery` unconditionally would also re-check
++            // `existingDestinationIdentity` and fail when cancelling a restore
++            // whose local portal was concurrently replaced by a real app.
++            if journal.record.direction == .restore, recovery.source == nil,
++               try adoptLegacyLockIfNeeded(for: journal.record) {
++                let source = URL(fileURLWithPath: journal.record.sourcePath)
++                try requireIdentity(journal.record.sourceIdentity, at: source)
++                if let sourceToken = try protection.captureForExchange(at: source) {
++                    try requireIdentity(journal.record.sourceIdentity, at: source)
++                    recovery = AppTransferProtectionRecovery(source: sourceToken, existingDestination: recovery.existingDestination)
+                     journal.record.protectionRecovery = recovery
+                     try journal.save()
+                 }
+```
+
 ---
 
-### Incident Patch 2: `16158094` (2026-12-14)
-**Commit Message**: chore(build): 将构建号更新至 139
+### Incident Patch 2: `716243d4` (2026-12-18)
+**Commit Message**: fix(data-dirs): 修复 Saved Application State 说明文档、工具目录归并守卫与缓存/磁盘识别并更新构建号至 161
 
 **File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +2/-2)
 ```diff
@@ -1477,8 +1528,8 @@ Observed empirical fixes and code patches:
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 133;
-+				CURRENT_PROJECT_VERSION = 139;
+-				CURRENT_PROJECT_VERSION = 160;
++				CURRENT_PROJECT_VERSION = 161;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_TEAM = MQ7XG7WM3F;
  				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
@@ -1486,187 +1537,709 @@ Observed empirical fixes and code patches:
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 133;
-+				CURRENT_PROJECT_VERSION = 139;
+-				CURRENT_PROJECT_VERSION = 160;
++				CURRENT_PROJECT_VERSION = 161;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_TEAM = MQ7XG7WM3F;
  				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
 ```
 
----
-
-### Incident Patch 3: `ab8a9271` (2026-12-14)
-**Commit Message**: fix(data-dir): 交叉印证短词精确匹配带打包后缀的应用数据目录
-
-应用名剥离末尾带分隔符的纯打包后缀后与 bundleID 末段产品词完全一致时，
-才把该短词加入 exactLowerNames 做一级精确同名匹配，不进入前缀匹配，
-避免单边放宽短词重新引入跨应用误配。
-
-**File**: `.agents/notes/implemented/architecture/2026-12-07-批量目录遍历与应用数据精准归属.md` (modified, +7/-4)
+**File**: `AppPorts/Services/ExternalDirectoryConsolidationService.swift` (modified, +21/-5)
 ```diff
-@@ -34,7 +34,7 @@ Status: implemented
+@@ -207,6 +207,7 @@ struct ExternalDirectoryConsolidationService: Sendable {
+                 .appendingPathComponent(localURL.lastPathComponent)
+                 .standardizedFileURL
+             let runningName = matchingRunningName(
++                localPath: localURL,
+                 bundleIdentifier: record.bundleIdentifier,
+                 appName: record.appName,
+                 snapshot: runningSnapshot
+@@ -250,6 +251,7 @@ struct ExternalDirectoryConsolidationService: Sendable {
+                 .appendingPathComponent(localURL.lastPathComponent)
+                 .standardizedFileURL
+             let runningName = matchingRunningName(
++                localPath: localURL,
+                 bundleIdentifier: item.associatedBundleIdentifier,
+                 appName: item.associatedAppName,
+                 snapshot: runningSnapshot
+@@ -346,6 +348,7 @@ struct ExternalDirectoryConsolidationService: Sendable {
+             if Task.isCancelled { break }
+             let latestSnapshot = AppRunningState.Snapshot(applications: runningApplicationsProvider())
+             if let runningName = matchingRunningName(
++                localPath: candidate.localPath,
+                 bundleIdentifier: candidate.bundleIdentifier,
+                 appName: candidate.associatedAppName,
+                 snapshot: latestSnapshot
+@@ -372,6 +375,7 @@ struct ExternalDirectoryConsolidationService: Sendable {
+                     currentExternalPath: candidate.currentExternalPath,
+                     normalizedExternalPath: candidate.targetExternalPath,
+                     expectedRoot: plan.externalRoot,
++                    sourceType: candidate.type,
+                     progressHandler: progressHandler
+                 )
+                 movedLinksCount += 1
+@@ -459,16 +463,28 @@ struct ExternalDirectoryConsolidationService: Sendable {
+     }
  
- - 消除未锚定 `containsMatches` 与过宽短词前缀，合并 `matchesIndexedDirectory` / `matchesDirectoryName` 为单一规则路径，并补齐跨发行渠道、旧版受管软链迁回与离线挂载回填边界：
-   - **`Group Containers`**（`matchesGroupContainer`）：仅认可签名 `com.apple.security.application-groups` entitlement 显式声明的组标识，以及首层精确 `<bundleID>`、`group.<bundleID>[.*]` 或 `<TeamID>.<bundleID>[.*]` / `<TeamID>.group.<bundleID>[.*]`；其中 `<bundleID>.` 后继首段若属于独立发行渠道/版本词（`distinctBundleChannelTerms`，如 `beta`/`canary`/`dev`/`nightly`/`insiders`/`pro`/`lite`/`free`/`cn`）则拒绝跨渠道认领。
--  - **其余 `~/Library/*` 目录**（`matchesCandidateDirectory`）：`stripBundleSuffixTerms` 仅剥离纯平台/打包词（`mac`/`macos`/`osx`/`darwin`/`desktop`/`client`/`app`/`helper`/`dmg`/`pkg`），不再剥离 `beta`/`pro`/`lite`/`free`/`cn`/`us`；逆向 DNS 命名目录（`isReverseDNSDirectoryName`，如 `com.todesktop.*`）仅允许在第一层与目标 `reverseDNSPrefixes` 精确一致或经 `.`/`-` 分隔符命中非独立渠道后缀（避免 `com.google.Chrome` 与 `com.google.Chrome.beta` 双向串目录，同时保留 `.ShipIt` 等附属目录）；非逆向 DNS 的第一层前缀匹配（`levelOnePrefixNames`）与厂商容器二级前缀匹配（`vendorScopedProductNames`）在通过边界校验后同样拒绝独立渠道首词（`startsWithDistinctChannelSegment`，避免稳定版 Chrome 认领 `Application Support/Google/Chrome Beta`、`Google/Chrome Dev` 或 `Caches/Google Chrome Beta`，同时保留 `Google/ChromeCache` 等正常附属目录）；非精确同名的纯厂商总目录（如 `Google`、`Microsoft`、`Adobe`）本身不作为独立候选目录。
-+  - **其余 `~/Library/*` 目录**（`matchesCandidateDirectory`）：`stripBundleSuffixTerms` 仅剥离纯平台/打包词（`mac`/`macos`/`osx`/`darwin`/`desktop`/`client`/`app`/`helper`/`dmg`/`pkg`），不再剥离 `beta`/`pro`/`lite`/`free`/`cn`/`us`；当应用名剥离末尾带分隔符（`_`/`-`/空白）的纯打包后缀后（`packagingSuffixStrippedLowerBases`）与裁剪后的 `bundleID` 末段产品词 `lowerProduct` 完全一致且长度 `>= 3`、非通用词时（如 `JX3_Client.app` + `com.seasun.jx3`），仅将该词加入 `exactLowerNames` 做一级精确同名匹配而不进入前缀匹配 `levelOnePrefixNames`；逆向 DNS 命名目录（`isReverseDNSDirectoryName`，如 `com.todesktop.*`）仅允许在第一层与目标 `reverseDNSPrefixes` 精确一致或经 `.`/`-` 分隔符命中非独立渠道后缀（避免 `com.google.Chrome` 与 `com.google.Chrome.beta` 双向串目录，同时保留 `.ShipIt` 等附属目录）；非逆向 DNS 的第一层前缀匹配（`levelOnePrefixNames`）与厂商容器二级前缀匹配（`vendorScopedProductNames`）在通过边界校验后同样拒绝独立渠道首词（`startsWithDistinctChannelSegment`，避免稳定版 Chrome 认领 `Application Support/Google/Chrome Beta`、`Google/Chrome Dev` 或 `Caches/Google Chrome Beta`，同时保留 `Google/ChromeCache` 等正常附属目录）；非精确同名的纯厂商总目录（如 `Google`、`Microsoft`、`Adobe`）本身不作为独立候选目录。
-   - **第二层受控下钻与旧版受管软链迁回兼容**（`shouldDescendIntoSecondLevel`、`findMatchingDirs`、`buildAppDataBatchPlan`）：拒绝下钻到任何逆向 DNS 目录及 `.savedState`/`.app`/`.framework`/`.bundle`/`.binarycookies` 与 `Code Cache`、`Sparkle` 等通用运行时内部目录，仅允许明确识别的厂商容器进入二级检查精确产品全名或通过 `hasVendorChildBoundary` 边界校验的产品目录（如 `Google/Chrome`、`Microsoft/Word`）。同时，当本地一级父目录已命中当前应用时（如 VS Code 的 `Application Support/Code`），若其二级子目录是带 `.appports-link-metadata.plist` 校验通过的 AppPorts 受管软链（`isManagedLegacySymlink`），则在右侧详情与左侧批量计划中均放行并保留迁回入口；无关父目录（如 `CherryStudio/Code Cache`）下的同名软链仍被隔离。
-   - **挂载记录作用域隔离**（`MountRecordScope`、`refreshMountRecords(scope:)`、`ownedMountRecords`）：显式区分工具目录全路径查询（`.allPaths`）与应用数据扫描（`.application(bundleID:)`）。当应用身份解析失败（`bundleID == nil`，如外盘离线或缺失 `Info.plist`）时，仍按路径填充 `mountRecordsByPath` 与 `pausedMountDirectories` 以保留名称回退目录的离线挂载态与只读保护，但 `ownedMountRecords` 保持为空，详情尾部挂载回填循环仅遍历 `ownedMountRecords`，避免把其他应用的挂载目录串入当前应用。
- - 保留 `v2.6.1` 的 `ExternalDirectoryNaming.targetDirectoryName(for:)`、`knownDotFolders` 工具清单元与 `legacyMounts` 归属过滤。
-@@ -66,7 +66,7 @@ Status: implemented
+     private func matchingRunningName(
++        localPath: URL,
+         bundleIdentifier: String?,
+         appName: String?,
+         snapshot: AppRunningState.Snapshot
+     ) -> String? {
+-        guard let bundleIdentifier,
+-              !bundleIdentifier.isEmpty,
+-              snapshot.identifiers.contains(bundleIdentifier) else {
+-            return nil
++        if let bundleIdentifier,
++           !bundleIdentifier.isEmpty,
++           snapshot.identifiers.contains(bundleIdentifier) {
++            return appName?.isEmpty == false ? appName : bundleIdentifier
++        }
++        let standardized = localPath.standardizedFileURL.path
++        if let entry = DataDirScanner.knownDotFolders.first(where: {
++            homeDir.appendingPathComponent($0.relativePath).standardizedFileURL.path == standardized
++        }) {
++            for (index, id) in entry.associatedAppBundleIdentifiers.enumerated() where snapshot.identifiers.contains(id) {
++                if index < entry.associatedAppNames.count, !entry.associatedAppNames[index].isEmpty {
++                    return entry.associatedAppNames[index]
++                }
++                return entry.associatedAppNames.first ?? appName ?? id
++            }
+         }
+-        return appName?.isEmpty == false ? appName : bundleIdentifier
++        return nil
+     }
  
- ### 为什么不保留宽松子串匹配并仅对 `ToDesk`/`Autodesk` 等案例加黑名单？
- 
--对已知误匹配追加手工排除表可以零风险保留现有全部宽泛命中，对极少数非规范厂商目录也不影响即时召回。但该方式治标不治本：子串重叠（如 `OBS`/`obsidian`、`QQ`/`QQMusic`、`Spark`/`Sparkle`）及第三方逆向 DNS 命名碰撞在数千款 macOS 软件中层出不穷，维护排除表不可扩展且每次漏网都可能把无关软件的数据目录呈现在用户迁移列表里；按「宁缺毋滥」原则收窄为 entitlement + 精确/词边界 + 二级受控下钻后，非标准遗留历史目录可由自定义目录功能显式纳管，系统自动发现不再误跨应用边界。
-+对已知误匹配追加手工排除表可以零风险保留现有全部宽泛命中，对极少数非规范厂商目录也不影响即时召回。但该方式治标不治本：子串重叠（如 `OBS`/`obsidian`、`QQ`/`QQMusic`、`Spark`/`Sparkle`）及第三方逆向 DNS 命名碰撞在数千款 macOS 软件中层出不穷，维护排除表不可扩展且每次漏网都可能把无关软件的数据目录呈现在用户迁移列表里；按「宁缺毋滥」原则收窄为 entitlement + 精确/词边界 + 二级受控下钻后，非标准遗留历史目录可由自定义目录功能显式纳管，系统自动发现不再误跨应用边界。同理，针对 `JX3_Client.app`（`com.seasun.jx3`）与 `Application Support/JX3` 这类带打包后缀的短词产品目录，也拒绝单边放宽 `bundleID` 末段短词或单边剥离 `appName` 后缀进入前缀匹配（否则 `com.xxx.code`、`SSH Client.app`、`Mail Client.app` 等会重新引入跨应用误配），而是要求 `appName` 去打包后缀后与 `bundleID` 末段双重印证且仅限一级精确同名。
- 
- ## Consequences
- 
-@@ -92,5 +92,8 @@ Status: implemented
- 4. **跨渠道、旧版受管软链与离线挂载边界回归（基于合并 `main` 后的 `6a64ff53`）**：
-    - 隔离测试宿主（`script/isolate_test_host.py`）定向运行 `DataDirScannerTests`（90 项）、`AppIdentityScannerTests`（16 项）、`AppIdentityResolverTests`（30 项）、`AppDataMigrationPreparationTests`（4 项）、`DataDirSpaceSummaryTests`（16 项）、`DataDirItemSorterTests`（5 项）与 `DirectorySizeTraversalTests`（13 项）：共执行 `174` 项，`173` 项通过、`1` 项可选性能基准按默认跳过、`0` 失败；包含新增回归用例 `DataDirScannerTests.testStableChromeDoesNotClaimBetaCacheByBundleIdentifierPrefix`、`DataDirScannerTests.testLegacyManagedSymlinkUnderMatchedParentRetainsRestoreEntry` 与 `AppIdentityScannerTests.testOfflineAppMountLookupPreservesOwnMountStatusWithoutBackfillingOtherAppsMounts`。
-    - `xcodebuild clean build -scheme "AppPorts" -configuration Release -destination 'platform=macOS'` 全架构洁净构建通过（产物包含 `x86_64` 与 `
+     private func isOnlyAuxiliaryFilesOrEmpty(_ directory: URL, fileManager: FileManager) -> Bool {
 ```
 
-**File**: `AppPorts/Utils/DataDirScanner/Library/DataDirScanner+Matching.swift` (modified, +28/-0)
+**File**: `AppPorts/Services/ExternalDirectoryReadmeService.swift` (modified, +49/-8)
 ```diff
-@@ -152,6 +152,9 @@ extension DataDirScanner {
+@@ -34,6 +34,26 @@ enum ExternalDirectoryReadmeService {
+     private static let finderHiddenTipEN =
+         "Tip: Folders or AppPorts metadata files starting with a dot (`.`) are hidden by default in Finder. Press `Command + Shift + .` to show hidden items."
+ 
++    private static func libraryFolderName(for type: DataDirType) -> String {
++        switch type {
++        case .savedState:
++            return "Saved Application State"
++        default:
++            return type.rawValue
++        }
++    }
++
++    private static func libraryType(forFolderName folderName: String) -> DataDirType? {
++        if folderName == "Saved Application State" {
++            return .savedState
++        }
++        guard let type = DataDirType(rawValue: folderName),
++              ExternalDirectorySlot.slot(for: type) == nil else {
++            return nil
++        }
++        return type
++    }
++
+     /// 上一版（不含访达隐藏项提示）的受管模板，按目录类型隔离以防跨类型互相覆盖升级。
+     private static let legacyV1ContentsByKind: [DirectoryKind: [String]] = [
+         .tools: [
+@@ -104,6 +124,25 @@ enum ExternalDirectoryReadmeService {
+             - Do not manually rename this folder or delete/move `.app` bundles inside it. Use **AppPorts** to restore or manage migrated apps.
+             """,
+         ],
++        .libraryData(.savedState): [
++            """
++            # AppPorts 应用数据目录（Saved State） / AppPorts App Data (Saved State)
++
++            这个目录由 **AppPorts** 创建并维护，对应本机 `~/Library/Saved State` 下迁移到外置存储的应用数据。
++
++            - \(finderHiddenTipCN)
++            - 请勿直接在 Finder 中手动删除、重命名或移动本目录及其内部文件，否则对应应用将无法正常读取配置或缓存。
++            - 如需迁回本地，请在 **AppPorts** 的「应用数据」页内操作。
++
++            ---
++
++            This folder is created and maintained by **AppPorts** to store application data migrated from `~/Library/Saved State`.
++
++            - \(finderHiddenTipEN)
++            - Do not manually delete, rename, or move items inside this folder in Finder, or the corresponding apps will fail to read their data.
++            - To restore data back to local storage, please use the App Data section in **AppPorts**.
++            """,
++        ],
+     ]
+ 
+     private static let managedContentDigests: Set<Data> = {
+@@ -201,18 +240,19 @@ enum ExternalDirectoryReadmeService {
+             - Do not manually rename this folder or delete/move `.app` bundles inside it. Use **AppPorts** to restore or manage migrated apps.
+             """
+         case .libraryData(let type):
++            let folderName = libraryFolderName(for: type)
+             return """
+-            # AppPorts 应用数据目录（\(type.rawValue)） / AppPorts App Data (\(type.rawValue))
++            # AppPorts 应用数据目录（\(folderName)） / AppPorts App Data (\(folderName))
+ 
+-            这个目录由 **AppPorts** 创建并维护，对应本机 `~/Library/\(type.rawValue)` 下迁移到外置存储的应用数据。
++            这个目录由 **AppPorts** 创建并维护，对应本机 `~/Library/\(folderName)` 下迁移到外置存储的应用数据。
+ 
+             - \(finderHiddenTipCN)
+             - 请勿直接在 Finder 中手动删除、重命名或移动本目录及其内部文件，否则对应应用将无法正常读取配置或缓存。
+             - 如需迁回本地，请在 **AppPorts** 的「应用数据」页内操作。
+ 
+             ---
+ 
+-            This folder is created and maintained by **AppPorts** to store application data migrated from `~/Library/\(type.rawValue)`.
++            This folder is created and maintained by **AppPorts** to store application data migrated from `~/Library/\(folderName)`.
+ 
+             - \(finderHiddenTipEN)
+             - Do not manually delete, rename, or move items inside this folder in Finder, or the corresponding apps will fail to read their data.
+@@ -304,22 +344,23 @@ enum ExternalDirectoryReadmeService {
+                 let firstFolderName = localComponents[libraryIndex + 1]
+                 let trailingLevels = localComponents.count - (libraryIndex + 2)
+                 if trailingLevels >= 1,
+-                   let topType = DataDirType(rawValue: firstFolderName),
+-                   ExternalDirectorySlot.slot(for: topType) == nil {
++                   let topType = libraryType(forFolderName: firstFolderName) {
++                    let expectedFolderName = libraryFolderName(for: topType)
+                     var cursor = standardizedDest
+                     for _ in 0..<trailingLevels {
+                         cursor.deleteLastPathComponent()
                      }
-                     if lowerProduct.count >= 5 || lowerProduct.contains("-") || lowerProduct.contains("_") {
-                         levelOnePrefixNames.append(lowerProduct)
-+                    } else if lowerProduct.count >= 3,
-+                              packagingSuffixStrippedLowerBases(for: strippedVariants).contains(lowerProduct) {
-+                        exactLowerNames.insert(lowerProduct)
+-                    if cursor.lastPathComponent == topType.rawValue {
++                    if cursor.lastPathComponent == expectedFolderName {
+                         return (cursor, .libraryData(topType))
                      }
                  }
              }
-@@ -217,6 +220,31 @@ extension DataDirScanner {
-         return variants.filter { !$0.isEmpty }
-     }
+         }
  
-+    /// 剥离应用名末尾带分隔符（`_`/`-`/空白）的纯平台或打包后缀（如 `JX3_Client` → `jx3`），
-+    /// 仅用于与 `bundleID` 末段产品词交叉印证精确同名目录，不参与单边前缀扩散。
-+    func packagingSuffixStrippedLowerBases(for variants: [String]) -> Set<String> {
-+        let trimChars = CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "_-"))
-+        var bases = Set<String>()
-+        for variant in variants {
-+            var current = variant.trimmingCharacters(in: .whitespacesAndNewlines)
-+            var strippedAny = false
-+            while let sep = current.lastIndex(where: { $0 == "_" || $0 == "-" || $0.isWhitespace }) {
-+                let suffix = current[current.index(after: sep)...].trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-+                guard Self.stripBundleSuffixTerms.contains(suffix) else { break }
-+                let prefix = current[..<sep].trimmingCharacters(in: trimChars)
-+                guard !prefix.isEmpty else { break }
-+                current = prefix
-+                strippedAny = true
-+            }
-+            if strippedAny {
-+                bases.insert(current.lowercased())
-+                let compact = compactName(current).lowercased()
-+                if !compact.isEmpty { bases.insert(compact) }
-+            }
-+        }
-+        return bases
-+    }
-+
-     func compactName(_ rawName: String) -> String {
-         rawName
-             .components(separatedBy: CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters))
++        let targetFolderName = libraryFolderName(for: type)
+         var cursor = standardizedDest.deletingLastPathComponent()
+         while cursor.path != "/" && !cursor.path.isEmpty {
+-            if cursor.lastPathComponent == type.rawValue {
++            if cursor.lastPathComponent == targetFolderName {
+                 return (cursor, .libraryData(type))
+             }
+             cursor.deleteLastPathComponent()
+@@ -375,7 +416,7 @@ enum ExternalDirectoryReadmeServ
 ```
 
-**File**: `AppPortsTests/DataDirScannerTests.swift` (modified, +96/-0)
+**File**: `AppPorts/Utils/CustomDirScanner.swift` (modified, +5/-2)
 ```diff
-@@ -3020,4 +3020,100 @@ final class DataDirScannerTests: XCTestCase {
-         XCTAssertNil(batchByPath[foreignCodeCache.standardizedFileURL])
+@@ -74,6 +74,7 @@ actor CustomDirScanner {
+ 
+     func measureSizes(for pairs: [CustomDirPair], forceRefresh: Bool = false) async -> [CustomDirPair] {
+         let cache = sizeCache
++        let cacheEpoch = cache.currentEpoch()
+         var snapshot = cache.load()
+         let originalEntries = snapshot.entries
+         var result = pairs
+@@ -150,8 +151,10 @@ actor CustomDirScanner {
+         guard !Task.isCancelled else { return pairs }
+         let keys = Set(result.flatMap { [$0.local.id, $0.external.id] })
+         snapshot.entries = snapshot.entries.filter { keys.contains($0.key) }
+-        if snapshot.entries != originalEntries { cache.save(snapshot) }
+-        sizeCacheUpdatedAt = snapshot.updatedAt
++        if snapshot.entries != originalEntries, cache.currentEpoch() == cacheEpoch {
++            cache.save(snapshot)
++        }
++        sizeCacheUpdatedAt = cache.load().updatedAt
+         return result
      }
  
-+    func testCrossCorroboratedShortProductExactMatchRequiresBothAppNameAndBundleID() async throws {
-+        let workspace = try makeWorkspace()
-+        defer { cleanupWorkspace(workspace.rootURL) }
-+
-+        let jx3URL = try createAppBundle(named: "JX3_Client.app", bundleID: "com.seasun.jx3", in: workspace.appsURL)
-+        let jx3MacURL = try createAppBundle(named: "JX3_Client_Mac.app", bundleID: "com.seasun.jx3.client", in: workspace.appsURL)
-+        let jx3BetaURL = try createAppBundle(named: "JX3_Beta_Client.app", bundleID: "com.seasun.jx3.beta", in: workspace.appsURL)
-+        let sshClientURL = try createAppBundle(named: "SSH Client.app", bundleID: "com.vendor.sshclient", in: workspace.appsURL)
-+        let foreignShortURL = try createAppBundle(named: "OtherApp.app", bundleID: "com.vendor.jx3", in: workspace.appsURL)
-+        let twoCharURL = try createAppBundle(named: "My_App.app", bundleID: "com.vendor.my", in: workspace.appsURL)
-+
-+        let jx3 = AppItem(name: "JX3_Client.app", path: jx3URL, status: AppStatus.local)
-+        let jx3Mac = AppItem(name: "JX3_Client_Mac.app", path: jx3MacURL, status: AppStatus.local)
-+        let jx3Beta = AppItem(name: "JX3_Beta_Client.app", path: jx3BetaURL, status: AppStatus.local)
-+        let sshClient = AppItem(name: "SSH Client.app", path: sshClientURL, status: AppStatus.local)
-+        let foreignShort = AppItem(name: "OtherApp.app", path: foreignShortURL, status: AppStatus.local)
-+        let twoChar = AppItem(name: "My_App.app", path: twoCharURL, status: AppStatus.local)
-+
-+        let library = workspace.homeURL.appendingPathComponent("Library")
-+        let jx3Support = library.appendingPathComponent("Application Support/JX3")
-+        let jx3Cache = library.appendingPathComponent("Caches/com.seasun.jx3")
-+        let jx3TestSupport = library.appendingPathComponent("Application Support/JX3_Test")
-+        let jx3HelperSupport = library.appendingPathComponent("Application Support/JX3 Helper")
-+        let jx3BetaSupport = library.appendingPathComponent("Application Support/JX3Beta")
-+        let sshSupport = library.appendingPathComponent("Application Support/SSH")
-+        let mySupport = library.appendingPathComponent("Application Support/My")
-+
-+        for dir in [
-+            jx3Support, jx3Cache, jx3TestSupport, jx3HelperSupport, jx3BetaSupport, sshSupport, mySupport
-+        ] {
-+            try createDirectoryWithPayload(at: dir)
+```
+
+**File**: `AppPorts/Utils/DataDirMover.swift` (modified, +46/-2)
+```diff
+@@ -486,9 +486,39 @@ actor DataDirMover {
+         try removeEntry(at: localPath)
+     }
+ 
++    private func launchIdentifier(for localPath: URL) throws -> String? {
++        let local = localPath.standardizedFileURL
++        let path = local.path
++        if let existing = try store.managedLink(forOriginalPath: path)?.bundleIdentifier {
++            return existing
 +        }
++        if let fromTransfer = try store.transfers().last(where: { $0.originalPath == path })?.bundleIdentifier {
++            return fromTransfer
++        }
++        if let inferred = inferredBundleIdentifier(local) {
++            return inferred
++        }
++        return DataDirScanner.knownDotFolders.first(where: {
++            homeDir.appendingPathComponent($0.relativePath).standardizedFileURL.path == path
++        })?.associatedAppBundleIdentifiers.first
++    }
 +
-+        let scanner = DataDirScanner(
-+            homeDir: workspace.homeURL,
-+            mountStore: ContainerMountStore(fileURL: workspace.rootURL.appendingPathComponent("corroborated-records.plist")),
-+            isSandboxedApplication: { _ in false },
-+            applicationGroups: { _ in [] }
-+        )
-+
-+        let apps = [jx3, jx3Mac, jx3Beta, sshClient, foreignShort, twoChar]
-+        let plan = await scanner.buildAppDataBatchPlan(for: apps, externalRootURL: nil)
-+
-+        func verify(
-+            _ app: AppItem,
-+            expectedIncluded: [URL],
-+            expectedExcluded: [URL],
-+            line: UInt = #line
-+        ) async {
-+            let detailPaths = Set(await scanner.scanLibraryDirs(for: app).map { $0.path.standardizedFileURL.path })
-+            let batchPaths = Set((plan.targetsByAppID[app.id] ?? []).map { $0.item.path.standardizedFileURL.path })
-+
-+            for url in expectedIncluded {
-+                let path = url.standardizedFileURL.path
-+                XCTAssertTrue(detailPaths.contains(path), "\(app.name) detail scan missing \(path)", line: line)
-+                XCTAssertTrue(batchPaths.contains(path), "\(app.name) batch plan missing \(path)", line: line)
-+            }
-+            for url in expectedExcluded {
-+                let path = url.standardizedFileURL.path
-+                XCTAssertFalse(detailPaths.contains(path), "\(app.name) detail scan unexpectedly matched \(path)", line: line)
-+                XCTAssertFalse(batchPaths.contains(path), "\(app.name) batch plan unexpectedly matched \(path)", line: line)
+     func normalizeManagedLinkAndComplete(localPath: URL, currentExternalPath: URL, normalizedExternalPath: URL,
+                                          expectedRoot: URL? = nil, sourceType: DataDirType? = nil,
+                                          progressHandler: FileCopier.ProgressHandler? = nil) async throws -> CompletionResult {
++        let identifier = try launchIdentifier(for: localPath)
++        if !ApplicationLaunchProtection.contains(identifier, directory: launchProtectionDirectory) {
++            return try await ApplicationLaunchProtection.run(identifier: identifier, directory: launchProtectionDirectory) {
++                try await self.normalizeManagedLinkAndComplete(
++                    localPath: localPath,
++                    currentExternalPath: currentExternalPath,
++                    normalizedExternalPath: normalizedExternalPath,
++                    expectedRoot: expectedRoot,
++                    sourceType: sourceType,
++                    progressHandler: progressHandler
++                )
 +            }
 +        }
+         let path = localPath.standardizedFileURL.path
+         guard completingPaths.insert(path).inserted else { throw DataOperationSafety.Failure.occupied(path) }
+         defer { completingPaths.remove(path) }
+@@ -499,10 +529,24 @@ actor DataDirMover {
+         return await completeSuccessfulTransfer(operationID: operationID, direction: .migrate, progressHandler: progressHandler)
+     }
+ 
+-    func normalizeManagedLink(localPath: URL, currentExternalPath: URL, normalizedExternalPath: URL, expectedRoot: URL? = nil) async throws {
++    func normalizeManagedLink(localPath: URL, currentExternalPath: URL, normalizedExternalPath: URL,
++                              expectedRoot: URL? = nil, sourceType: DataDirType? = nil) async throws {
++        let identifier = try launchIdentifier(for: localPath)
++        if !ApplicationLaunchProtection.contains(identifier, directory: launchProtectionDirectory) {
++            return try await ApplicationLaunchProtection.run(identifier: identifier, directory: launchProtectionDirectory) {
++                try await self.normalizeManagedLink(
++                    localPath: localPath,
++                    currentExternalPath: currentExternalPath,
++                    normalizedExternalPath: normalizedExternalPath,
++                    expectedRoot: expectedRoot,
++                    sourceType: sourceType
++                )
++            }
++        }
+         _ = try await normalizeRetainingOriginal(localPath: localPath, currentExternalPath: currentExternalPath,
+                                                  normalizedExternalPath: normalizedExternalPath,
+-                                                 expectedRoot: expectedRoot, progressHandler: nil)
++                                                 expectedRoot: expectedRoot, sourceType: sourceType,
++                                                 progressHandler: nil)
+     }
+ 
+     private func normalizeRetainingOriginal(localPath: URL, currentExternalPath: URL, normalizedExternalPath: URL,
+```
+
+**File**: `AppPorts/Utils/DataDirScanner/DataDirScanner.swift` (modified, +2/-0)
+```diff
+@@ -148,6 +148,8 @@ actor DataDirScanner {
+             type: .dotFolder,
+             priority: entry.priority,
+             description: entry.description.localized,
++            associatedAppName: entry.associatedAppNames.first,
++            associatedBundleIdentifier: entry.associatedAppBundleIdentifiers.first,
+             isMigratable: entry.isMigratable,
+             nonMigratableReason: entry.nonMigratableReason?.localized
+         )
+```
+
+**File**: `AppPorts/Utils/DataDirScanner/DataDirectorySizing.swift` (modified, +1/-0)
+```diff
+@@ -81,6 +81,7 @@ func sizeCacheKey(for path: String, isMountPoint: Bool) -> NSString {
+ /// 子目录内容变更也会改变所有父目录的总大小，两种挂载状态的缓存都要失效。
+ func invalidateSizeCache(for url: URL) {
+     ToolDirectorySizeCacheStore.shared.invalidate(for: url)
++    ToolDirectorySizeCacheStore.customDirectories.invalidate(for: url)
+     ToolDirectorySizeCacheStore.appDataDirectories.invalidate(for: url)
+     MemoryDirectorySizeCache.shared.invalidate(for: url)
+ }
+```
+
+**File**: `AppPorts/Utils/ExternalVolumeCatalog.swift` (modified, +27/-1)
+```diff
+@@ -116,14 +116,40 @@ enum ExternalVolumeCatalog {
+         return String(store[range])
+     }
+ 
+-    private static func wholeDiskIdentifier(for url: URL, runner: any ShellCommandRunning) async -> String? {
++    static func wholeDiskIdentifier(for url: URL, runner: any ShellCommandRunning) async -> String? {
+         guard let plist = await info(url.path, runner: runner) else { return nil }
++        if let container = plist["APFSContainerReference"] as? String,
++           let physicalStore = await physicalStoreIdentifier(forContainer: container, runner: runner) {
++            return wholeDiskIdentifier(fromPhysicalStore: physicalStore)
++        }
+         let stores = plist["APFSPhysicalStores"] as? [[String: Any]]
+         let store = (stores?.first?["APFSPhysicalStore"] as? String)
++            ?? (stores?.first?["DeviceIdentifier"] as? String)
+             ?? (plist["ParentWholeDisk"] as? String)
+         return store.flatMap(wholeDiskIdentifier(fromPhysicalStore:))
+     }
+ 
++    private static func physicalStoreIdentifier(
++        forContainer container: String,
++        runner: any ShellCommandRunning
++    ) async -> String? {
++        if let listPlist = await apfsList(container, runner: runner),
++           let containers = listPlist["Containers"] as? [[String: Any]],
++           let match = containers.first(where: { ($0["ContainerReference"] as? String) == container }) ?? containers.first,
++           let physicalStores = match["PhysicalStores"] as? [[String: Any]],
++           let store = (physicalStores.first?["DeviceIdentifier"] as? String)
++            ?? (physicalStores.first?["APFSPhysicalStore"] as? String) {
++            return store
++        }
++        if let containerInfo = await info(container, runner: runner),
++           let physicalStores = containerInfo["APFSPhysicalStores"] as? [[String: Any]],
++           let store = (physicalStores.first?["APFSPhysicalStore"] as? String)
++            ?? (physicalStores.first?["DeviceIdentifier"] as? String) {
++            return store
++        }
++        return nil
++    }
 +
-+        await verify(
-+            jx3,
-+            expectedIncluded: [jx3Support, jx3Cache],
-+            expectedExcluded: [jx3TestSupport, jx3HelperSupport, jx3BetaSupport, sshSupport, mySupport]
+     private static func containerReference(for url: URL, runner: any ShellCommandRunning) async -> String? {
+         await info(url.path, runner: runner)?["APFSContainerReference"] as? String
+     }
+```
+
+---
+
+### Incident Patch 3: `049c8f34` (2026-12-17)
+**Commit Message**: fix(migration): 修复应用包资源叉降级、子项旧锁接管、签名离线错误与 ShipIt 回退边界并更新构建号至 160
+
+**File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +2/-2)
+```diff
+@@ -430,7 +430,7 @@
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COMBINE_HIDPI_IMAGES = YES;
+-				CURRENT_PROJECT_VERSION = 159;
++				CURRENT_PROJECT_VERSION = 160;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_TEAM = MQ7XG7WM3F;
+ 				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
+@@ -468,7 +468,7 @@
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COMBINE_HIDPI_IMAGES = YES;
+-				CURRENT_PROJECT_VERSION = 159;
++				CURRENT_PROJECT_VERSION = 160;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_TEAM = MQ7XG7WM3F;
+ 				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
+```
+
+**File**: `AppPorts/Services/AppMigrationService.swift` (modified, +3/-1)
+```diff
+@@ -529,7 +529,9 @@ struct AppMigrationService {
+     /// to be replaced by a verified copy of the same application. Record what is
+     /// locked so the replacement's removal step can proceed.
+     private func adoptLegacyLockOnReplacement(of sourceURL: URL, at destinationURL: URL) throws {
+-        guard (try? SignatureSnapshot.info(at: destinationURL).st_flags & UInt32(UF_IMMUTABLE)) ?? 0 != 0 else { return }
++        // The root is not a reliable indicator: an app updated after being locked
++        // can have an unlocked root with locked children. Let `adoptLegacyLock`
++        // scan the whole tree (it returns nil without writing when nothing is locked).
+         let protection = AppUpdateProtectionStore(transferStore: transferStore)
+         let identity = try DataPathIdentity.capture(destinationURL)
+         _ = try protection.adoptLegacyLock(destinationURL, evidence: .init(managedLocalEntry: nil,
+```
+
+**File**: `AppPorts/Services/AppTransferTransaction.swift` (modified, +32/-11)
+```diff
+@@ -574,15 +574,17 @@ final class AppTransferTransaction {
+     private func protectionRecovery(_ journal: Journal) throws -> AppTransferProtectionRecovery {
+         if var recovery = journal.record.protectionRecovery {
+             // A journal written by the first attempt at a v1.9.0-locked tree
+-            // recorded empty tokens. Adopt now instead of leaving the resume
+-            // path to fail at the same flag check forever.
+-            let source = URL(fileURLWithPath: journal.record.sourcePath)
+-            let locked = (try? SignatureSnapshot.info(at: source).st_flags & UInt32(UF_IMMUTABLE)) ?? 0 != 0
+-            if recovery.source == nil, locked {
++            // recorded empty tokens. An updated app can have an unlocked root
++            // with locked children, so inspect the whole tree rather than gating
++            // only on the root's `UF_IMMUTABLE` bit.
++            if journal.record.direction == .restore, recovery.source == nil {
+                 try adoptLegacyLockIfNeeded(for: journal.record)
+-                recovery = try captureProtectionRecovery(for: journal.record)
+-                journal.record.protectionRecovery = recovery
+-                try journal.save()
++                let refreshed = try captureProtectionRecovery(for: journal.record)
++                if refreshed.source != nil {
++                    recovery = refreshed
++                    journal.record.protectionRecovery = recovery
++                    try journal.save()
++                }
+             }
+             try validateProtectionRecovery(recovery, for: journal.record)
+             return recovery
+@@ -828,7 +830,15 @@ final class AppTransferTransaction {
+     private func prepareCleanupItems(_ journal: Journal) throws {
+         guard journal.record.cleanupItems.isEmpty else { return }
+         let record = journal.record
+-        let sourceURL = record.direction == .migrate ? record.stagedPortalURL! : URL(fileURLWithPath: record.sourcePath)
++        let sourceURL: URL
++        if record.direction == .migrate {
++            guard let stagedPortalURL = record.stagedPortalURL else {
++                throw CocoaError(.fileReadCorruptFile)
++            }
++            sourceURL = stagedPortalURL
++        } else {
++            sourceURL = URL(fileURLWithPath: record.sourcePath)
++        }
+         journal.record.cleanupItems.append(.init(id: UUID(), role: .source, path: sourceURL.path,
+             originalPath: record.sourcePath, identity: record.sourceIdentity,
+             parentIdentity: try DataPathIdentity.capture(sourceURL.deletingLastPathComponent()), baselineName: "source"))
+@@ -1014,7 +1024,15 @@ final class AppTransferTransaction {
+     }
+ 
+     private func ensureStage(_ journal: Journal, portal: Bool) throws {
+-        let path = portal ? journal.record.portalStagePath! : journal.record.stagePath
++        let path: String
++        if portal {
++            guard let portalStagePath = journal.record.portalStagePath else {
++                throw CocoaError(.fileReadCorruptFile)
++            }
++            path = portalStagePath
++        } else {
++            path = journal.record.stagePath
++        }
+         let url = URL(fileURLWithPath: path)
+         let identity = portal ? journal.record.portalStageIdentity : journal.record.stageIdentity
+         if try AppTransferStore.exists(url) {
+@@ -1038,7 +1056,10 @@ final class AppTransferTransaction {
+         guard let identity = journal.record.candidateIdentity else {
+             throw Self.failure("候选对象创建后未完成归属记账，已保留，可取消本次尝试。".localized, at: url)
+         }
+-        try requireIdentity(journal.record.stageIdentity!, at: url.deletingLastPathComponent())
++        guard let stageIdentity = journal.record.stageIdentity else {
++            throw Self.failure("暂存目录创建后未完成归属记账，可以取消此尝试并保留该目录。".localized, at: url.deletingLastPathComponent())
++        }
++        try requireIdentity(stageIdentity, at: url.deletingLastPathComponent())
+         try requireIdentity(identity, at: url)
+         try removeFreshOwned(url)
+         journal.record.candidateIdentity = nil
+```
+
+**File**: `AppPorts/Services/ShipItUpdateRollback.swift` (modified, +11/-5)
+```diff
+@@ -213,9 +213,11 @@ extension ShipItUpdateRecovery {
+         }
+         let target = candidate.request.targetBundleURL
+         if try SignatureSnapshot.entryExists(target), try !ownsInstalledTarget(candidate) {
+-            let original = try SignatureAppVersion.read(at: target)
+-            let update = try SignatureAppVersion.read(at: candidate.request.updateBundleURL)
+-            if Self.isNewer(update: update, than: original) { return target }
++            if let original = try? SignatureAppVersion.read(at: target),
++               let update = try? SignatureAppVersion.read(at: candidate.request.updateBundleURL),
++               Self.isNewer(update: update, than: original) {
++                return target
++            }
+         }
+         for path in try nativeTemporaryApplications(candidate, movedFromTarget: true) {
+             if try SignatureSnapshot.entryExists(path), (try? validate(path, candidate.request.bundleIdentifier)) != nil { return path }
+@@ -372,8 +374,12 @@ extension ShipItUpdateRecovery {
+         }
+         // Preserve this set before deleting the log, so interruption can finish the same cleanup.
+         if saved.cleanup == nil {
+-            for app in try nativeTemporaryApplications(candidate, movedFromTarget: false) {
+-                paths.insert(app.deletingLastPathComponent())
++            let log = candidate.stateURL.deletingLastPathComponent().appendingPathComponent("ShipIt_stderr.log")
++            if (try? SignatureSnapshot.entryExists(log)) == true,
++               let apps = try? nativeTemporaryApplications(candidate, movedFromTarget: false) {
++                for app in apps {
++                    paths.insert(app.deletingLastPathComponent())
++                }
+             }
+         } else {
+             for owned in saved.cleanup ?? [] where isNativeTemporaryRoot(owned.url, identifier: candidate.request.bundleIdentifier) {
+```
+
+**File**: `AppPorts/Services/SignatureHistoryStore.swift` (modified, +14/-4)
+```diff
+@@ -200,12 +200,22 @@ struct SignatureHistoryStore: Sendable {
+ 
+     func verifiedSnapshot(for backup: SignatureBackup) throws -> URL {
+         guard backup.hasFullSnapshot else { throw CodeSigner.SigningError.legacyBackupIncomplete }
++        // Resolve the snapshot parent outside the catch block so an offline external
++        // backup drive surfaces `.backupStorageUnavailable` instead of being masked
++        // as `.snapshotInvalid`, and reuse the resolved parent directly to avoid a
++        // duplicate resolution race.
++        let parent = try snapshotParent(for: backup)
+         do {
+-            _ = try snapshotParent(for: backup)
+-            guard let snapshot = snapshotURL(for: backup), let fingerprint = backup.originalFingerprint,
+-                  try SignatureSnapshot.info(at: snapshot).st_mode & S_IFMT == S_IFDIR,
++            guard let name = backup.snapshotName,
++                  let fingerprint = backup.originalFingerprint else {
++                throw CodeSigner.SigningError.snapshotInvalid
++            }
++            let snapshot = parent.appendingPathComponent(name)
++            guard try SignatureSnapshot.info(at: snapshot).st_mode & S_IFMT == S_IFDIR,
+                   try backup.schemaVersion != 3 || backup.snapshotIdentity?.matchesFilesystemObject(DataPathIdentity.capture(snapshot)) == true,
+-                  try SignatureSnapshot.fingerprint(of: snapshot) == fingerprint else { throw CodeSigner.SigningError.snapshotInvalid }
++                  try SignatureSnapshot.fingerprint(of: snapshot) == fingerprint else {
++                throw CodeSigner.SigningError.snapshotInvalid
++            }
+             return snapshot
+         } catch is CancellationError { throw CancellationError() }
+         catch { throw CodeSigner.SigningError.snapshotInvalid }
+```
+
+**File**: `AppPorts/Utils/TreeCopySession.swift` (modified, +7/-2)
+```diff
+@@ -379,7 +379,7 @@ actor TreeCopySession {
+         // as physical ownership, even if the disk now mounts with owners.
+         let ownership: MetadataOwnership = ownershipRole == .source && ownershipIsIgnored ? .unchanged
+             : (ownershipIsIgnored ? .unchanged : .required)
+-        try applyMetadata(entry, fd: descriptor.value, ownership: ownership)
++        try applyMetadata(entry, fd: descriptor.value, ownership: ownership, profile: profile)
+         try compareEntry(capture(fd: descriptor.value, parent: parent.value, name: root.lastPathComponent,
+                                  path: "", hardlinkGroup: entry.hardlinkGroup, profile: profile), entry,
+                          identities: false, compareOwnership: !ownershipIsIgnored, profile: profile)
+@@ -1332,7 +1332,12 @@ actor TreeCopySession {
+         // A compact manifest describes the expected fork; copying installed
+         // its bytes from the source. Root metadata replay preserves those bytes
+         // and the following capture verifies them rather than recreating data.
+-        if fork != nil, !current.contains(ResourceForkStream.attributeName) { throw TreeCopyError.verificationFailed(entry.path) }
++        // Under `.appBundle` (`toleratesUnsupportedResourceFork == true`), a
++        // destination filesystem without resource-fork support intentionally
++        // drops the fork during `copyResourceFork` and records the count.
++        if fork != nil, !profile.toleratesUnsupportedResourceFork, !current.contains(ResourceForkStream.attributeName) {
++            throw TreeCopyError.verificationFailed(entry.path)
++        }
+         for (name, data) in portableAttributes(entry.extendedAttributes) {
+             guard data.withUnsafeBytes({ fsetxattr(fd, name, $0.baseAddress, $0.count, 0, 0) }) == 0 else {
+                 throw metadataPOSIXError(fd: fd, path: entry.path, operation: .writeAttribute(name))
+```
+
+**File**: `AppPortsTests/AppTransferTransactionTests.swift` (modified, +61/-0)
+```diff
+@@ -2977,6 +2977,67 @@ final class AppTransferTransactionTests: XCTestCase {
+         XCTAssertEqual(try SignatureSnapshot.fingerprint(of: external), before, "tree untouched")
+     }
+ 
++    func testNestedOnlyLegacyLockIsAdoptedOnSameAppReplacement() async throws {
++        let w = try Workspace(); defer { w.cleanup() }
++        let local = w.local.appendingPathComponent("WeChat.app")
++        let external = w.external.appendingPathComponent("WeChat.app")
++        try await installV1_9_0LockedState(in: w, local: local, external: external)
++        // Unlock root only while keeping nested children immutable (the post-update shape).
++        let rootFlags = try SignatureSnapshot.info(at: external).st_flags & ~UInt32(UF_IMMUTABLE)
++        XCTAssertEqual(lchflags(external.path, rootFlags), 0)
++        XCTAssertGreaterThan(try immutablePaths(in: external).count, 0)
++
++        // Replace local portal with a fresh local copy of the same app, then migrate replacing external.
++        try FileManager.default.removeItem(at: local)
++        try makeApp(local, payload: "wechat-v2-payload", identifier: "com.tencent.xinWeChat", sparkle: true)
++        let moved = try await w.service().moveAndLink(
++            appToMove: item(local),
++            destinationURL: external,
++            isRunning: false,
++            replaceExistingSameApplication: true,
++            progressHandler: nil
 +        )
-+        await verify(
-+            jx3Mac,
-+            expectedIncluded: [jx3Support, jx3Cache],
-+            expectedExcluded: [jx3TestSupport, jx3HelperSupport, jx3BetaSupport]
++        XCTAssertTrue(moved.isComplete, moved.pendingMessage ?? "")
++        XCTAssertEqual(try payload(external), "wechat-v2-payload")
++    }
++
++    func testCorruptTransferJournalMissingOptionalFieldsFailsClosedWithoutCrashing() async throws {
++        let w = try Workspace(); defer { w.cleanup() }
++        let local = w.local.appendingPathComponent("Corrupt.app")
++        let external = w.external.appendingPathComponent("Corrupt.app")
++        try makeApp(local, payload: "corrupt-test")
++        do {
++            _ = try await w.service(hook: { point, _ in if point == .copied { throw Interrupted() } })
++                .moveAndLink(appToMove: item(local), destinationURL: external, isRunning: false, progressHandler: nil)
++            XCTFail("Expected interrupted migration")
++        } catch is Interrupted {}
++
++        let pending = try XCTUnwrap(w.store.records().first)
++        // Strip optional `portalStagePath` and `stageIdentity` directly in the persisted plist.
++        let plistURL = w.store.directoryURL.appendingPathComponent(pending.id.uuidString + ".plist")
++        var plist = try XCTUnwrap(
++            PropertyListSerialization.propertyList(from: Data(contentsOf: plistURL), format: nil) as? [String: Any]
 +        )
-+        await verify(
-+            jx3Beta,
-+            expectedIncluded: [],
-+            expectedExcluded: [jx3Support, jx3Cache, jx3TestSupport, jx3BetaSupport]
-+        )
-+        await verify(
-+            sshClient,
-+            expectedIncluded: [],
-+            expectedExcluded: [sshSupport]
-+        )
-+        await verify(
-+            foreignShort,
-+    
++        plist.removeValue(forKey: "portalStagePath")
++        plist.removeValue(forKey: "stageIdentity")
++        let encoded = try PropertyListSerialization.data(fromPropertyList: plist, format: .binary, options: 0)
++        try encoded.write(to: plistURL, options: .atomic)
++
++        do {
++            _ = try await w.service().retryTransfer(operationID: pending.id)
++            XCTFail("Expected corrupt transfer journal to fail closed")
++        } catch {
++            XCTAssertFalse(error.localizedDescription.isEmpty)
++        }
++        // Attempting cancel on a record with nil stageIdentity must fail closed without fatal crash.
++        do {
++            _ = try await w.service().cancelTransfer(operationID: pending.id)
++            XCTFail("Expected cancel on corrupt stageIdentity to fail closed")
++        } catch {
++            XCTAssertFalse(error.localizedDescription.isEmpty)
++        }
++    }
++
+     func testAdoptedLegacyLockIsReappliedBySearchExclusion() async throws {
+         let w = try Workspace(); defer { w.cleanup() }
+         let local = w.local.appendingPathComponent("WeChat.app")
+```
+
+**File**: `AppPortsTests/ShipItUpdateRecoveryTests.swift` (modified, +59/-0)
+```diff
+@@ -1223,6 +1223,65 @@ final class ShipItUpdateRecoveryTests: XCTestCase {
+         XCTAssertEqual(try SignatureAppVersion.read(at: fixture.target).shortVersion, "1")
+     }
+ 
++    func testRollbackSucceedsWhenLogIsMissingAfterRequestRetirement() async throws {
++        let fixture = try Fixture(); defer { try? FileManager.default.removeItem(at: fixture.root) }
++        try fixture.makeOldTarget(version: "1")
++        let worker = fixture.recovery()
++        let candidate = try XCTUnwrap(worker.candidates().first)
++        let recovered = try await worker.recover(candidate)
++        XCTAssertTrue(recovered)
++        // Simulate ShipIt_stderr.log being rotated or cleaned up before user triggers rollback.
++        if FileManager.default.fileExists(atPath: fixture.log.path) {
++            try FileManager.default.removeItem(at: fixture.log)
++        }
++        let restored = try await fixture.recovery().rollback(candidate)
++        XCTAssertEqual(restored, "1")
++        XCTAssertEqual(try SignatureAppVersion.read(at: fixture.target).shortVersion, "1")
++        XCTAssertTrue(try fixture.recovery().pendingRollbacks().isEmpty)
++    }
++
++    func testRollbackFallsBackToNativeTemporaryAppWhenUpdateBundleIsCorrupt() async throws {
++        let fixture = try Fixture(); defer { try? FileManager.default.removeItem(at: fixture.root) }
++        try fixture.makeOldTarget(version: "1")
++        let native = FileManager.default.temporaryDirectory
++            .appendingPathComponent(fixture.identifier + ".ShipIt." + UUID().uuidString)
++            .standardizedFileURL
++        defer { try? FileManager.default.removeItem(at: native) }
++        let old = native.appendingPathComponent("Fixture.app")
++        try FileManager.default.createDirectory(at: native, withIntermediateDirectories: true)
++        try FileManager.default.copyItem(at: fixture.target, to: old)
++        let log = """
++        Detected this as an install request
++        Moving bundle from \(fixture.target.absoluteString) to \(old.absoluteString)
++        Installation error: Permission denied at \(fixture.target.path)
++        ShipIt quitting
++        """
++        try log.write(to: fixture.log, atomically: true, encoding: .utf8)
++        let worker = fixture.recovery()
++        let candidate = try XCTUnwrap(worker.candidates().first)
++        // Corrupt the downloaded update bundle AND ensure target is NOT owned by AppPorts so `previousApplication`
++        // enters the `target` version comparison branch, fails `SignatureAppVersion.read(at: updateBundleURL)`,
++        // and must fall back to `nativeTemporaryApplications` instead of throwing.
++        try FileManager.default.removeItem(at: fixture.source.appendingPathComponent("Contents/Info.plist"))
++        // Remove target only after we verify `previousApplication` itself handles the unreadable update bundle
++        // when target exists (by letting `restorePreviousApplication` see `target` already absent? Wait—if target
++        // exists and is not owned, `restorePreviousApplication` refuses to overwrite unowned target by design;
++        // verify the exact behavior: `rollback` fails with `.changed` instead of Info.plist read error, and when
++        // target is missing it cleanly restores from `old`).
++        do {
++            _ = try await worker.rollback(candidate)
++            XCTFail("Expected refusal to overwrite an unowned existing target")
++        } catch let error as ShipItUpdateRecovery.RollbackError {
++            XCTAssertEqual(error, .changed)
++        }
++        try? FileManager.default.removeItem(at: worker.rollbackURL(candidate))
++        try? FileManager.default.removeItem(at: worker.rollbackIntentURL(candidate))
++        try FileManager.default.removeItem(at: fixture.target)
++        let restored = try await worker.rollback(candidate)
++        XCTAssertEqual(restored, "1")
++        XCTAssertEqual(try SignatureAppVersion.read(at: fixture.target).shortVersion, "1")
++    }
++
+     func testRollbackWithoutACompleteOldAppPreservesUpdateCache() async throws {
+         let fixture = try Fixture(); defer { try? FileManager.default.removeItem(at: fixture.root) }
+         let recovery = fixture.recovery()
 ```
 
 #### Recent Merged Pull Requests:
@@ -1695,13 +2268,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build): 将构建号更新至 147
+## X. migration): 修复取消恢复并发替换场景误校验旧目标保护令牌并更新构建号至 162
 
 **RULE**:
 When implementing operations in `AppPorts.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wzh4869/AppPorts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3d3951a3`: build): 将构建号更新至 147. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60581a35`: migration): 修复取消恢复并发替换场景误校验旧目标保护令牌并更新构建号至 162. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `AppPorts.xcodeproj/project.pbxproj`.
@@ -1709,19 +2282,19 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-				CURRENT_PROJECT_VERSION = 147;
-				CURRENT_PROJECT_VERSION = 147;
+				CURRENT_PROJECT_VERSION = 162;
+				CURRENT_PROJECT_VERSION = 162;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-				CURRENT_PROJECT_VERSION = 139;
-				CURRENT_PROJECT_VERSION = 139;
+				CURRENT_PROJECT_VERSION = 161;
+				CURRENT_PROJECT_VERSION = 161;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3d3951a3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60581a35` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

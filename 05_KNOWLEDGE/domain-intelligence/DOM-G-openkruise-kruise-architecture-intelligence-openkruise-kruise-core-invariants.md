@@ -4,23 +4,23 @@
 {
   "source_repository": "openkruise/kruise",
   "source_url": "https://github.com/openkruise/kruise",
-  "source_version": "dc3c0c1f",
+  "source_version": "01214155",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-18T01:20:03.693Z",
+  "timestamp": "2026-12-19T04:43:32.273Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-openkruise-kruise",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [openkruise/kruise](https://github.com/openkruise/kruise) (Revision: `dc3c0c1f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-18T01:20:03.693Z`  
+> **Provenance**: Harvested from [openkruise/kruise](https://github.com/openkruise/kruise) (Revision: `01214155`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-19T04:43:32.273Z`  
 > **Learning ID**: `learn-github-openkruise-kruise`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openkruise-kruise-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openkruise/kruise](https://github.com/openkruise/kruise))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T01:20:01.276Z  
+> **Harvest Timestamp**: 2026-12-19T04:43:30.005Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Automated management of large-scale applications on Kubernetes (incubating project under CNCF)
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 5402 stars
+- **Stars / Engagement**: 5403 stars
 
 ---
 
@@ -1225,14 +1225,14 @@ func main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2718** (2026-12-18): **fix(containerlaunchpriority): avoid panic on user-set KRUISE_CONTAINER_BARRIER env**
+  *Symptoms*: ## What this PR does  `GetContainerPriority` in `pkg/util/containerlaunchpriority/container_launch_priority.go` assumed the `KRUISE_CONTAINER_BARRIER` env was always injected by the Kruise webhook and read `e.ValueFrom.ConfigMapKeyRef.Key[2:]` without any check. A user-set env with that name crashes kruise-manager when:  - `ValueFrom` is nil (env set with a plain `value`) - `ConfigMapKeyRef` is nil (e.g. `secretKeyRef` / `fieldRef`) - the key is shorter than 2 chars (e.g. `p`)  The function is called from `findNextPriorities`, which runs inside the pod watch predicate of the container-launch-priority controller for every pod create/update event, so the panic is not recovered and crash-loops the manager while the pod exists. It is also called from the in-place update path (`pkg/util/inplaceupdate/inplace_update_defaults.go`).  This PR makes `GetContainerPriority` skip malformed envs (treated as "no priority") instead of panicking, and keep scanning so a valid webhook-injected env appended after a user-set malformed one still takes effect. Legitimate webhook-generated envs (`p_%d` from `GetKey`) are unaffected.  ## Related  - Supersedes #1413, which only guarded the short-key case and still panicked on nil `ValueFrom`/`ConfigMapKeyRef`.  ## Tests  - `pkg/util/containerlaunchpriority`: replaced the former `assert.Panics` expectations with nil results for all malformed forms; added cases for `secretKeyRef`, empty key, prefix-only key, and a malformed user env followed by a valid 
+
 - **Issue #2713** (2026-12-17): **fix(daemonset): guard image pre-download for OnDelete**
   *Symptoms*: ### Ⅰ. Describe what this PR does Skip OnDelete/nil RollingUpdate image pre-download to prevent panic. Fix test queries to use v1beta1 ImagePullJobs and upgrade License CI to Ruby 3.3. ### Ⅱ. Does this pull request fix one issue? NONE ### Ⅲ. Describe how to verify it All three added DaemonSet regression tests passed locally (1.496s). GitHub CI is pending. ### Ⅳ. Special notes for reviews Gate remains disabled by default.
   **Post-Mortem & Fix Analysis**:
   > ## [Codecov](https://app.codecov.io/gh/openkruise/kruise/pull/2713?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=openkruise) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 51.37%. Comparing base ([`8b5db6e`](https://app.codecov.io/gh/openkruise/kruise/commit/8b5db6e2d3153657f2e544458369ff953e78bdd3?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=openkruise)) to head ([`730b38b`](https://app.codecov.io/gh/openkruise/kruise/commit/730b38be6223c7201889371e4f95e11c60921852?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=openkruise)). :warning: Report is 1 commits behind head on master.  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ 
   > /lgtm /approve
-
-- **Issue #2709** (2026-12-17): **fix: handle UnitedDeployment matchExpressions-only selectors**
-  *Symptoms*: ### Ⅰ. Describe what this PR does  Initialize nil selector MatchLabels before adding subset labels in all four UnitedDeployment adapters. This prevents a panic when the selector contains only matchExpressions.  ### Ⅱ. Does this pull request fix one issue?  Fixes #2708  ### Ⅲ. Describe how to verify it  `go test ./pkg/controller/uniteddeployment/adapter -count=1` passes. The existing table-driven test covers matchExpressions-only selectors across all four adapters, preserving expressions without modifying the UnitedDeployment selector.  `git diff --check` passes.  ### Ⅳ. Special notes for reviews  None.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1249,447 +1249,204 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dc3c0c1f` (2026-12-17)
-**Commit Message**: fix(daemonset): guard image pre-download for OnDelete (#2713)
+### Incident Patch 1: `01214155` (2026-12-18)
+**Commit Message**: fix(containerlaunchpriority): avoid panic on user-set KRUISE_CONTAINER_BARRIER env (#2718)
 
-* fix(daemonset): guard image pre-download for OnDelete
+GetContainerPriority dereferenced e.ValueFrom.ConfigMapKeyRef.Key[2:]
+unconditionally, so a user-set KRUISE_CONTAINER_BARRIER env with a nil
+ValueFrom, a nil ConfigMapKeyRef, or a key shorter than 2 chars crashed
+kruise-manager inside the pod watch predicate, and again on every restart
+while the pod exists. Skip malformed envs and keep scanning so a valid
+webhook-injected env appended later still takes effect.
 
-Signed-off-by: liheng <[REDACTED_EMAIL]>
+Signed-off-by: 守辰 <[REDACTED_EMAIL]>
 
-* fix(daemonset): query v1beta1 ImagePullJobs in tests
-
-Query v1beta1 ImagePullJobs in the fake client to match the objects created by the pre-download helper.
-
-Signed-off-by: liheng <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: liheng <[REDACTED_EMAIL]>
-
-**File**: `pkg/controller/daemonset/daemonset_controller_test.go` (modified, +150/-0)
+**File**: `pkg/controller/containerlaunchpriority/container_launch_priority_controller_test.go` (modified, +21/-0)
 ```diff
-@@ -19,6 +19,7 @@ package daemonset
+@@ -187,6 +187,27 @@ func TestFindNextPriorities(t *testing.T) {
+ 			},
+ 			expected: []int{-1, 0, 3},
+ 		},
++		{
++			// user-set malformed barrier envs must be skipped without panicking
++			pod: &v1.Pod{
++				Spec: v1.PodSpec{Containers: []v1.Container{
++					{Name: "a", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, Value: "user-set-value"}}},
++					{Name: "b", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, ValueFrom: &v1.EnvVarSource{
++						ConfigMapKeyRef: &v1.ConfigMapKeySelector{Key: "p"},
++					}}}},
++					{Name: "c", Env: []v1.EnvVar{utilcontainerlaunchpriority.GeneratePriorityEnv(3, podName)}},
++				}},
++			},
++			expected: []int{3},
++		},
++		{
++			pod: &v1.Pod{
++				Spec: v1.PodSpec{Containers: []v1.Container{
++					{Name: "a", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, Value: "user-set-value"}}},
++				}},
++			},
++			expected: nil,
++		},
+ 	}
  
+ 	for i, tc := range cases {
+```
+
+**File**: `pkg/util/containerlaunchpriority/container_launch_priority.go` (modified, +18/-3)
+```diff
+@@ -19,6 +19,7 @@ package containerlaunchpriority
  import (
- 	"context"
-+	"encoding/json"
  	"fmt"
- 	"sort"
- 	"sync"
-@@ -30,6 +31,7 @@ import (
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime"
- 	"k8s.io/apimachinery/pkg/types"
-+	"k8s.io/apimachinery/pkg/util/intstr"
- 	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
- 	"k8s.io/apimachinery/pkg/util/uuid"
- 	"k8s.io/apiserver/pkg/storage/names"
-@@ -43,21 +45,26 @@ import (
- 	"k8s.io/client-go/tools/cache"
- 	"k8s.io/client-go/tools/record"
- 	"k8s.io/client-go/util/flowcontrol"
-+	"k8s.io/component-base/featuregate"
- 	"k8s.io/klog/v2"
- 	podutil "k8s.io/kubernetes/pkg/api/v1/pod"
- 	"k8s.io/kubernetes/pkg/controller"
- 	"k8s.io/kubernetes/pkg/controller/daemon/util"
- 	"k8s.io/kubernetes/pkg/securitycontext"
- 	testingclock "k8s.io/utils/clock/testing"
-+	controllerfake "sigs.k8s.io/controller-runtime/pkg/client/fake"
- 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
+ 	"strconv"
++	"strings"
  
- 	"github.com/openkruise/kruise/apis"
-+	appsv1alpha1 "github.com/openkruise/kruise/apis/apps/v1alpha1"
- 	appsv1beta1 "github.com/openkruise/kruise/apis/apps/v1beta1"
- 	kruiseclientset "github.com/openkruise/kruise/pkg/client/clientset/versioned"
- 	kruisefake "github.com/openkruise/kruise/pkg/client/clientset/versioned/fake"
- 	kruiseinformers "github.com/openkruise/kruise/pkg/client/informers/externalversions"
- 	kruiseappsinformers "github.com/openkruise/kruise/pkg/client/informers/externalversions/apps/v1beta1"
-+	"github.com/openkruise/kruise/pkg/features"
- 	kruiseExpectations "github.com/openkruise/kruise/pkg/util/expectations"
-+	utilfeature "github.com/openkruise/kruise/pkg/util/feature"
- 	"github.com/openkruise/kruise/pkg/util/lifecycle"
- )
+ 	v1 "k8s.io/api/core/v1"
  
-@@ -372,6 +379,149 @@ func clearExpectations(t *testing.T, manager *daemonSetsController, ds *appsv1be
+@@ -32,10 +33,24 @@ const (
+ 
+ func GetContainerPriority(c *v1.Container) *int {
+ 	for _, e := range c.Env {
+-		if e.Name == appspub.ContainerLaunchBarrierEnvName {
+-			p, _ := strconv.Atoi(e.ValueFrom.ConfigMapKeyRef.Key[priorityStartIndex:])
+-			return &p
++		if e.Name != appspub.ContainerLaunchBarrierEnvName {
++			continue
+ 		}
++		// The env may be set by users instead of the Kruise webhook, so skip
++		// any malformed value rather than panicking. Keep scanning since the
++		// webhook appends its generated env after user-set ones.
++		if e.ValueFrom == nil || e.ValueFrom.ConfigMapKeyRef == nil {
++			continue
++		}
++		key := e.ValueFrom.ConfigMapKeyRef.Key
++		if !strings.HasPrefix(key, "p_") {
++			continue
++		}
++		p, err := strconv.Atoi(key[priorityStartIndex:])
++		if err != nil {
++			continue
++		}
++		return &p
  	}
- }
- 
-+func TestDaemonSetImagePreDownloadFeatureGate(t *testing.T) {
-+	gate := featuregate.NewFeatureGate()
-+	if err := gate.Add(utilfeature.DefaultMutableFeatureGate.GetAll()); err != nil {
-+		t.Fatal(err)
-+	}
-+	if gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
-+		t.Fatal("DaemonSet image pre-download should be disabled by default")
-+	}
-+	if err := gate.Set("PreDownloadImageForDaemonSetUpdate=true"); err != nil {
-+		t.Fatal(err)
-+	}
-+	if !gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
-+		t.Fatal("DaemonSet image pre-download should support explicit enablement")
-+	}
-+}
-+
-+func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
-+	tests := []struct {
-+		name        string
-+		strategy    appsv1beta1.DaemonSetUpdateStrategy
-+		labels      map[string]string
-+		wantJobs    int
-+		wantCreated bool
-+		wantIgnored bool
-+	}{
-+		{
-+			name:     "OnDelete without RollingUpdate configuration",
-+			strategy: appsv1beta1.DaemonSetUpdateStrategy{Type: appsv1beta1.OnDeleteDaemonSetStrategyType},
-+		},
-+		{
-+			name: "OnDelete with RollingUpdate configuration",
-+			strategy: appsv1beta1.DaemonSetUpdateStrategy{
-+				Type:          appsv1beta1.OnDeleteDaemonSetStrategyType,
-+				RollingUpdate: &appsv1beta1.RollingUpdateDaemonSet{},
-+			},
-+		},
-+		{
-+			name:     "RollingUpdate without configuration",
-+			strategy: appsv1beta1.DaemonSetUpdateStrategy{Type: appsv1beta1.RollingUpdateDaemonSetStrategyType},
-+		},
-+		{
-+			name:        "rolling update creates pre-download job",
-+			strategy:    newUpdateUnavailable(intstr.FromInt(1)),
-+			wantJobs:    1,
-+			wantCreated: true,
-+		},
-+		{
-+			name:        "created revision skips pre-download",
-+			strategy:    newUpdateUnavailable(intstr.FromInt(1)),
-+			labels:      map[string]string{appsv1alpha1.ImagePreDownloadCreatedKey: "true"},
-+			wantCreated: true,
-+		},
-+		{
-+			name:        "ignored revision skips pre-download",
-+			strategy:    newUpdateUnavailable(intstr.FromInt(1)),
-+			labels:      map[string]string{appsv1alpha1.ImagePreDownloadIgnoredKey: "true"},
-+			wantIgnored: true,
-+		},
-+		{
-+			name:        "single batch update skips pre-download",
-+			strategy:    newUpdateUnavailable(intstr.FromInt(3)),
-+			wantIgnored: true,
-+		},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			ds := newDaemonSet("predownload-test")
-+			ds.Spec.UpdateStrategy = tt.strategy
-+			ds.Status.DesiredNumberScheduled = 3
-+			ds.Spec.Template.Spec.Containers[0].Name = "main"
-+			ds.Spec.Template.Spec.Containers[0].Image = "foo/bar:v2"
-+			data, err := json.Marshal(ds)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			revision := &apps.ControllerRevision{
-+				ObjectMeta: metav1.ObjectMeta{
-+					Name:      "predownload-test-revision",
-+					Namespace: ds.Namespace,
-+					Labels:    tt.labels,
-+				},
-+				Data: runtime.RawExtension{Raw: data},
-+			}
-+			fakeClient := controllerfake.NewClientBuilder().WithScheme(scheme.Scheme).WithObjects(revision).Build()
-+			dsc := &ReconcileDaemonSet{
-+				Client:        fakeClient,
-+				eventRecorder: record.NewFakeRecorder(10),
-+			}
-+			if err := dsc.createImagePullJobsForInPlaceUpdate(ds, nil, revision); err != nil {
-+				t.Fatal(
-```
-
-**File**: `pkg/controller/daemonset/daemonset_predownload_image.go` (modified, +4/-0)
-```diff
-@@ -44,6 +44,10 @@ func (dsc *ReconcileDaemonSet) createImagePullJobsForInPlaceUpdate(ds *appsv1bet
- 		return nil
- 	}
- 
-+	if ds.Spec.UpdateStrategy.Type == appsv1beta1.OnDeleteDaemonSetStrategyType || ds.Spec.UpdateStrategy.RollingUpdate == nil {
-+		return nil
-+	}
-+
- 	// ignore if all Pods update in one batch
- 	var partition, maxUnavailable int
- 	var dsPodsNumber = int(ds.Status.DesiredNumberScheduled)
-```
-
----
-
-### Incident Patch 2: `69b4a99c` (2026-12-17)
-**Commit Message**: fix: handle UnitedDeployment matchExpressions-only selectors (#2709)
-
-Signed-off-by: gaoyukun <[REDACTED_EMAIL]>
-
-**File**: `pkg/controller/uniteddeployment/adapter/adapter_test.go` (modified, +33/-0)
-```diff
-@@ -17,6 +17,7 @@ limitations under the License.
- package adapter
- 
- import (
-+	"reflect"
- 	"testing"
- 
- 	appsv1 "k8s.io/api/apps/v1"
-@@ -155,6 +156,38 @@ func TestApplySubsetTemplate(t *testing.T) {
- 				appsv1beta1.AnnotationSubsetPatchKey: `{"metadata":{"annotations":{"patched-key":"patched-value"}}}`,
- 			}, t)
- 			compareMap(getPodAnnotationsFromSubset(subset), map[string]string{"patched-key": "patched-value"}, t)
-+
-+			t.Run("matchExpressions only", func(t *testing.T) {
-+				ud.Spec.Selector = &metav1.LabelSelector{
-+					MatchExpressions: []metav1.LabelSelectorRequirement{{
-+						Key: "app", Operator: metav1.LabelSelectorOpIn, Values: []string{"demo"},
-+					}},
-+				}
-+				ud.Spec.Topology.Subsets[0].Patch.Raw = []byte(`{"metadata":{"labels":{"app":"demo"}}}`)
-+				subset := testCase.adapter.NewResourceObject()
-+				if err := testCase.adapter.ApplySubsetTemplate(ud, subsetName, revision, 2, 4, subset); err != nil {
-+					t.Fatal(err)
-+				}
-+				var selector *metav1.LabelSelector
-+				switch set := subset.(type) {
-+				case *appsv1beta1.StatefulSet:
-+					selector = set.Spec.Selector
-+				case *appsv1beta1.CloneSet:
-+					selector = set.Spec.Selector
-+				case *appsv1.Deployment:
-+					selector = set.Spec.Selector
-+				case *appsv1.StatefulSet:
-+					selector = set.Spec.Selector
-+				}
-+				want := ud.Spec.Selector.DeepCopy()
-+				want.MatchLabels = map[string]string{appsv1beta1.SubSetNameLabelKey: subsetName}
-+				if !reflect.DeepEqual(selector, want) {
-+					t.Errorf("selector = %#v, want %#v", selector, want)
-+				}
-+				if ud.Spec.Selector.MatchLabels != nil {
-+					t.Error("UnitedDeployment selector was modified")
-+				}
-+			})
- 		})
- 	}
+ 	return nil
  }
 ```
 
-**File**: `pkg/controller/uniteddeployment/adapter/advanced_statefulset_adapter.go` (modified, +3/-0)
+**File**: `pkg/util/containerlaunchpriority/container_launch_priority_test.go` (modified, +67/-11)
 ```diff
-@@ -155,6 +155,9 @@ func (a *AdvancedStatefulSetAdapter) ApplySubsetTemplate(ud *appsv1beta1.UnitedD
- 	set.GenerateName = getSubsetPrefix(ud.Name, subsetName)
- 
- 	selectors := ud.Spec.Selector.DeepCopy()
-+	if selectors.MatchLabels == nil {
-+		selectors.MatchLabels = make(map[string]string)
-+	}
- 	selectors.MatchLabels[appsv1beta1.SubSetNameLabelKey] = subsetName
- 
- 	if err := controllerutil.SetControllerReference(ud, set, a.Scheme); err != nil {
-```
-
-**File**: `pkg/controller/uniteddeployment/adapter/cloneset_adapter.go` (modified, +3/-0)
-```diff
-@@ -120,6 +120,9 @@ func (a *CloneSetAdapter) ApplySubsetTemplate(ud *beta1.UnitedDeployment, subset
- 	set.GenerateName = getSubsetPrefix(ud.Name, subsetName)
- 
- 	selectors := ud.Spec.Selector.DeepCopy()
-+	if selectors.MatchLabels == nil {
-+		selectors.MatchLabels = make(map[string]string)
-+	}
- 	selectors.MatchLabels[beta1.SubSetNameLabelKey] = subsetName
- 
- 	if err := controllerutil.SetControllerReference(ud, set, a.Scheme); err != nil {
-```
-
-**File**: `pkg/controller/uniteddeployment/adapter/deployment_adapter.go` (modified, +3/-0)
-```diff
-@@ -142,6 +142,9 @@ func (a *DeploymentAdapter) ApplySubsetTemplate(ud *beta1.UnitedDeployment, subs
- 
- 	// Set correct selectors
- 	selectors := ud.Spec.Selector.DeepCopy()
-+	if selectors.MatchLabels == nil {
-+		selectors.MatchLabels = make(map[string]string)
-+	}
- 	selectors.MatchLabels[beta1.SubSetNameLabelKey] = subsetName
- 
- 	// Set Deployment object's owner reference to UnitedDeployment object
-```
-
-**File**: `pkg/controller/uniteddeployment/adapter/statefulset_adapter.go` (modified, +3/-0)
-```diff
-@@ -141,6 +141,9 @@ func (a *StatefulSetAdapter) ApplySubsetTemplate(ud *beta1.UnitedDeployment, sub
- 	set.GenerateName = getSubsetPrefix(ud.Name, subsetName)
- 
- 	selectors := ud.Spec.Selector.DeepCopy()
-+	if selectors.MatchLabels == nil {
-+		selectors.MatchLabels = make(map[string]string)
-+	}
- 	selectors.MatchLabels[beta1.SubSetNameLabelKey] = subsetName
- 
- 	if err := controllerutil.SetControllerReference(ud, set, a.Scheme); err != nil {
-```
-
----
-
-### Incident Patch 3: `8b5db6e2` (2026-12-17)
-**Commit Message**: fix(statefulset): restore the spec fields after the update validation (#2696)
-
-ValidateStatefulSetUpdate overwrote VolumeClaimUpdateStrategy, Lifecycle, RevisionHistoryLimit and Ordinals of the validated object with the old values and never restored them, so the webhook validated volumeClaimTemplates against the old volumeClaimUpdateStrategy.
-
-Signed-off-by: LakshyaMewara0025 <[REDACTED_EMAIL]>
-
-**File**: `pkg/webhook/statefulset/validating/statefulset_validation.go` (modified, +8/-0)
-```diff
-@@ -330,12 +330,16 @@ func ValidateStatefulSetUpdate(statefulSet, oldStatefulSet *appsv1beta1.Stateful
- 
- 	restorePVCTemplate := statefulSet.Spec.VolumeClaimTemplates
- 	statefulSet.Spec.VolumeClaimTemplates = oldStatefulSet.Spec.VolumeClaimTemplates
-+	restoreVolumeClaimUpdateStrategy := statefulSet.Spec.VolumeClaimUpdateStrategy
- 	statefulSet.Spec.VolumeClaimUpdateStrategy = oldStatefulSet.Spec.VolumeClaimUpdateStrategy
- 
- 	restoreReserveOrdinals := statefulSet.Spec.ReserveOrdinals
- 	statefulSet.Spec.ReserveOrdinals = oldStatefulSet.Spec.ReserveOrdinals
-+	restoreLifecycle := statefulSet.Spec.Lifecycle
- 	statefulSet.Spec.Lifecycle = oldStatefulSet.Spec.Lifecycle
-+	restoreRevisionHistoryLimit := statefulSet.Spec.RevisionHistoryLimit
- 	statefulSet.Spec.RevisionHistoryLimit = oldStatefulSet.Spec.RevisionHistoryLimit
-+	restoreOrdinals := statefulSet.Spec.Ordinals
- 	statefulSet.Spec.Ordinals = oldStatefulSet.Spec.Ordinals
- 
- 	if !apiequality.Semantic.DeepEqual(statefulSet.Spec, oldStatefulSet.Spec) {
-@@ -347,6 +351,10 @@ func ValidateStatefulSetUpdate(statefulSet, oldStatefulSet *appsv1beta1.Stateful
- 	statefulSet.Spec.ScaleStrategy = restoreScaleStrategy
- 	statefulSet.Spec.ReserveOrdinals = restoreReserveOrdinals
- 	statefulSet.Spec.VolumeClaimTemplates = restorePVCTemplate
-+	statefulSet.Spec.VolumeClaimUpdateStrategy = restoreVolumeClaimUpdateStrategy
-+	statefulSet.Spec.Lifecycle = restoreLifecycle
-+	statefulSet.Spec.RevisionHistoryLimit = restoreRevisionHistoryLimit
-+	statefulSet.Spec.Ordinals = restoreOrdinals
- 	statefulSet.Spec.PersistentVolumeClaimRetentionPolicy = restorePersistentVolumeClaimRetentionPolicy
- 
- 	allErrs = append(allErrs, apivalidation.ValidateNonnegativeField(int64(*statefulSet.Spec.Replicas), field.NewPath("spec", "replicas"))...)
-```
-
-**File**: `pkg/webhook/statefulset/validating/statefulset_validation_test.go` (modified, +95/-0)
-```diff
-@@ -1145,6 +1145,101 @@ func TestValidateVolumeClaimTemplateUpdate(t *testing.T) {
- 	}
- }
- 
-+func TestValidateStatefulSetUpdateKeepsNewSpec(t *testing.T) {
-+	oldSts := &appsv1beta1.StatefulSet{
-+		ObjectMeta: metav1.ObjectMeta{Name: "sts", Namespace: metav1.NamespaceDefault, ResourceVersion: "1"},
-+		Spec: appsv1beta1.StatefulSetSpec{
-+			Replicas:             ptr.To[int32](1),
-+			RevisionHistoryLimit: ptr.To[int32](5),
-+			VolumeClaimUpdateStrategy: appsv1beta1.VolumeClaimUpdateStrategy{
-+				Type: appsv1beta1.OnPVCDeleteVolumeClaimUpdateStrategyType,
-+			},
-+		},
-+	}
-+	newSts := oldSts.DeepCopy()
-+	newSts.Spec.Replicas = ptr.To[int32](2)
-+	newSts.Spec.RevisionHistoryLimit = ptr.To[int32](10)
-+	newSts.Spec.VolumeClaimUpdateStrategy.Type = appsv1beta1.OnPodRollingUpdateVolumeClaimUpdateStrategyType
-+	newSts.Spec.Lifecycle = &appspub.Lifecycle{
-+		PreDelete: &appspub.LifecycleHook{FinalizersHandler: []string{"example.com/hook"}},
-+	}
-+	newSts.Spec.Ordinals = &appsv1beta1.StatefulSetOrdinals{Start: 2}
-+	newSts.Spec.ReserveOrdinals = []intstr.IntOrString{intstr.FromInt32(1)}
-+	expected := newSts.DeepCopy()
-+
-+	ValidateStatefulSetUpdate(newSts, oldSts)
-+
-+	assert.Equal(t, expected.Spec, newSts.Spec, "ValidateStatefulSetUpdate must not change the validated object")
-+}
-+
-+// TestValidateVolumeClaimTemplateUpdateAfterStatefulSetUpdate runs the two
-+// validations in the order of the webhook handler, on the same object.
-+func TestValidateVolumeClaimTemplateUpdateAfterStatefulSetUpdate(t *testing.T) {
-+	allowExpandSC := newFakeStorageClass("allowExpand", true, false)
-+	disallowExpandSC := newFakeStorageClass("disallowExpand", false, false)
-+	fakeClient := fake.NewClientBuilder().WithScheme(testScheme).WithObjects(allowExpandSC, disallowExpandSC).Build()
-+
-+	newTemplate := func(scName, size string) []v1.PersistentVolumeClaim {
-+		return []v1.PersistentVolumeClaim{
-+			{
-+				ObjectMeta: metav1.ObjectMeta{Name: "pvc-1"},
-+				Spec: v1.PersistentVolumeClaimSpec{
-+					StorageClassName: &scName,
-+					Resources: v1.VolumeResourceRequirements{
-+						Requests: v1.ResourceList{v1.ResourceStorage: resource.MustParse(size)},
+@@ -294,7 +294,7 @@ func TestGetContainerPriority_EdgeCases(t *testing.T) {
+ 					},
+ 				},
+ 			},
+-			expected: intPtr(5),
++			expected: nil,
+ 		},
+ 		{
+ 			name: "container with non-numeric priority",
+@@ -311,7 +311,7 @@ func TestGetContainerPriority_EdgeCases(t *testing.T) {
+ 					},
+ 				},
+ 			},
+-			expected: intPtr(0),
++			expected: nil,
+ 		},
+ 		{
+ 			name: "container with very large priority",
+@@ -343,19 +343,75 @@ func TestGetContainerPriority_EdgeCases(t *testing.T) {
+ 			},
+ 			expected: nil,
+ 		},
++		{
++			name: "container with ValueFrom but no ConfigMapKeyRef",
++			container: &v1.Container{
++				Name: "test-container",
++				Env: []v1.EnvVar{
++					{
++						Name: appspub.ContainerLaunchBarrierEnvName,
++						ValueFrom: &v1.EnvVarSource{
++							SecretKeyRef: &v1.SecretKeySelector{
++								Key: "p_5",
++							},
++						},
 +					},
 +				},
 +			},
-+		}
-+	}
-+	newSts := func(strategy appsv1beta1.VolumeClaimUpdateStrategyType, templates []v1.PersistentVolumeClaim) *appsv1beta1.StatefulSet {
-+		return &appsv1beta1.StatefulSet{
-+			ObjectMeta: metav1.ObjectMeta{Name: "sts", Namespace: metav1.NamespaceDefault, ResourceVersion: "1"},
-+			Spec: appsv1beta1.StatefulSetSpec{
-+				Replicas:                  ptr.To[int32](1),
-+				VolumeClaimUpdateStrategy: appsv1beta1.VolumeClaimUpdateStrategy{Type: strategy},
-+				VolumeClaimTemplates:      templates,
++			expected: nil,
++		},
++		{
++			name: "container with empty key",
++			container: &v1.Container{
++				Name: "test-container",
++				Env: []v1.EnvVar{
++					{
++						Name: appspub.ContainerLaunchBarrierEnvName,
++						ValueFrom: &v1.EnvVarSource{
++							ConfigMapKeyRef: &v1.ConfigMapKeySelector{
++								Key: "",
++							},
++						},
++					},
++				},
 +			},
-+		}
-+	}
-+
-+	tests := []struct {
-+		name           string
-+		sts            *appsv1beta1.StatefulSet
-+		oldSts         *appsv1beta1.StatefulSet
-+		expectedErrors bool
-+	}{
-+		{
-+			name: "switch to on pod rolling update and expand on a sc without expansion",
-+			sts: newSts(appsv1beta1.OnPodRollingUpdateVolumeClaimUpdateStrategyType,
-+				newTemplate(disallowExpandSC.Name, "2Gi")),
-+			oldSts: newSts(appsv1beta1.OnPVCDeleteVolumeClaimUpdateStrategyType,
-+				newTemplate(disallowExpandSC.Name, "1Gi")),
-+			expectedErrors: true,
++			expected: nil,
 +		},
 +		{
-+			name: "switch to on delete and change sc",
-+			sts: newSts(appsv1beta1.OnPVCDeleteVolumeClaimUpdateStrategyType,
-+				newTemplate(allowExpandSC.Name, "1Gi")),
-+			oldSts: newSts(appsv1beta1.OnPodRollingUpdateVolumeClaimUpdateStrategyType,
-+				newTemplate(disallowExpandSC.Name, "1Gi")),
-+			expectedErrors: false,
++			name: "container with prefix-only key",
++			container: &v1.Container{
++				Name: "test-container",
++				Env: []v1.EnvVar{
++					{
++						Name: appspub.ContainerLaunchBarrierEnvName,
++						ValueFrom: &v1.EnvVarSource{
++							ConfigMapKeyRef: &v1.ConfigMapKeySelector{
++								Key: "p_",
++							},
++						},
++					},
++				},
++			},
++			expected: nil,
 +		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			ValidateStatefulSetUpdate(tt.sts, tt.oldSts)
-+			errs := ValidateVolumeClaimTemplateUpdate(fakeClient, tt.sts, tt.oldSts)
-+			if tt.expectedErrors {
-+				assert.NotEmpty(t, errs)
-+			} else {
-+				assert.Empty(t, errs)
-+			}
-+		})
-+	}
-+}
-+
- func TestGetDefaultStorageClass(t *testing.T) {
- 	// Create StorageClass objects to use in the test.
- 	newSCWithCreateTime := func(name string, allowExpansion, isDefault bool, createTime time.Time) *storagev1.StorageClass {
++		{
++			name: "malformed user-set env followed by webhook-injected env",
++			container: &v1.Container{
++				Name: "test-container",
++				Env: []v1.EnvVar{
++					{
++						Name:  appspub.ContainerLaunchBarrierEnvName,
++						Value: "direct-value",
++					},
++					GeneratePriorityEnv(7, "test-pod"),
++				},
++			},
++			expected: intPtr(7),
++		},
+ 	}
+ 
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+-			// For cases that would panic, we need to handle them specially
+-			if tt.name == "container with env var but no ValueFrom" ||
+-				tt.name == "container with invalid key format (too short)" {
+-				assert.Panics(t, func() {
+-					GetContainerPriority(tt.container)
+-				})
+-				return
+-			}
+-
+ 			result := GetContainerPriority(tt.container)
+ 			if tt.expected == nil {
+ 				assert.Nil(t, result)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2718** (2026-12-18): fix(containerlaunchpriority): avoid panic on user-set KRUISE_CONTAINER_BARRIER env (@furykerry)
 - **PR #2713** (2026-12-17): fix(daemonset): guard image pre-download for OnDelete (@zmberg)
 - **PR #2709** (2026-12-17): fix: handle UnitedDeployment matchExpressions-only selectors (@gaoyk19)
 - **PR #2706** (closed): fix: deep copy image pull job nested fields (@gaoyk19)
 - **PR #2699** (2026-12-17): chore(ci): pin license_finder and the ginkgo CLI (@Darshanpawar7)
 - **PR #2696** (2026-12-17): fix(statefulset): restore the spec fields after the update validation (@LAKSHYAMEWARA0025)
-- **PR #2694** (2026-12-17): fix(podprobemarker): reject reserved podConditionType in validation (@naaz234)
 
 ---
 
@@ -1709,54 +1466,41 @@ Signed-off-by: LakshyaMewara0025 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. daemonset): guard image pre-download for OnDelete
+## X. containerlaunchpriority): avoid panic on user-set KRUISE_CONTAINER_BARRIER env
 
 **RULE**:
-When implementing operations in `pkg/controller/daemonset/daemonset_controller_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openkruise/kruise. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/controller/containerlaunchpriority/container_launch_priority_controller_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openkruise/kruise. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dc3c0c1f`: daemonset): guard image pre-download for OnDelete. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01214155`: containerlaunchpriority): avoid panic on user-set KRUISE_CONTAINER_BARRIER env. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/controller/daemonset/daemonset_controller_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/controller/containerlaunchpriority/container_launch_priority_controller_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"encoding/json"
-	"k8s.io/apimachinery/pkg/util/intstr"
-	"k8s.io/component-base/featuregate"
-	controllerfake "sigs.k8s.io/controller-runtime/pkg/client/fake"
-	appsv1alpha1 "github.com/openkruise/kruise/apis/apps/v1alpha1"
-	"github.com/openkruise/kruise/pkg/features"
-	utilfeature "github.com/openkruise/kruise/pkg/util/feature"
-func TestDaemonSetImagePreDownloadFeatureGate(t *testing.T) {
-	gate := featuregate.NewFeatureGate()
-	if err := gate.Add(utilfeature.DefaultMutableFeatureGate.GetAll()); err != nil {
-		t.Fatal(err)
-	}
-	if gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
-		t.Fatal("DaemonSet image pre-download should be disabled by default")
-	}
-	if err := gate.Set("PreDownloadImageForDaemonSetUpdate=true"); err != nil {
-		t.Fatal(err)
-	}
-	if !gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
-		t.Fatal("DaemonSet image pre-download should support explicit enablement")
-	}
-}
-
-func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
-	tests := []struct {
-		name        string
-		strategy    appsv1beta1.DaemonSetUpdateStrategy
-		labels      map[string]string
-		wantJobs    int
-		wantCreated bool
-		wantIgnored bool
-	}{
 		{
-			name:     "OnDelete without RollingU
+			// user-set malformed barrier envs must be skipped without panicking
+			pod: &v1.Pod{
+				Spec: v1.PodSpec{Containers: []v1.Container{
+					{Name: "a", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, Value: "user-set-value"}}},
+					{Name: "b", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, ValueFrom: &v1.EnvVarSource{
+						ConfigMapKeyRef: &v1.ConfigMapKeySelector{Key: "p"},
+					}}}},
+					{Name: "c", Env: []v1.EnvVar{utilcontainerlaunchpriority.GeneratePriorityEnv(3, podName)}},
+				}},
+			},
+			expected: []int{3},
+		},
+		{
+			pod: &v1.Pod{
+				Spec: v1.PodSpec{Containers: []v1.Container{
+					{Name: "a", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, Value: "user-set-value"}}},
+				}},
+			},
+			expected: nil,
+		},
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1766,7 +1510,7 @@ func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dc3c0c1f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01214155` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

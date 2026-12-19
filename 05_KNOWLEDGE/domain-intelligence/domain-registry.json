@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T04:31:40.751Z",
+  "last_updated": "2026-12-19T04:43:44.541Z",
   "total_records": 4423,
   "domains": {
     "A": {
@@ -12446,8 +12446,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-research-knowledge-intelligence-unsloth-qwen3-8-27b-.md",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
-      "content_hash": "02412c0cd76be911cebbe7d941d7d50d6f43aa0d07232683a1089fe1c1901d96",
-      "created_at": "2026-12-13T16:49:19.789Z"
+      "content_hash": "37d82e58e9350d0697b0d239eacd72e70378a3a7b81c04fc3cdc088b4c9e741d",
+      "created_at": "2026-12-19T04:43:22.540Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants",
@@ -12515,8 +12515,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-learnings-research-knowledge-intelligence-hf-unsloth.md",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
-      "content_hash": "c5d02e41f4dcb40c945745881a98b347f3e65e5a6dd147dba7e731fe0dd6a07b",
-      "created_at": "2026-12-13T16:49:31.671Z"
+      "content_hash": "19d1312657e527c6ee9aeae4bab8a77d2bff8b0990a18bf38a977c4ccfcd3747",
+      "created_at": "2026-12-19T04:43:41.234Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria",
@@ -20293,8 +20293,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "8ffaed2988f2db16b63d3d8782d396a278b08d6016ab5840cb231f7607195c19",
-      "created_at": "2026-12-17T22:30:42.095Z"
+      "content_hash": "7613b813c6ddf71111d6912dbe44591f5cef71c9541a39608cb362e020ac49b0",
+      "created_at": "2026-12-19T04:43:37.501Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -27281,8 +27281,8 @@
       "title": "Architecture Intelligence: wzh4869/AppPorts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-architecture-intelligence-wzh4869-appports-core-invariants.md",
       "repository": "wzh4869/AppPorts",
-      "content_hash": "2805fa4221bedae8232884cd19095ba3861848b8fb4e0eb0f775b037d602bdc5",
-      "created_at": "2026-12-15T20:36:15.190Z"
+      "content_hash": "8fcb9d1101bb54fa19cf08029d58487758fc88aa5f5c85ffba28576c7f321c88",
+      "created_at": "2026-12-19T04:43:29.776Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants",
@@ -27308,8 +27308,8 @@
       "title": "Architecture Intelligence: wzh4869-appports-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-learnings-architecture-intelligence-wzh4869-appports-learnings-.md",
       "repository": "wzh4869-appports-learnings",
-      "content_hash": "cf9d422b20c74282b3c5f9330497fdc85fca1984e964c9efbeb671f760026b6d",
-      "created_at": "2026-12-15T20:36:21.946Z"
+      "content_hash": "ce44cef8eec47dbfaafabf1fd2492d17b36752b2d1e076728e173a71544217f2",
+      "created_at": "2026-12-19T04:43:42.627Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -27584,8 +27584,8 @@
       "title": "Architecture Intelligence: openkruise/kruise Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openkruise-kruise-architecture-intelligence-openkruise-kruise-core-invariants.md",
       "repository": "openkruise/kruise",
-      "content_hash": "e4dd68dcb72232b8a1588a08ee4758f907a89ea26951a7eb3a2f023fe4905d53",
-      "created_at": "2026-12-18T01:20:04.088Z"
+      "content_hash": "36feac8cfd82557bf3bc9c8b76d3f01db9c3b1ee23755802db94a8aaadeefa77",
+      "created_at": "2026-12-19T04:43:32.687Z"
     },
     "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-core-invariants",
@@ -27653,8 +27653,8 @@
       "title": "Architecture Intelligence: openkruise-kruise-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openkruise-kruise-learnings-architecture-intelligence-openkruise-kruise-learning.md",
       "repository": "openkruise-kruise-learnings",
-      "content_hash": "7c9ca1d8e06311d15d23573203bfe5dec35abb37c9ad0353dbeb8ffcd0460e75",
-      "created_at": "2026-12-18T01:20:19.567Z"
+      "content_hash": "1aa5f08a08ee0ebb90803c0f92638f0924f24574f6b4bf1eefa066430e04ddc7",
+      "created_at": "2026-12-19T04:43:44.541Z"
     },
     "domain_intelligence-research-knowledge-intelligence-viggle-viggle-remake-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-viggle-viggle-remake-core-invariants",

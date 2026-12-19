@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T04:31:40.239Z",
+  "last_updated": "2026-12-19T04:43:44.116Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166546,6 +166546,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DADC7D-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-M780",
+      "directive_title": "修复取消恢复并发替换场景误校验旧目标保护令牌并更新构建号至 162",
+      "source_repo": "wzh4869/AppPorts",
+      "source_commit": "60581a35",
+      "staged_file": "11_INBOX/candidate-directives/CD-M780-162.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-M9F5",
+      "directive_title": "avoid panic on user-set KRUISE_CONTAINER_BARRIER env",
+      "source_repo": "openkruise/kruise",
+      "source_commit": "01214155",
+      "staged_file": "11_INBOX/candidate-directives/CD-M9F5-avoid-panic-on-user-set-kruise_container_barrier-env.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-MD4J",
+      "directive_title": "genkit-tools/cli): default non-start commands to warn log level",
+      "source_repo": "genkit-ai/genkit",
+      "source_commit": "580b2d7d",
+      "staged_file": "11_INBOX/candidate-directives/CD-MD4J-genkit-tools-cli-default-non-start-commands-to-warn-log-level.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MH4I",
+      "directive_title": "migration): 修复取消恢复并发替换场景误校验旧目标保护令牌并更新构建号至 162",
+      "source_repo": "wzh4869-appports-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MH4I-migration-162.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-MIK4",
+      "directive_title": "containerlaunchpriority): avoid panic on user-set KRUISE_CONTAINER_BARRIER env",
+      "source_repo": "openkruise-kruise-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MIK4-containerlaunchpriority-avoid-panic-on-user-set-kruise_container_barrier-env.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
     }
   ]
 }

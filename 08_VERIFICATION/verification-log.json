@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-GEFX",
-    "timestamp": "2026-12-17T09:15:34.557Z",
-    "repository": "Sandflow/dust-research-v1-9b",
-    "learningId": "learn-huggingface-sandflow-dust-research-v1-9b",
-    "contentHash": "4c11c4a3c10667ba7451bf7a507601ad40b5aed148fff4320e9b09ae190620ec",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-MR5C",
-    "timestamp": "2026-12-17T09:20:30.960Z",
-    "repository": "gravitl/netmaker",
-    "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "ebdab94afe5508f5f3b81c03da8cedcf5cfaf45f2d7a9f9ec395be13bf4aa4e2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-GMK0",
-    "timestamp": "2026-12-17T09:43:44.688Z",
-    "repository": "IFM/PAN2",
-    "learningId": "learn-huggingface-ifm-pan2",
-    "contentHash": "7d0fc9793e72a335c202034683678136756af0af57a312e588462ebd9b91f4cb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-AFUL",
-    "timestamp": "2026-12-17T10:06:55.677Z",
-    "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
-    "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-    "contentHash": "83426494be5e52f53f7ea3b05d9ea2b7f57edf691716a653ba9772aa0b4d36ac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-B04N",
     "timestamp": "2026-12-17T10:07:21.959Z",
     "repository": "zvec-ai/zvec-grep",
@@ -7490,6 +7430,66 @@
     "repository": "atanunq/viu",
     "learningId": "learn-github-atanunq-viu",
     "contentHash": "9ecc882abd5861c5be94b743ce5bac2062252a8996ca47399d8f20f801c0bc4f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-M1M7",
+    "timestamp": "2026-12-19T04:43:22.159Z",
+    "repository": "unsloth/Qwen3.8-27B-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+    "contentHash": "8794629eebf05eb5ffff6ce43879b7e0696dd0e32984432620a2af5e435a0ee0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-M6XT",
+    "timestamp": "2026-12-19T04:43:29.057Z",
+    "repository": "wzh4869/AppPorts",
+    "learningId": "learn-github-wzh4869-appports",
+    "contentHash": "02a9d3c757a3103bf66ae6efe80787129f5669bd56fe6c0d24f08a306950f282",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-M94P",
+    "timestamp": "2026-12-19T04:43:31.897Z",
+    "repository": "openkruise/kruise",
+    "learningId": "learn-github-openkruise-kruise",
+    "contentHash": "7825b6824a22047c1e9db2036395dc41be40311de87e0ae60250470e7fe54081",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-MCUM",
+    "timestamp": "2026-12-19T04:43:36.718Z",
+    "repository": "genkit-ai/genkit",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "39679ad2276e65a5057ee060d127fa68aa5ca301152127bc5f5b273e02039b77",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

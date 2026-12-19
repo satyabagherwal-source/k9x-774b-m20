@@ -20263,3 +20263,7 @@ Every entry in this ledger must capture:
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `ea2259a4` | Multi-dimensional audit evidence | 2026-12-19T04:16:59.193Z |
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-19T04:31:24.999Z |
 | `learn-github-atanunq-viu` | `https://github.com/atanunq/viu` | `c88a5bad` | Multi-dimensional audit evidence | 2026-12-19T04:31:27.071Z |
+| `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-19T04:43:22.165Z |
+| `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `60581a35` | Multi-dimensional audit evidence | 2026-12-19T04:43:29.063Z |
+| `learn-github-openkruise-kruise` | `https://github.com/openkruise/kruise` | `01214155` | Multi-dimensional audit evidence | 2026-12-19T04:43:31.905Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `580b2d7d` | Multi-dimensional audit evidence | 2026-12-19T04:43:36.723Z |

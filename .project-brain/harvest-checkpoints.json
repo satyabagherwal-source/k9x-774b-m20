@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T04:31:27.083Z",
+  "last_updated": "2026-12-19T04:43:36.733Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -785,14 +785,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
-      "content_hash": "985df78cc01225c6c00633751c8b890b1dc8598c83ac93612b5a18971a8027b9",
-      "verified_at": "2026-12-13T16:49:19.481Z",
+      "content_hash": "8794629eebf05eb5ffff6ce43879b7e0696dd0e32984432620a2af5e435a0ee0",
+      "verified_at": "2026-12-19T04:43:22.181Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T16:49:19.481Z"
+      "last_updated": "2026-12-19T04:43:22.181Z"
     },
     "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF": {
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
@@ -4656,14 +4656,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openkruise-kruise",
-      "content_hash": "dc88ff85ccb815e0b75639f8fedab12ddf133115928974508884f650d0c5b479",
-      "verified_at": "2026-12-18T01:20:03.269Z",
+      "content_hash": "7825b6824a22047c1e9db2036395dc41be40311de87e0ae60250470e7fe54081",
+      "verified_at": "2026-12-19T04:43:31.917Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:20:03.269Z"
+      "last_updated": "2026-12-19T04:43:31.917Z"
     },
     "callstack/react-native-paper": {
       "repository": "callstack/react-native-paper",
@@ -9081,14 +9081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-genkit-ai-genkit",
-      "content_hash": "3d6c2c607ba0a4aeba377d34e83bd35a617d5143a3469113da507cc89b14fbb6",
-      "verified_at": "2026-12-17T22:30:41.300Z",
+      "content_hash": "39679ad2276e65a5057ee060d127fa68aa5ca301152127bc5f5b273e02039b77",
+      "verified_at": "2026-12-19T04:43:36.733Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T22:30:41.300Z"
+      "last_updated": "2026-12-19T04:43:36.733Z"
     },
     "guokaigdg/animal-island-ui": {
       "repository": "guokaigdg/animal-island-ui",
@@ -14781,14 +14781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wzh4869-appports",
-      "content_hash": "eac300523768b86b80e9d91f72be1aa194ad4ceedcbc40803cbb457efe34f66c",
-      "verified_at": "2026-12-15T20:36:14.566Z",
+      "content_hash": "02a9d3c757a3103bf66ae6efe80787129f5669bd56fe6c0d24f08a306950f282",
+      "verified_at": "2026-12-19T04:43:29.072Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T20:36:14.566Z"
+      "last_updated": "2026-12-19T04:43:29.072Z"
     },
     "AndyTheFactory/newspaper4k": {
       "repository": "AndyTheFactory/newspaper4k",

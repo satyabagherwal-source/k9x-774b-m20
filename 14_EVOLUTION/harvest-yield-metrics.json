@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T04:31:27.078Z",
-  "total_cycles_completed": 19022,
-  "total_learnings_persisted": 19022,
-  "total_rules_promoted": 16119,
+  "last_updated": "2026-12-19T04:43:36.729Z",
+  "total_cycles_completed": 19026,
+  "total_learnings_persisted": 19026,
+  "total_rules_promoted": 16122,
   "history": [
-    {
-      "timestamp": "2026-12-18T10:18:23.777Z",
-      "repository": "rainbow-me/rainbow",
-      "learningId": "learn-github-rainbow-me-rainbow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T10:18:30.308Z",
-      "repository": "infiniflow/infinity",
-      "learningId": "learn-github-infiniflow-infinity",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T10:37:50.463Z",
-      "repository": "CaviraOSS/LongMemory",
-      "learningId": "learn-github-caviraoss-longmemory",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T10:38:42.314Z",
-      "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
-      "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T10:38:45.036Z",
       "repository": "meshery/meshery",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-19T04:31:27.078Z",
       "repository": "atanunq/viu",
       "learningId": "learn-github-atanunq-viu",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T04:43:22.178Z",
+      "repository": "unsloth/Qwen3.8-27B-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T04:43:29.069Z",
+      "repository": "wzh4869/AppPorts",
+      "learningId": "learn-github-wzh4869-appports",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T04:43:31.913Z",
+      "repository": "openkruise/kruise",
+      "learningId": "learn-github-openkruise-kruise",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T04:43:36.729Z",
+      "repository": "genkit-ai/genkit",
+      "learningId": "learn-github-genkit-ai-genkit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

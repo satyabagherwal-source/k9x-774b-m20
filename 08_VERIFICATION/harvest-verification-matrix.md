@@ -20230,3 +20230,7 @@
 | `CYCLE-20261219-O46R` | `2026-12-19T04:16:59.187Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14894` | Yes (`2457b4c9...`) |
 | `CYCLE-20261219-6O8U` | `2026-12-19T04:31:24.990Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`5b3d49b4...`) |
 | `CYCLE-20261219-6PUG` | `2026-12-19T04:31:27.064Z` | `atanunq/viu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14895` | Yes (`9ecc882a...`) |
+| `CYCLE-20261219-M1M7` | `2026-12-19T04:43:22.159Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | Yes (`8794629e...`) |
+| `CYCLE-20261219-M6XT` | `2026-12-19T04:43:29.057Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14896` | Yes (`02a9d3c7...`) |
+| `CYCLE-20261219-M94P` | `2026-12-19T04:43:31.897Z` | `openkruise/kruise` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14897` | Yes (`7825b682...`) |
+| `CYCLE-20261219-MCUM` | `2026-12-19T04:43:36.718Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14898` | Yes (`39679ad2...`) |
