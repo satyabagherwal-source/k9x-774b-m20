@@ -24484,5 +24484,20 @@
     "downloads": 0,
     "qualityScore": 1830,
     "discoveredAt": "2026-12-19T10:23:12.797Z"
+  },
+  {
+    "name": "clipy",
+    "fullName": "clipy-recorder/clipy",
+    "url": "https://github.com/clipy-recorder/clipy",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots.",
+    "stars": 4191,
+    "forks": 4826,
+    "openIssues": 120,
+    "language": "Rust",
+    "qualityScore": 3893,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-19T11:23:20.675Z"
   }
 ]

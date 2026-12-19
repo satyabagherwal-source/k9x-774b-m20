@@ -6056,3 +6056,7 @@ https://huggingface.co/naklecha/caramel-2
 # --- Automatically Discovered by AI Scout Engine [2026-12-19T10:25:20.655Z] ---
 # [HUGGINGFACE-AI-MODELS] unsloth/Muse-Glimmer-1.5-30B-GGUF (1830 score) - Verified Hugging Face Model: unsloth/Muse-Glimmer-1.5-30B-GGUF (183 likes, 0 dow
 https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-19T11:27:02.756Z] ---
+# [AI-AGENTS] clipy-recorder/clipy (3893 score) - Open-source, AI-native screen recorder. Record your screen and talk; AI agents l
+https://github.com/clipy-recorder/clipy

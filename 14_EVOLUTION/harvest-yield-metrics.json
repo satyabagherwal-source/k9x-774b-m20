@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T11:08:17.720Z",
-  "total_cycles_completed": 19098,
-  "total_learnings_persisted": 19098,
-  "total_rules_promoted": 16196,
+  "last_updated": "2026-12-19T11:29:16.332Z",
+  "total_cycles_completed": 19100,
+  "total_learnings_persisted": 19100,
+  "total_rules_promoted": 16202,
   "history": [
-    {
-      "timestamp": "2026-12-18T19:28:37.482Z",
-      "repository": "Edge0/Audio8-ASR-Infinite",
-      "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T19:28:40.462Z",
-      "repository": "Xudong-Huang/may",
-      "learningId": "learn-github-xudong-huang-may",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T19:28:48.813Z",
       "repository": "k3s-io/k3s",
@@ -1403,6 +1389,20 @@
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T11:28:17.000Z",
+      "repository": "clipy-recorder/clipy",
+      "learningId": "learn-github-clipy-recorder-clipy",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T11:29:16.332Z",
+      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

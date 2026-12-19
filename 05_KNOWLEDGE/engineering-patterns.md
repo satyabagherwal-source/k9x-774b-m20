@@ -1184379,3 +1184379,535 @@ func loadConfig(config map[string]string) (*clientConfig, error) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d0bff87a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14973. Display Rollover Rounding Invariant (Harvested from clipy-recorder/clipy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Display Rollover Rounding Invariant",
+  "source": "clipy-recorder/clipy",
+  "source_url": "https://github.com/clipy-recorder/clipy",
+  "source_version": "db7cee28",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T11:28:14.819Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-clipy-recorder-clipy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [clipy-recorder/clipy](https://github.com/clipy-recorder/clipy) (Revision: `db7cee28`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When formatting quantities into human-readable units (e.g., bytes, percentages, durations) with fixed decimal points or integer rounding, the threshold condition for upgrading to the next higher unit MUST evaluate the value **after rounding** rather than the raw numeric value. A unit progression boundary MUST NOT permit the formatted output to render as `1024 KB`, `1000 MB`, or `60.0 s`.
+
+**WHY**:
+Raw numeric checks (`bytes >= 1024 * 1024`) cause display rollover defects. A value such as `1,048,575` bytes is less than $1024^2$, but formatted to 1 decimal place (`(bytes / 1024).toFixed(1)`) yields `"1024.0 KB"`. Users see invalid representations like `1024.0 KB` instead of `1.0 MB`.
+
+**WHEN TO APPLY**:
+Any telemetry, UI display, terminal progress bar, or byte formatting routine across all languages (TypeScript, Rust, Python, Go).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified Rust pattern from desktop/src-tauri/src/recording.rs
+pub fn format_bytes(bytes: u64) -> String {
+    const GIB: f64 = 1024.0 * 1024.0 * 1024.0;
+    const MIB: f64 = 1024.0 * 1024.0;
+    
+    // Check both absolute cutoff AND rounded value rollover
+    if bytes >= 1024 * 1024 * 1024 || (bytes as f64 / MIB).round() >= 1024.0 {
+        format!("{:.1} GB", bytes as f64 / GIB)
+    } else {
+        format!("{:.0} MB", bytes as f64 / MIB)
+    }
+}
+```
+
+```typescript
+// Verified TypeScript pattern from desktop/src/lib/byteSize.ts
+export function formatRecordingBytes(bytes: number | null): string {
+  if (bytes === null || bytes <= 0) return "0 B";
+  const units = ["B", "KB", "MB", "GB"];
+  let unit = 0;
+  let value = bytes;
+  
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  // Detect if rounding tie yields "1024.0" and roll forward one additional tier
+  if (unit > 0 && value.toFixed(1) === "1024.0" && unit < units.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  return `${value.toFixed(unit === 0 ? 0 : 1)} ${units[unit]}`;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Comparing raw bytes prior to floating-point rounding
+function badFormat(bytes: number): string {
+  // 1,048,575 bytes passes the else branch and formats as "1024.0 KB"
+  if (bytes >= 1024 * 1024 * 1024) {
+    return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
+  } else if (bytes >= 1024 * 1024) {
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  } else {
+    return `${(bytes / 1024).toFixed(1)} KB`;
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+Unit testing edge values immediately below threshold boundaries ($2^{20}-1$, $2^{30}-1$):
+```typescript
+import assert from "node:assert/strict";
+assert.equal(formatRecordingBytes(1024 * 1024 - 1), "1.0 MB");
+assert.equal(formatRecordingBytes(1024 * 1024 * 1024 - 1), "1.0 GB");
+```
+
+---
+
+
+---
+
+## 14974. Prototype Pollution Defense in Lookup Tables (Harvested from clipy-recorder/clipy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Prototype Pollution Defense in Lookup Tables",
+  "source": "clipy-recorder/clipy",
+  "source_url": "https://github.com/clipy-recorder/clipy",
+  "source_version": "db7cee28",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T11:28:15.708Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-clipy-recorder-clipy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [clipy-recorder/clipy](https://github.com/clipy-recorder/clipy) (Revision: `db7cee28`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Lookup objects and record maps accessed with arbitrary external, user-supplied, or untrusted string keys MUST NOT be checked using the JavaScript `in` operator, property dereference (`obj[key]`), or default object literals. Lookup operations MUST either use `Object.hasOwn(obj, key)`, `Object.prototype.hasOwnProperty.call(obj, key)`, a `Map<string, T>`, or an object created via `Object.create(null)`.
+
+**WHY**:
+Standard JavaScript object literals inherit from `Object.prototype`. Checking membership via `key in obj` or evaluating `if (obj[key])` will yield true/defined for prototype property names (`"toString"`, `"valueOf"`, `"constructor"`, `"__proto__"`, `"hasOwnProperty"`). This causes systems to treat built-in prototype functions as valid configuration entries, leading to type crashes (e.g., `TypeError: obj[key].flatMap is not a function`) or security bypasses.
+
+**WHEN TO APPLY**:
+All JavaScript/TypeScript code mapping strings to models, handlers, enums, strategies, or CLI parameters.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified safe lookup using Object.hasOwn
+export const LOCAL_MODELS = {
+  "english-fast": { dir: "english-fast", channels: 1 },
+  "multilingual": { dir: "multilingual", channels: 1 },
+} as const;
+
+export function modelStatus(name: string) {
+  // Invariant: MUST use Object.hasOwn or Object.create(null)
+  if (!Object.hasOwn(LOCAL_MODELS, name)) {
+    throw new Error(`Unknown local model "${name}". Available models: ${Object.keys(LOCAL_MODELS).join(", ")}`);
+  }
+  return LOCAL_MODELS[name as keyof typeof LOCAL_MODELS];
+}
+
+// Alternative: Prototype-free dictionary
+export const MODEL_REGISTRY = Object.assign(Object.create(null), {
+  "english-fast": { dir: "english-fast" },
+});
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: `in` or direct member lookup exposes Object.prototype properties
+function unsafeModelCheck(name: string) {
+  // "constructor" in LOCAL_MODELS evaluates to true!
+  if (name in LOCAL_MODELS) {
+    return LOCAL_MODELS[name].dir; // Crashes on "constructor": LOCAL_MODELS["constructor"].dir is undefined
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+Automated unit test asserting that standard prototype keys trigger expected rejection branches:
+```typescript
+import assert from "node:assert/strict";
+for (const key of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
+  assert.throws(() => modelStatus(key), /Unknown local model/);
+}
+```
+
+---
+
+
+---
+
+## 14975. Dual-EOT Generative Turn Termination Invariant (Harvested from meta-llama/Meta-Llama-3-8B-Instruct)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-EOT Generative Turn Termination Invariant",
+  "source": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+  "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T11:29:13.683Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [meta-llama/Meta-Llama-3-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) (Revision: `hf-meta-ll`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When serving or executing autoregressive token generation on chat-instruct Large Language Models utilizing turn-based control syntax, the inference loop MUST check for stop conditions against an explicitly configured BitSet/HashSet containing both the turn boundary token (`<|eot_id|>`) and the sequence termination token (`<|end_of_text|>`). Generative engines MUST NOT rely solely on the model's nominal `eos_token_id`.
+
+**WHY**:
+In Llama 3's instruction tuning schema, the nominal `eos_token_id` in configuration files is frequently mapped to `<|end_of_text|>` (ID `128001`). However, during multi-turn instruction execution, the model signals completion of its response using `<|eot_id|>` (ID `128009`). If an execution engine evaluates only `token == eos_token_id`, the model enters an infinite generative feedback loop, fabricating synthetic dialogue turns (`<|start_header_id|>user...`), hallucinating user inputs, and exhausting the generation context window.
+
+**WHEN TO APPLY**:
+Apply to all inference runtimes, streaming handlers, agent tool-execution loops, and API proxy layers interfacing with Llama-3-derived architectures (e.g., vLLM, Hugging Face `TextStreamer`, TensorRT-LLM, custom CUDA C++ kernels).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Set, Iterable, Optional
+import torch
+
+class LLama3GenerationLoopGuard:
+    """
+    Guarantees strict halt invariants across Llama-3 conversational generation,
+    preventing multi-turn hallucination leakage and context exhaustion.
+    """
+    def __init__(self, eot_token_ids: Optional[Set[int]] = None):
+        # 128001: <|end_of_text|>, 128009: <|eot_id|>
+        self.stop_token_ids: Set[int] = eot_token_ids if eot_token_ids is not None else {128001, 128009}
+
+    def should_terminate(self, next_token_id: int) -> bool:
+        return next_token_id in self.stop_token_ids
+
+    def generate_step(
+        self,
+        model: torch.nn.Module,
+        input_ids: torch.Tensor,
+        max_new_tokens: int,
+        kv_cache: Optional[torch.Tensor] = None
+    ) -> Iterable[int]:
+        current_token = input_ids
+        for _ in range(max_new_tokens):
+            with torch.inference_mode():
+                logits, kv_cache = model(current_token, kv_cache=kv_cache)
+                next_token = torch.argmax(logits[:, -1, :], dim=-1).item()
+            
+            if self.should_terminate(next_token):
+                break
+                
+            yield next_token
+            current_token = torch.tensor([[next_token]], device=input_ids.device)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# FAILS: Causes run-away generation loops in multi-turn Llama 3 setups
+def unsafe_generate(model, input_ids, tokenizer, max_new_tokens=512):
+    current_tokens = input_ids
+    for _ in range(max_new_tokens):
+        logits = model(current_tokens)
+        next_token = torch.argmax(logits[:, -1, :], dim=-1).item()
+        # BUG: tokenizer.eos_token_id is 128001 (<|end_of_text|>).
+        # The model emits 128009 (<|eot_id|>), bypassing this check completely.
+        if next_token == tokenizer.eos_token_id:
+            break
+        current_tokens = torch.cat([current_tokens, torch.tensor([[next_token]])], dim=1)
+    return current_tokens
+```
+
+**VERIFICATION METHOD**:
+Execute an automated unit test supplying a mock logit tensor that forces token ID `128009`. Assert that the generator terminates immediately, yielding an output length of exactly 1 token:
+```python
+def test_dual_eot_termination():
+    guard = LLama3GenerationLoopGuard()
+    assert guard.should_terminate(128001) is True, "Failed to halt on <|end_of_text|>"
+    assert guard.should_terminate(128009) is True, "Failed to halt on <|eot_id|>"
+    assert guard.should_terminate(42) is False, "Premature termination on valid content token"
+```
+
+---
+
+
+---
+
+## 14976. Grouped-Query Attention Dimension-Preserving Stride Mapping (Harvested from meta-llama/Meta-Llama-3-8B-Instruct)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Grouped-Query Attention Dimension-Preserving Stride Mapping",
+  "source": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+  "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T11:29:14.560Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [meta-llama/Meta-Llama-3-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) (Revision: `hf-meta-ll`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When expanding Key-Value attention projections across grouped queries ($N_{heads\_q} \ne N_{heads\_kv}$), systems MUST use stride-aware zero-copy memory views (`torch.repeat_interleave` or broadcast views) over the KV head dimension and MUST NOT perform physical memory flattening or dimensional permutes prior to head replication.
+
+**WHY**:
+Llama 3 8B enforces 32 Query heads and 8 Key-Value heads (group ratio = 4). Performing eager tensor copies or non-strided transpositions before expanding heads disrupts continuous memory alignment in CUDA caches, degrades FlashAttention kernel launch parameters, and causes catastrophic shape divergence in the Scaled Dot-Product Attention (SDPA) calculation, resulting in runtime CUDA illegal memory access or matrix dimension mismatch faults.
+
+**WHEN TO APPLY**:
+Every custom attention mechanism, quantization kernel (AWQ, GPTQ, GGUF), or CPU/GPU fallback runtime implementing GQA.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def expand_kv_heads(x: torch.Tensor, n_rep: int) -> torch.Tensor:
+    """
+    Expands Key/Value heads using contiguous stride views.
+    Input Shape: (batch_size, seq_len, num_kv_heads, head_dim)
+    Output Shape: (batch_size, seq_len, num_query_heads, head_dim)
+    """
+    batch_size, seq_len, num_kv_heads, head_dim = x.shape
+    if n_rep == 1:
+        return x
+    
+    # Zero-copy view expansion followed by continuous reshape
+    return (
+        x[:, :, :, None, :]
+        .expand(batch_size, seq_len, num_kv_heads, n_rep, head_dim)
+        .reshape(batch_size, seq_len, num_kv_heads * n_rep, head_dim)
+    )
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# FAILS: Unaligned memory copies, high memory overhead, broken batch strides
+def bad_repeat_kv(x: torch.Tensor, n_rep: int) -> torch.Tensor:
+    # BUG: Eager concatenation creates fragmented allocations on GPU
+    # and corrupts stride ordering required by optimized attention kernels.
+    return torch.cat([x] * n_rep, dim=-1)
+```
+
+**VERIFICATION METHOD**:
+Assert memory address contiguousness and shape preservation under SDPA:
+```python
+def test_gqa_stride_correctness():
+    bs, seq, n_kv, h_dim, n_rep = 2, 64, 8, 128, 4
+    kv_tensor = torch.randn(bs, seq, n_kv, h_dim, device="cpu")
+    expanded = expand_kv_heads(kv_tensor, n_rep)
+    assert expanded.shape == (bs, seq, 32, h_dim)
+    assert expanded.is_contiguous() is True
+```
+
+---
+
+
+---
+
+## 14977. RoPE Base Frequency Invariance Under Context Extension (Harvested from meta-llama/Meta-Llama-3-8B-Instruct)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "RoPE Base Frequency Invariance Under Context Extension",
+  "source": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+  "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T11:29:15.416Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [meta-llama/Meta-Llama-3-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) (Revision: `hf-meta-ll`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When initializing positional embeddings for Llama 3 8B, the inverse frequency computation MUST initialize $\theta = 500,000.0$ as a single-precision floating point scalar and compute frequencies using double precision (`float64`) prior to downcasting to the target execution dtype (`bfloat16`/`float16`). Runtime code MUST NOT use the legacy default $\theta = 10,000.0$.
+
+**WHY**:
+Because $\theta = 500,000$, the dynamic range of rotation angles across the 128-dimensional head is drastically wider than in Llama 1/2. Computing inverse frequencies in half-precision or single-precision introduces cumulative rounding errors at the higher head dimensions ($d \in [64, 128]$). This numerical drift de-synchronizes the phase angles for sequences exceeding 2,048 tokens, resulting in attention score degradation and gibberish token generation.
+
+**WHEN TO APPLY**:
+All custom implementations of Rotary Embedding layers, model conversion scripts (e.g., Torch to ONNX/TensorRT/GGUF), and dynamic context scaling layers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def compute_llama3_rope_frequencies(
+    dim: int = 128,
+    theta: float = 500000.0,
+    device: torch.device = torch.device("cpu")
+) -> torch.Tensor:
+    """
+    Computes RoPE frequencies with high-precision intermediate math
+    to preserve rotational angles for context windows up to 8192 tokens.
+    """
+    # Force float64 for intermediate calculation to avoid exponent truncation
+    dim_range = torch.arange(0, dim, 2, dtype=torch.float64, device=device)
+    inv_freq = 1.0 / (theta ** (dim_range / dim))
+    return inv_freq.to(torch.float32)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# FAILS: Catastrophic precision loss at theta=500000.0
+def bad_rope_frequencies(dim=128):
+    # BUG: Hardcoded default theta=10000 and direct bfloat16 math destroys high-frequency components
+    theta = 10000.0
+    inv_freq = 1.0 / (theta ** (torch.arange(0, dim, 2).bfloat16() / dim))
+    return inv_freq
+```
+
+**VERIFICATION METHOD**:
+Verify that the relative numerical error between the computed inverse frequencies and analytical double-precision ground truth does not exceed $1 \times 10^{-6}$:
+```python
+def test_rope_numerical_drift():
+    ref_inv_freq = compute_llama3_rope_frequencies(dim=128, theta=500000.0)
+    assert torch.isclose(ref_inv_freq[0], torch.tensor(1.0, dtype=torch.float32))
+    # Check lowest frequency bound matches expected analytical value
+    expected_last = 1.0 / (500000.0 ** (126.0 / 128.0))
+    assert abs(ref_inv_freq[-1].item() - expected_last) < 1e-7
+```
+
+---

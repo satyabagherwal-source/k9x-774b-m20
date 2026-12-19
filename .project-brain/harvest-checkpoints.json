@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T11:08:17.724Z",
+  "last_updated": "2026-12-19T11:29:16.336Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1175,14 +1175,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "536574de3dd9868be1378d2f39b873c11ebd7cd8339b73144519df5fa631eaba",
-      "verified_at": "2026-12-13T21:49:31.850Z",
+      "content_hash": "b68fbb0991f39fb1dca70ec34a9bfb104b61961f0c96de8a191c36b85669284e",
+      "verified_at": "2026-12-19T11:29:16.335Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T21:49:31.850Z"
+      "last_updated": "2026-12-19T11:29:16.335Z"
     },
     "openai/gpt-oss-120b": {
       "repository": "openai/gpt-oss-120b",
@@ -22874,6 +22874,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-19T10:25:27.951Z"
+    },
+    "clipy-recorder/clipy": {
+      "repository": "clipy-recorder/clipy",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-clipy-recorder-clipy",
+      "content_hash": "16b4fbb8f9747b451643d2b26cad0d2d2bc5bfe0ecbf05e82520eb788a359746",
+      "verified_at": "2026-12-19T11:28:17.003Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-19T11:28:17.003Z"
     }
   },
   "repos": {

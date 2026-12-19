@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T11:08:57.244Z",
-  "total_verified_learnings": 9362,
+  "last_updated": "2026-12-19T11:29:26.529Z",
+  "total_verified_learnings": 9363,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38300,
+  "total_items": 38321,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "70ec4392f110c945fcb6e71f264f9daf70e1e37bfcb5fd34110b1ee41e1550b9",
+      "content_hash": "8451f4afd52a4f0d85e88f8b86b87bf7324ffd8161bdc80879f4053fca8b6024",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T08:13:42.938Z"
+      "persisted_at": "2026-12-19T11:29:26.529Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -227733,16 +227733,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
       "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "536574de3dd9868be1378d2f39b873c11ebd7cd8339b73144519df5fa631eaba",
+      "content_hash": "b68fbb0991f39fb1dca70ec34a9bfb104b61961f0c96de8a191c36b85669284e",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14975,
+          "title": "Dual-EOT Generative Turn Termination Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14976,
+          "title": "Grouped-Query Attention Dimension-Preserving Stride Mapping",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14977,
+          "title": "RoPE Base Frequency Invariance Under Context Extension",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T21:49:31.414Z",
+      "verified_at": "2026-12-19T11:29:15.972Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -520770,13 +520786,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4J47-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-48TV-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8643baab4e82e6f9edf7b9237f1fe3009d37885f169f85de7d0c1044a1e3288c",
+      "content_hash": "671b1cacd20b7521db87d0585d6f95cadeb8c6a9e3f480d16105b3765b14ae9b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T08:13:41.960Z"
+      "persisted_at": "2026-12-19T11:29:25.940Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -520786,9 +520802,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff52997f664facce36e6e6c4c7df86894fa03456ba3ddd8eee8c8df9186af3bc",
+      "content_hash": "c04c771d5b40b202703dbf5aae375607901f0a71b3ab8d59751abc23ae6d9f0a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T08:13:42.478Z"
+      "persisted_at": "2026-12-19T11:29:26.246Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -536095,13 +536111,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-meta-llama-meta-llama-3-8b-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hf-meta-llama-meta-llama-3-8b-learnings-verification-protocol-empirical-defect-s.md",
-      "title": "Verification Protocol: Empirical Defect Shield for hf-meta-llama-meta-llama-3-8b-learnings",
-      "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
+      "relative_path": "08_VERIFICATION/hf-meta-llama-meta-llama-3-8b-instruct-learnings-verification-protocol-empirical.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-meta-llama-meta-llama-3-8b-instruct-learnings",
+      "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bce750bfa27e4d09d2d6d7e381d3aa001d8cb72adeb395e422f3d445282b1b2",
+      "content_hash": "5b123c241cedc39ce9590594787c9c660ea85026c092129bdbd9ac61e4087d30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T08:13:32.862Z"
+      "persisted_at": "2026-12-19T11:29:24.764Z"
     },
     "rule-14934": {
       "learning_id": "rule-14934",
@@ -537479,6 +537495,299 @@
       "content_hash": "a891d26d62e98389a853ef620d4f1da4115a8d16b60603fb41cc22eea33905a5",
       "domain_letter": "J",
       "persisted_at": "2026-12-19T11:08:52.188Z"
+    },
+    "learn-github-clipy-recorder-clipy": {
+      "learning_id": "learn-github-clipy-recorder-clipy",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "clipy-recorder/clipy",
+      "repository": "clipy-recorder/clipy",
+      "slug": "clipy-recorder-clipy",
+      "platform": "github",
+      "source_url": "https://github.com/clipy-recorder/clipy",
+      "source_version": "db7cee28",
+      "content_hash": "16b4fbb8f9747b451643d2b26cad0d2d2bc5bfe0ecbf05e82520eb788a359746",
+      "dossier_path": "07_PROJECT_LEARNING/clipy-recorder-clipy-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/clipy-recorder-clipy-learnings.md",
+      "promoted_rules": [
+        {
+          "number": null,
+          "title": "Agent Context Delimitation & Indirect Prompt Injection Boundary",
+          "status": "WITHHELD_REJECT"
+        },
+        {
+          "number": 14973,
+          "title": "Display Rollover Rounding Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14974,
+          "title": "Prototype Pollution Defense in Lookup Tables",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-19T11:28:16.519Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14973": {
+      "learning_id": "rule-14973",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14973,
+      "title": "Display Rollover Rounding Invariant",
+      "source_url": "https://github.com/clipy-recorder/clipy",
+      "source_version": "db7cee28",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T11:28:16.519Z"
+    },
+    "rule-14974": {
+      "learning_id": "rule-14974",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14974,
+      "title": "Prototype Pollution Defense in Lookup Tables",
+      "source_url": "https://github.com/clipy-recorder/clipy",
+      "source_version": "db7cee28",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T11:28:16.519Z"
+    },
+    "candidate_directive-display-rollover-rounding-invariant": {
+      "item_id": "candidate_directive-display-rollover-rounding-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-45AK-display-rollover-rounding-invariant.md",
+      "title": "Display Rollover Rounding Invariant",
+      "repository": "clipy-recorder-clipy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1ebe1ed15da05994ca9a7869261d2012e92faab860965b985288f68d1f5ba0b3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T11:29:21.358Z"
+    },
+    "candidate_directive-prototype-pollution-defense-in-lookup-tables": {
+      "item_id": "candidate_directive-prototype-pollution-defense-in-lookup-tables",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-45AK-prototype-pollution-defense-in-lookup-tables.md",
+      "title": "Prototype Pollution Defense in Lookup Tables",
+      "repository": "clipy-recorder-clipy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9c61e067c005d01e7f73c8d29297535afdef58fb88c731def6da91fb4331d5d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T11:29:21.675Z"
+    },
+    "candidate_directive-agent-context-delimitation-indirect-prompt-injection-boundary": {
+      "item_id": "candidate_directive-agent-context-delimitation-indirect-prompt-injection-boundary",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-45AL-agent-context-delimitation-indirect-prompt-injection-boundary.md",
+      "title": "Agent Context Delimitation & Indirect Prompt Injection Boundary",
+      "repository": "clipy-recorder-clipy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9856fd9541a548195a263e92c79a6537be8fde2992e67a526453ad609a38226",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T11:29:21.988Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clipy-recorder-clipy-technical-construction-intelligence-clipy-recorder-clipy-co.md",
+      "title": "Technical Construction Intelligence: clipy-recorder/clipy Core Invariants",
+      "repository": "clipy-recorder/clipy",
+      "source_version": "db7cee28",
+      "content_hash": "c8d86a7c8bb7e0a470b6133c5c7be8275a67a05201e028f567d9eaaa201ba4c8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T11:28:18.378Z"
+    },
+    "agent_contract-agent-contract-clipy-recorder-clipy-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-clipy-recorder-clipy-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/clipy-recorder-clipy-agent-contract-clipy-recorder-clipy-autonomous-specialist-p.md",
+      "title": "Agent Contract: clipy-recorder/clipy Autonomous Specialist Persona",
+      "repository": "clipy-recorder/clipy",
+      "source_version": "db7cee28",
+      "content_hash": "2468ab8d095bdfb287df6138dce81db301ba4634a4ea6dcaded1f91cfc171522",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T11:28:18.715Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-clipy-recorder-clipy": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clipy-recorder-clipy",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/clipy-recorder-clipy-verification-protocol-empirical-defect-shield-for-clipy-rec.md",
+      "title": "Verification Protocol: Empirical Defect Shield for clipy-recorder/clipy",
+      "repository": "clipy-recorder/clipy",
+      "source_version": "db7cee28",
+      "content_hash": "6c7c809ddede46facf35217616a6bec46a5a366a43251e731192471bf84e5788",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T11:28:18.972Z"
+    },
+    "rule-14975": {
+      "learning_id": "rule-14975",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14975,
+      "title": "Dual-EOT Generative Turn Termination Invariant",
+      "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+      "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T11:29:15.972Z"
+    },
+    "rule-14976": {
+      "learning_id": "rule-14976",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14976,
+      "title": "Grouped-Query Attention Dimension-Preserving Stride Mapping",
+      "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+      "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T11:29:15.972Z"
+    },
+    "rule-14977": {
+      "learning_id": "rule-14977",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14977,
+      "title": "RoPE Base Frequency Invariance Under Context Extension",
+      "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+      "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T11:29:15.972Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-meta-llama-meta-llama-3-8b-instruct-core-inv": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-meta-llama-meta-llama-3-8b-instruct-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-meta-llama-3-8b-instruct-technical-construction-intelligence-meta-.md",
+      "title": "Technical Construction Intelligence: meta-llama/Meta-Llama-3-8B-Instruct Core Invariants",
+      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
+      "content_hash": "697814e1e3fb69d0c1dbd6f2b6f87518dd3bdadecbdfa253781240a70d6a9091",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T11:29:17.087Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-meta-llama-meta-llama-3-8b-ins": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meta-llama-meta-llama-3-8b-ins",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-meta-llama-meta-llama-3-8b-instruct-verification-protocol-empirical-defect-sh.md",
+      "title": "Verification Protocol: Empirical Defect Shield for meta-llama/Meta-Llama-3-8B-Instruct",
+      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
+      "content_hash": "2d8f689e650f252784106ec814fbcfd8e8542e0aeb91a8f792fc957402cbbb14",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T11:29:17.421Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-learnings-core-invarian": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clipy-recorder-clipy-learnings-technical-construction-intelligence-clipy-recorde.md",
+      "title": "Technical Construction Intelligence: clipy-recorder-clipy-learnings Core Invariants",
+      "repository": "clipy-recorder-clipy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad784a6ae4e19374c2d5598f4a0dcc8543cca1cd3dc1032ad9d4a0e69d7f6314",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T11:29:22.312Z"
+    },
+    "agent_contract-agent-contract-clipy-recorder-clipy-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-clipy-recorder-clipy-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/clipy-recorder-clipy-learnings-agent-contract-clipy-recorder-clipy-learnings-aut.md",
+      "title": "Agent Contract: clipy-recorder-clipy-learnings Autonomous Specialist Persona",
+      "repository": "clipy-recorder-clipy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2333e3ed8504d4224ed2af180ddcdf45249a89502c2f5a2f4ebab624aa47914a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T11:29:22.590Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-clipy-recorder-clipy-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clipy-recorder-clipy-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/clipy-recorder-clipy-learnings-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for clipy-recorder-clipy-learnings",
+      "repository": "clipy-recorder-clipy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9ddd80a79d02da0fb34dc05043d4b53505b52e56b4597973fbc1bdd54d8046c5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T11:29:22.834Z"
+    },
+    "candidate_directive-dual-eot-generative-turn-termination-invariant": {
+      "item_id": "candidate_directive-dual-eot-generative-turn-termination-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-46Z6-dual-eot-generative-turn-termination-invariant.md",
+      "title": "Dual-EOT Generative Turn Termination Invariant",
+      "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e16830cf0266aa68e30e99a8944e03cd210117c103d369b688eb4adf18351f6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T11:29:23.539Z"
+    },
+    "candidate_directive-grouped-query-attention-dimension-preserving-stride-mapping": {
+      "item_id": "candidate_directive-grouped-query-attention-dimension-preserving-stride-mapping",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-46Z6-grouped-query-attention-dimension-preserving-stride-mapping.md",
+      "title": "Grouped-Query Attention Dimension-Preserving Stride Mapping",
+      "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fda356fcef7eceaa83acd17d81297ed677db1c64523d25b29f179af1bfcf24ab",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T11:29:23.860Z"
+    },
+    "candidate_directive-rope-base-frequency-invariance-under-context-extension": {
+      "item_id": "candidate_directive-rope-base-frequency-invariance-under-context-extension",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-46Z7-rope-base-frequency-invariance-under-context-extension.md",
+      "title": "RoPE Base Frequency Invariance Under Context Extension",
+      "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d6c31bf81a1a000399953366dc9569905916b85a82059baadf6cd915478bac5b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T11:29:24.168Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learn": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learn",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-meta-llama-3-8b-instruct-learnings-technical-construction-intellig.md",
+      "title": "Technical Construction Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
+      "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f6e354c4ca55b58edb66ab5a0b4a1e1e37d6b1a2854bc28f1b94ea0913c2fc7e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T11:29:24.485Z"
     }
   },
   "ai-builder-brain": {

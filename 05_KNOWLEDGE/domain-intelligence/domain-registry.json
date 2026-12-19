@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T11:08:56.917Z",
-  "total_records": 4454,
+  "last_updated": "2026-12-19T11:29:26.246Z",
+  "total_records": 4458,
   "domains": {
     "A": {
       "total": 51,
@@ -2482,7 +2482,7 @@
       ]
     },
     "H": {
-      "total": 1206,
+      "total": 1210,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3689,7 +3689,11 @@
         "DOM-H-5FA09476",
         "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-learnings-core-invar",
         "DOM-H-D16A2EBA",
-        "DOM-H-93278A4F"
+        "DOM-H-93278A4F",
+        "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-meta-llama-meta-llama-3-8b-instruct-core-inv",
+        "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-learnings-core-invarian",
+        "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learn"
       ]
     },
     "I": {
@@ -76238,8 +76242,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ff52997f664facce36e6e6c4c7df86894fa03456ba3ddd8eee8c8df9186af3bc",
-      "created_at": "2026-12-19T08:13:42.478Z"
+      "content_hash": "c04c771d5b40b202703dbf5aae375607901f0a71b3ab8d59751abc23ae6d9f0a",
+      "created_at": "2026-12-19T11:29:26.246Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -79952,6 +79956,42 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-19T11:08:51.291Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: clipy-recorder/clipy Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clipy-recorder-clipy-technical-construction-intelligence-clipy-recorder-clipy-co.md",
+      "repository": "clipy-recorder/clipy",
+      "content_hash": "c8d86a7c8bb7e0a470b6133c5c7be8275a67a05201e028f567d9eaaa201ba4c8",
+      "created_at": "2026-12-19T11:28:18.378Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-meta-llama-meta-llama-3-8b-instruct-core-inv": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-meta-llama-meta-llama-3-8b-instruct-core-inv",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: meta-llama/Meta-Llama-3-8B-Instruct Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-meta-llama-3-8b-instruct-technical-construction-intelligence-meta-.md",
+      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "content_hash": "697814e1e3fb69d0c1dbd6f2b6f87518dd3bdadecbdfa253781240a70d6a9091",
+      "created_at": "2026-12-19T11:29:17.087Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-learnings-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-clipy-recorder-clipy-learnings-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: clipy-recorder-clipy-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clipy-recorder-clipy-learnings-technical-construction-intelligence-clipy-recorde.md",
+      "repository": "clipy-recorder-clipy-learnings",
+      "content_hash": "ad784a6ae4e19374c2d5598f4a0dcc8543cca1cd3dc1032ad9d4a0e69d7f6314",
+      "created_at": "2026-12-19T11:29:22.312Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learn": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learn",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-meta-llama-3-8b-instruct-learnings-technical-construction-intellig.md",
+      "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
+      "content_hash": "f6e354c4ca55b58edb66ab5a0b4a1e1e37d6b1a2854bc28f1b94ea0913c2fc7e",
+      "created_at": "2026-12-19T11:29:24.485Z"
     }
   }
 }

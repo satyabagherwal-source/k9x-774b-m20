@@ -20323,3 +20323,5 @@
 | `CYCLE-20261219-CYFI` | `2026-12-19T11:08:12.750Z` | `electron/electron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14971` | Yes (`b208fb00...`) |
 | `CYCLE-20261219-D298` | `2026-12-19T11:08:17.708Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14972` | Yes (`d7ed2b28...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T11:08:51.356Z` | `erkamyaman-rust-anything` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-9DB94ED8` [Domain J] | Yes (`bcd0cb3c...`) |
+| `CYCLE-20261219-2RJW` | `2026-12-19T11:28:16.892Z` | `clipy-recorder/clipy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14973, Rule 14974, Rule null` | Yes (`16b4fbb8...`) |
+| `CYCLE-20261219-41EO` | `2026-12-19T11:29:16.320Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14975, Rule 14976, Rule 14977` | Yes (`b68fbb09...`) |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T11:08:56.084Z",
+  "updated_at": "2026-12-19T11:29:20.912Z",
   "stats": {
-    "total_discovered": 20401,
-    "approved_pending_harvest": 19412,
+    "total_discovered": 20402,
+    "approved_pending_harvest": 19413,
     "harvested_count": 0,
     "rejected_count": 989,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19372,
+      "COMMUNITY_AND_EXPERT": 19373,
       "OFFICIAL_DOCUMENTATION": 595,
       "STANDARDS_AND_SPECIFICATIONS": 243,
       "ENGINEERING_BLOGS": 12,
@@ -441929,6 +441929,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
         "fileName": "electron-electron-learnings.md"
+      }
+    },
+    "SRC-91B61CFEC2F2": {
+      "id": "SRC-91B61CFEC2F2",
+      "url": "https://github.com/clipy-recorder/clipy",
+      "title": "https://github.com/clipy-recorder/clipy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T11:29:20.912Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clipy-recorder-clipy-learnings.md",
+        "fileName": "clipy-recorder-clipy-learnings.md"
       }
     }
   }

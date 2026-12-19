@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-DV46",
-    "timestamp": "2026-12-17T17:09:29.670Z",
-    "repository": "meta/folly",
-    "learningId": "learn-github-meta-folly",
-    "contentHash": "98c7e8169b0be9a01566848bba5bc5d36f180903a3ccbab18e462b10e62b0ea2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-DYQ7",
-    "timestamp": "2026-12-17T17:09:34.351Z",
-    "repository": "actions/actions-runner-controller",
-    "learningId": "learn-github-actions-actions-runner-controller",
-    "contentHash": "90c29d1baf4f0c0e1081cc5c56bf16d7b2535cef963a1fd961682b331d94ee97",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-WXVD",
     "timestamp": "2026-12-17T17:24:19.705Z",
     "repository": "Sentinel7/h3",
@@ -7492,6 +7462,36 @@
     "contentHash": "d7ed2b28170d5afbe536874adf840ac187d7d15864e0fabb96f7dc2713f6aeea",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-2RJW",
+    "timestamp": "2026-12-19T11:28:16.892Z",
+    "repository": "clipy-recorder/clipy",
+    "learningId": "learn-github-clipy-recorder-clipy",
+    "contentHash": "16b4fbb8f9747b451643d2b26cad0d2d2bc5bfe0ecbf05e82520eb788a359746",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-41EO",
+    "timestamp": "2026-12-19T11:29:16.320Z",
+    "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+    "contentHash": "b68fbb0991f39fb1dca70ec34a9bfb104b61961f0c96de8a191c36b85669284e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

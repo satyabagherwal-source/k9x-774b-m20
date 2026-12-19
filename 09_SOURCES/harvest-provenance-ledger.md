@@ -20356,3 +20356,5 @@ Every entry in this ledger must capture:
 | `learn-github-electron-electron` | `https://github.com/electron/electron` | `c2fa0af3` | Multi-dimensional audit evidence | 2026-12-19T11:08:12.757Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `db05521d` | Multi-dimensional audit evidence | 2026-12-19T11:08:17.714Z |
 | `learn-dom-j-9db94ed8` | `project://erkamyaman-rust-anything` | `533b1888` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md` | 2026-12-19T11:08:51.356Z |
+| `learn-github-clipy-recorder-clipy` | `https://github.com/clipy-recorder/clipy` | `db7cee28` | Multi-dimensional audit evidence | 2026-12-19T11:28:16.899Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-19T11:29:16.326Z |

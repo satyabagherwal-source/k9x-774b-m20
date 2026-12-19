@@ -905,8 +905,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
     "sourceVersion": "hf-meta-llama-meta-llama-3-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "536574de3dd9868be1378d2f39b873c11ebd7cd8339b73144519df5fa631eaba",
-    "lastHarvestedAt": "2026-12-13T21:49:31.837Z",
+    "contentHash": "b68fbb0991f39fb1dca70ec34a9bfb104b61961f0c96de8a191c36b85669284e",
+    "lastHarvestedAt": "2026-12-19T11:29:16.326Z",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct"
   },
   "hf-openai-gpt-oss-120b": {
@@ -15108,5 +15108,15 @@
     "contentHash": "dbcc9468ec779db39945013115ccf8f8dccf3ef0ccf551b24cd5d64ad9c8211d",
     "lastHarvestedAt": "2026-12-19T10:25:27.929Z",
     "learningId": "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf"
+  },
+  "clipy-recorder-clipy": {
+    "repository": "clipy-recorder/clipy",
+    "platform": "github",
+    "sourceUrl": "https://github.com/clipy-recorder/clipy",
+    "sourceVersion": "db7cee28",
+    "license": "Apache-2.0",
+    "contentHash": "16b4fbb8f9747b451643d2b26cad0d2d2bc5bfe0ecbf05e82520eb788a359746",
+    "lastHarvestedAt": "2026-12-19T11:28:16.899Z",
+    "learningId": "learn-github-clipy-recorder-clipy"
   }
 }
