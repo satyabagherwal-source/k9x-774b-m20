@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T04:58:37.381Z",
+  "last_updated": "2026-12-19T05:15:24.294Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38114,
+  "total_items": 38117,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "eaa69f0c2099070624012ae4e6b03912c84c590cb2d89ba71571f77c2f205003",
+      "content_hash": "0fc7c1702bfa7b189b65335f0557c12c0fe3ecfd9aec04458b09e598d6dc03e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:31:41.182Z"
+      "persisted_at": "2026-12-19T05:15:24.294Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -216385,7 +216385,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clef",
       "source_version": "hf-cloudflare-clef",
-      "content_hash": "f104947e8337c39fbc50934f0d62ef5871c2cbab6ae1772c0a45ddedcca1c04c",
+      "content_hash": "9c1fb4fdce4e009a83d21542d891ecf84e6f8e2a80e0743de707ac45c8495ffd",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md",
       "promoted_rules": [],
@@ -216394,7 +216394,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T17:16:29.291Z",
+      "verified_at": "2026-12-19T05:15:07.258Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216411,9 +216411,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef Core Invariants",
       "repository": "Cloudflare/clef",
       "source_version": "hf-cloudflare-clef",
-      "content_hash": "0cb4044f7fec49c7cdda59b5e86fc1b8021301dd03707a043ce2a321b242be0c",
+      "content_hash": "e67e4f39c7be4b3746a324fdd0b291e2c062f81c3fc36bbbcc74f76dbe893d1e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T17:16:29.959Z"
+      "persisted_at": "2026-12-19T05:15:08.281Z"
     },
     "learn-github-linkerd-linkerd2": {
       "learning_id": "learn-github-linkerd-linkerd2",
@@ -216596,9 +216596,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-learnings Core Invariants",
       "repository": "hf-cloudflare-clef-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e3c434759389c808063102b9741800c46fe4e46eeaff05cc1bf2fbb9eba3d3c",
+      "content_hash": "a5b598d6553545a0f1b216904a3a4bcff759e44c10540f4e37ea0053ed42b223",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T17:16:41.785Z"
+      "persisted_at": "2026-12-19T05:15:22.122Z"
     },
     "candidate_directive-proxy-v2-374-0": {
       "item_id": "candidate_directive-proxy-v2-374-0",
@@ -240915,13 +240915,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "hmbown-codewhale",
+      "slug": "codewhale-hq-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "302b74f7",
-      "content_hash": "5837c15cb15d0f48e3107e2590e9cfa38ba2f3bb6e1e92ec5559c6662ce960d9",
-      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "5d00df61",
+      "content_hash": "81e03dc0dacaee269db31cf33914164ab771f662a0505766a078c82e2ba6d332",
+      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -241172,6 +241172,11 @@
           "number": 14606,
           "title": "scope the rate-limit notice to the active provider",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 14901,
+          "title": "document the default catalog lift and repair its tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241179,7 +241184,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:19:54.774Z",
+      "verified_at": "2026-12-19T05:15:10.282Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241218,37 +241223,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "302b74f7",
-      "content_hash": "0906157f4f9493610026350992c6af92c27950de6c1bccfd1aec8436c7b755f9",
+      "source_version": "5d00df61",
+      "content_hash": "60a5d48dd0d63c5debdda1f54fdbada33ed920e81cb134af2e3f1b756b6ebf62",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:19:56.045Z"
+      "persisted_at": "2026-12-19T05:15:11.907Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "302b74f7",
-      "content_hash": "d2fa135296a5bbe781fa001272a13b970143ab65fe312aecaa4f775a100a3260",
+      "source_version": "5d00df61",
+      "content_hash": "41dfb776dc1ab3166c1e3d8dceacc94b0f11271803c40591fd134c4e93443de6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:19:56.468Z"
+      "persisted_at": "2026-12-19T05:15:12.407Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
+      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "302b74f7",
-      "content_hash": "e8f86a3f2a8dfe3ccc93b63885091706f825c709fd597da7cb4a096a395c8da8",
+      "source_version": "5d00df61",
+      "content_hash": "c26fb1f269dc9b4fbe2cd854f58e213081ae42214f87a99c11ea4be0cf55bd46",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:19:56.769Z"
+      "persisted_at": "2026-12-19T05:15:12.759Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -241270,9 +241275,9 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b9207db611e959b32bc965142317aebc6ba458ce797296268e43b74aebaf841",
+      "content_hash": "48fd8594fe0759a45f473624c35d18eba065489d5daeda444950224d2a53c088",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T14:11:53.535Z"
+      "persisted_at": "2026-12-19T05:15:20.413Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona",
@@ -241282,9 +241287,9 @@
       "title": "Agent Contract: codewhale-hq-codewhale-learnings Autonomous Specialist Persona",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c94a5d2041b3201952fe3a7f32f1bcfa9ee054f5a8e410bfa0182f39a436bd2d",
+      "content_hash": "78027b35d8c745ae60688ebcf70153f5998f13f9685cbb19abb15f78c87de91d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T14:11:53.983Z"
+      "persisted_at": "2026-12-19T05:15:20.807Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin",
@@ -241294,9 +241299,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq-codewhale-learnings",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b2e84258b021d20827152a515e7764386829ebf443580234a3365a757a68136",
+      "content_hash": "5a20c7537a6f692b07e7ddcc529795b88b9c4e4a647b45aa403fb9c61c57595d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T14:11:54.408Z"
+      "persisted_at": "2026-12-19T05:15:21.155Z"
     },
     "learn-huggingface-bingsu-adetailer": {
       "learning_id": "learn-huggingface-bingsu-adetailer",
@@ -311162,9 +311167,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3243949c6e66bdebd5d44a0be2479bee47efe85c747a9d8433348a633f01a431",
+      "content_hash": "a8796586997c6d4a34cadad62065ea0e5bf51116f64c9b85f15a6e71d98d41be",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T04:31:40.751Z"
+      "persisted_at": "2026-12-19T05:15:23.900Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -517213,13 +517218,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-700E-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-R83I-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "25b4dc5909a3f3185d4729a9219c1147628eaa1104d505841ba735e48632c639",
+      "content_hash": "f48e627beedca628bd33d6bb7a215a9a2e97ba706c57ac2663b0670bd652447e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T04:31:40.239Z"
+      "persisted_at": "2026-12-19T05:15:23.455Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -534725,6 +534730,44 @@
       "content_hash": "c769b3b788123070a3957abde669287422a6bd213881a1ca49691f4c2aecf8ff",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T04:58:35.259Z"
+    },
+    "rule-14901": {
+      "learning_id": "rule-14901",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14901,
+      "title": "document the default catalog lift and repair its tests",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "5d00df61",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T05:15:10.282Z"
+    },
+    "candidate_directive-document-the-default-catalog-lift-and-repair-its-tests": {
+      "item_id": "candidate_directive-document-the-default-catalog-lift-and-repair-its-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QYUB-document-the-default-catalog-lift-and-repair-its-tests.md",
+      "title": "document the default catalog lift and repair its tests",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "5d00df61",
+      "content_hash": "a0867fc5eef06e4b08f2e08005fbfcfcfaa2d97d2561f8e72ccc2d73baea314d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T05:15:11.461Z"
+    },
+    "candidate_directive-skills-document-the-default-catalog-lift-and-repair-its-tests": {
+      "item_id": "candidate_directive-skills-document-the-default-catalog-lift-and-repair-its-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R5EQ-skills-document-the-default-catalog-lift-and-repair-its-tests.md",
+      "title": "skills): document the default catalog lift and repair its tests",
+      "repository": "codewhale-hq-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2eb3b9e7876829157b180b3e83d46120a1077af330b3f5c8963e5e53e96372c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T05:15:19.983Z"
     }
   },
   "ai-builder-brain": {

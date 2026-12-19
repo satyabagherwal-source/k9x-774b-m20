@@ -20270,3 +20270,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-19T04:58:13.965Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `2d56743a` | Multi-dimensional audit evidence | 2026-12-19T04:58:23.994Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `2f114ba4` | Multi-dimensional audit evidence | 2026-12-19T04:58:28.586Z |
+| `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-19T05:15:07.732Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `5d00df61` | Multi-dimensional audit evidence | 2026-12-19T05:15:10.757Z |

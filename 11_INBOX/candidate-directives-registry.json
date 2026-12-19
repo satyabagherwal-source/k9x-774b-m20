@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T04:58:36.775Z",
+  "last_updated": "2026-12-19T05:15:23.455Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-700E",
+      "id": "CD-R83I",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-700E-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-R83I-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
@@ -166651,6 +166651,37 @@
       "source_repo": "redisearch-redisearch",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-36E9D5--mod-21841-fix-disk-shutdown-and-guard-c.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-QYUB",
+      "directive_title": "document the default catalog lift and repair its tests",
+      "source_repo": "codewhale-hq/Codewhale",
+      "source_commit": "5d00df61",
+      "staged_file": "11_INBOX/candidate-directives/CD-QYUB-document-the-default-catalog-lift-and-repair-its-tests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-R5EQ",
+      "directive_title": "skills): document the default catalog lift and repair its tests",
+      "source_repo": "codewhale-hq-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R5EQ-skills-document-the-default-catalog-lift-and-repair-its-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-80D4E2",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-80D4E2-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-19"
     }
   ]

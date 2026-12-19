@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-1CH3",
-    "timestamp": "2026-12-17T10:27:51.015Z",
-    "repository": "n4ze3m/tiny-voca",
-    "learningId": "learn-huggingface-n4ze3m-tiny-voca",
-    "contentHash": "7a0a6d8e07efc66e20dd7acd141395c3f10d49a338cf57eb06439094eca37aa0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-RAZ2",
-    "timestamp": "2026-12-17T10:48:02.126Z",
-    "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-    "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-    "contentHash": "7b34ff7eb88a4eef032164200351060c87bac77996b0495d1af05da3beff72bd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-RFKV",
     "timestamp": "2026-12-17T10:48:08.095Z",
     "repository": "lysine-dev/okio",
@@ -7490,6 +7460,36 @@
     "repository": "RediSearch/RediSearch",
     "learningId": "learn-github-redisearch-redisearch",
     "contentHash": "22a6d4a67f356064fbe3ed0c4175bd076a4abd703d51d6187782590c50f3e69b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-QVYM",
+    "timestamp": "2026-12-19T05:15:07.726Z",
+    "repository": "Cloudflare/clef",
+    "learningId": "learn-huggingface-cloudflare-clef",
+    "contentHash": "9c1fb4fdce4e009a83d21542d891ecf84e6f8e2a80e0743de707ac45c8495ffd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-QYAN",
+    "timestamp": "2026-12-19T05:15:10.751Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "81e03dc0dacaee269db31cf33914164ab771f662a0505766a078c82e2ba6d332",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "codewhale-hq/Codewhale",
   "source_url": "https://github.com/codewhale-hq/Codewhale",
-  "source_version": "f8fdcac4",
+  "source_version": "5d00df61",
   "license": "MIT",
-  "timestamp": "2026-12-17T14:11:37.840Z",
+  "timestamp": "2026-12-19T05:15:11.460Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-codewhale-hq-codewhale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) (Revision: `f8fdcac4`).  
-> **License**: MIT | **Timestamp**: `2026-12-17T14:11:37.840Z`  
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) (Revision: `5d00df61`).  
+> **License**: MIT | **Timestamp**: `2026-12-19T05:15:11.460Z`  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `codewhale-hq/Codewhale` (Commit: `f8fdcac4`)
+- **Target Repository**: `codewhale-hq/Codewhale` (Commit: `5d00df61`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T14:11:34.966Z  
+> **Harvest Timestamp**: 2026-12-19T05:15:08.552Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41270 stars
+- **Stars / Engagement**: 41279 stars
 
 ---
 
@@ -1906,1475 +1906,374 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40ed89c5` (2026-12-17)
-**Commit Message**: fix(engine): scope the rate-limit notice to the active provider
+### Incident Patch 1: `695df9f1` (2026-12-19)
+**Commit Message**: fix(skills): document the default catalog lift and repair its tests
 
-Review follow-up to the #7812 and #7810 fixes.
+The parent commit lifts the default skill listing budget so every skill
+keeps a shortened description (#7432), but it was pushed before it was
+compiled. On it, scripts/dev-test.sh skills ran 208 tests: 205 passed and
+3 failed, all because they still assumed the unlifted 2,400-character
+default:
 
-The saved rate-limit notice counted 429s from every provider in the process and
-its latch reset each turn. After a long retry-after from one provider, a session
-on another provider would have saved a new notice every user turn, and saved
-text is never withdrawn. Pressure is now tracked per rate_limit_scope(), so only
-the active provider counts. A session gets one notice per burst, and a resumed
-or forked session recognizes the notice already in its history. The text names
-the provider and how long it stays valid, and the Fleet prompt tells the
-coordinator to ignore it after that.
+- render_available_skills_context_keeps_every_name_when_descriptions_overflow
+  and tier3_names_only_preserves_skill_paths_when_budget_allows cover the
+  names-only tiers, so they now set an explicit 0.002 fraction like the
+  other names-only fixtures.
+- render_skills_block_holds_budget_with_five_digit_omission_counts now
+  renders 15,000 skills and warnings twice: at the explicit 2,400 floor and
+  with the default lift, which must stop at the 40,000-character ceiling.
 
-Chats without tools and isolated chats get no harness notice. The context notice
-is skipped in Plan mode, where a prune cannot be applied, and says that only the
-root session can prune and how to find the tool. Forked children keep the
-notice, because dropping it would break the prefix they share with the parent. A
-direct call to a disabled prune_context now names [tools.overrides].
-docs/CACHE.md names the one request-scoped exception, the reasoning-only nudge.
+The explicit-budget fixtures now build their config through
+SkillListingConfig::from_config with listing_budget_fraction set, the path
+a user's config takes, so the test-only with_explicit_budget helper goes.
+default_budget_keeps_a_description_for_every_skill now measures each row's
+description without its "(file: ...)" suffix; the suffix alone was long
+eno
 
-The wire test now compares seria
-
-**File**: `changes/one-answer-per-request.md` (modified, +1/-1)
+**File**: `crates/skills/src/lib.rs` (modified, +2/-9)
 ```diff
-@@ -3,4 +3,4 @@ section: Fixed
- issues: #7812
- credit: @LmeSzinc
- ---
--Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Provider rate limits and high context use are now reported once, as saved session history.
-+Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Rate limits on the provider in use and high context use are now reported once, as saved session history.
-```
-
-**File**: `crates/engine/src/core/engine/host_profile.rs` (modified, +8/-6)
-```diff
-@@ -277,10 +277,8 @@ impl Engine {
+@@ -81,8 +81,8 @@ const MIN_AVAILABLE_SKILLS_CHARS: usize = 2_400;
+ /// Ceiling for the index budget: past this, `load_skill name="list"` is a
+ /// better deal than the preview page even on a 1M window.
+ const MAX_AVAILABLE_SKILLS_CHARS_CEILING: usize = 40_000;
+-/// Share of the context window the catalog preview may take. Conservative on
+-/// purpose — the index is routing metadata, not the work.
++/// Default share of the context window for the catalog preview. Conservative
++/// on purpose — the index is routing metadata, not the work.
+ const SKILL_BUDGET_CONTEXT_PERCENT: f64 = 0.2;
+ /// Chars-per-token estimate for the budget; matches the conservative
+ /// estimator used by the context report.
+@@ -137,13 +137,6 @@ impl SkillListingConfig {
          }
      }
  
--    pub(super) fn surface_denied_tools(&self) -> Option<Vec<String>> {
--        let mut denied = self.config.disallowed_tools.clone();
--        let prune_disabled = self
--            .api_config
-+    pub(super) fn prune_context_turned_off(&self) -> bool {
-+        self.api_config
-             .tools
-             .as_ref()
-             .and_then(|tools| tools.overrides.as_ref())
-@@ -289,8 +287,12 @@ impl Engine {
-                     name.eq_ignore_ascii_case(codewhale_tools::names::PRUNE_CONTEXT_NAME)
-                         && matches!(value, codewhale_runtime::config::ToolOverride::Disabled)
-                 })
--            });
--        if prune_disabled {
-+            })
-+    }
-+
-+    pub(super) fn surface_denied_tools(&self) -> Option<Vec<String>> {
-+        let mut denied = self.config.disallowed_tools.clone();
-+        if self.prune_context_turned_off() {
-             denied
-                 .get_or_insert_default()
-                 .push(codewhale_tools::names::PRUNE_CONTEXT_NAME.to_string());
-```
-
-**File**: `crates/engine/src/core/engine/tests/turn_wire_shape.rs` (modified, +333/-67)
-```diff
-@@ -100,6 +100,29 @@ fn history_blocks(body: &Value) -> Vec<(String, Value)> {
-         .collect()
- }
- 
-+fn serialized(blocks: &[(String, Value)]) -> Vec<String> {
-+    blocks
-+        .iter()
-+        .map(|(role, block)| format!("{role} {block}"))
-+        .collect()
-+}
-+
-+fn history_cache_breakpoint(body: &Value) -> Option<(usize, String)> {
-+    let mut index = 0;
-+    let mut found = None;
-+    for message in body["messages"].as_array()? {
-+        for block in message["content"].as_array()? {
-+            if block.get("cache_control").is_some() {
-+                let mut block = block.clone();
-+                block.as_object_mut()?.remove("cache_control");
-+                found = Some((index, block.to_string()));
-+            }
-+            index += 1;
-+        }
-+    }
-+    found
-+}
-+
- fn is_tool_result((role, block): &(String, Value)) -> bool {
-     role == "tool" || block["type"] == "tool_result" || block["type"] == "function_call_output"
- }
-@@ -185,84 +208,148 @@ async fn tool_steps_end_on_the_tool_result_and_extend_the_previous_request() {
-             );
-         }
-         for (index, pair) in bodies.windows(2).enumerate() {
--            let (before, after) = (history_blocks(&pair[0]), history_blocks(&pair[1]));
-+            let before = serialized(&history_blocks(&pair[0]));
-+            let after = serialized(&history_blocks(&pair[1]));
-             assert!(
-                 after.len() > before.len() && after.starts_with(&before),
--                "{route:?} request {} does not extend request {index}",
-+                "{route:?} request {} does not extend request {index} byte for byte",
-                 index + 1
-             );
-+            for header in ["system", "instructions", "tools"] {
-+                assert_eq!(
-+                    pair[0].get(header).map(Value::to_string),
-+                    pair[1].get(header).map(Value::to_string),
-+                    "{route:?} request {} moved {header}",
-+                    index + 1
-+                );
-+            }
-+            if route.3 == WireDialect::AnthropicMessages {
-+                let (position, block) = history_cache_breakpoint(&pair[0])
-+                    .expect("the history breakpoint sits on a message block");
-+                assert_eq!(
-+                    history_blocks(&pair[1])[position].1.to_string(),
-+                    block,
-+                    "request {} dropped the block request {index} cached up to",
-+                    index + 1
-+                );
-+            }
-         }
-     }
- }
- 
--async fn half_full_turn(overrides: &[&str]) -> (Vec<MessageRequest>, Vec<Message>, Vec<String>) {
--    const WINDOW: u32 = 128_000;
--    codewhale_runtime::retry_status::clear_rate_limit();
--    let workspace = tempdir().unwrap();
--    for n in 0..2 {
--        fs::write(workspace.path().join(format!("note-{n}.md")), "note").unwrap();
-+struct NoticeTurns {
-+    mode: AppMode,
-+    half_full: bool,
-+    disable_prune: bool,
-+    isolated: bool,
-+    toolless: bool,
-+    first_call: &'static str,
-+    prompts: &'static [&'static str],
-+    history: Vec<Message>,
-+}
-+
-+impl Default for NoticeTurns {
-+    fn default() -> Self {
-+        Self {
-+            mode: AppMode::Agent,
-+            half_full: false,
-+            disable_prune: false,
-+            isolated: false,
-+            toolless: false,
-+            first_call: "read",
-+            prompts: &["Read both notes."],
-+            history: Vec::new(),
-+        }
-     }
-+}
-+
-+struct NoticeRun {
-+    requests: Vec<MessageRequest>,
-+    history: Vec<Message>,
-+    catalog: Vec<String>,
-+}
-+
-+fn notice_config(options: &NoticeTurns) -> Config {
-+    let _ = rustls::crypto::ring::default_provider().install_default();
-     let mut config = Config::default();
-     config.provider = Some("deepseek".to_string());
-     let mut providers = ProvidersConfig::default();
--    providers.deepseek.context_window = Some(WINDOW);
-+    providers.deepseek.api_key = Some("sk-test-harness-notices".to_string());
-+    providers.deepseek.context_window = Some(128_000);
-     config.providers = Some(providers);
--    if !overrides.is_empty() {
-+    config.runtime_chat_isolated = options.isolated;
-+    if options.disable_prune {
-         config.tools = Some(
--            serde_json::from_value(json!({
--                "overrides": overrides
--                    .iter()
--                    .map(|name| ((*name).to_string(), json!({"type": "disabled"})))
--                    .collect::<serde_json::Map<_, _>>(),
--            }))
--            .unwrap(),
-+            serde_json::from_value(json!({"overrides": {"prune_context": {"type": "disabled"}}}))
-+                .unwrap(),
-         );
-     }
--    let read = |n: usize| {
--        canned::tool_call_turn(
--            &format!("read-{n}"),
--            "read",
--            &json!({"path": format!("note-{n}.md")}).to_string(),
--        )
--    };
--    let mock = std::sync::Arc::new(MockLlmClient::new(vec![
--        read(0),
--        read(1),
--    
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop.rs` (modified, +4/-3)
-```diff
-@@ -65,7 +65,6 @@ struct TurnLoopProgress {
-     stream_open_timeout_retry_budget: StreamRetryBudget,
-     stream_unknown_outcome_retry_budget: StreamRetryBudget,
-     image_omission_notified: bool,
--    rate_limit_noticed: bool,
-     child_request_retries: crate::tools::subagent::engine::ChildRequestRetries,
- }
- 
-@@ -2039,7 +2038,6 @@ impl Engine {
-         // The user hears about images the route cannot see once per turn,
-         // not once per step and not for images replayed from history.
-         let image_omission_notified = false;
--        let rate_limit_noticed = false;
- 
-         let mut progress = TurnLoopProgress {
-             prune_anchor: turn.unanswered_user_message.clone(),
-@@ -2066,7 +2064,6 @@ impl Engine {
-             stream_open_timeout_retry_budget,
-             stream_unknown_outcome_retry_budget,
-             image_omission_notified,
--            rate_limit_noticed,
-             child_request_retries: Default::default(),
-         };
- 
-@@ -2420,6 +2417,10 @@ impl Engine {
-             if blocked_error.is_none() && tool_policy.denies_call(&tool_name, &tool_input) {
-                 blocked_error = Some(if McpPool::is_mcp_tool(&tool_name) {
-                     ToolError::not_available(format!("Unknown MCP tool name: {tool_name}"))
-+                } else if tool_name == PRUNE_CONTEXT_NAME && self.prune_context_turned_off() {
-+                    ToolError::permission_denied(
-+                        "Tool 'prune_context' is turned off in [tools.overrides]",
-+                    )
-                 } else {
-                     ToolError::permission_denied(format!(
-                         "Tool '{tool_name}' is in the disallowed-tools list"
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop/preparation.rs` (modified, +63/-96)
-```diff
-@@ -507,16 +507,16 @@ impl Engine {
-             )
-             .await;
-         }
--        self.record_harness_notices(
--            turn,
--            &mut progress.rate_limit_noticed,
--            estimated_input,
--            route_window_tokens,
--            !zero_tool_turn
-+        if !zero_tool_turn
-+            && !self.api_config.runtime_chat_isolated
-+            && turn.last_compaction_step != Some(turn.step)
-+        {
-+            let can_prune = progress.mode != AppMode::Plan
-                 && tool_policy.allows_tool(codewhale_tools::names::PRUNE_CONTEXT_NAME)
--                && self.root_session_can_prune(Some(&tool_policy.registry)),
--        )
--        .await;
-+                && self.root_session_can_prune(Some(&tool_policy.registry));
-+            self.record_harness_notices(estimated_input, route_window_tokens, can_prune)
-+                .await;
-+        }
- 
-         // Three-zone prefix contract (#2264): freeze baseline on first
-         // turn, verify against it on subsequent turns. Operates alongside
-@@ -992,23 +992,16 @@ impl Engine {
- 
-     async fn record_harness_notices(
-         &mut self,
--        turn: &TurnContext,
--        rate_limit_noticed: &mut bool,
-         estimated_input: usize,
-         window_tokens: Option<u64>,
--        prune_eligible: bool,
-+        can_prune: bool,
-     ) {
--        if turn.last_compaction_step == Some(turn.step) || harness_notices_disabled() {
-+        if harness_notices_disabled() {
-             return;
-         }
--        let pressure = codewhale_runtime::retry_status::recent_rate_limit_pressure();
--        let pressure_started = pressure.is_some() && !*rate_limit_noticed;
--        *rate_limit_noticed = pressure.is_some();
-         let mut notices = Vec::new();
--        if let Some((hits, backoff)) = pressure.filter(|_| pressure_started) {
--            notices.push(rate_limit_notice(hits, backoff));
--        }
--        if prune_eligible
-+        notices.extend(self.take_rate_limit_notice());
-+        if can_prune
-             && let Some(notice) = high_context_notice(estimated_input as u64, window_tokens)
-             && !self
-                 .session
-@@ -1025,6 +1018,38 @@ impl Engine {
-             .await;
-         }
-     }
-+
-+    fn take_rate_limit_notice(&mut self) -> Option<String> {
-+        let scope = self.codewhale_client.as_ref()?.rate_limit_scope();
-+        let pressure = codewhale_runtime::retry_status::rate_limit_pressure(&scope);
-+        let prefix = crate::runtime_handoff::rate_limit_notice_prefix(
-+            scope
-+                .rsplit_once('@')
-+                .map_or(scope.as_str(), |(route, _)| route),
-+        );
-+        let same_session = self
-+            .session
-+            .rate_limit_bursts_noticed
-+            .as_ref()
-+            .is_some_and(|(session, _)| *session == self.session.id);
-+        if !same_session {
-+            let mut bursts = std::collections::HashMap::new();
-+            if let Some(pressure) = pressure
-+                && self
-+                    .session
-+                    .messages
-+                    .iter()
-+                    .any(|message| crate::runtime_handoff::is_harness_notice(message, &prefix))
-+            {
-+                bursts.insert(scope.clone(), pressure.since);
-+            }
-+            self.session.rate_limit_bursts_noticed = Some((self.session.id.clone(), bursts));
-+        }
-+        let pressure = pressure?;
-+        let (_, bursts) = self.session.rate_limit_bursts_noticed.as_mut()?;
-+        (bursts.insert(scope, pressure.since) != Some(pressure.since))
-+            .then(|| rate_limit_notice(&prefix, pressure.hits, pressure.expires_in))
-+    }
- }
- 
- const HIGH_CONTEXT_NOTICE_PERCENT: u64 = 50;
-@@ -1040,20 +1065,25 @@ fn harness_notices_disabled() -> bool {
-     std::env::var("CODEWHALE_HARNESS_METER").is_ok_and(|raw| is_disabled_env_value(&raw))
- }
- 
--fn rate_limit_notice(hits: u32, backoff: Option<Duration>) -> String {
-+fn rate_limit_notice(prefix: &str, hits: u32, expires_in: Duration) -> String {
-     let hit_label = if hits == 1 { "429" } else { "429s" };
--    let backoff = backoff.map_or_else(String::new, |delay| {
--        format!(", {}s backoff", delay.as_secs().max(1))
--    });
--    format!("Provider rate limits: {hits} recent {hit_label}{backoff}. Throttle parallel spawns.")
-+    let seconds = expires_in.as_secs().max(1);
-+    let lifetime = if seconds < 120 {
-+        format!("{seconds} seconds")
-+    } else {
-+        format!("{} minutes", seconds.div_ceil(60))
-+    };
-+    format!(
-+        "{prefix}{hits} recent {hit_label}. For about the next {lifetime}, hold new parallel spawns on this provider. After that this notice has expired; ignore it."
-+    )
- }
- 
- fn high_context_notice(estimated_input: u64, window_tokens: Option<u64>) -> Option<String> {
-     let window = window_tokens.filter(|&window| window > 0)?;
-     let percent = (estimated_input.saturating_mul(100) / window).min(100);
-     (percent >= HIGH_CONTEXT_NOTICE_PERCENT).t
-```
-
-**File**: `crates/engine/src/core/session.rs` (modified, +5/-0)
-```diff
-@@ -479,6 +479,10 @@ pub struct Session {
-     /// boundaries so the next send can compact on last-turn pressure
-     /// (#5577). Cleared when history is rewritten (compaction, restore).
-     pub latest_parent_input_tokens: Option<u32>,
-+    pub rate_limit_bursts_noticed: Option<(
-+        String,
-+        std::collections::HashMap<String, std::time::Instant>,
-+    )>,
- 
-     pub last_request_tools: Option<Vec<codewhale_models::Tool>>,
- 
-@@ -556,6 +560,7 @@ impl Session {
-             tool_activation_cache: ToolActivationCache::default(),
-             messages_revision: 0,
-             latest_parent_input_tokens: None,
-+            rate_limit_bursts_noticed: None,
-             last_request_tools: None,
-             agent_preset: None,
-         }
-```
-
-**File**: `crates/engine/src/runtime_handoff.rs` (modified, +10/-2)
-```diff
-@@ -212,6 +212,10 @@ const HARNESS_NOTICE_EVENT_PREFIX: &str = concat!(
- );
- pub const HIGH_CONTEXT_NOTICE_PREFIX: &str = "Context is ";
- 
-+pub fn rate_limit_notice_prefix(provider: &str) -> String {
-+    format!("Rate limits on {}: ", sanitize_mcp_server_name(provider))
-+}
-+
- pub fn harness_notice_runtime_message(notice: &str) -> Message {
-     runtime_handoff_message_with_meta(
-         format!("{HARNESS_NOTICE_EVENT_PREFIX}{notice}\n</codewhale:runtime_event>"),
-@@ -220,13 +224,17 @@ pub fn harness_notice_runtime_message(notice: &str) -> Message {
- }
- 
- pub fn is_high_context_notice(message: &Message) -> bool {
-+    is_harness_notice(message, HIGH_CONTEXT_NOTICE_PREFIX)
-+}
-+
-+pub fn is_harness_notice(message: &Message, prefix: &str) -> bool {
-     message.role == Role::User
-         && matches!(
-             message.content.first(),
-             Some(ContentBlock::Text { text, .. })
-                 if text
-                     .strip_prefix(HARNESS_NOTICE_EVENT_PREFIX)
--                    .is_some_and(|notice| notice.starts_with(HIGH_CONTEXT_NOTICE_PREFIX))
-+                    .is_some_and(|notice| notice.starts_with(prefix))
-         )
-         && codewhale_models::turn_classify::is_runtime_owned_user_message(message)
- }
-@@ -324,7 +332,7 @@ fn fleet_coordination_event_body(enabled: bool) -> &'static str {
-             "`action=\"status\"`/`action=\"peek\"`/`action=\"message\"`/`action=\"followup\"`/`action=\"claim\"`/`action=\"release\"`/`action=\"interrupt\"`/`action=\"cancel\"`). ",
-             "Check `action=\"read_board\"` (`include_status: true`) or `action=\"status\"` before starting more workers and never spawn duplicate or overlapping ",
-             "workers for the same scope; steer or wait on existing workers instead. ",
--            "When `[harness]` reports provider rate limits (`429`), throttle new parallel spawns, wait for in-flight workers to settle, or use `switch_model`. ",
-+            "While a `[harness]` notice of provider rate limits (`429`) is current, hold new parallel spawns on that provider, wait for in-flight workers to settle, or use `switch_model`; once the time it states has passed, ignore it. ",
-             "Include relevant context in worker briefs, collect real verification evidence before posting a final `[done]` summary on the board and synthesizing one clear answer here. ",
-             "Joining Fleet mode grants no new filesystem, provider, or tool permissions; report unavailable capabilities or missing evidence plainly.",
-         )
-```
-
-**File**: `crates/runtime/src/retry_status.rs` (modified, +75/-33)
-```diff
-@@ -40,7 +40,8 @@ use std::time::{Duration, Instant};
- #[derive(Default)]
- struct RateLimitState {
-     pauses: HashMap<String, (Instant, Duration)>,
--    recent_hits: Vec<Instant>,
-+    recent_hits: Vec<(String, Instant)>,
-+    pressure_since: HashMap<String, Instant>,
- }
- 
- const RATE_LIMIT_PRESSURE_WINDOW: Duration = Duration::from_secs(60);
-@@ -187,6 +188,10 @@ pub fn note_rate_limit(scope: &str, delay: Duration) {
-     let delay = delay.min(MAX_PROVIDER_PAUSE);
-     with_rate_limit(|state| {
-         let now = Instant::now();
-+        let mut since = std::mem::take(&mut state.pressure_since);
-+        since.retain(|scope, _| state.pressure(scope, now).is_some());
-+        since.entry(scope.to_string()).or_insert(now);
-+        state.pressure_since = since;
-         state.pauses.retain(|_, (observed, delay)| {
-             !delay
-                 .saturating_sub(now.saturating_duration_since(*observed))
-@@ -205,8 +210,8 @@ pub fn note_rate_limit(scope: &str, delay: Duration) {
-         }
-         state
-             .recent_hits
--            .retain(|ts| now.saturating_duration_since(*ts) <= RATE_LIMIT_PRESSURE_WINDOW);
--        state.recent_hits.push(now);
-+            .retain(|(_, at)| now.saturating_duration_since(*at) < RATE_LIMIT_PRESSURE_WINDOW);
-+        state.recent_hits.push((scope.to_string(), now));
-         if state.recent_hits.len() > MAX_RECENT_RATE_LIMIT_HITS {
-             let excess = state.recent_hits.len() - MAX_RECENT_RATE_LIMIT_HITS;
-             state.recent_hits.drain(0..excess);
-@@ -230,30 +235,42 @@ pub fn rate_limit_remaining(scope: &str) -> Option<Duration> {
-     })
- }
- 
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub struct RateLimitPressure {
-+    pub hits: u32,
-+    pub since: Instant,
-+    pub expires_in: Duration,
-+}
-+
-+impl RateLimitState {
-+    fn pressure(&self, scope: &str, now: Instant) -> Option<RateLimitPressure> {
-+        let ages = || {
-+            self.recent_hits
-+                .iter()
-+                .filter(|(hit_scope, _)| hit_scope == scope)
-+                .map(|(_, at)| now.saturating_duration_since(*at))
-+                .filter(|age| *age < RATE_LIMIT_PRESSURE_WINDOW)
-+        };
-+        let window_left = ages()
-+            .min()
-+            .map(|age| RATE_LIMIT_PRESSURE_WINDOW.saturating_sub(age));
-+        let pause_left = self
-+            .pauses
-+            .get(scope)
-+            .map(|(observed, delay)| delay.saturating_sub(now.saturating_duration_since(*observed)))
-+            .filter(|left| !left.is_zero());
-+        Some(RateLimitPressure {
-+            hits: u32::try_from(ages().count()).unwrap_or(u32::MAX).max(1),
-+            since: self.pressure_since.get(scope).copied().unwrap_or(now),
-+            expires_in: window_left.max(pause_left)?,
-+        })
-+    }
-+}
-+
- #[must_use]
--pub fn recent_rate_limit_pressure() -> Option<(u32, Option<Duration>)> {
-+pub fn rate_limit_pressure(scope: &str) -> Option<RateLimitPressure> {
-     let now = Instant::now();
--    with_rate_limit(|state| {
--        state
--            .recent_hits
--            .retain(|ts| now.saturating_duration_since(*ts) <= RATE_LIMIT_PRESSURE_WINDOW);
--        let mut max_remaining: Option<Duration> = None;
--        state.pauses.retain(|_, (observed, delay)| {
--            let remaining = delay.saturating_sub(now.saturating_duration_since(*observed));
--            if remaining.is_zero() {
--                false
--            } else {
--                max_remaining = Some(max_remaining.map_or(remaining, |cur| cur.max(remaining)));
--                true
--            }
--        });
--        let count = u32::try_from(state.recent_hits.len()).unwrap_or(u32::MAX);
--        if count == 0 && max_remaining.is_none() {
--            None
--        } else {
--            Some((count.max(1), max_remaining))
--        }
--    })
-+    with_rate_limit(|state| state.pressure(scope, now))
- }
- 
- /// Mark an in-flight retry. `attempt` is the number of the *upcoming*
-@@ -297,6 +314,7 @@ pub fn clear_rate_limit() {
-     with_rate_limit(|state| {
-         state.pauses.clear();
-         state.recent_hits.clear();
-+        state.pressure_since.clear();
-     });
- }
- 
-@@ -413,16 +431,40 @@ mod tests {
-     }
- 
-     #[test]
--    fn recent_rate_limit_pressure_tracks_hits_and_clears() {
-+    fn rate_limit_pressure_is_per_provider_and_keeps_one_start_per_burst() {
-         let _g = setup();
--        assert_eq!(recent_rate_limit_pressure(), None);
-+        clear_rate_limit();
-+        assert_eq!(rate_limit_pressure("provider-a"), None);
-+        note_rate_limit("provider-a", Duration::from_secs(4));
-+        let first = rate_limit_pressure("provider-a").expect("pressure");
-+        assert_eq!(first.hits, 1);
-+        assert!(first.expires_in > Duration::from_secs(50));
-+        assert!(first.expires_in <= RATE_LIMIT_PRESSURE_WINDOW);
-+        assert_eq!(
-+            rate_limit_pressure("provider-b"),
-+            None,
-+            "another provider's 429 is not pressure here"
-+        );
-+
-+     
-```
-
----
-
-### Incident Patch 2: `f316754b` (2026-12-17)
-**Commit Message**: fix(engine): end tool steps on the tool result again
-
-0.10.5 appended a `[harness]` status line to every request as new user text
-after the tool result, and left it out of saved history. Reported in #7812 as
-one request being answered several times.
-
-Request bodies from a loopback provider show that line is the only
-message-level change that repeats at every step between v0.10.4 and v0.10.5, on
-Chat Completions, Responses and Anthropic Messages. Running v0.10.5 with the
-meter off restores the v0.10.4 step shape. Because the line vanished from the
-next request, no request after a metered one extended the previous one, and the
-Anthropic history breakpoint sat on a block the next request did not contain.
-
-Ordinary steps now add nothing after the tool result. `<turn_meta>` already
-reports the context figure once per user turn. Rate limits and passing half the
-context window are each reported once, as saved runtime messages, so requests
-stay append-only and replayable. The base prompt describes those notices and no
-longer carries the `prune_context` advice. The `harness_meter` receipt field is
-removed because no request carries unsaved meter text.
-`CODEWHALE_HARNESS_METER=0` still turns
-
-**File**: `changes/one-answer-per-request.md` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+---
-+section: Fixed
-+issues: #7812
-+credit: @LmeSzinc
-+---
-+Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Provider rate limits and high context use are now reported once, as saved session history.
-```
-
-**File**: `crates/engine/src/core/engine/review.rs` (modified, +0/-1)
-```diff
-@@ -423,7 +423,6 @@ impl Engine {
-             invoked: true,
-             turn_id: turn.id.clone(),
-             request_index: turn.stop_diagnostics.model_requests_started,
--            harness_meter: None,
-             prefix_check: serde_json::json!({
-                 "review_request_fingerprint": fingerprint(request)?, "model": self.session.model,
-                 "max_tokens": cap, "reasoning_effort": core.reasoning_effort,
-```
-
-**File**: `crates/engine/src/core/engine/tests.rs` (modified, +3/-0)
-```diff
-@@ -41,6 +41,9 @@ mod profile_constitution;
- #[path = "tests/child_host.rs"]
- mod child_host;
- 
-+#[path = "tests/turn_wire_shape.rs"]
-+mod turn_wire_shape;
-+
- include!("tests/test_cases_01.rs");
- 
- mod compaction;
-```
-
-**File**: `crates/engine/src/core/engine/tests/test_cases_13.rs` (modified, +3/-9)
-```diff
-@@ -1717,15 +1717,9 @@ async fn todo_reminder_reaches_the_model_once_as_persisted_runtime_history() {
-         assert_eq!(visible.len(), usize::from(index >= 9), "request {index}");
-         if let Some(message) = visible.first() {
-             assert_eq!(message.role, reminders[0].role);
--            let suffix = message
--                .content
--                .strip_prefix(reminders[0].content.as_slice())
--                .expect("the entire persisted reminder must reach the model");
--            assert!(
--                suffix.is_empty()
--                    || (index == 9
--                        && matches!(suffix, [ContentBlock::Text { text, .. }] if text.starts_with("\n[harness] "))),
--                "unexpected reminder suffix on request {index}"
-+            assert_eq!(
-+                message.content, reminders[0].content,
-+                "request {index} must carry the persisted reminder unchanged"
-             );
-         }
+-    #[cfg(any(test, feature = "test-support"))]
+-    pub const fn with_explicit_budget(mut self, budget_fraction: f64) -> Self {
+-        self.budget_fraction = budget_fraction;
+-        self.keep_every_description = false;
+-        self
+-    }
+-
+     pub const fn max_description_chars(self) -> usize {
+         self.max_description_chars
      }
 ```
 
-**File**: `crates/engine/src/core/engine/tests/turn_wire_shape.rs` (added, +196/-0)
+**File**: `crates/skills/src/tests.rs` (modified, +47/-25)
 ```diff
-@@ -0,0 +1,196 @@
-+use super::*;
-+use crate::client::{CodewhaleClient, WireDialect};
-+use crate::llm_client::mock::{MockLlmClient, canned};
-+use codewhale_models::MessageRequest;
-+use codewhale_runtime::config::{ProviderConfig, ProvidersConfig};
-+
-+const ROUTES: [(&str, &str, &str, WireDialect); 4] = [
-+    (
-+        "anthropic",
-+        "https://api.anthropic.com",
-+        "claude-sonnet-4-6",
-+        WireDialect::AnthropicMessages,
-+    ),
-+    (
-+        "responses-relay",
-+        "https://api.openai.com/v1",
-+        "gpt-5.5",
-+        WireDialect::OpenAiResponses,
-+    ),
-+    (
-+        "deepseek",
-+        "https://api.deepseek.com",
-+        "deepseek-v4-flash",
-+        WireDialect::OpenAiResponses,
-+    ),
-+    (
-+        "deepseek",
-+        "https://api.deepseek.com",
-+        "deepseek-v4-pro",
-+        WireDialect::ChatCompletions,
-+    ),
-+];
-+
-+fn wire_body(
-+    (provider, base_url, model, dialect): (&str, &str, &str, WireDialect),
-+    request: &MessageRequest,
-+) -> Value {
-+    let _ = rustls::crypto::ring::default_provider().install_default();
-+    let entry = ProviderConfig {
-+        api_key: Some("sk-test-turn-wire-shape".to_string()),
-+        base_url: Some(base_url.to_string()),
-+        model: Some(model.to_string()),
-+        ..ProviderConfig::default()
-+    };
-+    let mut providers = ProvidersConfig::default();
-+    match provider {
-+        "anthropic" => providers.anthropic = entry,
-+        "deepseek" => providers.deepseek = entry,
-+        custom => {
-+            providers.custom.insert(
-+                custom.to_string(),
-+                ProviderConfig {
-+                    kind: Some("openai-compatible".to_string()),
-+                    wire: Some("responses".to_string()),
-+                    ..entry
-+                },
-+            );
-+        }
-+    }
-+    let mut config = Config::default();
-+    config.provider = Some(provider.to_string());
-+    config.providers = Some(providers);
-+    let prepared = CodewhaleClient::new(&config)
-+        .expect("route client")
-+        .prepare_outbound_request(
-+            MessageRequest {
-+                model: model.to_string(),
-+                max_tokens: 4096,
-+                ..request.clone()
-+            },
-+            true,
-+        )
-+        .expect("wire body");
-+    assert_eq!(prepared.dialect, dialect, "{provider}/{model}");
-+    prepared.body
-+}
-+
-+fn history_blocks(body: &Value) -> Vec<(String, Value)> {
-+    let items = body
-+        .get("messages")
-+        .or_else(|| body.get("input"))
-+        .and_then(Value::as_array)
-+        .expect("wire history");
-+    items
-+        .iter()
-+        .flat_map(|item| {
-+            let role = item["role"].as_str().or(item["type"].as_str()).unwrap();
-+            match item["content"].as_array() {
-+                Some(blocks) if item.get("role").is_some() => blocks
-+                    .iter()
-+                    .map(|block| {
-+                        let mut block = block.clone();
-+                        block.as_object_mut().unwrap().remove("cache_control");
-+                        (role.to_string(), block)
-+                    })
-+                    .collect(),
-+                _ => vec![(role.to_string(), item.clone())],
-+            }
-+        })
-+        .collect()
-+}
-+
-+fn is_tool_result((role, block): &(String, Value)) -> bool {
-+    role == "tool" || block["type"] == "tool_result" || block["type"] == "function_call_output"
-+}
-+
-+async fn run_turn(handle: &EngineHandle, prompt: &str) {
-+    handle
-+        .send(external_user_message_op(
-+            prompt,
-+            AppMode::Agent,
-+            &Config::default(),
-+        ))
-+        .await
-+        .unwrap();
-+    let mut rx = handle.rx_event.write().await;
-+    loop {
-+        let event = tokio::time::timeout(model_turn_event_timeout(), rx.recv())
-+            .await
-+            .unwrap()
-+            .unwrap();
-+        if let Event::TurnComplete { status, error, .. } = event {
-+            assert_eq!(status, TurnOutcomeStatus::Completed, "{error:?}");
-+            break;
-+        }
-+    }
-+}
-+
-+async fn captured_tool_turns() -> (Vec<MessageRequest>, Vec<Message>) {
-+    let workspace = tempdir().unwrap();
-+    let read = |n: usize| {
-+        let path = format!("note-{n}.md");
-+        fs::write(workspace.path().join(&path), format!("note {n}")).unwrap();
-+        canned::tool_call_turn(
-+            &format!("read-{n}"),
-+            "read",
-+            &json!({"path": path}).to_string(),
-+        )
-+    };
-+    let mock = std::sync::Arc::new(MockLlmClient::new(vec![
-+        read(0),
-+        read(1),
-+        read(2),
-+        canned::simple_text_turn("First summary."),
-+        read(3),
-+        canned::simple_text_turn("Second summary."),
-+    ]));
-+    let (engine, handle) = Engine::new_with_model_client(
-+        deterministic_engine_config(workspace.path()),
-+        &Config::default(),
-+        mock.clone(),
-+    );
-+    let task = tokio::spawn(engine.run());
-+    run_turn
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop.rs` (modified, +3/-9)
-```diff
-@@ -65,6 +65,7 @@ struct TurnLoopProgress {
-     stream_open_timeout_retry_budget: StreamRetryBudget,
-     stream_unknown_outcome_retry_budget: StreamRetryBudget,
-     image_omission_notified: bool,
-+    rate_limit_noticed: bool,
-     child_request_retries: crate::tools::subagent::engine::ChildRequestRetries,
+@@ -763,10 +763,9 @@ fn render_available_skills_context_keeps_every_name_when_descriptions_overflow()
+         create_skill_dir(&tmpdir, &format!("skill-{i:03}"), &body);
+     }
+ 
+-    let rendered = crate::render_available_skills_context(&tmpdir.path().join("skills"))
+-        .expect("skill context");
++    let rendered = explicit_budget_index(&tmpdir.path().join("skills"));
+ 
+-    // 100 × 100 chars of description is ~10k, far over the default budget:
++    // 100 × 100 chars of description is ~10k, far over the 2,400-char budget:
+     // tier 1 cannot fit, so descriptions shrink or names stand alone.
+     for i in 0..100 {
+         let name = format!("- skill-{i:03}");
+@@ -814,9 +813,16 @@ fn mixed_description_lengths_share_the_shortened_budget_without_losing_rows() {
+     }
  }
  
-@@ -77,7 +78,6 @@ enum PhaseResult<T> {
- 
- struct PreparedModelStep {
-     request_nudge: Option<String>,
--    harness_meter: Option<String>,
-     prefix_check: serde_json::Value,
-     request: codewhale_models::MessageRequest,
-     zero_tool_turn: bool,
-@@ -95,7 +95,6 @@ pub(super) struct PendingProviderRequestReceipt {
-     pub(super) invoked: bool,
-     pub(super) turn_id: String,
-     pub(super) request_index: u32,
--    pub(super) harness_meter: Option<String>,
-     pub(super) prefix_check: serde_json::Value,
-     pub(super) reused_preparation: bool,
-     pub(super) wire: crate::llm_client::OutboundWireObservations,
-@@ -2040,6 +2039,7 @@ impl Engine {
-         // The user hears about images the route cannot see once per turn,
-         // not once per step and not for images replayed from history.
-         let image_omission_notified = false;
-+        let rate_limit_noticed = false;
- 
-         let mut progress = TurnLoopProgress {
-             prune_anchor: turn.unanswered_user_message.clone(),
-@@ -2066,6 +2066,7 @@ impl Engine {
-             stream_open_timeout_retry_budget,
-             stream_unknown_outcome_retry_budget,
-             image_omission_notified,
-+            rate_limit_noticed,
-             child_request_retries: Default::default(),
-         };
- 
-@@ -6625,9 +6626,6 @@ impl Engine {
-             "elapsed_ms": u64::try_from(pending.started_at.elapsed().as_millis()).unwrap_or(u64::MAX),
-             "cache_attribution": "Local prefix changes and wire schema measurements are context for reported usage, not proof that eviction caused a miss or that unreported retries were free.",
-         });
--        if let Some(meter) = pending.harness_meter {
--            receipt["harness_meter"] = json!(meter);
--        }
-         if let Some(cause) = cause {
-             receipt["cause"] = json!(cause);
-         }
-@@ -10368,7 +10366,6 @@ mod tests {
-             invoked: true,
-             turn_id: "turn-accounting-err".to_string(),
-             request_index: 1,
--            harness_meter: Some("[harness] step 3".into()),
-             prefix_check: json!({ "outcome": "stable" }),
-             reused_preparation: false,
-             wire: retry_observation.wire_observations.clone(),
-@@ -10398,7 +10395,6 @@ mod tests {
-         let Event::ProviderRequestReceipt { receipt } = event else {
-             panic!("expected ProviderRequestReceipt, got {event:?}");
-         };
--        assert_eq!(receipt["harness_meter"], "[harness] step 3");
-         assert_eq!(receipt["accounting_error"].as_str(), Some(err.as_str()));
++fn explicit_budget_config() -> super::SkillListingConfig {
++    super::SkillListingConfig::from_config(&codewhale_runtime::config::SkillsConfig {
++        listing_budget_fraction: Some(0.002),
++        ..Default::default()
++    })
++}
++
+ fn explicit_budget_index(root: &std::path::Path) -> String {
+     let registry = super::SkillRegistry::discover(root);
+-    let config = super::SkillListingConfig::default().with_explicit_budget(0.002);
++    let config = explicit_budget_config();
+     super::render_skills_block_with_configured_root(
+         &registry,
+         "en",
+@@ -848,6 +854,7 @@ fn default_budget_keeps_a_description_for_every_skill() {
+     assert_eq!(rows.len(), 65, "{rendered}");
+     for row in rows {
+         let (_, description) = row.split_once(": ").expect(row);
++        let (description, _) = description.rsplit_once(" (file: ").expect(row);
          assert!(
-             receipt.get("cause").is_none(),
-@@ -10433,7 +10429,6 @@ mod tests {
-             invoked: true,
-             turn_id: "turn-open-failed".to_string(),
-             request_index: 1,
--            harness_meter: None,
-             prefix_check: json!({ "outcome": "stable" }),
-             reused_preparation: false,
-             wire: retry_observation.wire_observations.clone(),
-@@ -10463,7 +10458,6 @@ mod tests {
-         let Event::ProviderRequestReceipt { receipt } = event else {
-             panic!("expected ProviderRequestReceipt, got {event:?}");
-         };
--        assert!(receipt.get("harness_meter").is_none());
-         assert_eq!(receipt["outcome"], "open_failed");
-         assert_eq!(receipt["cause"]["code"], "llm_network_error");
-         assert_eq!(receipt["cause"]["category"], "network");
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop/model_step.rs` (modified, +0/-2)
-```diff
-@@ -14,7 +14,6 @@ impl Engine {
-         let _timing = codewhale_runtime::logging::PhaseTimer::start("model_step");
-         let PreparedModelStep {
-             request_nudge,
--            harness_meter,
-             prefix_check,
-             request: stream_request,
-             zero_tool_turn,
-@@ -142,7 +141,6 @@ impl Engine {
-                 .stop_diagnostics
-                 .model_requests_started
-                 .saturating_add(1),
--            harness_meter,
-             prefix_check,
-             reused_preparation: false,
-             wire: retry_observation.wire_observations.clone(),
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop/preparation.rs` (modified, +127/-366)
-```diff
-@@ -533,6 +533,14 @@ impl Engine {
-             )
-             .await;
-         }
-+        self.record_harness_notices(
-+            turn,
-+            &mut progress.rate_limit_noticed,
-+            estimated_input,
-+            route_window_tokens,
-+            !zero_tool_turn && tool_policy.allows_tool(codewhale_tools::names::PRUNE_CONTEXT_NAME),
-+        )
-+        .await;
- 
-         // Three-zone prefix contract (#2264): freeze baseline on first
-         // turn, verify against it on subsequent turns. Operates alongside
-@@ -592,12 +600,6 @@ impl Engine {
-         // helper that seeded this turn and that `/preview-request`
-         // reports, so a deferred tool activated mid-turn is reflected
-         // identically in both places.
--        let harness_meter = self.render_turn_harness_meter(
--            turn,
--            estimated_input,
--            route_window_tokens,
--            !zero_tool_turn && tool_policy.allows_tool(codewhale_tools::names::PRUNE_CONTEXT_NAME),
--        );
-         let mut request = prepare_primary_turn_request(PrimaryTurnRequest {
-             model: self.session.model.clone(),
-             messages: {
-@@ -608,9 +610,6 @@ impl Engine {
-                         UserInputProvenance::Runtime,
-                     ));
-                 }
--                if let Some(meter) = &harness_meter {
--                    append_harness_meter_to_messages(&mut messages, meter.clone());
--                }
-                 messages
-             },
-             max_tokens: crate::route_budget::effective_max_output_tokens_for_turn_with_window(
-@@ -781,7 +780,6 @@ impl Engine {
- 
-         PhaseResult::Ready(PreparedModelStep {
-             request_nudge,
--            harness_meter,
-             prefix_check,
-             request: stream_request,
-             zero_tool_turn,
-@@ -1009,415 +1007,178 @@ impl Engine {
-             .await;
-         PhaseResult::Ready(PreparedModelStep {
-             request_nudge: None,
--            harness_meter: None,
-             prefix_check: json!({"outcome": "unavailable", "surface": "rlm"}),
-             request,
-             zero_tool_turn: true,
-             fleet_report_response: false,
-         })
+             description.chars().count() >= super::MIN_SHORTENED_DESCRIPTION_CHARS - 1,
+             "{row}"
+@@ -1025,27 +1032,42 @@ fn render_skills_block_holds_budget_with_five_digit_omission_counts() {
+         registry.warnings.push(format!("warning {i:05}"));
      }
  
--    fn render_turn_harness_meter(
--        &self,
-+    async fn record_harness_notices(
-+        &mut self,
-         turn: &TurnContext,
-+        rate_limit_noticed: &mut bool,
-         estimated_input: usize,
-         window_tokens: Option<u64>,
-         prune_eligible: bool,
--    ) -> Option<String> {
--        if harness_meter_disabled() {
--            return None;
-+    ) {
-+        if turn.last_compaction_step == Some(turn.step) || harness_notices_disabled() {
-+            return;
-         }
--        if turn.last_compaction_step == Some(turn.step) {
--            return None;
-+        let pressure = codewhale_runtime::retry_status::recent_rate_limit_pressure();
-+        let pressure_started = pressure.is_some() && !*rate_limit_noticed;
-+        *rate_limit_noticed = pressure.is_some();
-+        let mut notices = Vec::new();
-+        if let Some((hits, backoff)) = pressure.filter(|_| pressure_started) {
-+            notices.push(rate_limit_notice(hits, backoff));
-         }
--        let rate_limit_pressure = codewhale_runtime::retry_status::recent_rate_limit_pressure();
--        if turn.step == 0
--            && self.session.total_usage.input_tokens == 0
--            && self.session.total_usage.output_tokens == 0
--            && rate_limit_pressure.is_none()
-+        if prune_eligible
-+            && let Some(notice) = high_context_notice(estimated_input as u64, window_tokens)
-+            && !self
-+                .session
-+                .messages
-+                .iter()
-+                .any(crate::runtime_handoff::is_high_context_notice)
-         {
--            return None;
-+            notices.push(notice);
-+        }
-+        for notice in notices {
-+            self.add_session_message(crate::runtime_handoff::harness_notice_runtime_message(
-+                &notice,
-+            ))
-+            .await;
-         }
--
--        let cumulative_input = self
--            .session
--            .total_usage
--            .input_tokens
--            .saturating_add(u64::from(turn.usage.input_tokens));
--        let cumulative_output = self
--            .session
--            .total_usage
--            .output_tokens
--            .saturating_add(u64::from(turn.usage.output_tokens));
--        let cumulative_cached = match (
--            self.session.total_usage.cache_read_input_tokens,
--            turn.usage.prompt_cache_hit_tokens,
--        ) {
--            (Some(a), Some(b)) => Some(a.saturating_add(u64::from(b))),
--            (Some(a), None) => Some(a),
--            (None, Some(b)) => Some(u64::from(b)),
--            (None, None) => None,
--        };
--        let cumulative_cache_write = match (
--            self.session.total_usage.cache_creation_input_tokens,
--            turn.usage.prompt_cache_write_tokens,
--        ) {
--            (Some(a), Some(b)) 
+-    let rendered =
+-        super::render_skills_block(&registry, "en", tmpdir.path()).expect("skill context");
+-    let omitted_skills = rendered
+-        .lines()
+-        .find(|line| line.contains("additional skills omitted"))
+-        .and_then(|line| line.split_whitespace().nth(2))
+-        .and_then(|count| count.parse::<usize>().ok())
+-        .expect("skill omission count");
+-    let omitted_warnings = rendered
+-        .lines()
+-        .find(|line| line.contains("additional warnings omitted"))
+-        .and_then(|line| line.split_whitespace().nth(2))
+-        .and_then(|count| count.parse::<usize>().ok())
+-        .expect("warning omission count");
++    for (config, budget) in [
++        (explicit_budget_config(), super::MIN_AVAILABLE_SKILLS_CHARS),
++        (
++            super::SkillListingConfig::default(),
++            super::MAX_AVAILABLE_SKILLS_CHARS_CEILING,
++        ),
++    ] {
++        let rendered = super::render_skills_block_with_configured_root(
++            &registry,
++            "en",
++            tmpdir.path(),
++            None,
++            config,
++            config.budget_chars(None),
++        )
++        .expect("skill context");
++        let omitted_skills = rendered
++            .lines()
++            .find(|line| line.contains("additional skills omitted"))
++            .and_then(|line| line.split_whitespace().nth(2))
++            .and_then(|count| count.parse::<usize>().ok())
++            .expect("skill omission count");
++        let omitted_warnings = rendered
++            .lines()
++            .find(|line| line.contains("additional warnings omitted"))
++            .and_then(|line| line.split_whitespace().nth(2))
++            .and_then(|count| count.parse::<usize>().ok())
++            .expect("warning omission count");
+ 
+-    assert!(omitted_skills > 9_999, "fixture must exercise five digits");
+-    assert!(
+-        omitted_warnings > 9_999,
+-        "fixture must exercise five digits"
+-    );
+-    assert!(rendered.chars().count() <= super::MAX_AVAILABLE_SKILLS_CHARS);
++        assert!(omitted_skills > 9_999, "fixture must exercise five digits");
++        assert!(
++            omitted_warnings > 9_999,
++            "fixture must exercise five digits"
++        );
++        assert!(rendered.chars().count() <= budget, "{budget}");
++    }
+ }
+ 
+ #[test]
+@@ -3453,7 +3475,7 @@ fn tier3_names_only_preserves_skill_paths_when_budget_allows() {
+         "en",
+         tmpdir.path(),
+         None,
+-        super::SkillListingConfig::default(),
++        explicit_budget_config(),
+         3_000,
+     )
+     .expect("skill context");
+```
+
+**File**: `docs/CONFIGURATION.md` (modified, +1/-1)
+```diff
+@@ -3035,7 +3035,7 @@ deferred follow-up.
+ - `[skills.bundled].install` (`"auto"` default, `"all"`, `"none"`): controls bundle writes independently of discovery. `auto` keeps deletion-as-opt-out and disables installation when `skills_dir` is set. `all` repairs enabled missing skills into `$CODEWHALE_HOME/skills/.system` (normally `~/.codewhale/skills/.system`) even with a discovery override. `none` writes nothing and leaves the marker untouched. Modified and managed bodies are preserved in every mode. The six starters share one content fingerprint.
+ - `[skills.bundled].selected` / `disabled` / `explicit_only` (arrays of names, default `[]`): selection limits installation and discovery; empty selects the whole bundle. Disabled wins and reveals lower-root copies. Explicit-only retains user invocation while removing the shipped copy from the model index and model loading. Aliases share canonical policy. These settings affect recognized global bundle copies only and never delete files. Profile fields merge separately; `[]` clears an inherited list. `doctor` warns about unknown/ignored entries and `/skills inspect` reports per-path reasons. See [bundled skills](SKILLS.md#bundled-skills).
+ - `[skills].listing_max_description_chars` (integer, default `120`, range `1..=40000`): description cap for the once-per-session `<codewhale:runtime_event kind="skills_context">` catalog (and `/context` / `doctor --context-json` preview), the description warning in `/skills inspect`, and the descriptions in the `load_skill` list. Unknown `[skills]` keys are rejected.
+-- `[skills].listing_budget_fraction` (finite number, default `0.002`, greater than `0` and at most `1`): share of the route window for the bounded 3-tier `<codewhale:runtime_event kind="skills_context">` listing, estimated at four characters per token and clamped to `2400..=40000` characters. Installed skills (trusted project roots, `~/.codewhale/skills`, enabled plugins with descriptions, and compatible roots excluding Cursor/Claude vendor defaults under `/.cursor/` and `/.claude/`) are surfaced once per parent session in that history message — keeping the static system prompt cache-stable and re-injecting automatically after `/compact` — while sub-agents continue loading skills on demand through [`load_skill`](SKILLS.md#config-knobs). Explicit profile fields override inherited values independently.
++- `[skills].listing_budget_fraction` (finite number, default `0.002`, greater than `0` and at most `1`): share of the route window for the bounded 3-tier `<codewhale:runtime_event kind="skills_context">` listing, estimated at four characters per token and clamped to `2400..=40000` characters. When the key is unset, the listing grows past that share, up to 40,000 characters, until every skill keeps at least 40 characters of its description (or all of a shorter one); a value you set, including `0.002`, is applied exactly. Installed skills (trusted project roots, `~/.codewhale/skills`, enabled plugins with descriptions, and compatible roots excluding Cursor/Claude vendor defaults under `/.cursor/` and `/.claude/`) are surfaced once per parent session in that history message — keeping the static system prompt cache-stable and re-injecting automatically after `/compact` — while sub-agents continue loading skills on demand through [`load_skill`](SKILLS.md#config-knobs). Explicit profile fields override inherited values independently.
+ - `[skills].always_load` (array of skill names, default `[]`): preloads the full body of each named skill into the session's `skills_context` message at session start (mirroring `[tools] always_load`). An unavailable or model-ineligible skill produces a status warning and the turn continues. A user-owned override keeps its own invocation policy. Preloaded bodies are capped at 64 KiB per skill and 128 KiB total, with a warning on truncation.
+ - Skill manifests may declare named tool and MCP dependencies in `agents/openai.yaml`. Explicit user mentions can activate enabled lazy servers already approved in MCP configuration, subject to the turn’s tool restrictions.
+ - `[skills].scan_codewhale_only` (bool, default `false`): when `true`, session
+```
+
+**File**: `docs/SKILLS.md` (modified, +2/-2)
+```diff
+@@ -364,7 +364,7 @@ Installed skills from trusted project roots, `~/.codewhale/skills`, enabled plug
+ 
+ Bundled policy governs installed copies only: discovery applies `disabled` and `selected` to a shipped copy, identified by its path and a byte-for-byte body match, so a skill you wrote yourself survives them. `always_load` sees the result rather than re-deciding it — a name the registry carries is preloaded as-is, and only a name the registry does not carry is reported against the bundled list that excludes it. Naming your own skill in both `always_load` and `disabled` is therefore not a configuration error; the entry loads. Preloaded bodies are capped at 64 KiB per skill and 128 KiB total with a warning if truncated.
+ 
+-For a large catalog, tune both settings together. Raising only the description cap can still leave too little room for the full list. For example, a cap of `400` and a fraction of `0.05` allow up to 25,600 characters for the whole index on a 128,000-token route. Check the result with `codewhale doctor --context-json`. When the full list exceeds its budget, the renderer reserves up to 40 characters per description before sharing the remaining space. If even those previews cannot fit, it lists names. Automatic compaction retains the latest catalog or its withdrawal.
++For a large catalog, tune both settings together. Raising only the description cap can still leave too little room for the full list. For example, a cap of `400` and a fraction of `0.05` allow up to 25,600 characters for the whole index on a 128,000-token route. Check the result with `codewhale doctor --context-json`. When the full list exceeds its budget, the renderer reserves up to 40 characters per description before sharing the remaining space. If `listing_budget_fraction` is unset, the budget first grows, up to 40,000 characters, until those previews fit; a fraction you set, including `0.002`, is applied exactly. If even those previews cannot fit, it lists names. Automatic compaction retains the latest catalog or its withdrawal.
+ 
+ The preview favors trigger clauses (`Use when:` and localized markers such as `Триггеры:` or `触发条件：`) and shortens descriptions before falling back to names; the names-only tier keeps a skill's path when it fits. When descriptions are shortened, the context report includes a count in the preview detail. Descriptions exceeding the configured cap without a recognized trigger produce a load warning. `/skills inspect` shows a localized note with the same effective cap.
+ 
+@@ -386,7 +386,7 @@ skills_dir = "/path/to/skills"
+ # Owned Codewhale roots and an explicit skills_dir override still apply.
+ scan_codewhale_only = false
+ listing_max_description_chars = 120
+-listing_budget_fraction = 0.002
++# listing_budget_fraction = 0.002
+ always_load = []
+ 
+ # Optional registry / install size overrides used by --remote, sync, and install.
 ```
 
 ---
 
-### Incident Patch 3: `19e0a696` (2026-12-17)
-**Commit Message**: fix(engine): make prune_context optional and state its cache cost
+### Incident Patch 2: `777e9408` (2026-12-19)
+**Commit Message**: test(search): give managed-off fixture an API key so Engine::new builds the client
 
-#7810 reports that the model can rewrite early history with no way to opt out.
-13c0e1bc75d made the tool dispatchable again, so a successful apply now changes
-the request from the earliest touched message on.
+a_managed_off_reaches_every_agent_whatever_the_person_saved loaded
+config.toml without an API key, leaving engine.codewhale_client as None
+and panicking when child_and_grandchild unwrapped it. Match
+SearchSession::with_config by calling with_legacy_root.
 
-Two faults showed up on the wire. `[tools.overrides]` with `type = "disabled"`
-is the documented way to turn a tool off, but it only reached registered tools,
-and `prune_context` is injected afterwards. And when context passed half the
-window, the Engine loaded the tool into the live tool list by itself. Tools
-come before messages in the prefix, so that moved the whole cached prefix even
-when nothing was pruned (13 tools on one request, 14 on the next).
+Checks observed on this tree:
+- scripts/dev-test.sh crates/runtime/src/config/search.rs: 383 passed, 614 skipped
+- scripts/dev-test.sh crates/engine/src/core/engine/tests/third_party_search.rs a_managed_off_reaches_every_agent_whatever_the_person_saved: 1 passed, 8381 skipped
+- cargo fmt --check, compile-changelog.py --check, check-file-size-budget.py: pass
 
-The override now removes the tool from the catalog and drops the half-window
-notice. The Engine no longer loads the tool by itself. The notice goes only to
-sessions that can run the tool, and it states the cost. `inspect` estimates the
-later tokens each suggested offload would resend, `apply` reports the same
-estimate, and a prune is logged as `reset:prune` so `/cache stats` can name it.
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-The tool stays on by default and can still change early messages. Both a
-
-**File**: `changes/prune-context-opt-out.md` (added, +6/-0)
+**File**: `crates/engine/src/core/engine/tests/third_party_search.rs` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,6 @@
+@@ -960,7 +960,9 @@ async fn a_managed_off_reaches_every_agent_whatever_the_person_saved() {
+     for document in ["", "[search]\nthird_party = \"on\"\n"] {
+         let path = dir.path().join("config.toml");
+         fs::write(&path, document).expect("config");
+-        let api = Config::load(Some(path), None).expect("load");
++        let api = Config::load(Some(path), None)
++            .expect("load")
++            .with_legacy_root(Some("child-local-fixture".into()), None);
+         let session = SearchSession::open(dir.path(), api);
+         let (child, grandchild) = session.child_and_grandchild(session.context());
+         let agents = [
+```
+
+---
+
+### Incident Patch 3: `896ea48a` (2026-12-19)
+**Commit Message**: fix(engine): bound blocking Gemini calls across SSE keepalives
+
+handle_gemini_message folds a streamGenerateContent SSE stream into one
+message, the same shape #7824 bounds for Responses. Keep-alive comments
+refresh the byte-level idle timer, so a compaction summary or translation
+on a Gemini route could wait indefinitely. Apply the non-streaming
+active-time envelope while opening and folding that stream; streaming
+callers keep their normal deadlines.
+
+Builds on the #7824 merge. Regression test
+gemini_keepalives_do_not_extend_the_non_streaming_envelope added; not yet
+run (local engine build was stopped before tests ran). Needs CI.
+
+Refs #6184
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `changes/gemini-blocking-call-envelope.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
 +---
 +section: Fixed
-+issues: #7810
-+credit: @7jrxt42BxFZo4iAnN4CX
++issues: #6184
 +---
-+`[tools.overrides] "prune_context" = { type = "disabled" }` now removes the tool and its context notice. Codewhale no longer adds `prune_context` to the live tool list at half the context window, which reset the cached prefix even when nothing was pruned. The tool now reports how many later tokens a change would resend without cache reuse.
++A blocking Gemini request, such as a compaction summary, now stops at the non-streaming request limit even when the provider keeps sending SSE keep-alive comments without an answer. Streaming turns keep their existing deadlines.
 ```
 
-**File**: `config.example.toml` (modified, +4/-0)
+**File**: `crates/engine/src/client/gemini.rs` (modified, +17/-0)
 ```diff
-@@ -1734,6 +1734,10 @@ base_url = "https://integrate.api.nvidia.com/v1"
- # # Disable a tool entirely — removes it from the model-visible catalog.
- # "Web" = { type = "disabled" }
- #
-+# # Keep the model from rewriting earlier messages to free context. Pruning
-+# # loses provider cache reuse from the earliest changed message on.
-+# "prune_context" = { type = "disabled" }
-+#
- # # Add a tool backed by a script. Relative paths resolve against plugin_dir.
- # "audited_shell" = { type = "script", path = "audit-shell.sh" }
- #
-```
-
-**File**: `crates/engine/src/core/engine.rs` (modified, +1/-1)
-```diff
-@@ -7438,7 +7438,7 @@ impl Engine {
-             &always_load,
-             self.config.strict_tool_mode,
-             allowed_tools,
--            self.config.disallowed_tools.clone(),
-+            self.surface_denied_tools(),
-             self.config.max_tool_calls,
-             // Model metadata wins once wired; today the hint is always None
-             // and the [features] flags decide.
-```
-
-**File**: `crates/engine/src/core/engine/host_profile.rs` (modified, +22/-1)
-```diff
-@@ -263,7 +263,7 @@ impl Engine {
-                 &always_load,
-                 false,
-                 allowed,
--                self.config.disallowed_tools.clone(),
-+                self.surface_denied_tools(),
-                 self.config.max_tool_calls,
-                 tool_catalog::ToolMode::Direct,
-             )
-@@ -276,6 +276,27 @@ impl Engine {
-             plugin_tool_names,
-         }
-     }
-+
-+    pub(super) fn surface_denied_tools(&self) -> Option<Vec<String>> {
-+        let mut denied = self.config.disallowed_tools.clone();
-+        let prune_disabled = self
-+            .api_config
-+            .tools
-+            .as_ref()
-+            .and_then(|tools| tools.overrides.as_ref())
-+            .is_some_and(|overrides| {
-+                overrides.iter().any(|(name, value)| {
-+                    name.eq_ignore_ascii_case(codewhale_tools::names::PRUNE_CONTEXT_NAME)
-+                        && matches!(value, codewhale_runtime::config::ToolOverride::Disabled)
-+                })
-+            });
-+        if prune_disabled {
-+            denied
-+                .get_or_insert_default()
-+                .push(codewhale_tools::names::PRUNE_CONTEXT_NAME.to_string());
-+        }
-+        denied
-+    }
- }
- fn remove_acp_overridden_builtin(registry: &mut crate::tools::ToolRegistry, tool_name: &str) {
-     let aliases: &[&str] = match tool_name {
-```
-
-**File**: `crates/engine/src/core/engine/tests/turn_wire_shape.rs` (modified, +140/-0)
-```diff
-@@ -194,3 +194,143 @@ async fn tool_steps_end_on_the_tool_result_and_extend_the_previous_request() {
-         }
-     }
- }
-+
-+async fn half_full_turn(overrides: &[&str]) -> (Vec<MessageRequest>, Vec<Message>, Vec<String>) {
-+    const WINDOW: u32 = 128_000;
-+    codewhale_runtime::retry_status::clear_rate_limit();
-+    let workspace = tempdir().unwrap();
-+    for n in 0..2 {
-+        fs::write(workspace.path().join(format!("note-{n}.md")), "note").unwrap();
-+    }
-+    let mut config = Config::default();
-+    config.provider = Some("deepseek".to_string());
-+    let mut providers = ProvidersConfig::default();
-+    providers.deepseek.context_window = Some(WINDOW);
-+    config.providers = Some(providers);
-+    if !overrides.is_empty() {
-+        config.tools = Some(
-+            serde_json::from_value(json!({
-+                "overrides": overrides
-+                    .iter()
-+                    .map(|name| ((*name).to_string(), json!({"type": "disabled"})))
-+                    .collect::<serde_json::Map<_, _>>(),
-+            }))
-+            .unwrap(),
-+        );
-+    }
-+    let read = |n: usize| {
-+        canned::tool_call_turn(
-+            &format!("read-{n}"),
-+            "read",
-+            &json!({"path": format!("note-{n}.md")}).to_string(),
+@@ -728,6 +728,23 @@ impl CodewhaleClient {
+     pub(super) async fn handle_gemini_message(
+         &self,
+         prepared: &super::PreparedOutboundRequest,
++    ) -> Result<MessageResponse> {
++        let budget = super::non_streaming_request_envelope();
++        crate::llm_client::rate_limit::active_timeout_total(
++            budget,
++            self.fold_gemini_message(prepared),
 +        )
-+    };
-+    let mock = std::sync::Arc::new(MockLlmClient::new(vec![
-+        read(0),
-+        read(1),
-+        canned::simple_text_turn("Done."),
-+    ]));
-+    let (mut engine, handle) = Engine::new_with_model_client(
-+        deterministic_engine_config(workspace.path()),
-+        &config,
-+        mock.clone(),
-+    );
-+    let text = |role, text: String| Message {
-+        role,
-+        content: vec![ContentBlock::Text {
-+            text,
-+            cache_control: None,
-+        }],
-+    };
-+    engine.session.replace_messages(vec![
-+        text(Role::User, "stale tool output line\n".repeat(12_500)),
-+        text(Role::Assistant, "Noted.".to_string()),
-+    ]);
-+    let estimate =
-+        crate::compaction::estimate_input_tokens_for_pressure(&engine.session.messages, None);
-+    assert!(
-+        (WINDOW as usize / 2..WINDOW as usize * 4 / 5).contains(&estimate),
-+        "seeded history must sit between half the window and compaction: {estimate}"
-+    );
-+    let task = tokio::spawn(engine.run());
-+    handle
-+        .send(external_user_message_op(
-+            "Read both notes.",
-+            AppMode::Agent,
-+            &config,
-+        ))
 +        .await
-+        .unwrap();
-+    let mut catalog = Vec::new();
-+    {
-+        let mut rx = handle.rx_event.write().await;
-+        loop {
-+            let event = tokio::time::timeout(model_turn_event_timeout(), rx.recv())
-+                .await
-+                .unwrap()
-+                .unwrap();
-+            if let Event::TurnComplete {
-+                status,
-+                error,
-+                tool_catalog,
-+                ..
-+            } = event
-+            {
-+                assert_eq!(status, TurnOutcomeStatus::Completed, "{error:?}");
-+                catalog.extend(tool_catalog.into_iter().flatten().map(|tool| tool.name));
-+                break;
-+            }
++        .map_err(|_| {
++            let error = LlmError::Timeout(budget);
++            codewhale_runtime::retry_status::failed(error.to_string());
++            error
++        })?
++    }
++
++    async fn fold_gemini_message(
++        &self,
++        prepared: &super::PreparedOutboundRequest,
+     ) -> Result<MessageResponse> {
+         use futures_util::StreamExt;
+ 
+```
+
+**File**: `crates/engine/src/client/test_cases_01.rs` (modified, +57/-0)
+```diff
+@@ -715,6 +715,63 @@ async fn responses_keepalives_do_not_extend_the_non_streaming_envelope() {
+     panic!("a streaming caller must still receive the late completion");
+ }
+ 
++#[tokio::test]
++async fn gemini_keepalives_do_not_extend_the_non_streaming_envelope() {
++    use axum::response::sse::{Event, KeepAlive, Sse};
++    use futures_util::StreamExt;
++
++    let _env_lock = crate::test_support::lock_test_env();
++    let _envelope = NonStreamingEnvelopeGuard::millis(2000);
++    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++    let address = listener.local_addr().unwrap();
++    let app = axum::Router::new().fallback(axum::routing::post(|| async {
++        Sse::new(futures_util::stream::once(async {
++            tokio::time::sleep(Duration::from_millis(2500)).await;
++            Ok::<_, std::convert::Infallible>(Event::default().data(
++                r#"{"responseId":"resp_late","candidates":[{"content":{"role":"model","parts":[{"text":"late"}]},"finishReason":"STOP"}]}"#,
++            ))
++        }))
++        .keep_alive(KeepAlive::new().interval(Duration::from_millis(100)))
++    }));
++    let server = tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
++    let model = "gemini-3.1-pro-preview";
++    let mut config = Config::default();
++    config.provider = Some("google".to_string());
++    config.default_text_model = Some(model.to_string());
++    config.providers = Some(ProvidersConfig {
++        google: ProviderConfig {
++            api_key: Some("AIzaTestKey123".to_string()),
++            base_url: Some(format!("http://{address}/v1beta")),
++            model: Some(model.to_string()),
++            ..ProviderConfig::default()
++        },
++        ..ProvidersConfig::default()
++    });
++    let client = CodewhaleClient::new(&config).unwrap();
++    let mut request = minimal_zen_request(model);
++    request.model = model.to_string();
++    let err = client
++        .create_message(request.clone())
++        .await
++        .expect_err("SSE keepalives must not keep a blocking request alive");
++    assert!(
++        matches!(
++            err.downcast_ref::<LlmError>(),
++            Some(LlmError::Timeout(duration)) if *duration == Duration::from_secs(2)
++        ),
++        "{err:#}"
++    );
++
++    let mut stream = client.create_message_stream(request).await.unwrap();
++    while let Some(event) = stream.next().await {
++        if matches!(event.unwrap(), StreamEvent::MessageStop) {
++            server.abort();
++            return;
 +        }
 +    }
-+    let history = handle.get_session_snapshot().await.unwrap().messages;
-+    handle.send(Op::Shutdown).await.unwrap();
-+    task.await.unwrap();
-+    (mock.captured_requests(), history, catalog)
++    panic!("a streaming caller must still receive the late completion");
 +}
 +
-+fn context_notices(messages: &[Message]) -> usize {
-+    messages
-+        .iter()
-+        .filter(|message| crate::runtime_handoff::is_high_context_notice(message))
-+        .count()
-+}
-+
-+#[tokio::test]
-+async fn passing_half_the_window_keeps_the_pinned_tools_and_sends_one_notice() {
-+    let (requests, history, catalog) = half_full_turn(&[]).await;
-+    assert_eq!(requests.len(), 3);
-+    assert!(catalog.iter().any(|name| name == "prune_context"));
-+    assert_eq!(context_notices(&history), 1);
-+    for request in &requests {
-+        assert_eq!(
-+            serde_json::to_string(&request.tools).unwrap(),
-+            serde_json::to_string(&requests[0].tools).unwrap(),
-+            "crossing half the window must not move the pinned tool list"
-+        );
-+        assert!(
-+            request
-+                .tools
-+                .iter()
-+                .flatten()
-+                .all(|tool| tool.name != "prune_context")
-+        );
-+        assert_eq!(context_notices(&request.messages), 1);
-+    }
-+}
-+
-+#[tokio::test]
-+async fn disabling_prune_context_removes_the_tool_and_every_mention_of_it() {
-+    let (requests, history, catalog) = half_full_turn(&["prune_context"]).await;
-+    assert_eq!(requests.len(), 3);
-+    assert!(catalog.iter().all(|name| name != "prune_context"));
-+    assert_eq!(context_notices(&history), 0);
-+    for request in &requests {
-+        let system = serde_json::to_string(&request.system).unwrap();
-+        assert!(!system.contains("prune_context"), "{system}");
-+        assert!(
-+            !serde_json::to_string(&request.messages)
-+                .un
-```
-
-**File**: `crates/engine/src/core/engine/tool_catalog.rs` (modified, +1/-1)
-```diff
-@@ -390,7 +390,7 @@ fn prune_context_tool() -> Tool {
-     Tool {
-         tool_type: None,
-         name: PRUNE_CONTEXT_NAME.to_string(),
--        description: "Inspect conversation message IDs or offload/remove stale earlier outputs to free context window space before compaction. Active-turn messages are protected; offloaded messages remain recoverable via retrieve_tool_result.".to_string(),
-+        description: "Inspect conversation message IDs or offload/remove stale earlier outputs to free context window space before compaction. Applying rewrites history, so the next request loses provider cache reuse after the earliest changed message. Active-turn messages are protected; offloaded messages remain recoverable via retrieve_tool_result.".to_string(),
-         input_schema: json!({
-             "type": "object",
-             "properties": {
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop.rs` (modified, +25/-10)
-```diff
-@@ -2472,13 +2472,7 @@ impl Engine {
-             if blocked_error.is_none() && tool_name == PRUNE_CONTEXT_NAME && tool_def.is_some() {
-                 if registry_has_spec
-                     || source == ToolCallSource::Extension
--                    || self.child_host.is_some()
--                    || tool_registry.is_none_or(|registry| {
--                        let context = registry.context();
--                        context.tool_authority.is_some()
--                            || context.child_host.is_some()
--                            || context.acp_host.is_some()
--                    })
-+                    || !self.root_session_can_prune(tool_registry)
-                 {
-                     blocked_error = Some(ToolError::permission_denied(
-                         "Only the root session can use the built-in prune_context tool",
-@@ -3764,6 +3758,16 @@ impl Engine {
-         }
-     }
- 
-+    fn root_session_can_prune(&self, registry: Option<&crate::tools::ToolRegistry>) -> bool {
-+        self.child_host.is_none()
-+            && registry.is_some_and(|registry| {
-+                let context = registry.context();
-+                context.tool_authority.is_none()
-+                    && context.child_host.is_none()
-+                    && context.acp_host.is_none()
-+            })
-+    }
-+
-     async fn execute_prune_context(
-         &mut self,
-         id: &str,
-@@ -3842,10 +3846,18 @@ impl Engine {
-                 let session_id = self.session.id.clone();
-                 #[cfg(any(test, feature = "test-support"))]
-                 let env_ticket = crate::test_support::env_scope_ticket();
--                let purged = tokio::task::spawn_blocking(move || {
-+                let (purged, resent) = tokio::task::spawn_blocking(move || {
-                     #[cfg(any(test, feature = "test-support"))]
-                     let _membership = crate::test_support::join_env_scope(env_ticket);
--                    crate::purge::execute_purge_operations(&messages, &ops, &session_id)
-+                    crate::purge::execute_purge_operations(&messages, &ops, &session_id).map(
-+                        |purged| {
-+                            let resent = crate::purge::tokens_after_first_change(
-+                                &messages,
-+                                &purged.messages,
-+                            );
-+                            (purged, resent)
-+                        },
-+                    )
-                 })
-                 .await
-                 .map_err(|error| {
-@@ -3864,6 +3876,9 @@ impl Engine {
-                         .saturating_sub(messages_before.saturating_sub(messages_after));
-                 }
-                 self.session.replace_messages(purged.messages);
-+                if let Some(pm) = self.session.prefix_stability.as_mut() {
-+                    pm.note_history_reset("prune");
-+                }
-                 self.session.latest_parent_input_tokens = None;
-                 batch.turn.clear_parent_input_tokens();
-                 self.emit_session_updated().await;
-@@ -3874,7 +3889,7 @@ impl Engine {
-                 ) as u64;
-                 let freed = tokens_before.saturating_sub(tokens_after);
-                 let summary = format!(
--                    "Pruned context: {messages_before} -> {messages_after} messages ({} removed, {} offloaded), ~{freed} tokens freed ({tokens_before} -> {tokens_after}). Offloaded messages remain recoverable via retrieve_tool_result.",
-+                    "Pruned context: {messages_before} -> {messages_after} messages ({} removed, {} offloaded), ~{freed} tokens freed ({tokens_before} -> {tokens_after}). The next request resends ~{resent} later tokens without provider cache reuse. Offloaded messages remain recoverable via retrieve_tool_result.",
-                     purged.removed_count, purged.offloaded_count,
-                 );
-                 crate::purge::emit_purge_completed_with_tokens(
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop/preparation.rs` (modified, +7/-30)
-```diff
-@@ -196,7 +196,7 @@ impl Engine {
-                     .await;
-         }
- 
--        let mut active_tools = active_tools_for_request(
-+        let active_tools = active_tools_for_request(
-             &super::super::tool_catalog::mode_visible_catalog(
-                 &progress.tool_catalog,
-                 progress.mode,
-@@ -349,32 +349,6 @@ impl Engine {
-             }
-         }
- 
--        if !zero_tool_turn
--            && route_window_tokens.is_some_and(|window| {
--                window > 0 && (estimated_input as u64).saturating_mul(100) / window >= 50
--            })
--            && tool_policy.allows_tool(codewhale_tools::names::PRUNE_CONTEXT_NAME)
--            && progress
--                .tool_catalog
--                .iter()
--                .any(|tool| tool.name == codewhale_tools::names::PRUNE_CONTEXT_NAME)
--            && progress
--                .active_tool_names
--                .insert(codewhale_tools::names::PRUNE_CONTEXT_NAME.to_string())
--        {
--            self.session
--                .pending_prefix_change_reason
--                .get_or_insert_with(|| "tool_surface".to_string());
--            active_tools = active_tools_for_request(
--                &super::super::tool_catalog::mode_visible_catalog(
--                    &progress.tool_catalog,
--                    progress.mode,
--                ),
--                &progress.active_tool_names,
--                strict_tool_mode,
--            );
--        }
--
-         // #136: drain any LSP diagnostics collected since the last
-         // request and inject them as a synthetic user message so the
-         // model sees compile errors before its next reasoning step.
-@@ -538,7 +512,9 @@ impl Engine {
-             &mut progress.rate_limit_noticed,
-             estimated_input,
-             route_window_tokens,
--            !zero_tool_turn && tool_policy.allows_tool(codewhale_tools::names::PRUNE_CONTEXT_NAME),
-+            !zero_tool_turn
-+                && tool_policy.allows_tool(codewhale_tools::names::PRUNE_CONTEXT_NAME)
-+                && self.root_session_can_prune(Some(&tool_policy.registry)),
-         )
-         .await;
- 
-@@ -1077,7 +1053,7 @@ fn high_context_notice(estimated_input: u64, window_tokens: Option<u64>) -> Opti
-     let percent = (estimated_input.saturating_mul(100) / window).min(100);
-     (percent >= HIGH_CONTEXT_NOTICE_PERCENT).then(|| {
-         format!(
--            "{}{percent}% full ({estimated_input} / {window} tokens). Load prune_context if deferred, then call it to drop stale outputs.",
-+            "{}{percent}% full ({estimated_input} / {window} tokens). `prune_context` can offload stale tool output. Applying it rewrites earlier history, so the next request resends everything after the earliest change without provider cache reuse. Prune only when much work remains, and prefer recent outputs.",
-             crate::runtime_handoff::HIGH_CONTEXT_NOTICE_PREFIX,
-         )
-     })
-@@ -1105,7 +1081,8 @@ mod harness_notice_tests {
-         assert_eq!(high_context_notice(99_999, None), None);
-         let notice = high_context_notice(110_000, Some(200_000)).unwrap();
-         assert!(notice.starts_with("Context is 55% full (110000 / 200000 tokens)."));
--        assert!(notice.contains("prune_context"));
-+        assert!(notice.contains("`prune_context`"));
-+        assert!(notice.contains("without provider cache reuse"));
-     }
- 
-     #[tokio::test]
+ #[tokio::test]
+ async fn retry_after_beyond_recovery_budget_returns_typed_refusal() {
+     let _env_lock = crate::test_support::lock_test_env();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7814** (2026-12-17): fix(engine): keep git status probes single-flight (#7809) (@SparkofSpike)
-- **PR #7805** (2026-12-16): fix(tui): distinguish skills history from catalog previews (@Hmbown)
-- **PR #7804** (2026-12-16): Windows fixes for 0.10.5: plugin snapshots, PowerShell off PATH, Python checker (@Hmbown)
-- **PR #7801** (2026-12-16): fix(runtime): enforce blocking tool hooks for ACP turns (@Hmbown)
-- **PR #7800** (2026-12-16): docs(zh_hans): cover the desktop app and bring 19 pages up to date (@Hmbown)
-- **PR #7799** (2026-12-16): fix(engine): preserve parent tool controls in child sessions (@Hmbown)
+- **PR #7859** (2026-12-19): fix(skills): keep a description for every skill under the default budget (@Hmbown)
+- **PR #7858** (2026-12-19): fix(engine): bound blocking Gemini calls across SSE keepalives (@Hmbown)
+- **PR #7856** (closed): Preserve an explicit search restriction across configuration refreshes (@Hmbown)
+- **PR #7855** (closed): Expect the app's own MCP path in the reload failure test (@Hmbown)
+- **PR #7854** (closed): Keep delegated configuration consistent across session changes (@Hmbown)
+- **PR #7853** (closed): Distinguish a saved search preference from effective access (@Hmbown)
 
 ---
 
@@ -3394,31 +2293,40 @@ The tool stays on by default and can still change early messages. Both a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine): scope the rate-limit notice to the active provider
+## X. skills): document the default catalog lift and repair its tests
 
 **RULE**:
-When implementing operations in `changes/one-answer-per-request.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/skills/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40ed89c5`: engine): scope the rate-limit notice to the active provider. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `695df9f1`: skills): document the default catalog lift and repair its tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changes/one-answer-per-request.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/skills/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Rate limits on the provider in use and high context use are now reported once, as saved session history.
+/// Default share of the context window for the catalog preview. Conservative
+/// on purpose — the index is routing metadata, not the work.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Provider rate limits and high context use are now reported once, as saved session history.
+/// Share of the context window the catalog preview may take. Conservative on
+/// purpose — the index is routing metadata, not the work.
+    #[cfg(any(test, feature = "test-support"))]
+    pub const fn with_explicit_budget(mut self, budget_fraction: f64) -> Self {
+        self.budget_fraction = budget_fraction;
+        self.keep_every_description = false;
+        self
+    }
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40ed89c5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `695df9f1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

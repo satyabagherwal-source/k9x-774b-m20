@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T04:58:28.595Z",
+  "last_updated": "2026-12-19T05:15:10.774Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -860,14 +860,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clef",
-      "content_hash": "f104947e8337c39fbc50934f0d62ef5871c2cbab6ae1772c0a45ddedcca1c04c",
-      "verified_at": "2026-12-13T17:16:29.642Z",
+      "content_hash": "9c1fb4fdce4e009a83d21542d891ecf84e6f8e2a80e0743de707ac45c8495ffd",
+      "verified_at": "2026-12-19T05:15:07.754Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T17:16:29.642Z"
+      "last_updated": "2026-12-19T05:15:07.754Z"
     },
     "Cloudflare/clef-flash": {
       "repository": "Cloudflare/clef-flash",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "5837c15cb15d0f48e3107e2590e9cfa38ba2f3bb6e1e92ec5559c6662ce960d9",
-      "verified_at": "2026-12-18T01:19:55.250Z",
+      "content_hash": "81e03dc0dacaee269db31cf33914164ab771f662a0505766a078c82e2ba6d332",
+      "verified_at": "2026-12-19T05:15:10.772Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:19:55.250Z"
+      "last_updated": "2026-12-19T05:15:10.772Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",

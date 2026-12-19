@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T04:58:37.090Z",
+  "last_updated": "2026-12-19T05:15:23.900Z",
   "total_records": 4423,
   "domains": {
     "A": {
@@ -12569,8 +12569,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-research-knowledge-intelligence-cloudflare-clef-core-invarian.md",
       "repository": "Cloudflare/clef",
-      "content_hash": "0cb4044f7fec49c7cdda59b5e86fc1b8021301dd03707a043ce2a321b242be0c",
-      "created_at": "2026-12-13T17:16:29.959Z"
+      "content_hash": "e67e4f39c7be4b3746a324fdd0b291e2c062f81c3fc36bbbcc74f76dbe893d1e",
+      "created_at": "2026-12-19T05:15:08.281Z"
     },
     "domain_intelligence-research-knowledge-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -12638,8 +12638,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-learnings-research-knowledge-intelligence-hf-cloudflare-clef-.md",
       "repository": "hf-cloudflare-clef-learnings",
-      "content_hash": "4e3c434759389c808063102b9741800c46fe4e46eeaff05cc1bf2fbb9eba3d3c",
-      "created_at": "2026-12-13T17:16:41.785Z"
+      "content_hash": "a5b598d6553545a0f1b216904a3a4bcff759e44c10540f4e37ea0053ed42b223",
+      "created_at": "2026-12-19T05:15:22.122Z"
     },
     "domain_intelligence-architecture-intelligence-linkerd-linkerd2-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-linkerd-linkerd2-learnings-core-invariants",
@@ -18262,10 +18262,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "0906157f4f9493610026350992c6af92c27950de6c1bccfd1aec8436c7b755f9",
-      "created_at": "2026-12-18T01:19:56.045Z"
+      "content_hash": "60a5d48dd0d63c5debdda1f54fdbada33ed920e81cb134af2e3f1b756b6ebf62",
+      "created_at": "2026-12-19T05:15:11.907Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -18273,8 +18273,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "3b9207db611e959b32bc965142317aebc6ba458ce797296268e43b74aebaf841",
-      "created_at": "2026-12-17T14:11:53.535Z"
+      "content_hash": "48fd8594fe0759a45f473624c35d18eba065489d5daeda444950224d2a53c088",
+      "created_at": "2026-12-19T05:15:20.413Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -33519,8 +33519,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3243949c6e66bdebd5d44a0be2479bee47efe85c747a9d8433348a633f01a431",
-      "created_at": "2026-12-19T04:31:40.751Z"
+      "content_hash": "a8796586997c6d4a34cadad62065ea0e5bf51116f64c9b85f15a6e71d98d41be",
+      "created_at": "2026-12-19T05:15:23.900Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
