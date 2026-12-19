@@ -20260,3 +20260,7 @@
 | `CYCLE-20261219-GVFS` | `2026-12-19T06:31:19.336Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`9e3ee42f...`) |
 | `CYCLE-20261219-GXE3` | `2026-12-19T06:31:21.868Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14912` | Yes (`d27c7523...`) |
 | `CYCLE-20261219-H3D1` | `2026-12-19T06:31:29.605Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14913` | Yes (`bbd60f61...`) |
+| `CYCLE-20261219-WHQZ` | `2026-12-19T06:43:28.091Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`3c483c03...`) |
+| `CYCLE-20261219-WIXV` | `2026-12-19T06:43:29.635Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14914` | Yes (`71b3d598...`) |
+| `CYCLE-20261219-WNM1` | `2026-12-19T06:43:35.689Z` | `rafsoh/dimeApp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14915` | Yes (`959ba70b...`) |
+| `CYCLE-20261219-WQQJ` | `2026-12-19T06:43:39.739Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14916` | Yes (`2ee7363d...`) |

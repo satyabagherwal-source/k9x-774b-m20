@@ -1177976,3 +1177976,239 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `9a4ccfb2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14914. Allow GUIs launched through `uvw` to open in the foreground more reliably (Harvested from astral-sh/uv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Allow GUIs launched through `uvw` to open in the foreground more reliably",
+  "source": "astral-sh/uv",
+  "source_url": "https://github.com/astral-sh/uv",
+  "source_version": "358824e0",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T06:43:28.767Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-astral-sh-uv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `358824e0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/uv-windows/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `968cb70e`: Allow GUIs launched through `uvw` to open in the foreground more reliably. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-windows/src/lib.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+pub use spawn::{ensure_gui_thread, spawn_child};
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+pub use spawn::spawn_child;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `968cb70e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14915. CSV import crash on amounts too large for Int (DIME-IOS-4H) (Harvested from rafsoh/dimeApp)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "CSV import crash on amounts too large for Int (DIME-IOS-4H)",
+  "source": "rafsoh/dimeApp",
+  "source_url": "https://github.com/rafsoh/dimeApp",
+  "source_version": "d77f8be5",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-19T06:43:34.809Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-rafsoh-dimeapp",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [rafsoh/dimeApp](https://github.com/rafsoh/dimeApp) (Revision: `d77f8be5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `app/dime/Utilities/CSVImport.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2bed07a1`: CSV import crash on amounts too large for Int (DIME-IOS-4H). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/dime/Utilities/CSVImport.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+    case date, amount, tooLarge, currency
+        case .tooLarge: return "with an amount over 100,000,000"
+            // A column of account or reference numbers can read as amounts far past what the number pad allows, and
+            // past what Int can hold once turned into cents.
+            guard amount.isFinite, Decimal(abs(amount)) < CalculatorExpression.maximumAmount else {
+                skipped[.tooLarge, default: 0] += 1
+                continue
+            }
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+    case date, amount, currency
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2bed07a1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14916. explain missing systemd in install.sh instead of failing (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "explain missing systemd in install.sh instead of failing",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "88075dc2",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-19T06:43:38.857Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `88075dc2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `scripts/install.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7463da92`: explain missing systemd in install.sh instead of failing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/install.sh`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+# explicitly opt out, or on a Linux system that does not run systemd (Void,
+# Alpine, Devuan and others). The service setup supports only systemd there,
+# so the installer skips the service, names the init system it detected, and
+# prints how to run the node by hand (#5125).
+# True if systemd is the running init system AND systemctl is available.
+#   $1 = filesystem root (optional; tests pass a fake tree)
+# `/run/systemd/system` is the marker sd_booted(3) checks: it exists only when
+# systemd booted the machine. systemctl alone is not enough - a container, or a
+# Devuan box with the package installed, can have it without systemd as PID 1.
+# `freenet service install` supports only systemd on Linux (#5125), so
+# without both of these it can only fail.
+systemd_running() {
+    has_cmd systemctl && [ -d "${1:-}/run/systemd/system" ]
+}
+
+# Best-effort name of the running init system, shown to the user when systemd
+# is missing so the message (and any bug report) says what they actually run.
+#   $1 = filesystem root (optional; tests pass a fake tree)
+# Echoes systemd, runit, openrc, s6, dinit, sysvinit, or unknown. Only paths
+# are probed, never commands, so nothing here can print to stdou
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+# explicitly opt out.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7463da92` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T22:42:30.977Z",
+  "timestamp": "2026-12-19T06:43:46.443Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rafsoh-dimeapp-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rafsoh-dimeapp-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T22:42:30.977Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T06:43:46.443Z`  
 > **Learning ID**: `LEARN-EVO-rafsoh-dimeapp-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rafsoh-dimeapp-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md`  
 > **Source**: github ([https://github.com/rafsoh/dimeApp](https://github.com/rafsoh/dimeApp))  
-> **Source Version**: `7966a215`  
+> **Source Version**: `d77f8be5`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T22:41:47.473Z  
+> **Timestamp**: 2026-12-19T06:43:33.900Z  
 > **Learning ID**: `learn-github-rafsoh-dimeapp`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rafsoh/dimeApp](https://github.com/rafsoh/dimeApp))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:41:47.467Z  
+> **Harvest Timestamp**: 2026-12-19T06:43:33.893Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Dime is a beautiful expense tracker built with iOS design guidelines in mind.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1945 stars
+- **Stars / Engagement**: 1950 stars
 
 ---
 
@@ -393,6 +393,22 @@ struct AutoCategoryQueue {
         defaults?.set(Array(kept.suffix(Self.keptLimit)), forKey: Self.keptKey)
 
         remove([transaction])
+    }
+
+    /// Forgets a "leave this without a category" mark for a transaction that was never saved, such as interest
+    /// on a shortcut payment whose save was taken back.
+    func forgetUncategorised(_ transaction: Transaction) {
+        guard let id = transaction.id?.uuidString else {
+            return
+        }
+
+        var kept = defaults?.stringArray(forKey: Self.keptKey) ?? []
+        let count = kept.count
+        kept.removeAll { $0 == id }
+        guard kept.count != count else {
+            return
+        }
+        defaults?.set(kept, forKey: Self.keptKey)
     }
 
     func isKeptUncategorised(_ transaction: Transaction) -> Bool {
@@ -1598,798 +1614,327 @@ extension EnvironmentValues {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ff948c6a` (2026-12-12)
-**Commit Message**: Drag to reorder budgets, goals and debts, and clean up the Quick Add drag (#340)
+### Incident Patch 1: `2bed07a1` (2026-12-17)
+**Commit Message**: Fix CSV import crash on amounts too large for Int (DIME-IOS-4H)
 
-* Drag to reorder budgets, goals and debts, and redo the Quick Add drag
-
-Hold a budget, goal (reached ones too) or debt on the Plan tab and drag it to a new spot; the cards
-around it make room as it moves and it settles into its spot when let go. Budgets follow their
-categories' order, so their categories swap places among themselves; goals and debts keep their own.
-The overall budget stays at the top.
-
-The drag is a UIKit interaction on the scroll view, shared with Quick Add, which now draws the lifted
-card afresh, clipped to its rounded corners, with no shadow. It scrolls when held near an edge, and
-the budgets' and templates' menus open on hold as before.
-
-A UI test drags a goal, a reached goal and a budget, and pull requests can now record a UI test for
-their screenshots with `@uitest`.
+The duplicate check turned each amount into Int cents, which traps when a
+file's amount column holds account or card numbers, or when a stored
+transaction is that large. Keep the key in Double, and skip imported rows
+at or past the number pad's 100,000,000 limit with their own reason.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01LmsC7N9QEzPV3ZekKj1ock
+Claude-Session: https://claude.ai/code/session_01LmsC7Q4GUsnog6mSjYoeqo
 
-* Keep the Plan order on the device, not in Core Data
-
-Budgets, goals and debts are sorted by an order saved in the app group's defaults, by id. Nothing in
-the store changes: not account orde
-
-**File**: `.github/scripts/pr_screenshots.py` (modified, +96/-1)
+**File**: `app/dime/Utilities/CSVImport.swift` (modified, +8/-1)
 ```diff
-@@ -11,7 +11,10 @@
- Each line is `name: launch arguments`. The app is relaunched with those arguments for every shot.
- `open <url>` launches the app, then opens the link. `@record <seconds> <launch arguments>` records the screen
- for that long instead, and saves each of the last bursts of change as a sheet of its frames, for an animation or
--a flicker a screenshot misses (see video_frames.swift). Lines starting with # are ignored.
-+a flicker a screenshot misses (see video_frames.swift). `@uitest <test>` records a UI test as it runs, such as
-+`@uitest dimeUITests/ReorderUITests/testDraggingAGoal`, for a gesture that launch arguments can't do: it saves
-+sheets of its last bursts, and a full-size still for each `UITEST still <name> <unix time>` line the test prints,
-+as <name>-<still name>.png (see video_stills.swift). Lines starting with # are ignored.
+@@ -474,12 +474,13 @@ struct ColumnMapping: Equatable {
+ }
  
- Shots are taken on the first iPhone simulator, usually the iPhone Duo. A line `@also-iphone` takes every
- shot a second time on a regular iPhone (SIM_OTHER_UDID), saved as `<name>-iphone.png`, to check a change
-@@ -36,6 +39,7 @@
- import signal
- import subprocess
- import sys
-+import threading
- import time
+ enum ImportSkipReason: CaseIterable, Hashable {
+-    case date, amount, currency
++    case date, amount, tooLarge, currency
  
- LAUNCH_WAIT = 8  # seconds for the app to settle before a screenshot
-@@ -118,6 +122,93 @@ def record(device, bundle, name, seconds, args, out):
-     print(f"Recorded {name}", flush=True)
- 
- 
-+def start_recording(device, video):
-+    """Starts recording the screen. Returns the recorder and the time its video starts, or None if it didn't start."""
-+    recorder = subprocess.Popen(
-+        ["xcrun", "simctl", "io", device, "recordVideo", "--codec=h264", "--force", video],
-+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-+    )
-+    started = {"at": time.time() + 1}
-+    seen = threading.Event()
-+
-+    def watch():
-+        # simctl says when the first frame is being written; the video's time 0 is then.
-+        for line in recorder.stderr:
-+            if "Recording started" in line:
-+                started["at"] = time.time()
-+                seen.set()
-+                return
-+
-+    threading.Thread(target=watch, daemon=True).start()
-+    seen.wait(timeout=10)
-+    time.sleep(0.5)
-+    if recorder.poll() is not None:
-+        return None, 0
-+    return recorder, started["at"]
-+
-+
-+def stop_recording(recorder):
-+    recorder.send_signal(signal.SIGINT)
-+    try:
-+        recorder.wait(timeout=60)
-+    except subprocess.TimeoutExpired:
-+        recorder.kill()
-+
-+
-+def contact_sheets(video, prefix, bursts):
-+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "video_frames.swift")
-+    try:
-+        result = subprocess.run(["xcrun", "swift", script, video, prefix, str(bursts)], capture_output=True, text=True, timeout=900)
-+        print(result.stdout + result.stderr[-3000:], flush=True)
-+    except subprocess.TimeoutExpired:
-+        print(f"Reading the frames of {prefix} timed out", flush=True)
-+
-+
-+def record_uitest(device, name, test, out):
-+    """`name: @uitest <test>` records the UI test as it runs on this simulator (see the module's description)."""
-+    video = os.path.join(out, f"{name}.mp4")
-+    recorder, started = start_recording(device, video)
-+    if recorder is None:
-+        print(f"Recording {name} didn't start", flush=True)
-+        return
-+
-+    command = [
-+        "xcodebuild", "test-without-building",
-+        "-project", os.environ.get("PROJECT", "app/dime.xcodeproj"),
-+        "-scheme", os.environ.get("SCHEME", "dime"),
-+        "-destination", f"id={device}",
-+        "-derivedDataPath", os.environ.get("DERIVED_DATA", "build"),
-+        "-clonedSourcePackagesDirPath", ".spm",
-+        f"-only-testing:{test}",
-+        "CODE_SIGNING_ALLOWED=NO",
-+    ]
-+    try:
-+        result = subprocess.run(command, capture_output=True, text=True, timeout=600)
-+        log = result.stdout + result.stderr
-+    except subprocess.TimeoutExpired as error:
-+        log = (error.stdout or b"").decode(errors="replace") if isinstance(error.stdout, bytes) else (error.stdout or "")
-+        print(f"{test} timed out", flush=True)
-+    stop_recording(recorder)
-+
-+    for line in log.splitlines():
-+        if re.search(r"error:|Test Case|\*\* TEST|UITEST ", line):
-+            print(line, flush=True)
-+
-+    stills = []
-+    for match in re.finditer(r"UITEST still ([A-Za-z0-9._-]+) ([0-9.]+)", log):
-+        stills.append(f"{match.group(1)}={float(match.group(2)) - started:.2f}")
-+    if stills:
-+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "video_stills.swift")
-+        try:
-+            result = subprocess.run(["xcrun", "swift", script, video, os.path.join(out, name), *stills], capture_output=True, text=True, timeout=600)
-+            print(result.stdout + result.stderr[-3000:], flush=True)
-+        except subprocess.TimeoutExpired:
-+            print(f"Saving the stills of {name} timed out", flush=True)
-+
-+    contact_sheets(video, os.path.join(out, name), 4)
-+    print(f"Recorded {name}", f
-```
-
-**File**: `.github/scripts/video_stills.swift` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+// Saves full-size stills from a simulator recording, at given times: for a moment in a UI test, like a card held
-+// mid-drag, that a contact sheet's thumbnails are too small to judge.
-+//
-+// Usage: xcrun swift video_stills.swift <video> <output prefix> <name>=<seconds> ...
-+// Writes <output prefix>-<name>.png for each.
-+
-+import AVFoundation
-+import CoreGraphics
-+import Foundation
-+import ImageIO
-+import UniformTypeIdentifiers
-+
-+let arguments = CommandLine.arguments
-+guard arguments.count >= 4 else {
-+    print("Usage: video_stills.swift <video> <output prefix> <name>=<seconds> ...")
-+    exit(1)
-+}
-+
-+let asset = AVURLAsset(url: URL(fileURLWithPath: arguments[1]))
-+let generator = AVAssetImageGenerator(asset: asset)
-+generator.requestedTimeToleranceBefore = CMTime(value: 1, timescale: 30)
-+generator.requestedTimeToleranceAfter = CMTime(value: 1, timescale: 30)
-+
-+for request in arguments[3...] {
-+    let parts = request.split(separator: "=", maxSplits: 1)
-+    guard parts.count == 2, let seconds = Double(parts[1]) else {
-+        print("Skipping \(request): expected name=seconds")
-+        continue
-+    }
-+
-+    let path = "\(arguments[2])-\(parts[0]).png"
-+    do {
-+        let image = try generator.copyCGImage(at: CMTime(seconds: max(0, seconds), preferredTimescale: 600), actualTime: nil)
-+        guard let destination = CGImageDestinationCreateWithURL(URL(fileURLWithPath: path) as CFURL, UTType.png.identifier as CFString, 1, nil) else {
-+            print("Couldn't write \(path)")
-+            continue
-+        }
-+        CGImageDestinationAddImage(destination, image, nil)
-+        CGImageDestinationFinalize(destination)
-+        print("Saved \(path) at \(seconds)s")
-+    } catch {
-+        print("No frame at \(seconds)s for \(path): \(error)")
-+    }
-+}
-```
-
-**File**: `app/dime.xcodeproj/project.pbxproj` (modified, +8/-0)
-```diff
-@@ -170,6 +170,7 @@
- 		53A4148328B8DD8B008C30E7 /* IntentHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5313EC5F28ACE941000EAB0C /* IntentHandler.swift */; };
- 		53A839BA28D33840006F227C /* UnlockManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53A839B928D33840006F227C /* UnlockManager.swift */; };
- 		53A839C128D732E1006F227C /* TabBarHiding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53A839C028D732E1006F227C /* TabBarHiding.swift */; };
-+		A1B2C3D4E5F60718293A4B5D /* Reordering.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5C /* Reordering.swift */; };
- 		53B1D18C288ED7E500E28062 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53B1D18B288ED7E400E28062 /* WidgetKit.framework */; };
- 		53B1D18E288ED7E500E28062 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53B1D18D288ED7E500E28062 /* SwiftUI.framework */; };
- 		53B1D191288ED7E500E28062 /* ExpenditureWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53B1D190288ED7E500E28062 /* ExpenditureWidget.swift */; };
-@@ -276,6 +277,7 @@
- 		D7C0E1A12F2B000500A1B2C3 /* NewExpenseControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C0E1A12F2B000400A1B2C3 /* NewExpenseControl.swift */; };
- 		A11F091500000000000000FF /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A11F09150000000000000000 /* InfoPlist.strings */; };
- 		E6D1A0012F40000100C0FFEE /* DeleteTransactionSheetUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6D1A0022F40000100C0FFEE /* DeleteTransactionSheetUITests.swift */; };
-+		A1B2C3D4E5F60718293A4B5F /* ReorderUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5E /* ReorderUITests.swift */; };
- /* End PBXBuildFile section */
- 
- /* Begin PBXContainerItemProxy section */
-@@ -492,6 +494,7 @@
- 		53A4147C28B7C70D008C30E7 /* AppVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppVersion.swift; sourceTree = "<group>"; };
- 		53A839B928D33840006F227C /* UnlockManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UnlockManager.swift; path = dime/Views/UnlockManager.swift; sourceTree = SOURCE_ROOT; };
- 		53A839C028D732E1006F227C /* TabBarHiding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarHiding.swift; sourceTree = "<group>"; };
-+		A1B2C3D4E5F60718293A4B5C /* Reordering.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reordering.swift; sourceTree = "<group>"; };
- 		53B1D18A288ED7E400E28062 /* ExpenditureWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ExpenditureWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
- 		53B1D18B288ED7E400E28062 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
- 		53B1D18D288ED7E500E28062 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-@@ -724,6 +727,7 @@
- 		A310C00000000000000000F2 /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = Localizations/sv.lproj/InfoPlist.strings; sourceTree = "<group>"; };
- 		A310C00000000000000000F3 /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/WidgetConfiguration.strings; sourceTree = "<group>"; };
- 		E6D1A0022F40000100C0FFEE /* DeleteTransactionSheetUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteTransactionSheetUITests.swift; sourceTree = "<group>"; };
-+		A1B2C3D4E5F60718293A4B5E /* ReorderUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReorderUITests.swift; sourceTree = "<group>"; };
- 		E6D1A0032F40000100C0FFEE /* dimeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = dimeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
- /* End PBXFileReference section */
- 
-@@ -914,6 +918,7 @@
- 			isa = PBXGroup;
- 			children = (
- 				53A839C028D732E1006F227C /* TabBarHiding.swift */,
-+				A1B2C3D4E5F60718293A4B5C /* Reordering.swift */,
- 				53A839B928D33840006F227C /* UnlockManager.swift */,
- 				53326B2B2ADC3C8D0027C693 /* TestDragToAdd.swift */,
- 				5327D2AF287C6AFB00F76ADF /* Authentication.swift */,
-@@ -1183,6 +1188,7 @@
- 			isa = PBXGroup;
- 			children = (
- 				E6D1A0022F40000100C0FFEE /* DeleteTransactionSheetUITests.swift */,
-+				A1B2C3D4E5F60718293A4B5E /* ReorderUITests.swift */,
- 			);
- 			path = dimeUITests;
- 			sourceTree = "<group>";
-@@ -1748,6 +1754,7 @@
- 				53B9079B2AE818710001F496 /* RoundedTriangle.swift in Sources */,
- 				533D1C3C2AE7BB6900894764 /* D
-```
-
-**File**: `app/dime/Data/DataController.swift` (modified, +15/-0)
-```diff
-@@ -2474,6 +2474,17 @@ class DataController: ObservableObject {
-         save()
+     var description: String {
+         switch self {
+         case .date: return "without a readable date"
+         case .amount: return "without a readable amount"
++        case .tooLarge: return "with an amount over 100,000,000"
+         case .currency: return "with an unknown currency"
+         }
      }
- 
-+    /// Puts the templates in the order they were dragged into, numbered from 0.
-+    func reorderQuickAddTemplates(_ ordered: [TemplateTransaction]) {
-+        guard Set(ordered) == Set(quickAddTemplates()) else { return }
-+
-+        for (index, template) in ordered.enumerated() where template.order != Int16(index) {
-+            template.order = Int16(index)
-+        }
-+
-+        save()
-+    }
-+
-     /// Logs a transaction now with the template's details. It keeps no link to the template.
-     @discardableResult
-     func logQuickAddTemplate(_ template: TemplateTransaction) -> Transaction {
-@@ -5967,6 +5978,10 @@ extension DataController {
-         addGoal(named: "New laptop", symbol: "star", target: DemoLocale.amount(1_200), repeatsMonthly: false, deadline: nil, alreadySaved: DemoLocale.amount(950))
- 
-         addGoal(named: "Concert tickets", symbol: "gift", target: DemoLocale.amount(250), repeatsMonthly: false, deadline: nil, alreadySaved: DemoLocale.amount(250))
-+        // A second reached goal, for the UI test that drags one among those under Done (ReorderUITests).
-+        if ProcessInfo.processInfo.arguments.contains("-demoSecondReachedGoal") {
-+            addGoal(named: "Headphones", symbol: "headphones", target: DemoLocale.amount(200), repeatsMonthly: false, deadline: nil, alreadySaved: DemoLocale.amount(200))
-+        }
- 
-         let car = addDebt(named: "Car loan", symbol: "car", owed: DemoLocale.amount(7_480), yearlyRate: 6.9, payment: DemoLocale.amount(310))
-         car.targetAmount = DemoLocale.amount(12_000)
-```
-
-**File**: `app/dime/Utilities/Reordering.swift` (added, +584/-0)
-```diff
-@@ -0,0 +1,584 @@
-+//
-+//  Reordering.swift
-+//  dime
-+//
-+//  Hold a card, then drag it to a new spot: the budgets, goals and debts on the Plan tab and the Quick Add
-+//  templates. The cards around it make room as it moves, and it settles into its new spot when let go.
-+//
-+//  SwiftUI's own drag and drop can't take the shadow off the lifted card, and lifts a picture of the card as the
-+//  button draws it while pressed: slightly shrunk, inside square corners. So the drag is a UIKit
-+//  interaction on the scroll view the cards are in, which draws the lifted card afresh, clipped to its
-+//  corners, with no shadow. The cards themselves stay SwiftUI buttons; taps and scrolling are untouched.
-+//
-+
-+import CoreData
-+import SwiftUI
-+import UIKit
-+
-+/// The cards a page can reorder and the one being dragged. A page keeps one, lays its cards out in
-+/// `arranged(_:in:)`, marks each with `reorderCell` and its scroll content with `reorderContainer`.
-+final class ReorderState: ObservableObject {
-+    struct Session: Equatable {
-+        /// The card being dragged.
-+        let id: NSManagedObjectID
-+        /// The cards it can move among, in the order they're showing.
-+        let group: String
-+        var order: [NSManagedObjectID]
-+    }
-+
-+    /// The drag under way. Its order is what the page shows until the drag ends and it's saved.
-+    @Published fileprivate(set) var session: Session?
-+
-+    /// Where each card on screen is, in the window, and what it is.
-+    fileprivate var cells: [NSManagedObjectID: ReorderFrame] = [:]
-+    /// Each group's cards in the order the page last laid them out.
-+    fileprivate var groups: [String: [NSManagedObjectID]] = [:]
-+
-+    // Set by `reorderContainer` with each update, so they see the page as it is.
-+    fileprivate var preview: (NSManagedObjectID) -> AnyView? = { _ in nil }
-+    fileprivate var commit: (String, [NSManagedObjectID]) -> Void = { _, _ in }
-+
-+    /// The items in the order to show them: as they are, or as the drag has them while one is being dragged.
-+    func arranged<Item: NSManagedObject>(_ items: [Item], in group: String) -> [Item] {
-+        let ids = items.map(\.objectID)
-+        groups[group] = ids
-+
-+        guard let session, session.group == group else {
-+            return items
-+        }
-+
-+        var byID: [NSManagedObjectID: Item] = [:]
-+        for item in items {
-+            byID[item.objectID] = item
-+        }
-+        let inOrder = Set(session.order)
-+        return session.order.compactMap { byID[$0] } + items.filter { !inOrder.contains($0.objectID) }
-+    }
-+
-+    /// Moves a card one spot earlier or later and saves it, for VoiceOver.
-+    fileprivate func step(_ id: NSManagedObjectID, in group: String, by offset: Int) {
-+        guard session == nil, var order = groups[group], let from = order.firstIndex(of: id) else { return }
-+        let to = from + offset
-+        guard order.indices.contains(to) else { return }
-+
-+        order.swapAt(from, to)
-+        withAnimation(ReorderState.reflow) {
-+            commit(group, order)
-+            // An order kept outside the store changes nothing the page watches.
-+            objectWillChange.send()
-+        }
-+    }
-+
-+    /// How the cards make room as the dragged one passes.
-+    fileprivate static let reflow = Animation.spring(response: 0.32, dampingFraction: 0.86)
-+}
-+
-+/// An order cards were dragged into, kept on this device only, outside the store: it isn't synced or backed up.
-+/// Cards it doesn't know yet, like new ones, come after those it does, in the order they'd have otherwise.
-+enum LocalOrder {
-+    private static let defaults = UserDefaults(suiteName: "group.com.rafaelsoh.dime")
-+
-+    private static func storageKey(_ list: String) -> String {
-+        "localOrder.\(list)"
-+    }
-+
-+    /// The object's id if it has one, which stays the same if the store is rebuilt from iCloud.
-+    static func key(for object: NSManagedObject) -> String {
-+        if object.entity.attributesByName["id"] != nil, let id = object.value(forKey: "id") as? UUID {
-+            return id.uuidString
-+        }
-+        return object.objectID.uriRepresentation().absoluteString
-+    }
-+
-+    static func sorted<Item: NSManagedObject>(_ items: [Item], list: String) -> [Item] {
-+        guard let saved = defaults?.stringArray(forKey: storageKey(list)), !saved.isEmpty else { return items }
-+
-+        var position: [String: Int] = [:]
-+        for (index, key) in saved.enumerated() where position[key] == nil {
-+            position[key] = index
-+        }
-+
-+        return items.enumerated()
-+            .sorted { lhs, rhs in
-+                (position[key(for: lhs.element)] ?? Int.max, lhs.offset) < (position[key(for: rhs.element)] ?? Int.max, rhs.offset)
+@@ -569,6 +570,12 @@ struct ImportParseResult {
+                 skipped[.amount, default: 0] += 1
+                 continue
+             }
++            // A column of account or reference numbers can read as amounts far past what the number pad allows, and
++            // past what Int can hold once turned into cents.
++            guard amount.isFinite, Decimal(abs(amount)) < CalculatorExpression.maximumAmount else {
++                skipped[.tooLarge, default: 0] += 1
++                continue
 +            }
-+            .map(\.element)
-+    }
-+
-+    /// Saves `ordered` in that order, ahead of the cards the list already had, which keep theirs.
-+    static func save(_ ordered: [NSManagedObject], list: String) {
-+        let keys = o
-```
-
-**File**: `app/dime/Views/BudgetView.swift` (modified, +29/-8)
-```diff
-@@ -31,6 +31,7 @@ struct BudgetView: View {
-     @State private var toDeleteMain: MainBudget?
-     @State private var detail: BudgetDetailRoute?
-     @State private var refreshID = UUID()
-+    @StateObject private var reorder = ReorderState()
- 
-     /// Budgets, goals or debts. Remembered, so the tab opens where it was left.
-     @AppStorage("planSection", store: UserDefaults(suiteName: "group.com.rafaelsoh.dime")) private var section: PlanSection = .budgets
-@@ -40,7 +41,12 @@ struct BudgetView: View {
- 
-     private let didSave = NSManagedObjectContext.recordsDidSave
- 
-+    /// In the order they were dragged into, if they were, else their categories' order.
-     private var orderedBudgets: [Budget] {
-+        LocalOrder.sorted(categoryOrderedBudgets, list: "budgets")
-+    }
-+
-+    private var categoryOrderedBudgets: [Budget] {
-         budgets.sorted { lhs, rhs in
-             let left = lhs.category?.order ?? Int64.max
-             let right = rhs.category?.order ?? Int64.max
-@@ -171,6 +177,7 @@ struct BudgetView: View {
-                                 BudgetOverallCard(budget: overall)
-                             }
-                             .buttonStyle(InsightsCardButtonStyle())
-+                            // It stays at the top, so holding it opens its menu rather than dragging it.
-                             .contextMenu {
-                                 editDeleteMenu {
-                                     toEditMain = overall
-@@ -182,26 +189,25 @@ struct BudgetView: View {
- 
-                         if !budgets.isEmpty {
-                             LazyVGrid(columns: columns, spacing: 12) {
--                                ForEach(orderedBudgets, id: \.objectID) { budget in
-+                                ForEach(arrangedBudgets, id: \.objectID) { budget in
-                                     Button {
-                                         detail = .category(budget)
-                                     } label: {
-                                         BudgetCategoryTile(budget: budget)
-                                     }
-                                     .buttonStyle(InsightsCardButtonStyle())
--                                    .contextMenu {
--                                        editDeleteMenu {
--                                            toEdit = budget
--                                        } onDelete: {
--                                            toDelete = budget
--                                        }
--                                    }
-+                                    .reorderCell(budget.objectID, group: "budgets", cornerRadius: 22, state: reorder)
-                                 }
-                             }
-                             .padding(.top, mainBudget.isEmpty ? 0 : 12)
-                         }
-                     }
-                     .id(refreshID)
-+                    .reorderContainer(reorder) { id in
-+                        budgetPreview(id)
-+                    } commit: { _, ids in
-+                        LocalOrder.save(ids.compactMap { moc.object(with: $0) as? Budget }, list: "budgets")
-+                    }
-                     .padding(.horizontal, 16)
-                     .padding(.top, 4)
-                 }
-@@ -240,6 +246,21 @@ struct BudgetView: View {
-         }
-     }
- 
-+    /// The budgets in their order, or as a drag has them.
-+    private var arrangedBudgets: [Budget] {
-+        reorder.arranged(orderedBudgets, in: "budgets")
-+    }
-+
-+    /// A budget's card as it's lifted to drag it.
-+    private func budgetPreview(_ id: NSManagedObjectID) -> AnyView? {
-+        switch moc.object(with: id) {
-+        case let budget as Budget where !budget.isDeleted:
-+            return AnyView(BudgetCategoryTile(budget: budget))
-+        default:
-+            return nil
-+        }
-+    }
-+
-     func editDeleteMenu(onEdit: @escaping () -> Void, onDelete: @escaping () -> Void) -> some View {
-         Group {
-             Button(action: onEdit) {
-```
-
-**File**: `app/dime/Views/GoalsView.swift` (modified, +16/-6)
-```diff
-@@ -208,6 +208,8 @@ struct SavingsList: View {
-     /// takes on the bar's setup, and the sheet's own bottom bar then loses its frosted edge.
-     @Binding var detail: Account?
-     @State private var refreshID = UUID()
-+    @StateObject private var reorder = ReorderState()
-+    @Environment(\.managedObjectContext) private var moc
-     private let didSave = NSManagedObjectContext.recordsDidSave
- 
-     init(kind: AccountKind, detail: Binding<Account?>) {
-@@ -225,7 +227,8 @@ struct SavingsList: View {
-     /// by itself, and back if money comes out of it or it's charged again.
-     var split: (open: [Account], done: [Account]) {
-         let converter = CurrencyConverter.current()
--        let shown = accounts.filter { !$0.isGone }
-+        // In the order they were dragged into on this device, if they were.
-+        let shown = LocalOrder.sorted(accounts.filter { !$0.isGone }, list: kind == .goal ? "goals" : "debts")
-         var open: [Account] = []
-         var done: [Account] = []
-         for account in shown {
-@@ -249,8 +252,8 @@ struct SavingsList: View {
-                     VStack(alignment: .leading, spacing: 0) {
-                         if !lists.open.isEmpty {
-                             LazyVGrid(columns: columns, spacing: 12) {
--                                ForEach(lists.open, id: \.objectID) { account in
--                                    tile(account)
-+                                ForEach(reorder.arranged(lists.open, in: "open"), id: \.objectID) { account in
-+                                    tile(account, group: "open")
-                                 }
-                             }
-                         }
-@@ -267,13 +270,19 @@ struct SavingsList: View {
-                                 .accessibilityAddTraits(.isHeader)
- 
-                             LazyVGrid(columns: columns, spacing: 12) {
--                                ForEach(lists.done, id: \.objectID) { account in
--                                    tile(account)
-+                                ForEach(reorder.arranged(lists.done, in: "done"), id: \.objectID) { account in
-+                                    tile(account, group: "done")
-                                 }
-                             }
-                         }
-                     }
-                     .id(refreshID)
-+                    // Goals still going and those reached each keep their own order, as do debts.
-+                    .reorderContainer(reorder) { id in
-+                        (moc.object(with: id) as? Account).map { AnyView(SavingsTile(account: $0)) }
-+                    } commit: { _, ids in
-+                        LocalOrder.save(ids.compactMap { moc.object(with: $0) as? Account }, list: kind == .goal ? "goals" : "debts")
-+                    }
-                     .padding(.horizontal, 16)
-                     .padding(.top, 4)
-                 }
-@@ -294,13 +303,14 @@ struct SavingsList: View {
-         #endif
-     }
- 
--    func tile(_ account: Account) -> some View {
-+    func tile(_ account: Account, group: String) -> some View {
-         Button {
-             detail = account
-         } label: {
-             SavingsTile(account: account)
-         }
-         .buttonStyle(InsightsCardButtonStyle())
-+        .reorderCell(account.objectID, group: group, cornerRadius: 22, state: reorder)
-     }
- }
+             // Rows without a category are imported without one.
+             let categoryName = mapping[.category].map { row[$0].trimmingCharacters(in: .whitespaces) } ?? ""
  
 ```
 
-**File**: `app/dime/Views/Settings/Settings Subviews/SettingsQuickAddView.swift` (modified, +15/-68)
+**File**: `app/dime/Views/ImportDataView.swift` (modified, +2/-1)
 ```diff
-@@ -7,7 +7,6 @@
+@@ -1013,7 +1013,8 @@ struct ImportDataView: View {
  
- import CoreData
- import SwiftUI
--import UniformTypeIdentifiers
- 
- struct SettingsQuickAddView: View {
-   @ObservedObject private var dataController = DataController.shared
-@@ -18,8 +17,8 @@ struct SettingsQuickAddView: View {
- 
-   /// The template the editor is open for; `.new` adds one.
-   @State private var editing: EditorItem?
--  /// The template being dragged to a new spot.
--  @State private var dragging: TemplateTransaction?
-+  /// A template being dragged to a new spot.
-+  @StateObject private var reorder = ReorderState()
- 
-   private struct EditorItem: Identifiable {
-     let target: TransactionView.TemplateTarget
-@@ -72,34 +71,14 @@ struct SettingsQuickAddView: View {
- 
-       // The templates laid out as the medium Quick Add widget shows them.
-       LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
--        ForEach(Array(templates.enumerated()), id: \.element.objectID) { index, template in
-+        ForEach(reorder.arranged(Array(templates), in: "templates"), id: \.objectID) { template in
-           Button {
-             editing = EditorItem(target: .existing(template))
-           } label: {
-             QuickAddTile(template: template)
-           }
-           .buttonStyle(.plain)
--          .opacity(dragging == template ? 0.4 : 1)
--          .contextMenu {
--            Button(role: .destructive) {
--              withAnimation {
--                dataController.deleteQuickAddTemplate(template)
--              }
--            } label: {
--              Label("Delete", systemImage: "trash")
--            }
--          }
--          .onDrag {
--            dragging = template
--            return NSItemProvider(object: template.objectID.uriRepresentation().absoluteString as NSString)
--          }
--          .onDrop(of: [UTType.text], delegate: QuickAddDropDelegate(target: template, templates: Array(templates), dragging: $dragging, dataController: dataController))
--          .accessibilityAction(named: Text("Move Earlier")) {
--            move(index, by: -1)
--          }
--          .accessibilityAction(named: Text("Move Later")) {
--            move(index, by: 1)
--          }
-+          .reorderCell(template.objectID, group: "templates", cornerRadius: QuickAddTile.cornerRadius, state: reorder)
-         }
- 
-         ForEach(min(templates.count, TemplateTransaction.quickAddLimit) ..< TemplateTransaction.quickAddLimit, id: \.self) { _ in
-@@ -120,6 +99,14 @@ struct SettingsQuickAddView: View {
-           .accessibilityLabel(Text("New Template"))
-         }
-       }
-+      .reorderContainer(reorder) { id in
-+        (dataController.container.viewContext.object(with: id) as? TemplateTransaction).map {
-+          // On the section's own background, as the tile shows in place: its tint is see-through.
-+          AnyView(QuickAddTile(template: $0).background(Color.SettingsBackground, in: RoundedRectangle(cornerRadius: QuickAddTile.cornerRadius, style: .continuous)))
-+        }
-+      } commit: { _, ids in
-+        dataController.reorderQuickAddTemplates(ids.compactMap { dataController.container.viewContext.object(with: $0) as? TemplateTransaction })
-+      }
-       .padding(12)
-       .frame(maxWidth: .infinity)
-       .settingsSectionBackground()
-@@ -159,21 +146,12 @@ struct SettingsQuickAddView: View {
-       TransactionView(template: item.target)
+     func duplicateKey(date: Date, amount: Double, note: String, income: Bool, currencyCode: String?) -> String {
+         let day = Calendar.current.startOfDay(for: date).timeIntervalSinceReferenceDate
+-        let cents = Int((amount * 100).rounded())
++        // Kept as a Double: a stored amount too large for Int, once in cents, used to crash here (DIME-IOS-4H).
++        let cents = (amount * 100).rounded()
+         return "\(day)|\(cents)|\(note.trimmingCharacters(in: .whitespaces).lowercased())|\(income)|\((currencyCode ?? currency).uppercased())"
      }
-   }
--
--  /// Moves a template one spot earlier or later, for VoiceOver.
--  private func move(_ index: Int, by offset: Int) {
--    let destination = index + offset
--    guard templates.indices.contains(destination) else { return }
--
--    withAnimation {
--      dataController.moveQuickAddTemplates(fromOffsets: IndexSet(integer: index), toOffset: offset > 0 ? destination + 1 : destination)
--    }
--  }
- }
  
- /// A template as the Quick Add widget shows it: tinted with its category, with its emoji, name and amount.
- private struct QuickAddTile: View {
-   static let height: CGFloat = 64
-+  static let cornerRadius: CGFloat = 16
- 
-   let template: TemplateTransaction
- 
-@@ -219,45 +197,14 @@ private struct QuickAddTile: View {
-     }
-     .padding(.horizontal, 10)
-     .frame(maxWidth: .infinity, minHeight: Self.height, maxHeight: Self.height, alignment: .leading)
--    .background(Color(hex: template.wrappedColour).opacity(0.18), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
--    .contentShape(.dragPreview, RoundedRectangle(cornerRadius: 16, style: .continuous))
--    .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-+    .background(Color(hex: template.wrappedColour).opacity(0.18), in: RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous))
-+    .contentShape(RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous))
-     .dynamicTypeSize(...DynamicTypeSize.xLarge)
-     .accessibilityElement(children: .combine)
-     .accessibilityHint(Text("Edits the template"))
-   }
- }
- 
--/// Moves the dragged template into the spot it's dragged over, so the g
 ```
 
----
-
-### Incident Patch 2: `cb8cf45a` (2026-12-15)
-**Commit Message**: Anchor the share sheet on iPad so exporting doesn't crash (DIME-IOS-7W) (#347)
-
-Claude-Session: https://claude.ai/code/session_01LmsC7LgpJdy4GxByhnu6KG
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `app/dime/Views/Settings/SettingsView.swift` (modified, +15/-3)
+**File**: `app/dimeTests/CSVCurrencyTests.swift` (modified, +14/-0)
 ```diff
-@@ -667,10 +667,22 @@ struct SettingsView: View {
-     let allScenes = UIApplication.shared.connectedScenes
-     let scene = allScenes.first { $0.activationState == .foregroundActive }
- 
--    if let windowScene = scene as? UIWindowScene {
--      windowScene.keyWindow?.rootViewController?.present(
--        activityView, animated: true, completion: nil)
-+    guard let windowScene = scene as? UIWindowScene,
-+          var presenter = windowScene.keyWindow?.rootViewController
-+    else { return }
-+    while let presented = presenter.presentedViewController, !presented.isBeingDismissed {
-+      presenter = presented
+@@ -124,4 +124,18 @@ final class CSVCurrencyTests: XCTestCase {
+         XCTAssertEqual(result.rows.count, 2)
+         XCTAssertEqual(result.rows.map(\.categoryName), ["", ""])
      }
 +
-+    // On iPad the share sheet is a popover, and UIKit throws if it has nowhere
-+    // to point (DIME-IOS-7W). Centre it in the presenting view with no arrow.
-+    if let popover = activityView.popoverPresentationController {
-+      popover.sourceView = presenter.view
-+      popover.sourceRect = CGRect(x: presenter.view.bounds.midX, y: presenter.view.bounds.midY, width: 0, height: 0)
-+      popover.permittedArrowDirections = []
-+    }
++    func testAmountsPastTheNumberPadsLimitAreSkipped() throws {
++        let text = """
++        Date,Note,Amount,Category,Type
++        2025-03-01 12:00:00 +0000,Lunch,12.50,Food,Expense
++        2025-03-02 09:30:00 +0000,IBAN,DE89370400440532013000,Transfer,Expense
++        2025-03-03 09:30:00 +0000,Card,4111111111111111111111,Shopping,Expense
 +
-+    presenter.present(activityView, animated: true, completion: nil)
-   }
- 
++        """
++        let (_, result) = try build(text)
++
++        XCTAssertEqual(result.rows.map(\.amount), [12.5])
++        XCTAssertEqual(result.skipped[.tooLarge], 2)
++    }
  }
 ```
 
 ---
 
-### Incident Patch 3: `7966a215` (2026-12-15)
-**Commit Message**: Bump 3.2.3 to build 2
+### Incident Patch 2: `d77f8be5` (2026-12-18)
+**Commit Message**: Bump 3.2.3 to build 7
 
-**File**: `app/dime.xcodeproj/project.pbxproj` (modified, +8/-8)
+**File**: `app/dime.xcodeproj/project.pbxproj` (modified, +12/-12)
 ```diff
-@@ -2163,7 +2163,7 @@
+@@ -2347,7 +2347,7 @@
  				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
  				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 1;
-+				CURRENT_PROJECT_VERSION = 2;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = BudgetIntent/Info.plist;
-@@ -2196,7 +2196,7 @@
+@@ -2380,7 +2380,7 @@
  				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
  				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 1;
-+				CURRENT_PROJECT_VERSION = 2;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
-@@ -2229,7 +2229,7 @@
+@@ -2413,7 +2413,7 @@
  			buildSettings = {
  				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 1;
-+				CURRENT_PROJECT_VERSION = 2;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = BudgetIntentUI/Info.plist;
-@@ -2257,7 +2257,7 @@
+@@ -2441,7 +2441,7 @@
  			buildSettings = {
  				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 1;
-+				CURRENT_PROJECT_VERSION = 2;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
-@@ -2409,7 +2409,7 @@
+@@ -2593,7 +2593,7 @@
  				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
  				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 1;
-+				CURRENT_PROJECT_VERSION = 2;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
  				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				ENABLE_PREVIEWS = YES;
-@@ -2457,7 +2457,7 @@
+@@ -2641,7 +2641,7 @@
  				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
  				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 1;
-+				CURRENT_PROJECT_VERSION = 2;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
-@@ -2505,7 +2505,7 @@
+@@ -2689,7 +2689,7 @@
  				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
  				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 1;
-+				CURRENT_PROJECT_VERSION = 2;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = ExpenditureWidget/Info.plist;
-@@ -2537,7 +2537,7 @@
+@@ -2721,7 +2721,7 @@
  				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
  				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 1;
-+				CURRENT_PROJECT_VERSION = 2;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
+@@ -2803,7 +2803,7 @@
+ 			buildSettings = {
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				ENABLE_PREVIEWS = YES;
+ 				GENERATE_INFOPLIST_FILE = YES;
+@@ -2827,7 +2827,7 @@
+ 			buildSettings = {
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				ENABLE_PREVIEWS = YES;
+ 				GENERATE_INFOPLIST_FILE = YES;
+@@ -2851,7 +2851,7 @@
+ 			buildSettings = {
+ 				APPLICATION_EXTENSION_API_ONLY = YES;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = WatchExpense/WidgetInfo.plist;
+@@ -2874,7 +2874,7 @@
+ 			buildSettings = {
+ 				APPLICATION_EXTENSION_API_ONLY = YES;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 6;
++				CURRENT_PROJECT_VERSION = 7;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = WatchExpense/WidgetInfo.plist;
+```
+
+---
+
+### Incident Patch 3: `aec8ac67` (2026-12-18)
+**Commit Message**: Bump 3.2.3 to build 6
+
+**File**: `app/dime.xcodeproj/project.pbxproj` (modified, +12/-12)
+```diff
+@@ -2347,7 +2347,7 @@
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = BudgetIntent/Info.plist;
+@@ -2380,7 +2380,7 @@
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+@@ -2413,7 +2413,7 @@
+ 			buildSettings = {
+ 				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = BudgetIntentUI/Info.plist;
+@@ -2441,7 +2441,7 @@
+ 			buildSettings = {
+ 				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+@@ -2593,7 +2593,7 @@
+ 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+ 				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				ENABLE_PREVIEWS = YES;
+@@ -2641,7 +2641,7 @@
+ 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+ 				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+@@ -2689,7 +2689,7 @@
+ 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+ 				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = ExpenditureWidget/Info.plist;
+@@ -2721,7 +2721,7 @@
+ 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+ 				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+@@ -2803,7 +2803,7 @@
+ 			buildSettings = {
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				ENABLE_PREVIEWS = YES;
+ 				GENERATE_INFOPLIST_FILE = YES;
+@@ -2827,7 +2827,7 @@
+ 			buildSettings = {
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				ENABLE_PREVIEWS = YES;
+ 				GENERATE_INFOPLIST_FILE = YES;
+@@ -2851,7 +2851,7 @@
+ 			buildSettings = {
+ 				APPLICATION_EXTENSION_API_ONLY = YES;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = WatchExpense/WidgetInfo.plist;
+@@ -2874,7 +2874,7 @@
+ 			buildSettings = {
+ 				APPLICATION_EXTENSION_API_ONLY = YES;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 5;
++				CURRENT_PROJECT_VERSION = 6;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = WatchExpense/WidgetInfo.plist;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #350** (2026-12-15): Redesign the Watch app with income, transfers and accounts (@rafsoh)
-- **PR #347** (2026-12-15): Anchor the share sheet on iPad so exporting doesn't crash (DIME-IOS-7W) (@rafsoh)
-- **PR #346** (2026-12-14): Wait for pre-migration copies before checking for missing data (DIME-IOS-6A) (@rafsoh)
-- **PR #345** (2026-12-12): Add Android goals, debts, and widgets (@rafsoh)
-- **PR #344** (2026-12-12): Fix the Settings list's trailing gap on the unfolded Duo (@rafsoh)
-- **PR #343** (2026-12-12): Leave nothing in a dragged card's spot (@rafsoh)
+- **PR #365** (2026-12-18): Open detail sheets at full height on iPad (@rafsoh)
+- **PR #362** (2026-12-17): Add landscape iPad Pro 13" and watchOS App Store screenshots (@rafsoh)
+- **PR #361** (2026-12-17): Retry the TestFlight archive when a new provisioning profile isn't on disk yet (@rafsoh)
+- **PR #360** (2026-12-17): Follow the last day of month in year charts, widgets and budgets (@rafsoh)
+- **PR #359** (2026-12-17): Fix 3.2.2 hang reports: pause hang tracking in background, remove per-row transfer fetches and currency layout work (@rafsoh)
+- **PR #358** (2026-12-17): Stop false data-loss alarms after hand deletes, locked launches and full disks (@rafsoh)
 
 ---
 
@@ -2409,54 +1954,38 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Drag to reorder budgets, goals and debts, and clean up the Quick Add drag
+## X. CSV import crash on amounts too large for Int (DIME-IOS-4H)
 
 **RULE**:
-When implementing operations in `.github/scripts/pr_screenshots.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/dime/Utilities/CSVImport.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ff948c6a`: Drag to reorder budgets, goals and debts, and clean up the Quick Add drag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2bed07a1`: CSV import crash on amounts too large for Int (DIME-IOS-4H). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/pr_screenshots.py`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/dime/Utilities/CSVImport.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-a flicker a screenshot misses (see video_frames.swift). `@uitest <test>` records a UI test as it runs, such as
-`@uitest dimeUITests/ReorderUITests/testDraggingAGoal`, for a gesture that launch arguments can't do: it saves
-sheets of its last bursts, and a full-size still for each `UITEST still <name> <unix time>` line the test prints,
-as <name>-<still name>.png (see video_stills.swift). Lines starting with # are ignored.
-import threading
-def start_recording(device, video):
-    """Starts recording the screen. Returns the recorder and the time its video starts, or None if it didn't start."""
-    recorder = subprocess.Popen(
-        ["xcrun", "simctl", "io", device, "recordVideo", "--codec=h264", "--force", video],
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-    )
-    started = {"at": time.time() + 1}
-    seen = threading.Event()
-
-    def watch():
-        # simctl says when the first frame is being written; the video's time 0 is then.
-        for line in recorder.stderr:
-            if "Recording started" in line:
-                started["at"] = time.time()
-                seen.set()
-                return
-
-    threading.Thread(target=watch, daemon=True).start()
-
+    case date, amount, tooLarge, currency
+        case .tooLarge: return "with an amount over 100,000,000"
+            // A column of account or reference numbers can read as amounts far past what the number pad allows, and
+            // past what Int can hold once turned into cents.
+            guard amount.isFinite, Decimal(abs(amount)) < CalculatorExpression.maximumAmount else {
+                skipped[.tooLarge, default: 0] += 1
+                continue
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-a flicker a screenshot misses (see video_frames.swift). Lines starting with # are ignored.
+    case date, amount, currency
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ff948c6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2bed07a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

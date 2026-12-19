@@ -20293,3 +20293,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-19T06:31:19.341Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `cca3b523` | Multi-dimensional audit evidence | 2026-12-19T06:31:21.873Z |
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `e64d1d4b` | Multi-dimensional audit evidence | 2026-12-19T06:31:29.610Z |
+| `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-19T06:43:28.098Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `358824e0` | Multi-dimensional audit evidence | 2026-12-19T06:43:29.641Z |
+| `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `d77f8be5` | Multi-dimensional audit evidence | 2026-12-19T06:43:35.695Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `88075dc2` | Multi-dimensional audit evidence | 2026-12-19T06:43:39.745Z |

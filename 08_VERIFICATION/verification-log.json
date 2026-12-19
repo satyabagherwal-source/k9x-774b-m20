@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-E6KG",
-    "timestamp": "2026-12-17T12:29:48.352Z",
-    "repository": "trailbaseio/trailbase",
-    "learningId": "learn-github-trailbaseio-trailbase",
-    "contentHash": "30e1693ac932e8a120f5157ffd2184b4b2772b9793a8f7530974d389ea111c75",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-7LE0",
-    "timestamp": "2026-12-17T12:52:40.584Z",
-    "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-    "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
-    "contentHash": "d330af433fe29870234b5d206ed3168d360120ddc4ea6baed957f4289fc86f2f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-7UL0",
-    "timestamp": "2026-12-17T12:52:52.500Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "f89d99f5aea84727bc74faa2c124018c69f0844750c105c13ff950534a6a7760",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-Y8IR",
-    "timestamp": "2026-12-17T13:13:23.619Z",
-    "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-    "contentHash": "64d17ee59794f9452d4633a5aeef1c856591cb281dd4bed3d9b82d0d0707f38e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-YAFK",
     "timestamp": "2026-12-17T13:13:26.096Z",
     "repository": "atanunq/viu",
@@ -7490,6 +7430,66 @@
     "repository": "okteto/okteto",
     "learningId": "learn-github-okteto-okteto",
     "contentHash": "bbd60f6119622032244be7b4f7240920f3d3f7a611ac67f3eeeac71b0dde0e4a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-WHQZ",
+    "timestamp": "2026-12-19T06:43:28.091Z",
+    "repository": "google-t5/t5-small",
+    "learningId": "learn-huggingface-google-t5-t5-small",
+    "contentHash": "3c483c030fe9e892bdde47ea22d22e2a32c22fef2debd693e0a5bd84f509114e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-WIXV",
+    "timestamp": "2026-12-19T06:43:29.635Z",
+    "repository": "astral-sh/uv",
+    "learningId": "learn-github-astral-sh-uv",
+    "contentHash": "71b3d598d1dc94f89a8be3140e753fad58ed0955d37c05eccf7e371b79e0d875",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-WNM1",
+    "timestamp": "2026-12-19T06:43:35.689Z",
+    "repository": "rafsoh/dimeApp",
+    "learningId": "learn-github-rafsoh-dimeapp",
+    "contentHash": "959ba70bc04d14be831cb0517bee97686e9559c42625181b51f8a7314d56dfbf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-WQQJ",
+    "timestamp": "2026-12-19T06:43:39.739Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "2ee7363d8d17543ccf218387f1e7e1d8060d2650bd718e278fb6ed64cb0329c7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T06:31:40.408Z",
+  "last_updated": "2026-12-19T06:43:47.495Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T05:15:22.619Z",
@@ -93,7 +93,7 @@
       "staged_for_review": 1
     },
     "astral-sh-uv-learnings.md": {
-      "processed_at": "2026-12-17T16:16:34.135Z",
+      "processed_at": "2026-12-19T06:43:43.697Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2203,7 +2203,7 @@
       "staged_for_review": 1
     },
     "hf-google-t5-t5-small-learnings.md": {
-      "processed_at": "2026-12-13T18:53:16.002Z",
+      "processed_at": "2026-12-19T06:43:45.256Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3643,7 +3643,7 @@
       "staged_for_review": 1
     },
     "rafsoh-dimeapp-learnings.md": {
-      "processed_at": "2026-12-15T22:42:30.214Z",
+      "processed_at": "2026-12-19T06:43:45.966Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5073,7 +5073,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12069,
+  "total_dossiers_evaluated": 12072,
   "total_canonical_promoted": 1076,
-  "total_staged_for_review": 8910
+  "total_staged_for_review": 8912
 }

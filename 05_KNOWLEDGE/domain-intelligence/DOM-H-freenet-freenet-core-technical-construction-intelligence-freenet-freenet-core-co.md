@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "d7f2a405",
+  "source_version": "88075dc2",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-18T02:06:22.760Z",
+  "timestamp": "2026-12-19T06:43:40.098Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `d7f2a405`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-18T02:06:22.760Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `88075dc2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-19T06:43:40.098Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T02:06:20.131Z  
+> **Harvest Timestamp**: 2026-12-19T06:43:38.055Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,13 +1752,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6843** (2026-12-17): **feat: accept base58 gateway public keys alongside hex**
-  *Symptoms*: ## Problem  Gateway and transport X25519 public keys were hex-only at every place the node reads one: the `--gateway` flag, the compiled-in fallback gateway list, the cached index key check, the gateway index key fetch, and `NodeConfig` reading its key files. The node already displays public keys in base58, and base58 is shorter and easier to copy, but a base58 key passed anywhere was refused.  ## Solution  One shared decoder, `TransportPublicKey::from_text` (`transport/crypto.rs`), is now used at all five read sites.  - Text made only of hex digits is always read as hex, so every existing key keeps working with its old errors. This also means a truncated hex key (43 or 44 hex digits, which can happen to be valid base58 of 32 bytes) is refused instead of being silently read as a different key. - Other text is read as base58, but only if it is at most 44 characters (the longest base58 encoding of 32 bytes). Longer text is refused before decoding, because base58 decoding is quadratic in input length and the text can be a key body downloaded from the gateway index.  **Everything the node writes stays hex** (the `--gateway` and fallback key files, and the index key cache, which is now normalized to hex even if the index served base58). Releases before this one read only hex, and crash-loop rollback can reinstall one onto the same data directory, so writing base58 would not be downgrade-safe.  **The published gateway index and key files on freenet.org must stay hex** until no supp
+- **Issue #6850** (2026-12-19): **fix: explain missing systemd in install.sh instead of failing**
+  *Symptoms*: ## Problem  On Linux systems that do not run systemd (Void with runit, Alpine with OpenRC, Devuan with sysvinit, and others), `curl -fsSL https://freenet.org/install.sh | sh` offers to set up a service and then runs `freenet service install`. The Linux service code supports only systemd, so that step can only fail. The installer then falls back to `warn_unsupervised`, whose advice is to run `freenet service install` again, which fails the same way.  The user ends up with Freenet installed but unsupervised, with no explanation of why. An unsupervised node exits when a new release is published and nothing restarts it, so it silently stops updating. This was reported by Void Linux users on Matrix, and is tracked in #5125.  CI did not catch this because `scripts/test-install-sh.sh` had no coverage of a Linux host without systemd: every service-path test assumed systemd was present.  ## Approach  This is Phase 1 of #5125: make the installer honest and useful on non-systemd Linux. Real service support for other init systems is Phase 2 and a separate PR.  - `systemd_running` checks for both `systemctl` on PATH and `/run/systemd/system`, the marker `sd_booted(3)` uses. `systemctl` alone is not enough: containers and Devuan boxes can have the package installed without systemd as PID 1. - `detect_init_system` names the running init system (systemd, runit, openrc, s6, dinit, sysvinit, or unknown) by probing paths only. It uses runtime markers under `/run` for runit, OpenRC, s6 and dinit
 
-- **Issue #6839** (2026-12-15): **build: sync main to 0.2.178 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.178** (freenet 0.2.178, fdev 0.3.340).  release.yml ships the soaked commit plus a version bump on `release/v0.2.178`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 0.2.178 after release`). It bumps `freenet` to 0.2.178 and `fdev` to 0.3.340. It also updates the `fdev` binstall `pkg-url` entries, the `freenet` dependency in `fdev`, and both lockfiles. The `apps/freenet-ping/Cargo.lock` change also moves `freenet-stdlib` to 0.12.4 and `freenet-macros` to 0.3.2, both from crates.io. There are no `[patch.crates-io]` overrides or path dependencies, so the stdlib-first policy isn't violated.  - **Commit and PR title:** The commit subject uses a valid `build:` prefix and is under 72 characters. - **Code and tests:** The diff has no code changes, so the testing rules don't apply. It adds no `#[ignore]` tests. - **Stdlib bump:** The 0.12.1 to 0.12.4 bump appears only in the nested `apps/freenet-ping` lockfile. No match sites in core changed. - **PR description:** I cou
+- **Issue #6849** (2026-12-19): **fix: sweep live transaction tracker entries that never complete**
+  *Symptoms*: ## Problem  A 24h jemalloc heap profile of a 0.2.178 staging peer (Dec 17 to 18) showed `LiveTransactionTracker::add_transaction` holding 128.6 MiB live at +24h (38.3 MiB at +12h), the only allocation site still growing: 96 MiB in the `peer_for_tx` DashMap table and 32.6 MiB in `tx_per_peer` list pushes, on the order of 1 to 2 million entries.  `OpManager::sending_transaction` registers the transaction of every outbound message, but entries were only removed by `remove_finished_transaction` (`completed()`) or by `prune_transactions_from_peer` on disconnect. The GC backstop that used to cover the rest has been dead since the #1454 driver refactors: `let still_waiting = false` and `let removed = false; if removed { ... remove_finished_transaction ... }` in `garbage_cleanup_task`. Comments in `ring/live_tx.rs` still claimed a 60 s TTL backstop.  **Which transactions leak (measured, not assumed).** A temporary diagnostic in the GC task (not committed) dumped the tracker by transaction type during `test_router_prediction_threshold_activation` (3 nodes, about 12 virtual minutes):  | node | `peer_for_tx` at 1 min / 6 min / 12 min | UPDATE entries (none live) | stale CONNECT | NULL copies in per-peer lists | |---|---|---|---|---| | A | 19 / 71 / 124 | 15 / 67 / 121 | 3-4 | 59 / 143 / 167 | | B | 23 / 106 / 181 | 12 / 95 / 170 | 11 | 65 / 147 / 171 | | C | 29 / 125 / 235 | 18 / 114 / 224 | 11 | 59 / 141 / 163 |  - **Relayed UPDATE transactions** grow linearly with traffic and none of 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1775,383 +1773,586 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d7f2a405` (2026-12-17)
-**Commit Message**: feat: accept base58 gateway public keys alongside hex (#6843)
+### Incident Patch 1: `7463da92` (2026-12-19)
+**Commit Message**: fix: explain missing systemd in install.sh instead of failing (#6850)
 
-**File**: `crates/core/src/config.rs` (modified, +182/-54)
+**File**: `scripts/install.sh` (modified, +132/-4)
 ```diff
-@@ -19,7 +19,9 @@ use crate::{
-     dev_tool::PeerId,
-     local_node::OperationMode,
-     tracing::tracer::get_log_dir,
--    transport::{CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair},
-+    transport::{
-+        CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair, TransportPublicKey,
-+    },
- };
- 
- pub(crate) mod kek;
-@@ -109,8 +111,8 @@ const APPLICATION: &str = "Freenet";
- 
- const FREENET_GATEWAYS_INDEX: &str = "https://freenet.org/keys/gateways.toml";
- 
--/// Official gateways compiled into the binary as `("host:port", hex X25519
--/// public key)`, mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
-+/// Official gateways compiled into the binary as `("host:port", X25519 public
-+/// key)` (hex or base58; the shipped entries are hex), mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
- /// exactly as the index spells it (`hostname = "..."`), because entries are
- /// deduplicated against the cached index by [`Address`] equality and
- /// `Address::Hostname` never equals the same gateway as `Address::Host`.
-@@ -4313,8 +4315,9 @@ pub struct NetworkArgs {
-     #[arg(long, hide = true)]
-     pub gateways: Option<Vec<String>>,
- 
--    /// Gateway peers to connect to, specified as "ip:port,hex-pubkey".
--    /// The hex-pubkey is a 64-character hex-encoded X25519 public key (32 bytes).
-+    /// Gateway peers to connect to, specified as "ip:port,pubkey".
-+    /// The pubkey is the gateway's 32-byte X25519 public key, as 64 hex
-+    /// characters or in base58.
-     /// Can be repeated: --gateway "1.2.3.4:31337,abcd..." --gateway "5.6.7.8:31337,ef01..."
-     #[arg(long)]
-     #[serde(rename = "gateway", skip_serializing_if = "Option::is_none")]
-@@ -4598,7 +4601,8 @@ pub struct InlineGwConfig {
-     /// Address of the gateway.
-     pub address: SocketAddr,
- 
--    /// Path to the public key of the gateway (hex-encoded X25519 key).
-+    /// Path to the public key of the gateway (an X25519 key as 64 hex
-+    /// characters or base58, see [`TransportPublicKey::from_text`]).
-     ///
-     /// Deliberately NO `public-key` alias, unlike [`GatewayConfig`]: this is
-     /// the hidden `--gateways` JSON flag, emitted only by test harnesses, so a
-@@ -4612,9 +4616,10 @@ pub struct InlineGwConfig {
-     pub location: Option<f64>,
+@@ -15,7 +15,10 @@
+ # most reliable on the servers/VPS that dominate the node population - and
+ # otherwise installs a user service WITH lingering enabled (so it still runs
+ # when nobody is logged in). It only leaves a node unsupervised when you
+-# explicitly opt out.
++# explicitly opt out, or on a Linux system that does not run systemd (Void,
++# Alpine, Devuan and others). The service setup supports only systemd there,
++# so the installer skips the service, names the init system it detected, and
++# prints how to run the node by hand (#5125).
+ #
+ # Options (via environment variables):
+ #   FREENET_INSTALL_DIR  - Installation directory (default: ~/.local/bin)
+@@ -962,6 +965,110 @@ warn_unsupervised() {
+     echo ""
  }
  
--/// Turn `("host:port", hex key)` entries (see [`FALLBACK_GATEWAYS`]) into
--/// gateway configs, writing each key to `secrets_dir` where `NodeConfig` reads
--/// gateway keys from.
-+/// Turn `("host:port", key)` entries (see [`FALLBACK_GATEWAYS`]; the key is hex
-+/// or base58, see [`TransportPublicKey::from_text`]) into gateway configs,
-+/// writing each key, as hex, to `secrets_dir` where `NodeConfig` reads gateway
-+/// keys from.
- ///
- /// Never fails: this is a last resort, so it must not turn a startup that
- /// worked without it into one that does not. An entry with a malformed key (a
-@@ -4624,18 +4629,22 @@ pub struct InlineGwConfig {
- /// bootstrap the node.
- fn compiled_fallback_gateways(entries: &[(&str, &str)], secrets_dir: &Path) -> Gateways {
-     let mut gateways = Vec::with_capacity(entries.len());
--    for &(hostname, key_hex) in entries {
--        if !matches!(hex::decode(key_hex), Ok(bytes) if bytes.len() == 32) {
--            tracing::error!(
--                hostname,
--                "Compiled-in fallback gateway has an invalid public key; skipping it"
--            );
--            continue;
--        }
-+    for &(hostname, key_text) in entries {
-+        let key = match TransportPublicKey::from_text(key_text) {
-+            Ok(key) => key,
-+            Err(error) => {
-+                tracing::error!(
-+                    hostname,
-+                    error = %error,
-+                    "Compiled-in fallback gateway has an invalid public key; skipping it"
-+                );
-+                continue;
-+            }
-+        };
-         // Hex-encode the address so the filename is safe on every platform.
-         let key_path = secrets_dir.join(format!("fallback_gw_{}.pub", hex::encode(hostname)));
--        if let Err(error) =
--            fs::create_dir_all(secrets_dir).and_then(|()| fs::write(&key_path, key_hex))
-+        if let Err(error) = fs::create_dir_all(secrets_dir)
-+            .and_then(|()| fs::write(&key_path, hex::encode(key.as_bytes())))
-         {
-             tracing::warn!(
-                 hostname,
-@@ -4655,34 +4664,29 @@ fn compiled_fallback_gateways(entries: &[(&str, &str)], secrets_dir: &Path) -> G
-     Gateways { gateways }
- }
- 
--/// Parse a `--gateway` value in the format "ip:port,hex-pubkey".
-+/// Parse a `--gateway` value in the format "ip:port,pubkey".
- ///
--/// Validates the socket address and the 32-byte X25519 public key (64 hex chars),
--/// writes the key to a file in `secrets_dir`, and returns a `GatewayConfig`.
-+/// Validates the socket address and the 32-byte X25519 public key (64 hex
-+/// characters or base58, see [`TransportPublicKey::from_text`]), writes the key
-+/// as hex to a fi
-```
-
-**File**: `crates/core/src/node.rs` (modified, +74/-18)
-```diff
-@@ -109,7 +109,7 @@ pub(crate) use network_bridge::p2p_protoc::tests::{collect_rs_files, strip_cfg_t
- pub use network_bridge::{EventLoopExitReason, NetworkStats, reset_channel_id_counter};
- 
- use crate::topology::rate::Rate;
--use crate::transport::{TransportKeypair, TransportPublicKey};
-+use crate::transport::{PublicKeyTextError, TransportKeypair, TransportPublicKey};
- pub(crate) use op_state_manager::OpManager;
- #[cfg(test)]
- pub(crate) use op_state_manager::test_support as op_state_manager_test_support;
-@@ -798,15 +798,15 @@ impl NodeConfig {
-                 native,
-             } = gw;
- 
--            // Wait for the public key file to be in X25519 hex format.
-+            // Wait for the public key file to hold an X25519 key (hex or base58).
-             // The gateway may still be initializing and converting from RSA PEM.
-             //
-             // A key that is missing, unreadable, or malformed skips THIS
-             // gateway with a warning rather than failing startup: the key files
-             // come from a remote index and a cache, so one bad entry (a key the
-             // index lists before it serves it, a truncated download) must not
-             // stop the node bootstrapping through the other gateways.
--            let mut key_bytes = None;
-+            let mut parsed_key = None;
-             for attempt in 0..10 {
-                 let buf = match std::fs::read_to_string(public_key_path) {
-                     Ok(buf) => buf,
-@@ -847,44 +847,41 @@ impl NodeConfig {
-                     }
-                 }
- 
--                match hex::decode(buf) {
--                    Ok(bytes) if bytes.len() == 32 => {
--                        key_bytes = Some(bytes);
-+                // Hex (what every release writes) or base58.
-+                match TransportPublicKey::from_text(buf) {
-+                    Ok(key) => {
-+                        parsed_key = Some(key);
-                     }
--                    Ok(bytes) => {
-+                    Err(PublicKeyTextError::Length(len)) => {
-                         tracing::warn!(
-                             public_key_path = ?public_key_path,
-                             address = ?address,
-                             "Skipping gateway with invalid public key length {} (expected 32)",
--                            bytes.len()
-+                            len
-                         );
-                         skipped_reasons.push(format!(
--                            "{address:?}: invalid gateway pubkey length {} (expected 32) from {public_key_path:?}",
--                            bytes.len()
-+                            "{address:?}: invalid gateway pubkey length {len} (expected 32) from {public_key_path:?}"
-                         ));
-                     }
-                     Err(e) => {
-                         tracing::warn!(
-                             public_key_path = ?public_key_path,
-                             address = ?address,
-                             error = %e,
--                            "Skipping gateway whose public key is not valid hex"
-+                            "Skipping gateway whose public key cannot be decoded"
-                         );
-                         skipped_reasons.push(format!(
--                            "{address:?}: failed to decode gateway pubkey hex from {public_key_path:?}: {e}"
-+                            "{address:?}: failed to decode gateway pubkey from {public_key_path:?}: {e}"
-                         ));
-                     }
-                 }
-                 break;
-             }
- 
--            let key_bytes = match key_bytes {
--                Some(bytes) => bytes,
-+            let transport_pub_key = match parsed_key {
-+                Some(key) => key,
-                 None => continue, // Skip this gateway
-             };
--            let mut key_arr = [0u8; 32];
--            key_arr.copy_from_slice(&key_bytes);
--            let transport_pub_key = TransportPublicKey::from_bytes(key_arr);
- 
-             // Skip if this gateway's public key matches our own
-             if &transport_pub_key == own_pub_key {
-@@ -8282,7 +8279,7 @@ mod tests {
-         for reason in [
-             "invalid gateway pubkey length 31",
-             "invalid gateway pubkey length 33",
--            "failed to decode gateway pubkey hex",
-+            "failed to decode gateway pubkey from",
-             "failed loading gateway pubkey",
-         ] {
-             assert!(msg.contains(reason), "missing {reason:?} in: {msg}");
-@@ -8294,6 +8291,65 @@ mod tests {
-         assert!(gateway.gateways.is_empty());
-     }
- 
-+    /// A gateway key file in base58 is used just like a hex one, and a hex
-+    /// file as older releases wrote it (here uppercase with a trailing
-+    /// newline) still loads, so a new node reads every existing key file.
-+    #[tokio::test]
-+    async fn gateway_key_file_in_base58_or_legacy_hex_is_used() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let b58_key = TransportK
-```
-
-**File**: `crates/core/src/transport.rs` (modified, +1/-0)
-```diff
-@@ -408,6 +408,7 @@ pub(crate) use self::boundary::{
- pub use self::boundary::{IncomingChunks, IncomingStream, StreamIdentity};
- pub use self::connection_handler::create_connection_handler;
- pub(crate) use self::connection_handler::{UdpTransportConfig, open_udp_transport};
-+pub(crate) use self::crypto::PublicKeyTextError;
- pub use self::crypto::{TransportKeypair, TransportPublicKey};
- /// Returned (wrapped around the socket type) by [`create_connection_handler`].
- pub use self::demux::DemuxSocket;
-```
-
-**File**: `crates/core/src/transport/crypto.rs` (modified, +152/-0)
-```diff
-@@ -243,6 +243,67 @@ impl TransportPublicKey {
-     pub fn from_bytes(bytes: [u8; 32]) -> Self {
-         TransportPublicKey(PublicKey::from(bytes))
-     }
-+
-+    /// Decode a public key written as text, such as a gateway key file or a
-+    /// `--gateway` value: 64 hex characters, or the base58 (Bitcoin alphabet)
-+    /// encoding of the 32 bytes. Surrounding whitespace is ignored.
-+    ///
-+    /// Text made only of hex digits is always read as hex. A base58 key almost
-+    /// never is (about 1 in 10^19 for a random key, since base58 has 21 of
-+    /// hex's characters and a key is 43 or 44 of them), and reading it as hex
-+    /// means a truncated hex key is refused rather than misread as some other,
-+    /// valid base58 key.
-+    ///
-+    /// Releases before base58 support read ONLY hex. Anything the node writes
-+    /// for a key (key files, the index key cache) therefore stays hex, since
-+    /// crash-loop rollback can put such a release back on the same data, and
-+    /// the published gateway index and key files must stay hex until no
-+    /// supported release predates base58 support.
-+    ///
-+    /// # Errors
-+    ///
-+    /// [`PublicKeyTextError::Length`] when the text decodes to anything but 32
-+    /// bytes, [`PublicKeyTextError::TextLength`] for non-hex text too long to
-+    /// be base58 of 32 bytes, otherwise the hex or base58 decoding error.
-+    pub(crate) fn from_text(text: &str) -> Result<Self, PublicKeyTextError> {
-+        let text = text.trim();
-+        let bytes = if !text.is_empty() && text.bytes().all(|b| b.is_ascii_hexdigit()) {
-+            hex::decode(text)?
-+        } else if text.len() > MAX_BASE58_KEY_CHARS {
-+            // Base58 decoding is quadratic in the input length and the text
-+            // can be a downloaded index key, so text too long to be a key is
-+            // refused without decoding it.
-+            return Err(PublicKeyTextError::TextLength(text.len()));
-+        } else {
-+            bs58::decode(text)
-+                .into_vec()
-+                .map_err(PublicKeyTextError::Base58)?
-+        };
-+        let key: [u8; 32] = bytes
-+            .as_slice()
-+            .try_into()
-+            .map_err(|_| PublicKeyTextError::Length(bytes.len()))?;
-+        Ok(Self::from_bytes(key))
-+    }
++# True if systemd is the running init system AND systemctl is available.
++#   $1 = filesystem root (optional; tests pass a fake tree)
++# `/run/systemd/system` is the marker sd_booted(3) checks: it exists only when
++# systemd booted the machine. systemctl alone is not enough - a container, or a
++# Devuan box with the package installed, can have it without systemd as PID 1.
++# `freenet service install` supports only systemd on Linux (#5125), so
++# without both of these it can only fail.
++systemd_running() {
++    has_cmd systemctl && [ -d "${1:-}/run/systemd/system" ]
 +}
 +
-+/// The longest base58 encoding of 32 bytes (`[0xff; 32]`); a key in base58 is
-+/// never longer.
-+const MAX_BASE58_KEY_CHARS: usize = 44;
++# Best-effort name of the running init system, shown to the user when systemd
++# is missing so the message (and any bug report) says what they actually run.
++#   $1 = filesystem root (optional; tests pass a fake tree)
++# Echoes systemd, runit, openrc, s6, dinit, sysvinit, or unknown. Only paths
++# are probed, never commands, so nothing here can print to stdout except the
++# answer. Only runtime markers under /run count for runit, OpenRC, s6 and
++# dinit: their /etc directories also exist where the package is merely
++# installed (Debian, Devuan, Artix). OpenRC (Alpine, Gentoo, Devuan's option) can sit on
++# top of a sysvinit-style /etc/inittab, so inittab is the last guess.
++detect_init_system() {
++    r=${1:-}
++    if [ -d "$r/run/systemd/system" ]; then
++        echo "systemd"
++    elif [ -d "$r/run/runit" ]; then
++        echo "runit"
++    elif [ -d "$r/run/openrc" ]; then
++        echo "openrc"
++    elif [ -d "$r/run/s6-rc" ] || [ -d "$r/run/s6" ]; then
++        echo "s6"
++    elif [ -e "$r/run/dinitctl" ]; then
++        echo "dinit"
++    elif [ -f "$r/etc/inittab" ]; then
++        echo "sysvinit"
++    else
++        echo "unknown"
++    fi
++}
 +
-+/// Why [`TransportPublicKey::from_text`] refused a key.
-+#[derive(Debug, thiserror::Error)]
-+pub(crate) enum PublicKeyTextError {
-+    #[error("invalid public key length {0} (expected 32 bytes)")]
-+    Length(usize),
-+    #[error(
-+        "public key text is {0} characters (expected 64 hex characters or at most 44 base58 characters)"
-+    )]
-+    TextLength(usize),
-+    #[error("public key is not valid hex: {0}")]
-+    Hex(#[from] hex::FromHexError),
-+    #[error("public key is neither 64 hex characters nor base58: {0}")]
-+    Base58(bs58::decode::Error),
- }
- 
- // Custom Serialize/Deserialize for TransportPublicKey
-@@ -679,6 +740,97 @@ mod crypto_tests {
-         let result = keypair.secret.decrypt(&encrypted);
-         assert_eq!(result.unwrap_err(), DecryptionError::DecryptionFailed);
-     }
-+
-+    /// Hex (what every release has written) and base58 decode to the same
-+    /// key, in either hex case and with surrounding whitespace, including a
-+    /// key whose base58 starts with `1` (a leading zero byte) and one whose
-+    /// hex is all letters.
-+    #[test]
-+    fn public_key_from_text_accepts_hex_and_base58() {
-+        for bytes in [
-+            {
-+                let mut leading_zero = [0xabu8; 32];
-+                leading_zero[0] = 0;
-+                leading_zero
-+            },
-+            [0xffu8; 32],
-+            *TransportKeypair::new().public().as_bytes(),
-+        ] {
-+            let key = TransportPublicKey::from_bytes(bytes);
-+            let b58 = bs58::encode(bytes).into_string();
-+            for text in [
-+                hex::encode(bytes),
-+                hex::encode_upper(bytes),
-+                format!("{}\n", hex::encode(bytes)),
-+                b58.clone(),
-+                format!("  {b58}\n"),
-+            ] {
-+                assert_eq!(TransportPublicKey::from_text(&text).unwrap(), key, "{text}");
-+            }
-+        }
-+    }
-+
-+    /// Every malformed key is refused, a wrong length with the decoded length
-+    /// whichever encoding it is in, and 64 characters is never read as base58.
-+    #[test]
-+    fn public_key_from_text_rejects_malformed_keys() {
-+        use PublicKeyTextError::{Base58, Hex, Length, TextLength};
-+        let decode = |text: &str| TransportPublicKey::from_text(text).unwrap_err();
-+        assert!(matches!(decode(""), Length(0)));
-+        assert!(matches!(decode("   \n"), Length(0)));
-+        assert!(matches!(decode(&hex::encode([7u8; 31])), Length(31)));
-+        assert!(matches!(decode(&hex::encode([7u8; 33])), Length(33)));
-+        assert!(ma
++# Explain, on a Linux host without systemd, why no service was set up and how
++# to keep the node running and updating by hand (#5125).
++#   $1 = installed binary, $2 = detected init system (detect_init_system)
++# The printed loop follows the same contract as the systemd unit and
++# nix/freenet-node.sh: FREENET_SUPERVISED=1 tells the node a supervisor will
++# apply its update (#4580); exit 0, 43 (another node already holds the port)
++# or 47 (a non-Freenet process holds the client API port) stops without
++# updating, the unit's ExecStopPost skip set. The node catches TERM and INT
++# and exits 0, so `kill <pid>` ends the loop too. Any other exit, including
++# a signal the node does not catch (KILL gives 137), runs `freenet update` with the stop status in FREENET_POST_STOP_EXIT_CODE so
++# crash-loop rollback still works. Ctrl-C at the terminal ends the whole loop.
++# Unlike the unit it has no growing restart delay or start limit: it is a
++# stopgap until #5125 adds real service support. It is meant for a terminal
++# multiplexer, not a runit/s6/OpenRC service: those signal the shell running
++# the loop, not the node, so stopping the service would orphan the node.
++# printf, not echo, for lines carrying the path: dash's echo expands
++# backslashes.
++warn_no_systemd() {
++    cmd=$(freenet_cmd "$1")
++    echo ""
++    case "$2" in
++        systemd)
++            # systemd is booted but systemctl is not on PATH (a restricted
++            # PATH under sudo or cron). Supported; only the PATH is wrong.
++            warn "systemd is running but 'systemctl' was not found on PATH, so the"
++            warn "Freenet service could not be set up. Re-run the installer from a"
++            warn "normal login shell to get an auto-updating service."
++            warn "Until then Freenet is installed but NOT running under a service"
++            warn "manager. A node started by hand exits when a new release is out"
++            warn "and does not restart on its own."
++            ;;
++        unknown)
++            warn "This system does not use systemd, and the installer could not tell"
++            warn "which init system it uses."
++            ;;
++        *)
++            warn "This system does not use systemd (init system looks like: $2)."
++            ;;
++    esac
++    if [ "$2" != "systemd" ]; then
++        warn "Freenet's service setup supports only systemd on Linux, so Freenet is"
++        warn "installed but NOT running under a service manager. A node started by"
++        warn "hand exits when a n
 ```
 
-**File**: `crates/netcheck/src/main.rs` (modified, +4/-2)
+**File**: `scripts/test-install-sh.sh` (modified, +208/-2)
 ```diff
-@@ -108,7 +108,8 @@ pub struct GetArgs {
-     #[arg(long)]
-     pub ephemeral_dir: Option<PathBuf>,
+@@ -1380,8 +1380,8 @@ check_eq "print_service_running: marks the node as running" "1" "$running_flag"
+ main_body=$(sed -n '/^main() {/,/^}/p' "$INSTALL")
+ # shellcheck disable=SC2016
+ case "$main_body" in
+-    *'print_closing_hints "$install_dir" "$freenet_running"'*) pass "main: prints closing hints via print_closing_hints" ;;
+-    *) fail "main: prints closing hints via print_closing_hints" "main() does not call print_closing_hints with the running flag" ;;
++    *'print_closing_hints "$install_dir" "$freenet_running" "$loop_hint_shown"'*) pass "main: prints closing hints via print_closing_hints" ;;
++    *) fail "main: prints closing hints via print_closing_hints" "main() does not call print_closing_hints with the running and loop-hint flags" ;;
+ esac
+ # main() starts from "not running"; only print_service_running may set it.
+ case "$main_body" in
+@@ -1584,6 +1584,9 @@ run_setup_scenario() {
+         . "$INSTALL"
+         os="linux"
+         selinux_active() { return 1; }
++        # These scenarios exercise the systemd paths; a host without systemd
++        # has its own tests below (#5125).
++        systemd_running() { return 0; }
+         sudo() {
+             printf "SUDO:%s\n" "$*" >> "$SVC_LOG"
+             if [ "$1" = "-H" ] && [ "$2" = "-u" ]; then
+@@ -1713,6 +1716,7 @@ start_fail_out=$(FAKE_START_FAIL=1 FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" S
+     . "$INSTALL"
+     os="linux"
+     selinux_active() { return 1; }
++    systemd_running() { return 0; }
+     is_root() { return 1; }
+     sudo_noninteractive_ok() { return 1; }
+     has_system_unit() { return 1; }
+@@ -1740,6 +1744,7 @@ restart_fail_out=$(FAKE_START_FAIL=1 FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL"
+     . "$INSTALL"
+     os="linux"
+     selinux_active() { return 1; }
++    systemd_running() { return 0; }
+     is_root() { return 1; }
+     sudo_noninteractive_ok() { return 0; }
+     has_system_unit() { return 0; }
+@@ -1774,6 +1779,7 @@ flag_after_setup() {
+         . "$INSTALL"
+         os="linux"
+         selinux_active() { return 1; }
++        systemd_running() { return 0; }
+         sudo() { if [ "${1:-}" = "--" ]; then shift; fi; "$@"; }
+         '"$overrides"'
+         freenet_running=0
+@@ -1994,6 +2000,206 @@ piped_svc_answer=$(
+ )
+ check_eq "piped n reaches service prompt untouched when has_tty=0" "n" "$piped_svc_answer"
  
--    /// Gateway(s) the ephemeral node joins through, as "ip:port,hex-pubkey".
-+    /// Gateway(s) the ephemeral node joins through, as "ip:port,pubkey" (the
-+    /// key in hex, or base58 for a freenet release that accepts it).
-     /// May be repeated. When set, the node skips the remote gateway index and
-     /// uses only these.
++# ── Linux without systemd (Void/runit, Alpine/OpenRC, Devuan): #5125 ──────
++# `freenet service install` only knows systemd on Linux. Before this check the
++# installer offered a service anyway, the install failed, and the user got a
++# generic "Service installation failed" with nothing saying why. The installer
++# now detects the missing systemd up front, names the init system it found,
++# and shows how to run the node by hand.
++
++# Build a fake filesystem root containing the given marker paths.
++#   $1: root name, rest: "d:<path>" (directory) or "f:<path>" (file)
++make_init_root() {
++    r="$TEST_TMP/initroot-$1"
++    shift
++    mkdir -p "$r"
++    for m in "$@"; do
++        case "$m" in
++            d:*) mkdir -p "$r/${m#d:}" ;;
++            f:*) mkdir -p "$r/$(dirname "${m#f:}")"; : > "$r/${m#f:}" ;;
++        esac
++    done
++    printf '%s\n' "$r"
++}
++
++detect_init_in() {
++    # shellcheck disable=SC2016
++    FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -c '. "$INSTALL"; detect_init_system "$1"' _ "$1"
++}
++
++check_eq "detect_init_system: systemd" "systemd" \
++    "$(detect_init_in "$(make_init_root systemd d:run/systemd/system f:etc/inittab)")"
++check_eq "detect_init_system: runit (Void)" "runit" \
++    "$(detect_init_in "$(make_init_root runit d:run/runit d:etc/runit/runsvdir)")"
++check_eq "detect_init_system: runit package installed but not running is not runit" "sysvinit" \
++    "$(detect_init_in "$(make_init_root runit-pkg d:etc/runit/runsvdir f:etc/inittab)")"
++check_eq "detect_init_system: OpenRC (Alpine) wins over its inittab" "openrc" \
++    "$(detect_init_in "$(make_init_root openrc d:run/openrc f:etc/inittab)")"
++check_eq "detect_init_system: s6" "s6" \
++    "$(detect_init_in "$(make_init_root s6 d:run/s6-rc)")"
++check_eq "detect_init_system: dinit" "dinit" \
++    "$(detect_init_in "$(make_init_root dinit f:run/dinitctl)")"
++check_eq "detect_init_system: dinit package installed but not running is not dinit" "sysvinit" \
++    "$(detect_init_in "$(make_init_root dinit-pkg d:etc/dinit.d f:etc/inittab)")"
++check_eq "detect_init_system: sysvinit (Devuan)" "sysvinit" \
++    "$(detect_init_in "$(make_init_root sysv f:etc/inittab)")"
++check_eq "detect_init_system: nothing recognisable is unknown" "unknown" \
++    "$(detect_init_in "$(make_init_root empty)")"
++
++# systemd_running needs BOTH systemctl and a booted systemd: a container or a
++# Devuan box can have systemctl installed without systemd as PID 1.
++systemd_running_in() {
++    # $1: fake root, $2: "1" if systemctl is on PATH
++    # shellcheck disable=SC2016
++    FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" HAVE_SYSTEMCTL="$2" sh -c '
++        . "$
+```
+
+---
+
+### Incident Patch 2: `88075dc2` (2026-12-19)
+**Commit Message**: fix: sweep live transaction tracker entries that never complete (#6849)
+
+**File**: `crates/core/src/config.rs` (modified, +5/-0)
+```diff
+@@ -90,6 +90,11 @@ pub const DEFAULT_GATEWAY_PORT: u16 = 31337;
+ /// How long an operation (GET, PUT, SUBSCRIBE, etc.) can run before timing out.
+ pub(crate) const OPERATION_TTL: Duration = Duration::from_secs(60);
+ 
++/// The OpManager GC stops waiting for an op still in `under_progress` once it
++/// is this many `OPERATION_TTL`s old. `ring::live_tx::LIVE_TX_RETENTION` is
++/// asserted to stay above it.
++pub(crate) const UNDER_PROGRESS_TTL_MULTIPLIER: u64 = 5;
++
+ /// Current version of the crate.
+ pub(crate) const PCK_VERSION: &str = env!("CARGO_PKG_VERSION");
+ 
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/dispatch.rs` (modified, +9/-8)
+```diff
+@@ -259,15 +259,16 @@ impl P2pConnManager {
+                         //     earlier `pending_op_results[tx]` waiter that needs
+                         //     waking.
+                         // Skip when no waiter is present (e.g. cancelled-driver
+-                        // teardown races) — registering with nothing to wake would
+-                        // leak a live_tx_tracker entry until the peer disconnects.
++                        // teardown races): registering with nothing to wake would
++                        // hold a live_tx_tracker entry until the peer disconnects
++                        // or the tracker's retention sweep drops it (#4565).
+                         // Same-peer duplicates (e.g. CONNECT's parallel
+-                        // `Ring::initiate_connect` registration) are tolerated by
+-                        // `remove_finished_transaction`'s per-peer `retain`. Cross-
+-                        // peer rebinds (same tx forwarded to two peers in turn) leave
+-                        // a stale entry on the earlier peer until that peer
+-                        // disconnects — a known limitation documented in
+-                        // `LiveTransactionTracker::add_transaction`'s rustdoc.
++                        // `Ring::initiate_connect` registration) collapse into one
++                        // entry, since the per-peer index is keyed by transaction.
++                        // Cross-peer rebinds (same tx forwarded to two peers in
++                        // turn) leave a stale entry on the earlier peer until that
++                        // peer disconnects or the sweep drops it, as documented in
++                        // `LiveTransactionTracker::add_transaction`.
+                         let tx = *msg.id();
+                         // Do not register unrelated peers receiving a
+                         // fire-and-forget `ConnectMsg::Rejected` in
+```
+
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +132/-50)
+```diff
+@@ -3392,45 +3392,53 @@ async fn garbage_cleanup_task(
+                 }
+ 
+ 
+-                // Periodically clean up stale pending_contract_fetches and
+-                // expired BroadcastDedupCache entries every 60s.
++                // Periodically clean up stale pending_contract_fetches,
++                // expired BroadcastDedupCache entries, and live-tracker
++                // entries for transactions that never completed, every 60s.
+                 if tick_count % 12 == 0 {
+                     let cooldown_ms = crate::operations::update::CONTRACT_FETCH_COOLDOWN_MS;
+                     let now_ms = crate::config::GlobalSimulationTime::read_time_ms();
+                     pending_contract_fetches.retain(|_, ts| {
+                         now_ms.saturating_sub(*ts) < cooldown_ms * 2
+                     });
+                     broadcast_dedup_cache.sweep_expired(interest_time_source.now());
++                    // #4565: the only removal path for transactions that are
++                    // sent but never reach `completed()` (relayed UPDATE
++                    // broadcasts, gossip's `Transaction::NULL`) on a peer that
++                    // stays connected.
++                    let swept = live_tx_tracker.sweep_expired();
++                    if swept > 0 {
++                        tracing::debug!(
++                            swept,
++                            tracked = live_tx_tracker.tracked_transaction_count(),
++                            "Swept live transactions past their retention"
++                        );
++                    }
+                 }
+ 
+                 let old_missing = std::mem::take(&mut delayed);
++                // An op deferred last tick (still `under_progress`, inside the
++                // 5x TTL cutoff) is timed out now. Every op runs on a driver
++                // that owns its own timeout reporting (via
++                // `Relay*InflightGuard` failure paths or
++                // `RetryLoopOutcome::Exhausted`), so nothing is re-deferred.
+                 for tx in old_missing {
+-                    // Every op runs on a driver and owns
+-                    // its own timeout reporting (via
+-                    // `Relay*InflightGuard` failure paths or
+-                    // `RetryLoopOutcome::Exhausted`). Nothing for the
+-                    // GC sweep to remove per-op anymore.
+-                    let still_waiting = false;
+-                    if still_waiting {
+-                        delayed.push(tx);
+-                    } else {
+-                        ops.under_progress.remove(&tx);
+-                        tracing::info!(
+-                            tx = %tx,
+-                            tx_type = ?tx.transaction_type(),
+-                            elapsed_ms = tx.elapsed().as_millis(),
+-                            ttl_ms = crate::config::OPERATION_TTL.as_millis(),
+-                            "Transaction timed out"
+-                        );
++                    ops.under_progress.remove(&tx);
++                    tracing::info!(
++                        tx = %tx,
++                        tx_type = ?tx.transaction_type(),
++                        elapsed_ms = tx.elapsed().as_millis(),
++                        ttl_ms = crate::config::OPERATION_TTL.as_millis(),
++                        "Transaction timed out"
++                    );
+ 
+-                        notify_transaction_timeout(&event_loop_notifier, tx);
+-                        live_tx_tracker.remove_finished_transaction(tx);
++                    notify_transaction_timeout(&event_loop_notifier, tx);
++                    live_tx_tracker.remove_finished_transaction(tx);
+ 
+-                        // Clean up request router to prevent stale entries from blocking
+-                        // subsequent requests for the same resource after timeout
+-                        if let Some(router) = request_router.get() {
+-                            router.complete_operation(tx);
+-                        }
++                    // Clean up request router to prevent stale entries from blocking
++                    // subsequent requests for the same resource after timeout
++                    if let Some(router) = request_router.get() {
++                        router.complete_operation(tx);
+                     }
+                 }
+ 
+@@ -3439,7 +3447,9 @@ async fn garbage_cleanup_task(
+                 // Absolute cutoff for under_progress ops: 5× normal TTL (5 minutes).
+                 // Without this, operations stuck in under_progress are exempt from GC forever.
+                 let absolute_cutoff: Reverse<Transaction> =
+-                    Reverse(Transaction::ttl_transaction_with_multiplier(5));
++                    Reverse(Transaction::ttl_transaction_with_multiplier(
++                        crate::config::UNDER_PROGRESS_TTL_MULTIPLIER,
++                    ));
+                 for Reverse(tx) in ttl_set.split_off(&older_than).into_iter() {
+                     if ops.under_progre
+```
+
+**File**: `crates/core/src/ring.rs` (modified, +11/-2)
+```diff
+@@ -226,6 +226,8 @@ const ROUTING_DATASET_PEER_INTERVAL: Duration = Duration::from_secs(60);
+ pub use connection_backoff::ConnectionFailureReason;
+ pub(crate) use peer_connection_backoff::PeerConnectionBackoff;
+ 
++#[cfg(test)]
++pub(crate) use self::live_tx::LIVE_TX_RETENTION;
+ pub use self::live_tx::LiveTransactionTracker;
+ pub use connection::Connection;
+ pub use interest::PeerKey;
+@@ -790,8 +792,6 @@ impl Ring {
+         connection_manager: ConnectionManager,
+         task_monitor: &crate::node::background_task_monitor::BackgroundTaskMonitor,
+     ) -> anyhow::Result<Arc<Self>> {
+-        let live_tx_tracker = LiveTransactionTracker::new();
+-
+         let max_hops_to_live = if let Some(v) = config.max_hops_to_live {
+             v
+         } else {
+@@ -858,6 +858,9 @@ impl Ring {
+         };
+         let time_source: Arc<dyn crate::util::time_source::TimeSource + Send + Sync> =
+             Arc::new(InstantTimeSrc::new());
++        // Same clock as the ring, so the tracker's retention sweep (#4565)
++        // ages entries on the virtual time the direct simulation runner moves.
++        let live_tx_tracker = LiveTransactionTracker::with_time_source(time_source.clone());
+         // Read before `connection_manager` is moved into the literal.
+         // The UPDATE limiter's per-sender budget is keyed by the
+         // immediate upstream hop, so its map is sized from this node's
+@@ -2388,6 +2391,12 @@ impl Ring {
+             // Contracts with a downstream subscriber that are not in the
+             // hosting cache (admit-before-register falsifier): should read 0.
+             snapshot.in_use_unhosted_contracts = Some(ring.in_use_unhosted_count());
++            // Live transaction tracker size and its retention-sweep total
++            // (#4565). Hand-mirrored in event_kind_to_json; pinned by
++            // router_snapshot_json_includes_live_tx_tracker_gauges.
++            snapshot.live_tx_tracked_transactions =
++                Some(ring.live_tx_tracker.tracked_transaction_count() as u64);
++            snapshot.live_tx_swept_total = Some(ring.live_tx_tracker.swept_transactions_total());
+             let [overload, cannot_host, evicted] = ring.subscribe_unadmitted_totals();
+             snapshot.subscribe_unadmitted_overload_total = Some(overload);
+             snapshot.subscribe_unadmitted_cannot_host_total = Some(cannot_host);
+```
+
+**File**: `crates/core/src/ring/live_tx.rs` (modified, +303/-18)
+```diff
+@@ -1,12 +1,51 @@
+ use crate::message::Transaction;
+ use dashmap::DashMap;
+ use parking_lot::Mutex;
+-use std::collections::HashMap;
++use std::collections::{BTreeMap, HashMap};
+ use std::net::SocketAddr;
+ use std::sync::Arc;
++use std::sync::atomic::{AtomicU64, Ordering};
+ use std::time::Duration;
+ use tokio::time::Instant;
+ 
++use crate::util::time_source::DynTimeSource;
++
++/// How long a transaction stays tracked against a peer after its most recent
++/// registration there, if neither completion nor a disconnect removes it
++/// first (#4565).
++///
++/// Every outbound message registers its transaction, but only some
++/// transactions reach `remove_finished_transaction`: relayed UPDATE
++/// broadcasts, the `Transaction::NULL` that gossip and control messages
++/// carry, and CONNECTs whose driver ended elsewhere never do. Before this
++/// sweep they stayed until the peer disconnected, which on a long-lived
++/// connection is never.
++///
++/// Ten minutes is twice the `UNDER_PROGRESS_TTL_MULTIPLIER * OPERATION_TTL`
++/// (5 minute) cutoff after which the GC task
++/// stops waiting for an op still in `under_progress`, so no driver that is
++/// still allowed to run loses its entry while it keeps sending.
++pub(crate) const LIVE_TX_RETENTION: Duration =
++    Duration::from_secs(10 * crate::config::OPERATION_TTL.as_secs());
++
++// A swept entry is no longer returned as orphaned when its peer disconnects,
++// so the retention must outlast every driver still allowed to wait on a peer.
++const _: () = assert!(
++    LIVE_TX_RETENTION.as_secs()
++        >= 2 * crate::config::UNDER_PROGRESS_TTL_MULTIPLIER
++            * crate::config::OPERATION_TTL.as_secs(),
++    "LIVE_TX_RETENTION must stay at least twice the under_progress GC cutoff"
++);
++
++/// After a sweep, a map whose table holds more than this many slots per
++/// entry is shrunk, so a burst does not pin its peak table size for the
++/// life of the process.
++const SHRINK_CAPACITY_FACTOR: usize = 4;
++
++/// Tables at or below this capacity are never shrunk: rehashing a small
++/// table every sweep would cost more than the memory it frees.
++const SHRINK_MIN_CAPACITY: usize = 1024;
++
+ /// Retention period for one generation of local transaction start timestamps.
+ ///
+ /// Two generations are kept (`current` + `previous`), so an entry survives for
+@@ -181,20 +220,45 @@ impl Drop for TxStartPin {
+ ///
+ /// Maintains a reverse index (tx -> peer) for O(1) transaction removal instead of
+ /// O(n) full-map iteration. This significantly reduces lock contention under load.
++///
++/// Every entry in both maps carries the time of its most recent registration,
++/// and three paths remove it:
++/// 1. `remove_finished_transaction` when the transaction completes;
++/// 2. `prune_transactions_from_peer` when the peer disconnects;
++/// 3. `sweep_expired`, run by the OpManager GC task once a minute, for any
++///    entry not registered again within [`LIVE_TX_RETENTION`] (#4565).
++///
++/// Registering again restamps an entry, so an entry outlives the retention
++/// only while its transaction keeps sending to that peer. That is bounded by
++/// the transaction's driver, which ends on its own `OPERATION_TTL`, except
++/// for `Transaction::NULL`, which gossip renews indefinitely. That entry is
++/// one per peer (the maps dedupe) and is bounded only by the connection
++/// closing, so it inherits the open-ended connection gap (#5922).
+ #[derive(Clone)]
+ pub struct LiveTransactionTracker {
+-    tx_per_peer: Arc<DashMap<SocketAddr, Vec<Transaction>>>,
+-    /// Reverse index: Transaction -> SocketAddr for O(1) lookup during removal.
+-    /// Without this, remove_finished_transaction would need to iterate all peers.
+-    peer_for_tx: Arc<DashMap<Transaction, SocketAddr>>,
++    /// Transactions registered against each peer, with the time of their most
++    /// recent registration there. A map rather than a list, so a transaction
++    /// that sends several messages to one peer holds one entry.
++    tx_per_peer: Arc<DashMap<SocketAddr, BTreeMap<Transaction, Instant>>>,
++    /// Reverse index: Transaction -> (SocketAddr, registered at) for O(1)
++    /// lookup during removal. Without this, remove_finished_transaction would
++    /// need to iterate all peers.
++    peer_for_tx: Arc<DashMap<Transaction, (SocketAddr, Instant)>>,
++    /// Clock that stamps registrations and drives `sweep_expired`.
++    time_source: DynTimeSource,
++    /// Entries removed by `sweep_expired` since start, across both maps
++    /// (reverse-index entries only, so one per transaction). A rising value
++    /// means transactions are being sent without ever completing.
++    swept_total: Arc<AtomicU64>,
+     /// CONNECT transactions this node *initiated itself* via `Ring::acquire_new`
+     /// (i.e. genuine connection-acquisition attempts), as opposed to CONNECTs it
+     /// is merely relaying for other peers.
      ///
-@@ -210,7 +211,8 @@ pub struct LocalGatewayArgs {
-     #[arg(long)]
-     pub dir: Option<PathBuf>,
+     /// `connection_maintenance` throttles concurrent acquisition attempts on
+     /// this count. It must NOT include
+```
+
+**File**: `crates/core/src/router.rs` (modified, +10/-0)
+```diff
+@@ -762,6 +762,14 @@ pub(crate) struct RouterSnapshotInfo {
+     /// hosts, so this should read 0. Per-node current gauge, populated by
+     /// `Ring` on the snapshot cadence.
+     pub in_use_unhosted_contracts: Option<u64>,
++    /// Transactions held by the live transaction tracker (its reverse
++    /// index). Every outbound message registers one; completion, a peer
++    /// disconnect, or the retention sweep removes it. Per-node current
++    /// gauge, populated by `Ring` on the snapshot cadence (#4565).
++    pub live_tx_tracked_transactions: Option<u64>,
++    /// Transactions the live tracker's retention sweep has dropped since
++    /// start: ones sent but never completed. Cumulative counter (#4565).
++    pub live_tx_swept_total: Option<u64>,
+     /// Relayed SUBSCRIBEs that registered no downstream subscriber, by cause,
+     /// at most one per request: the contract-handler lane was overloaded, the
+     /// node could not host the contract (state or code missing or
+@@ -4310,6 +4318,8 @@ impl Router {
+             notifications_no_local_subscriber: None,
+             phantom_in_use_contracts: None,
+             in_use_unhosted_contracts: None,
++            live_tx_tracked_transactions: None,
++            live_tx_swept_total: None,
+             subscribe_unadmitted_overload_total: None,
+             subscribe_unadmitted_cannot_host_total: None,
+             subscribe_unadmitted_evicted_total: None,
+```
+
+**File**: `crates/core/src/tracing/telemetry.rs` (modified, +26/-0)
+```diff
+@@ -4750,6 +4750,17 @@ fn event_kind_to_json(kind: &EventKind) -> serde_json::Value {
+                     "in_use_unhosted_contracts".to_string(),
+                     serde_json::json!(snapshot.in_use_unhosted_contracts),
+                 );
++                // Live transaction tracker size and retention-sweep total
++                // (#4565). Hand-mirrored; pinned by
++                // `router_snapshot_json_includes_live_tx_tracker_gauges`.
++                obj.insert(
++                    "live_tx_tracked_transactions".to_string(),
++                    serde_json::json!(snapshot.live_tx_tracked_transactions),
++                );
++                obj.insert(
++                    "live_tx_swept_total".to_string(),
++                    serde_json::json!(snapshot.live_tx_swept_total),
++                );
+                 // Relayed SUBSCRIBEs that registered no downstream subscriber,
+                 // by cause. Hand-mirrored; pinned by
+                 // `router_snapshot_json_includes_subscribe_unadmitted_counters`.
+@@ -6233,6 +6244,21 @@ mod tests {
+         );
+     }
  
--    /// Other gateway(s) this one connects to, as "ip:port,hex-pubkey".
-+    /// Other gateway(s) this one connects to, as "ip:port,pubkey" (the key in
-+    /// hex, or base58 for a freenet release that accepts it).
-     /// Two linked local gateways reproduce the production topology on one
-     /// machine: PUT through the first, join the ephemeral peer through the
-     /// second, so the GETs are actually routed instead of being answered by
++    /// Pin: the live transaction tracker gauges must reach the hand-mirrored
++    /// body, or tracker growth (#4565) is invisible centrally.
++    #[test]
++    fn router_snapshot_json_includes_live_tx_tracker_gauges() {
++        use arbitrary::{Arbitrary, Unstructured};
++        let mut u = Unstructured::new(&[0u8; 4096]);
++        let mut info = crate::router::RouterSnapshotInfo::arbitrary(&mut u)
++            .expect("construct RouterSnapshotInfo for test");
++        info.live_tx_tracked_transactions = Some(11);
++        info.live_tx_swept_total = Some(13);
++        let json = event_kind_to_json(&EventKind::RouterSnapshot(Box::new(info)));
++        assert_eq!(json["live_tx_tracked_transactions"], 11);
++        assert_eq!(json["live_tx_swept_total"], 13);
++    }
++
+     /// Pin: the unadmitted-subscribe counters must reach the hand-mirrored OTLP
+     /// body, so field data shows how often honest subscribes hit each cause.
+     #[test]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6850** (2026-12-19): fix: explain missing systemd in install.sh instead of failing (@sanity)
+- **PR #6849** (2026-12-19): fix: sweep live transaction tracker entries that never complete (@sanity)
+- **PR #6845** (2026-12-18): docs: document manual gw3 rollback on lyra in RELEASING.md (@sanity)
+- **PR #6844** (2026-12-18): fix: stop Tier-0 admission-read churn treadmill at count cap (@sanity)
 - **PR #6843** (2026-12-17): feat: accept base58 gateway public keys alongside hex (@sanity)
-- **PR #6839** (2026-12-15): build: sync main to 0.2.178 after release (@sanity)
-- **PR #6838** (2026-12-16): docs(releasing): read telemetry as an opted-in sample (@sanity)
-- **PR #6837** (2026-12-15): feat(telemetry): make telemetry opt-in over HTTPS with installer and dashboard controls (#6516) (@sanity)
-- **PR #6835** (2026-12-15): feat: client ContractRequest::Unsubscribe frees a subscription slot (@sanity)
-- **PR #6833** (2026-12-14): fix(transport): version-mismatch error text no longer tells everyone to cargo install (@sanity)
+- **PR #6842** (2026-12-18): fix: fail fast on dual-stack API port conflicts, speed up install.ps1, and fix degraded dashboard labels (@sanity)
 
 ---
 
@@ -2171,72 +2372,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. accept base58 gateway public keys alongside hex
+## X. explain missing systemd in install.sh instead of failing
 
 **RULE**:
-When implementing operations in `crates/core/src/config.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/install.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d7f2a405`: accept base58 gateway public keys alongside hex. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7463da92`: explain missing systemd in install.sh instead of failing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/config.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/install.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    transport::{
-        CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair, TransportPublicKey,
-    },
-/// Official gateways compiled into the binary as `("host:port", X25519 public
-/// key)` (hex or base58; the shipped entries are hex), mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
-    /// Gateway peers to connect to, specified as "ip:port,pubkey".
-    /// The pubkey is the gateway's 32-byte X25519 public key, as 64 hex
-    /// characters or in base58.
-    /// Path to the public key of the gateway (an X25519 key as 64 hex
-    /// characters or base58, see [`TransportPublicKey::from_text`]).
-/// Turn `("host:port", key)` entries (see [`FALLBACK_GATEWAYS`]; the key is hex
-/// or base58, see [`TransportPublicKey::from_text`]) into gateway configs,
-/// writing each key, as hex, to `secrets_dir` where `NodeConfig` reads gateway
-/// keys from.
-    for &(hostname, key_text) in entries {
-        let key = match TransportPublicKey::from_text(key_text) {
-            Ok(key) => key,
-            Err(error) => {
-                tracing::error!(
-                    hostname,
-                    error = %error,
-                    "Compiled-in fallback gateway 
+# explicitly opt out, or on a Linux system that does not run systemd (Void,
+# Alpine, Devuan and others). The service setup supports only systemd there,
+# so the installer skips the service, names the init system it detected, and
+# prints how to run the node by hand (#5125).
+# True if systemd is the running init system AND systemctl is available.
+#   $1 = filesystem root (optional; tests pass a fake tree)
+# `/run/systemd/system` is the marker sd_booted(3) checks: it exists only when
+# systemd booted the machine. systemctl alone is not enough - a container, or a
+# Devuan box with the package installed, can have it without systemd as PID 1.
+# `freenet service install` supports only systemd on Linux (#5125), so
+# without both of these it can only fail.
+systemd_running() {
+    has_cmd systemctl && [ -d "${1:-}/run/systemd/system" ]
+}
+
+# Best-effort name of the running init system, shown to the user when systemd
+# is missing so the message (and any bug report) says what they actually run.
+#   $1 = filesystem root (optional; tests pass a fake tree)
+# Echoes systemd, runit, openrc, s6, dinit, sysvinit, or unknown. Only paths
+# are probed, never commands, so nothing here can print to stdou
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    transport::{CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair},
-/// Official gateways compiled into the binary as `("host:port", hex X25519
-/// public key)`, mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
-    /// Gateway peers to connect to, specified as "ip:port,hex-pubkey".
-    /// The hex-pubkey is a 64-character hex-encoded X25519 public key (32 bytes).
-    /// Path to the public key of the gateway (hex-encoded X25519 key).
-/// Turn `("host:port", hex key)` entries (see [`FALLBACK_GATEWAYS`]) into
-/// gateway configs, writing each key to `secrets_dir` where `NodeConfig` reads
-/// gateway keys from.
-    for &(hostname, key_hex) in entries {
-        if !matches!(hex::decode(key_hex), Ok(bytes) if bytes.len() == 32) {
-            tracing::error!(
-                hostname,
-                "Compiled-in fallback gateway has an invalid public key; skipping it"
-            );
-            continue;
-        }
-        if let Err(error) =
-            fs::create_dir_all(secrets_dir).and_then(|()| fs::write(&key_path, key_hex))
-/// Parse a `--gateway` value in the format "ip:port,hex-pubkey".
-/// Validates the socket address and the 32-byte X25519 public
+# explicitly opt out.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d7f2a405` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7463da92` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

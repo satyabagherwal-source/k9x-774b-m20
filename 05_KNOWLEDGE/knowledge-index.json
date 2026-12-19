@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T06:31:40.038Z",
+  "last_updated": "2026-12-19T06:43:47.247Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38146,
+  "total_items": 38152,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "d7f2a405",
-      "content_hash": "197717e70b3659149996b9e66a8ad444643cab9007970b645dfeda9b85d90900",
+      "source_version": "88075dc2",
+      "content_hash": "f6b533710b491478ad184f35fe6d770047fc67311b4b7374fc70dac9b5ddc235",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T02:06:23.187Z"
+      "persisted_at": "2026-12-19T06:43:40.398Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "65a99e54",
-      "content_hash": "ffb9f58fd8be5a7e0cbe9c4d692c4630627801a1605603618fdcf5288dc914dc",
+      "source_version": "88075dc2",
+      "content_hash": "75df41b207b7a2c26d068144a7ad34f3d12cd3a4c8cc70f92927f7a315b08068",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T08:31:49.417Z"
+      "persisted_at": "2026-12-19T06:43:40.680Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -220862,7 +220862,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google-t5/t5-small",
       "source_version": "hf-google-t5-t5-small",
-      "content_hash": "cd0112bdbf218f08fd7dc955afa97e9af12ae94f0306601d19d47f68fe71d9be",
+      "content_hash": "3c483c030fe9e892bdde47ea22d22e2a32c22fef2debd693e0a5bd84f509114e",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md",
       "promoted_rules": [
@@ -220882,7 +220882,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T18:53:00.630Z",
+      "verified_at": "2026-12-19T06:43:27.716Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220899,9 +220899,9 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "repository": "google-t5/t5-small",
       "source_version": "hf-google-t5-t5-small",
-      "content_hash": "1ced189e1e6123f9942f02d6776dc8d702702c9678b8396e8f0988028b086d9b",
+      "content_hash": "3d79f4c406992b4e7bed75dc05701ff44176e2ee39a9f7c352405fcd2d3c4519",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T18:53:01.576Z"
+      "persisted_at": "2026-12-19T06:43:28.483Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -220935,9 +220935,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "repository": "hf-google-t5-t5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "af1a317a94883736aef56d46845a0cf48e2a28bcec53125202086679a9bee8dc",
+      "content_hash": "d2e2a9d645d9d1f5392c719b0b7d5cc2b92673a7c80a409f2b4306ad3f6b21ca",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T18:53:16.529Z"
+      "persisted_at": "2026-12-19T06:43:45.646Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -224934,8 +224934,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "65a99e54",
-      "content_hash": "bd3f5767efa656df53186b2d89691d0413ef6f0dd507c4c01f2113b17893f6b8",
+      "source_version": "88075dc2",
+      "content_hash": "2ee7363d8d17543ccf218387f1e7e1d8060d2650bd718e278fb6ed64cb0329c7",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -225473,6 +225473,11 @@
           "number": 14764,
           "title": "Deterministic Monotone Loss Floors in Metric-Space DHT Eviction",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14916,
+          "title": "explain missing systemd in install.sh instead of failing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225480,7 +225485,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T08:31:46.802Z",
+      "verified_at": "2026-12-19T06:43:39.331Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245086,8 +245091,8 @@
       "slug": "astral-sh-uv",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/uv",
-      "source_version": "c5a1cc3a",
-      "content_hash": "e0290ee9b650c9abe4f7f8c5ee44be4a0d4476855cc4eb7684be18773a1cf8bf",
+      "source_version": "358824e0",
+      "content_hash": "71b3d598d1dc94f89a8be3140e753fad58ed0955d37c05eccf7e371b79e0d875",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "promoted_rules": [
@@ -245185,6 +245190,11 @@
           "number": 14618,
           "title": "unresolved deltas in PR security review checkouts",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 14914,
+          "title": "Allow GUIs launched through `uvw` to open in the foreground more reliably",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245192,7 +245202,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T16:16:25.405Z",
+      "verified_at": "2026-12-19T06:43:29.254Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245234,10 +245244,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "repository": "astral-sh/uv",
-      "source_version": "c5a1cc3a",
-      "content_hash": "6bd7aa4451c618d097254de19126f79f4ff51224185e1c813f6b570e39a5315d",
+      "source_version": "358824e0",
+      "content_hash": "cc6209b1eafae43b382b60c399304a6da8f6a076ab4ca9590daf365910877a99",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T16:16:26.883Z"
+      "persisted_at": "2026-12-19T06:43:30.345Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv",
@@ -245246,10 +245256,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-uv-verification-protocol-empirical-defect-shield-for-astral-sh-uv.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/uv",
       "repository": "astral-sh/uv",
-      "source_version": "c5a1cc3a",
-      "content_hash": "4594c42c182123386017bb330ea8004e88fff7f6aa2a77661670d673671816d6",
+      "source_version": "358824e0",
+      "content_hash": "6d0d4e87b340c9d75bddb955d0baf44ee616ca7bbcb5e94e6450dea61883c070",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T16:16:27.273Z"
+      "persisted_at": "2026-12-19T06:43:30.676Z"
     },
     "learn-github-callstack-agent-device": {
       "learning_id": "learn-github-callstack-agent-device",
@@ -245627,9 +245637,9 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6d709275f7bfa0ce7ca274164771fa5e4c1f5687829121779b05a40e0baf7cf",
+      "content_hash": "1043ab4924122fc1682c71fc19d0cc1f51af8ab74227940d96a6a6413b28d4ed",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T16:16:35.745Z"
+      "persisted_at": "2026-12-19T06:43:44.717Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings",
@@ -245639,9 +245649,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-uv-learnings",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa36986f8b132270d4fde010f5c5a85a86c9a50a7270eba03312b188f89438ae",
+      "content_hash": "ea3241445cf23e71cba2844c856be1d14dfc36a693a3957006aa152e984631bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T16:16:36.130Z"
+      "persisted_at": "2026-12-19T06:43:44.994Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari",
@@ -332227,8 +332237,8 @@
       "slug": "rafsoh-dimeapp",
       "platform": "github",
       "source_url": "https://github.com/rafsoh/dimeApp",
-      "source_version": "7966a215",
-      "content_hash": "3ea603afd9862effc98f1cf2e0ab5f152b1d318acfbb23b3583158e752490643",
+      "source_version": "d77f8be5",
+      "content_hash": "959ba70bc04d14be831cb0517bee97686e9559c42625181b51f8a7314d56dfbf",
       "dossier_path": "07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
       "promoted_rules": [
@@ -332276,6 +332286,11 @@
           "number": 14245,
           "title": "Drag to reorder budgets, goals and debts, and clean up the Quick Add drag",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14915,
+          "title": "CSV import crash on amounts too large for Int (DIME-IOS-4H)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -332283,7 +332298,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T22:41:48.813Z",
+      "verified_at": "2026-12-19T06:43:35.291Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -332389,10 +332404,10 @@
       "relative_path": "08_VERIFICATION/rafsoh-dimeapp-verification-protocol-empirical-defect-shield-for-rafsoh-dimeapp.md",
       "title": "Verification Protocol: Empirical Defect Shield for rafsoh/dimeApp",
       "repository": "rafsoh/dimeApp",
-      "source_version": "7966a215",
-      "content_hash": "33eaa5e14725c2a4303ad6b800a6cefb89ee30bd5c19834592153cf9d8a4bd26",
+      "source_version": "d77f8be5",
+      "content_hash": "a7ea89a89d1989d1b61423b215d68ce6cfaa5e265fad28729c8c49303a887214",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:41:50.187Z"
+      "persisted_at": "2026-12-19T06:43:36.647Z"
     },
     "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -332414,9 +332429,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rafsoh-dimeapp-learnings",
       "repository": "rafsoh-dimeapp-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffbe805c4fa93a89f809690955389c9a4ef552831097ea94684dd125c5364036",
+      "content_hash": "ada6ba8cd7fbbc4e50666e17465f6d1ae5deee651f399960b2808012081b3f06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:42:31.810Z"
+      "persisted_at": "2026-12-19T06:43:47.247Z"
     },
     "learn-github-parcel-bundler-parcel": {
       "learning_id": "learn-github-parcel-bundler-parcel",
@@ -352552,10 +352567,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "repository": "rafsoh/dimeApp",
-      "source_version": "7966a215",
-      "content_hash": "7e4597ba548f1c1fdd9c0f2551d22c3107b702171d7d8ad43e9ecd5bb32ff6fc",
+      "source_version": "d77f8be5",
+      "content_hash": "ffac60ed8ab2a897b06058d637ee822492893ea6be9d813b4acd4663b6b29900",
       "domain_letter": "F",
-      "persisted_at": "2026-12-15T22:41:49.838Z"
+      "persisted_at": "2026-12-19T06:43:36.357Z"
     },
     "candidate_directive-plugins-a-harness-package-json-inside-a-native-plugin-root-is-part-of-that-bun": {
       "item_id": "candidate_directive-plugins-a-harness-package-json-inside-a-native-plugin-root-is-part-of-that-bun",
@@ -352577,9 +352592,9 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "repository": "rafsoh-dimeapp-learnings",
       "source_version": "HEAD",
-      "content_hash": "8be5993ce9ce0702b9f5fe407b6a7b895fb57b2b13620c458d296a2ab6f8f3e2",
+      "content_hash": "c90637eaf4d9562ce9f8982f1046de43174914247562f3ef7e3f4f13280fe868",
       "domain_letter": "F",
-      "persisted_at": "2026-12-15T22:42:31.495Z"
+      "persisted_at": "2026-12-19T06:43:46.956Z"
     },
     "rule-10138": {
       "learning_id": "rule-10138",
@@ -535200,6 +535215,84 @@
       "content_hash": "ef04f2014d705b6ac64d9496de44e32cf24df2e0bd5b75cab935d85d3cf88b80",
       "domain_letter": "I",
       "persisted_at": "2026-12-19T06:31:39.230Z"
+    },
+    "rule-14914": {
+      "learning_id": "rule-14914",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14914,
+      "title": "Allow GUIs launched through `uvw` to open in the foreground more reliably",
+      "source_url": "https://github.com/astral-sh/uv",
+      "source_version": "358824e0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T06:43:29.254Z"
+    },
+    "candidate_directive-allow-guis-launched-through-uvw-to-open-in-the-foreground-more-reliably": {
+      "item_id": "candidate_directive-allow-guis-launched-through-uvw-to-open-in-the-foreground-more-reliably",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WUC4-allow-guis-launched-through-uvw-to-open-in-the-foreground-more-reliably.md",
+      "title": "Allow GUIs launched through `uvw` to open in the foreground more reliably",
+      "repository": "astral-sh-uv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5b0b34b23004dd18254a59709b468552ba9944060ff498baafa83e051866efc4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T06:43:44.405Z"
+    },
+    "rule-14915": {
+      "learning_id": "rule-14915",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14915,
+      "title": "CSV import crash on amounts too large for Int (DIME-IOS-4H)",
+      "source_url": "https://github.com/rafsoh/dimeApp",
+      "source_version": "d77f8be5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T06:43:35.291Z"
+    },
+    "candidate_directive-csv-import-crash-on-amounts-too-large-for-int-dime-ios-4h": {
+      "item_id": "candidate_directive-csv-import-crash-on-amounts-too-large-for-int-dime-ios-4h",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WW1N-csv-import-crash-on-amounts-too-large-for-int-dime-ios-4h.md",
+      "title": "CSV import crash on amounts too large for Int (DIME-IOS-4H)",
+      "repository": "rafsoh-dimeapp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8de720e2b2f7a19c0d80d2027eedf54cb10b99eeb8fb6c00bb7ccf0bebe6b5b9",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-19T06:43:46.620Z"
+    },
+    "rule-14916": {
+      "learning_id": "rule-14916",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14916,
+      "title": "explain missing systemd in install.sh instead of failing",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "88075dc2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T06:43:39.331Z"
+    },
+    "candidate_directive-explain-missing-systemd-in-install-sh-instead-of-failing": {
+      "item_id": "candidate_directive-explain-missing-systemd-in-install-sh-instead-of-failing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WR0I-explain-missing-systemd-in-install-sh-instead-of-failing.md",
+      "title": "explain missing systemd in install.sh instead of failing",
+      "repository": "freenet/freenet-core",
+      "source_version": "88075dc2",
+      "content_hash": "cb3bcb0515b21ff0406869c4e9f125a1d22b1a15c24a61d092f8541fd0fa5fbb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T06:43:40.099Z"
     }
   },
   "ai-builder-brain": {

@@ -755,8 +755,8 @@
     "sourceUrl": "https://huggingface.co/google-t5/t5-small",
     "sourceVersion": "hf-google-t5-t5-small",
     "license": "Open-Source",
-    "contentHash": "cd0112bdbf218f08fd7dc955afa97e9af12ae94f0306601d19d47f68fe71d9be",
-    "lastHarvestedAt": "2026-12-13T18:53:01.089Z",
+    "contentHash": "3c483c030fe9e892bdde47ea22d22e2a32c22fef2debd693e0a5bd84f509114e",
+    "lastHarvestedAt": "2026-12-19T06:43:28.098Z",
     "learningId": "learn-huggingface-google-t5-t5-small"
   },
   "hf-comfy-org-minimax-h3": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "65a99e54",
+    "sourceVersion": "88075dc2",
     "license": "NOASSERTION",
-    "contentHash": "bd3f5767efa656df53186b2d89691d0413ef6f0dd507c4c01f2113b17893f6b8",
-    "lastHarvestedAt": "2026-12-18T08:31:47.258Z",
+    "contentHash": "2ee7363d8d17543ccf218387f1e7e1d8060d2650bd718e278fb6ed64cb0329c7",
+    "lastHarvestedAt": "2026-12-19T06:43:39.745Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7823,10 +7823,10 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "c5a1cc3a",
+    "sourceVersion": "358824e0",
     "license": "Apache-2.0",
-    "contentHash": "e0290ee9b650c9abe4f7f8c5ee44be4a0d4476855cc4eb7684be18773a1cf8bf",
-    "lastHarvestedAt": "2026-12-17T16:16:25.899Z",
+    "contentHash": "71b3d598d1dc94f89a8be3140e753fad58ed0955d37c05eccf7e371b79e0d875",
+    "lastHarvestedAt": "2026-12-19T06:43:29.641Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {
@@ -10023,10 +10023,10 @@
     "repository": "rafsoh/dimeApp",
     "platform": "github",
     "sourceUrl": "https://github.com/rafsoh/dimeApp",
-    "sourceVersion": "7966a215",
+    "sourceVersion": "d77f8be5",
     "license": "GPL-3.0",
-    "contentHash": "3ea603afd9862effc98f1cf2e0ab5f152b1d318acfbb23b3583158e752490643",
-    "lastHarvestedAt": "2026-12-15T22:41:49.176Z",
+    "contentHash": "959ba70bc04d14be831cb0517bee97686e9559c42625181b51f8a7314d56dfbf",
+    "lastHarvestedAt": "2026-12-19T06:43:35.695Z",
     "learningId": "learn-github-rafsoh-dimeapp"
   },
   "exyte-chat": {

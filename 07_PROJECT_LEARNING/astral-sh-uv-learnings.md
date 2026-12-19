@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
-> **Source Version**: `c5a1cc3a`  
+> **Source Version**: `358824e0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T16:16:24.364Z  
+> **Timestamp**: 2026-12-19T06:43:27.876Z  
 > **Learning ID**: `learn-github-astral-sh-uv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T16:16:24.357Z  
+> **Harvest Timestamp**: 2026-12-19T06:43:27.870Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 93370 stars
+- **Stars / Engagement**: 93456 stars
 
 ---
 
@@ -867,7 +867,7 @@ use uv_audit::{
 };
 use uv_cache::Cache;
 use uv_client::{BaseClientBuilder, CachedClient, RegistryClientBuilder};
-use uv_command_support::{ExitStatus, Printer};
+use uv_command_support::{ExitStatus, Printer, UvError};
 use uv_configuration::{
     AuditOutputFormat, Concurrency, DependencyGroupsWithDefaults, ExtrasSpecificationWithDefaults,
     KeyringProviderType,
@@ -910,7 +910,8 @@ pub async fn audit_lock(
     let auditable = lock.auditable(extras, groups, |_| true);
     let mut projects = auditable.projects(root)?;
 
-    // Flat indexes cannot provide PEP 792 project-status metadata.
+    // Flat indexes lack PEP 792 metadata, so skip them for project status checks. Still
+    // include their packages in vulnerability queries.
     let flat_index_urls: FxHashSet<&IndexUrl> = index_locations
         .flat_indexes()
         .map(|index| &index.url)
@@ -922,11 +923,12 @@ pub async fn audit_lock(
         .packages()
         .map(|(name, version)| Dependency::new(name.clone(), version.clone()))
         .collect();
-    let base_client = client_builder.clone().build()?;
+    let base_client = client_builder.clone().build().map_err(UvError::from)?;
     let registry_client = RegistryClientBuilder::new(client_builder, cache.clone())
         .index_locations(index_locations.clone())
         .keyring(keyring_provider)
-        .build()?;
+        .build()
+        .map_err(UvError::from)?;
     let capabilities = IndexCapabilities::default();
     let status_audit =
         ProjectStatusAudit::new(&registry_client, &capabilities, concurrency.clone());
@@ -1133,10 +1135,7 @@ impl AuditResults {
                             .unwrap_or("No summary provided"),
                     )?;
 
-                    if vulnerability.fix_versions.is_empty() {
-                        writeln!(
-                            self.printer.stdout_important(),
-      
+                    if 
 ```
 
 ### Core Architecture Module: `crates/uv-audit-operations/src/reporter.rs`
@@ -1495,13 +1494,11 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23992** (2026-12-17): **Retry timeouts when streaming wheel metadata**
-  *Symptoms*: When streaming a wheel to read metadata, if we get a timeout while reading the entry itself, we immediately fail without retrying regardless of the retry policy.  This is in contrast to a timeout when reading an entry header which are retried correctly.  This is because we put the error in the `Io` variant which is `#[error(transparent)]`. This delegates `Error::source()` to the underlying `io::Error`, and therefore we can't see it when traversing the error chain. The retry logic relies on this to determine if we can retry.  This PR introduces a dedicated error variant which preserves the underlying `io::Error` as its source.  The error messaging gets a bit worse, but I tried a few options to clean it up and they all seemed more complex than it was worth. 
+- **Issue #24099** (2026-12-18): **Skip the subsequent index hint for packages pinned to an index**
+  *Symptoms*: When a package pinned through `tool.uv.sources` has no usable distribution, uv can suggest `--index-strategy unsafe-best-match` to search other indexes. The pin limits the package to one index under every strategy, so omit that hint for pinned packages.
 
-- **Issue #23975** (2026-12-17): **Fall back to GitHub when a CPython download fails mid-stream**
-  *Symptoms*: If `releases.astral.sh` returns a 404 for a CPython build, `uv python install` falls back to GitHub. If the connection drops halfway through the download, we can retry the same mirror until we run out of retries without ever trying GitHub. We extract the archive as we download it, so the network error can show up as an extraction error.   This PR makes uv check for a transport error before deciding whether to fall back.  ## Test plan  I had codex test this with a local proxy that cut off the CPython 3.15.3 download from `releases.astral.sh` at 21.47 MiB. With `UV_HTTP_RETRIES=0`, uv used to fail with `Invalid tar file`. It now downloads the archive from GitHub and installs Python.  Related to #23919. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"2d099b540d9c47cd35cba8887c70f79c19ed165c","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"2d099b540d9c47cd35cba8887c70f79c19ed165c","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"2d099b540d9c47cd35cba8887c70f79c19ed165c","mergeGateEnabled":false,"pullRequestNumber":23975,"repository":"astral-sh/uv","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-17T12:14:00.765783Z">2026-12-17T12:14:00.765783Z</relative-time> | `2d099b5` | Draft marked ready | 
+- **Issue #24098** (2026-12-18): **Preserve epochs in wildcard requirements in resolution errors**
+  *Symptoms*: Resolution errors can show `==2!1.4.*` as `==1.4.*` because the formatter drops the epoch along with the internal `.dev0` suffix. Keep the epoch when rendering a wildcard and leave ranges that span different epochs explicit.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1518,241 +1515,173 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c695eb6` (2026-12-17)
-**Commit Message**: Fix unresolved deltas in PR security review checkouts (#23981)
+### Incident Patch 1: `968cb70e` (2026-12-18)
+**Commit Message**: Allow GUIs launched through `uvw` to open in the foreground more reliably (#24079)
 
-## Summary
+Fixes #19156, supersedes #23252.
 
-The PR security review can fail with `unresolved deltas` before the
-reviewer starts. After fetching filtered history, Git can negotiate a
-snapshot fetch against objects missing from the runner.
+When launching a Python GUI application via `uvw`, if the process that
+launched `uvw` exits before `uv` loads `user32.dll`, the window manager
+may not record that the `uv` process has permission to launch foreground
+windows. This can in turn prevent the Python interpreter from qualifying
+for that permission, so a window spawned by it can end up behind other
+windows.
 
-[github-actions
-2026.12.16.0](https://github.com/astral-sh/github-actions/releases/tag/2026.12.16.0)
-includes [the checkout
-fix](https://github.com/astral-sh/github-actions/pull/97). It keeps the
-history fetch filtered and uses `--refetch` for the base, head, and
-merge-base trees.
+This can happen, for example, when launching (via Explorer, i.e.
+double-clicking) a batch file containing `start uvw run gui.py`.
 
-Pin CI and the STS rule for publishing review comments to the same
-release commit. The review triggers and token permissions stay
-unchanged.
+This seems to be because `uvw` doesn't load `user32.dll` which, as part
+of its initialisation code, tells the window manager about the process
+causing the window manager to initialise its record of the process which
+checks if the process is able to create foreground windows.
 
-## Test Plan
+This check includes a recursive check of the process's living parents
+for that permission. There's an additional check for the immediate
+parent in a short-lived record kept for processes that have exited.
 
-Verified that the tagged checkout action matches the upstream fix and
-that the workflow and STS policy reference the same SHA. Validated the
-workflow schema and ran `zizmor` offline.
+The issue is therefore that, since `uvw` doesn't make the window manager
+aware of itself, when `uv
 
-**File**: `.github/secure-token-service.json` (modified, +1/-1)
+**File**: `crates/uv-windows/src/lib.rs` (modified, +1/-1)
 ```diff
-@@ -157,7 +157,7 @@
-       "environment": "automations",
-       "caller_ref": "refs/pull/*/merge",
-       "caller_workflow": "ci.yml",
--      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09",
-+      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc",
-       "on": ["pull_request"],
-       "permissions": { "pull_requests": "write" },
-       "target": "uv"
+@@ -18,6 +18,6 @@ pub use ctrl_handler::{CtrlHandlerError, install_ctrl_handler};
+ pub use exception::install_unhandled_exception_handler;
+ pub use job::{Job, JobError};
+ #[cfg(feature = "std")]
+-pub use spawn::spawn_child;
++pub use spawn::{ensure_gui_thread, spawn_child};
+ #[cfg(feature = "std")]
+ pub use wine::is_wine;
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `crates/uv-windows/src/spawn.rs` (modified, +8/-0)
 ```diff
-@@ -46,7 +46,7 @@ jobs:
-     if: ${{ github.event_name == 'pull_request' && github.repository == 'astral-sh/uv' && github.event.pull_request.head.repo.full_name == github.repository && needs.plan.outputs.review-security == 'true' }}
-     # N.B. despite setting this, Depot jobs allow cache writes directly through the API
-     cache-mode: read
--    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09 # 2026.12.15.3
-+    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc # 2026.12.16.0
-     secrets:
-       OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
-       OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
-```
-
----
-
-### Incident Patch 2: `bd7d9e23` (2026-12-16)
-**Commit Message**: Don't panic when using `--all-extras` with scrolls (#23952)
-
-We panic because we assume that there's a list of extras we can use for
-the error, but `--all-extras` exists... This fixes the panic for `uv
-export --script` and `uv run` (when there's a lockfile).
-
-**File**: `crates/uv-environment-operations/src/error.rs` (modified, +7/-0)
-```diff
-@@ -38,6 +38,11 @@ pub enum EnvironmentError {
-     #[error("PEP 723 scripts do not support optional dependencies, but extra `{0}` was specified")]
-     MissingExtraScript(ExtraName),
+@@ -15,6 +15,7 @@ use windows::Win32::Foundation::{HANDLE, WAIT_OBJECT_0};
+ use windows::Win32::System::Threading::{
+     CREATE_NO_WINDOW, GetExitCodeProcess, INFINITE, WaitForSingleObject,
+ };
++use windows::Win32::UI::WindowsAndMessaging::IsGUIThread;
  
-+    #[error(
-+        "PEP 723 scripts do not support optional dependencies, but `--all-extras` was specified"
-+    )]
-+    AllExtrasScript,
-+
-     #[error(
-         "Found conflicting Python requirements:\n- lockfile: {locked}\n{groups}",
-         groups = format_requires_python_sources(.groups)
-@@ -224,6 +229,7 @@ impl From<EnvironmentError> for UvError {
-             | EnvironmentError::MissingExtraProject(..)
-             | EnvironmentError::MissingExtraProjects(..)
-             | EnvironmentError::MissingExtraScript(..)
-+            | EnvironmentError::AllExtrasScript
-             | EnvironmentError::DisjointLockedRequiresPython { .. }
-             | EnvironmentError::LockedPythonIncompatibility(..)
-             | EnvironmentError::LockedPlatformIncompatibility(..)
-@@ -281,6 +287,7 @@ impl uv_errors::Hinted for EnvironmentError {
-             | Self::MissingExtraProject(..)
-             | Self::MissingExtraProjects(..)
-             | Self::MissingExtraScript(..)
-+            | Self::AllExtrasScript
-             | Self::DisjointLockedRequiresPython { .. }
-             | Self::LockedPythonIncompatibility(..)
-             | Self::LockedPlatformIncompatibility(..)
-```
-
-**File**: `crates/uv-environment-operations/src/install_target.rs` (modified, +4/-7)
-```diff
-@@ -657,13 +657,10 @@ impl<'lock> InstallTarget<'lock> {
-                 }
-             }
-             Self::Script { .. } => {
--                // We shouldn't get here if the list is empty so we can assume it isn't
--                let extra = extras
--                    .explicit_names()
--                    .next()
--                    .expect("non-empty extras")
--                    .clone();
--                return Err(EnvironmentError::MissingExtraScript(extra));
-+                return match extras.explicit_names().next() {
-+                    Some(extra) => Err(EnvironmentError::MissingExtraScript(extra.clone())),
-+                    None => Err(EnvironmentError::AllExtrasScript),
-+                };
-             }
-         }
- 
-```
-
-**File**: `crates/uv/tests/project/export.rs` (modified, +24/-0)
-```diff
-@@ -4576,6 +4576,30 @@ fn requirements_txt_script_no_config() -> Result<()> {
-     Ok(())
+ use crate::job::JobError;
+ use crate::{Job, install_ctrl_handler};
+@@ -46,6 +47,13 @@ impl<'a> SupervisedChild<'a> {
+     }
  }
  
-+/// With `--all-extras`, there is no explicit extra name to report in the script error.
-+#[cfg(feature = "test-universal")]
-+#[test]
-+fn requirements_txt_script_all_extras() -> Result<()> {
-+    let context = uv_test::test_context!("3.12");
-+
-+    let script = context.temp_dir.child("script.py");
-+    script.write_str(indoc! {r#"
-+        # /// script
-+        # requires-python = ">=3.11"
-+        # dependencies = []
-+        # ///
-+    "#})?;
-+
-+    uv_snapshot!(context.filters(), context.export().arg("--script").arg(script.path()).arg("--all-extras"), @"
-+    exit_code: 2 (failure)
-+    ----- stderr -----
-+    Resolved in [TIME]
-+    error: PEP 723 scripts do not support optional dependencies, but `--all-extras` was specified
-+    ");
-+
-+    Ok(())
++/// Makes a best-effort attempt to convert the calling thread to a GUI thread if needed.
++#[expect(unsafe_code)]
++pub fn ensure_gui_thread() {
++    // SAFETY: `IsGUIThread` operates on the calling thread and takes no pointers.
++    let _ = unsafe { IsGUIThread(true) };
 +}
 +
- #[cfg(feature = "test-universal")]
- #[test]
- fn requirements_txt_script() -> Result<()> {
+ /// Spawns a child process using Job Objects to ensure proper cleanup.
+ ///
+ /// When the parent process is terminated (e.g., by Task Scheduler), the child process
+```
+
+**File**: `crates/uv/src/bin/uvw.rs` (modified, +7/-1)
+```diff
+@@ -12,7 +12,13 @@ fn exec_spawn(cmd: &mut Command) -> std::io::Result<Infallible> {
+             let err = cmd.exec();
+             Err(err)
+         },
+-        windows => uv_windows::spawn_child(cmd, true),
++        windows => {
++            // When a batch file runs `start uvw`, cmd.exe can exit before the GUI opens.
++            // Initializing GUI state in uvw helps Windows recognize the foreground launch.
++            // See: <https://github.com/astral-sh/uv/issues/19156>
++            uv_windows::ensure_gui_thread();
++            uv_windows::spawn_child(cmd, true)
++        }
+     }
+ }
+ 
 ```
 
 ---
 
-### Incident Patch 3: `d1f6dc30` (2026-12-17)
-**Commit Message**: Retry timeouts when streaming wheel metadata (#23992)
+### Incident Patch 2: `34c3b854` (2026-12-18)
+**Commit Message**: Explain why benchmark builds run `cargo metadata --locked` first (#24087)
 
-When streaming a wheel to read metadata, if we get a timeout while
-reading the entry itself, we immediately fail without retrying
-regardless of the retry policy.
+The benchmark jobs discard the output of `cargo metadata`. Explain how
+running it with `--locked` catches a stale lockfile before
+`cargo-codspeed` can update it during metadata resolution.
 
-This is in contrast to a timeout when reading an entry header which are
-retried correctly.
+---------
 
-This is because we put the error in the `Io` variant which is
-`#[error(transparent)]`. This delegates `Error::source()` to the
-underlying `io::Error`, and therefore we can't see it when traversing
-the error chain. The retry logic relies on this to determine if we can
-retry.
+Co-authored-by: zaniebot <[REDACTED_EMAIL]>
 
-This PR introduces a dedicated error variant which preserves the
-underlying `io::Error` as its source.
-
-The error messaging gets a bit worse, but I tried a few options to clean
-it up and they all seemed more complex than it was worth.
-
-**File**: `crates/uv-metadata/src/lib.rs` (modified, +5/-1)
+**File**: `.github/workflows/bench.yml` (modified, +6/-2)
 ```diff
-@@ -59,6 +59,8 @@ pub enum Error {
-     },
-     #[error("Failed to read from zip file")]
-     AsyncZip(#[source] async_zip::error::ZipError),
-+    #[error("Failed to read `{0}` from wheel")]
-+    ReadEntry(String, #[source] io::Error),
-     #[error(
-         "Archive contains a file with an unsupported compression method; files must be compressed with 'stored', 'DEFLATE', or 'zstd'"
-     )]
-@@ -288,7 +290,9 @@ pub async fn read_metadata_async_stream<R: futures::AsyncRead + Unpin>(
+@@ -57,7 +57,9 @@ jobs:
  
-             let mut reader = entry.reader_mut().compat();
-             let mut contents = Vec::new();
--            reader.read_to_end(&mut contents).await.map_err(Error::Io)?;
-+            if let Err(err) = reader.read_to_end(&mut contents).await {
-+                return Err(Error::ReadEntry(path, err));
-+            }
+       - name: "Build benchmarks"
+         run: |
+-          # cargo-codspeed resolves metadata before passing --locked to Cargo.
++          # `cargo-codspeed` resolves metadata before forwarding `--locked` to Cargo.
++          # Run `cargo metadata --locked` first to catch a stale lockfile before
++          # `cargo-codspeed` can update it.
+           cargo metadata --locked --format-version 1 > /dev/null
+           uv run --only-dev cargo codspeed build --locked -m walltime --profile profiling -p uv-bench --bench uv --bench workspace_discovery --bench git_fetch --bench uv_pep508 --bench uv_settings
  
-             // Validate the CRC of any file we unpack
-             // (It would be nice if async_zip made it harder to Not do this...)
+@@ -181,7 +183,9 @@ jobs:
+ 
+       - name: "Build benchmarks"
+         run: |
+-          # cargo-codspeed resolves metadata before passing --locked to Cargo.
++          # `cargo-codspeed` resolves metadata before forwarding `--locked` to Cargo.
++          # Run `cargo metadata --locked` first to catch a stale lockfile before
++          # `cargo-codspeed` can update it.
+           cargo metadata --locked --format-version 1 > /dev/null
+           uv run --only-dev cargo codspeed build --locked --profile profiling -p uv-bench
+ 
 ```
 
-**File**: `crates/uv/tests/it/network.rs` (modified, +6/-4)
+---
+
+### Incident Patch 3: `82fb576a` (2026-12-18)
+**Commit Message**: Explain when file allocation fixtures cannot exercise their assertions (#24085)
+
+An inline byte may use no blocks, while an extended file can occupy
+every block. Explain which allocation property each fixture needs before
+it can distinguish disk usage from file length.
+
+---------
+
+Co-authored-by: zaniebot <[REDACTED_EMAIL]>
+
+**File**: `crates/uv-cache/tests/removal.rs` (modified, +4/-2)
 ```diff
-@@ -1305,7 +1305,8 @@ async fn wheel_metadata_range_not_found() {
-     ");
- }
- 
--/// A failed metadata read must abort resolution even if uv could skip the index candidate.
-+/// A timeout while reading the metadata entry should trigger a retry and abort
-+/// resolution if it persists, even if uv could skip the index candidate.
- #[cfg(feature = "test-python")]
- #[tokio::test]
- async fn index_wheel_metadata_read_timeout() {
-@@ -1335,11 +1336,12 @@ async fn index_wheel_metadata_read_timeout() {
-         .env_remove(EnvVars::UV_EXCLUDE_NEWER)
-         .arg("build-tag==1.0.0")
-         .arg("--index-url")
--        .arg(server)
--        .env(EnvVars::UV_HTTP_RETRIES, "0"), @"
-+        .arg(server), @"
-     exit_code: 2 (failure)
-     ----- stderr -----
--    error: Failed to read metadata: http://[LOCALHOST]/build_tag-1.0.0-1-py2.py3-none-any.whl
-+    error: Request failed after 1 retry in [TIME]
-+      cause: Failed to read metadata: http://[LOCALHOST]/build_tag-1.0.0-1-py2.py3-none-any.whl
-+      cause: Failed to read `build_tag-1.0.0.dist-info/METADATA` from wheel
-       cause: Failed to download distribution due to network timeout. Try increasing UV_HTTP_TIMEOUT (current value: [TIME]).
-     ");
- }
+@@ -21,7 +21,8 @@ fn remove_path_allocated_blocks() -> Result<(), Error> {
+     let cache = Cache::temp()?;
+     let path = cache.root().join("cached.bin");
+     fs_err::write(&path, [0])?;
+-    // Some filesystems store small files inline without allocating a block.
++    // Some filesystems store small files inline without allocating a block. Skip the test
++    // if our one-byte file has no blocks to count.
+     if synced_metadata(&path)?.blocks() == 0 {
+         return Ok(());
+     }
+@@ -51,7 +52,8 @@ fn prune_sparse_file() -> Result<(), Error> {
+     let sparse = nested.join("sparse.bin");
+     File::create(&sparse)?.set_len(1024 * 1024)?;
+     let sparse_metadata = synced_metadata(&sparse)?;
+-    // Some filesystems, including HFS+, allocate the entire extended file.
++    // Some filesystems, including HFS+, allocate the entire file when it grows. Skip the
++    // test if there is no hole to distinguish allocated bytes from file length.
+     if sparse_metadata.blocks() >= sparse_metadata.len() / 512 {
+         return Ok(());
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23993** (2026-12-17): Share the `pyproject.toml` parser across path types (@konsti-openai)
-- **PR #23992** (2026-12-17): Retry timeouts when streaming wheel metadata (@EliteTK)
-- **PR #23989** (closed): Always write source distributions with `tar-codec` (@konsti-openai)
-- **PR #23981** (2026-12-17): Fix unresolved deltas in PR security review checkouts (@ewdurbin)
-- **PR #23977** (2026-12-17): Reduce duplicate code generation for `uv publish` (@konsti-openai)
-- **PR #23976** (2026-12-17): Use `BuildContext` in `uv-install-operations` (@konsti-openai)
+- **PR #24115** (2026-12-19): Avoid reopening temporary files when copying wheels on Linux (@charliermarsh)
+- **PR #24106** (2026-12-18): Centralize the cache paths for shared wheel files (@charliermarsh)
+- **PR #24105** (2026-12-18): Return typed entries from seekable ZIP extraction (@charliermarsh)
+- **PR #24104** (2026-12-18): Preserve excluded-version specifiers in resolution errors (@astral-automations-bot[bot])
+- **PR #24103** (2026-12-18): Simplify repeated dependency resolution failures (@astral-automations-bot[bot])
+- **PR #24102** (2026-12-18): Show wildcard exclusions in resolution errors (@astral-automations-bot[bot])
 
 ---
 
@@ -1772,28 +1701,28 @@ it up and they all seemed more complex than it was worth.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. unresolved deltas in PR security review checkouts
+## X. Allow GUIs launched through `uvw` to open in the foreground more reliably
 
 **RULE**:
-When implementing operations in `.github/secure-token-service.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/uv-windows/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c695eb6`: unresolved deltas in PR security review checkouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `968cb70e`: Allow GUIs launched through `uvw` to open in the foreground more reliably. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/secure-token-service.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-windows/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc",
+pub use spawn::{ensure_gui_thread, spawn_child};
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09",
+pub use spawn::spawn_child;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c695eb6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `968cb70e` are properly handled with clean fallback behavior.

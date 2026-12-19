@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T06:31:38.655Z",
+  "updated_at": "2026-12-19T06:43:46.206Z",
   "stats": {
-    "total_discovered": 20358,
-    "approved_pending_harvest": 19370,
+    "total_discovered": 20360,
+    "approved_pending_harvest": 19372,
     "harvested_count": 0,
     "rejected_count": 988,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19333,
+      "COMMUNITY_AND_EXPERT": 19335,
       "OFFICIAL_DOCUMENTATION": 594,
       "STANDARDS_AND_SPECIFICATIONS": 241,
       "ENGINEERING_BLOGS": 12,
@@ -440990,6 +440990,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/okteto-okteto-learnings.md",
         "fileName": "okteto-okteto-learnings.md"
+      }
+    },
+    "SRC-9C7E5E15DFDA": {
+      "id": "SRC-9C7E5E15DFDA",
+      "url": "https://github.com/astral-sh/uv/issues/19156",
+      "title": "https://github.com/astral-sh/uv/issues/19156",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:43:43.960Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-2E6D0EB4ABDA": {
+      "id": "SRC-2E6D0EB4ABDA",
+      "url": "https://claude.ai/code/session_01LmsC7Q4GUsnog6mSjYoeqo",
+      "title": "https://claude.ai/code/session_01LmsC7Q4GUsnog6mSjYoeqo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T06:43:46.206Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
+        "fileName": "rafsoh-dimeapp-learnings.md"
       }
     }
   }

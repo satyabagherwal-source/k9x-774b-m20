@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T06:31:29.616Z",
-  "total_cycles_completed": 19051,
-  "total_learnings_persisted": 19051,
-  "total_rules_promoted": 16137,
+  "last_updated": "2026-12-19T06:43:39.751Z",
+  "total_cycles_completed": 19055,
+  "total_learnings_persisted": 19055,
+  "total_rules_promoted": 16140,
   "history": [
-    {
-      "timestamp": "2026-12-18T14:29:15.150Z",
-      "repository": "CohereLabs/cohere-transcribe-2.0-nano",
-      "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T14:57:01.022Z",
-      "repository": "jesdga/Qwen4-35B-A3B-Basalt",
-      "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T15:15:41.962Z",
-      "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
-      "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T15:15:44.492Z",
-      "repository": "transact-rs/sqlx",
-      "learningId": "learn-github-transact-rs-sqlx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T15:31:52.283Z",
       "repository": "SyzygyResearch/Majorana-1",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-19T06:31:29.616Z",
       "repository": "okteto/okteto",
       "learningId": "learn-github-okteto-okteto",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T06:43:28.112Z",
+      "repository": "google-t5/t5-small",
+      "learningId": "learn-huggingface-google-t5-t5-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T06:43:29.647Z",
+      "repository": "astral-sh/uv",
+      "learningId": "learn-github-astral-sh-uv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T06:43:35.701Z",
+      "repository": "rafsoh/dimeApp",
+      "learningId": "learn-github-rafsoh-dimeapp",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T06:43:39.751Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

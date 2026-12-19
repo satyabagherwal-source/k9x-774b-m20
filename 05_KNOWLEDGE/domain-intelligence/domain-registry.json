@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T06:31:39.637Z",
+  "last_updated": "2026-12-19T06:43:46.956Z",
   "total_records": 4424,
   "domains": {
     "A": {
@@ -11790,8 +11790,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "197717e70b3659149996b9e66a8ad444643cab9007970b645dfeda9b85d90900",
-      "created_at": "2026-12-18T02:06:23.187Z"
+      "content_hash": "f6b533710b491478ad184f35fe6d770047fc67311b4b7374fc70dac9b5ddc235",
+      "created_at": "2026-12-19T06:43:40.398Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -13422,8 +13422,8 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-research-knowledge-intelligence-google-t5-t5-small-core-in.md",
       "repository": "google-t5/t5-small",
-      "content_hash": "1ced189e1e6123f9942f02d6776dc8d702702c9678b8396e8f0988028b086d9b",
-      "created_at": "2026-12-13T18:53:01.576Z"
+      "content_hash": "3d79f4c406992b4e7bed75dc05701ff44176e2ee39a9f7c352405fcd2d3c4519",
+      "created_at": "2026-12-19T06:43:28.483Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -13482,8 +13482,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-learnings-research-knowledge-intelligence-hf-google-t5-t5-.md",
       "repository": "hf-google-t5-t5-small-learnings",
-      "content_hash": "af1a317a94883736aef56d46845a0cf48e2a28bcec53125202086679a9bee8dc",
-      "created_at": "2026-12-13T18:53:16.529Z"
+      "content_hash": "d2e2a9d645d9d1f5392c719b0b7d5cc2b92673a7c80a409f2b4306ad3f6b21ca",
+      "created_at": "2026-12-19T06:43:45.646Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -19201,8 +19201,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "6bd7aa4451c618d097254de19126f79f4ff51224185e1c813f6b570e39a5315d",
-      "created_at": "2026-12-17T16:16:26.883Z"
+      "content_hash": "cc6209b1eafae43b382b60c399304a6da8f6a076ab4ca9590daf365910877a99",
+      "created_at": "2026-12-19T06:43:30.345Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -19228,8 +19228,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "b6d709275f7bfa0ce7ca274164771fa5e4c1f5687829121779b05a40e0baf7cf",
-      "created_at": "2026-12-17T16:16:35.745Z"
+      "content_hash": "1043ab4924122fc1682c71fc19d0cc1f51af8ab74227940d96a6a6413b28d4ed",
+      "created_at": "2026-12-19T06:43:44.717Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -43204,8 +43204,8 @@
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "repository": "rafsoh/dimeApp",
-      "content_hash": "7e4597ba548f1c1fdd9c0f2551d22c3107b702171d7d8ad43e9ecd5bb32ff6fc",
-      "created_at": "2026-12-15T22:41:49.838Z"
+      "content_hash": "ffac60ed8ab2a897b06058d637ee822492893ea6be9d813b4acd4663b6b29900",
+      "created_at": "2026-12-19T06:43:36.357Z"
     },
     "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -43213,8 +43213,8 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-learnings-design-intelligence-rafsoh-dimeapp-learnings-core-invar.md",
       "repository": "rafsoh-dimeapp-learnings",
-      "content_hash": "8be5993ce9ce0702b9f5fe407b6a7b895fb57b2b13620c458d296a2ab6f8f3e2",
-      "created_at": "2026-12-15T22:42:31.495Z"
+      "content_hash": "c90637eaf4d9562ce9f8982f1046de43174914247562f3ef7e3f4f13280fe868",
+      "created_at": "2026-12-19T06:43:46.956Z"
     },
     "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants",
