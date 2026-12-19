@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T20:01:43.079Z",
+  "last_updated": "2026-12-19T20:15:25.055Z",
   "total_records": 4489,
   "domains": {
     "A": {
@@ -12893,11 +12893,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
-      "content_hash": "67a982527fb16aeffb752c99a6c46818182b0c37025f390e0e41bc681a5cfa08",
-      "created_at": "2026-12-19T05:40:14.881Z"
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
+      "content_hash": "35130888854096c0e3e5c61718b14eb54235a95994879ab3a5b76ab18fe0340d",
+      "created_at": "2026-12-19T20:15:20.302Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -18321,8 +18321,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-mpnet-base-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-research-knowledg.md",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "cb2fb95744cf257e270a467f0681cab615fec22f6608bf8c5aa22e19a1750eee",
-      "created_at": "2026-12-14T04:00:32.404Z"
+      "content_hash": "b18475fff468e307697f3497f5335cebc6817c07feab4c0ce556502a8fc1789f",
+      "created_at": "2026-12-19T20:15:08.765Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
@@ -33585,8 +33585,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a8a0d06b5fed70ab3725dd37ab671cb3d86b6353571215cd2aae13240e40d90e",
-      "created_at": "2026-12-19T19:35:15.379Z"
+      "content_hash": "7d92f6da0e99336100b240a79effe0cb55969fd0956313f85d98f95fb60e770a",
+      "created_at": "2026-12-19T20:15:21.914Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -55278,8 +55278,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "4ea6b0e74a302b4f7f9fea8cc6a6cfa712674f3444779ae151d58e4361430983",
-      "created_at": "2026-12-19T03:49:19.514Z"
+      "content_hash": "ef316e4aedd316ab673ade115efe9a81fe12b949aa17804c2d83b0003af65efd",
+      "created_at": "2026-12-19T20:15:25.055Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",

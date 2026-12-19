@@ -20460,3 +20460,4 @@ Every entry in this ledger must capture:
 | `learn-github-pinecone-io-examples` | `https://github.com/pinecone-io/examples` | `22ceec40` | Multi-dimensional audit evidence | 2026-12-19T20:00:58.880Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `dec53774` | Multi-dimensional audit evidence | 2026-12-19T20:01:01.429Z |
 | `learn-dom-d-4b35ccbc` | `project://falkordb-falkordb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md` | 2026-12-19T20:01:38.755Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-19T20:15:08.305Z |

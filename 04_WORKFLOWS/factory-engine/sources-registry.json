@@ -17,12 +17,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-19T19:20:04.604Z",
-    "lastVerified": "2026-12-19T19:20:04.604Z",
+    "lastChecked": "2026-12-19T20:15:19.512Z",
+    "lastVerified": "2026-12-19T20:15:19.512Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -31,15 +31,16 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "79716625"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T20:01:05.536Z",
-    "lastVerified": "2026-12-19T20:01:05.536Z",
+    "lastChecked": "2026-12-19T20:15:19.523Z",
+    "lastVerified": "2026-12-19T20:15:19.523Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -506,8 +507,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T12:15:52.357Z",
-    "lastVerified": "2026-12-19T12:15:52.357Z",
+    "lastChecked": "2026-12-19T20:15:14.614Z",
+    "lastVerified": "2026-12-19T20:15:14.614Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -1723,9 +1724,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-12-18T02:55:08.614Z",
+    "lastChecked": "2026-12-19T20:15:04.465Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-12-18T02:55:08.614Z"
+    "lastVerified": "2026-12-19T20:15:04.465Z"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
     "name": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -3030,9 +3031,9 @@
   "pingcap-autoflow": {
     "name": "autoflow",
     "officialUrl": "https://github.com/pingcap/autoflow",
-    "lastChecked": "2026-12-18T13:01:11.500Z",
+    "lastChecked": "2026-12-19T20:15:17.053Z",
     "revisionIdentifier": "bea6675e",
-    "lastVerified": "2026-12-18T13:01:11.500Z"
+    "lastVerified": "2026-12-19T20:15:17.053Z"
   },
   "orf-gping": {
     "name": "gping",
@@ -6449,9 +6450,9 @@
   "camptocamp-terraboard": {
     "name": "terraboard",
     "officialUrl": "https://github.com/camptocamp/terraboard",
-    "lastChecked": "2026-12-18T16:17:28.742Z",
+    "lastChecked": "2026-12-19T20:15:12.034Z",
     "revisionIdentifier": "6f6b6b60",
-    "lastVerified": "2026-12-18T16:17:28.742Z"
+    "lastVerified": "2026-12-19T20:15:12.034Z"
   },
   "ytsaurus-ytsaurus": {
     "name": "ytsaurus/ytsaurus",
@@ -6754,12 +6755,12 @@
     "officialUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T04:00:30.787Z",
-    "lastVerified": "2026-12-14T04:00:30.787Z",
+    "lastChecked": "2026-12-19T20:15:07.148Z",
+    "lastVerified": "2026-12-19T20:15:07.148Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-    "contentHash": "3ce1525046941a43131fa805a802217455029a3ece9509f93a213726f1f70bb4",
+    "contentHash": "b234d022b9ff5c5b7cec805b23394da1ce4d5de26ac1e92cc59197ee7c0754c5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -13022,9 +13023,9 @@
   "mhss1-mybrain": {
     "name": "MyBrain",
     "officialUrl": "https://github.com/mhss1/MyBrain",
-    "lastChecked": "2026-12-16T08:48:49.377Z",
+    "lastChecked": "2026-12-19T20:15:09.837Z",
     "revisionIdentifier": "36b27267",
-    "lastVerified": "2026-12-16T08:48:49.377Z"
+    "lastVerified": "2026-12-19T20:15:09.837Z"
   },
   "hf-unsloth-flint-gguf": {
     "name": "unsloth/flint-GGUF",

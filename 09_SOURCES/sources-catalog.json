@@ -1265,8 +1265,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "3ce1525046941a43131fa805a802217455029a3ece9509f93a213726f1f70bb4",
-    "lastHarvestedAt": "2026-12-14T04:00:31.935Z",
+    "contentHash": "b234d022b9ff5c5b7cec805b23394da1ce4d5de26ac1e92cc59197ee7c0754c5",
+    "lastHarvestedAt": "2026-12-19T20:15:08.305Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2"
   },
   "autonomous-ai-openharness": {
