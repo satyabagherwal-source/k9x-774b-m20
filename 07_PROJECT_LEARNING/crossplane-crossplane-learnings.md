@@ -3,7 +3,7 @@
 > **Source Version**: `41fb8241`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T10:18:23.468Z  
+> **Timestamp**: 2026-12-19T15:34:39.734Z  
 > **Learning ID**: `learn-github-crossplane-crossplane`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T10:18:23.458Z  
+> **Harvest Timestamp**: 2026-12-19T15:33:05.153Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Cloud Native Control Plane
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12331 stars
+- **Stars / Engagement**: 12329 stars
 
 ---
 
@@ -1584,12 +1584,12 @@ Observed empirical fixes and code patches:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8191** (2026-12-18): Bump crossplane-runtime to v2.3.7 (@adamwg)
+- **PR #8190** (2026-12-18): Bump crossplane-runtime to v2.4.5 (@adamwg)
 - **PR #8183** (2026-12-18): Bump crossplane-runtime to v2.5.1 (@adamwg)
 - **PR #8178** (2026-12-17): chore(deps): lock file maintenance (release-2.5) (@crossplane-renovate[bot])
 - **PR #8177** (2026-12-17): chore(deps): lock file maintenance (release-2.4) (@crossplane-renovate[bot])
 - **PR #8176** (2026-12-17): chore(deps): lock file maintenance (release-2.3) (@crossplane-renovate[bot])
-- **PR #8174** (2026-12-17): chore(deps): lock file maintenance (main) (@crossplane-renovate[bot])
-- **PR #8173** (closed): fix(usage): skip deletion-attempt annotation on dry runs (@Skavya-06)
 
 ---
 

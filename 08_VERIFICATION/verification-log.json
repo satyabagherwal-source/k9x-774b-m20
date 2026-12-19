@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-EXX1",
-    "timestamp": "2026-12-17T19:30:18.037Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "3d49f4fd643d957131f5c9d84938860f936b38d498d6f7f940eb035716aba975",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-Z12P",
-    "timestamp": "2026-12-17T19:45:55.249Z",
-    "repository": "Lakonik/pi-H3",
-    "learningId": "learn-huggingface-lakonik-pi-h3",
-    "contentHash": "97f09c7188a630080a0f0ce52725ba804aae3893a175a632a96d5ee8597ceace",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-Z63L",
     "timestamp": "2026-12-17T19:46:01.761Z",
     "repository": "pointfreeco/swift-composable-architecture",
@@ -7492,6 +7462,36 @@
     "contentHash": "b142bc2cb6f417c2965c40e9963a85ba21c4b1afe18fc2bd21fd395e5df6098c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-VN98",
+    "timestamp": "2026-12-19T15:34:41.276Z",
+    "repository": "crossplane/crossplane",
+    "learningId": "learn-github-crossplane-crossplane",
+    "contentHash": "65822a75f8cb1ac7a5966829c5512f1fb83fd7d58435c40134e848c40b96d7ac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-XAWY",
+    "timestamp": "2026-12-19T15:35:58.594Z",
+    "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+    "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
+    "contentHash": "f944d25b559704af1607225c3a5622fd4498a09cb9d6901b0063e6a704d3885c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

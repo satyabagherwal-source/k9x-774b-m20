@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T15:14:01.536Z",
-  "total_cycles_completed": 19135,
-  "total_learnings_persisted": 19135,
-  "total_rules_promoted": 16227,
+  "last_updated": "2026-12-19T15:35:58.608Z",
+  "total_cycles_completed": 19137,
+  "total_learnings_persisted": 19137,
+  "total_rules_promoted": 16230,
   "history": [
-    {
-      "timestamp": "2026-12-18T22:02:59.722Z",
-      "repository": "projectcontour/contour",
-      "learningId": "learn-github-projectcontour-contour",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T22:03:06.135Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T22:17:13.019Z",
       "repository": "Qwen/Qwen-Image-2.1",
@@ -1403,6 +1389,20 @@
       "repository": "encoredev/encore",
       "learningId": "learn-github-encoredev-encore",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T15:34:41.290Z",
+      "repository": "crossplane/crossplane",
+      "learningId": "learn-github-crossplane-crossplane",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T15:35:58.608Z",
+      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

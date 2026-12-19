@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T15:14:05.841Z",
-    "lastVerified": "2026-12-19T15:14:05.841Z",
+    "lastChecked": "2026-12-19T15:36:03.513Z",
+    "lastVerified": "2026-12-19T15:36:03.513Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T14:18:12.685Z",
+    "lastChecked": "2026-12-19T15:33:09.704Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T14:18:12.685Z"
+    "lastVerified": "2026-12-19T15:33:09.704Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -447,9 +447,9 @@
   "tabbyml-tabby": {
     "name": "tabby",
     "officialUrl": "https://github.com/TabbyML/tabby",
-    "lastChecked": "2026-12-17T23:15:35.995Z",
+    "lastChecked": "2026-12-19T15:32:54.762Z",
     "revisionIdentifier": "21b29048",
-    "lastVerified": "2026-12-17T23:15:35.995Z"
+    "lastVerified": "2026-12-19T15:32:54.762Z"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
     "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -1283,12 +1283,12 @@
     "revisionIdentifier": "e237fccc"
   },
   "freenet-freenet-core": {
-    "name": "freenet/freenet-core",
+    "name": "freenet-core",
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T06:43:38.055Z",
-    "lastVerified": "2026-12-19T06:43:38.055Z",
+    "lastChecked": "2026-12-19T15:33:04.693Z",
+    "lastVerified": "2026-12-19T15:33:04.693Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
@@ -1297,7 +1297,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "88075dc2"
   },
   "tursodatabase-turso": {
     "name": "tursodatabase/turso",
@@ -1636,8 +1637,8 @@
     "officialUrl": "https://github.com/SeaQL/sea-orm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T07:07:39.929Z",
-    "lastVerified": "2026-12-18T07:07:39.929Z",
+    "lastChecked": "2026-12-19T15:33:07.183Z",
+    "lastVerified": "2026-12-19T15:33:07.183Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seaql-sea-orm",
@@ -5306,22 +5307,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "crossplane-crossplane": {
-    "name": "crossplane",
+    "name": "crossplane/crossplane",
     "officialUrl": "https://github.com/crossplane/crossplane",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T10:18:18.843Z",
-    "lastVerified": "2026-12-18T10:18:18.843Z",
+    "lastChecked": "2026-12-19T15:33:05.153Z",
+    "lastVerified": "2026-12-19T15:33:05.153Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crossplane-crossplane",
-    "contentHash": "156e4d3869fc604c626edd3515f64754006bd0bae73c8526d0e642ff47a37734",
+    "contentHash": "65822a75f8cb1ac7a5966829c5512f1fb83fd7d58435c40134e848c40b96d7ac",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "62562ed7"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sfu-db-connector-x": {
     "name": "connector-x",
@@ -5614,13 +5614,13 @@
     "officialUrl": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T00:24:35.391Z",
-    "lastVerified": "2026-12-14T00:24:35.391Z",
+    "lastChecked": "2026-12-19T15:32:57.255Z",
+    "lastVerified": "2026-12-19T15:32:57.255Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-    "contentHash": "2c1866c9fc5b0f4235fbbff0681baf21e8c4ef1600f4cfbd78389b536eeb91c2",
-    "promotedRulesCount": 0,
+    "contentHash": "f944d25b559704af1607225c3a5622fd4498a09cb9d6901b0063e6a704d3885c",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -12396,12 +12396,12 @@
     "lastVerified": "2026-12-16T04:42:01.153Z"
   },
   "wquguru-cicada": {
-    "name": "wquguru/cicada",
+    "name": "cicada",
     "officialUrl": "https://github.com/wquguru/cicada",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-16T04:42:06.964Z",
-    "lastVerified": "2026-12-16T04:42:06.964Z",
+    "lastChecked": "2026-12-19T15:32:59.699Z",
+    "lastVerified": "2026-12-19T15:32:59.699Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-wquguru-cicada",
@@ -12410,7 +12410,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "31c64423"
   },
   "facebook-docusaurus": {
     "name": "meta/docusaurus",

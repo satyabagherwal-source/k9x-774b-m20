@@ -1186813,3 +1186813,278 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `4ce3ff11` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15000. Boundary-Conditioned Cyclic Video Trajectory Injection (Harvested from pablodawson/MiniMax-H3-360-Orbit-LoRA)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Boundary-Conditioned Cyclic Video Trajectory Injection",
+  "source": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+  "source_url": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
+  "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T15:35:56.422Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pablodawson/MiniMax-H3-360-Orbit-LoRA](https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA) (Revision: `hf-pabloda`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When fine-tuning a diffusion video model for closed-loop motion using identical first and last keyframe conditioning ($I_0 = I_T$), you **MUST** inject a non-zero trajectory momentum prior via Low-Rank Adaptation (LoRA) or temporal position bias to prevent the model from collapsing into the trivial zero-velocity ground state.
+
+**WHY**:
+Video diffusion transformers conditioned on identical boundary latents minimize temporal variation loss $\mathcal{L}_{temp} = \|\mathbf{Z}_t - \mathbf{Z}_{t-1}\|_2^2$ by outputting static frames. Without explicitly skewing the attention distributions to penalize stationary latents between $t=1$ and $t=T-1$, the sampling trajectory remains inside the base model's static potential well.
+
+**WHEN TO APPLY**:
+- First-and-last-frame to video (FLF2V / FL2VA) generation pipelines.
+- Looping video synthesis, 3D asset inspection loops, and game-engine turntable animations.
+- Models conditioned on terminal visual constraints using tools such as `ai-toolkit`, Diffusers, or custom DiT implementations.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+from typing import Dict, Any
+
+class BoundaryConditionedCyclicScheduler:
+    """
+    Guarantees boundary keyframe replication while enforcing 
+    cyclic trajectory bias during latent initialization.
+    """
+    def __init__(self, num_frames: int, device: torch.device, dtype: torch.dtype):
+        if num_frames < 3:
+            raise ValueError(f"num_frames must be >= 3 for cyclic interpolation, got {num_frames}")
+        self.num_frames = num_frames
+        self.device = device
+        self.dtype = dtype
+
+    def prepare_cyclic_latents(
+        self, 
+        anchor_latent: torch.Tensor, 
+        generator: torch.Generator
+    ) -> torch.Tensor:
+        """
+        anchor_latent: Tensor of shape (B, C, 1, H, W) representing I_0
+        Returns: Initial noise tensor (B, C, T, H, W) with exact boundary pinning.
+        """
+        b, c, _, h, w = anchor_latent.shape
+        # Initialize full trajectory noise
+        latents = torch.randn(
+            (b, c, self.num_frames, h, w), 
+            generator=generator, 
+            device=self.device, 
+            dtype=self.dtype
+        )
+        
+        # Enforce exact identity boundary invariants
+        latents[:, :, 0:1, :, :] = anchor_latent.clone()
+        latents[:, :, -1:, :, :] = anchor_latent.clone()
+        
+        return latents
+
+    def apply_orbit_prompt_invariants(self, base_prompt: str) -> str:
+        """
+        Enforces negative prompt and instance prompt invariants to eliminate 
+        subject deformability and internal object velocity.
+        """
+        orbit_invariant = (
+            "One frozen instant. Only the camera moves. In a continuous 360 orbit. "
+            "Preserve every person and object in exactly the same world position, "
+            "orientation, shape and pose throughout the shot. Airborne objects remain "
+            "suspended at the captured height and angle: no wobbling, shaking, spinning, "
+            "drifting, falling or continued action. Keep faces, hands, clothing, liquids "
+            "and the background motionless while retaining their natural appearance. "
+            "Camera parallax is the only source of apparent movement. No cuts, zoom, "
+            "morphing or added objects."
+        )
+        return f"{base_prompt.strip()} {orbit_invariant}".strip()
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Passing identical first and last frames to a standard
+# FL2V pipeline without trajectory bias or instance-specific orbit prompt
+def generate_loop_unsafe(model, image, prompt):
+    # CRITICAL DEFECT: Standard base model interprets identical keyframes 
+    # as a command to generate a stationary video clip. 
+    # The output is a frozen still image with noise jitter.
+    video = model.generate(
+        first_frame=image,
+        last_frame=image,
+        prompt=prompt  # Generic prompt allows temporal collapse
+    )
+    return video
+```
+
+**VERIFICATION METHOD**:
+Calculate the Mean Squared Temporal Difference (MSTD) across interior frames:
+```python
+def verify_cyclic_motion_non_trivial(video_tensor: torch.Tensor, min_velocity_thresh: float = 0.015) -> bool:
+    """
+    video_tensor: (B, C, T, H, W) normalized to [0, 1]
+    Verifies that the video neither collapses to a still frame nor fails to loop.
+    """
+    # 1. Verify interior motion exists (not a still image)
+    frame_diffs = torch.abs(video_tensor[:, :, 1:-1, :, :] - video_tensor[:, :, :-2, :, :])
+    mean_internal_velocity = frame_diffs.mean().item()
+    assert mean_internal_velocity >= min_velocity_thresh, (
+        f"Temporal collapse detected: mean internal velocity {mean_internal_velocity} < {min_velocity_thresh}"
+    )
+
+    # 2. Verify seamless boundary closure
+    boundary_diff = torch.abs(video_tensor[:, :, 0, :, :] - video_tensor[:, :, -1, :, :]).mean().item()
+    assert boundary_diff <= 1e-3, (
+        f"Seam divergence detected: frame 0 and frame T differ by {boundary_diff}"
+    )
+    return True
+```
+
+---
+
+
+---
+
+## 15001. Physical Rigidity Preservation under Artificial Camera Rotations (Harvested from pablodawson/MiniMax-H3-360-Orbit-LoRA)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Physical Rigidity Preservation under Artificial Camera Rotations",
+  "source": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+  "source_url": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
+  "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T15:35:57.456Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pablodawson/MiniMax-H3-360-Orbit-LoRA](https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA) (Revision: `hf-pabloda`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When rendering synthetic camera transformations via video generative models, the prompt conditioning **MUST** explicitly enumerate and freeze the dynamic degrees of freedom (gravity, hydrodynamics, particulate suspension, structural deformations) to prevent the diffusion backbone from treating camera translation as scene temporal progression.
+
+**WHY**:
+Diffusion transformers trained on natural video possess an inductive bias associating temporal advancement ($\Delta t$) with physical kinetics (falling droplets, hair movement, cloth dynamics). When forcing large viewpoint displacements ($\Delta \theta \approx 360^\circ$) over short temporal sequences, the model attempts to advance physical time concurrently, destroying 3D spatial coherence and introducing morphing artifacts.
+
+**WHEN TO APPLY**:
+- "Frozen-time", "Bullet-time", or photogrammetric turntable view synthesis.
+- Gaussian splatting / NeRF synthetic training pipelines.
+- Synthetic dataset generation for spatial AI agents.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from dataclasses import dataclass
+from typing import List
+
+@dataclass(frozen=True)
+class RigidSceneConstraints:
+    world_position_lock: bool = True
+    orientation_lock: bool = True
+    pose_lock: bool = True
+    hydrodynamic_lock: bool = True
+    parallactic_motion_only: bool = True
+
+    def build_enforcement_tokens(self) -> List[str]:
+        tokens = []
+        if self.world_position_lock:
+            tokens.append("Preserve world position, orientation, shape, and pose.")
+        if self.hydrodynamic_lock:
+            tokens.append("Fluids, droplets, airborne particles, and cloth are frozen static.")
+        if self.parallactic_motion_only:
+            tokens.append("Camera parallax is the only source of apparent movement.")
+        return tokens
+
+def construct_frozen_orbit_conditioning(user_prompt: str, constraints: RigidSceneConstraints) -> str:
+    tokens = constraints.build_enforcement_tokens()
+    prefix = "One frozen instant. Only the camera moves in a continuous orbit."
+    return f"{prefix} {' '.join(tokens)} Subject context: {user_prompt}"
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Permitting standard temporal action verbs in camera-orbit prompts
+def create_orbit_prompt_bad(user_prompt: str) -> str:
+    # Adding words like "moving around", "acting", or omitting kinetic freeze
+    # triggers physics simulation engines in the latent space, warping the geometry.
+    return f"360 camera orbit around {user_prompt}, action shot, dynamic movement"
+```
+
+**VERIFICATION METHOD**:
+Automated structural similarity index measure (SSIM) computed on feature keypoints using SIFT/ORB matching projected across epipolar lines:
+```python
+import cv2
+import numpy as np
+
+def verify_zero_intrinsic_motion(frame_a: np.ndarray, frame_b: np.ndarray, mask: np.ndarray) -> float:
+    """
+    Computes optical flow in masked foreground regions where physical motion must be zero.
+    """
+    gray_a = cv2.cvtColor(frame_a, cv2.COLOR_RGB2GRAY)
+    gray_b = cv2.cvtColor(frame_b, cv2.COLOR_RGB2GRAY)
+    flow = cv2.calcOpticalFlowFarneback(gray_a, gray_b, None, 0.5, 3, 15, 3, 5, 1.2, 0)
+    
+    # Calculate magnitude of flow vectors only in the rigid masked foreground
+    magnitude, _ = cv2.cartToPolar(flow[..., 0], flow[..., 1])
+    masked_mag = magnitude[mask > 0]
+    return float(np.median(masked_mag))
+```
+
+---

@@ -20397,3 +20397,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-19T15:13:50.948Z |
 | `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `49d03a9e` | Multi-dimensional audit evidence | 2026-12-19T15:13:53.252Z |
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `4ce3ff11` | Multi-dimensional audit evidence | 2026-12-19T15:14:01.528Z |
+| `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `41fb8241` | Multi-dimensional audit evidence | 2026-12-19T15:34:41.282Z |
+| `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-19T15:35:58.600Z |

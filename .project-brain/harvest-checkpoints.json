@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T15:14:01.541Z",
+  "last_updated": "2026-12-19T15:35:58.612Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1400,14 +1400,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "2c1866c9fc5b0f4235fbbff0681baf21e8c4ef1600f4cfbd78389b536eeb91c2",
-      "verified_at": "2026-12-14T00:24:36.433Z",
+      "content_hash": "f944d25b559704af1607225c3a5622fd4498a09cb9d6901b0063e6a704d3885c",
+      "verified_at": "2026-12-19T15:35:58.612Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T00:24:36.433Z"
+      "last_updated": "2026-12-19T15:35:58.612Z"
     },
     "Venastine-Research/Xing4.0-29B-A4B-GGUF": {
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -7563,17 +7563,17 @@
     "crossplane/crossplane": {
       "repository": "crossplane/crossplane",
       "pipeline_mode": "CLOUD_HARVEST",
-      "stage": "PROMOTED",
-      "status": "FAILED_PERSISTENCE",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "130cf34447149bdfdf759a47366094ca1cbcb75d71565d47a52de99f3963259a",
-      "verified_at": null,
+      "content_hash": "65822a75f8cb1ac7a5966829c5512f1fb83fd7d58435c40134e848c40b96d7ac",
+      "verified_at": "2026-12-19T15:34:41.294Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
-      "knowledge_index_updated": false,
-      "last_updated": "2026-12-18T10:18:26.048Z"
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-19T15:34:41.294Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",

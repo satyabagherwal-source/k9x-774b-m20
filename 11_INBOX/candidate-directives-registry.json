@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T15:14:10.885Z",
+  "last_updated": "2026-12-19T15:36:09.723Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-UTE6",
+      "id": "CD-XJI3",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-UTE6-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XJI3-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
@@ -168285,6 +168285,75 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-XHWO",
+      "directive_title": "Empirical Invariant Guard in revision.go",
+      "source_repo": "crossplane-crossplane-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XHWO-empirical-invariant-guard-in-revision-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-F4FD80",
+      "directive_title": "The Identical-Keyframe Static Convergence Trap (BUG-ORBIT-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-pablodawson-minimax-h3-360-orbit-lora",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F4FD80-the-identical-keyframe-static-convergenc.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-7484E5",
+      "directive_title": "Open-Loop Camera Trajectory Drift (BUG-ORBIT-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-pablodawson-minimax-h3-360-orbit-lora",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7484E5-open-loop-camera-trajectory-drift-bug-or.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-XFHB",
+      "directive_title": "Boundary-Conditioned Cyclic Video Trajectory Injection",
+      "source_repo": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XFHB-boundary-conditioned-cyclic-video-trajectory-injection.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-XFHC",
+      "directive_title": "Physical Rigidity Preservation under Artificial Camera Rotations",
+      "source_repo": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XFHC-physical-rigidity-preservation-under-artificial-camera-rotations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-988BBE",
+      "directive_title": "Empirical Invariant Guard in revision.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crossplane-crossplane",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-988BBE-empirical-invariant-guard-in-revision-go.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-D4EF91",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D4EF91-email-mirror-fix-the-text-of-attached-em.md",
+      "staged_date": "2026-12-19"
     }
   ]
 }

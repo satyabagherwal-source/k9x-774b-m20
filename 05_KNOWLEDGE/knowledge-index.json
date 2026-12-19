@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T15:14:11.716Z",
+  "last_updated": "2026-12-19T15:36:10.542Z",
   "total_verified_learnings": 9364,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38381,
+  "total_items": 38393,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9071de9c3a0c3c7821dac34b22df9846e56b7b899f86b7dd2545c59f1754199a",
+      "content_hash": "933e74d9ffc12a36ac6f11a1de7d36c605842ba83be32d3dd8fbda3162e1cd5b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T13:42:05.069Z"
+      "persisted_at": "2026-12-19T15:36:10.542Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112574,10 +112574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "repository": "crossplane/crossplane",
-      "source_version": "62562ed7",
-      "content_hash": "472404f7e0c6dce4bd3e70f55df4599404fb407ad6b8f46f9d7aad70f2771b8a",
+      "source_version": "41fb8241",
+      "content_hash": "12578765d11d358054b32d99420a76491250a3b7a3cb3b748f18b4b8b52482a1",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T06:31:28.827Z"
+      "persisted_at": "2026-12-19T15:34:42.230Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane",
@@ -112586,10 +112586,10 @@
       "relative_path": "08_VERIFICATION/crossplane-crossplane-verification-protocol-empirical-defect-shield-for-crosspla.md",
       "title": "Verification Protocol: Empirical Defect Shield for crossplane/crossplane",
       "repository": "crossplane/crossplane",
-      "source_version": "62562ed7",
-      "content_hash": "c4afb2a378edc17f745452f3b96a0075e06cc48a6ed5dd0c61b832c4a15d417c",
+      "source_version": "41fb8241",
+      "content_hash": "91f037f3cd44f12cd60ac343021f03a1be0299b25343b3c002325ad765b1f8d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T06:31:29.121Z"
+      "persisted_at": "2026-12-19T15:34:42.632Z"
     },
     "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594": {
       "item_id": "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594",
@@ -112695,9 +112695,9 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf090e905b35adf446b811bf7c62c8d87d8f2d4b179ed6a7b76df5d311673262",
+      "content_hash": "ddece418ef7efc3859d7bd6ac3c1040c775e10a3ef554dcf8d19b9f92e84b713",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T06:31:40.792Z"
+      "persisted_at": "2026-12-19T15:36:08.073Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning",
@@ -112707,9 +112707,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crossplane-crossplane-learnings",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d2d1c8386aa6a653d1addfc3df68cc542266b185575c9bda7e7a54eb1aad0bd",
+      "content_hash": "70fea73771ce3295443a668bc701b10502ffde60fabab0cdbc071dfa476d38d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T06:31:41.075Z"
+      "persisted_at": "2026-12-19T15:36:08.447Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -234245,16 +234245,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
       "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "2c1866c9fc5b0f4235fbbff0681baf21e8c4ef1600f4cfbd78389b536eeb91c2",
+      "content_hash": "f944d25b559704af1607225c3a5622fd4498a09cb9d6901b0063e6a704d3885c",
       "dossier_path": "07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 15000,
+          "title": "Boundary-Conditioned Cyclic Video Trajectory Injection",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15001,
+          "title": "Physical Rigidity Preservation under Artificial Camera Rotations",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T00:24:36.024Z",
+      "verified_at": "2026-12-19T15:35:58.143Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272725,8 +272736,8 @@
       "slug": "crossplane-crossplane",
       "platform": "github",
       "source_url": "https://github.com/crossplane/crossplane",
-      "source_version": "62562ed7",
-      "content_hash": "156e4d3869fc604c626edd3515f64754006bd0bae73c8526d0e642ff47a37734",
+      "source_version": "41fb8241",
+      "content_hash": "65822a75f8cb1ac7a5966829c5512f1fb83fd7d58435c40134e848c40b96d7ac",
       "dossier_path": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "promoted_rules": [
@@ -272764,6 +272775,11 @@
           "number": 11374,
           "title": "Empirical Invariant Guard in renovate.yml",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 14779,
+          "title": "Empirical Invariant Guard in revision.go",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272771,7 +272787,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T06:31:27.773Z",
+      "verified_at": "2026-12-19T15:34:40.814Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311550,9 +311566,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c1ba10e952720f53b8893494f40cc8640c722f4f64d3caae86185980dff8a4d",
+      "content_hash": "838012a262b01d206096ace71ffd48bfb5878d45fc47399ed5c69ec1b9806b02",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T13:42:04.617Z"
+      "persisted_at": "2026-12-19T15:36:10.157Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -517707,13 +517723,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UTE6-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XJI3-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "977003b11cd3ef99772e32055170772768553cca8993b58e60a731be68317f75",
+      "content_hash": "5bcca5f6f4df0cf703bc5a463937c2ae877a536a2fa2fbe63c8979221ab3321e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T13:42:04.111Z"
+      "persisted_at": "2026-12-19T15:36:09.723Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -538688,6 +538704,156 @@
       "content_hash": "ca8cf18775d6e6f5b2eb4add76ecf7ec695401c5a21a4bc1610e72d98e17a730",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T15:14:10.885Z"
+    },
+    "rule-14779": {
+      "learning_id": "rule-14779",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14779,
+      "title": "Empirical Invariant Guard in revision.go",
+      "source_url": "https://github.com/crossplane/crossplane",
+      "source_version": "41fb8241",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T15:34:40.814Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-revision-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-revision-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XHWO-empirical-invariant-guard-in-revision-go.md",
+      "title": "Empirical Invariant Guard in revision.go",
+      "repository": "crossplane-crossplane-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90058e08dd3882828d6360f0a9b5e2324ca8defeb40f700b69a2f73c92235638",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T15:36:07.656Z"
+    },
+    "rule-15000": {
+      "learning_id": "rule-15000",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15000,
+      "title": "Boundary-Conditioned Cyclic Video Trajectory Injection",
+      "source_url": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T15:35:58.143Z"
+    },
+    "rule-15001": {
+      "learning_id": "rule-15001",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15001,
+      "title": "Physical Rigidity Preservation under Artificial Camera Rotations",
+      "source_url": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T15:35:58.143Z"
+    },
+    "domain_intelligence-architecture-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-pablodawson-minimax-h3-360-orbit-lora-architecture-intelligence-pablodawson-m.md",
+      "title": "Architecture Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
+      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
+      "content_hash": "9ffba8f9536aaab931477d4e3df47f273dbd4649896fa9a455f45a686c93276f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T15:35:59.461Z"
+    },
+    "agent_contract-agent-contract-pablodawson-minimax-h3-360-orbit-lora-autonomous-specialist-perso": {
+      "item_id": "agent_contract-agent-contract-pablodawson-minimax-h3-360-orbit-lora-autonomous-specialist-perso",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-pablodawson-minimax-h3-360-orbit-lora-agent-contract-pablodawson-minimax-h3-3.md",
+      "title": "Agent Contract: pablodawson/MiniMax-H3-360-Orbit-LoRA Autonomous Specialist Persona",
+      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
+      "content_hash": "df7480986109395f18eb794c837cb83bf5432ed35f9010e86ad75006a85334c6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T15:35:59.847Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-pablodawson-minimax-h3-360-orb": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pablodawson-minimax-h3-360-orb",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-pablodawson-minimax-h3-360-orbit-lora-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
+      "content_hash": "2ab808dbd9f4dc40695b4cf3aca5fa010d68e220f3e90e217daf1a7835c0c4be",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T15:36:00.248Z"
+    },
+    "candidate_directive-boundary-conditioned-cyclic-video-trajectory-injection": {
+      "item_id": "candidate_directive-boundary-conditioned-cyclic-video-trajectory-injection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XFHB-boundary-conditioned-cyclic-video-trajectory-injection.md",
+      "title": "Boundary-Conditioned Cyclic Video Trajectory Injection",
+      "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ccb89087a3f78845030372096af5ba167e396717f6381b74ee5d8c10c41f9547",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T15:36:04.515Z"
+    },
+    "candidate_directive-physical-rigidity-preservation-under-artificial-camera-rotations": {
+      "item_id": "candidate_directive-physical-rigidity-preservation-under-artificial-camera-rotations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XFHC-physical-rigidity-preservation-under-artificial-camera-rotations.md",
+      "title": "Physical Rigidity Preservation under Artificial Camera Rotations",
+      "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
+      "source_version": "HEAD",
+      "content_hash": "957426b9ec36813f4520b3a53e2659618dd26d5ea67d1c6a1bc2368f3f564d4a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T15:36:04.944Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-cor": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-cor",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-architecture-intelligence-hf-.md",
+      "title": "Architecture Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
+      "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
+      "source_version": "HEAD",
+      "content_hash": "36b7d80e12f0906c98ef6571101246345526ed568a6c24ffb4dddd31514f9e99",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T15:36:05.364Z"
+    },
+    "agent_contract-agent-contract-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-autonomous-spe": {
+      "item_id": "agent_contract-agent-contract-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-autonomous-spe",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-pablodawson-minimax-h3-360-orbit-lora-learnings-agent-contract-hf-pablodawson.md",
+      "title": "Agent Contract: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Autonomous Specialist Persona",
+      "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eb69177199d19c41a7a17163ebd2ce925e12f7b03b4718edf49cb8a28bf8f235",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T15:36:05.740Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-pablodawson-minimax-h3-360-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-pablodawson-minimax-h3-360-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-pablodawson-minimax-h3-360-orbit-lora-learnings-verification-protocol-empiric.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
+      "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2368b95f3fd27d98e71fd51a4cabd2694867fe7aa8924c9c23d9efe449f8d57a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T15:36:06.079Z"
     }
   },
   "ai-builder-brain": {

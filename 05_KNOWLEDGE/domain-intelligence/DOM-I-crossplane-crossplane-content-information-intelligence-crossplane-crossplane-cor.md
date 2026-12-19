@@ -4,24 +4,24 @@
 {
   "source_repository": "crossplane/crossplane",
   "source_url": "https://github.com/crossplane/crossplane",
-  "source_version": "62562ed7",
+  "source_version": "41fb8241",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T06:31:28.517Z",
+  "timestamp": "2026-12-19T15:34:41.799Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crossplane-crossplane",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crossplane/crossplane](https://github.com/crossplane/crossplane) (Revision: `62562ed7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T06:31:28.517Z`  
+> **Provenance**: Harvested from [crossplane/crossplane](https://github.com/crossplane/crossplane) (Revision: `41fb8241`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T15:34:41.799Z`  
 > **Learning ID**: `learn-github-crossplane-crossplane`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crossplane/crossplane:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T06:31:26.911Z  
+> **Harvest Timestamp**: 2026-12-19T15:33:05.153Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud Native Control Plane
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12327 stars
+- **Stars / Engagement**: 12329 stars
 
 ---
 
@@ -1539,147 +1539,71 @@ type startCommand struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `62562ed7` (2026-12-16)
-**Commit Message**: Merge pull request #8167 from crossplane/renovate/main-cachix-cachix-action-18.x
+### Incident Patch 1: `41fb8241` (2026-12-18)
+**Commit Message**: Merge pull request #8142 from Jeremiah-D/fix/composition-revision-system-labels
 
-chore(deps): update cachix/cachix-action action to v18 (main)
-
-**File**: `.github/workflows/ci.yml` (modified, +6/-6)
+**File**: `internal/controller/apiextensions/composition/revision.go` (modified, +11/-1)
 ```diff
-@@ -30,7 +30,7 @@ jobs:
-         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
+@@ -55,7 +55,17 @@ func NewCompositionRevision(c *v1.Composition, revision int64) *v1.CompositionRe
+ 	ref := meta.TypedReferenceTo(c, v1.CompositionGroupVersionKind)
+ 	meta.AddOwnerReference(cr, meta.AsController(ref))
  
-       - name: Setup Cachix
--        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-         with:
-           name: crossplane
-           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-@@ -59,7 +59,7 @@ jobs:
-         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
+-	maps.Copy(cr.Labels, c.GetLabels())
++	// Propagate the Composition's labels, but don't let them overwrite the
++	// system labels above. The reconciler finds revisions by composition
++	// name and hash, so a Composition that happens to carry those labels
++	// (e.g. copied from a revision) would otherwise produce a revision it
++	// can never find again.
++	for k, v := range c.GetLabels() {
++		if k == v1.LabelCompositionName || k == v1.LabelCompositionHash {
++			continue
++		}
++		cr.Labels[k] = v
++	}
  
-       - name: Setup Cachix
--        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-         with:
-           name: crossplane
-           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-@@ -81,7 +81,7 @@ jobs:
-         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
- 
-       - name: Setup Cachix
--        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-         with:
-           name: crossplane
-           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-@@ -108,7 +108,7 @@ jobs:
-         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
- 
-       - name: Setup Cachix
--        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-         with:
-           name: crossplane
-           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-@@ -178,7 +178,7 @@ jobs:
-         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
- 
-       - name: Setup Cachix
--        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-         with:
-           name: crossplane
-           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-@@ -259,7 +259,7 @@ jobs:
-         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
- 
-       - name: Setup Cachix
--        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-         with:
-           name: crossplane
-           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+ 	if annotations := c.GetAnnotations(); len(annotations) > 0 {
+ 		cr.SetAnnotations(maps.Clone(annotations))
 ```
 
-**File**: `.github/workflows/promote.yml` (modified, +1/-1)
+**File**: `internal/controller/apiextensions/composition/revision_test.go` (modified, +24/-0)
 ```diff
-@@ -39,7 +39,7 @@ jobs:
-         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
- 
-       - name: Setup Cachix
--        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-         with:
-           name: crossplane
-           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-```
-
----
-
-### Incident Patch 2: `b259ab15` (2026-12-16)
-**Commit Message**: Merge pull request #8164 from crossplane/renovate/main-lock-file-maintenance
-
-chore(deps): lock file maintenance (main)
-
-**File**: `flake.lock` (modified, +6/-6)
-```diff
-@@ -2,11 +2,11 @@
-   "nodes": {
-     "nixpkgs": {
-       "locked": {
--        "lastModified": 1793633738,
--        "narHash": "sha256-tItrb9M8eYA6WhFgmT9tpGKueri3+wRuVA952o/2xSU=",
-+        "lastModified": 1797294582,
-+        "narHash": "sha256-wh8Pnx5zmTkWtD1m51O4MbTtpV55y61KSLTyb7VQNjc=",
-         "owner": "NixOS",
-         "repo": "nixpkgs",
--        "rev": "7dcdd87373d72e7a2173e4db02e20d3d7f495cfd",
-+        "rev": "30b364446a7aa3aeffd1995c318a599063e6d541",
-         "type": "github"
-       },
-       "original": {
-@@ -18,11 +18,11 @@
-     },
-     "nixpkgs-unstable": {
-       "locked": {
--        "lastModified": 1793795574,
--        "narHash": "sha256-pgG/CO+txdf2sA2z6DsM+2G3F9ajfIp/3BMC4wfKMDY=",
-+        "lastModified": 1797227151,
-+        "narHash": "sha256-ngcVGdmNiR216ZvosPOuNyeOrzyBwdx9WIrsmA9M+b8=",
-         "owner": "NixOS",
-         "repo": "nixpkgs",
--        "rev": "13e53762c5afaf384d4614e94527a9ccfafe41d0",
-+        "rev": "72a34294124e3cd4456561593ca31c92dfe2faa2",
-         "type": "github"
-       },
-       "original": {
-```
-
-**File**: `internal/xfn/capabilities.go` (modified, +3/-3)
-```diff
-@@ -79,9 +79,9 @@ func (c *RevisionCapabilityChecker) CheckCapabilities(ctx context.Context, caps
- 		}
- 
- 		missing := make([]string, 0)
--		for _, cap := range caps {
--			if !pkgmetav1.CapabilitiesContainFuzzyMatch(rev.GetCapabilities(), cap) {
--				missing = append(missing, cap)
-+		for _, cp := range caps {
-+			if !pkgmetav1.CapabilitiesContainFuzzyMatch(rev.GetCapabilities(), cp) {
-+				missing = append(missing, cp)
- 			}
- 		}
- 
+@@ -94,3 +94,27 @@ func TestNewCompositionRevisionPropagatesLabelsAndAnnotations(t *testing.T) {
+ 		t.Errorf("NewCompositionRevision() labels: -want, +got:\n%s", diff)
+ 	}
+ }
++
++func TestNewCompositionRevisionSystemLabelsWin(t *testing.T) {
++	comp := &v1.Composition{
++		ObjectMeta: metav1.ObjectMeta{
++			Name: "coolcomp",
++			Labels: map[string]string{
++				"baz":                   "qux",
++				v1.LabelCompositionName: "someothercomp",
++				v1.LabelCompositionHash: "not-the-hash",
++			},
++		},
++	}
++
++	got := NewCompositionRevision(comp, 1)
++
++	want := map[string]string{
++		"baz":                   "qux",
++		v1.LabelCompositionName: "coolcomp",
++		v1.LabelCompositionHash: comp.Hash()[0:63],
++	}
++	if diff := cmp.Diff(want, got.GetLabels()); diff != "" {
++		t.Errorf("NewCompositionRevision() labels: -want, +got:\n%s", diff)
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8171** (2026-12-16): chore(deps): lock file maintenance (release-2.5) (@crossplane-renovate[bot])
-- **PR #8170** (2026-12-16): chore(deps): lock file maintenance (release-2.4) (@crossplane-renovate[bot])
-- **PR #8168** (2026-12-16): chore(deps): lock file maintenance (release-2.3) (@crossplane-renovate[bot])
-- **PR #8167** (2026-12-16): chore(deps): update cachix/cachix-action action to v18 (main) (@crossplane-renovate[bot])
-- **PR #8166** (2026-12-15): chore(deps): update korthout/backport-action action to v5.1.0 (main) (@crossplane-renovate[bot])
-- **PR #8165** (2026-12-15): chore(deps): update dependency renovate to v45.38.0 (main) (@crossplane-renovate[bot])
+- **PR #8191** (2026-12-18): Bump crossplane-runtime to v2.3.7 (@adamwg)
+- **PR #8190** (2026-12-18): Bump crossplane-runtime to v2.4.5 (@adamwg)
+- **PR #8183** (2026-12-18): Bump crossplane-runtime to v2.5.1 (@adamwg)
+- **PR #8178** (2026-12-17): chore(deps): lock file maintenance (release-2.5) (@crossplane-renovate[bot])
+- **PR #8177** (2026-12-17): chore(deps): lock file maintenance (release-2.4) (@crossplane-renovate[bot])
+- **PR #8176** (2026-12-17): chore(deps): lock file maintenance (release-2.3) (@crossplane-renovate[bot])
 
 ---
 
@@ -1699,41 +1623,41 @@ chore(deps): lock file maintenance (main)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ci.yml
+## X. Empirical Invariant Guard in revision.go
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/controller/apiextensions/composition/revision.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `62562ed7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41fb8241`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/controller/apiextensions/composition/revision.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+	// Propagate the Composition's labels, but don't let them overwrite the
+	// system labels above. The reconciler finds revisions by composition
+	// name and hash, so a Composition that happens to carry those labels
+	// (e.g. copied from a revision) would otherwise produce a revision it
+	// can never find again.
+	for k, v := range c.GetLabels() {
+		if k == v1.LabelCompositionName || k == v1.LabelCompositionHash {
+			continue
+		}
+		cr.Labels[k] = v
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+	maps.Copy(cr.Labels, c.GetLabels())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `62562ed7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41fb8241` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

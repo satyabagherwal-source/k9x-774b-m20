@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T15:14:11.328Z",
-  "total_records": 4466,
+  "last_updated": "2026-12-19T15:36:10.157Z",
+  "total_records": 4468,
   "domains": {
     "A": {
       "total": 51,
@@ -1802,7 +1802,7 @@
       ]
     },
     "G": {
-      "total": 679,
+      "total": 681,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2482,7 +2482,9 @@
         "domain_intelligence-architecture-intelligence-cloudflare-clef-2-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-cloudflare-clef-2-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-t8y2-dbx-core-invariants",
-        "domain_intelligence-architecture-intelligence-t8y2-dbx-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-t8y2-dbx-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-cor"
       ]
     },
     "H": {
@@ -10449,8 +10451,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "472404f7e0c6dce4bd3e70f55df4599404fb407ad6b8f46f9d7aad70f2771b8a",
-      "created_at": "2026-12-17T06:31:28.827Z"
+      "content_hash": "12578765d11d358054b32d99420a76491250a3b7a3cb3b748f18b4b8b52482a1",
+      "created_at": "2026-12-19T15:34:42.230Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -10527,8 +10529,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "bf090e905b35adf446b811bf7c62c8d87d8f2d4b179ed6a7b76df5d311673262",
-      "created_at": "2026-12-17T06:31:40.792Z"
+      "content_hash": "ddece418ef7efc3859d7bd6ac3c1040c775e10a3ef554dcf8d19b9f92e84b713",
+      "created_at": "2026-12-19T15:36:08.073Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -33562,8 +33564,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "6c1ba10e952720f53b8893494f40cc8640c722f4f64d3caae86185980dff8a4d",
-      "created_at": "2026-12-19T13:42:04.617Z"
+      "content_hash": "838012a262b01d206096ace71ffd48bfb5878d45fc47399ed5c69ec1b9806b02",
+      "created_at": "2026-12-19T15:36:10.157Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -80188,6 +80190,24 @@
       "repository": "t8y2-dbx-learnings",
       "content_hash": "c5cb7a28b8b2499bca3fa4666d52f9ff942f126607f3e81c07ed961b8b7c7570",
       "created_at": "2026-12-19T14:53:42.222Z"
+    },
+    "domain_intelligence-architecture-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-pablodawson-minimax-h3-360-orbit-lora-architecture-intelligence-pablodawson-m.md",
+      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "content_hash": "9ffba8f9536aaab931477d4e3df47f273dbd4649896fa9a455f45a686c93276f",
+      "created_at": "2026-12-19T15:35:59.461Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-cor": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-cor",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-architecture-intelligence-hf-.md",
+      "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
+      "content_hash": "36b7d80e12f0906c98ef6571101246345526ed568a6c24ffb4dddd31514f9e99",
+      "created_at": "2026-12-19T15:36:05.364Z"
     }
   }
 }

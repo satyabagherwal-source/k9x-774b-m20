@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T15:14:12.062Z",
+  "last_updated": "2026-12-19T15:36:10.881Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-19T13:42:02.693Z",
+      "processed_at": "2026-12-19T15:36:08.864Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1923,7 +1923,7 @@
       "staged_for_review": 0
     },
     "crossplane-crossplane-learnings.md": {
-      "processed_at": "2026-12-17T06:31:39.693Z",
+      "processed_at": "2026-12-19T15:36:06.539Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2463,9 +2463,9 @@
       "staged_for_review": 1
     },
     "hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md": {
-      "processed_at": "2026-12-14T00:24:53.386Z",
+      "processed_at": "2026-12-19T15:36:03.923Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 2
     },
     "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md": {
       "processed_at": "2026-12-14T00:36:25.984Z",
@@ -5088,7 +5088,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12150,
+  "total_dossiers_evaluated": 12153,
   "total_canonical_promoted": 1093,
-  "total_staged_for_review": 8957
+  "total_staged_for_review": 8961
 }

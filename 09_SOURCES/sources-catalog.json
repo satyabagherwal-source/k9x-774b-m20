@@ -1065,8 +1065,8 @@
     "sourceUrl": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
     "sourceVersion": "hf-pablodawson-minimax-h3-360-orbit-lora",
     "license": "Open-Source",
-    "contentHash": "2c1866c9fc5b0f4235fbbff0681baf21e8c4ef1600f4cfbd78389b536eeb91c2",
-    "lastHarvestedAt": "2026-12-14T00:24:36.422Z",
+    "contentHash": "f944d25b559704af1607225c3a5622fd4498a09cb9d6901b0063e6a704d3885c",
+    "lastHarvestedAt": "2026-12-19T15:35:58.600Z",
     "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {
@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "62562ed7",
+    "sourceVersion": "41fb8241",
     "license": "Apache-2.0",
-    "contentHash": "156e4d3869fc604c626edd3515f64754006bd0bae73c8526d0e642ff47a37734",
-    "lastHarvestedAt": "2026-12-17T06:31:28.154Z",
+    "contentHash": "65822a75f8cb1ac7a5966829c5512f1fb83fd7d58435c40134e848c40b96d7ac",
+    "lastHarvestedAt": "2026-12-19T15:34:41.282Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {
