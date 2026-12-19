@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T01:24:51.097Z",
+  "last_updated": "2026-12-19T01:37:44.088Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -575,14 +575,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-qwen-image-2-1",
-      "content_hash": "bf449f296b1c376ecefc85225a36fbd1395f1134a1ee2d80757b175d8dc446bf",
-      "verified_at": "2026-12-13T13:21:13.009Z",
+      "content_hash": "b5e7a29561bc5a4f67803b4d19a47fd8c341e1f248471da8c88fca88d0682fa5",
+      "verified_at": "2026-12-19T01:37:35.136Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T13:21:13.009Z"
+      "last_updated": "2026-12-19T01:37:35.136Z"
     },
     "akhilaaa3/Jev-Omni": {
       "repository": "akhilaaa3/Jev-Omni",
@@ -3306,14 +3306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-moby-buildkit",
-      "content_hash": "4a79a52a54241a2bd4ba79e97b8fe87fe9d54d5f860de69e917e53c78a1cb892",
-      "verified_at": "2026-12-17T21:47:10.201Z",
+      "content_hash": "cc4b270819b4c6f15e0aee77e3b923b795ea1101b1729ed5aaae794d842894df",
+      "verified_at": "2026-12-19T01:37:44.087Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:47:10.201Z"
+      "last_updated": "2026-12-19T01:37:44.087Z"
     },
     "microsoft/agent-governance-toolkit": {
       "repository": "microsoft/agent-governance-toolkit",

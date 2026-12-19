@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-Q9RL",
-    "timestamp": "2026-12-17T05:11:18.513Z",
-    "repository": "aquasecurity/trivy",
-    "learningId": "learn-github-aquasecurity-trivy",
-    "contentHash": "db78aa8b662acb7fe0f3dcec5d93fe7aaed3877f711b587d993ac505ca2c8f57",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-9X4K",
-    "timestamp": "2026-12-17T05:26:35.252Z",
-    "repository": "Zyphra/ZONOS3-Mini",
-    "learningId": "learn-huggingface-zyphra-zonos3-mini",
-    "contentHash": "3001ac77b2c93be8dbf506001768bebafb3ed929f460b155fa5d5a586010ecf9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-A4P0",
     "timestamp": "2026-12-17T05:26:45.060Z",
     "repository": "pulumi/pulumi",
@@ -7490,6 +7460,36 @@
     "repository": "siderolabs/talos",
     "learningId": "learn-github-siderolabs-talos",
     "contentHash": "520cae559506c0ee685cf36c3492aa415ae89a544796f75d1d631a81b5388b7b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-Z4I0",
+    "timestamp": "2026-12-19T01:37:35.112Z",
+    "repository": "Comfy-Org/Qwen-Image-2.1",
+    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+    "contentHash": "b5e7a29561bc5a4f67803b4d19a47fd8c341e1f248471da8c88fca88d0682fa5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-ZBEW",
+    "timestamp": "2026-12-19T01:37:44.072Z",
+    "repository": "moby/buildkit",
+    "learningId": "learn-github-moby-buildkit",
+    "contentHash": "cc4b270819b4c6f15e0aee77e3b923b795ea1101b1729ed5aaae794d842894df",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

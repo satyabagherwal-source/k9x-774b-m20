@@ -4,24 +4,24 @@
 {
   "source_repository": "moby/buildkit",
   "source_url": "https://github.com/moby/buildkit",
-  "source_version": "7c4d1d28",
+  "source_version": "d437e7ed",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T21:47:10.539Z",
+  "timestamp": "2026-12-19T01:37:44.454Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-moby-buildkit",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [moby/buildkit](https://github.com/moby/buildkit) (Revision: `7c4d1d28`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T21:47:10.539Z`  
+> **Provenance**: Harvested from [moby/buildkit](https://github.com/moby/buildkit) (Revision: `d437e7ed`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T01:37:44.454Z`  
 > **Learning ID**: `learn-github-moby-buildkit`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 91%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from moby/buildkit:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/moby-buildkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/moby/buildkit](https://github.com/moby/buildkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:47:08.761Z  
+> **Harvest Timestamp**: 2026-12-19T01:37:42.871Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10493 stars
+- **Stars / Engagement**: 10494 stars
 
 ---
 
@@ -2309,11 +2309,11 @@ func isPathEscapesRootError(err error) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7571** (2026-12-18): **deps(dockerfile): bump containerd/nerdctl from 2.4.3 to 2.4.4**
+  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [containerd/nerdctl](https://redirect.github.com/containerd/nerdctl) | patch | `v2.4.3` → `v2.4.4` |  ---  ### Release Notes  <details> <summary>containerd/nerdctl</summary>  ### [`v2.4.4`](https://redirect.github.com/containerd/nerdctl/releases/tag/v2.4.4)  [Compare Source](https://redirect.github.com/containerd/nerdctl/compare/v2.4.3...v2.4.4)  #### Changes  - Cherry-picks from `main` to `release/2.4` [#&#8203;5415](https://redirect.github.com/containerd/nerdctl/pull/5415)   - `nerdctl logs`: Fix `nerdctl logs --follow` with the `json-file` logging driver occasionally dropping an entry that was being written, along with the entry after it ([#&#8203;5392](https://redirect.github.com/containerd/nerdctl/issues/5392), thanks to [@&#8203;windsornguyen](https://redirect.github.com/windsornguyen))   - `nerdctl container`: Fix `nerdctl run --snapshotter erofs --platform "linux(+erofs)/amd64"` failing on arm64 hosts with `snapshotter erofs does not support platform` ([#&#8203;5406](https://redirect.github.com/containerd/nerdctl/issues/5406))   - `nerdctl-full`: Update BuildKit (0.35.2), which fixes nine security advisories in `buildkitd` ([#&#8203;5403](https://redirect.github.com/containerd/nerdctl/issues/5403)) - `go.mod`: Update `golang.org/x/net` to v0.64.0 for [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051) ([#&#8203;5414](https://redirect.github.com/containerd/nerdctl/issues/5414))  Ful
+
 - **Issue #7565** (2026-12-17): **deps(ci): bump github/codeql-action from 4.39.6 to 4.39.7**
   *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [github/codeql-action](https://redirect.github.com/github/codeql-action) | action | patch | `v4.39.6` → `v4.39.7` |  ---  ### Release Notes  <details> <summary>github/codeql-action</summary>  ### [`v4.39.7`](https://redirect.github.com/github/codeql-action/releases/tag/v4.39.7)  [Compare Source](https://redirect.github.com/github/codeql-action/compare/v4.39.6...v4.39.7)  - This release of the CodeQL Action addresses the [GHSA-r4rr-x8p7-qv2x](https://redirect.github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x) security vulnerability, which allowed registry and external repository tokens provided to the `codeql-action/init` action to be exposed through later job steps, debug artifacts, or the Actions cache under some circumstances. Default Setup will automatically use this version of the CodeQL Action. For custom workflows, we recommend upgrading to this version of the CodeQL Action as soon as possible. See the security advisory for more information. - With this version of the CodeQL Action, debug artifacts and overlay analysis (formerly known as improved incremental analysis) are only available if CodeQL CLI 2.27.7, which addresses the corresponding [GHSA-xxjw-29hm-5vc9](https://redirect.github.com/github/codeql-cli-binaries/security/advisories/GHSA-xxjw-29hm-5vc9) advisory, or later is used. Default Setup and custom workflows which do not set the `tools` inpu
-
-- **Issue #7564** (2026-12-17): **deps(ci): bump docker/github-builder from 1.21.0 to 1.22.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [docker/github-builder](https://redirect.github.com/docker/github-builder) | workflow | minor | `v1.21.0` → `v1.22.0` |  ---  ### Release Notes  <details> <summary>docker/github-builder</summary>  ### [`v1.22.0`](https://redirect.github.com/docker/github-builder/releases/tag/v1.22.0)  [Compare Source](https://redirect.github.com/docker/github-builder/compare/v1.21.0...v1.22.0)  - registry-identities: Support JFrog OIDC registry authentication by [@&#8203;crazy-max](https://redirect.github.com/crazy-max) in [#&#8203;360](https://redirect.github.com/docker/github-builder/pull/360) - update github-builder-runtime module from 0.109.0 to 0.112.0 in [#&#8203;359](https://redirect.github.com/docker/github-builder/pull/359) [#&#8203;368](https://redirect.github.com/docker/github-builder/pull/368) - update BuildKit image to v0.35.2 in [#&#8203;363](https://redirect.github.com/docker/github-builder/pull/363) - update aws-actions/configure-aws-credentials from 6.3.1 to 6.3.2 in [#&#8203;361](https://redirect.github.com/docker/github-builder/pull/361)  **Full Changelog**: <https://github.com/docker/github-builder/compare/v1.21.0...v1.22.0>  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2330,102 +2330,51 @@ func isPathEscapesRootError(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e5e1152` (2026-12-17)
-**Commit Message**: Merge pull request #7418 from crazy-max/fix-git-bundle-option-terminator-test
+### Incident Patch 1: `d437e7ed` (2026-12-18)
+**Commit Message**: Merge pull request #7571 from renovate-bot/renovate/containerd-nerdctl-2.x
 
-source/git: avoid a shell stub in the bundle fetch argument test
+deps(dockerfile): bump containerd/nerdctl from 2.4.3 to 2.4.4
 
-**File**: `source/git/source_test.go` (modified, +6/-18)
+**File**: `Dockerfile` (modified, +1/-1)
 ```diff
-@@ -3525,31 +3525,19 @@ func TestGitCLIAdvice(t *testing.T) {
- }
- 
- func TestFetchCommitForBundleUsesOptionTerminator(t *testing.T) {
--	if runtime.GOOS == "windows" {
--		t.Skip("Depends on shell script git stub")
--	}
--
- 	t.Parallel()
- 	ctx := t.Context()
- 
--	dir := t.TempDir()
--	capture := filepath.Join(dir, "args")
--	fakeGit := filepath.Join(dir, "git")
--	require.NoError(t, os.WriteFile(fakeGit, fmt.Appendf(nil, `#!/bin/sh
--for arg do
--	printf '%%s\n' "$arg"
--done > %s
--`, strconv.Quote(capture)), 0600))
--	require.NoError(t, os.Chmod(fakeGit, 0700))
-+	var args []string
-+	git := gitutil.NewGitCLI(gitutil.WithExec(func(ctx context.Context, cmd *exec.Cmd) error {
-+		args = append([]string(nil), cmd.Args...)
-+		return nil
-+	}))
- 
- 	sharedURL := "file:///tmp/shared.git"
- 	commit := "--upload-pack=/tmp/evil.sh"
--	err := fetchCommitForBundle(ctx, gitutil.NewGitCLI(gitutil.WithGitBinary(fakeGit)), sharedURL, commit)
--	require.NoError(t, err)
--
--	buf, err := os.ReadFile(capture)
-+	err := fetchCommitForBundle(ctx, git, sharedURL, commit)
- 	require.NoError(t, err)
--	args := strings.Split(strings.TrimSpace(string(buf)), "\n")
- 
- 	fetchIdx := -1
- 	for i, arg := range args {
+@@ -28,7 +28,7 @@ ARG REGISTRY_VERSION=v2.8.3
+ # renovate: datasource=github-tags depName=containerd/stargz-snapshotter
+ ARG STARGZ_SNAPSHOTTER_VERSION=v0.19.1
+ # renovate: datasource=github-tags depName=containerd/nerdctl
+-ARG NERDCTL_VERSION=v2.4.3
++ARG NERDCTL_VERSION=v2.4.4
+ # renovate: datasource=github-tags depName=containers/dnsname
+ ARG DNSNAME_VERSION=v1.3.1
+ # renovate: datasource=github-releases depName=dragonflyoss/nydus
 ```
 
 ---
 
-### Incident Patch 2: `1125bf98` (2026-12-16)
-**Commit Message**: deps(ci): bump docker/github-builder from 1.21.0 to 1.22.0
+### Incident Patch 2: `fb4e9227` (2026-12-18)
+**Commit Message**: deps(dockerfile): bump containerd/nerdctl from 2.4.3 to 2.4.4
 
 Signed-off-by: Mend Renovate <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/buildkit.yml` (modified, +2/-2)
+**File**: `Dockerfile` (modified, +1/-1)
 ```diff
-@@ -93,7 +93,7 @@ jobs:
-           sarif_file: ${{ env.DESTDIR }}/govulncheck.out
- 
-   binaries:
--    uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
-+    uses: docker/github-builder/.github/workflows/bake.yml@d05aa2abdc70e01efba93e917b2f135d31e5151e # v1.22.0
-     permissions:
-       contents: read # same as global permission
-       id-token: write # for signing attestation(s) with GitHub OIDC Token
-@@ -208,7 +208,7 @@ jobs:
-             core.setOutput('includes', JSON.stringify(matrix));
- 
-   image:
--    uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
-+    uses: docker/github-builder/.github/workflows/bake.yml@d05aa2abdc70e01efba93e917b2f135d31e5151e # v1.22.0
-     needs:
-       - image-prepare
-       - test
-```
-
-**File**: `.github/workflows/frontend.yml` (modified, +1/-1)
-```diff
-@@ -127,7 +127,7 @@ jobs:
-             core.setOutput('includes', JSON.stringify(matrix));
- 
-   image:
--    uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
-+    uses: docker/github-builder/.github/workflows/bake.yml@d05aa2abdc70e01efba93e917b2f135d31e5151e # v1.22.0
-     needs:
-       - prepare
-       - test
+@@ -28,7 +28,7 @@ ARG REGISTRY_VERSION=v2.8.3
+ # renovate: datasource=github-tags depName=containerd/stargz-snapshotter
+ ARG STARGZ_SNAPSHOTTER_VERSION=v0.19.1
+ # renovate: datasource=github-tags depName=containerd/nerdctl
+-ARG NERDCTL_VERSION=v2.4.3
++ARG NERDCTL_VERSION=v2.4.4
+ # renovate: datasource=github-tags depName=containers/dnsname
+ ARG DNSNAME_VERSION=v1.3.1
+ # renovate: datasource=github-releases depName=dragonflyoss/nydus
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7571** (2026-12-18): deps(dockerfile): bump containerd/nerdctl from 2.4.3 to 2.4.4 (@renovate-bot)
 - **PR #7565** (2026-12-17): deps(ci): bump github/codeql-action from 4.39.6 to 4.39.7 (@renovate-bot)
 - **PR #7564** (2026-12-17): deps(ci): bump docker/github-builder from 1.21.0 to 1.22.0 (@renovate-bot)
 - **PR #7562** (closed): dockerfile: support strict .dockerignore handling (@crazy-max)
 - **PR #7560** (2026-12-16): vendor: github.com/moby/sys/sequential v0.8.0 (@thaJeztah)
 - **PR #7559** (2026-12-16): vendor: github.com/moby/sys/user v0.5.1 (security) (@thaJeztah)
-- **PR #7557** (2026-12-16): ci: run the freebsd smoke test with lima (@crazy-max)
 
 ---
 
@@ -2445,53 +2394,31 @@ Signed-off-by: Mend Renovate <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in source_test.go
+## X. Empirical Invariant Guard in Dockerfile
 
 **RULE**:
-When implementing operations in `source/git/source_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in moby/buildkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in moby/buildkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e5e1152`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d437e7ed`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `source/git/source_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	var args []string
-	git := gitutil.NewGitCLI(gitutil.WithExec(func(ctx context.Context, cmd *exec.Cmd) error {
-		args = append([]string(nil), cmd.Args...)
-		return nil
-	}))
-	err := fetchCommitForBundle(ctx, git, sharedURL, commit)
+ARG NERDCTL_VERSION=v2.4.4
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if runtime.GOOS == "windows" {
-		t.Skip("Depends on shell script git stub")
-	}
-
-	dir := t.TempDir()
-	capture := filepath.Join(dir, "args")
-	fakeGit := filepath.Join(dir, "git")
-	require.NoError(t, os.WriteFile(fakeGit, fmt.Appendf(nil, `#!/bin/sh
-for arg do
-	printf '%%s\n' "$arg"
-done > %s
-`, strconv.Quote(capture)), 0600))
-	require.NoError(t, os.Chmod(fakeGit, 0700))
-	err := fetchCommitForBundle(ctx, gitutil.NewGitCLI(gitutil.WithGitBinary(fakeGit)), sharedURL, commit)
-	require.NoError(t, err)
-
-	buf, err := os.ReadFile(capture)
-	args := strings.Split(strings.TrimSpace(string(buf)), "\n")
+ARG NERDCTL_VERSION=v2.4.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e5e1152` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d437e7ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

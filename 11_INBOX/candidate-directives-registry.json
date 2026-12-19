@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T01:25:39.505Z",
+  "last_updated": "2026-12-19T01:38:06.587Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1808,14 +1808,14 @@
       "learning_id": "learn-github-kotlin-kmp-production-sample"
     },
     {
-      "id": "CD-JWC0",
+      "id": "CD-ZRMF",
       "directive_title": "Empirical Invariant Guard in Dockerfile",
-      "source_repo": "kubearmor-kubearmor-learnings",
+      "source_repo": "moby-buildkit-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JWC0-empirical-invariant-guard-in-dockerfile.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZRMF-empirical-invariant-guard-in-dockerfile.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-18",
+      "date_staged": "2026-12-19",
       "domain_letter": "D"
     },
     {
@@ -134382,14 +134382,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-Q1ZI",
+      "id": "CD-ZSSA",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Q1ZI-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZSSA-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-18",
+      "date_staged": "2026-12-19",
       "domain_letter": "I"
     },
     {
@@ -166002,6 +166002,24 @@
       "source_repo": "siderolabs-talos",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E73430-verify-the-key-of-an-already-open-encryp.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-5C4DEC",
+      "directive_title": "Empirical Invariant Guard in Dockerfile",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "moby-buildkit",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5C4DEC-empirical-invariant-guard-in-dockerfile.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-D16B1F",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D16B1F-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-19"
     }
   ]

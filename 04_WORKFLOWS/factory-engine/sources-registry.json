@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T01:24:55.516Z",
-    "lastVerified": "2026-12-19T01:24:55.516Z",
+    "lastChecked": "2026-12-19T01:38:01.691Z",
+    "lastVerified": "2026-12-19T01:38:01.691Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -332,8 +332,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T00:43:02.517Z",
-    "lastVerified": "2026-12-19T00:43:02.517Z",
+    "lastChecked": "2026-12-19T01:38:01.681Z",
+    "lastVerified": "2026-12-19T01:38:01.681Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1702,9 +1702,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-18T18:52:19.359Z",
+    "lastChecked": "2026-12-19T01:37:41.650Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-18T18:52:19.359Z"
+    "lastVerified": "2026-12-19T01:37:41.650Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -1953,14 +1953,14 @@
     "officialUrl": "https://github.com/moby/buildkit",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T21:47:08.761Z",
-    "lastVerified": "2026-12-17T21:47:08.761Z",
+    "lastChecked": "2026-12-19T01:37:42.871Z",
+    "lastVerified": "2026-12-19T01:37:42.871Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-moby-buildkit",
-    "contentHash": "4a79a52a54241a2bd4ba79e97b8fe87fe9d54d5f860de69e917e53c78a1cb892",
+    "contentHash": "cc4b270819b4c6f15e0aee77e3b923b795ea1101b1729ed5aaae794d842894df",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2423,12 +2423,12 @@
     "officialUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T13:21:11.894Z",
-    "lastVerified": "2026-12-13T13:21:11.894Z",
+    "lastChecked": "2026-12-19T01:37:34.180Z",
+    "lastVerified": "2026-12-19T01:37:34.180Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
-    "contentHash": "bf449f296b1c376ecefc85225a36fbd1395f1134a1ee2d80757b175d8dc446bf",
+    "contentHash": "b5e7a29561bc5a4f67803b4d19a47fd8c341e1f248471da8c88fca88d0682fa5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6051,9 +6051,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2026-12-17T19:13:55.081Z",
+    "lastChecked": "2026-12-19T01:37:44.348Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2026-12-17T19:13:55.081Z"
+    "lastVerified": "2026-12-19T01:37:44.348Z"
   },
   "graykode-abtop": {
     "name": "abtop",
@@ -7068,12 +7068,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "crate-ci-typos": {
-    "name": "crate-ci/typos",
+    "name": "typos",
     "officialUrl": "https://github.com/crate-ci/typos",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T08:46:46.501Z",
-    "lastVerified": "2026-12-17T08:46:46.501Z",
+    "lastChecked": "2026-12-19T01:37:31.653Z",
+    "lastVerified": "2026-12-19T01:37:31.653Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-ci-typos",
@@ -7082,7 +7082,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "72fe4e96"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
     "name": "mudler/locate-anything.cpp-gguf",
@@ -11128,9 +11129,9 @@
   "ming1016-swiftpamphletapp": {
     "name": "SwiftPamphletApp",
     "officialUrl": "https://github.com/ming1016/SwiftPamphletApp",
-    "lastChecked": "2026-12-15T16:53:46.088Z",
+    "lastChecked": "2026-12-19T01:37:51.689Z",
     "revisionIdentifier": "0d07d106",
-    "lastVerified": "2026-12-15T16:53:46.088Z"
+    "lastVerified": "2026-12-19T01:37:51.689Z"
   },
   "aio-libs-aiohttp": {
     "name": "aio-libs/aiohttp",

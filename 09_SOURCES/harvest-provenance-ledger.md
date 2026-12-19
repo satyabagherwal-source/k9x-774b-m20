@@ -20222,3 +20222,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-19T01:24:40.867Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `5e08d894` | Multi-dimensional audit evidence | 2026-12-19T01:24:51.084Z |
 | `learn-dom-d-3ba60b5d` | `project://hf-comfy-org-direct3d-v3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-comfy-org-direct3d-v3-learnings.md` | 2026-12-19T01:25:34.948Z |
+| `learn-huggingface-comfy-org-qwen-image-2-1` | `https://huggingface.co/Comfy-Org/Qwen-Image-2.1` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-19T01:37:35.119Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `d437e7ed` | Multi-dimensional audit evidence | 2026-12-19T01:37:44.078Z |

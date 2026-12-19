@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T01:25:40.012Z",
+  "last_updated": "2026-12-19T01:38:06.909Z",
   "total_records": 4416,
   "domains": {
     "A": {
@@ -10975,8 +10975,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-research-knowledge-intelligence-comfy-org-qwen-image.md",
       "repository": "Comfy-Org/Qwen-Image-2.1",
-      "content_hash": "8229341e4f8026e1ace7021134e5ffaaca2edbea76c479d9713df313de157f25",
-      "created_at": "2026-12-13T13:21:13.392Z"
+      "content_hash": "b2a064e95c2f4b7cdb0240e632818ed687e9fbde5859fc41a43532fde92d5521",
+      "created_at": "2026-12-19T01:37:35.496Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants",
@@ -11044,8 +11044,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-comfy-o.md",
       "repository": "hf-comfy-org-qwen-image-2.1-learnings",
-      "content_hash": "dfea187b031dd4a5bf6b2971fbaf7dec6ff5150aa532056dfd45e12d8fe58b29",
-      "created_at": "2026-12-13T13:21:24.587Z"
+      "content_hash": "6752cfc40202559d0ac86e678fdad3703ef893d41082037ee983521fdf2aa91e",
+      "created_at": "2026-12-19T01:38:02.331Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants",
@@ -13807,8 +13807,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "0e490d2636e89d627ea32e56193fd7bb70ddf89f8272a4c24918165cda319995",
-      "created_at": "2026-12-18T12:26:43.023Z"
+      "content_hash": "259d8acf4e53af93d75721338cb4eb18926807ee05a250c5f3a32a624ddef452",
+      "created_at": "2026-12-19T01:38:06.909Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -15261,8 +15261,8 @@
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "repository": "moby/buildkit",
-      "content_hash": "c45a8743571b9b518e583c8fa7e11eacdb82caae3370b2110399b7025e629c50",
-      "created_at": "2026-12-17T21:47:10.831Z"
+      "content_hash": "ee736e78a059b4e805053b773f4dd63473be8abbfcaaecb2e7193bffa44b7811",
+      "created_at": "2026-12-19T01:37:44.774Z"
     },
     "DOM-D-F2B017DF": {
       "record_id": "DOM-D-F2B017DF",
@@ -15321,8 +15321,8 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-learnings-architecture-intelligence-moby-buildkit-learnings-core-i.md",
       "repository": "moby-buildkit-learnings",
-      "content_hash": "c25400a87e40874e31d3fb3222651462c1891e463e5569392aad14f5bf15bd84",
-      "created_at": "2026-12-17T21:47:18.526Z"
+      "content_hash": "c0ecd436ae039b15341bb11b26c3eb6e8cb40abd1995b182b2570f6a09b39e00",
+      "created_at": "2026-12-19T01:38:05.391Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",

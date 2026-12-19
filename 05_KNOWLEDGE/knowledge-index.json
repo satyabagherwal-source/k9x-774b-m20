@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T01:25:40.492Z",
+  "last_updated": "2026-12-19T01:38:07.193Z",
   "total_verified_learnings": 9360,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113487,9 +113487,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Qwen-Image-2.1 Core Invariants",
       "repository": "Comfy-Org/Qwen-Image-2.1",
       "source_version": "hf-comfy-org-qwen-image-2.1",
-      "content_hash": "8229341e4f8026e1ace7021134e5ffaaca2edbea76c479d9713df313de157f25",
+      "content_hash": "b2a064e95c2f4b7cdb0240e632818ed687e9fbde5859fc41a43532fde92d5521",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T13:21:13.392Z"
+      "persisted_at": "2026-12-19T01:37:35.496Z"
     },
     "candidate_directive-merge-pull-request-9878-from-97three-fix-queued-route-refresh-6793-v2": {
       "item_id": "candidate_directive-merge-pull-request-9878-from-97three-fix-queued-route-refresh-6793-v2",
@@ -113571,9 +113571,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-qwen-image-2.1-learnings Core Invariants",
       "repository": "hf-comfy-org-qwen-image-2.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfea187b031dd4a5bf6b2971fbaf7dec6ff5150aa532056dfd45e12d8fe58b29",
+      "content_hash": "6752cfc40202559d0ac86e678fdad3703ef893d41082037ee983521fdf2aa91e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T13:21:24.587Z"
+      "persisted_at": "2026-12-19T01:38:02.331Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants",
@@ -222680,9 +222680,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e490d2636e89d627ea32e56193fd7bb70ddf89f8272a4c24918165cda319995",
+      "content_hash": "259d8acf4e53af93d75721338cb4eb18926807ee05a250c5f3a32a624ddef452",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T12:26:43.023Z"
+      "persisted_at": "2026-12-19T01:38:06.909Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222692,9 +222692,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "50e2af2679847d49567c87941293d0b32b6bd22ace323f7d7975f3d252bb457c",
+      "content_hash": "05371c8872f7c80b68df44968092a4aca4f32c0564aef94bfcf04700402fdf28",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T12:26:43.310Z"
+      "persisted_at": "2026-12-19T01:38:07.193Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -229240,8 +229240,8 @@
       "slug": "moby-buildkit",
       "platform": "github",
       "source_url": "https://github.com/moby/buildkit",
-      "source_version": "7c4d1d28",
-      "content_hash": "4a79a52a54241a2bd4ba79e97b8fe87fe9d54d5f860de69e917e53c78a1cb892",
+      "source_version": "d437e7ed",
+      "content_hash": "cc4b270819b4c6f15e0aee77e3b923b795ea1101b1729ed5aaae794d842894df",
       "dossier_path": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "promoted_rules": [
@@ -229336,7 +229336,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T21:47:09.877Z",
+      "verified_at": "2026-12-19T01:37:43.695Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229378,10 +229378,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "repository": "moby/buildkit",
-      "source_version": "7c4d1d28",
-      "content_hash": "c45a8743571b9b518e583c8fa7e11eacdb82caae3370b2110399b7025e629c50",
+      "source_version": "d437e7ed",
+      "content_hash": "ee736e78a059b4e805053b773f4dd63473be8abbfcaaecb2e7193bffa44b7811",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T21:47:10.831Z"
+      "persisted_at": "2026-12-19T01:37:44.774Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit",
@@ -229390,10 +229390,10 @@
       "relative_path": "08_VERIFICATION/moby-buildkit-verification-protocol-empirical-defect-shield-for-moby-buildkit.md",
       "title": "Verification Protocol: Empirical Defect Shield for moby/buildkit",
       "repository": "moby/buildkit",
-      "source_version": "7c4d1d28",
-      "content_hash": "77bb705d9d94a57112133db33af4bc107b0262e2b985b0077903af16290145d9",
+      "source_version": "d437e7ed",
+      "content_hash": "bbf57bddfab9401770e27a9700c1008a30763bfb95db167522ddee921f1f94a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T21:47:11.187Z"
+      "persisted_at": "2026-12-19T01:37:45.069Z"
     },
     "learn-github-tailscale-tailscale": {
       "learning_id": "learn-github-tailscale-tailscale",
@@ -229931,9 +229931,9 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "repository": "moby-buildkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "c25400a87e40874e31d3fb3222651462c1891e463e5569392aad14f5bf15bd84",
+      "content_hash": "c0ecd436ae039b15341bb11b26c3eb6e8cb40abd1995b182b2570f6a09b39e00",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T21:47:18.526Z"
+      "persisted_at": "2026-12-19T01:38:05.391Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit-learnings",
@@ -229943,9 +229943,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for moby-buildkit-learnings",
       "repository": "moby-buildkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "9832c0abb93fd3c16ca1910cd9900188aa6227a378eac44eda33b9e6b3ed2932",
+      "content_hash": "21955d3ae36e0d161deb9bd4cf06d481fb6e52da1a8058ce5fae10732797e8d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T21:47:18.769Z"
+      "persisted_at": "2026-12-19T01:38:05.673Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",
@@ -305580,7 +305580,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
       "source_version": "hf-comfy-org-qwen-image-2.1",
-      "content_hash": "bf449f296b1c376ecefc85225a36fbd1395f1134a1ee2d80757b175d8dc446bf",
+      "content_hash": "b5e7a29561bc5a4f67803b4d19a47fd8c341e1f248471da8c88fca88d0682fa5",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md",
       "promoted_rules": [],
@@ -305589,7 +305589,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T13:21:12.549Z",
+      "verified_at": "2026-12-19T01:37:34.747Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306014,26 +306014,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9125,
       "title": "Empirical Invariant Guard in Dockerfile",
-      "source_url": "https://github.com/kubearmor/KubeArmor",
-      "source_version": "c5403494",
+      "source_url": "https://github.com/moby/buildkit",
+      "source_version": "d437e7ed",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T20:17:30.508Z"
+      "verified_at": "2026-12-19T01:37:43.695Z"
     },
     "candidate_directive-empirical-invariant-guard-in-dockerfile": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-dockerfile",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JWC0-empirical-invariant-guard-in-dockerfile.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZRMF-empirical-invariant-guard-in-dockerfile.md",
       "title": "Empirical Invariant Guard in Dockerfile",
-      "repository": "kubearmor-kubearmor-learnings",
+      "repository": "moby-buildkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "19e7e0168497af23596d30fdff1816d9b2dc1c404bbf8be2cab1f2e311bc8578",
+      "content_hash": "d34f3750f722c9895409f0a44157cf0387f9e154e1b6673ef357df87a0797eb7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T20:17:48.914Z"
+      "persisted_at": "2026-12-19T01:38:05.079Z"
     },
     "learn-huggingface-inclusionai-ming-image-0-1-design": {
       "learning_id": "learn-huggingface-inclusionai-ming-image-0-1-design",
@@ -480921,13 +480921,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q1ZI-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZSSA-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d57cf5f034e4803e714e13a5ad29f7ed9e877bcec8e35a8c4f175671822eb73",
+      "content_hash": "b3c1b1ec5702c6a2cc1f17b5c922e6411541a2445f144a5ee7ccbd9b6a2866f3",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T12:26:42.703Z"
+      "persisted_at": "2026-12-19T01:38:06.587Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",

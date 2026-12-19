@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T01:24:51.092Z",
-  "total_cycles_completed": 18982,
-  "total_learnings_persisted": 18982,
-  "total_rules_promoted": 16096,
+  "last_updated": "2026-12-19T01:37:44.084Z",
+  "total_cycles_completed": 18984,
+  "total_learnings_persisted": 18984,
+  "total_rules_promoted": 16097,
   "history": [
-    {
-      "timestamp": "2026-12-18T06:19:57.559Z",
-      "repository": "apple/FLiTo",
-      "learningId": "learn-huggingface-apple-flito",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T06:20:00.358Z",
-      "repository": "LumineResearch/Lumine2",
-      "learningId": "learn-huggingface-lumineresearch-lumine2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T06:20:15.374Z",
       "repository": "tursodatabase/turso",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-19T01:24:51.092Z",
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T01:37:35.133Z",
+      "repository": "Comfy-Org/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T01:37:44.084Z",
+      "repository": "moby/buildkit",
+      "learningId": "learn-github-moby-buildkit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
