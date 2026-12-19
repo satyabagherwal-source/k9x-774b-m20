@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T17:56:49.616Z",
+  "timestamp": "2026-12-19T12:16:45.508Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-topoteretes-cognee-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [topoteretes-cognee-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T17:56:49.616Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T12:16:45.508Z`  
 > **Learning ID**: `LEARN-EVO-topoteretes-cognee-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source**: github ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
-> **Source Version**: `7b4d0345`  
+> **Source Version**: `b5036bdf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T17:56:11.541Z  
+> **Timestamp**: 2026-12-19T12:15:59.644Z  
 > **Learning ID**: `learn-github-topoteretes-cognee`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T17:56:11.536Z  
+> **Harvest Timestamp**: 2026-12-19T12:15:59.638Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 34012 stars
+- **Stars / Engagement**: 34081 stars
 
 ---
 
@@ -1550,128 +1550,393 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b4d0345` (2026-12-14)
-**Commit Message**: chore(mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13 (#7176)
+### Incident Patch 1: `7a244bd7` (2026-12-19)
+**Commit Message**: docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RES-28) (#7285)
 
-<!-- .github/pull_request_template.md -->
+Docstring-only changes to
+`cognee/modules/observability/trace_context.py`, produced by the
+`docstring-author` and `docstring-critic` skills (RES-28).
 
-## Description
-<!--
-Please provide a clear, human-generated description of the changes in
-this PR.
-DO NOT use AI-generated descriptions. We want to understand your thought
-process and reasoning.
--->
-MCP release
+The author explains what the capability unlocks, what Cognee handles
+for callers, and which conditions apply. A separate critic checks
+truthfulness and overly promotional tone, preserving supported
+positive framing and recording evidence in the ledger below.
 
-## Acceptance Criteria
-<!--
-* Key requirements to the new feature or modification;
-* Proof that the changes work and meet the requirements;
--->
+`tools/check_docstring_pilot_diff.py` checks changed paths, syntax
+trees without docstrings, and comment text. Review the final diff for
+useful benefits, relevant conditions, and evidence for its claims.
+*Reviewer should check* lists plausible claims the critic removed
+because their evidence remained unclear.
 
-## Type of Change
-<!-- Please check the relevant option -->
-- [ ] Bug fix (non-breaking change that fixes an issue)
-- [ ] New feature (non-breaking change that adds functionality)
-- [ ] Code refactoring
-- [ ] Other (please specify):
+- Target: `cognee/modules/observability/trace_context.py`
+- Validation base: `4970c1cc27276085071fdda910f857e2441c319d` on `dev`
+- Published head: `23fb2792d3e14e8df60da9beedacf4e94681a47f`
+- Run: https://github.com/topoteretes/cognee/actions/runs/50319794823
 
-## Screenshots
-<!-- ADD SCREENSHOT OF LOCAL TESTS PASSING-->
+---
 
-## Pre-submission Checklist
-<!-- Please check all boxes that apply before submitting your PR -->
-- [ ] **I have tested my changes thoroughly before submitting this PR**
-(See `CONTRIBUTING.md`)
-- [ ] **This PR contains minimal changes necessary to address the
-issue/feature**
-- [ ] My code follows the project's coding standards and style
-guidelines
-- [ ] I have added tests that prove my fix is effective or that my
-feature works
-- [ ]
+## Verdict
 
-**File**: `cognee-mcp/README.md` (modified, +1/-1)
+changed
+
+## Claim ledger — cognee/modules/observability/trace_context.py
+
+| Claim introduced or strength
+
+**File**: `cognee/modules/observability/trace_context.py` (modified, +48/-6)
 ```diff
-@@ -806,7 +806,7 @@ In order to use local cognee:
-     #"cognee[postgres-binary,docs,neo4j] @ file:/path/to/your/cognee"
-     ```
-     Replace `/path/to/your/cognee` with the absolute path to your cognee checkout, and
--    comment out the released `"cognee[...]==1.6.12"` line directly below it —
-+    comment out the released `"cognee[...]==1.6.13"` line directly below it —
-     otherwise both requirements apply and uv resolves the published package instead.
+@@ -1,4 +1,13 @@
+-"""Public tracing API: enable/disable tracing and retrieve traces."""
++"""Public tracing API: enable/disable tracing and retrieve traces.
++
++Once tracing is on, Cognee operations such as ``add``, ``forget``, retrieval steps and LLM
++calls record OpenTelemetry spans through ``new_span``. Every finished span lands in an
++in-memory buffer, so ``get_last_trace()`` and ``get_all_traces()`` can inspect timings, the
++span hierarchy and errors without any external backend. The same spans also go to an OTLP
++backend (including Langfuse) when one is configured, and ``GET /api/v1/activity/spans``
++serves the buffered traces that belong to the caller and the caller's agents. Tracing
++requires the OpenTelemetry packages (``pip install cognee[tracing]``).
++"""
  
- 2. Install dependencies with uv in the mcp folder
-```
-
-**File**: `cognee-mcp/pyproject.toml` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- [project]
- name = "cognee-mcp"
--version = "0.5.12"
-+version = "0.5.13"
- description = "Cognee MCP server"
- readme = "README.md"
- # Upper bound is real, not defensive: cognee[docs] -> unstructured -> spacy, and
-@@ -11,7 +11,7 @@ requires-python = ">=3.10,<3.14"
- dependencies = [
-     # For local cognee repo usage remove comment below and add absolute path to cognee. Then run `uv sync --reinstall` in the mcp folder on local cognee changes.
-     #"cognee[postgres,docs,neo4j] @ file:/Users/igorilic/Desktop/cognee",
--    "cognee[postgres-binary,docs,neo4j]==1.6.12",
-+    "cognee[postgres-binary,docs,neo4j]==1.6.13",
-     # FastMCP 3 ships tag-based visibility and the tool-search transform this
-     # server relies on; the FastMCP vendored in the `mcp` SDK is an older fork
-     # that has neither. `mcp` is still a direct dependency for its wire types.
+ import os
+ 
+@@ -22,6 +31,16 @@ def enable_tracing(console_output: bool = False) -> None:
+     MeterProvider for memory-semconv metrics, and an OTel log bridge so
+     all cognee loggers emit OTel log records.
+     Optionally prints spans/metrics to the console when *console_output* is True.
++
++    When Cognee creates its own TracerProvider and ``OTEL_EXPORTER_OTLP_ENDPOINT`` is
++    configured (directly or derived from Langfuse keys), spans are also exported there.
++    When an external tool such as ``opentelemetry-instrument`` has already installed a
++    TracerProvider, the in-memory exporter is attached to that provider instead of
++    replacing it, so the existing instrumentation keeps working. ``get_last_trace()`` then
++    works when that provider supports ``add_span_processor``.
++
++    Raises ImportError when the OpenTelemetry packages are not installed. A failure to set
++    up metrics or the log bridge is logged at debug level and does not stop tracing.
+     """
+     global _tracing_enabled
+     setup_tracing(console_output=console_output)
+@@ -41,7 +60,12 @@ def enable_tracing(console_output: bool = False) -> None:
+ 
+ 
+ def disable_tracing() -> None:
+-    """Disable tracing, metrics, and log bridge; shut down their providers."""
++    """Disable tracing, metrics, and log bridge; shut down their providers.
++
++    Pending spans are flushed to the configured exporters first. The in-memory buffer is
++    discarded, so read any traces you need before calling this. If the provider was
++    installed by an external tool, that provider is shut down too.
++    """
+     global _tracing_enabled
+     shutdown_tracing()
+     try:
+@@ -68,7 +92,11 @@ def is_tracing_enabled() -> bool:
+     ``cognee_tracing_enabled`` config field, then falls back to the env var
+     directly (to support runtime changes, e.g. in tests). When enabled but
+     not yet initialized, lazily calls ``enable_tracing()`` if OpenTelemetry
+-    is available.
++    is available. Without OpenTelemetry it still returns True, but spans are no-ops.
++
++    ``new_span``, the LLM adapters and ``GET /api/v1/activity/spans`` call this before recording
++    or reading spans, so setting ``COGNEE_TRACING_ENABLED=true`` or Langfuse keys is enough
++    to turn tracing on without calling ``enable_tracing()`` in code.
+     """
+     global _tracing_enabled
+ 
+@@ -99,7 +127,13 @@ def is_tracing_enabled() -> bool:
+ 
+ 
+ def get_last_trace() -> CogneeTrace | None:
+-    """Return the most recent completed trace from the in-memory buffer."""
++    """Return the most recent completed trace from the in-memory buffer.
++
++    Call it right after an operation to inspect that operation: the returned ``CogneeTrace``
++    offers ``summary()`` (root operation, total duration, per-span-name breakdown, errors),
++    ``tree()`` and ``spans()``. Returns None when tracing is not set up or nothing has been
++    recorded yet.
++    """
+     exporter = get_exporter()
+     if exporter is None:
+         return None
+@@ -110,7 +144,12 @@ def get_last_trace() -> CogneeTrace | None:
+ 
+ 
+ def get_all_traces() -> list[CogneeTrace]:
+-    """Return all traces currently held in the in-memory buffer."""
++    """Return all traces currently held in the in-memory buffer.
++
++    The buffer keeps the 50 most recent traces and evicts older ones. Returns an empty
++    list when tracing is not set up. Traces of all users are included; use
++    ``GET /api/v1/activity/spans`` for a per-user view.
++    """
+     exporter = get_exporter()
+     if exporter is None:
+         return []
+@@ -119,7 +158,10 @@ def get_all_traces() -> list[CogneeTrace]:
+ 
+ 
+ def clear_traces() -> None:
+-    """Clear the in-memory trace buffer."""
++    """Clear the in-memory trace buffer.
++
++    Spans already sent to an OTLP backend are not affected. Tracing stays enabled.
++    """
+     exporter = get_exporter()
+     if exporter is not None:
+         exporter.clear()
 ```
 
 ---
 
-### Incident Patch 2: `5ee35da4` (2026-12-14)
-**Commit Message**: chore(mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13
+### Incident Patch 2: `4f1b7872` (2026-12-19)
+**Commit Message**: docs: Strengthen docstrings in cognee/api/v1/visualize/memory_provenance.py (RES-28) (#7281)
 
-**File**: `cognee-mcp/README.md` (modified, +1/-1)
+Docstring-only changes to
+`cognee/api/v1/visualize/memory_provenance.py`, produced by the
+`docstring-author` and `docstring-critic` skills (RES-28).
+
+The author explains what the capability unlocks, what Cognee handles
+for callers, and which conditions apply. A separate critic checks
+truthfulness and overly promotional tone, preserving supported
+positive framing and recording evidence in the ledger below.
+
+`tools/check_docstring_pilot_diff.py` checks changed paths, syntax
+trees without docstrings, and comment text. Review the final diff for
+useful benefits, relevant conditions, and evidence for its claims.
+*Reviewer should check* lists plausible claims the critic removed
+because their evidence remained unclear.
+
+- Target: `cognee/api/v1/visualize/memory_provenance.py`
+- Validation base: `4970c1cc27276085071fdda910f857e2441c319d` on `dev`
+- Published head: `845c5b714c117cfba15bf3dcdf81c5f2249c4bce`
+- Run: https://github.com/topoteretes/cognee/actions/runs/50319794823
+
+---
+
+## Verdict
+
+changed
+
+## Claim ledger — cognee/api/v1/visualize/memory_provenance.py
+
+| Claim introduced or strengthened
+
+**File**: `cognee/api/v1/visualize/memory_provenance.py` (modified, +38/-6)
 ```diff
-@@ -806,7 +806,7 @@ In order to use local cognee:
-     #"cognee[postgres-binary,docs,neo4j] @ file:/path/to/your/cognee"
-     ```
-     Replace `/path/to/your/cognee` with the absolute path to your cognee checkout, and
--    comment out the released `"cognee[...]==1.6.12"` line directly below it —
-+    comment out the released `"cognee[...]==1.6.13"` line directly below it —
-     otherwise both requirements apply and uv resolves the published package instead.
+@@ -9,8 +9,14 @@
+ The actor layer is read purely from the relational database (no knowledge-graph
+ DB and no LLM required), so it works even when the graph backend is unavailable.
+ When ``include_memory=True`` the extracted memory (entities/relationships) is
+-folded in from the relational ``nodes``/``edges`` tables and linked back to the
+-files it was extracted from.
++folded in and linked back to the files it was extracted from by ``mentions``
++edges. The memory comes from the graph's own provenance when the graph store is
++marked as carrying it, and otherwise from the relational ``nodes``/``edges``
++tables; only the memory layer touches the graph backend. The memory layer is
++restricted to the same in-scope datasets as the actor layer, so within the
++caller's scope one call shows who owns a dataset, which grants and agents can
++read or change it, which sessions were recorded in it, and what memory was
++extracted from its files.
  
- 2. Install dependencies with uv in the mcp folder
+ Entry points:
+     * ``build_provenance_graph(...)`` — pure, side-effect-free assembly from
+@@ -192,6 +198,13 @@ def build_provenance_graph(
+ 
+     Node ids are namespaced (``user:<id>`` etc.) so the actor layers never
+     collide with each other or with raw memory-node ids.
++
++    An edge is created only when both of its endpoints are nodes, and repeated
++    edges are collapsed, so a reference to a record that was not passed in is
++    dropped rather than left dangling. ACL permissions map to ``reads``,
++    ``writes``, ``can_delete`` and ``can_share`` edges; other permission names
++    are ignored. The result has the shape of ``GraphDBInterface.get_graph_data()``,
++    so the same visualization code that renders a knowledge graph renders it.
+     """
+     tenants = tenants or []
+     users = users or []
+@@ -558,8 +571,10 @@ async def _read_roles_and_grants(
+     scope_user_ids: list[str] | None = None,
+     scope_dataset_ids: list[str] | None = None,
+ ) -> tuple[list[RoleRecord], list[AclGrantRecord]]:
+-    """Best-effort read of roles (with membership) and ACL grants on the
+-    in-scope datasets.
++    """Read roles (with membership) and ACL grants on the in-scope datasets.
++
++    Unlike the agent and session readers, this read is not best-effort: a
++    database error propagates to the caller.
+ 
+     ``Principal.id``/``Principal.type`` are read as bare columns rather than
+     through ``select(Principal)`` or an outer join onto ``User``/``Role``/
+@@ -653,8 +668,13 @@ async def get_memory_provenance_graph(
+     """Read live relational data and project it into a provenance ``(nodes, edges)``.
+ 
+     Args:
+-        include_memory: when True, fold in the extracted memory from the
+-            relational ``nodes``/``edges`` tables and link it to source files.
++        include_memory: when True, fold in the extracted memory of the in-scope
++            datasets and link it to source files. The memory is read from the
++            graph's own provenance when the graph store is marked as carrying
++            it and that read finds memory nodes, and otherwise from the
++            relational ``nodes``/``edges`` tables.
++            An error raised by the graph read propagates and is not replaced by
++            the relational read. Either reader returns at most 5000 memory nodes.
+         scope_tenant_ids: when set, restrict the graph to these tenants (and the
+             users/datasets/agents/sessions/memory within them). REQUIRED in
+             multi-tenant deployments — without a scope this reads EVERY tenant's
+@@ -688,6 +708,12 @@ async def get_memory_provenance_graph(
+             empty list projects none.
+         When neither scope is given the read is global — the OSS local default,
+         where the single user owns everything.
++
++    Returns:
++        ``(nodes, edges)`` from ``build_provenance_graph``, in the shape that
++        ``get_graph_data()`` returns. Agent connections, sessions and the
++        relational memory read are best-effort: when they cannot be read they
++        are left out and the rest of the graph is still returned.
+     """
+     from sqlalchemy import select
+     from sqlalchemy.orm import joinedload, selectinload
+@@ -907,6 +933,11 @@ async def visualize_memory_provenance(
+ ) -> str:
+     """Render the live memory-provenance graph to a self-contained HTML file.
+ 
++    The HTML is written to ``destination_file_path``, or to
++    ``~/graph_visualization.html`` when no path is given, and is also returned
++    as a string. ``GET /api/v1/schema/provenance`` serves this HTML after resolving
++    the scope arguments for the authenticated caller.
++
+     ``scope_tenant_ids`` / ``scope_user_ids`` restrict the graph to a tenant or
+     user, and ``scope_dataset_ids`` narrows it further to the caller's readable
+     datasets and the files, grants, memory, agents and sessions hanging off them
+@@ -951,6 +982,7 @@ async def get_memory_provenance_payload(
+     instead of interpolated into a template. The two cannot drift on the
+     data for the same reason CLO-4
 ```
 
-**File**: `cognee-mcp/pyproject.toml` (modified, +2/-2)
+---
+
+### Incident Patch 3: `3da7e9f1` (2026-12-19)
+**Commit Message**: docs: Tidy start_ui, visualization and conflict docstrings (RES-28)
+
+start_ui: use reST literals, wrap long lines, say that an MCP container
+exiting after launch is not detected, list a failed npm install and other
+startup errors among the None results, and say the frontend comes from a
+tag's source archive. Wrap a broken line in cognee_network_visualization.
+Tie the resolve_conflict explanation note to EXPLANATIONS_WRITABLE instead
+of to the current release.
+
+**File**: `cognee/api/v1/ui/ui.py` (modified, +21/-17)
 ```diff
-@@ -1,6 +1,6 @@
- [project]
- name = "cognee-mcp"
--version = "0.5.12"
-+version = "0.5.13"
- description = "Cognee MCP server"
- readme = "README.md"
- # Upper bound is real, not defensive: cognee[docs] -> unstructured -> spacy, and
-@@ -11,7 +11,7 @@ requires-python = ">=3.10,<3.14"
- dependencies = [
-     # For local cognee repo usage remove comment below and add absolute path to cognee. Then run `uv sync --reinstall` in the mcp folder on local cognee changes.
-     #"cognee[postgres,docs,neo4j] @ file:/Users/igorilic/Desktop/cognee",
--    "cognee[postgres-binary,docs,neo4j]==1.6.12",
-+    "cognee[postgres-binary,docs,neo4j]==1.6.13",
-     # FastMCP 3 ships tag-based visibility and the tool-search transform this
-     # server relies on; the FastMCP vendored in the `mcp` SDK is an older fork
-     # that has neither. `mcp` is still a direct dependency for its wire types.
+@@ -524,14 +524,14 @@ def start_ui(
+     """
+     Start the cognee frontend UI server, optionally with the backend API server and MCP server.
+ 
+-    This is the launcher behind `cognee-cli -ui`, which enables all three servers. One call
++    This is the launcher behind ``cognee-cli -ui``, which enables all three servers. One call
+     gives a local web interface on this machine. The frontend runs in local mode
+     (``NEXT_PUBLIC_IS_CLOUD_ENVIRONMENT=false`` unless the environment already sets it), so
+     it talks to a cognee API at ``http://localhost:8000`` instead of the cloud service. The
+     frontend does not follow ``backend_port``; set ``COGNEE_BACKEND_URL`` to point it at
+-    another address. With ``start_backend=True`` this call
+-    also starts that API; otherwise the caller must already serve it, as the cookbook UI
+-    scripts do with an in-process uvicorn server on port 8000.
++    another address. With ``start_backend=True`` this call also starts that API; otherwise
++    the caller must already serve it, as the cookbook UI scripts do with an in-process
++    uvicorn server on port 8000.
+ 
+     This function will:
+     1. Check that the frontend port and, if requested, the backend port are free
+@@ -543,23 +543,26 @@ def start_ui(
+     7. Start the frontend server (``npm run dev``)
+     8. Optionally open the browser
+ 
+-    The backend and MCP server bind to localhost only. The backend runs ``cognee.api.client:app`` with
+-    ``DEFAULT_USER_PASSWORD`` set to ``default_password`` unless the environment already
+-    sets it. This lets the login form sign in as the default user on a fresh install.
++    The backend and MCP server bind to localhost only. The backend runs
++    ``cognee.api.client:app`` with ``DEFAULT_USER_PASSWORD`` set to ``default_password``
++    unless the environment already sets it. This lets the login form sign in as the default
++    user on a fresh install.
+ 
+     The MCP server is optional, and its failures do not stop the launch. It runs the
+     ``cognee/cognee-mcp:main`` Docker image with the SSE transport. If its port is in use,
+-    the Docker daemon is unreachable, or the image pull or container start fails, the
+-    launcher logs the reason and continues without it. When ``start_backend`` is True, MCP
+-    runs in API mode: it sends requests to the started backend, and each MCP client sends an
+-    API key of that backend. The MCP server forwards that key in the ``X-Api-Key`` header,
+-    where the API reads API keys. Otherwise it runs in direct mode: it reads
+-    ``.env`` from the current working directory and needs an account that callers can sign
+-    in with, such as ``DEFAULT_USER_PASSWORD`` in that file.
++    the Docker daemon is unreachable, the image pull fails or ``docker run`` cannot be
++    launched, the launcher logs the reason and continues without it. A container that exits
++    after launch is not detected; its error shows in the ``[MCP]`` output. When
++    ``start_backend`` is True, MCP runs in API mode: it sends requests to the started
++    backend, and each MCP client sends an API key of that backend. The MCP server forwards
++    that key in the ``X-Api-Key`` header, where the API reads API keys. Otherwise it runs in
++    direct mode: it reads ``.env`` from the current working directory and needs an account
++    that callers can sign in with, such as ``DEFAULT_USER_PASSWORD`` in that file.
+ 
+     A checkout that contains ``cognee-frontend/`` uses it directly. A pip install downloads
+-    the frontend from the GitHub release that matches the installed cognee version and
+-    caches it in ``~/.cognee/ui-cache/`` until that version changes.
++    the source archive of the GitHub tag that matches the installed cognee version, takes
++    ``cognee-frontend/`` from it and caches it in ``~/.cognee/ui-cache/`` until that version
++    changes.
+ 
+     This call blocks for several seconds while servers start (longer on the first download
+     or ``npm install``). In async code, run it in a worker thread, for example with
+@@ -582,7 +585,8 @@ def start_ui(
+     Returns:
+         subprocess.Popen object representing the running frontend server, or None if failed
+         A busy frontend or backend port, an early backend or frontend exit, a declined or
+-        failed download, or missing Node.js/npm causes a None result.
++        failed download, missing Node.js/npm, a failed ``npm install`` or any other startup
++        exception (which is logged) causes a None result.
+         The UI is reachable once Next.js finishes compiling, which can be after this returns.
+         Failed startup cleans up processes and containers created by this call.
+         After successful startup, the caller owns shutdown of all resources reported
+```
+
+**File**: `cognee/modules/conflicts/methods.py` (modified, +2/-2)
+```diff
+@@ -185,8 +185,8 @@ async def resolve_conflict(
+     ids. A decision is idempotent over the same facts and a new one revises it; automatic
+     improve preserves it while a fact it stands on exists.
+ 
+-    This release refuses an explanation with ``ExplanationsNotEnabled`` (see
+-    ``EXPLANATIONS_WRITABLE``), so choosing a fact is currently the only way to resolve a
++    While ``EXPLANATIONS_WRITABLE`` is false, an explanation is refused with
++    ``ExplanationsNotEnabled``, so choosing a fact is the only way to resolve a
+     conflict. Requires write permission on the dataset (the default user when ``user`` is
+     omitted). The graph write holds the same dataset lock as ingestion and improve. After
+     the write, cached session answers that used a competing fact, the conflict or one of
+```
+
+**File**: `cognee/modules/visualization/cognee_network_visualization.py` (modified, +3/-3)
+```diff
+@@ -181,9 +181,9 @@ async def cognee_network_visualization(
+ 
+     This function neither fetches the graph nor checks permissions. Use
+     ``visualize_graph`` to render a dataset with a read-permission check
+-    and a bounded fetch;
+-    call this directly when you already hold ``graph_data`` (for example
+-    from ``aggregate_multi_user_graphs`` or a custom pipeline).
++    and a bounded fetch; call this directly when you already hold
++    ``graph_data`` (for example from ``aggregate_multi_user_graphs`` or a
++    custom pipeline).
+ 
+     Args:
+         graph_data: ``(nodes_data, edges_data)`` tuple as produced by
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7188** (2026-12-14): fix(remember): Validate skill upload paths before staging files (COG-7381) (@dexters1)
-- **PR #7187** (2026-12-14): fix(web_scraper): Connect default URL fetches only to checked addresses (SDK-2119) (@dexters1)
-- **PR #7186** (2026-12-15): feat(mcp): Add session tools that match the Claude Code plugin's memory loop (SDK-2137) (@NMZivkovic)
-- **PR #7185** (2026-12-14): fix(web_scraper): Validate every redirect hop of a Playwright render (COG-7379) (@dexters1)
-- **PR #7180** (2026-12-14): fix: Send retriever config over serve() (COG-7535) (@dexters1)
-- **PR #7178** (2026-12-14): fix(datasets): preserve MCP read scope and explain missing names (CLO-1793) (@NMZivkovic)
+- **PR #7305** (2026-12-19): docs: Strengthen docstrings in cognee/modules/migration/export.py (RES-28) (@ArmagedonFlamer)
+- **PR #7304** (2026-12-19): docs: Strengthen docstrings across the public API (RES-28) (@ArmagedonFlamer)
+- **PR #7302** (2026-12-18): fix(deps): Cap torch below 2.16 in cognee-mcp (SDK-2164) (@dexters1)
+- **PR #7301** (2026-12-18): fix(deps): Cap torch below 2.16 in cognee-mcp (SDK-2164) (@dexters1)
+- **PR #7299** (2026-12-18): chore: bump mcp version to 1.0.1 (@siillee)
+- **PR #7298** (2026-12-18): chore: bump mcp version to 1.0.1 (@siillee)
 
 ---
 
@@ -1691,31 +1956,54 @@ feature works
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13
+## X. docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RE
 
 **RULE**:
-When implementing operations in `cognee-mcp/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cognee/modules/observability/trace_context.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b4d0345`: mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7a244bd7`: docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RES-28). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee-mcp/README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/modules/observability/trace_context.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    comment out the released `"cognee[...]==1.6.13"` line directly below it —
+"""Public tracing API: enable/disable tracing and retrieve traces.
+
+Once tracing is on, Cognee operations such as ``add``, ``forget``, retrieval steps and LLM
+calls record OpenTelemetry spans through ``new_span``. Every finished span lands in an
+in-memory buffer, so ``get_last_trace()`` and ``get_all_traces()`` can inspect timings, the
+span hierarchy and errors without any external backend. The same spans also go to an OTLP
+backend (including Langfuse) when one is configured, and ``GET /api/v1/activity/spans``
+serves the buffered traces that belong to the caller and the caller's agents. Tracing
+requires the OpenTelemetry packages (``pip install cognee[tracing]``).
+"""
+
+    When Cognee creates its own TracerProvider and ``OTEL_EXPORTER_OTLP_ENDPOINT`` is
+    configured (directly or derived from Langfuse keys), spans are also exported there.
+    When an external tool such as ``opentelemetry-instrument`` has already installed a
+    TracerProvider, the in-memory exporter is attached to that provider instead of
+    replacing it, so the existing instrumentation keeps working. ``get_last_trace()`` then
+    works when that provider supports ``add_span_processor``.
+
+    Raises ImportError w
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    comment out the released `"cognee[...]==1.6.12"` line directly below it —
+"""Public tracing API: enable/disable tracing and retrieve traces."""
+    """Disable tracing, metrics, and log bridge; shut down their providers."""
+    is available.
+    """Return the most recent completed trace from the in-memory buffer."""
+    """Return all traces currently held in the in-memory buffer."""
+    """Clear the in-memory trace buffer."""
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b4d0345` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7a244bd7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

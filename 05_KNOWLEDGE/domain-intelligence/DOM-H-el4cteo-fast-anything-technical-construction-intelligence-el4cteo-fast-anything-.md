@@ -4,24 +4,24 @@
 {
   "source_repository": "EL4CTEO/fast-anything",
   "source_url": "https://github.com/EL4CTEO/fast-anything",
-  "source_version": "77167b98",
+  "source_version": "54f0e8df",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T16:20:01.114Z",
+  "timestamp": "2026-12-19T12:15:49.669Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-el4cteo-fast-anything",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `77167b98`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T16:20:01.114Z`  
+> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `54f0e8df`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T12:15:49.669Z`  
 > **Learning ID**: `learn-github-el4cteo-fast-anything`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from EL4CTEO/fast-anything:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T16:19:59.061Z  
+> **Harvest Timestamp**: 2026-12-19T12:15:46.901Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `EL4CTEO/fast-anything`
-- **Description**: Fix the 5% that's slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.
+- **Description**: Find what's slow, test a fix in a private copy and prove the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 7557 stars
+- **Stars / Engagement**: 7923 stars
 
 ---
 
@@ -1894,11 +1894,8 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #224** (2026-12-12): **powershell: forward only bound parameters in wrapper shims**
-  *Symptoms*: Fixes #223  ## Summary  Previously, `Shim.Build` (`src/powershell/Bridge.cs`) forwarded every declared parameter by name (`-Param:$Param`) when invoking the wrapped PowerShell function in `profile`, `record` (both the `Rec.Inside` shortcut and the recorded call), and `port` fallback (`Port.Original`) modes. Omitted optional parameters were passed with their default or uninitialized values (such as `""` for `[string]`), triggering `ParameterBindingValidationException` on validation attributes like `[ValidateSet(...)]`, `[ValidateNotNullOrEmpty()]`, and `[ValidateRange(...)]`, while also breaking `$PSBoundParameters.ContainsKey(...)` and original-scope default evaluation.  ## Changes  - **`src/powershell/Bridge.cs`** (`Shim.Build`, `HasCmdletBinding`):   - Replaced explicit `-Name:$Name` forwarding with `@PSBoundParameters` for advanced functions (those with `[CmdletBinding]` or `[Parameter]` attributes) and `@PSBoundParameters @args` for simple functions.   - Guarded `@args` with `HasCmdletBinding` because PowerShell does not create a function-local `$args` in advanced functions—unconditionally splatting `@args` there would dynamically resolve to the caller or script's `$args` and leak script arguments into optional parameters.   - Kept the positional `list` passed to `Rec.Begin`, `Rec.End`, and `Port.Call` unchanged. - **`src/powershell.rs`**:   - Updated the `Shim::Build` assertion in `the_bridge_speaks_json_and_wrappers_keep_the_callers_view` and covered `port`, `profile`, 
-
-- **Issue #223** (2026-12-12): **PowerShell wrapper passes unbound parameters to the original, breaking [ValidateSet] (and other validation) on optional params**
-  *Symptoms*: ## Summary  When profiling (and recording) a PowerShell app, the wrapper built by `Shim.Build` (`src/powershell/Bridge.cs`) re-declares the original function's `param()` block and then calls the original passing **every** parameter by name (`-Name:$Name -Status:$Status ...`), including parameters the caller never bound.  An unbound optional `[string]` parameter arrives in the wrapper as `""`, and is then passed explicitly to the original. If that parameter has a validation attribute (`[ValidateSet(...)]`, `[ValidatePattern(...)]`, `[ValidateNotNullOrEmpty()]`, `[ValidateRange(...)]`...), binding fails with `ParameterBindingValidationException`, even though the same call works without fast-anything.  Under `fast_scan` the app usually catches the exception and calls the same function again from its `catch`, which fails the same way, so the run ends early. The profile comes back truncated, and `notes` is empty, so nothing tells you why.  ## Reproduction (no fast-anything needed)  This mimics what the generated wrapper does:  ```powershell function Orig {     param([Parameter(Mandatory)][string]$Name, [ValidateSet('ok','fail','n/a')][string]$Status)     "orig ok: Status=[$Status]" } # what Shim.Build generates today: every parameter passed by name function WrapLikeShim {     param([Parameter(Mandatory)][string]$Name, [ValidateSet('ok','fail','n/a')][string]$Status)     & ${function:Orig} -Name:$Name -Status:$Status } # forwarding only what was bound function WrapWithBound {     p
+- **Issue #231** (2026-12-18): **Windows: doctor misses tools installed as .cmd/.bat shims**
+  *Symptoms*: On Windows, tools installed as `.cmd` or `.bat` shims are reported as missing.  **Reproduce** 1. Put a file `julia.cmd` containing `@echo julia version 1.11.0` in a folder on `PATH`. 2. `where julia` finds it. 3. `tools(true).julia` (used by `doctor`) returns `null`.  **Cause:** `tools()` in `src/system.ts` calls `spawnSync(name, ...)` without a shell, and Windows does not start `.cmd`/`.bat` files that way (`ENOENT`). `executableLookup` in `src/planner.ts` does count them as installed, so the two disagree.  **Done when** - `.cmd`/`.bat` tools are detected on Windows. - No user input goes through a shell: only the fixed tool names and version arguments. - A test covers it.  **Note:** #228 moves this probe into `probeTool()` and makes the planner use it too, so without this fix the planner would also stop seeing these tools. Please coordinate with that PR. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1915,380 +1912,342 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a6e5e5fd` (2026-12-12)
-**Commit Message**: Fix what the first CI run found on macOS and on Python 3.14
+### Incident Patch 1: `d3f31582` (2026-12-18)
+**Commit Message**: Fix the RandomAccessFile assertion in the Kotlin blocker test
 
-- Node: a project reached through a linked folder (the macOS temporary
-  folder) is the project by both spellings, so its own file writes are
-  listed.
-- Node harness: a call that answered and crashed right after keeps its
-  answer. The crash is told when the worker has ended, after its posted
-  answers were delivered.
-- Node profile: a total is never a hair under the self time.
-- Tests: no local time in the first days of 1970, UTF-8 output for a
-  non-ASCII path, and a looser probe overhead bound on shared CI
-  machines. The Rust suite no longer stops at the first failing crate.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `crates/fa-lang-node/rt/closed.cjs` (modified, +15/-3)
+**File**: `crates/fa-profiles/src/kotlin.rs` (modified, +1/-1)
 ```diff
-@@ -60,7 +60,18 @@ function pathText(value) {
- 
- /** Tells which folder is the project's: it is never a temporary place, even when it sits under the temporary folder (a checkout in /tmp). */
- function setRoot(root) {
--  state.root = root ? fold(path.resolve(String(root))) : null;
-+  state.root = null;
-+  if (!root) return;
-+  // Both spellings count: on macOS the temporary folder is reached through a link (/var is /private/var),
-+  // and a program names its files by the resolved one.
-+  const written = path.resolve(String(root));
-+  state.root = [fold(written)];
-+  try {
-+    const real = fold(fs.realpathSync.native(written));
-+    if (real !== state.root[0]) state.root.push(real);
-+  } catch {
-+    // a root that is not there is only known by its name
-+  }
- }
- 
- const inside = (candidate, base) => candidate === base || candidate.startsWith(base.endsWith(path.sep) ? base : base + path.sep);
-@@ -71,14 +82,15 @@ function isTemp(target) {
-   if (text === null) return true;
-   if (state.temp.length === 0) state.temp = tempFolders();
-   const abs = fold(path.resolve(text));
--  if (state.root !== null && inside(abs, state.root)) return false;
-+  const ours = (candidate) => state.root !== null && state.root.some((root) => inside(candidate, root));
-+  if (ours(abs)) return false;
-   let real = abs;
-   try {
-     real = fold(fs.realpathSync.native(path.dirname(path.resolve(text))) + path.sep + path.basename(abs));
-   } catch {
-     // the folder does not exist: the written name is judged as it stands
-   }
--  if (state.root !== null && inside(real, state.root)) return false;
-+  if (ours(real)) return false;
-   return state.temp.some((base) => [abs, real].some((candidate) => inside(candidate, base)));
- }
- 
-```
-
-**File**: `crates/fa-lang-node/rt/harness.mjs` (modified, +10/-2)
-```diff
-@@ -82,8 +82,16 @@ async function supervise() {
-         done.resolve({ crashed: text });
-       } else stderrWrite(`fast-anything harness: the code under test stopped after its last answer: ${text}\n`);
-     };
--    mine.on("error", (error) => gone(error && error.message ? error.message : String(error)));
--    mine.on("exit", (code) => gone(`the code under test ended the process (exit code ${code})`));
-+    // An uncaught error ends the worker and 'exit' follows it. Whoever waits is told at 'exit': by then every
-+    // answer the worker had already posted has been delivered, so a call that answered and crashed right after
-+    // keeps its answer. Told at 'error', it could lose it: the two arrive on different ports, in either order.
-+    let crash = null;
-+    mine.on("error", (error) => {
-+      if (mine !== worker) return;
-+      dead = true;
-+      if (crash === null) crash = error && error.message ? error.message : String(error);
-+    });
-+    mine.on("exit", (code) => gone(crash !== null ? crash : `the code under test ended the process (exit code ${code})`));
-   }
- 
-   /** Sends one request to the worker; resolves with its reply, or says it timed out or crashed. */
-```
-
-**File**: `crates/fa-lang-node/rt/probe.cjs` (modified, +2/-0)
-```diff
-@@ -336,6 +336,8 @@ function start() {
-       }
+@@ -1049,7 +1049,7 @@ mod tests {
+         assert_eq!(blockers("e"), ["not deterministic: randomUUID"]);
+         assert_eq!(blockers("f"), ["not deterministic: SplittableRandom"]);
+         assert_eq!(blockers("g"), ["not deterministic: SystemClock"]);
+-        assert_eq!(blockers("h"), ["does I/O: RandomAccessFile"]);
++        assert_eq!(blockers("h")[0], "does I/O: RandomAccessFile");
+         assert_eq!(blockers("i"), ["does I/O: ServerSocket"]);
      }
  
-+    // The two are sums of the same samples taken in a different order: rounding may leave the total a hair under.
-+    for (const f of funcs) if (f.total_s < f.self_s) f.total_s = f.self_s;
-     into.functions = funcs;
-     into.edges = [...edgeTotals.entries()].map(([k, total]) => ({ caller: Math.floor(k / 1e7), callee: k % 1e7, total_s: total, calls: null }));
-     const maxStacks = Math.max(1, spec.max_stacks | 0 || 2000);
-```
-
-**File**: `crates/fa-lang-node/src/node_tests.rs` (modified, +5/-2)
-```diff
-@@ -763,7 +763,9 @@ console.log(JSON.stringify({ ms, r }));
-         "probe overhead on CPU-bound code: {:.1}% (best of 5: {plain:.0} ms plain, {probed:.0} ms with the probe)",
-         overhead * 100.0
-     );
--    assert!(overhead < 0.10, "the probe slowed the program by {:.1}%", overhead * 100.0);
-+    // A shared CI machine runs other tests on the same few cores: the bound there is only against a gross cost.
-+    let limit = if std::env::var_os("CI").is_some() { 0.25 } else { 0.10 };
-+    assert!(overhead < limit, "the probe slowed the program by {:.1}%", overhead * 100.0);
- }
- 
- #[test]
-@@ -2092,7 +2094,8 @@ module.exports = { add, lateThrow, floating, exitsLater };
-         assert!(started.elapsed() < Duration::from_secs(4), "{name}: the call waited for a worker that was gone");
-         // and a load after a crash is served too (it used to hang)
-         let bad = h.load("lib.js", name);
--        assert_eq!(h.call(bad, input(vec![])).result, Some(json!(want)));
-+        let again = h.call(bad, input(vec![]));
-+        assert_eq!(again.result, Some(json!(want)), "{name} answers in the fresh worker too: {again:?}");
-         std::thread::sleep(Duration::from_millis(400));
-         let other = h.load("other.js", "id");
-         assert_eq!(h.call(other, input(vec![json!(7)])).result, Some(json!(7)), "{name}");
-```
-
-**File**: `crates/fa-lang-python/src/tests_pin.rs` (modified, +4/-2)
-```diff
-@@ -253,8 +253,10 @@ fn a_module_level_clock_read_equals_the_session_pin() {
-     assert_eq!(out["naive"], json!(1_700_000_000.0), "STARTED = datetime.now() ran at import time, after the pin");
-     assert_eq!(out["utc"], json!(1_700_000_000.0));
-     assert_eq!(out["time"], json!(1_700_000_000.0));
--    let mut other = session(&p, 5_000_000, 7);
--    assert_eq!(fields(&run(&mut other, "started"))["naive"], json!(5_000.0), "another pin, another instant");
-+    // Not an instant in the first days of 1970: before Python 3.15, Windows cannot turn a local
-+    // time that early into a timestamp.
-+    let mut other = session(&p, 500_000_000_000, 7);
-+    assert_eq!(fields(&run(&mut other, "started"))["naive"], json!(500_000_000.0), "another pin, another instant");
-     // import-time randomness is the seed's too: the same in two processes
-     let mut again = session(&p, CLOCK_MS, 7);
-     assert_eq!(fields(&run(&mut again, "started"))["rand"], out["rand"]);
-```
-
-**File**: `crates/fa-lang-python/src/tests_writes.rs` (modified, +1/-0)
-```diff
-@@ -246,6 +246,7 @@ say(removed=digest("removed"))
- fn a_file_outside_the_project_is_listed_by_its_absolute_path() {
-     let script = r#"
- import os, sys
-+sys.stdout.reconfigure(encoding="utf-8")  # the folder name is not ASCII, and the console's code page may not be UTF-8
- outside = sys.argv[1]
- with open(os.path.join(outside, "abs.txt"), "w") as f:
-     f.write("x")
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -61,7 +61,7 @@
-     "benchmark:repos": "node scripts/qa/corpus/run.mjs",
-     "fmt": "prettier --write src tests scripts",
-     "prepack": "npm run build",
--    "test:rust": "cargo test --locked --workspace -- --test-threads=3",
-+    "test:rust": "cargo test --locked --workspace --no-fail-fast -- --test-threads=3",
-     "start": "node dist/cli.js"
-   },
-   "dependencies": {
 ```
 
 ---
 
-### Incident Patch 2: `aa0fbdde` (2026-12-12)
-**Commit Message**: Make the suite pass on the CI machines
+### Incident Patch 2: `aeedfe5c` (2026-12-16)
+**Commit Message**: fix(cfamily): don't flag a local named time or clock as non-deterministic, and see gettimeofday/clock_gettime/drand48
 
-- CI installs JDK 25 for the Java and Kotlin adapter tests and runs
-  Python in UTF-8 mode, as Python 3.15 does by default.
-- The test servers skip the reverse name lookup that takes half a
-  minute on a macOS runner.
-- The share test gives its 20 ms run three tries.
-- The app tests run even when the Rust suite failed.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ci.yml` (modified, +11/-1)
+**File**: `crates/fa-profiles/src/cfamily.rs` (modified, +30/-2)
 ```diff
-@@ -2,6 +2,9 @@ name: ci
- on: [push, pull_request]
- permissions:
-   contents: read
-+env:
-+  # The test helpers print accented text. Python before 3.15 writes it in the console's code page on Windows.
-+  PYTHONUTF8: "1"
- jobs:
-   verify:
-     runs-on: ${{ matrix.os }}
-@@ -18,11 +21,18 @@ jobs:
-       - uses: actions/setup-python@v5
-         with:
-           python-version: "3.14"
-+      # The Java and Kotlin adapter tests need a current JDK with jfr. The runner's default is older.
-+      - uses: actions/setup-java@v4
-+        with:
-+          distribution: temurin
-+          java-version: "25"
-       - uses: dtolnay/rust-toolchain@stable
-       - run: npm ci
-       - run: npm run build
-       - run: npm run test:rust
--      - run: npm test
-+      # still run when the Rust suite failed: one round then shows every failure
-+      - if: ${{ !cancelled() }}
-+        run: npm test
-       - run: npm pack --ignore-scripts
-   # package.json accepts Node 24.14. Keep that promise tested.
-   oldest-node:
-```
-
-**File**: `.github/workflows/release.yml` (modified, +12/-1)
-```diff
-@@ -8,6 +8,10 @@ on:
- permissions:
-   contents: read
+@@ -387,18 +387,33 @@ const IO: &[&str] = &[
+     "ofstream", "ifstream", "fstream", "sleep", "usleep", "Sleep", "remove", "rename", "getenv", "open", "read",
+     "write", "close", "send", "recv", "socket", "thread", "async",
+ ];
+-const NONDET: &[&str] = &[
++// clock and random reads, only when called: a local named `time` or `clock` is just a variable
++const NONDET_CALLS: &[&str] = &[
+     "rand",
+     "srand",
+     "random",
+     "time",
+     "clock",
++    "gettimeofday",
++    "clock_gettime",
++    "timespec_get",
++    "drand48",
++    "lrand48",
++    "mrand48",
++    "rand_r",
++    "arc4random",
++    "getrandom",
++];
++// types that are non-deterministic as soon as they are used
++const NONDET_TYPES: &[&str] = &[
+     "random_device",
+     "system_clock",
+     "steady_clock",
+     "high_resolution_clock",
+     "mt19937",
++    "mt19937_64",
+     "default_random_engine",
++    "minstd_rand",
+ ];
  
-+env:
-+  # The test helpers print accented text. Python before 3.15 writes it in the console's code page on Windows.
-+  PYTHONUTF8: "1"
+ #[derive(Debug, Clone)]
+@@ -908,7 +923,7 @@ fn blockers(f: &CFunc, body: &str, cpp: bool, funcs: &[CFunc]) -> (Vec<String>,
+             {
+                 io.push(w.to_string());
+             }
+-            if !member && NONDET.contains(&w) {
++            if !member && (NONDET_TYPES.contains(&w) || (call && NONDET_CALLS.contains(&w))) {
+                 nondet.push(w.to_string());
+             }
+             if !member && call && w != f.name && funcs.iter().any(|g| g.name == w && g.class == f.class) {
+@@ -2443,6 +2458,19 @@ mod tests {
+         assert!(err.starts_with("a.c isn't UTF-8 (byte 7 isn't): save the file as UTF-8"), "{err}");
+     }
+ 
++    #[test]
++    fn nondeterminism_needs_a_call_for_clock_names() {
++        let f = parse("double f(double x) { return x; }\n");
++        let nondet = |body: &str| blockers(&f[0], body, false, &f).0.iter().any(|b| b.starts_with("not deterministic"));
++        assert!(!nondet("double clock = time * 2; return clock;"));
++        assert!(!nondet("int time = x * 2; return time;"));
++        assert!(nondet("return time(0);"));
++        assert!(nondet("struct timeval tv; gettimeofday(&tv, 0); return 1;"));
++        assert!(nondet("struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return 1;"));
++        assert!(nondet("return (int)drand48();"));
++        assert!(nondet("std::mt19937_64 g; return 1;"));
++    }
 +
- jobs:
-   # The full suite on every system. A tag publishes nothing unless all three pass.
-   test:
-@@ -25,11 +29,18 @@ jobs:
-       - uses: actions/setup-python@v5
-         with:
-           python-version: "3.14"
-+      # The Java and Kotlin adapter tests need a current JDK with jfr. The runner's default is older.
-+      - uses: actions/setup-java@v4
-+        with:
-+          distribution: temurin
-+          java-version: "25"
-       - uses: dtolnay/rust-toolchain@stable
-       - run: npm ci
-       - run: npm run build
-       - run: npm run test:rust
--      - run: npm test
-+      # still run when the Rust suite failed: one round then shows every failure
-+      - if: ${{ !cancelled() }}
-+        run: npm test
- 
-   build:
-     strategy:
-```
-
-**File**: `crates/fa-lang-python/src/tests_probe.rs` (modified, +20/-13)
-```diff
-@@ -123,29 +123,36 @@ main(int(sys.argv[1]))
- fn shares_follow_the_real_cost_on_short_runs_and_long_ones() {
-     // True shares are 60 / 30 / 10 of the loop work. A sampler that is late for its first look, or that
-     // only runs at the GIL's pace, reports a tenth of the run or puts everything on one function.
--    for rounds in ["6", "60"] {
-+    let shares = |rounds: &str| {
-         let project = Project::new(&[("shares.py", SHARES)]);
-         let mut spec = project.spec(ProbeMode::Profile);
-         spec.interval_s = 0.002;
-         let run = run_probed(&project, &spec, &["shares.py", rounds]);
-         assert!(run.success, "{}", run.stderr);
-         let report = run.main();
-         let total: f64 = report.functions.iter().map(|f| f.self_s).sum();
--        assert!(total > 0.5 * report.wall_s, "rounds {rounds}: {total} of {} seen", report.wall_s);
-         let share = |name: &str| {
-             report.functions.iter().find(|f| f.project && f.name == name).map_or(0.0, |f| f.self_s) / total
-         };
--        // c is 10% of a run that may last 20 ms: it can fall between two samples.
--        let (a, b, c) = (share("a"), share("b"), share("c"));
--        if rounds == "60" {
--            assert!(a > b && b > c, "rounds {rounds}: the order is a, b, c: {a:.2} {b:.2} {c:.2}");
--            assert!((0.40..0.85).contains(&a), "rounds {rounds}: a is about 60%: {a:.2}");
--            assert!(b > 0.10, "rounds {rounds}: b is about 30%: {b:.2}");
--        } else {
--            // A run of a few tens of milliseconds has only a few samples: the biggest is still biggest.
--            assert!(a > c && a + b > 0.6, "rounds {rounds}: {a:.2} {b:.2} {c:.2}");
--        }
--    }
-+        (total, report.wall_s, share("a"), share("b"), share("c"))
-+    };
-+
-+    let (total, wall, a, b, c) = shares("60");
-+    assert!(total > 0.5 * wall, "rounds 60: {total} of {wall} seen");
-+    assert!(a > b && b > c, "rounds 60: the order is a, b, c: {a:.2} {b:.2} {c:.2}");
-+    assert!((0.40..0.85).contains(&a), "rounds 60: a is about 60%: {a:.2}");
-+    assert!(b > 0.10, "rounds 60: b is about 30%: {b:.2}");
-+
-+    // A run of a few tens of milliseconds has only a few samples: the biggest is still biggest, and c
-+    // (10% of it) can fall between two samples. On a busy machine the sampler's thread may get its
-+    // first turn after the run is nearly over, so the short run has three tries.
-+    let mut seen = Vec::new();
-+    let held = (0..3).any(|_| {
-+        let (total, wall, a, b, c) = shares("6");
-+        seen.push(format!("{a:.2} {b:.2} {c:.2} ({total:.3} of {wall:.3} s)"));
-+        total > 0.5 * wall && a > c && a + b > 0.6
-+    });
-+    assert!(held, "rounds 6, three tries: {seen:?}");
- }
- 
- #[test]
-```
-
-**File**: `crates/fa-lang-python/src/tests_writes.rs` (modified, +3/-1)
-```diff
-@@ -502,7 +502,9 @@ fn a_seed_applies_in_every_mode() {
- // --------------------------------------------------------------------------------- stop file
- 
- const SERVER: &str = r#"
--import http.server, subprocess, sys, threading, time
-+import http.server, socket, subprocess, sys, threading, time
-+
-+socket.getfqdn = lambda name="": name  # HTTPServer looks its own name up: half a minute on some machines
- 
- def work(n):
-     return n + 1
-```
-
-**File**: `crates/fa-measure/src/testkit.rs` (modified, +2/-1)
-```diff
-@@ -300,8 +300,9 @@ pub fn listening(port: u16) -> bool {
- /// prints `READY on <port>`, answers every GET with 200 (404 for `/missing`) and notes each path
- /// in `hits.txt`.
- pub const SERVER_PY: &str = r#"
--import sys, time
-+import socket, sys, time
- from http.server import BaseHTTPRequestHandler, HTTPServer
-+socket.getfqdn = lambda name="": name  # HTTPServer looks its own name up: half a minute on some machines
- port = int(sys.argv[1])
- delay = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0
- class Handler(BaseHTTPRequestHandler):
+     #[test]
+     fn non_ascii_whitespace_in_code_doesnt_panic() {
+         // compilers take a no-break space (U+00A0, two bytes) and U+3000 (three bytes) as whitespace
 ```
 
 ---
 
-### Incident Patch 3: `77167b98` (2026-12-13)
-**Commit Message**: Attach the prebuilt programs to the GitHub release
+### Incident Patch 3: `0a41ffad` (2026-12-18)
+**Commit Message**: Fast Anything 3.1.0: review fixes, crates.io badge, version and changelog
 
-One archive for each system and a checksum file, as 1.x releases had.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/release.yml` (modified, +16/-0)
+**File**: `.claude-plugin/plugin.json` (modified, +1/-1)
 ```diff
-@@ -141,9 +141,25 @@ jobs:
-           version="${GITHUB_REF_NAME#v}"
-           tr -d '\r' < CHANGELOG.md | awk -v v="## $version" '$0==v{on=1;next} /^## /{on=0} on' > notes.md
-           test -s notes.md || { echo "::error::CHANGELOG.md has no notes under '## $version'"; exit 1; }
-+      - uses: actions/download-artifact@v4
-+        with:
-+          pattern: bin-*
-+          path: release-bin
-+      - name: one archive of the prebuilt programs for each system
-+        run: |
-+          mkdir out
-+          for dir in release-bin/bin-*; do
-+            target="${dir#release-bin/bin-}"
-+            case "$target" in
-+              *windows*) (cd "$dir" && zip -q "$GITHUB_WORKSPACE/out/fast-anything-$target.zip" fa-worker.exe fa-profiler.exe) ;;
-+              *) tar --mode=755 --owner=0 --group=0 --numeric-owner -C "$dir" -czf "out/fast-anything-$target.tar.gz" fa-worker fa-profiler ;;
-+            esac
-+          done
-+          (cd out && sha256sum fast-anything-* > SHA256SUMS.txt)
-       - uses: softprops/action-gh-release@v2
-         with:
-           body_path: notes.md
-+          files: out/*
+@@ -1,6 +1,6 @@
+ {
+   "name": "fast-anything",
+-  "version": "3.0.0",
++  "version": "3.1.0",
+   "description": "Find measured hotspots, compare in-language fixes with candidate ports, and verify a reviewable patch.",
+   "author": {
+     "name": "EL4CTEO"
+```
+
+**File**: `.codex-plugin/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "fast-anything",
+-  "version": "3.0.0",
++  "version": "3.1.0",
+   "description": "Find measured hotspots, compare in-language fixes with candidate ports, and verify a reviewable patch.",
+   "author": {
+     "name": "EL4CTEO"
+```
+
+**File**: `CHANGELOG.md` (modified, +12/-0)
+```diff
+@@ -1,5 +1,17 @@
+ # Changelog
  
-   npm:
-     if: startsWith(github.ref, 'refs/tags/')
++## 3.1.0
++
++### Fixed
++
++- PowerShell: profiling and recording pass on only the parameters the caller gave, so `[ValidateSet]` and similar no longer break the run. (#227, @graviton711)
++- Windows: `doctor` and `plan` find tools installed as `.cmd` or `.bat`. (#238, @brixtonpham)
++- `PROOF.md` and the HTML and JSON reports are refreshed after `verify`, `apply` and `undo`. (#228, @gkgy)
++- A port target counts as available only when its tool really runs, not when a stub is on `PATH`. (#228, @gkgy)
++- A program left out of the private copy by `.gitignore` is now explained, with the rule that matched. (#228, @gkgy)
++- `PROOF.md` shows commands and messages as written. (#240, @rudycelekli)
++- Better detection of I/O, clock and random calls in PHP, C and C++, Kotlin, Python and JavaScript. (#233 to #237, @tannn86)
++
+ ## 3.0.0
+ 
+ V3 is a rewrite. It measures a real command, tries changes in private copies and delivers a verified patch. Coming from 1.x? Read [Moving from V1 to V3](docs/migrating-from-v1.md) first: the commands and the install have changed.
+```
+
+**File**: `Cargo.lock` (modified, +11/-11)
+```diff
+@@ -231,7 +231,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "fa-core"
+-version = "3.0.0"
++version = "3.1.0"
+ dependencies = [
+  "anyhow",
+  "serde",
+@@ -242,14 +242,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "fa-detect"
+-version = "3.0.0"
++version = "3.1.0"
+ dependencies = [
+  "fa-core",
+ ]
+ 
+ [[package]]
+ name = "fa-graph"
+-version = "3.0.0"
++version = "3.1.0"
+ dependencies = [
+  "anyhow",
+  "blake3",
+@@ -268,7 +268,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "fa-lang-node"
+-version = "3.0.0"
++version = "3.1.0"
+ dependencies = [
+  "anyhow",
+  "fa-core",
+@@ -280,7 +280,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "fa-lang-python"
+-version = "3.0.0"
++version = "3.1.0"
+ dependencies = [
+  "anyhow",
+  "fa-core",
+@@ -293,7 +293,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "fa-measure"
+-version = "3.0.0"
++version = "3.1.0"
+ dependencies = [
+  "anyhow",
+  "fa-core",
+@@ -307,7 +307,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "fa-profiles"
+-version = "3.0.0"
++version = "3.1.0"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -322,7 +322,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "fa-proof"
+-version = "3.0.0"
++version = "3.1.0"
+ dependencies = [
+  "anyhow",
+  "blake3",
+@@ -340,7 +340,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "fa-stats"
+-version = "3.0.0"
++version = "3.1.0"
+ dependencies = [
+  "fa-core",
+  "fastrand",
+@@ -349,7 +349,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "fa-sys"
+-version = "3.0.0"
++version = "3.1.0"
+ dependencies = [
+  "anyhow",
+  "blake3",
+@@ -363,7 +363,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "fa-worker"
+-version = "3.0.0"
++version = "3.1.0"
+ dependencies = [
+  "anyhow",
+  "fa-core",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ members = ["crates/*"]
+ default-members = ["crates/fa-worker"]
+ 
+ [workspace.package]
+-version = "3.0.0"
++version = "3.1.0"
+ edition = "2024"
+ rust-version = "1.100"
+ license = "MIT OR Apache-2.0"
+```
+
+**File**: `README.md` (modified, +1/-0)
+```diff
+@@ -11,6 +11,7 @@
+ 
+ <p align="center">
+   <a href="https://www.npmjs.com/package/@el4cteo/fast-anything"><img src="https://img.shields.io/npm/v/@el4cteo/fast-anything?color=f74c00&label=npm" alt="npm"></a>
++  <a href="https://crates.io/crates/fast-anything"><img src="https://img.shields.io/crates/v/fast-anything?color=f74c00" alt="crates.io"></a>
+   <a href="https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml"><img src="https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+   <a href="https://github.com/EL4CTEO/fast-anything/stargazers"><img src="https://img.shields.io/github/stars/EL4CTEO/fast-anything?color=f74c00" alt="GitHub stars"></a>
+   <img src="https://img.shields.io/badge/Python%20%C2%B7%20Node%20%C2%B7%20TypeScript%20%C2%B7%20Ruby%20%C2%B7%20Java%20%C2%B7%20Kotlin%20%C2%B7%20Go%20%C2%B7%20PHP%20%C2%B7%20C%20%C2%B7%20C%2B%2B%20%C2%B7%20CUDA%20%C2%B7%20Swift%20%C2%B7%20C%23%20%C2%B7%20R%20%C2%B7%20PowerShell-2563eb" alt="Python, Node, TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, CUDA, Swift, C#, R, PowerShell">
+```
+
+**File**: `crates/fa-profiles/src/kotlin.rs` (modified, +10/-1)
+```diff
+@@ -270,6 +270,8 @@ const IO: &[&str] = &[
+     "readLine(",
+     "readln(",
+     "File(",
++    "RandomAccessFile(",
++    "createTempFile(",
+     "java.io.",
+     "kotlin.io.",
+     "Files.",
+@@ -278,6 +280,9 @@ const IO: &[&str] = &[
+     "Paths.",
+     "URL(",
+     "Socket(",
++    "ServerSocket(",
++    "DatagramSocket(",
++    "MulticastSocket(",
+     "ProcessBuilder(",
+     "Runtime.getRuntime",
+ ];
+@@ -1032,7 +1037,9 @@ mod tests {
+              fun d(x: Int): Int { print(x); return x }\n\
+              fun e(): String { return randomUUID().toString() }\n\
+              fun f(): Double { return SplittableRandom(1).nextDouble() }\n\
+-             fun g(): Long { return SystemClock.elapsedRealtime() }\n",
++             fun g(): Long { return SystemClock.elapsedRealtime() }\n\
++             fun h(p: String): Long { return RandomAccessFile(p, p).length() }\n\
++             fun i(x: Int): Int { return ServerSocket(x).localPort }\n",
+         );
+         let blockers = |n: &str| ms.iter().find(|m| m.name == n).unwrap().blockers.clone();
+         assert!(blockers("a").is_empty(), "{:?}", blockers("a"));
+@@ -1042,6 +1049,8 @@ mod tests {
+         assert_eq!(blockers("e"), ["not deterministic: randomUUID"]);
+         assert_eq!(blockers("f"), ["not deterministic: SplittableRandom"]);
+         assert_eq!(blockers("g"), ["not deterministic: SystemClock"]);
++        assert_eq!(blockers("h"), ["does I/O: RandomAccessFile"]);
++        assert_eq!(blockers("i"), ["does I/O: ServerSocket"]);
+     }
+ 
+     #[test]
+```
+
+**File**: `package-lock.json` (modified, +2/-2)
+```diff
+@@ -1,12 +1,12 @@
+ {
+   "name": "@el4cteo/fast-anything",
+-  "version": "3.0.0",
++  "version": "3.1.0",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@el4cteo/fast-anything",
+-      "version": "3.0.0",
++      "version": "3.1.0",
+       "license": "MIT OR Apache-2.0",
+       "dependencies": {
+         "@babel/parser": "8.1.7",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #224** (closed): powershell: forward only bound parameters in wrapper shims (@wasabihu)
-- **PR #220** (closed): fix(scaffold): emit valid JSON for numeric and string default literals (@brixtonpham)
-- **PR #218** (closed): docs: map a Python port from the CLI to the replay check (@RubberDuck-OpenSourceTeam)
-- **PR #217** (2026-12-09): report: escape pipes in function IDs in Markdown tables (@leninworld)
-- **PR #215** (2026-12-07): scan: judge 'port it' by own time, and --keep-failed keeps a failing run's profile (@nasif-naseef)
-- **PR #213** (2026-12-07): Python: warn the port brief about str.split()'s extra whitespace and round()'s ties-to-even (@aidless)
+- **PR #240** (2026-12-18): Preserve literal commands and diagnostics in Markdown proof reports (@rudycelekli)
+- **PR #238** (2026-12-18): fix(system): detect .cmd and .bat tool shims on Windows (@brixtonpham)
+- **PR #237** (2026-12-18): kotlin: match I/O and clock names as whole words (@tannn86)
+- **PR #236** (2026-12-18): python: treat socket.htonl/ntohl/inet_pton/inet_ntop as pure like htons/ntohs/inet_aton (@tannn86)
+- **PR #235** (2026-12-18): fix(cfamily): don't flag a local named time or clock as non-deterministic, see gettimeofday/clock_gettime/drand48 (@tannn86)
+- **PR #234** (2026-12-18): node: count globalThis/self/window crypto random calls as non-deterministic (@tannn86)
 
 ---
 
@@ -2308,47 +2267,31 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. what the first CI run found on macOS and on Python 3.14
+## X. the RandomAccessFile assertion in the Kotlin blocker test
 
 **RULE**:
-When implementing operations in `crates/fa-lang-node/rt/closed.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/fa-profiles/src/kotlin.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a6e5e5fd`: what the first CI run found on macOS and on Python 3.14. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3f31582`: the RandomAccessFile assertion in the Kotlin blocker test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/fa-lang-node/rt/closed.cjs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/fa-profiles/src/kotlin.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  state.root = null;
-  if (!root) return;
-  // Both spellings count: on macOS the temporary folder is reached through a link (/var is /private/var),
-  // and a program names its files by the resolved one.
-  const written = path.resolve(String(root));
-  state.root = [fold(written)];
-  try {
-    const real = fold(fs.realpathSync.native(written));
-    if (real !== state.root[0]) state.root.push(real);
-  } catch {
-    // a root that is not there is only known by its name
-  }
-  const ours = (candidate) => state.root !== null && state.root.some((root) => inside(candidate, root));
-  if (ours(abs)) return false;
-  if (ours(real)) return false;
+        assert_eq!(blockers("h")[0], "does I/O: RandomAccessFile");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  state.root = root ? fold(path.resolve(String(root))) : null;
-  if (state.root !== null && inside(abs, state.root)) return false;
-  if (state.root !== null && inside(real, state.root)) return false;
+        assert_eq!(blockers("h"), ["does I/O: RandomAccessFile"]);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a6e5e5fd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3f31582` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

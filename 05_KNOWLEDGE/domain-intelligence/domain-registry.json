@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T12:03:16.287Z",
-  "total_records": 4458,
+  "last_updated": "2026-12-19T12:16:46.156Z",
+  "total_records": 4459,
   "domains": {
     "A": {
       "total": 51,
@@ -4066,7 +4066,7 @@
       ]
     },
     "K": {
-      "total": 370,
+      "total": 371,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4437,7 +4437,8 @@
         "domain_intelligence-quality-verification-intelligence-hf-ukisai-swift-qwen4-35b-a3b-learnings-core-i",
         "domain_intelligence-quality-verification-intelligence-open-policy-agent-opa-learnings-core-invariant",
         "DOM-K-9386CDBD",
-        "DOM-K-ECC40CCF"
+        "DOM-K-ECC40CCF",
+        "DOM-K-49550FA4"
       ]
     },
     "L": {
@@ -15294,8 +15295,8 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-research-knowledge-intelligence-bigscience-bloom-core-invari.md",
       "repository": "bigscience/bloom",
-      "content_hash": "fd520c930eca30a3ce8c7f3b9abc7a632773ce4d11de1f34d9e27a93b1a2a236",
-      "created_at": "2026-12-13T22:22:52.542Z"
+      "content_hash": "1aa9e51eb4e44cf4bbe362828ce2790061b5a6350445e7a7b143843a86804c22",
+      "created_at": "2026-12-19T12:15:49.071Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants",
@@ -15354,8 +15355,8 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-learnings-research-knowledge-intelligence-hf-bigscience-bloo.md",
       "repository": "hf-bigscience-bloom-learnings",
-      "content_hash": "7b6b6a3ab5a6f57da19262eba8e13fbeb285aaedbab22d148eb2a35b3d1ff2b0",
-      "created_at": "2026-12-13T22:23:04.386Z"
+      "content_hash": "8f9053bbca9a4108e738a4374a5fc601010ae21db7573a111433aa30ba5c3433",
+      "created_at": "2026-12-19T12:16:43.898Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants",
@@ -35684,8 +35685,8 @@
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "repository": "topoteretes/cognee",
-      "content_hash": "0c3211693c81b623a6554fb2439ec20634d80a88dd77cd4237107e778ff94437",
-      "created_at": "2026-12-18T05:08:35.741Z"
+      "content_hash": "f66337e2b3c5cae640ad02d87ab5dcb5e928ef8348ffeb9052ae891ad871712c",
+      "created_at": "2026-12-19T12:16:02.362Z"
     },
     "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants",
@@ -38680,8 +38681,8 @@
       "title": "Technical Construction Intelligence: topoteretes-cognee-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-learnings-technical-construction-intelligence-topoteretes-cog.md",
       "repository": "topoteretes-cognee-learnings",
-      "content_hash": "8aa38913666a7629b2580a4c62d4fe1ef06e647cd20a6f55fa0f6ed01f4bc84d",
-      "created_at": "2026-12-14T11:21:04.720Z"
+      "content_hash": "909e6560e163da03498bc5986acbc05d8329696201cf7283565ea01efabfd723",
+      "created_at": "2026-12-19T12:16:46.156Z"
     },
     "domain_intelligence-architecture-intelligence-syntax-tree-hast-util-to-html-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-syntax-tree-hast-util-to-html-core-invariants",
@@ -55644,8 +55645,8 @@
       "title": "Technical Construction Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-technical-construction-intelligence-el4cteo-fast-anything-.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "439681e817c8238ccd11597b347ee330e4f310f23ce11f399558af8aeacf5a6e",
-      "created_at": "2026-12-14T16:20:01.411Z"
+      "content_hash": "df983641dd4d2c38d39d6393d145c7c44e902f309bc33a9ddadaed9b4cf1a9d0",
+      "created_at": "2026-12-19T12:15:50.152Z"
     },
     "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria",
@@ -55653,8 +55654,8 @@
       "title": "Technical Construction Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-learnings-technical-construction-intelligence-el4cteo-fast.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "7ed30677dc02b643ae647419d264b5813df3655bbb1524f7afe24752bb2f7c4a",
-      "created_at": "2026-12-14T16:20:25.368Z"
+      "content_hash": "f739f28fcc8cc7c854cfc3666083fb9cc654d02c533bce74d6d39036cd1ceec9",
+      "created_at": "2026-12-19T12:16:42.477Z"
     },
     "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants",
@@ -79992,6 +79993,48 @@
       "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
       "content_hash": "f6e354c4ca55b58edb66ab5a0b4a1e1e37d6b1a2854bc28f1b94ea0913c2fc7e",
       "created_at": "2026-12-19T11:29:24.485Z"
+    },
+    "DOM-K-49550FA4": {
+      "record_id": "DOM-K-49550FA4",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "the RandomAccessFile assertion in the Kotlin blocker test",
+      "content": "When implementing operations in `crates/fa-profiles/src/kotlin.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "c415cb621304bcdad97e506318c23024c4fa25e65397de265ed7ef1bfc8a51eb",
+      "summary": "Prevents defects observed in production commit `d3f31582`: the RandomAccessFile assertion in the Kotlin blocker test. Unvalidated execution  -> When implementing operations in `crates/fa-profiles/src/kotlin.rs`, engineers MUST enforce rigorous boundary validation, safe state transiti",
+      "provenance": {
+        "source_uri": "project://el4cteo-fast-anything/el4cteo-fast-anything-learnings.md",
+        "source_version": "54f0e8df",
+        "observed_at": "2026-12-19T12:15:47.076Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (el4cteo-fast-anything)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of el4cteo-fast-anything"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T12:16:38.754Z"
     }
   }
 }

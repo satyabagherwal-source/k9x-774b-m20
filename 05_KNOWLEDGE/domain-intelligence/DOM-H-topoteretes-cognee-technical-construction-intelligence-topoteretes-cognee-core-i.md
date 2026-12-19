@@ -4,24 +4,24 @@
 {
   "source_repository": "topoteretes/cognee",
   "source_url": "https://github.com/topoteretes/cognee",
-  "source_version": "6608d434",
+  "source_version": "b5036bdf",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T05:08:35.412Z",
+  "timestamp": "2026-12-19T12:16:01.987Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-topoteretes-cognee",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `6608d434`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T05:08:35.412Z`  
+> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `b5036bdf`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T12:16:01.987Z`  
 > **Learning ID**: `learn-github-topoteretes-cognee`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from topoteretes/cognee:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T05:08:33.264Z  
+> **Harvest Timestamp**: 2026-12-19T12:15:59.638Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 34061 stars
+- **Stars / Engagement**: 34081 stars
 
 ---
 
@@ -1539,1375 +1539,393 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `db0c405b` (2026-12-17)
-**Commit Message**: fix(migrations): Preserve dlt staging and sync cursors on upgrade (SDK-999 follow-up) (#7249)
+### Incident Patch 1: `7a244bd7` (2026-12-19)
+**Commit Message**: docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RES-28) (#7285)
 
-## Description
+Docstring-only changes to
+`cognee/modules/observability/trace_context.py`, produced by the
+`docstring-author` and `docstring-critic` skills (RES-28).
 
-This change prevents document loss on upgrade from 1.6.12 and earlier.
-#7090 moved dlt staging to a database per dataset UUID. Starting with
-empty staging made the first partial sync treat documents it hadn't
-reached yet as deleted. The earlier migration also removed the staging
-copy and its cursors.
+The author explains what the capability unlocks, what Cognee handles
+for callers, and which conditions apply. A separate critic checks
+truthfulness and overly promotional tone, preserving supported
+positive framing and recording evidence in the ledger below.
 
-The migration now renames the existing database and rewrites pipeline
-names in dlt's saved state. PostgreSQL uses `ALTER DATABASE ... RENAME`.
-SQLite checkpoints the write-ahead log and renames the attached files
-before the main file. A retry can finish an interrupted rename.
-Pipelines whose scope can be reconstructed resume at their saved cursor.
-Other pipelines keep their staged rows and start from the beginning.
+`tools/check_docstring_pilot_diff.py` checks changed paths, syntax
+trees without docstrings, and comment text. Review the final diff for
+useful benefits, relevant conditions, and evidence for its claims.
+*Reviewer should check* lists plausible claims the critic removed
+because their evidence remained unclear.
 
-## How the migration handles shared names
+- Target: `cognee/modules/observability/trace_context.py`
+- Validation base: `4970c1cc27276085071fdda910f857e2441c319d` on `dev`
+- Published head: `23fb2792d3e14e8df60da9beedacf4e94681a47f`
+- Run: https://github.com/topoteretes/cognee/actions/runs/50319794823
 
-Only Cognee's system metadata on imported documents and relational
-manifests counts as evidence of a dlt import. A plain-text dataset can
-share the connector dataset's name without causing its staging to be
-dropped. The migration does not compare the staged rows with the
-dataset. A database added again after its rows chan
+---
 
-**File**: `cognee/infrastructure/databases/postgres/admin.py` (modified, +69/-13)
+## Verdict
+
+changed
+
+## Claim ledger — cognee/modules/observability/trace_context.py
+
+| Claim introduced or strength
+
+**File**: `cognee/modules/observability/trace_context.py` (modified, +48/-6)
 ```diff
-@@ -42,6 +42,18 @@
- _ACQUIRE_PROVISIONING_XACT_LOCK = (
-     "SELECT pg_advisory_xact_lock(hashtext('cognee_provisioning'), hashtext(:key))"
- )
-+# Ends the sessions connected to a database that this role may signal: DROP DATABASE and
-+# ALTER DATABASE ... RENAME both refuse a database another session is connected to.
-+_TERMINATE_PERMITTED_SESSIONS = (
-+    "SELECT pg_terminate_backend(pid) "
-+    "FROM pg_stat_activity AS activity "
-+    "JOIN pg_roles AS target_role ON target_role.oid = activity.usesysid "
-+    "WHERE datname = :db AND pid <> pg_backend_pid() "
-+    "AND (current_setting('is_superuser')::boolean OR "
-+    "(NOT target_role.rolsuper AND "
-+    "(pg_has_role(activity.usesysid, 'USAGE') OR "
-+    "pg_has_role('pg_signal_backend', 'USAGE'))))"
-+)
- # Dataset databases are named after dataset UUIDs (hyphens, leading digits), so
- # this is looser than an unquoted Postgres identifier; the compiled DDL below
- # always quotes the name via compiler.preparer.quote, which is what actually
-@@ -66,6 +78,12 @@ def __init__(self, db_name: str) -> None:
-         self.db_name = _validate_database_identifier(db_name)
+@@ -1,4 +1,13 @@
+-"""Public tracing API: enable/disable tracing and retrieve traces."""
++"""Public tracing API: enable/disable tracing and retrieve traces.
++
++Once tracing is on, Cognee operations such as ``add``, ``forget``, retrieval steps and LLM
++calls record OpenTelemetry spans through ``new_span``. Every finished span lands in an
++in-memory buffer, so ``get_last_trace()`` and ``get_all_traces()`` can inspect timings, the
++span hierarchy and errors without any external backend. The same spans also go to an OTLP
++backend (including Langfuse) when one is configured, and ``GET /api/v1/activity/spans``
++serves the buffered traces that belong to the caller and the caller's agents. Tracing
++requires the OpenTelemetry packages (``pip install cognee[tracing]``).
++"""
  
- 
-+class RenameDatabase(DDLElement):
-+    def __init__(self, db_name: str, new_name: str) -> None:
-+        self.db_name = _validate_database_identifier(db_name)
-+        self.new_name = _validate_database_identifier(new_name)
-+
-+
- @compiles(CreateDatabase)
- def _compile_create_database(element: CreateDatabase, compiler, **kwargs) -> str:
-     return "CREATE DATABASE " + compiler.preparer.quote(element.db_name)
-@@ -76,6 +94,12 @@ def _compile_drop_database_if_exists(element: DropDatabaseIfExists, compiler, **
-     return "DROP DATABASE IF EXISTS " + compiler.preparer.quote(element.db_name)
- 
- 
-+@compiles(RenameDatabase)
-+def _compile_rename_database(element: RenameDatabase, compiler, **kwargs) -> str:
-+    quote = compiler.preparer.quote
-+    return f"ALTER DATABASE {quote(element.db_name)} RENAME TO {quote(element.new_name)}"
-+
-+
- def dataset_schema_name(dataset_id: UUID | str) -> str:
-     """Postgres schema name used to isolate a dataset in shared-database mode.
- 
-@@ -362,19 +386,7 @@ async def drop_pg_database_if_exists(
-         connection = await engine.connect()
-         try:
-             connection = await connection.execution_options(isolation_level="AUTOCOMMIT")
--            await connection.execute(
--                text(
--                    "SELECT pg_terminate_backend(pid) "
--                    "FROM pg_stat_activity AS activity "
--                    "JOIN pg_roles AS target_role ON target_role.oid = activity.usesysid "
--                    "WHERE datname = :db AND pid <> pg_backend_pid() "
--                    "AND (current_setting('is_superuser')::boolean OR "
--                    "(NOT target_role.rolsuper AND "
--                    "(pg_has_role(activity.usesysid, 'USAGE') OR "
--                    "pg_has_role('pg_signal_backend', 'USAGE'))))"
--                ),
--                {"db": db_name},
--            )
-+            await connection.execute(text(_TERMINATE_PERMITTED_SESSIONS), {"db": db_name})
-             await connection.execute(DropDatabaseIfExists(db_name))
-         finally:
-             await connection.close()
-@@ -384,3 +396,47 @@ async def drop_pg_database_if_exists(
-         finally:
-             # A concurrent check can repopulate this while DROP/close awaits.
-             _confirmed_databases.discard((_direct_host(host), int(port), db_name))
-+
-+
-+async def rename_pg_database(
-+    db_name: str,
-+    new_name: str,
-+    host: str,
-+    port: int | str,
-+    username: str,
-+    password: str,
-+) -> None:
-+    """Rename a Postgres database after terminating backends this role can signal.
-+
-+    Connects to the cluster's 'postgres' maintenance database in AUTOCOMMIT mode, like
-+    ``drop_pg_database_if_exists``, and runs ``ALTER DATABASE ... RENAME TO``. Postgres
-+    refuses the rename while a session is connected to ``db_name`` or when ``new_name``
-+    exists, and that error is raised: the database keeps its name.
-+    """
-+    for name in (db_name, new_name):
-+        _confirmed_databases.discard((_direct_host(host), int(port), name))
-+    engine = create_async_engine(
-+        _build_maintenance_url(host, port, username, password),
-+        connect_args=_admin_connect_args(),
-+    )
-+    try:
-+        connection = await engine.connect()
-+        try:
-+            connection = await connection.execution_options(isolation_level="AUTOCOMMIT")
-+            await connection.execute(text(_TERMINATE_PERMITTED_SESSIONS), {"db": db_name})
-+            await connection.execute(RenameDatabase(db_name, new_name))
-+        finally:
-+            await connection.close()
-+    finally:
-+        await engine.dispose()
-+
-+
-+def create_pg_database_engine(
-+    db_name: str, host: str, port: int | str, username: str, password: str
-+) -> AsyncEngine:
-+    """An engine on the existing database ``db_name``, reached like the maintenance
-+    database is (direct endpoint, ``DATA
-```
-
-**File**: `cognee/modules/migrations/README.md` (modified, +46/-0)
-```diff
-@@ -42,6 +42,52 @@ re-arms the chain for a database whose data drifted from its stamp (restored
- backup, old-code writes after migration), letting the idempotent chain
- converge it on the next upgrade.
- 
-+## Upgrading connector staging from 1.6.12 and earlier
-+
-+Pause connector workers, including workers on the old release, before running
-+`cognee-cli upgrade`. The `drop_name_keyed_dlt_staging` step moves an existing
-+`dlt_database_<normalized name>` to `dlt_database_<dataset UUID in hex>` and
-+updates the pipeline names used to restore sync cursors. A dataset that already
-+completed this revision skips it. The step cannot recover previously deleted staging.
-+
-+On PostgreSQL, the migration role must be able to connect directly to the staging
-+database and to the `postgres` maintenance database. A non-superuser needs ownership
-+of the staging database and `CREATEDB` to rename it. Close other connections first.
-+On SQLite, stop other processes using the staging files and allow the migration to
-+write to their directory.
-+
-+Cognee uses system metadata on imported documents and relational manifests to
-+identify which dataset used staging. A plain-text dataset with the same name
-+doesn't claim it. The one dataset that claims a database receives it as it is:
-+the migration doesn't compare the staged rows with the dataset. Unclaimed
-+staging stays in place.
-+
-+If several datasets claim one database, it stays in place too. The migration
-+logs a warning that names them and completes, and each of them stages from the
-+beginning under its own UUID. Database and CSV imports are not affected. A
-+connector's next partial sync can delete the stored documents missing from that
-+batch: to keep them, leave that connector paused and separate each owner's data
-+and pipeline state under its own dataset UUID before resuming it. Never assign
-+the shared database to one owner.
-+
-+Forgetting a single document leaves its source row in staging. The row moves
-+with the database, and a subsequent connector sync can import the forgotten
-+document again.
-+
-+Run `cognee-cli current` to identify the datasets whose migration failed. Correct
-+the role or connection problem before retrying `cognee-cli upgrade`. Never stamp
-+past a failed migration. Verify the revision and a successful incremental sync
-+before restarting workers.
-+
-+By default, a failed data migration blocks writes to the affected datasets.
-+With access control off it blocks all writes. A deployment that exits when
-+`run_migrations()` returns a failure list also loses reads until startup succeeds.
-+
-+**Rollback warning.** Downgrading does not undo the rename. A 1.6.12 worker
-+starts with empty name-keyed staging. Its first partial sync can delete stored
-+documents missing from that batch. Keep old workers stopped unless the complete
-+name-keyed staging and matching pipeline state have been restored.
-+
- ## Authoring contract — read before writing migration #2
- 
- 1. **Slugs are append-only and immutable.** The slug IS the revision stored in
-```
-
-**File**: `cognee/modules/migrations/registry.py` (modified, +5/-3)
-```diff
-@@ -213,9 +213,11 @@
-         down=pgvector_bit_indexes_down,
-     ),
-     # dlt staging used to be one database per dataset name, shared by every dataset of
--    # that name; it is now one per dataset id. Deletes the name-keyed staging database
--    # of the dataset and the dlt pipeline directories that loaded into it. Reverting
--    # restores nothing: the previous release stages again under the name.
-+    # that name; it is now one per dataset id. Renames the name-keyed staging database
-+    # of the dataset, and the pipeline states in it, to their id-keyed names, so its
-+    # sources keep their staged rows and sync cursors. Only the one dataset of the
-+    # name that imported through dlt receives the staging. Ambiguous staging stays in
-+    # place. A rollback to 1.6.12 can delete stored documents at the next partial sync.
-     Migration(
-         slug="drop_name_keyed_dlt_staging",
-         cognee_version="1.6.12",
-```
-
-**File**: `cognee/modules/migrations/versions/drop_name_keyed_dlt_staging.py` (modified, +450/-57)
-```diff
-@@ -1,38 +1,62 @@
--"""Delete the dlt staging a dataset wrote before staging was keyed by dataset id.
--
--Earlier releases staged a dlt source in ``dlt_database_<dataset name>``, so datasets that
--shared a name shared one staging database. Staging is now one database per dataset id
--and nothing reads the old one, which still holds the text of every staged row. This
--deletes, for the dataset the entry runs on (every dataset in global mode):
--
--- the staging database of its name: on Postgres the database, on SQLite the file and the
--  two dataset files dlt attached to it;
--- under dlt's pipelines directory, the working directories of the pipelines that loaded
--  into it (state, schemas and completed load packages).
--
--The sources stage again under the dataset's id on their next sync, from the start: their
--sync cursors were in the deleted pipeline state.
-+"""Hand name-keyed dlt staging to the dataset that imported its rows.
-+
-+Earlier releases staged a dlt source in ``dlt_database_<dataset name>``, through pipelines
-+named after the dataset name, so datasets that shared a name shared both. Staging is now
-+``dlt_database_<dataset id>``, through pipelines named after the dataset id.
-+
-+The staging copy is what a document source's next sync compares the dataset with: a stored
-+document whose row is not staged was deleted at its source, and is forgotten. A source that
-+imports a part of its documents per sync would stage that part into an empty copy, and the
-+rest of the dataset's documents would be forgotten. So the dataset keeps the copy it has,
-+and its pipelines their sync cursors. For the dataset the entry runs on (every dataset in
-+global mode), when its stored dlt records identify it as the sole owner:
-+
-+- in the staging database of its name, each pipeline's stored state is renamed to the
-+  pipeline's id-keyed name, which dlt restores it under, so the source's next sync
-+  continues from its cursor (``_rename_pipeline_states``);
-+- that database is renamed to the id-keyed name: on Postgres the database, on SQLite the
-+  file and the dataset files dlt attached to it.
-+
-+A name match alone establishes no ownership. A plain-text dataset can share a name with
-+a connector dataset. The owner is the one dataset of the name that holds records imported
-+through dlt, and only its migration moves the database, as it is: what the database holds
-+is not compared with the dataset. Unclaimed staging stays in place.
-+
-+Staging several datasets claim stays in place too, with its pipeline directories: whose
-+rows it holds is not known, and that is no reason to stop the datasets' writes. The entry
-+logs which datasets they are and completes. Each of them stages from the beginning under
-+its id. A database or CSV import does not notice; a document source's next sync forgets
-+the stored documents it does not stage again.
-+
-+After a hand-over dlt restores state from the database, so its old working directories
-+can go. A dataset that has already staged under its id keeps that copy.
- 
- The names are derived the way those releases derived them, frozen here. A dataset whose
- name is spelled like a dataset id (32 hex characters) keeps its old staging: its name is
- also the name of an id-keyed staging database. Staging of a dataset deleted before this
- ran has no dataset to be found by, and stays.
- 
--The deleted staging cannot be made again and the release before this one does not need
--it: it stages a source under the dataset name again on its next sync. So ``downgrade``
--changes nothing, and is there so that the entries before this one can still be reverted.
-+``downgrade`` changes nothing, and is there so that the entries before this one can still
-+be reverted. Rolling back to 1.6.12 leaves staging under the id. Its next partial sync
-+starts from empty name-keyed staging and can delete previously imported documents.
- 
--The cleanup is not needed for anything to work: nothing reads the old staging. So a name
--whose staging cannot be deleted (a permission, a session that cannot be ended) is logged
--and skipped, and the entry carries on and completes. A failed entry would block every
--write to the dataset over leftovers, and what is skipped stays on disk.
-+A hand-over that fails raises and the entry fails, which blocks the dataset's writes until
-+a later run completes it: a sync into empty staging would forget the dataset's documents.
-+A deletion is not needed for anything to work. One that fails (a permission, a session
-+that cannot be ended) is logged and skipped, and what it would have deleted stays on disk.
- """
- 
- import asyncio
-+import base64
-+import binascii
-+import hashlib
- import json
- import re
- import shutil
-+import sqlite3
-+import zlib
- from pathlib import Path
-+from typing import Any
- from uuid import UUID
- 
- from cognee.modules.migrations.migration import MigrationContext
-@@ -44,7 +68,19 @@
- _FROZEN_ID_KEYED_NAME = re.compile(r"[0-9a-f]{32}")
- _FROZEN_ID_KEYED_STAGING = re.compile(rf"{_FROZEN_STAGING_DB_PREFIX}[0-9a-f]{
-```
-
-**File**: `cognee/tasks/ingestion/ingest_dlt_source.py` (modified, +2/-1)
-```diff
-@@ -1263,7 +1263,8 @@ async def drop_dlt_dataset(dataset_id: UUID) -> None:
-     Staging is keyed by dataset id, so another dataset of the same name keeps its staging
-     database, pipeline state and sync cursors. Staging written before it was keyed by id
-     (``dlt_database_<dataset name>``) may hold several owners' tables; the migration
--    ``drop_name_keyed_dlt_staging`` deletes it as a whole, never this.
-+    ``drop_name_keyed_dlt_staging`` checks ownership before moving it. Deleting a
-+    dataset here never touches name-keyed staging.
- 
-     Sources with no pipeline scope (database and CSV sources) share the one
-     ``ingest_dlt_source`` directory across datasets. It is removed only when its last
-```
-
-**File**: `cognee/tests/integration/tasks/test_dlt_staging_isolation.py` (modified, +179/-8)
-```diff
-@@ -79,13 +79,14 @@ async def add_customers(owner: str, dataset_id: uuid.UUID, row: str):
- 
- 
- @pytest.mark.asyncio
--async def test_the_migration_drops_the_name_keyed_postgres_staging_of_its_dataset(
-+async def test_the_migration_drops_the_name_keyed_postgres_staging_of_a_dataset_staged_by_id(
-     backend,  # noqa: F811
-     tmp_path,
-     monkeypatch,
- ):
--    """The database named after the dataset is dropped; the one named after another
--    dataset and the id-keyed one stay."""
-+    """A dataset that has staged under its id since keeps that staging: the database named
-+    after the dataset is dropped; the one named after another dataset and the id-keyed
-+    one stay."""
-     import importlib
-     from unittest.mock import AsyncMock
- 
-@@ -103,7 +104,10 @@ async def test_the_migration_drops_the_name_keyed_postgres_staging_of_its_datase
-     legacy, other = f"dlt_database_legacy_{suffix}", f"dlt_database_other_{suffix}"
-     dataset_id = uuid.uuid4()
-     (tmp_path / "customers.csv").write_text("id,name\n1,Kept\n")
--    monkeypatch.setattr(migration, "_dataset_names", AsyncMock(return_value=[f"legacy_{suffix}"]))
-+    monkeypatch.setattr(
-+        migration, "_datasets", AsyncMock(return_value=[(dataset_id, f"legacy_{suffix}")])
-+    )
-+    monkeypatch.setattr(migration, "_dlt_owners", AsyncMock(return_value={dataset_id}))
-     # Staged for dataset ids no dataset row exists for.
-     monkeypatch.setattr("cognee.tasks.ingestion.ingest_dlt_source._require_dataset", AsyncMock())
- 
-@@ -137,6 +141,121 @@ async def exists(name: str) -> bool:
-         await drop_dlt_dataset(dataset_id)
- 
- 
-+@pytest.mark.asyncio
-+async def test_the_migration_hands_the_name_keyed_postgres_staging_over_to_its_dataset(
-+    backend,  # noqa: F811
-+):
-+    """A connector that imports its documents in parts was two parts in under the dataset's
-+    name. The database is renamed to the dataset's id with its rows, and the connector's
-+    next sync, under the pipeline's id-keyed name, loads the third part."""
-+    import hashlib
-+    import importlib
-+    import json
-+
-+    import asyncpg
-+    import dlt
-+
-+    from cognee.infrastructure.databases.relational import get_relational_engine
-+    from cognee.modules.data.models import Data, Dataset
-+    from cognee.modules.migrations.migration import MigrationContext
-+    from cognee.tasks.ingestion.dlt_utils import pipeline_name_for_scope
-+    from cognee.tests.integration.tasks.connectors.test_dlt_forget_residue import _pg_admin
-+
-+    migration = importlib.import_module(
-+        "cognee.modules.migrations.versions.drop_name_keyed_dlt_staging"
-+    )
-+    if backend[0] != "postgres":
-+        pytest.skip("SQLite staging is covered by the unit tests of the migration")
-+    dataset_name, dataset_id = f"legacy_{uuid.uuid4().hex[:8]}", uuid.uuid4()
-+    name_keyed, id_keyed = f"dlt_database_{dataset_name}", dlt_staging_db_name(dataset_id)
-+    plain_id = uuid.uuid4()
-+    engine = get_relational_engine()
-+    await engine.create_database()
-+    async with engine.get_async_session() as session:
-+        for owner in (dataset_id, plain_id):
-+            session.add(Dataset(id=owner, name=dataset_name, owner_id=uuid.uuid4()))
-+        session.add(Data(dataset_id=plain_id))
-+        for number in range(4):
-+            session.add(
-+                Data(
-+                    dataset_id=dataset_id,
-+                    system_metadata={
-+                        "source": "notion",
-+                        "table_name": f"{dataset_name}.pages",
-+                        "external_id": str(number) if number else None,
-+                    },
-+                )
-+            )
-+        await session.commit()
-+    emitted: list[tuple[int, int]] = []
-+
-+    def connector():
-+        @dlt.resource(name="pages", write_disposition="merge", primary_key="id")
-+        def pages():
-+            state = dlt.current.resource_state()
-+            start = state.get("next", 0)
-+            end = min(start + 2, 6)
-+            emitted.append((start, end))
-+            yield [{"id": number, "title": f"Page {number}"} for number in range(start, end)]
-+            state["next"] = end
-+
-+        return pages()
-+
-+    def sync(pipeline_name: str, db_name: str) -> None:
-+        destination = dlt.destinations.sqlalchemy(
-+            credentials={
-+                "host": PG["host"],
-+                "port": PG["port"],
-+                "username": PG["user"],
-+                "password": PG["password"],
-+                "database": db_name,
-+                "drivername": "postgresql",
-+            },
-+            destination_name=db_name,
-+        )
-+        dlt.pipeline(
-+            pipeline_name=pipeline_name, destination=destination, dataset_name=dataset_name
-+        ).run(connector())
-+
-+    async def staged(db_name: str) -> list[int] | None:
-+        """The staged page ids of a database; None when the database does not exist."""
-+        try:
-+            conn = await asyncpg.connect(database=db_name, **PG)
-+   
-```
-
-**File**: `cognee/tests/unit/infrastructure/databases/test_rename_pg_database.py` (added, +75/-0)
-```diff
-@@ -0,0 +1,75 @@
-+"""``rename_pg_database`` ends the sessions it may and renames a database by quoted name."""
-+
-+import importlib
-+from unittest.mock import AsyncMock, MagicMock
-+
-+import pytest
-+from sqlalchemy.dialects import postgresql
-+
-+admin = importlib.import_module("cognee.infrastructure.databases.postgres.admin")
-+
-+
-+def test_both_names_are_quoted_in_the_statement():
-+    statement = admin.RenameDatabase("dlt_database_main", "dlt_database_0123abcd")
-+
-+    assert str(statement.compile(dialect=postgresql.dialect())) == (
-+        "ALTER DATABASE dlt_database_main RENAME TO dlt_database_0123abcd"
-+    )
-+    # A name Postgres would fold or split is quoted, like the names CREATE and DROP take.
-+    quoted = admin.RenameDatabase("Legacy-Name", "0123abcd")
-+    assert str(quoted.compile(dialect=postgresql.dialect())) == (
-+        'ALTER DATABASE "Legacy-Name" RENAME TO "0123abcd"'
-+    )
-+
-+
-+@pytest.mark.parametrize("name", ['a"; DROP DATABASE x; --', "two words", "", "x" * 64])
-+def test_a_name_that_is_not_a_database_name_is_refused(name):
-+    with pytest.raises(ValueError, match="Invalid Postgres database name"):
-+        admin.RenameDatabase("dlt_database_main", name)
-+    with pytest.raises(ValueError, match="Invalid Postgres database name"):
-+        admin.RenameDatabase(name, "dlt_database_main")
-+
-+
-+@pytest.mark.asyncio
-+async def test_sessions_are_ended_before_the_rename_and_the_engine_is_disposed(monkeypatch):
-+    executed = []
-+    connection = MagicMock()
-+    connection.execution_options = AsyncMock(return_value=connection)
-+    connection.execute = AsyncMock(side_effect=lambda statement, *args: executed.append(statement))
-+    connection.close = AsyncMock()
-+    engine = MagicMock()
-+    engine.connect = AsyncMock(return_value=connection)
-+    engine.dispose = AsyncMock()
-+    created = MagicMock(return_value=engine)
-+    monkeypatch.setattr(admin, "create_async_engine", created)
-+    # Both names leave the cache of databases known to exist.
-+    admin._confirmed_databases.update({("db", 5432, "old_name"), ("db", 5432, "new_name")})
-+
-+    await admin.rename_pg_database("old_name", "new_name", "db", 5432, "cognee", "secret")
-+
-+    assert created.call_args.args[0].database == "postgres"
-+    connection.execution_options.assert_awaited_once_with(isolation_level="AUTOCOMMIT")
-+    assert "pg_terminate_backend" in str(executed[0])
-+    assert isinstance(executed[1], admin.RenameDatabase)
-+    assert (executed[1].db_name, executed[1].new_name) == ("old_name", "new_name")
-+    connection.close.assert_awaited_once()
-+    engine.dispose.assert_awaited_once()
-+    assert not {("db", 5432, "old_name"), ("db", 5432, "new_name")} & admin._confirmed_databases
-+
-+
-+@pytest.mark.asyncio
-+async def test_a_rename_postgres_refuses_is_raised_and_the_engine_is_disposed(monkeypatch):
-+    connection = MagicMock()
-+    connection.execution_options = AsyncMock(return_value=connection)
-+    connection.execute = AsyncMock(side_effect=[None, OSError("database is being accessed")])
-+    connection.close = AsyncMock()
-+    engine = MagicMock()
-+    engine.connect = AsyncMock(return_value=connection)
-+    engine.dispose = AsyncMock()
-+    monkeypatch.setattr(admin, "create_async_engine", MagicMock(return_value=engine))
-+
-+    with pytest.raises(OSError, match="being accessed"):
-+        await admin.rename_pg_database("old_name", "new_name", "db", 5432, "cognee", "secret")
-+
-+    connection.close.assert_awaited_once()
-+    engine.dispose.assert_awaited_once()
-```
-
-**File**: `cognee/tests/unit/modules/migrations/test_drop_name_keyed_dlt_staging.py` (modified, +585/-69)
-```diff
-@@ -1,25 +1,33 @@
--"""The ``drop_name_keyed_dlt_staging`` entry deletes a dataset's name-keyed dlt staging.
-+"""The ``drop_name_keyed_dlt_staging`` entry hands a dataset's name-keyed dlt staging over
-+to the dataset's id only if that dataset alone imported through dlt.
- 
- Staging used to be ``dlt_database_<dataset name>``; it is ``dlt_database_<dataset id>``
--now. These lay both out by hand on SQLite, with the pipeline directories dlt keeps beside
--them, and run the entry on one dataset.
-+now. Most of these lay both out by hand on SQLite, with the pipeline directories dlt keeps
-+beside them, and run the entry on one dataset. The last ones load through dlt itself.
- """
- 
-+import base64
-+import contextlib
-+import hashlib
- import importlib
- import json
  import os
-+import shutil
-+import sqlite3
-+import zlib
- from pathlib import Path
- from types import SimpleNamespace
--from unittest.mock import AsyncMock
-+from unittest.mock import AsyncMock, MagicMock
- from uuid import UUID, uuid4
  
- import pytest
- 
- from cognee.infrastructure.databases.relational.sqlalchemy.SqlAlchemyAdapter import (
-     SQLAlchemyAdapter,
- )
--from cognee.modules.data.models import Dataset
-+from cognee.modules.data.models import Data, Dataset
- from cognee.modules.migrations.migration import MigrationContext
-+from cognee.tasks.ingestion.dlt_utils import pipeline_name_for_scope
- 
- migration = importlib.import_module(
-     "cognee.modules.migrations.versions.drop_name_keyed_dlt_staging"
-@@ -28,15 +36,15 @@
- relational = importlib.import_module("cognee.infrastructure.databases.relational")
- 
- DATASET = UUID("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa")
-+OTHER_DATASET = UUID("bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb")
- ID_KEYED = f"dlt_database_{DATASET.hex}"
- NAME_KEYED = [
-     "dlt_database_main_dataset",
-     "dlt_database_main_dataset__main_dataset",
-     "dlt_database_main_dataset__main_dataset_staging",
- ]
-+HANDED_OVER = [ID_KEYED, f"{ID_KEYED}__main_dataset", f"{ID_KEYED}__main_dataset_staging"]
- KEPT_FILES = [
--    ID_KEYED,
--    f"{ID_KEYED}__main_dataset",
-     "dlt_database_main_dataset__other",  # the staging database of the dataset of that name
-     "dlt_database_other",
-     "cognee_db",
-@@ -50,11 +58,16 @@
-     "host_pipeline": {"dataset_name": "main_dataset"},
- }
- KEPT_PIPELINES = ["host_pipeline", "ingest_dlt_4567", "ingest_dlt_89ab", "ingest_dlt_not_a_state"]
-+MAIN = [(DATASET, "main_dataset")]
-+POSTGRES = SimpleNamespace(
-+    db_provider="postgres", db_host="db", db_port=5432, db_username="cognee", db_password="secret"
-+)
-+POSTGRES_LOGIN = {"host": "db", "port": 5432, "username": "cognee", "password": "secret"}
- 
- 
- @pytest.fixture
- def staging(tmp_path, monkeypatch):
--    """A SQLite staging directory and a dlt pipelines directory holding both layouts."""
-+    """A SQLite staging directory and a dlt pipelines directory in the name-keyed layout."""
-     pytest.importorskip("dlt")
-     before = os.environ.get("LOAD__DELETE_COMPLETED_JOBS")
-     monkeypatch.setenv("DLT_DATA_DIR", str(tmp_path))
-@@ -83,120 +96,318 @@ def _names(folder) -> list[str]:
-     return sorted(path.name for path in folder.iterdir())
- 
- 
--async def _migrate(monkeypatch, names: list[str], dataset_id: UUID | None = DATASET) -> None:
--    monkeypatch.setattr(migration, "_dataset_names", AsyncMock(return_value=names))
-+async def _migrate(
-+    monkeypatch, datasets: list[tuple[UUID, str]], dataset_id: UUID | None = DATASET
-+) -> AsyncMock:
-+    """Run the entry on ``dataset_id`` in a deployment that holds ``datasets``, each of
-+    which imported through dlt."""
+@@ -22,6 +31,16 @@ def enable_tracing(console_output: bool = False) -> None:
+     MeterProvider for memory-semconv metrics, and an OTel log bridge so
+     all cognee loggers emit OTel log records.
+     Optionally prints spans/metrics to the console when *console_output* is True.
 +
-+    async def stored(asked: UUID | None) -> list[tuple[UUID, str]]:
-+        return [dataset for dataset in datasets if asked is None or dataset[0] == asked]
++    When Cognee creates its own TracerProvider and ``OTEL_EXPORTER_OTLP_ENDPOINT`` is
++    configured (directly or derived from Langfuse keys), spans are also exported there.
++    When an external tool such as ``opentelemetry-instrument`` has already installed a
++    TracerProvider, the in-memory exporter is attached to that provider instead of
++    replacing it, so the existing instrumentation keeps working. ``get_last_trace()`` then
++    works when that provider supports ``add_span_processor``.
 +
-+    # The file-layout tests use empty stand-ins for dlt databases. Who owns staging is
-+    # exercised below with real Data rows and dlt tables.
-+    async def owners(ids):
-+        return set(ids)
++    Raises ImportError when the OpenTelemetry packages are not installed. A failure to set
++    up metrics or the log bridge is logged at debug level and does not stop tracing.
+     """
+     global _tracing_enabled
+     setup_tracing(console_output=console_output)
+@@ -41,7 +60,12 @@ def enable_tracing(console_output: bool = False) -> None:
+ 
+ 
+ def disable_tracing() -> None:
+-    """Disable tracing, metrics, and log bridge; shut down their providers."""
++    """Disable tracing, metrics, and log bridge; shut down their providers.
 +
-+    monkeypatch.setattr(migration, "_dlt_owners", owners)
-+    read = AsyncMock(side_effect=stored)
-+    monkeypatch.setattr(migration, "_datasets", read)
-     await migration.migrate(
-         MigrationContext(graph_engine=None, vector_engine=None, dataset_id=dataset_id)
-     )
--    migration._dataset_names.assert_awaited_once_with(dataset_id)
-+    return read
- 
- 
- @pytest.mark.asyncio
--async def test_the_name_keyed_staging_of_the_dataset_is_deleted_and_nothing_else(
-+async def test_the_name_keyed_staging_becomes_the_id_keyed_staging_of_the_dataset(
-     staging, monkeypatch
- ):
--    await _migrate(monkeypatch, ["main_dataset"])
-+    await _migrate(monkeypatch, MAIN)
- 
--    assert _names(staging / "databases") == sorted(KEPT_FILES)
-+    assert _names(staging / "databases") == sorted(HANDED_OVER + KEPT_FILES)
-+    # dlt restores a pipeline's state from its staging database.
-     assert _names(staging / "pipelines") == KEPT_PIPELINES
- 
- 
- @pytest.mark.asyncio
- async def test_a_second_run_changes_nothing(staging, monkeypatch):
--    await _migrate(monkeypat
-```
-
----
-
-### Incident Patch 2: `e147fb66` (2026-12-17)
-**Commit Message**: fix(mcp): Track default writes by UUID and drop name filters (CLO-1793 follow-up) (#7236)
-
-<!-- .github/pull_request_template.md -->
-
-## Description
-<!--
-Please provide a clear, human-generated description of the changes in
-this PR.
-DO NOT use AI-generated descriptions. We want to understand your thought
-process and reasoning.
--->
-
-Follow-up to #7235
-([CLO-1793](https://linear.app/cognee/issue/CLO-1793)), from review. It
-fixes three edge cases in the UUID-only dataset selection and removes
-code the change left behind.
-
-**A default background write was lost when looked up by UUID.**
-`remember(background=True)` without `dataset_id` is tracked by the
-default dataset's name, and with `dataset_id` by UUID. After a default
-write, `recall(dataset_ids=<its UUID>)` answered "no matching memories"
-instead of "still indexing", and `cognify_status(dataset_id=<its UUID>)`
-hid the write's error. Both now check the caller's default dataset under
-its name and its UUID.
-
-**`cognify_status()` without an ID refused two answerable cases.** A
-queued default write is now reported as queued when only a shared
-dataset has that name. A listing without owner IDs (older servers) with
-exactly one dataset of t
-
-**File**: `cognee-mcp/src/cognee_client.py` (modified, +55/-50)
-```diff
-@@ -584,28 +584,34 @@ async def cognify(
-                 await self.cognee.cognify(**kwargs)
-                 return {"status": "success", "message": "Cognify completed successfully"}
- 
--    def _read_scope(
--        self, datasets: list[str] | None, dataset_ids: list[UUID] | None
--    ) -> dict[str, Any]:
--        """Send one explicit filter, or let Cognee resolve all readable datasets."""
--        if dataset_ids is not None:
--            if not dataset_ids:
--                raise ValueError("dataset_ids must contain at least one UUID.")
--            return {
--                "dataset_ids": [str(value) for value in dataset_ids]
--                if self.use_api
--                else dataset_ids
--            }
--        return {"datasets": datasets} if datasets else {}
-+    def _read_scope(self, dataset_ids: list[UUID] | None) -> dict[str, Any]:
-+        """Send the ID filter, or let Cognee resolve all readable datasets."""
-+        if dataset_ids is None:
-+            return {}
-+        if not dataset_ids:
-+            raise ValueError("dataset_ids must contain at least one UUID.")
-+        return {
-+            "dataset_ids": [str(value) for value in dataset_ids] if self.use_api else dataset_ids
-+        }
-+
-+    @staticmethod
-+    def _write_target(dataset_name: str | None, dataset_id: UUID | str | None) -> str | None:
-+        """The name a write goes to, or None when it is addressed by dataset_id.
-+
-+        A write names its dataset one way: an ID, a name, or neither for main_dataset.
-+        """
-+        if dataset_id and dataset_name:
-+            raise ValueError("Pass dataset_id or dataset_name, not both.")
-+        return None if dataset_id else dataset_name or "main_dataset"
- 
-     async def search(
-         self,
-         query_text: str,
-         query_type: str,
--        datasets: list[str] | None = None,
-+        *,
-+        dataset_ids: list[UUID] | None = None,
-         system_prompt: str | None = None,
-         top_k: int = 15,
--        dataset_ids: list[UUID] | None = None,
-     ) -> Any:
-         """
-         Search the knowledge graph.
-@@ -616,10 +622,9 @@ async def search(
-             The search query
-         query_type : str
-             Type of search (e.g., "GRAPH_COMPLETION", "INSIGHTS", etc.)
--        datasets : List[str], optional
--            Names of datasets owned by the caller
-         dataset_ids : List[UUID], optional
--            IDs of readable datasets, including shared ones. Takes precedence over names.
-+            IDs of readable datasets, including shared ones. Omit to search
-+            every dataset the caller can read.
-         system_prompt : str, optional
-             System prompt for completion searches
-         top_k : int
-@@ -634,7 +639,7 @@ async def search(
-             # API mode: Make HTTP request
-             endpoint = f"{self.api_url}/api/v1/search"
-             payload = {"query": query_text, "search_type": query_type.upper(), "top_k": top_k}
--            payload.update(self._read_scope(datasets, dataset_ids))
-+            payload.update(self._read_scope(dataset_ids))
-             if system_prompt:
-                 payload["system_prompt"] = system_prompt
- 
-@@ -652,7 +657,7 @@ async def search(
-                     "top_k": top_k,
-                     **await caller_user_kwargs(),
-                 }
--                search_kwargs.update(self._read_scope(datasets, dataset_ids))
-+                search_kwargs.update(self._read_scope(dataset_ids))
-                 if system_prompt:
-                     search_kwargs["system_prompt"] = system_prompt
-                 results = await self.cognee.search(**search_kwargs)
-@@ -930,7 +935,7 @@ async def _server_takes_entry_node_set(self) -> bool | None:
-     async def remember(
-         self,
-         data: Any,
--        dataset_name: str | None = "main_dataset",
-+        dataset_name: str | None = None,
-         session_id: str | None = None,
-         custom_prompt: str | None = None,
-         filename: str | None = None,
-@@ -943,7 +948,8 @@ async def remember(
-         """Store data in memory via remember().
- 
-         A dataset_id selects an existing writable dataset, including a shared
--        one, and takes precedence over dataset_name.
-+        one. A dataset_name selects or creates one the caller owns. Pass one of
-+        them, or neither for main_dataset.
- 
-         With session_id: direct mode may bridge cache entries to the graph;
-         self_improvement=False disables that bridge. API typed entries stay
-@@ -963,6 +969,7 @@ async def remember(
-         ``node_set`` needs a server that has it on ``QAEntry``; against an
-         older server the call raises instead of storing the entry untagged.
-         """
-+        dataset_name = self._write_target(dataset_name, dataset_id)
-         if content_base64 and data:
-             raise ValueError("Pass either `data` or `filename` + `content_base64`, not both.")
-         if content_base64 and session_id:
-@@ -1084,15 +1091,16 @@ async def remember(
- 
- 
-```
-
-**File**: `cognee-mcp/src/server.py` (modified, +163/-58)
-```diff
-@@ -171,9 +171,12 @@ def _record_task_error(dataset: str, error: str) -> None:
-     bucket.append((datetime.now(timezone.utc).isoformat(), error))
- 
- 
--def _with_task_errors(text: str, dataset: str) -> str:
--    """Append the caller's recorded background task errors for the dataset, newest first."""
--    dataset_errors = _task_errors.get((get_caller_id(), dataset), [])
-+def _with_task_errors(text: str, labels: list[str]) -> str:
-+    """Append the caller's background task errors recorded under ``labels``, newest first."""
-+    caller_id = get_caller_id()
-+    dataset_errors = [
-+        error for label in labels for error in _task_errors.get((caller_id, label), [])
-+    ]
-     if not dataset_errors:
-         return text
-     error_lines = ["\n\nBackground task errors:"]
-@@ -637,6 +640,32 @@ def _invalid_dataset_id(field: str = "dataset_id") -> list[types.TextContent]:
-     return [types.TextContent(type="text", text=text)]
- 
- 
-+def _parse_dataset_id(value: str | None) -> tuple[UUID | None, list[types.TextContent] | None]:
-+    """Parse a tool's dataset_id as (UUID, None); (None, None) when it is omitted.
-+
-+    A blank or malformed value is (None, error reply): it must fail the call,
-+    never select the default dataset.
++    Pending spans are flushed to the configured exporters first. The in-memory buffer is
++    discarded, so read any traces you need before calling this. If the provider was
++    installed by an external tool, that provider is shut down too.
 +    """
-+    if value is None:
-+        return None, None
-+    try:
-+        return UUID(value.strip()), None
-+    except ValueError:
-+        return None, _invalid_dataset_id()
-+
-+
-+def _parse_dataset_ids(
-+    value: str | None,
-+) -> tuple[list[UUID] | None, list[types.TextContent] | None]:
-+    """Parse comma-separated dataset_ids the way ``_parse_dataset_id`` parses one."""
-+    if value is None:
-+        return None, None
-+    try:
-+        return [UUID(item.strip()) for item in value.split(",")], None
-+    except ValueError:
-+        return None, _invalid_dataset_id("dataset_ids")
-+
-+
- @registry.tool(tags={DEFAULT_TAG, MEMORY_TAG})
- async def remember(
-     data: str | None = None,
-@@ -750,11 +779,10 @@ async def remember(
-                 )
-             ]
- 
--    if dataset_id is not None:
--        try:
--            parsed_id = UUID(dataset_id.strip())
--        except ValueError:
--            return _invalid_dataset_id()
-+    parsed_id, invalid = _parse_dataset_id(dataset_id)
-+    if invalid:
-+        return invalid
-+    if parsed_id:
-         target = {"dataset_name": None, "dataset_id": parsed_id}
-         dataset_label = str(parsed_id)
-     else:
-@@ -952,12 +980,9 @@ async def recall(
-     with redirect_stdout(sys.stderr):
-         try:
-             normalized_top_k = validate_top_k(top_k) if top_k is not None else None
--            ids = None
--            if dataset_ids is not None:
--                try:
--                    ids = [UUID(value.strip()) for value in dataset_ids.split(",")]
--                except ValueError:
--                    return _invalid_dataset_id("dataset_ids")
-+            ids, invalid = _parse_dataset_ids(dataset_ids)
-+            if invalid:
-+                return invalid
-             scope_list = parse_csv_list(scope)
-             if code_query is not None and not isinstance(code_query, dict):
-                 raise ValueError("code_query must be a JSON object (dict).")
-@@ -989,26 +1014,21 @@ async def recall(
-             )
-             empty_state = recall_marker_state(results)
-             items = recall_items(results)
--            targets = {str(uid) for uid in ids} if ids else None
--            caller_id = get_caller_id()
--            queued = any(
--                not task.done() and owner == caller_id and (targets is None or dataset in targets)
--                for task, (owner, dataset) in _background_task_datasets.items()
--            )
-             # An ambiguous name is answered: no indexing hint, no diagnostics.
-             ambiguous = empty_state is not None and empty_state.state == "ambiguous"
--            if not items and queued and not ambiguous:
-+            if not items and not ambiguous and _write_is_queued(ids):
-                 empty_state = RecallState("indexing")
--            elif not items and empty_state is None:
-+            elif not items and not ambiguous:
-+                # One budget for every lookup an empty result triggers.
-                 try:
-                     deadline = asyncio.get_running_loop().time() + _RECALL_STATE_TIMEOUT_SECONDS
-                     empty_state = await asyncio.wait_for(
--                        cognee_client.get_recall_state(dataset_ids=ids, deadline=deadline),
-+                        _empty_recall_state(ids, empty_state, deadline),
-                         timeout=_RECALL_STATE_TIMEOUT_SECONDS,
-                     )
-                 except Exception:
-                     logger.debug("Recall empty-state diagnostics unavailable", exc_info=True)
--                    empty_state = RecallState("none")
-+                    empty_state = empty_state or RecallState("none")
-             return [
-                 types.TextContent(
-                     type="text",
-@@ -1199,10 +1219,9 @@ async
-```
-
-**File**: `cognee-mcp/tests/test_cognify_status.py` (modified, +111/-5)
-```diff
-@@ -153,13 +153,119 @@ async def test_missing_dataset_still_shows_background_errors(direct_client, monk
-     assert "LLM key rejected" in result[0].text
- 
- 
--@pytest.mark.parametrize("owner", [None, "other-user"])
--async def test_default_status_never_uses_a_shared_or_unknown_dataset(
--    direct_client, monkeypatch, owner
--):
-+@pytest.mark.asyncio
-+async def test_default_status_never_uses_a_shared_dataset(direct_client, monkeypatch):
-     monkeypatch.setattr(server, "_agent_scoped_default_dataset", lambda: "project")
-     monkeypatch.setattr(server.cognee_client, "caller_user_id", AsyncMock(return_value="caller"))
--    direct_client.sdk.list_datasets.return_value[0].owner_id = owner
-+    direct_client.sdk.list_datasets.return_value[0].owner_id = "other-user"
-+
-+    result = await server.cognify_status()
-+    assert result[0].text == "❌ Dataset 'project' not found"
-+
-+    # The caller's own default does not exist until its queued remember runs.
-+    gate = asyncio.Event()
-+    task = server._track_background(gate.wait(), dataset="project")
-+    try:
-+        queued = await server.cognify_status()
-+    finally:
-+        gate.set()
-+        await task
-+    assert queued[0].text == "⏳ Dataset 'project' has no status yet: its remember is queued"
-+    direct_client.sdk.get_status.assert_not_awaited()
-+
-+
-+@pytest.mark.asyncio
-+async def test_default_status_fails_when_the_caller_is_unknown(direct_client, monkeypatch):
-+    monkeypatch.setattr(server, "_agent_scoped_default_dataset", lambda: "project")
-+    monkeypatch.setattr(server.cognee_client, "caller_user_id", AsyncMock(return_value=None))
-+    direct_client.sdk.list_datasets.return_value[0].owner_id = "someone"
-+    result = await server.cognify_status()
-+    assert "dataset_id from list_datasets" in result[0].text
-+    direct_client.sdk.get_status.assert_not_awaited()
-+
-+
-+@pytest.mark.asyncio
-+async def test_the_only_match_of_a_listing_without_owners_is_not_assumed_owned(
-+    direct_client, monkeypatch
-+):
-+    """It may be a teammate's shared dataset, while the caller's own does not exist yet."""
-+    monkeypatch.setattr(server, "_agent_scoped_default_dataset", lambda: "project")
-+    monkeypatch.setattr(server, "_task_errors", {})
-+    server._record_task_error("project", "LLM key rejected")
-+
-     result = await server.cognify_status()
-     assert "dataset_id from list_datasets" in result[0].text
-     direct_client.sdk.get_status.assert_not_awaited()
-+
-+    by_id = await server.cognify_status(dataset_id=str(direct_client.dataset_id))
-+    assert "LLM key rejected" not in by_id[0].text
-+
-+
-+@pytest.mark.asyncio
-+async def test_default_write_is_found_by_the_uuid_of_the_default_dataset(
-+    direct_client, monkeypatch
-+):
-+    """A default write is tracked by name; the agent may look it up by UUID."""
-+    monkeypatch.setattr(server, "_agent_scoped_default_dataset", lambda: "project")
-+    monkeypatch.setattr(server.cognee_client, "caller_user_id", AsyncMock(return_value="caller"))
-+    monkeypatch.setattr(server, "_task_errors", {})
-+    direct_client.sdk.list_datasets.return_value[0].owner_id = "caller"
-+    own_id = str(direct_client.dataset_id)
-+    server._record_task_error("project", "LLM key rejected")
-+    server._record_task_error(own_id, "disk full")
-+
-+    for result in (await server.cognify_status(dataset_id=own_id), await server.cognify_status()):
-+        assert "LLM key rejected" in result[0].text and "disk full" in result[0].text
-+
-+    monkeypatch.setattr(server.cognee_client, "recall", AsyncMock(return_value=[]))
-+    probe = AsyncMock(return_value=server.RecallState("none"))
-+    monkeypatch.setattr(server.cognee_client, "get_recall_state", probe)
-+    listing = direct_client.sdk.list_datasets
-+    listing.reset_mock()
-+    gate = asyncio.Event()
-+    task = server._track_background(gate.wait(), dataset="project")
-+    try:
-+        own = await server.recall("q", dataset_ids=own_id)
-+        other = await server.recall("q", dataset_ids=str(uuid4()))
-+    finally:
-+        gate.set()
-+        await task
-+    assert own[0].text.startswith("still indexing")
-+    assert not other[0].text.startswith("still indexing")
-+    # One listing per recall: the diagnostics reuse the one the ownership check fetched.
-+    assert listing.await_count == 2
-+    assert [d["id"] for d in probe.await_args.kwargs["visible"]] == [own_id]
-+
-+
-+@pytest.mark.asyncio
-+async def test_default_write_lookup_stays_within_the_diagnostics_budget(direct_client, monkeypatch):
-+    monkeypatch.setattr(server, "_agent_scoped_default_dataset", lambda: "project")
-+    monkeypatch.setattr(server, "_RECALL_STATE_TIMEOUT_SECONDS", 0.01)
-+    monkeypatch.setattr(server.cognee_client, "recall", AsyncMock(return_value=[]))
-+
-+    async def stalled(**kwargs):
-+        await asyncio.Event().wait()
-+
-+    monkeypatch.setattr(server.cognee_client, "list_datasets", stalled)
-+    gate = asyncio.Event()
-+    task = server._track_background(gate.wait(), dataset="project")
-+    try:
-+        
-```
-
-**File**: `cognee-mcp/tests/test_mcp_auth.py` (modified, +6/-6)
-```diff
-@@ -1193,10 +1193,10 @@ async def operation(*args, **kwargs):
- async def _run_every_direct_operation(client):
-     await client.add("text", dataset_name="d")
-     await client.cognify(datasets=["d"])
--    await client.search("q", "CHUNKS", datasets=["d"])
-+    await client.search("q", "CHUNKS", dataset_ids=[uuid4()])
-     await client.remember(data="text", dataset_name="d")
--    await client.recall("q", datasets=["d"])
--    await client.forget(dataset="d")
-+    await client.recall("q", dataset_ids=[uuid4()])
-+    await client.forget(dataset_id=uuid4())
-     await client.improve(dataset_name="d")
-     await client.list_datasets()
-     await client.delete(data_id=uuid4(), dataset_id=uuid4())
-@@ -1429,13 +1429,13 @@ def test_api_mode_calls_the_api_as_the_caller_not_as_the_server():
- API_MODE_OPERATIONS = {
-     "add": lambda c: c.add("text", dataset_name="d"),
-     "cognify": lambda c: c.cognify(datasets=["d"]),
--    "search": lambda c: c.search("q", "CHUNKS", datasets=["d"]),
-+    "search": lambda c: c.search("q", "CHUNKS", dataset_ids=[uuid4()]),
-     "delete": lambda c: c.delete(data_id=uuid4(), dataset_id=uuid4()),
-     "get_pipeline_status": lambda c: c.get_pipeline_status([uuid4()], "cognify_pipeline"),
-     "list_datasets": lambda c: c.list_datasets(),
-     "remember": lambda c: c.remember(data="text", dataset_name="d"),
--    "recall": lambda c: c.recall("q", datasets=["d"]),
--    "forget": lambda c: c.forget(dataset="d"),
-+    "recall": lambda c: c.recall("q", dataset_ids=[uuid4()]),
-+    "forget": lambda c: c.forget(dataset_id=uuid4()),
-     "improve": lambda c: c.improve(dataset_name="d"),
-     "get_recall_state": lambda c: c.get_recall_state(["d"]),
-     "remember_turn": lambda c: c.remember_turn(session_id="s", question="q", answer="a"),
-```
-
-**File**: `cognee-mcp/tests/test_mcp_dataset_ids.py` (modified, +28/-3)
-```diff
-@@ -59,7 +59,7 @@ def handle(request):
- async def test_explicit_uuids_skip_name_resolution(requests):
-     await server.recall(query="q", dataset_ids=f"{SHARED}, {OWNED}")
-     await server.code_search(operation="query_facts", dataset_ids=str(SHARED))
--    await server.cognee_client.search("q", "CHUNKS", datasets=["notes"], dataset_ids=[SHARED])
-+    await server.cognee_client.search("q", "CHUNKS", dataset_ids=[SHARED])
- 
-     assert [r.url.path for r in requests] == ["/api/v1/recall", "/api/v1/recall", "/api/v1/search"]
-     recall, code, search = [json.loads(r.content) for r in requests]
-@@ -142,6 +142,13 @@ async def test_listing_keeps_readable_ids_if_identity_lookup_times_out(requests,
-     assert f"(id {OWNED}), owned by you" in recovered[0].text
- 
- 
-+async def test_listing_fails_cleanly_if_identity_lookup_breaks(requests, monkeypatch):
-+    caller = AsyncMock(side_effect=RuntimeError("database unavailable"))
-+    monkeypatch.setattr(server.cognee_client, "caller_user_id", caller)
-+    listed = await server.list_datasets()
-+    assert listed[0].text.startswith("Error: List datasets failed")
-+
-+
- async def test_no_identity_lookup_without_dataset_owners(monkeypatch):
-     client = SimpleNamespace(
-         list_datasets=AsyncMock(return_value=[{"name": "notes", "id": str(SHARED)}]),
-@@ -237,12 +244,14 @@ async def test_direct_mode_passes_native_uuids_to_sdk(monkeypatch):
-     client.cognee = sdk
-     monkeypatch.setattr(server, "cognee_client", client)
- 
--    await client.recall("hello", datasets=["notes"], dataset_ids=[SHARED])
--    await client.search("hello", "CHUNKS", datasets=["notes"], dataset_ids=[SHARED])
-+    await client.recall("hello", dataset_ids=[SHARED])
-+    await client.search("hello", "CHUNKS", dataset_ids=[SHARED])
-     for call in (sdk.recall, sdk.search):
-         assert call.await_args.kwargs["dataset_ids"] == [SHARED]
-         assert "datasets" not in call.await_args.kwargs
- 
-+    with pytest.raises(ValueError, match="not both"):
-+        await client.remember(data="note", dataset_name="notes", dataset_id=SHARED)
-     result = await client.remember(data="note", dataset_id=SHARED)
-     assert sdk.remember.await_args.kwargs["dataset_id"] == SHARED
-     assert "dataset_name" not in sdk.remember.await_args.kwargs
-@@ -251,6 +260,22 @@ async def test_direct_mode_passes_native_uuids_to_sdk(monkeypatch):
-     assert sdk.forget.await_args.kwargs["dataset_id"] == SHARED
- 
- 
-+async def test_positional_client_arguments_never_reach_the_sdk():
-+    """forget("engineering") once named a dataset; it must not become everything=True."""
-+    client = CogneeClient()
-+    client.cognee = sdk = SimpleNamespace(
-+        forget=AsyncMock(), recall=AsyncMock(), search=AsyncMock()
-+    )
-+    with pytest.raises(TypeError):
-+        await client.forget("engineering")
-+    with pytest.raises(TypeError):
-+        await client.recall("q", None, ["notes"])
-+    with pytest.raises(TypeError):
-+        await client.search("q", "CHUNKS", ["notes"])
-+    for call in (sdk.forget, sdk.recall, sdk.search):
-+        call.assert_not_awaited()
-+
-+
- async def test_queued_write_and_error_follow_only_the_shared_uuid(monkeypatch):
-     client = SimpleNamespace(
-         remember=AsyncMock(side_effect=ValueError("write refused")),
-```
-
-**File**: `cognee-mcp/tests/test_mcp_improve.py` (modified, +4/-2)
-```diff
-@@ -243,7 +243,9 @@ async def handler(request: httpx.Request) -> httpx.Response:
-     await client.client.aclose()
-     client.client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+     global _tracing_enabled
+     shutdown_tracing()
      try:
--        await client.improve(dataset_name="ds", dataset_id=UUID(DATASET_ID))
-+        await client.improve(dataset_id=UUID(DATASET_ID))
-+        with pytest.raises(ValueError, match="not both"):
-+            await client.improve(dataset_name="ds", dataset_id=UUID(DATASET_ID))
-     finally:
-         await client.close()
+@@ -68,7 +92,11 @@ def is_tracing_enabled() -> bool:
+     ``cognee_tracing_enabled`` config field, then falls back to the env var
+     directly (to support runtime changes, e.g. in tests). When enabled but
+     not yet initialized, lazily calls ``enable_tracing()`` if OpenTelemetry
+-    is available.
++    is available. Without OpenTelemetry it still returns True, but spans are no-ops.
++
++    ``new_span``, the LLM adapters and ``GET /api/v1/activity/spans`` call this before recording
++    or reading spans, so setting ``COGNEE_TRACING_ENABLED=true`` or Langfuse keys is enough
++    to turn tracing on without calling ``enable_tracing()`` in code.
+     """
+     global _tracing_enabled
  
-@@ -253,7 +255,7 @@ async def handler(request: httpx.Request) -> httpx.Response:
- 
-     local = CogneeClient()
-     local.cognee = SimpleNamespace(improve=AsyncMock(return_value={}))
--    await local.improve(dataset_name="ds", dataset_id=UUID(DATASET_ID))
-+    await local.improve(dataset_id=UUID(DATASET_ID))
-     assert local.cognee.improve.call_args.kwargs == {"dataset": UUID(DATASET_ID)}
- 
- 
-```
-
-**File**: `cognee-mcp/tests/test_read_dataset_scope.py` (modified, +4/-4)
-```diff
-@@ -11,8 +11,7 @@
- 
- @pytest.mark.asyncio
- @pytest.mark.parametrize("method", ["search", "recall"])
--@pytest.mark.parametrize("datasets", [None, [], ["typo"]])
--async def test_api_read_preserves_scope_without_listing_datasets(method, datasets):
-+async def test_api_unscoped_read_sends_no_filter_and_lists_no_datasets(method):
-     requests = []
- 
-     async def handler(request):
-@@ -25,12 +24,12 @@ async def handler(request):
-     client.list_datasets = AsyncMock(side_effect=AssertionError("scope must resolve server-side"))
-     try:
-         kwargs = {"query_type": "GRAPH_COMPLETION"} if method == "search" else {}
--        await getattr(client, method)("q", datasets=datasets, **kwargs)
-+        await getattr(client, method)("q", **kwargs)
-     finally:
-         await client.close()
-     assert len(requests) == 1
-     body = json.loads(requests[0].content)
--    assert body.get("datasets") == (datasets or None)
-+    assert "datasets" not in body and "dataset_ids" not in body
-     client.list_datasets.assert_not_awaited()
+@@ -99,7 +127,13 @@ def is_tracing_enabled() -> bool:
  
  
-@@ -43,3 +42,4 @@ async def test_direct_unscoped_read_does_not_invent_main_dataset(method):
-     kwargs = {"query_type": "GRAPH_COMPLETION"} if method == "search" else {}
-     await getattr(client, method)("q", **kwargs)
-     assert "datasets" not in operation.call_args.kwargs
-+    assert "dataset_ids" not in operation.call_args.kwargs
-```
-
-**File**: `cognee-mcp/tests/test_recall_fresh_session.py` (modified, +7/-7)
-```diff
-@@ -45,15 +45,15 @@ async def handler(request: httpx.Request) -> httpx.Response:
- 
- @pytest.mark.asyncio
- async def test_off_by_default_no_session_is_sent():
--    sent = await _api_payloads([{"datasets": ["d"]}])
-+    sent = await _api_payloads([{}])
-     assert "session_id" not in sent[0]
+ def get_last_trace() -> CogneeTrace | None:
+-    """Return the most recent completed trace from the in-memory buffer."""
++    """Return the most recent completed trace from the in-memory buffer.
++
++    Call it right after an operation to inspect that operation: the returned ``CogneeTrace``
++    offers ``summary()`` (root operation, total duration, per-span-name breakdown, errors),
++    ``tree()`` and ``spans()``. Returns None when tracing is not set up or nothing has been
++    recorded yet.
++    """
+     exporter = get_exporter()
+     if exporter is None:
+         return None
+@@ -110,7 +144,12 @@ def get_last_trace() -> CogneeTrace | None:
  
  
- @pytest.mark.asyncio
- @pytest.mark.parametrize("value", ["true", "1", "yes", "on", "TRUE"])
- async def test_each_call_gets_its_own_session(monkeypatch, value):
-     monkeypatch.setenv("COGNEE_MCP_RECALL_FRESH_SESSION", value)
--    sent = await _api_payloads([{"datasets": ["d"]}, {"datasets": ["d"]}])
-+    sent = await _api_payloads([{}, {}])
-     first, second = sent[0]["session_id"], sent[1]["session_id"]
-     assert first.startswith("mcp-recall-") and second.startswith("mcp-recall-")
-     assert first != second
-@@ -63,14 +63,14 @@ async def test_each_call_gets_its_own_session(monkeypatch, value):
- @pytest.mark.parametrize("value", ["", "false", "0", "no"])
- async def test_falsy_values_leave_requests_unchanged(monkeypatch, value):
-     monkeypatch.setenv("COGNEE_MCP_RECALL_FRESH_SESSION", value)
--    sent = await _api_payloads([{"datasets": ["d"]}])
-+    sent = await _api_payloads([{}])
-     assert "session_id" not in sent[0]
+ def get_all_traces() -> list[CogneeTrace]:
+-    """Return all traces currently held in the in-memory buffer."""
++    """Return all traces currently held in the in-memory buffer.
++
++    The buffer keeps the 50 most recent traces and evicts older ones. Returns an empty
++    list when tracing is not set up. Traces of all users are included; use
++    ``GET /api/v1/activity/spans`` for a per-user view.
++    """
+     exporter = get_exporter()
+     if exporter is None:
+         return []
+@@ -119,7 +158,10 @@ def get_all_traces() -> list[CogneeTrace]:
  
  
- @pytest.mark.asyncio
- async def test_a_session_the_caller_sends_is_kept(monkeypatch):
-     monkeypatch.setenv("COGNEE_MCP_RECALL_FRESH_SESSION", "true")
--    sent = await _api_payloads([{"datasets": ["d"], "session_id": "chat-42"}])
-+    sent = await _api_payloads([{"session_id": "chat-42"}])
-     assert sent[0]["session_id"] == "chat-42"
- 
- 
-@@ -87,12 +87,12 @@ async def test_direct_client_uses_a_fresh_session_only_when_set(monkeypatch):
-     client = CogneeClient()
-     client.cognee = SimpleNamespace(recall=AsyncMock(return_value=[]))
- 
--    await client.recall("q", datasets=["d"])
-+    await client.recall("q")
-     assert "session_id" not in client.cognee.recall.call_args.kwargs
- 
-     monkeypatch.setenv("COGNEE_MCP_RECALL_FRESH_SESSION", "true")
--    await client.recall("q", datasets=["d"])
-+    await client.recall("q")
-     assert client.cognee.recall.call_args.kwargs["session_id"].startswith("mcp-recall-")
- 
--    await client.recall("q", datasets=["d"], session_id="chat-42")
-+    await client.recall("q", session_id="chat-42")
-     assert client.cognee.recall.call_args.kwargs["session_id"] == "chat-42"
+ def clear_traces() -> None:
+-    """Clear the in-memory trace buffer."""
++    """Clear the in-memory trace buffer.
++
++    Spans already sent to an OTLP backend are not affected. Tracing stays enabled.
++    """
+     exporter = get_exporter()
+     if exporter is not None:
+         exporter.clear()
 ```
 
 ---
 
-### Incident Patch 3: `83b5afd9` (2026-12-17)
-**Commit Message**: fix: Clarify MCP startup and cleanup messages
+### Incident Patch 2: `4f1b7872` (2026-12-19)
+**Commit Message**: docs: Strengthen docstrings in cognee/api/v1/visualize/memory_provenance.py (RES-28) (#7281)
 
-Keep account details out of startup messages and record the traceback when cleanup fails so the next scheduled pass can proceed.
+Docstring-only changes to
+`cognee/api/v1/visualize/memory_provenance.py`, produced by the
+`docstring-author` and `docstring-critic` skills (RES-28).
 
-Signed-off-by: Igor Ilic <[REDACTED_EMAIL]>
+The author explains what the capability unlocks, what Cognee handles
+for callers, and which conditions apply. A separate critic checks
+truthfulness and overly promotional tone, preserving supported
+positive framing and recording evidence in the ledger below.
 
-**File**: `cognee-mcp/README.md` (modified, +3/-3)
+`tools/check_docstring_pilot_diff.py` checks changed paths, syntax
+trees without docstrings, and comment text. Review the final diff for
+useful benefits, relevant conditions, and evidence for its claims.
+*Reviewer should check* lists plausible claims the critic removed
+because their evidence remained unclear.
+
+- Target: `cognee/api/v1/visualize/memory_provenance.py`
+- Validation base: `4970c1cc27276085071fdda910f857e2441c319d` on `dev`
+- Published head: `845c5b714c117cfba15bf3dcdf81c5f2249c4bce`
+- Run: https://github.com/topoteretes/cognee/actions/runs/50319794823
+
+---
+
+## Verdict
+
+changed
+
+## Claim ledger — cognee/api/v1/visualize/memory_provenance.py
+
+| Claim introduced or strengthened
+
+**File**: `cognee/api/v1/visualize/memory_provenance.py` (modified, +38/-6)
 ```diff
-@@ -435,9 +435,9 @@ superuser anyone can sign in as. The server starts with it, with a warning, only
- binds a loopback address (`--host 127.0.0.1`, the default outside Docker) and its
- `MCP_BASE_URL` is a loopback address too. Any other bind does not start with it, which
- includes every Docker container (they bind `0.0.0.0`, and the server cannot see on which
--address the port is published). Every active superuser is checked, not only the current
--`DEFAULT_USER_EMAIL`, and the error names the account. Change the password through the
--cognee API, signed in as that account: `PATCH /api/v1/users/me` with the body
-+address the port is published). Cognee checks every active superuser, including accounts
-+created under earlier values of `DEFAULT_USER_EMAIL`. Startup messages omit account emails.
-+Sign in as each affected superuser and send `PATCH /api/v1/users/me` with the body
- `{"password": "<new password>"}`. `DEFAULT_USER_PASSWORD` never replaces a password the
- account already has. Without an API server, the migration script in
- [Upgrading to v1.0.0](#-upgrading-to-v100) sets a password of your own on that account.
+@@ -9,8 +9,14 @@
+ The actor layer is read purely from the relational database (no knowledge-graph
+ DB and no LLM required), so it works even when the graph backend is unavailable.
+ When ``include_memory=True`` the extracted memory (entities/relationships) is
+-folded in from the relational ``nodes``/``edges`` tables and linked back to the
+-files it was extracted from.
++folded in and linked back to the files it was extracted from by ``mentions``
++edges. The memory comes from the graph's own provenance when the graph store is
++marked as carrying it, and otherwise from the relational ``nodes``/``edges``
++tables; only the memory layer touches the graph backend. The memory layer is
++restricted to the same in-scope datasets as the actor layer, so within the
++caller's scope one call shows who owns a dataset, which grants and agents can
++read or change it, which sessions were recorded in it, and what memory was
++extracted from its files.
+ 
+ Entry points:
+     * ``build_provenance_graph(...)`` — pure, side-effect-free assembly from
+@@ -192,6 +198,13 @@ def build_provenance_graph(
+ 
+     Node ids are namespaced (``user:<id>`` etc.) so the actor layers never
+     collide with each other or with raw memory-node ids.
++
++    An edge is created only when both of its endpoints are nodes, and repeated
++    edges are collapsed, so a reference to a record that was not passed in is
++    dropped rather than left dangling. ACL permissions map to ``reads``,
++    ``writes``, ``can_delete`` and ``can_share`` edges; other permission names
++    are ignored. The result has the shape of ``GraphDBInterface.get_graph_data()``,
++    so the same visualization code that renders a knowledge graph renders it.
+     """
+     tenants = tenants or []
+     users = users or []
+@@ -558,8 +571,10 @@ async def _read_roles_and_grants(
+     scope_user_ids: list[str] | None = None,
+     scope_dataset_ids: list[str] | None = None,
+ ) -> tuple[list[RoleRecord], list[AclGrantRecord]]:
+-    """Best-effort read of roles (with membership) and ACL grants on the
+-    in-scope datasets.
++    """Read roles (with membership) and ACL grants on the in-scope datasets.
++
++    Unlike the agent and session readers, this read is not best-effort: a
++    database error propagates to the caller.
+ 
+     ``Principal.id``/``Principal.type`` are read as bare columns rather than
+     through ``select(Principal)`` or an outer join onto ``User``/``Role``/
+@@ -653,8 +668,13 @@ async def get_memory_provenance_graph(
+     """Read live relational data and project it into a provenance ``(nodes, edges)``.
+ 
+     Args:
+-        include_memory: when True, fold in the extracted memory from the
+-            relational ``nodes``/``edges`` tables and link it to source files.
++        include_memory: when True, fold in the extracted memory of the in-scope
++            datasets and link it to source files. The memory is read from the
++            graph's own provenance when the graph store is marked as carrying
++            it and that read finds memory nodes, and otherwise from the
++            relational ``nodes``/``edges`` tables.
++            An error raised by the graph read propagates and is not replaced by
++            the relational read. Either reader returns at most 5000 memory nodes.
+         scope_tenant_ids: when set, restrict the graph to these tenants (and the
+             users/datasets/agents/sessions/memory within them). REQUIRED in
+             multi-tenant deployments — without a scope this reads EVERY tenant's
+@@ -688,6 +708,12 @@ async def get_memory_provenance_graph(
+             empty list projects none.
+         When neither scope is given the read is global — the OSS local default,
+         where the single user owns everything.
++
++    Returns:
++        ``(nodes, edges)`` from ``build_provenance_graph``, in the shape that
++        ``get_graph_data()`` returns. Agent connections, sessions and the
++        relational memory read are best-effort: when they cannot be read they
++        are left out and the rest of the graph is still returned.
+     """
+     from sqlalchemy import select
+     from sqlalchemy.orm import joinedload, selectinload
+@@ -907,6 +933,11 @@ async def visualize_memory_provenance(
+ ) -> str:
+     """Render the live memory-provenance graph to a self-contained HTML file.
+ 
++    The HTML is written to ``destination_file_path``, or to
++    ``~/graph_visualization.html`` when no path is given, and is also returned
++    as a string. ``GET /api/v1/schema/provenance`` serves this HTML after resolving
++    the scope arguments for the authenticated caller.
++
+     ``scope_tenant_ids`` / ``scope_user_ids`` restrict the graph to a tenant or
+     user, and ``scope_dataset_ids`` narrows it further to the caller's readable
+     datasets and the files, grants, memory, agents and sessions hanging off them
+@@ -951,6 +982,7 @@ async def get_memory_provenance_payload(
+     instead of interpolated into a template. The two cannot drift on the
+     data for the same reason CLO-4
 ```
 
-**File**: `cognee-mcp/src/oauth.py` (modified, +2/-2)
+---
+
+### Incident Patch 3: `3da7e9f1` (2026-12-19)
+**Commit Message**: docs: Tidy start_ui, visualization and conflict docstrings (RES-28)
+
+start_ui: use reST literals, wrap long lines, say that an MCP container
+exiting after launch is not detected, list a failed npm install and other
+startup errors among the None results, and say the frontend comes from a
+tag's source archive. Wrap a broken line in cognee_network_visualization.
+Tie the resolve_conflict explanation note to EXPLANATIONS_WRITABLE instead
+of to the current release.
+
+**File**: `cognee/api/v1/ui/ui.py` (modified, +21/-17)
 ```diff
-@@ -337,8 +337,8 @@ async def remove_expired_entries(self, interval: float = CULL_INTERVAL_SECONDS)
-         while True:
-             try:
-                 await self._store.cull()
--            except Exception as error:  # noqa: BLE001 - one failed round must not end the timer
--                logger.warning("MCP sign-in: removing expired entries failed: %s", error)
-+            except Exception:
-+                logger.warning("MCP sign-in: removing expired entries failed", exc_info=True)
-             await asyncio.sleep(interval)
+@@ -524,14 +524,14 @@ def start_ui(
+     """
+     Start the cognee frontend UI server, optionally with the backend API server and MCP server.
  
-     # ── Clients ──────────────────────────────────────────────────────────────
+-    This is the launcher behind `cognee-cli -ui`, which enables all three servers. One call
++    This is the launcher behind ``cognee-cli -ui``, which enables all three servers. One call
+     gives a local web interface on this machine. The frontend runs in local mode
+     (``NEXT_PUBLIC_IS_CLOUD_ENVIRONMENT=false`` unless the environment already sets it), so
+     it talks to a cognee API at ``http://localhost:8000`` instead of the cloud service. The
+     frontend does not follow ``backend_port``; set ``COGNEE_BACKEND_URL`` to point it at
+-    another address. With ``start_backend=True`` this call
+-    also starts that API; otherwise the caller must already serve it, as the cookbook UI
+-    scripts do with an in-process uvicorn server on port 8000.
++    another address. With ``start_backend=True`` this call also starts that API; otherwise
++    the caller must already serve it, as the cookbook UI scripts do with an in-process
++    uvicorn server on port 8000.
+ 
+     This function will:
+     1. Check that the frontend port and, if requested, the backend port are free
+@@ -543,23 +543,26 @@ def start_ui(
+     7. Start the frontend server (``npm run dev``)
+     8. Optionally open the browser
+ 
+-    The backend and MCP server bind to localhost only. The backend runs ``cognee.api.client:app`` with
+-    ``DEFAULT_USER_PASSWORD`` set to ``default_password`` unless the environment already
+-    sets it. This lets the login form sign in as the default user on a fresh install.
++    The backend and MCP server bind to localhost only. The backend runs
++    ``cognee.api.client:app`` with ``DEFAULT_USER_PASSWORD`` set to ``default_password``
++    unless the environment already sets it. This lets the login form sign in as the default
++    user on a fresh install.
+ 
+     The MCP server is optional, and its failures do not stop the launch. It runs the
+     ``cognee/cognee-mcp:main`` Docker image with the SSE transport. If its port is in use,
+-    the Docker daemon is unreachable, or the image pull or container start fails, the
+-    launcher logs the reason and continues without it. When ``start_backend`` is True, MCP
+-    runs in API mode: it sends requests to the started backend, and each MCP client sends an
+-    API key of that backend. The MCP server forwards that key in the ``X-Api-Key`` header,
+-    where the API reads API keys. Otherwise it runs in direct mode: it reads
+-    ``.env`` from the current working directory and needs an account that callers can sign
+-    in with, such as ``DEFAULT_USER_PASSWORD`` in that file.
++    the Docker daemon is unreachable, the image pull fails or ``docker run`` cannot be
++    launched, the launcher logs the reason and continues without it. A container that exits
++    after launch is not detected; its error shows in the ``[MCP]`` output. When
++    ``start_backend`` is True, MCP runs in API mode: it sends requests to the started
++    backend, and each MCP client sends an API key of that backend. The MCP server forwards
++    that key in the ``X-Api-Key`` header, where the API reads API keys. Otherwise it runs in
++    direct mode: it reads ``.env`` from the current working directory and needs an account
++    that callers can sign in with, such as ``DEFAULT_USER_PASSWORD`` in that file.
+ 
+     A checkout that contains ``cognee-frontend/`` uses it directly. A pip install downloads
+-    the frontend from the GitHub release that matches the installed cognee version and
+-    caches it in ``~/.cognee/ui-cache/`` until that version changes.
++    the source archive of the GitHub tag that matches the installed cognee version, takes
++    ``cognee-frontend/`` from it and caches it in ``~/.cognee/ui-cache/`` until that version
++    changes.
+ 
+     This call blocks for several seconds while servers start (longer on the first download
+     or ``npm install``). In async code, run it in a worker thread, for example with
+@@ -582,7 +585,8 @@ def start_ui(
+     Returns:
+         subprocess.Popen object representing the running frontend server, or None if failed
+         A busy frontend or backend port, an early backend or frontend exit, a declined or
+-        failed download, or missing Node.js/npm causes a None result.
++        failed download, missing Node.js/npm, a failed ``npm install`` or any other startup
++        exception (which is logged) causes a None result.
+         The UI is reachable once Next.js finishes compiling, which can be after this returns.
+         Failed startup cleans up processes and containers created by this call.
+         After successful startup, the caller owns shutdown of all resources reported
 ```
 
-**File**: `cognee-mcp/src/server.py` (modified, +9/-10)
+**File**: `cognee/modules/conflicts/methods.py` (modified, +2/-2)
 ```diff
-@@ -479,18 +479,18 @@ async def _prepare_sign_in(host: str, auth: CogneeOAuthProvider) -> None:
-         await set_default_user_password_if_unset()
-     public_password_accounts = await superusers_with_public_password()
-     # Logged before the refusals below: a server that does not start says it too.
--    unclaimed = await default_user_with_unclaimed_memory(public_password_accounts)
--    auth.has_unclaimed_memory = unclaimed is not None
-+    auth.has_unclaimed_memory = (
-+        await default_user_with_unclaimed_memory(public_password_accounts) is not None
-+    )
-     if auth.has_unclaimed_memory:
-         logger.warning(
--            "The default user (%s) owns memory in this database, and nobody has chosen its "
-+            "The default user owns memory in this database, and nobody has chosen its "
-             "password. Before cognee-mcp 1.0.0 the http and sse transports ran every call as "
-             "that account (stdio, the cognee SDK and the CLI still do), so memory stored that "
-             "way is there, and an account created on the sign-in page sees none of it. To sign "
-             "in to it with an email and password of your own, stop the server and run `python "
-             "migrations/migrate_default_user_data.py`: see 'Upgrading to v1.0.0' in "
--            "cognee-mcp/README.md. This concerns the http and sse transports only.",
--            unclaimed,
-+            "cognee-mcp/README.md. This concerns the http and sse transports only."
-         )
-     if not await someone_can_sign_in() and not (
-         auth.allow_registration and {"login", "register"} <= await auth.login_methods()
-@@ -502,11 +502,10 @@ async def _prepare_sign_in(host: str, auth: CogneeOAuthProvider) -> None:
-         )
-     if public_password_accounts:
-         message = (
--            f"The password of {', '.join(public_password_accounts)} is the public "
--            "'default_password', so anyone who reaches this server can sign in as that "
--            "superuser. DEFAULT_USER_PASSWORD never replaces a stored password: change it "
--            "through the cognee API, signed in as that account, with PATCH /api/v1/users/me "
--            'and the body {"password": "<new password>"}. On a docker compose stack with '
-+            "At least one superuser still uses the public default password. "
-+            "DEFAULT_USER_PASSWORD never replaces a stored password. Sign in as each "
-+            "affected superuser and change its password through the Cognee API with "
-+            "PATCH /api/v1/users/me. On a docker compose stack with "
-             "no data to keep, `docker compose down -v` and a DEFAULT_USER_PASSWORD of your "
-             "own in .env start over instead."
-         )
+@@ -185,8 +185,8 @@ async def resolve_conflict(
+     ids. A decision is idempotent over the same facts and a new one revises it; automatic
+     improve preserves it while a fact it stands on exists.
+ 
+-    This release refuses an explanation with ``ExplanationsNotEnabled`` (see
+-    ``EXPLANATIONS_WRITABLE``), so choosing a fact is currently the only way to resolve a
++    While ``EXPLANATIONS_WRITABLE`` is false, an explanation is refused with
++    ``ExplanationsNotEnabled``, so choosing a fact is the only way to resolve a
+     conflict. Requires write permission on the dataset (the default user when ``user`` is
+     omitted). The graph write holds the same dataset lock as ingestion and improve. After
+     the write, cached session answers that used a competing fact, the conflict or one of
 ```
 
-**File**: `cognee-mcp/tests/test_mcp_auth.py` (modified, +9/-7)
+**File**: `cognee/modules/visualization/cognee_network_visualization.py` (modified, +3/-3)
 ```diff
-@@ -1827,17 +1827,19 @@ async def earlier_default():
+@@ -181,9 +181,9 @@ async def cognee_network_visualization(
  
-     if starts:
-         await server._prepare_sign_in(host, auth)
--        assert "default_password" in caplog.text
-+        assert "public default password" in caplog.text
-         assert "listens on this machine only" in caplog.text
-         # The exception trusts the bind address, so it says what it assumes.
-         assert "reverse proxy or a tunnel" in caplog.text
-+        output = caplog.text
-     else:
--        with pytest.raises(ValueError, match="public 'default_password'.*does not start") as error:
-+        with pytest.raises(ValueError, match="public default password.*does not start") as error:
-             await server._prepare_sign_in(host, auth)
--        # The account, and both ways out: DEFAULT_USER_PASSWORD changes nothing here.
--        assert "earlier-default@example.com" in str(error.value)
--        assert "PATCH /api/v1/users/me" in str(error.value)
--        assert "docker compose down -v" in str(error.value)
-+        output = str(error.value)
-+    assert "earlier-default@example.com" not in output
-+    assert "default_password" not in output
-+    assert "PATCH /api/v1/users/me" in output
-+    assert "docker compose down -v" in output
+     This function neither fetches the graph nor checks permissions. Use
+     ``visualize_graph`` to render a dataset with a read-permission check
+-    and a bounded fetch;
+-    call this directly when you already hold ``graph_data`` (for example
+-    from ``aggregate_multi_user_graphs`` or a custom pipeline).
++    and a bounded fetch; call this directly when you already hold
++    ``graph_data`` (for example from ``aggregate_multi_user_graphs`` or a
++    custom pipeline).
  
- 
- @pytest.mark.asyncio
-@@ -1963,7 +1965,7 @@ async def unclaimed(public_password_accounts):
-         with pytest.raises(ValueError, match="Nobody can sign in"):
-             await server._prepare_sign_in("127.0.0.1", auth)
- 
--    assert "default_user@example.com" in caplog.text
-+    assert "default_user@example.com" not in caplog.text
-     assert "migrations/migrate_default_user_data.py" in caplog.text
-     assert "Upgrading to v1.0.0" in caplog.text
-     assert "http and sse transports only" in caplog.text
+     Args:
+         graph_data: ``(nodes_data, edges_data)`` tuple as produced by
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7261** (2026-12-17): chore(mcp): Pin and lock cognee 1.6.16 (SDK-2175) (@dexters1)
-- **PR #7260** (2026-12-17): chore(mcp): Pin and lock cognee 1.6.16 (SDK-2175) (@dexters1)
-- **PR #7259** (2026-12-17): docs: Revert README password note (SDK-1802) (@dexters1)
-- **PR #7252** (2026-12-17): test(mcp): Forget by dataset id in the Docker Compose e2e test (CLO-1793 follow-up) (@dexters1)
-- **PR #7249** (2026-12-17): fix(migrations): Preserve dlt staging and sync cursors on upgrade (SDK-999 follow-up) (@dexters1)
-- **PR #7248** (2026-12-17): chore: release v1.6.16 (@siillee)
+- **PR #7305** (2026-12-19): docs: Strengthen docstrings in cognee/modules/migration/export.py (RES-28) (@ArmagedonFlamer)
+- **PR #7304** (2026-12-19): docs: Strengthen docstrings across the public API (RES-28) (@ArmagedonFlamer)
+- **PR #7302** (2026-12-18): fix(deps): Cap torch below 2.16 in cognee-mcp (SDK-2164) (@dexters1)
+- **PR #7301** (2026-12-18): fix(deps): Cap torch below 2.16 in cognee-mcp (SDK-2164) (@dexters1)
+- **PR #7299** (2026-12-18): chore: bump mcp version to 1.0.1 (@siillee)
+- **PR #7298** (2026-12-18): chore: bump mcp version to 1.0.1 (@siillee)
 
 ---
 
@@ -2927,71 +1945,54 @@ Signed-off-by: Igor Ilic <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. migrations): Preserve dlt staging and sync cursors on upgrade (SDK-999 follow-up
+## X. docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RE
 
 **RULE**:
-When implementing operations in `cognee/infrastructure/databases/postgres/admin.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cognee/modules/observability/trace_context.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `db0c405b`: migrations): Preserve dlt staging and sync cursors on upgrade (SDK-999 follow-up). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7a244bd7`: docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RES-28). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/infrastructure/databases/postgres/admin.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/modules/observability/trace_context.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-# Ends the sessions connected to a database that this role may signal: DROP DATABASE and
-# ALTER DATABASE ... RENAME both refuse a database another session is connected to.
-_TERMINATE_PERMITTED_SESSIONS = (
-    "SELECT pg_terminate_backend(pid) "
-    "FROM pg_stat_activity AS activity "
-    "JOIN pg_roles AS target_role ON target_role.oid = activity.usesysid "
-    "WHERE datname = :db AND pid <> pg_backend_pid() "
-    "AND (current_setting('is_superuser')::boolean OR "
-    "(NOT target_role.rolsuper AND "
-    "(pg_has_role(activity.usesysid, 'USAGE') OR "
-    "pg_has_role('pg_signal_backend', 'USAGE'))))"
-)
-class RenameDatabase(DDLElement):
-    def __init__(self, db_name: str, new_name: str) -> None:
-        self.db_name = _validate_database_identifier(db_name)
-        self.new_name = _validate_database_identifier(new_name)
+"""Public tracing API: enable/disable tracing and retrieve traces.
 
+Once tracing is on, Cognee operations such as ``add``, ``forget``, retrieval steps and LLM
+calls record OpenTelemetry spans through ``new_span``. Every finished span lands in an
+in-memory buffer, so ``get_last_trace()`` and ``get_all_traces()`` can inspect timings, the
+span hierarchy and errors without any external backend. The same spans also go to an OTLP
+backend (including Langfuse) when one is configured, and ``GET /api/v1/activity/spans``
+serves the buffered traces that belong to the caller and the caller's agents. Tracing
+requires the OpenTelemetry packages (``pip install cognee[tracing]``).
+"""
 
-@compiles(RenameDatabase)
-def _compile_rename_database(element: RenameDatabase, compiler, **kwargs) -> str:
-    quote = compiler.preparer.quote
-    return f"ALTER DATABASE {quote(element.db_name)} RENAME TO {quote(element.new_name)}"
+    When Cognee creates its own TracerProvider and ``OTEL_EXPORTER_OTLP_ENDPOINT`` is
+    configured (directly or derived from Langfuse keys), spans are also exported there.
+    When an external tool such as ``opentelemetry-instrument`` has already installed a
+    TracerProvider, the in-memory exporter is attached to that provider instead of
+    replacing it, so the existing instrumentation keeps working. ``get_last_trace()`` then
+    works when that provider supports ``add_span_processor``.
 
-
-            await connection.execute(text(_TERMINATE_PERMITTED_SESSIONS), {"db": db_name})
-
-
-async def rename_pg_database(
-   
+    Raises ImportError w
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            await connection.execute(
-                text(
-                    "SELECT pg_terminate_backend(pid) "
-                    "FROM pg_stat_activity AS activity "
-                    "JOIN pg_roles AS target_role ON target_role.oid = activity.usesysid "
-                    "WHERE datname = :db AND pid <> pg_backend_pid() "
-                    "AND (current_setting('is_superuser')::boolean OR "
-                    "(NOT target_role.rolsuper AND "
-                    "(pg_has_role(activity.usesysid, 'USAGE') OR "
-                    "pg_has_role('pg_signal_backend', 'USAGE'))))"
-                ),
-                {"db": db_name},
-            )
+"""Public tracing API: enable/disable tracing and retrieve traces."""
+    """Disable tracing, metrics, and log bridge; shut down their providers."""
+    is available.
+    """Return the most recent completed trace from the in-memory buffer."""
+    """Return all traces currently held in the in-memory buffer."""
+    """Clear the in-memory trace buffer."""
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `db0c405b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7a244bd7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

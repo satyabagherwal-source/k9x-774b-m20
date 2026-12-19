@@ -20363,3 +20363,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-gpt-oss-20b` | `https://huggingface.co/openai/gpt-oss-20b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-19T12:02:50.505Z |
 | `learn-github-apache-maka` | `https://github.com/apache/maka` | `e225052a` | Multi-dimensional audit evidence | 2026-12-19T12:02:54.494Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b62cf5d6` | Multi-dimensional audit evidence | 2026-12-19T12:03:08.124Z |
+| `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-19T12:15:48.609Z |
+| `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `54f0e8df` | Multi-dimensional audit evidence | 2026-12-19T12:15:49.158Z |
+| `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `b5036bdf` | Multi-dimensional audit evidence | 2026-12-19T12:16:01.544Z |
+| `learn-dom-k-49550fa4` | `project://el4cteo-fast-anything` | `54f0e8df` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md` | 2026-12-19T12:16:38.828Z |

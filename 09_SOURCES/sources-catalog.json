@@ -945,8 +945,8 @@
     "sourceUrl": "https://huggingface.co/bigscience/bloom",
     "sourceVersion": "hf-bigscience-bloom",
     "license": "Open-Source",
-    "contentHash": "430aa8b7d8b6059486e995498523cac8e923e61e1038b05799c6cae39fa86b2d",
-    "lastHarvestedAt": "2026-12-13T22:22:52.238Z",
+    "contentHash": "c49ba7d6ecf85c70ae65ece764519b72de4324ce1f6d566daaa06addb170c07b",
+    "lastHarvestedAt": "2026-12-19T12:15:48.609Z",
     "learningId": "learn-huggingface-bigscience-bloom"
   },
   "hf-openai-gpt-oss-20b": {
@@ -6803,10 +6803,10 @@
     "repository": "topoteretes/cognee",
     "platform": "github",
     "sourceUrl": "https://github.com/topoteretes/cognee",
-    "sourceVersion": "6608d434",
+    "sourceVersion": "b5036bdf",
     "license": "Apache-2.0",
-    "contentHash": "5bbfe9a86f7c2366a73701ca4b6a85614d3beac89e3a2896388a1a3e92595a2e",
-    "lastHarvestedAt": "2026-12-18T05:08:35.043Z",
+    "contentHash": "fecbbfdf04d422ea585df5e6d8ff5255d613d748a32dbc55738288aa28a95419",
+    "lastHarvestedAt": "2026-12-19T12:16:01.544Z",
     "learningId": "learn-github-topoteretes-cognee"
   },
   "radix-ui-primitives": {
@@ -13233,10 +13233,10 @@
     "repository": "EL4CTEO/fast-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/EL4CTEO/fast-anything",
-    "sourceVersion": "77167b98",
+    "sourceVersion": "54f0e8df",
     "license": "Apache-2.0",
-    "contentHash": "0a0680e90e4866f61a14c571bf83a61529b59b6449e48a748876f6174af53079",
-    "lastHarvestedAt": "2026-12-14T16:20:00.776Z",
+    "contentHash": "53133a6091e0d1d1600490e74df3cbf3b3f81a24d5f154b640b3209a36cea893",
+    "lastHarvestedAt": "2026-12-19T12:15:49.158Z",
     "learningId": "learn-github-el4cteo-fast-anything"
   },
   "daveebbelaar-bama": {

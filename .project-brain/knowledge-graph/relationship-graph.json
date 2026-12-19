@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T11:08:51.351Z",
+  "updated_at": "2026-12-19T12:16:38.823Z",
   "statistics": {
-    "total_nodes": 1105,
+    "total_nodes": 1106,
     "total_edges": 389,
     "domain_distribution": {
       "D": 533,
       "M": 1,
       "H": 292,
       "J": 37,
-      "K": 97,
+      "K": 98,
       "L": 31,
       "G": 1,
       "F": 71,
@@ -24627,6 +24627,28 @@
       ],
       "created_at": "2026-12-19T11:08:51.351Z",
       "updated_at": "2026-12-19T11:08:51.351Z"
+    },
+    "DOM-K-49550FA4": {
+      "id": "DOM-K-49550FA4",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "the RandomAccessFile assertion in the Kotlin blocker test",
+      "summary": "Prevents defects observed in production commit `d3f31582`: the RandomAccessFile assertion in the Kotlin blocker test. Unvalidated execution  -> When implementing operations in `crates/fa-profiles/src/kotlin.rs`, engineers MUST enforce rigorous boundary validation, safe state transiti",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://el4cteo-fast-anything/el4cteo-fast-anything-learnings.md",
+        "source_version": "54f0e8df",
+        "observed_at": "2026-12-19T12:15:47.076Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (el4cteo-fast-anything)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-19T12:16:38.823Z",
+      "updated_at": "2026-12-19T12:16:38.823Z"
     }
   },
   "edges": [
