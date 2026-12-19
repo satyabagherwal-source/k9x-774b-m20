@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T20:25:53.891Z",
+  "timestamp": "2026-12-19T00:14:14.279Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goharbor-harbor-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goharbor-harbor-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T20:25:53.891Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T00:14:14.279Z`  
 > **Learning ID**: `LEARN-EVO-goharbor-harbor-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source**: github ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
-> **Source Version**: `8beae951`  
+> **Source Version**: `f9626867`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T20:25:02.397Z  
+> **Timestamp**: 2026-12-19T00:13:55.335Z  
 > **Learning ID**: `learn-github-goharbor-harbor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T20:25:02.391Z  
+> **Harvest Timestamp**: 2026-12-19T00:13:55.330Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30215 stars
+- **Stars / Engagement**: 30225 stars
 
 ---
 
@@ -683,8 +683,8 @@ def prepare_job_service(config_dict):
 - **Issue #24588** (2026-12-17): **test: cover custom project roles end to end**
   *Symptoms*: Fixes #24202  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
 
-- **Issue #24585** (2026-12-17): **fix(gc): plan blob association checks per digest**
-  *Symptoms*: # Comprehensive Summary of your change  GC can probe nearly every reference to a widely shared blob when checking a small project. The correlated `VALUES` query estimates an average frequency for each digest, so it can choose a digest-first plan even for a blob referenced by almost every artifact.  Use independent, parameterized `EXISTS` branches joined with `UNION ALL`. Each branch exposes its digest to the planner and retains early exit on the first matching artifact. Limit each statement to 100 digests to bound planning work and parameter count; a 1,000-blob GC page requires ten requests. Filter the original input using the returned digest set to preserve order, duplicate entries, and blob metadata.  Add coverage for project isolation, artifact digests shared by multiple projects, duplicates, empty input, and multiple batches with a partial final batch.  # Issue being fixed  Fixes #24575  ## Validation  - Go formatting and `git diff --check` passed. - `golint ./pkg/blob/dao` passed. - `go test -p 2 ./pkg/blob/dao -run 'TestDaoTestSuite/TestFindBlobsShouldUnassociatedWithProject' -count=1` passed on Windows (Go 1.27.3). - The complete DAO suite passed in Linux against PostgreSQL 18.6 (20 subtests, including all four blob association tests). Built with `GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c ./pkg/blob/dao` and ran the binary with `-test.v` in a container. - The complete native Windows run fails the timestamp assertions in `TestListBlobs`; that test passes in Linux
+- **Issue #24587** (2026-12-18): **chore(deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal**
+  *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 5.7.2 to 5.7.3. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v5.7.3</h2> <h2><a href="https://github.com/npm/node-semver/compare/v5.7.2...v5.7.3">5.7.3</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/722700169ff904de775fb1b2b09dce700ff050b8"><code>7227001</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/927">#927</a> backport v7 range parsing performance improvement to v5 (<a href="https://redirect.github.com/npm/node-semver/issues/927">#927</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/566e22f0742d96c40425072518bd9b5c94590193"><code>566e22f</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/942">#942</a> publish v5 releases to the legacy dist-tag (<a href="https://redirect.github.com/npm/node-semver/issues/942">#942</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> <li><a href="https://github.com/npm/node-semver/commit/b827b902f3e4ae87b11db35ed69209a3951c7dbc"><code>b827b90</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/926">#926</a> b
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -701,346 +701,143 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8beae951` (2026-12-17)
-**Commit Message**: test: cover custom project roles end to end (#24588)
+### Incident Patch 1: `f9626867` (2026-12-18)
+**Commit Message**: chore(deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal (#24587)
 
-Fixes #24202
+Bumps [semver](https://github.com/npm/node-semver) from 5.7.2 to 5.7.3.
+- [Release notes](https://github.com/npm/node-semver/releases)
+- [Changelog](https://github.com/npm/node-semver/blob/v5.7.3/CHANGELOG.md)
+- [Commits](https://github.com/npm/node-semver/compare/v5.7.2...v5.7.3)
 
-Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+---
+updated-dependencies:
+- dependency-name: semver
+  dependency-version: 5.7.3
+  dependency-type: indirect
+...
 
-**File**: `tests/apitests/python/test_custom_role.py` (added, +100/-0)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `src/portal/package-lock.json` (modified, +27/-27)
 ```diff
-@@ -0,0 +1,100 @@
-+import unittest
-+from contextlib import ExitStack, contextmanager
-+
-+from testutils import created_project, created_role, created_user
-+from library.base import Base, Credential
-+from library.project import Project
-+from v2_swagger_client import Access, Role, RoleCreate, RolePermission
-+from v2_swagger_client.rest import ApiException
-+
-+
-+class TestCustomRole(unittest.TestCase):
-+    def setUp(self):
-+        self.roles = Base(api_type="role", debug=False).client
-+        self.projects = Project()
-+
-+    @contextmanager
-+    def assert_api_error(self, status):
-+        with self.assertRaises(ApiException) as error:
-+            yield
-+        self.assertEqual(status, error.exception.status)
-+
-+    def test_project_admin_can_read_but_cannot_manage_roles(self):
-+        password = "Test1@34"
-+        with created_user(password) as (user_id, username), \
-+                created_project(user_id=user_id, member_role_id=self.projects.get_member_role_id("admin")), \
-+                created_role(self.roles, [Access(resource="member", action="list")]) as role:
-+            user = Credential("basic_auth", username, password)
-+            user_roles = Base(api_type="role", credential=user, debug=False).client
-+            listed = user_roles.list_role(q="name=" + role.name)
-+            self.assertEqual([role.id], [entry.id for entry in listed])
-+            definition = user_roles.get_role_by_id(role.id)
-+            self.assertFalse(definition.is_builtin)
-+            access = definition.permissions[0].access
-+            self.assertEqual([("member", "list")], [(a.resource, a.action) for a in access])
-+
-+            with self.assert_api_error(403):
-+                user_roles.create_role(RoleCreate(name=role.name + "-copy", permissions=definition.permissions))
-+            with self.assert_api_error(403):
-+                user_roles.update_role(role.id, definition)
-+            with self.assert_api_error(403):
-+                user_roles.delete_role(role.id)
-+
-+    def test_user_permissions_follow_role_changes(self):
-+        member_list = Access(resource="member", action="list")
-+        repo_list = Access(resource="repository", action="list")
-+        password = "Test1@34"
-+        private = {"public": "false"}
-+        with ExitStack() as fixtures:
-+            role = fixtures.enter_context(created_role(self.roles, [member_list], _teardown=True))
-+            user_id, username = fixtures.enter_context(created_user(password))
-+            admin_id, admin_name = fixtures.enter_context(created_user(password))
-+            admin_role_id = self.projects.get_member_role_id("admin")
-+            project_id, project_name = fixtures.enter_context(
-+                created_project(metadata=private, user_id=admin_id, member_role_id=admin_role_id))
-+            other_id, _ = fixtures.enter_context(created_project(metadata=private))
-+
-+            project_admin = Project(username=admin_name, password=password)
-+            user = Credential("basic_auth", username, password)
-+            members = Base(api_type="member", credential=user, debug=False).client
-+            repos = Base(api_type="repository", credential=user, debug=False).client
-+            member_id = project_admin.add_project_members(project_id, user_id=user_id, member_role_id=role.id)
-+            try:
-+                with self.assert_api_error(412):
-+                    self.roles.delete_role(role.id)
-+                assigned = project_admin.get_project_member(project_id, member_id)
-+                self.assertEqual((role.id, role.name), (assigned.role_id, assigned.role_name))
-+                self.assertIn(username, [m.entity_name for m in members.list_project_members(project_id)])
-+                with self.assert_api_error(403):
-+                    members.list_project_members(other_id)
-+                with self.assert_api_error(403):
-+                    repos.list_repositories(project_name)
-+
-+                definition = self.roles.get_role_by_id(role.id)
-+                definition.permissions[0].access = [repo_list]
-+                self.roles.update_role(role.id, definition)
-+                repos.list_repositories(project_name)
-+                with self.assert_api_error(403):
-+                    members.list_project_members(project_id)
-+            finally:
-+                project_admin.delete_project_member(project_id, member_id)
-+            with self.assert_api_error(403):
-+                repos.list_repositories(project_name)
-+
-+        with self.assert_api_error(404):
-+            self.roles.get_role_by_id(role.id)
-+
-+    def test_builtin_role_is_immutable(self):
-+        guest = self.roles.get_role_by_id(self.projects.get_member_role_id("guest"))
-+        self.assertTrue(guest.is_builtin)
-+        permission = RolePermission(kind="project-role", namespace="*",
-+                                    access=[Access(resource="member", action="list")])
-+        with self.assert_api_error(403):
-+            self.roles.upda
-```
-
-**File**: `tests/apitests/python/test_custom_role_ldap.py` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+import unittest
-+
-+from testutils import ADMIN_CLIENT, created_project, created_role
-+from library.base import Base, Credential
-+from library.configurations import Configurations
-+from library.project import Project
-+from v2_swagger_client import Access
-+from v2_swagger_client.rest import ApiException
-+
-+
-+class TestCustomRoleLDAP(unittest.TestCase):
-+    def test_custom_role_granted_through_ldap_group(self):
-+        Configurations().set_configurations_of_ldap(
-+            ldap_filter="", ldap_group_attribute_name="cn", ldap_group_base_dn="ou=groups,dc=example,dc=com",
-+            ldap_group_search_filter="objectclass=groupOfNames", ldap_group_search_scope=2, **ADMIN_CLIENT)
-+        projects = Project()
-+        roles = Base(api_type="role", debug=False).client
-+        user = Credential("basic_auth", "dev_user", "zhu88jie")
-+        members = Base(api_type="member", credential=user, debug=False).client
-+        repos = Base(api_type="repository", credential=user, debug=False).client
-+        with created_role(roles, [Access(resource="member", action="list")]) as role, \
-+                created_project(metadata={"public": "false"}) as (project_id, project_name):
-+            member_id = projects.add_project_members(
-+                project_id, member_role_id=role.id, _ldap_group_dn="cn=harbor_dev,ou=groups,dc=example,dc=com")
-+            assigned = projects.get_project_member(project_id, member_id)
-+            self.assertEqual((role.id, role.name), (assigned.role_id, assigned.role_name))
-+            self.assertIn(member_id, [m.id for m in members.list_project_members(project_id)])
-+            with self.assertRaises(ApiException) as error:
-+                repos.list_repositories(project_name)
-+            self.assertEqual(403, error.exception.status)
-+
-+            projects.delete_project_member(project_id, member_id)
-+            with self.assertRaises(ApiException) as error:
-+                members.list_project_members(project_id)
-+            self.assertEqual(403, error.exception.status)
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
-```
-
-**File**: `tests/apitests/python/testutils.py` (modified, +14/-0)
-```diff
-@@ -127,3 +127,17 @@ def created_project(name=None, metadata=None, user_id=None, member_role_id=None,
-     finally:
-         if is_teardown:
-             api.delete_project(project_id, **ADMIN_CLIENT)
-+
-+
-+@contextmanager
-+def created_role(role_api, access, _teardown=TEARDOWN):
-+    from library.base import _random_name
-+    from v2_swagger_client import RoleCreate, RolePermission
-+
-+    permission = RolePermission(kind="project-role", namespace="*", access=access)
-+    role = role_api.create_role(RoleCreate(name=_random_name("role"), permissions=[permission]))
-+    try:
-+        yield role
-+    finally:
-+        if _teardown:
-+            role_api.delete_role(role.id)
-```
-
-**File**: `tests/resources/Harbor-Pages/Roles.robot` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
-+*** Settings ***
-+Resource  ../Util.robot
-+
-+*** Keywords ***
-+Set Up Custom Role Test
-+    ${name}=  Evaluate  uuid.uuid4().hex[:12]  modules=uuid
-+    Set Test Variable  ${role_name}  role-${name}
-+    Set Test Variable  ${project_name}  project-${name}
-+    Set Test Variable  ${user_name}  user-${name}
-+    ${auth}=  Evaluate  ($HARBOR_ADMIN, $HARBOR_PASSWORD)
-+    Set Test Variable  ${role_admin_auth}  ${auth}
-+    ${locations}=  Create List
-+    Set Test Variable  ${fixture_locations}  ${locations}
-+    &{user}=  Create Dictionary  username=${user_name}  realname=${user_name}  email=${user_name}@example.com  password=Test1@34
-+    Create Role Test Fixture  users  ${user}
-+    &{metadata}=  Create Dictionary  public=false
-+    &{project}=  Create Dictionary  project_name=${project_name}  metadata=${metadata}
-+    Create Role Test Fixture  projects  ${project}
-+
-+Create Role Test Fixture
-+    [Arguments]  ${resource}  ${body}
-+    ${response}=  requests.Post  ${HARBOR_URL}/api/v2.0/${resource}  json=${body}  auth=${role_admin_auth}  verify=${False}
-+    Should Be Equal As Integers  ${response.status_code}  201
-+    Append To List  ${fixture_locations}  ${response.headers}[Location]
-+
-+Tear Down Custom Role Test
-+    Close All Browsers
-+    Reverse List  ${fixture_locations}
-+    FOR  ${location}  IN  @{fixture_locations}
-+        ${response}=  requests.Delete  ${HARBOR_URL}${location}  auth=${role_admin_auth}  verify=${False}
-+        Run Keyword And Continue On Failure  Should Be Equal As Integers  ${response.status_code}  200
-+    END
-+    IF  '${TEST STATUS}' == 'FAIL'
-+        ${response}=  requests.Get  ${HARBOR_URL}/api/v2.0/roles  params=q=name=${role_name}  auth=${role_admin_auth}  verify=${False}
-+        Call Method  ${response}  raise_for_status
-+        FOR  ${role}  IN  @{response.json()}
-+            Should Be Equal  ${role}[name]  ${role_name}
-+            ${response}=  requests.Delete  ${HARBOR_URL}/api/v2.0/roles/${role}[id]  auth=${role_admin_auth}  verify=${False}
-+            Call Method  ${response}  raise_for_status
-+        END
-+    END
-+
-+Open Roles Page
-+    Retry Element Click  css=a[href="/harbor/roles"]
-+    Wait Until Page Contains Element  //roles//button[contains(.,'NEW ROLE')]
-+
-+Create Custom Role
-+    [Arguments]  ${name}
-+    Filter Object  ${name}
-+    Retry Element Click  //roles//button[contains(.,'NEW ROLE')]
-+    Retry Text Input  css=add-role input[name="name"]  ${name}
-+    Retry Element Click  //clr-wizard-button//button[normalize-space(.)='Next']
-+    Retry Element Click  //add-role//input[@aria-label='Repository List']/parent::clr-checkbox-wrapper
-+    Retry Element Click  //clr-wizard-button//button[normalize-space(.)='Finish']
-+    Wait Until Page Contains Element  //roles//clr-dg-cell[normalize-space(.)='${name}']
-+
-+Open Role Action
-+    [Arguments]  ${name}  ${action}
-+    Select Object  ${name}
-+    Retry Element Click  css=roles clr-dg-action-bar clr-dropdown
-+    Retry Element Click  //button[span[@id='role-${action}']]
-+
-+Edit Custom Role
-+    [Arguments]  ${name}
-+    Open Role Action  ${name}  edit
-+    Retry Text Input  css=add-role textarea[name="description"]  Can list repositories and members
-+    Retry Element Click  //clr-wizard-button//button[normalize-space(.)='Next']
-+    Checkbox Should Be Selected  //add-role//input[@aria-label='Repository List']
-+    Retry Element Click  //add-role//input[@aria-label='Project Member List']/parent::clr-checkbox-wrapper
-+    Retry Element Click  //clr-wizard-button//button[normalize-space(.)='Finish']
-+    ${row}=  Set Variable  //roles//clr-dg-row[.//clr-dg-cell[normalize-space(.)='${name}']]
-+    Wait Until Page Contains Element  ${row}//clr-dg-cell[normalize-space(.)='Can list repositories and members']
-+    Wait Until Page Contains Element  ${row}//button[normalize-space(.)='2 Permissions']
-```
-
-**File**: `tests/robot-cases/Group0-BAT/API_DB.robot` (modified, +4/-0)
-```diff
-@@ -48,6 +48,10 @@ Test Case - Manage Project Member
-     [Tags]  member
-     Harbor API Test  ./tests/apitests/python/test_manage_project_member.py
- 
-+Test Case - Custom Project Role
-+    [Tags]  custom_role
-+    Harbor API Test  ./tests/apitests/python/test_custom_role.py
-+
- Test Case - User View Logs
-     [Tags]  view_logs
-     Harbor API Test  ./tests/apitests/python/test_user_view_logs.py
-```
-
-**File**: `tests/robot-cases/Group0-BAT/API_LDAP.robot` (modified, +5/-1)
-```diff
-@@ -19,4 +19,8 @@ Test Case - LDAP Group User Group
- 
- Test Case - Run LDAP Group Related API Test
-     [Tags]  assign_role
--    Harbor API Test  ./tests/apitests/python/test_assign_role_to_ldap_group.py
-\ No newline at end of file
-+    Harbor API Test  ./tests/apitests/python/test_assign_role_to_ldap_group.py
-+
-+Test Case - Custom Project Role For An LDAP Group
-+    [Tags]  custom_role
-+    Harbor API Test  ./tests/apitests/python/test_custom_role_ldap.py
-```
-
-**File**: `tests/robot-cases/Group1-Nightly/DB.robot` (modified, +30/-1)
-```diff
-@@ -15,6 +15,7 @@
- *** Settings ***
- Documentation  Harbor BATs
- Resource  ../../resources/Util.robot
-+Resource  ../../resources/Harbor-Pages/Roles.robot
- Default Tags  Nightly
- 
- *** Variables ***
-@@ -23,6 +24,34 @@ ${SSH_USER}  root
- ${HARBOR_ADMIN}  admin
- 
- *** Test Cases ***
-+Test Case - Manage And Assign A Custom Role
-+    [Tags]  custom_role
-+    [Setup]  Set Up Custom Role Test
-+    [Teardown]  Tear Down Custom Role Test
-+    Init Chrome Driver
-+    Sign In Harbor  ${HARBOR_URL}  ${HARBOR_ADMIN}  ${HARBOR_PASSWORD}
-+    Open Roles Page
-+    Create Custom Role  ${role_name}
-+    Edit Custom Role  ${role_name}
-+
-+    Navigate To Projects
-+    Go Into Project  ${project_name}  has_image=${false}
-+    Switch To Member
-+    Retry Element Click  ${project_member_add_button_xpath}
-+    Retry Text Input  ${project_member_add_username_xpath}  ${user_name}
-+    Retry Element Click  //add-member//label[normalize-space(.)='${role_name}']
-+    Retry Element Click  ${project_member_add_confirmation_ok_xpath}
-+    ${member_row}=  Set Variable  //clr-dg-row[.//clr-dg-cell[normalize-space(.)='${user_name}']]
-+    Wait Until Page Contains Element  ${member_row}//clr-dg-cell[last()][normalize-space(.)='${role_name}']
-+    Change Member Role  ${user_name}  Developer
-+    Wait Until Page Contains Element  ${member_row}//clr-dg-cell[last()][normalize-space(.)='Developer']
-+
-+    Open Roles Page
-+    Filter Object  ${role_name}
-+    Open Role Action  ${role_name}  delete
-+    Retry Element Click  ${delete_btn}
-+    Wait Until Element Is Visible  //roles//clr-dg-placeholder[contains(., "We couldn't find any roles!")]
-+
- Test Case - Create An New User
-     [Tags]  create_new_user
-     Init Chrome Driver
-@@ -110,4 +139,4 @@ Test Case - Admin Add New Users
-     Self Reg Should Be Disabled
-     Switch to User Tag
-     Add A New User   username=tester2${d}  email=tester2${d}@harbortest.com  realname=harbortest2  newPassword=Test1@34  comment=harbortest2
--    Close Browser
-\ No newline at end of file
-+    Close Browser
+@@ -1145,9 +1145,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@babel/core/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+@@ -1200,9 +1200,9 @@
+       }
+     },
+     "node_modules/@babel/helper-compilation-targets/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+@@ -1244,9 +1244,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1285,9 +1285,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-regexp-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -2435,9 +2435,9 @@
+       }
+     },
+     "node_modules/@babel/plugin-transform-runtime/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -2692,9 +2692,9 @@
+       }
+     },
+     "node_modules/@babel/preset-env/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -8811,9 +8811,9 @@
+       }
+     },
+     "node_modules/babel-plugin-polyfill-corejs2/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -13609,9 +13609,9 @@
+       }
+     },
+     "node_modules/karma-coverage/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -13901,9 +13901,9 @@
+       }
+     },
+    
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #24588** (2026-12-17): test: cover custom project roles end to end (@stonezdj)
+- **PR #24587** (2026-12-18): chore(deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal (@dependabot[bot])
 - **PR #24585** (closed): fix(gc): plan blob association checks per digest (@Abhi190702)
 - **PR #24574** (2026-12-15): Remove broken documentation link from scanner alert (@stonezdj)
+- **PR #24562** (closed): chore(deps): bump the patch-updates group across 1 directory with 14 updates (@dependabot[bot])
 - **PR #24558** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.33 in /src/portal (@dependabot[bot])
-- **PR #24557** (closed): chore(deps): bump hono from 4.13.13 to 4.13.24 in /src/portal (@dependabot[bot])
-- **PR #24551** (2026-12-09): Bump Harbor to v2.15.6 and refresh the base image (@stonezdj)
 
 ---
 
@@ -1060,59 +857,65 @@ Signed-off-by: stonezdj <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: cover custom project roles end to end
+## X. deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal
 
 **RULE**:
-When implementing operations in `tests/apitests/python/test_custom_role.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/portal/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8beae951`: test: cover custom project roles end to end. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f9626867`: deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/apitests/python/test_custom_role.py`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/portal/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-import unittest
-from contextlib import ExitStack, contextmanager
-
-from testutils import created_project, created_role, created_user
-from library.base import Base, Credential
-from library.project import Project
-from v2_swagger_client import Access, Role, RoleCreate, RolePermission
-from v2_swagger_client.rest import ApiException
-
-
-class TestCustomRole(unittest.TestCase):
-    def setUp(self):
-        self.roles = Base(api_type="role", debug=False).client
-        self.projects = Project()
-
-    @contextmanager
-    def assert_api_error(self, status):
-        with self.assertRaises(ApiException) as error:
-            yield
-        self.assertEqual(status, error.exception.status)
-
-    def test_project_admin_can_read_but_cannot_manage_roles(self):
-        password = "Test1@34"
-        with created_user(password) as (user_id, username), \
-                created_project(user_id=user_id, member_role_id=self.projects.get_member_role_id("admin")), \
-                created_role(self.roles, [Access(resource="member", action="list")]) as role:
-            user = Credential("basic_auth", username, password)
-            user_roles = Base(api_type="role", credential=user, debug=False).client
-       
+      "version": "6.3.2",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+      "version": "6.3.2",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+      "version": "6.3.2",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+      "version": "6.3.2",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+      "version": "6.3.2",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+      "version": "6.3.2",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "int
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "int
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8beae951` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f9626867` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/apple/LensVLM-9B",
   "source_version": "hf-apple-lensvlm-9b",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T11:53:06.380Z",
+  "timestamp": "2026-12-19T00:13:47.465Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-apple-lensvlm-9b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apple/LensVLM-9B](https://huggingface.co/apple/LensVLM-9B) (Revision: `hf-apple-l`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T11:53:06.380Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T00:13:47.465Z`  
 > **Learning ID**: `learn-huggingface-apple-lensvlm-9b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/apple/LensVLM-9B](https://huggingface.co/apple/LensVLM-9B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T11:53:05.083Z  
+> **Harvest Timestamp**: 2026-12-19T00:13:46.086Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1010 downloads | 290 likes
+- **Stars / Engagement**: 927 downloads | 291 likes
 
 ---
 

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T23:56:58.238Z",
+  "last_updated": "2026-12-19T00:14:15.059Z",
   "total_verified_learnings": 9359,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38003,
+  "total_items": 38015,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "6b909931",
-      "content_hash": "d96c027e911fb4297ae807d14f69803c2e849443d305b5be8682e28b5ac2115d",
+      "source_version": "9ac4e448",
+      "content_hash": "4bfd841b64506d5a686385ebdd4d7beeb92c365481b7ea2eee5c9513be8bdc57",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T18:57:38.518Z"
+      "persisted_at": "2026-12-19T00:14:04.934Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112551,9 +112551,9 @@
       "title": "Research & Knowledge Intelligence: apple/LensVLM-9B Core Invariants",
       "repository": "apple/LensVLM-9B",
       "source_version": "hf-apple-lensvlm-9b",
-      "content_hash": "7a9de01cb31d30247d37fec77a73ad68ce4571f0a1f7f7fd956256c623b6e866",
+      "content_hash": "cbb8097c1af96be13ba3e47ef92cf1e6014720b48c9fcb4eb9b42022d73fcc74",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T11:53:06.381Z"
+      "persisted_at": "2026-12-19T00:13:47.466Z"
     },
     "candidate_directive-deps-update-go-dependencies": {
       "item_id": "candidate_directive-deps-update-go-dependencies",
@@ -112683,9 +112683,9 @@
       "title": "Research & Knowledge Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
       "repository": "hf-apple-lensvlm-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e853f66678d744f8732a781cb94b98e6b0ffab2fde5c0eb26e62265b7c8dad7",
+      "content_hash": "81167b0f01241ceb7417df70f5ba6297132030b42c3e4d239a390137510bdebd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T11:53:23.478Z"
+      "persisted_at": "2026-12-19T00:14:11.154Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants",
@@ -223982,8 +223982,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "6b909931",
-      "content_hash": "51a50cd4d8c0d4ffd74476c5c844af8f6e64d86605d5347e3e78589d27ad9590",
+      "source_version": "9ac4e448",
+      "content_hash": "748a4a00832b4d90364bd6aa1bbf7cc21944d2a6f0b0a7f57d290f60520a0626",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -224521,6 +224521,11 @@
           "number": 14649,
           "title": "read an indexed CSV in blocks instead of seeking per record",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14864,
+          "title": "column-parallel batches for unindexed stats; deprecate negative --cache-",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224528,7 +224533,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T18:57:37.124Z",
+      "verified_at": "2026-12-19T00:14:03.432Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226165,10 +226170,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "e828b0ac",
-      "content_hash": "e762ee6c9cb689b4664366a2ab816353326b8119dae498ccc661f00c88c9204a",
+      "source_version": "9ac4e448",
+      "content_hash": "17498825a6bf0936d79338b04251f0144dc3cb14d7356005b8f42b25f4c53572",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T17:54:51.183Z"
+      "persisted_at": "2026-12-19T00:14:04.543Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -226784,8 +226789,8 @@
       "slug": "goharbor-harbor",
       "platform": "github",
       "source_url": "https://github.com/goharbor/harbor",
-      "source_version": "8beae951",
-      "content_hash": "8f9641c49cfaff888729a39351de344dd11b9d695a017c29de06416ba571eae0",
+      "source_version": "f9626867",
+      "content_hash": "21e014ae9fc3b9793fafb7aab569a330b84b379a6ed4d3df21aa499f1f1cb953",
       "dossier_path": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "promoted_rules": [
@@ -226873,6 +226878,11 @@
           "number": 14659,
           "title": "cover custom project roles end to end",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14862,
+          "title": "bump semver from 5.7.2 to 5.7.3 in /src/portal",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226880,7 +226890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T20:25:03.984Z",
+      "verified_at": "2026-12-19T00:13:56.513Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226934,10 +226944,10 @@
       "relative_path": "08_VERIFICATION/goharbor-harbor-verification-protocol-empirical-defect-shield-for-goharbor-harbo.md",
       "title": "Verification Protocol: Empirical Defect Shield for goharbor/harbor",
       "repository": "goharbor/harbor",
-      "source_version": "8beae951",
-      "content_hash": "9e5518b4fcc592bf626d674967b4b6b3e9de64158686a8f5a3470d4bb0e50689",
+      "source_version": "f9626867",
+      "content_hash": "2bcd3aaac723e4832c32a5e481cc204f5765b9c642b23b67a62e37eb43412566",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T20:25:05.634Z"
+      "persisted_at": "2026-12-19T00:13:57.878Z"
     },
     "learn-github-lioensky-vcptoolbox": {
       "learning_id": "learn-github-lioensky-vcptoolbox",
@@ -227237,9 +227247,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goharbor-harbor-learnings",
       "repository": "goharbor-harbor-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec6fb8ae8f2f1257afee4f85a7f00e96adadc3c54e344eb99619c65d5c27c3e3",
+      "content_hash": "b55fc905d6b8f8ed469ea785c08fa3f26645521de2dfe9fcebbc16af7bf70f38",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T20:25:54.826Z"
+      "persisted_at": "2026-12-19T00:14:15.059Z"
     },
     "learn-huggingface-tongyi-mai-z-image-turbo": {
       "learning_id": "learn-huggingface-tongyi-mai-z-image-turbo",
@@ -230878,8 +230888,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "2d2d2d0e",
-      "content_hash": "60c8a3bcfcff94bd592b596f0b324e4b3cc361f3f197b2681295bf5fadfd7e64",
+      "source_version": "c74003d6",
+      "content_hash": "36916bc5367e047c2809fb2a12315cd68363a05bd0c6e201b135025e256fc514",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -230967,6 +230977,11 @@
           "number": 13913,
           "title": "verify TLS evidence and protect SNMP and Redis metadata",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14861,
+          "title": "thank SignPath in the READMEs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230974,7 +230989,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T04:00:34.432Z",
+      "verified_at": "2026-12-19T00:13:48.880Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231016,10 +231031,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "2bb04ec2",
-      "content_hash": "f7281a9a7d1e9a9fd232d85b9afddf96b98a0d6b23df7740bf7f6b00fc9b22ba",
+      "source_version": "c74003d6",
+      "content_hash": "e9e771804bc1a372e14c6aadb7f41ca16206ad57e5ffc67ed1ff7d4bc72e5799",
       "domain_letter": "B",
-      "persisted_at": "2026-12-12T09:42:36.856Z"
+      "persisted_at": "2026-12-19T00:13:49.997Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -231028,10 +231043,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "2d2d2d0e",
-      "content_hash": "a4a45ec25d325e23a2c6f95f6a8835268e54c6b787e24a00b72c46c3a05923c0",
+      "source_version": "c74003d6",
+      "content_hash": "26d21f04ad0e1ab2cd215c308875ca9a080d91ff4b39294811081145220b5377",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:00:36.160Z"
+      "persisted_at": "2026-12-19T00:13:50.281Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -231159,9 +231174,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "8987ee43aeb76155f1bf5d150162c00eb9775a649cf0181f80fbe8e356eb9afa",
+      "content_hash": "dd412180c498915e92d8493e5bf3e401a13d8c4bd1c7a5f006821b48ced8e426",
       "domain_letter": "B",
-      "persisted_at": "2026-12-12T09:42:58.134Z"
+      "persisted_at": "2026-12-19T00:14:10.177Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -231171,9 +231186,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f6fabe688db1471adef459717f146a4bf33d6c1efa749d9d601c2a0836dafe0",
+      "content_hash": "714820c828e0fe5e37c0612641bd5d6b06e8ea16f93b38ad58552a81fda170a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:00:56.504Z"
+      "persisted_at": "2026-12-19T00:14:10.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -241409,8 +241424,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "c41f4817",
-      "content_hash": "6157992e66c79b91083b49f51da67480b7930687d94c8ab629843bedb29a0579",
+      "source_version": "56773ff1",
+      "content_hash": "4ace6bb8c1472e46f84a96480dfbbb465d6833df204249152eb09f4624ae8654",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -241498,6 +241513,11 @@
           "number": 14102,
           "title": "Revert \"Run automatic table analysis through Raft from a dedicated Store gorouti",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14863,
+          "title": "Let the shell's HTTP client report the node it is using",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241505,7 +241525,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T10:12:48.941Z",
+      "verified_at": "2026-12-19T00:14:01.179Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241547,10 +241567,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "c41f4817",
-      "content_hash": "33fe336acd6666a64c56f40ebdc4399f5f5655cd6e4ec6be15a39d7987fc0067",
+      "source_version": "56773ff1",
+      "content_hash": "2a8a8ed985887a77a921d575a509d6c359ef20205bcf10d1b661246a659c78aa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T10:12:50.408Z"
+      "persisted_at": "2026-12-19T00:14:02.225Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -241559,10 +241579,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "c41f4817",
-      "content_hash": "02d9217bd1e6917ac5bae832ebb2974b25c4f8c7e00e25aee03f2fe59c02cbc8",
+      "source_version": "56773ff1",
+      "content_hash": "6065502b970a99ed02eaf29c69ac3240c2635de2162bae4b3c55d9c3b993e01f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:12:50.788Z"
+      "persisted_at": "2026-12-19T00:14:02.736Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -304864,7 +304884,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/apple/LensVLM-9B",
       "source_version": "hf-apple-lensvlm-9b",
-      "content_hash": "87e5c7ca10dd8ca9e638eb89553c939e22d68ad46f746f912522348b5f4bf2ab",
+      "content_hash": "57cb4169a457ce7a176e81146a496e7f08ad104894be99b29b26f5c7be88df3a",
       "dossier_path": "07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md",
       "promoted_rules": [
@@ -304889,7 +304909,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T11:53:05.702Z",
+      "verified_at": "2026-12-19T00:13:46.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -533090,6 +533110,158 @@
       "content_hash": "7bfe6000d2dadd94523e9707b35ac824413eaee0a44d75d94c317f43d89806fb",
       "domain_letter": "D",
       "persisted_at": "2026-12-18T23:56:54.132Z"
+    },
+    "rule-14861": {
+      "learning_id": "rule-14861",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14861,
+      "title": "thank SignPath in the READMEs",
+      "source_url": "https://github.com/domcyrus/rustnet",
+      "source_version": "c74003d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T00:13:48.880Z"
+    },
+    "candidate_directive-thank-signpath-in-the-readmes": {
+      "item_id": "candidate_directive-thank-signpath-in-the-readmes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZETO-thank-signpath-in-the-readmes.md",
+      "title": "thank SignPath in the READMEs",
+      "repository": "domcyrus/rustnet",
+      "source_version": "c74003d6",
+      "content_hash": "f81b4b4c4fdeb3bd9ed68fbf47943e8af96217d1d1c98e82dee7ada62763f5fa",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-19T00:13:49.645Z"
+    },
+    "rule-14862": {
+      "learning_id": "rule-14862",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14862,
+      "title": "bump semver from 5.7.2 to 5.7.3 in /src/portal",
+      "source_url": "https://github.com/goharbor/harbor",
+      "source_version": "f9626867",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T00:13:56.513Z"
+    },
+    "candidate_directive-bump-semver-from-5-7-2-to-5-7-3-in-src-portal": {
+      "item_id": "candidate_directive-bump-semver-from-5-7-2-to-5-7-3-in-src-portal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZKNE-bump-semver-from-5-7-2-to-5-7-3-in-src-portal.md",
+      "title": "bump semver from 5.7.2 to 5.7.3 in /src/portal",
+      "repository": "goharbor/harbor",
+      "source_version": "f9626867",
+      "content_hash": "84f52c12efc2dc8dccf4675ee2b93ccaa7f988d1df8c7c4ed74d27947dd083bc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T00:13:57.195Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-goharbor-harbor-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-goharbor-harbor-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goharbor-harbor-technical-construction-intelligence-goharbor-harbor-core-invaria.md",
+      "title": "Technical Construction Intelligence: goharbor/harbor Core Invariants",
+      "repository": "goharbor/harbor",
+      "source_version": "f9626867",
+      "content_hash": "96690432fcbe5799c523fa23a16e6aded977932d6c6b3faaa00d32bd89b54aa9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T00:13:57.544Z"
+    },
+    "rule-14863": {
+      "learning_id": "rule-14863",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14863,
+      "title": "Let the shell's HTTP client report the node it is using",
+      "source_url": "https://github.com/rqlite/rqlite",
+      "source_version": "56773ff1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T00:14:01.179Z"
+    },
+    "candidate_directive-let-the-shell-s-http-client-report-the-node-it-is-using": {
+      "item_id": "candidate_directive-let-the-shell-s-http-client-report-the-node-it-is-using",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZO98-let-the-shell-s-http-client-report-the-node-it-is-using.md",
+      "title": "Let the shell's HTTP client report the node it is using",
+      "repository": "rqlite/rqlite",
+      "source_version": "56773ff1",
+      "content_hash": "2ce196d2b6a75b552f7f405d0567c9979df44e29ff665b584534bc553e41e5b8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T00:14:01.869Z"
+    },
+    "rule-14864": {
+      "learning_id": "rule-14864",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14864,
+      "title": "column-parallel batches for unindexed stats; deprecate negative --cache-",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "9ac4e448",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T00:14:03.432Z"
+    },
+    "candidate_directive-column-parallel-batches-for-unindexed-stats-deprecate-negative-cache": {
+      "item_id": "candidate_directive-column-parallel-batches-for-unindexed-stats-deprecate-negative-cache",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZQ08-column-parallel-batches-for-unindexed-stats-deprecate-negative-cache.md",
+      "title": "column-parallel batches for unindexed stats; deprecate negative --cache-",
+      "repository": "dathere/qsv",
+      "source_version": "9ac4e448",
+      "content_hash": "142112e3e6e71720cad8c153ca438d622bc38ce4e2162f766116b1695e97905b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T00:14:04.138Z"
+    },
+    "candidate_directive-docs-thank-signpath-in-the-readmes": {
+      "item_id": "candidate_directive-docs-thank-signpath-in-the-readmes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZUDM-docs-thank-signpath-in-the-readmes.md",
+      "title": "docs: thank SignPath in the READMEs",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "53e933c6f3ab89ded3d7979a18bc2c478555cacff3129b06c3969cfb64c04a59",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-19T00:14:09.803Z"
+    },
+    "candidate_directive-deps-dev-bump-semver-from-5-7-2-to-5-7-3-in-src-portal": {
+      "item_id": "candidate_directive-deps-dev-bump-semver-from-5-7-2-to-5-7-3-in-src-portal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZXY3-deps-dev-bump-semver-from-5-7-2-to-5-7-3-in-src-portal.md",
+      "title": "deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal",
+      "repository": "goharbor-harbor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bb9c2c7f3384196206235b9fd8f3e50ed7e3bfa79a20653c3c85ab370c0b4c23",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T00:14:14.428Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goharbor-harbor-learnings-technical-construction-intelligence-goharbor-harbor-le.md",
+      "title": "Technical Construction Intelligence: goharbor-harbor-learnings Core Invariants",
+      "repository": "goharbor-harbor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5aa650a3d86fe9af80a3bc65c87bc1d160bf2622fd53fad32cef185d8a322b20",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T00:14:14.785Z"
     }
   },
   "ai-builder-brain": {

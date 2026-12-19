@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T23:56:29.434Z",
-    "lastVerified": "2026-12-18T23:56:29.434Z",
+    "lastChecked": "2026-12-19T00:14:07.744Z",
+    "lastVerified": "2026-12-19T00:14:07.744Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -140,22 +140,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T23:17:39.613Z",
-    "lastVerified": "2026-12-18T23:17:39.613Z",
+    "lastChecked": "2026-12-19T00:14:02.206Z",
+    "lastVerified": "2026-12-19T00:14:02.206Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "51a50cd4d8c0d4ffd74476c5c844af8f6e64d86605d5347e3e78589d27ad9590",
+    "contentHash": "748a4a00832b4d90364bd6aa1bbf7cc21944d2a6f0b0a7f57d290f60520a0626",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6b909931"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1171,12 +1170,12 @@
     "lastVerified": "2026-12-18T23:30:12.295Z"
   },
   "provablehq-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T17:04:42.464Z",
-    "lastVerified": "2026-12-18T17:04:42.464Z",
+    "lastChecked": "2026-12-19T00:13:53.525Z",
+    "lastVerified": "2026-12-19T00:13:53.525Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1185,7 +1184,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7c97739d"
   },
   "clockworklabs-spacetimedb": {
     "name": "clockworklabs/SpacetimeDB",
@@ -1437,12 +1437,12 @@
     "officialUrl": "https://github.com/goharbor/harbor",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T20:25:02.391Z",
-    "lastVerified": "2026-12-17T20:25:02.391Z",
+    "lastChecked": "2026-12-19T00:13:55.330Z",
+    "lastVerified": "2026-12-19T00:13:55.330Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goharbor-harbor",
-    "contentHash": "8f9641c49cfaff888729a39351de344dd11b9d695a017c29de06416ba571eae0",
+    "contentHash": "21e014ae9fc3b9793fafb7aab569a330b84b379a6ed4d3df21aa499f1f1cb953",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1918,12 +1918,12 @@
     "officialUrl": "https://huggingface.co/apple/LensVLM-9B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T11:53:05.083Z",
-    "lastVerified": "2026-12-13T11:53:05.083Z",
+    "lastChecked": "2026-12-19T00:13:46.086Z",
+    "lastVerified": "2026-12-19T00:13:46.086Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-apple-lensvlm-9b",
-    "contentHash": "87e5c7ca10dd8ca9e638eb89553c939e22d68ad46f746f912522348b5f4bf2ab",
+    "contentHash": "57cb4169a457ce7a176e81146a496e7f08ad104894be99b29b26f5c7be88df3a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5612,22 +5612,21 @@
     "lastVerified": "2026-12-18T12:11:50.206Z"
   },
   "rqlite-rqlite": {
-    "name": "rqlite",
+    "name": "rqlite/rqlite",
     "officialUrl": "https://github.com/rqlite/rqlite",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T17:40:39.207Z",
-    "lastVerified": "2026-12-17T17:40:39.207Z",
+    "lastChecked": "2026-12-19T00:13:59.972Z",
+    "lastVerified": "2026-12-19T00:13:59.972Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "6157992e66c79b91083b49f51da67480b7930687d94c8ab629843bedb29a0579",
+    "contentHash": "4ace6bb8c1472e46f84a96480dfbbb465d6833df204249152eb09f4624ae8654",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c41f4817"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "nezhahq-nezha": {
     "name": "nezha",
@@ -6702,22 +6701,21 @@
     "revisionIdentifier": "3527e3bc"
   },
   "domcyrus-rustnet": {
-    "name": "rustnet",
+    "name": "domcyrus/rustnet",
     "officialUrl": "https://github.com/domcyrus/rustnet",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T07:20:27.896Z",
-    "lastVerified": "2026-12-17T07:20:27.897Z",
+    "lastChecked": "2026-12-19T00:13:47.714Z",
+    "lastVerified": "2026-12-19T00:13:47.714Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-domcyrus-rustnet",
-    "contentHash": "60c8a3bcfcff94bd592b596f0b324e4b3cc361f3f197b2681295bf5fadfd7e64",
+    "contentHash": "36916bc5367e047c2809fb2a12315cd68363a05bd0c6e201b135025e256fc514",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2d2d2d0e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -10966,9 +10964,9 @@
   "paololeonardi-waterfallgrid": {
     "name": "WaterfallGrid",
     "officialUrl": "https://github.com/paololeonardi/WaterfallGrid",
-    "lastChecked": "2026-12-15T15:20:39.924Z",
+    "lastChecked": "2026-12-19T00:13:48.636Z",
     "revisionIdentifier": "c7c08652",
-    "lastVerified": "2026-12-15T15:20:39.924Z"
+    "lastVerified": "2026-12-19T00:13:48.636Z"
   },
   "sindresorhus-got": {
     "name": "sindresorhus/got",

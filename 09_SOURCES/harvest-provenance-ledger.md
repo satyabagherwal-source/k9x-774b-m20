@@ -20199,3 +20199,8 @@ Every entry in this ledger must capture:
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `60b1d611` | Multi-dimensional audit evidence | 2026-12-18T23:56:20.059Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `ccf73bdb` | Multi-dimensional audit evidence | 2026-12-18T23:56:25.717Z |
 | `learn-dom-j-5f427b09` | `project://hf-meta-models-muse-glimmer-1.5-30b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md` | 2026-12-18T23:56:53.598Z |
+| `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-19T00:13:47.091Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `c74003d6` | Multi-dimensional audit evidence | 2026-12-19T00:13:49.273Z |
+| `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `f9626867` | Multi-dimensional audit evidence | 2026-12-19T00:13:56.848Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `56773ff1` | Multi-dimensional audit evidence | 2026-12-19T00:14:01.508Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9ac4e448` | Multi-dimensional audit evidence | 2026-12-19T00:14:03.782Z |

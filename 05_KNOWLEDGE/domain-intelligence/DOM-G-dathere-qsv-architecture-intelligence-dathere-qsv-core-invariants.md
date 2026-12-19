@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "e828b0ac",
+  "source_version": "9ac4e448",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-17T17:54:50.775Z",
+  "timestamp": "2026-12-19T00:14:04.137Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e828b0ac`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-17T17:54:50.775Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `9ac4e448`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-19T00:14:04.137Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T17:54:48.135Z  
+> **Harvest Timestamp**: 2026-12-19T00:14:02.206Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3929 stars
+- **Stars / Engagement**: 3930 stars
 
 ---
 
@@ -2239,401 +2239,422 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e828b0ac` (2026-12-17)
-**Commit Message**: perf(stats): write modes/antimodes into one preallocated String; drop itertools (#5211)
+### Incident Patch 1: `9ac4e448` (2026-12-18)
+**Commit Message**: perf(stats): column-parallel batches for unindexed stats; deprecate negative --cache-threshold (#5213)
 
-* perf(stats): write modes/antimodes into one preallocated String; drop itertools
+* perf(stats): split unindexed batches by column across the thread pool; deprecate negative --cache-threshold
 
-itertools was only used for `Itertools::join` (5 sites in stats, 1 in schema).
+Without an index, stats ran every row through one consumer thread, about 7x
+slower than the indexed path. Each 2,048-row batch is now split by column
+across the rayon pool. Every column still sees its values in file order, so
+output is byte-identical (including sortiness, first/last values and the
+t-digest). The split runs with 3+ jobs and only when every row in the batch
+has all selected fields; otherwise the batch goes through add_row as before.
 
-- stats: new `format_modes()` replaces the four mode-joining chains. It sizes
-  the String from the values' byte lengths (exact for valid UTF-8, a lower
-  bound otherwise) and writes each value straight into it.
-- util: `push_visualized_whitespace()` appends into a caller's buffer;
-  `visualize_whitespace()` wraps it. With --vis-whitespace, modes no longer
-  allocate a String per value (500K-tie column: 513K -> 13K allocations).
-- stats: `format_antimodes()` writes straight into its String and stops copying
-  once max_len + 2 bytes are in. That's max_len + 2, not + 1, because
-  utf8_truncate(_, max_len + 1) leaves a string of exactly max_len + 1 bytes
-  whole.
-- schema: the column selector is written with itoa into a preallocated String.
+NYC 311, 1M rows x 41 cols, qsvlite on Apple silicon, 16 threads:
+default 830 -> 371 ms, --everything 1881 -> 452 ms, -j 3 829 -> 510 ms.
+Costs: user+sys ~1.2 -> ~1.7 s (pool wake-ups), +8 MB RSS (batch 1024 -> 2048).
 
-Output is byte-identical to master: a QSV_ANTIMODES_LEN sweep from 1 to 300
-(1,200 cases) and 57 more cases (weighted, --vis-whitespace, NULL, invalid
-UTF-8, schema).
+With the unindexed path this fast, auto-indexing via a negative
+--cache-threshold usually makes a fresh run slower (the index costs about one
+unindexed run), so negative values now warn as deprecated and the help text
+recommends `qsv index` / QSV_AUTOINDEX_SIZE for repeated runs.
 
 Co-Authored-By: Claude Opus 5.5
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `.claude/skills/qsv/qsv-stats.json` (modified, +5/-5)
+```diff
+@@ -23,7 +23,7 @@
+       {
+         "flag": "--cache-threshold",
+         "type": "number",
+-        "description": "Controls the creation of stats cache files. * when greater than 1, the threshold in milliseconds before caching stats results. If a stats run takes longer than this threshold, the stats results will be cached. * 0 to suppress caching. * 1 to force caching. * a negative number to automatically create an index when the input file size is greater than abs(arg) in bytes. If the negative number ends with 5, it will delete the index file and the stats cache file after the stats run. Otherwise, the index file and the cache files are kept.",
++        "description": "Controls the creation of stats cache files. * when greater than 1, the threshold in milliseconds before caching stats results. If a stats run takes longer than this threshold, the stats results will be cached. * 0 to suppress caching. * 1 to force caching. * DEPRECATED: a negative number to automatically create an index when the input file size is greater than abs(arg) in bytes. If the negative number ends with 5, it will delete the index file and the stats cache file after the stats run. Otherwise, the index file and the cache files are kept. Building the index usually costs more than it saves on a single run. Use 'qsv index' or QSV_AUTOINDEX_SIZE instead. Neither deletes the index afterwards. To replace the \"ends with 5\" cleanup, also pass --cache-threshold 0 so the stats cache is deleted after the run, and delete the .idx file. Negative values will be removed in a future release.",
+         "default": 5000
+       },
+       {
+@@ -251,12 +251,12 @@
+       "command": "qsv stats --typesonly --infer-boolean --infer-dates nyc311.csv"
+     },
+     {
+-      "description": "Automatically create an index for the \"nyc311.csv\" file to enable multithreading if it's larger than 5MB and there is no existing index file:",
+-      "command": "qsv stats -E --cache-threshold -5000000 nyc311.csv"
++      "description": "Create an index for \"nyc311.csv\" once, so later stats runs use chunked parallel processing:",
++      "command": "qsv index nyc311.csv"
+     },
+     {
+-      "description": "Auto-create a TEMPORARY index for the \"nyc311.csv\" file to enable multithreading if it's larger than 5MB and delete the index and the stats cache file after the stats run:",
+-      "command": "qsv stats -E --cache-threshold -5000005 nyc311.csv"
++      "description": "Compute all stats for the indexed \"nyc311.csv\" file:",
++      "command": "qsv stats -E nyc311.csv"
+     }
+   ]
+ }
+```
+
+**File**: `CHANGELOG.md` (modified, +5/-0)
 ```diff
 @@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
  ### Changed
  
-+- `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
++- `stats` on a CSV without an index is 2–4× faster with 3 or more jobs (1M rows, 41 columns: 830 ms → 371 ms; with `--everything` 1.88 s → 0.45 s). Each batch of rows is now split by column across the thread pool, so every column still sees its values in file order and the output is unchanged. Default runs now go about as fast as the CSV can be parsed. It uses more CPU time (rayon wake-ups) and about 8 MB more memory, because batches grew from 1,024 to 2,048 rows. With 1 or 2 jobs `stats` keeps the old single-consumer path ([#5213](https://github.com/dathere/qsv/pull/5213)).
+ - `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
  - `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
- - `stats --quantile-method approx` on an unindexed file is now about as fast as `exact` instead of ~45% slower (20M rows: 7.1 s → 4.8 s), with the same small memory footprint. The t-digest updates now run on a helper thread instead of the thread that was the bottleneck. Results are unchanged ([#5188](https://github.com/dathere/qsv/pull/5188)).
- - `calamine` 0.40 ([release notes](https://github.com/tafia/calamine/releases/tag/v0.40.0)) fixes these `excel` bugs:
-```
-
-**File**: `Cargo.lock` (modified, +0/-1)
-```diff
-@@ -7049,7 +7049,6 @@ dependencies = [
-  "indexmap 2.15.0",
-  "indicatif",
-  "iso_currency",
-- "itertools 0.15.0",
-  "itoa",
-  "jaq-core",
-  "jaq-json",
-```
-
-**File**: `Cargo.toml` (modified, +0/-1)
-```diff
-@@ -259,7 +259,6 @@ indicatif = "0.18"
- # already in the tree as a transitive dependency of qsv_currency; taken directly so describegpt
- # can validate an ISO-4217 alpha-3 code (`Currency::from_code`) and viz can render its symbol.
- iso_currency = "0.7"
--itertools = "0.15"
- itoa = "1"
- jaq-core = "3"
- jaq-json = { version = "2", features = ["serde"], optional = true }
-```
-
-**File**: `src/cmd/schema.rs` (modified, +74/-5)
-```diff
-@@ -140,7 +140,6 @@ use std::{
- use csv::ByteRecord;
- use foldhash::{HashMap, HashMapExt, HashSet};
- use grex::RegExpBuilder;
--use itertools::Itertools;
- use log::{debug, info};
- use rayon::{
-     iter::{IntoParallelIterator, ParallelIterator},
-@@ -758,10 +757,17 @@ fn build_low_cardinality_column_selector_arg(
+ - `reverse` on an indexed file is now about as fast as on an unindexed one, while still streaming it in bounded memory (1M rows: 5.3 s → 0.3 s). It seeked once per record, re-reading a full buffer each time; it now reads blocks of up to 4,096 records and 8 MiB (a single larger record is read whole) and writes each block back to front. Output is unchanged ([#5210](https://github.com/dathere/qsv/pull/5210)).
+@@ -53,6 +54,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - deps: `viz` vendors DataTables 3.1.8 (from 3.1.6) for the Data Schematic data viewer. 3.1.7 fixes a possible XSS when filtering data escaped by the `text` renderer, by decoding filter text in an inert document. The data viewer already escapes every cell's search text, so it puts no markup through that step. A browser A/B test with `onerror` payloads (raw, entity-encoded and `&`-prefixed) fired under neither 3.1.6 nor 3.1.8, so qsv was not exposed; the fix adds defense in depth. 3.1.8 fixes an infinite loop in event `stopPropagation()`. Buttons stays at 4.1.3: the fix for its popover Tab-focus regression ([DataTables/Buttons#218](https://github.com/DataTables/Buttons/issues/218)) is committed upstream but not yet released. ColumnControl 2.1.3, DateTime 2.2.0 and SearchBuilder 2.1.1 are unchanged. The seven vendored DataTables locales are byte-identical at 3.1.8, so they are unchanged too. The gallery is regenerated. ([#5194](https://github.com/dathere/qsv/pull/5194))
+ - `self_update` 1.4.0 ([changelog](https://github.com/jaemk/self_update/blob/master/CHANGELOG.md)): `--update` now refuses to download a release asset larger than 1 GiB, so a runaway or malicious response can't fill the disk. The server's `Content-Length` is checked before anything is written, and no more than 1 GiB is ever written. The largest prebuilt zip is ~450 MB as of 30.0.0. An oversized download fails with a message pointing to the GitHub releases page for a manual download ([#5195](https://github.com/dathere/qsv/pull/5195)).
  
-     debug!("low cardinality columns: {low_cardinality_column_indices:?}");
++### Deprecated
++
++- `stats --cache-threshold` with a negative value (auto-index when the file is larger than abs(value) bytes) is deprecated and now prints a warning. It still works, and will be removed in a future release. Since unindexed `stats` got faster, building the index usually costs more than it saves on a single run: on 1M rows, auto-indexing made a fresh run 20–70% slower at default settings, and won only with 2 jobs and `--everything`. Use `qsv index` once, or `QSV_AUTOINDEX_SIZE`, for repeated runs. Neither deletes the index afterwards the way a value ending in 5 does: to get the same cleanup, also pass `--cache-threshold 0` so the stats cache is deleted after the run, and delete the `.idx` file ([#5213](https://github.com/dathere/qsv/pull/5213)).
++
+ ### Fixed
  
--    let column_select_arg: String = selected_column_indices
--        .iter()
--        .map(ToString::to_string)
--        .join(",");
-+    // every index is 1-based and at most csv_stats.len(), so its digit count bounds each entry
-+    let max_digits = csv_stats.len().checked_ilog10().unwrap_or(0) as usize + 1;
-+    let mut column_select_arg =
-+        String::with_capacity(selected_column_indices.len() * (max_digits + 1));
-+    let mut itoa_buf = itoa::Buffer::new();
-+    for (i, col_index) in selected_column_indices.iter().enumerate() {
-+        if i > 0 {
-+            column_select_arg.push(',');
-+        }
-+        column_select_arg.push_str(itoa_buf.format(*col_index));
-+    }
- 
-     column_select_arg
- }
-@@ -1197,3 +1203,66 @@ fn escape_regex_literal(value: &str) -> String {
- fn ignore_case_literal(folded_value: &str) -> String {
-     escape_regex_literal(folded_value).replace("i\u{307}", "(?:i\u{307}|\u{130})")
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::{StatsData, build_low_cardinality_column_selector_arg};
-+
-+    fn column(cardinality: u64, r#type: &str) -> StatsData {
-+        StatsData {
-+            cardinality,
-+            r#type: r#type.to_string(),
-+            ..StatsData::default()
-+        }
-+    }
-+
-+    /// Returns (selector, low cardinality indices, constant indices) with an enum threshold of 5.
-+    fn select(csv_stats: &[StatsData], strict_formats: bool) -> (String, Vec<u64>, Vec<u64>) {
-+        let (mut low, mut constant) = (Vec::new(), Vec::new());
-+        let selector = build_low_cardinality_column_selector_arg(
-+            &mut low,
-+            5,
-+            &mut constant,
-+            csv_stats,
-+            strict_formats,
-+            false,
-+        );
-+        (selector, low, constant)
-+    }
-+
-+    #[test]
-+    fn column_selector_lists_needed_columns_one_based() {
-+        // no columns, and no column that needs unique values
-+        assert_eq!(select(&[], false).0, "");
-+        assert_eq!(select(&[column(100, "Integer")], false).0, "");
-+
-+        // a single selected column
-+        assert_eq!(
-+            select(&[column(100, "Integer"), column(3, "String")], false),
-+            ("2".to_string(), vec![2], vec![])
-+        );
-+
-+        // constant and low cardinality columns, skipping high cardinality ones
-+        assert_eq!(
-+            select(
-+                &[
-+                    column(1, "String"),
-+                    column(100, "Integer"),
-+                    column(4, "String")
-+                ],
-+                false
-+            ),
-+            ("1,3".to_string(), vec![3], vec![1])
-+        );
-+
-+        // --strict-formats adds high cardinality String columns, but not Integer ones
-+        assert_eq!(
-+            select(&[column(100, "String"), column(100, "Integer")], true).0,
-+            "1"
-+        );
-+
-+        // two-digit column numbers
-+        let csv_stats: Vec<StatsData> = (0..12).map(|_| column(1, "String")).collect();
-+        assert_eq!(select(&csv_stats, false).0, "1,2,3,4,5,6,7,8,9,10,11,12");
-+    }
-+}
+ - `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
 ```
 
-**File**: `src/cmd/stats.rs` (modified, +195/-39)
+**File**: `docs/contributor/STATS_TECHNICAL_GUIDE.md` (modified, +23/-7)
 ```diff
-@@ -491,7 +491,6 @@ use std::{
- use blake3;
- use crossbeam_channel;
- use foldhash::{HashMap, HashMapExt};
--use itertools::Itertools;
- use phf::phf_map;
- use qsv_dateparser::parse_with_preference;
- use rayon::{
-@@ -5661,12 +5660,49 @@ fn weighted_mad(data: &[(f64, f64)], median: f64) -> Option<f64> {
- /// as `NULL` rather than as an empty string that reads as "no mode".
- fn null_aware_str(value: &[u8]) -> std::borrow::Cow<'_, str> {
-     if value.is_empty() {
--        std::borrow::Cow::Borrowed("NULL")
-+        std::borrow::Cow::Borrowed(NULL_MODE)
-     } else {
-         util::bytes_to_cow_str(value)
+@@ -201,7 +201,7 @@ Check Cache → Cache Valid? → Output cached stats
+     ↓ (Cache invalid or missing)
+ Check Index Exists → Has Index?
+     ├─→ Yes: parallel_stats() (multi-threaded)
+-    └─→ No: sequential_stats() (single-threaded)
++    └─→ No: sequential_stats() (reader thread + consumer; columns split across threads with 3+ jobs)
+     ↓
+ Process Records:
+     For each record:
+@@ -228,7 +228,7 @@ src/cmd/stats.rs
+ │
+ └── Functions:
+     ├── run() → Main entry point
+-    ├── sequential_stats() → Single-threaded processing
++    ├── sequential_stats() → Unindexed processing (compute() or compute_pipelined())
+     ├── parallel_stats() → Multi-threaded processing
+     ├── compute() → Core computation loop
+     ├── stats_to_records() → Output formatting
+@@ -433,6 +433,18 @@ struct TypedSum {
+ 
+ **When used**: CSV file has no index, or explicit single-thread requested
+ 
++With `--jobs 1`, `compute()` reads and accumulates record by record on one thread, with no
++batches. Otherwise `compute_pipelined()` runs a reader thread that parses rows into recycled
++batches, and the consumer thread accumulates them. It picks the batch size once, up front:
++- **3 or more jobs and more than one selected column:** 2,048-row batches, and the consumer
++  splits each batch by column across the rayon pool (`add_batch_by_column`). Every column still
++  sees its values in file order, so the output is identical to `--jobs 1`.
++- **Otherwise (2 jobs, or one column):** 1,024-row batches, accumulated by the consumer's
++  per-row `add_row` loop.
++
++On the column path, a batch where any row lacks a selected field falls back to the `add_row`
++loop for that batch (it keeps its 2,048-row size), so ragged-row handling matches `--jobs 1`.
++
+ ```rust
+ fn sequential_stats(&self, whitelist: &str) -> CliResult<(csv::ByteRecord, Vec<Stats>)> {
+     let mut rdr = self.rconfig().reader()?;
+@@ -571,7 +583,7 @@ fn compute<R: std::io::Read>(
+ 
+ #### How stats decides if a file is “indexed”
+ 
+-Parallel processing only kicks in when the input is considered indexed. That decision is made by `Config::indexed()` and is used in stats like this:
++Chunked parallel processing only kicks in when the input is considered indexed (unindexed runs use the reader/consumer pipeline above). That decision is made by `Config::indexed()` and is used in stats like this:
+ 
+ ```rust
+ match rconfig.indexed()? {
+@@ -580,7 +592,7 @@ match rconfig.indexed()? {
+         args.parallel_stats(&args.flag_dates_whitelist, idx.count())
+     }
+     None => {
+-        // fall back to single-threaded
++        // unindexed: compute() or compute_pipelined() (see Sequential Processing)
+         args.sequential_stats(&args.flag_dates_whitelist)
      }
  }
+@@ -720,13 +732,17 @@ Default: 5000 (milliseconds)
+ --cache-threshold 1
+   ├─→ Always cache
  
-+const NULL_MODE: &str = "NULL";
+---cache-threshold -5000000
++--cache-threshold -5000000   (DEPRECATED, prints a warning)
+   ├─→ Create index if file > 5MB, keep cache and index after
+ 
+---cache-threshold -5000005
++--cache-threshold -5000005   (DEPRECATED, prints a warning)
+   ├─→ Create temp index if file > 5MB, delete after run
+ ```
+ 
++Negative values are deprecated: since the unindexed path splits each batch by column across
++the thread pool, building an index usually costs more than it saves on a single run. Use
++`qsv index` or `QSV_AUTOINDEX_SIZE` for repeated runs.
 +
-+/// Byte length of `values` rendered by [`null_aware_str`] and joined by `separator`.
-+///
-+/// Exact for valid UTF-8 and a lower bound otherwise: lossy replacement and whitespace
-+/// visualization only ever lengthen a value.
-+fn joined_len(values: &[impl AsRef<[u8]>], separator: &str) -> usize {
-+    let values_len: usize = values
-+        .iter()
-+        .map(|v| match v.as_ref().len() {
-+            0 => NULL_MODE.len(),
-+            len => len,
-+        })
-+        .sum();
-+    values_len + separator.len() * values.len().saturating_sub(1)
-+}
-+
-+/// Joins modes rendered by [`null_aware_str`] into one preallocated String, visualizing
-+/// whitespace per value when asked.
-+///
-+/// Used by both weighted and unweighted mode formatting paths.
-+fn format_modes(modes: &[impl AsRef<[u8]>], separator: &str, visualize_ws: bool) -> String {
-+    let mut modes_list = String::with_capacity(joined_len(modes, separator));
-+    for (i, mode) in modes.iter().enumerate() {
-+        if i > 0 {
-+            modes_list.push_str(separator);
-+        }
-+        let value = null_aware_str(mode.as_ref());
-+        if visualize_ws {
-+            util::push_visualized_whitespace(&mut modes_list, &value);
-+        } else {
-+            modes_list.push_str(&value);
-+        }
-+    }
-+    modes_list
-+}
-+
- /// Formats a list of antimodes into a display string with optional preview prefix,
- /// NULL handling, and length truncation.
- ///
-@@ -5678,23 +5714,40 @@ fn format_antimodes(
-     max_len: usize,
-     visualize_ws: bool,
- ) -> String {
--    // max_len is usize::MAX when QSV_ANTIMODES_LEN=0 disables truncation, so it can't be the
--    // capacity hint
--    let mut antimodes_list = String::new();
--
-     // We only store the first MAX_ANTIMODES antimodes
-     // so if antimodes_count > MAX_ANTIMODES, add the "*PREVIEW: " prefix
--    if antimodes_count > MAX_ANTIMODES {
--        antimodes_list.push_str("*PREVIEW: ");
--    }
-+    let prefix = if antimodes_count > MAX_ANTIMODES {
-+        "*PREVIEW: "
-+    } else {
-+        ""
-+    };
-+
-+    // Only the first max_len + 2 bytes decide the output, so stop copying once that many are in.
-+    // Not max_len + 1: utf8_truncate(_, max_len + 1) below leaves a string of exactly
-+    // max_len + 1 bytes whole (still adding "..."), so a copy cut there would skip a truncation
-+    // the full string gets. max_len is usize::MAX when QSV_ANTIMODES_LEN=0 disables
-+    // truncation, hence the saturating math.
-+    let needed = max_len.saturating_add(2);
-+    // Copying can overshoot `needed` by a separator or by the tail of a multi-byte char (< 4),
-+    // and "..." can follow a string of up to max_len + 1 bytes, so this slack avoids regrowth.
-+    let capacity = (prefix.len() + joined_len(antimodes, separator))
-+        .min(needed.saturating_add(separator.len() + 3));
-+    let mut antimodes_list = String::with_capacity(capacity);
-+    antimodes_list.push_str(prefix);
+ ---
  
-     // an empty antimode is the NULL value; decide per element, since sniffing the joined string
-     // for a leading separator missed a lone NULL and invented one for a value like "|a"
--    let antimodes_vals = antimodes
--        .iter()
--        .map(|c| null_aware_str(c.as_ref()))
--        .join(separator);
--    antimodes_list.push_str(&antimodes_vals);
-+    for (i, antimode) in antimodes.iter().enumerate() {
-+        if antimodes_list.len() >= needed {
-+            break;
-+        }
-+        if i > 0 {
-+            antimodes_list.push_str(separator);
-+        }
-+        let value = null_aware_str(antimode.as_ref());
-+        let room = needed.saturating_sub(antimodes_list.len());
-+        antimodes_list.push_str(&value[..value.ceil_char_boundary(room)]);
-+    }
- 
-     // truncate at max_len characters with an ellipsis
-     if antimodes_list.len() > max_len {
-@@ -6576,19 +6629,8 @@ impl Stats {
- 
-                         let modes_count = modes_keys.len();
- 
--                        // Format modes - work with &ByteKey references directly,
--                        // avoiding heap allocation from .cloned().collect()
--                        let modes_list = if visualize_ws {
--                            modes_keys
--                                .iter()
--                                .map(|c| util::visualize_whitespace(&null_aware_str(c)))
--                                .join(s
+ ## Code Walkthrough
+@@ -765,7 +781,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+ // After cache checks, decide processing strategy
+ let (headers, stats) = match rconfig.indexed()? {
+     None => {
+-        // No index: use single thread
++        // No index: reader thread + consumer (column split with 3+ jobs)
+         record_count = util::count_rows(&rconfig)?;
+         args.sequential_stats(&args.flag_dates_whitelist)?
+     },
 ```
 
-**File**: `src/util/runtime.rs` (modified, +14/-6)
+**File**: `docs/help/stats.md` (modified, +14/-13)
 ```diff
-@@ -113,25 +113,33 @@ pub fn current_exe() -> CliResult<PathBuf> {
- /// assert_eq!(vis, "《_》《_》《_》");
- /// ```
- pub fn visualize_whitespace(s: &str) -> String {
-+    let mut result = String::with_capacity(s.len() * 3);
-+    push_visualized_whitespace(&mut result, s);
-+    result
-+}
-+
-+/// Appends `s` to `out` rendered as [`visualize_whitespace`] renders it, so callers joining
-+/// many values can write into one buffer instead of allocating a String per value.
-+///
-+/// The all-spaces rule applies to `s` alone, not to what `out` already holds.
-+pub fn push_visualized_whitespace(out: &mut String, s: &str) {
-     // Check if string is all spaces
-     let is_all_spaces = s.chars().all(|c| c == ' ');
+@@ -21,9 +21,11 @@ Compute summary statistics & infers data types for each column in a CSV.
+ > If you encounter problems generating stats, use `qsv validate` FIRST to confirm the CSV is valid.
  
--    let mut result = String::with_capacity(s.len() * 3);
-     for c in s.chars() {
-         if c == ' ' {
-             if is_all_spaces {
-                 // Only use space marker if entire string is spaces
--                result.push_str("《_》");
-+                out.push_str("《_》");
-             } else {
--                result.push(c);
-+                out.push(c);
-             }
-         } else if let Some((_, replacement)) = WHITESPACE_MARKERS.iter().find(|(ws, _)| *ws == c) {
--            result.push_str(replacement);
-+            out.push_str(replacement);
-         } else {
--            result.push(c);
-+            out.push(c);
-         }
-     }
--    result
+ > [!NOTE]
+-> For MAXIMUM PERFORMANCE, create an index for the CSV first with 'qsv index' to enable multithreading,
+-> or set --cache-threshold option or set the QSV_AUTOINDEX_SIZE environment variable to automatically
+-> create an index when the file size is greater than the specified size (in bytes).
++> stats uses multiple threads with or without an index. For MAXIMUM PERFORMANCE on repeated
++> runs, create an index for the CSV first with 'qsv index' to enable chunked parallel processing.
++> Building an index takes about as long as one unindexed stats run, so it pays off when you run stats
++> (or other index-aware commands) on the same file more than once. To create one automatically when
++> the file is larger than a given size (in bytes), set the QSV_AUTOINDEX_SIZE environment variable.
+ 
+ Summary stats include sum, min/max/range, sort order/sortiness, min/max/sum/avg/stddev/variance/cv length,
+ mean, standard error of the mean (SEM), geometric mean, harmonic mean, stddev, variance, coefficient of
+@@ -82,8 +84,9 @@ The date formats recognized and its sub-variants along with examples can be foun
+ <https://github.com/dathere/qsv-dateparser?tab=readme-ov-file#accepted-date-formats>.
+ 
+ Computing statistics on a large file can be made MUCH faster if you create an index for it
+-first with 'qsv index' to enable multithreading. With an index, the file is split into chunks
+-and each chunk is processed in parallel.
++first with 'qsv index'. With an index, the file is split into chunks and each chunk is processed
++in parallel. Without one, a single thread reads the file and, with 3 or more jobs, each batch of
++rows is split by column across the other threads.
+ 
+ As stats is a central command in qsv, and can be expensive to compute, `stats` caches results
+ in &lt;FILESTEM&gt;.stats.csv & if the --stats-jsonl option is used, &lt;FILESTEM&gt;.stats.csv.data.jsonl
+@@ -165,18 +168,16 @@ qsv stats --typesonly nyc311.csv
+ qsv stats --typesonly --infer-boolean --infer-dates nyc311.csv
+ ```
+ 
+-> Automatically create an index for the "nyc311.csv" file to enable multithreading
+-> if it's larger than 5MB and there is no existing index file:
++> Create an index for "nyc311.csv" once, so later stats runs use chunked parallel processing:
+ 
+ ```console
+-qsv stats -E --cache-threshold -5000000 nyc311.csv
++qsv index nyc311.csv
+ ```
+ 
+-> Auto-create a TEMPORARY index for the "nyc311.csv" file to enable multithreading
+-> if it's larger than 5MB and delete the index and the stats cache file after the stats run:
++> Compute all stats for the indexed "nyc311.csv" file:
+ 
+ ```console
+-qsv stats -E --cache-threshold -5000005 nyc311.csv
++qsv stats -E nyc311.csv
+ ```
+ 
+ For more examples, see [tests](https://github.com/dathere/qsv/tree/master/resources/test).
+@@ -273,11 +274,11 @@ qsv stats --help
+ | &nbsp;`‑‑dates‑whitelist`&nbsp; | string | The comma-separated, case-insensitive patterns to look for when shortlisting fields for date inferencing. i.e. if the field's name has any of these patterns, it is shortlisted for date inferencing. | `sniff` |
+ | &nbsp;`‑‑prefer‑dmy`&nbsp; | flag | Parse dates in dmy format. Otherwise, use mdy format. Ignored if --infer-dates is false. |  |
+ | &nbsp;`‑‑force`&nbsp; | flag | Force recomputing stats even if valid precomputed stats cache exists. |  |
+-| &nbsp;`‑j,`<br>`‑‑jobs`&nbsp; | integer | The number of jobs to run in parallel. This works only when the given CSV has an index. Note that a file handle is opened for each job. When not set, the number of jobs is set to the number of CPUs detected. |  |
++| &nbsp;`‑j,`<br>`‑‑jobs`&nbsp; | integer | The number of jobs to run in parallel. With an index, the file is split into chunks, and a file handle is opened for each job. Without an index, 3 or more jobs split each batch of rows by column; with 1 or 2 jobs, one thread computes the stats. When not set, the number of jobs is set to the number of CPUs detected. |  |
+ | &nbsp;`‑‑stats‑jsonl`&nbsp; | flag | Also write the stats in JSONL format. If set, the stats will be written to &lt;FILESTEM&gt;.stats.csv.data.jsonl. Note that this option used internally by other qsv "smart" commands (see <https://github.com/dathere/qsv/blob/master/docs/PERFORMANCE.md#stats-cache>) to load cached stats to make them work smarter & faster. You can preemptively create the stats-jsonl file by using this option BEFORE running "smart" commands and they will automatically use it. |  |
+ | &nbsp;`‑‑jsonl`&nbsp; | flag | Emit the stats to stdout as JSON Lines (NDJSON) - one JSON object per column - instead of CSV. This is the same per-column shape the --stats-jsonl sidecar file uses, but streamed to stdout. Respects --output (the NDJSON is written to the file instead). Cannot be combined with --stats-jsonl or --pretty-json. |  |
+ | &nbsp;`‑‑prett
+```
+
+**File**: `src/cmd/stats.rs` (modified, +126/-26)
+```diff
+@@ -7,9 +7,11 @@ bounds checks, cache results, etc.) that may result in undefined behavior if the
+ All these optimizations are GUARANTEED to work with well-formed CSVs.
+ If you encounter problems generating stats, use `qsv validate` FIRST to confirm the CSV is valid.
+ 
+-NOTE: For MAXIMUM PERFORMANCE, create an index for the CSV first with 'qsv index' to enable multithreading,
+-or set --cache-threshold option or set the QSV_AUTOINDEX_SIZE environment variable to automatically
+-create an index when the file size is greater than the specified size (in bytes).
++NOTE: stats uses multiple threads with or without an index. For MAXIMUM PERFORMANCE on repeated
++runs, create an index for the CSV first with 'qsv index' to enable chunked parallel processing.
++Building an index takes about as long as one unindexed stats run, so it pays off when you run stats
++(or other index-aware commands) on the same file more than once. To create one automatically when
++the file is larger than a given size (in bytes), set the QSV_AUTOINDEX_SIZE environment variable.
+ 
+ Summary stats include sum, min/max/range, sort order/sortiness, min/max/sum/avg/stddev/variance/cv length,
+ mean, standard error of the mean (SEM), geometric mean, harmonic mean, stddev, variance, coefficient of
+@@ -68,8 +70,9 @@ The date formats recognized and its sub-variants along with examples can be foun
+ https://github.com/dathere/qsv-dateparser?tab=readme-ov-file#accepted-date-formats.
+ 
+ Computing statistics on a large file can be made MUCH faster if you create an index for it
+-first with 'qsv index' to enable multithreading. With an index, the file is split into chunks
+-and each chunk is processed in parallel.
++first with 'qsv index'. With an index, the file is split into chunks and each chunk is processed
++in parallel. Without one, a single thread reads the file and, with 3 or more jobs, each batch of
++rows is split by column across the other threads.
+ 
+ As stats is a central command in qsv, and can be expensive to compute, `stats` caches results
+ in <FILESTEM>.stats.csv & if the --stats-jsonl option is used, <FILESTEM>.stats.csv.data.jsonl
+@@ -118,13 +121,11 @@ Examples:
+   # Infer data types only, including boolean and date types for "nyc311.csv"
+   $ qsv stats --typesonly --infer-boolean --infer-dates nyc311.csv
+ 
+-  # Automatically create an index for the "nyc311.csv" file to enable multithreading
+-  # if it's larger than 5MB and there is no existing index file:
+-  qsv stats -E --cache-threshold -5000000 nyc311.csv
++  # Create an index for "nyc311.csv" once, so later stats runs use chunked parallel processing:
++  qsv index nyc311.csv
+ 
+-  # Auto-create a TEMPORARY index for the "nyc311.csv" file to enable multithreading
+-  # if it's larger than 5MB and delete the index and the stats cache file after the stats run:
+-  qsv stats -E --cache-threshold -5000005 nyc311.csv
++  # Compute all stats for the indexed "nyc311.csv" file:
++  qsv stats -E nyc311.csv
+ 
+ For more examples, see https://github.com/dathere/qsv/tree/master/resources/test
+ See also https://github.com/dathere/qsv/wiki/Aggregation-and-Statistics#stats
+@@ -366,8 +367,10 @@ stats options:
+     --force                   Force recomputing stats even if valid precomputed stats
+                               cache exists.
+     -j, --jobs <arg>          The number of jobs to run in parallel.
+-                              This works only when the given CSV has an index.
+-                              Note that a file handle is opened for each job.
++                              With an index, the file is split into chunks, and
++                              a file handle is opened for each job. Without an
++                              index, 3 or more jobs split each batch of rows by
++                              column; with 1 or 2 jobs, one thread computes the stats.
+                               When not set, the number of jobs is set to the
+                               number of CPUs detected.
+     --stats-jsonl             Also write the stats in JSONL format.
+@@ -391,11 +394,18 @@ stats options:
+                                   the stats results will be cached.
+                                 * 0 to suppress caching.
+                                 * 1 to force caching.
+-                                * a negative number to automatically create an index when
+-                                  the input file size is greater than abs(arg) in bytes.
++                                * DEPRECATED: a negative number to automatically create an index
++                                  when the input file size is greater than abs(arg) in bytes.
+                                   If the negative number ends with 5, it will delete the index
+                                   file and the stats cache file after the stats run. Otherwise,
+                                   the index file and the cache files are kept.
++                                  Building the index usually costs more than it save
+```
+
+**File**: `tests/test_stats.rs` (modified, +117/-4)
+```diff
+@@ -1386,6 +1386,33 @@ fn stats_cache_negative_threshold_unmet() {
+     assert!(Path::new(&wrk.path("boston311-100.stats.csv.json")).exists());
  }
  
- /// Converts a byte slice to a `Cow<str>` for output formatting.
-```
-
-**File**: `src/util/tests.rs` (modified, +47/-0)
-```diff
-@@ -1334,3 +1334,50 @@ fn batch_size_for_rows_explicit_sizes() {
-         DEFAULT_BATCH_SIZE
++#[test]
++fn stats_cache_negative_threshold_warns_deprecated() {
++    use std::path::Path;
++
++    let wrk = Workdir::new("stats_cache_negative_threshold_warns_deprecated");
++    let test_file = wrk.load_test_file("boston311-100.csv");
++
++    // negative values still auto-index (file is > 10 kb), but warn that they are deprecated
++    let mut cmd = wrk.command("stats");
++    cmd.args(["--cache-threshold", "-10240"]).arg(&test_file);
++    let (_, stderr): (String, String) = wrk.stdout_and_stderr_on_success(&mut cmd);
++    assert!(
++        stderr.contains("negative value (auto-index) is deprecated"),
++        "missing deprecation warning, stderr: {stderr}"
++    );
++    assert!(Path::new(&format!("{test_file}.idx")).exists());
++
++    // non-negative values do not warn
++    let mut cmd = wrk.command("stats");
++    cmd.args(["--cache-threshold", "0"]).arg(&test_file);
++    let (_, stderr): (String, String) = wrk.stdout_and_stderr_on_success(&mut cmd);
++    assert!(
++        !stderr.contains("deprecated"),
++        "unexpected deprecation warning, stderr: {stderr}"
++    );
++}
++
+ #[test]
+ #[ignore = "temporarily ignore while tblshooting fingerprint hash and cache_threshold"]
+ fn stats_cache_negative_threshold_five() {
+@@ -7421,8 +7448,11 @@ fn stats_quantile_method_approx_unindexed_pipeline() {
+     // Unindexed with --jobs >= 2 runs compute_pipelined, which applies the t-digest updates on a
+     // helper thread (QuantileOffload). t-digest state is ORDER-DEPENDENT, so this matching
+     // --jobs 1 (inline updates) exactly shows the helper applies each column's values in file
+-    // order, including the final partial batch: 50,500 rows is not a multiple of the
+-    // 1,024-row batch.
++    // order, including the final partial batch: 50,500 rows is not a multiple of the 1,024-
++    // or 2,048-row batch. --jobs 2 keeps the single consumer thread; --jobs 4 fans each batch
++    // out across columns, and must drain the sketch buffers only once the whole batch is in.
++    // QSV_AUTOINDEX_SIZE / QSV_MAX_JOBS are pinned so an inherited value can't send the
++    // multi-job runs down the indexed path or cap them below the fan-out.
+     let wrk = Workdir::new("stats_quantile_method_approx_unindexed_pipeline");
+     let mut rows = vec![svec!["a", "b", "c"]];
+     for i in 1..=50_500_u32 {
+@@ -7437,7 +7467,9 @@ fn stats_quantile_method_approx_unindexed_pipeline() {
+         let mut cmd = wrk.command("stats");
+         // --force: --jobs is not part of the stats-cache key, so a cache written by the
+         // --jobs 1 run would let --jobs 2 skip compute_pipelined entirely
+-        cmd.arg("--force")
++        cmd.env("QSV_AUTOINDEX_SIZE", "0")
++            .env("QSV_MAX_JOBS", "4")
++            .arg("--force")
+             .arg("--quartiles")
+             .arg("--percentiles")
+             .args(["--quantile-method", "approx"])
+@@ -7451,11 +7483,17 @@ fn stats_quantile_method_approx_unindexed_pipeline() {
+         );
+         String::from_utf8_lossy(&output.stdout).into_owned()
+     };
++    let sequential = run("data.csv", "1");
+     assert_eq!(
+-        run("data.csv", "1"),
++        sequential,
+         run("data.csv", "2"),
+         "pipelined (offloaded) t-digest output differs from --jobs 1"
      );
++    assert_eq!(
++        sequential,
++        run("data.csv", "4"),
++        "column fan-out (offloaded) t-digest output differs from --jobs 1"
++    );
+ 
+     // a header-only file has no rows: the restored sketches are empty, no panic
+     wrk.create("empty.csv", vec![svec!["a", "b"]]);
+@@ -12003,3 +12041,78 @@ fn stats_nan_cells_do_not_crash_the_exact_quantiles() {
+         assert_eq!(with["sum"], without["sum"], "{name}");
+     }
  }
 +
 +#[test]
-+fn push_visualized_whitespace_renders_like_visualize_whitespace() {
-+    use super::{push_visualized_whitespace, visualize_whitespace};
-+
-+    for (input, expected) in [
-+        ("", ""),
-+        ("   ", "《_》《_》《_》"),
-+        // single spaces in mixed content stay spaces
-+        ("a b", "a b"),
-+        ("a\tb", "a《→》b"),
-+        ("line\n", "line《¶》"),
-+        (" \t ", " 《→》 "),
-+        ("\r\u{00A0}", "《⏎》《⍽》"),
-+        ("日本", "日本"),
-+    ] {
-+        let mut out = String::new();
-+        push_visualized_whitespace(&mut out, input);
-+        assert_eq!(out, expected, "{input:?}");
-+        assert_eq!(visualize_whitespace(input), expected, "{input:?}");
++fn stats_unindexed_column_fanout_matches_jobs_1() {
++    // Unindexed with --jobs >= 3, compute_pipelined hands each batch to the rayon pool split by
++    // column. Every column must still see its values in file order: sortiness, sort_order and
++    // the lexical/first-last tracking are order-dependent, so a batch processed out of order
++    // (or a batch boundary mishandled) changes the output. 5,000 rows = two full 2,048-row
++    // batches plus a partial one. The weighted run also covers the once-per-batch weight parse.
++    // qsv caps --jobs at the CPU count, and the fan-out needs 3 jobs.
++    let cores = std::thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get);
++    if cores < 3 {
++        eprintln!(
++            "skipping stats_unindexed_column_fanout_matches_jobs_1: needs >= 3 cores to exercise \
++             the column fan-out (have {cores})"
++        );
++        return;
 +    }
-+}
-+
-+#[test]
-+fn push_visualized_whitespace_appends_and_judges_all_spaces_per_call() {
-+    use super::push_visualized_whitespace;
-+
-+    // existing content is kept, and doesn't stop an all-spaces value getting markers
-+    let mut out = String::from("ab ");
-+    push_visualized_whitespace(&mut out, "  ");
-+    assert_eq!(out, "ab 《_》《_》");
-+
-+    // an all-spaces buffer doesn't make spaces in a mixed value into markers
-+    let mut out = String::from("   ");
-+    push_visualized_whitespace(&mut out, "x y");
-+    assert_eq!(out, "   x y");
-+
-+    // joining values into one buffer gives what visualizing each value separately gives
-+    let mut out = String::new();
-+    for (i, value) in ["  ", "a b", "\t"].iter().enumerate() {
-+        if i > 0 {
-+            out.push('|');
-+        }
-+        push_visualized_whitespace(&mut out, value);
-+    }
-+    assert_eq!(out, "《_》《_》|a b|《→》");
-+}
++    let wrk = Workdir::new("stats_unindexed_column_fanout_matches_jobs_1");
++    let mut rows = vec![svec!["name", "int", "float", "date", "weight"]];
++    for i in 1..=5_000_u32 {
++        rows.push(vec![
++            // m
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5213** (2026-12-18): perf(stats): column-parallel batches for unindexed stats; deprecate negative --cache-threshold (@jqnatividad)
 - **PR #5211** (2026-12-17): perf(stats): write modes/antimodes into one preallocated String; drop itertools (@jqnatividad)
+- **PR #5210** (2026-12-17): perf(reverse): read an indexed CSV in blocks instead of seeking per record (@PohpeDJH)
 - **PR #5209** (closed): build(deps): bump itertools from 0.15.0 to 0.16.0 (@dependabot[bot])
 - **PR #5207** (2026-12-15): build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298 (@dependabot[bot])
 - **PR #5206** (2026-12-15): deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128 (@jqnatividad)
-- **PR #5205** (2026-12-14): refactor(util): move single-use constants into the submodules that use them (@jqnatividad)
-- **PR #5204** (2026-12-14): fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates (@jqnatividad)
 
 ---
 
@@ -2653,31 +2674,39 @@ Co-Authored-By: Claude Opus 5.5
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stats): write modes/antimodes into one preallocated String; drop itertools
+## X. stats): column-parallel batches for unindexed stats; deprecate negative --cache-
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-stats.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e828b0ac`: stats): write modes/antimodes into one preallocated String; drop itertools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ac4e448`: stats): column-parallel batches for unindexed stats; deprecate negative --cache-threshold. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-stats.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
+        "description": "Controls the creation of stats cache files. * when greater than 1, the threshold in milliseconds before caching stats results. If a stats run takes longer than this threshold, the stats results will be cached. * 0 to suppress caching. * 1 to force caching. * DEPRECATED: a negative number to automatically create an index when the input file size is greater than abs(arg) in bytes. If the negative number ends with 5, it will delete the index file and the stats cache file after the stats run. Otherwise, the index file and the cache files are kept. Building the index usually costs more than it saves on a single run. Use 'qsv index' or QSV_AUTOINDEX_SIZE instead. Neither deletes the index afterwards. To replace the \"ends with 5\" cleanup, also pass --cache-threshold 0 so the stats cache is deleted after the run, and delete the .idx file. Negative values will be removed in a future release.",
+      "description": "Create an index for \"nyc311.csv\" once, so later stats runs use chunked parallel processing:",
+      "command": "qsv index nyc311.csv"
+      "description": "Compute all stats for the indexed \"nyc311.csv\" file:",
+      "command": "qsv stats -E nyc311.c
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "description": "Controls the creation of stats cache files. * when greater than 1, the threshold in milliseconds before caching stats results. If a stats run takes longer than this threshold, the stats results will be cached. * 0 to suppress caching. * 1 to force caching. * a negative number to automatically create an index when the input file size is greater than abs(arg) in bytes. If the negative number ends with 5, it will delete the index file and the stats cache file after the stats run. Otherwise, the index file and the cache files are kept.",
+      "description": "Automatically create an index for the \"nyc311.csv\" file to enable multithreading if it's larger than 5MB and there is no existing index file:",
+      "command": "qsv stats -E --cache-threshold -5000000 nyc311.csv"
+      "description": "Auto-create a TEMPORARY index for the \"nyc311.csv\" file to enable multithreading if it's larger than 5MB and delete the index and the stats cache file after the stats run:",
+      "command": "qsv stats -E --cache-threshold -5000005 nyc311.csv"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e828b0ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ac4e448` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

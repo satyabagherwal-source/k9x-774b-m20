@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T23:56:25.725Z",
+  "last_updated": "2026-12-19T00:14:03.791Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -485,14 +485,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-lensvlm-9b",
-      "content_hash": "87e5c7ca10dd8ca9e638eb89553c939e22d68ad46f746f912522348b5f4bf2ab",
-      "verified_at": "2026-12-13T11:53:06.056Z",
+      "content_hash": "57cb4169a457ce7a176e81146a496e7f08ad104894be99b29b26f5c7be88df3a",
+      "verified_at": "2026-12-19T00:13:47.108Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T11:53:06.056Z"
+      "last_updated": "2026-12-19T00:13:47.108Z"
     },
     "Altworld/Hemmingway-1": {
       "repository": "Altworld/Hemmingway-1",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "51a50cd4d8c0d4ffd74476c5c844af8f6e64d86605d5347e3e78589d27ad9590",
-      "verified_at": "2026-12-17T18:57:37.559Z",
+      "content_hash": "748a4a00832b4d90364bd6aa1bbf7cc21944d2a6f0b0a7f57d290f60520a0626",
+      "verified_at": "2026-12-19T00:14:03.790Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:57:37.559Z"
+      "last_updated": "2026-12-19T00:14:03.790Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "6157992e66c79b91083b49f51da67480b7930687d94c8ab629843bedb29a0579",
-      "verified_at": "2026-12-16T10:12:49.514Z",
+      "content_hash": "4ace6bb8c1472e46f84a96480dfbbb465d6833df204249152eb09f4624ae8654",
+      "verified_at": "2026-12-19T00:14:01.517Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:12:49.514Z"
+      "last_updated": "2026-12-19T00:14:01.517Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "60c8a3bcfcff94bd592b596f0b324e4b3cc361f3f197b2681295bf5fadfd7e64",
-      "verified_at": "2026-12-14T04:00:34.865Z",
+      "content_hash": "36916bc5367e047c2809fb2a12315cd68363a05bd0c6e201b135025e256fc514",
+      "verified_at": "2026-12-19T00:13:49.282Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T04:00:34.865Z"
+      "last_updated": "2026-12-19T00:13:49.282Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",
@@ -10821,14 +10821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goharbor-harbor",
-      "content_hash": "8f9641c49cfaff888729a39351de344dd11b9d695a017c29de06416ba571eae0",
-      "verified_at": "2026-12-17T20:25:04.499Z",
+      "content_hash": "21e014ae9fc3b9793fafb7aab569a330b84b379a6ed4d3df21aa499f1f1cb953",
+      "verified_at": "2026-12-19T00:13:56.857Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T20:25:04.499Z"
+      "last_updated": "2026-12-19T00:13:56.857Z"
     },
     "joreilly/PeopleInSpace": {
       "repository": "joreilly/PeopleInSpace",

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T23:56:57.955Z",
-  "total_records": 4411,
+  "last_updated": "2026-12-19T00:14:14.785Z",
+  "total_records": 4413,
   "domains": {
     "A": {
       "total": 49,
@@ -2462,7 +2462,7 @@
       ]
     },
     "H": {
-      "total": 1190,
+      "total": 1192,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3653,7 +3653,9 @@
         "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-core-invariants",
         "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant",
         "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-in"
+        "domain_intelligence-technical-construction-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-in",
+        "domain_intelligence-technical-construction-intelligence-goharbor-harbor-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants"
       ]
     },
     "I": {
@@ -10385,8 +10387,8 @@
       "title": "Research & Knowledge Intelligence: apple/LensVLM-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-research-knowledge-intelligence-apple-lensvlm-9b-core-invari.md",
       "repository": "apple/LensVLM-9B",
-      "content_hash": "7a9de01cb31d30247d37fec77a73ad68ce4571f0a1f7f7fd956256c623b6e866",
-      "created_at": "2026-12-13T11:53:06.381Z"
+      "content_hash": "cbb8097c1af96be13ba3e47ef92cf1e6014720b48c9fcb4eb9b42022d73fcc74",
+      "created_at": "2026-12-19T00:13:47.466Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants",
@@ -10463,8 +10465,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-learnings-research-knowledge-intelligence-hf-apple-lensvlm-9.md",
       "repository": "hf-apple-lensvlm-9b-learnings",
-      "content_hash": "8e853f66678d744f8732a781cb94b98e6b0ffab2fde5c0eb26e62265b7c8dad7",
-      "created_at": "2026-12-13T11:53:23.478Z"
+      "content_hash": "81167b0f01241ceb7417df70f5ba6297132030b42c3e4d239a390137510bdebd",
+      "created_at": "2026-12-19T00:14:11.154Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants",
@@ -14468,8 +14470,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "e762ee6c9cb689b4664366a2ab816353326b8119dae498ccc661f00c88c9204a",
-      "created_at": "2026-12-17T17:54:51.183Z"
+      "content_hash": "17498825a6bf0936d79338b04251f0144dc3cb14d7356005b8f42b25f4c53572",
+      "created_at": "2026-12-19T00:14:04.543Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15532,8 +15534,8 @@
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "f7281a9a7d1e9a9fd232d85b9afddf96b98a0d6b23df7740bf7f6b00fc9b22ba",
-      "created_at": "2026-12-12T09:42:36.856Z"
+      "content_hash": "e9e771804bc1a372e14c6aadb7f41ca16206ad57e5ffc67ed1ff7d4bc72e5799",
+      "created_at": "2026-12-19T00:13:49.997Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants",
@@ -15550,8 +15552,8 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-learnings-product-intelligence-domcyrus-rustnet-learnings-core-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "8987ee43aeb76155f1bf5d150162c00eb9775a649cf0181f80fbe8e356eb9afa",
-      "created_at": "2026-12-12T09:42:58.134Z"
+      "content_hash": "dd412180c498915e92d8493e5bf3e401a13d8c4bd1c7a5f006821b48ced8e426",
+      "created_at": "2026-12-19T00:14:10.177Z"
     },
     "DOM-D-2D29CC33": {
       "record_id": "DOM-D-2D29CC33",
@@ -18288,8 +18290,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "33fe336acd6666a64c56f40ebdc4399f5f5655cd6e4ec6be15a39d7987fc0067",
-      "created_at": "2026-12-16T10:12:50.408Z"
+      "content_hash": "2a8a8ed985887a77a921d575a509d6c359ef20205bcf10d1b661246a659c78aa",
+      "created_at": "2026-12-19T00:14:02.225Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -78987,6 +78989,24 @@
       "repository": "hf-meta-models-muse-glimmer-1.5-30b-learnings",
       "content_hash": "7bfe6000d2dadd94523e9707b35ac824413eaee0a44d75d94c317f43d89806fb",
       "created_at": "2026-12-18T23:56:54.132Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-goharbor-harbor-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-goharbor-harbor-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: goharbor/harbor Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goharbor-harbor-technical-construction-intelligence-goharbor-harbor-core-invaria.md",
+      "repository": "goharbor/harbor",
+      "content_hash": "96690432fcbe5799c523fa23a16e6aded977932d6c6b3faaa00d32bd89b54aa9",
+      "created_at": "2026-12-19T00:13:57.544Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: goharbor-harbor-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goharbor-harbor-learnings-technical-construction-intelligence-goharbor-harbor-le.md",
+      "repository": "goharbor-harbor-learnings",
+      "content_hash": "5aa650a3d86fe9af80a3bc65c87bc1d160bf2622fd53fad32cef185d8a322b20",
+      "created_at": "2026-12-19T00:14:14.785Z"
     }
   }
 }

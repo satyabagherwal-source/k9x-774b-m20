@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source**: github ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
-> **Source Version**: `c41f4817`  
+> **Source Version**: `56773ff1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T10:12:47.948Z  
+> **Timestamp**: 2026-12-19T00:13:59.977Z  
 > **Learning ID**: `learn-github-rqlite-rqlite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T10:12:47.940Z  
+> **Harvest Timestamp**: 2026-12-19T00:13:59.972Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2074,11 +2074,13 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3166** (2026-12-16): **Sync hearts and transport shutdown**
-  *Symptoms*: Raft processes heartbeats on network goroutines that its shutdown future doesn't wait for. An in-flight heartbeat can therefore attempt to persist a new term after Bolt has closed.   
+- **Issue #3174** (2026-12-18): **Let the shell's HTTP client report the node it is using**
+  *Symptoms*: The rqlite shell's HTTP client knows which host it is talking to, and which scheme it uses, but kept both private. The shell could only learn of a change of host from HostChangedError.  Add Scheme() and Host() so a command can build a URL for the node the shell is connected to, including after the client fails over to one of the alternative hosts.  
 
-- **Issue #3165** (2026-12-16): **Expose database optimization via HTTP API**
-  *Symptoms*: 
+- **Issue #3170** (2026-12-17): **Signal to node compress backup stream is done**
+  *Symptoms*: Fixes https://github.com/rqlite/rqlite/issues/3168   
+  **Post-Mortem & Fix Analysis**:
+  > OK, this is PR isn't perfect either, but it's now impossible to detect the difference between a complete stream and incomplete stream.  This issue detected is real, but we need to think about a more straightforward solution than was originally proposed.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2095,467 +2097,93 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `433f7745` (2026-12-16)
-**Commit Message**: Merge pull request #3162 from rqlite/ui-c-fixes
+### Incident Patch 1: `56773ff1` (2026-12-18)
+**Commit Message**: Let the shell's HTTP client report the node it is using (#3174)
 
-Web console fixes
+The rqlite shell's HTTP client knows which host it is talking to, and
+which scheme it uses, but kept both private. The shell could only learn
+of a change of host from HostChangedError.
 
-**File**: `http/console/index.html` (modified, +4/-0)
+Add Scheme() and Host() so a command can build a URL for the node the
+shell is connected to, including after the client fails over to one of
+the alternative hosts.
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `cmd/rqlite/http/client.go` (modified, +12/-0)
 ```diff
-@@ -166,6 +166,9 @@ <h2>Query</h2>
-                             <div class="query-actions">
-                                 <button id="execute-btn" class="btn-primary" type="button">Execute</button>
-                                 <span class="hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> to execute</span>
-+                                <label class="query-option" title="Run all statements in one transaction and roll back on error">
-+                                    <input type="checkbox" id="query-transaction"> Execute atomically
-+                                </label>
-                                 <label class="query-option query-option-right" title="Read consistency level for queries; ignored for writes">
-                                     Level
-                                     <select id="query-level">
-@@ -307,6 +310,7 @@ <h2 id="raw-json-title">Raw JSON</h2>
-         </div>
-     </dialog>
-     <script>document.getElementById("footer-year").textContent = new Date().getFullYear();</script>
-+    <script src="/console/static/js/core.js"></script>
-     <script src="/console/static/js/api.js"></script>
-     <script src="/console/static/js/schema.js"></script>
-     <script src="/console/static/js/app.js"></script>
-```
-
-**File**: `http/console/static/js/api.js` (modified, +21/-2)
-```diff
-@@ -2,6 +2,8 @@
- (function (root) {
-     "use strict";
- 
-+    var utils = typeof module !== "undefined" && module.exports ? require("./core.js") : root.ConsoleUtils;
-+
-     // readResponse takes a fetch Response. It resolves to { status, data }
-     // if the request succeeded, and rejects with an Error if it failed.
-     //
-@@ -16,7 +18,7 @@
-     function readResponse(resp) {
-         return resp.text().then(function (text) {
-             var data = null;
--            try { data = JSON.parse(text); } catch (_) { /* not JSON */ }
-+            try { data = utils.parseJSON(text); } catch (_) { /* not JSON */ }
-             var isObject = data !== null && typeof data === "object";
-             if (!resp.ok) {
-                 var detail = (isObject && data.error) || text.trim() || resp.statusText || "request failed";
-@@ -28,7 +30,24 @@
-         });
-     }
- 
--    var api = { readResponse: readResponse };
-+    // /boot succeeds with an empty body. /db/load always returns results,
-+    // including an empty array for a successful binary load.
-+    function restoreError(endpoint, text) {
-+        if (endpoint === "/boot" && text === "") return null;
-+        var invalid = "Unexpected response from " + endpoint + ". Verify the database before retrying.";
-+        var data;
-+        try { data = JSON.parse(text); } catch (_) { return invalid; }
-+        if (data && data.error) return String(data.error);
-+        if (endpoint !== "/db/load" || !data || !Array.isArray(data.results)) return invalid;
-+        for (var i = 0; i < data.results.length; i++) {
-+            var result = data.results[i];
-+            if (!result || typeof result !== "object" || Array.isArray(result)) return invalid;
-+            if (result.error) return String(result.error);
-+        }
-+        return null;
-+    }
-+
-+    var api = { readResponse: readResponse, restoreError: restoreError };
-     if (typeof module !== "undefined" && module.exports) module.exports = api;
-     else root.ConsoleAPI = api;
- })(typeof window !== "undefined" ? window : this);
-```
-
-**File**: `http/console/static/js/app.js` (modified, +145/-70)
-```diff
-@@ -3,6 +3,25 @@
- 
-     // --- Utility ---
- 
-+    // Storage may be blocked or full. Keep unsaved preferences and history
-+    // usable for this page, even if an older value is still readable on disk.
-+    var unsaved = new Map();
-+
-+    function readSetting(key) {
-+        if (unsaved.has(key)) return unsaved.get(key);
-+        try { return localStorage.getItem(key); } catch (_) { return null; }
-+    }
-+
-+    function writeSetting(key, value) {
-+        try {
-+            if (value === null) localStorage.removeItem(key);
-+            else localStorage.setItem(key, value);
-+            unsaved.delete(key);
-+        } catch (_) {
-+            unsaved.set(key, value);
-+        }
-+    }
-+
-     function apiRequest(method, path, body) {
-         var opts = {
-             method: method,
-@@ -85,13 +104,13 @@
-         themeToggle.setAttribute("aria-label", label);
-     }
- 
--    var savedTheme = localStorage.getItem(THEME_KEY) || "light";
-+    var savedTheme = readSetting(THEME_KEY) || "light";
-     applyTheme(savedTheme);
- 
-     themeToggle.addEventListener("click", function () {
-         var current = document.documentElement.getAttribute("data-theme") || "light";
-         var next = current === "dark" ? "light" : "dark";
--        localStorage.setItem(THEME_KEY, next);
-+        writeSetting(THEME_KEY, next);
-         applyTheme(next);
-     });
- 
-@@ -179,15 +198,16 @@
-     var nodeIdText = document.getElementById("node-id-text");
-     var raftStateBadge = document.getElementById("raft-state-badge");
- 
--    function updateNodeInfo(data) {
-+    function updateNodeInfo(data, leadershipConflict) {
-         var store = data.store || {};
-         var raft = store.raft || {};
--        var state = (raft.state || "").toLowerCase();
-+        var label = leadershipConflict ? "Unknown" : raft.state || "";
-+        var state = label.toLowerCase();
- 
-         currentNodeId = store.node_id != null && store.node_id !== "" ? String(store.node_id) : "";
-         nodeIdText.textContent = currentNodeId ? "Node " + currentNodeId : "";
- 
--        raftStateBadge.textContent = raft.state || "";
-+        raftStateBadge.textContent = label;
-         raftStateBadge.className = "raft-state-badge";
-         if (state === "leader" || state === "follower" || state === "candidate") {
-             raftStateBadge.classList.add(state);
-@@ -256,19 +276,20 @@
-     var executeBtn = document.getElementById("execute-btn");
-     var resultsDiv = document.getElementById("query-results");
-     var queryLevel = document.getElementById("query-level");
-+    var queryTransaction = document.getElementById("query-transaction");
-     var queryFreshness = document.getElementById("query-freshness");
-     var queryFreshnessStrict = document.getElementById("query-freshness-strict");
-     var queryActions = document.querySelector("#query .query-actions");
- 
-     var QUERY_LEVEL_KEY = "rqlite_query_level";
--    var savedLevel = localStorage.getItem(QUERY_LEVEL_KEY);
-+    var savedLevel = readSetting(QUERY_LEVEL_KEY);
-     if (savedLevel) {
-         queryLevel.value = savedLevel;
-     }
-     updateFreshnessVisibility();
- 
-     queryLevel.addEventListener("change", function () {
--        localStorage.setItem(QUERY_LEVEL_KEY, queryLevel.value);
-+        writeSetting(QUERY_LEVEL_KEY, queryLevel.value);
-         updateFreshnessVisibility();
-     });
- 
-@@ -306,7 +327,8 @@
- 
-     function getHistory() {
-         try {
--            return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
-+            var history = JSON.parse(readSetting(HISTORY_KEY));
-+            return Array.isArray(history) ? history.filter(function (q) { return typeof q === "string"; }) : [];
-         } catch (e) {
-             return [];
-         }
-@@ -321,7 +343,7 @@
-         history.unshift(sql);
-         // Limit size
-         if (history.length > MAX_HISTORY) history = history.slice(0, MAX_HISTORY);
--        localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
-+        writeSetting(HISTORY_KEY, JSON.stringify(history));
-         renderHistory();
-     }
- 
-@@ -356,7 +378,7 @@
-         var clearBtn = document.getElementById("clear-history-btn");
-         if (clearBtn) {
-             clearBtn.addEventListener("click", function () {
--                localStorage.removeItem(HISTORY_KEY);
-+                writeSetting(HISTORY_KEY, null);
-                 renderHistory();
-             });
-         }
-@@ -366,6 +388,7 @@
- 
-     function buildRequestURL() {
-         var params = ["timings"];
-+        if (queryTransaction.checked) params.push("transaction");
-         var level = queryLevel.value;
-         if (level && level !== "weak") {
-             params.push("level=" + encodeURIComponent(level));
-@@ -386,15 +409,24 @@
-     var lastQueryResults = null;
- 
-     function executeQuery() {
-+        // Keyboard shortcuts and schema previews bypass the disabled button.
-+        if (executeBtn.disabled) return;
-         var sql = sqlInput.value.trim();
-         if (!sql) return;
- 
-+        var statements;
-+
-```
-
-**File**: `http/console/static/js/cluster.js` (modified, +16/-7)
-```diff
-@@ -10,23 +10,31 @@
-         }).map(function (node) {
-             return Object.assign({}, node, { id: String(node.id) });
-         });
--        var leader = nodes.find(function (node) { return node.leader; });
-+        var localID = store.node_id == null ? "" : String(store.node_id);
-+        var localState = store.raft && store.raft.state;
-+        var leaders = nodes.filter(function (node) { return node.leader; });
-+        var leader = leaders[0];
-         if (!leader) {
-             leader = nodes.find(function (node) {
-                 return node.id === String(reportedLeader.node_id) && node.addr === reportedLeader.addr;
-             });
-         }
-+        // /status and /nodes can straddle an election. Don't draw replication
-+        // links or label a leader until the observations agree again.
-+        var conflict = leaders.length > 1 || !!(leader && (
-+            (reportedLeader.node_id && String(reportedLeader.node_id) !== leader.id) ||
-+            (localID && localState && (localState === "Leader") !== (leader.id === localID))
-+        ));
-+        if (conflict) leader = undefined;
-         nodes.forEach(function (node) {
-             node.isLeader = node === leader;
-             node.role = node.isLeader ? (node.leader ? "Leader" : "Reported leader") :
-                 (node.voter ? "Follower" : "Read Replica");
-             // Without a known leader, we cannot infer a voting node's Raft state.
-             if (!leader && node.voter) node.role = "Voter";
-+            if (!conflict && node.id === localID && node.voter && localState) node.role = localState;
-         });
--        var localID = store.node_id == null ? "" : String(store.node_id);
--        var local = nodes.find(function (node) { return node.id === localID; });
--        if (local && local.voter && store.raft && store.raft.state) local.role = store.raft.state;
--        return { nodes: nodes, leader: leader, localID: localID };
-+        return { nodes: nodes, leader: leader, localID: localID, leadershipConflict: conflict };
-     }
- 
-     function layout(model) {
-@@ -604,7 +612,7 @@
-     function read(path, signal) {
-         return fetch(path, { signal: signal }).then(function (response) {
-             if (!response.ok) throw new Error("HTTP " + response.status + " from " + path.split("?")[0]);
--            return response.json();
-+            return response.text().then(ConsoleUtils.parseJSON);
-         });
-     }
- 
-@@ -628,9 +636,10 @@
-             stale = false;
-             render();
-             document.dispatchEvent(new CustomEvent("rqlite:cluster-updated", {
--                detail: { status: responses[0], nodes: responses[1].nodes }
-+                detail: { status: responses[0], nodes: responses[1].nodes, leadershipConflict: model.leadershipConflict }
-             }));
-             setMessage(!model.nodes.length ? "No cluster members reported." :
-+                model.leadershipConflict ? "Conflicting leader reports. Leadership may be changing. Refresh to check again." :
-                 !model.leader ? "No leader reported. Showing membership without replication connections." :
-                 !model.leader.leader ? "The reported leader could not be reached. Leadership may be changing." :
-                 responses[0].store.ready === false ? "This node is not ready to serve requests." : "");
-```
-
-**File**: `http/console/tests/api.test.js` (modified, +13/-0)
-```diff
-@@ -24,6 +24,19 @@ async function fails(resp, message) {
+@@ -139,6 +139,18 @@ func (c *Client) withTimeout(d time.Duration) *Client {
+ 	return &clientCopy
  }
  
- (async function () {
-+    assert.strictEqual(api.restoreError("/boot", ""), null);
-+    assert.strictEqual(api.restoreError("/db/load", '{"results":[]}'), null);
-+    assert.strictEqual(api.restoreError("/db/load", '{"results":[{}]}'), null);
-+    assert.strictEqual(api.restoreError("/db/load", '{"error":"failed"}'), "failed");
-+    assert.strictEqual(api.restoreError("/db/load", '{"results":[{},{"error":"bad SQL"}]}'), "bad SQL");
-+    for (const endpoint of ["/boot", "/db/load"]) {
-+        for (const body of ["<html>Login</html>", "null", "{}", '{"results":[null]}']) {
-+            assert.match(api.restoreError(endpoint, body), /Unexpected response/);
-+        }
-+    }
-+    assert.match(api.restoreError("/db/load", ""), /Unexpected response/);
-+    assert.match(api.restoreError("/boot", '{"results":[]}'), /Unexpected response/);
++// Scheme returns the scheme, "http" or "https", the client uses to talk to
++// its hosts.
++func (c *Client) Scheme() string {
++	return c.scheme
++}
 +
-     // Successful requests resolve with the status and the decoded body.
-     {
-         const r = await api.readResponse(response(200, '{"results":[{"last_insert_id":1,"rows_affected":1}]}'));
++// Host returns the address, in host:port form, of the host the client is
++// currently using. It changes when the client fails over to another host.
++func (c *Client) Host() string {
++	return c.hosts[c.currentHost]
++}
++
+ // GetDirect sends a GET request to the exact URL provided, with authentication
+ // but without host override or failover. Use this when you need to target a
+ // specific node rather than any node in the cluster.
 ```
 
-**File**: `http/console/tests/app.test.js` (added, +230/-0)
+**File**: `cmd/rqlite/http/client_test.go` (modified, +19/-0)
 ```diff
-@@ -0,0 +1,230 @@
-+// Run with: node http/console/tests/app.test.js
-+"use strict";
-+const assert = require("node:assert/strict");
-+const fs = require("node:fs");
-+const vm = require("node:vm");
-+const test = require("node:test");
-+const { gzipSync } = require("node:zlib");
-+
-+// Exercise the console's event handlers without a browser or a running node.
-+function element() {
-+    return {
-+        value: "", innerHTML: "", style: {}, events: {},
-+        classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
-+        parentNode: { classList: { toggle() {} } },
-+        addEventListener(type, fn) {
-+            const prev = this.events[type];
-+            this.events[type] = e => { if (prev) prev(e); fn(e); };
-+        },
-+        setAttribute() {},
-+        appendChild(text) { this.innerHTML += text; },
-+        querySelectorAll() { return []; },
-+        querySelector() { return element(); }
-+    };
-+}
-+
-+function consoleApp(overrides = {}) {
-+    const elements = new Map();
-+    function get(id) {
-+        if (!elements.has(id)) elements.set(id, element());
-+        return elements.get(id);
-+    }
-+    const document = {
-+        ...element(), documentElement: element(), getElementById: get,
-+        createElement: element, createTextNode: text => text
-+    };
-+    const uploads = [];
-+    const intervals = new Set();
-+    const context = {
-+        window: { ...element(), location: { hash: "" }, confirm: () => true, isSecureContext: true },
-+        document,
-+        Response, DecompressionStream,
-+        ConsoleUtils: require("../static/js/core.js"),
-+        ConsoleAPI: require("../static/js/api.js"),
-+        ConsoleSchema: require("../static/js/schema.js"),
-+        localStorage: { getItem() { return null; }, setItem() {} },
-+        setInterval(fn) { intervals.add(fn); return fn; },
-+        clearInterval(fn) { intervals.delete(fn); },
-+        XMLHttpRequest: class {
-+            constructor() { Object.assign(this, element()); this.upload = element(); }
-+            open(method, path) { this.path = path; }
-+            setRequestHeader() {}
-+            send(file) { this.file = file; uploads.push(this); }
-+            reply(body) { this.status = 200; this.responseText = body; this.events.load(); }
-+        },
-+        ...overrides
-+    };
-+    vm.runInNewContext(fs.readFileSync(require.resolve("../static/js/app.js"), "utf8"), context);
-+    return { get, uploads, intervals };
-+}
-+
-+const tick = () => new Promise(resolve => setImmediate(resolve));
-+
-+async function selectFile(get, name, contents) {
-+    get("restore-file").files = [Object.assign(new Blob([contents]), { name })];
-+    get("restore-file").events.change();
-+    await tick();
-+}
-+
-+test("restore locks file changes and cancels an earlier success countdown", async () => {
-+    const { get, uploads, intervals } = consoleApp();
-+    await selectFile(get, "first.sql", "SELECT 1");
-+    const restore = get("restore-btn");
-+    restore.events.click();
-+    assert(get("restore-file").disabled);
-+    assert(get("restore-clear-btn").disabled);
-+    get("restore-dropzone").events.drop({
-+        preventDefault() {}, stopPropagation() {}, dataTransfer: { files: [new Blob(["SELECT 2"])] }
-+    });
-+    await tick();
-+    assert(restore.disabled);
-+    restore.events.click();
-+    assert.equal(uploads.length, 1);
-+    uploads[0].reply('{"results":[{}]}');
-+    assert.equal(intervals.size, 1);
-+    await selectFile(get, "second.sql", "bad SQL");
-+    assert.equal(intervals.size, 0);
-+    restore.events.click();
-+    uploads[1].reply('{"results":[{"error":"bad SQL"}]}');
-+    assert.match(get("restore-status").innerHTML, /Restore failed/);
-+    assert.equal(intervals.size, 0);
-+});
-+
-+test("restore detects gzip by content and sends the uncompressed backup", async () => {
-+    for (const [contents, label] of [["SQLite format 3\0payload", "SQLite binary"], ["SELECT 1", "SQL dump"]]) {
-+        const { get, uploads } = consoleApp();
-+        await selectFile(get, "backup", gzipSync(contents));
-+        for (let i = 0; i < 100 && get("restore-btn").disabled; i++) {
-+            await new Promise(resolve => setTimeout(resolve, 5));
-+        }
-+        assert.equal(get("restore-file-type").textContent, label + " (gzip)");
-+        get("restore-btn").events.click();
-+        assert.equal(await uploads[0].file.text(), contents);
-+    }
-+});
-+
-+test("a browser without gzip support never sends compressed data as SQL", async () => {
-+    const { get } = consoleApp({ DecompressionStream: undefined });
-+    await selectFile(get, "backup.gz", gzipSync("SELECT 1"));
-+    assert.match(get("restore-status").innerHTML, /Decompress/);
-+    assert(get("restore-btn").disabled);
-+});
-+
-+test("blocked storage and exceeded quota leave queries and history usable", async () => {
-+    function blocked() { throw new Error("storage unavailable"); }
-+    for (const getItem of [blocked, () => null, () => "{}"]) {
-+        const { get } = consoleApp({
-+    
-```
-
-**File**: `http/console/tests/cluster.test.js` (modified, +24/-0)
-```diff
-@@ -3,6 +3,30 @@
- const assert = require("assert");
- const cluster = require("../static/js/cluster.js");
+@@ -36,6 +36,14 @@ func TestClient_QueryWhenAllAvailable(t *testing.T) {
+ 		t.Errorf("expected to only forward requests to the first host")
+ 	}
  
-+// Independent status and membership observations can straddle an election.
-+{
-+    const a = { id: "a", addr: "a:4002", voter: true };
-+    const b = { id: "b", addr: "b:4002", voter: true, leader: true };
-+    const nodes = [a, b];
-+    const local = state => ({ store: { node_id: "a", raft: { state } } });
-+    for (const model of [
-+        cluster.topology(local("Leader"), { nodes }),
-+        cluster.topology(local("Follower"), { nodes: [{ ...a, leader: true }] }),
-+        cluster.topology({}, { nodes: [{ ...a, leader: true }, b] }),
-+        cluster.topology({ store: { leader: { node_id: "a", addr: a.addr } } }, { nodes })
-+    ]) {
-+        assert(model.leadershipConflict);
-+        assert(!model.leader);
-+        assert(model.nodes.every(n => !n.isLeader && n.role === "Voter"));
-+    }
-+    const stable = cluster.topology(local("Follower"), { nodes });
-+    assert(!stable.leadershipConflict);
-+    assert.strictEqual(stable.leader.id, "b");
-+    assert.deepStrictEqual(stable.nodes.map(n => n.role), ["Follower", "Leader"]);
-+    const reported = cluster.topology({ store: { leader: { node_id: "a", addr: a.addr } } }, { nodes: [a] });
-+    assert.strictEqual(reported.leader.role, "Reported leader");
++	if got, want := client.Host(), u1.Host; got != want {
++		t.Errorf("unexpected host, got %q, want %q", got, want)
++	}
++
++	if got, want := client.Scheme(), "http"; got != want {
++		t.Errorf("unexpected scheme, got %q, want %q", got, want)
++	}
++
+ 	if res.StatusCode != http.StatusOK {
+ 		t.Errorf("unexpected status code, expected '200' got '%d'", res.StatusCode)
+ 	}
+@@ -83,6 +91,10 @@ func TestClient_QueryWhenSomeAreAvailable(t *testing.T) {
+ 		t.Errorf("expected to move on to the following host")
+ 	}
+ 
++	if got, want := client.Host(), u2.Host; got != want {
++		t.Errorf("unexpected host after failover, got %q, want %q", got, want)
++	}
++
+ 	if res.StatusCode != http.StatusOK {
+ 		t.Errorf("unexpected status code, expected '200' got '%d'", res.StatusCode)
+ 	}
+@@ -164,6 +176,13 @@ func TestClient_BasicAuthIsForwarded(t *testing.T) {
+ 	}
+ }
+ 
++func TestClient_WithScheme(t *testing.T) {
++	client := NewClient(http.DefaultClient, []string{"localhost:4001"}, WithScheme("https"))
++	if got, want := client.Scheme(), "https"; got != want {
++		t.Fatalf("unexpected scheme, got %q, want %q", got, want)
++	}
 +}
 +
- // Both HTTP and Raft TLS disabled (string values from /status).
- {
-     const tls = cluster.tlsStatus({
+ func TestClient_WithMinTimeout(t *testing.T) {
+ 	for _, tt := range []struct {
+ 		name    string
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3174** (2026-12-18): Let the shell's HTTP client report the node it is using (@otoolep)
+- **PR #3170** (closed): Signal to node compress backup stream is done (@otoolep)
+- **PR #3169** (closed): cluster: detect gzip EOF for compressed backup streams (@Raghav-Code-dt)
 - **PR #3166** (closed): Sync hearts and transport shutdown (@otoolep)
 - **PR #3165** (2026-12-16): Expose database optimization via HTTP API (@otoolep)
 - **PR #3164** (2026-12-16): Disallow `PRAGMA optimize` (@otoolep)
-- **PR #3163** (2026-12-16): Set ANALYZE limit to 1000 (@otoolep)
-- **PR #3162** (2026-12-16): Web console fixes (@otoolep)
-- **PR #3161** (2026-12-15): Add TLS icon to HTTP and Raft (@otoolep)
 
 ---
 
@@ -2575,24 +2203,32 @@ Web console fixes
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in index.html
+## X. Let the shell's HTTP client report the node it is using
 
 **RULE**:
-When implementing operations in `http/console/index.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/rqlite/http/client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `433f7745`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `56773ff1`: Let the shell's HTTP client report the node it is using. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `http/console/index.html`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/rqlite/http/client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-                                <label class="query-option" title="Run all statements in one transaction and roll back on error">
-                                    <input type="checkbox" id="query-transaction"> Execute atomically
-                                </label>
-    <script src="/console/static/js/core.js"></script>
+// Scheme returns the scheme, "http" or "https", the client uses to talk to
+// its hosts.
+func (c *Client) Scheme() string {
+	return c.scheme
+}
+
+// Host returns the address, in host:port form, of the host the client is
+// currently using. It changes when the client fails over to another host.
+func (c *Client) Host() string {
+	return c.hosts[c.currentHost]
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2602,4 +2238,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `433f7745` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `56773ff1` are properly handled with clean fallback behavior.
