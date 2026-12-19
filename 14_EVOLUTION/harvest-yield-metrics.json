@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T03:20:57.761Z",
-  "total_cycles_completed": 19009,
-  "total_learnings_persisted": 19009,
+  "last_updated": "2026-12-19T03:34:43.221Z",
+  "total_cycles_completed": 19011,
+  "total_learnings_persisted": 19011,
   "total_rules_promoted": 16112,
   "history": [
-    {
-      "timestamp": "2026-12-18T08:46:54.620Z",
-      "repository": "touchlab/SKIE",
-      "learningId": "learn-github-touchlab-skie",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T08:51:58.787Z",
-      "repository": "pulumi/pulumi",
-      "learningId": "learn-github-pulumi-pulumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T09:09:49.192Z",
       "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
@@ -1403,6 +1389,20 @@
       "repository": "zenbu-labs/terminal-browser",
       "learningId": "learn-github-zenbu-labs-terminal-browser",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T03:34:36.434Z",
+      "repository": "Alissonerdx/BFS-Best-Face-Swap",
+      "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T03:34:43.221Z",
+      "repository": "iziz/libPhoneNumber-iOS",
+      "learningId": "learn-github-iziz-libphonenumber-ios",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

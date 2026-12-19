@@ -20217,3 +20217,5 @@
 | `CYCLE-20261219-ACYK` | `2026-12-19T03:10:18.140Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14887` | Yes (`447aa356...`) |
 | `CYCLE-20261219-O110` | `2026-12-19T03:20:55.860Z` | `orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md` | Yes (`6f6229a2...`) |
 | `CYCLE-20261219-O2HI` | `2026-12-19T03:20:57.750Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14888` | Yes (`f0009413...`) |
+| `CYCLE-20261219-5M66` | `2026-12-19T03:34:36.414Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`2f450bdb...`) |
+| `CYCLE-20261219-5RCD` | `2026-12-19T03:34:43.117Z` | `iziz/libPhoneNumber-iOS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/iziz-libphonenumber-ios-learnings.md` | Yes (`3788b4b0...`) |

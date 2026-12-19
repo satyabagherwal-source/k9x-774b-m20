@@ -565,8 +565,8 @@
     "sourceUrl": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
     "sourceVersion": "hf-alissonerdx-bfs-best-face-swap",
     "license": "Open-Source",
-    "contentHash": "abb6d7b2f9669a27982d2660163cbe2f51385826fc82876533873fda14dfbd02",
-    "lastHarvestedAt": "2026-12-13T15:35:48.333Z",
+    "contentHash": "2f450bdb667206922d68f4e9fc1d9c14281b13f05356b83f006a9b70b7792ead",
+    "lastHarvestedAt": "2026-12-19T03:34:36.420Z",
     "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
@@ -9723,10 +9723,10 @@
     "repository": "iziz/libPhoneNumber-iOS",
     "platform": "github",
     "sourceUrl": "https://github.com/iziz/libPhoneNumber-iOS",
-    "sourceVersion": "2df9d30f",
+    "sourceVersion": "0bc0ab05",
     "license": "Apache-2.0",
-    "contentHash": "2a88be10704097fee59f6a445afa545cfe84fe3c71af0e9cfb8ea5823b67bcf5",
-    "lastHarvestedAt": "2026-12-15T19:28:13.593Z",
+    "contentHash": "3788b4b0f54d08ca3d1d97560974418aaa5f353e8053bf79f93640f3c6e7a503",
+    "lastHarvestedAt": "2026-12-19T03:34:43.123Z",
     "learningId": "learn-github-iziz-libphonenumber-ios"
   },
   "rdflib-rdflib": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T19:28:28.256Z",
+  "timestamp": "2026-12-19T03:34:49.670Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iziz-libphonenumber-ios-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iziz-libphonenumber-ios-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T19:28:28.256Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T03:34:49.670Z`  
 > **Learning ID**: `LEARN-EVO-iziz-libphonenumber-ios-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iziz-libphonenumber-ios-learnings.md`  
 > **Source**: github ([https://github.com/iziz/libPhoneNumber-iOS](https://github.com/iziz/libPhoneNumber-iOS))  
-> **Source Version**: `2df9d30f`  
+> **Source Version**: `0bc0ab05`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T19:28:12.562Z  
+> **Timestamp**: 2026-12-19T03:34:42.251Z  
 > **Learning ID**: `learn-github-iziz-libphonenumber-ios`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iziz-libphonenumber-ios-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iziz/libPhoneNumber-iOS](https://github.com/iziz/libPhoneNumber-iOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T19:28:12.444Z  
+> **Harvest Timestamp**: 2026-12-19T03:34:42.245Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: iOS port of Google's libphonenumber with Objective-C core, Swift facade, SwiftUI input, and CocoaPods/SPM support
 - **Primary Language / Ecosystem**: Objective-C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2386 stars
+- **Stars / Engagement**: 2388 stars
 
 ---
 
@@ -1669,65 +1669,610 @@ var runtimeArray: [CGFloat] = []
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4afc4496` (2026-12-14)
-**Commit Message**: fix(core): bound input length in isAlphaNumber
+### Incident Patch 1: `0bc0ab05` (2026-12-17)
+**Commit Message**: chore(release): refresh metadata for 2.1.8
 
-- Return NO from isAlphaNumber: for input longer than MAX_INPUT_STRING_LENGTH_, following google/libphonenumber#4119.
-- Port the upstream testIsAlphaNumberTooLong test, which failed before the fix because a 258-character vanity number was accepted.
-- Record the fix in the changelog.
+- Regenerate phone-number, testing, carrier, geocoding, and timezone data from Google libphonenumber v9.0.46.
+- Keep as-you-type formatting enabled when the template is empty after a late prefix extraction, and port the upstream regression test.
+- Align Xcode and CocoaPods versions to 2.1.8 and record the upstream comparison and validation.
 
-**File**: `CHANGELOG.md` (modified, +6/-0)
+**File**: `CHANGELOG.md` (modified, +20/-0)
 ```diff
-@@ -16,6 +16,12 @@ as described in `docs/RELEASE_RUNBOOK.md`.
-   from this repository's Git tags, and the release runbook no longer includes a
-   Trunk publish step.
+@@ -9,6 +9,26 @@ as described in `docs/RELEASE_RUNBOOK.md`.
  
+ ## Unreleased
+ 
++## 2.1.8
++
++Patch release. Refresh Google libphonenumber metadata from `v9.0.45` to
++`v9.0.46`, including phone-number data for 13 regions: Austria, Brazil,
++Germany, Guadeloupe, Iran, the Isle of Man, Monaco, Norway, Pakistan, Saint
++Barthélemy, Saint Martin, Taiwan, and Türkiye. Carrier metadata grows from
++32,402 to 32,422 prefix rows. One Australian prefix changes in the English
++geocoding data and is added to the timezone data. Short-number data is
++unchanged. See `docs/METADATA_UPDATE_LOG.md` for the upstream comparison and
++validation.
++
 +### Fixed
 +
-+- `isAlphaNumber:` returns `NO` for input longer than 250 characters instead of
-+  accepting an over-long vanity number. This follows Google's
-+  [input length bound](https://github.com/google/libphonenumber/pull/4119).
++- `NBAsYouTypeFormatter` keeps formatting when an international or national
++  prefix is recognized late and the remaining digits immediately match a single
++  format. Previously the next digit could drop the formatting too early and
++  make `getRememberedPosition` return the unformatted position. This follows
++  Google's
++  [empty-template fix](https://github.com/google/libphonenumber/pull/4124).
 +
- ## 2.1.6
+ ## 2.1.7
  
- Patch release. Refresh Google libphonenumber metadata from `v9.0.44` to
+ Patch release. Bound the input length in `isAlphaNumber:`, following Google's
 ```
 
-**File**: `libPhoneNumber/NBPhoneNumberUtil.m` (modified, +3/-0)
+**File**: `README.md` (modified, +2/-2)
 ```diff
-@@ -2732,6 +2732,9 @@ - (BOOL)isLeadingZeroPossible:(NSNumber * _Nonnull)countryCallingCode {
-  * @return {boolean} NO if the number is a valid vanity number.
-  */
- - (BOOL)isAlphaNumber:(NSString * _Nonnull)number {
-+  if (number.length > MAX_INPUT_STRING_LENGTH_) {
-+    return NO;
-+  }
-   if ([self isViablePhoneNumber:number] == NO) {
-     // Number is too short, or doesn't match the basic phone number pattern.
-     return NO;
+@@ -175,13 +175,13 @@ pod 'libPhoneNumberTimeZones', '~> 2.1'
+ CocoaPods Trunk [became read-only on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/) and no longer accepts new podspecs. The version requirements above still install, but they resolve to 2.1.5 at most. To use a later release, point each pod at this repository's Git tag:
+ 
+ ```ruby
+-libphonenumber = { :git => 'https://github.com/iziz/libPhoneNumber-iOS.git', :tag => '2.1.7' }
++libphonenumber = { :git => 'https://github.com/iziz/libPhoneNumber-iOS.git', :tag => '2.1.8' }
+ 
+ pod 'libPhoneNumber-iOS', libphonenumber
+ pod 'libPhoneNumber-iOS-SwiftCore', libphonenumber
+ ```
+ 
+-Replace `2.1.7` with the [latest release](https://github.com/iziz/libPhoneNumber-iOS/releases/latest) tag.
++Replace `2.1.8` with the [latest release](https://github.com/iziz/libPhoneNumber-iOS/releases/latest) tag.
+ 
+ List every pod in the dependency chain this way, not only the one you import. A pod installed from Git still declares its dependencies by version, and Trunk cannot supply versions after 2.1.5. For example, `libPhoneNumber-iOS-SwiftGeocoding` also needs `libPhoneNumber-iOS`, `libPhoneNumber-iOS-SwiftCore`, and `libPhoneNumberGeocoding`. The `s.dependency` lines in each podspec name what it needs.
+ 
 ```
 
-**File**: `libPhoneNumberTests/NBPhoneNumberUtilTest.m` (modified, +12/-0)
+**File**: `docs/METADATA_UPDATE_LOG.md` (modified, +30/-0)
 ```diff
-@@ -4136,6 +4136,18 @@ - (void)testIsAlphaNumber {
-   XCTAssertFalse([_aUtil isAlphaNumber:@"+800 1234-1234"]);
- }
+@@ -4,6 +4,36 @@ This file records upstream comparison results for metadata updates. Keep entries
  
-+- (void)testIsAlphaNumberTooLong {
-+  // Over-long input is rejected up front, mirroring MAX_INPUT_STRING_LENGTH in
-+  // the Java port. Without the bound, the number below would be accepted: it
-+  // is viable and ends with letters.
-+  NSString *longDigits = [@"" stringByPaddingToLength:251 withString:@"1" startingAtIndex:0];
-+  NSString *tooLong = [longDigits stringByAppendingString:@"FLOWERS"];
-+  XCTAssertFalse([_aUtil isAlphaNumber:tooLong]);
+ Metadata-only updates should ship as patch releases. Use a minor release only when the update also adds public API, new modules, or additive behavior beyond metadata freshness.
+ 
++## 2026-12-17: Google libphonenumber v9.0.46
 +
-+  // A long number with no letters is not an alpha number either.
-+  XCTAssertFalse([_aUtil isAlphaNumber:longDigits]);
-+}
++### Scope
 +
- - (void)testGetCountryMobileToken {
-   XCTAssertEqualObjects(
-       @"1", [_aUtil getCountryMobileTokenFromCountryCode:[[_aUtil getCountryCodeForRegion:@"MX"]
++- Updated the metadata baseline from `v9.0.45` to `v9.0.46` (`15ae408750dccae67aad8a4ecae13a014da7d3d2`).
++- Updated main phone-number data for `AT`, `BL`, `BR`, `DE`, `GP`, `IM`, `IR`, `MC`, `MF`, `NO`, `PK`, `TR`, and `TW`. Short-number data is identical to the previous baseline. Testing metadata adds `CL` (country code 56).
++- Carrier data contains 32,422 prefix rows (up from 32,402) across 10 locales and 107 mobile-portable regions. The row changes are all English entries under `33`, `44`, `60`, and `972`.
++- Timezone data contains 3,241 prefix rows (up from 3,240) and 285 unique timezone IDs. The new row maps `617459978` to `Australia/Brisbane`.
++- Regenerated 34 geocoding databases. The English database changes `617459978` from Goondiwindi to Toowoomba. The other 33 databases produced identical SQL dumps and retain their committed bytes.
++- Aligned all four Xcode projects and 13 podspecs to patch version `2.1.8`.
++
++### Upstream Logic And Resource Comparison
++
++- Compared the two tags and found 14 tracked changes: the JavaScript as-you-type formatter, phone-number utility, their tests, and generated metadata; `PhoneNumberMetadata.xml` and `PhoneNumberMetadataForTesting.xml`; four English carrier resources; `resources/geocoding/en/61.txt`; and the timezone map.
++- Ported the empty-template fix from [google/libphonenumber#4124](https://github.com/google/libphonenumber/pull/4124) to `NBAsYouTypeFormatter`, with `testAYTFAndRememberPositionAfterLateIddExtraction`. The new test depends on the `CL` testing metadata and failed before the fix. The phone-number utility change is the `isAlphaNumber` length bound already shipped in `2.1.7`.
++- The comparison from `v9.0.46` to Google `master` (`48eba20d8b96`) found zero tracked changes.
++- Scheduled [Upstream Drift run `49960408507`](https://github.com/iziz/libPhoneNumber-iOS/actions/runs/49960408507) failed only its Google master parity job, which reported the missing formatter test. `v9.0.46` was tagged after that run.
++
++### Validation
++
++- `swift scripts/updateMetadata.swift v9.0.46 --dry-run` and `swift scripts/updateMetadata.swift v9.0.46` passed. The update's freshness check reported the metadata up to date.
++- `swift scripts/checkMetadataFreshness.swift --fail-on-update` also passed using the baseline from this log.
++- Test parity passed against both `v9.0.46` and `master` with 178 upstream tests and 186 local tests. API parity passed against both refs with 66 upstream methods and 93 local selectors.
++- Decoded the embedded phone-number and short-number data and the testing archive, and verified that they match the generated JSON and the declared expanded lengths of 352,742, 156,531, and 34,826 bytes.
++- SQLite integrity checks passed for the carrier, timezone, and all 34 geocoding databases. The carrier and timezone bundles record `upstream_ref` `v9.0.46`.
++- `swift scripts/updateProjectVersions.swift 2.1.8` passed, including its version consistency check.
++- `swift test` passed under the default and Korean locales, each with 236 XCTest cases and 43 Swift Testing tests. `swift build -c release` passed.
++- `swift scripts/testXcodeSchemes.swift` passed on the iPhone 17 Pro simulator with iOS 26.0. The core, geocoding, and short-number schemes passed 154, 20, and 32 tests, respectively.
++- All 13 CocoaPods specifications passed `pod lib lint --allow-warnings`. `git diff --check` passed.
++
+ ## 2026-12-11: Google libphonenumber v9.0.45
+ 
+ ### Scope
+```
+
+**File**: `generatedJSON/PhoneNumberMetaData.json` (modified, +113/-22)
+```diff
+@@ -4943,7 +4943,7 @@
+       [
+         null,
+         null,
+-        "1\\d{3,12}|2\\d{6,12}|43(?:(?:0\\d|5[02-9])\\d{3,9}|2\\d{4,5}|[3467]\\d{4}|8\\d{4,6}|9\\d{4,7})|5\\d{4,12}|8\\d{7,12}|9\\d{8,12}|(?:[367]\\d|4[0-24-9])\\d{4,11}",
++        "1\\d{3,12}|2\\d{6,12}|43(?:2\\d{4,5}|[3467]\\d{4}|5[02-9]\\d{3,9}|8\\d{4,6}|9\\d{4,7})|5\\d{4,12}|8\\d{7,12}|9\\d{8,12}|(?:[367]\\d|4[0-24-9])\\d{4,11}",
+         null,
+         null,
+         null,
+@@ -8257,7 +8257,7 @@
+       [
+         null,
+         null,
+-        "(?:59(?:0(?:2[7-9]|3[3-7]|5[12]|87)|87\\d)|80[6-9]\\d\\d)\\d{4}",
++        "(?:59(?:0(?:[0-589]\\d|6[0-689]|7[07-9])|87\\d)|80[6-9]\\d\\d)\\d{4}",
+         null,
+         null,
+         null,
+@@ -9168,7 +9168,7 @@
+       [
+         null,
+         null,
+-        "[1-467]\\d{9,10}|55[0-46-9]\\d{8}|[34]\\d{7}|55\\d{7,8}|(?:5[0-46-9]|[89]\\d)\\d{7,9}",
++        "[1-467]\\d{9,10}|55[1-46-9]\\d{8}|[34]\\d{7}|55\\d{7,8}|(?:5[0-46-9]|[89]\\d)\\d{7,9}",
+         null,
+         null,
+         null,
+@@ -14910,7 +14910,7 @@
+       [
+         null,
+         null,
+-        "[2579]\\d{5,14}|49(?:[34]0|69|8\\d)\\d\\d?|49(?:37|49|60|7[089]|9\\d)\\d{1,3}|49(?:2[024-9]|3[2-689]|7[1-7])\\d{1,8}|(?:1|[368]\\d|4[0-8])\\d{3,13}|49(?:[015]\\d|2[13]|31|[46][1-8])\\d{1,9}",
++        "[2579]\\d{5,14}|490[579]\\d{1,4}|49(?:01|[34]0|69|8\\d)\\d\\d?|49(?:0[468]|37|49|60|7[089]|9\\d)\\d{1,3}|49(?:0[023]|2[024-9]|3[2-689]|7[1-7])\\d{1,8}|(?:1|[368]\\d|4[0-8])\\d{3,13}|49(?:[15]\\d|2[13]|31|[46][1-8])\\d{1,9}",
+         null,
+         null,
+         null,
+@@ -21396,7 +21396,7 @@
+       [
+         null,
+         null,
+-        "(?:59(?:0(?:0[1-68]|[14][0-24-9]|2[0-68]|3[1-9]|5[3-579]|[68][0-689]|7[08]|9\\d)|87\\d)|80[6-9]\\d\\d)\\d{4}",
++        "(?:59(?:0(?:[0-589]\\d|6[0-689]|7[07-9])|87\\d)|80[6-9]\\d\\d)\\d{4}",
+         null,
+         null,
+         null,
+@@ -24799,7 +24799,7 @@
+       [
+         null,
+         null,
+-        "76245[06]\\d{4}|7(?:4576|[59]24\\d|624[0-4689])\\d{5}",
++        "76245[06]\\d{4}|7(?:4576|[59]24\\d|62(?:0\\d|4[0-4689]))\\d{5}",
+         null,
+         null,
+         null,
+@@ -24882,7 +24882,7 @@
+         ]
+       ],
+       null,
+-      "74576|(?:16|7[56])24",
++      null,
+       [
+         null,
+         null,
+@@ -25763,7 +25763,7 @@
+       [
+         null,
+         null,
+-        "[1-9]\\d{9}|(?:[1-8]\\d\\d|9)\\d{3,4}",
++        "(?:[1-8]\\d\\d|9)\\d{3,4}|(?:[1-8]\\d|9[0-79])\\d{8}",
+         null,
+         null,
+         null,
+@@ -32507,12 +32507,20 @@
+       null,
+       null,
+       [
++        [
++          null,
++          "(\\d{2})(\\d{2})(\\d{2})(\\d{2})",
++          "$1 $2 $3 $4",
++          [
++            "80"
++          ]
++        ],
+         [
+           null,
+           "(\\d{3})(\\d{3})(\\d{2})",
+           "$1 $2 $3",
+           [
+-            "87"
++            "8"
+           ]
+         ],
+         [
+@@ -32529,7 +32537,7 @@
+           "(\\d{2})(\\d{2})(\\d{2})(\\d{2})",
+           "$1 $2 $3 $4",
+           [
+-            "[389]"
++            "[39]"
+           ]
+         ],
+         [
+@@ -32557,7 +32565,7 @@
+           "(\\d{2})(\\d{2})(\\d{2})(\\d{2})",
+           "$1 $2 $3 $4",
+           [
+-            "[389]"
++            "[39]"
+           ]
+         ],
+         [
+@@ -33029,7 +33037,7 @@
+       [
+         null,
+         null,
+-        "(?:59(?:0(?:0[079]|[14]3|[27][79]|3[03-7]|5[0-268]|87)|87\\d)|80[6-9]\\d\\d)\\d{4}",
++        "(?:59(?:0(?:[0-589]\\d|6[0-689]|7[07-9])|87\\d)|80[6-9]\\d\\d)\\d{4}",
+         null,
+         null,
+         null,
+@@ -38535,15 +38543,15 @@
+           "(\\d{3})(\\d{2})(\\d{3})",
+           "$1 $2 $3",
+           [
+-            "[489]"
++            "8"
+           ]
+         ],
+         [
+           null,
+           "(\\d{2})(\\d{2})(\\d{2})(\\d{2})",
+           "$1 $2 $3 $4",
+           [
+-            "[235-7]"
++            "[2-79]"
+           ]
+         ]
+       ],
+@@ -40878,7 +40886,7 @@
+       [
+         null,
+         null,
+-        "122\\d{6}|[24-8]\\d{10,11}|9(?:[013-9]\\d{8,10}|2(?:[01]\\d\\d|2(?:[06-8]\\d|1[01]))\\d{7})|(?:[2-8]\\d{3}|92(?:[0-7]\\d|8[1-9]))\\d{6}|[24-9]\\d{8}|[89]\\d{7}",
++        "122\\d{6}|[24-8]\\d{10,11}|9(?:[013-9]\\d{8,10}|2(?:1\\d\\d|2(?:[06-8]\\d|1[01]))\\d{7})|(?:[2-8]\\d{3}|92(?:[0-7]\\d|8[1-9]))\\d{6}|[24-9]\\d{8}|[89]\\d{7}",
+         null,
+         null,
+         null,
+@@ -50808,7 +50816,7 @@
+       [
+         null,
+         null,
+-        "5(?:61(?:011|61\\d)|82[2-5]\\d\\d)\\d{4}|5(?:[03-5]\\d|1[06]|24|6[24]|7[245]|9[46])\\d{7}",
++        "561(?:011|61\\d)\\d{4}|5(?:7(?:2[4-9]|5[0-3689])|82[2-5])\\d{6}|5(?:[03-5]\\d|1[06]|[27]4|6[24]|9[46])\\d{7}",
+         null,
+         null,
+         null,
+@@ -51464,7 +51472,7 @@
+       [
+         null,
+         null,
+-        "[2-689]\\d{8}|7\\d{9,10}|[2-8]\\d{7}|2\\d{6}",
++        "(?:00801|[2-689]\\d\\d)\\d{6}|7\\d{9,10}|[2-8]\\d{7}|2\\d{6}",
+         null,
+         null,
+         null,
+@@ -51511,7 +51519,7 @@
+       [
+         null,
+         null,
+-        "80[0-79]\\d{6}|800\\d{5}",
+```
+
+**File**: `generatedJSON/PhoneNumberMetaDataForTesting.json` (modified, +194/-0)
+```diff
+@@ -37,6 +37,9 @@
+     "55" : [
+       "BR"
+     ],
++    "56" : [
++      "CL"
++    ],
+     "57" : [
+       "CO"
+     ],
+@@ -3047,6 +3050,197 @@
+         ]
+       ]
+     ],
++    "CL" : [
++      null,
++      [
++        null,
++        null,
++        "12300\\d{6}",
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        [
++          11
++        ]
++      ],
++      [
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        [
++          -1
++        ]
++      ],
++      [
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        [
++          -1
++        ]
++      ],
++      [
++        null,
++        null,
++        "12300\\d{6}",
++        null,
++        null,
++        null,
++        "12300123456"
++      ],
++      [
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        [
++          -1
++        ]
++      ],
++      [
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        [
++          -1
++        ]
++      ],
++      [
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        [
++          -1
++        ]
++      ],
++      [
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        [
++          -1
++        ]
++      ],
++      "CL",
++      56,
++      "(?:0|123)0",
++      null,
++      null,
++      null,
++      null,
++      null,
++      null,
++      1,
++      [
++        [
++          null,
++          "(\\d{4})(\\d{3})(\\d{4})",
++          "$1 $2 $3",
++          [
++            "1"
++          ]
++        ]
++      ],
++      null,
++      [
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        [
++          -1
++        ]
++      ],
++      null,
++      null,
++      [
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        [
++          -1
++        ]
++      ],
++      [
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        [
++          -1
++        ]
++      ],
++      null,
++      null,
++      [
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        null,
++        [
++          -1
++        ]
++      ]
++    ],
+     "CN" : [
+       null,
+       [
+```
+
+**File**: `libPhoneNumber-Demo/libPhoneNumber-Demo-SPM.xcodeproj/project.pbxproj` (modified, +4/-4)
+```diff
+@@ -270,7 +270,7 @@
+ 				CLANG_WARN_UNREACHABLE_CODE = YES;
+ 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 2.1.7;
++				CURRENT_PROJECT_VERSION = 2.1.8;
+ 				DEBUG_INFORMATION_FORMAT = dwarf;
+ 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+ 				ENABLE_TESTABILITY = YES;
+@@ -288,7 +288,7 @@
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+-				MARKETING_VERSION = 2.1.7;
++				MARKETING_VERSION = 2.1.8;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -326,7 +326,7 @@
+ 				CLANG_WARN_UNREACHABLE_CODE = YES;
+ 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 2.1.7;
++				CURRENT_PROJECT_VERSION = 2.1.8;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				ENABLE_NS_ASSERTIONS = NO;
+ 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+@@ -338,7 +338,7 @@
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+-				MARKETING_VERSION = 2.1.7;
++				MARKETING_VERSION = 2.1.8;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = iphoneos;
+```
+
+**File**: `libPhoneNumber-Demo/libPhoneNumber-Demo.xcodeproj/project.pbxproj` (modified, +4/-4)
+```diff
+@@ -306,7 +306,7 @@
+ 				CLANG_WARN_UNREACHABLE_CODE = YES;
+ 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 2.1.7;
++				CURRENT_PROJECT_VERSION = 2.1.8;
+ 				DEBUG_INFORMATION_FORMAT = dwarf;
+ 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+ 				ENABLE_TESTABILITY = YES;
+@@ -324,7 +324,7 @@
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+-				MARKETING_VERSION = 2.1.7;
++				MARKETING_VERSION = 2.1.8;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -363,7 +363,7 @@
+ 				CLANG_WARN_UNREACHABLE_CODE = YES;
+ 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 2.1.7;
++				CURRENT_PROJECT_VERSION = 2.1.8;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				ENABLE_NS_ASSERTIONS = NO;
+ 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+@@ -375,7 +375,7 @@
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+-				MARKETING_VERSION = 2.1.7;
++				MARKETING_VERSION = 2.1.8;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = iphoneos;
+```
+
+**File**: `libPhoneNumber-GeocodingParser/libPhoneNumber-GeocodingParser.xcodeproj/project.pbxproj` (modified, +4/-4)
+```diff
+@@ -315,7 +315,7 @@
+ 				CLANG_WARN_UNREACHABLE_CODE = YES;
+ 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 2.1.7;
++				CURRENT_PROJECT_VERSION = 2.1.8;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEBUG_INFORMATION_FORMAT = dwarf;
+ 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+@@ -334,7 +334,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MARKETING_VERSION = 2.1.7;
++				MARKETING_VERSION = 2.1.8;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -376,7 +376,7 @@
+ 				CLANG_WARN_UNREACHABLE_CODE = YES;
+ 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 2.1.7;
++				CURRENT_PROJECT_VERSION = 2.1.8;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				ENABLE_NS_ASSERTIONS = NO;
+@@ -389,7 +389,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MARKETING_VERSION = 2.1.7;
++				MARKETING_VERSION = 2.1.8;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
 ```
 
 #### Recent Merged Pull Requests:
@@ -1756,13 +2301,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): bound input length in isAlphaNumber
+## X. release): refresh metadata for 2.1.8
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iziz/libPhoneNumber-iOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4afc4496`: core): bound input length in isAlphaNumber. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0bc0ab05`: release): refresh metadata for 2.1.8. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Objective-C data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1770,11 +2315,25 @@ Subsystems managing Objective-C data structures, boundary deserialization, API p
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```objective-c
 // Verified production-grade fix pattern:
+## 2.1.8
+
+Patch release. Refresh Google libphonenumber metadata from `v9.0.45` to
+`v9.0.46`, including phone-number data for 13 regions: Austria, Brazil,
+Germany, Guadeloupe, Iran, the Isle of Man, Monaco, Norway, Pakistan, Saint
+Barthélemy, Saint Martin, Taiwan, and Türkiye. Carrier metadata grows from
+32,402 to 32,422 prefix rows. One Australian prefix changes in the English
+geocoding data and is added to the timezone data. Short-number data is
+unchanged. See `docs/METADATA_UPDATE_LOG.md` for the upstream comparison and
+validation.
+
 ### Fixed
 
-- `isAlphaNumber:` returns `NO` for input longer than 250 characters instead of
-  accepting an over-long vanity number. This follows Google's
-  [input length bound](https://github.com/google/libphonenumber/pull/4119).
+- `NBAsYouTypeFormatter` keeps formatting when an international or national
+  prefix is recognized late and the remaining digits immediately match a single
+  format. Previously the next digit could drop the formatting too early and
+  make `getRememberedPosition` return the unformatted position. This follows
+  Google's
+  [empty-template fix](https://github.com/google/libphonenumber/pull/4124).
 
 ```
 
@@ -1785,7 +2344,7 @@ Subsystems managing Objective-C data structures, boundary deserialization, API p
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4afc4496` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0bc0ab05` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

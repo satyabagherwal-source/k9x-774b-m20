@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T03:21:10.383Z",
+  "last_updated": "2026-12-19T03:34:51.355Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,14 +156835,14 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-SM72",
+      "id": "CD-5XP7",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SM72-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-5XP7-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-18",
+      "date_staged": "2026-12-19",
       "domain_letter": "H"
     },
     {
@@ -166350,6 +166350,37 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-727AB7-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-5RPA",
+      "directive_title": "refresh metadata for 2.1.8",
+      "source_repo": "iziz/libPhoneNumber-iOS",
+      "source_commit": "0bc0ab05",
+      "staged_file": "11_INBOX/candidate-directives/CD-5RPA-refresh-metadata-for-2-1-8.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-5WJK",
+      "directive_title": "release): refresh metadata for 2.1.8",
+      "source_repo": "iziz-libphonenumber-ios-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5WJK-release-refresh-metadata-for-2-1-8.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-01CA7D",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-01CA7D-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-19"
     }
   ]

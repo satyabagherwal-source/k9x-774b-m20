@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-19T02:42:52.433Z",
-    "lastVerified": "2026-12-19T02:42:52.433Z",
+    "lastChecked": "2026-12-19T03:34:47.573Z",
+    "lastVerified": "2026-12-19T03:34:47.573Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T03:21:07.110Z",
-    "lastVerified": "2026-12-19T03:21:07.110Z",
+    "lastChecked": "2026-12-19T03:34:47.583Z",
+    "lastVerified": "2026-12-19T03:34:47.583Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2469,9 +2469,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-18T21:04:26.734Z",
+    "lastChecked": "2026-12-19T03:34:42.595Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-18T21:04:26.734Z"
+    "lastVerified": "2026-12-19T03:34:42.595Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -2665,9 +2665,9 @@
   "permify-permify": {
     "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2026-12-17T23:59:03.920Z",
+    "lastChecked": "2026-12-19T03:34:40.158Z",
     "revisionIdentifier": "19612685",
-    "lastVerified": "2026-12-17T23:59:03.920Z"
+    "lastVerified": "2026-12-19T03:34:40.158Z"
   },
   "crate-crate": {
     "name": "crate/crate",
@@ -3035,12 +3035,12 @@
     "officialUrl": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T15:35:47.433Z",
-    "lastVerified": "2026-12-13T15:35:47.433Z",
+    "lastChecked": "2026-12-19T03:34:35.428Z",
+    "lastVerified": "2026-12-19T03:34:35.428Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
-    "contentHash": "abb6d7b2f9669a27982d2660163cbe2f51385826fc82876533873fda14dfbd02",
+    "contentHash": "2f450bdb667206922d68f4e9fc1d9c14281b13f05356b83f006a9b70b7792ead",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6572,12 +6572,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "startrail-org-leann": {
-    "name": "StarTrail-org/LEANN",
+    "name": "LEANN",
     "officialUrl": "https://github.com/StarTrail-org/LEANN",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-17T21:19:38.427Z",
-    "lastVerified": "2026-12-17T21:19:38.427Z",
+    "lastChecked": "2026-12-19T03:34:45.302Z",
+    "lastVerified": "2026-12-19T03:34:45.302Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-startrail-org-leann",
@@ -6586,7 +6586,8 @@
     "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ccc3510b"
   },
   "pauljuliusmartinez-jless": {
     "name": "jless",
@@ -7677,9 +7678,9 @@
   "killercup-cargo-edit": {
     "name": "cargo-edit",
     "officialUrl": "https://github.com/killercup/cargo-edit",
-    "lastChecked": "2026-12-17T11:58:19.743Z",
+    "lastChecked": "2026-12-19T03:34:32.582Z",
     "revisionIdentifier": "5cf6c0ba",
-    "lastVerified": "2026-12-17T11:58:19.743Z"
+    "lastVerified": "2026-12-19T03:34:32.582Z"
   },
   "hf-cactus-compute-whistle": {
     "name": "Cactus-Compute/whistle",
@@ -11321,14 +11322,14 @@
     "officialUrl": "https://github.com/iziz/libPhoneNumber-iOS",
     "sourceType": "github",
     "technology": "Objective-C",
-    "lastChecked": "2026-12-15T19:28:12.444Z",
-    "lastVerified": "2026-12-15T19:28:12.444Z",
+    "lastChecked": "2026-12-19T03:34:42.245Z",
+    "lastVerified": "2026-12-19T03:34:42.245Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-iziz-libphonenumber-ios",
-    "contentHash": "2a88be10704097fee59f6a445afa545cfe84fe3c71af0e9cfb8ea5823b67bcf5",
+    "contentHash": "3788b4b0f54d08ca3d1d97560974418aaa5f353e8053bf79f93640f3c6e7a503",
     "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

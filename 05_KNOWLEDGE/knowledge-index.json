@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T03:21:10.997Z",
+  "last_updated": "2026-12-19T03:34:51.955Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38076,
+  "total_items": 38078,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f278f82e68887e399f22b97c137ceeaa421d209cb98501e9f8dd699a2d9cc54d",
+      "content_hash": "178cbe1f8979cb9d44a1069e45d8856bb34e1251a937dc7cc544edf1809fe49f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T22:44:34.397Z"
+      "persisted_at": "2026-12-19T03:34:51.955Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -114927,9 +114927,9 @@
       "title": "Research & Knowledge Intelligence: Alissonerdx/BFS-Best-Face-Swap Core Invariants",
       "repository": "Alissonerdx/BFS-Best-Face-Swap",
       "source_version": "hf-alissonerdx-bfs-best-face-swap",
-      "content_hash": "f5f291a26474ce762f166f0803198fa8dc1b7c7ff242378f0c55eb3db454ff52",
+      "content_hash": "40036959105926cb310c04a5c85d810e899f9ffe0ba74fae1d31c8ff88924a76",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T15:35:48.647Z"
+      "persisted_at": "2026-12-19T03:34:36.778Z"
     },
     "candidate_directive-test-replace-actix-test-attributes-with-tokio-local-tests-4417": {
       "item_id": "candidate_directive-test-replace-actix-test-attributes-with-tokio-local-tests-4417",
@@ -306943,7 +306943,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
       "source_version": "hf-alissonerdx-bfs-best-face-swap",
-      "content_hash": "abb6d7b2f9669a27982d2660163cbe2f51385826fc82876533873fda14dfbd02",
+      "content_hash": "2f450bdb667206922d68f4e9fc1d9c14281b13f05356b83f006a9b70b7792ead",
       "dossier_path": "07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md",
       "promoted_rules": [],
@@ -306952,7 +306952,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T15:35:48.002Z",
+      "verified_at": "2026-12-19T03:34:36.054Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307033,9 +307033,9 @@
       "title": "Research & Knowledge Intelligence: hf-alissonerdx-bfs-best-face-swap-learnings Core Invariants",
       "repository": "hf-alissonerdx-bfs-best-face-swap-learnings",
       "source_version": "HEAD",
-      "content_hash": "b322ce72ec686a28d97f73f233553248599cb741ae4e99acbbb9a943b4d16941",
+      "content_hash": "e6314fb3cec09133b9b3ed1517a89503b292aff3b20bb4e452e8badf4f49d6a3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T15:36:09.919Z"
+      "persisted_at": "2026-12-19T03:34:48.195Z"
     },
     "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
@@ -311117,9 +311117,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9030018afbe347e6bbe51ba3f7dd0278a28794dff534c5431d157e06eac92a8b",
+      "content_hash": "c0d0f42e61fbbf9f546f31a0aeeaa0f5df27bca2598d0da92e576deac5799329",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T22:44:34.096Z"
+      "persisted_at": "2026-12-19T03:34:51.671Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -351336,8 +351336,8 @@
       "slug": "iziz-libphonenumber-ios",
       "platform": "github",
       "source_url": "https://github.com/iziz/libPhoneNumber-iOS",
-      "source_version": "2df9d30f",
-      "content_hash": "2a88be10704097fee59f6a445afa545cfe84fe3c71af0e9cfb8ea5823b67bcf5",
+      "source_version": "0bc0ab05",
+      "content_hash": "3788b4b0f54d08ca3d1d97560974418aaa5f353e8053bf79f93640f3c6e7a503",
       "dossier_path": "07_PROJECT_LEARNING/iziz-libphonenumber-ios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iziz-libphonenumber-ios-learnings.md",
       "promoted_rules": [],
@@ -351346,7 +351346,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T19:28:13.150Z",
+      "verified_at": "2026-12-19T03:34:42.709Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -351374,10 +351374,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iziz-libphonenumber-ios-architecture-intelligence-iziz-libphonenumber-ios-core-i.md",
       "title": "Architecture Intelligence: iziz/libPhoneNumber-iOS Core Invariants",
       "repository": "iziz/libPhoneNumber-iOS",
-      "source_version": "2df9d30f",
-      "content_hash": "9c067cdaa0178bf9c1a34214cc91cddca8a7bc60b18cea51e97a625ff4c1347f",
+      "source_version": "0bc0ab05",
+      "content_hash": "d3fcaffadf9ec3246b505690e7b66964de215dde062c7cd1f5b18758a04df08e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T19:28:14.635Z"
+      "persisted_at": "2026-12-19T03:34:43.899Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iziz-libphonenumber-ios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iziz-libphonenumber-ios",
@@ -351386,10 +351386,10 @@
       "relative_path": "08_VERIFICATION/iziz-libphonenumber-ios-verification-protocol-empirical-defect-shield-for-iziz-l.md",
       "title": "Verification Protocol: Empirical Defect Shield for iziz/libPhoneNumber-iOS",
       "repository": "iziz/libPhoneNumber-iOS",
-      "source_version": "2df9d30f",
-      "content_hash": "73742f2c0c40b67e22407672047f8804992a6d53e13df0a7bdee02fcfa9abc73",
+      "source_version": "0bc0ab05",
+      "content_hash": "4d0fb52bc0880ab1c881a5597b6655763020251e7f54544c4247b9e4d42c1f92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T19:28:15.001Z"
+      "persisted_at": "2026-12-19T03:34:44.192Z"
     },
     "learn-github-go-kratos-kratos": {
       "learning_id": "learn-github-go-kratos-kratos",
@@ -351546,9 +351546,9 @@
       "title": "Architecture Intelligence: iziz-libphonenumber-ios-learnings Core Invariants",
       "repository": "iziz-libphonenumber-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "45b864c68d63dea6cedfb073f102c2cf9aad7454b3f0ec90d50cd4f0f5571e70",
+      "content_hash": "a4973dd992f6c3efc2419b96ef9790008582079976a2616da0f931eeb1fc364a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T19:28:28.869Z"
+      "persisted_at": "2026-12-19T03:34:50.162Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iziz-libphonenumber-ios-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iziz-libphonenumber-ios-learni",
@@ -351558,9 +351558,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iziz-libphonenumber-ios-learnings",
       "repository": "iziz-libphonenumber-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "112e3ffc7d2720995b8fe29ce401942aeed4c0af109cc9a2f50086e40e613911",
+      "content_hash": "7642441ff5f14fca3d09d824e0ffd8ec7419f0d9dca32654710e1c5c59bc6d07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T19:28:29.232Z"
+      "persisted_at": "2026-12-19T03:34:50.442Z"
     },
     "candidate_directive-ci-read-pr-files-through-the-api-in-comment-check-instead-of-checking-out-fork": {
       "item_id": "candidate_directive-ci-read-pr-files-through-the-api-in-comment-check-instead-of-checking-out-fork",
@@ -517163,13 +517163,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SM72-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5XP7-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6418d01bbeb0ae8d27b10605c80d22e6305ecc9bcbec633f1151c75faac2147b",
+      "content_hash": "e17d8bd99eb22b9257b8232acc0b2a1f749f6de65c53a2c852f805e2bdc9968b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T22:44:33.758Z"
+      "persisted_at": "2026-12-19T03:34:51.355Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -534185,6 +534185,30 @@
       "content_hash": "4fca019083ce77a8494d2e2ed9f355c584cb36266c3b5004209de486fee021d6",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T03:21:07.981Z"
+    },
+    "candidate_directive-refresh-metadata-for-2-1-8": {
+      "item_id": "candidate_directive-refresh-metadata-for-2-1-8",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5RPA-refresh-metadata-for-2-1-8.md",
+      "title": "refresh metadata for 2.1.8",
+      "repository": "iziz/libPhoneNumber-iOS",
+      "source_version": "0bc0ab05",
+      "content_hash": "ff51917bf061235c0a6b2354a8586fc608d25edf09bc176760ddb9230d8a79f6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T03:34:43.583Z"
+    },
+    "candidate_directive-release-refresh-metadata-for-2-1-8": {
+      "item_id": "candidate_directive-release-refresh-metadata-for-2-1-8",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5WJK-release-refresh-metadata-for-2-1-8.md",
+      "title": "release): refresh metadata for 2.1.8",
+      "repository": "iziz-libphonenumber-ios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9909a73e036d7b3146c80ab4c9cc670ccd00def89ead69d59d7b34a2e0083bdd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T03:34:49.857Z"
     }
   },
   "ai-builder-brain": {

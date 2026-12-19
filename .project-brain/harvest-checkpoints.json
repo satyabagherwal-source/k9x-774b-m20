@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T03:20:57.764Z",
+  "last_updated": "2026-12-19T03:34:43.225Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -710,14 +710,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-alissonerdx-bfs-best-face-swap",
-      "content_hash": "abb6d7b2f9669a27982d2660163cbe2f51385826fc82876533873fda14dfbd02",
-      "verified_at": "2026-12-13T15:35:48.341Z",
+      "content_hash": "2f450bdb667206922d68f4e9fc1d9c14281b13f05356b83f006a9b70b7792ead",
+      "verified_at": "2026-12-19T03:34:36.437Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T15:35:48.341Z"
+      "last_updated": "2026-12-19T03:34:36.437Z"
     },
     "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF": {
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -14631,14 +14631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iziz-libphonenumber-ios",
-      "content_hash": "2a88be10704097fee59f6a445afa545cfe84fe3c71af0e9cfb8ea5823b67bcf5",
-      "verified_at": "2026-12-15T19:28:13.728Z",
+      "content_hash": "3788b4b0f54d08ca3d1d97560974418aaa5f353e8053bf79f93640f3c6e7a503",
+      "verified_at": "2026-12-19T03:34:43.224Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T19:28:13.728Z"
+      "last_updated": "2026-12-19T03:34:43.224Z"
     },
     "RDFLib/rdflib": {
       "repository": "RDFLib/rdflib",
