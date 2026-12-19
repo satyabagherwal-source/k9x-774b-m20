@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T05:15:24.294Z",
+  "last_updated": "2026-12-19T05:29:41.889Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38117,
+  "total_items": 38123,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112454,10 +112454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "084bb611",
-      "content_hash": "ba0bbdbaf25aee02e3f0c48c76c5850cc00b137cc8002e3ca5fb411b1e4b2a56",
+      "source_version": "7a68f047",
+      "content_hash": "ac94f66a81296626ca8c2d0881d92cce1abcf5a3218706b89ac96982858e7263",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T23:15:55.286Z"
+      "persisted_at": "2026-12-19T05:29:30.658Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112466,10 +112466,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "1695f815",
-      "content_hash": "629c41d346d583b44991fb4a81066cd466a14e7117a23188fd70f9f2380d8260",
+      "source_version": "7a68f047",
+      "content_hash": "cb218de6cd8df2768923a7d710452e1943bd9dcdcd3eaff0bcfb7b13bab039a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T18:01:29.927Z"
+      "persisted_at": "2026-12-19T05:29:31.131Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -216681,7 +216681,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "c68a3d14c3bec7cddcb0a6cd5ae3cc2d211962a7e9d6afc7bb77697675bceeb1",
+      "content_hash": "799e4a84f3cc044d0a9b79f8f03e99db21ea2c1202665d8596e05299dee27e2f",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "promoted_rules": [],
@@ -216690,7 +216690,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T17:30:02.240Z",
+      "verified_at": "2026-12-19T05:29:12.147Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216707,9 +216707,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "repository": "Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "883f17df3469756ccc7e0c258de71d7b4abdb9ca5ae144b41252693f014874d3",
+      "content_hash": "c5050c72338b3f96c32068ebea616bc30b33a58c511e3ef707d5e35000d30766",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T17:30:03.104Z"
+      "persisted_at": "2026-12-19T05:29:13.189Z"
     },
     "learn-github-salvo-rs-salvo": {
       "learning_id": "learn-github-salvo-rs-salvo",
@@ -217197,9 +217197,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "repository": "hf-cloudflare-clef-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c782676d970a9b92e5d6476287cb8f1f6f2bf1875d2333e4fbce64fa89afcf1f",
+      "content_hash": "55cd0e52b5fe524bdfe16bfc92da52caa5b1fcc06bc2b7a50f7c6728ae4def8f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T17:30:21.899Z"
+      "persisted_at": "2026-12-19T05:29:39.520Z"
     },
     "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs": {
       "item_id": "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs",
@@ -241853,8 +241853,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "4f46ea94",
-      "content_hash": "ca20780a92f10cab4ecc1e04114cd2baefd8f0c94f130c682a15f195c41c018e",
+      "source_version": "7d3e4496",
+      "content_hash": "265c3615a5d884d33695b0e33cc9eefe1d1bb9bffe46625d38e5fcfbe9982ab5",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -241997,6 +241997,11 @@
           "number": 14608,
           "title": "add useGithubActionsWorkflowName",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14902,
+          "title": "lint/css): check SCSS parent selector suffixes in noUnusedClasses",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242004,7 +242009,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T14:33:16.200Z",
+      "verified_at": "2026-12-19T05:29:17.142Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242058,10 +242063,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "4f46ea94",
-      "content_hash": "647d8f19250552f3d4a84bfec46f0a01ee633fa6d540beab1697967f0586a663",
+      "source_version": "7d3e4496",
+      "content_hash": "8fa536772b8a9443f4782d7258fe395512600b25965467162c11c2d0e76d4c10",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T14:33:17.525Z"
+      "persisted_at": "2026-12-19T05:29:18.977Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -242314,9 +242319,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d532ecb318728ec7591584e4db9384698b5731a55c14b377548c13122b37588",
+      "content_hash": "2b65c4d3942fef6cf4f5de011da5a430a3fc51812375d36a782f051042e9c5d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T14:33:29.188Z"
+      "persisted_at": "2026-12-19T05:29:38.571Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -252390,8 +252395,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "084bb611",
-      "content_hash": "653ea3f028dfed242c4fa93b55c8b40d9070762770e7444fe9aa6dc0d0f37664",
+      "source_version": "7a68f047",
+      "content_hash": "5f171b00ac97d51521dbe35cbad342cb383d2259010eea5a989b8ff10e553607",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -252534,6 +252539,11 @@
           "number": 14692,
           "title": "use-after-free when a checkpoint task fails while packing partial blocks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14904,
+          "title": "OSX Debug: fail fast when a sanitized binary hangs at startup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252541,7 +252551,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T23:15:54.243Z",
+      "verified_at": "2026-12-19T05:29:29.244Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260624,8 +260634,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "23163c07",
-      "content_hash": "678dcf1bc504a2d3b0a10ca4d32d74f598ed0825272fb3c89f00132cbef6a94c",
+      "source_version": "667936cc",
+      "content_hash": "cf8a487b536745e58377ecb97e5714dde151b986b9e208a25a1cb416575783f1",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -260708,6 +260718,11 @@
           "number": 14634,
           "title": "Empirical Invariant Guard in http_client.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14903,
+          "title": "Empirical Invariant Guard in invite.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260715,7 +260730,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T15:45:12.717Z",
+      "verified_at": "2026-12-19T05:29:26.298Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260769,10 +260784,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "4d63d9a6",
-      "content_hash": "60282617d148e9a37b41a7f8402bef3d63edf583e06ca7cbe1375e35bd793287",
+      "source_version": "667936cc",
+      "content_hash": "e4f4311c0290b909df65a62d9e564c8f529064bb7dfea7e0edadbbbb550095f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:40:46.681Z"
+      "persisted_at": "2026-12-19T05:29:28.213Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -260830,9 +260845,9 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "720138812ebea38bbcaefa10d4e9e9466f383c63a47bf6b1a815fe8f8154215b",
+      "content_hash": "a8c9fc976f0661d1752687f5a3855da63e777ffeb53d7e68ef64caf9bacaa458",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T15:45:52.918Z"
+      "persisted_at": "2026-12-19T05:29:41.499Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings",
@@ -260842,9 +260857,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gravitl-netmaker-learnings",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d3dc27e15229b9abfe9ef025328239eb8e8bd43bb976ad7d4512afd5d84d422",
+      "content_hash": "6796ffc74124efa1c2ab2b1aae2d98e7cb80f7ead3d01f89f9d4c85d6443b4e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:40:54.692Z"
+      "persisted_at": "2026-12-19T05:29:41.889Z"
     },
     "learn-github-tuist-tuist": {
       "learning_id": "learn-github-tuist-tuist",
@@ -295234,10 +295249,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "23163c07",
-      "content_hash": "24948b2633d3e1c8cb4e4dc61c70f4d7d30824f3ff595390446c6dbc38767692",
+      "source_version": "667936cc",
+      "content_hash": "11181f87e8991223b078ffab703095d0035a0e96ac84214ea4cb621fe096b41a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T15:45:13.444Z"
+      "persisted_at": "2026-12-19T05:29:27.700Z"
     },
     "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes": {
       "item_id": "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes",
@@ -319564,10 +319579,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-biomejs-biome-design-intelligence-biomejs-biome-core-invariants.md",
       "title": "Design Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "2bd04a25",
-      "content_hash": "ac10ee69acde2e23738be3b548720b35cb979b335b4a8d938c6fd5ab62dd5b76",
+      "source_version": "7d3e4496",
+      "content_hash": "e6199111b5d7735500dc78ab9111a66b9bd96e7d9136763bd55ee6854d719d58",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T11:24:01.607Z"
+      "persisted_at": "2026-12-19T05:29:18.580Z"
     },
     "candidate_directive-markdown_parser-don-t-pair-emphasis-across-paragraphs-in-a-blockquote": {
       "item_id": "candidate_directive-markdown_parser-don-t-pair-emphasis-across-paragraphs-in-a-blockquote",
@@ -319589,9 +319604,9 @@
       "title": "Design Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc7c0fc40a069be0b4c8d0bdd5d1c0da5c95f3c4da3da07768ac5e92fd8ea453",
+      "content_hash": "c233535fb16a1357f187cac8e028c96e0dbc88b257005832e7e83e4a23ae357a",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T11:24:23.069Z"
+      "persisted_at": "2026-12-19T05:29:38.192Z"
     },
     "rule-9398": {
       "learning_id": "rule-9398",
@@ -534768,6 +534783,84 @@
       "content_hash": "c2eb3b9e7876829157b180b3e83d46120a1077af330b3f5c8963e5e53e96372c",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T05:15:19.983Z"
+    },
+    "rule-14902": {
+      "learning_id": "rule-14902",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14902,
+      "title": "lint/css): check SCSS parent selector suffixes in noUnusedClasses",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "7d3e4496",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T05:29:17.142Z"
+    },
+    "candidate_directive-lint-css-check-scss-parent-selector-suffixes-in-nounusedclasses": {
+      "item_id": "candidate_directive-lint-css-check-scss-parent-selector-suffixes-in-nounusedclasses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9JAD-lint-css-check-scss-parent-selector-suffixes-in-nounusedclasses.md",
+      "title": "lint/css): check SCSS parent selector suffixes in noUnusedClasses",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "279658e7a7879fe1946706080838e376c7e2bed6cbfc2656d03d37ca9bef3ef6",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-19T05:29:37.766Z"
+    },
+    "rule-14903": {
+      "learning_id": "rule-14903",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14903,
+      "title": "Empirical Invariant Guard in invite.go",
+      "source_url": "https://github.com/gravitl/netmaker",
+      "source_version": "667936cc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T05:29:26.298Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-invite-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-invite-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9LT5-empirical-invariant-guard-in-invite-go.md",
+      "title": "Empirical Invariant Guard in invite.go",
+      "repository": "gravitl-netmaker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1cf4b898dc4c8e8da0ccd630e33f3b791dd164f192c427df34f3f43cbb7854cf",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T05:29:41.034Z"
+    },
+    "rule-14904": {
+      "learning_id": "rule-14904",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14904,
+      "title": "OSX Debug: fail fast when a sanitized binary hangs at startup",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "7a68f047",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T05:29:29.244Z"
+    },
+    "candidate_directive-osx-debug-fail-fast-when-a-sanitized-binary-hangs-at-startup": {
+      "item_id": "candidate_directive-osx-debug-fail-fast-when-a-sanitized-binary-hangs-at-startup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9DGV-osx-debug-fail-fast-when-a-sanitized-binary-hangs-at-startup.md",
+      "title": "OSX Debug: fail fast when a sanitized binary hangs at startup",
+      "repository": "duckdb/duckdb",
+      "source_version": "7a68f047",
+      "content_hash": "7b997edcbcb0f5fee415fdf24072d63d1d87f300c61e7d81edbea3465601c6d0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T05:29:30.224Z"
     }
   },
   "ai-builder-brain": {

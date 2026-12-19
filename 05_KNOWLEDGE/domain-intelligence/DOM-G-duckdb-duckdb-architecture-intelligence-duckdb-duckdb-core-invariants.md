@@ -4,24 +4,24 @@
 {
   "source_repository": "duckdb/duckdb",
   "source_url": "https://github.com/duckdb/duckdb",
-  "source_version": "084bb611",
+  "source_version": "7a68f047",
   "license": "MIT",
-  "timestamp": "2026-12-17T23:15:55.025Z",
+  "timestamp": "2026-12-19T05:29:30.223Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-duckdb-duckdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `084bb611`).  
-> **License**: MIT | **Timestamp**: `2026-12-17T23:15:55.025Z`  
+> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `7a68f047`).  
+> **License**: MIT | **Timestamp**: `2026-12-19T05:29:30.223Z`  
 > **Learning ID**: `learn-github-duckdb-duckdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from duckdb/duckdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T23:15:53.174Z  
+> **Harvest Timestamp**: 2026-12-19T05:29:27.571Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 44072 stars
+- **Stars / Engagement**: 44118 stars
 
 ---
 
@@ -1960,14 +1960,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30513** (2026-12-17): **Report a failed allocation while writing JSON as out of memory**
-  *Symptoms*: Report a failed allocation while writing JSON as out of memory, not as `Serialization Error: Failed to write JSON string: memory allocation failed`.  <details><summary>Details</summary>  - Every exception message is built with `JSONWriter` (`Exception::ToJSON` → `StringUtil::ExceptionToJSONMap`). When the heap runs out, the `OutOfMemoryException` being constructed can fail to allocate its own JSON. `JSONWriter::ToString` then threw a `SerializationException`, which replaced the out-of-memory error. - `JSONWriter` and `JSONDocument::ToString` now throw `std::bad_alloc` when yyjson fails to allocate, as `JSONValue::ToString` and `JSONDocument::TryParse` already do. `ErrorData` reports `std::bad_alloc` as `Out of Memory Error: Allocation failure`. - yyjson's builders return null when an allocation fails and its add functions then do nothing, so a failed allocation could also silently drop keys from the message. The builders now check for null too. - Seen in `Linux Release (musl, arm64)` on #30396 and #30447: `tools/shell/tests/test_address_space_limit.py::test_address_space_limit[256-SELECT 42]` exited with that Serialization Error instead of `Out of Memory`. - Testing: there is no new deterministic test, because a failure inside the JSON writer depends on the allocator (it reproduces with musl's malloc under `RLIMIT_AS`, not on glibc here). `test_address_space_limit.py` is the coverage. The file compiles with `-Werror`.  </details> 
+- **Issue #30555** (2026-12-18): **[Created by mistake, sorry]**
+  *Symptoms*: 
 
-- **Issue #30504** (2026-12-17): **C API v2: logical_type_get_alias**
-  *Symptoms*: logical_type_get_name returns the alias of a type when it has one and the canonical name of its id otherwise, so a reader cannot tell an aliased type from a plain one: INTEGER and an alias spelled INTEGER give the same answer, and for parameterised types the name alone does not say which of the two it is. Anything that treats aliased types differently, as the box renderer does for the header of a column and for JSON, had to guess.  logical_type_get_alias borrows the alias, and gives the empty view for a type without one.  Alternative: an extra out-parameter on logical_type_get_name saying whether the returned name is an alias, unsure what's preferred (like extra function vs churn)
-  **Post-Mortem & Fix Analysis**:
-  > I dont think we want this - we want to move towards all types being qualified/having a canonical name, so you cant alias a type as INTEGER, as there is already a INTEGER defined in the system catalog (the built in type).
-  > The need behind this is the box renderer, once it reads results through the C API. It treats a column differently when its type is an alias: the header shows the alias in lower case, and a JSON column (an alias over VARCHAR) gets JSON highlighting and pretty-printing where a plain VARCHAR does not. logical_type_get_name returns "JSON" for one and "VARCHAR" for the other, so that case can be told apart by comparing with the id's name. But that stops working for types whose name does not follow from the id alone, and it is a guess rather than an answer.  I agree an alias spelled like a built-in name should not exist; that test case is a bit random and can go.  If the direction is canonical, qualified type names, what would be the intended way for a C API client to ask "is this a user or extension type on top of a built-in one, and what is it called"? That is the inverse direction: not from a name to a type, but from a type back to whether it was named, and as what.
+- **Issue #30549** (2026-12-18): **[probe, do not merge] MinGW DuckLake checksum failures: revert #29393**
+  *Symptoms*: **Probe, do not merge.** This checks whether #29393 causes the DuckLake failures in the MinGW cloud extension build. I'll close it once the `Build Windows (cloud, windows_amd64_mingw)` job finishes.  <details><summary>Details</summary>  **Failure.** On 2026-12-18, `Build extensions / Build Windows (cloud, windows_amd64_mingw)` fails about 370 DuckLake tests on two unrelated PRs:  | Job | `checksum 5381` errors | Errors at location 1060864 (block 4) | |---|---|---| | 155080131445 (#30396) | 340 | 332 | | 155066122824 (`fix/29889_iceberg_or_pruning`) | 336 | 328 |  The error, on the first commit after `ATTACH 'ducklake:...'`, is:  ``` Failed to flush changes into DuckLake: Corrupt database file: computed checksum 5381 does not match stored checksum 0 in block at location 1060864 ```  A checksum of 5381 is what an all-zero block produces, so a metadata block that was never written is being read. A few dozen tests also read past the end of the metadata file. The same tests pass in the Linux and MSVC cloud builds. No MinGW cloud run from 2026-12-16 or 2026-12-17 exists to compare against.  **Suspect.** #29393 (01a5a1ee495, merged 2026-12-17) changes metadata block allocation: new metadata always gets a fresh block id instead of refilling a block the header still references.  **This PR.** - `git revert -m 1 01a5a1ee495` on current `main`. The revert applies cleanly, and the reverted storage sources compile. - A comment line in `.github/config/extensions/ducklake.cmake`, so the exte
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1984,527 +1981,359 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c56b6edb` (2026-12-17)
-**Commit Message**: Fix use-after-free when a checkpoint task fails while packing partial blocks (#28847)
+### Incident Patch 1: `0d368b4c` (2026-12-18)
+**Commit Message**: OSX Debug: fail fast when a sanitized binary hangs at startup (#30489)
 
-Fixes: #28387
-
-## Root cause and fix
-
-A failed `CHECKPOINT` on an in-memory database crashed in
-`PartialBlock::Flush` instead of reporting the out of memory error. The
-shared `PartialBlockManager`keeps bare references
-(reference<BlockPackable>) to the segments still pending in partially
-filled blocks. When a task fails (here: out of memory while packing a
-segment) it unwinds and destroys its ColumnCheckpointState, which frees
-the segments it had already written, but the references stay in the
-manager, so another task that flushes one of those partial blocks later
-calls `Finalize` on freed memory.
-The fix drops the pending partial blocks in `~ColumnCheckpointState`
-when an exception is unwinding, so a freed segment is never still
-referenced by a pending block. This clears the whole checkpoint's
-pending blocks — other tasks', and other tables' — which is sound
-because a failed checkpoint discards all of its output. ClearBlocks now
-takes partial_block_lock: it may run concurrently with Write, but not
-with FlushPartialBlocks or Merge.
-
-`FlushSegmentInternal()` hands the segment to the result column b
-
-**File**: `src/include/duckdb/storage/partial_block_manager.hpp` (modified, +1/-0)
-```diff
-@@ -45,6 +45,7 @@ class PartialBlockManager {
- 
- public:
- 	//! Discard pending blocks without writing or finalizing; already flushed blocks are unaffected.
-+	//! May run concurrently with Write, but not with FlushPartialBlocks or Merge.
- 	void ClearBlocks();
- 
- 	//! Absorb other's pending blocks, leaving it empty on success; may flush and finalize packables.
-```
-
-**File**: `src/storage/partial_block_manager.cpp` (modified, +1/-0)
-```diff
-@@ -295,6 +295,7 @@ void PartialBlockManager::Merge(Context &context, PartialBlockManager &other) {
- }
- 
- void PartialBlockManager::ClearBlocks() {
-+	unique_lock<mutex> lock(partial_block_lock);
- 	partially_filled_blocks.clear();
- }
- 
-```
-
-**File**: `src/storage/table/column_checkpoint_state.cpp` (modified, +20/-13)
-```diff
-@@ -1,4 +1,5 @@
- #include "duckdb/storage/block.hpp"
-+#include "duckdb/common/exception.hpp"
- #include "duckdb/storage/table/column_data.hpp"
- #include "duckdb/storage/table/column_checkpoint_state.hpp"
- #include "duckdb/storage/table/column_segment.hpp"
-@@ -14,6 +15,10 @@ ColumnCheckpointState::ColumnCheckpointState(const RowGroup &row_group, ColumnDa
- }
- 
- ColumnCheckpointState::~ColumnCheckpointState() {
-+	if (Exception::UncaughtException()) {
-+		// a failed checkpoint or optimistic write discards all output, so this drops every pending block
-+		partial_block_manager.ClearBlocks();
-+	}
- }
- 
- unique_ptr<BaseStatistics> ColumnCheckpointState::GetStatistics() {
-@@ -58,50 +63,52 @@ void ColumnCheckpointState::FlushSegmentInternal(unique_ptr<ColumnSegment> segme
- 		return;
- 	} // LCOV_EXCL_STOP
- 	auto byte_size = NumericCast<uint32_t>(segment_size);
--	segment->SetByteSize(byte_size);
-+
-+	// the result column owns the segment before a pending partial block can refer to it
-+	auto &result_segment = *segment;
-+	GetResultColumn().GetSegmentTree().AppendSegment(std::move(segment));
-+	result_segment.SetByteSize(byte_size);
- 
- 	// Merge the segment statistics into the global statistics.
--	global_stats->Merge(segment->GetStats());
-+	global_stats->Merge(result_segment.GetStats());
- 
- 	BlockPointer block_ptr;
- 
--	if (segment->GetStats().IsConstant()) {
-+	if (result_segment.GetStats().IsConstant()) {
- 		// Constant block.
--		segment->ConvertToPersistentConstant();
-+		result_segment.ConvertToPersistentConstant();
- 	} else if (segment_size != 0) {
- 		// Non-constant block with data that has to go to disk.
- 		auto &db = original_column.GetDatabase();
- 		auto &buffer_manager = BufferManager::GetBufferManager(db);
--		auto source = buffer_manager.Pin(segment->GetBlockHandle());
-+		auto source = buffer_manager.Pin(result_segment.GetBlockHandle());
- 
--		if (auto new_block_ptr = partial_block_manager.Write(context, *segment, std::move(source), byte_size)) {
-+		if (auto new_block_ptr = partial_block_manager.Write(context, result_segment, std::move(source), byte_size)) {
- 			block_ptr = *new_block_ptr;
- 		};
- 	} else {
- 		// Empty segment, which does not have to go to disk.
- 		// We still need to change its type to persistent, because we need to write its metadata.
--		segment->SetSegmentType(ColumnSegmentType::PERSISTENT);
--		segment->GetBlockHandle().reset();
-+		result_segment.SetSegmentType(ColumnSegmentType::PERSISTENT);
-+		result_segment.GetBlockHandle().reset();
- 	}
- 
- 	// construct the data pointer
--	DataPointer data_pointer(segment->GetStats().Copy());
-+	DataPointer data_pointer(result_segment.GetStats().Copy());
- 	data_pointer.block_pointer = block_ptr;
- 	data_pointer.row_start = 0;
- 	if (!data_pointers.empty()) {
- 		auto &last_pointer = data_pointers.back();
- 		data_pointer.row_start = last_pointer.row_start + last_pointer.tuple_count;
- 	}
- 	data_pointer.tuple_count = tuple_count;
--	auto &compression_function = segment->GetCompressionFunction();
-+	auto &compression_function = result_segment.GetCompressionFunction();
- 	data_pointer.compression_type = compression_function.type;
- 	data_pointer.byte_size = byte_size;
- 	if (compression_function.serialize_state) {
--		data_pointer.segment_state = compression_function.serialize_state(*segment);
-+		data_pointer.segment_state = compression_function.serialize_state(result_segment);
- 	}
- 
--	// append the segment to the new segment tree
--	GetResultColumn().GetSegmentTree().AppendSegment(std::move(segment));
- 	data_pointers.push_back(std::move(data_pointer));
- }
- 
-```
-
-**File**: `test/configs/encryption.json` (modified, +1/-0)
-```diff
-@@ -48,6 +48,7 @@
-     {
-       "reason": "Requires in-memory storage: persistent blocks can be evicted without a temporary directory.",
-       "paths": [
-+        "test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test",
-         "test/sql/storage/evict_unpinned_without_temp_directory.test",
-         "test/sql/transactions/test_commit_cleanup_oom.test",
-         "test/sql/transactions/test_commit_cleanup_oom_index_retry.test"
-```
-
-**File**: `test/configs/one_schema_per_test.json` (modified, +6/-0)
-```diff
-@@ -142,6 +142,12 @@
-         "test/optimizer/filter_pushdown/existing_scan_filters.test",
-         "test/sql/unnest/unnest_constant_reference_types.test"
-       ]
-+    },
-+    {
-+      "reason": "Requires in-memory storage: this config attaches a persistent database, whose blocks are evicted instead of running out of memory",
-+      "paths": [
-+        "test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test"
-+      ]
-     }
-   ]
- }
-```
-
-**File**: `test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+# name: test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test
-+# description: An in-memory checkpoint that runs out of memory reports the error instead of crashing
-+# group: [checkpoint]
-+
-+require skip_reload
-+
-+# a persistent database can evict blocks instead of running out of memory
-+require noforcestorage
-+
-+# parallel checkpoint tasks share one partial block manager
-+statement ok
-+SET threads = 16
-+
-+statement ok
-+SET temp_directory = ''
-+
-+# avoid automatic checkpoints while inserting (the test harness defaults checkpoint_wal_size to 0)
-+statement ok
-+SET checkpoint_threshold = '1TB'
-+
-+statement ok
-+SET memory_limit = '49MB'
-+
-+statement ok
-+CREATE TABLE t (id BIGINT, s VARCHAR)
-+
-+# 260k rows / 3 row groups: several checkpoint tasks run in parallel
-+loop i 0 13
-+
-+statement ok
-+INSERT INTO t SELECT range, md5(range::VARCHAR) || repeat('y', 100) FROM range(20000)
-+
-+endloop
-+
-+query I
-+SELECT count(*) FROM t
-+----
-+260000
-+
-+# under memory pressure either a block or a buffer allocation fails first
-+statement error
-+CHECKPOINT
-+----
-+<REGEX>:.*(could not allocate block of size 256|failed to allocate data).*
-```
-
----
-
-### Incident Patch 2: `084bb611` (2026-12-17)
-**Commit Message**: Report a failed allocation while writing JSON as out of memory (#30513)
-
-Report a failed allocation while writing JSON as out of memory, not as
-`Serialization Error: Failed to write JSON string: memory allocation
-failed`.
+Since about 10:54 UTC on 2026-12-16, every OSX Debug job has hung in its
+Build step until the 6-hour job limit. The runner image changed to macOS
+26.7.3 (25G342) with Xcode 26.1.1, and on that image every binary built
+with AppleClang's ASan deadlocks at startup. This change checks ASan and
+UBSan before the build. While ASan hangs, OSX Debug builds without ASan,
+with UBSan only, and logs a warning that names the image. ASan comes
+back on its own once the image no longer hangs.
 
 <details><summary>Details</summary>
 
-- Every exception message is built with `JSONWriter`
-(`Exception::ToJSON` → `StringUtil::ExceptionToJSONMap`). When the heap
-runs out, the `OutOfMemoryException` being constructed can fail to
-allocate its own JSON. `JSONWriter::ToString` then threw a
-`SerializationException`, which replaced the out-of-memory error.
-- `JSONWriter` and `JSONDocument::ToString` now throw `std::bad_alloc`
-when yyjson fails to allocate, as `JSONValue::ToString` and
-`JSONDocument::TryParse` already do. `ErrorData` reports
-`std::bad_alloc` as `Out of Memory Error: Allocation failure`.
-- yyjson's builders return null when an allocation fails and its add
-functions then do nothing, so a failed allocation could also silently
-drop keys from the message. The builders now check for null too.
-- Seen in `Linux Release (musl, arm64)` on #30396 and #30447:
-`tools/shell/tests/test_address_space_limit.py::test_address_space_limit[256-SELECT
-42]` exited with that 
+**Failure.** On PRs (#30447, #30442 and others), on the `main` and
+`v2.0-cyanoptera` dispatches, and in the 2026-12-17 nightly dispatch,
+OSX Debug's Build step runs until it is cancelled at 6 hours. Up to
+10:01 UTC on 2026-12-16 the same step took about 7 minutes. In the
+cancelled job 153403962203, ninja links `duckdb_platform_binary` and
+then never gets the output of running it. At cancellation the runner
+reports `Terminate orphan process: pid (4793) (duckdb_platform)`. OSX
+Release, Swift macOS and the iOS/tvOS simulator jobs pass on the same
+runner profile.
 
-**File**: `src/common/json_document.cpp` (modified, +34/-15)
+**Cause.** The first version of this PR ad
+
+**File**: `.github/workflows/OSX.yml` (modified, +58/-0)
 ```diff
-@@ -8,6 +8,15 @@ using namespace duckdb_yyjson; // NOLINT
+@@ -53,10 +53,68 @@ jobs:
  
- namespace duckdb {
+     - uses: ./.github/actions/cleanup_runner
  
-+//! yyjson reports a failed allocation as a null result
-+template <class T>
-+static T *CheckAllocation(T *result) {
-+	if (!result) {
-+		throw std::bad_alloc();
-+	}
-+	return result;
-+}
++    - name: Show macOS environment
++      run: |
++        sw_vers
++        xcodebuild -version
 +
- //===--------------------------------------------------------------------===//
- // Flag translation
- //===--------------------------------------------------------------------===//
-@@ -232,8 +241,12 @@ JSONValue JSONDocument::GetRoot() const {
++    # The build runs sanitized binaries. Some runner images deadlock the ASan runtime at startup:
++    # build without ASan there, and fail fast with a stack sample if UBSan hangs as well.
++    - name: Check sanitizer startup
++      timeout-minutes: 5
++      shell: bash
++      run: |
++        src="$RUNNER_TEMP/sanitizer_startup.cpp"
++        printf '#include <iostream>\nint main() { std::cout << "ok" << std::endl; }\n' > "$src"
++        # Returns 2 if the binary built with the given sanitizer flags does not exit within 60 seconds. A binary that
++        # does not build or exits with an error fails the step, so only a hang turns a sanitizer off.
++        starts() {
++          local name="$1"
++          shift
++          local bin="$RUNNER_TEMP/sanitizer_startup_$name"
++          if ! clang++ -g "$@" "$src" -o "$bin"; then
++            echo "::error::The $name startup check did not build"
++            exit 1
++          fi
++          "$bin" &
++          local pid=$!
++          for _ in $(seq 60); do
++            kill -0 "$pid" 2>/dev/null || break
++            sleep 1
++          done
++          if kill -0 "$pid" 2>/dev/null; then
++            sample "$pid" 5 -file "$bin.sample.txt" || true
++            cat "$bin.sample.txt" || true
++            kill -9 "$pid"
++            return 2
++          fi
++          if ! wait "$pid"; then
++            echo "::error::The $name startup check exited with an error"
++            exit 1
++          fi
++        }
++        rc=0
++        starts ubsan -fsanitize=undefined -fno-sanitize-recover=all || rc=$?
++        if [ "$rc" -ne 0 ]; then
++          echo "::error::A binary built with UBSan did not finish starting within 60 seconds"
++          exit 1
++        fi
++        rc=0
++        starts asan -fsanitize=address || rc=$?
++        if [ "$rc" -eq 2 ]; then
++          image="macOS $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
++          echo "::warning::ASan hangs at startup on runner image $image, building without ASan and skipping the library-loaded ADBC tests"
++          echo "EXTRA_CMAKE_VARIABLES=${EXTRA_CMAKE_VARIABLES:-} -DENABLE_SANITIZER=FALSE" >> "$GITHUB_ENV"
++          # without ASan the shell links its own core, so an ADBC driver loaded from libduckdb would be a second one
++          echo "SKIP_LIBRARY_LOADED_TESTS=1" >> "$GITHUB_ENV"
++        fi
++
+     - name: Build
++      timeout-minutes: 60
+       run: python3 scripts/ci/retry.py -- make
  
- string JSONDocument::ToString(JSONWriteFlags flags) const {
- 	size_t len;
--	auto json = yyjson_write(doc, TranslateWriteFlags(flags), &len);
-+	yyjson_write_err write_error;
-+	auto json = yyjson_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &write_error);
- 	if (!json) {
-+		if (write_error.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
-+			throw std::bad_alloc();
-+		}
- 		throw SerializationException("Failed to write JSON string");
- 	}
- 	string result(json, len);
-@@ -255,13 +268,13 @@ bool JSONMutableValue::IsValid() const {
- }
+     - name: Set DUCKDB_INSTALL_LIB for ADBC tests
++      if: env.SKIP_LIBRARY_LOADED_TESTS != '1'
+       shell: bash
+       run: echo "DUCKDB_INSTALL_LIB=$(find "$PWD" -name 'libduck*.dylib' | head -n 1)" >> "$GITHUB_ENV"
  
- void JSONMutableValue::Add(const string &key, JSONMutableValue value) {
--	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
-+	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
- 	yyjson_mut_obj_add(val, key_val, value.val);
- }
- 
- void JSONMutableValue::AddString(const string &key, const string &value) {
--	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
--	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
-+	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
-+	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
- 	yyjson_mut_obj_add(val, key_val, value_val);
- }
- 
-@@ -270,14 +283,14 @@ void JSONMutableValue::Append(JSONMutableValue value) {
- }
- 
- void JSONMutableValue::AppendString(const string &value) {
--	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
-+	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
- 	yyjson_mut_arr_append(val, value_val);
- }
- 
- //===--------------------------------------------------------------------===//
- // JSONWriter
- //===--------------------------------------------------------------------===//
--JSONWriter::JSONWriter() : doc(yyjson_mut_doc_new(nullptr)) {
-+JSONWriter::JSONWriter() : doc(CheckAllocation(yyjson_mut_doc_new(nullptr))) {
- }
- 
- JSONWriter::~JSONWriter() {
-@@ -296,39 +309,42 @@ JSONWriter &JSONWriter::operator=(JSONWriter &&other) noexcept {
- }
- 
- JSONMutableValue JSONWriter::CreateObject() {
--	return JSONMutableValue(doc, yyjson_mut_obj(doc));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_obj(doc)));
- }
- 
- JSONMutableValue JSONWriter::CreateArray() {
--	return JSONMutableValue(doc, yyjson_mut_arr(doc));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_arr(doc)));
- }
- 
- JSONMutableValue JSONWriter::CreateString(const string &value) {
--	return JSONMutableValue(doc, yyjson_mut_strncpy(doc, value.c_str(), value.size()));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size())));
- }
- 
- JSONMutableValue JSONWriter::CreateNull() {
--	return JSONMutableValue(doc, yyjson_mut_null(doc));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_null(doc)));
- }
- 
- JSONMutableValue JSONWriter::CreateBoolean(bool value) {
--	return JSONMutableValue(doc, yyjson_mut_bool(doc, value));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_bool(doc, value)));
- }
- 
- JSONMutableValue JSONWriter::CreateUnsignedInteger(uint64_t value) {
--	return JSONMutableValue(doc, yyjson_mut_uint(doc, value));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_uint(doc, value)));
- }
- 
- JSONMutableValue JSONWriter::CreateSignedInteger(int64_t value) {
--	return JSONMutableValue(doc, yyjson_mut_sint(doc, value));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_sint(doc, value)));
- }
- 
- JSONMutableValue JSONWriter::CreateDouble(double value) {
--	return JSONMutableValue(doc, yyjson_mut_real(doc, value));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_real(doc, value)));
- }
- 
- JSONMutableValue JSONWriter::CreateCopy(const JSONValue &value) {
--	return JSONMutableValue(doc, yyjson_val_mut_copy(doc, value.val));
-+	if (!value.val) {
-+		return JSONMutableValue(doc, nullptr);
-+	}
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_val_mut_copy(doc, value.val)));
- }
- 
- void JSONWriter::SetRoot(JSONMutableValue value) {
-@@ -340,6 +356,9 @@ string JSONWriter::ToString(JSONWriteFlags flags) const {
- 	size_t len;
- 	auto json = yyjson_mut_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &err);
- 	if (!json) {
-+		if (err.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
-+			throw std::bad_alloc();
-+		}
- 		throw SerializationException("Failed to write JSON string: %s", err.msg);
- 	}
- 	string result(json, len);
 ```
 
 ---
 
-### Incident Patch 3: `64d9a010` (2026-12-17)
-**Commit Message**: Report a failed allocation while writing JSON as out of memory
+### Incident Patch 2: `7a68f047` (2026-12-18)
+**Commit Message**: Build PEG parse results without copying token text (#30456)
 
-Every exception message is built with JSONWriter. When the heap was exhausted,
-a failed yyjson allocation there threw a SerializationException ("Failed to
-write JSON string: memory allocation failed"), which replaced the
-OutOfMemoryException being constructed. JSONWriter and JSONDocument now throw
-std::bad_alloc for a failed allocation, as JSONValue::ToString and
-JSONDocument::TryParse already do, so the error is reported as out of memory.
+Every keyword, number and operator the PEG matcher consumes got a parse
+result with its own copy of the token's text, identifiers were copied
+once more on the way into theirs, and every list result walked all of
+its children to find where it ends. The results now reference the token
+text, identifier text is moved, and a list looks at its last located
+child only, which takes 3.4% of the instructions off the parser
+benchmarks.
 
-**File**: `src/common/json_document.cpp` (modified, +34/-15)
+<details><summary>Details</summary>
+
+The changes are in `parse_result.hpp` and `identifier_matcher.hpp`. The
+matcher and the transformer are not touched.
+
+**Token text by reference.** `KeywordParseResult::keyword`,
+`NumberParseResult::number` and `OperatorParseResult::operator_token`
+are `const string &` to the text of the matched token instead of a
+`string` of their own. The tokens of a query outlive its parse results,
+so the reference stays valid for as long as a result can be read. The
+three types no longer own anything, so they are marked with
+`ParseResultNeedsDestructor<...> : std::false_type` and the parse result
+allocator does not register them for destruction.
+
+**No temporaries.** A construct
+
+**File**: `src/include/duckdb/parser/peg/matcher/identifier_matcher.hpp` (modified, +11/-5)
 ```diff
-@@ -8,6 +8,15 @@ using namespace duckdb_yyjson; // NOLINT
+@@ -29,9 +29,15 @@ class IdentifierMatcher : public AtomicMatcher {
  
- namespace duckdb {
+ 	//! Strip the surrounding delimiters of a quoted identifier and un-double any escaped delimiters
+ 	static void UnquoteIdentifier(string &text) {
+-		const string delimiter(1, text.front());
+-		text = text.substr(1, text.size() - 2);
+-		text = StringUtil::Replace(text, delimiter + delimiter, delimiter);
++		const char delimiter = text.front();
++		text.pop_back();
++		text.erase(0, 1);
++		// escaped delimiters are rare, so only then rewrite the text
++		if (text.find(delimiter) == string::npos) {
++			return;
++		}
++		const string doubled(2, delimiter);
++		text = StringUtil::Replace(text, doubled, string(1, delimiter));
+ 	}
  
-+//! yyjson reports a failed allocation as a null result
-+template <class T>
-+static T *CheckAllocation(T *result) {
-+	if (!result) {
-+		throw std::bad_alloc();
+ 	bool IsSingleQuoted(const string &text) const {
+@@ -87,7 +93,7 @@ class IdentifierMatcher : public AtomicMatcher {
+ 		} else {
+ 			state.FoldIdentifier(result_text);
+ 		}
+-		return state.AllocateParseResult<IdentifierParseResult>(result_text, start_offset, token_length);
++		return state.AllocateParseResult<IdentifierParseResult>(std::move(result_text), start_offset, token_length);
+ 	}
+ 
+ 	TokenType GetTokenType() const {
+@@ -232,7 +238,7 @@ class ReservedIdentifierMatcher : public IdentifierMatcher {
+ 		} else if (!is_path_literal) {
+ 			state.FoldIdentifier(result_text);
+ 		}
+-		return state.AllocateParseResult<IdentifierParseResult>(result_text, start_offset, token_length);
++		return state.AllocateParseResult<IdentifierParseResult>(std::move(result_text), start_offset, token_length);
+ 	}
+ 
+ 	void InitializeFirstSet(MatcherFirstSet &first_set, const GrammarLiteralTable &table) const override {
+```
+
+**File**: `src/include/duckdb/parser/peg/transformer/parse_result.hpp` (modified, +41/-15)
+```diff
+@@ -197,6 +197,20 @@ class ParseResult {
+ 		length = enclosing.length;
+ 		has_length = true;
+ 	}
++	//! Children are in source order, so the last located child ends the composite location
++	template <class CHILDREN>
++	void EncloseLastChild(const CHILDREN &children) {
++		if (!has_offset) {
++			return;
++		}
++		for (idx_t i = children.size(); i-- > 0;) {
++			auto &child = children[i].get();
++			if (child.GetLocation().IsValid()) {
++				EncloseChild(child);
++				return;
++			}
++		}
 +	}
-+	return result;
-+}
+ 
+ 	virtual void ToStringInternal(std::stringstream &ss, std::unordered_set<const ParseResult *> &visited,
+ 	                              const std::string &indent, bool is_last) const {
+@@ -269,13 +283,16 @@ struct EndOfInputParseResult : ParseResult {
+ 	}
+ };
+ 
++//! The matched token's text, which the tokens of the query keep alive for as long as any parse result exists
+ struct KeywordParseResult : ParseResult {
+ 	static constexpr ParseResultType TYPE = ParseResultType::KEYWORD;
+-	string keyword;
++	const string &keyword;
+ 
+-	explicit KeywordParseResult(string keyword_p, optional_idx offset, optional_idx length = optional_idx())
+-	    : ParseResult(TYPE, offset, length), keyword(std::move(keyword_p)) {
++	explicit KeywordParseResult(const string &keyword_p, optional_idx offset, optional_idx length = optional_idx())
++	    : ParseResult(TYPE, offset, length), keyword(keyword_p) {
+ 	}
++	//! The result only references the text, so a temporary cannot be passed
++	KeywordParseResult(const string &&keyword_p, optional_idx offset, optional_idx length = optional_idx()) = delete;
+ 
+ 	void ToStringInternal(std::stringstream &ss, std::unordered_set<const ParseResult *> &visited,
+ 	                      const std::string &indent, bool is_last) const override {
+@@ -294,9 +311,7 @@ struct ListParseResult : ParseResult {
+ 		if (named_matcher) {
+ 			SetNameFrom(*named_matcher);
+ 		}
+-		for (auto &child : children) {
+-			EncloseChild(child.get());
+-		}
++		EncloseLastChild(children);
+ 	}
+ 
+ 	unsafe_array_ptr<reference<ParseResult>> GetChildren() const {
+@@ -346,9 +361,7 @@ struct RepeatParseResult : ParseResult {
+ 
+ 	explicit RepeatParseResult(unsafe_array_ptr<reference<ParseResult>> results_p, optional_idx offset)
+ 	    : ParseResult(TYPE, offset), children(results_p) {
+-		for (auto &child : children) {
+-			EncloseChild(child.get());
+-		}
++		EncloseLastChild(children);
+ 	}
+ 
+ 	unsafe_array_ptr<reference<ParseResult>> GetChildren() const {
+@@ -477,15 +490,20 @@ template <>
+ struct ParseResultNeedsDestructor<OptionalParseResult> : std::false_type {};
+ template <>
+ struct ParseResultNeedsDestructor<ChoiceParseResult> : std::false_type {};
++template <>
++struct ParseResultNeedsDestructor<KeywordParseResult> : std::false_type {};
+ 
+ class NumberParseResult : public ParseResult {
+ public:
+ 	static constexpr ParseResultType TYPE = ParseResultType::NUMBER;
+ 
+-	explicit NumberParseResult(string number_p, optional_idx offset, optional_idx length = optional_idx())
+-	    : ParseResult(TYPE, offset, length), number(std::move(number_p)) {
++	//! References the token text, see KeywordParseResult
++	explicit NumberParseResult(const string &number_p, optional_idx offset, optional_idx length = optional_idx())
++	    : ParseResult(TYPE, offset, length), number(number_p) {
+ 	}
+-	string number;
++	//! The result only references the text, so a temporary cannot be passed
++	NumberParseResult(const string &&number_p, optional_idx offset, optional_idx length = optional_idx()) = delete;
++	const string &number;
+ 
+ 	void ToStringInternal(std::stringstream &ss, std::unordered_set<const ParseResult *> &visited,
+ 	                      const std::string &indent, bool is_last) const override {
+@@ -622,10 +640,13 @@ class OperatorParseResult : public ParseResult {
+ public:
+ 	static constexpr ParseResultType TYPE = ParseResultType::OPERATOR;
+ 
+-	explicit OperatorParseResult(string operator_p, optional_idx offset, optional_idx length = optional_idx())
+-	    : ParseResult(TYPE, offset, length), operator_token(std::move(operator_p)) {
++	//! References the token text, see KeywordParseResult
++	explicit OperatorParseResult(const string &operator_p, optional_idx offset, optional_idx length = optional_idx())
++	    : ParseResult(TYPE, offset, length), operator_token(operator_p) {
+ 	}
+-	string operator_token;
++	//! The result only references the text, so a temporary cannot be passed
++	OperatorParseResult(const string &&operator_p, optional_idx offset, optional_idx length = optional_idx()) = delete;
++	const string &operator_token;
+ 
+ 	void ToStringInternal(std::stringstream &ss, std::unordered_set<const ParseResult *> &visited,
+ 	                      const std::string &indent, bool is_last) const override {
+@@ -634,4 +655,9 @@ class OperatorParseResult : public ParseResult {
+ 	}
+ };
+ 
++template <>
++struct ParseResultNeedsDestructor<NumberParseResult> : std::false_type {};
++template <>
++struct ParseResultNeedsDestructor<OperatorParseResult> : std::false_type {};
 +
- //===--------------------------------------------------------------------===//
- // Flag translation
- //===--------------------------------------------------------------------===//
-@@ -232,8 +241,12 @@ JSONValue JSONDocument::GetRoot() const {
+ } // namespace duckdb
+```
+
+**File**: `test/api/test_grammar_extension.cpp` (modified, +2/-1)
+```diff
+@@ -5989,7 +5989,8 @@ TEST_CASE("Generated list finalization validates its tree before consuming child
+ 			return *results.Make<ListParseResult>(children(input), nullptr, optional_idx());
+ 		};
+ 		IdentifierParseResult first("alpha", optional_idx()), second("beta", optional_idx());
+-		KeywordParseResult punctuation(",", optional_idx());
++		const string comma = ",";
++		KeywordParseResult punctuation(comma, optional_idx());
+ 		OptionalParseResult absent;
+ 		auto &pair = shape == 3 ? list({punctuation}) : list({punctuation, second});
+ 		auto repeated_child = shape == 2 ? reference<ParseResult>(second) : reference<ParseResult>(pair);
+```
+
+**File**: `test/sql/json/peg_memory_limit.test` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ SET VARIABLE oversized_statement = 'SELECT [' || repeat('1,', 400000) || '1]';
+ statement ok
+ SET VARIABLE oversized_type = (
+     SELECT '"STRUCT(' || string_agg('c' || i || ' INTEGER', ',') || ')"'
+-    FROM range(10000) t(i)
++    FROM range(40000) t(i)
+ );
  
- string JSONDocument::ToString(JSONWriteFlags flags) const {
- 	size_t len;
--	auto json = yyjson_write(doc, TranslateWriteFlags(flags), &len);
-+	yyjson_write_err write_error;
-+	auto json = yyjson_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &write_error);
- 	if (!json) {
-+		if (write_error.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
-+			throw std::bad_alloc();
-+		}
- 		throw SerializationException("Failed to write JSON string");
- 	}
- 	string result(json, len);
-@@ -255,13 +268,13 @@ bool JSONMutableValue::IsValid() const {
- }
+ statement ok
+```
+
+---
+
+### Incident Patch 3: `b2346894` (2026-12-17)
+**Commit Message**: Skip the library-loaded ADBC tests when OSX Debug builds without ASan
+
+Without ASan the shell links the static core, so the ADBC tests that load
+libduckdb.dylib as their driver run two copies of the core in one process.
+On macOS an exception thrown in one copy is not caught by its type in the
+other, and the errors come back as invalid/internal. Leave DUCKDB_INSTALL_LIB
+unset in that case, as the nightly macOS jobs already do; Linux still runs
+these tests.
+
+**File**: `.github/workflows/OSX.yml` (modified, +3/-0)
+```diff
+@@ -105,13 +105,16 @@ jobs:
+           image="macOS $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
+           echo "::warning::ASan hangs at startup on runner image $image, building without ASan"
+           echo "EXTRA_CMAKE_VARIABLES=${EXTRA_CMAKE_VARIABLES:-} -DENABLE_SANITIZER=FALSE" >> "$GITHUB_ENV"
++          # without ASan the shell links its own core, so an ADBC driver loaded from libduckdb would be a second one
++          echo "SKIP_LIBRARY_LOADED_TESTS=1" >> "$GITHUB_ENV"
+         fi
  
- void JSONMutableValue::Add(const string &key, JSONMutableValue value) {
--	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
-+	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
- 	yyjson_mut_obj_add(val, key_val, value.val);
- }
+     - name: Build
+       timeout-minutes: 60
+       run: python3 scripts/ci/retry.py -- make
  
- void JSONMutableValue::AddString(const string &key, const string &value) {
--	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
--	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
-+	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
-+	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
- 	yyjson_mut_obj_add(val, key_val, value_val);
- }
+     - name: Set DUCKDB_INSTALL_LIB for ADBC tests
++      if: env.SKIP_LIBRARY_LOADED_TESTS != '1'
+       shell: bash
+       run: echo "DUCKDB_INSTALL_LIB=$(find "$PWD" -name 'libduck*.dylib' | head -n 1)" >> "$GITHUB_ENV"
  
-@@ -270,14 +283,14 @@ void JSONMutableValue::Append(JSONMutableValue value) {
- }
- 
- void JSONMutableValue::AppendString(const string &value) {
--	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
-+	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
- 	yyjson_mut_arr_append(val, value_val);
- }
- 
- //===--------------------------------------------------------------------===//
- // JSONWriter
- //===--------------------------------------------------------------------===//
--JSONWriter::JSONWriter() : doc(yyjson_mut_doc_new(nullptr)) {
-+JSONWriter::JSONWriter() : doc(CheckAllocation(yyjson_mut_doc_new(nullptr))) {
- }
- 
- JSONWriter::~JSONWriter() {
-@@ -296,39 +309,42 @@ JSONWriter &JSONWriter::operator=(JSONWriter &&other) noexcept {
- }
- 
- JSONMutableValue JSONWriter::CreateObject() {
--	return JSONMutableValue(doc, yyjson_mut_obj(doc));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_obj(doc)));
- }
- 
- JSONMutableValue JSONWriter::CreateArray() {
--	return JSONMutableValue(doc, yyjson_mut_arr(doc));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_arr(doc)));
- }
- 
- JSONMutableValue JSONWriter::CreateString(const string &value) {
--	return JSONMutableValue(doc, yyjson_mut_strncpy(doc, value.c_str(), value.size()));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size())));
- }
- 
- JSONMutableValue JSONWriter::CreateNull() {
--	return JSONMutableValue(doc, yyjson_mut_null(doc));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_null(doc)));
- }
- 
- JSONMutableValue JSONWriter::CreateBoolean(bool value) {
--	return JSONMutableValue(doc, yyjson_mut_bool(doc, value));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_bool(doc, value)));
- }
- 
- JSONMutableValue JSONWriter::CreateUnsignedInteger(uint64_t value) {
--	return JSONMutableValue(doc, yyjson_mut_uint(doc, value));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_uint(doc, value)));
- }
- 
- JSONMutableValue JSONWriter::CreateSignedInteger(int64_t value) {
--	return JSONMutableValue(doc, yyjson_mut_sint(doc, value));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_sint(doc, value)));
- }
- 
- JSONMutableValue JSONWriter::CreateDouble(double value) {
--	return JSONMutableValue(doc, yyjson_mut_real(doc, value));
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_real(doc, value)));
- }
- 
- JSONMutableValue JSONWriter::CreateCopy(const JSONValue &value) {
--	return JSONMutableValue(doc, yyjson_val_mut_copy(doc, value.val));
-+	if (!value.val) {
-+		return JSONMutableValue(doc, nullptr);
-+	}
-+	return JSONMutableValue(doc, CheckAllocation(yyjson_val_mut_copy(doc, value.val)));
- }
- 
- void JSONWriter::SetRoot(JSONMutableValue value) {
-@@ -340,6 +356,9 @@ string JSONWriter::ToString(JSONWriteFlags flags) const {
- 	size_t len;
- 	auto json = yyjson_mut_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &err);
- 	if (!json) {
-+		if (err.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
-+			throw std::bad_alloc();
-+		}
- 		throw SerializationException("Failed to write JSON string: %s", err.msg);
- 	}
- 	string result(json, len);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #30555** (closed): [Created by mistake, sorry] (@DNikolaevAtRocket)
+- **PR #30549** (closed): [probe, do not merge] MinGW DuckLake checksum failures: revert #29393 (@Robinho-MR)
 - **PR #30513** (2026-12-17): Report a failed allocation while writing JSON as out of memory (@Robinho-MR)
+- **PR #30512** (2026-12-17): Bench Parser: alternate base and PR binaries every run (@Robinho-MR)
 - **PR #30504** (closed): C API v2: logical_type_get_alias (@carlopi)
 - **PR #30502** (2026-12-17): Batch filter loops and select bitpacking kernels at compile time (@lnkuiper)
-- **PR #30497** (closed): Shell: remove shell_history(), .history reads the line editor directly (@carlopi)
-- **PR #30494** (2026-12-17): Hand out the alternative of a choice rule that only forwards it (@JelteF)
-- **PR #30492** (2026-12-17): Optimize storage lock (@dentiny)
 
 ---
 
@@ -2524,21 +2353,50 @@ JSONDocument::TryParse already do, so the error is reported as out of memory.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use-after-free when a checkpoint task fails while packing partial blocks
+## X. OSX Debug: fail fast when a sanitized binary hangs at startup
 
 **RULE**:
-When implementing operations in `src/include/duckdb/storage/partial_block_manager.hpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/OSX.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c56b6edb`: use-after-free when a checkpoint task fails while packing partial blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d368b4c`: OSX Debug: fail fast when a sanitized binary hangs at startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/include/duckdb/storage/partial_block_manager.hpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/OSX.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	//! May run concurrently with Write, but not with FlushPartialBlocks or Merge.
+    - name: Show macOS environment
+      run: |
+        sw_vers
+        xcodebuild -version
+
+    # The build runs sanitized binaries. Some runner images deadlock the ASan runtime at startup:
+    # build without ASan there, and fail fast with a stack sample if UBSan hangs as well.
+    - name: Check sanitizer startup
+      timeout-minutes: 5
+      shell: bash
+      run: |
+        src="$RUNNER_TEMP/sanitizer_startup.cpp"
+        printf '#include <iostream>\nint main() { std::cout << "ok" << std::endl; }\n' > "$src"
+        # Returns 2 if the binary built with the given sanitizer flags does not exit within 60 seconds. A binary that
+        # does not build or exits with an error fails the step, so only a hang turns a sanitizer off.
+        starts() {
+          local name="$1"
+          shift
+          local bin="$RUNNER_TEMP/sanitizer_startup_$name"
+          if ! clang++ -g "$@" "$src" -o "$bin"; then
+            echo "::error::The $name startup check did not build"
+            exit 1
+          fi
+          "$bin" &
+          local pid=$!
+          for _ in $(seq 60); do
+            kill -0 "$pid" 2>/dev/null || break
+            sleep 1
+          done
+          if kill -0 "$pid" 2>/d
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2548,7 +2406,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c56b6edb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d368b4c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

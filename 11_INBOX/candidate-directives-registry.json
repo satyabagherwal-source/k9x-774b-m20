@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T05:15:23.455Z",
+  "last_updated": "2026-12-19T05:29:41.034Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166682,6 +166682,57 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-80D4E2-email-mirror-fix-the-text-of-attached-em.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-9JAD",
+      "directive_title": "lint/css): check SCSS parent selector suffixes in noUnusedClasses",
+      "source_repo": "biomejs-biome-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9JAD-lint-css-check-scss-parent-selector-suffixes-in-nounusedclasses.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-9LT5",
+      "directive_title": "Empirical Invariant Guard in invite.go",
+      "source_repo": "gravitl-netmaker-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9LT5-empirical-invariant-guard-in-invite-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-9DGV",
+      "directive_title": "OSX Debug: fail fast when a sanitized binary hangs at startup",
+      "source_repo": "duckdb/duckdb",
+      "source_commit": "7a68f047",
+      "staged_file": "11_INBOX/candidate-directives/CD-9DGV-osx-debug-fail-fast-when-a-sanitized-binary-hangs-at-startup.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-A6DA41",
+      "directive_title": "lint/css): check SCSS parent selector suffixes in noUnusedClasses",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "biomejs-biome",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A6DA41-lint-css-check-scss-parent-selector-suff.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-C2AD6A",
+      "directive_title": "Empirical Invariant Guard in invite.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gravitl-netmaker",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C2AD6A-empirical-invariant-guard-in-invite-go.md",
       "staged_date": "2026-12-19"
     }
   ]

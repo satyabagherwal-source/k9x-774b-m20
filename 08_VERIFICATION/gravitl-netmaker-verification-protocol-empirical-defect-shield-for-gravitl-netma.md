@@ -4,22 +4,22 @@
 {
   "source_repository": "gravitl/netmaker",
   "source_url": "https://github.com/gravitl/netmaker",
-  "source_version": "4d63d9a6",
+  "source_version": "667936cc",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-17T17:40:45.833Z",
+  "timestamp": "2026-12-19T05:29:27.265Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gravitl-netmaker",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `4d63d9a6`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-17T17:40:45.833Z`  
+> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `667936cc`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-19T05:29:27.265Z`  
 > **Learning ID**: `learn-github-gravitl-netmaker`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gravitl/netmaker` (Commit: `4d63d9a6`)
+- **Target Repository**: `gravitl/netmaker` (Commit: `667936cc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T17:40:43.077Z  
+> **Harvest Timestamp**: 2026-12-19T05:29:24.595Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11914 stars
+- **Stars / Engagement**: 11915 stars
 
 ---
 
@@ -1020,164 +1020,257 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d63d9a6` (2026-12-17)
-**Commit Message**: Bug fixes (#4263)
+### Incident Patch 1: `6db6ab56` (2026-12-18)
+**Commit Message**: Merge pull request #4306 from gravitl/fixes-v1-8-0-invite
 
-* fix(go): guard against unwanted updates;
+Update email content
 
-* fix(go): reset req.Body before retrying request;
-
-* fix(go): remove iot check during encrypt/decrypt;
-
-* fix(go): unset private key if caller is not network admin;
-
-* fix(go): remove org groups check;
-
-**File**: `cli/functions/http_client.go` (modified, +8/-0)
+**File**: `pro/email/invite.go` (modified, +9/-8)
 ```diff
-@@ -181,6 +181,14 @@ func request[T any](method, route string, payload any) *T {
- 		}
- 		// refresh JWT token
- 		if res.StatusCode == http.StatusUnauthorized && attempt < maxRetries && ctx.MasterKey == "" {
-+			res.Body.Close()
-+			if req.GetBody != nil {
-+				newBody, bodyErr := req.GetBody()
-+				if bodyErr != nil {
-+					log.Fatalf("Client could not rewind request body: %s", bodyErr)
-+				}
-+				req.Body = newBody
-+			}
- 			req.Header.Set("Authorization", "Bearer "+getAuthToken(ctx, true))
- 			continue
- 		}
-```
-
-**File**: `controllers/ext_client.go` (modified, +14/-0)
-```diff
-@@ -332,6 +332,20 @@ func getExtClient(w http.ResponseWriter, r *http.Request) {
- 	logic.SetDNSOnWgConfig(&gwNode, &client)
- 	client.AllowedIPs = logic.GetExtclientAllowedIPs(r.Context(), client)
+@@ -23,7 +23,7 @@ func (UserInvitedMail) GetSubject(info Notification) string {
+ // GetBody - gets the body of the email
+ func (invite UserInvitedMail) GetBody(info Notification) string {
+ 	downloadLink := "https://www.netmaker.io/download"
+-	supportEmail := "support@netmaker.io"
++	supportEmail := "help@netmaker.io"
  
-+	caller := r.Header.Get("user")
-+	if r.Header.Get("ismaster") != "yes" && client.OwnerID != caller {
-+		callerUser := &schema.User{Username: caller}
-+		err = callerUser.GetWithMembership(r.Context())
-+		if err != nil {
-+			logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
-+			return
-+		}
-+
-+		if !logic.IsNetworkAdmin(r.Context(), callerUser, network) {
-+			client.PrivateKey = ""
-+		}
-+	}
-+
- 	w.WriteHeader(http.StatusOK)
- 	json.NewEncoder(w).Encode(client)
- }
-```
-
-**File**: `controllers/user.go` (modified, +12/-22)
-```diff
-@@ -1826,9 +1826,15 @@ func updateUser(w http.ResponseWriter, r *http.Request) {
- 		selfUpdate = true
+ 	dashboardURL := fmt.Sprintf("https://dashboard.%s", servercfg.GetNmBaseDomain())
+ 	if servercfg.DeployedByOperator() {
+@@ -44,17 +44,18 @@ func (invite UserInvitedMail) GetBody(info Notification) string {
+ 			WithHtml(fmt.Sprintf("<li>Access the <a href=\"%s\">Netmaker Dashboard</a> - use it to manage your network settings and view network status.</li>", dashboardURL))
  	}
  
--	if !ismaster && !selfUpdate {
--		switch scope.Level(r.Context()) {
--		case scope.OrgScope:
-+	if !ismaster && selfUpdate && user.PlatformRoleID != userchange.PlatformRoleID {
-+		slog.Error("user cannot change his own role", "caller", caller.Username, "attempted to update user role", username)
-+		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("user not allowed to self assign role"), "forbidden"))
+-	connectionID := servercfg.GetNetmakerTenantID()
++	content = content.WithHtml("</ol>")
++
+ 	if !servercfg.DeployedByOperator() {
+-		connectionID = fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
++		connectionID := fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
++		content = content.
++			WithParagraph("Important Information:").
++			WithHtml("<ul>").
++			WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection URL: %s.</li>", connectionID)).
++			WithHtml("</ul>")
+ 	}
+ 
+ 	return content.
+-		WithHtml("</ol>").
+-		WithParagraph("Important Information:").
+-		WithHtml("<ul>").
+-		WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection ID: %s.</li>", connectionID)).
+-		WithHtml("</ul>").
+ 		WithParagraph(fmt.Sprintf("If you have any questions or need assistance, please contact our support team at <a href=\"mailto:%s\">%s</a>.", supportEmail, supportEmail)).
+ 		WithParagraph("Best Regards,").
+ 		WithParagraph("The Netmaker Team").
+```
+
+---
+
+### Incident Patch 2: `543b0f1c` (2026-12-18)
+**Commit Message**: Merge pull request #4305 from gravitl/fix-v1-8-0-register
+
+Fix v1.8.0 Register
+
+**File**: `controllers/device.go` (modified, +2/-0)
+```diff
+@@ -77,6 +77,8 @@ func registerDevice(w http.ResponseWriter, r *http.Request) {
+ 	if err != nil {
+ 		errType := logic.Internal
+ 		switch {
++		case strings.HasPrefix(err.Error(), "error verifying host's identity"):
++			errType = logic.UnAuthorized
+ 		case err.Error() == "host does not belong to user",
+ 			err.Error() == "host already registered to another user",
+ 			err.Error() == "host already registered to another tenant":
+```
+
+**File**: `controllers/enrollmentkeys.go` (modified, +9/-2)
+```diff
+@@ -484,11 +484,11 @@ func updateEnrollmentKey(w http.ResponseWriter, r *http.Request) {
+ // @Failure     500 {object} models.ErrorResponse
+ func handleHostRegister(w http.ResponseWriter, r *http.Request) {
+ 	token := mux.Vars(r)["token"]
+-	logger.Log(0, "received registration attempt with token", token)
++	logger.Log(0, "received registration attempt")
+ 
+ 	enrollmentKey, err := logic.DeTokenize(r.Context(), token)
+ 	if err != nil {
+-		logger.Log(0, "invalid enrollment key used", token, err.Error())
++		logger.Log(0, "invalid enrollment key used", err.Error())
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
+ 		return
+ 	}
+@@ -530,6 +530,13 @@ func handleHostRegister(w http.ResponseWriter, r *http.Request) {
+ 		return
+ 	}
+ 
++	if newHost.HostPass == "" {
++		err = errors.New("host pass is required")
++		logger.Log(0, "error registering host:", err.Error())
++		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
 +		return
 +	}
 +
-+	switch scope.Level(r.Context()) {
-+	case scope.OrgScope:
-+		if !ismaster && !selfUpdate {
- 			if caller.PlatformRoleID == schema.OrgAdmin && user.PlatformRoleID == schema.OrgOwner {
- 				slog.Error("non-org-owner user", "caller", caller.Username, "attempted to update org-owner user", username)
- 				logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("cannot update org-owner user"), "forbidden"))
-@@ -1858,7 +1864,9 @@ func updateUser(w http.ResponseWriter, r *http.Request) {
- 				logic.ReturnErrorResponse(w, r, logic.FormatError(err, "forbidden"))
- 				return
- 			}
--		case scope.TenantScope:
-+		}
-+	case scope.TenantScope:
-+		if !ismaster && !selfUpdate {
- 			if caller.PlatformRoleID == schema.AdminRole && user.PlatformRoleID == schema.SuperAdminRole {
- 				slog.Error("non-superadmin user", "caller", caller.Username, "attempted to update superadmin user", username)
- 				logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("cannot update superadmin user"), "forbidden"))
-@@ -1888,18 +1896,8 @@ func updateUser(w http.ResponseWriter, r *http.Request) {
- 				logic.ReturnErrorResponse(w, r, logic.FormatError(err, "forbidden"))
- 				return
- 			}
--		default:
--			break
- 		}
--	}
- 
--	if !ismaster && selfUpdate && user.PlatformRoleID != userchange.PlatformRoleID {
--		slog.Error("user cannot change his own role", "caller", caller.Username, "attempted to update user role", username)
--		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("user not allowed to self assign role"), "forbidden"))
--		return
--	}
--
--	if scope.Level(r.Context()) == scope.TenantScope {
- 		if !ismaster && selfUpdate {
- 			if logic.IsMFAEnforced(r.Context()) && user.IsMFAEnabled && !userchange.IsMFAEnabled {
- 				err = errors.New("mfa is enforced, user cannot unset their own mfa")
-@@ -1934,14 +1932,6 @@ func updateUser(w http.ResponseWriter, r *http.Request) {
- 		}
- 	}
- 
--	if scope.Level(r.Context()) == scope.OrgScope {
--		if !ismaster && selfUpdate && user.PlatformRoleID != userchange.PlatformRoleID {
--			slog.Error("user cannot change his own role", "caller", caller.Username, "attempted to update user role", username)
--			logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("user not allowed to self assign role"), "forbidden"))
--			return
--		}
--	}
--
- 	if logic.IsOauthUser(r.Context(), user) == nil && userchange.Password != "" {
- 		err := fmt.Errorf("cannot update password for an oauth user %s", username)
- 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "forbidden"))
+ 	if ok := logic.TryToUseEnrollmentKey(r.Context(), enrollmentKey); !ok {
+ 		logger.Log(0, "host", newHost.ID.String(), newHost.Name, "failed registration")
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(fmt.Errorf("invalid enrollment key"), "badrequest"))
 ```
 
-**File**: `mq/util.go` (modified, +0/-8)
+**File**: `logic/device.go` (modified, +11/-3)
 ```diff
-@@ -24,10 +24,6 @@ import (
+@@ -12,6 +12,7 @@ import (
+ 	"github.com/gravitl/netmaker/models"
+ 	"github.com/gravitl/netmaker/schema"
+ 	"github.com/gravitl/netmaker/scope"
++	"golang.org/x/crypto/bcrypt"
+ 	"golang.org/x/exp/slog"
+ 	"gorm.io/gorm"
  )
- 
- func decryptMsgWithHost(host *schema.Host, msg []byte) ([]byte, error) {
--	if host.OS == models.OS_Types.IoT { // just pass along IoT messages
--		return msg, nil
+@@ -195,9 +196,6 @@ func VerifyDeviceHostAccess(ctx context.Context, username, hostIDStr string) (*s
+ 		}
+ 		return nil, err
+ 	}
+-	if host.OwnerUsername == "" {
+-		EnsureHostOwner(host, username)
 -	}
--
- 	trafficKey, trafficErr := logic.RetrievePrivateTrafficKey() // get server private key
- 	if trafficErr != nil {
- 		return nil, trafficErr
-@@ -137,10 +133,6 @@ func encryptAESGCM(key, plaintext []byte) ([]byte, error) {
+ 	if host.OwnerUsername != username {
+ 		return nil, errors.New("host does not belong to user")
+ 	}
+@@ -536,6 +534,10 @@ func RegisterDevice(ctx context.Context, user *schema.User, newHost *schema.Host
+ 		return empty, err
+ 	}
+ 
++	if newHost.HostPass == "" {
++		return empty, errors.New("host pass is required")
++	}
++
+ 	var host *schema.Host
+ 	if !HostExists(newHost) {
+ 		newHost.PersistentKeepalive = models.DefaultPersistentKeepAlive
+@@ -553,6 +555,12 @@ func RegisterDevice(ctx context.Context, user *schema.User, newHost *schema.Host
+ 		if err := existing.Get(ctx); err != nil {
+ 			return empty, err
+ 		}
++
++		err = bcrypt.CompareHashAndPassword([]byte(existing.HostPass), []byte(newHost.HostPass))
++		if err != nil {
++			return empty, fmt.Errorf("error verifying host's identity: %w", err)
++		}
++
+ 		if existing.TenantID != "" && existing.TenantID != tenantID {
+ 			// Same Desktop machine moving to another MSP tenant (and often another
+ 			// user). Previous leave may have failed (new user cannot DELETE the
+```
+
+**File**: `logic/device_test.go` (modified, +18/-7)
+```diff
+@@ -104,14 +104,18 @@ func TestVerifyDeviceHostAccess(t *testing.T) {
+ 		assert.Contains(t, err.Error(), "does not belong")
+ 	})
+ 
+-	t.Run("claim unowned host", func(t *testing.T) {
++	t.Run("unowned host denied", func(t *testing.T) {
+ 		unowned := &schema.Host{ID: uuid.New(), Name: "unowned-host"}
+ 		require.NoError(t, unowned.Create(ctx))
+ 		t.Cleanup(func() { _ = unowned.Delete(ctx) })
+ 
+-		got, err := VerifyDeviceHostAccess(ctx, owner, unowned.ID.String())
+-		require.NoError(t, err)
+-		assert.Equal(t, owner, got.OwnerUsername)
++		_, err := VerifyDeviceHostAccess(ctx, owner, unowned.ID.String())
++		require.Error(t, err)
++		assert.Contains(t, err.Error(), "does not belong")
++
++		reloaded := &schema.Host{ID: unowned.ID}
++		require.NoError(t, reloaded.Get(ctx))
++		assert.Empty(t, reloaded.OwnerUsername)
+ 	})
+ 
+ 	t.Run("invalid host id", func(t *testing.T) {
+@@ -120,7 +124,6 @@ func TestVerifyDeviceHostAccess(t *testing.T) {
+ 	})
  }
  
- func encryptMsg(host *schema.Host, msg []byte) ([]byte, error) {
--	if host.OS == models.OS_Types.IoT {
--		return msg, nil
--	}
 -
- 	// fetch server public key to be certain hasn't changed in transit
- 	trafficKey, trafficErr := logic.RetrievePrivateTrafficKey()
- 	if trafficErr != nil {
+ func TestResolveUserOwnedHostForAPI(t *testing.T) {
+ 	ctx := scopedTestContext(t)
+ 	owner := "api-owner-" + uuid.NewString()[:8]
+@@ -178,12 +181,20 @@ func TestRegisterDevice(t *testing.T) {
+ 	require.NoError(t, otherUser.Create(ctx))
+ 	t.Cleanup(func() { _ = otherUser.Delete(ctx) })
+ 
+-	dup := &schema.Host{ID: hostID, Name: "device-reg-host", OS: "linux", Version: "dev", TrafficKeyPublic: []byte{1, 2, 3}}
++	wrongPass := &schema.Host{ID: hostID, Name: "device-reg-host", OS: "linux", Version: "dev", HostPass: "wrong-pass", TrafficKeyPublic: []byte{1, 2, 3}}
++	_, err = RegisterDevice(ctx, otherUser, wrongPass)
++	require.Error(t, err)
++	assert.Contains(t, err.Error(), "error verifying host's identity")
++	got, err := VerifyDeviceHostAccess(ctx, owner, hostID.String())
++	require.NoError(t, err)
++	assert.Equal(t, owner, got.OwnerUsername)
++
++	dup := &schema.Host{ID: hostID, Name: "device-reg-host", OS: "linux", Version: "dev", HostPass: "test-host-pass", TrafficKeyPublic: []byte{1, 2, 3}}
+ 	resp, err = RegisterDevice(ctx, otherUser, dup)
+ 	require.NoError(t, err)
+ 	assert.Equal(t, other, resp.RequestedHost.OwnerUsername)
+ 
+-	got, err := VerifyDeviceHostAccess(ctx, other, hostID.String())
++	got, err = VerifyDeviceHostAccess(ctx, other, hostID.String())
+ 	require.NoError(t, err)
+ 	assert.Equal(t, other, got.OwnerUsername)
+ 
+```
+
+---
+
+### Incident Patch 3: `0a6d101a` (2026-12-18)
+**Commit Message**: fix(go): update email content;
+
+**File**: `pro/email/invite.go` (modified, +9/-8)
+```diff
+@@ -23,7 +23,7 @@ func (UserInvitedMail) GetSubject(info Notification) string {
+ // GetBody - gets the body of the email
+ func (invite UserInvitedMail) GetBody(info Notification) string {
+ 	downloadLink := "https://www.netmaker.io/download"
+-	supportEmail := "support@netmaker.io"
++	supportEmail := "help@netmaker.io"
+ 
+ 	dashboardURL := fmt.Sprintf("https://dashboard.%s", servercfg.GetNmBaseDomain())
+ 	if servercfg.DeployedByOperator() {
+@@ -44,17 +44,18 @@ func (invite UserInvitedMail) GetBody(info Notification) string {
+ 			WithHtml(fmt.Sprintf("<li>Access the <a href=\"%s\">Netmaker Dashboard</a> - use it to manage your network settings and view network status.</li>", dashboardURL))
+ 	}
+ 
+-	connectionID := servercfg.GetNetmakerTenantID()
++	content = content.WithHtml("</ol>")
++
+ 	if !servercfg.DeployedByOperator() {
+-		connectionID = fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
++		connectionID := fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
++		content = content.
++			WithParagraph("Important Information:").
++			WithHtml("<ul>").
++			WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection URL: %s.</li>", connectionID)).
++			WithHtml("</ul>")
+ 	}
+ 
+ 	return content.
+-		WithHtml("</ol>").
+-		WithParagraph("Important Information:").
+-		WithHtml("<ul>").
+-		WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection ID: %s.</li>", connectionID)).
+-		WithHtml("</ul>").
+ 		WithParagraph(fmt.Sprintf("If you have any questions or need assistance, please contact our support team at <a href=\"mailto:%s\">%s</a>.", supportEmail, supportEmail)).
+ 		WithParagraph("Best Regards,").
+ 		WithParagraph("The Netmaker Team").
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4312** (2026-12-19): Master (@abhishek9686)
+- **PR #4307** (2026-12-19): Release v1.8.0 (@abhishek9686)
+- **PR #4306** (2026-12-18): Update email content (@VishalDalwadi)
+- **PR #4305** (2026-12-18): Fix v1.8.0 Register (@VishalDalwadi)
+- **PR #4304** (2026-12-18): Master (@abhishek9686)
 - **PR #4303** (2026-12-17): NM-438: Enhance security policy with detailed reporting and guidelines (@abhishek9686)
-- **PR #4301** (2026-12-17): NM-438: Enhance security policy with detailed reporting and guidelines (@abhishek9686)
-- **PR #4298** (2026-12-15): Master (@abhishek9686)
-- **PR #4297** (2026-12-15): Release v1.8.0 (@abhishek9686)
-- **PR #4296** (2026-12-15): Security Fixes v1.8.0 (@VishalDalwadi)
-- **PR #4295** (2026-12-15): NM-400 Phase 1: Tag Memberships Flattening (@VishalDalwadi)
 
 ---
 
@@ -1197,38 +1290,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in http_client.go
+## X. Empirical Invariant Guard in invite.go
 
 **RULE**:
-When implementing operations in `cli/functions/http_client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pro/email/invite.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d63d9a6`: fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6db6ab56`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/functions/http_client.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pro/email/invite.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			res.Body.Close()
-			if req.GetBody != nil {
-				newBody, bodyErr := req.GetBody()
-				if bodyErr != nil {
-					log.Fatalf("Client could not rewind request body: %s", bodyErr)
-				}
-				req.Body = newBody
-			}
+	supportEmail := "help@netmaker.io"
+	content = content.WithHtml("</ol>")
+
+		connectionID := fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
+		content = content.
+			WithParagraph("Important Information:").
+			WithHtml("<ul>").
+			WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection URL: %s.</li>", connectionID)).
+			WithHtml("</ul>")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	supportEmail := "support@netmaker.io"
+	connectionID := servercfg.GetNetmakerTenantID()
+		connectionID = fmt.Sprintf("api.%s", servercfg.GetNmBaseDomain())
+		WithHtml("</ol>").
+		WithParagraph("Important Information:").
+		WithHtml("<ul>").
+		WithHtml(fmt.Sprintf("<li>When connecting through Netmaker Desktop, please enter your server connection ID: %s.</li>", connectionID)).
+		WithHtml("</ul>").
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d63d9a6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6db6ab56` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

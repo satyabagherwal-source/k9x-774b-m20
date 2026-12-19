@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-RFKV",
-    "timestamp": "2026-12-17T10:48:08.095Z",
-    "repository": "lysine-dev/okio",
-    "learningId": "learn-github-lysine-dev-okio",
-    "contentHash": "8223cb66850096ddf5baf1f39cc01deacd103debcc25e5a3a8f148f89b16eeda",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-RLWS",
-    "timestamp": "2026-12-17T10:48:16.300Z",
-    "repository": "pixeltable/pixeltable",
-    "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "f3d178e196e66c1e6f5a213141252aa2176dd7fa6fb7f275e78b9f46f167eaf5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-BTPL",
-    "timestamp": "2026-12-17T11:03:59.529Z",
-    "repository": "nex-agi/Nex-N2.6",
-    "learningId": "learn-huggingface-nex-agi-nex-n2-6",
-    "contentHash": "1e4d65bff4a6e19ca226f83847fca1d27c0a4464fb1aeaf181fb9e6a2ab1ad48",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-BUJZ",
-    "timestamp": "2026-12-17T11:04:00.623Z",
-    "repository": "sqldelight/sqldelight",
-    "learningId": "learn-github-sqldelight-sqldelight",
-    "contentHash": "3be78783dd7a6d11cf7d57d71ea21404dd6df47129fd30e12c90e1461171bb0c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-BZ6Z",
     "timestamp": "2026-12-17T11:04:06.635Z",
     "repository": "risingwavelabs/risingwave",
@@ -7490,6 +7430,66 @@
     "repository": "codewhale-hq/Codewhale",
     "learningId": "learn-github-codewhale-hq-codewhale",
     "contentHash": "81e03dc0dacaee269db31cf33914164ab771f662a0505766a078c82e2ba6d332",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-8ZVU",
+    "timestamp": "2026-12-19T05:29:12.618Z",
+    "repository": "Cloudflare/clef-flash",
+    "learningId": "learn-huggingface-cloudflare-clef-flash",
+    "contentHash": "799e4a84f3cc044d0a9b79f8f03e99db21ea2c1202665d8596e05299dee27e2f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-93QI",
+    "timestamp": "2026-12-19T05:29:17.610Z",
+    "repository": "biomejs/biome",
+    "learningId": "learn-github-biomejs-biome",
+    "contentHash": "265c3615a5d884d33695b0e33cc9eefe1d1bb9bffe46625d38e5fcfbe9982ab5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-9ASR",
+    "timestamp": "2026-12-19T05:29:26.763Z",
+    "repository": "gravitl/netmaker",
+    "learningId": "learn-github-gravitl-netmaker",
+    "contentHash": "cf8a487b536745e58377ecb97e5714dde151b986b9e208a25a1cb416575783f1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-9D2N",
+    "timestamp": "2026-12-19T05:29:29.711Z",
+    "repository": "duckdb/duckdb",
+    "learningId": "learn-github-duckdb-duckdb",
+    "contentHash": "5f171b00ac97d51521dbe35cbad342cb383d2259010eea5a989b8ff10e553607",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

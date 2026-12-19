@@ -695,8 +695,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef-flash",
     "sourceVersion": "hf-cloudflare-clef-flash",
     "license": "Open-Source",
-    "contentHash": "c68a3d14c3bec7cddcb0a6cd5ae3cc2d211962a7e9d6afc7bb77697675bceeb1",
-    "lastHarvestedAt": "2026-12-13T17:30:02.706Z",
+    "contentHash": "799e4a84f3cc044d0a9b79f8f03e99db21ea2c1202665d8596e05299dee27e2f",
+    "lastHarvestedAt": "2026-12-19T05:29:12.624Z",
     "learningId": "learn-huggingface-cloudflare-clef-flash"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "23163c07",
+    "sourceVersion": "667936cc",
     "license": "NOASSERTION",
-    "contentHash": "678dcf1bc504a2d3b0a10ca4d32d74f598ed0825272fb3c89f00132cbef6a94c",
-    "lastHarvestedAt": "2026-12-18T15:45:13.050Z",
+    "contentHash": "cf8a487b536745e58377ecb97e5714dde151b986b9e208a25a1cb416575783f1",
+    "lastHarvestedAt": "2026-12-19T05:29:26.769Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "084bb611",
+    "sourceVersion": "7a68f047",
     "license": "MIT",
-    "contentHash": "653ea3f028dfed242c4fa93b55c8b40d9070762770e7444fe9aa6dc0d0f37664",
-    "lastHarvestedAt": "2026-12-17T23:15:54.693Z",
+    "contentHash": "5f171b00ac97d51521dbe35cbad342cb383d2259010eea5a989b8ff10e553607",
+    "lastHarvestedAt": "2026-12-19T05:29:29.718Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "4f46ea94",
+    "sourceVersion": "7d3e4496",
     "license": "Apache-2.0",
-    "contentHash": "ca20780a92f10cab4ecc1e04114cd2baefd8f0c94f130c682a15f195c41c018e",
-    "lastHarvestedAt": "2026-12-17T14:33:16.505Z",
+    "contentHash": "265c3615a5d884d33695b0e33cc9eefe1d1bb9bffe46625d38e5fcfbe9982ab5",
+    "lastHarvestedAt": "2026-12-19T05:29:17.617Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T05:15:10.774Z",
+  "last_updated": "2026-12-19T05:29:29.730Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -875,14 +875,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
-      "content_hash": "c68a3d14c3bec7cddcb0a6cd5ae3cc2d211962a7e9d6afc7bb77697675bceeb1",
-      "verified_at": "2026-12-13T17:30:02.717Z",
+      "content_hash": "799e4a84f3cc044d0a9b79f8f03e99db21ea2c1202665d8596e05299dee27e2f",
+      "verified_at": "2026-12-19T05:29:12.645Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T17:30:02.717Z"
+      "last_updated": "2026-12-19T05:29:12.645Z"
     },
     "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "678dcf1bc504a2d3b0a10ca4d32d74f598ed0825272fb3c89f00132cbef6a94c",
-      "verified_at": "2026-12-18T15:45:13.067Z",
+      "content_hash": "cf8a487b536745e58377ecb97e5714dde151b986b9e208a25a1cb416575783f1",
+      "verified_at": "2026-12-19T05:29:26.781Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T15:45:13.067Z"
+      "last_updated": "2026-12-19T05:29:26.781Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "653ea3f028dfed242c4fa93b55c8b40d9070762770e7444fe9aa6dc0d0f37664",
-      "verified_at": "2026-12-17T23:15:54.701Z",
+      "content_hash": "5f171b00ac97d51521dbe35cbad342cb383d2259010eea5a989b8ff10e553607",
+      "verified_at": "2026-12-19T05:29:29.729Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T23:15:54.701Z"
+      "last_updated": "2026-12-19T05:29:29.729Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",
@@ -11511,14 +11511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "ca20780a92f10cab4ecc1e04114cd2baefd8f0c94f130c682a15f195c41c018e",
-      "verified_at": "2026-12-17T14:33:16.513Z",
+      "content_hash": "265c3615a5d884d33695b0e33cc9eefe1d1bb9bffe46625d38e5fcfbe9982ab5",
+      "verified_at": "2026-12-19T05:29:17.628Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T14:33:16.513Z"
+      "last_updated": "2026-12-19T05:29:17.628Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T05:15:23.900Z",
+  "last_updated": "2026-12-19T05:29:41.499Z",
   "total_records": 4423,
   "domains": {
     "A": {
@@ -10319,8 +10319,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "ba0bbdbaf25aee02e3f0c48c76c5850cc00b137cc8002e3ca5fb411b1e4b2a56",
-      "created_at": "2026-12-17T23:15:55.286Z"
+      "content_hash": "ac94f66a81296626ca8c2d0881d92cce1abcf5a3218706b89ac96982858e7263",
+      "created_at": "2026-12-19T05:29:30.658Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -12707,8 +12707,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-research-knowledge-intelligence-cloudflare-clef-flash-c.md",
       "repository": "Cloudflare/clef-flash",
-      "content_hash": "883f17df3469756ccc7e0c258de71d7b4abdb9ca5ae144b41252693f014874d3",
-      "created_at": "2026-12-13T17:30:03.104Z"
+      "content_hash": "c5050c72338b3f96c32068ebea616bc30b33a58c511e3ef707d5e35000d30766",
+      "created_at": "2026-12-19T05:29:13.189Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants",
@@ -12794,8 +12794,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-learnings-research-knowledge-intelligence-hf-cloudflare.md",
       "repository": "hf-cloudflare-clef-flash-learnings",
-      "content_hash": "c782676d970a9b92e5d6476287cb8f1f6f2bf1875d2333e4fbce64fa89afcf1f",
-      "created_at": "2026-12-13T17:30:21.899Z"
+      "content_hash": "55cd0e52b5fe524bdfe16bfc92da52caa5b1fcc06bc2b7a50f7c6728ae4def8f",
+      "created_at": "2026-12-19T05:29:39.520Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi",
@@ -22750,8 +22750,8 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-learnings-content-information-intelligence-gravitl-netmaker-lea.md",
       "repository": "gravitl-netmaker-learnings",
-      "content_hash": "720138812ebea38bbcaefa10d4e9e9466f383c63a47bf6b1a815fe8f8154215b",
-      "created_at": "2026-12-18T15:45:52.918Z"
+      "content_hash": "a8c9fc976f0661d1752687f5a3855da63e777ffeb53d7e68ef64caf9bacaa458",
+      "created_at": "2026-12-19T05:29:41.499Z"
     },
     "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants",
@@ -29878,8 +29878,8 @@
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "24948b2633d3e1c8cb4e4dc61c70f4d7d30824f3ff595390446c6dbc38767692",
-      "created_at": "2026-12-18T15:45:13.444Z"
+      "content_hash": "11181f87e8991223b078ffab703095d0035a0e96ac84214ea4cb621fe096b41a",
+      "created_at": "2026-12-19T05:29:27.700Z"
     },
     "DOM-D-8E8B1BED": {
       "record_id": "DOM-D-8E8B1BED",
@@ -35739,8 +35739,8 @@
       "title": "Design Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-biomejs-biome-design-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "ac10ee69acde2e23738be3b548720b35cb979b335b4a8d938c6fd5ab62dd5b76",
-      "created_at": "2026-12-03T11:24:01.607Z"
+      "content_hash": "e6199111b5d7735500dc78ab9111a66b9bd96e7d9136763bd55ee6854d719d58",
+      "created_at": "2026-12-19T05:29:18.580Z"
     },
     "domain_intelligence-design-intelligence-biomejs-biome-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-biomejs-biome-learnings-core-invariants",
@@ -35748,8 +35748,8 @@
       "title": "Design Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-biomejs-biome-learnings-design-intelligence-biomejs-biome-learnings-core-invaria.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "cc7c0fc40a069be0b4c8d0bdd5d1c0da5c95f3c4da3da07768ac5e92fd8ea453",
-      "created_at": "2026-12-03T11:24:23.069Z"
+      "content_hash": "c233535fb16a1357f187cac8e028c96e0dbc88b257005832e7e83e4a23ae357a",
+      "created_at": "2026-12-19T05:29:38.192Z"
     },
     "domain_intelligence-quality-verification-intelligence-meshtastic-meshtastic-android-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-meshtastic-meshtastic-android-core-invariants",

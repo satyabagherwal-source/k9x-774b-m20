@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T05:15:24.640Z",
+  "last_updated": "2026-12-19T05:29:42.235Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T05:15:22.619Z",
@@ -178,9 +178,9 @@
       "staged_for_review": 1
     },
     "gravitl-netmaker-learnings.md": {
-      "processed_at": "2026-12-18T15:45:51.481Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-19T05:29:39.979Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "tw93-pake-learnings.md": {
       "processed_at": "2026-12-17T17:54:54.827Z",
@@ -1423,7 +1423,7 @@
       "staged_for_review": 0
     },
     "biomejs-biome-learnings.md": {
-      "processed_at": "2026-12-17T14:33:26.966Z",
+      "processed_at": "2026-12-19T05:29:34.340Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2143,7 +2143,7 @@
       "staged_for_review": 1
     },
     "hf-cloudflare-clef-flash-learnings.md": {
-      "processed_at": "2026-12-13T17:30:21.414Z",
+      "processed_at": "2026-12-19T05:29:38.954Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5073,7 +5073,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12051,
+  "total_dossiers_evaluated": 12054,
   "total_canonical_promoted": 1075,
-  "total_staged_for_review": 8898
+  "total_staged_for_review": 8900
 }

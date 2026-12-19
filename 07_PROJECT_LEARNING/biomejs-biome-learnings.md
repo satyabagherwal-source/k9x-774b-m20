@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source**: github ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
-> **Source Version**: `4f46ea94`  
+> **Source Version**: `7d3e4496`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T14:33:15.105Z  
+> **Timestamp**: 2026-12-19T05:29:15.500Z  
 > **Learning ID**: `learn-github-biomejs-biome`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T14:33:15.100Z  
+> **Harvest Timestamp**: 2026-12-19T05:29:15.494Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26386 stars
+- **Stars / Engagement**: 26401 stars
 
 ---
 
@@ -897,14 +897,17 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13765** (2026-12-17): **Removes required Flow comment style parenthesis to type the result of (type || null)**
-  *Symptoms*: ``` (value || null) /*:: as string | null */; ``` is different to (this types null as type string or null): ``` return value || null /*:: as string | null */; ```  ### Environment information  <details>  ```bash  CLI:   Version:                      2.6.11   Color support:                true  Platform:   CPU Architecture:             x86_64   OS:                           linux  Environment:   BIOME_DISTRIBUTION:                npm   BIOME_LOG_FILE:                    unset   BIOME_LOG_PATH:                    unset   BIOME_LOG_PREFIX_NAME:             unset   BIOME_LOG_LEVEL:                   unset   BIOME_LOG_KIND:                    unset   BIOME_CONFIG_PATH:                 unset   BIOME_THREADS:                     unset   BIOME_WATCHER_KIND:                unset   BIOME_WATCHER_POLLING_INTERVAL:    unset   BIOME_BINARY:                      unset   RUST_BACKTRACE:                    unset   NO_COLOR:                     unset   TERM:                         xterm-256color   JS_RUNTIME_VERSION:           v24.22.3   JS_RUNTIME_NAME:              node   NODE_PACKAGE_MANAGER:         npm/11.19.1  Biome Configuration:   Status:                       Loaded successfully.   Path:                         biome.json   Formatter enabled:            true   Linter enabled:               true   Assist enabled:               true   VCS enabled:                  false   HTML full support enabled:    unset  Formatter:   Format with errors:           unset   Indent style:             
-
-- **Issue #13759** (2026-12-15): **ci: fix release job failing on main**
-  *Symptoms*: ## Summary see: https://github.com/changesets/format/issues/56  cc @Netail  implemented by GPT-6.3-Astra  ## Test Plan snapshots  ## Docs
+- **Issue #13792** (2026-12-18): **docs(agents): skip untriaged and claimed issues**
+  *Symptoms*: ## Summary We get a lot of PRs for issues that haven't been triaged. Maybe this will get them to stop.  implemented by Opus 5.5  ## Test Plan snapshots  ## Docs
   **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: d048eb81dd173defe83b9119360e14fefbab4fb6  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/dyc3/fix-failing-biome-ci-job-on-main-thr_tg67ib4ifq?filename=.changeset/puny-otters-pump.md&value=---%0A%0A---%0A%0Aci%3A%20fix%20release%20job%20failing%20on%20main%0A)  
-  > Yup, sadly a known bug :( Already in the loop here https://github.com/changesets/format/pull/57, requires https://github.com/made-in-common/package-manager-detector/pull/98 to prevent a supply chain attack
+  > ### ⚠️ No Changeset found  Latest commit: 3bd30e135eb5ec6482b50217df035100a3e5a600  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/dyc3/agents-choosing-work?filename=.changeset/five-trains-cheer.md&value=---%0A%0A---%0A%0Adocs(agents)%3A%20skip%20untriaged%20and%20claimed%20issues%0A)  
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/score-v1/4-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/score-v1/4.svg" width="300" alt="Review score 4/5 · Low merge risk"></picture>  <!-- final_review_risk_start --> <!-- final_review_risk_label **Merge Risk:** **🔵 Low** · up to `3bd30` --> <!-- final_review_risk_coverage:{"sourceCommitId":"3bd30e135eb5ec6482b50217df035100a3e5a600","coveredCommitId":"3bd30e135eb5ec6482b50217df035100a3e5a600","kind":"reviewed"} -->  The new guidance tells agents to check comments and open PRs with a command that does not show either. Agents may still pick up claimed or objected-to issues. Adjust the command before merging; there is no production impact.  [View Merge Risk details in Change Stack](ht
+
+- **Issue #13790** (2026-12-18): **chore: update rule metadata**
+  *Symptoms*: ## Summary decisions made by me, applied by clanker  implemented by GPT-6.2-Sol  ## Test Plan green ci  ## Docs
+  **Post-Mortem & Fix Analysis**:
+  > ### ⚠️ No Changeset found  Latest commit: c549329d48b024d30cfc995cfd41b4f39692d8b3  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/dyc3/update-unsupported-rules-4-rules-thr_x4c59u72mn?filename=.changeset/cold-coats-knock.md&value=---%0A%0A---%0A%0Achore%3A%20update%20rule%20metadata%0A)  
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13790?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- coderabbit_walkthrough_overview_removed -->  Suggested labels: `A-Linter`, `L-JavaScript`, `A-CLI`  Suggested reviewers: `ematipico`  <!
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -921,274 +924,1114 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f46ea94` (2026-12-16)
-**Commit Message**: feat: add useGithubActionsWorkflowName (#13255)
+### Incident Patch 1: `6192ac6a` (2026-12-18)
+**Commit Message**: fix(lint/css): check SCSS parent selector suffixes in noUnusedClasses (#12972)
 
-**File**: `.changeset/add-use-github-actions-workflow-name-rule.md` (added, +13/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changeset/scss-unused-classes-parent-suffix.md` (added, +5/-0)
 ```diff
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,5 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Added the nursery rule [`useGithubActionsWorkflowName`](https://biomejs.dev/linter/rules/use-github-actions-workflow-name/), which requires GitHub Actions workflows to have a non-empty top-level `name`.
++Fixed [`noUnusedClasses`](https://biomejs.dev/linter/rules/no-unused-classes/) missing classes built from an SCSS parent selector suffix. The rule now checks `&__element` in `.block { &__element {} }` as the class `block__element`.
+```
+
+**File**: `crates/biome_css_analyze/src/lint/nursery/no_unused_classes.rs` (modified, +230/-31)
+```diff
+@@ -1,10 +1,19 @@
++use std::iter::FusedIterator;
 +
-+```yaml
-+# The workflow missing a top-level "name" key.
-+on: push
-+jobs:
-+  build:
-+    runs-on: ubuntu-latest
-+```
-```
-
-**File**: `crates/biome_configuration/src/analyzer/linter/rules.rs` (modified, +4/-0)
-```diff
-@@ -759,6 +759,7 @@ pub enum RuleName {
-     UseFragmentSyntax,
-     UseGenericFontNames,
-     UseGetterReturn,
-+    UseGithubActionsWorkflowName,
-     UseGlobalRegexInMatchAll,
-     UseGlobalRegexInReplaceAll,
-     UseGlobalThis,
-@@ -1663,6 +1664,7 @@ impl RuleName {
-             Self::UseFragmentSyntax => "useFragmentSyntax",
-             Self::UseGenericFontNames => "useGenericFontNames",
-             Self::UseGetterReturn => "useGetterReturn",
-+            Self::UseGithubActionsWorkflowName => "useGithubActionsWorkflowName",
-             Self::UseGlobalRegexInMatchAll => "useGlobalRegexInMatchAll",
-             Self::UseGlobalRegexInReplaceAll => "useGlobalRegexInReplaceAll",
-             Self::UseGlobalThis => "useGlobalThis",
-@@ -2567,6 +2569,7 @@ impl RuleName {
-             Self::UseFragmentSyntax => RuleGroup::Style,
-             Self::UseGenericFontNames => RuleGroup::A11y,
-             Self::UseGetterReturn => RuleGroup::Suspicious,
-+            Self::UseGithubActionsWorkflowName => RuleGroup::Nursery,
-             Self::UseGlobalRegexInMatchAll => RuleGroup::Nursery,
-             Self::UseGlobalRegexInReplaceAll => RuleGroup::Nursery,
-             Self::UseGlobalThis => RuleGroup::Style,
-@@ -3478,6 +3481,7 @@ impl std::str::FromStr for RuleName {
-             "useFragmentSyntax" => Ok(Self::UseFragmentSyntax),
-             "useGenericFontNames" => Ok(Self::UseGenericFontNames),
-             "useGetterReturn" => Ok(Self::UseGetterReturn),
-+            "useGithubActionsWorkflowName" => Ok(Self::UseGithubActionsWorkflowName),
-             "useGlobalRegexInMatchAll" => Ok(Self::UseGlobalRegexInMatchAll),
-             "useGlobalRegexInReplaceAll" => Ok(Self::UseGlobalRegexInReplaceAll),
-             "useGlobalThis" => Ok(Self::UseGlobalThis),
-```
-
-**File**: `crates/biome_configuration/src/generated/linter_options_check.rs` (modified, +1/-0)
-```diff
-@@ -3123,6 +3123,7 @@ pub fn config_side_rule_options_types() -> Vec<(&'static str, &'static str, Type
-         "useGetterReturn",
-         TypeId::of::<biome_rule_options::use_getter_return::UseGetterReturnOptions>(),
-     ));
-+    result.push(("nursery", "useGithubActionsWorkflowName", TypeId::of::<biome_rule_options::use_github_actions_workflow_name::UseGithubActionsWorkflowNameOptions>()));
-     result.push((
-         "nursery",
-         "useGlobalRegexInMatchAll",
-```
-
-**File**: `crates/biome_diagnostics_categories/src/categories.rs` (modified, +1/-0)
-```diff
-@@ -552,6 +552,7 @@ define_categories! {
-     "lint/nursery/useFencedCodeLanguage": "https://biomejs.dev/linter/rules/use-fenced-code-language",
-     "lint/nursery/useFind": "https://biomejs.dev/linter/rules/use-find",
-     "lint/nursery/useFlatMathMinMax": "https://biomejs.dev/linter/rules/use-flat-math-min-max",
-+    "lint/nursery/useGithubActionsWorkflowName": "https://biomejs.dev/linter/rules/use-github-actions-workflow-name",
-     "lint/nursery/useGlobalRegexInMatchAll": "https://biomejs.dev/linter/rules/use-global-regex-in-match-all",
-     "lint/nursery/useGlobalRegexInReplaceAll": "https://biomejs.dev/linter/rules/use-global-regex-in-replace-all",
-     "lint/nursery/useImportRestrictions": "https://biomejs.dev/linter/rules/use-import-restrictions",
-```
-
-**File**: `crates/biome_rule_options/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -672,6 +672,7 @@ pub mod use_for_of;
- pub mod use_fragment_syntax;
- pub mod use_generic_font_names;
- pub mod use_getter_return;
-+pub mod use_github_actions_workflow_name;
- pub mod use_global_regex_in_match_all;
- pub mod use_global_regex_in_replace_all;
- pub mod use_global_this;
-```
-
-**File**: `crates/biome_rule_options/src/use_github_actions_workflow_name.rs` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+pub type UseGithubActionsWorkflowNameOptions = crate::EmptyRuleOptions;
-```
-
-**File**: `crates/biome_ruledoc_utils/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -125,6 +125,7 @@ impl AnalyzerServicesBuilder {
-                     DocumentFileSource::Js(_) => js_paths.push(biome_path),
-                     DocumentFileSource::Css(_) => css_paths.push(biome_path),
-                     DocumentFileSource::Html(_) => html_paths.push(biome_path),
-+                    DocumentFileSource::Yaml(_) => {}
-                     _ => unimplemented!(
-                         "Unhandled file type: {biome_path}. Add a new branch once the module graph understands new module types"
-                     ),
-```
-
-**File**: `crates/biome_yaml_analyze/src/github_actions.rs` (modified, +116/-2)
-```diff
-@@ -25,7 +25,7 @@ pub fn is_github_action(path: &Utf8Path) -> bool {
- #[derive(Debug, Default, Deserializable)]
- #[deserializable(unknown_fields = "allow")]
- pub struct Workflow {
--    pub name: Option<String>,
-+    pub name: WorkflowName,
-     #[deserializable(rename = "run-name")]
-     pub run_name: Option<String>,
-     pub on: Option<WorkflowTriggers>,
-@@ -39,6 +39,100 @@ impl Workflow {
+ use crate::services::module_graph::CssModuleGraph;
+ use biome_analyze::{Rule, RuleDiagnostic, RuleDomain, context::RuleContext, declare_lint_rule};
+ use biome_console::markup;
+-use biome_css_syntax::CssClassSelector;
+ use biome_css_syntax::selector_ext::AnyCssPseudoClassFunctionSelector;
++use biome_css_syntax::{
++    AnyCssNestedSelector, AnyCssRelativeSelector, AnyCssSelector, CssClassSelector,
++    CssNestedQualifiedRule, CssQualifiedRule, CssSyntaxKind, CssSyntaxNode, ScssAtRootAtRule,
++    ScssParentSelector,
++};
+ use biome_module_graph::{SymbolFromModuleInfo, is_class_referenced_by_importers};
+-use biome_rowan::AstNode;
++use biome_rowan::{
++    AstNode, AstNodeList, AstSeparatedList, SyntaxNodeText, TextRange, TokenText,
++    declare_node_union,
++};
+ use biome_rule_options::no_unused_classes::NoUnusedClassesOptions;
+ 
+ declare_lint_rule! {
+@@ -20,9 +29,13 @@ declare_lint_rule! {
+     ///
+     /// ## SCSS limitations
+     ///
+-    /// This rule does not evaluate SCSS. Interpolated class names are ignored, and `@extend`
+-    /// references are not treated as class references. Statically named classes inside mixin bodies
+-    /// are checked as authored even when the mixin is not included.
++    /// This rule does not evaluate SCSS. A parent selector suffix, such as `&__element` in
++    /// `.block { &__element {} }`, is checked under the class name Sass builds (`block__element`)
++    /// for each parent selector that ends in a class. Interpolated class names are ignored, and so
++    /// are parent selector suffixes whose parent a mixin decides, as in a mixin body or an
++    /// `@include` content block. `@extend` references
++    /// are not treated as class references. Statically named classes inside mixin bodies are
++    /// checked as authored even when the mixin is not included.
+     ///
+     /// ## Examples
+     ///
+@@ -64,49 +77,66 @@ declare_lint_rule! {
      }
  }
  
-+#[derive(Debug, Default)]
-+pub enum WorkflowName {
-+    #[default]
-+    Missing,
-+    /// The value is `null`, a number, or a boolean, so it can't be used as a name.
-+    NotString(TextRange),
-+    Named {
-+        text: String,
-+        range: TextRange,
-+    },
++declare_node_union! {
++    pub AnyClassNameSelector = CssClassSelector | ScssParentSelector
 +}
 +
-+impl Deserializable for WorkflowName {
-+    fn deserialize<V: DeserializableValue>(
-+        ctx: &mut dyn DeserializationContext<State = V::State>,
-+        value: &V,
-+        name: &str,
-+    ) -> Option<Self> {
-+        value.deserialize(ctx, WorkflowNameVisitor, name)
-+    }
-+}
-+
-+struct WorkflowNameVisitor;
-+
-+impl<S> DeserializationVisitor<S> for WorkflowNameVisitor {
-+    type Output = WorkflowName;
-+    const EXPECTED_TYPE: DeserializableTypes = DeserializableTypes::NULL
-+        .union(DeserializableTypes::BOOL)
-+        .union(DeserializableTypes::NUMBER)
-+        .union(DeserializableTypes::STR);
-+
-+    fn visit_null(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::NotString(range))
-+    }
-+
-+    fn visit_bool(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        _value: bool,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::NotString(range))
-+    }
-+
-+    fn visit_number(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        _value: TextNumber,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::NotString(range))
-+    }
-+
-+    fn visit_str(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        value: Text,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::Named {
-+            text: value.text().to_string(),
-+            range,
-+        })
-+    }
-+
-+    fn visit_array(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        _items: &mut dyn ExactSizeIterator<Item = Option<Box<dyn DeserializableValue<State = S>>>>,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::NotString(range))
-+    }
-+
-+    fn visit_map(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        _members: &mut MapMembers<'_, S>,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::NotString(range))
-+    }
-+}
-+
- #[derive(Debug, Default, Deserializable)]
- #[deserializable(unknown_fields = "allow")]
- pub struct Job {
-@@ -471,7 +565,11 @@ jobs:
- "#,
-         );
+ impl Rule for NoUnusedClasses {
+-    type Query = CssModuleGraph<CssClassSelector>;
+-    type State = ();
+-    type Signals = Option<Self::State>;
++    type Query = CssModuleGraph<AnyClassNameSelector>;
++    type State = ClassRef;
++    type Signals = Vec<Self::State>;
+     type Options = NoUnusedClassesOptions;
  
--        assert_eq!(workflow.name.as_deref(), Some("CI"));
-+        let WorkflowName::Named { text, range } = workflow.name else {
-+            panic!("The name should be a string");
+     fn run(ctx: &RuleContext<Self>) -> Self::Signals {
+         let node = ctx.query();
+ 
+         // Skip classes inside :global(.foo) — they are globally scoped
+-        if is_inside_global_pseudo(node) {
+-            return None;
++        if is_inside_global_pseudo(node.syntax()) {
++            return Vec::new();
+         }
+ 
+-        let class_name = node.name().ok()?;
+-        let class_name = class_name.as_css_custom_identifier()?;
+-        let class_name = class_name.value_token().ok()?;
+-
+         let db = ctx.db();
+-        let module = db.module_for_path(ctx.file_path())?;
++        let Some(module) = db.module_for_path(ctx.file_path()) else {
++            return Vec::new();
 +        };
-+        assert_eq!(text, "CI");
-+        assert_eq!(range, TextRange::new(7.into(), 9.into()));
-         assert_eq!(
-             workflow.run_name.as_deref(),
-             Some("Run by ${{ github.actor }}")
-@@ -578,6 +676,22 @@ jobs:
-         );
++        let is_unused = |class_name: &str| {
++            !is_class_referenced_by_importers(db, SymbolFromModuleInfo::new(db, class_name, module))
++        };
+ 
+-        if is_class_referenced_by_importers(
+-            db,
+-            SymbolFromModuleInfo::new(db, class_name.token_text_trimmed().text(), module),
+-        ) {
+-            return None;
++        match node {
++            AnyClassNameSelector::CssClassSelector(selector) => selector
++                .name_text()
++                .filter(|class_name| is_unused(class_name.text()))
++                .map(ClassRef::Css)
++                .into_iter()
++                .collect(),
++            AnyClassNameSelector::ScssParentSelector(selector) => {
++                ParentSuffixClassNames::from_selector(selector)
++                    .into_iter()
++                    .flatten()
++                    .filter(|class_name| is_unused(class_name))
++                    .map(ClassRef::Scss)
++                    .collect()
++            }
+         }
++    }
+ 
+-        Some(())
++    fn text_range(ctx: &RuleContext<Self>, _class: &Self::State) -> Option<TextRange> {
++        Some(ctx.query().range())
      }
  
-+    #[test]
-+    fn keeps_the_range_of_a_name_that_is_not_a_string() {
-+        for (source, expected) in [
-+            ("name:\n", "name:"),
-+            ("name: null\n", "null"),
-+            ("name: 123\n", "123"),
-+            ("name: true\n", "true"),
-+        ] {
-+            let WorkflowName::NotString(range) = parse(source).name else {
-+                panic!("{source}");
-+            };
-+            assert_eq!(expected, &source[range], "{source}");
+-    fn diagnostic(ctx: &RuleContext<Self>, _state: &Self::State) -> Option<RuleDiagnostic> {
++    fn diagnostic(ctx: &RuleContext<Self>, class: &Self::State) -> Option<RuleDiagnostic> {
+         let node = ctx.query();
+-        let class_name = node.name().ok()?;
+-        let class_name = class_name.as_css_custom_identifier()?;
+-        let class_name = class_name.value_token().ok()?;
+-        let class_name_text = class_name.text_trimmed();
++        let class_name = match class {
++            ClassRef::Css(name) => name.text(),
++            ClassRef::Scss(name) => name.as_str(),
++        };
+         Some(
+             RuleDiagnostic::new(
+                 rule_category!(),
+                 node.range(),
+                 markup! {
+-       
+```
+
+**File**: `crates/biome_css_analyze/tests/specs/nursery/noUnusedClasses/scss-parent-suffix/parent_suffix.jsx` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++import "./parent_suffix.scss";
++
++export default function Component() {
++	return (
++		<div className="block block__used block--used first second first-suffix parent parent__root other card hover one two btn theme-dark outer inner" />
++	);
++}
+```
+
+**File**: `crates/biome_css_analyze/tests/specs/nursery/noUnusedClasses/scss-parent-suffix/parent_suffix.scss` (added, +111/-0)
+```diff
+@@ -0,0 +1,111 @@
++/* should generate diagnostics */
++$state: active;
++
++.block {
++  color: red;
++
++  &__used {
++    color: red;
++  }
++
++  &__unused {
++    color: red;
++  }
++
++  &--used {
++    color: red;
++
++    &__deep {
++      color: red;
++    }
++  }
++
++  &-#{$state} {
++    color: red;
++  }
++
++  @at-root &__root {
++    color: red;
++  }
++}
++
++.first,
++.second {
++  &-suffix {
++    color: red;
++  }
++}
++
++@mixin element {
++  &__mixin {
++    color: red;
++  }
++}
++
++.parent {
++  @at-root .other {
++    &-child {
++      color: red;
++    }
++  }
++
++  @at-root &__root {
++    &--modifier {
++      color: red;
++    }
++  }
++}
++
++@mixin modifier($name) {
++  &--#{$name} {
++    @content;
++  }
++}
++
++.card {
++  @include modifier(big) {
++    &__title {
++      color: red;
++    }
++  }
++}
++
++div {
++  &-type {
++    color: red;
++  }
++}
++
++#id {
++  &-id {
++    color: red;
++  }
++}
++
++.hover:hover {
++  &-pseudo {
++    color: red;
++  }
++}
++
++.one.two,
++span {
++  &-mixed {
++    color: red;
++  }
++}
++
++.btn,
++.theme-dark .btn {
++  &__icon {
++    color: red;
++  }
++}
++
++.outer {
++  .inner {
++    @supports selector(&-supported) {
++      color: red;
++    }
++  }
++}
+```
+
+**File**: `crates/biome_css_analyze/tests/specs/nursery/noUnusedClasses/scss-parent-suffix/parent_suffix.scss.snap` (added, +304/-0)
+```diff
+@@ -0,0 +1,304 @@
++---
++source: crates/biome_css_analyze/tests/spec_tests.rs
++assertion_line: 148
++expression: parent_suffix.scss
++---
++# Input
++```css
++/* should generate diagnostics */
++$state: active;
++
++.block {
++  color: red;
++
++  &__used {
++    color: red;
++  }
++
++  &__unused {
++    color: red;
++  }
++
++  &--used {
++    color: red;
++
++    &__deep {
++      color: red;
++    }
++  }
++
++  &-#{$state} {
++    color: red;
++  }
++
++  @at-root &__root {
++    color: red;
++  }
++}
++
++.first,
++.second {
++  &-suffix {
++    color: red;
++  }
++}
++
++@mixin element {
++  &__mixin {
++    color: red;
++  }
++}
++
++.parent {
++  @at-root .other {
++    &-child {
++      color: red;
++    }
++  }
++
++  @at-root &__root {
++    &--modifier {
++      color: red;
++    }
++  }
++}
++
++@mixin modifier($name) {
++  &--#{$name} {
++    @content;
++  }
++}
++
++.card {
++  @include modifier(big) {
++    &__title {
++      color: red;
++    }
++  }
++}
++
++div {
++  &-type {
++    color: red;
++  }
++}
++
++#id {
++  &-id {
++    color: red;
++  }
++}
++
++.hover:hover {
++  &-pseudo {
++    color: red;
++  }
++}
++
++.one.two,
++span {
++  &-mixed {
++    color: red;
++  }
++}
++
++.btn,
++.theme-dark .btn {
++  &__icon {
++    color: red;
++  }
++}
++
++.outer {
++  .inner {
++    @supports selector(&-supported) {
++      color: red;
++    }
++  }
++}
++
++```
++
++# Diagnostics
++```
++parent_suffix.scss:11:3 lint/nursery/noUnusedClasses ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i The CSS class block__unused is not referenced in any HTML or JSX file.
++  
++     9 │   }
++    10 │ 
++  > 11 │   &__unused {
++       │   ^^^^^^^^^
++    12 │     color: red;
++    13 │   }
++  
++  i Unused CSS classes add dead weight to your stylesheet, increase bundle size, and make the codebase harder to maintain.
++  
++  i Either use this class somewhere or remove the selector.
++  
++  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/9156 for more information or to report possible bugs.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++
++```
++
++```
++parent_suffix.scss:18:5 lint/nursery/noUnusedClasses ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i The CSS class block--used__deep is not referenced in any HTML or JSX file.
++  
++    16 │     color: red;
++    17 │ 
++  > 18 │     &__deep {
++       │     ^^^^^^^
++    19 │       color: red;
++    20 │     }
++  
++  i Unused CSS classes add dead weight to your stylesheet, increase bundle size, and make the codebase harder to maintain.
++  
++  i Either use this class somewhere or remove the selector.
++  
++  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/9156 for more information or to report possible bugs.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++
++```
++
++```
++parent_suffix.scss:27:12 lint/nursery/noUnusedClasses ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i The CSS class block__root is not referenced in any HTML or JSX file.
++  
++    25 │   }
++    26 │ 
++  > 27 │   @at-root &__root {
++       │            ^^^^^^^
++    28 │     color: red;
++    29 │   }
++  
++  i Unused CSS classes add dead weight to your stylesheet, increase bundle size, and make the codebase harder to maintain.
++  
++  i Either use this class somewhere or remove the selector.
++  
++  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/9156 for more information or to report possible bugs.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++
++```
++
++```
++parent_suffix.scss:34:3 lint/nursery/noUnusedClasses ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i The CSS class second-suffix is not referenced in any HTML or JSX file.
++  
++    32 │ .first,
++    33 │ .second {
++  > 34 │   &-suffix {
++       │   ^^^^^^^^
++    35 │     color: red;
++    36 │   }
++  
++  i Unused CSS classes add dead weight to your stylesheet, increase bundle size, and make the codebase harder to maintain.
++  
++  i Either use this class somewhere or remove the selector.
++  
++  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/9156 for more information or to report possible bugs.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++
++```
++
++```
++parent_suffix.scss:47:5 lint/nursery/noUnusedClasses ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+**File**: `crates/biome_css_syntax/src/selector_ext.rs` (modified, +18/-2)
+```diff
+@@ -1,8 +1,24 @@
+ use crate::{
+-    CssComplexSelector, CssCompoundSelector, CssPseudoClassFunctionSelector,
++    CssClassSelector, CssComplexSelector, CssCompoundSelector, CssPseudoClassFunctionSelector,
+     CssPseudoClassFunctionSelectorList, decode_css_identifier,
+ };
+-use biome_rowan::declare_node_union;
++use biome_rowan::{TokenText, declare_node_union};
++
++impl CssClassSelector {
++    /// Returns the class name, such as `foo` for `.foo`.
++    ///
++    /// Returns `None` when the name is interpolated or otherwise not a plain identifier.
++    pub fn name_text(&self) -> Option<TokenText> {
++        Some(
++            self.name()
++                .ok()?
++                .as_css_custom_identifier()?
++                .value_token()
++                .ok()?
++                .token_text_trimmed(),
++        )
++    }
++}
+ 
+ impl CssComplexSelector {
+     ///
+```
+
+---
+
+### Incident Patch 2: `838a2ccb` (2026-12-18)
+**Commit Message**: fix(biome_html_analyze): treat paired-tag components as content in useAnchorContent (#11876)
+
+**File**: `.changeset/use-anchor-content-paired-component-tags.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed [#11872](https://github.com/biomejs/biome/issues/11872), a false positive in [`useAnchorContent`](https://biomejs.dev/linter/rules/use-anchor-content/) for Vue, Svelte, and Astro files with Full Support enabled. The rule now counts a visible custom component with an explicit closing tag as link content, so `<a><Icon></Icon></a>` passes just like `<a><Icon /></a>`.
++
++In Astro, `Image` ignores its children, so the rule now accepts `<a><Image alt="Home"></Image></a>` and reports `<a><Image alt="">Home</Image></a>`.
+```
+
+**File**: `crates/biome_html_analyze/src/lint/a11y/use_anchor_content.rs` (modified, +42/-5)
+```diff
+@@ -3,14 +3,17 @@ use biome_analyze::{
+ };
+ use biome_console::markup;
+ use biome_diagnostics::Severity;
+-use biome_html_syntax::{AnyHtmlAttribute, AnyHtmlContent, AnyHtmlElement, HtmlElementList, T};
++use biome_html_syntax::element_ext::AnyHtmlTagElement;
++use biome_html_syntax::{
++    AnyHtmlAttribute, AnyHtmlContent, AnyHtmlElement, HtmlElement, HtmlElementList, T,
++};
+ use biome_languages::HtmlFileSource;
+ use biome_rowan::{AstNode, BatchMutationExt};
+ use biome_rule_options::use_anchor_content::UseAnchorContentOptions;
+ 
+ use crate::HtmlRuleAction;
+ use crate::a11y::{
+-    get_truthy_aria_hidden_attribute, html_element_has_truthy_aria_hidden,
++    get_truthy_aria_hidden_attribute, has_non_empty_attribute, html_element_has_truthy_aria_hidden,
+     html_self_closing_element_has_accessible_name,
+     html_self_closing_element_has_non_empty_attribute,
+     html_self_closing_element_has_truthy_aria_hidden, is_visible_slot,
+@@ -184,10 +187,10 @@ fn has_accessible_content(html_child_list: &HtmlElementList, is_astro: bool) ->
+         }
+         AnyHtmlElement::HtmlElement(element) => {
+             if html_element_has_truthy_aria_hidden(element) {
+-                false
+-            } else {
+-                has_accessible_content(&element.children(), is_astro)
++                return false;
+             }
++
++            html_element_has_accessible_content(element, is_astro).unwrap_or(true)
+         }
+         AnyHtmlElement::HtmlSelfClosingElement(element) => {
+             if html_self_closing_element_has_truthy_aria_hidden(element) {
+@@ -236,6 +239,40 @@ fn has_accessible_content(html_child_list: &HtmlElementList, is_astro: bool) ->
+     })
+ }
+ 
++/// Attributes that give Astro's `Image` an accessible name.
++const IMAGE_NAME_ATTRIBUTES: &[&str] = &["aria-label", "aria-labelledby", "title", "alt"];
++
++/// Checks if an element counts as accessible content.
++///
++/// Custom components may render accessible content, as in the JSX rule.
++/// Astro's `Image` is the exception: it renders an `img` and ignores its children,
++/// so only its accessible name attributes count, as in the self-closing spelling.
++/// Any other element counts when its children do.
++fn html_element_has_accessible_content(element: &HtmlElement, is_astro: bool) -> Option<bool> {
++    let tag_element = AnyHtmlTagElement::from(element.opening_element().ok()?);
++
++    if tag_element.is_custom_component() {
++        let is_astro_image = is_astro
++            && tag_element
++                .name()
++                .ok()?
++                .token_text_trimmed()
++                .is_some_and(|text| text == "Image");
++
++        if is_astro_image {
++            return Some(
++                IMAGE_NAME_ATTRIBUTES
++                    .iter()
++                    .any(|name| has_non_empty_attribute(&tag_element, name)),
++            );
 +        }
-+        assert!(matches!(parse("on: push\n").name, WorkflowName::Missing));
++
++        return Some(true);
 +    }
 +
-     #[test]
-     fn reports_incorrect_types() {
-         let diagnostics =
++    Some(has_accessible_content(&element.children(), is_astro))
++}
++
+ /// Checks if the content node contains non-empty text.
+ fn is_accessible_text_content(content: &AnyHtmlContent) -> bool {
+     match content {
+```
+
+**File**: `crates/biome_html_analyze/tests/specs/a11y/useAnchorContent/astro/invalid.astro` (modified, +7/-0)
+```diff
+@@ -34,3 +34,10 @@
+ <a aria-labelledby="dashboard-label"></a>
+ <a aria-label={label} />
+ <a title={label}>    </a>
++
++<!-- Image component with an explicit closing tag and no usable alt -->
++<a><Image></Image></a>
++<a><Image alt=""></Image></a>
++
++<!-- Image does not render its children -->
++<a><Image>Home</Image></a>
+```
+
+**File**: `crates/biome_html_analyze/tests/specs/a11y/useAnchorContent/astro/invalid.astro.snap` (modified, +74/-0)
+```diff
+@@ -41,6 +41,13 @@ expression: invalid.astro
+ <a aria-label={label} />
+ <a title={label}>    </a>
+ 
++<!-- Image component with an explicit closing tag and no usable alt -->
++<a><Image></Image></a>
++<a><Image alt=""></Image></a>
++
++<!-- Image does not render its children -->
++<a><Image>Home</Image></a>
++
+ ```
+ 
+ # Diagnostics
+@@ -419,6 +426,73 @@ invalid.astro:36:1 lint/a11y/useAnchorContent ━━━━━━━━━━━
+   > 36 │ <a title={label}>    </a>
+        │ ^^^^^^^^^^^^^^^^^^^^^^^^^
+     37 │ 
++    38 │ <!-- Image component with an explicit closing tag and no usable alt -->
++  
++  i All links on a page should have content that is accessible to screen readers.
++  
++  i Accessible content refers to digital content that is designed and structured in a way that makes it easy for people with disabilities to access, understand, and interact with using assistive technologies.
++  
++  i Follow these links for more information,
++     WCAG 2.4.4
++     WCAG 4.1.2
++  
++
++```
++
++```
++invalid.astro:39:1 lint/a11y/useAnchorContent ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  × Provide screen reader accessible content when using a elements.
++  
++    38 │ <!-- Image component with an explicit closing tag and no usable alt -->
++  > 39 │ <a><Image></Image></a>
++       │ ^^^^^^^^^^^^^^^^^^^^^^
++    40 │ <a><Image alt=""></Image></a>
++    41 │ 
++  
++  i All links on a page should have content that is accessible to screen readers.
++  
++  i Accessible content refers to digital content that is designed and structured in a way that makes it easy for people with disabilities to access, understand, and interact with using assistive technologies.
++  
++  i Follow these links for more information,
++     WCAG 2.4.4
++     WCAG 4.1.2
++  
++
++```
++
++```
++invalid.astro:40:1 lint/a11y/useAnchorContent ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  × Provide screen reader accessible content when using a elements.
++  
++    38 │ <!-- Image component with an explicit closing tag and no usable alt -->
++    39 │ <a><Image></Image></a>
++  > 40 │ <a><Image alt=""></Image></a>
++       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++    41 │ 
++    42 │ <!-- Image does not render its children -->
++  
++  i All links on a page should have content that is accessible to screen readers.
++  
++  i Accessible content refers to digital content that is designed and structured in a way that makes it easy for people with disabilities to access, understand, and interact with using assistive technologies.
++  
++  i Follow these links for more information,
++     WCAG 2.4.4
++     WCAG 4.1.2
++  
++
++```
++
++```
++invalid.astro:43:1 lint/a11y/useAnchorContent ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  × Provide screen reader accessible content when using a elements.
++  
++    42 │ <!-- Image does not render its children -->
++  > 43 │ <a><Image>Home</Image></a>
++       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^
++    44 │ 
+   
+   i All links on a page should have content that is accessible to screen readers.
+   
+```
+
+**File**: `crates/biome_html_analyze/tests/specs/a11y/useAnchorContent/astro/valid.astro` (modified, +7/-0)
+```diff
+@@ -17,6 +17,13 @@
+ <a><span aria-hidden="false">content</span></a>
+ <a><img alt="description" /></a>
+ <a><Image alt="description" /></a>
++
++<!-- A component reaches the same verdict however its tag is written -->
++<a><CustomIcon /></a>
++<a><CustomIcon></CustomIcon></a>
++<a><Image alt="description"></Image></a>
++<a><Image alt="" aria-label="Home"></Image></a>
++<a><Image alt="" {title}></Image></a>
+ <a title="Home">Home</a>
+ 
+ <!-- Labels supplement accessible content -->
+```
+
+**File**: `crates/biome_html_analyze/tests/specs/a11y/useAnchorContent/astro/valid.astro.snap` (modified, +7/-0)
+```diff
+@@ -23,6 +23,13 @@ expression: valid.astro
+ <a><span aria-hidden="false">content</span></a>
+ <a><img alt="description" /></a>
+ <a><Image alt="description" /></a>
++
++<!-- A component reaches the same verdict however its tag is written -->
++<a><CustomIcon /></a>
++<a><CustomIcon></CustomIcon></a>
++<a><Image alt="description"></Image></a>
++<a><Image alt="" aria-label="Home"></Image></a>
++<a><Image alt="" {title}></Image></a>
+ <a title="Home">Home</a>
+ 
+ <!-- Labels supplement accessible content -->
+```
+
+**File**: `crates/biome_html_analyze/tests/specs/a11y/useAnchorContent/svelte/invalid.svelte` (modified, +3/-0)
+```diff
+@@ -25,3 +25,6 @@
+ <a aria-labelledby="dashboard-label"></a>
+ <a aria-label={label} />
+ <a title={label}>    </a>
++
++<!-- A hidden component cannot provide accessible content -->
++<a><CustomIcon aria-hidden="true"></CustomIcon></a>
+```
+
+**File**: `crates/biome_html_analyze/tests/specs/a11y/useAnchorContent/svelte/invalid.svelte.snap` (modified, +25/-0)
+```diff
+@@ -32,6 +32,9 @@ expression: invalid.svelte
+ <a aria-label={label} />
+ <a title={label}>    </a>
+ 
++<!-- A hidden component cannot provide accessible content -->
++<a><CustomIcon aria-hidden="true"></CustomIcon></a>
++
+ ```
+ 
+ # Diagnostics
+@@ -365,6 +368,28 @@ invalid.svelte:27:1 lint/a11y/useAnchorContent ━━━━━━━━━━━
+   > 27 │ <a title={label}>    </a>
+        │ ^^^^^^^^^^^^^^^^^^^^^^^^^
+     28 │ 
++    29 │ <!-- A hidden component cannot provide accessible content -->
++  
++  i All links on a page should have content that is accessible to screen readers.
++  
++  i Accessible content refers to digital content that is designed and structured in a way that makes it easy for people with disabilities to access, understand, and interact with using assistive technologies.
++  
++  i Follow these links for more information,
++     WCAG 2.4.4
++     WCAG 4.1.2
++  
++
++```
++
++```
++invalid.svelte:30:1 lint/a11y/useAnchorContent ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  × Provide screen reader accessible content when using a elements.
++  
++    29 │ <!-- A hidden component cannot provide accessible content -->
++  > 30 │ <a><CustomIcon aria-hidden="true"></CustomIcon></a>
++       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++    31 │ 
+   
+   i All links on a page should have content that is accessible to screen readers.
+   
+```
+
+---
+
+### Incident Patch 3: `96cc3527` (2026-12-18)
+**Commit Message**: fix(js_parser): handle delete sequence expressions (#13764)
+
+Co-authored-by: Carson McManus <[REDACTED_EMAIL]>
+
+**File**: `.changeset/thick-dryers-think.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed [#13763](https://github.com/biomejs/biome/issues/13763): Sequence expressions used as `delete` operands, such as `delete (a, b)`, are now accepted by the Javascript parser.
++
++
+```
+
+**File**: `crates/biome_js_parser/src/syntax/expr.rs` (modified, +7/-0)
+```diff
+@@ -1653,6 +1653,13 @@ impl RewriteParseEvents for DeleteExpressionRewriter {
+             };
+ 
+             self.exited_private_name = kind == JS_PRIVATE_NAME;
++        } else if kind == JS_SEQUENCE_EXPRESSION {
++            // `delete (a, b)` and `delete (0, this.#x)` are valid: the operand is a
++            // sequence expression, not the identifier or private member that happens
++            // to be its last element.
++            self.exited_ident_expr = None;
++            self.exited_private_member_expr = None;
++            self.exited_private_name = false;
+         }
+ 
+         self.result = Some(node.into());
+```
+
+**File**: `crates/biome_js_parser/tests/js_test_suite/error/unary_delete_parenthesized.js` (modified, +0/-2)
+```diff
+@@ -1,8 +1,6 @@
+ delete (ident);
+ delete ((ident));
+-delete (obj.key, ident);
+ delete (obj.#member);
+ delete (func().#member);
+ delete (obj?.#member);
+ delete (obj?.inner.#member);
+-delete (obj.key, obj.#key);
+```
+
+**File**: `crates/biome_js_parser/tests/js_test_suite/error/unary_delete_parenthesized.js.snap` (modified, +123/-259)
+```diff
+@@ -8,12 +8,10 @@ expression: snapshot
+ ```js
+ delete (ident);
+ delete ((ident));
+-delete (obj.key, ident);
+ delete (obj.#member);
+ delete (func().#member);
+ delete (obj?.#member);
+ delete (obj?.inner.#member);
+-delete (obj.key, obj.#key);
+ 
+ ```
+ 
+@@ -70,193 +68,124 @@ JsModule {
+                     DELETE_KW@33..41 "delete" [Newline("\n")] [Whitespace(" ")],
+                     JsParenthesizedExpression {
+                         l_paren_token: L_PAREN@41..42 "(" [] [],
+-                        expression: JsSequenceExpression {
+-                            left: JsStaticMemberExpression {
+-                                object: JsIdentifierExpression {
+-                                    name: JsReferenceIdentifier {
+-                                        value_token: IDENT@42..45 "obj" [] [],
+-                                    },
+-                                },
+-                                operator_token: DOT@45..46 "." [] [],
+-                                member: JsName {
+-                                    value_token: IDENT@46..49 "key" [] [],
+-                                },
+-                            },
+-                            comma_token: COMMA@49..51 "," [] [Whitespace(" ")],
+-                            right: JsIdentifierExpression {
+-                                name: JsReferenceIdentifier {
+-                                    value_token: IDENT@51..56 "ident" [] [],
+-                                },
+-                            },
+-                        },
+-                        r_paren_token: R_PAREN@56..57 ")" [] [],
+-                    },
+-                ],
+-            },
+-            semicolon_token: SEMICOLON@57..58 ";" [] [],
+-        },
+-        JsExpressionStatement {
+-            expression: JsBogusExpression {
+-                items: [
+-                    DELETE_KW@58..66 "delete" [Newline("\n")] [Whitespace(" ")],
+-                    JsParenthesizedExpression {
+-                        l_paren_token: L_PAREN@66..67 "(" [] [],
+                         expression: JsStaticMemberExpression {
+                             object: JsIdentifierExpression {
+                                 name: JsReferenceIdentifier {
+-                                    value_token: IDENT@67..70 "obj" [] [],
++                                    value_token: IDENT@42..45 "obj" [] [],
+                                 },
+                             },
+-                            operator_token: DOT@70..71 "." [] [],
++                            operator_token: DOT@45..46 "." [] [],
+                             member: JsPrivateName {
+-                                hash_token: HASH@71..72 "#" [] [],
+-                                value_token: IDENT@72..78 "member" [] [],
++                                hash_token: HASH@46..47 "#" [] [],
++                                value_token: IDENT@47..53 "member" [] [],
+                             },
+                         },
+-                        r_paren_token: R_PAREN@78..79 ")" [] [],
++                        r_paren_token: R_PAREN@53..54 ")" [] [],
+                     },
+                 ],
+             },
+-            semicolon_token: SEMICOLON@79..80 ";" [] [],
++            semicolon_token: SEMICOLON@54..55 ";" [] [],
+         },
+         JsExpressionStatement {
+             expression: JsBogusExpression {
+                 items: [
+-                    DELETE_KW@80..88 "delete" [Newline("\n")] [Whitespace(" ")],
++                    DELETE_KW@55..63 "delete" [Newline("\n")] [Whitespace(" ")],
+                     JsParenthesizedExpression {
+-                        l_paren_token: L_PAREN@88..89 "(" [] [],
++                        l_paren_token: L_PAREN@63..64 "(" [] [],
+                         expression: JsStaticMemberExpression {
+                             object: JsCallExpression {
+                                 callee: JsIdentifierExpression {
+                                     name: JsReferenceIdentifier {
+-                                        value_token: IDENT@89..93 "func" [] [],
++                                        value_token: IDENT@64..68 "func" [] [],
+                                     },
+                                 },
+                                 optional_chain_token: missing (optional),
+                                 type_arguments: missing (optional),
+                                 arguments: JsCallArguments {
+-                                    l_paren_token: L_PAREN@93..94 "(" [] [],
++                                    l_paren_token: L_PAREN@68..69 "(" [] [],
+                                     args: JsCallArgumentList [],
+-                                    r_paren_token: R_PAREN@94..95 ")" [] [],
++                                    r_paren_token: R_PAREN@69..70 ")" [] [],
+                                 },
+                             },
+-                            operator_token: DOT@95..96 "." [] [],
++                            operator_token: DOT
+```
+
+**File**: `crates/biome_js_parser/tests/js_test_suite/ok/unary_delete_sequence.js` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++delete (obj.key, ident);
++delete (0, ident);
++delete (a, b, c);
++delete ((a, b));
++class TestClass { #member = true; method() { delete (0, this.#member) } }
++class TestClass { #member = true; method() { delete (obj.key, obj.#member) } }
+```
+
+**File**: `crates/biome_js_parser/tests/js_test_suite/ok/unary_delete_sequence.js.snap` (added, +513/-0)
+```diff
+@@ -0,0 +1,513 @@
++---
++source: crates/biome_js_parser/tests/spec_test.rs
++expression: snapshot
++---
++
++## Input
++
++```js
++delete (obj.key, ident);
++delete (0, ident);
++delete (a, b, c);
++delete ((a, b));
++class TestClass { #member = true; method() { delete (0, this.#member) } }
++class TestClass { #member = true; method() { delete (obj.key, obj.#member) } }
++
++```
++
++
++## AST
++
++```
++JsModule {
++    bom_token: missing (optional),
++    interpreter_token: missing (optional),
++    directives: JsDirectiveList [],
++    items: JsModuleItemList [
++        JsExpressionStatement {
++            expression: JsUnaryExpression {
++                operator_token: DELETE_KW@0..7 "delete" [] [Whitespace(" ")],
++                argument: JsParenthesizedExpression {
++                    l_paren_token: L_PAREN@7..8 "(" [] [],
++                    expression: JsSequenceExpression {
++                        left: JsStaticMemberExpression {
++                            object: JsIdentifierExpression {
++                                name: JsReferenceIdentifier {
++                                    value_token: IDENT@8..11 "obj" [] [],
++                                },
++                            },
++                            operator_token: DOT@11..12 "." [] [],
++                            member: JsName {
++                                value_token: IDENT@12..15 "key" [] [],
++                            },
++                        },
++                        comma_token: COMMA@15..17 "," [] [Whitespace(" ")],
++                        right: JsIdentifierExpression {
++                            name: JsReferenceIdentifier {
++                                value_token: IDENT@17..22 "ident" [] [],
++                            },
++                        },
++                    },
++                    r_paren_token: R_PAREN@22..23 ")" [] [],
++                },
++            },
++            semicolon_token: SEMICOLON@23..24 ";" [] [],
++        },
++        JsExpressionStatement {
++            expression: JsUnaryExpression {
++                operator_token: DELETE_KW@24..32 "delete" [Newline("\n")] [Whitespace(" ")],
++                argument: JsParenthesizedExpression {
++                    l_paren_token: L_PAREN@32..33 "(" [] [],
++                    expression: JsSequenceExpression {
++                        left: JsNumberLiteralExpression {
++                            value_token: JS_NUMBER_LITERAL@33..34 "0" [] [],
++                        },
++                        comma_token: COMMA@34..36 "," [] [Whitespace(" ")],
++                        right: JsIdentifierExpression {
++                            name: JsReferenceIdentifier {
++                                value_token: IDENT@36..41 "ident" [] [],
++                            },
++                        },
++                    },
++                    r_paren_token: R_PAREN@41..42 ")" [] [],
++                },
++            },
++            semicolon_token: SEMICOLON@42..43 ";" [] [],
++        },
++        JsExpressionStatement {
++            expression: JsUnaryExpression {
++                operator_token: DELETE_KW@43..51 "delete" [Newline("\n")] [Whitespace(" ")],
++                argument: JsParenthesizedExpression {
++                    l_paren_token: L_PAREN@51..52 "(" [] [],
++                    expression: JsSequenceExpression {
++                        left: JsSequenceExpression {
++                            left: JsIdentifierExpression {
++                                name: JsReferenceIdentifier {
++                                    value_token: IDENT@52..53 "a" [] [],
++                                },
++                            },
++                            comma_token: COMMA@53..55 "," [] [Whitespace(" ")],
++                            right: JsIdentifierExpression {
++                                name: JsReferenceIdentifier {
++                                    value_token: IDENT@55..56 "b" [] [],
++                                },
++                            },
++                        },
++                        comma_token: COMMA@56..58 "," [] [Whitespace(" ")],
++                        right: JsIdentifierExpression {
++                            name: JsReferenceIdentifier {
++                                value_token: IDENT@58..59 "c" [] [],
++                            },
++                        },
++                    },
++                    r_paren_token: R_PAREN@59..60 ")" [] [],
++                },
++            },
++            semicolon_token: SEMICOLON@60..61 ";" [] [],
++        },
++        JsExpressionStatement {
++            expression: JsUnaryExpression {
++                operator_token: DELETE_KW@61..69 "delete" [Newline("\n")] [Whitespace(" ")],
++                argument: JsParenthesizedExpression {
++                    l_paren_token: L_PAREN@69..70 "(" [] [],
++                    expression: JsParenthesizedExpression {
++                        l_paren_token: L_PAREN@70..71 "(" [] [],
++                        expression: 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13759** (2026-12-15): ci: fix release job failing on main (@dyc3)
-- **PR #13750** (2026-12-14): chore(deps): update dependency @changesets/cli to v3.1.0 (@renovate[bot])
-- **PR #13749** (2026-12-14): fix(deps): update dependency prettier to v3.10.2 (@renovate[bot])
-- **PR #13748** (closed): fix(lint): stop noDocumentCookie from overflowing the stack on cyclic aliases (@jaeminbird)
-- **PR #13747** (2026-12-14): fix(deps): update @biomejs packages (@renovate[bot])
-- **PR #13746** (closed): chore(deps): update dependency @types/node to v24.19.5 - autoclosed (@renovate[bot])
+- **PR #13792** (2026-12-18): docs(agents): skip untriaged and claimed issues (@dyc3)
+- **PR #13790** (2026-12-18): chore: update rule metadata (@dyc3)
+- **PR #13789** (2026-12-17): perf(cli): buffer console output and visit diff advices once (@dyc3)
+- **PR #13767** (2026-12-17): fix(lint/noSuspiciousSemicolonInJsx): ignore script and style elements (@tannn86)
+- **PR #13766** (2026-12-17): refactor(lint): remove noArrayForEach in favor of noForEach (@dyc3)
+- **PR #13764** (2026-12-18): fix(js_parser): handle delete sequence expressions (@abinrajmk8)
 
 ---
 
@@ -1208,16 +2051,16 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add useGithubActionsWorkflowName
+## X. lint/css): check SCSS parent selector suffixes in noUnusedClasses
 
 **RULE**:
-When implementing operations in `.changeset/add-use-github-actions-workflow-name-rule.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/scss-unused-classes-parent-suffix.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f46ea94`: add useGithubActionsWorkflowName. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6192ac6a`: lint/css): check SCSS parent selector suffixes in noUnusedClasses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/add-use-github-actions-workflow-name-rule.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/scss-unused-classes-parent-suffix.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
@@ -1226,15 +2069,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 "@biomejs/biome": patch
 ---
 
-Added the nursery rule [`useGithubActionsWorkflowName`](https://biomejs.dev/linter/rules/use-github-actions-workflow-name/), which requires GitHub Actions workflows to have a non-empty top-level `name`.
-
-```yaml
-# The workflow missing a top-level "name" key.
-on: push
-jobs:
-  build:
-    runs-on: ubuntu-latest
-```
+Fixed [`noUnusedClasses`](https://biomejs.dev/linter/rules/no-unused-classes/) missing classes built from an SCSS parent selector suffix. The rule now checks `&__element` in `.block { &__element {} }` as the class `block__element`.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1244,4 +2079,4 @@ jobs:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f46ea94` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6192ac6a` are properly handled with clean fallback behavior.

@@ -20272,3 +20272,7 @@ Every entry in this ledger must capture:
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `2f114ba4` | Multi-dimensional audit evidence | 2026-12-19T04:58:28.586Z |
 | `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-19T05:15:07.732Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `5d00df61` | Multi-dimensional audit evidence | 2026-12-19T05:15:10.757Z |
+| `learn-huggingface-cloudflare-clef-flash` | `https://huggingface.co/Cloudflare/clef-flash` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-19T05:29:12.624Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `7d3e4496` | Multi-dimensional audit evidence | 2026-12-19T05:29:17.617Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `667936cc` | Multi-dimensional audit evidence | 2026-12-19T05:29:26.769Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `7a68f047` | Multi-dimensional audit evidence | 2026-12-19T05:29:29.718Z |
