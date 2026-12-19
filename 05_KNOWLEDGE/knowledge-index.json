@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T13:42:05.069Z",
+  "last_updated": "2026-12-19T13:58:58.942Z",
   "total_verified_learnings": 9363,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38350,
+  "total_items": 38357,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113979,9 +113979,9 @@
       "title": "Technical Construction Intelligence: kirillzyusko-react-native-keyboard-controller-learnings Core Invariants",
       "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "1776cad1be1749be4f059e02c875b8107f8d505822e0dd80d3998d6058c3e729",
+      "content_hash": "16c9f25bf6cfc3d4f73485d28b4909eabf775c6e7559249a4edf8756e14e43ca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T03:40:31.648Z"
+      "persisted_at": "2026-12-19T13:58:54.946Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kirillzyusko-react-native-keyb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kirillzyusko-react-native-keyb",
@@ -113991,9 +113991,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kirillzyusko-react-native-keyboard-controller-learnings",
       "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "951e61c79c61840423903dbc7e00d673ad8b570635706c92ae7af985965177bb",
+      "content_hash": "2a1757b3a004706d5940e689408effa61d1cb662af0007ceb702e372f4de80a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T03:40:31.997Z"
+      "persisted_at": "2026-12-19T13:58:55.235Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants",
@@ -213244,8 +213244,8 @@
       "slug": "clockworklabs-spacetimedb",
       "platform": "github",
       "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-      "source_version": "37235553",
-      "content_hash": "8b828959d8b004d30ca599b5a94abac726ef1830b58281c6436681b4777f8200",
+      "source_version": "5c35bf8d",
+      "content_hash": "d7a0d63674641bbe944c3d8e8f5d85b9464be08a5c62a77a7e7dc1e1f0246081",
       "dossier_path": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "promoted_rules": [
@@ -213368,6 +213368,11 @@
           "number": 14740,
           "title": "Accept Uint8Array uploads in the Files submodule",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14992,
+          "title": "Fail the docs build in CI when docs/static/llms.md is out of date",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213375,7 +213380,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T06:05:28.464Z",
+      "verified_at": "2026-12-19T13:58:48.930Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213429,10 +213434,10 @@
       "relative_path": "08_VERIFICATION/clockworklabs-spacetimedb-verification-protocol-empirical-defect-shield-for-cloc.md",
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs/SpacetimeDB",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "37235553",
-      "content_hash": "bd1986aef5b3cb4d57d0278cc3ebb9cd28d8cf9eb0b930303b89f15c897f7137",
+      "source_version": "5c35bf8d",
+      "content_hash": "8b046370159daa84048139febef410e44edae8e60a84acc6523218744519ba22",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T06:05:30.158Z"
+      "persisted_at": "2026-12-19T13:58:50.299Z"
     },
     "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness": {
       "item_id": "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness",
@@ -231673,7 +231678,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
       "source_version": "hf-deepseek-ai-deepseek-v3",
-      "content_hash": "a4f81d9957d540d7267e83053d8a0e3fc475cde8c08eefe219265df605600260",
+      "content_hash": "2cbac25e6751ab9a55f61f3f319ca112425a84cf9ed0639f9e55593d5d4cc8d9",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md",
       "promoted_rules": [],
@@ -231682,7 +231687,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T23:22:02.897Z",
+      "verified_at": "2026-12-19T13:58:33.727Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231699,9 +231704,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V3",
       "source_version": "hf-deepseek-ai-deepseek-v3",
-      "content_hash": "3b1d8691a6c831b8eb42aa70ae5b1ba9227ae3b9fcfa2e82b6e529e3ea65b251",
+      "content_hash": "45f96ee35a5b20a1cb45ef2b5c8c67d53323cbf03dd1f47ccc7ed8115541387e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T23:22:03.589Z"
+      "persisted_at": "2026-12-19T13:58:34.516Z"
     },
     "learn-github-keybase-client": {
       "learning_id": "learn-github-keybase-client",
@@ -231844,9 +231849,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v3-learnings",
       "source_version": "HEAD",
-      "content_hash": "c63dfc8196f7aed2a8a0a68a3b706c8bb43a8ec2e6a53f4846da18628a40af7c",
+      "content_hash": "b3038321b8cc54cca81e781607cea00cf5df90284d7cb59c7472c4edca90c1ba",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T23:22:15.936Z"
+      "persisted_at": "2026-12-19T13:58:53.726Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants",
@@ -248840,8 +248845,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "a73dc7e7",
-      "content_hash": "b7c25bce5717fa2a0ddce8f7f5560f5614641310e2c0effbd61dd2dc74c3e679",
+      "source_version": "a430c03c",
+      "content_hash": "a16aba326cbe6c668dae747aff84bd09be646ca91c1f225c5b2b0e66e13fb9f1",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -248984,6 +248989,11 @@
           "number": 14766,
           "title": "Update dependency semver to v7.8.6 [SECURITY]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14991,
+          "title": "state rename duplicating ReplaceWith entries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248991,7 +249001,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T08:51:58.115Z",
+      "verified_at": "2026-12-19T13:58:45.228Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249045,10 +249055,10 @@
       "relative_path": "08_VERIFICATION/pulumi-pulumi-verification-protocol-empirical-defect-shield-for-pulumi-pulumi.md",
       "title": "Verification Protocol: Empirical Defect Shield for pulumi/pulumi",
       "repository": "pulumi/pulumi",
-      "source_version": "a73dc7e7",
-      "content_hash": "8db3e96db0168d30b71b0838592053befb21e0e64aa4ff3521b8aaa806b6fe60",
+      "source_version": "a430c03c",
+      "content_hash": "d4a4efbd42a4dc8fc782b2d3ec8ba90f5b50d97fad5c05492e9fca5180742368",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T08:52:00.044Z"
+      "persisted_at": "2026-12-19T13:58:46.596Z"
     },
     "learn-github-ytsaurus-ytsaurus": {
       "learning_id": "learn-github-ytsaurus-ytsaurus",
@@ -249310,9 +249320,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pulumi-pulumi-learnings",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2dc217e5e6d678d731348c600622795380a81b5e7e358dd5c157e9d11147817",
+      "content_hash": "8731e884d400b35ba72f072e090dee6c42da62157ddc381187df77f2d7474063",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T08:52:11.731Z"
+      "persisted_at": "2026-12-19T13:58:58.942Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -290048,8 +290058,8 @@
       "slug": "kirillzyusko-react-native-keyboard-controller",
       "platform": "github",
       "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-      "source_version": "ec441b79",
-      "content_hash": "14004348635cd40e071bd462518ceee7f7acf3b313c6bacc755cd62bd2d4c994",
+      "source_version": "3f90ecb0",
+      "content_hash": "8689d06e539ab706d7ba746503a74322aa579375be795691ead0c41c4237c2ed",
       "dossier_path": "07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
       "promoted_rules": [
@@ -290087,6 +290097,11 @@
           "number": 14297,
           "title": "animate views when an interactive keyboard dismissal is cancelled",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14990,
+          "title": "report the part of the keyboard that covers the app window",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -290094,7 +290109,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T03:38:02.560Z",
+      "verified_at": "2026-12-19T13:58:42.245Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293225,9 +293240,9 @@
       "title": "Architecture Intelligence: pulumi-pulumi-learnings Core Invariants",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e702e284e4eff9ebe8cac72894380d5277b4edfa9306d1ff9d1eb754d9ce359",
+      "content_hash": "778e14f028cfebb0637cdb4ec2ef2c18049bf100d7d2e4758f76f53a782a4d88",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T02:24:37.644Z"
+      "persisted_at": "2026-12-19T13:58:58.654Z"
     },
     "candidate_directive-release-1-2-1": {
       "item_id": "candidate_directive-release-1-2-1",
@@ -299545,10 +299560,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-technical-construction-intelligence-clockworklabs-spac.md",
       "title": "Technical Construction Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "37235553",
-      "content_hash": "ceda5c23532b3496566c34309d8fa21ac617bf0c6069fee23dac6b61320cf51d",
+      "source_version": "5c35bf8d",
+      "content_hash": "e4665d57415af871d3db9539e27e6594bedaefc9796fc94c40d8f570e7755f40",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T06:05:29.709Z"
+      "persisted_at": "2026-12-19T13:58:49.969Z"
     },
     "candidate_directive-docs-fix-daily-docs-audit-drift": {
       "item_id": "candidate_directive-docs-fix-daily-docs-audit-drift",
@@ -315085,10 +315100,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-architecture-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Architecture Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "27859e63",
-      "content_hash": "b30cffc160b838e60e288350fd28f1f538916699c82956c70111ab8b071b7571",
+      "source_version": "a430c03c",
+      "content_hash": "6ad2d38095b05858ee455d329c3b4c468468e6cce99fea16e77503af4c2a9184",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T02:24:24.753Z"
+      "persisted_at": "2026-12-19T13:58:46.296Z"
     },
     "candidate_directive-grpc-make-workdata-a-struct-instead-of-a-boxed-trait-object": {
       "item_id": "candidate_directive-grpc-make-workdata-a-struct-instead-of-a-boxed-trait-object",
@@ -538225,6 +538240,96 @@
       "content_hash": "38fbb2176631d2740f672d98507d63fe14037b16be179781901d6a00035e09bb",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T13:40:57.774Z"
+    },
+    "rule-14990": {
+      "learning_id": "rule-14990",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14990,
+      "title": "report the part of the keyboard that covers the app window",
+      "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
+      "source_version": "3f90ecb0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T13:58:42.245Z"
+    },
+    "candidate_directive-report-the-part-of-the-keyboard-that-covers-the-app-window": {
+      "item_id": "candidate_directive-report-the-part-of-the-keyboard-that-covers-the-app-window",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G84M-report-the-part-of-the-keyboard-that-covers-the-app-window.md",
+      "title": "report the part of the keyboard that covers the app window",
+      "repository": "kirillzyusko/react-native-keyboard-controller",
+      "source_version": "3f90ecb0",
+      "content_hash": "3afe669e40814d7d72e148425c2c5e0aa8675c8cd6e94c4db83a7f881e540c14",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T13:58:42.982Z"
+    },
+    "rule-14991": {
+      "learning_id": "rule-14991",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14991,
+      "title": "state rename duplicating ReplaceWith entries",
+      "source_url": "https://github.com/pulumi/pulumi",
+      "source_version": "a430c03c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T13:58:45.228Z"
+    },
+    "candidate_directive-state-rename-duplicating-replacewith-entries": {
+      "item_id": "candidate_directive-state-rename-duplicating-replacewith-entries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GJZ3-state-rename-duplicating-replacewith-entries.md",
+      "title": "state rename duplicating ReplaceWith entries",
+      "repository": "pulumi-pulumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3fade1fa81f5fbe5c84fa5cddf47ec8cc0bbdde7a1afa15d2f2f953716ee4efe",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T13:58:58.336Z"
+    },
+    "rule-14992": {
+      "learning_id": "rule-14992",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14992,
+      "title": "Fail the docs build in CI when docs/static/llms.md is out of date",
+      "source_url": "https://github.com/clockworklabs/SpacetimeDB",
+      "source_version": "5c35bf8d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T13:58:48.930Z"
+    },
+    "candidate_directive-fail-the-docs-build-in-ci-when-docs-static-llms-md-is-out-of-date": {
+      "item_id": "candidate_directive-fail-the-docs-build-in-ci-when-docs-static-llms-md-is-out-of-date",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GD9V-fail-the-docs-build-in-ci-when-docs-static-llms-md-is-out-of-date.md",
+      "title": "Fail the docs build in CI when docs/static/llms.md is out of date",
+      "repository": "clockworklabs/SpacetimeDB",
+      "source_version": "5c35bf8d",
+      "content_hash": "bb0a59286e721eeb6e12e6cfe8f0115e29ba7ab563248f8ad832daab9cf7e0a1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T13:58:49.652Z"
+    },
+    "candidate_directive-ios-report-the-part-of-the-keyboard-that-covers-the-app-window": {
+      "item_id": "candidate_directive-ios-report-the-part-of-the-keyboard-that-covers-the-app-window",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GH3Q-ios-report-the-part-of-the-keyboard-that-covers-the-app-window.md",
+      "title": "ios): report the part of the keyboard that covers the app window",
+      "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9637d1760c420a4d58ae75304be574c250dc56e125897d47f2a67a72e281a674",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T13:58:54.614Z"
     }
   },
   "ai-builder-brain": {

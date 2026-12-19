@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T13:39:22.838Z",
+  "last_updated": "2026-12-19T13:58:49.307Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1310,14 +1310,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "content_hash": "a4f81d9957d540d7267e83053d8a0e3fc475cde8c08eefe219265df605600260",
-      "verified_at": "2026-12-13T23:22:03.265Z",
+      "content_hash": "2cbac25e6751ab9a55f61f3f319ca112425a84cf9ed0639f9e55593d5d4cc8d9",
+      "verified_at": "2026-12-19T13:58:34.144Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T23:22:03.265Z"
+      "last_updated": "2026-12-19T13:58:34.144Z"
     },
     "baidu/Unlimited-OCR": {
       "repository": "baidu/Unlimited-OCR",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "b7c25bce5717fa2a0ddce8f7f5560f5614641310e2c0effbd61dd2dc74c3e679",
-      "verified_at": "2026-12-18T08:51:58.790Z",
+      "content_hash": "a16aba326cbe6c668dae747aff84bd09be646ca91c1f225c5b2b0e66e13fb9f1",
+      "verified_at": "2026-12-19T13:58:45.624Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T08:51:58.790Z"
+      "last_updated": "2026-12-19T13:58:45.624Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "8b828959d8b004d30ca599b5a94abac726ef1830b58281c6436681b4777f8200",
-      "verified_at": "2026-12-18T06:05:28.964Z",
+      "content_hash": "d7a0d63674641bbe944c3d8e8f5d85b9464be08a5c62a77a7e7dc1e1f0246081",
+      "verified_at": "2026-12-19T13:58:49.307Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T06:05:28.964Z"
+      "last_updated": "2026-12-19T13:58:49.307Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",
@@ -17046,14 +17046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
-      "content_hash": "14004348635cd40e071bd462518ceee7f7acf3b313c6bacc755cd62bd2d4c994",
-      "verified_at": "2026-12-16T03:38:03.026Z",
+      "content_hash": "8689d06e539ab706d7ba746503a74322aa579375be795691ead0c41c4237c2ed",
+      "verified_at": "2026-12-19T13:58:42.642Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T03:38:03.026Z"
+      "last_updated": "2026-12-19T13:58:42.642Z"
     },
     "margelo/react-native-blur": {
       "repository": "margelo/react-native-blur",

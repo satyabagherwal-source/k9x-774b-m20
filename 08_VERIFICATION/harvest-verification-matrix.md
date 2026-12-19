@@ -20347,3 +20347,7 @@
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T13:40:07.043Z` | `hf-meta-llama-llama-2-7b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-885EA8AF` [Domain J] | Yes (`b93dd81d...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T13:40:56.149Z` | `hf-meta-llama-llama-2-7b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-55E6E36F` [Domain J] | Yes (`e63a9f87...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T13:41:52.429Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-18548FFF` [Domain K] | Yes (`61950da8...`) |
+| `CYCLE-20261219-G1AG` | `2026-12-19T13:58:34.120Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`2cbac25e...`) |
+| `CYCLE-20261219-G7UQ` | `2026-12-19T13:58:42.626Z` | `kirillzyusko/react-native-keyboard-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14990` | Yes (`8689d06e...`) |
+| `CYCLE-20261219-GA5L` | `2026-12-19T13:58:45.609Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14991` | Yes (`a16aba32...`) |
+| `CYCLE-20261219-GCZV` | `2026-12-19T13:58:49.291Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14992` | Yes (`d7a0d636...`) |

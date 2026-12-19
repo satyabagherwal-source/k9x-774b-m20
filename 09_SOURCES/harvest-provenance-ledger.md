@@ -20380,3 +20380,7 @@ Every entry in this ledger must capture:
 | `learn-dom-j-885ea8af` | `project://hf-meta-llama-llama-2-7b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | 2026-12-19T13:40:07.043Z |
 | `learn-dom-j-55e6e36f` | `project://hf-meta-llama-llama-2-7b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | 2026-12-19T13:40:56.149Z |
 | `learn-dom-k-18548fff` | `project://aquasecurity-trivy` | `d44b6ba4` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-19T13:41:52.429Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-19T13:58:34.126Z |
+| `learn-github-kirillzyusko-react-native-keyboard-controller` | `https://github.com/kirillzyusko/react-native-keyboard-controller` | `3f90ecb0` | Multi-dimensional audit evidence | 2026-12-19T13:58:42.633Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `a430c03c` | Multi-dimensional audit evidence | 2026-12-19T13:58:45.615Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `5c35bf8d` | Multi-dimensional audit evidence | 2026-12-19T13:58:49.297Z |

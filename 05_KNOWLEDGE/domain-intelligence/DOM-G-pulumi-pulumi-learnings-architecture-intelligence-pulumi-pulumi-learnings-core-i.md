@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T02:24:37.063Z",
+  "timestamp": "2026-12-19T13:58:58.145Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pulumi-pulumi-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pulumi-pulumi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T02:24:37.063Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T13:58:58.145Z`  
 > **Learning ID**: `LEARN-EVO-pulumi-pulumi-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `27859e63`  
+> **Source Version**: `a430c03c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T02:24:21.993Z  
+> **Timestamp**: 2026-12-19T13:58:43.865Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T02:24:21.986Z  
+> **Harvest Timestamp**: 2026-12-19T13:58:43.858Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 25993 stars
+- **Stars / Engagement**: 26016 stars
 
 ---
 
@@ -152,7 +152,6 @@ package diy
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -167,6 +166,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/retry"
 	"github.com/pulumi/pulumi/sdk/v3/go/property"
 
+	"github.com/segmentio/encoding/json"
 	"go.opentelemetry.io/otel"
 	"gocloud.dev/blob"
 	"gocloud.dev/gcerrors"
@@ -179,6 +179,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/common/apitype"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/encoding"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource/config"
+	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/logging"
@@ -235,12 +236,13 @@ func (b *diyBackend) getTarget(
 	}
 
 	return &deploy.Target{
-		Name:         ref.Name(),
-		Organization: "organization", // diy has no organizations really, but we just always say it's "organization"
-		Config:       cfg,
-		Decrypter:    dec,
-		Snapshot:     snapshot,
-		Tags:         tags,
+		QualifiedStackName: ref.FullyQualifiedName(),
+		Name:               ref.Name(),
+		Organization:       "organization", // diy has no organizations really, but we just always say it's "organization"
+		Config:             cfg,
+		Decrypter:          dec,
+		Snapshot:           snapshot,
+		Tags:               tags,
 	}, nil
 }
 
@@ -341,7 +343,7 @@ func (b *diyBackend) getCheckpoint(
 	if err != nil {
 		return nil, 0, nil, err
 	}
-	m := encoding.Compress(encoding.JSON, encoding.DetectCompression(byts))
+	m := encoding.Compress(diyJSONMarshaler, encoding.DetectCompression(byts))
 
 	return stack.UnmarshalVersionedCheckpointToLatestCheckpoint(m, byts)
 }
@@ -388,6 +390,26 @@ func marshalVersionedCheckpoint(
 	}, nil
 }
 
+// marshalUntypedDeployment makes a checkpoint from a deployment that the caller supplies. The marshaler copies a
+// json.RawMessage without changes, so compact the deployment first to keep the checkpoint compact.
+func marshalUntypedDeployment(
+	stackName tokens.QName,
+	deployment *apitype.UntypedDeployment,
+) (*apitype.VersionedCheckpoint, error) {
+	contract.Requiref(deployment != nil, "deployment", "must not be nil")
+
+	compacted := *deployment
+	if len(deployment.Deployment) > 0 {
+		var buf bytes.Buffer
+		if err := json.Compact(&buf, deployment.Deployment); err != nil {
+			return nil, fmt.Errorf("compacting deployment: %w", err)
+		}
+		compacted.Deployment = buf.Bytes()
+	}
+
+	return stack.MarshalUntypedDeploymentToVersionedCheckpointWithMarshaler(diyJSONMarshaler, stackName, &compacted)
+}
+
 func (b *diyBackend) saveCheckpoint(
 	ctx context.Context,
 	ref *diyBackendReference,
@@ -426,26 +448,7 @@ func (b *diyBackend) saveCheckpoint(
 		return "", "", fmt.Errorf("An IO error occurred while marshalling the checkpoint: %w", err)
 	}
 
-	// Back up the existing file if it already exists. Don't delete the original, the following WriteAll will
-	// atomically replace it anyway and various other bits of the system depend on being able to find the
-	// .json file to know the stack currently exists (see https://github.com/pulumi/pulumi/issues/9033 for
-	// context).
-	//
-	// We only back up the file we're about to write and, if the compression format changed, back up the
-	// old format. Keep the old format active until the replacement has been written successfully.
-	backupFile = backupTarget(ctx, b.bucket, file, true)
-	oldFile := ""
-	if existingCompression != b.compression {
-		filePlain := stripCompressionExt(file)
-		switch existingCompression {
-		case encoding.CompressionNone:
-			oldFile = filePlain
-		case encoding.CompressionGzip:
-			oldFile = filePlain + encoding.GZIPExt
-		case encoding.CompressionZstd:
-			oldFile = filePlain + encoding.ZSTDExt
-		}
-		if backupFile = backupTarget(ctx, b.bucket, oldFile, true); backupFile == "" 
+	// Back up the existing file if it already
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/backend.go`
@@ -1000,18 +1003,17 @@ func SetUserAgentAIAgent(agent string) {
 }
 
 func sanitizeUserAgentToken(s string) string {
-	s = strings.TrimSpace(s)
-	if s == "" {
-		return ""
-	}
-	replacer := strings.NewReplacer(
-		" ", "-",
-		"\t", "-",
-		"(", "",
-		")", "",
-		";", "",
-	)
-	return replacer.Replace(s)
+	return strings.Map(func(r rune) rune {
+		switch {
+		case r == ' ' || r == '\t':
+			return '-'
+		case r == '(' || r == ')' || r == ';':
+			return -1
+		case r < '!' || r > '~':
+			return -1
+		}
+		return r
+	}, strings.TrimSpace(s))
 }
 
 func UserAgent() string {
@@ -1146,7 +1148,7 @@ func (t *refreshableAPIAccessToken) Get(_ context.Context) (string, error) {
 func (t *refreshableAPIAccessToken) Refresh(ctx context.Context, prevAccessToken string) error {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	// If another caller already refreshed while we were queued
+	// If a
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/client/api_endpoints.go`
@@ -1454,6 +1456,8 @@ type NeoTaskRequest struct {
 	// nil inherits all org-enabled integrations, a non-nil empty slice sends `[]` to opt out
 	// of every integration, and a populated slice allow-lists specific ones.
 	EnabledIntegrations *[]string `json:"enabledIntegrations,omitempty"`
+	// AgentDefinitionID is the agent the task runs as. Empty means the task runs as Neo.
+	AgentDefinitionID string `json:"agentDefinitionId,omitempty"`
 }
 
 // NeoTaskMessage represents the message content for a Neo task.
@@ -1553,12 +1557,7 @@ type PublishTemplateVersionCompleteResponse struct{}
 
 // Client provides a slim wrapper around the Pulumi HTTP/REST API.
 type Client struct {
-	userInfoMu sync.Mutex
-	apiURL     string
-	apiToken   accessToken
-	apiUser    string
-	apiOrgs    []string
-	tokenInfo  *workspace.TokenInformation // might be nil if runni
+	userInfoMu sync.Mut
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/client/console.go`
@@ -1717,15 +1716,15 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26102** (2026-12-11): **Workflow failure: Pull Request on #26054**
-  *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/26054  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-10T21:03:15.000Z](https://github.com/pulumi/pulumi/actions/runs/48640543350)
+- **Issue #26235** (2026-12-18): **Workflow failure: On Push at publish frozen release**
+  *Symptoms*: ## Workflow Failure  [On Push](<https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml>) has failed. See the list of failures below:  * [2026-12-18T19:05:10.000Z](<https://github.com/pulumi/pulumi/actions/runs/50361846439>)   * ❌ [publish frozen release](<https://github.com/pulumi/pulumi/actions/runs/50361846439/job/155375036119>): Test templates (failure)   * [2026-12-18T20:20:48.000Z](<https://github.com/pulumi/pulumi/actions/runs/50361846439>)   * ❌ [publish frozen release](<https://github.com/pulumi/pulumi/actions/runs/50361846439/job/155399145774>): Test templates (failure)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-11T19:34:53.000Z](https://github.com/pulumi/pulumi/actions/runs/48853754222)
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-18T23:37:00.000Z](https://github.com/pulumi/pulumi/actions/runs/50409721520)
 
-- **Issue #26082** (2026-12-09): **Workflow failure: On Push at publish frozen release**
-  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-09T11:31:53.000Z](https://github.com/pulumi/pulumi/actions/runs/48284063764)   - ❌ [publish frozen release](https://github.com/pulumi/pulumi/actions/runs/48284063764/job/148240526450): Test templates (failure)
+- **Issue #26224** (2026-12-18): **Workflow failure: On Push at dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64 (+5 more)**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-17T22:58:04.000Z](https://github.com/pulumi/pulumi/actions/runs/50176435782)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062296): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062309): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062368): Package (failure)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062390): Package (cancelled)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062404): Package (cancelled)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062455): Package (cancelled)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-09T11:46:46.000Z](https://github.com/pulumi/pulumi/actions/runs/48292268024)
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-18T09:48:21.000Z](https://github.com/pulumi/pulumi/actions/runs/50176435782)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1742,583 +1741,198 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cbd015a9` (2026-12-11)
-**Commit Message**: Hide internal loader tracebacks when reporting Python syntax errors (#26109)
-
-Before
-
-```
-Diagnostics:
-  pulumi:pulumi:Stack (error-journey-python-dev):
-    error: Program failed with an unhandled exception:
-    Traceback (most recent call last):
-      File "<cli>/pulumi-language-python-exec", line 247, in <module>
-        loop.run_until_complete(coro)
-        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
-      File "<python>/asyncio/base_events.py", line 719, in run_until_complete
-        return future.result()
-               ~~~~~~~~~~~~~^^
-      File "<sdk>/pulumi/runtime/stack.py", line 254, in run_in_stack
-        await run_pulumi_func(run)
-      File "<sdk>/pulumi/runtime/stack.py", line 151, in run_pulumi_func
-        raise ex
-      File "<sdk>/pulumi/runtime/stack.py", line 133, in run_pulumi_func
-        await result
-      File "<sdk>/pulumi/runtime/stack.py", line 237, in run
-        result = func()
-      File "<cli>/pulumi-language-python-exec", line 203, in run
-        runpy.run_path(args.PROGRAM, run_name="__main__")
-        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "<frozen runpy>", line 300, in run_path
-      File "<frozen runpy>", line 240, in _get_main_module_de
-
-**File**: `changelog/pending/sdk-python-fix-20261211-115335.yaml` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+component: sdk/python
-+kind: fix
-+body: Hide internal loader tracebacks when reporting Python syntax errors
-+time: 2026-12-11T11:53:35.334066+01:00
-```
-
-**File**: `sdk/python/cmd/pulumi-language-python-exec` (modified, +5/-1)
-```diff
-@@ -44,7 +44,11 @@ def get_abs_module_path(mod_path):
- 
- 
- def _get_user_stacktrace(user_program_abspath: str) -> str:
--    """grabs the current stacktrace and truncates it to show the only stacks pertaining to a user's program"""
-+    """Format compiler syntax errors or the traceback starting at the user's program."""
-+    error = sys.exc_info()[1]
-+    if isinstance(error, SyntaxError) and error.filename is not None:
-+        return "".join(traceback.format_exception_only(type(error), error))
-+
-     tb = traceback.extract_tb(sys.exc_info()[2])
- 
-     for frame_index, frame in enumerate(tb):
-```
-
-**File**: `sdk/python/lib/test/test_executor.py` (modified, +31/-0)
-```diff
-@@ -81,6 +81,37 @@ def test_executor_reports_program_exceptions(tmp_path: Path):
-     assert "__main__.py" in result.stdout + result.stderr
- 
- 
-+@pytest.mark.parametrize(
-+    "filename, source, line, message",
-+    [
-+        ("__main__.py", "def broken()\n    pass\n", 1, "SyntaxError: expected ':'"),
-+        ("broken.py", "def broken()\n    pass\n", 1, "SyntaxError: expected ':'"),
-+        (
-+            "__main__.py",
-+            "if True:\npass\n",
-+            2,
-+            "IndentationError: expected an indented block",
-+        ),
-+    ],
-+    ids=["main", "imported-module", "indentation"],
-+)
-+def test_executor_syntax_errors_omit_loader_tracebacks(
-+    tmp_path: Path, filename: str, source: str, line: int, message: str
-+):
-+    program = source
-+    if filename != "__main__.py":
-+        (tmp_path / filename).write_text(source)
-+        program = f"import sys\nsys.path.insert(0, {str(tmp_path)!r})\nimport broken\n"
-+    result = run_executor(tmp_path, program)
-+    output = result.stdout + result.stderr
-+    assert result.returncode == 32, output
-+    assert f'File "{tmp_path / filename}", line {line}' in output
-+    assert source.splitlines()[line - 1].strip() in output
-+    assert output.count(message) == 1
-+    assert "Traceback" not in output
-+    assert "pulumi-language-python-exec" not in output
-+
-+
- @pytest.mark.parametrize(
-     "program, message",
-     [
-```
-
----
-
-### Incident Patch 2: `40ff005a` (2026-12-10)
-**Commit Message**: Fix state move for components that own an explicit provider (#25853)
+### Incident Patch 1: `681718e9` (2026-12-18)
+**Commit Message**: Fix state rename duplicating ReplaceWith entries (#26225)
 
 ## Summary
 
-Fixes #25847.
+`stateReurnOperation` rewrites the dependencies of every other resource
+in the snapshot. `Dependencies` and `PropertyDependencies` are rebuilt
+into fresh values, but `ReplaceWith` was appended onto the existing
+slice, so every resource with a `replaceWith` came out of a `pulumi
+state rename` with its entries doubled, whether or not the rename
+touched it. It is now rebuilt the same way as the other dependencies.
 
-`pulumi state move` appended every copied provider to the destination
-before the moved resources. A provider whose parent is one of the moved
-resources (`new Provider(..., { parent: this })` inside a component)
-then came before its own parent, and the destination failed the
-integrity check.
-
-- All copied providers are now written in their source position,
-interleaved with the moved resources, so they come after their parent
-and after any moved resource they depend on. Their URNs are rewritten
-with the same map as the moved resources, so `--parent` works too.
-- The provider itself stays in the source stack, as before. Its parent
-there is gone, so it is reparented to the source root stack and renamed
-to the matching root-level URN with `stateReurnOperation`, which also
-rewrites the provider references and dependencies of the resources still
-using it.
-- `stateReurnOperation` appended to `ReplaceWith` without clearing it
-first, duplicating the entries of every resource with a `replaceWith` on
-each rename; it now resets the list.
+Split out of #25853, as asked in review there.
 
 ## Test plan
 
-- [x] Added appropriate unit tests - For all ch
+- [x] Added appropriate unit tests - For all changes
+- `TestStateRename_keepsReplaceWith`: renaming an unrelated resource
+leaves `ReplaceWith` as `[target]`, and renaming the target rewrites it.
+Fails without the fix (`[target, target]`).
+- [ ] Added a test in `pkg/engine/lifecycletest` - For all
+engine/protocol changes
+- [ ] Added a conformance test in `pkg/testing/pulumi-test-language` -
+For language protocol changes
+- [ ] Added a golden test in `pkg/backend/display` - For changes to the
+output renderers
 
-**File**: `changelog/pending/20261125--cli-state--move-component-owned-provider.yaml` (added, +4/-0)
+## Validation
+
+- [x] `make lint` — clean (ran the repo's `custom-gcl` build with
+`.golangci.yml` on `pkg/cmd/pulumi/state/...`)
+- [ ] `mak
+
+**File**: `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +component: cli/state
 +kind: fix
-+body: Fix `pulumi state move` failing the snapshot integrity check when a moved component is the parent of an explicit provider
-+time: 2026-11-24T18:50:00.000000000+00:00
++body: Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources
++time: 2026-12-04T08:56:39.000000000+00:00
 ```
 
-**File**: `pkg/cmd/pulumi/state/state_move.go` (modified, +53/-27)
+**File**: `pkg/cmd/pulumi/state/state_rename.go` (modified, +3/-1)
 ```diff
-@@ -356,28 +356,43 @@ func (cmd *stateMoveCmd) Run(
- 	// that are going to be moved.
- 	remainingResources := make(map[string]*pkgresource.State)
- 	var resourcesToMoveOrdered []*pkgresource.State
-+	// destOrder holds all the resources to move plus the providers to copy, in source order, so that
-+	// each provider comes after its parent and its dependencies in the destination.
-+	var destOrder []*pkgresource.State
- 	for _, res := range sourceSnapshot.Resources {
- 		if _, ok := resourcesToMove[string(res.URN)]; ok {
- 			resourcesToMoveOrdered = append(resourcesToMoveOrdered, res)
-+			destOrder = append(destOrder, res)
- 		} else {
- 			remainingResources[string(res.URN)] = res
-+			if providersToCopy[string(res.URN)+"::"+string(res.ID)] {
-+				destOrder = append(destOrder, res)
-+			}
+@@ -72,6 +72,7 @@ func stateReurnOperation(
+ 		// update resources other than the input resource
+ 		if existingResource.URN != inputResource.URN {
+ 			var updatedDeps []resource.URN
++			var updatedReplaceWith []resource.URN
+ 			updatedPropDeps := map[resource.PropertyKey][]resource.URN{}
+ 
+ 			// We handle providers separately later on, so ignore the return here.
+@@ -112,11 +113,12 @@ func stateReurnOperation(
+ 					if dep.URN == oldURN {
+ 						dep.URN = newURN
+ 					}
+-					existingResource.ReplaceWith = append(existingResource.ReplaceWith, dep.URN)
++					updatedReplaceWith = append(updatedReplaceWith, dep.URN)
+ 				}
+ 			}
+ 
+ 			existingResource.Dependencies = updatedDeps
++			existingResource.ReplaceWith = updatedReplaceWith
+ 			existingResource.PropertyDependencies = updatedPropDeps
  		}
  	}
- 
--	// run through the source snapshot and find all the providers
--	// that need to be copied, remove all the resources that need
--	// to be removed, and break the dependencies that are no
-+	// run through the source snapshot, remove all the resources that
-+	// need to be removed, and break the dependencies that are no
- 	// longer valid.
--	var providers []*pkgresource.State
-+	sourceRootStack, err := stack.GetRootStackResource(sourceSnapshot)
-+	if err != nil {
-+		return err
-+	}
-+	var orphanedProviders []urn.URN
- 	var brokenSourceDependencies []brokenDependency
- 	i := 0
- 	for _, res := range sourceSnapshot.Resources {
--		// Find providers that need to be copied
- 		if _, ok := resourcesToMove[string(res.URN)]; ok {
- 			continue
- 		}
--		if providersToCopy[string(res.URN)+"::"+string(res.ID)] {
--			providers = append(providers, res)
-+		// A provider stays in the source stack even when its parent is moved, so it needs a parent there.
-+		if _, ok := resourcesToMove[string(res.Parent)]; ok && strings.HasPrefix(string(res.Type), providerPrefix) {
-+			res = res.Copy()
-+			res.Parent = ""
-+			if sourceRootStack != nil {
-+				res.Parent = sourceRootStack.URN
-+			}
-+			orphanedProviders = append(orphanedProviders, res.URN)
- 		}
- 
- 		sourceSnapshot.Resources[i] = res
-@@ -386,6 +401,14 @@ func (cmd *stateMoveCmd) Run(
- 	}
- 	sourceSnapshot.Resources = sourceSnapshot.Resources[:i]
- 
-+	// The URN encodes the parent, so rename the reparented providers and the references to them.
-+	for _, old := range orphanedProviders {
-+		newURN := urn.New(old.Stack(), old.Project(), "", old.Type(), old.Name())
-+		if err := stateReurnOperation(old, newURN, display.Options{}, sourceSnapshot); err != nil {
-+			return fmt.Errorf("failed to rename provider %s remaining in the source stack: %w", old, err)
-+		}
-+	}
-+
- 	// Save a copy of the destination snapshot so we can restore it if saving the source snapshot with the
- 	// deleted resources fails.
- 	originalDestResources := destSnapshot.Resources
-@@ -426,7 +449,7 @@ func (cmd *stateMoveCmd) Run(
- 	var brokenDestDependencies []brokenDependency
- 	var forcedProviders []string
- 	rewriteMap := make(map[string]string)
--	for _, res := range providers {
-+	copyProvider := func(res *pkgresource.State) error {
- 		// Providers stay in the source stack, so we need a copy of the provider to be able to
- 		// rewrite the URNs of the resource.
- 		originalProviderRef := fmt.Sprintf("%s::%s", res.URN, res.ID)
-@@ -435,13 +458,9 @@ func (cmd *stateMoveCmd) Run(
- 		// otherwise destination snapshot integrity verification fails.
- 		brokenDestDependencies = append(brokenDestDependencies, breakDependencies(r, remainingResources)...)
- 		if _, ok := resourcesToMove[string(r.Parent)]; !ok {
--			rootStack, err := stack.GetRootStackResource(destSnapshot)
--			if err != nil {
--				return err
--			}
- 			r.Parent = rootStack.URN
- 		}
--		err = rewriteURNs(r, dest, nil)
-+		err := rewriteURNs(r, dest, rewriteMap)
- 		if err != nil {
- 			return err
- 		}
-@@ -450,14 +469,14 @@ func (cmd *stateMoveCmd) Run(
- 			// If the provider ID matches, we can assume that the provider has previously been copied and we can just copy it.
- 			if destRes.ID == r.ID {
- 				rewriteMap[originalProviderRef] = fmt.Sprintf("%s::%s", destRes.URN, destRes.ID)
--				continue
-+				return nil
- 			}
- 			// If all the inputs of the provider in the destination stack are the same as the provider in the source stack,
- 			// we can assume that the provider is equal for the purpose of resources depending on it.  We don't need to copy
- 			// it, but we need to set the provider for all resources to the provider in the destination stack.
- 			if destRes.Inputs.DeepEquals(r.Inputs) {
--				rewriteMap[fmt.Sprintf("%s::%s", res.URN, res.ID)] = fmt.Sprintf("%s::%s", destRes.URN, destRes.ID)
--				continue
-+				rewriteMap[originalProviderRef] = fmt.Sprintf("%s::%s", destRes.URN, destRes.ID)
-+				return nil
- 			}
- 			var differingKeys string
- 			if keys := destRes.Inputs.Diff(r.Inputs).ChangedKeys(); len(keys) > 0 {
-@@ -474,11 +493,12 @@ func (cmd *stateMoveCmd) Run(
- 			}
- 			forcedProviders = append(forcedProviders, fmt.Sprintf("%s%s", r.URN, differingKeys))
- 			rewriteMap[originalProviderRef] = fmt.
 ```
 
-**File**: `pkg/cmd/pulumi/state/state_move_test.go` (modified, +103/-0)
+**File**: `pkg/cmd/pulumi/state/state_rename_test.go` (modified, +32/-0)
 ```diff
-@@ -1147,6 +1147,109 @@ func TestProviderIsReparented(t *testing.T) {
- 		destSnapshot.Resources[2].Parent)
+@@ -125,3 +125,35 @@ func TestStateRename_updatesChildren(t *testing.T) {
+ 	}
+ 	assert.True(t, sawChild, "child resource not found in snapshot")
  }
- 
-+// componentOwningProvider returns a component whose explicit provider is configured from a sibling
-+// and used by another child, in the order a program would register them.
-+func componentOwningProvider() (urn.URN, []*pkgresource.State) {
-+	sourceRoot := resource.DefaultRootStackURN("sourceStack", "test")
-+	componentURN := resource.NewURN("sourceStack", "test", "", "my:comp:Comp", "comp")
-+	clusterURN := resource.NewURN("sourceStack", "test", "my:comp:Comp", "a:b:cluster", "cluster")
-+	providerURN := resource.NewURN("sourceStack", "test", "my:comp:Comp", "pulumi:providers:a", "prov")
-+	return componentURN, []*pkgresource.State{
-+		{URN: sourceRoot, Type: "pulumi:pulumi:Stack"},
-+		{URN: componentURN, Type: "my:comp:Comp", Parent: sourceRoot},
-+		{URN: clusterURN, Type: "a:b:cluster", Custom: true, ID: "cluster_id", Parent: componentURN},
-+		{
-+			URN:          providerURN,
-+			Type:         "pulumi:providers:a",
-+			ID:           "provider_id",
-+			Custom:       true,
-+			Parent:       componentURN,
-+			Dependencies: []urn.URN{clusterURN},
-+		},
-+		{
-+			URN:      resource.NewURN("sourceStack", "test", "my:comp:Comp", "a:b:c", "child"),
-+			Type:     "a:b:c",
-+			Custom:   true,
-+			ID:       "child_id",
-+			Provider: string(providerURN) + "::provider_id",
-+			Parent:   componentURN,
++
++func TestStateRename_keepsReplaceWith(t *testing.T) {
++	t.Parallel()
++
++	target := resource.URN("urn:pulumi:dev::pets::random:index/randomPet:RandomPet::target")
++	other := resource.URN("urn:pulumi:dev::pets::random:index/randomPet:RandomPet::other")
++	dependent := resource.URN("urn:pulumi:dev::pets::random:index/randomPet:RandomPet::dependent")
++
++	snap := deploy.Snapshot{
++		Resources: []*pkgresource.State{
++			{URN: target, ID: "target-id", Type: "random:index/randomPet:RandomPet", Custom: true},
++			{URN: other, ID: "other-id", Type: "random:index/randomPet:RandomPet", Custom: true},
++			{
++				URN:         dependent,
++				ID:          "dependent-id",
++				Type:        "random:index/randomPet:RandomPet",
++				Custom:      true,
++				ReplaceWith: []resource.URN{target},
++			},
 +		},
 +	}
++	require.NoError(t, snap.VerifyIntegrity())
++
++	// A rename that does not involve the dependency at all.
++	require.NoError(t, stateRenameOperation(other, "renamed-other", display.Options{}, &snap))
++	assert.Equal(t, []resource.URN{target}, snap.Resources[2].ReplaceWith)
++
++	// A rename of the dependency itself.
++	require.NoError(t, stateRenameOperation(target, "renamed-target", display.Options{}, &snap))
++	assert.Equal(t, []resource.URN{snap.Resources[0].URN}, snap.Resources[2].ReplaceWith)
++	require.NoError(t, snap.VerifyIntegrity())
 +}
-+
-+func TestMoveComponentOwningItsProvider(t *testing.T) {
-+	t.Parallel()
-+
-+	componentURN, sourceResources := componentOwningProvider()
-+	sourceSnapshot, destSnapshot, _ := runMove(t, sourceResources, []string{string(componentURN)})
-+
-+	// The provider stays in the source stack, reparented to the root stack.
-+	require.Len(t, sourceSnapshot.Resources, 2)
-+	assert.Equal(t, urn.URN("urn:pulumi:sourceStack::test::pulumi:providers:a::prov"), sourceSnapshot.Resources[1].URN)
-+	assert.Equal(t, resource.DefaultRootStackURN("sourceStack", "test"), sourceSnapshot.Resources[1].Parent)
-+	assert.Empty(t, sourceSnapshot.Resources[1].Dependencies)
-+
-+	// The copied provider keeps its source position: after its parent and the resource it depends on.
-+	destPrefix := "urn:pulumi:destStack::test::my:comp:Comp"
-+	destProvider := urn.URN(destPrefix + "$pulumi:providers:a::prov")
-+	require.Len(t, destSnapshot.Resources, 5)
-+	assert.Equal(t, resource.DefaultRootStackURN("destStack", "test"), destSnapshot.Resources[0].URN)
-+	assert.Equal(t, urn.URN(destPrefix+"::comp"), destSnapshot.Resources[1].URN)
-+	assert.Equal(t, urn.URN(destPrefix+"$a:b:cluster::cluster"), destSnapshot.Resources[2].URN)
-+	assert.Equal(t, destProvider, destSnapshot.Resources[3].URN)
-+	assert.Equal(t, urn.URN(destPrefix+"::comp"), destSnapshot.Resources[3].Parent)
-+	assert.Equal(t, []urn.URN{destSnapshot.Resources[2].URN}, destSnapshot.Resources[3].Dependencies)
-+	assert.Equal(t, urn.URN(destPrefix+"$a:b:c::child"), destSnapshot.Resources[4].URN)
-+	assert.Equal(t, string(destProvider)+"::provider_id", destSnapshot.Resources[4].Provider)
-+}
-+
-+func TestMoveComponentOwningProviderUsedOutside(t *testing.T) {
-+	t.Parallel()
-+
-+	componentURN, sourceResources := componentOwningProvider()
-+	sourceRoot := sourceResources[0].URN
-+	outside := &pkgresource.State{
-+		URN:          resource.NewURN("sourceStack", "test", "", "a:b:c", "outside"),
-+		Type:         "a:b:c",
-+		Custom:       true,
-+		ID:           "outside_id",
-+		Provider:     sourceResources[4].Provider,
-+		Parent:       sourceRoot,
-+		Dependencies: []urn.URN{sourceResources[3].URN},
-+	}
-+	sourceResources = append(sourceResources, outside)
-+
-+	sourceSnapshot, _, _ := runMove(t, sourceResources, []string{string(componentURN)})
-+
-+	providerURN := urn.URN("urn:pulumi:sourceStack::test::pulumi:providers:a::prov")
-+	require.Len(t, sourceSnapshot.Resources, 3)
-+	assert.Equal(t, providerURN, sourceSnapshot.Resources[1].URN)
-+	assert.Equal(t, outside.URN, sourceSnapshot.Resources[2].URN)
-+	assert.Equal(t, string(providerURN)+"::provider_id", sourceSnapshot.Resources[2].Provider)
-+	assert.Equal(t, []urn.URN{providerURN}, sourceSnapshot.Resources[2].Dependencies)
-+}
-+
-+func TestMoveComponentOwningItsProviderWithNewParent(t *testing.T) {
-+	t.Parallel()
-+
-+	componentURN, sourceResources := componentOwningProvider()
-+	destParentURN := resource.NewURN("destStack", "test", "", "a:b:component", "destParent")
-+	destResources := []*pkgresource.State{{URN: destParentURN, Type: "a:b:component"}}
-+
-+	_, destSnapshot, _ := runMoveWithOptionsAndDestResources(
-+		t, sourceResources, destResources, []string{string(componentURN)},
-+		&MoveOptions{NewParent: destParentURN})
-+
-+	destPrefix := "urn:pulumi:destStack::test::a:b:component$my:comp:Comp"
-+	destProvider := urn.URN(destPrefix + "$pulumi:providers:a::prov")
-+	require.Len(t, destSnapshot.Resources, 6)
-+	assert.Equal(t, urn.URN(destPrefix+"::comp"), destSnapshot.Resources[2].URN)
-+	assert.Equal(t, destParentURN, destSnapshot.Resources[2].Parent)
-+	assert.Equal(t, destProvide
 ```
 
 ---
 
-### Incident Patch 3: `e95b3f4c` (2026-12-11)
-**Commit Message**: Fix program-gen for splats over lists that can hold or be null (#25989)
+### Incident Patch 2: `4e991da7` (2026-12-18)
+**Commit Message**: Fix Pulumi Cloud requests failing when AI_AGENT contains control characters (#26215)
 
-Go program generation typed a list of optional primitives, such as the
-result of `source.details[*].value` with an optional `value`, as
-`[]*string`. The Go SDK has no typed output for `[]*string`, so `ApplyT`
-gave an `AnyOutput`, and the cast to `pulumi.ArrayOutput` panicked at
-run time. Such a list is now `[]interface{}`, or `pulumi.Array` as an
-input, so the generated program casts to an output type that exists and
-keeps the null elements.
+If `AI_AGENT` contained a control character such as a newline,
+`net/http` refused to send the User-Agent header, so every command that
+calls Pulumi Cloud failed with `invalid header field value for
+"User-Agent"`. `sanitizeUserAgentToken` now drops any character outside
+printable ASCII.
 
-A splat over a null list is an error in HCL. The Node.js and Python
-generators mapped over an optional list directly, which strict
-TypeScript (`TS18048`) and pyright (`reportOptionalIterable`) reject.
-TypeScript now asserts the list with `!`, and Python casts it with
-`typing.cast(typing.Iterable, ...)`.
+```
+--- PASS: TestUserAgentExtras (0.00s)
+--- PASS: TestHTTPClientUserAgent (0.00s)
+ok  	github.com/pulumi/pulumi/pkg/v3/backend/httpstate/client	0.475s
+```
 
-The `l3-splat` conformance test now projects an optional string from an
-optional list of objects, through a new optional `dataList` property on
-the `optional-primitive-ref` test provider.
 
-Fixes https://github.com/pulumi/pulumi/issues/25356
+Authored with Claude Code
 
-**File**: `changelog/pending/programgen-fix-20261202-174001.yaml` (added, +4/-0)
+**File**: `changelog/pending/cli-fix-20261217-100724.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: programgen
++component: cli
 +kind: fix
-+body: Fix splat expressions over optional lists and over lists of optional primitives
-+time: 2026-12-02T17:40:01.425537+01:00
++body: Fix Pulumi Cloud requests failing when `AI_AGENT` contains control characters
++time: 2026-12-17T10:07:24.078402-06:00
 ```
 
-**File**: `pkg/codegen/go/gen_program.go` (modified, +3/-1)
+**File**: `pkg/backend/httpstate/client/api.go` (modified, +11/-12)
 ```diff
-@@ -2330,7 +2330,9 @@ func (g *generator) genTempsMultiReturn(w io.Writer, temps []any, zeroValueType
- 			g.isErrAssigned = true
- 		case *splatTemp:
- 			argTyp := g.argumentTypeName(t.Value.Each.Type(), false)
--			if strings.Contains(argTyp, ".") {
-+			if optionalPrimitive(t.Value.Each.Type()) {
-+				g.Fgenf(w, "var %s %s\n", t.Name, g.argumentTypeName(model.NewListType(t.Value.Each.Type()), false))
-+			} else if strings.Contains(argTyp, ".") {
- 				g.Fgenf(w, "var %s %sArray\n", t.Name, argTyp)
- 			} else {
- 				g.Fgenf(w, "var %s []%s\n", t.Name, argTyp)
-```
-
-**File**: `pkg/codegen/go/gen_program_expressions.go` (modified, +8/-0)
-```diff
-@@ -1776,6 +1776,14 @@ func (g *generator) argumentTypeName(destType model.Type, isInput bool) (result
- 		}
- 		return "map[string]" + valType
- 	case *model.ListType:
-+		// The Go SDK has no typed array or array output for optional primitives, such as StringPtrArrayOutput. A list
-+		// of optional primitives is an untyped array, which keeps its null elements.
-+		if optionalPrimitive(model.ResolveOutputs(destType.ElementType)) {
-+			if isInput {
-+				return "pulumi.Array"
-+			}
-+			return "[]interface{}"
-+		}
- 		argTypeName := g.argumentTypeName(destType.ElementType, isInput)
- 		isResourceTypeName := argTypeName == "pulumi.Resource" || argTypeName == "pulumi.ProviderResource"
- 		if strings.HasPrefix(argTypeName, "pulumi.") && !isResourceTypeName {
-```
-
-**File**: `pkg/codegen/nodejs/gen_program_expressions.go` (modified, +5/-0)
-```diff
-@@ -1056,6 +1056,11 @@ func (g *generator) GenScopeTraversalExpression(w io.Writer, expr *model.ScopeTr
+@@ -115,18 +115,17 @@ func SetUserAgentAIAgent(agent string) {
  }
  
- func (g *generator) GenSplatExpression(w io.Writer, expr *model.SplatExpression) {
-+	// A splat over a null list is an error, so assert that an optional list is not null.
-+	if model.IsOptionalType(expr.Source.Type()) {
-+		g.Fgenf(w, "%.20v!.map(__item => %.v)", expr.Source, expr.Each)
-+		return
-+	}
- 	g.Fgenf(w, "%.20v.map(__item => %.v)", expr.Source, expr.Each)
- }
- 
-```
-
-**File**: `pkg/codegen/python/gen_program.go` (modified, +3/-0)
-```diff
-@@ -771,6 +771,9 @@ func (g *generator) genPreamble(w io.Writer, program *pcl.Program, preambleHelpe
- 			}
- 		}
- 		diags := n.VisitExpressions(nil, func(n model.Expression) (model.Expression, hcl.Diagnostics) {
-+			if splat, ok := n.(*model.SplatExpression); ok && splatsOptionalCollection(splat) {
-+				importSet["typing"] = Import{ImportAs: false}
-+			}
- 			if call, ok := n.(*model.FunctionCallExpression); ok {
- 				if call.Name == pcl.Invoke || call.Name == "resourceExists" {
- 					pkg, _, _, invokeDiags := functionName(call.Args[0])
-```
-
-**File**: `pkg/codegen/python/gen_program_expressions.go` (modified, +10/-0)
-```diff
-@@ -1095,9 +1095,19 @@ func isHookArgsTraversal(expr *model.ScopeTraversalExpression) bool {
- }
- 
- func (g *generator) GenSplatExpression(w io.Writer, expr *model.SplatExpression) {
-+	// A splat over a null list is an error, so cast away the option of an optional list.
-+	if splatsOptionalCollection(expr) {
-+		g.Fgenf(w, "[%.v for __item in typing.cast(typing.Iterable, %.v)]", expr.Each, expr.Source)
-+		return
-+	}
- 	g.Fgenf(w, "[%.v for __item in %.v]", expr.Each, expr.Source)
- }
- 
-+// splatsOptionalCollection returns true if the source of the splat is a collection that can be null.
-+func splatsOptionalCollection(expr *model.SplatExpression) bool {
-+	return model.IsOptionalType(model.ResolveOutputs(expr.Source.Type()))
-+}
-+
- func (g *generator) GenTemplateExpression(w io.Writer, expr *model.TemplateExpression) {
- 	quotes := g.quotes[expr]
- 	escapeNewlines := quotes == `"` || quotes == `'`
-```
-
-**File**: `pkg/testing/pulumi-test-language/providers/optional_primitive_ref_provider.go` (modified, +24/-9)
-```diff
-@@ -91,6 +91,12 @@ func (p *OptionalPrimitiveRefProvider) GetSchema(
- 	resourceProperties := map[string]schema.PropertySpec{
- 		"data":         dataProperty,
- 		"optionalData": dataProperty,
-+		"dataList": {
-+			TypeSpec: schema.TypeSpec{
-+				Type:  "array",
-+				Items: &dataProperty.TypeSpec,
-+			},
-+		},
- 	}
- 	resourceRequired := []string{"data"}
- 
-@@ -167,15 +173,14 @@ func (p *OptionalPrimitiveRefProvider) Check(
- 			Failures: makeCheckFailure("data", "missing value"),
- 		}, nil
- 	}
--	if len(news) > 2 {
--		return plugin.CheckResponse{
--			Failures: makeCheckFailure("", fmt.Sprintf("too many properties: %v", news)),
--		}, nil
+ func sanitizeUserAgentToken(s string) string {
+-	s = strings.TrimSpace(s)
+-	if s == "" {
+-		return ""
 -	}
--	if _, ok := news["optionalData"]; len(news) == 2 && !ok {
--		return plugin.CheckResponse{
--			Failures: makeCheckFailure("", fmt.Sprintf("unexpected properties: %v", news)),
--		}, nil
-+	for key := range news {
-+		switch key {
-+		case "data", "optionalData", "dataList":
-+		default:
-+			return plugin.CheckResponse{
-+				Failures: makeCheckFailure("", fmt.Sprintf("unexpected properties: %v", news)),
-+			}, nil
+-	replacer := strings.NewReplacer(
+-		" ", "-",
+-		"\t", "-",
+-		"(", "",
+-		")", "",
+-		";", "",
+-	)
+-	return replacer.Replace(s)
++	return strings.Map(func(r rune) rune {
++		switch {
++		case r == ' ' || r == '\t':
++			return '-'
++		case r == '(' || r == ')' || r == ';':
++			return -1
++		case r < '!' || r > '~':
++			return -1
 +		}
- 	}
- 
- 	checkData := func(name resource.PropertyKey, value resource.PropertyValue) []plugin.CheckFailure {
-@@ -235,6 +240,16 @@ func (p *OptionalPrimitiveRefProvider) Check(
- 			return plugin.CheckResponse{Failures: failures}, nil
- 		}
- 	}
-+	if dataList, ok := news["dataList"]; ok {
-+		if !dataList.IsArray() {
-+			return plugin.CheckResponse{Failures: makeCheckFailure("dataList", "value is not an array")}, nil
-+		}
-+		for i, e := range dataList.ArrayValue() {
-+			if failures := checkData(resource.PropertyKey(fmt.Sprintf("dataList[%d]", i)), e); len(failures) != 0 {
-+				return plugin.CheckResponse{Failures: failures}, nil
-+			}
-+		}
-+	}
- 
- 	return plugin.CheckResponse{Properties: resource.FromResourcePropertyMap(news)}, nil
++		return r
++	}, strings.TrimSpace(s))
  }
+ 
+ func UserAgent() string {
 ```
 
-**File**: `pkg/testing/pulumi-test-language/tests/l3_splat.go` (modified, +10/-0)
+**File**: `pkg/backend/httpstate/client/api_test.go` (modified, +3/-0)
 ```diff
-@@ -27,6 +27,7 @@ func init() {
- 	LanguageTests["l3-splat"] = LanguageTest{
- 		Providers: []func() plugin.Provider{
- 			func() plugin.Provider { return &providers.NestedObjectProvider{} },
-+			func() plugin.Provider { return &providers.OptionalPrimitiveRefProvider{} },
- 		},
- 		Runs: []TestRun{
- 			{
-@@ -40,6 +41,15 @@ func init() {
- 							property.New("computed-b"),
- 						}),
- 					}), resource.FromResourcePropertyMap(sink.Inputs))
+@@ -197,6 +197,9 @@ func TestUserAgentExtras(t *testing.T) {
+ 
+ 	SetUserAgentCommand("weird (cmd; with) bits")
+ 	assert.Contains(t, UserAgent(), "; cmd=weird-cmd-with-bits;")
 +
-+					// A splat that projects an optional primitive keeps the null elements.
-+					stack := RequireSingleResource(l, res.Snap.Resources, "pulumi:pulumi:Stack")
-+					assert.Equal(l, property.NewMap(map[string]property.Value{
-+						"listSplat": property.New([]property.Value{
-+							property.New("set"),
-+							property.New(property.Null),
-+						}),
-+					}), resource.FromResourcePropertyMap(stack.Outputs))
- 				},
- 			},
- 		},
++	SetUserAgentAIAgent("a\r\nX-Evil: 1\x00caf\u00e9")
++	assert.Contains(t, UserAgent(), "; agent=aX-Evil:-1caf)")
+ }
+ 
+ func TestPulumiAPICall_401_LoginRequired(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26112** (2026-12-11): Document that Pulumi Cloud API types come from the cloud SDK (@VenelinMartinov)
-- **PR #26111** (2026-12-11): Skip the flaky unrelated multi-line text diff test (@iwahbe)
-- **PR #26109** (2026-12-11): Hide internal loader tracebacks when reporting Python syntax errors (@julienp)
-- **PR #26107** (2026-12-11): Extract Windows CLI zips with Python in CI (@iwahbe)
-- **PR #26106** (2026-12-11): Key the caching mapper by the package hint (@iwahbe)
-- **PR #26105** (2026-12-11): Avoid duplicate program-exit errors for Python RunError exceptions (@julienp)
+- **PR #26234** (2026-12-18): Freeze v3.282.0 (@pulumi-bot)
+- **PR #26232** (2026-12-18): Mark Python automation stack outputs with nested secrets as secret (@i-am-tom)
+- **PR #26231** (2026-12-18): Mark NodeJS automation stack outputs with nested secrets as secret (@i-am-tom)
+- **PR #26229** (2026-12-18): Show `pulumi policy exception` in `pulumi policy` help (@aacotroneo)
+- **PR #26226** (closed): Update CONTRIBUTING.md (@eviltgummerer)
+- **PR #26225** (2026-12-18): Fix state rename duplicating ReplaceWith entries (@SudeepGowda55)
 
 ---
 
@@ -2338,24 +1952,24 @@ Fixes https://github.com/pulumi/pulumi/issues/25356
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Hide internal loader tracebacks when reporting Python syntax errors
+## X. state rename duplicating ReplaceWith entries
 
 **RULE**:
-When implementing operations in `changelog/pending/sdk-python-fix-20261211-115335.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cbd015a9`: Hide internal loader tracebacks when reporting Python syntax errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `681718e9`: state rename duplicating ReplaceWith entries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/sdk-python-fix-20261211-115335.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-component: sdk/python
+component: cli/state
 kind: fix
-body: Hide internal loader tracebacks when reporting Python syntax errors
-time: 2026-12-11T11:53:35.334066+01:00
+body: Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources
+time: 2026-12-04T08:56:39.000000000+00:00
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2365,7 +1979,7 @@ time: 2026-12-11T11:53:35.334066+01:00
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cbd015a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `681718e9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

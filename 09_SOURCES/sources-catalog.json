@@ -995,8 +995,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
     "sourceVersion": "hf-deepseek-ai-deepseek-v3",
     "license": "Open-Source",
-    "contentHash": "a4f81d9957d540d7267e83053d8a0e3fc475cde8c08eefe219265df605600260",
-    "lastHarvestedAt": "2026-12-13T23:22:03.256Z",
+    "contentHash": "2cbac25e6751ab9a55f61f3f319ca112425a84cf9ed0639f9e55593d5d4cc8d9",
+    "lastHarvestedAt": "2026-12-19T13:58:34.126Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v3"
   },
   "hf-baidu-unlimited-ocr": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "a73dc7e7",
+    "sourceVersion": "a430c03c",
     "license": "Apache-2.0",
-    "contentHash": "b7c25bce5717fa2a0ddce8f7f5560f5614641310e2c0effbd61dd2dc74c3e679",
-    "lastHarvestedAt": "2026-12-18T08:51:58.780Z",
+    "contentHash": "a16aba326cbe6c668dae747aff84bd09be646ca91c1f225c5b2b0e66e13fb9f1",
+    "lastHarvestedAt": "2026-12-19T13:58:45.615Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "37235553",
+    "sourceVersion": "5c35bf8d",
     "license": "NOASSERTION",
-    "contentHash": "8b828959d8b004d30ca599b5a94abac726ef1830b58281c6436681b4777f8200",
-    "lastHarvestedAt": "2026-12-18T06:05:28.954Z",
+    "contentHash": "d7a0d63674641bbe944c3d8e8f5d85b9464be08a5c62a77a7e7dc1e1f0246081",
+    "lastHarvestedAt": "2026-12-19T13:58:49.297Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -11343,10 +11343,10 @@
     "repository": "kirillzyusko/react-native-keyboard-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-    "sourceVersion": "ec441b79",
+    "sourceVersion": "3f90ecb0",
     "license": "MIT",
-    "contentHash": "14004348635cd40e071bd462518ceee7f7acf3b313c6bacc755cd62bd2d4c994",
-    "lastHarvestedAt": "2026-12-16T03:38:03.012Z",
+    "contentHash": "8689d06e539ab706d7ba746503a74322aa579375be795691ead0c41c4237c2ed",
+    "lastHarvestedAt": "2026-12-19T13:58:42.633Z",
     "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller"
   },
   "margelo-react-native-blur": {

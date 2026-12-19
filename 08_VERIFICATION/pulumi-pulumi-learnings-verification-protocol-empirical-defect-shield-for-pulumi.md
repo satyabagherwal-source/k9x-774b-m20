@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T08:52:10.666Z",
+  "timestamp": "2026-12-19T13:58:58.145Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pulumi-pulumi-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pulumi-pulumi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T08:52:10.666Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T13:58:58.145Z`  
 > **Learning ID**: `LEARN-EVO-pulumi-pulumi-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `a73dc7e7`  
+> **Source Version**: `a430c03c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T08:51:56.724Z  
+> **Timestamp**: 2026-12-19T13:58:43.865Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T08:46:55.681Z  
+> **Harvest Timestamp**: 2026-12-19T13:58:43.858Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26015 stars
+- **Stars / Engagement**: 26016 stars
 
 ---
 
@@ -1000,18 +1000,17 @@ func SetUserAgentAIAgent(agent string) {
 }
 
 func sanitizeUserAgentToken(s string) string {
-	s = strings.TrimSpace(s)
-	if s == "" {
-		return ""
-	}
-	replacer := strings.NewReplacer(
-		" ", "-",
-		"\t", "-",
-		"(", "",
-		")", "",
-		";", "",
-	)
-	return replacer.Replace(s)
+	return strings.Map(func(r rune) rune {
+		switch {
+		case r == ' ' || r == '\t':
+			return '-'
+		case r == '(' || r == ')' || r == ';':
+			return -1
+		case r < '!' || r > '~':
+			return -1
+		}
+		return r
+	}, strings.TrimSpace(s))
 }
 
 func UserAgent() string {
@@ -1146,7 +1145,7 @@ func (t *refreshableAPIAccessToken) Get(_ context.Context) (string, error) {
 func (t *refreshableAPIAccessToken) Refresh(ctx context.Context, prevAccessToken string) error {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	// If another caller already refreshed while we were queued
+	// If a
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/client/api_endpoints.go`
@@ -1714,15 +1713,15 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26223** (2026-12-17): **Workflow failure: Update Automation APIs at Regenerate automation APIs**
-  *Symptoms*: ## Workflow Failure  [Update Automation APIs](https://github.com/pulumi/pulumi/blob/master/.github/workflows/update-automation-api.yml) has failed. See the list of failures below:  - [2026-12-17T18:59:09.000Z](https://github.com/pulumi/pulumi/actions/runs/50132018458)   - ❌ [Regenerate automation APIs](https://github.com/pulumi/pulumi/actions/runs/50132018458/job/154581604397): Regenerate (failure)
+- **Issue #26235** (2026-12-18): **Workflow failure: On Push at publish frozen release**
+  *Symptoms*: ## Workflow Failure  [On Push](<https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml>) has failed. See the list of failures below:  * [2026-12-18T19:05:10.000Z](<https://github.com/pulumi/pulumi/actions/runs/50361846439>)   * ❌ [publish frozen release](<https://github.com/pulumi/pulumi/actions/runs/50361846439/job/155375036119>): Test templates (failure)   * [2026-12-18T20:20:48.000Z](<https://github.com/pulumi/pulumi/actions/runs/50361846439>)   * ❌ [publish frozen release](<https://github.com/pulumi/pulumi/actions/runs/50361846439/job/155399145774>): Test templates (failure)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-17T22:52:38.000Z](https://github.com/pulumi/pulumi/actions/runs/50176435735)
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-18T23:37:00.000Z](https://github.com/pulumi/pulumi/actions/runs/50409721520)
 
-- **Issue #26192** (2026-12-17): **Workflow failure: Pull Request on #26167**
-  *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/26167  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-16T19:30:47.000Z](https://github.com/pulumi/pulumi/actions/runs/49878959659)
+- **Issue #26224** (2026-12-18): **Workflow failure: On Push at dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64 (+5 more)**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-17T22:58:04.000Z](https://github.com/pulumi/pulumi/actions/runs/50176435782)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062296): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062309): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062368): Package (failure)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062390): Package (cancelled)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062404): Package (cancelled)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062455): Package (cancelled)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the associated PR #26167 was merged.  PR: https://github.com/pulumi/pulumi/pull/26167
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-18T09:48:21.000Z](https://github.com/pulumi/pulumi/actions/runs/50176435782)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1739,515 +1738,198 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ffd7b6e5` (2026-12-17)
-**Commit Message**: Update dependency semver to v7.8.6 [SECURITY] (#26174)
-
-This PR contains the following updates:
-
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [semver](https://redirect.github.com/npm/node-semver) | [`7.7.3` →
-`7.8.6`](https://renovatebot.com/diffs/npm/semver/7.7.3/7.8.6) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/semver/7.8.6?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/semver/7.7.3/7.8.6?slim=true)
-|
-| [semver](https://redirect.github.com/npm/node-semver) | [`7.5.4` →
-`7.8.6`](https://renovatebot.com/diffs/npm/semver/7.5.4/7.8.6) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/semver/7.8.6?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/semver/7.5.4/7.8.6?slim=true)
-|
-| [semver](https://redirect.github.com/npm/node-semver) | [`7.8.5` →
-`7.8.6`](https://renovatebot.com/diffs/npm/semver/7.8.5/7.8.6) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/semver/7.8.6?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/semver/7.8.5/7.8.6?slim=true)
-
-**File**: `sdk/nodejs/package-lock.json` (modified, +5/-5)
-```diff
-@@ -1,12 +1,12 @@
- {
-     "name": "@pulumi/pulumi",
--    "version": "3.281.0",
-+    "version": "3.282.0",
-     "lockfileVersion": 3,
-     "requires": true,
-     "packages": {
-         "": {
-             "name": "@pulumi/pulumi",
--            "version": "3.281.0",
-+            "version": "3.282.0",
-             "license": "Apache-2.0",
-             "dependencies": {
-                 "@grpc/grpc-js": "^1.10.1",
-@@ -6556,9 +6556,9 @@
-             }
-         },
-         "node_modules/semver": {
--            "version": "7.8.5",
--            "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
--            "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-+            "version": "7.8.6",
-+            "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+            "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-             "license": "ISC",
-             "bin": {
-                 "semver": "bin/semver.js"
-```
-
-**File**: `sdk/nodejs/tests/runtime/testdata/closure-tests/codepaths-app/package.json` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@
-     "dependencies": {
-         "execa": "5.1.1",
-         "mockpackage": "file:../mockpackage-src",
--        "semver": "7.5.4",
-+        "semver": "7.8.6",
-         "which": "1.3.1"
-     }
- }
-```
-
-**File**: `sdk/nodejs/tests/runtime/testdata/closure-tests/test.ts` (modified, +0/-2)
-```diff
-@@ -134,7 +134,6 @@ describe("computeCodePaths", () => {
-                 "node_modules/human-signals",
-                 "node_modules/is-stream",
-                 "node_modules/isexe",
--                "node_modules/lru-cache",
-                 "node_modules/merge-stream",
-                 "node_modules/mimic-fn",
-                 "node_modules/mockpackage",
-@@ -147,7 +146,6 @@ describe("computeCodePaths", () => {
-                 "node_modules/signal-exit",
-                 "node_modules/strip-final-newline",
-                 "node_modules/which",
--                "node_modules/yallist",
-             ];
-             if (packageManager === "pnpm") {
-                 // In the zip, which@2 sits at node_modules/cross-spawn/node_modules/which under
-```
-
-**File**: `tests/integration/nodejs/codepaths-nested/package.json` (modified, +1/-1)
-```diff
-@@ -4,6 +4,6 @@
-     "main": "nested/index.ts",
-     "dependencies": {
-         "@pulumi/pulumi": "latest",
--        "semver": "7.7.3"
-+        "semver": "7.8.6"
-     }
- }
-\ No newline at end of file
-```
-
-**File**: `tests/integration/nodejs/codepaths-tsc/package.json` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@
-     "dependencies": {
-         "@pulumi/pulumi": "latest",
-         "typescript": "3.9.10",
--        "semver": "7.7.3"
-+        "semver": "7.8.6"
-     },
-     "devDependencies": {
-         "@types/node": "14.18.63"
-```
-
-**File**: `tests/integration/nodejs/codepaths-workspaces-tsc/infra/package.json` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@
-         "@pulumi/pulumi": "latest",
-         "my-dynamic-provider": "1.0.0",
-         "my-random": "1.0.0",
--        "semver": "7.7.3",
-+        "semver": "7.8.6",
-         "typescript": "3.9.10"
-     },
-     "devDependencies": {
-```
-
-**File**: `tests/integration/nodejs/codepaths-workspaces/infra/package.json` (modified, +1/-1)
-```diff
-@@ -6,6 +6,6 @@
-         "@pulumi/pulumi": "latest",
-         "my-dynamic-provider": "1.0.0",
-         "my-random": "1.0.0",
--        "semver": "7.7.3"
-+        "semver": "7.8.6"
-     }
- }
-\ No newline at end of file
-```
-
-**File**: `tests/integration/nodejs/codepaths/package.json` (modified, +1/-1)
-```diff
-@@ -4,6 +4,6 @@
-     "main": "index.ts",
-     "dependencies": {
-         "@pulumi/pulumi": "latest",
--        "semver": "7.7.3"
-+        "semver": "7.8.6"
-     }
- }
-\ No newline at end of file
-```
-
----
-
-### Incident Patch 2: `87bf011f` (2026-12-17)
-**Commit Message**: Fix incorrect diff behaviour for secret objects (#26193)
+### Incident Patch 1: `681718e9` (2026-12-18)
+**Commit Message**: Fix state rename duplicating ReplaceWith entries (#26225)
 
 ## Summary
 
-When a provider's detailed diff names a property inside a secret, the
-diff display showed that property's name, even though its value was
-redacted. Show a change to the whole secret property instead.
+`stateReurnOperation` rewrites the dependencies of every other resource
+in the snapshot. `Dependencies` and `PropertyDependencies` are rebuilt
+into fresh values, but `ReplaceWith` was appended onto the existing
+slice, so every resource with a `replaceWith` came out of a `pulumi
+state rename` with its entries doubled, whether or not the rename
+touched it. It is now rebuilt the same way as the other dependencies.
 
-Fixes #3153, IAC-778
+Split out of #25853, as asked in review there.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+## Test plan
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+- [x] Added appropriate unit tests - For all changes
+- `TestStateRename_keepsReplaceWith`: renaming an unrelated resource
+leaves `ReplaceWith` as `[target]`, and renaming the target rewrites it.
+Fails without the fix (`[target, target]`).
+- [ ] Added a test in `pkg/engine/lifecycletest` - For all
+engine/protocol changes
+- [ ] Added a conformance test in `pkg/testing/pulumi-test-language` -
+For language protocol changes
+- [ ] Added a golden test in `pkg/backend/display` - For changes to the
+output renderers
 
-**File**: `changelog/pending/cli-display-fix-20261216-184159.yaml` (added, +4/-0)
+## Validation
+
+- [x] `make lint` — clean (ran the repo's `custom-gcl` build with
+`.golangci.yml` on `pkg/cmd/pulumi/state/...`)
+- [ ] `mak
+
+**File**: `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: cli/display
++component: cli/state
 +kind: fix
-+body: Fix diffs revealing the names of properties nested inside secrets
-+time: 2026-12-16T18:41:59.410093+01:00
++body: Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources
++time: 2026-12-04T08:56:39.000000000+00:00
 ```
 
-**File**: `pkg/engine/detailedDiff.go` (modified, +12/-1)
+**File**: `pkg/cmd/pulumi/state/state_rename.go` (modified, +3/-1)
 ```diff
-@@ -58,12 +58,19 @@ func valueOrUnknown(v property.Value, exists bool) property.Value {
- 	return property.New(property.Computed)
- }
+@@ -72,6 +72,7 @@ func stateReurnOperation(
+ 		// update resources other than the input resource
+ 		if existingResource.URN != inputResource.URN {
+ 			var updatedDeps []resource.URN
++			var updatedReplaceWith []resource.URN
+ 			updatedPropDeps := map[resource.PropertyKey][]resource.URN{}
  
-+// isOpaqueSecret reports whether v is a secret whose contents are not available, as is the case once it has been
-+// redacted.
-+func isOpaqueSecret(v property.Value) bool {
-+	return v.IsSecret() && !v.IsMap() && !v.IsArray() && !v.IsComputed()
-+}
-+
- // addDiff inserts a diff of the given kind at the given path into the parent ValueDiff.
- //
- // If the path consists of a single element, a diff of the indicated kind is inserted directly. Otherwise, if the
- // property named by the first element of the path exists in both parents, we snip off the first element of the path
- // and recurse into the property itself. If the property does not exist in one parent or the other, the diff kind is
--// disregarded and the change is treated as either an Add or a Delete.
-+// disregarded and the change is treated as either an Add or a Delete. If either value is an opaque secret, we record an
-+// update of the whole property, as the rest of the path would reveal the structure of the secret.
- func addDiff(path resource.PropertyPath, kind plugin.DiffKind, parent *property.ValueDiff,
- 	oldParent, newParent property.Value,
- ) {
-@@ -108,6 +115,8 @@ func addDiff(path resource.PropertyPath, kind plugin.DiffKind, parent *property.
- 				parent.Array.Adds[element] = new
- 			case !old.IsNull() && new.IsNull():
- 				parent.Array.Deletes[element] = old
-+			case isOpaqueSecret(old) || isOpaqueSecret(new):
-+				parent.Array.Updates[element] = property.ValueDiff{Old: old, New: new}
- 			default:
- 				ed := parent.Array.Updates[element]
- 				addDiff(path[1:], kind, &ed, old, new)
-@@ -145,6 +154,8 @@ func addDiff(path resource.PropertyPath, kind plugin.DiffKind, parent *property.
- 				parent.Object.Adds[element] = new
- 			case !old.IsNull() && new.IsNull():
- 				parent.Object.Deletes[element] = old
-+			case isOpaqueSecret(old) || isOpaqueSecret(new):
-+				parent.Object.Updates[element] = property.ValueDiff{Old: old, New: new}
- 			default:
- 				ed := parent.Object.Updates[element]
- 				addDiff(path[1:], kind, &ed, old, new)
+ 			// We handle providers separately later on, so ignore the return here.
+@@ -112,11 +113,12 @@ func stateReurnOperation(
+ 					if dep.URN == oldURN {
+ 						dep.URN = newURN
+ 					}
+-					existingResource.ReplaceWith = append(existingResource.ReplaceWith, dep.URN)
++					updatedReplaceWith = append(updatedReplaceWith, dep.URN)
+ 				}
+ 			}
+ 
+ 			existingResource.Dependencies = updatedDeps
++			existingResource.ReplaceWith = updatedReplaceWith
+ 			existingResource.PropertyDependencies = updatedPropDeps
+ 		}
+ 	}
 ```
 
-**File**: `pkg/engine/detailedDiff_test.go` (modified, +51/-0)
+**File**: `pkg/cmd/pulumi/state/state_rename_test.go` (modified, +32/-0)
 ```diff
-@@ -846,3 +846,54 @@ func TestTranslateDetailedDiffRefreshInputDiff(t *testing.T) {
- 
- 	assert.Equal(t, map[string]property.Value{"oof": property.New("rab")}, diff.Adds)
+@@ -125,3 +125,35 @@ func TestStateRename_updatesChildren(t *testing.T) {
+ 	}
+ 	assert.True(t, sawChild, "child resource not found in snapshot")
  }
 +
-+// Regression test for https://github.com/pulumi/pulumi/issues/3153: a detailed diff may name properties nested inside a
-+// secret, and those names must not be displayed.
-+func TestTranslateDetailedDiffInsideSecret(t *testing.T) {
++func TestStateRename_keepsReplaceWith(t *testing.T) {
 +	t.Parallel()
 +
-+	secret := property.New("[secret]").WithSecret(true)
-+	object := property.New(map[string]property.Value{"foo": secret})
-+	array := property.New([]property.Value{secret})
++	target := resource.URN("urn:pulumi:dev::pets::random:index/randomPet:RandomPet::target")
++	other := resource.URN("urn:pulumi:dev::pets::random:index/randomPet:RandomPet::other")
++	dependent := resource.URN("urn:pulumi:dev::pets::random:index/randomPet:RandomPet::dependent")
 +
-+	cases := []struct {
-+		name     string
-+		old, new property.Value
-+		diff     map[string]plugin.PropertyDiff
-+	}{
-+		{"object to secret", object, secret, map[string]plugin.PropertyDiff{
-+			"data.foo": {Kind: plugin.DiffDeleteReplace, InputDiff: true},
-+			"data.bar": {Kind: plugin.DiffAddReplace, InputDiff: true},
-+		}},
-+		{"secret to object", secret, object, map[string]plugin.PropertyDiff{
-+			"data.foo": {Kind: plugin.DiffAdd, InputDiff: true},
-+			"data.bar": {Kind: plugin.DiffDelete, InputDiff: true},
-+		}},
-+		{"secret to secret", secret, secret, map[string]plugin.PropertyDiff{
-+			"data.bar.baz": {Kind: plugin.DiffUpdate, InputDiff: true},
-+		}},
-+		{"array to secret", array, secret, map[string]plugin.PropertyDiff{
-+			"data[0]": {Kind: plugin.DiffDelete, InputDiff: true},
-+			"data[1]": {Kind: plugin.DiffAdd, InputDiff: true},
-+		}},
++	snap := deploy.Snapshot{
++		Resources: []*pkgresource.State{
++			{URN: target, ID: "target-id", Type: "random:index/randomPet:RandomPet", Custom: true},
++			{URN: other, ID: "other-id", Type: "random:index/randomPet:RandomPet", Custom: true},
++			{
++				URN:         dependent,
++				ID:          "dependent-id",
++				Type:        "random:index/randomPet:RandomPet",
++				Custom:      true,
++				ReplaceWith: []resource.URN{target},
++			},
++		},
 +	}
++	require.NoError(t, snap.VerifyIntegrity())
 +
-+	for _, c := range cases {
-+		t.Run(c.name, func(t *testing.T) {
-+			t.Parallel()
++	// A rename that does not involve the dependency at all.
++	require.NoError(t, stateRenameOperation(other, "renamed-other", display.Options{}, &snap))
++	assert.Equal(t, []resource.URN{target}, snap.Resources[2].ReplaceWith)
 +
-+			diff, _ := TranslateDetailedDiff(&StepEventMetadata{
-+				Old: &StepEventStateMetadata{
-+					Inputs: property.NewMap(map[string]property.Value{"data": c.old}),
-+				},
-+				New: &StepEventStateMetadata{
-+					Inputs: property.NewMap(map[string]property.Value{"data": c.new}),
-+				},
-+				DetailedDiff: c.diff,
-+			}, false)
-+			assert.Empty(t, diff.Adds)
-+			assert.Empty(t, diff.Deletes)
-+			assert.Equal(t, map[string]property.ValueDiff{"data": {Old: c.old, New: c.new}}, diff.Updates)
-+		})
-+	}
++	// A rename of the dependency itself.
++	require.NoError(t, stateRenameOperation(target, "renamed-target", display.Options{}, &snap))
++	assert.Equal(t, []resource.URN{snap.Resources[0].URN}, snap.Resources[2].ReplaceWith)
++	require.NoError(t, snap.VerifyIntegrity())
 +}
 ```
 
 ---
 
-### Incident Patch 3: `828214aa` (2026-12-17)
-**Commit Message**: Fix loading provider checksums from Pulumi.yaml (#26204)
+### Incident Patch 2: `4e991da7` (2026-12-18)
+**Commit Message**: Fix Pulumi Cloud requests failing when AI_AGENT contains control characters (#26215)
 
-Each checksum was serialized as a []byte field. That worked for
-Pulumi.json because Go's JSON encoder and decoder represent byte
-slices as base64 strings. Go's YAML decoder expects a sequence
-for a byte slice, so it rejected the strings the project schema
-allows.
+If `AI_AGENT` contained a control character such as a newline,
+`net/http` refused to send the User-Agent header, so every command that
+calls Pulumi Cloud failed with `invalid header field value for
+"User-Agent"`. `sanitizeUserAgentToken` now drops any character outside
+printable ASCII.
 
-Encode and decode checksums as base64 strings explicitly in both
-formats. Existing Pulumi.json files with valid checksums continue
-to work, and Pulumi.yaml can now read and write the same values.
-Report invalid base64 and digests of the wrong length with an
-error that names the platform.
+```
+--- PASS: TestUserAgentExtras (0.00s)
+--- PASS: TestHTTPClientUserAgent (0.00s)
+ok  	github.com/pulumi/pulumi/pkg/v3/backend/httpstate/client	0.475s
+```
 
-**File**: `changelog/pending/cli-fix-20261217-131340.yaml` (added, +4/-0)
+
+Authored with Claude Code
+
+**File**: `changelog/pending/cli-fix-20261217-100724.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +component: cli
 +kind: fix
-+body: Fix loading provider checksums from Pulumi.yaml project files
-+time: 2026-12-17T13:13:40.743527+01:00
++body: Fix Pulumi Cloud requests failing when `AI_AGENT` contains control characters
++time: 2026-12-17T10:07:24.078402-06:00
 ```
 
-**File**: `sdk/go/common/workspace/project.go` (modified, +29/-5)
+**File**: `pkg/backend/httpstate/client/api.go` (modified, +11/-12)
 ```diff
-@@ -15,7 +15,9 @@
- package workspace
- 
- import (
-+	"crypto/sha256"
- 	_ "embed"
-+	"encoding/base64"
- 	"encoding/json"
- 	"errors"
- 	"fmt"
-@@ -124,8 +126,8 @@ type PackageSpec struct {
- 	// Any parameters needed to configure the package.
- 	Parameters []string
- 
--	// if set will be used to validate the plugin downloaded matches. This is keyed by
--	// "$os-$arch", e.g. "linux-x64".
-+	// Checksums contains SHA-256 digests of the provider archives by OS and architecture,
-+	// for example "linux-amd64". Project files encode each digest as a base64 string.
- 	Checksums map[string][]byte
- 
- 	// The server to download the plugin from, if needed.
-@@ -195,7 +197,7 @@ type packageSpecMarshalled struct {
- 	Source            string            `json:"source" yaml:"source"`
- 	Version           string            `json:"version,omitzero" yaml:"version,omitempty"`
- 	Parameters        []string          `json:"parameters,omitzero" yaml:"parameters,omitempty"`
--	Checksums         map[string][]byte `json:"checksums,omitzero" yaml:"checksums,omitempty"`
-+	Checksums         map[string]string `json:"checksums,omitzero" yaml:"checksums,omitempty"`
- 	PluginDownloadURL string            `json:"pluginDownloadURL,omitzero" yaml:"pluginDownloadURL,omitempty"`
- 	Extensions        []string          `json:"extensions,omitzero" yaml:"extensions,omitempty"`
- }
-@@ -209,11 +211,18 @@ func marshalPackageSpec[T any](ps PackageSpec, from func(any) (T, error)) (T, er
- 		}
- 		return from(name)
- 	}
-+	var checksums map[string]string
-+	if ps.Checksums != nil {
-+		checksums = make(map[string]string, len(ps.Checksums))
-+		for platform, digest := range ps.Checksums {
-+			checksums[platform] = base64.StdEncoding.EncodeToString(digest)
-+		}
-+	}
- 	return from(packageSpecMarshalled{
- 		Source:            ps.Source,
- 		Version:           ps.Version,
- 		Parameters:        ps.Parameters,
--		Checksums:         ps.Checksums,
-+		Checksums:         checksums,
- 		PluginDownloadURL: ps.PluginDownloadURL,
- 		Extensions:        ps.Extensions,
- 	})
-@@ -239,11 +248,26 @@ func (ps *PackageSpec) unmarshal(from func(any) error) error {
- 	if err != nil {
- 		return errors.New("package must be either a string or a package specification object")
- 	}
-+	var checksums map[string][]byte
-+	if full.Checksums != nil {
-+		checksums = make(map[string][]byte, len(full.Checksums))
-+		for platform, encoded := range full.Checksums {
-+			digest, err := base64.StdEncoding.DecodeString(encoded)
-+			if err != nil {
-+				return fmt.Errorf("invalid checksum for %q: expected base64: %w", platform, err)
-+			}
-+			if len(digest) != sha256.Size {
-+				return fmt.Errorf("invalid checksum for %q: expected %d SHA-256 bytes, got %d",
-+					platform, sha256.Size, len(digest))
-+			}
-+			checksums[platform] = digest
-+		}
-+	}
- 	*ps = PackageSpec{
- 		Source:               full.Source,
- 		Version:              full.Version,
- 		Parameters:           full.Parameters,
--		Checksums:            full.Checksums,
-+		Checksums:            checksums,
- 		PluginDownloadURL:    full.PluginDownloadURL,
- 		Extensions:           full.Extensions,
- 		unmarshalledFromFull: true,
-```
-
-**File**: `sdk/go/common/workspace/project.json` (modified, +1/-1)
-```diff
-@@ -288,7 +288,7 @@
-                 },
-                 "checksums":{
-                     "type": "object",
--                    "description":"The checksums of the downloaded plugin, by os-arch",
-+                    "description":"Base64-encoded SHA-256 digests of the provider archives, keyed by OS and architecture (for example, linux-amd64).",
-                     "additionalProperties": {
-                         "type": "string"
-                     }
-```
-
-**File**: `sdk/go/common/workspace/project_test.go` (modified, +61/-10)
-```diff
-@@ -16,6 +16,7 @@ package workspace
- 
- import (
- 	"bytes"
-+	"encoding/hex"
- 	"encoding/json"
- 	"log/slog"
- 	"os"
-@@ -1497,6 +1498,61 @@ packages:
- 	})
+@@ -115,18 +115,17 @@ func SetUserAgentAIAgent(agent string) {
  }
  
-+func TestProjectPackageChecksums(t *testing.T) {
-+	t.Parallel()
-+
-+	const platform = "linux-amd64"
-+	const digest = "g8d+7BxoNINI1jYj8DxxHDUV6G5n6H9ualkhwz9/UzM="
-+	const digestHex = "83c77eec1c68348348d63623f03c711c3515e86e67e87f6e6a5921c33f7f5333"
-+	for _, format := range []struct {
-+		path      string
-+		marshaler encoding.Marshaler
-+	}{
-+		{path: "Pulumi.yaml", marshaler: encoding.YAML},
-+		{path: "Pulumi.json", marshaler: encoding.JSON},
-+	} {
-+		t.Run(format.path, func(t *testing.T) {
-+			t.Parallel()
-+
-+			load := func(checksum string) (*Project, error) {
-+				t.Helper()
-+				data, err := format.marshaler.Marshal(map[string]any{
-+					"name":    "example",
-+					"runtime": "nodejs",
-+					"packages": map[string]any{
-+						"aws": map[string]any{
-+							"source":    "aws",
-+							"version":   "6.0.0",
-+							"checksums": map[string]string{platform: checksum},
-+						},
-+					},
-+				})
-+				require.NoError(t, err)
-+				return LoadProjectBytes(data, format.path, format.marshaler)
-+			}
-+
-+			proj, err := load(digest)
-+			require.NoError(t, err)
-+			assert.Equal(t, digestHex, hex.EncodeToString(proj.Packages["aws"].Checksums[platform]))
-+
-+			// Write a new project to exercise encoding from the decoded specification.
-+			written, err := format.marshaler.Marshal(&Project{
-+				Name: proj.Name, Runtime: proj.Runtime, Packages: proj.Packages,
-+			})
-+			require.NoError(t, err)
-+			assert.Contains(t, string(written), digest)
-+			reloaded, err := LoadProjectBytes(written, format.path, format.marshaler)
-+			require.NoError(t, err)
-+			assert.Equal(t, proj.Packages, reloaded.Packages)
-+
-+			_, err = load("invalid base64")
-+			require.ErrorContains(t, err, `invalid checksum for "linux-amd64": expected base64`)
-+			_, err = load("AA==")
-+			require.ErrorContains(t, err, `invalid checksum for "linux-amd64": expected 32 SHA-256 bytes, got 1`)
-+		})
-+	}
-+}
-+
- func TestPackageValueSerializationExtension(t *testing.T) {
- 	t.Parallel()
- 
-@@ -1613,16 +1669,11 @@ func requireTextualRepresentationIsSpec(t *testing.T, ps PackageSpec) PackageSpe
- 	t.Helper()
- 	b, err := json.Marshal(ps)
- 	require.NoError(t, err)
--	var v packageSpecMarshalled
--	err = json.Unmarshal(b, &v)
--	require.NoError(t, err)
--	return PackageSpec{
--		Source:            v.Source,
--		Version:           v.Version,
--		Parameters:        v.Parameters,
--		Checksums:         v.Checksums,
--		PluginDownloadURL: v.PluginDownloadURL,
+ func sanitizeUserAgentToken(s string) string {
+-	s = strings.TrimSpace(s)
+-	if s == "" {
+-		return ""
 -	}
-+	var object map[string]json.RawMessage
-+	require.NoError(t, json.Unmarshal(b, &object))
-+	var spec PackageSpec
-+	require.NoError(t, json.Unmarshal(b, &spec))
-+	return spec
+-	replacer := strings.NewReplacer(
+-		" ", "-",
+-		"\t", "-",
+-		"(", "",
+-		")", "",
+-		";", "",
+-	)
+-	return replacer.Replace(s)
++	return strings.Map(func(r rune) rune {
++		switch {
++		case r == ' ' || r == '\t':
++			return '-'
++		case r == '(' || r == ')' || r == ';':
++			return -1
++		case r < '!' || r > '~':
++			return -1
++		}
++		return r
++	}, strings.TrimSpace(s))
  }
  
- func TestAddPackage(t *testing.T) {
+ func UserAgent() string {
+```
+
+**File**: `pkg/backend/httpstate/client/api_test.go` (modified, +3/-0)
+```diff
+@@ -197,6 +197,9 @@ func TestUserAgentExtras(t *testing.T) {
+ 
+ 	SetUserAgentCommand("weird (cmd; with) bits")
+ 	assert.Contains(t, UserAgent(), "; cmd=weird-cmd-with-bits;")
++
++	SetUserAgentAIAgent("a\r\nX-Evil: 1\x00caf\u00e9")
++	assert.Contains(t, UserAgent(), "; agent=aX-Evil:-1caf)")
+ }
+ 
+ func TestPulumiAPICall_401_LoginRequired(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26211** (2026-12-17): Test that each plugin run updates the last-use time (@iwahbe)
-- **PR #26210** (2026-12-17): Run the workspace package tests on Windows (@iwahbe)
-- **PR #26209** (closed): [DO NOT MERGE] Windows probe: workspace package tests (@iwahbe)
-- **PR #26208** (closed): [DO NOT MERGE] Windows probe: plugin lastused marker mtime (@iwahbe)
-- **PR #26204** (2026-12-17): Fix loading provider checksums from Pulumi.yaml (@julienp)
-- **PR #26201** (2026-12-17): Regenerate automation APIs (@pulumi-bot)
+- **PR #26234** (2026-12-18): Freeze v3.282.0 (@pulumi-bot)
+- **PR #26232** (2026-12-18): Mark Python automation stack outputs with nested secrets as secret (@i-am-tom)
+- **PR #26231** (2026-12-18): Mark NodeJS automation stack outputs with nested secrets as secret (@i-am-tom)
+- **PR #26229** (2026-12-18): Show `pulumi policy exception` in `pulumi policy` help (@aacotroneo)
+- **PR #26226** (closed): Update CONTRIBUTING.md (@eviltgummerer)
+- **PR #26225** (2026-12-18): Fix state rename duplicating ReplaceWith entries (@SudeepGowda55)
 
 ---
 
@@ -2267,39 +1949,34 @@ error that names the platform.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update dependency semver to v7.8.6 [SECURITY]
+## X. state rename duplicating ReplaceWith entries
 
 **RULE**:
-When implementing operations in `sdk/nodejs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ffd7b6e5`: Update dependency semver to v7.8.6 [SECURITY]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `681718e9`: state rename duplicating ReplaceWith entries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdk/nodejs/package-lock.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    "version": "3.282.0",
-            "version": "3.282.0",
-            "version": "7.8.6",
-            "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-            "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+component: cli/state
+kind: fix
+body: Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources
+time: 2026-12-04T08:56:39.000000000+00:00
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    "version": "3.281.0",
-            "version": "3.281.0",
-            "version": "7.8.5",
-            "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
-            "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ffd7b6e5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `681718e9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

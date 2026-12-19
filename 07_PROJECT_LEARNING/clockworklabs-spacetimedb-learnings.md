@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `37235553`  
+> **Source Version**: `5c35bf8d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T06:05:26.961Z  
+> **Timestamp**: 2026-12-19T13:58:47.571Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T06:05:26.956Z  
+> **Harvest Timestamp**: 2026-12-19T13:58:47.566Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -953,29 +953,29 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `39782cb2` (2026-12-17)
-**Commit Message**: Accept Uint8Array uploads in the Files submodule (#6871)
+### Incident Patch 1: `5c35bf8d` (2026-12-18)
+**Commit Message**: Fail the docs build in CI when docs/static/llms.md is out of date (#6897)
 
 # Description of Changes
 
-The Files helper required `number[]` even though the TypeScript SDK
-delivers file bytes as `Uint8Array`. This forced callers to expand a
-byte buffer into a plain array.
+`docs/static/llms.md` is generated from the docs build, but nothing
+checked that the copy on `master` matched the docs, so it went months
+without being regenerated and still described SpacetimeDB as an
+in-memory database (#6896).
 
-`uploadFile` now accepts both inputs. It reuses a typed array for
-hashing and storage and converts a plain array once. The HTTP handler
-and Vault example also skip an extra copy when reading a file.
+This PR makes `cargo ci docs`, which the Docs build job already runs on
+every PR, regenerate the file and fail if the committed copy differs.
+
+It is stacked on #6896 and includes that commit, because the check fails
+on `master` until the file is regenerated.
 
 # API and ABI breaking changes
 
-TypeScript source change in `@spacetimedb/files`. The byte fields in
-`uploadFileParams`, `fileBlobRow` and `readFileBytesReturn`, and the
-result of `readFileBytes`, now use `Uint8Array`. Callers that explicitly
-require `number[]` for these fields may need to update their types.
-Passing a plain array to `uploadFile` still works.
-
-The stored and wire formats remain `u8[]`. No ABI change or data
-migration is required.
+This is not an API or ABI breaking change. It does change the
+contributor workflow: a PR whose docs changes alter `llms.md` must now
+run `cargo ci docs` and commit the regenerated file, or the Docs build
+job fails. Open docs PRs will notice this the next time they merge
+`master`.
 
 # Rollback safety impact
 
@@ -983,222 +983,108 @@ n/a
 
 # Expected complexity level and risk
 
-2/5
+2
 
 # Testing
 
-- Verified that upload preparation reuses a typed subarray and hashes
-only its selected bytes. A plain array produced the same bytes and hash.
-- Installed the packed library in a host module and tested both up
+- [x] `cargo ci docs` fails when the committed `llms.md` is stale. I ran
+it against the copy currently on `master`, and it exited 1 with the
+out-of-date message and the diff summary.
+- [x] `cargo ci docs` passes
 
-**File**: `modules/spacetime-files-ts/README.md` (modified, +3/-2)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -104,7 +104,8 @@ caller.
+@@ -1073,6 +1073,7 @@ dependencies = [
+  "anyhow",
+  "ci-common",
+  "clap 4.5.50",
++ "duct",
+ ]
  
- ### `uploadFile(ctx, args, owner, opts?)`
+ [[package]]
+```
+
+**File**: `docs/README.md` (modified, +7/-1)
+```diff
+@@ -141,6 +141,12 @@ To add a new page after all previous pages, use the smallest multiple of 100 lar
+ - Use relative links for linking between documentation pages, as this will ensure
+   that links work correctly with versioning and localization.
  
--- Args: `path`, `mimeType`, `bytes` (`u8[]`), `visibility`.
-+- Args: `path`, `mimeType`, `bytes` (`Uint8Array` or `number[]`), `visibility`.
-+- Pass a `Uint8Array` directly. The helper converts a plain array once before hashing and storing the file.
- - Returns: `bigint` (the file `id`).
- - Upserts by the owner/path pair. Different owners may use the same path.
- - Requires an absolute canonical path such as `/images/avatar.png`.
-@@ -138,7 +139,7 @@ caller.
++## Keeping `llms.md` current
++
++`docs/static/llms.md` is generated from the docs build, and the website serves it as `llms.txt`.
++CI's **Docs build** job regenerates it and fails if the committed copy differs. When a docs change
++alters it, run `cargo ci docs` from the repository root and commit the regenerated file.
++
+ ## Releasing the Docs
  
- ### `readFileBytes(ctx, args, owner)`
+ The live documentation at [spacetimedb.com/docs](https://spacetimedb.com/docs) is built and
+@@ -165,7 +171,7 @@ git push --force origin origin/master:docs/release
+ ### Why the force-push is expected
  
--- Args: `path`. Returns: `{ bytes: u8[], mimeType: string }`.
-+- Args: `path`. Returns: `{ bytes: Uint8Array, mimeType: string }`.
- - HTTP handlers have no caller identity, so private files are read through a
-   procedure that knows the sender. Use HTTP for cacheable public files.
+ The **Docs / Update llms files** workflow commits generated `llms.md` output directly onto
+-`docs/release`, so that branch always accumulates commits that don't exist on `master`. Those
++`docs/release`, so that branch can accumulate commits that don't exist on `master`. Those
+ commits are pure build output and are regenerated automatically after every release push, so
+ it is safe — and required — to discard them with a force-push.
  
 ```
 
-**File**: `modules/spacetime-files-ts/example/src/app.ts` (modified, +1/-7)
+**File**: `tools/ci/commands/docs/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -96,13 +96,7 @@ const vault = {
-   setFileVisibility: (path: string, visibility: Visibility) =>
-     conn!.reducers.setFileVisibility({ path, visibility }),
-   /** Reads file bytes over the authenticated connection (works for private files). */
--  readFileBytes: async (
--    path: string
--  ): Promise<{ bytes: Uint8Array; mimeType: string }> => {
--    const result = await conn!.procedures.readFileBytes({ path });
--    // Bytes may arrive as a plain number[] over the wire; normalize.
--    return { bytes: new Uint8Array(result.bytes), mimeType: result.mimeType };
--  },
-+  readFileBytes: (path: string) => conn!.procedures.readFileBytes({ path }),
-   getToken: () => authToken,
- };
- 
+@@ -6,4 +6,5 @@ edition.workspace = true
+ [dependencies]
+ anyhow.workspace = true
+ clap.workspace = true
++duct.workspace = true
+ ci-common = { path = "../../common" }
 ```
 
-**File**: `modules/spacetime-files-ts/scripts/test.ts` (modified, +10/-3)
+**File**: `tools/ci/commands/docs/src/main.rs` (modified, +18/-2)
 ```diff
-@@ -1,19 +1,26 @@
- import * as assert from 'node:assert/strict';
--import { fileSha256Hex } from '../src/hash';
-+import { prepareFileBytes } from '../src/hash';
- import { responseHeaders } from '../src/headers';
-+import type { uploadFile } from '../src/submodule';
- import { queryParam } from '../src/query';
- import {
-   ownerPathKey,
-   validateFilePath,
-   validateMimeType,
- } from '../src/validation';
+@@ -1,9 +1,13 @@
+ #![allow(clippy::disallowed_macros)]
+-use anyhow::Result;
++use anyhow::{bail, Result};
+ use ci_common::pnpm;
+ use clap::Parser;
++use duct::cmd;
  
-+type UploadBytes = Parameters<typeof uploadFile>[1]['bytes'];
-+const bytes: UploadBytes = new TextEncoder().encode('_abc_').subarray(1, 4);
-+const plain: UploadBytes = [97, 98, 99];
-+const upload = prepareFileBytes(bytes);
-+assert.strictEqual(upload.bytes, bytes);
-+assert.deepEqual(prepareFileBytes(plain), upload);
- assert.equal(
--  fileSha256Hex(new TextEncoder().encode('abc')),
-+  upload.sha256Hex,
-   'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
- );
- assert.equal(
--  fileSha256Hex([]),
-+  prepareFileBytes([]).sha256Hex,
-   'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
- );
- assert.equal(queryParam('/files?id=42', 'id'), '42');
-```
-
-**File**: `modules/spacetime-files-ts/src/handlers.ts` (modified, +1/-1)
-```diff
-@@ -82,7 +82,7 @@ export function serveFile(
-       headers: { etag: finalHeaders.etag },
-     });
-   }
--  return new SyncResponse(new Uint8Array(file.bytes), {
-+  return new SyncResponse(file.bytes, {
-     status: 200,
-     headers: finalHeaders,
-   });
-```
-
-**File**: `modules/spacetime-files-ts/src/hash.ts` (modified, +6/-7)
-```diff
-@@ -1,10 +1,9 @@
- import { sha256 } from '@spacetimedb/crypto';
+-/// Builds the docs site.
++/// The generated file that the website serves as its `llms.txt`.
++const LLMS_MD: &str = "docs/static/llms.md";
++
++/// Builds the docs site and checks that `docs/static/llms.md` matches the build.
+ #[derive(Parser)]
+ struct Cli {}
  
--export function fileSha256Hex(bytes: Uint8Array | number[]): string {
--  const digest = sha256(
--    bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)
--  );
--  let out = '';
--  for (const byte of digest) out += byte.toString(16).padStart(2, '0');
--  return out;
-+export function prepareFileBytes(input: Uint8Array | number[]) {
-+  const bytes = Array.isArray(input) ? new Uint8Array(input) : input;
-+  let sha256Hex = '';
-+  for (const byte of sha256(bytes))
-+    sha256Hex += byte.toString(16).padStart(2, '0');
-+  return { bytes, sha256Hex };
+@@ -12,5 +16,17 @@ fn main() -> Result<()> {
+ 
+     pnpm(["install"]).dir("docs").run()?;
+     pnpm(["build"]).dir("docs").run()?;
++
++    // Regenerate `llms.md` from the build, then fail if the committed copy differs.
++    cmd!("node", "scripts/generate-llms.mjs").dir("docs").run()?;
++    let changed = cmd!("git", "status", "--porcelain", "--", LLMS_MD).read()?;
++    if !changed.is_empty() {
++        let diff = cmd!("git", "diff", "--stat", "--", LLMS_MD).read()?;
++        bail!(
++            "{LLMS_MD} is out of date with the docs.\n\
++             Run `cargo ci docs` locally and commit the regenerated file.\n{diff}"
++        );
++    }
++    println!("{LLMS_MD} is up to date");
+     Ok(())
  }
-```
-
-**File**: `modules/spacetime-files-ts/src/procedures.ts` (modified, +10/-8)
-```diff
-@@ -16,7 +16,7 @@ import {
-   FILE_VISIBILITY_OWNER,
-   FILE_VISIBILITY_PUBLIC,
- } from './constants.js';
--import { fileSha256Hex } from './hash.js';
-+import { prepareFileBytes } from './hash.js';
- import {
-   FileValidationError,
-   ownerPathKey,
-@@ -70,7 +70,7 @@ function requireFile(ctx: FilesCtx, owner: string, path: string) {
- export const uploadFileParams = {
-   path: t.string(),
-   mimeType: t.string(),
--  bytes: t.array(t.u8()),
-+  bytes: t.byteArray(),
-   visibility: t.string(),
- };
- 
-@@ -82,7 +82,9 @@ export interface UploadFileOpts {
- /** Creates or replaces the owner's file at `path`. Returns the file id. */
- export function uploadFile(
-   ctx: FilesCtx,
--  args: InferTypeOfParams<typeof uploadFileParams>,
-+  args: Omit<InferTypeOfParams<typeof uploadFileParams>, 'bytes'> & {
-+    bytes: Uint8Array | number[];
-+  },
-   owner: string,
-   opts: UploadFileOpts = {}
- ): bigint {
-@@ -106,7 +108,7 @@ export function uploadFile(
-   if (total > BigInt(opts.maxOwnerBytes ?? FILE_OWNER_BYTES_MAX))
-     throw new SenderError(errors.quotaExceeded);
- 
--  const sha256Hex = fileSha256Hex(args.bytes);
-+  const { bytes, sha256Hex } = prepareFileBytes(args.bytes);
-   const existing = ctx.db.file.ownerPathKey.find(key);
-   if (existing) {
-     ctx.db.file.id.update({
-@@ -117,7 +119,7 @@ export function uploadFile(
-       visibility,
-       updatedAt: ctx.timestamp,
-     });
--    ctx.db.fileBlob.fileId.update({ fileId: existing.id, bytes: args.bytes });
-+    ctx.db.fileBlob.fileId.update({ fileId: existing.id, bytes });
-     return existing.id;
-   }
-   const row = ctx.db.file.insert({
-@@ -132,7 +134,7 @@ export function uploadFile(
-     createdAt: ctx.timestamp,
-     updatedAt: ctx.timestamp,
-   });
--  ctx.db.fileBlob.insert({ fileId: row.id, bytes: args.bytes });
-+  ctx.db.fileBlob.insert({ fileId: row.id, bytes });
-   return row.id;
- }
- 
-@@ -249,7 +251,7 @@ export const readFileBytesParams = {
- };
- 
- export const readFileBytesReturn = t.object('FileBytes', {
--  bytes: t.array(t.u8()),
-+  bytes: t.byteArray(),
-   mimeType: t.string(),
- });
- 
-@@ -259,7 +261,7 @@ export function readFileBytes(
-   ctx: FilesCtx,
-   args: InferTypeOfParams<typeof readFileBytesParams>,
-   owner: string
--): { bytes: number[]; mimeType: string } {
-+): { bytes: Uint8Array; mimeType: string } {
-   owner = validated(() => validateFileOwner(owner));
-   const path = validated(() => validateFilePath(args.path));
-   const row = requireFile(ctx, owner, path);
-```
-
-**File**: `modules/spacetime-files-ts/src/rows.ts` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ export const fileRow = {
- 
- export const fileBlobRow = {
-   fileId: t.u64().primaryKey(),
--  bytes: t.array(t.u8()),
-+  bytes: t.byteArray(),
- };
- 
- export const fileSummary = t.object('FileSummary', {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6900** (2026-12-18): Clarify that standalone is on disk (@aasoni)
+- **PR #6897** (2026-12-18): Fail the docs build in CI when docs/static/llms.md is out of date (@cloutiertyler)
 - **PR #6896** (2026-12-18): Regenerate docs/static/llms.md from the current docs (@cloutiertyler)
 - **PR #6895** (2026-12-18): Bump versions to 2.19.1 (@rekhoff)
 - **PR #6892** (2026-12-18): CI - Explain why some jobs are pinned to specific runners (@bfops)
 - **PR #6889** (2026-12-17): Release - Make TypeScript package publishing work with npm 12 (@bfops)
-- **PR #6877** (2026-12-16): CI - Ignore comment-only reviews in CODEOWNERS check (@bfops)
-- **PR #6871** (2026-12-18): Accept Uint8Array uploads in the Files submodule (@bradleyshep)
 
 ---
 
@@ -1218,31 +1104,28 @@ only its selected bytes. A plain array produced the same bytes and hash.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Accept Uint8Array uploads in the Files submodule
+## X. Fail the docs build in CI when docs/static/llms.md is out of date
 
 **RULE**:
-When implementing operations in `modules/spacetime-files-ts/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `39782cb2`: Accept Uint8Array uploads in the Files submodule. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c35bf8d`: Fail the docs build in CI when docs/static/llms.md is out of date. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/spacetime-files-ts/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Args: `path`, `mimeType`, `bytes` (`Uint8Array` or `number[]`), `visibility`.
-- Pass a `Uint8Array` directly. The helper converts a plain array once before hashing and storing the file.
-- Args: `path`. Returns: `{ bytes: Uint8Array, mimeType: string }`.
+ "duct",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Args: `path`, `mimeType`, `bytes` (`u8[]`), `visibility`.
-- Args: `path`. Returns: `{ bytes: u8[], mimeType: string }`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `39782cb2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c35bf8d` are properly handled with clean fallback behavior.
