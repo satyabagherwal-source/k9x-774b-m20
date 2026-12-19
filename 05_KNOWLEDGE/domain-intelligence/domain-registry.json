@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T06:19:06.178Z",
+  "last_updated": "2026-12-19T06:31:39.637Z",
   "total_records": 4424,
   "domains": {
     "A": {
@@ -13257,8 +13257,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-research-knowledge-intelligence-qwen-qwen3-0-6b-core-invarian.md",
       "repository": "Qwen/Qwen3-0.6B",
-      "content_hash": "0cdaddc773f1c52026c4a4ac3396417651743a56759a0c503989fb9564200261",
-      "created_at": "2026-12-13T18:40:13.734Z"
+      "content_hash": "b7a5ccd53e57a4cb00d937efdd71a203cc8c56e48be8c6d3c999e7fc71c3d459",
+      "created_at": "2026-12-19T06:31:19.797Z"
     },
     "DOM-D-7BD861BF": {
       "record_id": "DOM-D-7BD861BF",
@@ -13308,8 +13308,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-.md",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
-      "content_hash": "928a573341845beb51494f4ca31444559e2a91c06d93f58cc6c2d9a996784a65",
-      "created_at": "2026-12-13T18:40:25.443Z"
+      "content_hash": "9e2551b3fc4778d8cfa1c74e92900dbcd9cfc0ca4be9c78d12ca523a1dab2ac0",
+      "created_at": "2026-12-19T06:31:37.021Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant",
@@ -17485,8 +17485,8 @@
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "repository": "okteto/okteto",
-      "content_hash": "c679b8739bf3c70fa43dc7f37b558a18600dafdb0e1bbebf5b305cec639abb45",
-      "created_at": "2026-12-16T23:57:30.945Z"
+      "content_hash": "0b83766194358d7a69482ebea6af371b576029d8cc91a8a0c35096893090a86c",
+      "created_at": "2026-12-19T06:31:30.443Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants",
@@ -17572,8 +17572,8 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-learnings-content-information-intelligence-okteto-okteto-learnings.md",
       "repository": "okteto-okteto-learnings",
-      "content_hash": "f09d2f6942f05a153a3d5677f552a7d2ba5c44da18bbf3f40415172cf9f3f2da",
-      "created_at": "2026-12-16T23:57:42.133Z"
+      "content_hash": "788c3de0c52a58b82c7fa40897cb334824030264245ec12d2bdd2a8f4add7eb6",
+      "created_at": "2026-12-19T06:31:39.637Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -19072,8 +19072,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "d40fa80159573430732975e4581e721ea4d7bb478a80d3d858573f6fb5309787",
-      "created_at": "2026-12-17T15:58:30.495Z"
+      "content_hash": "3f9b5d1e9988f2bd5bcc578c7bf8e9e2f342d69b632d3b4499a42c94b42f4140",
+      "created_at": "2026-12-19T06:31:22.742Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -19132,8 +19132,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "4b4ec76b5993911bbfb83a5095498e847b9a360505d887c3326bebc124a2977c",
-      "created_at": "2026-12-17T15:58:39.217Z"
+      "content_hash": "8bc80fc290012345e8e309b0c94e57a05bdc8f648702ccddd2b56d3df8357694",
+      "created_at": "2026-12-19T06:31:35.386Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",

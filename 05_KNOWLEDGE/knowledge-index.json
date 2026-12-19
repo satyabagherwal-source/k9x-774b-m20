@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T06:19:06.900Z",
+  "last_updated": "2026-12-19T06:31:40.038Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38142,
+  "total_items": 38146,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219957,7 +219957,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "017af70b76db87a226eb22c9913825fdec53401afb7039e869925c23ae509890",
+      "content_hash": "9e3ee42f5bd838de21cdcc6ce5dbf992f9e5f19dc68102aceb63bb8a88031066",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "promoted_rules": [
@@ -219982,7 +219982,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T18:40:13.138Z",
+      "verified_at": "2026-12-19T06:31:18.860Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219999,9 +219999,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "0cdaddc773f1c52026c4a4ac3396417651743a56759a0c503989fb9564200261",
+      "content_hash": "b7a5ccd53e57a4cb00d937efdd71a203cc8c56e48be8c6d3c999e7fc71c3d459",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T18:40:13.734Z"
+      "persisted_at": "2026-12-19T06:31:19.797Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants",
@@ -220011,9 +220011,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "928a573341845beb51494f4ca31444559e2a91c06d93f58cc6c2d9a996784a65",
+      "content_hash": "9e2551b3fc4778d8cfa1c74e92900dbcd9cfc0ca4be9c78d12ca523a1dab2ac0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T18:40:25.443Z"
+      "persisted_at": "2026-12-19T06:31:37.021Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
@@ -237611,8 +237611,8 @@
       "slug": "okteto-okteto",
       "platform": "github",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "273683a8",
-      "content_hash": "4e16d0e6edeff0755ed5e120e4f911c08b68b9dc23737e9d75e0dd20594d3693",
+      "source_version": "e64d1d4b",
+      "content_hash": "bbd60f6119622032244be7b4f7240920f3d3f7a611ac67f3eeeac71b0dde0e4a",
       "dossier_path": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "promoted_rules": [
@@ -237695,6 +237695,11 @@
           "number": 14231,
           "title": "upgrade Go to 1.27.5",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14913,
+          "title": "build(deps): bump renovatebot/github-action from 48.0.1 to 48.0.3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237702,7 +237707,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T21:22:02.387Z",
+      "verified_at": "2026-12-19T06:31:29.148Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237744,10 +237749,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "repository": "okteto/okteto",
-      "source_version": "273683a8",
-      "content_hash": "a650a4e572d6bae9b62fbd17dd7ac8852fc2ba3ada657c727bc0b38da9612d0b",
+      "source_version": "e64d1d4b",
+      "content_hash": "0b83766194358d7a69482ebea6af371b576029d8cc91a8a0c35096893090a86c",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T21:22:03.429Z"
+      "persisted_at": "2026-12-19T06:31:30.443Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto",
@@ -237756,10 +237761,10 @@
       "relative_path": "08_VERIFICATION/okteto-okteto-verification-protocol-empirical-defect-shield-for-okteto-okteto.md",
       "title": "Verification Protocol: Empirical Defect Shield for okteto/okteto",
       "repository": "okteto/okteto",
-      "source_version": "273683a8",
-      "content_hash": "6a7774c762d3b4f12531f9256425a17cca0f314c0acfaa0dbc1fbde6350c14da",
+      "source_version": "e64d1d4b",
+      "content_hash": "0469e1bb33980bace3b58bc831c52ee30642ed2e728e776fe24ab45c71d2a103",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:22:03.777Z"
+      "persisted_at": "2026-12-19T06:31:30.936Z"
     },
     "learn-github-slatedb-slatedb": {
       "learning_id": "learn-github-slatedb-slatedb",
@@ -238746,9 +238751,9 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "f09d2f6942f05a153a3d5677f552a7d2ba5c44da18bbf3f40415172cf9f3f2da",
+      "content_hash": "788c3de0c52a58b82c7fa40897cb334824030264245ec12d2bdd2a8f4add7eb6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T23:57:42.133Z"
+      "persisted_at": "2026-12-19T06:31:39.637Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings",
@@ -238758,9 +238763,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for okteto-okteto-learnings",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d91a8d34fd04c912bfbfe1bb982ca591f195e7052ec0dcd219e1663d3e1736b",
+      "content_hash": "5b61010f481279fab180791e89b4724aa149919ae526a5fe0c4d5837154092f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:57:42.505Z"
+      "persisted_at": "2026-12-19T06:31:40.038Z"
     },
     "learn-huggingface-nomic-ai-nomic-embed-text-v1-5": {
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
@@ -244763,8 +244768,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "53a60af6",
-      "content_hash": "58c88026eab17f5e51f65990cb1a1c47aa89d7e1e2600c867446e211793a40e9",
+      "source_version": "cca3b523",
+      "content_hash": "d27c75237ebc7dae69edbd756090199b173e5e53d1615d2c8d8583a82278bd3b",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -244882,6 +244887,11 @@
           "number": 14620,
           "title": "fix regressions from #50396",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14912,
+          "title": "Stop failed require() calls from leaking memory until Bun panics",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244889,7 +244899,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T15:58:29.280Z",
+      "verified_at": "2026-12-19T06:31:21.355Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244905,10 +244915,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "53a60af6",
-      "content_hash": "d40fa80159573430732975e4581e721ea4d7bb478a80d3d858573f6fb5309787",
+      "source_version": "cca3b523",
+      "content_hash": "3f9b5d1e9988f2bd5bcc578c7bf8e9e2f342d69b632d3b4499a42c94b42f4140",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T15:58:30.495Z"
+      "persisted_at": "2026-12-19T06:31:22.742Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun",
@@ -244917,10 +244927,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "53a60af6",
-      "content_hash": "079ac82af173c74840e450d1deca08fec021d9edea2bb8eab1c96177309c30c7",
+      "source_version": "cca3b523",
+      "content_hash": "481850eae76f26fa1303f275f297bcb6421dd21fd6bab566f3413be6d1ff4560",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T15:58:30.817Z"
+      "persisted_at": "2026-12-19T06:31:23.404Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -244985,9 +244995,9 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b4ec76b5993911bbfb83a5095498e847b9a360505d887c3326bebc124a2977c",
+      "content_hash": "8bc80fc290012345e8e309b0c94e57a05bdc8f648702ccddd2b56d3df8357694",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T15:58:39.217Z"
+      "persisted_at": "2026-12-19T06:31:35.386Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings",
@@ -244997,9 +245007,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef3ca126cbc0fff71e12eb4bba726be8919088c5e47434956612cb4474f39bde",
+      "content_hash": "9c12e543a1df2b4e0992dadd5a66c9025cc45a1e1dddfb6c53457297d298bad2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T15:58:39.541Z"
+      "persisted_at": "2026-12-19T06:31:35.757Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -275488,10 +275498,10 @@
       "relative_path": "08_VERIFICATION/oven-sh-bun-verification-protocol-empirical-defect-shield-for-oven-sh-bun.md",
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "53a60af6",
-      "content_hash": "573ec1f3d062225abb2a6c22b3fe3f9ec0e02ba5652ad95c2159bf9319739e63",
+      "source_version": "cca3b523",
+      "content_hash": "760c354af0fed782463747a1e11ddb88cca50aa190ebde12bb451e64e6d318bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:58:31.102Z"
+      "persisted_at": "2026-12-19T06:31:23.843Z"
     },
     "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners": {
       "item_id": "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners",
@@ -275513,9 +275523,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1ed4700b54f5884f47538e2b929c3b8b6507d0e1d950feb9dbfdc9f0fd90e4f",
+      "content_hash": "a54608344b83d77d1174b5e338bfc979d42fa8e2fbdb192e2df7b5779a87dbba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:58:39.826Z"
+      "persisted_at": "2026-12-19T06:31:36.133Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -535138,6 +535148,58 @@
       "content_hash": "d6db88a1caff99e9fa6111280f9a4433bfd5ba40690e21950bca9c9d914e5af2",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T06:19:02.496Z"
+    },
+    "rule-14912": {
+      "learning_id": "rule-14912",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14912,
+      "title": "Stop failed require() calls from leaking memory until Bun panics",
+      "source_url": "https://github.com/oven-sh/bun",
+      "source_version": "cca3b523",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T06:31:21.355Z"
+    },
+    "candidate_directive-stop-failed-require-calls-from-leaking-memory-until-bun-panics": {
+      "item_id": "candidate_directive-stop-failed-require-calls-from-leaking-memory-until-bun-panics",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H7G8-stop-failed-require-calls-from-leaking-memory-until-bun-panics.md",
+      "title": "Stop failed require() calls from leaking memory until Bun panics",
+      "repository": "oven-sh-bun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "15c71e3b0f5842c10ae1120896385e2c40d7b711069ef4cbe1d7cd4222659843",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T06:31:34.906Z"
+    },
+    "rule-14913": {
+      "learning_id": "rule-14913",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14913,
+      "title": "build(deps): bump renovatebot/github-action from 48.0.1 to 48.0.3",
+      "source_url": "https://github.com/okteto/okteto",
+      "source_version": "e64d1d4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T06:31:29.148Z"
+    },
+    "candidate_directive-build-deps-bump-renovatebot-github-action-from-48-0-1-to-48-0-3": {
+      "item_id": "candidate_directive-build-deps-bump-renovatebot-github-action-from-48-0-1-to-48-0-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HASB-build-deps-bump-renovatebot-github-action-from-48-0-1-to-48-0-3.md",
+      "title": "build(deps): bump renovatebot/github-action from 48.0.1 to 48.0.3",
+      "repository": "okteto-okteto-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef04f2014d705b6ac64d9496de44e32cf24df2e0bd5b75cab935d85d3cf88b80",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T06:31:39.230Z"
     }
   },
   "ai-builder-brain": {

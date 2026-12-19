@@ -20257,3 +20257,6 @@
 | `CYCLE-20261219-0QB4` | `2026-12-19T06:18:46.192Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`29686b5e...`) |
 | `CYCLE-20261219-0S41` | `2026-12-19T06:18:48.529Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14910` | Yes (`cd76ebfc...`) |
 | `CYCLE-20261219-0Y6I` | `2026-12-19T06:18:56.394Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14911` | Yes (`f560ec05...`) |
+| `CYCLE-20261219-GVFS` | `2026-12-19T06:31:19.336Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`9e3ee42f...`) |
+| `CYCLE-20261219-GXE3` | `2026-12-19T06:31:21.868Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14912` | Yes (`d27c7523...`) |
+| `CYCLE-20261219-H3D1` | `2026-12-19T06:31:29.605Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14913` | Yes (`bbd60f61...`) |

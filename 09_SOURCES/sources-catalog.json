@@ -745,8 +745,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
     "sourceVersion": "hf-qwen-qwen3-0.6b",
     "license": "Open-Source",
-    "contentHash": "017af70b76db87a226eb22c9913825fdec53401afb7039e869925c23ae509890",
-    "lastHarvestedAt": "2026-12-13T18:40:13.419Z",
+    "contentHash": "9e3ee42f5bd838de21cdcc6ce5dbf992f9e5f19dc68102aceb63bb8a88031066",
+    "lastHarvestedAt": "2026-12-19T06:31:19.341Z",
     "learningId": "learn-huggingface-qwen-qwen3-0-6b"
   },
   "hf-google-t5-t5-small": {
@@ -3463,10 +3463,10 @@
     "repository": "okteto/okteto",
     "platform": "github",
     "sourceUrl": "https://github.com/okteto/okteto",
-    "sourceVersion": "fc1f4f6b",
+    "sourceVersion": "e64d1d4b",
     "license": "Apache-2.0",
-    "contentHash": "c8403f4d2c7c0e24cfb6dbeabd68108678b1f3d787db3162274a549c330c82d6",
-    "lastHarvestedAt": "2026-12-16T23:57:29.987Z",
+    "contentHash": "bbd60f6119622032244be7b4f7240920f3d3f7a611ac67f3eeeac71b0dde0e4a",
+    "lastHarvestedAt": "2026-12-19T06:31:29.610Z",
     "learningId": "learn-github-okteto-okteto"
   },
   "supervc-stack-vectorchord": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "53a60af6",
+    "sourceVersion": "cca3b523",
     "license": "NOASSERTION",
-    "contentHash": "58c88026eab17f5e51f65990cb1a1c47aa89d7e1e2600c867446e211793a40e9",
-    "lastHarvestedAt": "2026-12-17T15:58:29.679Z",
+    "contentHash": "d27c75237ebc7dae69edbd756090199b173e5e53d1615d2c8d8583a82278bd3b",
+    "lastHarvestedAt": "2026-12-19T06:31:21.873Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {

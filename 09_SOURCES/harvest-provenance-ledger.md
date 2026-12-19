@@ -20290,3 +20290,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-19T06:18:46.198Z |
 | `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `acee7320` | Multi-dimensional audit evidence | 2026-12-19T06:18:48.535Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `40048773` | Multi-dimensional audit evidence | 2026-12-19T06:18:56.400Z |
+| `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-19T06:31:19.341Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `cca3b523` | Multi-dimensional audit evidence | 2026-12-19T06:31:21.873Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `e64d1d4b` | Multi-dimensional audit evidence | 2026-12-19T06:31:29.610Z |

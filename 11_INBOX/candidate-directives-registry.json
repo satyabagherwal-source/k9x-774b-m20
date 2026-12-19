@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T06:19:05.756Z",
+  "last_updated": "2026-12-19T06:31:39.230Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166910,6 +166910,46 @@
       "source_repo": "skyhook-io-radar",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-ED3744-show-live-gpu-compute-and-memory-on-the-.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-H7G8",
+      "directive_title": "Stop failed require() calls from leaking memory until Bun panics",
+      "source_repo": "oven-sh-bun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-H7G8-stop-failed-require-calls-from-leaking-memory-until-bun-panics.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-HASB",
+      "directive_title": "build(deps): bump renovatebot/github-action from 48.0.1 to 48.0.3",
+      "source_repo": "okteto-okteto-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HASB-build-deps-bump-renovatebot-github-action-from-48-0-1-to-48-0-3.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-FB7BA1",
+      "directive_title": "Stop failed require() calls from leaking memory until Bun panics",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "oven-sh-bun",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FB7BA1-stop-failed-require-calls-from-leaking-m.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-B712D7",
+      "directive_title": "build(deps): bump renovatebot/github-action from 48.0.1 to 48.0.3",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "okteto-okteto",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B712D7-build-deps-bump-renovatebot-github-actio.md",
       "staged_date": "2026-12-19"
     }
   ]
