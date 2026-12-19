@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T12:16:05.752Z",
-    "lastVerified": "2026-12-19T12:16:05.752Z",
+    "lastChecked": "2026-12-19T12:32:18.299Z",
+    "lastVerified": "2026-12-19T12:32:18.299Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T11:27:23.213Z",
-    "lastVerified": "2026-12-19T11:27:23.213Z",
+    "lastChecked": "2026-12-19T12:32:18.286Z",
+    "lastVerified": "2026-12-19T12:32:18.286Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -588,8 +588,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T04:43:28.617Z",
-    "lastVerified": "2026-12-19T04:43:28.617Z",
+    "lastChecked": "2026-12-19T12:32:13.459Z",
+    "lastVerified": "2026-12-19T12:32:13.459Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -894,9 +894,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-18T05:20:41.608Z",
+    "lastChecked": "2026-12-19T12:32:15.687Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-18T05:20:41.608Z"
+    "lastVerified": "2026-12-19T12:32:15.687Z"
   },
   "ducaale-xh": {
     "name": "xh",
@@ -4758,9 +4758,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-18T07:34:14.621Z",
+    "lastChecked": "2026-12-19T12:32:10.964Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-18T07:34:14.621Z"
+    "lastVerified": "2026-12-19T12:32:10.964Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -5042,12 +5042,12 @@
     "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T22:36:12.600Z",
-    "lastVerified": "2026-12-13T22:36:12.600Z",
+    "lastChecked": "2026-12-19T12:32:05.804Z",
+    "lastVerified": "2026-12-19T12:32:05.804Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
-    "contentHash": "8e5d50cd257398570157e8ac8b879acd89f9ac7b95db0ba9bec4c3d44c9419bf",
+    "contentHash": "02f043e65f4b202e6643c83650ed6a0d9e55277e2ef955dd0cd9518a3ef0569d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -9218,14 +9218,14 @@
     "officialUrl": "https://github.com/indexable-inc/blaze",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T21:19:27.183Z",
-    "lastVerified": "2026-12-17T21:19:27.183Z",
+    "lastChecked": "2026-12-19T12:32:08.259Z",
+    "lastVerified": "2026-12-19T12:32:08.259Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "f17f8a42ecb037691c77cefb990d7bde1eb50082b3c1ed54202c0ee84641a6f2",
+    "contentHash": "047df0abb939775229d1eb469058107b34e2eac63713ad5cbe042d6a9591fccd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 20,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12176,12 +12176,12 @@
     "lastVerified": "2026-12-16T02:42:30.358Z"
   },
   "shiguangschedule-shiguangschedule": {
-    "name": "ShiGuangSchedule/shiguangschedule",
+    "name": "shiguangschedule",
     "officialUrl": "https://github.com/ShiGuangSchedule/shiguangschedule",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-16T02:42:37.240Z",
-    "lastVerified": "2026-12-16T02:42:37.240Z",
+    "lastChecked": "2026-12-19T12:32:08.658Z",
+    "lastVerified": "2026-12-19T12:32:08.658Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-shiguangschedule-shiguangschedule",
@@ -12190,7 +12190,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "babfb6ce"
   },
   "rubenverborgh-sparql.js": {
     "name": "SPARQL.js",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T12:16:45.696Z",
+  "last_updated": "2026-12-19T12:32:22.591Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,11 +17601,11 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-E3TY",
+      "id": "CD-D6WU",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-E3TY-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-D6WU-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
@@ -167933,6 +167933,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-D4E1",
+      "directive_title": "security(launcher,vt,spawn,unwind,record,fact-shim): harden sandbox, FD/symlink,",
+      "source_repo": "indexable-inc-blaze-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D4E1-security-launcher-vt-spawn-unwind-record-fact-shim-harden-sandbox-fd-symlink.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-1F74C3",
+      "directive_title": "security(launcher,vt,spawn,unwind,record,fact-shim): harden sandbox, FD/symlink,",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "indexable-inc-blaze",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1F74C3-security-launcher-vt-spawn-unwind-record.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-04AF1E",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-04AF1E-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-19"
     }
   ]
 }

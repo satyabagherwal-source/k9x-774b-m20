@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-I2E4",
-    "timestamp": "2026-12-17T17:40:45.340Z",
-    "repository": "gravitl/netmaker",
-    "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "3069f9eb3f29dcfe9f14b930f3ac35362705f59554e790e80cb0ddc978c1f9f6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-ZSDA",
-    "timestamp": "2026-12-17T17:54:32.158Z",
-    "repository": "apple/DepthPro2",
-    "learningId": "learn-huggingface-apple-depthpro2",
-    "contentHash": "314f827eda2f6c5c9490838404a5bb0b15580da325178a33b0682b396f9bb8b9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-ZWLE",
     "timestamp": "2026-12-17T17:54:37.634Z",
     "repository": "tw93/Pake",
@@ -7490,6 +7460,36 @@
     "repository": "topoteretes/cognee",
     "learningId": "learn-github-topoteretes-cognee",
     "contentHash": "fecbbfdf04d422ea585df5e6d8ff5255d613d748a32dbc55738288aa28a95419",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-CUV4",
+    "timestamp": "2026-12-19T12:32:06.976Z",
+    "repository": "stabilityai/stable-diffusion-3-medium",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+    "contentHash": "02f043e65f4b202e6643c83650ed6a0d9e55277e2ef955dd0cd9518a3ef0569d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-CXK9",
+    "timestamp": "2026-12-19T12:32:10.473Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "047df0abb939775229d1eb469058107b34e2eac63713ad5cbe042d6a9591fccd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

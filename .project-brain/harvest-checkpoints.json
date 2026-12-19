@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T12:16:01.555Z",
+  "last_updated": "2026-12-19T12:32:10.499Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1220,14 +1220,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
-      "content_hash": "8e5d50cd257398570157e8ac8b879acd89f9ac7b95db0ba9bec4c3d44c9419bf",
-      "verified_at": "2026-12-13T22:36:14.566Z",
+      "content_hash": "02f043e65f4b202e6643c83650ed6a0d9e55277e2ef955dd0cd9518a3ef0569d",
+      "verified_at": "2026-12-19T12:32:07.003Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T22:36:14.566Z"
+      "last_updated": "2026-12-19T12:32:07.003Z"
     },
     "bigscience/bloom": {
       "repository": "bigscience/bloom",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "f17f8a42ecb037691c77cefb990d7bde1eb50082b3c1ed54202c0ee84641a6f2",
-      "verified_at": "2026-12-17T21:19:28.826Z",
+      "content_hash": "047df0abb939775229d1eb469058107b34e2eac63713ad5cbe042d6a9591fccd",
+      "verified_at": "2026-12-19T12:32:10.498Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:19:28.826Z"
+      "last_updated": "2026-12-19T12:32:10.498Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",

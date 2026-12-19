@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source**: github ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
-> **Source Version**: `246b2174`  
+> **Source Version**: `feca6104`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T21:19:27.189Z  
+> **Timestamp**: 2026-12-19T12:32:08.267Z  
 > **Learning ID**: `learn-github-indexable-inc-blaze`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:19:27.183Z  
+> **Harvest Timestamp**: 2026-12-19T12:32:08.259Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Incremental rust builds up to 92x faster than cargo/rustc. Backed by Y Combinator (F26).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3377 stars
+- **Stars / Engagement**: 3397 stars
 
 ---
 
@@ -1155,6 +1155,7 @@ fn c_int_name(kind: IntKind) -> &'static str {
 //! [`super::Driven`] carries the effects out on a real driver.
 
 #![blaze::sans_io]
+#![deny(blaze::discarded_error)]
 #![deny(blaze::sans_io_core)]
 
 // The process heap only where bytes cross into blaze-core's effects, which own process-heap
@@ -1166,7 +1167,7 @@ use std::{
     collections::{BTreeMap, BTreeSet},
 };
 
-use blaze_core::{Completion, Done, Effect, Extent, FileName, LockMode, Tag as EffectTag};
+use blaze_core::{Completion, Done, DoneKind, Effect, Extent, FileName, LockMode, Tag as EffectTag};
 /// Effect queue passed into `Plain` state transitions.
 pub(super) type EffectList = Vec<Effect>;
 type EffectBuf<E> = Vec<Effect, E>;
@@ -1196,7 +1197,7 @@ use super::format::{
 use super::par::{Par, Serial};
 use super::sidecar::{
     SIDECAR_OWNER, SidecarRecord,
-    PAR_MIN_KEYS as PAR_SIDECAR_MIN_KEYS, PendingRoots, SIDECAR_ALLOC, SidecarBuilder, SidecarDelta,
+    Coverage, PAR_MIN_KEYS as PAR_SIDECAR_MIN_KEYS, PendingRoots, SIDECAR_ALLOC, SidecarBuilder, SidecarDelta,
     SidecarIndex, SidecarMapped, SnapshotSidecar,
 };
 use super::verified::{Boot, Checks, ProofKind, Unverified, Verified};
@@ -1338,7 +1339,7 @@ fn should_sweep_under_budget(live_bytes: u64, file_len: u64) -> bool {
 /// proactively during compaction.
 pub const TOOL_BASE_KEEP_MOST: usize = 2;
 
-/// Extracts the `tool-base.<pinned>.<triple>` group prefix from a toolchain-onl
+/// Extracts the `tool-base
 ```
 
 ### Core Architecture Module: `crates/blaze-cas/src/plain/core/extent_write.rs`
@@ -1790,1410 +1791,1605 @@ pub fn extract_packages<'a, 'f>(args: &'a Args, frame: &'f Frame) -> guarded::Sc
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7e7f03b7` (2026-12-17)
-**Commit Message**: feat(ty,typeck,consteval,borrow,lint): H570c wire unified PL semantics and fix H581 lint blockers (#4468)
+### Incident Patch 1: `395a1227` (2026-12-17)
+**Commit Message**: security(launcher,vt,spawn,unwind,record,fact-shim): harden sandbox, FD/symlink, VT DoS, and unwind bounds (H474) (#4484)
 
-**File**: `crates/blaze-borrow/src/lower/closure.rs` (modified, +32/-10)
+**File**: `crates/blaze-fact-shim/src/lib.rs` (modified, +19/-2)
 ```diff
-@@ -250,7 +250,9 @@ fn lower_closure_with_override<A: Allocator + Copy, F: LowerFacts>(
-     alloc: A,
- ) -> Result<ClosureFlow<A>, Refusal> {
-     let range = range_of(body, closure);
--    let (mut l, mut externals) = closure_walk(body, ck, closure, kind_override, facts, facts.from_trait(), false, alloc)?;
-+    let (mut l, mut externals) = closure_walk(
-+        body, ck, closure, kind_override, facts, facts.from_trait(), facts.call_arguments().0, false, alloc,
-+    )?;
-     l.export_universals(&mut externals);
-     for (&ord, &o) in l.dyn_bound_placeholders.iter() {
-         externals.push((o, External::DynPlaceholder(ord)));
-@@ -273,7 +275,7 @@ pub(crate) fn lower_closure_linear<'b, 'c, A: Allocator + Copy, F: Facts>(
-     alloc: A,
- ) -> Result<(blaze_own::Box<Lower<'b, 'c, F, A, Production>, A>, blaze_flow::flow::Flow<A>), Refusal> {
-     let range = range_of(body, closure);
--    let (mut l, _) = closure_walk(body, ck, closure, None, facts, None, true, alloc)?;
-+    let (mut l, _) = closure_walk(body, ck, closure, None, facts, None, &[], true, alloc)?;
-     let flow = l.take_flow(range)?;
-     Ok((l, flow))
- }
-@@ -290,6 +292,7 @@ fn closure_walk<'b, 'c, A: Allocator + Copy, F: Facts>(
-     kind_override: Option<ClosureKind>,
-     facts: &'b F,
-     from_trait: Option<ItemKey>,
-+    bindings: &'b [blaze_typeck::CallArgBinding],
-     lin: bool,
-     alloc: A,
- ) -> Result<(blaze_own::Box<Lower<'b, 'c, F, A, Production>, A>, Vec<(Origin, External), A>), Refusal> {
-@@ -334,6 +337,7 @@ fn closure_walk<'b, 'c, A: Allocator + Copy, F: Facts>(
-     }
-     let Some(row) = row else { return Err(Refusal { form: Form::Malformed, range }) };
-     let mut l = Lower::new_nested(body, ck, facts, inner, alloc);
-+    l.inherit_call_bindings(bindings);
-     l.from_trait = from_trait;
-     if lin {
-         l.lin = Some(crate::lower::linear::Hooks::new_in(alloc));
-@@ -357,6 +361,9 @@ pub fn lower_async_fn<A: Allocator + Copy, F: LowerFacts>(
-         return Err(Refusal { form: Form::Malformed, range });
-     }
-     let mut l: blaze_own::Box<Lower<'_, '_, F, A, Production>, A> = Lower::new(body, ck, facts, alloc);
-+    let (bindings, specs) = facts.call_arguments();
-+    l.set_call_bindings(bindings, specs)?;
-+    l.check_nested_plans(true)?;
-     l.from_trait = facts.from_trait();
-     l.async_root = Some(body.root);
-     l.run()?;
-@@ -1242,7 +1249,7 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-                             }
-                             Some(Def::Fn(item)) => {
-                                 let Ok(sig) = facts.sig(item) else { return None };
--                                let Ok(param_i) = u32::try_from(arg_i) else { return None };
-+                                let Ok(param_i) = u32::try_from(self.call_explicit_slot(pe, arg_i)?) else { return None };
-                                 let in_slots = sig.input(param_i)?;
-                                 let Ok(in_ty) = self.sig_declared(sig, param_i, e) else { return None };
-                                 let binder = self.fn_sig_param_binder(sig, param_i, heads);
-@@ -1255,7 +1262,8 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-                 }
-                 Expr::MethodCall { .. } => {
-                     if let Some(arg_i) = self.operand_index(operand) {
--                        let Ok(param_i) = u32::try_from(arg_i.checked_add(1)?) else { return None };
-+                        let slot = self.call_explicit_slot(pe, arg_i)?.checked_add(1)?;
-+                        let Ok(param_i) = u32::try_from(slot) else { return None };
-                         let (item, _) = self.callee_of(pe)?;
-                         let Ok(sig) = facts.sig(item) else { return None };
-                         let in_slots = sig.input(param_i)?;
-@@ -1380,7 +1388,8 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-                 }
-                 let Some(item) = self.call_item(pe, callee) else { continue };
-                 let Ok(sig) = facts.sig(item) else { continue };
--                let Ok(in_ty) = self.sig_declared(sig, 0, e) else { continue };
-+                let Ok(slot) = u32::try_from(self.call_explicit_slot(pe, 0)?) else { return None };
-+                let Ok(in_ty) = self.sig_declared(sig, slot, e) else { continue };
-                 let Ok(PNode::Param(p)) = self.head_node(in_ty, e) else { continue };
-                 let Ok(out_ty) = self.sig_declared(sig, sig.inputs(), e) else { continue };
-                 let Ok(PNode::Adt(k, _)) = self.head_node(out_ty, e) else { continue };
-@@ -1463,8 +1472,9 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-                         return None;
-                     };
-                     let sig = facts.sig(item).ok()?;
--                    let param_i = arg_i.checked_add(usize::from(receiver.is_some()))?;
--                    let input = to_u32(param_i);
-+     
-```
-
-**File**: `crates/blaze-borrow/src/lower/mod.rs` (modified, +575/-48)
-```diff
-@@ -886,6 +886,12 @@ pub enum Plant {
- 
- /// Extra language-trait identities provided alongside `blaze_typeck::borrow_air::Facts`.
- pub trait LowerFacts: Facts {
-+    /// Body-wide metadata shared by the owner and separately lowered bodies.
-+    /// Closure callers must supply the same metadata validated by the owner.
-+    fn call_arguments(&self) -> (&[blaze_typeck::CallArgBinding], &[blaze_typeck::CallArgSpec]) {
-+        (&[], &[])
-+    }
-+
-     /// `core::convert::From`, when known (carries the coherent reflexive blanket
-     /// `impl<T> From<T> for T`).
-     fn from_trait(&self) -> Option<ItemKey> {
-@@ -910,11 +916,58 @@ pub fn lower_planted<A: Allocator + Copy, F: LowerFacts>(
-     facts: &F,
-     plant: Plant,
-     alloc: A,
-+) -> Result<Lowered<A>, Refusal> {
-+    let (bindings, specs) = facts.call_arguments();
-+    lower_body(body, ck, facts, plant, bindings, specs, alloc)
-+}
-+
-+/// Lower with the successful source-to-parameter plans from type checking.
-+/// Call and argument IDs must refer to this body, including after erasure.
-+pub fn lower_with_bindings<A: Allocator + Copy, F: LowerFacts>(
-+    body: &BodyView<'_>,
-+    ck: &Checked<'_>,
-+    facts: &F,
-+    bindings: &[blaze_typeck::CallArgBinding],
-+    alloc: A,
-+) -> Result<Lowered<A>, Refusal> {
-+    lower_body(body, ck, facts, Plant::None, bindings, &[], alloc)
-+}
-+
-+/// Lower with the source argument metadata supplied to type checking. BodyView
-+/// and Checked omit labels, so callers with named arguments must pass the specs
-+/// alongside the plans, using expression IDs from the same projected body.
-+pub fn lower_with_arg_specs<A: Allocator + Copy, F: LowerFacts>(
-+    body: &BodyView<'_>,
-+    ck: &Checked<'_>,
-+    facts: &F,
-+    bindings: &[blaze_typeck::CallArgBinding],
-+    specs: &[blaze_typeck::CallArgSpec],
-+    alloc: A,
-+) -> Result<Lowered<A>, Refusal> {
-+    if specs.is_empty() {
-+        if let Some(binding) = bindings.iter().find(|binding| !binding.plan.source_order.is_empty()) {
-+            return Err(Refusal { form: Form::Malformed, range: range_of(body, binding.call) });
-+        }
-+    }
-+    lower_body(body, ck, facts, Plant::None, bindings, specs, alloc)
-+}
-+
-+fn lower_body<A: Allocator + Copy, F: LowerFacts>(
-+    body: &BodyView<'_>,
-+    ck: &Checked<'_>,
-+    facts: &F,
-+    plant: Plant,
-+    bindings: &[blaze_typeck::CallArgBinding],
-+    specs: &[blaze_typeck::CallArgSpec],
-+    alloc: A,
- ) -> Result<Lowered<A>, Refusal> {
-     if body.coroutine.is_some() {
-         return Err(Refusal { form: Form::Coroutine, range: range_of(body, body.root) });
-     }
-     let mut l: blaze_own::Box<Lower<'_, '_, F, A, one_call::Production>, A> = Lower::new(body, ck, facts, alloc);
-+    l.set_call_bindings(bindings, specs)?;
-+    let (shared, shared_specs) = facts.call_arguments();
-+    l.check_nested_plans(core::ptr::eq(shared, bindings) && shared_specs == specs)?;
-     l.from_trait = facts.from_trait();
-     l.plant = plant;
-     l.run()?;
-@@ -1127,6 +1180,7 @@ enum OriginLive {
- #[derive(Clone, Copy, Debug)]
- struct Target {
-     head: Option<Block>,
-+    outer_locals: usize,
-     exit: Block,
-     dest: Option<Local>,
-     scopes: u32,
-@@ -1653,6 +1707,25 @@ impl<A: Allocator> PayloadCoverage<A> {
-     }
- }
- 
-+#[derive(Clone, Copy)]
-+enum EnvTransfer {
-+    Value,
-+    Field(Proj),
-+    Borrow(Origin),
-+    CallResult,
-+}
-+
-+/// An erased callable may own its environment even when invocation only reads it.
-+#[derive(Clone)]
-+struct CallableEnv<A: Allocator> {
-+    path: Vec<Proj, A>,
-+    origin: Origin,
-+    invoke: blaze_typeck::ClosureKind,
-+    non_copy: bool,
-+}
-+
-+type CallableState<A> = BTreeMap<u32, Vec<CallableEnv<A>, A>, A>;
-+
- /// One body's lowering. `R` is the call rule (rule 78, D156: one_call.rs); a lowering named
- /// without it is production's ([`one_call::Production`]).
- struct Lower<'b, 'c, F: Facts, A: Allocator + Copy, R: one_call::CallRule = one_call::Production> {
-@@ -1672,6 +1745,10 @@ struct Lower<'b, 'c, F: Facts, A: Allocator + Copy, R: one_call::CallRule = one_
-     npos_memo: ScratchVec<core::cell::Cell<u32>, A>,
-     /// Relative slot starts and lengths of aggregate children, shared by all projections.
-     child_slots: BTreeMap<PTy, ScratchVec<(u32, u32), A>, A>,
-+    /// The portable FnPtr stores only the signature. Keep the erased environment
-+    /// per relative projection, outside the signature slots and the PTy Copy cache.
-+    callable_envs: CallableState<A>,
-+    incoming_envs: BTreeMap<Block, CallableState<A>, A>,
-     /// Original field tags shared by all residual patterns of the same union.
-     union_tags: BTreeMap<PTy, BTreeMap<PTy, u32, A>, A>,
-     closure_counts: core::cell::RefCell<BTreeMap<usize, Option<u32>, A>>,
-@@ -1727,6 +1804,7 @@ struct Lower<'b, 'c, F: Facts, A: Allocator + Copy, R: one_call::CallRule = one_
-     held_marks: ScratchVec<u32, A>,
-     targets: BTreeMap<ExprId, Target, A>,
-     two_phase: ScratchVec<Loan, A>,
-+    call_bindings: &'b [blaze_typeck::Cal
-```
-
-**File**: `crates/blaze-borrow/src/lower/one_call.rs` (modified, +23/-3)
-```diff
-@@ -29,7 +29,7 @@ use crate::lower::{At, Facts, Form, Lower, MOST_POSITIONS, PInfo, Refusal, TyD,
- #[derive(Clone, Copy)]
- pub(crate) struct CallSite<'s> {
-     pub(crate) e: ExprId,
--    /// The value arguments, in input order (a method's receiver first).
-+    /// The value arguments in source order, receiver first and implicit capabilities last.
-     pub(crate) vs: &'s [Val],
-     /// The arguments that are places.
-     pub(crate) ins: &'s [Place],
-@@ -150,6 +150,7 @@ pub(crate) struct CallOneScratch<'b, A: Allocator> {
-     one: Params<A>,
-     laid: BTreeSet<u32, A>,
-     inputs: ScratchVec<Typed<'b>, A>,
-+    supplied_inputs: ScratchVec<Typed<'b>, A>,
-     clauses: ScratchVec<ClauseIn<'b>, A>,
-     subjects: ScratchVec<u32, A>,
-     clause_index: ScratchVec<(u32, usize), A>,
-@@ -176,6 +177,7 @@ impl<'b, A: Allocator + Copy> CallOneScratch<'b, A> {
-             one: Params::new_in(alloc),
-             laid: BTreeSet::new_in(alloc),
-             inputs: ScratchVec::new_in(alloc),
-+            supplied_inputs: ScratchVec::new_in(alloc),
-             clauses: ScratchVec::new_in(alloc),
-             subjects: ScratchVec::new_in(alloc),
-             clause_index: ScratchVec::new_in(alloc),
-@@ -200,6 +202,7 @@ impl<'b, A: Allocator + Copy> CallOneScratch<'b, A> {
-         self.one.clear();
-         self.laid.clear();
-         self.inputs.clear();
-+        self.supplied_inputs.clear();
-         self.clauses.clear();
-         self.subjects.clear();
-         self.clause_index.clear();
-@@ -1975,8 +1978,6 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
-                 }
+@@ -361,7 +361,9 @@ pub fn rpc_ask_rustc_probe<'a>(
+         let candidate = format!("{pid}-{seq}");
+         let path = rpc_dir.join(format!("q-{candidate}.req"));
+         let mut options = std::fs::OpenOptions::new();
+-        options.custom_flags(core::ffi::c_int::from_ne_bytes(OpenFlags::CLOSE_ON_EXEC.bits().to_ne_bytes()));
++        options
++            .mode(0o600)
++            .custom_flags(core::ffi::c_int::from_ne_bytes(OpenFlags::CLOSE_ON_EXEC.bits().to_ne_bytes()));
+         match options.write(true).create_new(true).open(&path) {
+             Ok(mut f) => {
+                 if let Err(e) = f.write_all(req_bytes.as_slice()) {
+@@ -427,7 +429,13 @@ pub fn rpc_ask_rustc_probe<'a>(
+         }
+         let mut fds = [PollFd::new(Fd::new(reply_fifo.as_raw_fd()), PollEvents::IN)];
+         match readable("blaze-fact-shim waiting for parent probe RPC reply", &mut fds, Some(deadline), &clock) {
+-            Ok(Waited::Ready(_)) => continue,
++            Ok(Waited::Ready(_)) => {
++                let found = fds[0].found();
++                if found.contains(PollEvents::ERR) || found.contains(PollEvents::NVAL) {
++                    return fail_pending("reply FIFO reported poll error");
++                }
++                continue;
++            }
+             Ok(Waited::Deadline) => {
+                 return fail_pending(&format!("timed out after {} ms waiting for parent ProbeChecker", timeout.as_millis()));
              }
-         }
--        let sig = Sig { item, params, inputs: &sc.inputs, output, clauses: &sc.clauses };
--
-         // The caller's regions the rule may name: `'static`, its own lifetimes, the `ρ_P` of
-         // each type parameter its values hold. Made now, as the old paths make them when met.
-         let owner = self.body.owner;
-@@ -1986,6 +1987,25 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
-         let use_filtered = reify.is_none() && !c_variadic
-             && sc.args.len() > sc.inputs.len()
-             && self.strip_legacy_const_args(e, g, &heads, &sc.args, &sc.inputs, &mut sc.filtered_args)?;
-+        // Keep operands and their synthetic autoref IDs in evaluation order. Select the
-+        // corresponding formal columns *after* splitting the full signature, so a default
-+        // contributes no caller place and cannot shift a later input or the result.
-+        let supplied = sc.args.len();
-+        let formal = sc.inputs.len();
-+        let inputs = if reify.is_none() && !c_variadic && supplied <= formal
-+            && matches!(self.expr(e)?, blaze_typeck::Expr::Call { .. } | blaze_typeck::Expr::MethodCall { .. })
-+            && self.validate_call_slots(e, supplied, formal)?
-+        {
-+            for source in 0..supplied {
-+                let slot = self.call_param_slot(e, source, supplied, formal)?;
-+                let Some(&input) = sc.inputs.get(slot) else { return self.refuse(Form::Malformed, e) };
-+                sc.supplied_inputs.push(input);
-+            }
-+            &sc.supplied_inputs[..]
-+        } else {
-+            &sc.inputs[..]
-+        };
-+        let sig = Sig { item, params, inputs, output, clauses: &sc.clauses };
-         if !self.in_nested && self.sig_alias_outlives.is_none() {
-             let collected = self.collect_sig_alias_outlives(head_tys, own.regions().col, own.params().outlives(), e)?;
-             self.sig_alias_outlives = Some(collected);
+@@ -752,4 +760,13 @@ mod tests {
+         assert!(!refused.answered);
+         assert_eq!(refused.code, REFUSED_CODE);
+     }
++
++    #[test]
++    fn open_regular_refuses_directories() {
++        let err = open_regular(&std::env::temp_dir()).expect_err("directory is not a regular file");
++        #[cfg(unix)]
++        assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
++        #[cfg(not(unix))]
++        assert!(matches!(err.kind(), io::ErrorKind::InvalidInput | io::ErrorKind::PermissionDenied));
++    }
+ }
 ```
 
-**File**: `crates/blaze-borrow/src/lower/tests/adversarial_soundness_tests.rs` (modified, +57/-0)
+**File**: `crates/blaze-launcher/src/bootstrap.rs` (modified, +113/-33)
 ```diff
-@@ -56,6 +56,63 @@ pub(super) struct AdvFacts {
+@@ -78,22 +78,85 @@ impl fmt::Display for DriverError {
  
- impl crate::lower::LowerFacts for AdvFacts {}
+ impl core::error::Error for DriverError {}
  
-+#[test]
-+fn callable_coercion_keeps_capture_loans_and_exclusive_ownership() -> Result<(), crate::lower::Refusal> {
-+    let mut fx = Fx::new();
-+    let key = fx.strukt("Token", 0, &[]);
-+    let token = fx.adt(key, &[]);
-+    let unit = fx.unit();
-+    let owner = fx.func("owner", 0, &[token, token], unit, Default::default());
-+    fx.finish();
-+    let mut decls = Decls::new();
-+    decls.func(owner, FnHead { lifetimes: 0, late: &[], outlives: &[], inputs: &[token, token], output: unit, slots: &[] });
-+
-+    // let c = || { &mut x; }; x = y; c; c;
-+    // The signature has no regions. Only the environment can keep x borrowed.
-+    for (mode, owned) in [(None, false), (Some(Mutbl::Not), false), (Some(Mutbl::Mut), false), (Some(Mutbl::Not), true)] {
-+        let mut b = Bb::new();
-+        let x = b.param_mut("x");
-+        let y = b.param("y");
-+        let body = if let Some(m) = mode {
-+            let place = b.local(x);
-+            let borrow = b.borrow(m, place);
-+            let stmt = b.semi(borrow);
-+            b.block(&[stmt], None)
-+        } else {
-+            b.tuple(&[])
-+        };
-+        let closure = if owned { b.move_closure(&[], body) } else { b.closure(&[], body) };
-+        let c = b.bind("c");
-+        let init = b.let_(c, None, closure);
-+        let lhs = b.local(x);
-+        let rhs = b.local(y);
-+        let write = b.assign_expr(lhs, rhs);
-+        let set = b.semi(write);
-+        let first = b.local(c);
-+        let read = b.semi(first);
-+        let second = b.local(c);
-+        let reuse = b.semi(second);
-+        let root = b.block(&[init, set, read, reuse], None);
-+        let view = b.view(owner, root);
-+        let mut ck = checked(&fx, &view);
-+        // Fx's callable contracts are typeck-private. Supply the committed
-+        // adjustment and its result types, retaining typeck's real captures.
-+        let ptr = crate::must_some(ck.closures.column::<2>().first().copied(), "closure signature");
-+        assert!(ck.adjusts.is_empty());
-+        ck.adjusts.push((closure, blaze_typeck::AdjustKind::ClosureFnPointer, ptr));
-+        *crate::must_some(ck.pat_ty.get_mut(c.ix()), "pattern") = ptr;
-+        *crate::must_some(ck.local_ty.get_mut(c.ix()), "binding") = ptr;
-+        for expr in [first, second] {
-+            *crate::must_some(ck.expr_ty.get_mut(expr.ix()), "read") = ptr;
++/// Normalizes trailing separators and `.` components off `home` (preserving root `/` and
++/// Windows drive roots like `C:\`) so `fs::symlink_metadata` inspects a symlinked home directory
++/// itself instead of dereferencing it via trailing `/` or `/.`.
++fn home_for_lstat(home: &Path) -> PathBuf {
++    let mut normalized = PathBuf::new();
++    for component in home.components() {
++        if matches!(component, std::path::Component::CurDir) && !normalized.as_os_str().is_empty() {
++            continue;
 +        }
-+        let run = super::region_fixture::lower(&fx, &view, &mut ck, &AdvFacts::default(), &decls, Plant::None)?;
-+        assert_eq!(run.lines.iter().any(|s| s.starts_with("borrow Invalidated")), mode.is_some() && !owned, "{:?}", run.lines);
-+        assert_eq!(run.lines.iter().any(|s| s.contains("UseOfMoved")), owned || mode == Some(Mutbl::Mut), "{:?}", run.lines);
-+        assert!(mode.is_some() || run.lines.is_empty(), "{:?}", run.lines);
++        normalized.push(component.as_os_str());
 +    }
-+    Ok(())
-+}
-+
- impl Facts for AdvFacts {
-     fn regions(&self) -> &dyn crate::lower::RegionFacts {
-         &crate::lower::NoRegions
-```
-
-**File**: `crates/blaze-borrow/src/lower/tests/callable_index_tests.rs` (modified, +211/-0)
-```diff
-@@ -268,3 +268,214 @@ fn nested_wildcard_mentions_distinguish_deep_places_dereferences_and_cycles() {
-     assert_eq!(crate::must_err(lower.is_uncaptured_place_no_deref(cycle), "cyclic place").form, Form::Bound);
-     assert_eq!(crate::must_err(lower.is_place_expr(cycle), "cyclic expression").form, Form::Bound);
- }
-+
-+#[test]
-+fn omitted_parameters_keep_the_supplied_reference_in_its_formal_slot() {
-+    use blaze_own::{DropWith, cap};
-+    use blaze_typeck::{ArgBindingPlan, ArgSlotMapping, BlazeEdition, CallArgBinding, CallArgSpec, Name};
-+
-+    let mut fx = Fx::new();
-+    let byte = fx.u8();
-+    let r = fx.r(Mutbl::Not, byte);
-+    // Model the supplied arguments in the checked body and the full signature
-+    // in the head, with a scalar default before or after the reference.
-+    let id = fx.func("id", 0, &[r], r, Default::default());
-+    let owner = fx.func("caller", 0, &[r], r, Default::default());
-+    fx.finish();
-+    let mut b = Bb::new();
-+    b.blaze_edition(Some(BlazeEdition::Blaze2026_11));
-+    let x = b.param("x");
-+    let head = b.path(&["id"]);
-+    let expr = b.local(x);
-+    let call = b.call(head, &[expr]);
-+    let body = b.view(owner, call);
-+    let mut ck = checked(&fx, &body);
-+    let heap = alloc();
-+    for (inputs, named) in [([r, byte], false), ([byte, r], true)] {
-+        let mut decls = Decls::new();
-+        decls.func(owner, FnHead { lifetimes: 1, late: &[0], outlives: &[], inputs: &[r], output: r, slots: &[P0, P0] });
-+        decls.func(id, FnHead { lifetimes: 1, late: &[0], outlives: &[], inputs: &inputs, output: r, slots: &[P0, P0] });
-+        let regions = decls.lay(fx.t.view(), &mut ck.types);
-+        let facts = WithRegions { base: &AdvFacts::default(), regions: &regions };
-+        let specs = [CallArgSpec { expr, label: Some(Name::of("value")), span_start: None }];
-+        // Even a label that could be positional requires typeck's binding plan.
-+        assert!(matches!(
-+            crate::lower::lower_with_arg_specs(&body, &ck, &facts, &[], &specs, heap),
-+            Err(Refusal { form: Form::Malformed, range }) if body.expr_ranges.get(call.ix()) == Some(&range)
-+        ));
-+        let result = if named {
-+            let slot = ArgSlotMapping { source_index: 0, param_index: 1, expr, labeled: true };
-+            let mut binding = CallArgBinding { call, plan: ArgBindingPlan {
-+                source_order: crate::must_ok(with alloc = heap { cap::Vec::try_from_slice(&[slot]) }, "source"),
-+                param_to_source: crate::must_ok(with alloc = heap { cap::Vec::try_from_slice(&[usize::MAX, 0]) }, "inverse"),
-+            } };
-+            let lower = |binding: &CallArgBinding, args: &[CallArgSpec]| crate::lower::lower_with_arg_specs(
-+                &body, &ck, &facts, core::slice::from_ref(binding), args, heap,
-+            );
-+            let result = lower(&binding, &specs);
-+            let positional = [CallArgSpec { expr, label: None, span_start: None }];
-+            let stale = [CallArgSpec { expr: head, label: Some(Name::of("value")), span_start: None }];
-+            for args in [&positional, &stale] {
-+                assert!(matches!(lower(&binding, args), Err(Refusal { form: Form::Malformed, .. })));
-+            }
-+            // The inverse still agrees, but a first positional argument cannot skip slot zero.
-+            *crate::must_some(binding.plan.source_order.as_mut_slice().first_mut(), "slot") =
-+                ArgSlotMapping { labeled: false, ..slot };
-+            assert!(matches!(lower(&binding, &positional), Err(Refusal { form: Form::Malformed, .. })));
-+            *crate::must_some(binding.plan.source_order.as_mut_slice().first_mut(), "slot") =
-+                ArgSlotMapping { param_index: 2, ..slot };
-+            assert!(matches!(lower(&binding, &specs), Err(Refusal { form: Form::Malformed, .. })));
-+            binding.drop_with(heap);
-+            result
-+        } else {
-+            crate::lower::lower(&body, &ck, &facts, heap)
-+        };
-+        let lowered = crate::must_ok(result, "call with one supplied input");
-+        assert_eq!(lowered.stats.calls_by_signature, 1);
-+        let record = crate::must_ok(blaze_flow::record::check(&lowered.flow, heap), "reference result");
-+        assert!(record.borrows.is_empty());
++    if normalized.as_os_str().is_empty() {
++        return home.to_path_buf();
 +    }
++    normalized
 +}
 +
-+#[test]
-+fn callable_copy_depends_on_the_current_projected_value() -> Result<(), Refusal> {
-+    use Case::{Deref, Escape, Field, Indirect, Invoke, Join, Overwrite, Packed, Projected, Returned};
-+    #[derive(Clone, Copy, Debug)]
-+    enum Case {
-+        Field(u32),
-+        Projected(u32),
-+        Indirect,
-+        Overwrite,
-+        Deref(Mutbl),
-+        Returned,
-+        Escape,
-+        Packed,
-+        Invoke,
-+        Join,
++/// Opens a regular file without following leaf symlinks/reparse points or blocking on FIFOs, then
++/// reads strictly `expected_len` bytes (failing if the file grew or is shorter/non-regular).
++fn read_regular_exact_len(path: &Path, expected_len: u64) -> io::Result<std::vec::Vec<u8>> {
++    let mut options = OpenOptions::new();
++    options.read(true);
++    #[cfg(unix)]
++    {
++        use std::os::unix::fs::OpenOptionsExt as _;
++        use blaze_sys::posix::io::OpenFlags;
++        let flags = OpenFlags::NO_FOLLOW
++            .with(OpenFlags::NONBLOCK)
++            .with(OpenFlags::CLOSE_ON_EXEC);
++        options.custom_flags(core::ffi::c_int::from_ne_bytes(flags.bits().to_ne_bytes()));
 +    }
-+    let mut fx = Fx::new();
-+    let key = fx.strukt("Token", 0, &[]);
-+    let token = fx.adt(key, &[]);
-+    let unit = fx.unit();
-+    let sig = fx.list(&[unit]);
-+    let ptr = fx.ty(PNode::FnPtr(sig, FnPtrHeader::RUST));
-+    let identit
-```
-
-**File**: `crates/blaze-consteval/src/arith.rs` (modified, +67/-11)
-```diff
-@@ -4,6 +4,7 @@
- 
- use core::cmp::Ordering;
- 
-+use blaze_ty::{PtrBytes, TargetLayout};
- use blaze_typeck::{BinOp, FloatTy, IntTy, PNode, UintTy};
- 
- use crate::error::{Op as Arith, Refusal};
-@@ -17,9 +18,14 @@ pub(crate) fn integer_overflow(reason: Refusal<'static>) -> impl FnOnce(core::nu
- 
- /// Bits, signedness of an integer type (`bool` and `char` as unsigned 8 and 32).
- pub fn int_info(n: PNode) -> Option<(u32, bool)> {
-+    int_info_for_layout(n, TargetLayout::new(PtrBytes::B8))
++    #[cfg(windows)]
++    {
++        use std::os::windows::fs::OpenOptionsExt as _;
++        const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
++        options.custom_flags(FILE_FLAG_OPEN_REPARSE_POINT);
++    }
++    let file = options.open(path)?;
++    let meta = file.metadata()?;
++    #[cfg(windows)]
++    {
++        use std::os::windows::fs::MetadataExt as _;
++        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
++        if (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
++            return Err(io::Error::from(io::ErrorKind::InvalidData));
++        }
++    }
++    if !meta.is_file() || meta.len() != expected_len {
++        return Err(io::Error::from(io::ErrorKind::InvalidData));
++    }
++    let cap = usize::try_from(expected_len).map_err(|_| io::Error::from(io::ErrorKind::InvalidData))?;
++    let mut bytes = std::vec::Vec::new();
++    bytes
++        .try_reserve_exact(cap)
++        .map_err(|_| io::Error::from(io::ErrorKind::OutOfMemory))?;
++    file.take(expected_len.saturating_add(1)).read_to_end(&mut bytes)?;
++    if bytes.len() != cap {
++        return Err(io::Error::from(io::ErrorKind::InvalidData));
++    }
++    Ok(bytes)
 +}
 +
-+/// Integer width and signedness on the compilation target.
-+pub fn int_info_for_layout(n: PNode, layout: TargetLayout) -> Option<(u32, bool)> {
-     let info = match n {
--        PNode::Int(i) => (int_bits(i), true),
--        PNode::Uint(u) => (uint_bits(u), false),
-+        PNode::Int(i) => (int_bits(i, layout), true),
-+        PNode::Uint(u) => (uint_bits(u, layout), false),
-         PNode::Bool => (8, false),
-         PNode::Char => (32, false),
-         PNode::Float(_) | PNode::Str | PNode::Never | PNode::Tuple(_) | PNode::Record(..)
-@@ -35,23 +41,25 @@ pub fn int_info(n: PNode) -> Option<(u32, bool)> {
-     (info.0 <= 128).then_some(info)
- }
- 
--pub(crate) fn int_bits(i: IntTy) -> u32 {
-+fn int_bits(i: IntTy, layout: TargetLayout) -> u32 {
-     match i {
-         IntTy::I8 => 8,
-         IntTy::I16 => 16,
-         IntTy::I32 => 32,
--        IntTy::I64 | IntTy::Isize => 64,
-+        IntTy::I64 => 64,
-+        IntTy::Isize => layout.ptr_bits(),
-         IntTy::I128 => 128,
-         IntTy::Bits(w) => u32::from(w.get()),
-     }
- }
- 
--fn uint_bits(u: UintTy) -> u32 {
-+fn uint_bits(u: UintTy, layout: TargetLayout) -> u32 {
-     match u {
-         UintTy::U8 => 8,
-         UintTy::U16 => 16,
-         UintTy::U32 => 32,
--        UintTy::U64 | UintTy::Usize => 64,
-+        UintTy::U64 => 64,
-+        UintTy::Usize => layout.ptr_bits(),
-         UintTy::U128 => 128,
-         UintTy::Bits(w) => u32::from(w.get()),
-     }
-@@ -246,8 +254,13 @@ pub fn float_binop(op: BinOp, ty: FloatTy, a: u128, b: u128) -> Result<u128, Ref
- /// and an integer to a raw pointer (as through `usize`). `bits` is the value of type `from`; the result
- /// is of type `to`. A pointer, reference or enum source is the caller's (it is no number).
- pub fn num_cast(from: PNode, to: PNode, bits: u128) -> Result<u128, Refusal<'static>> {
-+    num_cast_for_layout(from, to, bits, TargetLayout::new(PtrBytes::B8))
-+}
-+
-+/// Cast scalar bits using the target width for both word integers and raw pointers.
-+pub fn num_cast_for_layout(from: PNode, to: PNode, value: u128, layout: TargetLayout) -> Result<u128, Refusal<'static>> {
-     let malformed = |what: &'static str| Refusal::Malformed { what };
--    let a = bits;
-+    let a = value;
-     if from != to && (to == PNode::Bool || (to == PNode::Char && from != PNode::Uint(UintTy::U8))) {
-         return Err(malformed("an invalid cast to bool or char"));
-     }
-@@ -262,22 +275,65 @@ pub fn num_cast(from: PNode, to: PNode, bits: u128) -> Result<u128, Refusal<'sta
-         if let PNode::Float(tf) = to {
-             return Ok(Format::of(ff).convert(Format::of(tf), a));
+ /// Rejects any symlink along `rel` under `home` (every existing ancestor component and leaf) so
+ /// pre-planted symlinks inside `$BLAZE_HOME` can never redirect bootstrap writes or cleanup.
+ fn ensure_no_symlink_components(
+     home: &Path,
+     rel: &str,
+     action: &'static str,
+ ) -> Result<PathBuf, DriverError> {
+-    match fs::symlink_metadata(home) {
++    let lstat_home = home_for_lstat(home);
++    match fs::symlink_metadata(&lstat_home) {
+         Ok(meta) if meta.file_type().is_symlink() => {
+             return Err(DriverError::SymlinkRefused { action });
          }
--        let (width, signed) = int_info(to).ok_or(malformed("a float cast to this type"))?;
-+        let (width, signed) = int_info_for_layout(to, layout).ok_or(malformed("a float cast to this type"))?;
-         return Ok(Format::of(ff).to_int(a, width, signed));
+         Ok(_) => {}
+         Err(err) if err.kind() == io::ErrorKind::NotFound => {}
+         Err(detail) => return Err(DriverError::Io { action, detail }),
      }
-     if matches!(from, PNode::Bool | PNode::Char) && matches!(to, PNode::Float(_) | PNode::Ptr(..)) {
-         return Err(malformed("a bool or char cast to a float or pointer"));
+-    let mut current = home.to_path_buf();
++    let mut current = lstat_home;
+     for segment in rel.split('/') {
+         current.push(segment);
+         match fs::symlink_metadata(&current) {
+@@ -120,13 +183,7 @@ impl LocalStoreView for OsLocalStoreView<'_> {
+         else {
+             return false;
+         };
+-        let Ok(meta) = fs::symlink_metadata(&full) else {
+-            return false;
+-        };
+-        if !meta.is_file() || meta.len() != seg_meta.extent.len {
+-            return false;
+-        }
+-        let Ok(bytes) = fs::read(&full) else {
++        let Ok(bytes) = read_regular_exact_len(&full, seg_meta.extent.len) else {
+             return false;
+         };
+         seg_meta.verify_raw(&bytes).is_ok()
+@@ -201,18 +258,18 @@ fn verify_existing_release_matches(src_dir: &Path, dst_dir: &Path) -> Result<(),
+             action: "checking existing release manifest length",
+         });
      }
--    let (width, signed) = int_info(from).ok_or(malformed("a cast from this type"))?;
-+    let (width, signed) = int_info_for_layout(from, layout).ok_or(malformed("a cast from this type"))?;
-     let wide = if signed { u128::from_ne_bytes(sext(a, width).to_ne_bytes()) } else { mask(a, width) };
-     if let PNode::Float(tf) = to {
-         let negative = signed && wide >> 127 != 0;
-         let magnitude = if negative { wide.wrapping_neg() } else { wide };
-         return Ok(Format::of(tf).from_int(negative, magnitude));
-     }
-     if matches!(to, PNode::Ptr(..)) {
--        return Ok(mask(wide, 64));
-+        return Ok(mask(wide, layout.ptr_bits()));
-     }
--    let (target, _) = int_info(to).ok_or(malformed("a cast to this type"))?;
-+    let (target, _) = int_info_for_layout(to, layout).ok_or(malformed("a cast to this type"))?;
-     Ok(mask(wide, target))
+-    let existing = File::open(&dst_manifest_path).map_err(|detail| DriverError::Io {
+-        action: "opening existing release manifest for comparison",
+-        detail,
++    let dst_manifest = read_regular_exact_len(&dst_manifest_path, expected_len).map_err(|detail| {
++        if detail.kind() == io::ErrorKind::InvalidData {
++            DriverError::ExistingReleaseMismatch {
++                action: "reading existing release manifest for comparison",
++            }
++        } else {
++            DriverError::Io {
++                action: "reading existing release manifest for comparison",
++                detail,
++            }
++        }
+
+```
+
+**File**: `crates/blaze-launcher/src/unix.rs` (modified, +140/-12)
+```diff
+@@ -16,6 +16,7 @@ use std::os::unix::ffi::{OsStrExt, OsStringExt};
+ use std::os::unix::net::UnixStream;
+ use std::path::{Path, PathBuf};
+ use std::sync::OnceLock;
++use std::time::{Duration, Instant};
+ 
+ use blaze_launch::wire::run::{COMPLETION_FRAME_MAX, COMPLETION_PREFIX, PANIC_PAYLOAD_MAX, PanicPayload, TestCompletion};
+ use blaze_launch_rt::run_mode::{Bind, BindError, Dlsym, End, STOPPED};
+@@ -154,10 +155,56 @@ enum Sidecar {
+ 
+ /// Decodes an even-length hex string into a `PathBuf` using a stack buffer (used for `store_hex=`
+ /// so arbitrary Unix paths containing newlines or non-UTF-8 bytes survive line-oriented sidecars).
++/// Refuses empty paths or paths containing embedded NUL bytes.
+ fn hex_path(hex: &str) -> Option<PathBuf> {
+     let mut buf = [0u8; 4096];
+     let len = blaze_hex::decode_into(hex.as_bytes(), &mut buf).ok()?;
+-    Some(PathBuf::from(OsStr::from_bytes(buf.get(..len)?)))
++    let bytes = buf.get(..len)?;
++    if bytes.is_empty() || bytes.contains(&0) {
++        return None;
++    }
++    Some(PathBuf::from(OsStr::from_bytes(bytes)))
++}
++
++/// Strips control delimiters (`\n`, `\r`, `\0`) so `argv[0]` cannot inject extra key=value lines
++/// into the line-oriented telemetry `.meta` file.
++fn sanitize_meta_value(raw: &str) -> String {
++    raw.chars()
++        .map(|c| if matches!(c, '\n' | '\r' | '\0') { ' ' } else { c })
++        .collect()
++}
++
++fn write_meta_file_nofollow(path: &Path, content: &[u8]) -> std::io::Result<()> {
++    use blaze_sys::posix::io::{OpenFlags, ftruncate, open};
++    use blaze_sys::posix::proc;
++    use std::os::fd::FromRawFd as _;
++
++    let name = CString::new(path.as_os_str().as_bytes())
++        .map_err(|why| std::io::Error::new(std::io::ErrorKind::InvalidInput, why))?;
++    let cpath = blaze_sys::Path::new(&name);
++    let flags = OpenFlags::WRITE
++        | OpenFlags::CLOSE_ON_EXEC
++        | OpenFlags::NO_FOLLOW
++        | OpenFlags::NONBLOCK
++        | OpenFlags::NO_CONTROLLING_TTY;
++    let error = |why: Errno| std::io::Error::from_raw_os_error(i32::from(why.raw()));
++    // Validate an existing inode (regular file, single link) before truncating it.
++    let fd = match retry_intr(|| open(cpath, flags | OpenFlags::CREATE | OpenFlags::EXCLUSIVE, 0o600)) {
++        Ok(fd) => fd,
++        Err(Errno::Exist) => {
++            let fd = retry_intr(|| open(cpath, flags, 0)).map_err(error)?;
++            let status = retry_intr(|| proc::stat_fd(fd.fd())).map_err(error)?;
++            if status.st_mode & proc::S_IFMT != proc::S_IFREG || status.st_nlink != 1 {
++                return Err(std::io::ErrorKind::InvalidData.into());
++            }
++            retry_intr(|| ftruncate(fd.fd(), 0)).map_err(error)?;
++            fd
++        }
++        Err(why) => return Err(error(why)),
++    };
++    // SAFETY: `into_raw` transfers ownership of the newly opened descriptor to `File`.
++    let mut file = unsafe { std::fs::File::from_raw_fd(fd.into_raw()) };
++    file.write_all(content)
  }
+ 
+ /// Capacity and tags of the in-binary stub configuration slot patched by `blaze test` when creating
+@@ -1154,7 +1201,9 @@ fn run_mode(
+                 Err(why) => stop(CANNOT_RUN, &format!("{}: the wall clock does not read: {why}", telemetry::VAR)),
+             };
+             let pid = blaze_sys::posix::thread::getpid();
+-            if let Err(why) = std::fs::write(&meta_path, format!("pid={pid}\npackage={pkg}\nstarted_ms={now_ms}\n")) {
++            let safe_pkg = sanitize_meta_value(&pkg);
++            let meta_text = format!("pid={pid}\npackage={safe_pkg}\nstarted_ms={now_ms}\n");
++            if let Err(why) = write_meta_file_nofollow(&meta_path, meta_text.as_bytes()) {
+                 stop(CANNOT_RUN, &format!("{}: the run's meta file {} could not be written: {why}", telemetry::VAR, meta_path.display()));
+             }
+             let Ok(cpath) = CString::new(path.into_vec()) else {
+@@ -1422,14 +1471,76 @@ fn run_viewer_daemon(shared: blaze_own::SharedAlloc<'static>) -> ! {
+     }
+ }
+ 
++fn wait_for_viewer_poll(
++    mut elapsed: impl FnMut() -> Duration,
++    mut sleep: impl FnMut(Timespec) -> Result<(), Errno>,
++) -> Result<(), Errno> {
++    retry_intr(|| {
++        let remaining = Duration::from_millis(25).saturating_sub(elapsed());
++        if remaining.is_zero() {
++            return Ok(());
++        }
++        sleep(Timespec::from_duration(remaining))
++    })
++}
++
++#[cfg(test)]
++mod viewer_tests {
++    use super::{Duration, Errno, wait_for_viewer_poll};
++
++    #[test]
++    fn interrupted_viewer_poll_sleeps_only_the_remaining_interval() {
++        let elapsed = std::cell::Cell::new(Duration::ZERO);
++        let mut requests = Vec::new();
++        let result = wait_for_viewer_poll(
++            || elapsed.get(),
++            |delay| {
++                requests.push(delay.nsec);
++                if requests.len() == 1 {
++                    elapsed.set(Duration::from_millis(9));
++                    return Err(Errno::Intr);
++                }
++                Ok(())
++  
+```
+
+**File**: `crates/blaze-record/src/chain.rs` (modified, +9/-4)
+```diff
+@@ -628,10 +628,15 @@ pub fn keep_answer<S: Store>(
+     match get(store, Kind::Answer, Doing::ReadingAnswer, &key)? {
+         Some(held) if S::bytes(&held) == answer => Ok(Kept::Held),
+         Some(_) => Err(Error::TwoAnswers { key }),
+-        None => store
+-            .put(Kind::Answer, key, answer)
+-            .map(|()| Kept::Written)
+-            .map_err(|error| Error::Store { doing: Doing::KeepingAnswer, key, error }),
++        None => match store.put(Kind::Answer, key, answer) {
++            Ok(()) => Ok(Kept::Written),
++            // Another writer may have kept an answer between the read and the put.
++            Err(error) => match get(store, Kind::Answer, Doing::ReadingAnswer, &key)? {
++                Some(held) if S::bytes(&held) == answer => Ok(Kept::Held),
++                Some(_) => Err(Error::TwoAnswers { key }),
++                None => Err(Error::Store { doing: Doing::KeepingAnswer, key, error }),
++            },
++        },
+     }
+ }
+ 
+```
+
+**File**: `crates/blaze-record/src/tests.rs` (modified, +16/-0)
+```diff
+@@ -41,6 +41,7 @@ struct Memory {
+     /// Every put that landed, in order.
+     log: RefCell<Vec<(Kind, ContentId, Vec<u8>)>>,
+     clashes: Cell<u32>,
++    competing_put: Cell<Option<&'static [u8]>>,
+     tally: Tally,
+ }
+ 
+@@ -53,6 +54,10 @@ impl Store for Memory {
+     }
+ 
+     fn put(&self, kind: Kind, key: ContentId, bytes: &[u8]) -> Result<(), &'static str> {
++        if let Some(winner) = self.competing_put.take() {
++            self.put(kind, key, winner)?;
++            return Err("key already occupied");
++        }
+         let mut kept = self.kept.borrow_mut();
+         match kept.get(&(kind, key)) {
+             Some(held) if held == bytes => Ok(()),
+@@ -77,6 +82,17 @@ impl Store for Memory {
+     }
+ }
+ 
++#[test]
++fn a_refused_answer_put_recognizes_the_winning_writer() {
++    let store = Memory::default();
++    let key = base_key(0);
++    store.competing_put.set(Some(b"first"));
++    assert_eq!(keep_answer(&store, key, b"second"), Err(Error::TwoAnswers { key }));
++    let same = base_key(1);
++    store.competing_put.set(Some(b"same"));
++    assert_eq!(keep_answer(&store, same, b"same"), Ok(Kept::Held));
++}
++
+ /// One run of the work: what it read (sorted by name, each once) and its answer.
+ struct Ran {
+     reads: Vec<(u8, Option<u8>)>,
+```
+
+**File**: `crates/blaze-spawn/src/linux_sentry.rs` (modified, +20/-12)
+```diff
+@@ -2766,7 +2766,7 @@ impl<'a> LinuxSentry<'a> {
+             let desc = self.open_files.get(&desc_id).ok_or(EBADF)?;
+             return self.stat_for_desc(desc);
+         }
+-        let base_dir = self.dir_for_at(pid, dirfd)?;
++        let base_dir = self.dir_for_path(pid, dirfd, raw_path.as_str())?;
+         let follow = (flags & crate::linux_abi::AT_SYMLINK_NOFOLLOW) == 0;
+         let resolved = self.vfs.resolve_path(base_dir.as_str(), raw_path.as_str(), follow)?;
+         let path_str = resolved.as_str();
+@@ -2976,7 +2976,7 @@ impl<'a> LinuxSentry<'a> {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+-        let base = match self.dir_for_at(pid, dirfd) {
++        let base = match self.dir_for_path(pid, dirfd, raw.as_str()) {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+@@ -2998,7 +2998,7 @@ impl<'a> LinuxSentry<'a> {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+-        let base = match self.dir_for_at(pid, dirfd) {
++        let base = match self.dir_for_path(pid, dirfd, raw.as_str()) {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+@@ -3029,11 +3029,11 @@ impl<'a> LinuxSentry<'a> {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+-        let old_base = match self.dir_for_at(pid, old_dirfd) {
++        let old_base = match self.dir_for_path(pid, old_dirfd, old_raw.as_str()) {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+-        let new_base = match self.dir_for_at(pid, new_dirfd) {
++        let new_base = match self.dir_for_path(pid, new_dirfd, new_raw.as_str()) {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+@@ -3060,7 +3060,7 @@ impl<'a> LinuxSentry<'a> {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+-        let base = match self.dir_for_at(pid, dirfd) {
++        let base = match self.dir_for_path(pid, dirfd, link_raw.as_str()) {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+@@ -3087,7 +3087,7 @@ impl<'a> LinuxSentry<'a> {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+-        let base = match self.dir_for_at(pid, dirfd) {
++        let base = match self.dir_for_path(pid, dirfd, raw.as_str()) {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+@@ -3228,7 +3228,7 @@ impl<'a> LinuxSentry<'a> {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+-        let base = match self.dir_for_at(pid, dirfd) {
++        let base = match self.dir_for_path(pid, dirfd, raw.as_str()) {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+@@ -3596,7 +3596,7 @@ impl<'a> LinuxSentry<'a> {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+-        let base = match self.dir_for_at(pid, dirfd) {
++        let base = match self.dir_for_path(pid, dirfd, raw.as_str()) {
+             Ok(value) => value,
+             Err(e) => return neg_errno(e),
+         };
+@@ -4544,10 +4544,10 @@ impl<'a> LinuxSentry<'a> {
+                     true
+                 }
+             });
+-            // Explicit SIG_IGN requests automatic reaping. The default
+-            // disposition also suppresses delivery but retains wait status.
++            // Default SIGCHLD retains wait status unless SA_NOCLDWAIT is set.
++            const SA_NOCLDWAIT: u64 = 2;
+             let auto_reap = ppid == 1 || self.signal_action(ppid, crate::linux_abi::SIGCHLD)
+-                .is_some_and(|action| action.sa_handler == SIG_IGN);
++                .is_some_and(|action| action.sa_handler == SIG_IGN || action.sa_flags & SA_NOCLDWAIT != 0);
+             if auto_reap && self.processes.remove(&pid).is_none() {
+                 return SentryEffect::Fault { tid, signal: SIGSEGV, addr: 0, reason: "missing zombie" };
+             }
+@@ -6649,6 +6649,14 @@ impl<'a> LinuxSentry<'a> {
+         }
+     }
+ 
++    fn dir_for_path(&self, pid: u32, dirfd: i32, raw_path: &str) -> Result<GuardedString<'a>, u16> {
++        if raw_path.starts_with('/') {
++            Ok(GuardedString::from_str_in("/", self.alloc))
++        } else {
++            self.dir_for_at(pid, dirfd)
++        }
++    }
++
+     fn dir_for_at(&self, pid: u32, dirfd: i32) -> Result<GuardedString<'a>, u16> {
+         if dirfd == crate::linux_abi::AT_FDCWD {
+             return self.processes.get(&pid).map(|p| p.cwd.clone()).ok_or(EBADF);
+```
+
+**File**: `crates/blaze-spawn/src/linux_sentry_tests.rs` (modified, +53/-0)
+```diff
+@@ -1051,6 +1051,32 @@ fn failed_pipe_read_preserves_bytes_and_close_range_can_defer_close() {
+     assert_eq!(u64::from(guest.sentry.active_address_space().expect("space").read_u32(buf + 8).expect("data")), reader);
+ }
+ 
++#[test]
++fn sigchld_no_cldwait_wakes_parent_without_wait_status() {
++    use crate::linux_abi::{ECHILD, SIG_DFL, SIGCHLD};
++
++    let alloc = heap();
++    let elf = with alloc = alloc { build_test_elf64(ET_EXEC, 0x40_1000, 0x40_1000, None) };
++    let mut guest = SimGuest::new(LinuxSentry::hermetic(cid(99), "/tmp", alloc));
++    let _ = guest.load_root("/bin/app", elf.as_slice(), &["/bin/app"], &[], "/tmp").expect("load");
++    let _ = guest.syscall(SYS_BRK, [0; 6]);
++    let buf = guest.regs.x[0];
++    let _ = guest.syscall(SYS_BRK, [buf + 4096, 0, 0, 0, 0, 0]);
++    let act = LinuxSigAction { sa_handler: SIG_DFL, sa_flags: 2, sa_restorer: 0, sa_mask: 0 };
++    guest.sentry.active_address_space_mut().expect("parent").write_bytes(buf, &act.to_le_bytes(), true).expect("action");
++    let _ = guest.syscall(SYS_RT_SIGACTION, [u64::from(SIGCHLD), buf, 0, 8, 0, 0]);
++    assert_eq!(guest.ret_i64(), 0);
++    let _ = guest.syscall(SYS_CLONE, [u64::from(SIGCHLD), 0, 0, 0, 0, 0]);
++    let child = u64::try_from(guest.ret_i64()).expect("child pid");
++    let wait = guest.syscall(SYS_WAIT4, [child, 0, 0, 0, 0, 0]);
++    assert!(matches!(wait, SentryEffect::SwitchThread { to_tid: 1001, .. }));
++    let exit = guest.syscall(SYS_EXIT_GROUP, [23, 0, 0, 0, 0, 0]);
++    assert!(matches!(exit, SentryEffect::SwitchThread { to_tid: 1000, .. }));
++    assert_eq!(guest.ret_i64(), -i64::from(ECHILD));
++    let _ = guest.syscall(SYS_WAIT4, [child, 0, 0, 0, 0, 0]);
++    assert_eq!(guest.ret_i64(), -i64::from(ECHILD));
++}
++
+ #[test]
+ fn child_exit_closes_pipe_before_wait_status_retry() {
+     let alloc = heap();
+@@ -1322,3 +1348,30 @@ fn sparse_mremap_preserves_protected_pages_and_rejects_invalid_moves_atomically(
+     assert_eq!(space.read_u32(moved + len), Ok(0));
+     assert_eq!(space.resident_pages(), pages + 1);
+ }
++
++#[test]
++fn absolute_at_syscalls_ignore_invalid_dirfd_while_relative_refuse() {
++    use crate::linux_abi::{AT_REMOVEDIR, EBADF, SYS_MKDIRAT, SYS_NEWFSTATAT, SYS_UNLINKAT};
++
++    let alloc = heap();
++    let elf = with alloc = alloc { build_test_elf64(ET_EXEC, 0x40_1000, 0x40_1000, None) };
++    let mut guest = SimGuest::new(LinuxSentry::hermetic(cid(101), "/tmp", alloc));
++    let _ = guest.load_root("/bin/app", elf.as_slice(), &["/bin/app"], &[], "/tmp").expect("load");
++    let _ = guest.syscall(SYS_BRK, [0; 6]);
++    let buf = guest.regs.x[0];
++    let _ = guest.syscall(SYS_BRK, [buf + 4096, 0, 0, 0, 0, 0]);
++    let abs = b"/tmp/absdir\0";
++    let rel = b"reldir\0";
++    let space = guest.sentry.active_address_space_mut().expect("space");
++    space.write_bytes(buf, abs, true).expect("abs");
++    space.write_bytes(buf + 64, rel, true).expect("rel");
++    let bad_fd = u64::from(99u32);
++    let _ = guest.syscall(SYS_MKDIRAT, [bad_fd, buf, 0o755, 0, 0, 0]);
++    assert_eq!(guest.ret_i64(), 0);
++    let _ = guest.syscall(SYS_NEWFSTATAT, [bad_fd, buf, buf + 128, 0, 0, 0]);
++    assert_eq!(guest.ret_i64(), 0);
++    let _ = guest.syscall(SYS_UNLINKAT, [bad_fd, buf, u64::from(AT_REMOVEDIR), 0, 0, 0]);
++    assert_eq!(guest.ret_i64(), 0);
++    let _ = guest.syscall(SYS_MKDIRAT, [bad_fd, buf + 64, 0o755, 0, 0, 0]);
++    assert_eq!(guest.ret_i64(), -i64::from(EBADF));
++}
+```
+
+**File**: `crates/blaze-unwind/src/lib.rs` (modified, +66/-12)
+```diff
+@@ -502,6 +502,11 @@ fn each_fde(eh_frame: &[u8], eh_frame_at: u64, mut fde: impl FnMut(usize, u64) -
+     eh_frame_at.checked_add(eh_frame.len().widen_to::<u64>()).ok_or(bad(eh_frame_at, 0))?;
+     let mut at = 0usize;
+     let mut cached = None;
++    let mut known_cies: [Option<(usize, Result<Cie, ()>)>; 16] = [None; 16];
++    let mut known_count = 0usize;
++    let mut all_cies_cached = true;
++    let mut last_older: [Option<(usize, Cie)>; 4] = [None; 4];
++    let mut last_older_next = 0usize;
+     let mut invalid_cie = None;
+     while at < eh_frame.len() {
+         let length = read32(eh_frame, at).ok_or(bad(eh_frame_at, at))?;
+@@ -529,6 +534,12 @@ fn each_fde(eh_frame: &[u8], eh_frame_at: u64, mut fde: impl FnMut(usize, u64) -
+             if cie.is_err() && invalid_cie.is_none() {
+                 invalid_cie = Some(at);
+             }
++            if let Some(slot) = known_cies.get_mut(known_count) {
++                *slot = Some((at, cie.map_err(|_| ())));
++                known_count += 1;
++            } else {
++                all_cies_cached = false;
++            }
+             cached = Some((at, cie));
+         } else {
+             let error = bad(eh_frame_at, at);
+@@ -538,21 +549,46 @@ fn each_fde(eh_frame: &[u8], eh_frame_at: u64, mut fde: impl FnMut(usize, u64) -
+                 Some((pos, Ok(info))) if pos == offset => Ok(info),
+                 Some((pos, Err(_))) if pos == offset => Err(error),
+                 Some((pos, _)) if offset < pos => {
+-                    // An older CIE must start a record, even if an FDE body
+-                    // contains bytes that would parse as a CIE.
+-                    let mut cur = 0usize;
+-                    while cur < offset {
+-                        let len = read32(eh_frame, cur).ok_or(error)?;
+-                        if len < 4 || len == u32::MAX {
++                    if let Some(&(_, info)) = last_older
++                        .iter()
++                        .flatten()
++                        .find(|&&(old_pos, _)| old_pos == offset)
++                    {
++                        Ok(info)
++                    } else if let Some((_, found)) = known_cies
++                        .get(..known_count)
++                        .unwrap_or_default()
++                        .iter()
++                        .flatten()
++                        .find(|&&(cie_pos, _)| cie_pos == offset)
++                    {
++                        found.map_err(|()| error)
++                    } else if all_cies_cached {
++                        // Every genuine prior CIE record fit in `known_cies`, so `offset`
++                        // cannot start a real CIE record.
++                        Err(error)
++                    } else {
++                        // An older CIE must start a record, even if an FDE body
++                        // contains bytes that would parse as a CIE.
++                        let mut cur = 0usize;
++                        while cur < offset {
++                            let len = read32(eh_frame, cur).ok_or(error)?;
++                            if len < 4 || len == u32::MAX {
++                                return Err(error);
++                            }
++                            let len = idx(len);
++                            cur = (cur + 4).checked_add(len).ok_or(error)?;
++                        }
++                        if cur != offset {
+                             return Err(error);
+                         }
+-                        let len = idx(len);
+-                        cur = (cur + 4).checked_add(len).ok_or(error)?;
+-                    }
+-                    if cur != offset {
+-                        return Err(error);
++                        let info = read_cie(eh_frame.get(..pos).ok_or(error)?, offset, error)?;
++                        if let Some(slot) = last_older.get_mut(last_older_next) {
++                            *slot = Some((offset, info));
++                            last_older_next = (last_older_next + 1) % last_older.len();
++                        }
++                        Ok(info)
+                     }
+-                    read_cie(eh_frame.get(..pos).ok_or(error)?, offset, error)
+                 }
+                 Some(_) | None => return Err(error),
+             }?;
+@@ -866,4 +902,22 @@ mod tests {
+             out.free();
+         }
+     }
++
++    #[test]
++    fn extended_dwarf64_and_repeated_older_cie_references_are_bounded() {
++        // 64-bit DWARF extended length marker (0xffff_ffff) is rejected.
++        assert_eq!(
++            eh_frame_hdr_len(&[0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0], 0),
++            Err(UnwindInfoError::BadFde { at: 0 })
++        );
++        // Multiple FDEs after a later CIE referencing CIE #0 resolve from the CIE table.
++        let mut frame = [0u8; 17 + 17 + 20 + 20 + 4];
++        frame[..17].copy_from_slice(&FRAME[..17]); // CIE 0 at 0
++        frame[17..34].copy_from_slice(&FRAME[..17]); // CIE 1 at 17
++        frame[34..54].copy_from_slice(&FRA
+```
+
+---
+
+### Incident Patch 2: `79c374cc` (2026-12-18)
+**Commit Message**: fix(own,consteval): add sound may_dangle Owner/OwnedVec and cfg!/cfg_attr predicate isolation in code_id (H596) (#4490)
+
+**File**: `crates/blaze-consteval/src/code_id.rs` (modified, +533/-77)
+```diff
+@@ -49,62 +49,269 @@ impl Drop for MacroInputs<'_> {
+     }
+ }
+ 
+-/// Skip documentation attributes whose Markdown includes need not be in a
+-/// source pack. Return the first token of any other attribute to the caller.
+-/// `Some(None)` means EOF. An unterminated doc attribute returns `None`.
+-fn next_code_token<'t>(tokens: &mut impl Iterator<Item = &'t str>) -> Option<Option<&'t str>> {
+-    let mut word = tokens.next();
+-    while word == Some("#") {
+-        word = tokens.next();
+-        if word == Some("!") {
+-            word = tokens.next();
+-        }
+-        if word == Some("[") {
+-            word = tokens.next();
+-            if word != Some("doc") {
+-                continue;
+-            }
+-            let mut depth = 1usize;
+-            while depth != 0 {
+-                let token = tokens.next()?;
+-                if token == "[" {
+-                    depth = depth.checked_add(1)?;
+-                } else if token == "]" {
+-                    depth -= 1;
+-                }
+-            }
+-            word = tokens.next();
+-        }
++/// Only a matcher can turn an arbitrary identifier into a call. Once inside
++/// one, even apparent builtins and attributes are tokens it can recapture.
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum Context {
++    Code,
++    Matcher,
++    Ignore,
++    Predicate,
++    Attribute,
++    Conditional,
++    AttributeTail,
++    Doc,
++    Derive,
++}
++
++fn arguments(name: &str) -> Context {
++    // assert_eq!, debug_assert! and friends are library macro_rules!
++    // definitions. They retain matcher semantics like other templates.
++    match name.strip_prefix("r#").unwrap_or(name) {
++        "stringify" => Context::Ignore,
++        "cfg" | "include" | "include_str" | "include_bytes" | "env" | "option_env" | "concat"
++        | "compile_error" | "file" | "line" | "column" | "module_path" | "format_args"
++        | "format_args_nl" | "assert" => Context::Code,
++        _ => Context::Matcher,
+     }
+-    Some(word)
+ }
+ 
+-/// A matcher sees every token, including attributes and nested invocations.
+-/// Only an adjacent identifier, bang and opening delimiter start a token tree.
+-#[derive(Default)]
++// The lexer already split the tokens. Keep non-ASCII starts such as ℘
++// (XID_Start but not alphabetic) even without a Unicode identifier table.
++fn possible_ident_start(c: char) -> bool {
++    !c.is_ascii() || c == '_' || c.is_ascii_alphabetic()
++}
++
++fn macro_name(word: &str) -> bool {
++    word.starts_with("r#")
++        || (word != "_" && word.starts_with(possible_ident_start)
++            && (!blaze_comptime::is_rust_keyword(word)
++                || matches!(word, "async" | "await" | "dyn" | "try" | "gen" | "abstract" | "final"
++                    | "macro" | "override" | "priv" | "typeof" | "unsized" | "virtual")))
++}
++
++fn host_read_name(name: &str) -> bool {
++    matches!(name, "include" | "include_str" | "include_bytes" | "env" | "option_env")
++}
++
++#[derive(Clone, Copy)]
++enum Path {
++    Bare,
++    Root,
++    Standard,
++    Relative,
++    Other,
++}
++
++#[derive(Clone, Copy)]
++struct Frame {
++    context: Context,
++    depth: usize,
++    close: u8,
++}
++
++/// One frame per change of interpretation. Uniform groups only need a
++/// counter. For mixed delimiters, remember exceptions to the frame's
++/// default closer in two bits per nesting level, clearing them on pop.
+ struct MacroNesting {
+-    arguments: usize,
+-    identifier: bool,
+-    bang: bool,
++    parents: [Frame; 512],
++    level: usize,
++    current: Frame,
++    exceptions: [u64; 512],
++    first_mixed: Option<usize>,
++    depth: usize,
++    segment: Path,
++    path: Path,
++    dollar: bool,
++}
++
++struct Word<'t> {
++    text: &'t str,
++    call: bool,
++    dynamic: bool,
++    forwarded: bool,
++    attribute: bool,
+ }
+ 
+ impl MacroNesting {
+-    fn next<'t>(&mut self, tokens: &mut impl Iterator<Item = &'t str>) -> Option<Option<&'t str>> {
+-        let word = if self.arguments == 0 { next_code_token(tokens)? } else { tokens.next() };
+-        let Some(word) = word else { return Some(None) };
+-        if matches!(word, "(" | "[" | "{") && (self.bang || self.arguments != 0) {
+-            self.arguments = self.arguments.checked_add(1)?;
+-        } else if matches!(word, ")" | "]" | "}") {
+-            self.arguments = self.arguments.saturating_sub(1);
+-        }
+-        self.bang = self.identifier && word == "!";
+-        // Keep possible macro names conservative across editions, including
+-        // `gen` before 2024 and reserved words the scanner has always tracked.
+-        self.identifier = word.starts_with("r#")
+-            || (word != "_" && word.starts_with(|c: char| c == '_' || c.is_alphabetic())
+-                && (!blaze_comptime::is_rust_keyword(word)
+-                    || matches!(word, "gen" | "abstract" | "final" | "macro" | "override" | "priv" | "typeof" | "unsized" | "virtual")));
+-        Some(Some(word))
++    fn new() -> Self {
++        let root = Frame { context: Context::Code, depth
+```
+
+**File**: `crates/blaze-own/src/brand.rs` (modified, +24/-0)
+```diff
+@@ -186,6 +186,29 @@ pub trait DropWith<C>: Sized {
+     fn drop_with(self, cx: C);
+ }
+ 
++/// Contextual teardown suitable for a `#[may_dangle]` owner.
++///
++/// # Safety
++/// Given a live matching context, moving `Self` into `drop_with` and executing
++/// it (including unwind paths) must be valid even after borrowed payloads
++/// expire. Only access live storage metadata, release storage through the
++/// context and run ordinary drop glue on owned values. Never inspect payloads,
++/// invoke their methods or dispatch to arbitrary contextual destructors.
++/// Every value receiving drop glue must be visible to dropck through owning
++/// fields or `PhantomData`, including values behind pointers or in partial buffers.
++/// A safe `DropWith` alone can read a borrowed field and gives no such guarantee.
++///
++/// ```compile_fail,E0277
++/// use blaze_own::{Alloc, DropWith, MayDangleDropWith};
++/// struct Reader<'n>(&'n str);
++/// impl DropWith<Alloc<'_>> for Reader<'_> {
++///     fn drop_with(self, _: Alloc<'_>) { assert!(!self.0.is_empty()); }
++/// }
++/// fn eligible<T: for<'a> MayDangleDropWith<Alloc<'a>>>() {}
++/// eligible::<Reader<'static>>();
++/// ```
++pub unsafe trait MayDangleDropWith<C>: DropWith<C> {}
++
+ impl<T: DropWith<C>, C> DropWith<C> for Option<T> {
+     #[inline]
+     fn drop_with(self, cx: C) {
+@@ -271,6 +294,7 @@ impl<T, F: FnOnce(T)> DerefMut for LinearGuard<T, F> {
+     }
+ }
+ 
++// Neither parameter may dangle. The arbitrary closure can inspect T and its captures.
+ impl<T, F: FnOnce(T)> Drop for LinearGuard<T, F> {
+     #[inline]
+     fn drop(&mut self) {
+```
+
+**File**: `crates/blaze-own/src/cap.rs` (modified, +11/-5)
+```diff
+@@ -1,7 +1,7 @@
+ //! Capability-threaded (`using alloc: Alloc<'_>`) zero-stored-allocator containers
+ //! (`docs/plan/design/using-alloc-unification.md`, Option A Wave 1).
+ //!
+-//! Every container here stores **zero allocator bytes**. Vectors and strings share the
++//! The linear containers store **zero allocator bytes**. Vectors and strings share the
+ //! indexed buffer implementation in `crate::indexed_vec::RawParts`.
+ //!
+ //! | type | `I` | size (64-bit) | `Option<Self>` | notes |
+@@ -64,6 +64,10 @@ use core::{
+     },
+ };
+ 
++mod owned;
++pub use owned::{Owned, OwnedBox, OwnedSoa, OwnedString, OwnedVec, Owner, OwnerAlloc, SharedOwned};
++pub use crate::MayDangleDropWith;
++
+ use crate::{
+     Alloc, Arena, Brand, BrandedAlloc, Bump, DropWith, Heap4Plant, LenIdx, Pack,
+     blaze_int::Cast,
+@@ -4491,6 +4495,8 @@ impl_field_drop!([T, const K: usize] Buckets<T, K>, items);
+ #[blaze::holds]
+ pub struct BucketWriter<T, const K: usize> {
+     slots: CompactVec<MaybeUninit<T>>,
++    // Initialized prefixes own T even though MaybeUninit suppresses drop glue.
++    _owns: PhantomData<T>,
+     write_at: [u32; K],
+     ends: [u32; K],
+ }
+@@ -4511,7 +4517,7 @@ impl<T, const K: usize> BucketWriter<T, K> {
+             *end = total;
+         }
+         let slots = CompactVec::try_with_uninit_len(Cast::<u32, usize>::widen(total))?;
+-        Ok(Self { slots, write_at, ends })
++        Ok(Self { slots, write_at, ends, _owns: PhantomData })
+     }
+ 
+     #[track_caller]
+@@ -4602,7 +4608,7 @@ impl<'a, T, const K: usize> DropWith<Alloc<'a>> for BucketWriter<T, K> {
+     #[inline]
+     #[blaze::consumes]
+     fn drop_with(self, cx: Alloc<'a>) {
+-        let Self { slots: VecIdx { mut raw }, write_at, ends } = self;
++        let Self { slots: VecIdx { mut raw }, write_at, ends, .. } = self;
+         let _dealloc = DeallocGuard {
+             ptr: raw.ptr_non_null().cast(),
+             layout: raw.current_layout(),
+@@ -4618,7 +4624,7 @@ impl<'a, T, const K: usize> DropWith<Bump<'a>> for BucketWriter<T, K> {
+     #[inline]
+     #[blaze::consumes]
+     fn drop_with(self, _cx: Bump<'a>) {
+-        let Self { slots: VecIdx { mut raw }, write_at, ends } = self;
++        let Self { slots: VecIdx { mut raw }, write_at, ends, .. } = self;
+         // SAFETY: Consuming the writer yields its exclusive slots and matching cursors.
+         unsafe { Self::drop_written(raw.as_mut_ptr(), &write_at, &ends) };
+     }
+@@ -4628,7 +4634,7 @@ impl<'a, T, const K: usize> DropWith<Arena<'a>> for BucketWriter<T, K> {
+     #[inline]
+     #[blaze::consumes]
+     fn drop_with(self, _cx: Arena<'a>) {
+-        let Self { slots: VecIdx { mut raw }, write_at, ends } = self;
++        let Self { slots: VecIdx { mut raw }, write_at, ends, .. } = self;
+         // SAFETY: Consuming the writer yields its exclusive slots and matching cursors.
+         unsafe { Self::drop_written(raw.as_mut_ptr(), &write_at, &ends) };
+     }
+```
+
+**File**: `crates/blaze-own/src/cap/owned.rs` (added, +443/-0)
+```diff
+@@ -0,0 +1,443 @@
++//! RAII for capability containers. The linear representation stays allocator-free.
++
++use core::{
++    borrow::Borrow,
++    fmt,
++    hash::{Hash, Hasher},
++    marker::PhantomData,
++    mem::ManuallyDrop,
++    ops::{Deref, DerefMut},
++};
++
++use super::{
++    Arc, BTreeMap, BTreeSet, BitCol, Box, BucketWriter, Buckets, FlatMap, FlatSet, Heap4,
++    Lists, Packed, RawBuf, Rc, SharedSegs, SmallTagCol, Soa, String, StringIdx, ThinArc,
++    ThinStr, Vec, VecDeque, VecIdx,
++};
++use crate::{
++    Alloc, DropWith, LenIdx, MayDangleDropWith, Pack, SharedAlloc,
++    soa::{CloneColumns, ColumnAt, Columns},
++};
++
++// SAFETY: RawParts owns T via PhantomData<T>. Its sealed length and pointer
++// representations contain only metadata. free_in drops the initialized slice.
++unsafe impl<T, I: LenIdx> MayDangleDropWith<Alloc<'_>> for VecIdx<T, I> {}
++// SAFETY: Box witnesses T directly and drops it in place under a deallocation guard.
++unsafe impl<T> MayDangleDropWith<Alloc<'_>> for Box<T> {}
++// SAFETY: RawSoa witnesses C, the actual row tuple. Sealed Columns drops
++// initialized runs of its fields with slice glue before the slab is released.
++unsafe impl<C: Columns> MayDangleDropWith<Alloc<'_>> for Soa<C> {}
++// SAFETY: RawBuf witnesses T but only deallocates storage, with no element access.
++unsafe impl<T> MayDangleDropWith<Alloc<'_>> for RawBuf<T> {}
++// SAFETY: PhantomData<T> covers both initialized runs. Ring metadata alone
++// determines the two slices to drop and the block to release.
++unsafe impl<T> MayDangleDropWith<Alloc<'_>> for VecDeque<T> {}
++// SAFETY: RawBTree witnesses (K, V). IntoIter tears down nodes and entries
++// by structural position without comparing keys or inspecting values.
++unsafe impl<K, V> MayDangleDropWith<Alloc<'_>> for BTreeMap<K, V> {}
++// SAFETY: The sole map owns (T, ()) and receives the context unchanged.
++unsafe impl<T> MayDangleDropWith<Alloc<'_>> for BTreeSet<T> {}
++
++// SAFETY: The owned vector witnesses (K, V) and drops entries without sorting.
++unsafe impl<K, V> MayDangleDropWith<Alloc<'_>> for FlatMap<K, V> {}
++// SAFETY: The owned vector witnesses K and drops keys without comparing them.
++unsafe impl<K> MayDangleDropWith<Alloc<'_>> for FlatSet<K> {}
++// SAFETY: The data vector owns T. Teardown delegates without invoking Ord.
++unsafe impl<T: Ord> MayDangleDropWith<Alloc<'_>> for Heap4<T> {}
++// SAFETY: Only the items vector owns elements and receives contextual teardown.
++unsafe impl<T, const K: usize> MayDangleDropWith<Alloc<'_>> for Buckets<T, K> {}
++// SAFETY: PhantomData<T> covers the initialized prefixes selected by the
++// cursors. drop_written runs slice glue, including on the unwind path.
++unsafe impl<T, const K: usize> MayDangleDropWith<Alloc<'_>> for BucketWriter<T, K> {}
++// SAFETY: The two vectors own T and u32. Both use ordinary vector teardown.
++unsafe impl<T> MayDangleDropWith<Alloc<'_>> for Lists<T> {}
++// SAFETY: Only bytes and indices are owned. No T is materialized or decoded.
++unsafe impl<T: Pack, const K: usize> MayDangleDropWith<Alloc<'_>> for Packed<T, K> {}
++// SAFETY: PhantomData<T> covers the published prefix. Exclusive teardown
++// uses segment pointers and length to run drop glue and release each block.
++unsafe impl<T> MayDangleDropWith<Alloc<'_>> for SharedSegs<T> {}
++
++// SAFETY: ArcInner owns T through the handle's PhantomData. Release touches
++// only the count until the last handle runs drop glue and frees the block.
++unsafe impl<T> MayDangleDropWith<Alloc<'_>> for Arc<T> {}
++// SAFETY: RcInner likewise witnesses T. Only the count is read before final drop.
++unsafe impl<T> MayDangleDropWith<Alloc<'_>> for Rc<T> {}
++// SAFETY: PhantomData<(H, T)> covers header and tail. Only the count and
++// length are inspected before final slice and header drop glue.
++unsafe impl<H, T> MayDangleDropWith<Alloc<'_>> for ThinArc<H, T> {}
++// SAFETY: Delegates to the owning ThinArc with no borrowed payload.
++unsafe impl MayDangleDropWith<Alloc<'_>> for ThinStr {}
++// SAFETY: Only the byte vector is released. LenIdx is sealed to integers.
++unsafe impl<I: LenIdx> MayDangleDropWith<Alloc<'_>> for StringIdx<I> {}
++// SAFETY: Delegates to the owned tag column without interpreting bits.
++unsafe impl MayDangleDropWith<Alloc<'_>> for BitCol {}
++// SAFETY: The words vector owns only integers and receives the context unchanged.
++unsafe impl<const BITS: u32> MayDangleDropWith<Alloc<'_>> for SmallTagCol<BITS> {}
++
++mod private {
++    pub trait Sealed {}
++    impl Sealed for crate::Alloc<'_> {}
++    impl Sealed for crate::SharedAlloc<'_> {}
++}
++
++/// A retained handle whose copies always identify the same allocator.
++pub trait OwnerAlloc: private::Sealed + Copy {
++    fn handle(&self) -> Alloc<'_>;
++}
++
++impl OwnerAlloc for Alloc<'_> {
++    fn handle(&self) -> Alloc<'_> {
++        *self
++    }
++}
++
++impl OwnerAlloc for SharedAlloc<'_> {
++    fn handle(&self) -> Alloc<'_> {
++        self.local()
++    }
++}
++
++/// An owner that retains the live allocator through
+```
+
+**File**: `crates/blaze-own/src/lib.rs` (modified, +2/-1)
+```diff
+@@ -210,10 +210,11 @@ pub use arena_ptr::{ArenaBase, ArenaVec, ArenaVecIdx, Ref32};
+ pub use buckets::{BucketBuilder, BucketCounts, BucketsIter};
+ pub use boxed::{Box, CallOnce};
+ pub use brand::{
+-    Arena, Brand, BrandedAlloc, BrandedBump, DropWith, LinearGuard, replace_linear, swap_linear,
++    Arena, Brand, BrandedAlloc, BrandedBump, DropWith, LinearGuard, MayDangleDropWith, replace_linear, swap_linear,
+     take_option, with_brand,
+ };
+ pub use btree::{BTreeMap, BTreeSet};
++pub use cap::{Owned, OwnedBox, OwnedSoa, OwnedString, OwnedVec, SharedOwned};
+ pub use byte_cursor::{
+     ByteCursor, PatchSlot, RevBitCursor, ScratchBuf, ScratchFull, SeqExecCtx, SeqLeafResult,
+     SeqOp, SliceWriter, common_prefix_len,
+```
+
+**File**: `crates/blaze-own/src/tests.rs` (modified, +1/-0)
+```diff
+@@ -81,6 +81,7 @@ mod arena;
+ // `cap::BitCol`, `cap::SmallTagCol`, branded indexing,
+ // and ergonomics helpers) with zero-leak `Counting::assert_empty()` and `blaze-sim` property tests.
+ mod unmanaged_dod;
++mod cap_owned;
+ mod cap_soundness;
+ 
+ // ---------------------------------------------------------------------------------------------
+```
+
+**File**: `crates/blaze-own/src/tests/cap_owned.rs` (added, +171/-0)
+```diff
+@@ -0,0 +1,171 @@
++//! Drop order for capability owners retaining their allocator.
++
++use core::{
++    cell::RefCell,
++    sync::atomic::{AtomicUsize, Ordering::SeqCst},
++};
++
++use super::Counted;
++use crate::{
++    Erased,
++    cap::{OwnedBox, OwnedSoa, OwnedVec},
++    testing::{Counting, TestHeap},
++};
++
++#[test]
++fn references_can_expire_before_the_owners_drop() {
++    let counting = Counting::new(TestHeap);
++    let erased = Erased::new(&counting);
++    let alloc = erased.handle();
++    {
++        let mut values = OwnedVec::new_in(alloc);
++        let boxed;
++        let mut rows = OwnedSoa::new_in(alloc);
++        {
++            let value = 42u32;
++            values.push_in(&value);
++            boxed = OwnedBox::new_in(&value, alloc);
++            rows.push_in((&value, 7u8));
++            assert_eq!(values.as_slice(), &[&value]);
++            assert_eq!(*boxed, &value);
++            assert_eq!(rows.column::<0>(), &[&value]);
++        }
++        // All three buffers still exist after the referent goes out of scope.
++        assert_eq!(counting.live(), 3);
++    }
++    counting.assert_empty();
++}
++
++#[test]
++fn frozen_cache_borrow_can_end_before_teardown() {
++    struct Cache<'n, 'a> {
++        members: RefCell<OwnedVec<'a, &'n str>>,
++    }
++
++    // RefCell makes 'n invariant. The cache itself must be borrowable for 'n.
++    fn record<'n>(cache: &'n Cache<'n, '_>, name: &'n str) {
++        cache.members.borrow_mut().push_in(name);
++        assert_eq!(cache.members.borrow().as_slice(), &[name]);
++    }
++
++    let counting = Counting::new(TestHeap);
++    let erased = Erased::new(&counting);
++    {
++        let cache = Cache { members: RefCell::new(OwnedVec::new_in(erased.handle())) };
++        {
++            let text = std::string::String::from("member");
++            record(&cache, text.as_str());
++        }
++        assert_eq!(counting.live(), 1);
++    }
++    counting.assert_empty();
++}
++
++#[test]
++fn owners_drop_each_payload_once_and_release_their_blocks() {
++    let counting = Counting::new(TestHeap);
++    let erased = Erased::new(&counting);
++    let alloc = erased.handle();
++    let drops = AtomicUsize::new(0);
++    {
++        let mut values = OwnedVec::new_in(alloc);
++        values.push_in(Counted(&drops));
++        values.push_in(Counted(&drops));
++        {
++            let _boxed = OwnedBox::new_in(Counted(&drops), alloc);
++            {
++                let mut rows = OwnedSoa::new_in(alloc);
++                rows.push_in((Counted(&drops), Counted(&drops)));
++                assert_eq!(counting.live(), 3);
++                assert_eq!(drops.load(SeqCst), 0);
++            }
++            assert_eq!(drops.load(SeqCst), 2);
++            assert_eq!(counting.live(), 2);
++        }
++        assert_eq!(drops.load(SeqCst), 3);
++        assert_eq!(counting.live(), 1);
++    }
++    assert_eq!(drops.load(SeqCst), 5);
++    counting.assert_empty();
++}
++
++#[test]
++fn dropping_owned_vec_releases_each_owned_box() {
++    let counting = Counting::new(TestHeap);
++    let erased = Erased::new(&counting);
++    let alloc = erased.handle();
++    {
++        let mut boxes: OwnedVec<'_, OwnedBox<'_, u32>> = OwnedVec::with_capacity_in(2, alloc);
++        boxes.push_in(OwnedBox::new_in(3, alloc));
++        boxes.push_in(OwnedBox::new_in(7, alloc));
++        assert_eq!(counting.live(), 3);
++    }
++    counting.assert_empty();
++}
++
++#[test]
++fn retained_allocators_follow_clones_and_linear_extraction() {
++    use crate::{DropWith, OwnedString, SharedOwned, cap::Vec};
++    use core::{borrow::Borrow, fmt::Debug, hash::Hash};
++
++    fn shared_key<T: Send + Sync + Borrow<[u32]> + Eq + Hash + Debug>() {}
++    shared_key::<SharedOwned<'static, Vec<u32>>>();
++
++    let counting = Counting::new(TestHeap);
++    let erased = Erased::new(&counting);
++    let alloc = erased.handle();
++    {
++        let mut values = OwnedVec::with_capacity_in(2, alloc);
++        values.extend_from_slice_in(&[3u32, 1]);
++        values.sort_unstable();
++        let copy = values.clone();
++        assert_eq!(copy, OwnedVec::from_slice_in(&[1, 3], alloc));
++        assert_eq!(counting.live(), 2);
++        // SAFETY: The clone uses this same live allocator. We tear it down
++        // with that handle on this thread before the allocator goes away.
++        let raw = unsafe { copy.into_inner() };
++        assert_eq!(raw.as_slice(), &[1, 3]);
++        raw.drop_with(alloc);
++        assert_eq!(counting.live(), 1);
++        let mut text = OwnedString::from_str_in("row", alloc);
++        text.push_str_in("s");
++        assert_eq!(text.clone().as_str(), "rows");
++    }
++    counting.assert_empty();
++}
++
++#[test]
++fn owned_payload_lifetimes_can_shorten_together() {
++    type Owners<'a, 'n> = (
++        OwnedVec<'a, &'n u32>,
++        OwnedBox<'a, &'n u32>,
++        OwnedSoa<'a, (&'n u32, u8)>,
++    );
++
++    fn shorten<'a, 'long: 'short, 'short>(
++        owners: Owners<'a, 'long>,
++        value: &'short u32,
++    ) -> Owners<'a, 'short> {
++        let (mut value
+```
+
+**File**: `tools/dejank/crates/blaze-consteval.json` (modified, +1/-0)
+```diff
+@@ -247,6 +247,7 @@
+     "notes": "Constant evaluation, memory and validity remain together. H170 guards the evaluator boundary while retaining blaze-build as the owner of layout and drop facts. No known open in-crate P0/P1 findings after Wave 4. code_id.rs MacroInputs and MacroText Deref support requests.is_empty(), requests.iter(), host.env(name) and host.include(path, ...) in crates/blaze-ladder/src/front2/code_id.rs:241–265 and iteration and path.as_str() in crates/blaze-bootstrap/src/front.rs:1798–1801. LossyMapErr remains on ground interning and record errors in machine.rs and machine/code.rs, children_of in machine/portable.rs, literal parsing in lit.rs and fixture conversions in fixture.rs. examples/census.rs matches Skip::Open and Skip::Convert. Explicit Rust 2024 derives on all-public records including Limits and mem::Pointer conflict with RedundantAutoDerive after migration. H464 edition readiness is false by static inspection."
+   },
+   "conclusions": [
++    "H596 Root Fix B. The shared scanner follows conditional doc reads and calls inside cfg!, distinguishes rooted stringify! from relative paths and metavariables, and rejects shadowed built-ins including grouped self renames. Mode frames count repeated delimiters. Regression cases cover 10,000 mixed delimiters and transition exhaustion. Static review only. No builds or tests ran.",
+     "H576b HORDE migration closed 1/3 open items. C01 (ConstRecord) and C02 (Refusal and ConstError) remain blocked by blaze-bootstrap callers. Static review only. No builds or tests ran.",
+     "H516 Step 2A calls AIR's eval_comptime_type_only directly in the resolver's arena so a returned string literal always reports a type mismatch. AIR validates cached result keys in the caller's arena. The cache regression test checks identity, costs and body digest through public getters. Both evaluators charge computed struct fields once. BuildEnum checks the representation's discriminant range before insertion and reports the offending argument index and value. The existing constant interpreter retains blaze-build. Static review only. No builds or tests ran.",
+     "H496 removed 510 calls from 17 test source files (254 unwrap, 175 expect and 81 expect_err). All were test-only, including the fixture cases. No production signatures changed. Static review only. No compilation or tests ran.",
+```
+
+---
+
+### Incident Patch 3: `cf13f7ff` (2026-12-18)
+**Commit Message**: feat(mux,fmt,ctx): add zero-dep Git-style blaze-mux, standalone blaze-fmt bin, and CLI split plan (H594) (#4486)
+
+**File**: `Cargo.lock` (modified, +4/-0)
+```diff
+@@ -1954,6 +1954,10 @@ dependencies = [
+  "blaze-sys",
+ ]
+ 
++[[package]]
++name = "blaze-mux"
++version = "0.0.0"
++
+ [[package]]
+ name = "blaze-native"
+ version = "0.0.0"
+```
+
+**File**: `Cargo.toml` (modified, +3/-0)
+```diff
+@@ -111,6 +111,8 @@ std-allow-rust = [
+     "blaze-lir",
+     "blaze-manifest",
+     "blaze-mem",
++    # Tiny Git-style mux binary: zero-dep std OS exec dispatcher (must not depend on bstd/blaze-std/compiler).
++    "blaze-mux",
+     "blaze-new",
+     "blaze-own",
+     "blaze-pqc",
+@@ -490,6 +492,7 @@ blaze-mcp = { path = "crates/blaze-mcp" }
+ blaze-mem = { path = "crates/blaze-mem" }
+ blaze-memchr = { path = "crates/blaze-memchr" }
+ blaze-meter = { path = "crates/blaze-meter" }
++blaze-mux = { path = "crates/blaze-mux" }
+ blaze-native = { path = "crates/blaze-native" }
+ blaze-native-object = { path = "crates/blaze-native-object" }
+ blaze-new = { path = "crates/blaze-new" }
+```
+
+**File**: `crates/blaze-ctx/src/bin/blaze-ctx.rs` (modified, +13/-3)
+```diff
+@@ -84,6 +84,7 @@ struct Run<'w> {
+ /// Why a command failed, naming what and where. `'r` is the command line's.
+ enum CtxError<'r> {
+     UnknownCommand(&'r str),
++    GrantAfterSubcommand,
+     FlagWantsValue { flag: &'static str, wants: &'static str },
+     UnknownFormat(&'r str),
+     BadBudget(&'r str, core::num::ParseIntError),
+@@ -118,6 +119,9 @@ impl fmt::Display for CtxError<'_> {
+             CtxError::UnknownCommand(other) => {
+                 write!(f, "unknown subcommand {other:?} (expected index|query|outline|area|map)")
+             }
++            CtxError::GrantAfterSubcommand => f.write_str(
++                "--grant must appear before the subcommand: `blaze-ctx --grant root=<dir> <subcommand> ..`",
++            ),
+             CtxError::FlagWantsValue { flag, wants } => write!(f, "{flag} requires {wants}"),
+             CtxError::UnknownFormat(val) => write!(f, "unsupported format {val:?} (expected 'tab' or 'json')"),
+             CtxError::BadBudget(val, error) => write!(f, "invalid --budget {val:?}: expected positive integer ({error})"),
+@@ -193,11 +197,17 @@ struct OwnedRepo<'f> {
+ }
+ 
+ impl Run<'_> {
++    /// The mux forwards `ctx` before the subcommand. Direct calls omit it.
++    fn command_index(args: &Args) -> usize {
++        if args.get(1) == Some("ctx") { 2 } else { 1 }
++    }
++
+     fn command<'r>(&self, args: &'r Args) -> Result<(), CtxError<'r>> using alloc: Alloc<'static> {
+-        let Some(cmd) = args.get(1) else {
++        let Some(cmd) = args.get(Self::command_index(args)) else {
+             return self.print_usage();
+         };
+         match cmd {
++            "--grant" => Err(CtxError::GrantAfterSubcommand),
+             "-h" | "--help" | "help" => self.print_usage(),
+             "index" => self.cmd_index(args),
+             "query" => self.cmd_query(args),
+@@ -224,7 +234,7 @@ impl Run<'_> {
+             .map_err(CtxError::Out)
+     }
+ 
+-    /// The flags and positional arguments after the subcommand (argument 1).
++    /// The flags and positional arguments after the subcommand.
+     fn parse_flags<'r>(&self, args: &'r Args, allow_budget: bool, allow_stale: bool) -> Result<Flags<'r>, CtxError<'r>>
+         using alloc: Alloc<'static>
+     {
+@@ -235,7 +245,7 @@ impl Run<'_> {
+             expand_hops: true,
+             include_stale: false,
+         };
+-        let mut i = 2usize;
++        let mut i = Self::command_index(args) + 1;
+         while let Some(arg) = args.get(i) {
+             match arg {
+                 "--" => {
+```
+
+**File**: `crates/blaze-fmt/Cargo.toml` (modified, +6/-1)
+```diff
+@@ -14,8 +14,13 @@ repository.workspace = true
+ [lib]
+ doctest = false
+ 
++[[bin]]
++name = "blaze-fmt"
++path = "src/bin/blaze-fmt.rs"
++doctest = false
++
+ [dependencies]
+-blaze-own.workspace = true
++blaze-own = { workspace = true, features = ["std"] }
+ # Config values, `--file-lines` and `--json` through blaze-data; `std` for the impls of std's
+ # `String`, `Vec` and `PathBuf`, which the crate still holds.
+ blaze-data = { workspace = true, features = ["std"] }
+```
+
+**File**: `crates/blaze-fmt/src/bin/blaze-fmt.rs` (added, +76/-0)
+```diff
+@@ -0,0 +1,76 @@
++//! Standalone formatter and sibling entry point for `blaze fmt`.
++
++#![forbid(unsafe_code)]
++
++use std::ffi::{OsStr, OsString};
++use std::io::Write;
++
++fn normalize_fmt_args(raw: impl Iterator<Item = OsString>) -> Result<Vec<String>, OsString> {
++    let mut args = raw.skip(1).peekable();
++    drop(args.next_if_eq(OsStr::new("fmt")));
++    args.map(OsString::into_string).collect()
++}
++
++fn main() {
++    let args = match normalize_fmt_args(std::env::args_os()) {
++        Ok(args) => args,
++        Err(bad) => {
++            writeln!(std::io::stderr(), "blaze-fmt: non-UTF-8 argument {bad:?}")
++                .unwrap_or_default();
++            std::process::exit(2);
++        }
++    };
++    let code = blaze_fmt::command::main(args, blaze_own::Heap::process().alloc());
++    std::process::exit(code);
++}
 +
 +#[cfg(test)]
 +mod tests {
-+    use blaze_ty::{PtrBytes, TargetLayout};
-+    use blaze_typeck::{FloatTy, IntTy, Mutbl, PNode, PTy, UintTy};
++    use std::ffi::OsString;
 +
-+    use super::{int_info, int_info_for_layout, num_cast, num_cast_for_layout};
++    use super::normalize_fmt_args;
 +
-+    const SIGNED: PNode = PNode::Int(IntTy::Isize);
-+    const UNSIGNED: PNode = PNode::Uint(UintTy::Usize);
++    fn normalize(args: &[&str]) -> Result<Vec<String>, OsString> {
++        normalize_fmt_args(args.iter().copied().map(OsString::from))
++    }
 +
 +    #[test]
-+    fn word_widths_follow_the_target() {
-+        for (width, bits) in [(PtrBytes::B4, 32), (PtrBytes::B8, 64)] {
-+            let layout = TargetLayout::new(width);
-+            assert_eq!(int_info_f
++    fn direct_and_forwarded_args_agree() -> Result<(), OsString> {
++        let expected = ["--check", "src/lib.rs"];
++        assert_eq!(
++            normalize(&["blaze-fmt", "--check", "src/lib.rs"])?,
++            expected
++        );
++        assert_eq!(
++            normalize(&["blaze-fmt", "fmt", "--check", "src/lib.rs"])?,
++            expected
++        );
++        assert!(normalize(&["blaze-fmt"])?.is_empty());
++        assert!(normalize(&["blaze-fmt", "fmt"])?.is_empty());
++        Ok(())
++    }
++
++    #[test]
++    fn only_one_leading_fmt_is_consumed() -> Result<(), OsString> {
++        assert_eq!(normalize(&["blaze-fmt", "fmt", "fmt"])?, ["fmt"]);
++        assert_eq!(
++            normalize(&["blaze-fmt", "-p", "fmt", "--", "fmt"])?,
++            ["-p", "fmt", "--", "fmt"]
++        );
++        Ok(())
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn non_utf8_argument_returns_original_bytes() {
++        use std::os::unix::ffi::OsStringExt;
++
++        let bad = OsString::from_vec(vec![0xff]);
++        let args = [
++            OsString::from("blaze-fmt"),
++            OsString::from("fmt"),
++            bad.clone(),
++        ];
++        assert_eq!(normalize_fmt_args(args.into_iter()), Err(bad));
++    }
++}
 ```
 
-**File**: `crates/blaze-consteval/src/comptime_types.rs` (modified, +272/-0)
+**File**: `crates/blaze-mux/Cargo.toml` (added, +24/-0)
 ```diff
-@@ -24,9 +24,116 @@ use crate::{host_count, host_index};
- use blaze_hash::cap::{Entry, Map};
- use blaze_ids::Hasher;
- use blaze_own::{Alloc, DropWith, LinearGuard};
-+use blaze_ty::{ComptimeArg, ComptimeValue, IntTy, LinearConstExpr, TargetLayout, Ty, UintTy};
-+use blaze_typeck::ItemKey;
- 
- use crate::record::RecordKey;
- 
-+/// Both parameter spellings share this identity within a type arena and parameter scope.
-+/// Keep aggregate contents and full type keys intact beyond the scalar ABI.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-+pub enum UnifiedComptimeArg<'a> {
-+    Type(Ty),
-+    Value(ComptimeValue),
-+    /// Canonical bytes of a string, byte sequence or struct in declaration order,
-+    /// without padding, host addresses or uninitialized bytes.
-+    Bytes { ty: Ty, bytes: &'a [u8] },
-+    TypeKey(TypeKey),
-+    /// A normalized array length with parameters still to substitute.
-+    Linear(&'a LinearConstExpr<'a>),
+@@ -0,0 +1,24 @@
++[package]
++name = "blaze-mux"
++description = "Tiny zero-dependency Git-style subcommand mux that dispatches to sibling Blaze binaries"
++publish = false
++
++version.workspace = true
++authors.workspace = true
++edition.workspace = true
++license.workspace = true
++rust-version.workspace = true
++repository.workspace = true
++
++[lib]
++doctest = false
++
++[[bin]]
++name = "blaze-mux"
++path = "src/main.rs"
++doctest = false
++
++[dependencies]
++
++[lints]
++workspace = true
+```
+
+**File**: `crates/blaze-mux/src/lib.rs` (added, +400/-0)
+```diff
+@@ -0,0 +1,400 @@
++#![forbid(unsafe_code)]
++
++//! Dispatch to known executables installed beside the mux. Only the first argument
++//! selects the route. The sibling receives the entire original argument slice.
++
++use std::ffi::OsString;
++use std::io::{self, Write};
++use std::path::{Path, PathBuf};
++use std::process::Command;
++use std::{env, fmt};
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum CoreCommand {
++    Check,
++    Build,
++    Run,
++    Test,
++    Eval,
++    Clean,
++    Store,
++    Bootstrap,
++    Why,
++    Explain,
++    WarmToolchain,
++    Version,
++    Help,
++    LeadingFlag,
 +}
 +
-+impl From<ComptimeArg> for UnifiedComptimeArg<'_> {
-+    fn from(arg: ComptimeArg) -> Self {
-+        match arg {
-+            ComptimeArg::Type(ty) => Self::Type(ty),
-+            ComptimeArg::Value(value) => Self::Value(value),
-+        }
-+    }
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum SubcommandBin {
++    Repl,
++    Mcp,
++    Fmt,
++    Ctx,
++    Lint,
++    Net,
++    Tui,
++    Bench,
 +}
 +
-+impl<'a> UnifiedComptimeArg<'a> {
-+    /// AIR type handles must be resolved by their owning arena. AIR integers are signed i128.
-+    pub fn from_air(arg: ComptimeArgVal<'a>, resolve: impl FnOnce(ComptimeType) -> Option<Ty>) -> Option<Self> {
-+        Some(match arg {
-+            ComptimeArgVal::Type(handle) => Self::Type(resolve(handle)?),
-+            ComptimeArgVal::Int(n) => Self::Value(ComptimeValue {
-+                ty: Ty::int(IntTy::I128),
-+                bits: u128::from_le_bytes(n.to_le_bytes()),
-+            }),
-+            ComptimeArgVal::Bool(b) => Self::Value(ComptimeValue { ty: Ty::BOOL, bits: u128::from(b) }),
-+            ComptimeArgVal::Str(s) => Self::Bytes { ty: Ty::STR, bytes: s.as_bytes() },
-+        })
-+    }
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum Route {
++    Core(CoreCommand),
++    Subcommand(SubcommandBin),
++}
 +
-+    /// Project only arguments represented losslessly by the type checker's scalar API.
-+    pub fn to_comptime_arg(self) -> Option<ComptimeArg> {
++#[derive(Debug)]
++pub enum MuxError {
++    InvalidSubcommand { token: String },
++    UnknownSubcommand { command: String },
++    NoExecutableDir { reason: String },
++    MissingSibling { command: String, tried: Vec<PathBuf> },
++    ExecFailed { binary: PathBuf, error: io::Error },
++}
++
++impl fmt::Display for MuxError {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 +        match self {
-+            Self::Type(ty) => Some(ComptimeArg::Type(ty)),
-+            Self::Value(value) => Some(ComptimeArg::Value(value)),
-+            Self::Bytes { .. } | Self::TypeKey(_) | Self::Linear(_) => None,
-+        }
-+    }
-+
-+    /// Cancellation can turn a symbolic length into an ordinary usize argument.
-+    pub fn array_len(expr: &'a LinearConstExpr<'a>, layout: TargetLayout) -> Result<Self, ConstExprError> {
-+        if expr.terms().is_empty() {
-+            Self::eval_array_len(expr, &[], layout)
-+        } else {
-+            Ok(Self::Linear(expr))
-+        }
-+    }
-+
-+    /// LinearConstExpr represents an algebraic sum. Check the concrete target usize
-+    /// bound after substitution, before converting the result to an unsigned value.
-+    pub fn eval_array_len(
-+        expr: &LinearConstExpr<'_>,
-+        bindings: &[i128],
-+        layout: TargetLayout,
-+    ) -> Result<Self, ConstExprError> {
-+        let n = eval_normalized_const_expr(expr, bindings)?;
-+        if !layout.domain_fits_uint(n, n, UintTy::Usize) {
-+            return Err(ConstExprError::OutOfRange { value: n, layout });
-+        }
-+        Ok(Self::Value(ComptimeValue { ty: Ty::uint(UintTy::Usize), bits: n.unsigned_abs() }))
-+    }
-+}
-+
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub enum ConstExprError {
-+    MissingBinding { param: u32 },
-+    Overflow,
-+    OutOfRange { value: i128, layout: TargetLayout },
-+}
-+
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub enum UnifiedEvalError {
-+    Ineligible { callee: ItemKey },
-+    UnsupportedArgument { index: usize },
-+    Length(ConstExprError),
-+    Alloc(blaze_own::AllocFailure),
-+    Evaluation(ComptimeTypeError),
-+}
-+
-+/// Substitute bindings indexed by parameter number into the canonical sum built by
-+/// [`LinearConstExpr::add`], [`LinearConstExpr::sub`] and [`LinearConstExpr::scale`].
-+pub fn eval_normalized_const_expr(expr: &LinearConstExpr<'_>, bindings: &[i128]) -> Result<i128, ConstExprError> {
-+    let mut sum = expr.offset();
-+    for term in expr.terms() {
-+        let &value = bindings.get(host_index(term.param))
-+            .ok_or(ConstExprError::MissingBinding { param: term.param })?;
-+        let product = term.coeff.checked_mul(value).ok_or(ConstExprError::Overflow)?;
-+        sum = sum.checked_add(product).ok_or(ConstExprError::Overflow)?;
-+    }
-+    Ok(sum)
-+}
-+
-+/// Use the interpreter's edition, effect and capability checks for a function with a body.
-+pub fn is_comptime_evaluator(world: &impl crate::ConstWorld, caller: ItemKey, callee: ItemKey) -> bool {
-+    crate::call_kind(world, caller, callee) == crate::FnKind::Const
-+        && world.const_unstable_denied(caller, callee).is_none()
-+}
-+
- /// Domain separator for [`comptime_type_record_key`].
- pub const COMPTIME_TYPE_RECORD_DOMAIN: &str = "blaze-consteval comptime-type 1";
- 
-@@ -537,6 +644,51 @@ impl ComptimeTypeEvalu
-```
-
-**File**: `crates/blaze-consteval/src/const_requires.rs` (modified, +18/-4)
-```diff
-@@ -9,7 +9,7 @@ pub use blaze_typeck::const_requires::BuiltinRequiresOp as BuiltinPredicate;
- use blaze_typeck::const_requires::{BuiltinRequiresEvaluator, BuiltinRequiresRegistry, MAX_CONTRACT_VARS};
- use blaze_typeck::{ExprId, ItemKey};
- 
--use crate::{ConstWorld, FnKind, call_kind};
-+use crate::{ConstWorld, PtrBytes, TargetLayout};
- 
- /// A resolved function with one parameter per binding, in binding order.
- /// The caller provides scratch storage and the target for this evaluation.
-@@ -20,6 +20,22 @@ pub struct RequiresPredicate<'a> {
-     pub arch: blaze_build::layout::LayoutArch,
- }
- 
-+impl RequiresPredicate<'_> {
-+    /// Unsupported predicate widths have no target layout.
-+    pub fn target_layout(&self) -> Option<TargetLayout> {
-+        PtrBytes::from_bytes(self.ptr_bytes).map(TargetLayout::new)
-+    }
-+
-+    /// Select a pointer width without changing the target architecture.
-+    pub fn with_target_layout(mut self, layout: TargetLayout) -> Self {
-+        self.ptr_bytes = match layout.ptr_bytes {
-+            PtrBytes::B4 => 4,
-+            PtrBytes::B8 => 8,
-+        };
-+        self
-+    }
-+}
-+
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
- pub enum RegistrationError {
-     Conflict,
-@@ -70,9 +86,7 @@ impl<W: ConstWorld> RequiresConstEvaluator for ConstevalRequiresEvaluator<'_, W>
- 
-         let callee = ItemKey(callee_key);
-         if let Some(rule) = self.world.requires_predicate(callee, ExprId(pred_expr)) {
--            if call_kind(self.world, callee, rule.item) != FnKind::Const
--                || self.world.const_unstable_denied(callee, rule.item).is_some()
--            {
-+            if !crate::comptime_types::is_comptime_evaluator(self.world, callee, rule.item) {
-                 return RuntimeFallback;
-             }
-             return match crate::machine::eval_predicate(self.world, rule, args) {
-```
-
----
-
-### Incident Patch 2: `e7412426` (2026-12-17)
-**Commit Message**: fix(build,borrow): H581 static bug-hunt and failure-class dejank (#4470)
-
-**File**: `crates/blaze-borrow/src/inst.rs` (modified, +10/-12)
-```diff
-@@ -377,11 +377,7 @@ impl<T, const N: usize, A: Allocator + Copy> SmallBuf<T, N, A> {
-     #[inline]
-     pub(crate) fn truncate(&mut self, len: usize) {
-         match self {
--            Self::Inline { buf, .. } => {
--                while buf.len() > len {
--                    let _ = buf.pop();
--                }
--            }
-+            Self::Inline { buf, .. } => buf.truncate(len),
-             Self::Heap(v) => v.truncate(len),
-         }
-     }
-@@ -392,9 +388,7 @@ impl<T, const N: usize, A: Allocator + Copy> SmallBuf<T, N, A> {
-         let alloc = *alloc;
-         let cap = N.saturating_mul(2).max(buf.len().saturating_add(extra));
-         let mut v = ScratchVec::with_capacity_in(cap, alloc);
--        while !buf.is_empty() {
--            v.push(buf.remove_shift(0));
--        }
-+        v.extend(core::mem::replace(buf, FixedVec::new()));
-         *self = Self::Heap(v);
-     }
- 
-@@ -491,7 +485,7 @@ impl<A: Allocator + Copy> EnvPools<A> {
- 
- /// The most environments one call makes (rule 18; deeply chained iterator adaptors and
- /// Reth node-builder trait stacks open many nested impl/supertrait environments).
--pub const MOST_ENVS: usize = 65536;
-+pub const MOST_ENVS: usize = 256usize.saturating_mul(256);
- 
- #[inline]
- fn range_of(start: u32, len: u32) -> Option<core::ops::Range<usize>> {
-@@ -511,9 +505,13 @@ fn pool_end(start: u32, len: u32) -> Option<usize> {
- /// Each environment's slice is sorted by (binder, variable). Dense binders also
- /// store variable i at i, so the common case needs just one probe.
- fn late_origin(late: &[(u32, u32, Origin)], binder: u32, var: u32) -> Option<Origin> {
--    if let Some(&(b, v, o)) = late.get(usize::try_from(var).ok()?) {
--        if (b, v) == (binder, var) {
--            return Some(o);
-+    // A sparse variable is a u32 key even on a 16-bit target. Only the
-+    // optional dense probe needs to represent it as a slice index.
-+    if let Ok(index) = usize::try_from(var) {
-+        if let Some(&(b, v, o)) = late.get(index) {
-+            if (b, v) == (binder, var) {
-+                return Some(o);
-+            }
-         }
-     }
-     match late.binary_search_by_key(&(binder, var), |&(b, v, _)| (b, v)) {
-```
-
-**File**: `crates/blaze-borrow/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -122,6 +122,8 @@ pub enum Reg {
- /// producer, typed (rule 19), never a guess.
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
- pub enum Bad {
-+    /// Storage for callable constraints or their reachability index was refused.
-+    CallableStorage(blaze_own::AllocFailure),
-     Narrowed(blaze_own::blaze_int::Narrowed),
-     Index { value: u32, cause: core::num::TryFromIntError },
-     LifetimeRead { index: u32, cause: blaze_typeck::regions::RegionError },
-```
-
-**File**: `crates/blaze-borrow/src/lower/await_call.rs` (modified, +9/-3)
-```diff
-@@ -211,7 +211,9 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-         let arity = FactsArity { facts };
-         let heads = Columns::new(facts.region_tys().unwrap_or(self.tys), &arity, &arity);
-         let mut cur_ty = out_ty;
--        for _ in 0..4 {
-+        // Forwarding pointer impls compose. Bound the walk by the same depth as
-+        // the slot counter, including the final trait object at that depth.
-+        for _ in 0..=crate::types::MOST_DEPTH {
-             match self.head_node(cur_ty, e)? {
-                 PNode::Dynamic(preds) => {
-                     let Ok(own) = heads.own(cur_ty) else { return Ok(Err(AwaitUnrelated::NoWrittenReturn)) };
-@@ -225,8 +227,12 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-                         let (pslots, next_rest) = rest.split_at(pc.len());
-                         rest = next_rest;
-                         let predicate = self.head_node(pred, e)?;
--                        // A subtrait can be the principal. The projection identifies Future::Output.
--                        if let PNode::ExTrait(_, args) = predicate {
-+                        // A principal subtrait can have its own parameters. Its
-+                        // entire column has already been consumed above. Only
-+                        // Future itself must be parameterless after Self.
-+                        if let PNode::ExTrait(trait_, args) = predicate
-+                            && facts.is_future_trait(trait_)
-+                        {
-                             if pc != SlotCount::ZERO || !self.head_list(args, e)?.is_empty() {
-                                 return Ok(Err(AwaitUnrelated::NoWrittenReturn));
-                             }
-```
-
-**File**: `crates/blaze-borrow/src/lower/capture_places.rs` (modified, +1/-1)
-```diff
-@@ -301,7 +301,7 @@ impl<F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule> Lower<'
-                         self.project(at, ty, Proj::Deref, child, false, e)?
-                     } else {
-                         let node = self.node(ty.ty, e)?;
--                        if let PNode::Ref(..) | PNode::Ptr(..) = node {
-+                        if let PNode::Ref(..) | PNode::OutRef(_) | PNode::Ptr(..) = node {
-                             self.project(at, ty, Proj::Deref, child, false, e)?
-                         } else if let PNode::Adt(k, _) = node {
-                             if !self.adt_facts(k, e)?.is_box {
-```
-
-**File**: `crates/blaze-borrow/src/lower/closure.rs` (modified, +33/-42)
-```diff
-@@ -679,12 +679,11 @@ impl<F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule> Lower<'
-             self.push_local_origin(l, o, &live_mask, k);
-         }
-         self.live_mask_scratch = live_mask;
--        self.set_local(l, t, start, n);
-         let identity = match l {
-             Local(0) => crate::lower::Identity::Return,
-             a => crate::lower::Identity::Arg(a.0),
-         };
--        self.name_local(l, identity);
-+        self.set_local(l, t, start, n, identity);
-         Ok(())
-     }
- }
-@@ -4275,8 +4274,8 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
- 
-     /// A DIRECT call of the closure value laid at `cp` (`t` its type; its first `skip`
-     /// positions the reference `call_done` made to it), with `args` and result `dest`
--    /// (callee_value.rs): each argument's positions related both ways with its input's
--    /// signature positions, the result's with the output's. An owner position is the value's
-+    /// (callee_value.rs): relate the signature to the call using its fn pointer variance.
-+    /// Inputs reverse direction, while outputs flow into the destination. An owner position is the value's
-     /// own; a binder variable is one fresh origin per call; a universal region of its own
-     /// relates nothing (the body proved what it returns for every choice of it).
-     pub(crate) fn closure_call_sig(&mut self, t: PTy, cp: Place, skip: u32, args: &[Val], dest: Place, e: ExprId) -> Result<(), Refusal> {
-@@ -4310,36 +4309,35 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-         }
-         let base = end - nsig;
-         let mut vars = BTreeMap::new_in(self.alloc);
--        let mut shared = false;
-+        let mut variances = ScratchVec::new_in(self.alloc);
-+        self.position_variances(TyD::of(sig), &mut variances, e)?;
-+        if variances.len() != slots.len() {
-+            return self.refuse(Form::Malformed, e);
-+        }
-         let mut at = 0usize;
--        for i in 0..=args.len() {
--            let (place, n) = if i < args.len() {
--                let n = to_usize(self.npos(inputs[i], e)?);
--                match args[i].at {
--                    At::Place(p) => (Some(p), n),
--                    At::Const => (None, n),
--                }
--            } else {
--                (Some(dest), to_usize(self.npos(output, e)?))
--            };
-+        let arguments = inputs.iter().copied().zip(args.iter().map(|arg| arg.at));
-+        for (i, (ty, operand)) in arguments.chain(core::iter::once((output, At::Place(dest)))).enumerate() {
-+            let n = to_usize(self.npos(ty, e)?);
-             let Some(next) = at.checked_add(n) else { return self.refuse(Form::Bound, e) };
-             let Some(part) = slots.get(at..next) else { return self.refuse(Form::Malformed, e) };
--            let binds = part.iter().any(|s| !matches!(s, SigSlot::Late(None)));
--            if let (Some(p), true) = (place, binds) {
-+            let binds = part.iter().any(|s| matches!(s, SigSlot::Owner(_) | SigSlot::Static | SigSlot::Late(Some(_))));
-+            if let (At::Place(p), true) = (operand, binds) {
-                 let s = self.info(p);
--                if !s.exact || to_usize(s.len) != n || s.start.checked_add(s.len).map_or(true, |end| to_usize(end) > self.origs.len()) {
-+                if !s.exact || to_usize(s.len) != n {
-                     return self.refuse(Form::ClosureCallUnaligned { arg: to_u32(i) }, e);
-                 }
--                for (j, &slot) in part.iter().enumerate() {
-+                let range = self.origin_range(s.start, n, e)?;
-+                let Some(vs) = variances.get(at..next) else { return self.refuse(Form::Malformed, e) };
-+                for ((&slot, &variance), index) in part.iter().zip(vs).zip(range) {
-                     let target = match slot {
--                        SigSlot::Owner(k) if k < nsig => self.origs[to_usize(base + k)],
-+                        SigSlot::Owner(k) if k < nsig => {
-+                            let Some(&o) = self.origs.get(to_usize(base + k)) else { return self.refuse(Form::Malformed, e) };
-+                            o
-+                        }
-                         SigSlot::Owner(_) => return self.refuse(Form::Malformed, e),
-                         SigSlot::Static => self.universal(Region::Static),
-                         SigSlot::Late(Some(v)) => match vars.get(&v) {
--                            Some(&o) => {
--                                shared = true;
--                                o
--                            }
-+                            Some(&o) => o,
-                             None => {
-                                 let o = self.b.origin(false);
-                                 vars.insert(v, o);
-@@ -4348,21 +4346,15 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-                         },
-                         SigSlot::Late(None) | SigSlot::InnerBound(..) 
-```
-
-**File**: `crates/blaze-borrow/src/lower/generic_call.rs` (modified, +21/-14)
-```diff
-@@ -32,6 +32,9 @@ enum Bindings<'a, A: Allocator> {
- 
- impl<A: Allocator + Copy> Bindings<'_, A> {
-     fn bind(&mut self, p: u32, start: u32, len: u32, ty: PTy) -> bool {
-+        // Repeated zero-slot parameters can straddle a lifetime-bearing
-+        // argument. Every empty span denotes the same set of positions.
-+        let start = if len == 0 { 0 } else { start };
-         match self {
-             Self::Deref(spans, _) => *spans.entry(p).or_insert((start, len, ty)) == (start, len, ty),
-             Self::Index(spans, _) => *spans.entry(p).or_insert((start, len)) == (start, len),
-@@ -60,16 +63,22 @@ impl<A: Allocator + Copy> Bindings<'_, A> {
- /// order. A single cursor consumes the column without recounting subtrees.
- fn schedule_output<A: Allocator + Copy>(
-     heads: &crate::Columns<'_>,
--    decl: PTy,
--    node: PNode,
-+    tys: blaze_typeck::PTys<'_>,
-+    (decl, node): (PTy, PNode),
-     slots: &mut &[Region],
-     stack: &mut ScratchVec<PTy, A>,
-     out: &mut ScratchVec<ImplAssocSlot, A>,
-     map: impl Fn(Region) -> Option<ImplAssocSlot>,
- ) -> Option<()> {
-+    if let PNode::Record(schema, list) = node {
-+        // Substituting an open tail can reorder the fields.
-+        if tys.record_names(schema)?.len() != crate::index32(list.len) {
-+            return None;
-+        }
-+    }
-     match node {
--        PNode::Ref(..) | PNode::Ptr(..) | PNode::Slice(_) | PNode::Array(..)
--        | PNode::Pat(..) | PNode::Tuple(_) | PNode::Adt(..) => {
-+        PNode::Ref(..) | PNode::OutRef(_) | PNode::Ptr(..) | PNode::Slice(_) | PNode::Array(..)
-+        | PNode::Pat(..) | PNode::Tuple(_) | PNode::Record(..) | PNode::Adt(..) => {
-             let n = usize::try_from(heads.own(decl).ok()?.get()).ok()?;
-             if n > slots.len() {
-                 return None;
-@@ -86,7 +95,7 @@ fn schedule_output<A: Allocator + Copy>(
-         }
-         PNode::Bool | PNode::Char | PNode::Int(_) | PNode::Uint(_) | PNode::Float(_) | PNode::Str
-         | PNode::Never | PNode::ConstValue { .. } | PNode::ConstParam(_) => {}
--        PNode::Record(..) | PNode::Union(_) | PNode::OutRef(_) | PNode::FnDef(..) | PNode::FnPtr(..)
-+        PNode::Union(_) | PNode::FnDef(..) | PNode::FnPtr(..)
-         | PNode::Closure { .. } | PNode::Future(..) | PNode::Coroutine { .. } | PNode::Param(_)
-         | PNode::Alias { .. } | PNode::Opaque(..) | PNode::Infer | PNode::Error | PNode::Dynamic(_)
-         | PNode::ExTrait(..) | PNode::ExProj { .. } | PNode::ExAuto(_) | PNode::Foreign(_) => return None,
-@@ -122,7 +131,8 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-         let facts: &'b F = self.facts;
-         let regions = facts.regions();
-         let arity = crate::lower::one_call::FactsArity { facts };
--        let heads = crate::Columns::new(facts.region_tys().unwrap_or(self.tys), &arity, &arity);
-+        let head_tys = facts.region_tys().unwrap_or(self.tys);
-+        let heads = crate::Columns::new(head_tys, &arity, &arity);
- 
-         let build_frame = |frame_imp: ItemKey,
-                            frame_assoc: blaze_typeck::Name,
-@@ -264,7 +274,7 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-                 } else {
-                     return Ok(None);
-                 }
--            } else if schedule_output(&heads, decl, dnode, &mut frame.slots, &mut frame.ostack, &mut out, map_reg).is_none() {
-+            } else if schedule_output(&heads, head_tys, (decl, dnode), &mut frame.slots, &mut frame.ostack, &mut out, map_reg).is_none() {
-                 return Ok(None);
-             }
-         }
-@@ -444,7 +454,6 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-         let mut dslots = decl_slots;
-         let mut pos_off = 0u32;
-         let mut steps = 0u32;
--        let index = !matches!(&bindings, Bindings::Deref(..));
-         while let Some((decl, act)) = work.pop() {
-             steps += 1;
-             if steps > MOST_POSITIONS {
-@@ -462,9 +471,6 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-                     continue;
-                 }
-                 (PNode::Ref(_, di), PNode::Ref(_, ai)) | (PNode::OutRef(di), PNode::OutRef(ai)) => {
--                    if !index && matches!(dnode, PNode::OutRef(_)) {
--                        return Ok(false);
--                    }
-                     let Some((&r, rest)) = dslots.split_first() else { return Ok(false) };
-                     bindings.region(r, pos_off);
-                     let Some(next) = pos_off.checked_add(1) else { return Ok(false) };
-@@ -479,8 +485,8 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-                     continue;
-                 }
-                 (PNode::Tuple(_), PNode::Tuple(al)) => (al, 0),
--                (PNode::Union(_), PNode::Union(al)) if index => (al, 0),
--                (PNode::Record(ds, _), PNode::Record(as_, al)) if index && ds ==
-```
-
-**File**: `crates/blaze-borrow/src/lower/grain.rs` (modified, +34/-39)
-```diff
-@@ -55,25 +55,14 @@ impl<A: Allocator + Copy> CaptureWalk<A> {
-     }
- }
- 
--/// The Places layout, restricting the whole-binding case to the owner's
--/// sorted rows. EnvFields otherwise scans all bindings for each empty owner.
--pub(super) fn capture_fields<'a, 'c: 'a>(ck: &'a Checked<'c>, expr: ExprId) -> impl Iterator<Item = blaze_typeck::EnvField> + 'a {
--    let places = !ck.capture_places_of(expr).is_empty();
--    let fields = places.then(|| ck.env_fields_by::<blaze_typeck::Places>(expr));
--    let whole = (!places).then(|| whole_fields(ck, expr));
--    fields.into_iter().flatten().chain(whole.into_iter().flatten())
-+/// Borrow lowering uses the same place layout and indexed whole-binding
-+/// fallback as typeck, including owners with no captures.
-+pub(super) fn capture_fields<'a, 'c>(ck: &'a Checked<'c>, expr: ExprId) -> blaze_typeck::EnvFields<'a, 'c> {
-+    ck.env_fields_by::<blaze_typeck::Places>(expr)
- }
- 
--pub(super) fn whole_fields<'a, 'c: 'a>(ck: &'a Checked<'c>, expr: ExprId) -> impl Iterator<Item = blaze_typeck::EnvField> + 'a {
--    let rows = ck.captures.column::<0>();
--    let whole = rows.partition_point(|&owner| owner < expr)..rows.partition_point(|&owner| owner <= expr);
--    whole.map(move |i| blaze_typeck::EnvField {
--        base: ck.captures.column::<1>()[i],
--        start: 0,
--        len: 0,
--        how: ck.captures.column::<2>()[i],
--        stored: None,
--    })
-+pub(super) fn whole_fields<'a, 'c>(ck: &'a Checked<'c>, expr: ExprId) -> blaze_typeck::EnvFields<'a, 'c> {
-+    ck.env_fields_by::<blaze_typeck::WholeBindings>(expr)
- }
- 
- /// Captured lifetime groups recorded by [`Lower::lay_slots`] for return-position `impl Trait`
-@@ -534,22 +523,23 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
-             at: usize,
-             binds: Option<ImplBinds<Al>>,
-             stack: ScratchVec<(PTy, PTy), Al>,
--            steps: u32,
-             failed: bool,
-             kind: FrameKind,
-         }
- 
-         let mut root_stack: ScratchVec<(PTy, PTy), A> = ScratchVec::new_in(self.alloc);
-         root_stack.push((declared, body_t));
-         let mut frames: ScratchVec<Frame<'_, A>, A> = ScratchVec::new_in(self.alloc);
--        frames.push(Frame { slots: FrameSlots::Borrowed(slots), at: 0, binds: None, stack: root_stack, steps: 0, failed: false, kind: FrameKind::Root });
-+        frames.push(Frame { slots: FrameSlots::Borrowed(slots), at: 0, binds: None, stack: root_stack, failed: false, kind: FrameKind::Root });
-+        // Charge the whole expansion, including substitutions and speculative
-+        // projections. A fresh budget per frame permits exponential fanout.
-+        let mut remaining = MOST_POSITIONS - 1;
- 
-         'frames: while let Some(mut frame) = frames.pop() {
-             let mut aligned = !frame.failed;
-             while aligned {
-                 let Some((d, b)) = frame.stack.pop() else { break };
--                frame.steps += 1;
--                if frame.steps > MOST_POSITIONS || out.len() > crate::index32(MOST_POSITIONS) {
-+                if out.len() > crate::index32(MOST_POSITIONS) {
-                     return self.refuse(Form::Bound, e);
-                 }
-                 let (dn, bn) = (self.head_node(d, e)?, self.node(b, e)?);
-@@ -566,23 +556,25 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
-                     None
-                 };
-                 if let Some((sub_ty, sub_slots)) = substitution {
--                    if frames.len() < MAX_IMPL_PROJ_DEPTH {
--                        let mut owned: ScratchVec<Option<Region>, A> = ScratchVec::with_capacity_in(sub_slots.len(), self.alloc);
--                        owned.extend_from_slice(sub_slots);
--                        let mut child_stack: ScratchVec<(PTy, PTy), A> = ScratchVec::new_in(self.alloc);
--                        child_stack.push((sub_ty, b));
--                        frames.push(frame);
--                        frames.push(Frame {
--                            slots: FrameSlots::Owned(owned),
--                            at: 0,
--                            binds: None,
--                            stack: child_stack,
--                            steps: 0,
--                            failed: false,
--                            kind: FrameKind::ParamSub,
--                        });
--                        continue 'frames;
--                    }
-+                    // Even at the projection limit, consume the substitution.
-+                    // This child has no bindings and cannot substitute again.
-+                    // Comparing the raw impl parameter would instead use the
-+                    // owner's unrelated parameter with the same number.
-+                    let Some(left) = remaining.checked_sub(1) else { return self.refuse(Form::Bound, e) };
-+                    remaining = left;
-+                    let owned = ScratchVec::from_slice_in(sub_slots, self.alloc);
-+                    let mut chil
-```
-
-**File**: `crates/blaze-borrow/src/lower/horde_h3_soundness_tests.rs` (modified, +3/-3)
-```diff
-@@ -1,11 +1,11 @@
- //! Hold the erased body fixed and vary only the region facts being checked.
- use blaze_typeck::fixture::{Bb, Fx};
- use blaze_typeck::{Expr, ExprId, FnPtrHeader, ItemKey, LangItem, List, Mutbl, Name, PNode, PTy};
--use super::horde_region_fixture as fixture;
-+use super::tests::region_fixture as fixture;
- use fixture::{Decls, FnHead, ImplHead, P0};
- use super::{
-     AdtFacts, CallBounds, CalleeFacts, Facts, FieldLead, FieldRegion, Form, LowerFacts, NoRegions,
--    Plant, Region, RegionFacts, Requirement, Shape, Ties, Variance,
-+    Plant, Region, RegionFacts, Requirement, Shape, Ties, UnreadWhy, Variance,
- };
- 
- #[derive(Default)]
-@@ -612,7 +612,7 @@ fn missing_head_cannot_hide_an_explicit_generic_argument() {
-         let run = fixture::run(&fx, &view, &World::default(), &d, Plant::None);
-         if item == generic {
-             assert!(matches!(crate::must_err(run, "generic::<T>() needs a head").form,
--                Form::RegionsUnread { item: missing, why: super::UnreadWhy::NoHead } if missing == generic));
-+                Form::RegionsUnread { item: missing, why: UnreadWhy::NoHead } if missing == generic));
-             d.func(generic, head);
-             let known = crate::must_ok(fixture::run(&fx, &view, &World::default(), &d, Plant::None), "declared generic");
-             expect_outlives(&known, false);
-```
-
----
-
-### Incident Patch 3: `246b2174` (2026-12-17)
-**Commit Message**: fix(cli,ladder,typeck,remote,air,build,consteval,effects,own,blake3): converge blaze-cli closure to 0 check errors (HC13-FAST wave) (#4483)
-
-**File**: `crates/blaze-air/src/checked_arith.rs` (modified, +7/-1)
-```diff
-@@ -420,7 +420,13 @@ fn shift(kind: IntKind, lhs: IntInterval, rhs: IntInterval, left: bool) -> Resul
-     // Right shift is monotone in count for each endpoint. Left shift may
-     // attain an extremum at an interior count, so visit at most 128 images.
-     if left {
--        Ok((start..=end).skip(1).fold(at(start), |range, n| range.hull(at(n))))
-+        let mut range = at(start);
-+        let mut count = start;
-+        while count < end {
-+            count += 1;
-+            range = range.hull(at(count));
-+        }
-+        Ok(range)
-     } else {
-         Ok(at(start).hull(at(end)))
-     }
-```
-
-**File**: `crates/blaze-blake3/src/lib.rs` (modified, +6/-4)
-```diff
-@@ -312,10 +312,12 @@ pub fn bytes_of(words: &[u32; 8]) -> [u8; OUT_LEN] {
- #[inline(always)]
- pub fn words_of(bytes: &[u8; OUT_LEN]) -> [u32; 8] {
-     let mut words = [0u32; 8];
--    for (word, chunk) in words.iter_mut().zip(bytes.chunks_exact(4)) {
--        if let &[a, b, c, d] = chunk {
--            *word = u32::from_le_bytes([a, b, c, d]);
--        }
-+    let mut input = bytes.as_slice();
-+    let mut output = words.as_mut_slice();
-+    while let ([a, b, c, d, rest @ ..], [word, tail @ ..]) = (input, output) {
-+        *word = u32::from_le_bytes([*a, *b, *c, *d]);
-+        input = rest;
-+        output = tail;
-     }
-     words
- }
-```
-
-**File**: `crates/blaze-borrow/src/lower/generic_call.rs` (modified, +1/-1)
-```diff
-@@ -403,7 +403,7 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
-         let mut closed = self.closed_call_type(base, e)? && self.closed_call_type(output, e)?;
-         let imp = if let Some(idx) = index {
-             closed &= self.closed_call_type(idx.ty, e)?;
--            let Some(imp) = self.index_impl(e, base.ty, idx.ty)? else { return self.refuse(Form::CalleeUnknown, e) };
-+            let Some(imp) = self.index_impl(e, base.ty, idx.ty.ty)? else { return self.refuse(Form::CalleeUnknown, e) };
-             Some(imp)
-         } else if let PNode::Adt(adt, _) = self.node(base.ty, e)? {
-             self.facts.deref_impl(adt)
-```
-
-**File**: `crates/blaze-borrow/src/lower/one_call.rs` (modified, +12/-12)
-```diff
-@@ -2012,18 +2012,6 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
-             let collected = self.collect_sig_alias_outlives(head_tys, own.regions().col, own.params().outlives(), e)?;
-             self.sig_alias_outlives = Some(collected);
-         }
--        let mut all_bounds: ScratchVec<ClauseView<'_>, A> = ScratchVec::new_in(self.alloc);
--        let override_bounds = self.sig_alias_outlives.as_ref().filter(|extra| !self.in_nested && !extra.is_empty());
--        let has_sig_alias_override = override_bounds.is_some();
--        let effective_bounds: &[ClauseView<'_>] = if let Some(extra) = override_bounds {
--            all_bounds.extend_from_slice(bounds);
--            for (rc, rhs) in extra.iter() {
--                all_bounds.push(ClauseView { nth: u32::MAX, binders: 0, col: ColView::of(rc), outlives: Some(*rhs) });
--            }
--            &all_bounds[..]
--        } else {
--            bounds
--        };
-         let mut extra_assoc_cols: ScratchVec<RegionCol<A>, A> = ScratchVec::new_in(self.alloc);
-         let mut extra_assoc_meta: ScratchVec<(ItemKey, u32, &[ClauseView<'_>], usize), A> = ScratchVec::new_in(self.alloc);
-         self.collect_assoc_supertrait_static(g, head_tys, &mut extra_assoc_cols, &mut extra_assoc_meta, e)?;
-@@ -2055,6 +2043,18 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
-             from_trait: self.from_trait,
-         };
-         let res = {
-+            let mut all_bounds: ScratchVec<ClauseView<'_>, A> = ScratchVec::new_in(self.alloc);
-+            let override_bounds = self.sig_alias_outlives.as_ref().filter(|extra| !self.in_nested && !extra.is_empty());
-+            let has_sig_alias_override = override_bounds.is_some();
-+            let effective_bounds: &[ClauseView<'_>] = if let Some(extra) = override_bounds {
-+                all_bounds.extend_from_slice(bounds);
-+                for (rc, rhs) in extra.iter() {
-+                    all_bounds.push(ClauseView { nth: u32::MAX, binders: 0, col: ColView::of(rc), outlives: Some(*rhs) });
++            Self::InvalidSubcommand { token } => write!(f, "invalid subcommand {token:?}"),
++            Self::UnknownSubcommand { command } => write!(f, "unknown subcommand {command:?}"),
++            Self::NoExecutableDir { reason } => write!(f, "cannot locate mux directory: {reason}"),
++            Self::MissingSibling { command, tried } => {
++                write!(f, "no executable for {command:?}, tried")?;
++                for path in tried {
++                    write!(f, " {}", path.display())?;
 +                }
-+                &all_bounds[..]
-+            } else {
-+                bounds
-+            };
-             let who = CallOwner {
-                 item: owner,
-                 uni: &self.uni_index,
-```
-
-**File**: `crates/blaze-build-script/src/git_tests.rs` (modified, +1/-1)
-```diff
-@@ -1039,7 +1039,6 @@ fn mutated_reads(tape: &Tape) -> Result<(), Oid> {
- // ---- (f) the status after a change (E2, E3) ----
- 
- mod after {
--    use crate::tests::Required;
-     //! E2: one status reads each ignore file once. E3: the status after a change
-     //! (`status_after`) is byte-equal to the whole computation after every step of a model
-     //! repository, computes whole only for a typed reason the model also sees, and asks no fact
-@@ -1057,6 +1056,7 @@ mod after {
-     use super::{Mem, TREE, write_index};
-     use crate::git::{FileStat, GitFiles};
-     use crate::git_objects::{CoveredSince, Gen, Made, StatusAnswer, StatusPlant, WholeWhy, status, status_after, whole};
-+    use crate::tests::Required;
- 
-     /// A fact asked of the reader.
-     #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-```
-
-**File**: `crates/blaze-build/src/compiled_world/dense.rs` (modified, +23/-11)
-```diff
-@@ -10,7 +10,7 @@
- //!   order within each phase. The caller binds the root to a crate, so session
- //!   crate numbering and the order of completion never enter the bytes.
- 
--use blaze_own::{Alloc, AllocFailure, DropWith, LinearGuard};
-+use blaze_own::{Alloc, AllocFailure, DropWith, LinearGuard, replace_linear};
- use blaze_own::cap::Vec;
- 
- use blaze_ids::ContentId;
-@@ -90,6 +90,16 @@ enum Storage<'a> {
-     Mounted { offsets: &'a [u8], payload: &'a [u8] },
- }
- 
-+impl DropWith<Alloc<'_>> for Storage<'_> {
-+    #[blaze::consumes]
-+    fn drop_with(self, alloc: Alloc<'_>) {
-+        match self {
-+            Storage::Hot { slots, .. } => slots.drop_with(alloc),
-+            Storage::Vacant | Storage::Mounted { .. } => {}
++                Ok(())
++            }
++            Self::ExecFailed { binary, error } => {
++                write!(f, "cannot execute {}: {error}", binary.display())
++            }
 +        }
 +    }
 +}
 +
- pub(super) struct DenseShardWorld<'a> {
-     crates: Vec<CrateRange>,
-     shards: Vec<Storage<'a>>,
-@@ -121,11 +131,7 @@ impl<'a> DenseShardWorld<'a> {
-     }
- 
-     pub(super) fn release(&mut self, alloc: Alloc<'_>) {
--        let shards = core::mem::replace(&mut self.shards, Vec::new());
--        shards.drop_with_fn(alloc, |storage| match storage {
--            Storage::Hot { slots, .. } => slots.drop_with(alloc),
--            Storage::Vacant | Storage::Mounted { .. } => {}
--        });
-+        replace_linear(&mut self.shards, Vec::new()).drop_with_alloc_elems(alloc);
-         with alloc = alloc { self.crates.clear_and_free(); }
-     }
- 
-@@ -181,11 +187,13 @@ impl<'a> DenseShardWorld<'a> {
-         queue_full: bool,
-     ) -> Result<Option<DenseShardId>, InsertError> using alloc: Alloc<'_> {
-         let Slot { id, index, count, row } = self.slot(krate, item, phase).ok_or(InsertError::InvalidIndex)?;
--        let storage = self.shards.get_mut(index).ok_or(InsertError::InvalidIndex)?;
-+        let Some(storage) = self.shards.get_mut_at(index) else {
-+            return Err(InsertError::InvalidIndex);
-+        };
-         if matches!(storage, Storage::Vacant) {
-             let remaining = PHASES * count;
-             let slots = Vec::try_from_elem(None, remaining).map_err(InsertError::Allocation)?;
--            *storage = Storage::Hot { slots, remaining };
-+            replace_linear(storage, Storage::Hot { slots, remaining }).drop_with(alloc);
-         }
-         let Storage::Hot { slots, remaining } = storage else {
-             return Err(InsertError::Occupied);
-@@ -251,9 +259,13 @@ impl<'a> DenseShardWorld<'a> {
-         Ok(ContentId(root))
-     }
- 
--    pub(super) fn mount(&mut self, id: DenseShardId, expected: ContentId, bytes: &'a [u8]) -> WorldResult<()> {
-+    pub(super) fn mount(
-+        &mut self, id: DenseShardId, expected: ContentId, bytes: &'a [u8],
-+    ) -> WorldResult<()> using alloc: Alloc<'_> {
-         let (index, count) = self.locate(id).ok_or(Invalid("dense shard id"))?;
--        let storage = self.shards.get_mut(index).ok_or(Invalid("dense shard id"))?;
-+        let Some(storage) = self.shards.get_mut_at(index) else {
-+            return Err(Invalid("dense shard id"));
-+        };
-         if !matches!(storage, Storage::Vacant) {
-             return Err(Invalid("occupied dense shard"));
-         }
-@@ -291,7 +303,7 @@ impl<'a> DenseShardWorld<'a> {
-                 return Err(Invalid("dense offset order"));
-             }
-         }
--        *storage = Storage::Mounted { offsets, payload };
-+        replace_linear(storage, Storage::Mounted { offsets, payload }).drop_with(alloc);
-         self.unfinished -= 1;
-         Ok(())
-     }
++impl std::error::Error for MuxError {
++    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
++        match self {
++            Self::ExecFailed { error, .. } => Some(error),
++            Self::InvalidSubcommand { .. }
++            | Self::UnknownSubcommand { .. }
++            | Self::NoExecutableDir { .. }
++            | Self::MissingSibling { .. } => None,
++        }
++    }
++}
++
++impl MuxError {
++    fn exit_code(&self) -> i32 {
++        match self {
++            Self::InvalidSubcommand { .. } | Self::UnknownSubcommand { .. } => 2,
++            Self::NoExecutableDir { .. } | Self::ExecFailed { .. } => 126,
++            Self::MissingSibling { .. } => 127,
++        }
++    }
++}
++
++pub fn is_valid_subcommand_token(token: &str) -> bool {
++    (1..=240).contains(&token.len())
++        && !token.starts_with('-')
++        && token.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
++}
++
++/// Classify arguments after the program name. Flags belong to the core parser.
++pub fn classify_argv(argv: &[OsString]) -> Result<Route, MuxError> {
++    use CoreCommand as Core;
++    use SubcommandBin as Bin;
++
++    let Some(first) = argv.first() else {
++        return Ok(Route::Core(Core::Help));
++    };
++    let word = first.to_str().ok_or_else(|| MuxError::InvalidSubcommand {
++        token: first.to_string_lossy().into_owned(),
++    })?;
++    Ok(match word {
++        "check" => Route::Core(Core::Check),
++        "build" => Route::Core(Core::Build),
++        "run" => Route::Core(Core::Run),
++        "test" => Route::Core(Core::Test),
++        "eval" => Route::Core(Core::Eval),
++        "clean" => Route::Core(Core::Clean),
++        "store" => Route::Core(Core::Store),
++        "bootstrap" => Route::Core(Core::Bootstrap),
++        "why" => Route::Core(Core::Why),
++        "explain" => Route::Core(Core::Explain),
++        "warm-toolchain" => Route::Core(Core::WarmToolchain),
++        "--version" | "-V" => Route::Core(Core::Version),
++        "--help" | "-h" | "help" => Route::Core(Core::Help),
++        "repl" => Route::Subcommand(Bin::Repl),
++        "mcp" => Route::Subcommand(Bin::Mcp),
++        "fmt" => Route::Subcommand(Bin::Fmt),
++        "ctx" => Route::Subcommand(Bin::Ctx),
++        "lint" => Route::Subcommand(Bin::Lint),
++        "fetch" | "publish" | "login" => Route::Subcommand(Bin::Net),
++        "tui" | "watch" => Route::Subcommand(Bin::Tui),
++        "bench" => Route::Subcommand(Bin::Bench),
++        flag if flag.starts_with('-') && !flag.contains('\0') => Route::Core(Core::LeadingFlag),
++        other if is_valid_subcommand_token(other) => {
++            return Err(MuxError::UnknownSubcommand { command: other.to_owned() });
++        }
++        invalid => return Err(MuxError::InvalidSubcommand { token: invalid.to_owned() }),
++    })
++}
++
++impl Route {
++    fn candidates(self) -> &'static [&'static str] {
++        use CoreCommand as Core;
++        use SubcommandBin as Bin;
++
++       
 ```
 
-**File**: `crates/blaze-build/src/compiled_world/flush.rs` (modified, +2/-2)
+**File**: `crates/blaze-mux/src/main.rs` (added, +5/-0)
 ```diff
-@@ -21,7 +21,7 @@ pub struct ShardFlushQueue<A: Allocator + Copy> {
- 
- impl<A: Allocator + Copy> Drop for ShardFlushQueue<A> {
-     fn drop(&mut self) {
--        core::mem::replace(&mut self.pending, VecDeque::new()).drop_with(self.alloc.handle());
-+        blaze_own::replace_linear(&mut self.pending, VecDeque::new()).drop_with(self.alloc.handle());
-     }
- }
- 
-@@ -75,7 +75,7 @@ impl<'a, A: Allocator + Copy> InRamShardWorld<'a, A> {
-     }
- 
-     pub fn mount(&mut self, id: DenseShardId, expected: ContentId, bytes: &'a [u8]) -> WorldResult<()> {
--        self.dense.mount(id, expected, bytes)
-+        with alloc = self.queue.alloc.handle() { self.dense.mount(id, expected, bytes) }
-     }
- 
-     /// A full queue blocks only the final phase slot of a shard. On `Full` the slot
-```
-
-**File**: `crates/blaze-build/src/compiled_world/shards.rs` (modified, +2/-1)
-```diff
-@@ -470,7 +470,8 @@ impl<'a, A: Allocator + Copy> ShardSetBuilder<'a, A> {
-     pub fn push_item(&mut self, key: ItemKey, content_hash: u128, payload: &'a [u8]) {
-         if self.failure.is_none() {
-             let item = ShardItem { key, content_hash, payload };
--            if let Err(refused) = with alloc = self.alloc.handle() { self.items.try_push(item) } {
-+            let result = with alloc = self.alloc.handle() { self.items.try_push(item) };
-+            if let Err(refused) = result {
-                 self.failure = Some(refused.why);
-             }
-         }
+@@ -0,0 +1,5 @@
++#![forbid(unsafe_code)]
++
++fn main() {
++    std::process::exit(blaze_mux::run_from_env());
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4483** (2026-12-17): fix(cli,ladder,typeck,remote,air,build,consteval,effects,blake3): eliminate 500+ blaze-cli closure check errors (HC13-FAST wave 1) (@andrewgazelka)
-- **PR #4482** (2026-12-17): fix(cas,solve,answer,engine,parquet): H590 eliminate 140 transitive blaze-cli check errors across 5 crates (@andrewgazelka)
-- **PR #4481** (2026-12-17): fix(export,lint,surface,unit-graph,lir): H589 eliminate transitive scripts check errors & linear/DropWith bugs (@andrewgazelka)
-- **PR #4480** (2026-12-17): fix(tab,data,toml,manifest,cli-spec): H588 fix transitive linear/DropWith and slice borrow errors (@andrewgazelka)
-- **PR #4479** (2026-12-17): fix(std,trace,sys,hash,lex): H587 eliminate 63 transitive scripts check errors across 5 crates (@andrewgazelka)
-- **PR #4478** (2026-12-17): feat(build,ladder): H571d wire unified PL 2040 lowering, front2 metadata, and edition_2026_11 E2E suite (@andrewgazelka)
+- **PR #4496** (2026-12-18): feat(cas): linear durability state machine and inverted reachability index (H603) (@andrewgazelka)
+- **PR #4495** (2026-12-18): perf(scope,cli): dirty-only persistent radix scope cell publication (H600) (@andrewgazelka)
+- **PR #4494** (2026-12-18): perf(jit): single-pass SSA OSR liveness in blaze-lir and misel (H602) (@andrewgazelka)
+- **PR #4493** (2026-12-18): refactor(cli): delete unused segmented-rows persistence (Lane #9 / H604) (@andrewgazelka)
+- **PR #4492** (2026-12-18): feat(store-ops,bootstrap): store-tagged bootstrap registry & --from/--from-scratch modes (H593) (@andrewgazelka)
+- **PR #4491** (2026-12-18): docs(roadmap): add Codex Top-10 highest-ROI unfinished wins roadmap (H595) (@andrewgazelka)
 
 ---
 
@@ -3213,48 +3409,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ty,typeck,consteval,borrow,lint): H570c wire unified PL semantics and fix H581 l
+## X. security(launcher,vt,spawn,unwind,record,fact-shim): harden sandbox, FD/symlink,
 
 **RULE**:
-When implementing operations in `crates/blaze-borrow/src/lower/closure.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/blaze-fact-shim/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7e7f03b7`: ty,typeck,consteval,borrow,lint): H570c wire unified PL semantics and fix H581 lint blockers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `395a1227`: security(launcher,vt,spawn,unwind,record,fact-shim): harden sandbox, FD/symlink, VT DoS, and unwind bounds (H474). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/blaze-borrow/src/lower/closure.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/blaze-fact-shim/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let (mut l, mut externals) = closure_walk(
-        body, ck, closure, kind_override, facts, facts.from_trait(), facts.call_arguments().0, false, alloc,
-    )?;
-    let (mut l, _) = closure_walk(body, ck, closure, None, facts, None, &[], true, alloc)?;
-    bindings: &'b [blaze_typeck::CallArgBinding],
-    l.inherit_call_bindings(bindings);
-    let (bindings, specs) = facts.call_arguments();
-    l.set_call_bindings(bindings, specs)?;
-    l.check_nested_plans(true)?;
-                                let Ok(param_i) = u32::try_from(self.call_explicit_slot(pe, arg_i)?) else { return None };
-                        let slot = self.call_explicit_slot(pe, arg_i)?.checked_add(1)?;
-                        let Ok(param_i) = u32::try_from(slot) else { return None };
-                let Ok(slot) = u32::try_from(self.call_explicit_slot(pe, 0)?) else { return None };
-                let Ok(in_ty) = self.sig_declared(sig, slot, e) else { continue };
-     
+        options
+            .mode(0o600)
+            .custom_flags(core::ffi::c_int::from_ne_bytes(OpenFlags::CLOSE_ON_EXEC.bits().to_ne_bytes()));
+            Ok(Waited::Ready(_)) => {
+                let found = fds[0].found();
+                if found.contains(PollEvents::ERR) || found.contains(PollEvents::NVAL) {
+                    return fail_pending("reply FIFO reported poll error");
+                }
+                continue;
+            }
+
+    #[test]
+    fn open_regular_refuses_directories() {
+        let err = open_regular(&std::env::temp_dir()).expect_err("directory is not a regular file");
+        #[cfg(unix)]
+        assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
+        #[cfg(not(unix))]
+        assert!(matches!(err.kind(), io::ErrorKind::InvalidInput | io::ErrorKind::PermissionDenied));
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    let (mut l, mut externals) = closure_walk(body, ck, closure, kind_override, facts, facts.from_trait(), false, alloc)?;
-    let (mut l, _) = closure_walk(body, ck, closure, None, facts, None, true, alloc)?;
-                                let Ok(param_i) = u32::try_from(arg_i) else { return None };
-                        let Ok(param_i) = u32::try_from(arg_i.checked_add(1)?) else { return None };
-                let Ok(in_ty) = self.sig_declared(sig, 0, e) else { continue };
-                    let param_i = arg_i.checked_add(usize::from(receiver.is_some()))?;
-                    let input = to_u32(param_i);
+        options.custom_flags(core::ffi::c_int::from_ne_bytes(OpenFlags::CLOSE_ON_EXEC.bits().to_ne_bytes()));
+            Ok(Waited::Ready(_)) => continue,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7e7f03b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `395a1227` are properly handled with clean fallback behavior.
