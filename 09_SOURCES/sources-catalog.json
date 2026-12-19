@@ -505,8 +505,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
     "sourceVersion": "hf-inclusionai-ming-image-0.1-design",
     "license": "Open-Source",
-    "contentHash": "656de3668aee72ee87d57e110de994fe78350a350742b45ebab32e775b068fea",
-    "lastHarvestedAt": "2026-12-13T14:04:58.811Z",
+    "contentHash": "a0235b67b79146297770c0f873df547e6d8e4097db7d2dad799717160d1ed6f0",
+    "lastHarvestedAt": "2026-12-19T02:17:53.182Z",
     "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "0be3a6bc",
+    "sourceVersion": "8d2c7619",
     "license": "Apache-2.0",
-    "contentHash": "52ad92a16eaba3f044149d95a8efcbb6da2f8effa2521a55f509df98aebbf268",
-    "lastHarvestedAt": "2026-12-17T22:30:36.937Z",
+    "contentHash": "f96f990aa64852906e27dd8cc4c8459c5174a5ba8fa9c79f9b5e978f94eb226c",
+    "lastHarvestedAt": "2026-12-19T02:18:03.868Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "fecc4fa6",
+    "sourceVersion": "d3355ddf",
     "license": "Apache-2.0",
-    "contentHash": "56fd7bddf734d479972e941182ad1a25f755da19366a29256422af67a88fc366",
-    "lastHarvestedAt": "2026-12-17T19:58:31.452Z",
+    "contentHash": "8de3a95959d164258b9080e98b3f60876f8647397240711e97e967bb3b0dc286",
+    "lastHarvestedAt": "2026-12-19T02:18:09.595Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -7173,10 +7173,10 @@
     "repository": "ouch-org/ouch",
     "platform": "github",
     "sourceUrl": "https://github.com/ouch-org/ouch",
-    "sourceVersion": "d2eda8ce",
+    "sourceVersion": "a6ebcf48",
     "license": "NOASSERTION",
-    "contentHash": "0b51a94e0e3d85d2b9b9a4af39c0df07a99b49900476eeb8eb9655c4f9d9b98b",
-    "lastHarvestedAt": "2026-12-17T10:27:49.743Z",
+    "contentHash": "90a59307edb086228ac755b7d310fe10f45fd6457991d13bf36a2f7f93b94acd",
+    "lastHarvestedAt": "2026-12-19T02:17:55.816Z",
     "learningId": "learn-github-ouch-org-ouch"
   },
   "goharbor-harbor": {

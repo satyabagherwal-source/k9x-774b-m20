@@ -20231,3 +20231,7 @@ Every entry in this ledger must capture:
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `7916e3d3` | Multi-dimensional audit evidence | 2026-12-19T02:03:37.584Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `de06ec1f` | Multi-dimensional audit evidence | 2026-12-19T02:03:41.173Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `90c9f43b` | Multi-dimensional audit evidence | 2026-12-19T02:03:42.895Z |
+| `learn-huggingface-inclusionai-ming-image-0-1-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.1-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-19T02:17:53.182Z |
+| `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `a6ebcf48` | Multi-dimensional audit evidence | 2026-12-19T02:17:55.816Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `8d2c7619` | Multi-dimensional audit evidence | 2026-12-19T02:18:03.868Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `d3355ddf` | Multi-dimensional audit evidence | 2026-12-19T02:18:09.595Z |

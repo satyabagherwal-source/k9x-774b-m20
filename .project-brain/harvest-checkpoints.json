@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T02:03:42.905Z",
+  "last_updated": "2026-12-19T02:18:09.609Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -620,14 +620,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-ming-image-0-1-design",
-      "content_hash": "656de3668aee72ee87d57e110de994fe78350a350742b45ebab32e775b068fea",
-      "verified_at": "2026-12-13T14:04:58.820Z",
+      "content_hash": "a0235b67b79146297770c0f873df547e6d8e4097db7d2dad799717160d1ed6f0",
+      "verified_at": "2026-12-19T02:17:53.206Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T14:04:58.820Z"
+      "last_updated": "2026-12-19T02:17:53.206Z"
     },
     "deepseek-ai/DeepSeek-V4.1-Flash": {
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "52ad92a16eaba3f044149d95a8efcbb6da2f8effa2521a55f509df98aebbf268",
-      "verified_at": "2026-12-17T22:30:36.948Z",
+      "content_hash": "f96f990aa64852906e27dd8cc4c8459c5174a5ba8fa9c79f9b5e978f94eb226c",
+      "verified_at": "2026-12-19T02:18:03.882Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T22:30:36.948Z"
+      "last_updated": "2026-12-19T02:18:03.882Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "56fd7bddf734d479972e941182ad1a25f755da19366a29256422af67a88fc366",
-      "verified_at": "2026-12-17T19:58:31.461Z",
+      "content_hash": "8de3a95959d164258b9080e98b3f60876f8647397240711e97e967bb3b0dc286",
+      "verified_at": "2026-12-19T02:18:09.608Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T19:58:31.461Z"
+      "last_updated": "2026-12-19T02:18:09.608Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -10806,14 +10806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ouch-org-ouch",
-      "content_hash": "0b51a94e0e3d85d2b9b9a4af39c0df07a99b49900476eeb8eb9655c4f9d9b98b",
-      "verified_at": "2026-12-17T10:27:49.752Z",
+      "content_hash": "90a59307edb086228ac755b7d310fe10f45fd6457991d13bf36a2f7f93b94acd",
+      "verified_at": "2026-12-19T02:17:55.829Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T10:27:49.752Z"
+      "last_updated": "2026-12-19T02:17:55.829Z"
     },
     "goharbor/harbor": {
       "repository": "goharbor/harbor",

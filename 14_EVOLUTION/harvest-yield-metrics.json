@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T02:03:42.901Z",
-  "total_cycles_completed": 18991,
-  "total_learnings_persisted": 18991,
-  "total_rules_promoted": 16102,
+  "last_updated": "2026-12-19T02:18:09.603Z",
+  "total_cycles_completed": 18995,
+  "total_learnings_persisted": 18995,
+  "total_rules_promoted": 16105,
   "history": [
-    {
-      "timestamp": "2026-12-18T06:53:51.141Z",
-      "repository": "o2sh/onefetch",
-      "learningId": "learn-github-o2sh-onefetch",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T06:54:01.730Z",
-      "repository": "gravitl/netmaker",
-      "learningId": "learn-github-gravitl-netmaker",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T07:07:27.518Z",
-      "repository": "fossasia/arnstack",
-      "learningId": "learn-github-fossasia-arnstack",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T07:07:31.433Z",
-      "repository": "google/medgemma-2-26B-A4B-it",
-      "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T07:19:25.831Z",
       "repository": "Qwen/Qwen4-35B-A3B",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-19T02:03:42.901Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T02:17:53.201Z",
+      "repository": "inclusionAI/Ming-Image-0.1-Design",
+      "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T02:17:55.825Z",
+      "repository": "ouch-org/ouch",
+      "learningId": "learn-github-ouch-org-ouch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T02:18:03.877Z",
+      "repository": "chaos-mesh/chaos-mesh",
+      "learningId": "learn-github-chaos-mesh-chaos-mesh",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T02:18:09.603Z",
+      "repository": "ydb-platform/ydb",
+      "learningId": "learn-github-ydb-platform-ydb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -20198,3 +20198,7 @@
 | `CYCLE-20261219-WM3U` | `2026-12-19T02:03:37.578Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14876` | Yes (`9c09389f...`) |
 | `CYCLE-20261219-WOVK` | `2026-12-19T02:03:41.168Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14877` | Yes (`aa2e8068...`) |
 | `CYCLE-20261219-WQ7F` | `2026-12-19T02:03:42.891Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14878` | Yes (`d346e699...`) |
+| `CYCLE-20261219-EYAG` | `2026-12-19T02:17:53.176Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`a0235b67...`) |
+| `CYCLE-20261219-F0BL` | `2026-12-19T02:17:55.809Z` | `ouch-org/ouch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14879` | Yes (`90a59307...`) |
+| `CYCLE-20261219-F6J9` | `2026-12-19T02:18:03.861Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14880` | Yes (`f96f990a...`) |
+| `CYCLE-20261219-FAYC` | `2026-12-19T02:18:09.589Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14881` | Yes (`8de3a959...`) |

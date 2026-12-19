@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T02:03:52.013Z",
+  "last_updated": "2026-12-19T02:18:20.079Z",
   "total_records": 4416,
   "domains": {
     "A": {
@@ -11254,8 +11254,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-1-design-research-knowledge-intelligence-inclusionai.md",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
-      "content_hash": "6cf4d9e32e2aecaf69f9b0b904f5e05001279b4bbbcefbffc0dd8bb3429e60d6",
-      "created_at": "2026-12-13T14:04:59.157Z"
+      "content_hash": "edac6a1c11d331692da9493e19eb7a188f0cf40194da6a34ab645a4d17ed66a8",
+      "created_at": "2026-12-19T02:17:53.751Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-core-invariants",
@@ -11338,8 +11338,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-1-design-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
-      "content_hash": "c8a26c97e437999a916c1b417396ea906e0a017cf3e58ed5cab75bf22b880c30",
-      "created_at": "2026-12-13T14:05:12.411Z"
+      "content_hash": "6a339ff0b18a173ce2dd13af8b0138a3b6b520335e892139b92e8c7d9590a510",
+      "created_at": "2026-12-19T02:18:17.361Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-core-invariants",
@@ -19508,8 +19508,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "f1fa9d8cec584aee7f97f4fa913b7e595e980b8ed8748ae9991b319fe17269a9",
-      "created_at": "2026-12-17T19:58:32.123Z"
+      "content_hash": "30a2d3952a5698a90d949af516ecb3e594875bf85199690487ed3ac531065d80",
+      "created_at": "2026-12-19T02:18:10.573Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -27238,8 +27238,8 @@
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "5acf3a15484abdf418801a47f3bbc9b223dbf9ab3cfc209e669f1b591b726b21",
-      "created_at": "2026-12-17T22:30:37.800Z"
+      "content_hash": "9e57c5617b7afe20b3c3aeb4c27de798f3b8a007f674c2558db6d059d22dded7",
+      "created_at": "2026-12-19T02:18:04.890Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants",
@@ -27256,8 +27256,8 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-learnings-content-information-intelligence-chaos-mesh-chao.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "28d99877c21f268ff13ff54c3bd1f0b87f71d70c1633325e68b25b7257c02218",
-      "created_at": "2026-12-17T22:30:50.782Z"
+      "content_hash": "14aeb6505ad2bdf56ecaba2bc9df241bf13631e42279546e81053ef4f54e7f05",
+      "created_at": "2026-12-19T02:18:20.079Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants",
@@ -76903,8 +76903,8 @@
       "title": "Quality & Verification Intelligence: ouch-org/ouch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-quality-verification-intelligence-ouch-org-ouch-core-invariants.md",
       "repository": "ouch-org/ouch",
-      "content_hash": "fac773ce4f1d23a58f82072cced77da5ba8891752909cf32ad747067a2a91bea",
-      "created_at": "2026-12-17T10:27:50.429Z"
+      "content_hash": "a9df96072d7316b93e1cd98623bc4d411109d91f3bc0f2f7695c99a9eae3be0d",
+      "created_at": "2026-12-19T02:17:56.836Z"
     },
     "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
@@ -76912,8 +76912,8 @@
       "title": "Quality & Verification Intelligence: ouch-org-ouch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-learnings-quality-verification-intelligence-ouch-org-ouch-learning.md",
       "repository": "ouch-org-ouch-learnings",
-      "content_hash": "ea0f4ea7b3043452ae85576e8508623b5f323b46c420a8356ce421cbde02ae2a",
-      "created_at": "2026-12-17T10:27:58.856Z"
+      "content_hash": "742cb29afad8c157b1a179b5c6d3775f097e3ec5716f6ab4b03621477d312b29",
+      "created_at": "2026-12-19T02:18:15.957Z"
     },
     "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants",

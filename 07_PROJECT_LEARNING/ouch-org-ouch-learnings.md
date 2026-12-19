@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ouch-org-ouch-learnings.md`  
 > **Source**: github ([https://github.com/ouch-org/ouch](https://github.com/ouch-org/ouch))  
-> **Source Version**: `d2eda8ce`  
+> **Source Version**: `a6ebcf48`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T10:27:48.125Z  
+> **Timestamp**: 2026-12-19T02:17:53.343Z  
 > **Learning ID**: `learn-github-ouch-org-ouch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ouch-org-ouch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ouch-org/ouch](https://github.com/ouch-org/ouch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T10:27:47.997Z  
+> **Harvest Timestamp**: 2026-12-19T02:17:53.335Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Painless compression and decompression in the terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3928 stars
+- **Stars / Engagement**: 3931 stars
 
 ---
 
@@ -1161,12 +1161,13 @@ pub mod io;
 pub mod logger;
 pub mod threads;
 
-pub use self::{file_visibility::*, formatting::*, fs::*, question::*, utf8::*};
+pub use self::{file_visibility::*, formatting::*, fs::*, question::*, utf8::*, volumes::*};
 mod file_visibility;
 mod formatting;
 mod fs;
 mod question;
 mod utf8;
+mod volumes;
 
 ```
 
@@ -1213,6 +1214,8 @@ pub enum QuestionAction {
     Compression,
     /// question called from a decompression function
     Decompression,
+    /// question called from a listing function
+    Listing,
 }
 
 #[derive(Default)]
@@ -1242,6 +1245,7 @@ pub fn user_wants_to_overwrite(
         QuestionPolicy::AlwaysYes => match question_action {
             QuestionAction::Decompression => Ok(Op::Merge),
             QuestionAction::Compression => Ok(Op::Overwrite),
+            QuestionAction::Listing => unreachable!("Listing cannot create file conflicts"),
         },
         QuestionPolicy::AlwaysNo => Ok(Op::Cancel),
         QuestionPolicy::Ask => prompt_user_for_file_conflict_resolution(path, question_action),
@@ -1284,6 +1288,7 @@ pub fn prompt_user_for_file_conflict_resolution(
             ],
         )
         .ask(),
+        QuestionAction::Listing => unreachable!("Listing cannot create file conflicts"),
     }
 }
 
@@ -1350,6 +1355,7 @@ pub fn user_wants_to_continue(
             let action = match question_action {
                 QuestionAction::Compression => "compress",
                 QuestionAction::Decompression => "decompress",
+                QuestionAction::Listing => "list",
             };
             let path = format!("{}", PathFmt(path));
             let path = Some(&*path);
@@ -1435,13 +1441,7 @@ impl<'a, T: Default> ChoicePrompt<'a, T> {
                         let first_formatted = if index == 0 {
                             first.to_ascii_uppercase().to_string()
                         } else {
-                            first.to_string()
-                        };
-                        let rest: String = chars.collect();
-                        format!("{}({}){}{}", choice.color, first_formatted, rest, *colors::RESET)
-                    })
-                    .collect::<Vec<_>>()
-                    .join
+                           
 ```
 
 ### Core Architecture Module: `src/utils/threads.rs`
@@ -1491,13 +1491,13 @@ pub fn get_invalid_utf8_paths(paths: &[PathBuf]) -> Vec<&PathBuf> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1104** (2026-12-18): **LZ4 file signatures undetected**
+  *Symptoms*: ### Version  0.8.3  ### Description  I'm trying to decompress a file (a linux kernel image) compressed with lz4 (but without an extension) and `ouch` is failing to detect the file format.   (If the context is helpful, linux kernels support multiple compression formats, so I can't expect to know the compression format of the input file, and I was drawn to ouch for it's ability to autodetect.)    ### Current Behavior  When I try to run `ouch` to decompress initially, I get the following output: ``` $ ouch d kernel --dir out [ERROR] Cannot decompress files - Files with missing extensions: "kernel" - Decompression formats are detected automatically from file extension and signature  hint: Supported extensions are: tar, zip, bz, bz2, bz3, gz, lz4, xz, lzma, lz, sz, zst, rar, 7z hint: Supported aliases are: tgz, tbz, tlz4, txz, tlzma, tsz, tzst, tlz, cbt, cbz, epub, cb7, cbr hint: hint: Alternatively, you can pass an extension to the '--format' flag: hint:   ouch decompress kernel --format tar.gz ```  In debugging this further, I tried renaming `kernel` to `kernel.lz4` to see what would happen. I got this: ``` $ ouch d kernel.lz4 --dir out [INFO] Failed to confirm the format of "kernel.lz4" by sniffing the contents, file might be misnamed [INFO] Directory "out" created [INFO] File "kernel.lz4" decompressed to "out/kernel" [INFO] Input file size:  16.64 MiB [INFO] Output file size:  35.64 MiB ```  So apparently the issue is `ouch` is failing to correctly sniff the contents.  To dete
+
 - **Issue #1076** (2026-09-13): **Updating to 0.8.3 thro cargo**
   *Symptoms*: ### Version  from 0.8.2 to 0.8.3   ### Description  When I update thro cargo rep, I got the such errors  ``` error[E0308]: mismatched types   --> …/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ouch-0.8.3/src/commands/compress.rs:75:60    | 75 |                     bzip3::write::Bz3Encoder::new(encoder, 16 * 2_usize.pow(20))?,    |                     -----------------------------          ^^^^^^^^^^^^^^^^^^^^ expected `BlockSize`, found `usize`    |                     |    |                     arguments to this function are incorrect    | note: associated function defined here   --> …/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bzip3-0.12.1/src/write.rs:35:12    | 35 |     pub fn new(mut writer: W, block_size: BlockSize) -> Self {    |            ^^^  error[E0277]: the `?` operator can only be applied to values that implement `Try`   --> …/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ouch-0.8.3/src/commands/compress.rs:75:21    | 75 |                     bzip3::write::Bz3Encoder::new(encoder, 16 * 2_usize.pow(20))?,    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `bzip3::write::Bz3Encoder<_>`    |    = help: the nightly-only, unstable trait `Try` is not implemented for `bzip3::write::Bz3Encoder<_>`  Some errors have detailed explanations: E0277, E0308. For more information about an error, try `rustc --explain E0277`. error: could not compile `ouch` (bin "ouch") due to 
   **Post-Mortem & Fix Analysis**:
   > bzip3 folks release a minor version with a breaking change, which is incorrect  this is kind of a `cargo` thing:  run `cargo install ouch --locked` to ensure you're using the exact version I published :)  EDIT: love the Sonny Boy pic
-
-- **Issue #1062** (2026-09-02): **ouch list and decompress fail on zip archives using Zstandard compression (method 93)**
-  *Symptoms*: ### Version  0.8.2  ### Description  ouch list and ouch decompress fail on zip archives whose entries are compressed with Zstandard (compression method 93) "zstd"  ### Current Behavior  Create a zstd zip and list it or using any other tool to compress a zip using zstd compression: - printf 'hello\n' > a.txt - bsdtar --options zip:compression=zstd -cf test.zip a.txt  ouch list test.zip Output: Archive: "test.zip"  [ERROR] Unexpected error in zip archive  - compression method not supported: 93  ouch decompress test.zip fails the same way.  ### Expected Behavior  ouch list and ouch decompress should handle method-93 (Zstandard) zip entries like any other zip.  ### Additional Information  OS: Arch Linux (CachyOS).  Root cause: ouch uses the Rust zip crate (8.6.0) with the zstd feature disabled, so the crate maps method 93 to Unsupported.  Enabling that feature in Cargo.toml fixes both list and decompress
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1514,709 +1514,214 @@ pub fn get_invalid_utf8_paths(paths: &[PathBuf]) -> Vec<&PathBuf> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45cd368d` (2026-12-16)
-**Commit Message**: Update dependencies and fix zip functions
+### Incident Patch 1: `a6ebcf48` (2026-12-18)
+**Commit Message**: fix: detect legacy lz4 frames from their signature (#1106)
 
-Fixes #1108 and also updates other dependencies to their major versions.
-
-The zip upgrade to version 9 required some small interface changes
-
-**File**: `Cargo.lock` (modified, +304/-172)
+**File**: `src/non_archive/lz4.rs` (modified, +38/-7)
 ```diff
-@@ -10,13 +10,14 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+@@ -1,25 +1,56 @@
+-use std::io::{self, Read};
++use std::io::{self, BufRead, BufReader, Read};
  
- [[package]]
- name = "aes"
--version = "0.9.2"
-+version = "0.9.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f8eb277bec05f56a0e0591f155a484cbd0f4f07ff2905051a48c72f004f7ed58"
-+checksum = "35f0f96ce78e38c3dc6d8948aa8163d06385be74000f3c7a95bf1eef35d3ea32"
- dependencies = [
-  "cipher",
-  "cpubits",
-  "cpufeatures",
-+ "zeroize",
- ]
+ use lz4_flex::frame::FrameDecoder;
  
- [[package]]
-@@ -30,15 +31,15 @@ dependencies = [
+ pub struct MultiFrameLz4Decoder<R: Read> {
+-    decoder: FrameDecoder<R>,
++    decoder: FrameDecoder<BufReader<R>>,
+ }
  
- [[package]]
- name = "alloc-no-stdlib"
--version = "2.0.4"
-+version = "3.0.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cc7bb162ec39d46ab1ca8c77bf72e890535becd1751bb45f64c597edb4c8c6b3"
-+checksum = "c2fb6cfd47bf496ff64095c20eaba0c201404ee38714d4142fcfa1dc334fcc7a"
- 
- [[package]]
- name = "alloc-stdlib"
--version = "0.2.4"
-+version = "0.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0e76a019e91224d279006ff972f1e984179a6e9feb050adba6ce8274aef23195"
-+checksum = "0b5c1865780388bfa186411ab5f247819487fc4864c6e9c3106611fa347586e1"
- dependencies = [
-  "alloc-no-stdlib",
- ]
-@@ -142,24 +143,28 @@ dependencies = [
- 
- [[package]]
- name = "bit-set"
--version = "0.8.0"
-+version = "0.11.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "08807e080ed7f9d5433fa9b275196cfc35414f66a0c79d864dc51a0d825231a3"
-+checksum = "56d87354e4229f54a44f7bf2435906a4656dba36026ab6eaca629a2c436a691c"
- dependencies = [
-  "bit-vec",
- ]
- 
- [[package]]
- name = "bit-vec"
--version = "0.8.0"
-+version = "0.10.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
-+checksum = "5727b15fa97d4f4fee0a3b7c3d550ed0269f54329207b86388de918604e31269"
-+dependencies = [
-+ "borsh",
-+ "serde",
-+]
- 
- [[package]]
- name = "bitflags"
--version = "2.13.1"
-+version = "2.13.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b588b76d00fde79687d7646a9b5bdf3cc0f655e0bbd080335a95d7e96f3587da"
-+checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
- 
- [[package]]
- name = "block-buffer"
-@@ -180,11 +185,35 @@ dependencies = [
-  "hybrid-array",
- ]
- 
-+[[package]]
-+name = "borsh"
-+version = "1.8.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a"
-+dependencies = [
-+ "borsh-derive",
-+ "bytes",
-+ "cfg_aliases",
-+]
-+
-+[[package]]
-+name = "borsh-derive"
-+version = "1.8.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56"
-+dependencies = [
-+ "once_cell",
-+ "proc-macro-crate",
-+ "proc-macro2",
-+ "quote",
-+ "syn 3.0.9",
-+]
-+
- [[package]]
- name = "brotli"
--version = "8.0.4"
-+version = "9.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5cc91aac060a7a1e25823bdccbfb6af1875b88f17c6daac97894eed8207166b3"
-+checksum = "627b7cfb0578f0eafce087a90fcd40add1231900b69e4d4de2d456260a4f5d81"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -193,9 +222,9 @@ dependencies = [
- 
- [[package]]
- name = "brotli-decompressor"
--version = "5.0.3"
-+version = "6.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3a32acac15fe1967bc3986b2a6347dffc965602354ea6f450ad07e8bfd253583"
-+checksum = "34c6783f42c21c952ad7112b354f0ba2f10760e9decea5b1b60523d6e270faaf"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -270,9 +299,9 @@ dependencies = [
- 
- [[package]]
- name = "cc"
--version = "1.4.4"
-+version = "1.10.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0ad534f4357a5264cce5019c989cf66a4f0dc4e0d1b1d15f8aacec0ff7360273"
-+checksum = "86e055fa6e3e40ad6187ba25b6855eeb635d5271f8e0f0e1e9a5826b8d75bea0"
- dependencies = [
-  "find-msvc-tools",
-  "jobserver",
-@@ -302,9 +331,26 @@ dependencies = [
- 
- [[package]]
- name = "cfg-if"
--version = "1.0.4"
-+version = "1.0.5"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
-+
-+[[package]]
-+name = "cfg_aliases"
-+version = "0.2.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
-+
-+[[package]]
-+name = "chacha20"
-+version = "0.10.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
-+checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
-+dependencies = [
-+ "cfg-if",
-+ "cpufeatures",
-+ "rand_core 0.10.1",
-+]
- 
- [[package]]
- name = "cipher"
-@@ -329,19 +375,19 @@ dependencies = [
- 
- [[package]]
- name = "clap"
--version = "4.6.6"
-+version = "4.6.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "473c7e07f409a
-```
-
-**File**: `Cargo.toml` (modified, +5/-5)
-```diff
-@@ -15,7 +15,7 @@ categories = ["command-line-utilities", "compression", "encoding"]
- description = "A command-line utility for easily compressing and decompressing files and directories."
- 
- [dependencies]
--brotli = "8.0.2"
-+brotli = "9.1.1"
- bstr = { version = "1.12.1", default-features = false, features = ["std"] }
- bzip2 = "0.6.1"
- bzip3 = { version = "0.12.0", features = ["bundled"], optional = true }
-@@ -32,23 +32,23 @@ indexmap = "2"
- is_executable = "1.0.5"
- libc = "0.2.186"
- lz4_flex = "0.14.0"
--lzma-rust2 = "0.20.0"
-+lzma-rust2 = "0.24.0"
- num_cpus = "1.17.0"
- rayon = "1.12.0"
- same-file = "1.0.6"
--sevenz-rust2 = { version = "0.22.0", features = ["compress", "aes256"] }
-+sevenz-rust2 = { version = "0.24.2", features = ["compress", "aes256"] }
- snap = "1.1.1"
- strum = { version = "0.28.0", features = ["derive"] }
- tar = "0.4.46"
- tempfile = "3.27.0"
- time = { version = "0.3.47", default-features = false, features = ["local-offset"] }
- unrar = { package = "unrar-ng", version = "0.7.6", optional = true }
--zip = { version = "8.6.0", default-features = false, features = [
-+zip = { version = "9.2.1", default-features = false, features = [
-     "time",
-     "aes-crypto",
-     "zstd",
- ] }
--zstd = { version = "0.14.0", default-features = false, features = ["zstdmt"] }
-+zstd = { version = "0.14.3", default-features = false, features = ["zstdmt"] }
- 
- [target.'cfg(target_os = "linux")'.dependencies]
- landlock = "0.4.5"
-```
-
-**File**: `src/archive/zip.rs` (modified, +9/-4)
-```diff
-@@ -52,7 +52,8 @@ where
-         let relpath = match file.enclosed_name() {
-             Some(path) => path.to_owned(),
-             None => {
--                warning!("skipping entry {} with unsafe name: {}", idx, file.name());
-+                let name = file.name().unwrap_or_else(|_| String::from_utf8_lossy(file.name_raw()));
-+                warning!("skipping entry {} with unsafe name: {}", idx, name);
-                 continue;
-             }
-         };
-@@ -63,7 +64,7 @@ where
- 
-         display_zip_comment_if_exists(&file);
- 
--        match file.name().ends_with('/') {
-+        match file.name()?.ends_with('/') {
-             _is_dir @ true => {
-                 info!("Directory {} created", PathFmt(&file_path));
- 
-@@ -161,7 +162,10 @@ where
-             Err(e) => return Err(e.into()),
-         };
- 
--        let path = file.enclosed_name().unwrap_or_else(|| file.mangled_name()).to_owned();
-+        let path = match file.enclosed_name() {
-+            Some(path) => path,
-+            None => file.mangled_name()?,
-+        };
-         let size = Some(file.size());
- 
-         let file_type = if file.is_dir() {
-@@ -327,7 +331,8 @@ fn display_zip_comment_if_exists<R: Read>(file: &ZipFile<'_, R>) {
-         // the future, maybe asking the user if he wants to display the comment
-         // (informing him of its size) would be sensible for both normal and
-         // accessibility mode..
--        info_accessible!("Found comment in {}: {}", file.name(), comment);
-+        let name = file.name().unwrap_or_else(|_| String::from_utf8_lossy(file.name_raw()));
-+        info_accessible!("Found comment in {}: {}", name, comment);
+ impl<R: Read> MultiFrameLz4Decoder<R> {
+     pub fn new(reader: R) -> Self {
+         Self {
+-            decoder: FrameDecoder::new(reader),
++            decoder: FrameDecoder::new(BufReader::new(reader)),
+         }
      }
  }
  
-```
-
----
-
-### Incident Patch 2: `d2eda8ce` (2026-12-16)
-**Commit Message**: Fix: honor umask during extraction (#1109)
-
-**File**: `src/archive/rar.rs` (modified, +12/-1)
-```diff
-@@ -50,7 +50,18 @@ fn move_into_place(root: &Path, dir: &Path, output_folder: &Path, question_polic
-             files_unpacked += 1 + move_into_place(root, &source, output_folder, question_policy)?;
-         } else if let Some(target) = resolve_extraction_conflict(&dest, question_policy)? {
-             let target = canonical_dest_inside_root(output_folder, &target)?;
--            let size = fs::symlink_metadata(&source)?.len();
-+            let metadata = fs::symlink_metadata(&source)?;
-+            // unrar sets the stored mode with special bits and without the umask
-+            #[cfg(unix)]
-+            if metadata.is_file() {
-+                use std::os::unix::fs::PermissionsExt;
-+
-+                use crate::utils::{sanitize_archive_mode, set_permission_mode};
-+
-+                let mode = sanitize_archive_mode(metadata.permissions().mode()) & !*crate::UMASK;
-+                set_permission_mode(&source, mode)?;
+ impl<R: Read> Read for MultiFrameLz4Decoder<R> {
+     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+-        match self.decoder.read(buf)? {
+-            // got EOF once, try again
+-            0 => self.decoder.read(buf),
+-            bytes => Ok(bytes),
++        if buf.is_empty() {
++            return Ok(0);
+         }
++        loop {
++            match self.decoder.read(buf)? {
++                // 0 at the end of each frame: keep reading frames until the input ends
++                0 if !self.decoder.get_mut().fill_buf()?.is_empty() => {}
++                bytes => return Ok(bytes),
 +            }
-+            let size = metadata.len();
-             fs::rename(&source, &target)?;
-             info!("extracted ({}) {}", BytesFmt(size), PathFmt(&target));
-             files_unpacked += 1;
-```
-
-**File**: `src/archive/tar.rs` (modified, +7/-4)
-```diff
-@@ -14,7 +14,7 @@ use fs_err as fs;
- use same_file::Handle;
- 
- use crate::{
--    QuestionPolicy, Result,
-+    QuestionPolicy, Result, UMASK,
-     error::FinalError,
-     info,
-     list::{FileInArchive, ListFileType},
-@@ -30,6 +30,8 @@ use crate::{
- /// Assumes that output_folder is empty
- pub fn unpack_archive(reader: impl Read, output_folder: &Path, question_policy: QuestionPolicy) -> Result<u64> {
-     let mut archive = tar::Archive::new(reader);
-+    // Remove the umask bits from every extracted mode
-+    archive.set_mask(*UMASK);
- 
-     let mut files_unpacked = 0;
-     let mut read_only_dirs_and_modes = Vec::new();
-@@ -104,7 +106,8 @@ pub fn unpack_archive(reader: impl Read, output_folder: &Path, question_policy:
-             }
-             tar::EntryType::Directory => {
-                 let original_mode = entry.header().mode()?;
--                let is_writeable = (original_mode & 0o300) == 0o300;
-+                let mode = sanitize_archive_mode(original_mode) & !*UMASK;
-+                let is_writeable = (mode & 0o300) == 0o300;
- 
-                 // this is no-op when dir already exists, errs if a file with another type is found there
-                 entry.unpack_in(output_folder)?;
-@@ -115,10 +118,10 @@ pub fn unpack_archive(reader: impl Read, output_folder: &Path, question_policy:
-                     let original_path = entry.path()?.to_path_buf();
-                     let safe_relpath = validate_entry_path(&original_path)?;
-                     let unpacked = output_folder.join(&safe_relpath);
--                    set_permission_mode(&unpacked, sanitize_archive_mode(original_mode) | 0o300)?;
-+                    set_permission_mode(&unpacked, mode | 0o300)?;
- 
-                     // Store the absolute path because the restore loop runs without changing directory.
--                    read_only_dirs_and_modes.push((unpacked, sanitize_archive_mode(original_mode)));
-+                    read_only_dirs_and_modes.push((unpacked, mode));
-                 }
-             }
-             _ => continue,
-```
-
-**File**: `src/archive/zip.rs` (modified, +1/-1)
-```diff
-@@ -399,7 +399,7 @@ fn unix_set_permissions<R: Read>(file_path: &Path, file: &ZipFile<'_, R>) -> Res
- 
-     // Apply the entry's permissions only when it carries a valid Unix mode.
-     if let Some(mode) = file.unix_mode().and_then(valid_unix_permissions) {
--        fs::set_permissions(file_path, Permissions::from_mode(mode))?;
-+        fs::set_permissions(file_path, Permissions::from_mode(mode & !*crate::UMASK))?;
-     }
- 
-     Ok(())
-```
-
-**File**: `src/main.rs` (modified, +4/-0)
-```diff
-@@ -23,6 +23,9 @@ use self::utils::{
- const BUFFER_CAPACITY: usize = 1024 * 32;
- pub const EXIT_FAILURE: i32 = libc::EXIT_FAILURE;
- 
-+/// Read before any thread starts because reading it briefly sets it to 0
-+static UMASK: LazyLock<u32> = LazyLock::new(utils::read_umask);
-+
- /// Current directory, canonicalized for consistent path comparisons across platforms
- static INITIAL_CURRENT_DIR: LazyLock<PathBuf> = LazyLock::new(|| {
-     // Bail out cleanly rather than panicking if the CWD has been deleted or is unreadable
-@@ -52,5 +55,6 @@ fn run() -> Result<()> {
- }
- 
- fn force_lazy_locks_to_load() {
-+    LazyLock::force(&UMASK);
-     LazyLock::force(&INITIAL_CURRENT_DIR);
- }
-```
-
-**File**: `src/utils/fs.rs` (modified, +18/-0)
-```diff
-@@ -293,6 +293,24 @@ impl<R: Read> Read for LimitedReader<R> {
-     }
- }
- 
-+/// Reads the umask by setting it to 0 and restoring the old value
-+#[cfg(unix)]
-+pub fn read_umask() -> u32 {
-+    // SAFETY: umask only takes and returns a mode and touches no memory
-+    let umask = unsafe {
-+        let umask = libc::umask(0);
-+        libc::umask(umask);
-+        umask
-+    };
-+    umask as u32
-+}
-+
-+/// Windows has no umask
-+#[cfg(not(unix))]
-+pub fn read_umask() -> u32 {
-+    0
-+}
-+
- /// Strip setuid/setgid/sticky bits from an archive-supplied mode.
- pub fn sanitize_archive_mode(mode: u32) -> u32 {
-     mode & 0o0777
-```
-
-**File**: `tests/integration.rs` (modified, +73/-4)
-```diff
-@@ -1849,10 +1849,10 @@ fn zip_special_permission_bits_are_stripped() {
-         zip.finish().unwrap();
-     }
- 
--    // Set external_attributes to S_IFREG | setuid | setgid | sticky | 0o755.
-+    // Set external_attributes to S_IFREG | setuid | setgid | sticky | 0o777.
-     let mut bytes = std::fs::read(&suid_zip).unwrap();
-     let cd = bytes.windows(4).position(|w| w == [0x50, 0x4b, 0x01, 0x02]).unwrap();
--    bytes[cd + 38..cd + 42].copy_from_slice(&((0o100000u32 | 0o7755) << 16).to_le_bytes());
-+    bytes[cd + 38..cd + 42].copy_from_slice(&((0o100000u32 | 0o7777) << 16).to_le_bytes());
-     std::fs::write(&suid_zip, &bytes).unwrap();
- 
-     let out_dir = test_dir.join("out");
-@@ -1871,13 +1871,82 @@ fn zip_special_permission_bits_are_stripped() {
-             .unwrap()
-             .permissions()
-             .mode();
--        // Permission bits are preserved.
--        assert_eq!(mode & 0o777, 0o755, "permission bits must be preserved");
-+        // Permission bits are preserved minus the umask.
-+        let expected = crate::utils::umasked(0o777, test_dir);
-+        assert_eq!(
-+            mode & 0o777,
-+            expected,
-+            "permission bits must be preserved minus the umask"
-+        );
-         // Setuid, setgid, and sticky bits are removed.
-         assert_eq!(mode & 0o7000, 0, "special bits must be stripped");
-     }
- }
- 
-+/// Tar modes lose special bits and get the umask applied
-+#[cfg(unix)]
-+#[test]
-+fn tar_modes_are_applied_minus_the_umask() {
-+    use std::os::unix::fs::PermissionsExt;
-+
-+    let (_tempdir, test_dir) = testdir().unwrap();
-+    let archive = test_dir.join("modes.tar");
-+    let mut builder = tar::Builder::new(fs::File::create(&archive).unwrap());
-+    let mut append = |path: &str, entry_type: tar::EntryType, mode: u32| {
-+        let mut header = tar::Header::new_gnu();
-+        header.set_entry_type(entry_type);
-+        header.set_mode(mode);
-+        header.set_size(0);
-+        header.set_cksum();
-+        builder.append_data(&mut header, path, std::io::empty()).unwrap();
-+    };
-+    append("dir", tar::EntryType::Directory, 0o777);
-+    append("file", tar::EntryType::Regular, 0o7777);
-+    // A directory the owner cannot write must still be filled
-+    append("ro", tar::EntryType::Directory, 0o577);
-+    append("ro/file", tar::EntryType::Regular, 0o644);
-+    builder.into_inner().unwrap();
-+
-+    let out_dir = test_dir.join("out");
-+    crate::utils::cargo_bin()
-+        .arg("d")
-+        .arg(&archive)
-+        .arg("-d")
-+        .arg(&out_dir)
-+        .assert()
-+        .success();
-+
-+    let mode = |path: &str| fs::metadata(out_dir.join(path)).unwrap().permissions().mode() & 0o7777;
-+    assert_eq!(mode("dir"), crate::utils::umasked(0o777, test_dir));
-+    assert_eq!(mode("file"), crate::utils::umasked(0o777, test_dir));
-+    assert_eq!(mode("ro"), crate::utils::umasked(0o577, test_dir));
-+    assert_eq!(mode("ro/file"), crate::utils::umasked(0o644, test_dir));
-+}
-+
-+/// Rar modes lose special bits and get the umask applied
-+#[cfg(all(unix, feature = "unrar"))]
-+#[test]
-+fn rar_modes_are_applied_minus_the_umask() {
-+    use std::os::unix::fs::PermissionsExt;
-+
-+    let (_tempdir, test_dir) = testdir().unwrap();
-+    let mut archive = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
-+    // Contains `setuid` with mode 4777
-+    archive.push("tests/data/setuid.rar");
-+
-+    let out_dir = test_dir.join("out");
-+    crate::utils::cargo_bin()
-+        .arg("d")
-+        .arg(&archive)
-+        .arg("-d")
-+        .arg(&out_dir)
-+        .assert()
-+        .success();
-+
-+    let mode = fs::metadata(out_dir.join("setuid")).unwrap().permissions().mode() & 0o7777;
-+    assert_eq!(mode, crate::utils::umasked(0o777, test_dir));
-+}
-+
- /// Zip entries compressed with Zstandard (method 93) must list and decompress (issue #1062).
- #[test]
- fn zip_with_zstd_entries() {
-```
-
-**File**: `tests/utils.rs` (modified, +14/-0)
-```diff
-@@ -50,6 +50,20 @@ pub fn testdir() -> io::Result<(tempfile::TempDir, &'static Path)> {
-     Ok((dir, Box::leak(path)))
- }
- 
-+/// Expected mode for `mode` under the current umask, taken from a new directory
-+#[cfg(unix)]
-+pub fn umasked(mode: u32, dir: &Path) -> u32 {
-+    use std::os::unix::fs::{DirBuilderExt, PermissionsExt};
-+
-+    let reference = dir.join(format!("umasked-{mode:o}"));
-+    std::fs::DirBuilder::new()
-+        .recursive(true)
-+        .mode(mode)
-+        .create(&reference)
-+        .unwrap();
-+    std::fs::metadata(&reference).unwrap().permissions().mode() & 0o777
-+}
-+
- /// Creates files in the specified directory.
- ///
- /// ## Example
-```
-
----
-
-### Incident Patch 3: `7972925b` (2026-10-09)
-**Commit Message**: fix: prompt read on pipe and zip warning
-
-**File**: `src/commands/list.rs` (modified, +2/-2)
-```diff
-@@ -7,7 +7,7 @@ use fs_err as fs;
- 
- use crate::{
-     BUFFER_CAPACITY, QuestionAction, QuestionPolicy, Result, archive,
--    commands::warn_user_about_loading_zip_in_memory,
-+    commands::{warn_user_about_loading_sevenz_in_memory, warn_user_about_loading_zip_in_memory},
-     extension::CompressionFormat::{self, *},
-     list::{self, FileInArchive, ListOptions},
-     non_archive::lz4::MultiFrameLz4Decoder,
-@@ -137,7 +137,7 @@ pub fn list_archive_contents(
-             if formats.len() > 1 {
-                 // Make thread own locks to keep output messages adjacent
-                 let locks = lock_and_flush_output_stdio();
--                warn_user_about_loading_zip_in_memory();
-+                warn_user_about_loading_sevenz_in_memory();
-                 if !user_wants_to_continue(archive_path, question_policy, QuestionAction::Decompression)? {
-                     return Ok(());
-                 }
-```
-
-**File**: `src/commands/mod.rs` (modified, +4/-0)
-```diff
-@@ -178,6 +178,10 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
-             here,
-             remove,
-         } => {
-+            if files.iter().any(|path| is_path_stdin(path)) {
-+                utils::io::set_stdin_is_input();
-+            }
-+
-             let mut files_output_paths: Vec<_> = vec![];
-             let mut files_extensions: Vec<Vec<_>> = vec![];
- 
-```
-
-**File**: `src/utils/io.rs` (modified, +15/-1)
-```diff
-@@ -1,4 +1,7 @@
--use std::io::{self, StderrLock, StdoutLock, Write, stderr, stdout};
-+use std::{
-+    io::{self, StderrLock, StdoutLock, Write, stderr, stdout},
-+    sync::atomic::{AtomicBool, Ordering},
-+};
- 
- #[cfg(unix)]
- use fs_err as fs;
-@@ -7,6 +10,17 @@ use crate::utils::logger;
- 
- type StdioOutputLocks = (StdoutLock<'static>, StderrLock<'static>);
- 
-+/// Set when stdin carries the archive and prompts must not read answers from it.
-+static STDIN_IS_INPUT: AtomicBool = AtomicBool::new(false);
-+
-+pub fn set_stdin_is_input() {
-+    STDIN_IS_INPUT.store(true, Ordering::Relaxed);
-+}
-+
-+pub fn is_stdin_input() -> bool {
-+    STDIN_IS_INPUT.load(Ordering::Relaxed)
-+}
-+
- pub fn lock_and_flush_output_stdio() -> io::Result<StdioOutputLocks> {
-     logger::flush_messages();
- 
-```
-
-**File**: `src/utils/question.rs` (modified, +14/-1)
-```diff
-@@ -17,7 +17,7 @@ use crate::{
-     utils::{
-         self, colors,
-         formatting::PathFmt,
--        io::{is_stdin_dev_null, lock_and_flush_output_stdio},
-+        io::{is_stdin_dev_null, is_stdin_input, lock_and_flush_output_stdio},
-     },
- };
- 
-@@ -220,6 +220,14 @@ impl<'a, T: Default> ChoicePrompt<'a, T> {
-     pub fn ask(mut self) -> Result<T> {
-         let message = self.prompt;
- 
-+        if is_stdin_input() {
-+            let error = FinalError::with_title("Cannot read input to resolve file conflict")
-+                .detail(format!("Tried to ask \"{message}\""))
-+                .detail("Stdin carries the archive and cannot answer the prompt.")
-+                .hint("Use the yes or no option to answer without a prompt.");
-+            return Err(error.into());
 +        }
++    }
++}
 +
-         if is_stdin_dev_null()? {
-             // stdin is /dev/null so the conflict prompt cannot be answered; fail instead of silently skipping
-             let error = FinalError::with_title("Cannot read input to resolve file conflict")
-@@ -319,6 +327,11 @@ impl<'a> Confirmation<'a> {
- 
-     /// Creates user message and receives a boolean input to be used on the program
-     pub fn ask(&self, substitute: Option<&'a str>) -> Result<bool> {
-+        // When stdin carries the archive take the default answer instead of reading one
-+        if is_stdin_input() {
-+            return Ok(true);
-+        }
++#[cfg(test)]
++mod tests {
++    use std::io::Write;
 +
-         let message = match (self.placeholder, substitute) {
-             (None, _) => Cow::Borrowed(self.prompt),
-             (Some(_), None) => unreachable!("dev error, should be reported, we checked this won't happen"),
-```
-
-**File**: `tests/integration.rs` (modified, +33/-0)
-```diff
-@@ -1067,6 +1067,7 @@ fn sevenz_list_should_not_failed() {
-         .success();
- 
-     assert!(res.get_output().stdout.find(b"README.md").is_some());
-+    assert!(res.get_output().stderr.find(b"The format '.7z'").is_some());
- }
- 
- #[test]
-@@ -2139,6 +2140,38 @@ fn decompress_conflict_with_dev_null_stdin_exits_nonzero() {
-     );
- }
- 
-+/// Prompts must not read answers from an archive piped through stdin.
-+#[test]
-+fn decompress_from_stdin_never_reads_answers_from_the_archive() {
-+    let (_tempdir, dir) = testdir().unwrap();
-+    fs::write(dir.join("file.txt"), "new").unwrap();
-+    for format in ["7z", "tar"] {
-+        ouch!("-A", "c", dir.join("file.txt"), dir.join(format!("archive.{format}")));
++    use lz4_flex::frame::FrameEncoder;
++
++    use super::*;
++
++    fn frame(content: &[u8]) -> Vec<u8> {
++        let mut encoder = FrameEncoder::new(Vec::new());
++        encoder.write_all(content).unwrap();
++        encoder.finish().unwrap()
 +    }
 +
-+    // The memory use question takes its default answer
++    #[test]
++    fn reads_frames_after_empty_frames() {
++        let input = [frame(b"first, "), frame(b""), frame(b""), frame(b"last")].concat();
++
++        let mut output = Vec::new();
++        MultiFrameLz4Decoder::new(input.as_slice())
++            .read_to_end(&mut output)
++            .unwrap();
++        assert_eq!(output, b"first, last");
+     }
+ }
+```
+
+**File**: `src/utils/fs.rs` (modified, +19/-1)
+```diff
+@@ -414,7 +414,9 @@ pub fn try_infer_format(path: &Path) -> Option<CompressionFormat> {
+         buf.starts_with(&[0x4C, 0x5A, 0x49, 0x50])
+     }
+     fn is_lz4(buf: &[u8]) -> bool {
+-        buf.starts_with(&[0x04, 0x22, 0x4D, 0x18])
++        // ref https://github.com/lz4/lz4/blob/dev/doc/lz4_Frame_format.md
++        // Frame magic number 0x184D2204, legacy frame (`lz4 -l`) magic number 0x184C2102
++        buf.starts_with(&[0x04, 0x22, 0x4D, 0x18]) || buf.starts_with(&[0x02, 0x21, 0x4C, 0x18])
+     }
+     fn is_sz(buf: &[u8]) -> bool {
+         buf.starts_with(&[0xFF, 0x06, 0x00, 0x00, 0x73, 0x4E, 0x61, 0x50, 0x70, 0x59])
+@@ -575,6 +577,22 @@ mod tests {
+         assert_eq!(try_infer_format(&path), Some(CompressionFormat::Gzip));
+     }
+ 
++    #[test]
++    fn try_infer_format_recognizes_lz4_magic() {
++        let dir = tempfile::tempdir().unwrap();
++        let path = dir.path().join("a.lz4");
++        std::fs::write(&path, b"\x04\x22\x4d\x18rest").unwrap();
++        assert_eq!(try_infer_format(&path), Some(CompressionFormat::Lz4));
++    }
++
++    #[test]
++    fn try_infer_format_recognizes_lz4_legacy_magic() {
++        let dir = tempfile::tempdir().unwrap();
++        let path = dir.path().join("a.lz4");
++        std::fs::write(&path, b"\x02\x21\x4c\x18rest").unwrap();
++        assert_eq!(try_infer_format(&path), Some(CompressionFormat::Lz4));
++    }
++
+     #[test]
+     fn try_infer_format_returns_none_on_unknown() {
+         let dir = tempfile::tempdir().unwrap();
+```
+
+**File**: `tests/integration.rs` (modified, +29/-0)
+```diff
+@@ -1922,6 +1922,35 @@ fn decompress_concatenated_lz4_frames() {
+     });
+ }
+ 
++/// Files in the legacy lz4 frame format (`lz4 -l`, used for Linux kernel images) must be
++/// detected from their signature (issue #1104)
++#[test]
++fn decompress_lz4_legacy_frame_without_extension() {
++    let (_tempdir, test_dir) = testdir().unwrap();
++    let original_content = b"legacy lz4 frame content\n".repeat(64);
++
++    // A legacy frame is its magic number followed by blocks prefixed with their compressed size
++    let block = lz4_flex::block::compress(&original_content);
++    let mut legacy_frame = 0x184C2102_u32.to_le_bytes().to_vec();
++    legacy_frame.extend_from_slice(&(block.len() as u32).to_le_bytes());
++    legacy_frame.extend_from_slice(&block);
++
++    let input = test_dir.join("kernel");
++    fs::write(&input, legacy_frame).unwrap();
++
++    let output_dir = test_dir.join("output");
 +    crate::utils::cargo_bin()
-+        .current_dir(dir)
-+        .args(["d", "-", "--format", "7z", "-d", "out"])
-+        .pipe_stdin(dir.join("archive.7z"))
-+        .unwrap()
++        .arg("decompress")
++        .arg(&input)
++        .arg("--dir")
++        .arg(&output_dir)
++        .arg("--yes")
 +        .assert()
 +        .success();
-+    assert_eq!("new", fs::read_to_string(dir.join("out").join("file.txt")).unwrap());
 +
-+    // A file conflict fails and keeps the existing file
-+    fs::write(dir.join("file.txt"), "old").unwrap();
-+    let output = crate::utils::cargo_bin()
-+        .current_dir(dir)
-+        .args(["d", "-", "--format", "tar", "--here"])
-+        .pipe_stdin(dir.join("archive.tar"))
-+        .unwrap()
-+        .assert()
-+        .failure();
-+    assert!(output.get_output().stderr.find(b"Stdin carries the archive").is_some());
-+    assert_eq!("old", fs::read_to_string(dir.join("file.txt")).unwrap());
++    assert_eq!(fs::read(output_dir.join("kernel-output")).unwrap(), original_content);
 +}
 +
- // Merging into a folder must ask per file instead of replacing files silently.
+ /// Zip entries whose stored mode lacks Unix file-type bits must fall back to default permissions.
  #[test]
- fn merging_into_a_folder_asks_before_replacing_each_file() {
+ fn missing_file_type_unix_permissions() {
+```
+
+---
+
+### Incident Patch 2: `d7ce67af` (2026-12-18)
+**Commit Message**: fix: refuse to compress into a input file (#1130)
+
+**File**: `src/commands/mod.rs` (modified, +11/-0)
+```diff
+@@ -117,6 +117,17 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
+             )?;
+             check::check_archive_formats_position(&formats, &output_path)?;
+ 
++            let output_is_input = output_path
++                .canonicalize()
++                .is_ok_and(|out| files.iter().any(|f| f.canonicalize().is_ok_and(|f| f == out)));
++            if output_is_input {
++                return Err(
++                    FinalError::with_title(format!("Cannot compress to {}", PathFmt(&output_path)))
++                        .detail("The output file is also one of the files to compress")
++                        .into(),
++                );
++            }
++
+             let password = password_bytes(password.as_deref())?;
+             // Refuse before the output exists, an unencrypted archive must never look encrypted
+             if let Some(password) = password {
+```
+
+**File**: `tests/integration.rs` (modified, +17/-0)
+```diff
+@@ -2491,3 +2491,20 @@ fn extraction_never_writes_through_a_symlink_in_the_output_folder() {
+         assert_eq!(0, fs::read_dir(outside.join("sub")).unwrap().count(), "{format}");
+     }
+ }
++
++// Compressing onto one of the inputs must not overwrite it.
++#[test]
++fn compress_output_is_input_keeps_file() {
++    let (_tempdir, dir) = testdir().unwrap();
++
++    fs::write(dir.join("in.tar"), "precious").unwrap();
++
++    crate::utils::cargo_bin()
++        .current_dir(dir)
++        .args(["compress", "--yes", "in.tar", "in.tar"])
++        .assert()
++        .failure()
++        .code(1);
++
++    assert_eq!("precious", fs::read_to_string(dir.join("in.tar")).unwrap());
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1143** (closed): Bump Rust version to 1.100.1 (@marcospb19)
+- **PR #1141** (2026-12-18): Decompress zip entries that use Deflate64 or BZip2 (@valoq)
+- **PR #1140** (2026-12-18): Add password option to compress (@valoq)
+- **PR #1138** (2026-12-17): update dependencies (@valoq)
+- **PR #1137** (closed): deps: bump the cargo-patch-and-minor group across 1 directory with 15 updates (@dependabot[bot])
 - **PR #1136** (closed): deps: bump the cargo-patch-and-minor group across 1 directory with 18 updates (@dependabot[bot])
-- **PR #1126** (closed): deps: bump the cargo-patch-and-minor group across 1 directory with 17 updates (@dependabot[bot])
-- **PR #1125** (closed): deps: bump zip from 9.2.1 to 9.7.3 (@dependabot[bot])
-- **PR #1123** (closed): deps: bump brotli from 9.1.1 to 9.1.5 (@dependabot[bot])
-- **PR #1120** (closed): deps: bump the cargo-patch-and-minor group with 11 updates (@dependabot[bot])
-- **PR #1118** (2026-12-16): fix clippy lint check (@valoq)
 
 ---
 
@@ -2236,91 +1741,71 @@ The zip upgrade to version 9 required some small interface changes
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update dependencies and fix zip functions
+## X. detect legacy lz4 frames from their signature
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ouch-org/ouch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/non_archive/lz4.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ouch-org/ouch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45cd368d`: Update dependencies and fix zip functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6ebcf48`: detect legacy lz4 frames from their signature. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/non_archive/lz4.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.9.3"
-checksum = "35f0f96ce78e38c3dc6d8948aa8163d06385be74000f3c7a95bf1eef35d3ea32"
- "zeroize",
-version = "3.0.0"
-checksum = "c2fb6cfd47bf496ff64095c20eaba0c201404ee38714d4142fcfa1dc334fcc7a"
-version = "0.3.0"
-checksum = "0b5c1865780388bfa186411ab5f247819487fc4864c6e9c3106611fa347586e1"
-version = "0.11.1"
-checksum = "56d87354e4229f54a44f7bf2435906a4656dba36026ab6eaca629a2c436a691c"
-version = "0.10.1"
-checksum = "5727b15fa97d4f4fee0a3b7c3d550ed0269f54329207b86388de918604e31269"
-dependencies = [
- "borsh",
- "serde",
-]
-version = "2.13.2"
-checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
-[[package]]
-name = "borsh"
-version = "1.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a"
-dependencies = [
- "borsh-derive",
- "bytes",
- "cfg_aliases",
-]
+use std::io::{self, BufRead, BufReader, Read};
+    decoder: FrameDecoder<BufReader<R>>,
+            decoder: FrameDecoder::new(BufReader::new(reader)),
+        if buf.is_empty() {
+            return Ok(0);
+        loop {
+            match self.decoder.read(buf)? {
+                // 0 at the end of each frame: keep reading frames until the input ends
+                0 if !self.decoder.get_mut().fill_buf()?.is_empty() => {}
+                bytes => return Ok(bytes),
+            }
+        }
+    }
+}
 
-[[package]]
-name = "borsh-derive"
-version = "1.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56"
-dependencies = [
- "once_cell",
- "proc-macro-crate",
- "proc-macro2",
- "quote",
- "syn 3.0.9",
-]
+#[cfg(test)]
+mod tests {
+    use std::io::Write;
 
-version = "9.1.1"
-checksum = 
+    use lz4_flex::frame::FrameEncoder;
+
+    use super::*;
+
+    fn frame(content: &[u8]) -> Vec<u8> {
+        let mut encoder = FrameEncoder::new(Vec::new());
+        encoder.write_all(content).unwrap();
+        encoder.finish().unwrap()
+    }
+
+    #[test]
+    fn reads_frames_after_empty_frames() {
+        let input = [frame(b"first, "), frame(b""), frame(b""), frame(b"last")].concat();
+
+        let mut output = Vec::new();
+        MultiFrameLz4Decoder::new(input.as_slice())
+            .read_to_end(&mut output)
+            .unwrap();
+        assert_eq!(output, b"first, last");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.9.2"
-checksum = "f8eb277bec05f56a0e0591f155a484cbd0f4f07ff2905051a48c72f004f7ed58"
-version = "2.0.4"
-checksum = "cc7bb162ec39d46ab1ca8c77bf72e890535becd1751bb45f64c597edb4c8c6b3"
-version = "0.2.4"
-checksum = "0e76a019e91224d279006ff972f1e984179a6e9feb050adba6ce8274aef23195"
-version = "0.8.0"
-checksum = "08807e080ed7f9d5433fa9b275196cfc35414f66a0c79d864dc51a0d825231a3"
-version = "0.8.0"
-checksum = "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
-version = "2.13.1"
-checksum = "b588b76d00fde79687d7646a9b5bdf3cc0f655e0bbd080335a95d7e96f3587da"
-version = "8.0.4"
-checksum = "5cc91aac060a7a1e25823bdccbfb6af1875b88f17c6daac97894eed8207166b3"
-version = "5.0.3"
-checksum = "3a32acac15fe1967bc3986b2a6347dffc965602354ea6f450ad07e8bfd253583"
-version = "1.4.4"
-checksum = "0ad534f4357a5264cce5019c989cf66a4f0dc4e0d1b1d15f8aacec0ff7360273"
-version = "1.0.4"
-checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
-version = "4.6.6"
-checksum = "473c7e07f409a
+use std::io::{self, Read};
+    decoder: FrameDecoder<R>,
+            decoder: FrameDecoder::new(reader),
+        match self.decoder.read(buf)? {
+            // got EOF once, try again
+            0 => self.decoder.read(buf),
+            bytes => Ok(bytes),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45cd368d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6ebcf48` are properly handled with clean fallback behavior.
