@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T18:52:00.640Z",
+  "last_updated": "2026-12-19T19:07:06.203Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38469,
+  "total_items": 38473,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223044,8 +223044,8 @@
       "slug": "crate-crate",
       "platform": "github",
       "source_url": "https://github.com/crate/crate",
-      "source_version": "970ce8f3",
-      "content_hash": "2cd52cecad4425ece6f568d952407a281ed82ba74826fcce788f01cb1d74d5cd",
+      "source_version": "02a7eea3",
+      "content_hash": "5477988faa25fb98976a1b497d0d8f50dbd279e9f10c8f2557b7c954a999db90",
       "dossier_path": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "promoted_rules": [
@@ -223163,6 +223163,11 @@
           "number": 14788,
           "title": "Generated column, referencing a sub-column with DEFAULT, must use provided NULL",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15026,
+          "title": "Change null_or_empty behavior to fix mismatch in behavior when used in SELECT vs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223170,7 +223175,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T11:04:52.390Z",
+      "verified_at": "2026-12-19T19:06:52.017Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223212,10 +223217,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-architecture-intelligence-crate-crate-core-invariants.md",
       "title": "Architecture Intelligence: crate/crate Core Invariants",
       "repository": "crate/crate",
-      "source_version": "e2708e88",
-      "content_hash": "b710eeb8e2a0ef12e283f2e8132edcafa902afaca3a15904b69e3924e5485b66",
+      "source_version": "02a7eea3",
+      "content_hash": "501b64a8d0578b93de6329dab673af312e5d8a980741dc83eafb96141585d666",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T04:33:33.040Z"
+      "persisted_at": "2026-12-19T19:06:53.705Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crate-crate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crate-crate",
@@ -223224,10 +223229,10 @@
       "relative_path": "08_VERIFICATION/crate-crate-verification-protocol-empirical-defect-shield-for-crate-crate.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate/crate",
       "repository": "crate/crate",
-      "source_version": "970ce8f3",
-      "content_hash": "f3a7b68180911690753d881e63cbbfc56e82fdc87e5087b7c30f34f83392f3ef",
+      "source_version": "02a7eea3",
+      "content_hash": "a0c4a0e1456cf2776397a8ba511fd60ec3a451f7c3f0ac8ba91cfad4254ff685",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T11:04:53.862Z"
+      "persisted_at": "2026-12-19T19:06:54.258Z"
     },
     "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action": {
       "item_id": "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action",
@@ -238891,10 +238896,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "ad3831f0",
-      "content_hash": "d457d8bd4f501fcbac07e12cfaa5c2d55aeb39cce4856229063e07a3225dc918",
+      "source_version": "2dc8d706",
+      "content_hash": "c24117fe6c47bffd16ddb5129af96b3009f73ea0d9705a2b08d0544fdd6d37a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T17:12:11.554Z"
+      "persisted_at": "2026-12-19T19:06:56.751Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240386,7 +240391,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "133b646e13ad50344ba8ebcaf9bfecb5fae6a15e0e3db998ee21dbe2722ce357",
+      "content_hash": "00f97ff1740484593e1c3e20c9287a7ee409fba1ae7980ced99770b9136eaba7",
       "dossier_path": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "promoted_rules": [],
@@ -240395,7 +240400,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T03:00:34.783Z",
+      "verified_at": "2026-12-19T19:06:36.635Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240412,9 +240417,9 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "repository": "argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "c4526dde9d47f4a207124f5ede802b9fc478d8b5e20b2db8f9c7c7b26366baae",
+      "content_hash": "f6dceb25b44655d3ab26225eb3c099bcfee24652f50bb320919d42ee50bc8d6b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T03:00:35.419Z"
+      "persisted_at": "2026-12-19T19:06:37.812Z"
     },
     "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug": {
       "item_id": "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug",
@@ -240460,9 +240465,9 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cb1e86f20d5aa7ae50bbdfd4830128df16f6e1cf58db6345c7e56ba9e9fd6b0",
+      "content_hash": "88d0f5f30afd184ef99408f194bd8379a2bfe130a48167e97f92b238f32e9765",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T03:00:57.126Z"
+      "persisted_at": "2026-12-19T19:07:00.709Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -241055,10 +241060,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "ad3831f0",
-      "content_hash": "989592997fa077277a4a4fcf72f619d29045899a42c40f7d780fbc9abf5a039a",
+      "source_version": "2dc8d706",
+      "content_hash": "bcd7241f3fc43f33981ed3232e114fd3e7afee04ae361dce5e4e9ba869c4ff74",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T17:12:11.189Z"
+      "persisted_at": "2026-12-19T19:06:55.806Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -312778,9 +312783,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crate-crate-learnings",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "02f663b25069ced94e84974bdbeab496d6380d71b644a08774c4981b1c50d973",
+      "content_hash": "91fe5467ad966fb09fdc111aafc2dd0a2b372d93e9e5c6ed1ddfd16d399651d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T11:09:38.754Z"
+      "persisted_at": "2026-12-19T19:07:06.203Z"
     },
     "rule-9245": {
       "learning_id": "rule-9245",
@@ -321228,9 +321233,9 @@
       "title": "Architecture Intelligence: crate-crate-learnings Core Invariants",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfd692e2243c8a0fc50f141f2047e8aec9694b1bb0a793965520bebedf67a630",
+      "content_hash": "3f45c0625e69f3f782fc465e4e47734a1b93cb3461d9b9163eee9bc01845a5fc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:03:14.388Z"
+      "persisted_at": "2026-12-19T19:07:05.742Z"
     },
     "rule-9429": {
       "learning_id": "rule-9429",
@@ -341444,10 +341449,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/nucleoidai-nucleoid-agent-contract-nucleoidai-nucleoid-autonomous-specialist-per.md",
       "title": "Agent Contract: NucleoidAI/Nucleoid Autonomous Specialist Persona",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "14b20729",
-      "content_hash": "07fe936dd08d5ebf648f134a3b1fdef9d53819a941bc66bb4ea4db3645860b58",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-17T01:22:33.119Z"
+      "source_version": "2dc8d706",
+      "content_hash": "8c18b02744be29531899e3fed3fa2c3c1048b168c12d7291df4d208bd01f6766",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T19:06:56.353Z"
     },
     "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona",
@@ -381263,9 +381268,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for geoportapp-geoport-learnings",
       "repository": "geoportapp-geoport-learnings",
       "source_version": "HEAD",
-      "content_hash": "a97ca3aa1b2b28fb89e3db909b217fd0225193e8c68f768708f7c4e266b2c98b",
+      "content_hash": "8019faeecf8f3885cab0cb517e03fe46a2fbc58850b5a108b317dc3a6e57d365",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:26:23.915Z"
+      "persisted_at": "2026-12-19T19:07:03.087Z"
     },
     "rule-10828": {
       "learning_id": "rule-10828",
@@ -396717,11 +396722,16 @@
       "slug": "geoportapp-geoport",
       "platform": "github",
       "source_url": "https://github.com/GeoPortApp/GeoPort",
-      "source_version": "7b5a1691",
-      "content_hash": "5dd711a4f9e069020b251e8bcca9b4697857c77fbdc1d25c790298a491a8e2cd",
+      "source_version": "7c711512",
+      "content_hash": "4323a8ea0e4be3c0cbf10d6f924f88f501aa1f165696bb530fe765bcfbdebc28",
       "dossier_path": "07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "Implement emergency security notification for GeoPort",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 11245,
           "title": "update Desktop broadcast message [gp-ops]",
@@ -396743,7 +396753,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T07:26:03.409Z",
+      "verified_at": "2026-12-19T19:06:43.390Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -396785,10 +396795,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-technical-construction-intelligence-geoportapp-geoport-deskto.md",
       "title": "Technical Construction Intelligence: GeoPortApp/geoport-desktop Core Invariants",
       "repository": "GeoPortApp/geoport-desktop",
-      "source_version": "df945681",
-      "content_hash": "732ab8968b20f95e0b9f248c2a66834e3efd2e4e32b6e92d3338c1eff4a3c4ce",
+      "source_version": "7c711512",
+      "content_hash": "8dfa0b8ec101059fad787725ecf1eaccf66b6ee5f93a319f807cd70e4af33272",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T15:21:01.639Z"
+      "persisted_at": "2026-12-19T19:06:45.156Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-geoportapp-geoport-desktop": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-geoportapp-geoport-desktop",
@@ -396797,10 +396807,10 @@
       "relative_path": "08_VERIFICATION/geoportapp-geoport-verification-protocol-empirical-defect-shield-for-geoportapp-.md",
       "title": "Verification Protocol: Empirical Defect Shield for GeoPortApp/geoport-desktop",
       "repository": "GeoPortApp/geoport-desktop",
-      "source_version": "7b5a1691",
-      "content_hash": "4de08bc67fdbaff8fcfe8149bbcf4f3e1c6906407295236bd41c336982b17223",
+      "source_version": "7c711512",
+      "content_hash": "6e3ddd16aa8d218284b73e3b70770786fe723fdbb585e99c73dcb6eb2887ad0d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:26:05.094Z"
+      "persisted_at": "2026-12-19T19:06:45.658Z"
     },
     "candidate_directive-broadcast-update-desktop-broadcast-message-gp-ops": {
       "item_id": "candidate_directive-broadcast-update-desktop-broadcast-message-gp-ops",
@@ -396822,9 +396832,9 @@
       "title": "Technical Construction Intelligence: geoportapp-geoport-learnings Core Invariants",
       "repository": "geoportapp-geoport-learnings",
       "source_version": "HEAD",
-      "content_hash": "9beee331420ace418f6fa847e5d038129cd328d3edc59f9778665e23a51c7af5",
+      "content_hash": "451ec4fc410cfba6e4927e5e3a427c2b9cb9276fc63235c504bc4b0a14ff8dec",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T15:21:11.768Z"
+      "persisted_at": "2026-12-19T19:07:02.628Z"
     },
     "rule-11246": {
       "learning_id": "rule-11246",
@@ -540002,6 +540012,56 @@
       "content_hash": "c9e2af3f82e7337b04e869e08a76282d125e42f586a47c82618b01ab604d15c2",
       "domain_letter": "K",
       "persisted_at": "2026-12-19T18:52:00.022Z"
+    },
+    "candidate_directive-implement-emergency-security-notification-for-geoport": {
+      "item_id": "candidate_directive-implement-emergency-security-notification-for-geoport",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GQ3X-implement-emergency-security-notification-for-geoport.md",
+      "title": "Implement emergency security notification for GeoPort",
+      "repository": "geoportapp-geoport-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c1e3d889c1d5842fed25ca55bcfafca52f997707336c419dcbae5bd251abaa1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T19:07:02.062Z"
+    },
+    "rule-15026": {
+      "learning_id": "rule-15026",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15026,
+      "title": "Change null_or_empty behavior to fix mismatch in behavior when used in SELECT vs",
+      "source_url": "https://github.com/crate/crate",
+      "source_version": "02a7eea3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T19:06:52.017Z"
+    },
+    "candidate_directive-change-null_or_empty-behavior-to-fix-mismatch-in-behavior-when-used-in-select-vs": {
+      "item_id": "candidate_directive-change-null_or_empty-behavior-to-fix-mismatch-in-behavior-when-used-in-select-vs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GSK4-change-null_or_empty-behavior-to-fix-mismatch-in-behavior-when-used-in-select-vs.md",
+      "title": "Change null_or_empty behavior to fix mismatch in behavior when used in SELECT vs",
+      "repository": "crate-crate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2263cf9473dd7a67cd74a6f31c72630a787edd6f03654cad1f424732a5e70fde",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T19:07:05.243Z"
+    },
+    "candidate_directive-correct-nuc-239-s-evaluation-record": {
+      "item_id": "candidate_directive-correct-nuc-239-s-evaluation-record",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GKW3-correct-nuc-239-s-evaluation-record.md",
+      "title": "Correct NUC 239's evaluation record",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "2dc8d706",
+      "content_hash": "5dcbe5caac1c261e8b6d2f936a235400ca9f6e8abc15a1eea6e80764044fc0b6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T19:06:55.301Z"
     }
   },
   "ai-builder-brain": {

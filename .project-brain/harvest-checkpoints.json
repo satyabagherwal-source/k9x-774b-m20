@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T18:51:48.568Z",
+  "last_updated": "2026-12-19T19:06:54.739Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1595,14 +1595,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-argmaxinc-whisperkit-coreml",
-      "content_hash": "133b646e13ad50344ba8ebcaf9bfecb5fae6a15e0e3db998ee21dbe2722ce357",
-      "verified_at": "2026-12-14T03:00:35.101Z",
+      "content_hash": "00f97ff1740484593e1c3e20c9287a7ee409fba1ae7980ced99770b9136eaba7",
+      "verified_at": "2026-12-19T19:06:37.227Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T03:00:35.101Z"
+      "last_updated": "2026-12-19T19:06:37.227Z"
     },
     "Qwen/Qwen3-8B": {
       "repository": "Qwen/Qwen3-8B",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "2cd52cecad4425ece6f568d952407a281ed82ba74826fcce788f01cb1d74d5cd",
-      "verified_at": "2026-12-18T11:04:52.889Z",
+      "content_hash": "5477988faa25fb98976a1b497d0d8f50dbd279e9f10c8f2557b7c954a999db90",
+      "verified_at": "2026-12-19T19:06:52.616Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T11:04:52.889Z"
+      "last_updated": "2026-12-19T19:06:52.616Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "820d73aa7ec4b8f4155cd569f3f359df81105e52be02508f9c6e660b24ca7b94",
-      "verified_at": "2026-12-19T17:12:10.608Z",
+      "content_hash": "470b618a80178422909e83c8f7b63f4eab8087915c6d9d1e5262c863cbd2683e",
+      "verified_at": "2026-12-19T19:06:54.738Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T17:12:10.608Z"
+      "last_updated": "2026-12-19T19:06:54.738Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -20661,14 +20661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-geoportapp-geoport-desktop",
-      "content_hash": "5dd711a4f9e069020b251e8bcca9b4697857c77fbdc1d25c790298a491a8e2cd",
-      "verified_at": "2026-12-16T07:26:03.897Z",
+      "content_hash": "4323a8ea0e4be3c0cbf10d6f924f88f501aa1f165696bb530fe765bcfbdebc28",
+      "verified_at": "2026-12-19T19:06:44.102Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:26:03.897Z"
+      "last_updated": "2026-12-19T19:06:44.102Z"
     },
     "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF": {
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",

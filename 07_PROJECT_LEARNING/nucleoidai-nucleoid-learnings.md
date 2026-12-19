@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `ad3831f0`  
+> **Source Version**: `2dc8d706`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T17:12:09.145Z  
+> **Timestamp**: 2026-12-19T19:06:52.189Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T17:12:09.139Z  
+> **Harvest Timestamp**: 2026-12-19T19:06:52.180Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -462,728 +462,444 @@ export class Registry<Product, Context = void> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ad3831f0` (2026-12-19)
-**Commit Message**: Draft NUC 240 Member Compound Assignment
+### Incident Patch 1: `2dc8d706` (2026-12-19)
+**Commit Message**: Correct NUC 239's evaluation record
 
-Category: Syntax enhancement, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 19-Dec-2026. No stale Draft was found
-first: NUC 239, the only allocated Draft, was allocated today by
-another session.
-- No NUC proposes it. NUC 13, 26 and 64 give compound spellings to
-  arithmetic, logical and exponent updates only, and no NUC, test or
-  document case uses .= as an operator.
-- At the accepted revision, name .= trim() fails with "SyntaxError:
-  Expected a property but found '='", and no accepted test pins that
-  diagnostic for a .= input. Numbers take no trailing dot, so 1.=2 is
-  an error too, and a regular expression such as /a.=b/ keeps its text.
-- Set aside: chained comparisons a < b < c, which have an accepted
-  left-associative reading, and an expression form of try that yields
-  the caught error, a new runtime form rather than a spelling.
+The caller's check of its own outcome metadata, after the push of
+b0879ccd, found three statements in docs/nuc-0239.md's Evaluation
+section that did not match the session's records. The outcome stays
+Accepted, and nothing else changes.
 
-Requested change: the compound assignment .=, whose right side is a
-member of its target. TARGET .= MEMBER stands for
-TARGET = TARGET.MEMBER, where MEMBER is a property or method name with
-any further cal
+- Rulings: the list now holds the caller's five rulings during the
+  preparation, as the evaluator brief numbers them. It no longer lists
+  the "of the kinds that Limitations lists" wording of the near misses,
+  which the proposer itself corrected in its last phase.
+- Recheck: it ran with the Accepted status and index rows in place, and
+  the notes on the recheck were written after it ran. The bullet on the
+  user's later arc3/ commits now says so, instead of saying that every
+  committed path equals the rechecked tree. No test reads this document.
+- Semantic versioning: calls that raised TypeError now run as their
+  accepted spellings do, which is not always a query result: a call
+  such as xs.mean(0) raises the accepted spelling's TypeError.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+Every other statement was rechecked against the freeze files, the
+evaluator's report and independent outcome, the evaluator brief and the
+caller's notes; every raw blob pi
+
+**File**: `docs/nuc-0239.md` (modified, +14/-14)
 ```diff
-@@ -89,6 +89,7 @@ Created: 31-Jul-2026
- | [222](nuc-0222.md) | Conditional List Items and Object Entries | Accepted |
- | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
- | [230](nuc-0230.md) | Comma-Separated Assignment Values | Accepted |
-+| [240](nuc-0240.md) | Member Compound Assignment | Draft |
- 
- ### Runtime features
- 
-@@ -533,6 +534,7 @@ Created: 31-Jul-2026
- | [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Accepted |
- | [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Accepted |
- | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Draft |
-+| [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Draft |
+@@ -902,18 +902,16 @@ ops.team = "qa"
+     19-Dec-2026 and completed it with a fresh baseline, candidate,
+     proposer, Rust improvement pass and evaluator. Runtime applicability
+     does not apply to this category.
+-  - During the preparation the caller ruled on the proposer's open
+-    decisions:
++  - The caller's rulings during the preparation, which the evaluator
++    checked like any other claim, were:
+     - the three names as arms of `original_query`, with no
+       argument-count guard;
+     - the count-only pins, among them the placement offsets counted from
+       a document's end and `python_true_false`'s whole-corpus tuple;
+     - NUC 80's `def mean()` case as the audit's negative control;
+     - the errors that change, all of them errors at the accepted
+       revision;
+-    - the completion list as it is;
+-    - the near misses described as those "of the kinds that
+-      [Limitations](#limitations) lists".
++    - the completion list as it is.
+ - **What was evaluated:** the frozen proposal, raw blob
+   `9c1d756801fd1ea7e07b4a7795a301e048dbc62c` before this outcome metadata,
+   against the accepted revision `8207bb8c834bf1ece8053a0304079b7cd6674e70`,
+@@ -956,11 +954,8 @@ ops.team = "qa"
+     document and two index rows, so every count pin keeps this
+     candidate's value. A baseline recorded at `ad3831f0` holds the same
+     1,727 cases as the accepted revision's.
+-  - Before the outcome commit, `main` gained the user's `f8d23aef` and
+-    `0c9b41db`, which change only `arc3/`. The commit sits on them, and
+-    every path of the crate and its documents is the same as in the
+-    rechecked tree.
+-  - **Recheck on the merged tree,** with this outcome metadata:
++  - **Recheck on the merged tree** at `ad3831f0`, with the Accepted status
++    and index rows in place:
+     - `cargo fmt --check`, `cargo build --all-targets`, both
+       warning-denied Clippy forms on rustc 1.97.1 and 1.100.1,
+       warning-denied rustdoc and `git diff --check` exit 0, and
+@@ -977,6 +972,11 @@ ops.team = "qa"
+     - A release build of the merged tree gives the frozen binary's results
+       on the caller's 436 programs in eight modes, and the shard's twelve
+       records pass on it.
++  - Before the outcome commit, `main` gained the user's `f8d23aef` and
++    `0c9b41db`, which change only `arc3/`, and the outcome commit sits on
++    them. Its files are the ones rechecked, apart from this document's
++    notes on the recheck, which were written after the run. No test reads
++    this document.
+ - **Hard criteria:**
+   1. **No compile errors: passed.** `cargo fmt --check`,
+      `cargo build --all-targets`, both warning-denied Clippy forms
+@@ -1070,10 +1070,10 @@ ops.team = "qa"
+   outcome stay in the session workspace, raw blobs
+   `b9b2b7abb6a6bce08cb1c7398257379acc14111d` and
+   `e5bae967d507948a3989e032afa5b170ec85c87c`.
+-- **Semantic versioning:** no public Rust item changes. Programs that
+-  raised `TypeError` at the accepted revision now return query results.
+-  This goes to the human semantic-versioning review; no version number
+-  was changed.
++- **Semantic versioning:** no public Rust item changes. Calls that raised
++  `TypeError` at the accepted revision now run as their accepted spellings
++  do, so programs that failed can now succeed. This goes to the human
++  semantic-versioning review; no version number was changed.
  
  ## Copyright
  
-```
-
-**File**: `docs/nuc-0240.md` (added, +81/-0)
-```diff
-@@ -0,0 +1,81 @@
-+# NUC 240 -- Member Compound Assignment
-+
-+```
-+NUC: 240
-+Title: Member Compound Assignment
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Syntax enhancement
-+Created: 19-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add `.=`, a compound assignment whose right side is a member of its
-+  target: `TARGET .= MEMBER` stands for `TARGET = TARGET.MEMBER`.
-+  - `name .= trim()` is `name = name.trim()`, and
-+    `items .= filter(x -> x > 0)` is `items = items.filter(x -> x > 0)`.
-+  - The member is what may follow `TARGET.` in a member chain: a property
-+    or method name, then any further calls, member accesses and
-+    subscripts. `text .= trim().toUpperCase()` is
-+    `text = text.trim().toUpperCase()`, and `node .= next` is
-+    `node = node.next`.
-+- The targets are those of the compound assignments of
-+  [NUC 13](nuc-0013.md): a name or a dotted property path. The written
-+  form builds the expanded assignment, so its dependencies, rollback,
-+  return value, `why`, graph keys and rendering are those of the
-+  expanded form.
-+- `.=` is one new token. Only programs that were syntax errors at the
-+  accepted revision change: there, `name .= trim()` raises
-+  `SyntaxError: Expected a property but found '='`. The ranges of
-+  [NUC 148](nuc-0148.md), such as `0..=3`, rest and spread `...`, and
-+  every other accepted input keep their tokens and meaning.
-+- `name .= trim()` takes two lexer tokens fewer than
-+  `name = name.trim()`, and each further segment of a dotted target saves
-+  two more: `order.note .= trim()` takes four fewer than
-+  `order.note = order.note.trim()`.
-+
-+## Motivation
-+
-+- Deriving a new value from an old one through its own members repeats
-+  the target: `name = name.trim()`, `items = items.filter(x -> x > 0)`,
-+  `text = text.replace("-", " ")` and `node = node.next`. Arithmetic,
-+  logical and exponent updates already have compound spellings,
-+  [NUC 13](nuc-0013.md)'s `+=`, [NUC 26](nuc-0026.md)'s `&&=` and
-+  [NUC 64](nuc-0064.md)'s `**=`, but member access, the usual way to
-+  transform strings and lists, has none.
-+- The repetition grows with the target's path: `order.note` is written
-+  twice in `order.note = order.note.trim()`. Every repeated token costs a
-+  program written by an LLM, and a long repeated path invites a mismatch
-+  such as `order.note = order.notes.trim()`.
-+- Raku spells the same operation `.=`, its mutating method call:
-+  `$name .= trim` assigns `$name.trim` back to `$name`, and
-+  `@list .= sort` replaces the list with its sorted copy.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
 ```
 
 ---
 
-### Incident Patch 2: `1ecc8193` (2026-12-19)
-**Commit Message**: NUC 238 State Output After Runs
+### Incident Patch 2: `b0879ccd` (2026-12-19)
+**Commit Message**: NUC 239 NumPy and pandas Method Aliases
 
 Accepted under the automatic acceptance rule, in a continuous
 /nuc-proposal cycle: every hard criterion passes, every policy check
 passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Runtime features, drawn
-uniformly; runtime applicability new_feature.
+The token comparison is skipped entirely for Language compatibility,
+which is not a failed policy check. Neither ARC- nor user-requested.
+Category: Language compatibility, drawn uniformly (p = 1/5).
 
-The change: the command-line option --state prints the state that a
-program leaves when it has run.
-- Every top-level variable and named instance with its current value,
-  in the order the program declared them, then each declared class with
-  its instances in the order of their creation. Each value is written as
-  --json writes it, so lists, objects and instances show their contents.
-- Text by default, after the result and any --graph output; with
-  --json, one line of JSON. A value that cannot be written, such as a
-  circular one, shows its error in place of the value.
-- It applies to every run of a program (files, --stdin, -e texts) and
-  prints with -i before the session starts; a failing run prints no
-  listing, and --state without a program is a usage error, as --check
-  without a file is.
-- src/listing.rs (new, binary) writes both f
+The change: the NumPy and pandas method names mean, prod and unique are
+aliases of the accepted queries average (NUC 80), product (NUC 114) and
+distinct (NUC 71) on lists and class populations.
+- Three arms of the crate-private original_query in
+  src/lang/ast/array/query.rs (3 lines added, 2 removed), with no
+  argument guard, so each alias reaches its accepted query with the same
+  arguments, values, errors and reactive updates.
+- Only calls that raised TypeError("<receiver>.<name> is not a
+  function") at the accepted revision change. Objects, instances, null,
+  strings, numbers, bindings named like the aliases, reads without a
+  call and every other method name keep their readings. On a class name
+  the population query wins, as it does for th
 
-**File**: `README.md` (modified, +1/-0)
+**File**: `FEATURES.md` (modified, +28/-0)
 ```diff
-@@ -312,6 +312,7 @@ Two parts of this repository work on that connection:
- | `-i` | Runs the program, then opens the [interactive session](docs/README.md#interactive-sessions-after-runs) on the state it left |
- | `--json` | Prints the result as JSON |
- | `--graph` | Prints the logic graph after the result |
-+| `--state` | Prints every [variable and instance](docs/README.md#state-output-after-runs) that the program leaves, after the result |
- | `--check` | [Parses](docs/README.md#command-line-syntax-check) the program without running it |
- | `--max-steps N` | [Ends and undoes](docs/README.md#execution-step-limits-rust-library-and-command-line) a run that needs more than `N` steps |
- | `--now TIME` | [Fixes the clock](docs/README.md#fixed-runtime-clock-rust-library-and-command-line) that programs read |
+@@ -3034,6 +3034,34 @@ assert([file.draft, file.table], [false, false])
+   JavaScript and Python spellings remain available.
+ - See the [root contract](nucleoid.spec.md#rust-string-boundary-method-aliases).
+ 
++## NumPy and pandas method aliases
++
++**NumPy and pandas names keep a network's typical uptime, joint uptime and sites live**
++
++```nuc
++class Link(site, up):
++    this.site = site
++    this.up = up
++Link("east", 0.5)
++Link("west", 0.75)
++typical = Link.mean(link -> link.up)
++joint = Link.prod(link -> link.up)
++sites = Link.unique(link -> link.site)
++assert([typical, joint, sites], [0.625, 0.375, ["east", "west"]])
++Link("east", 0.5)
++[typical, joint, sites]
++# return: [0.5833333333333334,0.1875,["east","west"]]
++```
++
++- [NUC 239](docs/nuc-0239.md) adds the method names of NumPy and pandas to
++  lists and class instance lists, as names of the accepted queries: `mean`
++  is `average`, `prod` is `product` and `unique` is `distinct`.
++- `typical`, `joint` and `sites` are declarations, so the new link joins
++  all three: `mean` averages the uptimes, `prod` multiplies them into the
++  joint uptime of independent links, and `unique` lists each site once, in
++  the order of first appearance, as pandas' `unique` does. See the
++  [root contract](nucleoid.spec.md#numpy-and-pandas-method-aliases).
++
+ ## Unknown constructor arguments as properties
+ 
+ **Unknown constructor arguments become live properties**
 ```
 
-**File**: `docs/README.md` (modified, +45/-0)
+**File**: `dataset/nucleoid.synth.239.jsonl` (added, +12/-0)
 ```diff
-@@ -9547,3 +9547,48 @@ This document is licensed under the Apache License, Version 2.0. See
-   line printed. `--help` lists the option under `Diagnostics:`.
-   The [normative contract](../nucleoid.spec.md#json-diagnostics) gives the
-   members, the kinds and an example of each.
+@@ -0,0 +1,12 @@
++{"id":"synth-239-0001","description":"mean without an argument averages the numbers of a list, as average does","code":"[2, 3, 2].mean()","return":"2.3333333333333335"}
++{"id":"synth-239-0002","description":"prod without an argument multiplies the numbers of a list, and an empty list gives 1, as product does","code":"[[2, 3, 2].prod(), [].prod()]","return":"[12,1]"}
++{"id":"synth-239-0003","description":"unique without an argument keeps the first of each repeated item in order of appearance, as distinct does","code":"[\"b\", \"a\", \"b\", \"c\", \"a\"].unique()","return":"[\"b\",\"a\",\"c\"]"}
++{"id":"synth-239-0004","description":"mean with a selector averages what the selector returns for each item, as average does","code":"orders = [{total: 12}, {total: 30}, {total: 18}]\norders.mean(o -> o.total)","return":"20"}
++{"id":"synth-239-0005","description":"prod with a selector multiplies what the selector returns for each item, as product does","code":"parts = [{qty: 2}, {qty: 3}, {qty: 4}]\nparts.prod(p -> p.qty)","return":"24"}
++{"id":"synth-239-0006","description":"unique with a selector gives the distinct values the selector returns, as distinct does","code":"people = [{city: \"Oslo\"}, {city: \"Rome\"}, {city: \"Oslo\"}]\npeople.unique(p -> p.city)","return":"[\"Oslo\",\"Rome\"]"}
++{"id":"synth-239-0007","description":"A declaration that calls mean stays live as its list grows","code":"temps = [20, 22]\naverage_temp = temps.mean()\ntemps.push(24)\naverage_temp","return":"22"}
++{"id":"synth-239-0008","description":"A class name takes mean over its instances, and a declaration follows a new instance","code":"class Sensor\nSensor(temp=20)\nSensor(temp=24)\nwarm = Sensor.mean(s -> s.temp)\nSensor(temp=31)\nwarm","return":"25"}
++{"id":"synth-239-0009","description":"A class-level rule keeps each box's volume with prod as its sides change","code":"class Box\n$Box.volume = $Box.sides.prod()\nb = Box(sides=[2, 3, 4])\nb.sides.push(5)\nb.volume","return":"120"}
++{"id":"synth-239-0010","description":"A function counts the distinct items of the list it receives with unique","code":"def spread(list) => list.unique().length\n[spread([1, 1, 2]), spread([\"a\", \"b\", \"a\", \"c\"])]","return":"[2,3]"}
++{"id":"synth-239-0011","description":"A write that leaves a standing mean without a function selector raises the error of average and rolls back","code":"xs = [1, 2, 3]\nscale = x -> x * 2\nm = xs.mean(scale)\ntry: scale = 4 catch: error\n[m, scale(5)]","return":"[4,10]"}
++{"id":"synth-239-0012","description":"An instance's own mean method and an object's own unique member keep running, and an object without prod reads it as undefined","code":"class Runner:\n    def mean() => \"own method\"\nrunner = Runner()\nreport = {unique: () => \"own member\"}\n[runner.mean(), report.unique(), typeof report.prod]","return":"[\"own method\",\"own member\",\"undefined\"]"}
+```
+
+**File**: `docs/README.md` (modified, +51/-1)
+```diff
+@@ -4235,7 +4235,7 @@ assert(copied, -3)
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), the character lists `chars()`, `toCharArray()` and `ToCharArray()`, exactly `text.split("")` without an argument ([NUC 225](nuc-0225.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), `rotateLeft(count)` and `rotateRight(count)` ([NUC 211](nuc-0211.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), the C# LINQ aliases `Where`, `Select`, `SelectMany`, `All`, `Any`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and `Contains` of `filter`, `map`, `flatMap`, `every`, `isNotEmpty()` or `some`, `size()` or `count`, and the queries of the same lowercase names ([NUC 212](nuc-0212.md)), the C# List aliases `Find`, `FindLast`, `FindIndex` and `FindLastIndex` of the queries of the same lowercase names, `FindAll` of `filter`, `ConvertAll` of `map`, `Exists` of `some`, `TrueForAll` of `every`, and `IndexOf` and `LastIndexOf` of `indexOf` and `lastIndexOf` with one argument ([NUC 213](nuc-0213.md)), the Kotlin list aliases `indexOfFirst` and `indexOfLast` of `findIndex` and `findLastIndex`, `joinToString` of `join` with one argument and `subList` of `slice` with two arguments ([NUC 214](nuc-0214.md)), the string conversion aliases `toString()`, `ToString()` and `to_string()`, exactly `String(list)` without an argument ([NUC 219](nuc-0219.md)), the Ruby enumerable aliases `flat_map`, `max_by`, `min_by`, `sort_by`, `find_index`, `uniq` and `de
+```
+
+**File**: `docs/examples.md` (modified, +23/-0)
+```diff
+@@ -4711,6 +4711,29 @@ selected
+   not Rust pattern overloads. See [NUC 132](nuc-0132.md) and the
+   [root contract](../nucleoid.spec.md#rust-string-boundary-method-aliases).
+ 
++## NumPy and pandas method aliases
 +
-+## State output after runs
++**NumPy and pandas names keep a production line's yield, typical rate and operators live**
 +
-+- [NUC 238](nuc-0238.md) shows what a run computed, as Prolog's `listing`
-+  and CLIPS's `(facts)` and `(instances)` show a database:
-+  `nucleoid --state model.nuc` prints the result as before, then every
-+  top-level variable with its value and every declared class with its
-+  instances. For a `model.nuc` that holds `class Person(this.name)`,
-+  `class Robot`, `ann = Person("Ann")`, `Person("Bob")` and
-+  `Person.length`, it prints:
++```nuc
++line = [{operator: "kim", rate: 0.5}, {operator: "lee", rate: 1}, {operator: "kim", rate: 0.75}]
++overall = line.prod(station -> station.rate)
++typical = line.mean(station -> station.rate)
++operators = line.unique(station -> station.operator)
++assert([overall, typical, operators], [0.375, 0.75, ["kim", "lee"]])
++line[1].rate = 0.5
++line.push({operator: "ray", rate: 1})
++[overall, typical, operators]
++# return: [0.1875,0.6875,["kim","lee","ray"]]
++```
 +
-+  ```text
-+  2
++- `prod` multiplies the stations' rates into the line's yield, `mean`
++  gives the typical rate and `unique` lists each operator once.
++- All three are declarations, so the slower second station and the new
++  station derive them again: the yield halves to `0.1875`, and `ray` joins
++  the operators. See [NUC 239](nuc-0239.md) and the
++  [root contract](../nucleoid.spec.md#numpy-and-pandas-method-aliases).
 +
-+  state (1 variable, 2 classes)
-+    ann = {"id":"ann","name":"Ann"}
-+    class Person (2 instances)
-+      ann = {"id":"ann","name":"Ann"}
-+      obj:0 = {"id":"obj:0","name":"Bob"}
-+    class Robot (0 instances)
-+  ```
-+
-+- Variables come in the order of their declarations, named instances and
-+  enums among them, and a variable that `delete` removed is left out.
-+  Classes come in the order of their declarations, each with its
-+  instances in the order of their creation, named by their ids, so an
-+  instance that no variable names, such as `obj:0` above, is listed too.
-+  Functions, class-level declarations and locals are not entries;
-+  properties show inside their objects.
-+- Each value is written as `--json` writes a result, so `1` shows as `1.0`
-+  and objects show their properties instead of `[object obj:0]`. A value
-+  that `--json` cannot write, such as two instances that refer to each
-+  other, shows its error instead:
-+  `ann (TypeError: Converting circular structure to JSON)`. With `--json`,
-+  the listing is one JSON line after the result, such as
-+  `{"classes":[],"variables":[{"name":"a","value":1.0}]}`.
-+- The listing prints when `--graph` would print the graph, after it: after
-+  a run that reaches its end, failed assertions included, for file,
-+  `--stdin` and `-e` runs alike, and before the session of
-+  [`-i`](#interactive-sessions-after-runs) opens. A run that ends in an
-+  error, and `--check`, list nothing, and exit statuses do not change.
-+  Without a program, `--state` is a usage error with exit status 2, and
-+  `--help` lists it after `--graph`. The
-+  [normative contract](../nucleoid.spec.md#state-output-after-runs) gives
-+  the formats and the order.
+ ## Unknown constructor arguments as properties
+ 
+ **Unknown constructor arguments describe a fleet's vehicles**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -146,7 +146,7 @@ Created: 31-Jul-2026
- | [224](nuc-0224.md) | JSON Diagnostics | Accepted |
- | [227](nuc-0227.md) | Population Find-or-Create | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
- | [231](nuc-0231.md) | Interactive Session Saving | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
--| [238](nuc-0238.md) | State Output After Runs | Draft |
-+| [238](nuc-0238.md) | State Output After Runs | Accepted |
+@@ -283,7 +283,7 @@ Created: 31-Jul-2026
+ | [225](nuc-0225.md) | Character List Method Aliases | Accepted |
+ | [234](nuc-0234.md) | Python-Style True and False | Accepted |
+ | [237](nuc-0237.md) | Nil as Null | Accepted |
+-| [239](nuc-0239.md) | NumPy and pandas Method Aliases | Draft |
++| [239](nuc-0239.md) | NumPy and pandas Method Aliases | Accepted |
  
- ### Utility enhancement
+ ### Documentation
  
-@@ -531,7 +531,7 @@ Created: 31-Jul-2026
- | [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Accepted |
+@@ -533,7 +533,7 @@ Created: 31-Jul-2026
  | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Accepted |
  | [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Accepted |
--| [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Draft |
-+| [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Accepted |
- | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Draft |
+ | [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Accepted |
+-| [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Draft |
++| [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
 ```
 
-**File**: `docs/nuc-0238.md` (modified, +1086/-15)
+**File**: `docs/nuc-0239.md` (modified, +1008/-20)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 238
- Title: State Output After Runs
+ NUC: 239
+ Title: NumPy and pandas Method Aliases
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Runtime features
+ Category: Language compatibility
  Created: 19-Dec-2026
-@@ -16,20 +16,25 @@ Created: 19-Dec-2026
-   program leaves when it has run: every top-level variable and named
-   instance with its current value, in the order the program declared
-   them, and the instances of each declared class.
--  - After `a = 1` and `b = a + 1`, the listing shows `a` as `1` and `b` as
--    `2`, beside the program's result, which prints as it does today.
-+  - After `a = 1` and `b = a + 1`, the listing shows `a` as `1.0` and `b`
-+    as `2.0`, as `--json` writes numbers, after the program's result, which
-+    prints as it does today.
-   - Every value shows its contents: lists, objects and instances show their
-     entries and properties rather than a reference.
-   - With `--json`, the state prints as one JSON document.
--- The option applies to every run of a program, from a file, several files
--  or standard input. It prints after a program that runs to its end, as
--  `--graph` prints the logic graph, and with `-i` before the session reads
--  its first input. Without a program it is a usage error, as `--check`
--  without a file is.
-+- The option applies to every run of a program, from a file, several
-+  files, standard input or `-e` texts. It prints after a program that runs
-+  to its end, as `--graph` prints the logic graph, and with `-i` before the
-+  session reads its first input. Without a program it is a usage error, as
-+  `--check` without a file is.
- - No syntax, keyword, token kind, statement, error type or message
-   changes, and interactive sessions and their commands are unchanged. Only
--  command lines that name `--state` change: at the accepted revision they
--  fail with the usage error `unexpected argument '--state' found`.
-+  command lines that name `--state` change, apart from the line that
-+  `--help` and `-h` gain: at the accepted revision they fail with the usage
-+  error `unexpected argument '--state' found`.
-+- The library's `State` gains the public method `variables()`, and its
-+  `classes()` becomes public, an additive change for the semantic-versioning
-+  review; no version changes.
+@@ -20,11 +20,16 @@ Created: 19-Dec-2026
+   - `prod` is `product` ([NUC 114](nuc-0114.md));
+   - `unique` is `distinct` ([NUC 71](nuc-0071.md)).
+ - Each alias takes the same arguments as its accepted query, selectors
+-  included, and gives exactly its value, its errors and its reactive
+-  updates.
+-- They apply only where the accepted runtime raises
+-  `TypeError("... is not a function")`: a call on a list or on a class
+-  name.
++  included, and gives exactly its value, its errors, which name the
++  accepted query, and its reactive updates: `[2, 3, 2].mean()` is
++  `2.3333333333333335`, `[2, 3, 2].prod()` is `12` and
++  `[2, 3, 2].unique()` is `[2, 3]`.
++- They apply exactly where the accepted queries apply, on lists and class
++  populations. There, at the accepted revision, every call of the three
++  names raised `TypeError("<receiver>.mean is not a function")` or its
++  `prod` and `unique` twins once its receiver and arguments were
++  evaluated; an argument that raises, as in `xs.mean(missing)`, raised
++  its own error first, and still does.
+   - Objects, `null`, instances, strings and numbers keep their accepted
+     readings, so `o.mean()` stays undefined and an instance's own
+     `def mean()` keeps running.
+@@ -33,17 +38,26 @@ Created: 19-Dec-2026
+   - Variables, functions and parameters named `mean`, `prod` or `unique`
+     keep their meaning, and reads without a call, such as `xs.mean`, stay
+     undefined.
+-- No keyword, token kind or global name is added, and only programs that
+-  raised a `TypeError` at the accepted revision change.
++- No keyword, token kind, global name, error type or message is added, and
++  only programs that raised that `TypeError` at the accepted revision
++  change.
++- These are NumPy's and pandas' names with the accepted meanings:
++  `unique()` keeps the order of first appearance, as pandas' `unique` does,
++  where NumPy's `np.unique` sorts; `null` counts as `0`, where pandas skips
++  missing values; and an axis or a keyword argument is not an option.
++  [Source-language differences](#source-language-differences) lists each
++  one.
+ - This continuous Language compatibility proposal skips the token
+   comparison, as NUC 1's matrix requires for its category.
  
  ## Motivation
  
-@@ -52,23 +57,1089 @@ Created: 19-Dec-2026
+-- `a.mean()`, `a.prod()` and `s.unique()` are how NumPy and pandas write
+-  the mean, the product and the distinct values of a column. R, Julia and
+-  MATLAB name the same functions `mean`, `prod` and `unique`. Programmers
+-  and language models trained on data analysis write
++- `a.mean()` and `a.prod()` are how a NumPy array or a pandas Series gives
++  the mean and the product of its values, and `s.unique()` is how a pandas
++  Series lists its distinct values, in order of appearance; NumPy's
++  `np.unique` is a function that sorts them. R, Julia and MATLAB name
++  their functions for the same work `mean`, `prod` and `unique`.
++  Programmers and language models used to data analysis code write
+   `readings.mean()` out of habit when a world model averages its readings.
+ - At the accepted revision every such call raises a `TypeError`:
+   `[1, 2, 3].mean()` raises `TypeError("[1,2,3].mean is not a function")`
+@@ -55,12 +69,14 @@ Created: 19-Dec-2026
+   compatibility proposals added the names of other languages for the same
+   queries: [NUC 212](nuc-0212.md) added C#'s `Average` and `Distinct`, and
+   [NUC 220](nuc-0220.md) added Ruby's `uniq`.
+-- No test pins these three names, and no NUC proposes them.
++- No test pins these three names as errors, and no other NUC proposes
++  them.
+ - Left out on purpose:
+   - `var` and `std`: NumPy divides by the count, as Nucleoid's `variance`
+     and `stdev` do, while pandas, R, Julia and MATLAB divide by one less;
+-  - `avg`, `nunique`, `cumprod`, `argmax` and `argmin`, which have no
+-    accepted query of their own;
++  - `avg`, which is neither NumPy's nor pandas' name, and `nunique`,
++    `cumprod`, `argmax` and `argmin`, which have no accepted query of their
++    own;
+   - `tolist`, which [NUC 193](nuc-0193.md)'s copy aliases cover in other
+     spellings;
+   - `head` and `tail`, which take counts;
+@@ -69,23 +85,995 @@ Created: 19-Dec-2026
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- **An option after the run, as `--graph` is.** The state is what a run
-+  produced, not part of the program, so the request belongs on the command
-+  line, beside `--graph`, which already prints a section after the result.
-+  - A statement such as `print state` or a built-in such as `state()`
-+    would add syntax or a name to the language, change the result of the
-+    program that uses it, and still need each program to be edited.
-+  - A session command such as `.state` serves only sessions; it is left
-+    for a later NUC, and sessions stay unchanged here.
-+  - The option leaves every source as it is, so a test harness, a tutorial
-+    or a language model adds one flag to the command line it already runs,
-+    with files, `--stdin` or `-e` texts, and with `-i` before the session.
-+- **Prior art.** From the proposer's knowledge, not checked again for this
-+  preparation:
-+  - Prolog's `listing/0` prints the clauses of the database, and
-+    `listing/1` those of one predicate, so a session can see what the
-+    program asserted.
-+  - CLIPS prints its working memory with `(facts)`, and the instances of
-+    its object system with `(instances)`, which lists every instance with
-+    its class.
-+  - Python's `vars()` and `globals()` return a namespace's variables as a
-+    dictionary, and `python -i` leaves the user at a prompt to inspect
-+    them; debuggers such as gdb and pdb list local and global variables
-+    with their values.
-+  - The listing follows CLIPS most closely: the variables are the program's
-+    facts, and the classes list their instances.
-+- **The program's data, not its definitions.** The listing names what a
-+  run left: variables and instances. Functions and class-level
-+  declarations are definitions that the source states: `--graph` lists the
-+  functions, and a class-level declaration's value shows inside each
-+  instance that it reaches, as every property shows inside the value of
-+  its object, where a reader looks for it.
-+  - Every top-level variable is listed whatever it holds. Leaving out a
-+    variable because it holds a function, a class or an enum would make
-+    the listing depend on the kind of value, and hide names that the
-+    program reads.
-+  - The variables listed are exactly those that a statement run after
-+    the program reads by name, apart from the functions and classes that
-+    the program declares. A variable that a statement assigns inside a
-+    function, an `if`, a `while` loop, a `for` loop over a class's
-+    instances, a `try` or a `catch` is a top-level variable, as the runtime
-+    treats it, so it
++- **Category and mode.** As the allocation commit `8207bb8c` records, the
++  allocating continuous cycle found no stale Draft first, NUC 238 being
++  another session's Draft allocated about an hour earlier and NUCs 1 to 7
++  and 9 to 11 having no allocation commit, and drew Language compatibility
++  uniformly over the five categories that NUC 1's registry marks eligible
++  for automatic selection, index 4 with probability 1/5 at 07:57:41 on
++  19-Dec-2026, with no redraw. It chose NumPy's and pandas' names for
++  three accepted queries, and this 
 ```
 
-**File**: `nucleoid.spec.md` (modified, +164/-0)
+**File**: `nucleoid.spec.md` (modified, +206/-0)
 ```diff
-@@ -41227,3 +41227,167 @@ assert(solo.map(s -> s.node), ["alone"])
-   `error: unexpected argument '--error-format' found` with exit status 2.
-   No syntax, keyword, lexer token, built-in, library API or dependency is
-   added.
-+
-+## State output after runs
-+
-+- [NUC 238](docs/nuc-0238.md) prints the state that a program leaves.
-+  `nucleoid --state FILE` runs the program exactly as `nucleoid FILE`
-+  runs it, prints the same output, and then lists every top-level
-+  variable with its value and every declared class with its instances,
-+  so a script, a test or a language model reads the world model that a
-+  run built without naming each value.
-+- **The option.** `--state` takes no value and may stand anywhere among
-+  the options, before, between or after the sources. Given twice, it is
-+  clap's usage error
-+  `error: the argument '--state' cannot be used multiple times`, as
-+  `--graph` given twice is, with exit status 2. A file named `--state`
-+  after `--` keeps running as a file, and `-e --state` and
-+  `--eval=--state` keep running the inline text `--state`.
-+- **When it prints.** The listing prints exactly when `--graph` prints the
-+  logic graph: once every source has run, after a run that reaches its
-+  end, failed assertions included.
-+  - It applies to file runs, one or several, to `--stdin` and to `-e`
-+    texts. They share one runtime, so the listing shows the state after
-+    the last source.
-+  - It follows the result and, with `--graph`, the graph, on standard
-+    output. Failed assertions still print on standard error, and the exit
-+    status is the one that the command line has without the option.
-+  - A run that ends in an error prints no listing, and exactly what it
-+    prints without the option: a source that cannot be read or does not
-+    compile, an error that a source raises and nothing catches, the step
-+    limit of `--max-steps`, and a result that `--json` cannot render.
-+  - With `--check` nothing runs, and nothing is listed, as no graph is.
-+  - With `-i` the listing prints before the session starts, so it comes
-+    before the line REPL's banner. The session itself never lists the
-+    state, and after a run error, which prints no listing, it opens
-+    exactly as it does without the option.
-+  - `--plain`, `--max-steps`, `--now` and `--error-format` keep their
-+    meaning: the listing shows the state of the run that they govern, and
-+    the diagnostics on standard error do not change.
-+  - Without a program, that is without a file, `--stdin` or `-e`, the
-+    option is clap's usage error
-+    `error: the following required arguments were not provided:`, with
-+    `<FILE>` on the next line, as `--check` without a file is, and exit
-+    status 2. Its usage line names the options given, in their order, as
-+    `Usage: nucleoid --state <FILE>` does, or
-+    `Usage: nucleoid --interactive --state <FILE>` for `-i --state`.
-+- **Variables.** The listing names every top-level variable that the
-+  runtime holds, the variables that a statement run after the program
-+  reads by name, whatever their values:
-+  - a variable that a statement assigns at the top level, or in a block
-+    whose assignments reach the top level, such as the body of a
-+    function, an `if`, a `while` loop, a `for` loop over a class's
-+    instances, a `try` or a `catch`;
-+  - a named instance, such as `ann` after `ann = Person("Ann")`, which is
-+    a variable that holds its instance;
-+  - an enum, which holds its members as an object;
-+  - a variable that holds a function, a class, `null` or `undefined`.
-+
-+  It names no function that `def` or `function` declares, no class-level
-+  declaration such as `$Person.age = 30`, no loop variable, parameter,
-+  catch variable or other local, such as a name that the body of a `for`
-+  loop over a list assigns, and no variable that `delete` removed.
-+- **Their order.** Variables are listed in the order of their
-+  declarations. A variable takes its place when it is first assigned and
-+  keeps it when it is assigned again; `delete` removes it, and assigning
-+  it again places it last. A statement that an error undoes, such as a
-+  `try` body whose error a `catch` handles, leaves the variables as it
-+  found them: one that it declared is gone, and one that it assigned or
-+  deleted has its earlier value back. Where a variable that it deleted is
-+  listed is not specified.
-+- **Classes.** After the variables come the declared classes, in the
-+  order of their declarations, a class without instances included; a
-+  redeclared class keeps its place and its instances. Under each class
-+  come its instances, in the order of their creation, each named by its
-+  id: `ann` for a named instance, `obj:0` for one that no variable names,
-+  as `Person("Bob")` creates, `ann.address` for one that a property holds
-+  and `$Person.country` for one that a class-level declaration holds.
-+  - An instance is listed under its own class only, as `Person.length`
-+    counts it, so an instan
-```
-
-**File**: `src/diagnostics.rs` (modified, +1/-1)
-```diff
-@@ -175,7 +175,7 @@ impl Display for Record {
- }
+@@ -3414,6 +3414,134 @@ statement positions; caught values and transaction recovery are unchanged.
+   specify the executable behavior. `tests/character_list_aliases.rs`
+   executes the rest.
  
- #[must_use]
--fn json_string(text: &str) -> String {
-+pub(super) fn json_string(text: &str) -> String {
-     serde_json::Value::from(text).to_string()
++## NumPy and pandas method aliases
++
++- [NUC 239](docs/nuc-0239.md) adds NumPy's and pandas' method names
++  `mean`, `prod` and `unique` to lists and class populations, each a name
++  of the accepted query that does the same work. No token, keyword, global
++  name, error type or message is added.
++- The three names and their accepted spellings:
++  - `mean()` is `average()` and `mean(f)` is `average(f)`;
++  - `prod()` is `product()` and `prod(f)` is `product(f)`;
++  - `unique()` is `distinct()` and `unique(f)` is `distinct(f)`.
++- **Arguments.** Each name passes its arguments to its accepted spelling
++  unchanged, whatever their number. A selector receives the item alone, so
++  a second parameter reads `null`, and arguments after the selector are
++  evaluated and ignored: `xs.mean(f, 2)` is `xs.average(f)`. A selector
++  that is not a function raises the accepted spelling's error, which names
++  that spelling, even on an empty receiver: `xs.mean(0)` raises
++  `TypeError("average expects a function")`, `xs.prod(3)` raises
++  `TypeError("product expects a function")` and `xs.unique(5)` raises
++  `TypeError("distinct expects a function")`. The receiver is read first,
++  then every argument once, left to right, and an argument's error, such as
++  `ReferenceError("missing is not defined")`, propagates before the query
++  runs.
++- **Meaning.** A call of an alias is its accepted spelling's call: the same
++  result, reads, dependencies, liveness and rollback, also under `.value`,
++  `:=`, `suppose`, `why` and `affects`. `mean` and `prod` convert the items
++  or the selected values to numbers as `average` and `product` do: `null`
++  counts as `0`, `true` as `1`, and an undefined value makes the result
++  undefined. `unique` compares as `distinct` does and keeps the first of
++  each value in the order of the receiver. On an empty receiver `mean`
++  gives `NaN`, `prod` gives `1` and `unique` gives `[]`.
++- **Receivers.** A list however it is reached, including a literal, a name,
++  a property, an index or a slice, a call or query result such as
++  `filter(...)` or `split(...)`, a range such as `(1..=4)`, a `.value`
++  snapshot and a list read from a state version such as `xs@first`; and a
++  declared class's instances, named by the class, by a variable or
++  parameter that holds it, by a call that returns it, or by `$Name` outside
++  a class-level rule or conditional, with or without instances. A class's
++  population holds its own instances, not those of its subclasses. On a
++  class name the population query wins over an instance method of the same
++  name, as `Name.average(f)` does, and the instances keep calling the
++  method: when `Team` declares `def mean()`,
++  `Team.mean(team -> team.mean())` averages what each team's method gives.
++- **Live.** A declaration or class-level rule that holds an alias call
++  depends on what its receiver and its arguments read, as one holding the
++  accepted spelling does: `kinds = sizes.unique()` follows pushes and
++  replacements of `sizes`, `typical = Stage.mean(stage -> stage.odds)`
++  follows new, changed and deleted stages, and
++  `$Team.odds = $Team.scores.prod(chance)` follows each team's scores and
++  the selector `chance`. Errors roll back through the existing transaction.
++- **Per evaluation.** The receiver decides the reading each time a call is
++  evaluated. When a later write replaces a held receiver with another kind
++  of value, the re-evaluated call reads its name on that value, as it reads
++  any other method name. After `m = xs.mean()` over a list, writing
++  `xs = "abc"` raises `TypeError("abc.mean is not a function")` and rolls
++  back, as `xs.average()` raises `TypeError("abc.average is not a function")`;
++  writing `xs = 5` raises `TypeError("number.mean is not a function")` and
++  rolls back; and an object whose `mean` is a function runs it.
++- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
++  the call as written, its lambdas as `function()` as for every call, so
++  `why m` after `m = xs.mean(x -> x)` shows the rule
++  `m = xs.mean(function())` and `m` read from `xs`, and a standing
++  `if xs.mean() > 2: flag = 1` keys its node `if(xs.mean()>2)`.
++- **Unchanged.** Only calls of the three names on a list or class
++  population receiver change, and each of them raised
++  `TypeError("<receiver>.<name> is not a function")` before, unless an
++  argument raised its own error first, which it still does.
++  - Objects and instances keep their routing: instance methods and callable
++    properties with these names keep running, a property of such a name
++    that is not a function keeps its `TypeError`, and a missing member stays
++    undefined without evaluating the arguments: after `o = {a: 1}`,
++    `typeof o.mean(x -> x)` is `"undefined"`. Inside
+```
+
+**File**: `src/lang/ast/array/query.rs` (modified, +3/-2)
+```diff
+@@ -63,10 +63,10 @@ fn original_query<'name>(property: &'name str, arguments: &[Value]) -> &'name st
+         "Any" | "Exists" => "some",
+         "Count" if arguments.is_empty() => "size",
+         "Count" => "count",
+-        "Average" => "average",
++        "Average" | "mean" => "average",
+         "First" => "first",
+         "Last" => "last",
+-        "Distinct" | "uniq" => "distinct",
++        "Distinct" | "uniq" | "unique" => "distinct",
+         "Contains" => "contains",
+         "Find" | "detect" => "find",
+         "FindLast" => "findLast",
+@@ -79,6 +79,7 @@ fn original_query<'name>(property: &'name str, arguments: &[Value]) -> &'name st
+         "max_by" => "maxBy",
+         "min_by" => "minBy",
+         "sort_by" => "sortBy",
++        "prod" => "product",
+         other => other,
+     }
  }
- 
-```
-
-**File**: `src/listing.rs` (added, +155/-0)
-```diff
-@@ -0,0 +1,155 @@
-+use std::fmt::{self, Display, Formatter};
-+
-+use nucleoid::state::ClassData;
-+use nucleoid::{Runtime, Value};
-+
-+use super::diagnostics;
-+
-+const ENTRY_INDENT: &str = "  ";
-+const INSTANCE_INDENT: &str = "    ";
-+
-+pub(super) fn print(runtime: &Runtime, json: bool) {
-+    if json {
-+        println!("{}", Json(runtime));
-+    } else {
-+        println!("\n{}", Text(runtime));
-+    }
-+}
-+
-+#[derive(Debug, Clone, Copy)]
-+struct Text<'runtime>(&'runtime Runtime);
-+
-+#[derive(Debug, Clone, Copy)]
-+struct Json<'runtime>(&'runtime Runtime);
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum Noun {
-+    Variable,
-+    Class,
-+    Instance,
-+}
-+
-+impl Noun {
-+    #[must_use]
-+    fn counted(self, number: usize) -> &'static str {
-+        match (self, number) {
-+            (Noun::Variable, 1) => "variable",
-+            (Noun::Variable, _) => "variables",
-+            (Noun::Class, 1) => "class",
-+            (Noun::Class, _) => "classes",
-+            (Noun::Instance, 1) => "instance",
-+            (Noun::Instance, _) => "instances",
-+        }
-+    }
-+}
-+
-+#[derive(Debug)]
-+struct Entry<'runtime> {
-+    label: &'runtime str,
-+    rendering: nucleoid::Result<String>,
-+}
-+
-+impl Entry<'_> {
-+    fn write_text(&self, formatter: &mut Formatter<'_>, indent: &str) -> fmt::Result {
-+        match &self.rendering {
-+            Ok(json) => write!(formatter, "\n{indent}{} = {json}", self.label),
-+            Err(error) => write!(formatter, "\n{indent}{} ({error})", self.label),
-+        }
-+    }
-+
-+    fn write_json(&self, formatter: &mut Formatter<'_>, member: &str) -> fmt::Result {
-+        let label = diagnostics::json_string(self.label);
-+        match &self.rendering {
-+            Ok(json) => write!(formatter, "{{\"{member}\":{label},\"value\":{json}}}"),
-+            Err(error) => write!(
-+                formatter,
-+                "{{\"error\":{{\"kind\":{},\"message\":{}}},\"{member}\":{label}}}",
-+                diagnostics::json_string(error.kind().as_str()),
-+                diagnostics::json_string(&error.message()),
-+            ),
-+        }
-+    }
-+}
-+
-+fn variables(runtime: &Runtime) -> impl Iterator<Item = Entry<'_>> {
-+    runtime.state.variables().map(|(name, value)| Entry {
-+        label: name,
-+        rendering: runtime.serialize_json(value),
-+    })
-+}
-+
-+fn instances<'runtime>(
-+    runtime: &'runtime Runtime,
-+    class: &'runtime ClassData,
-+) -> impl Iterator<Item = Entry<'runtime>> {
-+    class.instances.iter().map(|id| Entry {
-+        label: id.as_str(),
-+        rendering: runtime.serialize_json(&Value::Object(id.clone())),
-+    })
-+}
-+
-+fn write_json_entries<'runtime>(
-+    formatter: &mut Formatter<'_>,
-+    member: &str,
-+    entries: impl Iterator<Item = Entry<'runtime>>,
-+) -> fmt::Result {
-+    formatter.write_str("[")?;
-+    for (position, entry) in entries.enumerate() {
-+        if position > 0 {
-+            formatter.write_str(",")?;
-+        }
-+        entry.write_json(formatter, member)?;
-+    }
-+    formatter.write_str("]")
-+}
-+
-+impl Display for Text<'_> {
-+    fn fmt(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
-+        let state = &self.0.state;
-+        let variable_count = state.variables().count();
-+        let class_count = state.class_count();
-+        write!(
-+            formatter,
-+            "state ({variable_count} {}, {class_count} {})",
-+            Noun::Variable.counted(variable_count),
-+            Noun::Class.counted(class_count),
-+        )?;
-+        for entry in variables(self.0) {
-+            entry.write_text(formatter, ENTRY_INDENT)?;
-+        }
-+        for class in state.classes() {
-+            let instance_count = class.instances.len();
-+            write!(
-+                formatter,
-+                "\n{ENTRY_INDENT}class {} ({instance_count} {})",
-+                class.name,
-+                Noun::Instance.counted(instance_count),
-+            )?;
-+            for entry in instances(self.0, class) {
-+                entry.write_text(formatter, INSTANCE_INDENT)?;
-+            }
-+        }
-+        Ok(())
-+    }
-+}
-+
-+impl Display for Json<'_> {
-+    fn fmt(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
-+        formatter.write_str("{\"classes\":[")?;
-+        for (position, class) in self.0.state.classes().enumerate() {
-+            if position > 0 {
-+                formatter.write_str(",")?;
-+            }
-+            formatter.write_str("{\"instances\":")?;
-+            write_json_entries(formatter, "id", instances(self.0, class))?;
-+            let name = diagnostics::json_string(&class.name);
-+            write!(formatter, ",\"name\":{name}}}")?;
-+        }
-+        formatter.write_str("],\"variables\":")?;
-+        write_json_entries(formatter, "name", variables(self.0))?;
-+        formatter.write_str("}")
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests;
-```
-
-**File**: `src/listing/tests.rs` (added, +124/-0)
-```diff
-@@ -0,0 +1,124 @@
-+use super::*;
-+use nucleoid::ObjectId;
-+
-+fn ran(source: &str) -> Runtime {
-+    let mut runtime = Runtime::new();
-+    runtime.run(source).unwrap();
-+    runtime
-+}
-+
-+#[test]
-+fn an_empty_state_lists_nothing_in_either_format() {
-+    let runtime = Runtime::new();
-+    assert_eq!(Text(&runtime).to_string(), "state (0 variables, 0 classes)");
-+    assert_eq!(
-+        Json(&runtime).to_string(),
-+        r#"{"classes":[],"variables":[]}"#
-+    );
-+}
-+
-+#[test]
-+fn a_single_entry_is_counted_in_the_singular() {
-+    let runtime = ran("class Person(this.name)\nann = Person(\"Ann\")");
-+    let ann = r#"{"id":"ann","name":"Ann"}"#;
-+    assert_eq!(
-+        Text(&runtime).to_string(),
-+        format!(
-+            "state (1 variable, 1 class)\n  ann = {ann}\n  class Person (1 instance)\n    ann = {ann}"
-+        )
-+    );
-+    assert_eq!(
-+        Json(&runtime).to_string(),
-+        format!(
-+            r#"{{"classes":[{{"instances":[{{"id":"ann","value":{ann}}}],"name":"Person"}}],"variables":[{{"name":"ann","value":{ann}}}]}}"#
-+        )
-+    );
-+}
-+
-+#[test]
-+fn several_entries_are_counted_in_the_plural_in_their_order() {
-+    let runtime =
-+        ran("class Shape\nclass Person(this.name)\nb = 2\na = 1\nPerson(\"Bob\")\nPerson(\"Cy\")");
-+    let ids: Vec<&str> = runtime
-+        .state
-+        .class("Person")
-+        .map(|class| class.instances.iter().map(ObjectId::as_str).collect())
-+        .unwrap_or_default();
-+    let [bob, cy] = ids.as_slice() else {
-+        panic!("{ids:?}");
-+    };
-+    assert!(
-+        bob.starts_with("obj:") && cy.starts_with("obj:") && bob != cy,
-+        "{ids:?}"
-+    );
-+    assert_eq!(
-+        Text(&runtime).to_string(),
-+        format!(
-+            "state (2 variables, 2 classes)\n  b = 2.0\n  a = 1.0\n  class Shape (0 instances)\n  class Person (2 instances)\n    {bob} = {{\"id\":\"{bob}\",\"name\":\"Bob\"}}\n    {cy} = {{\"id\":\"{cy}\",\"name\":\"Cy\"}}"
-+        )
-+    );
-+}
-+
-+#[test]
-+fn every_value_is_the_runtime_json_verbatim() {
-+    let runtime = ran(
-+        "tenth = 0.1 + 0.2\ntiny = 5e-324\nhuge = 1.7976931348623157e308\nzero = -0\nlist = [1, \"x\", null, true]\ntwice = x -> x * 2",
-+    );
-+    let text = Text(&runtime).to_string();
-+    let lines: Vec<&str> = text.lines().skip(1).collect();
-+    assert_eq!(
-+        lines,
-+        [
-+            "  tenth = 0.30000000000000004",
-+            "  tiny = 5e-324",
-+            "  huge = 1.7976931348623157e+308",
-+            "  zero = -0.0",
-+            r#"  list = [1.0,"x",null,true]"#,
-+            r#"  twice = "[function]""#,
-+        ]
-+    );
-+    let json = Json(&runtime).to_string();
-+    for ((name, value), line) in runtime.state.variables().zip(lines) {
-+        let rendered = runtime.serialize_json(value).unwrap();
-+        assert_eq!(line, format!("  {name} = {rendered}"));
-+        let entry = format!(
-+            "{{\"name\":{},\"value\":{rendered}}}",
-+            diagnostics::json_string(name)
-+        );
-+        assert!(json.contains(&entry), "{json}");
-+    }
-+}
-+
-+#[test]
-+fn a_value_that_json_cannot_render_shows_its_error() {
-+    let runtime = ran(
-+        "class Person(this.name)\nann = Person(\"Ann\")\nbob = Person(\"Bob\")\nann.friend = bob\nbob.friend = ann",
-+    );
-+    let error = runtime
-+        .serialize_json(&Value::Object(ObjectId::from("ann")))
-+        .unwrap_err();
-+    let text = Text(&runtime).to_string();
-+    let lines: Vec<&str> = text.lines().collect();
-+    assert_eq!(
-+        lines,
-+        [
-+            "state (2 variables, 1 class)".to_owned(),
-+            format!("  ann ({error})"),
-+            format!("  bob ({error})"),
-+            "  class Person (2 instances)".to_owned(),
-+            format!("    ann ({error})"),
-+            format!("    bob ({error})"),
-+        ]
-+    );
-+    let failed = format!(
-+        "{{\"error\":{{\"kind\":{},\"message\":{}}},",
-+        diagnostics::json_string(error.kind().as_str()),
-+        diagnostics::json_string(&error.message())
-+    );
-+    assert_eq!(
-+        Json(&runtime).to_string(),
-+        format!(
-+            "{{\"classes\":[{{\"instances\":[{failed}\"id\":\"ann\"}},{failed}\"id\":\"bob\"}}],\"name\":\"Person\"}}],\"variables\":[{failed}\"name\":\"ann\"}},{failed}\"name\":\"bob\"}}]}}"
-+        )
-+    );
-+}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1212,29 +928,54 @@ program leaves when it has run.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 240 Member Compound Assignment
+## X. Correct NUC 239's evaluation record
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0239.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ad3831f0`: Draft NUC 240 Member Compound Assignment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2dc8d706`: Correct NUC 239's evaluation record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0239.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [240](nuc-0240.md) | Member Compound Assignment | Draft |
-| [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Draft |
+  - The caller's rulings during the preparation, which the evaluator
+    checked like any other claim, were:
+    - the completion list as it is.
+  - **Recheck on the merged tree** at `ad3831f0`, with the Accepted status
+    and index rows in place:
+  - Before the outcome commit, `main` gained the user's `f8d23aef` and
+    `0c9b41db`, which change only `arc3/`, and the outcome commit sits on
+    them. Its files are the ones rechecked, apart from this document's
+    notes on the recheck, which were written after the run. No test reads
+    this document.
+- **Semantic versioning:** no public Rust item changes. Calls that raised
+  `TypeError` at the accepted revision now run as their accepted spellings
+  do, so programs that failed can now succeed. This goes to the human
+  semantic-versioning review; no version number was changed.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  - During the preparation the caller ruled on the proposer's open
+    decisions:
+    - the completion list as it is;
+    - the near misses described as those "of the kinds that
+      [Limitations](#limitations) lists".
+  - Before the outcome commit, `main` gained the user's `f8d23aef` and
+    `0c9b41db`, which change only `arc3/`. The commit sits on them, and
+    every path of the crate and its documents is the same as in the
+    rechecked tree.
+  - **Recheck on the merged tree,** with this outcome metadata:
+- **Semantic versioning:** no public Rust item changes. Programs that
+  raised `TypeError` at the accepted revision now return query results.
+  This goes to the human semantic-versioning review; no version number
+  was changed.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ad3831f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2dc8d706` are properly handled with clean fallback behavior.

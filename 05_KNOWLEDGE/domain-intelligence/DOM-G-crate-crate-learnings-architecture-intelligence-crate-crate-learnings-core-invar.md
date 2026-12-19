@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T16:03:13.869Z",
+  "timestamp": "2026-12-19T19:07:04.994Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crate-crate-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crate-crate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T16:03:13.869Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T19:07:04.994Z`  
 > **Learning ID**: `LEARN-EVO-crate-crate-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crate-crate-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source**: github ([https://github.com/crate/crate](https://github.com/crate/crate))  
-> **Source Version**: `dd83b1a0`  
+> **Source Version**: `02a7eea3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T16:03:04.782Z  
+> **Timestamp**: 2026-12-19T19:06:50.086Z  
 > **Learning ID**: `learn-github-crate-crate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T16:03:04.775Z  
+> **Harvest Timestamp**: 2026-12-19T19:06:50.077Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -562,11 +562,11 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20770** (2026-12-07): **Primary-key lookup returns NULL for `_doc['...']`**
-  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  With `WHERE id = 1` on the primary key, `_doc['o']` and `_doc['id']` are NULL. With `WHERE id >= 1` they return the stored values.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj123; CREATE TABLE cj123 (id INTEGER PRIMARY KEY, o OBJECT); INSERT INTO cj123 VALUES (1, '{"b": 2}'); REFRESH TABLE cj123; SELECT _doc['o'] AS doc_o, _doc['id'] AS doc_id FROM cj123 WHERE id = 1; SELECT _doc['o'] AS doc_o, _doc['id'] AS doc_id FROM cj123 WHERE id >= 1; ```   ### Actual Result  `WHERE id = 1`:  | doc_o | doc_id | | --- | --- | | NULL | NULL |  `WHERE id >= 1`:  | doc_o | doc_id | | --- | --- | | {"b":2} | 1 |   ### Expected Result  The primary-key lookup returns the same values as the search:  | doc_o | doc_id | | --- | --- | | {"b":2} | 1 | 
+- **Issue #20903** (2026-12-18): **Comma join of a derived table on an `OBJECT` child raises NullPointerException**
+  *Symptoms*: ### CrateDB version  CrateDB 6.6.0-SNAPSHOT, current `master` (commit `970ce8f3b4744f062fb89203e73b318f187dee2d`, 2026-12-18).  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `cj161_t1.o` holds JSON objects. A comma join of `cj161_t1` with two tables, joined by `a.o['k'] = t2.k` in `WHERE`, returns one row. The same query with `cj161_t1` wrapped in `(SELECT * FROM cj161_t1) a` fails during planning with a `NullPointerException`. Selecting the child in the derived table (`o['k'] AS k`), or an explicit `JOIN ... ON`, works.  ### Steps to Reproduce  ```sql CREATE TABLE cj161_t1 (id INTEGER, o OBJECT AS (k INTEGER)) WITH (number_of_replicas = 0); CREATE TABLE cj161_t2 (id INTEGER, k INTEGER) WITH (number_of_replicas = 0); CREATE TABLE cj161_t3 (id INTEGER) WITH (number_of_replicas = 0); INSERT INTO cj161_t1 (id, o) VALUES (1, '{"k": 1}'); INSERT INTO cj161_t2 (id, k) VALUES (10, 1); INSERT INTO cj161_t3 (id) VALUES (10); REFRESH TABLE cj161_t1, cj161_t2, cj161_t3; SELECT a.id, t2.id, t3.id FROM cj161_t1 a, cj161_t2 t2, cj161_t3 t3 WHERE a.o['k'] = t2.k AND t2.id = t3.id; SELECT a.id, t2.id, t3.id FROM (SELECT * FROM cj161_t1) a, cj161_t2 t2, cj161_t3 t3 WHERE a.o['k'] = t2.k AND t2.id = t3.id; ```  ### Actual Result  The query on the table:  | id | id | id | | --- | --- | --- | | 1 | 10 | 10 |  The query on the derived table:  ```text ERROR:  NullPointerException in jav
 
-- **Issue #20769** (2026-12-08): **View over `(o || {...})['n']` returns a different value than the same query**
-  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `(o || {n={c=1}})['n']` returns `{"c":1}` in a plain `SELECT`, but a view defined with the same expression returns `{"a":1,"c":1}`.  ### Steps to Reproduce  ```sql DROP VIEW IF EXISTS cj178_v; DROP TABLE IF EXISTS cj178; CREATE TABLE cj178 (o OBJECT AS (a INTEGER)); INSERT INTO cj178 VALUES ('{"a": 1}'); REFRESH TABLE cj178; CREATE VIEW cj178_v AS SELECT (o || {n={c=1}})['n'] AS n FROM cj178; SELECT (o || {n={c=1}})['n'] AS n FROM cj178; SELECT n FROM cj178_v; ```  ### Actual Result  Direct query:  | n | | --- | | {"c":1} |  Through the view:  | n | | --- | | {"a":1,"c":1} |  ### Expected Result  The view returns the same value as the direct query:  | n | | --- | | {"c":1} | 
+- **Issue #20901** (2026-12-18): **`WHERE o['a'] != 1` on an `OBJECT(IGNORED)` child returns rows where the child is null or missing**
+  *Symptoms*: ### CrateDB version  CrateDB 6.6.0-SNAPSHOT, current `master` (commit `970ce8f3b4744f062fb89203e73b318f187dee2d`, 2026-12-18).  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `o` is an `OBJECT(IGNORED)` holding JSON documents. The projected `o['a'] != 1` is NULL for `{"a": null}` and `{}`, yet `WHERE o['a'] != 1` returns those rows; `WHERE NOT (o['a'] = 1)` returns the same rows. On an `OBJECT(DYNAMIC) AS (a INTEGER)` column with the same documents, the filter returns only row 4.  ### Steps to Reproduce  ```sql CREATE TABLE cj029 (id INTEGER, o OBJECT(IGNORED)) WITH (number_of_replicas = 0); INSERT INTO cj029 (id, o) VALUES (1, '{"a": 1}'), (2, '{"a": null}'), (3, '{}'), (4, '{"a": 2}'); REFRESH TABLE cj029; SELECT id, o['a'] != 1 AS ne FROM cj029 ORDER BY id; SELECT id FROM cj029 WHERE o['a'] != 1 ORDER BY id; ```  ### Actual Result  `SELECT id, o['a'] != 1 AS ne FROM cj029 ORDER BY id`:  | id | ne | | --- | --- | | 1 | f | | 2 | NULL | | 3 | NULL | | 4 | t |  `SELECT id FROM cj029 WHERE o['a'] != 1 ORDER BY id`:  | id | | --- | | 2 | | 3 | | 4 |   ### Expected Result  The `WHERE` query returns only the row whose predicate is true:  | id | | --- | | 4 | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -583,224 +583,584 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d958ad65` (2026-12-07)
-**Commit Message**: Fix lost parentheses of subscript bases in SqlFormatter
+### Incident Patch 1: `02a7eea3` (2026-12-04)
+**Commit Message**: Change null_or_empty behavior to fix mismatch in behavior when used in SELECT vs WHERE
 
-`(o || {n={c=1}})['n']` was formatted as `o || {n={c=1}}['n']`,
-which changed the result of views using such expressions.
+Fixes https://github.com/crate/crate/issues/20754
+Fixes https://github.com/crate/crate/issues/20839
 
-Fixes: #20769
+For objects, the cause of the issue is that Lucene views {a=null} the same as empty.
+Therefore, previously, `IsNullPredicate` would evaluate this to "false"
+because that is only checking if something is null, not if it is empty.
+However, `NullOrEmpty::evaluate` would view {a=null} as empty, and return "true".
 
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +5/-0)
+For arrays, `IsNullPredicate` viewed `[null]` as not null, but that
+didn't match the `evaluate` method in `NullOrEmpty` which runs for the
+SELECT clause; null_or_empty([null]) is true
+
+- Note regarding alternative strategies we tried:
+We first tried changing the Lucene path behavior to match the `evaluate`
+method's behavior by using a GenericFunctionQuery to run a second filter in the Lucene
+path.
+
+However, this is really slow:
+
+```
+V1: 6.6.0-84f73329eab29336ebe6fcf402554700e0721070 (branch:master)
+V2: 6.6.0-b02b8185a95a3fc300528e06bb9b9ea838edd7e6 (this commit)
+
+Q: SELECT count(*) FROM few_null WHERE null_or_empty(o);
+C: 1
+| Version |         Mean ±    Stdev |        Min |     Median |    
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +14/-1)
 ```diff
-@@ -46,6 +46,11 @@ series.
- Fixes
- =====
+@@ -147,7 +147,6 @@ Fixes
+       SELECT CASE WHEN x IS NOT NULL THEN count(*) OVER (ORDER BY y) ELSE 0 END
+       FROM tbl;
  
-+- Fixed an issue where a ``VIEW`` using a subscript or array slice on a
-+  parenthesized expression, e.g. ``(obj || {n={c=1}})['n']``, returned a
-+  different result than the same query executed directly on the source table.
-+  ``VIEWs`` must be re-created to fix the issue.
+-
+ - Fixed an issue causing generated column, that references a sub-column with
+   ``DEFAULT`` clause to mistakenly use default value of the referenced column,
+   even if sub-column or its parent object was explicitly set to ``NULL``.
+@@ -180,3 +179,17 @@ Fixes
+ 
+   With the fix, all shards are searched instead of only the shard the filter
+   value is routed to, which may result in slower queries.
 +
- - Fixed an issue where selecting ``_doc`` system columns with no regular columns
-   combined with an equals condition on a primary key column in the ``WHERE``
-   clause returned ``NULL`` instead of the expected value.
++- Fixed an issue where :ref:`null_or_empty <scalar-null-or-empty-object>`
++  on an object with keys with null values (e.g. ``{a: null}``) returned
++  different results depending on whether ``null_or_empty`` was used in
++  the SELECT clause or in the WHERE clause. The behavior of the function has
++  now changed. Please see :ref:`null_or_empty <scalar-null-or-empty-object>`
++  for more details and examples.
++
++- Fixed an issue where :ref:`null_or_empty <scalar-null-or-empty-array>`
++  on an array with all ``NULL`` elements, e.g. ``[NULL]`` returned different
++  results depending on whether ``null_or_empty`` was used in the SELECT clause
++  or in the WHERE clause. The behavior of the function has now changed.
++  Please see :ref:`null_or_empty <scalar-null-or-empty-array>` for more details
++  and examples.
 ```
 
-**File**: `docs/general/dql/selects.rst` (modified, +3/-3)
+**File**: `docs/general/builtins/scalar-functions.rst` (modified, +37/-19)
 ```diff
-@@ -872,7 +872,7 @@ with ``landmarks[from:to]``, where ``from`` and ``to`` are the integer array ind
-     cr> select name, landmarks[1:2] from locations
-     ... where name = 'Frogstar';
-     +----------+-------------------------------------------+
--    | name     | "landmarks"[1:2]                          |
-+    | name     | landmarks[1:2]                            |
-     +----------+-------------------------------------------+
-     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
-     +----------+-------------------------------------------+
-@@ -883,7 +883,7 @@ When the ``from`` index is omitted, then the slice starts from the first element
-     cr> select name, landmarks[:2] from locations
-     ... where name = 'Frogstar';
-     +----------+-------------------------------------------+
--    | name     | "landmarks"[:2]                           |
-+    | name     | landmarks[:2]                             |
-     +----------+-------------------------------------------+
-     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
-     +----------+-------------------------------------------+
-@@ -895,7 +895,7 @@ an upper-bound::
-     cr> select name, landmarks[1:] from locations
-     ... where name = 'Frogstar';
-     +----------+-------------------------------------------+
--    | name     | "landmarks"[1:]                           |
-+    | name     | landmarks[1:]                             |
-     +----------+-------------------------------------------+
-     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
-     +----------+-------------------------------------------+
-```
-
-**File**: `libs/sql-parser/src/main/java/io/crate/sql/ExpressionFormatter.java` (modified, +6/-5)
-```diff
-@@ -215,15 +215,16 @@ protected String visitBooleanLiteral(BooleanLiteral node, @Nullable List<Express
+@@ -3850,22 +3850,29 @@ skipped and ``NULL`` leaf elements within arrays are preserved.
+ -------------------------
  
-         @Override
-         protected String visitSubscriptExpression(SubscriptExpression node, @Nullable List<Expression> parameters) {
--            return node.base() + "[" + node.index() + "]";
-+            return node.base().accept(this, parameters) +
-+                   "[" + node.index().accept(this, parameters) + "]";
+ The ``null_or_empty(array)`` function returns a Boolean indicating if an array
+-is ``NULL`` or empty (``[]``).
++is ``NULL``, empty (``[]``), or its elements are all ``NULL`` or empty. This
++applies recursively. Please see examples below.
+ 
+ This can serve as a faster alternative to ``IS NULL`` if matching on empty
+-array is acceptable. It makes better use of indices.
++array, or an array with all empty or null elements is acceptable.
++It makes better use of indices.
+ 
+ ::
+ 
+-    cr> SELECT null_or_empty([]) w,
+-    ...        null_or_empty([[]]) x,
+-    ...        null_or_empty(NULL) y,
+-    ...        null_or_empty([1]) z;
+-    +------+-------+------+-------+
+-    | w    | x     | y    | z     |
+-    +------+-------+------+-------+
+-    | TRUE | FALSE | TRUE | FALSE |
+-    +------+-------+------+-------+
++    cr> SELECT null_or_empty([]) a,
++    ...        null_or_empty([[]]) b,
++    ...        null_or_empty(NULL) c,
++    ...        null_or_empty([1]) d,
++    ...        null_or_empty([NULL]) e,
++    ...        null_or_empty([NULL, []]) f,
++    ...        null_or_empty([NULL, [], [1]]) g,
++    ...        null_or_empty([[NULL]]) h,
++    ...        [] IS NULL i;
++    +------+------+------+-------+------+------+-------+------+-------+
++    | a    | b    | c    | d     | e    | f    | g     | h    | i     |
++    +------+------+------+-------+------+------+-------+------+-------+
++    | TRUE | TRUE | TRUE | FALSE | TRUE | TRUE | FALSE | TRUE | FALSE |
++    +------+------+------+-------+------+------+-------+------+-------+
+     SELECT 1 row in set (... sec)
+ 
+ 
+@@ -3956,19 +3963,30 @@ objects::
+ -------------------------
+ 
+ The ``null_or_empty(object)`` function returns a Boolean indicating if an object
+-is ``NULL`` or empty (``{}``).
++is ``NULL``, empty (``{}``), or all of its values are themselves ``NULL``, empty (``{}``),
++or empty array (``[]``). This applies recursively. Please see the example query below.
+ 
+ This can serve as a faster alternative to ``IS NULL`` if matching on empty
+-objects is acceptable. It makes better use of indices.
++objects and objects whose keys are all ``NULL``, ``{}``, ``[]``, or contain
++null or empty child objects is acceptable. It makes better use of indices.
+ 
+ ::
+ 
+-    cr> SELECT null_or_empty({}) x, null_or_empty(NULL) y, null_or_empty({x=10}) z;
+-    +------+------+-------+
+-    | x    | y    | z     |
+-    +------+------+-------+
+-    | TRUE | TRUE | FALSE |
+-    +------+------+-------+
++    cr> SELECT
++    ...  null_or_empty({}) a,
++    ...  null_or_empty(NULL) b,
++    ...  null_or_empty({x=10}) c,
++    ...  null_or_empty({x=null, y=null}) d,
++    ...  null_or_empty({x=1, y=null}) e,
++    ...  null_or_empty({x={y=null}}) f,
++    ...  null_or_empty({x=null}) g,
++    ...  null_or_empty({x=null, y={}, z=[]}) h,
++    ...  {x=null} IS NULL i;
++    +------+------+-------+------+-------+------+------+------+-------+
++    | a    | b    | c     | d    | e     | f    | g    | h    | i     |
++    +------+------+-------+------+-------+------+------+------+-------+
++    | TRUE | TRUE | FALSE | TRUE | FALSE | TRUE | TRUE | TRUE | FALSE |
++    +------+------+-------+------+-------+------+------+------+-------+
+     SELECT 1 row in set (... sec)
+ 
+ 
+```
+
+**File**: `server/src/main/java/io/crate/expression/scalar/NullOrEmptyFunction.java` (modified, +40/-23)
+```diff
+@@ -29,6 +29,7 @@
+ import org.apache.lucene.search.FieldExistsQuery;
+ import org.apache.lucene.search.Query;
+ import org.elasticsearch.common.lucene.search.Queries;
++import org.jspecify.annotations.Nullable;
+ 
+ import io.crate.data.Input;
+ import io.crate.expression.predicate.IsNullPredicate;
+@@ -44,6 +45,7 @@
+ import io.crate.metadata.functions.BoundSignature;
+ import io.crate.metadata.functions.Signature;
+ import io.crate.metadata.functions.Signature.Feature;
++import io.crate.sql.tree.ColumnPolicy;
+ import io.crate.metadata.functions.TypeVariableConstraint;
+ import io.crate.types.ArrayType;
+ import io.crate.types.DataType;
+@@ -81,46 +83,61 @@ private NullOrEmptyFunction(Signature signature, BoundSignature boundSignature)
+     @Override
+     @SafeVarargs
+     public final Boolean evaluate(TransactionContext txnCtx, NodeContext nodeContext, Input<Object>... args) {
+-        Object value = args[0].value();
++        return isNullOrEmpty(args[0].value());
++    }
++
++    private static boolean isNullOrEmpty(Object value) {
+         if (value instanceof Map<?, ?> map) {
+-            return map.isEmpty();
++            return map.values().stream().allMatch(NullOrEmptyFunction::isNullOrEmpty);
          }
- 
-         @Override
-         protected String visitArraySliceExpression(ArraySliceExpression node,
--                                                   List<Expression> context) {
--            return node.base() +
--                   "[" + node.from().map(Expression::toString).orElse("") + ":" +
--                   node.to().map(Expression::toString).orElse("") + "]";
-+                                                   @Nullable List<Expression> parameters) {
-+            return node.base().accept(this, parameters) +
-+                   "[" + node.from().map(e -> e.accept(this, parameters)).orElse("") + ":" +
-+                   node.to().map(e -> e.accept(this, parameters)).orElse("") + "]";
+         if (value instanceof Collection<?> collection) {
+-            return collection.isEmpty();
++            return collection.stream().allMatch(NullOrEmptyFunction::isNullOrEmpty);
          }
- 
-         @Override
-```
-
-**File**: `libs/sql-parser/src/test/java/io/crate/sql/parser/TestStatementBuilder.java` (modified, +3/-0)
-```diff
-@@ -1430,6 +1430,9 @@ public void testTableFunctions() {
-     public void testStatementSubscript() {
-         printStatement("select a['x'] from foo where a['x']['y']['z'] = 1");
-         printStatement("select a['x'] from foo where a[1 + 2]['y'] = 1");
-+        printStatement("select (o || {n={c=1}})['n'] from foo");
-+        printStatement("select (a || b)[1] from foo");
-+        printStatement("select (a || b)[1:2] from foo");
+         return value == null;
      }
  
+-    @Override
+-    public Query toQuery(Function function, Context context) {
+-        assert function.arguments().size() == 1 : "Function has a single argument";
+-        Symbol arg = function.arguments().get(0);
+-        if (!(arg instanceof Reference ref)) {
+-            return null;
+-        }
++    @Nullable
++    private static Query toQuery(Reference ref, Context context) {
+         DataType<?> valueType = ref.valueType();
++        if (valueType instanceof ArrayType<?>) {
++            if (ref.hasDocValues()) {
++                // We don't use the Query from IsNullPredicate.refExistsQuery for the ArrayType
++                // because that doesn't check if an array is empty
++                return new FieldExistsQuery(ref.storageIdent());
++            } else {
++                return null;
++            }
++        }
++
+         if (valueType instanceof ObjectType objectType) {
+-            if (objectType.innerTypes().isEmpty()) {
++            if (objectType.columnPolicy().equals(ColumnPolicy.IGNORED) || objectType.innerTypes().isEmpty()) {
+                 return null;
+             }
+-            BooleanQuery.Builder booleanQuery = new BooleanQuery.Builder()
+-                .setMinimumNumberShouldMatch(1);
+-            for (var entry : objectType.innerTypes().entrySet()) {
+-                String childColumn = entry.getKey();
+-                Reference childRef = context.getRef(ref.column().getChild(childColumn));
++            BooleanQuery.Builder booleanQuery = new BooleanQuery.Builder().setMinimumNumberShouldMatch(1);
++            for (String childName : objectType.innerTypes().keySet()) {
++                Reference childRef = context.getRef(ref.column().getChild(childName));
+                 if (childRef == null) {
+                     return null;
+                 }
+-                Query refExistsQuery = IsNullPredicate.refExistsQuery(childRef, context);
+-                if (refExistsQuery == null) {
++                Query childQuery = toQuery(childRef, context);
++                if (childQuery == null) {
+                     return null;
+                 }
+-                booleanQuery.add(refExistsQuery, Occur.SHOULD);
++                booleanQuery.add(childQuery, Occur.SHOULD);
+             }
+-            return Queries.not(booleanQuery.build());
+-        } else if (valueType instanceof ArrayType<?> && ref.hasDocValues()) {
+-            return Queries.not(new FieldExistsQuery(ref.storageIdent()));
++            return booleanQuery.build();
++        }
++        return IsNullPredicate.refExistsQuery(ref, context);
++    }
++
++    @Override
++    public Query toQuery(Function function, Context context) {
++        assert function.arguments().size() == 1 : "Function has a single argument";
++        Symbol arg = function.arguments().get(0);
++        if (!(arg instanceof Reference ref)) {
++            return null;
+         }
+-        return null;
++        Query query = toQuery(ref, context);
++        return query == null ? null : Queries.not(query);
+     }
+ }
+```
+
+**File**: `server/src/test/java/io/crate/expression/scalar/NullOrEmptyFunctionTest.java` (modified, +327/-4)
+```diff
+@@ -23,61 +23,384 @@
+ 
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
++import java.util.Arrays;
++import java.util.Collections;
+ import java.util.List;
+ import java.util.Map;
+ 
+ import org.elasticsearch.Version;
+ import org.junit.Test;
+ 
++import io.crate.common.collections.MapBuilder;
+ import io.crate.testing.QueryTester;
+ 
+ public class NullOrEmptyFunctionTest extends ScalarTestCase {
+ 
++    private long nextOid = 123;
++
      @Test
+     public void test_null_or_empty_on_object() throws Exception {
+         assertEvaluate("null_or_empty(null::object)", true);
+         assertEvaluate("null_or_empty({a = 10})", false);
+         assertEvaluate("null_or_empty({})", true);
++        assertEvaluate("null_or_empty({a = null})", true);
++        assertEvaluate("null_or_empty({a = ''})", false);
+ 
+         QueryTester.Builder builder = new QueryTester.Builder(
+             THREAD_POOL,
+             clusterService,
+             Version.CURRENT,
+             "create table tbl (obj object as (x int))"
+         );
+-        builder.indexValues("obj", new Object[] { null, Map.of(), Map.of("x", 1) });
++        builder.indexValues("obj", new Object[] { null, Map.of(), Map.of("x", 1), Collections.singletonMap("x", null) });
+         try (var queryTester = builder.build()) {
+             assertThat(queryTester.toQuery("null_or_empty(obj)").toString())
+                 .isEqualTo("+*:* -((FieldExistsQuery [field=obj.x])~1)");
+             List<Object> results = queryTester.runQuery("obj", "null_or_empty(obj)");
++            assertThat(results).containsExactlyInAnyOrder(null, Map.of(), Collections.singletonMap("x", null));
++
++            results = queryTester.runQuery("obj", "not null_or_empty(obj)");
++            assertThat(results).containsExactlyInAnyOrder(Map.of("x", 1));
++        }
++    }
++
++    @Test
++    public void test_null_or_empty_on_nested_object() throws Exception {
++        assertEvaluate("null_or_empty({a = {b = null}})", true);
++        assertEvaluate("null_or_empty({a = {b = {c = null}}})", true);
++        assertEvaluate("null_or_empty({a = {b = 1}})", false);
++        assertEvaluate("null_or_empty({a = {}})", true);
++
++        QueryTester.Builder builder = new QueryTester.Builder(
++            THREAD_POOL,
++            clusterService,
++            Version.CURRENT,
++            "create table tbl (obj object as (x object as (y int)))"
++        );
++        builder.indexValues("obj", new Object[] {
++            null,
++            Map.of(),
++            Map.of("x", Map.of()),
++            Map.of("x", Map.of("y", 1)),
++            Map.of("x", Collections.singletonMap("y", null))
++        });
++        try (var queryTester = builder.build()) {
++            assertThat(queryTester.toQuery("null_or_empty(obj)").toString())
++                .isEqualTo("+*:* -((((FieldExistsQuery [field=obj.x.y])~1))~1)");
++            List<Object> results = queryTester.runQuery("obj", "null_or_empty(obj)");
++            assertThat(results).containsExactlyInAnyOrder(null, Map.of(), Map.of("x", Map.of()), Map.of("x", Collections.singletonMap("y", null)));
++
++            assertThat(queryTester.toQuery("null_or_empty(obj['x'])").toString())
++                .isEqualTo("+*:* -((FieldExistsQuery [field=obj.x.y])~1)");
++            results = queryTester.runQuery("obj", "null_or_empty(obj['x'])");
++            assertThat(results).containsExactlyInAnyOrder(null, Map.of(), Map.of("x", Map.of()), Map.of("x", Collections.singletonMap("y", null)));
++
++            results = queryTester.runQuery("obj", "not null_or_empty(obj)");
++            assertThat(results).containsExactlyInAnyOrder(Map.of("x", Map.of("y", 1)));
++        }
++    }
++
++    @Test
++    public void test_null_or_empty_on_nested_objects_with_array_child() throws Exception {
++        assertEvaluate("null_or_empty({a = {b = {c = []}}})", true);
++
++        QueryTester.Builder builder = new QueryTester.Builder(
++            THREAD_POOL,
++            clusterService,
++            Version.CURRENT,
++            "create table tbl (obj object as (x object as (y object as (arr array(int)))))",
++            () -> ++nextOid
++        );
++        builder.indexValues("obj", new Object[] {
++            null,
++            Map.of(),
++            Map.of("x", Map.of("y", Map.of("arr", Arrays.asList(1)))),
++            Map.of("x", Map.of("y", Map.of("arr", Arrays.asList((Object) null))))
++        });
++        try (var queryTester = builder.build()) {
++            assertThat(queryTester.toQuery("null_or_empty(obj)").toString())
++                .isEqualTo(String.format("+*:* -((((((FieldExistsQuery [field=%s])~1))~1))~1)", queryTester.tableInfo().getReference("obj.x.y.arr").oid()));
++            List<Object> results = queryTester.runQuery("obj", "null_or_empty(obj)");
++            assertThat(results).containsExactlyInAnyOrder(null, Map.of(), Map.of("x", Map.of("y", Map.of("arr", Arrays.asList((Object) null)))));
++
++            assertThat(queryTester.toQuery("null_or_empty(obj['x'])").toString())
++     
 ```
 
-**File**: `server/src/test/java/io/crate/integrationtests/ViewsITest.java` (modified, +14/-0)
+---
+
+### Incident Patch 2: `42c6e43b` (2026-12-18)
+**Commit Message**: Fix NPE on cross join with object child of aliased table
+
+`a.o['k']` of `(SELECT * FROM t1) a` isn't an output of any plan, so
+`JoinGraph` created an edge to `null` and `EliminateCrossJoin` failed.
+Resolve it to the plan of its relation instead.
+
+Fixes: #20903
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +9/-0)
 ```diff
-@@ -374,4 +374,18 @@ public void test_error_on_unknown_object_key_is_persisted() {
-             execute("SELECT * FROM vw1", session);
-         }
+@@ -160,3 +160,12 @@ Fixes
+   ``OBJECT(IGNORED)`` columns, e.g. ``WHERE o['a'] != 1`` or
+   ``WHERE NOT (o['a'] = 1)``, to also match rows where the sub-column was
+   ``NULL`` or missing.
++
++- Fixed an issue that caused a ``NullPointerException`` when joining three or
++  more relations using a comma-separated ``FROM`` list (implicit inner join),
++  if the join condition in the ``WHERE`` clause referenced a child of an
++  ``OBJECT`` column of a subquery, e.g.::
++
++      SELECT a.id, t2.id, t3.id
++      FROM (SELECT * FROM t1) a, t2, t3
++      WHERE a.o['k'] = t2.k AND t2.id = t3.id;
+```
+
+**File**: `server/src/main/java/io/crate/planner/optimizer/joinorder/JoinGraph.java` (modified, +19/-0)
+```diff
+@@ -345,11 +345,30 @@ private boolean addEdges(Symbol condition) {
+             @Override
+             public Void visitField(ScopedSymbol s, Set<LogicalPlan> sources) {
+                 LogicalPlan logicalPlan = outputsToPlan.get(s);
++                if (logicalPlan == null) {
++                    // A sub-column of an object output of an aliased relation, e.g. `a.o['k']` for
++                    // `(SELECT * FROM t) a`, is created on the fly and isn't part of any plan's outputs.
++                    // All outputs of a relation come from the same plan, so use the plan of any output
++                    // of the same relation (e.g. `a.o`).
++                    logicalPlan = findPlanOfRelation(s);
++                }
+                 assert logicalPlan != null : "ScopedSymbol part of joinCondition must exist in outputsToPlan";
+                 sources.add(logicalPlan);
+                 return null;
+             }
+ 
++            @Nullable
++            private LogicalPlan findPlanOfRelation(ScopedSymbol s) {
++                for (var entry : outputsToPlan.entrySet()) {
++                    if (entry.getKey() instanceof ScopedSymbol output) {
++                        if (output.relation().equals(s.relation())) {
++                            return entry.getValue();
++                        }
++                    }
++                }
++                return null;
++            }
++
+             @Override
+             public Void visitReference(Reference ref, Set<LogicalPlan> sources) {
+                 LogicalPlan logicalPlan = outputsToPlan.get(ref);
+```
+
+**File**: `server/src/test/java/io/crate/planner/optimizer/rule/EliminateCrossJoinTest.java` (modified, +22/-0)
+```diff
+@@ -656,4 +656,26 @@ public void test_eliminate_cross_joins_with_remaining_cross_joins() throws Excep
+             "  └ Collect[doc.d | [w] | true]"
+         );
      }
 +
-+    /*
-+     * https://github.com/crate/crate/issues/20769
-+     */
++    // https://github.com/crate/crate/issues/20903
 +    @Test
-+    public void test_view_with_subscript_on_parenthesized_expression() {
-+        execute("CREATE TABLE tbl (o OBJECT AS (a INTEGER))");
-+        execute("INSERT INTO tbl VALUES ('{\"a\": 1}')");
-+        execute("REFRESH TABLE tbl");
-+        execute("CREATE VIEW v AS SELECT (o || {n={c=1}})['n'] AS n FROM tbl");
++    public void test_eliminate_cross_join_with_object_child_of_derived_table() throws Exception {
++        e.addTable("create table t1 (id int, o object as (n object as (k int)))")
++            .addTable("create table t2 (id int, k int)")
++            .addTable("create table t3 (id int)");
 +
-+        execute("SELECT n FROM v");
-+        assertThat(response).hasRows("{c=1}");
++        LogicalPlan plan = e.logicalPlan(
++            "SELECT a.id, t2.id, t3.id " +
++            "FROM (SELECT * FROM t1) a, t2, t3 " +
++            "WHERE a.o['n']['k'] = t2.k AND t2.id = t3.id");
++        assertThat(plan).hasOperators(
++            "Eval[id, id, id]",
++            "  └ HashJoin[INNER | (id = id)]",
++            "    ├ HashJoin[INNER | (k = o['n']['k'])]",
++            "    │  ├ Rename[id, o] AS a",
++            "    │  │  └ Collect[doc.t1 | [id, o] | true]",
++            "    │  └ Collect[doc.t2 | [id, k] | true]",
++            "    └ Collect[doc.t3 | [id] | true]"
++        );
 +    }
  }
 ```
 
 ---
 
-### Incident Patch 2: `71e13b85` (2026-12-08)
-**Commit Message**: Raise minimum required Maven version to 3.9.0
+### Incident Patch 3: `0c84c071` (2026-12-18)
+**Commit Message**: Fix: missing rows for CLUSTERED BY on GEO_SHAPE
 
-`git-commit-id-maven-plugin` (since 10.x), `build-helper-maven-plugin` 3.9.0
-and `versions-maven-plugin` 2.26.0 all require Maven 3.9.0 or newer, so the
-previous minimum of 3.6.3 enforced by maven-enforcer-plugin no longer
-reflected the actual requirement. The Maven wrapper already uses 3.9.16.
+The routing value is created from `toString()` of the `CLUSTERED BY`
+value. Equality of geo shapes is topological, so equal shapes can have
+different representations, e.g. a polygon ring starting at a different
+vertex, and therefore different routing values. A query like
+`WHERE s = 'POLYGON ((1 0, 1 1, 0 1, 0 0, 1 0))'` could miss a row
+inserted as `'POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))'`.
 
-**File**: `pom.xml` (modified, +1/-1)
+Like for `OBJECT` columns, skip extracting routing values for
+`GEO_SHAPE` and `ARRAY(GEO_SHAPE)` `CLUSTERED BY` columns so all shards
+are searched.
+
+Follows: #20759
+Relates: #20755
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +11/-0)
 ```diff
-@@ -382,7 +382,7 @@
- 
-         <versions.jmh>1.37</versions.jmh>
- 
--        <versions.min_maven>3.6.3</versions.min_maven>
-+        <versions.min_maven>3.9.0</versions.min_maven>
-         <!-- Maven Plugins -->
-         <versions.plugin.dependency>3.11.0</versions.plugin.dependency>
-         <versions.plugin.versions>2.26.0</versions.plugin.versions>
-```
-
----
-
-### Incident Patch 3: `1358e6b6` (2026-12-04)
-**Commit Message**: Fix adding dynamic subcolumns to objects containing partition columns
-
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +3/-0)
-```diff
-@@ -76,6 +76,9 @@ Fixes
-   file if the primary key column is a nested object and if the JSON file being
-   read contained JSON literal strings instead of already decoded JSON.
- 
-+- Fixed a ``NullPointerException`` that occurred when adding a dynamic
-+  sub-column to an ``OBJECT`` containing a partition column.
+@@ -169,3 +169,14 @@ Fixes
+       SELECT a.id, t2.id, t3.id
+       FROM (SELECT * FROM t1) a, t2, t3
+       WHERE a.o['k'] = t2.k AND t2.id = t3.id;
 +
- - Fixed an issue where inserting into a table that is partitioned by a
-   sub-column of an ``OBJECT`` column, which has a ``DEFAULT`` expression, would
-   put the row into the partition of the default value instead of the partition
++- Fixed an issue that caused queries filtering on a ``GEO_SHAPE`` or
++  ``ARRAY(GEO_SHAPE)`` ``CLUSTERED BY`` column to miss rows if the filter value
++  is equal to the stored value but is represented differently, e.g.::
++
++      CREATE TABLE t (s GEO_SHAPE) CLUSTERED BY (s);
++      INSERT INTO t (s) VALUES ('POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))');
++      SELECT * FROM t WHERE s = 'POLYGON ((1 0, 1 1, 0 1, 0 0, 1 0))';
++
++  With the fix, all shards are searched instead of only the shard the filter
++  value is routed to, which may result in slower queries.
 ```
 
-**File**: `server/src/main/java/io/crate/execution/dml/ObjectIndexer.java` (modified, +5/-2)
+**File**: `server/src/main/java/io/crate/planner/WhereClauseOptimizer.java` (modified, +14/-5)
 ```diff
-@@ -240,9 +240,12 @@ public void updateTargets(Function<ColumnIdent, Reference> getRef) {
-                     ? null
-                     : (ValueIndexer<Object>) newChildRef.valueType().valueIndexer(table, newChildRef, getRef);
+@@ -54,6 +54,7 @@
+ import io.crate.planner.optimizer.symbol.Optimizer;
+ import io.crate.session.Session;
+ import io.crate.types.ArrayType;
++import io.crate.types.GeoShapeType;
+ import io.crate.types.ObjectType;
  
--                children.put(entry.getKey(), new Child(newChildRef, indexer));
-+                child = new Child(newChildRef, indexer);
-+                entry.setValue(child);
-+            }
-+            if (child.indexer != null) {
-+                child.indexer.updateTargets(getRef);
-             }
--            child.indexer.updateTargets(getRef);
-         }
-         for (String innerColumn : objectType.innerTypes().keySet()) {
-             if (!children.containsKey(innerColumn)) {
+ /**
+@@ -178,7 +179,7 @@ public static DetailedQuery optimize(EvaluatingNormalizer normalizer,
+         var optimizedCastsQuery = Optimizer.optimizeCasts(query, txnCtx, nodeCtx, timeoutToken);
+         EqMatches pkMatches = eqExtractor.extractMatches(pkCols, optimizedCastsQuery, txnCtx, timeoutToken);
+         Set<Symbol> clusteredBy = Collections.emptySet();
+-        if (table.clusteredBy() != null && isObjectOrObjectArray(table, table.clusteredBy()) == false) {
++        if (table.clusteredBy() != null && hasUnstableRoutingValue(table, table.clusteredBy()) == false) {
+             EqualityExtractor.EqMatches clusteredByMatches = eqExtractor.extractParentMatches(
+                 Collections.singletonList(table.clusteredBy()), optimizedCastsQuery, txnCtx, timeoutToken);
+             List<List<Symbol>> clusteredBySymbols = clusteredByMatches.matches();
+@@ -226,11 +227,19 @@ public static DetailedQuery optimize(EvaluatingNormalizer normalizer,
+         );
+     }
+ 
+-    /// The routing value is created via {@code toString()} of the clustered by value. For objects this depends on
+-    /// the key order of the map, so equal objects (or arrays of objects) can result in different routing values.
+-    private static boolean isObjectOrObjectArray(DocTableInfo table, ColumnIdent column) {
++    /// Returns true if values which are equal can result in different routing values, in which case the routing
++    /// value of the filter value cannot be used to narrow down the shards which we query.
++    ///
++    /// - For objects (or arrays of objects) the routing value depends on the key order of the map.
++    /// - For geo shapes (or arrays of geo shapes) equality is topological, so equal shapes can have different
++    ///   representations (e.g. a polygon ring starting at a different vertex) and thus different routing values.
++    private static boolean hasUnstableRoutingValue(DocTableInfo table, ColumnIdent column) {
+         Reference ref = table.getReference(column);
+-        return ref != null && ArrayType.unnest(ref.valueType()).id() == ObjectType.ID;
++        if (ref == null) {
++            return false;
++        }
++        int innerTypeId = ArrayType.unnest(ref.valueType()).id();
++        return innerTypeId == ObjectType.ID || innerTypeId == GeoShapeType.ID;
+     }
+ 
+     private static List<Integer> getPartitionIndices(List<ColumnIdent> pkCols, List<ColumnIdent> partitionCols) {
 ```
 
-**File**: `server/src/test/java/io/crate/integrationtests/ObjectColumnTest.java` (modified, +21/-0)
+**File**: `server/src/test/java/io/crate/planner/WhereClauseOptimizerTest.java` (modified, +16/-0)
 ```diff
-@@ -100,6 +100,27 @@ public void test_filter_on_object_array_clustered_by_column_ignores_key_order()
-         }
+@@ -55,6 +55,8 @@ public void setUpExecutor() throws Exception {
+             .addTable("create table clustered_by_nested_obj (o object as (oo object as (a int, b int))) clustered by (o['oo'])")
+             .addTable("create table clustered_by_obj_child (o object as (a int, b int)) clustered by (o['a'])")
+             .addTable("create table clustered_by_obj_array (o array(object as (a int, b int))) clustered by (o)")
++            .addTable("create table clustered_by_geo_shape (s geo_shape) clustered by (s)")
++            .addTable("create table clustered_by_geo_shape_array (s array(geo_shape)) clustered by (s)")
+             .addTable(
+                 "create table parted (" +
+                 "   id int," +
+@@ -224,6 +226,20 @@ public void test_filter_on_object_child_clustered_by_column_extracts_routing() {
+         assertThat(query.clusteredBy()).satisfiesExactly(isLiteral(1));
      }
  
 +    @Test
-+    public void test_add_dynamic_child_to_object_with_partitioned_child() {
-+        execute("create table t (id int, o object(dynamic) as (k text)) "
-+            + "partitioned by (o['k']) with (number_of_replicas = 0)");
-+        execute("insert into t (id, o) values (1, {k='x'})");
-+        execute("refresh table t");
++    public void test_filter_on_geo_shape_clustered_by_column_does_not_extract_routing() {
++        WhereClauseOptimizer.DetailedQuery query = optimize(
++            "select * from clustered_by_geo_shape where s = 'POLYGON ((1 0, 1 1, 0 1, 0 0, 1 0))'");
++        assertThat(query.clusteredBy()).isEmpty();
++    }
 +
-+        execute("update t set o['m'] = 1");
-+        assertThat(response.rowCount()).isEqualTo(1);
-+
-+        execute("insert into t (id, o) values (2, {k='x', n=1})");
-+        assertThat(response.rowCount()).isEqualTo(1);
-+        execute("refresh table t");
-+
-+        execute("select id, o['m'], o['n'] from t order by id");
-+        assertThat(response).hasRows(
-+            "1| 1| NULL",
-+            "2| NULL| 1"
-+        );
++    @Test
++    public void test_filter_on_geo_shape_array_clustered_by_column_does_not_extract_routing() {
++        WhereClauseOptimizer.DetailedQuery query = optimize(
++            "select * from clustered_by_geo_shape_array where s = ['POLYGON ((1 0, 1 1, 0 1, 0 0, 1 0))']");
++        assertThat(query.clusteredBy()).isEmpty();
 +    }
 +
      @Test
-     public void testInsertIntoDynamicObject() throws Exception {
-         this.setup.setUpObjectTable();
+     public void testFilterOnPKAndVersionResultsInDocKeys() {
+         WhereClauseOptimizer.DetailedQuery query = optimize(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20797** (2026-12-08): Upgrade surefire plugin and adjust tests parallelism (@matriv)
-- **PR #20796** (2026-12-08): Fix lost parentheses of subscript bases in SqlFormatter (backport #20791) (@mergify[bot])
-- **PR #20795** (2026-12-08): Upgrade maven plugins and min maven requirement (@matriv)
-- **PR #20794** (2026-12-08): Update netty to 4.2.22 (backport #20793) (@mergify[bot])
-- **PR #20793** (2026-12-08): Update netty to 4.2.22 (@mfussenegger)
-- **PR #20792** (2026-12-07): Fix adding dynamic subcolumns to objects containing partition columns (backport #20779) (@mergify[bot])
+- **PR #20911** (2026-12-18):  Fix null_or_empty mismatch when used in SELECT vs WHERE (backport #20788) (@mergify[bot])
+- **PR #20909** (2026-12-18): Fix: missing rows for CLUSTERED BY on GEO_SHAPE (backport #20906) (@mergify[bot])
+- **PR #20908** (2026-12-18): Fix NPE on cross join with object child of aliased table (backport #20904) (@mergify[bot])
+- **PR #20907** (2026-12-18): Fix negated filters on children of ignored objects (backport #20905) (@mergify[bot])
+- **PR #20906** (2026-12-18): Fix: missing rows for CLUSTERED BY on GEO_SHAPE (@matriv)
+- **PR #20905** (2026-12-18): Fix negated filters on children of ignored objects (@matriv)
 
 ---
 
@@ -820,25 +1180,34 @@ reflected the actual requirement. The Maven wrapper already uses 3.9.16.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lost parentheses of subscript bases in SqlFormatter
+## X. Change null_or_empty behavior to fix mismatch in behavior when used in SELECT vs
 
 **RULE**:
-When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/appendices/release-notes/6.5.4.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d958ad65`: lost parentheses of subscript bases in SqlFormatter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `02a7eea3`: Change null_or_empty behavior to fix mismatch in behavior when used in SELECT vs WHERE. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.4.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Fixed an issue where a ``VIEW`` using a subscript or array slice on a
-  parenthesized expression, e.g. ``(obj || {n={c=1}})['n']``, returned a
-  different result than the same query executed directly on the source table.
-  ``VIEWs`` must be re-created to fix the issue.
 
+- Fixed an issue where :ref:`null_or_empty <scalar-null-or-empty-object>`
+  on an object with keys with null values (e.g. ``{a: null}``) returned
+  different results depending on whether ``null_or_empty`` was used in
+  the SELECT clause or in the WHERE clause. The behavior of the function has
+  now changed. Please see :ref:`null_or_empty <scalar-null-or-empty-object>`
+  for more details and examples.
+
+- Fixed an issue where :ref:`null_or_empty <scalar-null-or-empty-array>`
+  on an array with all ``NULL`` elements, e.g. ``[NULL]`` returned different
+  results depending on whether ``null_or_empty`` was used in the SELECT clause
+  or in the WHERE clause. The behavior of the function has now changed.
+  Please see :ref:`null_or_empty <scalar-null-or-empty-array>` for more details
+  and examples.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -848,7 +1217,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d958ad65` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `02a7eea3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

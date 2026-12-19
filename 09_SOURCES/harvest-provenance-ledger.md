@@ -20443,3 +20443,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-intfloat-multilingual-e5-small` | `https://huggingface.co/intfloat/multilingual-e5-small` | `hf-intfloa` | Multi-dimensional audit evidence | 2026-12-19T18:51:41.943Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `52214924` | Multi-dimensional audit evidence | 2026-12-19T18:51:44.258Z |
 | `learn-github-oshai-kotlin-logging` | `https://github.com/oshai/kotlin-logging` | `17b14c41` | Multi-dimensional audit evidence | 2026-12-19T18:51:48.558Z |
+| `learn-huggingface-argmaxinc-whisperkit-coreml` | `https://huggingface.co/argmaxinc/whisperkit-coreml` | `hf-argmaxi` | Multi-dimensional audit evidence | 2026-12-19T19:06:37.199Z |
+| `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `7c711512` | Multi-dimensional audit evidence | 2026-12-19T19:06:43.950Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `02a7eea3` | Multi-dimensional audit evidence | 2026-12-19T19:06:52.602Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2dc8d706` | Multi-dimensional audit evidence | 2026-12-19T19:06:54.724Z |

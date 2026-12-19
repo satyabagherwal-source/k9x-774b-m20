@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T18:51:48.565Z",
-  "total_cycles_completed": 19178,
-  "total_learnings_persisted": 19178,
-  "total_rules_promoted": 16256,
+  "last_updated": "2026-12-19T19:06:54.734Z",
+  "total_cycles_completed": 19182,
+  "total_learnings_persisted": 19182,
+  "total_rules_promoted": 16259,
   "history": [
-    {
-      "timestamp": "2026-12-19T01:10:09.087Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T01:24:37.985Z",
-      "repository": "Comfy-Org/Direct3D-v3",
-      "learningId": "learn-huggingface-comfy-org-direct3d-v3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T01:24:40.885Z",
-      "repository": "TaichuAI/ZDTaichu5.0-9B",
-      "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T01:24:51.092Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T01:37:35.133Z",
       "repository": "Comfy-Org/Qwen-Image-2.1",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-19T18:51:48.565Z",
       "repository": "oshai/kotlin-logging",
       "learningId": "learn-github-oshai-kotlin-logging",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T19:06:37.222Z",
+      "repository": "argmaxinc/whisperkit-coreml",
+      "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T19:06:44.098Z",
+      "repository": "GeoPortApp/geoport-desktop",
+      "learningId": "learn-github-geoportapp-geoport-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T19:06:52.612Z",
+      "repository": "crate/crate",
+      "learningId": "learn-github-crate-crate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T19:06:54.734Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

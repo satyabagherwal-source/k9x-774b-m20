@@ -20410,3 +20410,7 @@
 | `CYCLE-20261219-X04Y` | `2026-12-19T18:51:41.938Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`5810bf2b...`) |
 | `CYCLE-20261219-X1XA` | `2026-12-19T18:51:44.254Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14901` | Yes (`5d6b5374...`) |
 | `CYCLE-20261219-X58P` | `2026-12-19T18:51:48.553Z` | `oshai/kotlin-logging` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15025` | Yes (`4f0fb5f7...`) |
+| `CYCLE-20261219-G6X4` | `2026-12-19T19:06:37.192Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`00f97ff1...`) |
+| `CYCLE-20261219-GC4M` | `2026-12-19T19:06:43.942Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`4323a8ea...`) |
+| `CYCLE-20261219-GISZ` | `2026-12-19T19:06:52.595Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15026` | Yes (`5477988f...`) |
+| `CYCLE-20261219-GKFX` | `2026-12-19T19:06:54.717Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15027` | Yes (`470b618a...`) |

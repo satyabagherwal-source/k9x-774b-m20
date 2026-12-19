@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T18:52:00.360Z",
+  "last_updated": "2026-12-19T19:07:05.742Z",
   "total_records": 4482,
   "domains": {
     "A": {
@@ -13909,8 +13909,8 @@
       "title": "Architecture Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-architecture-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "b710eeb8e2a0ef12e283f2e8132edcafa902afaca3a15904b69e3924e5485b66",
-      "created_at": "2026-12-17T04:33:33.040Z"
+      "content_hash": "501b64a8d0578b93de6329dab673af312e5d8a980741dc83eafb96141585d666",
+      "created_at": "2026-12-19T19:06:53.705Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants",
@@ -17909,8 +17909,8 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-research-knowledge-intelligence-argmaxinc-whisper.md",
       "repository": "argmaxinc/whisperkit-coreml",
-      "content_hash": "c4526dde9d47f4a207124f5ede802b9fc478d8b5e20b2db8f9c7c7b26366baae",
-      "created_at": "2026-12-14T03:00:35.419Z"
+      "content_hash": "f6dceb25b44655d3ab26225eb3c099bcfee24652f50bb320919d42ee50bc8d6b",
+      "created_at": "2026-12-19T19:06:37.812Z"
     },
     "DOM-D-53B3E45E": {
       "record_id": "DOM-D-53B3E45E",
@@ -17960,8 +17960,8 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-learnings-research-knowledge-intelligence-hf-argm.md",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
-      "content_hash": "6cb1e86f20d5aa7ae50bbdfd4830128df16f6e1cf58db6345c7e56ba9e9fd6b0",
-      "created_at": "2026-12-14T03:00:57.126Z"
+      "content_hash": "88d0f5f30afd184ef99408f194bd8379a2bfe130a48167e97f92b238f32e9765",
+      "created_at": "2026-12-19T19:07:00.709Z"
     },
     "DOM-D-8A33F79B": {
       "record_id": "DOM-D-8A33F79B",
@@ -18245,8 +18245,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "989592997fa077277a4a4fcf72f619d29045899a42c40f7d780fbc9abf5a039a",
-      "created_at": "2026-12-19T17:12:11.189Z"
+      "content_hash": "bcd7241f3fc43f33981ed3232e114fd3e7afee04ae361dce5e4e9ba869c4ff74",
+      "created_at": "2026-12-19T19:06:55.806Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -36254,8 +36254,8 @@
       "title": "Architecture Intelligence: crate-crate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-learnings-architecture-intelligence-crate-crate-learnings-core-invar.md",
       "repository": "crate-crate-learnings",
-      "content_hash": "bfd692e2243c8a0fc50f141f2047e8aec9694b1bb0a793965520bebedf67a630",
-      "created_at": "2026-12-08T16:03:14.388Z"
+      "content_hash": "3f45c0625e69f3f782fc465e4e47734a1b93cb3461d9b9163eee9bc01845a5fc",
+      "created_at": "2026-12-19T19:07:05.742Z"
     },
     "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -52060,8 +52060,8 @@
       "title": "Technical Construction Intelligence: GeoPortApp/geoport-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-technical-construction-intelligence-geoportapp-geoport-deskto.md",
       "repository": "GeoPortApp/geoport-desktop",
-      "content_hash": "732ab8968b20f95e0b9f248c2a66834e3efd2e4e32b6e92d3338c1eff4a3c4ce",
-      "created_at": "2026-11-29T15:21:01.639Z"
+      "content_hash": "8dfa0b8ec101059fad787725ecf1eaccf66b6ee5f93a319f807cd70e4af33272",
+      "created_at": "2026-12-19T19:06:45.156Z"
     },
     "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants",
@@ -52069,8 +52069,8 @@
       "title": "Technical Construction Intelligence: geoportapp-geoport-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-learnings-technical-construction-intelligence-geoportapp-geop.md",
       "repository": "geoportapp-geoport-learnings",
-      "content_hash": "9beee331420ace418f6fa847e5d038129cd328d3edc59f9778665e23a51c7af5",
-      "created_at": "2026-11-29T15:21:11.768Z"
+      "content_hash": "451ec4fc410cfba6e4927e5e3a427c2b9cb9276fc63235c504bc4b0a14ff8dec",
+      "created_at": "2026-12-19T19:07:02.628Z"
     },
     "DOM-K-E8AAC15D": {
       "record_id": "DOM-K-E8AAC15D",

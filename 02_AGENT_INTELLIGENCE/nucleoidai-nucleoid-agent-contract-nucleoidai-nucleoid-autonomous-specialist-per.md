@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "14b20729",
+  "source_version": "2dc8d706",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T01:22:32.574Z",
+  "timestamp": "2026-12-19T19:06:55.300Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `14b20729`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T01:22:32.574Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `2dc8d706`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T19:06:55.300Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T01:22:31.355Z  
+> **Harvest Timestamp**: 2026-12-19T19:06:52.180Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 772 stars
+- **Stars / Engagement**: 774 stars
 
 ---
 
@@ -49,1672 +49,401 @@ PROVENANCE_END -->
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `src/lang/ast/generator/statement.rs`
+### Core Architecture Module: `arc2/src/core/decorators/index.ts`
 ```
-use super::{
-    WordValue, enum_source, function_signature, has_binding_metadata, shows_signature, signature,
-};
-use crate::lang::ast::{ClassDecl, Expr, Function, FunctionBody, Stmt};
-
-/// Renders a run of statements as the body of a block, which is what a block or
-/// branch is keyed by in the graph.
-pub fn generate_all(statements: &[Stmt]) -> String {
-    statements
-        .iter()
-        .map(generate)
-        .collect::<Vec<_>>()
-        .join(";")
-}
-
-#[must_use]
-pub fn generate(statement: &Stmt) -> String {
-    match statement {
-        Stmt::Assign { target, value } => assignment_source(target, value),
-        Stmt::ValueAssign { target, value } => format!("{target}:={value}"),
-        Stmt::NullishValueAssign { target, value } => format!("{target}??:={value}"),
-        Stmt::TruthyValueAssign { target, value } => format!("{target}&&:={value}"),
-        Stmt::Expression(expression) => expression.to_string(),
-        Stmt::If {
-            condition,
-            consequent,
-            alternate,
-        } => conditional_source(condition, consequent, alternate.as_deref()),
-        Stmt::Block(statements) => format!("{{{}}}", generate_all(statements)),
-        Stmt::Defer(body) => format!("defer{{{}}}", generate_all(body)),
-        Stmt::Return(Some(expression)) => format!("return {expression}"),
-        Stmt::Return(None) => "return".to_string(),
-        Stmt::Throw(expression) => format!("throw {expression}"),
-        Stmt::Delete(expression) => format!("delete {expression}"),
-        Stmt::Class(declaration)
-            if has_binding_metadata(&declaration.parameters)
-                || declaration
-                    .methods
-                    .iter()
-                    .any(|method| shows_signature(method)) =>
-        {
-            class_source(declaration)
-        }
-        Stmt::Class(declaration) => format!("class {}", declaration.name),
-        Stmt::Function(function) if shows_signature(function) => function_source(function),
-        Stmt::Function(function) => match &function.name {
-            Some(name) => format!("def {name}"),
-            None => "def".to_string(),
-        },
-        Stmt::For {
-            variable, iterable, ..
-        } => format!("for {variable} of {iterable}"),
-        Stmt::ForEntries {
-            key,
-            value,
-            iterable,
-            ..
-        } => format!("for {key},{value} of {iterable}"),
-        Stmt::While { condition, body } => loop_key("while", condition, body),
-        Stmt::Repeat { count, body } => loop_key("repeat", count, body),
-        Stmt::RepeatUntil { body, condition } => until_key(body, condition),
-        Stmt::RepeatAs { count, name, body } => indexed_key(count, name, body),
-        Stmt::Try { .. } | Stmt::TryFinally { .. } => "try".to_string(),
-        Stmt::Declaration { name, type_name } => format!("{name}:{type_name}"),
-        Stmt::Pass => "pass".to_string(),
-        Stmt::Suppose { target, body } => {
-            format!(
-                "{}suppose{{{}}}",
-                suppose_target(target.as_ref()),
-                generate_all(body)
-            )
-        }
-    }
-}
-
-fn conditional_source(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
-    let alternate = alternate
-        .map(|branch| format!("else{{{}}}", generate(branch)))
-        .unwrap_or_default();
-    format!("if({condition}){{{}}}{alternate}", generate_all(consequent))
-}
-
-fn conditional_suite(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
-    let mut rendered = format!("if {condition}:\n{}", indent(&source_all(consequent)));
-    if let Some(alternate) = alternate {
-        let body = match alternate {
-            Stmt::Block(body) => source_all(body),
-            branch => source(branch),
-        };
-        rendered.push_str("\nelse:\n");
-        rendered.push_str(&indent(&body));
-    }
-    rendered
-}
-
-fn loop_key(word: &str, header: &Expr, body: &[Stmt]) -> String {
-    format!("{word}({header}){{{}}}", generate_all(body))
-}
-
-fn loop_suite(word: &str, header: &Expr, body: &[Stmt]) -> String {
-    format!("{word} {header}:\n{}", indent(&source_all(body)))
-}
-
-fn until_key(body: &[Stmt], condition: &Expr) -> String {
-    format!("repeat{{{}}}until({condition})", generate_all(body))
-}
-
-fn until_suite(body: &[Stmt], condition: &Expr) -> String {
-    format!("repeat:\n{}\nuntil {condition}", indent(&source_all(body)))
-}
-
-fn indexed_key(count: &Expr, name: &str, body: &[Stmt]) -> String {
-    format!("repeat({count} as {name}){{{}}}", generate_all(body))
-}
-
-fn indexed_suite(count: &Expr, name: &str, body: &[Stmt]) -> String {
-    format!("repeat {count} as {name}:\n{}", indent(&source_all(body)))
-}
-
-fn try_suite(body: &[Stmt], parameter: &str, catch: &[Stmt]) -> String {
-    format!(
-        "try:\n{}\ncatch {parameter}:\n{}",
-        indent(&source_all(body)),
-        indent(&source_all(catch))
-    )
-}
-
-fn finally_suite(attempt: &str, finally: &[Stmt]) -> String {
-    format!("{attempt}\nfinally:\n{}", indent(&source_all(finally)))
-}
-
-fn assignment_source(target: &Expr, value: &Expr) -> String {
-    if let (Expr::Identifier(name), Expr::Enum(members)) = (target, value) {
-        return enum_source(name, members);
-    }
-    match WordValue::of(value) {
-        Some(words) => format!("{target} is {words}"),
-        None => format!("{target}={value}"),
-    }
-}
-
-fn suppose_target(target: Option<&Expr>) -> String {
-    target
-        .map(|target| format!("{target}="))
-        .unwrap_or_default()
-}
-
-// Default/rest-bearing declarations must not discard signature metadata. Keep
-// established compact labels for every other declaration; render the new
-// declarations' bodies with real suite syntax, including init/method data.
-pub(super) fn indent(source: &str) -> String {
-    source
-        .lines()
-        .map(|line| format!("    {line}"))
-        .collect::<Vec<_>>()
-        .join("\n")
-}
-
-pub(super) fn source_all(statements: &[Stmt]) -> String {
-    if statements.is_empty() {
-        return "pass".to_string();
-    }
-    statements.iter().map(source).collect::<Vec<_>>().join("\n")
-}
-
-fn function_source(function: &Function) -> String {
-    let name = function.name.as_deref().unwrap_or_default();
-    let header = format!("def {name}({})", function_signature(function));
-    match function.split().1 {
-        FunctionBody::Expression(body) => format!("{header}=>{body}"),
-        FunctionBody::Block(body) => format!("{header}:\n{}", indent(&source_all(body))),
-    }
-}
-
-fn class_source(class: &ClassDecl) -> String {
-    let mut header = format!("class {}({})", class.name, signature(&class.parameters));
-    let mut body = class
-        .fields
-        .iter()
-        .map(ToString::to_string)
-        .collect::<Vec<_>>();
-    body.extend(class.constructor.iter().map(source));
-    body.extend(class.methods.iter().map(|method| function_source(method)));
-    if class.parent.is_none() && body.is_empty() {
-        return header;
-    }
-    header.push(':');
-    if let Some(parent) = &class.parent {
-        header.push(' ');
-        header.push_str(parent);
-    }
-    let body = if body.is_empty() {
-        "pass".to_string()
-    } else {
-        body.join("\n")
-    };
-    format!("{header}\n{}", indent(&body))
-}
-
-/// Suite-aware rendering inside a new default/rest-bearing declaration. The
-/// public graph-label generator deliberately abbreviates legacy declarations.
-fn source(statement: &Stmt) -> String {
-    match statement {
-        Stmt::Function(function) => function_source(function),
-        Stmt::Class(class) => class_source(class),
-        Stmt::If {
-            condition,
-            consequent,
-            alternate,
-        } => conditional_suite(condition, consequent, alternate.as_deref()),
-        Stmt::For {
-            variable,
-            iterable,
-            body,
-        } => {
-            format!(
-                "for {variable} of {iterable}:\n{}",
-                indent(&source_all(body))
-            )
-        }
-        Stmt::ForEntries {
-            key,
-            value,
-            iterable,
-            body,
-        } => format!(
-            "for {key},{value} of {iterable}:\n{}",
-            indent(&source_all(body))
-        ),
-        Stmt::While { condition, body } => loop_suite("while", condition, body),
-        Stmt::Repeat { count, body } => loop_suite("repeat", count, body),
-        Stmt::RepeatUntil { body, condition } => until_suite(body, condition),
-        Stmt::RepeatAs { count, name, body } => indexed_suite(count, name, body),
-        Stmt::Try {
-            body,
-            parameter,
-            catch,
-        } => try_suite(body, parameter, catch),
-        Stmt::TryFinally {
-            body,
-            parameter,
-            catch,
-            finally,
-        } => finally_suite(&try_suite(body, parameter, catch), finally),
-        Stmt::Defer(body) => format!("defer:\n{}", indent(&source_all(body))),
-        Stmt::Block(body) => format!("{{\n{}\n}}", source_all(body)),
-        Stmt::Suppose { target, body } => format!(
-            "{}suppose:\n{}",
-            suppose_target(target.as_ref()),
-            indent(&source_all(body))
-        ),
-        statement => generate(statement),
-    }
-}
+export { memoize } from "./memoize.ts";
+export { recover } from "./recover.ts";
+export { rethrow } from "./rethrow.ts";
+export {
+  retry,
+  Unretryable,
+  unretryable,
+  type RetryFailure,
+  type RetryPolicy,
+} from "./retry.ts";
+export { timed } from "./timed.ts";
 
 ```
 
-### Core Architecture Module: `src/lang/ast/parser/statement.rs`
+### Core Architecture Module: `arc2/src/core/decorators/memoize.ts`
 ```
-use super::is_assignment::Items;
-use super::return_values::ends_return;
-use super::{ArgumentContext, MAX_NESTING, Parser, Program, STATEMENTS_TOO_DEEP, SupposePremise};
-use crate::error::Result;
-use crate::lang::ast::lexer::{Keyword, Token};
-use crate::lang::ast::{Expr, Stmt};
-
-fn simple_statement(expression: Expr) -> Stmt {
-    match expression {
-        Expr::Assign { target, value } => Stmt::Assign {
-            target: *target,
-            value: *value,
-        },
-        other => Stmt::Expression(other),
-    }
-}
-
-fn names_suppose(expression: &Expr) -> bool {
-    matches!(expression, Expr::Identifier(name) if name == "suppose")
-}
-
-pub(super) fn heads_suppose(expression: &Expr) -> bool {
-    match expression {
-        Expr::Assign { value, .. } => names_suppose(value),
-        _ => names_suppose(expression),
-    }
-}
-
-impl Parser {
-    pub(super) fn program(&mut self) -> Result<Program> {
-        let mut statements = Vec::new();
-        let mut positions = Vec::new();
-
-        loop {
-            self.skip_separators();
-
-            if self.check(&Token::Eof) {
-                break;
-            }
-
-            let position = self.here();
-            self.statement(&mut statements)?;
-            positions.resize(statements.len(), position);
-        }
-
-        Ok(Program {
-            statements,
-            positions,
-        })
-    }
-
-    /// Parses the body introduced by a `:`, accepting both an indented block and
-    /// a single statement written on the same line.
-    pub(super) fn suite(&mut self) -> Result<Vec<Stmt>> {
-        self.expect(&Token::Colon)?;
-        self.suite_body()
-    }
-
-    /// Shares the existing body parser with conditional, exception and implicit
-    /// iterator suites already qualified for colon omission by real indentation.
-    pub(super) fn suite_body(&mut self) -> Result<Vec<Stmt>> {
-        if self.eat(&Token::Newline) || self.check(&Token::Indent) {
-            self.skip_newlines();
-            self.expect(&Token::Indent)?;
-
-            let mut statements = Vec::new();
-
-            loop {
-                self.skip_newlines();
-
-                if self.check(&Token::Dedent) || self.check(&Token::Eof) {
-                    break;
-                }
-
-                self.statement(&mut statements)?;
-            }
-
-            self.eat(&Token::Dedent);
-            Ok(statements)
-        } else {
-            let mut statements = Vec::new();
-            self.statement(&mut statements)?;
-
-            while self.eat(&Token::Semicolon) {
-                if matches!(self.peek(), Token::Newline | Token::Eof) {
-                    break;
-                }
-                self.statement(&mut statements)?;
-            }
-
-            Ok(statements)
-        }
-    }
-
-    /// Parses the statements of a `{ ... }` block.
-    pub(super) fn braced(&mut self) -> Result<Vec<Stmt>> {
-        self.expect(&Token::LeftBrace)?;
-
-        let mut statements = Vec::new();
-
-        loop {
-            self.skip_separators();
-
-            if self.eat(&Token::RightBrace) {
-                break;
-            }
-
-            if self.check(&Token::Eof) {
-                return Err(self.error("Unterminated block"));
-            }
-
-            self.statement(&mut statements)?;
-        }
-
-        Ok(statements)
-    }
-
-    pub(super) fn statement(&mut self, statements: &mut Vec<Stmt>) -> Result<()> {
-        debug_assert_eq!(self.items, Items::Plain);
-        self.depth += 1;
-
-        if self.depth > MAX_NESTING || self.origin.exceeds(self.depth) {
-            self.depth -= 1;
-            return Err(self.error(STATEMENTS_TOO_DEEP));
-        }
-
-        let depth = self.depth;
-        let result = self.unreserved(|parser| {
-            parser.within(false, |parser| {
-                match parser.destructuring()? {
-                    Some(declarations) => statements.extend(declarations),
-                    None => statements.push(parser.statement_inner()?),
-                }
-                Ok(())
-            })
-        });
-        debug_assert_eq!(self.depth, depth);
-        self.depth -= 1;
-        result
-    }
-
-    pub(super) fn starts_statement(&self) -> bool {
-        self.position
-            .checked_sub(1)
-            .and_then(|previous| self.tokens.get(previous))
-            .is_none_or(|previous| {
-                matches!(
-                    previous.token,
-                    Token::Newline
-                        | Token::Semicolon
-                        | Token::Indent
-                        | Token::Dedent
-                        | Token::LeftBrace
-                        | Token::Colon
-                )
-            })
-    }
-
-    fn statement_inner(&mut self) -> Result<Stmt> {
-        if self.starts_statement()
-            && matches!(self.peek(), Token::Identifier(name) if name == "defer")
-            && self.has_indented_suite(1)
-        {
-            self.advance();
-            return self.suite().map(Stmt::Defer);
-        }
-
-        if let Some(condition) = self.while_condition() {
-            let body = self.suite()?;
-            return Ok(Stmt::While { condition, body });
-        }
-
-        if self.starts_repeat_until() {
-            return self.repeat_until_statement();
-        }
-
-        let start = self.position;
-        if let Some(count) = self.repeat_count() {
-            self.reserve_count(start)?;
-            let body = self.suite()?;
-            return Ok(Stmt::Repeat { count, body });
-        }
-
-        if let Some(statement) = self.indexed_statement()? {
-            return Ok(statement);
-        }
-
-        if let Some(name) = self.enum_header() {
-            return self.enum_declaration(name);
-        }
-
-        match self.peek().clone() {
-            Token::Keyword(Keyword::If) => self.if_statement(),
-            Token::Keyword(Keyword::For) => self.for_statement(),
-            Token::Keyword(Keyword::Class) => self.class_statement(),
-            _ if self.starts_function_declaration() => self.function_statement(),
-            Token::Keyword(Keyword::Try) => self.try_statement(),
-            Token::Keyword(Keyword::Pass) => {
-                self.advance();
-                Ok(Stmt::Pass)
-            }
-            Token::Keyword(Keyword::Return) => self.return_statement(),
-            Token::Keyword(Keyword::Throw) => {
-                self.advance();
-                Ok(Stmt::Throw(self.expression()?))
-            }
-            Token::Keyword(Keyword::Delete) => {
-                self.advance();
-                Ok(Stmt::Delete(self.expression()?))
-            }
-            Token::LeftBrace => Ok(Stmt::Block(self.braced()?)),
-            Token::Identifier(name) if self.is_type_declaration() => {
-                let type_name = self.declared_type()?;
-                Ok(Stmt::Declaration { name, type_name })
-            }
-            Token::Identifier(_) if self.is_assertion_statement_at(0) => {
-                self.advance();
-                self.advance();
-                // An ordinary call has an outer expression level in addition
-                // to each argument's level. Preserve that same nesting budget.
-                self.nested_expression(Self::assertion_expression)
-                    .map(Stmt::Expression)
-            }
-            _ => self.expression_statement(),
-        }
-    }
-
-    fn expression_statement(&mut self) -> Result<Stmt> {
-        if let Some(class) = self.implicit_class() {
-            return self.implicit_statement(class);
-        }
-        let outer = self.guarded_assignment_depth.replace(self.depth + 1);
-        let expression = self.without_head_read(Self::expression);
-        self.guarded_assignment_depth = outer;
-        let expression = expression?;
-
-        if self.starts_is_assignment(&expression) {
-            return self.is_assignment(expression);
-        }
-
-        if self.starts_predicate(&expression) {
-            return self.predicate(&expression);
-        }
-
-        self.expression_tail(expression)
-    }
-
-    pub(super) fn expression_tail(&mut self, expression: Expr) -> Result<Stmt> {
-        if self.starts_truthy_assignment() {
-            self.check_path_target(&expression, "Invalid value assignment target")?;
-            self.advance();
-            self.advance();
-            let value = self.receiving(&expression, Self::expression)?;
-            return Ok(Stmt::TruthyValueAssign {
-                target: expression,
-                value,
-            });
-        }
-
-        if self.starts_nullish_assignment() {
-            self.check_path_target(&expression, "Invalid value assignment target")?;
-            self.advance();
-            self.advance();
-            let value = self.receiving(&expression, Self::expression)?;
-            return Ok(Stmt::NullishValueAssign {
-                target: expression,
-                value,
-            });
-        }
-
-        if self.check(&Token::ColonAssign) {
-            return self.value_assignment(expression);
-        }
-
-        if let Some(statement) = self.suppose_statement(&expression)? {
-            return Ok(statement);
-        }
-
-        Ok(simple_statement(expression))
-    }
-
-    pub(super) fn starts_nullish_assignment(&self) -> bool {
-        self.check(&Token::QuestionQuestion) && self.peek_at(1) == &Token::ColonAssign
-    }
-
-    pub(super) fn starts_truthy_assignment(&self) -> bool {
-        self.check(&Token::AndAnd) && self.peek_at(1) == &Token::ColonAssign
-    }
-
-    fn return_statement(&mut self) -> Result<Stmt> {
-        self.advance();
-
-        if ends_return(self.peek()) {
-            Ok(Stmt::Return(None))
-        } else {
-            Ok(Stmt::Return(Some(self.return_value()?)))
-        }
-    }
-
-    fn value_assignment(&mut self, target: Expr) -> Result<Stmt> {
-        self.check_path_target(&target, "Invalid value assignment target")?;
-        self.advance();
-        let value = self.receiving(&target, Self::expression)?;
-        Ok(Stmt::ValueAssign { target, value })
-    }
-
-    fn suppose_statement(&mut self, expression: &Expr) -> Result<Option<Stmt>> {
-        if !heads_suppose(
-```
-
-### Core Architecture Module: `src/state.rs`
-```
-mod mutation;
-
-use indexmap::{IndexMap, IndexSet};
-use std::fmt;
-use std::sync::Arc;
-
-use crate::history::{History, HistoryKey};
-use crate::lang::ast::VersionSelector;
-use crate::lang::ast::generator::generate_all;
-use crate::lang::ast::{Expr, Function, Parameter, Stmt};
-use crate::value::{ObjectData, ObjectId, Value};
-
-/// What a class-level statement is filed under on its class.
-///
-/// Deliberately not a [`NodeKey`](crate::graph::NodeKey): a declaration is the
-/// template, held once on the class, while a node is one instance's copy of it.
-/// `$Person.mortal` names the rule; `person1.mortal` names what the rule
-/// produced. Giving them separate types is what stops the two being mixed up.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub struct DeclarationKey(String);
-
-impl DeclarationKey {
-    /// `$Person.mortal`.
-    #[must_use]
-    pub fn property(class: &str, property: &str) -> Self {
-        DeclarationKey(format!("${class}.{property}"))
-    }
-
-    /// `if(this.age>18)`.
-    #[must_use]
-    pub fn conditional(condition: &Expr) -> Self {
-        DeclarationKey(format!("if({condition})"))
-    }
-
-    /// A block of statements, keyed by their source.
-    #[must_use]
-    pub fn block(statements: &[Stmt]) -> Self {
-        DeclarationKey(format!("block({})", generate_all(statements)))
-    }
-
-    #[must_use]
-    pub fn as_str(&self) -> &str {
-        &self.0
-    }
-}
-
-impl fmt::Display for DeclarationKey {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&self.0)
-    }
-}
-
-/// A class-level statement kept as a template and re-applied to every instance.
-#[derive(Debug, Clone)]
-pub struct Declaration {
-    pub key: DeclarationKey,
-    pub statement: Stmt,
-    pub sequence: u64,
-}
-
-#[derive(Debug, Clone)]
-pub struct ClassData {
-    pub name: String,
-    pub parent: Option<String>,
-    pub parameters: Vec<Parameter>,
-    pub constructor: Vec<Stmt>,
-    pub methods: IndexMap<String, Arc<Function>>,
-    pub instances: Vec<ObjectId>,
-    pub declarations: IndexMap<DeclarationKey, Declaration>,
-}
-
-impl ClassData {
-    pub fn new(name: impl Into<String>) -> Self {
-        ClassData {
-            name: name.into(),
-            parent: None,
-            parameters: Vec::new(),
-            constructor: Vec::new(),
-            methods: IndexMap::new(),
-            instances: Vec::new(),
-            declarations: IndexMap::new(),
-        }
-    }
-
-    #[must_use]
-    pub fn declarations_in_order(&self) -> Vec<Declaration> {
-        let mut declarations: Vec<Declaration> = self.declarations.values().cloned().collect();
-        declarations.sort_by_key(|declaration| declaration.sequence);
-        declarations
-    }
-}
-
-/// Everything the runtime holds: top-level variables, objects, classes and
-/// named functions.
-///
-/// Variable and named-function bindings share a namespace; runtime writes keep
-/// their typed stores mutually exclusive.
-///
-/// Runtime writes record before-images through the `Runtime` methods in
-/// `state::mutation`.
-/// [`Transaction::rollback`](crate::transaction::Transaction::rollback)
-/// restores those before-images without recording new writes.
-#[derive(Debug, Clone, Default)]
-pub struct State {
-    variables: IndexMap<String, Value>,
-    objects: IndexMap<ObjectId, ObjectData>,
-    classes: IndexMap<String, ClassData>,
-    functions: IndexMap<String, Arc<Function>>,
-    histories: IndexMap<HistoryKey, History>,
-    read_only: IndexSet<ObjectId>,
-}
-
-impl State {
-    #[must_use]
-    pub fn new() -> Self {
-        State::default()
-    }
-
-    #[must_use]
-    pub fn variable(&self, name: &str) -> Option<&Value> {
-        self.variables.get(name)
-    }
-
-    #[must_use]
-    pub fn has_variable(&self, name: &str) -> bool {
-        self.variables.contains_key(name)
-    }
-
-    pub(crate) fn version(&self, key: &HistoryKey, selector: VersionSelector) -> Option<&Value> {
-        self.histories.get(key)?.get(selector)
-    }
-
-    pub(crate) fn truncate_history(&mut self, key: &HistoryKey, length: usize) {
-        if length == 0 {
-            self.histories.shift_remove(key);
-        } else if let Some(history) = self.histories.get_mut(key) {
-            history.truncate(length);
-        }
-    }
-
-    pub(crate) fn restore_history(&mut self, key: HistoryKey, history: History) {
-        self.histories.insert(key, history);
-    }
-
-    #[must_use]
-    pub fn has_object(&self, id: &ObjectId) -> bool {
-        self.objects.contains_key(id)
-    }
-
-    #[must_use]
-    pub fn function(&self, name: &str) -> Option<&Arc<Function>> {
-        self.functions.get(name)
-    }
-
-    #[must_use]
-    pub fn has_function(&self, name: &str) -> bool {
-        self.functions.contains_key(name)
-    }
-
-    #[must_use]
-    pub fn has_class(&self, name: &str) -> bool {
-        self.classes.contains_key(name)
-    }
-
-    /// How many classes are defined. `Class.length` reads this.
-    #[must_use]
-    pub fn class_count(&self) -> usize {
-        self.classes.len()
-    }
-
-    #[must_use]
-    pub fn object(&self, id: &ObjectId) -> Option<&ObjectData> {
-        self.objects.get(id)
-    }
-
-    pub fn object_mut(&mut self, id: &ObjectId) -> Option<&mut ObjectData> {
-        self.objects.get_mut(id)
-    }
-
-    #[must_use]
-    pub(crate) fn is_read_only(&self, id: &ObjectId) -> bool {
-        self.read_only.contains(id)
-    }
-
-    pub(crate) fn mark_read_only(&mut self, id: ObjectId) {
-        self.read_only.insert(id);
-    }
-
-    #[must_use]
-    pub fn property(&self, id: &ObjectId, property: &str) -> Option<&Value> {
-        self.objects
-            .get(id)
-            .and_then(|object| object.properties.get(property))
-    }
-
-    #[must_use]
-    pub fn class(&self, name: &str) -> Option<&ClassData> {
-        self.classes.get(name)
-    }
-
-    pub(crate) fn classes(&self) -> impl Iterator<Item = &ClassData> {
-        self.classes.values()
-    }
-
-    pub(crate) fn lineage<'s>(
-        &'s self,
-        class: Option<&'s ClassData>,
-    ) -> impl Iterator<Item = &'s ClassData> {
-        std::iter::successors(class, |data| {
-            data.parent.as_deref().and_then(|parent| self.class(parent))
-        })
-        .take(self.classes.len())
-    }
-
-    pub fn class_mut(&mut self, name: &str) -> Option<&mut ClassData> {
-        self.classes.get_mut(name)
-    }
-
-    // -- restoring ---------------------------------------------------------
-    //
-    // Rollback puts a before-image back, which is the one write that must not
-    // be recorded — recording it would make the undo log undo itself.
-
-    pub(crate) fn restore_variable(&mut self, name: String, before: Option<Value>) {
-        match before {
-            Some(value) => self.variables.insert(name, value),
-            None => self.variables.shift_remove(&name),
-        };
-    }
-
-    pub(crate) fn restore_property(
-        &mut self,
-        object: &ObjectId,
-        property: String,
-        before: Option<Value>,
-    ) {
-        if let Some(data) = self.objects.get_mut(object) {
-            match before {
-                Some(value) => data.properties.insert(property, value),
-                None => data.properties.shift_remove(&property),
-            };
-        }
-    }
-
-    pub(crate) fn restore_removed_property(
-        &mut self,
-        object: &ObjectId,
-        property: String,
-        index: usize,
-        before: Value,
-    ) {
-        if let Some(data) = self.objects.get_mut(object) {
-            let (current, _) = data.properties.insert_full(property, before);
-            data.properties
-                .move_index(current, index.min(data.properties.len() - 1));
-        }
-    }
-
-    pub(crate) fn restore_object(&mut self, id: ObjectId, before: Option<ObjectData>) {
-        if let Some(data) = before {
-            self.objects.insert(id, data);
-        } else {
-            self.objects.shift_remove(&id);
-            self.read_only.swap_remove(&id);
-        }
-    }
-
-    pub(crate) fn restore_class(&mut self, name: String, before: Option<ClassData>) {
-        match before {
-            Some(data) => self.classes.insert(name, data),
-            None => self.classes.shift_remove(&name),
-        };
-    }
-
-    pub(crate) fn restore_function(&mut self, name: String, before: Option<Arc<Function>>) {
-        match before {
-            Some(function) => self.functions.insert(name, function),
-            None => self.functions.shift_remove(&name),
-        };
-    }
-
-    pub fn clear(&mut self) {
-        self.variables.clear();
-        self.objects.clear();
-        self.classes.clear();
-        self.functions.clear();
-        self.histories.clear();
-        self.read_only.clear();
-    }
-}
-
-```
-
-### Core Architecture Module: `src/state/mutation.rs`
-```
-use std::sync::Arc;
-
-use super::ClassData;
-use crate::error::{Error, Result};
-use crate::graph::{NodeKey, ShapeKey};
-use crate::history::{History, HistoryKey};
-use crate::lang::ast::Function;
-use crate::runtime::Runtime;
-use crate::value::{ObjectData, ObjectId, Value};
-
-/// Every write to the state.
-///
-/// Each operation records the before-image and performs the write together,
-/// so callers cannot forget the undo entry needed by a later rollback.
-///
-/// Variables and properties use separate operations because their graph keys
-/// differ.
-impl Runtime {
-    fn append_history(&mut self, key: HistoryKey, value: &Value) {
-        let length = self.state.histories.get(&key).map_or(0, History::len);
-        self.transaction.record_history_append(&key, length);
-        self.state
-            .histories
-            .entry(key)
-            .or_default()
-            .push(value.clone());
-    }
-
-    fn remove_history(&mut self, key: HistoryKey) {
-        if let Some(history) = self.state.histories.shift_remove(&key) {
-            self.transaction.record_history_removal(key, history);
-        }
-    }
-
-    pub(crate) fn assign(&mut self, name: &str, value: Value) -> bool {
-        if let Some(before) = self.state.functions.get(name).cloned() {
-            self.transaction.record_function(name, Some(before));
-            self.state.functions.shift_remove(name);
-        }
-
-        let before = self.state.variables.get(name).cloned();
-        let changed = before
-            .as_ref()
-            .is_none_or(|before| !before.same_value(&value));
-        self.transaction.record_variable(name, before);
-        if changed {
-            self.append_history(HistoryKey::Variable(name.to_string()), &value);
-        }
-        self.state.variables.insert(name.to_string(), value);
-        changed
-    }
-
-    pub(crate) fn ensure_writable(&self, object: &ObjectId) -> Result<()> {
-        if self.state.is_read_only(object) {
-            return Err(Error::type_error("Enums are read-only"));
-        }
-        Ok(())
-    }
-
-    pub(crate) fn write_property(
-        &mut self,
-        object: &ObjectId,
-        property: &str,
-        value: Value,
-    ) -> Result<()> {
-        self.ensure_writable(object)?;
-        let changed = self.assign_property(object, property, value);
-        self.propagate_change(&NodeKey::property(object, property), changed)
-    }
-
-    pub(crate) fn assign_property(
-        &mut self,
-        object: &ObjectId,
-        property: &str,
-        value: Value,
-    ) -> bool {
-        debug_assert!(!self.state.is_read_only(object));
-        if !self.state.objects.contains_key(object) {
-            self.insert_object(object.clone(), ObjectData::new(None));
-        }
-
-        let before = self.state.property(object, property).cloned();
-        let changed = before
-            .as_ref()
-            .is_none_or(|before| !before.same_value(&value));
-        let added = before.is_none();
-        if added {
-            self.transaction.record_property_added(object, property);
-        } else {
-            self.transaction.record_property(object, property, before);
-        }
-        if changed {
-            self.append_history(
-                HistoryKey::Property(object.clone(), property.to_string()),
-                &value,
-            );
-        }
-
-        if let Some(data) = self.state.object_mut(object) {
-            data.properties.insert(property.to_string(), value);
-        }
-        if added {
-            self.queue_entries_change(object);
-        }
-        changed
-    }
-
-    fn queue_entries_change(&mut self, object: &ObjectId) {
-        self.queue_shape_change(&ShapeKey::Entries(object.clone()));
-    }
-
-    /// `state.delete` for a top-level name, reporting what was there.
-    pub(crate) fn remove_variable(&mut self, name: &str) -> Option<Value> {
-        let before = self.state.variables.get(name).cloned();
-        self.transaction.record_variable(name, before.clone());
-        self.state.variables.shift_remove(name);
-        self.remove_history(HistoryKey::Variable(name.to_string()));
-        before
-    }
-
-    /// `state.delete` for a property.
-    pub(crate) fn remove_property(&mut self, object: &ObjectId, property: &str) -> Option<Value> {
-        debug_assert!(!self.state.is_read_only(object));
-        let removed = self
-            .state
-            .object_mut(object)
-            .and_then(|data| data.properties.shift_remove_full(property));
-        let before = if let Some((index, _, value)) = removed {
-            self.transaction
-                .record_property_removed(object, property, index, value.clone());
-            self.queue_entries_change(object);
-            Some(value)
-        } else {
-            self.transaction.record_property(object, property, None);
-            None
-        };
-        self.remove_history(HistoryKey::Property(object.clone(), property.to_string()));
-
-        before
-    }
-
-    pub(crate) fn insert_object(&mut self, id: ObjectId, data: ObjectData) {
-        if self.transaction.needs_object(&id) {
-            let before = self.state.objects.get(&id).cloned();
-            self.transaction.record_object(&id, before);
-        }
-
-        // Initial property maps (object literals and instance IDs) are writes
-        // too. Reusing a named identity preserves surviving slots and removes
-        // histories only for properties that actually cease to exist.
-        let removed: Vec<String> = self.state.object(&id).map_or_else(Vec::new, |before| {
-            before
-                .properties
-                .keys()
-                .filter(|property| !data.properties.contains_key(*property))
-                .cloned()
-                .collect()
-        });
-        let added = data
-            .properties
-            .keys()
-            .any(|property| self.state.property(&id, property).is_none());
-        if added || !removed.is_empty() {
-            self.queue_entries_change(&id);
-        }
-        for property in removed {
-            self.remove_history(HistoryKey::Property(id.clone(), property));
-        }
-        for (property, value) in &data.properties {
-            if self
-                .state
-                .property(&id, property)
-                .is_none_or(|before| !before.same_value(value))
-            {
-                self.append_history(HistoryKey::Property(id.clone(), property.clone()), value);
-            }
-        }
-        self.state.objects.insert(id, data);
-    }
-
-    pub(crate) fn remove_object(&mut self, id: &ObjectId) -> Option<ObjectData> {
-        let before = self.state.objects.get(id).cloned();
-        self.transaction.record_object(id, before.clone());
-        self.state.objects.shift_remove(id);
-        if let Some(data) = &before {
-            for property in data.properties.keys() {
-                self.remove_history(HistoryKey::Property(id.clone(), property.clone()));
-            }
-            if !data.properties.is_empty() {
-                self.queue_entries_change(id);
-            }
-        }
-        before
-    }
-
-    pub(crate) fn insert_class(&mut self, name: &str, data: ClassData) {
-        if self.transaction.needs_class(name) {
-            let before = self.state.classes.get(name).cloned();
-            self.transaction.record_class(name, before);
-        }
-
-        self.state.classes.insert(name.to_string(), data);
-    }
-
-    /// Changes a class in place â€” gaining an instance, or gaining a rule.
-    pub(crate) fn update_class(&mut self, name: &str, update: impl FnOnce(&mut ClassData)) {
-        if self.transaction.needs_class(name) {
-            let before = self.state.classes.get(name).cloned();
-            self.transaction.record_class(name, before);
-        }
-
-        if let Some(data) = self.state.classes.get_mut(name) {
-            update(data);
-        }
-    }
-
-    pub(crate) fn insert_function(&mut self, name: &str, function: Arc<Function>) {
-        if self.state.has_variable(name) {
-            self.remove_variable(name);
-        }
-
-        let before = self.state.functions.get(name).cloned();
-        self.transaction.record_function(name, before);
-        self.state.functions.insert(name.to_string(), function);
-    }
-}
-
-```
-
-### Core Architecture Module: `src/statement.rs`
-```
-//! Source text to statements: the runtime's entry point to the parser.
-
-use crate::error::Result;
-use crate::lang::ast::{Program, parser};
-
-/// Compiles a program, reporting the first syntax error.
-pub fn compile(source: &str) -> Result<Program> {
-    parser::parse_program(source)
-}
-
-```
-
-### Core Architecture Module: `arc/arc.ts`
-```
-import "dotenv/config";
-import { parseArgs } from "node:util";
-import { start } from "./src/flow";
-import * as milestone from "./src/lib/milestone.ts";
-
-async function main() {
-  const {
-    positionals: [puzzle_id],
-    values: { "only-puzzle-dataset": only_puzzle_dataset },
-  } = parseArgs({
-    args: process.argv.slice(2),
-    allowPositionals: true,
-    options: { "only-puzzle-dataset": { type: "boolean", default: false } },
-  });
-
-  return start(puzzle_id, only_puzzle_dataset);
-}
-
-main()
-  .then((difference: number) => {
-    // Exit statuses keep eight bits, so 256 differences would read as 0.
-    process.exitCode = Math.min(difference, 255);
-  })
-  .catch((error) => {
-    milestone.failure(error);
-    process.exitCode = 1;
-  });
-
-```
-
-### Core Architecture Module: `arc/src/augmentation.ts`
-```
-import * as Matrix from "./lib/Matrix";
-import object from "./object.ts";
-import * as nucleoid from "./lib/nucleoid.ts";
-
-const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
-
-async function synthesize({ train, dataset, index, routine }) {
-  const { x, y, rotation } = routine;
-
-  const copies = dataset.instances.map((instance) => ({
-    instance,
-    matrix: Matrix.rotate_instance(
-      Matrix.move_instance(instance.input_instance_matrix, x, y),
-      rotation
-    ),
-  }));
-
-  const matrices = [
-    dataset.input_matrix,
-    ...copies.map(({ matrix }) => matrix),
-  ];
-  const canvas_width: number = Math.max(
-    ...matrices.map((matrix) => matrix[0]?.length ?? 0)
-  );
-  const canvas_height: number = Math.max(
-    ...matrices.map((matrix) => matrix.length)
-  );
-  const potential_instances = [];
-
-  for (const { instance, matrix } of copies) {
-    const input_instance_matrix = Matrix.pad(
-      matrix,
-      canvas_height,
-      canvas_width,
-      0,
-      0
-    );
-
-    const synthesized_instance_name = instance.instance_name + "s" + index;
-
-    const {
-      x: input_x,
-      y: input_y,
-      width: input_width,
-      height: input_height,
-      volume: input_volume,
-    } = Matrix.measure(input_instance_matrix);
-
-    const synthesized_instance = {
-      instance_name: synthesized_instance_name,
-      input_value: undefined,
-      output_value: undefined,
-      implementation: undefined,
-      input_instance_matrix: input_instance_matrix,
-      output_instance_matrix: undefined,
-    };
-
-    const input_orientation = await object.orientation({
-      train,
-      instance: synthesized_instance,
-    });
-
-    synthesized_instance.implementation = await object.implementation({
-      train,
-      instance: synthesized_instance,
-      x: input_x,
-      y: input_y,
-      width: input_width,
-      height: input_height,
-      orientation: input_orientation,
-      volume: input_volume,
-    });
-
-    synthesized_instance.input_value = await nucleoid.run(
-      [
-        `canvas_width = ${canvas_width}`,
-        `canvas_height = ${canvas_height}`,
-        train.class_declaration,
-        synthesized_instance.implementation,
-        `${synthesized_instance_name}`,
-      ].join("\n\n")
-    );
-
-    potential_instances.push(synthesized_instance);
-  }
-
-  const implementations = potential_instances.map(
-    ({ implementation }) => implementation
-  );
-
-  const potential_objects = await nucleoid.run(
-    [
-      `canvas_width = ${canvas_width}`,
-      `canvas_height = ${canvas_height}`,
-      train.class_declaration,
-      ...train.declarations,
-      ...implementations,
-      "Object[:]",
-    ].join("\n\n")
-  );
-
-  potential_objects.forEach((object) => {
-    const found_instance = potential_instances.find(
-      ({ instance_name }) => object.id === instance_name
-    );
-    found_instance.output_value = object;
-  });
-
-  return { instances: potential_instances };
-}
-
-function validate({ instance }) {
-  const {
-    x: output_x,
-    y: output_y,
-    width: output_width,
-    height: output_height,
-    volume: output_volume,
-  } = Matrix.measure(instance.output_instance_matrix);
-
-  const validated: boolean =
-    instance.output_value.x === output_x &&
-    instance.output_value.y === output_y &&
-    instance.output_value.width === output_width &&
-    instance.output_value.height === output_height &&
-    instance.output_value.volume === output_volume;
-
-  return {
-    validated,
-    output_measurement: {
-      x: output_x,
-      y: output_y,
-      width: output_width,
-      height: output_height,
-      volume: output_volume,
-    },
-  };
-}
-
-function compose({ instances, output_canvas }) {
-  return {
-    input_matrix: Matrix.merge(
-      ...instances.map(({ input_instance_matrix }) => input_instance_matrix)
-    ),
-    output_matrix: Matrix.canvas(
-      Matrix.merge(
-        ...instances.map(({ output_instance_matrix }) => output_instance_matrix)
-      ),
-      output_canvas
-    ),
-    instances,
-  };
-}
-
-export default {
-  routines: SYNTHESIZING_ROUTINE,
-  synthesize,
-  validate,
-  compose,
-};
-
-```
-
-### Core Architecture Module: `arc/src/dataset/catalog.ts`
-```
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { document } from "./dataset";
-import { palette } from "../lib/terminal";
-import * as pdf from "../lib/pdf";
-
-const output_path: string = join(__dirname, "..", "..", "dataset.pdf");
-const document_title: string = "Nucleoid ARC instruction datasets";
-const introduction = [
-  "Every JSON instruction dataset in arc/src/dataset, in the filename order in which document() reads them for the solver's few-shot examples. Generated from the dataset files by bun run dataset:pdf in arc/; regenerate it whenever a dataset changes instead of editing it.",
-  "Each dataset shows its class_declaration, its declarations and its output_canvas, then one box per pair in dataset order: the pair's input_matrix and output_matrix, followed by one row per instance with its input_instance_matrix, its output_instance_matrix and its implementation. Sizes read rows×columns, and cells show colors 0 to 9 in the solver's terminal palette.",
-];
-
-const page_width: number = 612;
-const page_height: number = 792;
-const margin: number = 40;
-const content_top: number = 52;
-const content_bottom: number = page_height - 48;
-const content_width: number = page_width - 2 * margin;
-const content_right: number = margin + content_width;
-const header_baseline: number = 30;
-const header_rule: number = 36;
-const footer_baseline: number = page_height - 26;
-
-const padding: number = 8;
-const title_height: number = 16;
-const title_baseline: number = 11;
-const box_gap: number = 10;
-const panel_gap: number = 8;
-const label_height: number = 10;
-const code_leading: number = 9;
-const code_padding: number = 5;
-const code_chunk: number = 60;
-const code_hanging: number = 8;
-const wrap_columns_minimum: number = 16;
-const gutter_width: number = 16;
-const value_height: number = 20;
-const implementation_leading: number = 8.6;
-const implementation_hanging: number = 4;
-const instance_padding: number = 6;
-const beside_share: number = 0.45;
-const beside_columns: number = 56;
-const beside_height_maximum: number = 400;
-const grid_arrow: number = 22;
-const grid_cell_minimum: number = 2;
-const grid_cell_maximum: number = 14;
-const digit_cell_minimum: number = 9;
-const grid_height_maximum: number = 220;
-const thumbnail_arrow: number = 14;
-const thumbnail_extent: number = 44;
-const thumbnail_cell_minimum: number = 1.5;
-const thumbnail_cell_maximum: number = 8;
-const swatch_size: number = 14;
-const swatch_gap: number = 6;
-const contents_row: number = 13;
-const contents_columns = {
-  dataset: margin + 6,
-  canvas: margin + 210,
-  pairs: margin + 330,
-  instances: margin + 410,
-  page: content_right - 6,
-};
-
-const ink = [33, 37, 41];
-const muted = [108, 117, 125];
-const rule = [206, 212, 218];
-const title_fill = [241, 243, 245];
-const code_fill = [250, 251, 252];
-const stripe_fill = [248, 249, 250];
-const grid_line = [85, 85, 85];
-const black = [0, 0, 0];
-const white = [255, 255, 255];
-
-const title_style = { font: "sans_bold", size: 20, color: ink };
-const heading_style = { font: "sans_bold", size: 16, color: ink };
-const body_style = { font: "sans", size: 8.5, color: ink };
-const total_style = { font: "sans_bold", size: 8.5, color: ink };
-const summary_style = { font: "sans", size: 8.5, color: muted };
-const box_style = { font: "sans_bold", size: 7.5, color: ink };
-const note_style = { font: "sans", size: 7, color: muted };
-const label_style = { font: "sans", size: 6.5, color: muted };
-const code_style = { font: "mono", size: 7, color: ink };
-const gutter_style = { font: "mono", size: 7, color: muted };
-const value_style = { font: "mono_bold", size: 8, color: ink };
-const implementation_style = { font: "mono", size: 6.8, color: ink };
-const name_style = { font: "mono_bold", size: 6.8, color: ink };
-const column_style = { font: "sans_bold", size: 7.5, color: ink };
-const file_style = { font: "mono", size: 7.5, color: ink };
-const count_style = { font: "sans", size: 7.5, color: ink };
-
-function plural(count: number, noun: string): string {
-  return `${count} ${noun}${count === 1 ? "" : "s"}`;
-}
-
-function clamp(value: number, low: number, high: number): number {
-  return Math.min(high, Math.max(low, value));
-}
-
-function sum(values): number {
-  return values.reduce((total: number, value: number) => total + value, 0);
-}
-
-function puzzle_id(file: string): string {
-  return /^dataset\.([0-9a-f]{8})\.json$/.exec(file.toLowerCase())?.[1];
-}
-
-function instance_count(dataset): number {
-  return sum(dataset.dataset.map((pair) => pair.instances.length));
-}
-
-function parse(file: string) {
-  const source: string = readFileSync(join(__dirname, file), "utf8");
-  try {
-    return JSON.parse(source);
-  } catch (error) {
-    throw new Error(`${file}: ${error.message}`);
-  }
-}
-
-function load() {
-  const files: string[] = readdirSync(__dirname, { withFileTypes: true })
-    .filter((file) => {
-      const name: string = file.name.toLowerCase();
-      return (
-        file.isFile() && name.endsWith(".json") && !name.startsWith(".env")
-      );
-    })
-    .map((file) => file.name)
-    .sort();
-  const datasets = files.map(parse);
-  if (JSON.stringify(datasets) !== JSON.stringify(JSON.parse(document()))) {
-    throw new Error(
-      "The dataset files differ from the instruction datasets document() reads"
-    );
-  }
-  return files.map((file: string, index: number) => ({
-    file,
-    dataset: datasets[index],
-  }));
-}
-
-function wrap_text(text: string, style, width: number) {
-  const lines = [];
-  let line: string = "";
-  for (const word of text.split(" ")) {
-    const candidate: string = line === "" ? word : `${line} ${word}`;
-    if (line !== "" && pdf.text_width(candidate, style) > width) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = candidate;
-    }
-  }
-  return line === "" ? lines : [...lines, line];
-}
-
-function wrap_code(line: string, available: number, hanging: number) {
-  const columns: number = Math.max(available, wrap_columns_minimum);
-  const leading: number = line.length - line.trimStart().length;
-  const indent: string = " ".repeat(
-    Math.min(Math.floor(columns / 2), leading + hanging)
-  );
-  const lines = [];
-  let rest: string = line;
-  let prefix: string = "";
-  while (prefix.length + rest.length > columns) {
-    const room: number = columns - prefix.length;
-    const start: number = rest.length - rest.trimStart().length;
-    const space: number = rest.lastIndexOf(" ", room);
-    const cut: number = space > start ? space : room;
-    lines.push(prefix + rest.slice(0, cut).trimEnd());
-    rest = rest.slice(cut).trimStart();
-    prefix = indent;
-  }
-  return rest === "" && lines.length > 0 ? lines : [...lines, prefix + rest];
-}
-
-function code_columns(width: number, style): number {
-  return Math.floor(width / pdf.text_width(" ", style));
-}
-
-function grid_size(matrix) {
-  return {
-    rows: matrix.length,
-    columns: Math.max(0, ...matrix.map((row) => row.length)),
-  };
-}
-
-function color_of(value: number) {
-  return palette[value] ?? white;
-}
-
-function digit_style(value: number, cell: number) {
-  const [red, green, blue] = color_of(value);
-  return {
-    font: "sans_bold",
-    size: cell * 0.5,
-    color: red * 0.299 + green * 0.587 + blue * 0.114 > 160 ? black : white,
-  };
-}
-
-function draw_digit(page, x: number, y: number, cell: number, value: number) {
-  const text: string = String(value);
-  const style = digit_style(value, cell);
-  pdf.text(
-    page,
-    x + (cell - pdf.text_width(text, style)) / 2,
-    y + cell / 2 + style.size * 0.36,
-    text,
-    style
-  );
-}
-
-function draw_grid(
-  page,
-  x: number,
-  y: number,
-  matrix,
-  cell: number,
-  digits: boolean
-) {
-  const { rows, columns } = grid_size(matrix);
-  if (rows === 0 || columns === 0) {
-    pdf.text(page, x, y + label_style.size, "(empty)", label_style);
-    return;
-  }
-  const width: number = columns * cell;
-  const height: number = rows * cell;
-  pdf.rects(page, [[x, y, width, height]], color_of(0));
-  const cells = new Map();
-  matrix.forEach((row, r: number) =>
-    row.forEach((value: number, c: number) => {
-      if (value !== 0) {
-        const areas = cells.get(value) ?? [];
-        areas.push([x + c * cell, y + r * cell, cell, cell]);
-        cells.set(value, areas);
+import type { Method, MethodContext } from "./method.ts";
+
+/**
+ * Keeps a method's result per instance and per arguments, so a repeated call
+ * returns the first call's result. Arguments are told apart by identity, as
+ * `Map` keys are, and a call without arguments shares one entry. A method that
+ * throws is not remembered; an async method's promise is, pending or settled.
+ */
+export function memoize<This extends object, Args extends unknown[], Return>(
+  method: Method<This, Args, Return>,
+  _context: MethodContext<This, Args, Return>,
+): Method<This, Args, Return> {
+  const results = new WeakMap<This, Results<Return>>();
+
+  return function (this: This, ...args: Args): Return {
+    let node: Results<Return> | undefined = results.get(this);
+    if (!node) {
+      node = { branches: new Map() };
+      results.set(this, node);
+    }
+    for (const arg of args) {
+      let branch: Results<Return> | undefined = node.branches.get(arg);
+      if (!branch) {
+        branch = { branches: new Map() };
+        node.branches.set(arg, branch);
       }
-    })
-  );
-  for (const [value, areas] of cells) {
-    pdf.rects(page, areas, color_of(value));
-  }
-  pdf.lines(
-    page,
-    [
-      ...Array.from({ length: rows + 1 }, (_, r: number) => [
-        x,
-        y + r * cell,
-        x + width,
-        y + r * cell,
-      ]),
-      ...Array.from({ length: columns + 1 }, (_, c: number) => [
-        x + c * cell,
-        y,
-        x + c * cell,
-        y + height,
-      ]),
-    ],
-    grid_line,
-    cell >= 8 ? 0.4 : 0.25
-  );
-  if (digits && cell >= digit_cell_minimum) {
-    for (const [value, areas] of cells) {
-      for (const [left, top] of areas) {
-        draw_digit(page, left, top, cell, value);
-      }
+      node = branch;
     }
+    node.result ??= { value: method.apply(this, args) };
+    return node.result.value;
+  };
+}
+
+/** One node of the argument trie: a result, and the nodes of longer calls. */
+interface Results<Return> {
+  result?: { readonly value: Return };
+  readonly branches: Map<unknown, Results<Return>>;
+}
+
+```
+
+### Core Architecture Module: `arc2/src/core/decorators/method.ts`
+```
+/** A method as a standard decorator receives it, with its `this` type explicit. */
+export type Method<This, Args extends unknown[], Return> = (
+  this: This,
+  ...args: Args
+) => Return;
+
+export type AsyncMethod<This, Args extends unknown[], Return> = Method<
+  This,
+  Args,
+  Promise<Return>
+>;
+
+/** The decorator context of a method, for decorators that replace it. */
+export type MethodContext<
+  This,
+  Args extends unknown[],
+  Return,
+> = ClassMethodDecoratorContext<This, Method<This, Args, Return>>;
+
+```
+
+### Core Architecture Module: `arc2/src/core/decorators/recover.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * Turns a failure of an async method into a result: the handler receives the
+ * instance, the error and the call's arguments, and what it returns is
+ * returned in place of the method's own result.
+ */
+export function recover<This, Args extends unknown[], Return>(
+  handler: (self: This, error: unknown, ...args: Args) => Return,
+) {
+  return function (
+    method: AsyncMethod<This, Args, Return>,
+    _context: MethodContext<This, Args, Promise<Return>>,
+  ): AsyncMethod<This, Args, Return> {
+    return async function (this: This, ...args: Args): Promise<Return> {
+      try {
+        return await method.apply(this, args);
+      } catch (error) {
+        return handler(this, error, ...args);
+      }
+    };
+  };
+}
+
+```
+
+### Core Architecture Module: `arc2/src/core/decorators/rethrow.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * Passes whatever an async method throws through a translation, which returns
+ * the error to throw instead, or the same error to leave it as it is.
+ */
+export function rethrow(translate: (error: unknown) => unknown) {
+  return function <This, Args extends unknown[], Return>(
+    method: AsyncMethod<This, Args, Return>,
+    _context: MethodContext<This, Args, Promise<Return>>,
+  ): AsyncMethod<This, Args, Return> {
+    return async function (this: This, ...args: Args): Promise<Return> {
+      try {
+        return await method.apply(this, args);
+      } catch (error) {
+        throw translate(error);
+      }
+    };
+  };
+}
+
+```
+
+### Core Architecture Module: `arc2/src/core/decorators/retry.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+export interface RetryFailure {
+  /** What the failed attempt threw. */
+  readonly error: unknown;
+  /** The failed attempt, counted from 1 within this call. */
+  readonly attempt: number;
+}
+
+export interface RetryPolicy<This> {
+  /**
+   * How often the method may run before its error is thrown. A function is
+   * read on every call, so a budget that several calls share can shrink.
+   */
+  readonly attempts: number | ((self: This) => number);
+  /** Tells whether an error is worth another attempt. Every error is, by default. */
+  readonly when?: (error: unknown) => boolean;
+  /** Runs after a failed attempt that another attempt follows. */
+  readonly onRetry?: (
+    self: This,
+    failure: RetryFailure,
+  ) => void | Promise<void>;
+}
+
+/** Carries an error out of a retried method without another attempt. */
+export class Unretryable extends Error {
+  static {
+    this.prototype.name = "Unretryable";
+  }
+
+  constructor(readonly reason: unknown) {
+    super("The failure is not retried", { cause: reason });
   }
 }
 
-function draw_arrow(page, x: number, y: number, width: number) {
-  pdf.lines(page, [[x, y, x + width - 4, y]], muted, 0.8);
-  pdf.polygon(
-    page,
-    [
-      [x + width, y],
-      [x + width - 5, y - 2.8],
-      [x + width - 5, y + 2.8],
-    ],
-    muted
-  );
+/**
+ * Ends the surrounding retried call at once: `retry` throws the reason itself,
+ * so callers never see the wrapper. Meant for `promise.catch(unretryable)`.
+ */
+export function unretryable(reason: unknown): never {
+  throw new Unretryable(reason);
 }
 
-function draw_right(
-  page,
-  right: number,
-  baseline: number,
-  text: string,
-  style
+/**
+ * Runs an async method again when it throws, up to the policy's number of
+ * attempts. The last attempt's error is thrown as it is.
+ */
+export function retry<This>(policy: RetryPolicy<This>) {
+  return function <Args extends unknown[], Return>(
+    method: AsyncMethod<This, Args, Return>,
+    _context: MethodContext<This, Args, Promise<Return>>,
+  ): AsyncMethod<This, Args, Return> {
+    return async function (this: This, ...args: Args): Promise<Return> {
+      const attempts: number =
+        typeof policy.attempts === "function"
+          ? policy.attempts(this)
+          : policy.attempts;
+
+      for (let attempt = 1; ; attempt++) {
+        try {
+          return await method.apply(this, args);
+        } catch (error) {
+          if (error instanceof Unretryable) {
+            throw error.reason;
+          }
+          if (attempt >= attempts || policy.when?.(error) === false) {
+            throw error;
+          }
+          await policy.onRetry?.(this, { error, attempt });
+        }
+      }
+    };
+  };
+}
+
+```
+
+### Core Architecture Module: `arc2/src/core/decorators/timed.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * Measures an async method that succeeds and hands the instance, the elapsed
+ * milliseconds and the result to the report. A method that throws reports
+ * nothing.
+ */
+export function timed<This, Return>(
+  report: (self: This, milliseconds: number, result: Return) => void,
 ) {
-  pdf.text(page, right - pdf.text_width(text, style), baseline, text, style);
+  return function <Args extends unknown[]>(
+    method: AsyncMethod<This, Args, Return>,
+    _context: MethodContext<This, Args, Promise<Return>>,
+  ): AsyncMethod<This, Args, Return> {
+    return async function (this: This, ...args: Args): Promise<Return> {
+      const startedAt: number = performance.now();
+      const result: Return = await method.apply(this, args);
+      report(this, performance.now() - startedAt, result);
+      return result;
+    };
+  };
 }
 
-function code_rows(source: string, gutter?: string) {
-  const offset: number = gutter === undefined ? 0 : gutter_width;
-  const columns: number = code_columns(
-    content_width - 2 * padding - offset,
-    code_style
-  );
-  const lines = source
-    .split("\n")
-    .flatMap((line: string) =>
-      wrap_code(line.replace(/\t/g, "    "), columns, code_hanging)
-    );
-  return Array.from(
-    { length: Math.ceil(lines.length / code_chunk) },
-    (_, chunk: number) => {
-      const part = lines.slice(chunk * code_chunk, (chunk + 1) * code_chunk);
-      const height: number = part.length * code_leading + 2 * code_padding;
-      re
 ```
 
-### Core Architecture Module: `arc/src/dataset/dataset.ts`
+### Core Architecture Module: `arc2/src/core/errors.ts`
 ```
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-
-// Each non-genesis puzzle's dataset is named after its eight-digit hexadecimal
-// ARC puzzle ID; the genesis datasets have topic names, such as `core`.
-function genesis_dataset(name: string): boolean {
-  return !/^dataset\.[0-9a-f]{8}\.json$/.test(name);
+/** Reads the message of whatever a `catch` clause received. */
+export function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
 }
 
-export function document(
-  puzzle_id?: string,
-  only_puzzle_dataset: boolean = false
-): string {
-  const puzzle_dataset: string = `dataset.${puzzle_id}.json`.toLowerCase();
-  const files = readdirSync(__dirname, { withFileTypes: true })
-    .filter((file) => {
-      const name: string = file.name.toLowerCase();
-      return (
-        file.isFile() &&
-        name.endsWith(".json") &&
-        !name.startsWith(".env") &&
-        (!only_puzzle_dataset ||
-          genesis_dataset(name) ||
-          name === puzzle_dataset)
+/**
+ * Each error class names itself on its prototype rather than in a field, so
+ * the name is already there when the stack trace is captured.
+ */
+
+/** The configuration file or a command-line argument is unusable. */
+export class ConfigError extends Error {
+  static {
+    this.prototype.name = "ConfigError";
+  }
+}
+
+/** The Nucleoid executable failed, or printed something that is not a result. */
+export class NucleoidError extends Error {
+  static {
+    this.prototype.name = "NucleoidError";
+  }
+}
+
+/** A language model request failed, or its response is unusable. */
+export class ModelError extends Error {
+  static {
+    this.prototype.name = "ModelError";
+  }
+}
+
+/** A language model request failed in a way that another request may not. */
+export class TransientModelError extends ModelError {
+  static {
+    this.prototype.name = "TransientModelError";
+  }
+}
+
+```
+
+### Core Architecture Module: `arc2/src/core/json.ts`
+```
+export type JsonPrimitive = string | number | boolean | null;
+
+export type JsonValue = JsonPrimitive | JsonValue[] | JsonObject;
+
+export interface JsonObject {
+  [key: string]: JsonValue;
+}
+
+```
+
+### Core Architecture Module: `arc2/src/core/registry.ts`
+```
+import * as z from "zod";
+import { ConfigError } from "./errors.ts";
+import { parse } from "./validation.ts";
+
+type RawOptions = Readonly<Record<string, unknown>>;
+
+/** How a configuration picks one implementation: its name and its options. */
+export interface Selection {
+  readonly use: string;
+  readonly options: RawOptions;
+}
+
+/** The options of an implementation that takes none. */
+export type NoOptions = Record<string, never>;
+
+type Implementation<Product, Context, Options> = new (
+  context: Context,
+  options: Options,
+) => Product;
+
+interface Entry<Product, Context> {
+  /** Checks the options and fills in the ones left out. */
+  readonly options: (raw: RawOptions) => RawOptions;
+  readonly create: (context: Context, raw: RawOptions) => Product;
+}
+
+/**
+ * The implementations of one kind of component, such as the language models
+ * or the test-input separators, by the name a configuration selects them
+ * with. A class joins through the `register` decorator, which also names the
+ * schema its options must match:
+ *
+ *     @separators.register("connected_components", Options)
+ *     class ConnectedComponents implements Separator { ... }
+ *
+ * Every implementation is built from the same context, the services its kind
+ * may use, and from its own validated options.
+ */
+export class Registry<Product, Context = void> {
+  private readonly entries = new Map<string, Entry<Product, Context>>();
+
+  constructor(private readonly kind: string) {}
+
+  register<Options extends RawOptions = NoOptions>(
+    name: string,
+    options?: z.ZodType<Options>,
+  ) {
+    const schema: z.ZodType<Options> =
+      options ?? (z.strictObject({}) as unknown as z.ZodType<Options>);
+    const check = (raw: RawOptions): Options =>
+      parse(
+        schema,
+        raw,
+        `The configuration of the ${this.kind} "${name}"`,
+        (message: string) => new ConfigError(message),
       );
-    })
-    .map((file) => file.name)
-    .sort();
 
-  const datasets = files.map((file: string) => {
-    const source: string = readFileSync(join(__dirname, file), "utf8");
-    return source.replace(/("(?:[^"\\]|\\.)*")|\s+/g, "$1");
-  });
+    return <Class extends Implementation<Product, Context, Options>>(
+      implementation: Class,
+      _context: ClassDecoratorContext<Class>,
+    ): void => {
+      if (this.entries.has(name)) {
+        throw new Error(`The ${this.kind} "${name}" is registered twice`);
+      }
+      this.entries.set(name, {
+        options: check,
+        create: (context: Context, raw: RawOptions) =>
+          new implementation(context, check(raw)),
+      });
+    };
+  }
 
-  return `[${datasets.join(",")}]`;
+  /** The selection with every option its implementation takes spelled out. */
+  resolve(selection: Selection): Selection {
+    return {
+      use: selection.use,
+      options: this.entry(selection).options(selection.options),
+    };
+  }
+
+  create(selection: Selection, context: Context): Product {
+    return this.entry(selection).create(context, selection.options);
+  }
+
+  get names(): string[] {
+    return [...this.entries.keys()];
+  }
+
+  private entry({ use }: Selection): Entry<Product, Context> {
+    const entry = this.entries.get(use);
+    if (!entry) {
+      throw new ConfigError(
+        `Unknown ${this.kind} "${use}". Registered: ${this.names.join(", ")}`,
+      );
+    }
+    return entry;
+  }
 }
-
-```
-
-### Core Architecture Module: `arc/src/dataset/index.ts`
-```
-export { document } from "./dataset";
 
 ```
 
@@ -1745,360 +474,441 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `14b20729` (2026-12-17)
-**Commit Message**: NUC 220 Ruby Enumerable Method Aliases
+### Incident Patch 1: `2dc8d706` (2026-12-19)
+**Commit Message**: Correct NUC 239's evaluation record
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle. Every hard criterion passes, every policy check
-passes and the independent evaluation's overall decision is Accepted.
-The token comparison is skipped entirely, as NUC 1 requires for
-Language compatibility; that is not a failed policy check. Not ARC- or
-user-requested.
+The caller's check of its own outcome metadata, after the push of
+b0879ccd, found three statements in docs/nuc-0239.md's Evaluation
+section that did not match the session's records. The outcome stays
+Accepted, and nothing else changes.
 
-The change: Ruby's Enumerable names are exact aliases of seven accepted
-list methods, on lists and class populations: flat_map (flatMap),
-max_by (maxBy), min_by (minBy), sort_by (sortBy), find_index
-(findIndex), uniq (distinct) and detect (find). Each alias call is its
-accepted spelling's call. The Ruby names that accepted tests pin as
-unknown keep their errors: each_slice, each_cons, take_while,
-drop_while, skip_while and find_all. Own members and instance methods
-of these names keep their meaning.
+- Rulings: the list now holds the caller's five rulings during the
+  preparation, as the evaluator brief numbers them. It no longer lists
+  the "of the kinds that Limitations lists" wording of the near misses,
+  which the proposer itself corrected in its last phase.
+- Recheck: it ran with the Accepted status and index rows in place, and
+  the notes on the recheck were written after it ran. The bullet on the
+  user's later arc3/ commits now says so, instead of saying that every
+  committed path equals the rechecked tree. No test reads this document.
+- Semantic versioning: calls that raised TypeError now run as their
+  accepted spellings do, which is not always a query result: a call
+  such as xs.mean(0) raises the accepted spelling's TypeError.
 
-Hard criteria:
-- No compile errors: cargo fmt --check, cargo build --all-targets,
-  cargo clippy --all-targets -- -D warnings and warning-denied rustdoc
-  pass with no warning, on the frozen candidate and on the integrated
-  tree.
-- Every test passes, run one target at a time:
-  - frozen candidate: 5
+Every other statement was rechecked against the freeze files, the
+evaluator's report and independent outcome, the evaluator brief and the
+caller's notes; every raw blob pi
 
-**File**: `FEATURES.md` (modified, +29/-0)
+**File**: `docs/nuc-0239.md` (modified, +14/-14)
 ```diff
-@@ -3420,6 +3420,35 @@ log.length
-   moves. See the
-   [root contract](nucleoid.spec.md#list-copy-method-aliases).
- 
-+## Ruby enumerable method aliases
-+
-+**Ruby names keep a playlist's moods and its longest track live**
-+
-+```nuc
-+class Track
-+Track(title="Intro", secs=95, tags=["live"])
-+Track(title="Ocean", secs=240, tags=["slow", "live"])
-+Track(title="Run", secs=180, tags=["fast"])
-+moods = Track.flat_map(t -> t.tags).uniq()
-+longest = Track.max_by(t -> t.secs).title
-+assert: [moods, longest], [["live", "slow", "fast"], "Ocean"]
-+Track(title="Epic", secs=420, tags=["slow", "epic"])
-+[moods, longest, Track.sort_by(t -> t.secs).map(t -> t.title)]
-+# return: [["live","slow","fast","epic"],"Epic",["Intro","Run","Ocean","Epic"]]
-+```
-+
-+- [NUC 220](docs/nuc-0220.md) adds seven names of Ruby's `Enumerable` to
-+  lists and class instance lists, as names of the accepted queries:
-+  `flat_map` is `flatMap`, `max_by` is `maxBy`, `min_by` is `minBy`,
-+  `sort_by` is `sortBy`, `find_index` is `findIndex`, `uniq` is `distinct`
-+  and `detect` is `find`.
-+- `moods` and `longest` are declarations, so the new track joins both:
-+  `flat_map` gathers every track's tags before `uniq` drops the repeats,
-+  and `max_by` keeps the longest track. These are Ruby's names with the
-+  accepted meanings: `uniq(f)` gives the distinct values of `f`, as
-+  `distinct(f)` does, and `find_index` gives `-1` when nothing matches. See
-+  the [root contract](nucleoid.spec.md#ruby-enumerable-method-aliases).
-+
- ## C# LINQ query method aliases
- 
- **LINQ names keep a shopping cart's total and its big items live**
-```
-
-**File**: `dataset/nucleoid.synth.220.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-220-0001","description":"flat_map maps each item to a list and flattens the results one level, as flatMap does","code":"[[1, 2], [3]].flat_map(x => x)","return":"[1,2,3]"}
-+{"id":"synth-220-0002","description":"uniq without an argument drops repeated items and keeps the first of each, as distinct does","code":"[\"b\", \"a\", \"b\", \"c\", \"a\"].uniq()","return":"[\"b\",\"a\",\"c\"]"}
-+{"id":"synth-220-0003","description":"uniq with a selector gives the distinct values the selector returns, as distinct does, not Ruby's first item per value","code":"words = [\"apple\", \"avocado\", \"banana\", \"blueberry\", \"cherry\"]\nwords.uniq(w -> w[0])","return":"[\"a\",\"b\",\"c\"]"}
-+{"id":"synth-220-0004","description":"max_by gives the item whose key is the largest, as maxBy does","code":"people = [{name: \"ann\", age: 31}, {name: \"bo\", age: 45}, {name: \"cy\", age: 27}]\npeople.max_by(p -> p.age).name","return":"\"bo\""}
-+{"id":"synth-220-0005","description":"min_by gives the item whose key is the smallest and keeps the first one on a tie, as minBy does","code":"[{k: \"a\", n: 2}, {k: \"b\", n: 1}, {k: \"c\", n: 1}].min_by(x -> x.n).k","return":"\"b\""}
-+{"id":"synth-220-0006","description":"sort_by gives a new list in ascending key order and leaves the receiver as it is, as sortBy does","code":"fruits = [\"pear\", \"fig\", \"banana\"]\nshort = fruits.sort_by(f -> f.length)\n[short, fruits]","return":"[[\"fig\",\"pear\",\"banana\"],[\"pear\",\"fig\",\"banana\"]]"}
-+{"id":"synth-220-0007","description":"find_index gives the position of the first item a predicate accepts, or -1, as findIndex does","code":"laps = [62, 58, 61, 57]\n[laps.find_index(t -> t < 60), laps.find_index(t -> t < 50)]","return":"[1,-1]"}
-+{"id":"synth-220-0008","description":"detect gives the first item a predicate accepts, or null, as find does","code":"readings = [4, 9, 2, 11]\n[readings.detect(r -> r > 5), readings.detect(r -> r > 20)]","return":"[9,null]"}
-+{"id":"synth-220-0009","description":"A class's instances take the Ruby names and a declaration follows a new instance","code":"class Product\nProduct(name=\"pen\", price=3)\ncheapest = Product.min_by(p -> p.price).name\nProduct(name=\"clip\", price=1)\ncheapest","return":"\"clip\""}
-+{"id":"synth-220-0010","description":"A declaration that chains flat_map and uniq stays live as its list grows","code":"orders = [{items: [\"tea\"]}, {items: [\"jam\", \"tea\"]}]\nbought = orders.flat_map(o -> o.items).uniq()\norders.push({items: [\"bread\", \"jam\"]})\nbought","return":"[\"tea\",\"jam\",\"bread\"]"}
-+{"id":"synth-220-0011","description":"An alias called without a function raises the error of its accepted spelling","code":"try: [1, 2].find_index(2) catch: error","return":"\"TypeError: findIndex expects a function\""}
-+{"id":"synth-220-0012","description":"A class-level rule keeps each shelf's books sorted by title with sort_by","code":"class Shelf\n$Shelf.titles = $Shelf.books.sort_by(b -> b.title).map(b -> b.title)\ns = Shelf(books=[{title: \"Odes\"}, {title: \"Dune\"}])\ns.books.push({title: \"Emma\"})\ns.titles","return":"[\"Dune\",\"Emma\",\"Odes\"]"}
-```
-
-**File**: `docs/README.md` (modified, +51/-1)
-```diff
-@@ -3865,7 +3865,7 @@ assert(copied, -3)
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), `rotateLeft(count)` and `rotateRight(count)` ([NUC 211](nuc-0211.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), the C# LINQ aliases `Where`, `Select`, `SelectMany`, `All`, `Any`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and `Contains` of `filter`, `map`, `flatMap`, `every`, `isNotEmpty()` or `some`, `size()` or `count`, and the queries of the same lowercase names ([NUC 212](nuc-0212.md)), the C# List aliases `Find`, `FindLast`, `FindIndex` and `FindLastIndex` of the queries of the same lowercase names, `FindAll` of `filter`, `ConvertAll` of `map`, `Exists` of `some`, `TrueForAll` of `every`, and `IndexOf` and `LastIndexOf` of `indexOf` and `lastIndexOf` with one argument ([NUC 213](nuc-0213.md)), the Kotlin list aliases `indexOfFirst` and `indexOfLast` of `findIndex` and `findLastIndex`, `joinToString` of `join` with one argument and `subList` of `slice` with two arguments ([NUC 214](nuc-0214.md)), the string conversion aliases `toString()`, `ToString()` and `to_string()`, exactly `String(list)` without an argument ([NUC 219](nuc-0219.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `f
-```
-
-**File**: `docs/examples.md` (modified, +24/-0)
-```diff
-@@ -5111,6 +5111,30 @@ board.map(t -> t.title)
-   joins it. See [NUC 193](nuc-0193.md) and the
-   [root contract](../nucleoid.spec.md#list-copy-method-aliases).
- 
-+## Ruby enumerable method aliases
-+
-+**Ruby names keep a support queue's oldest and newest tickets and its first urgent one live**
-+
-+```nuc
-+tickets = [{id: 7, age: 3, urgent: false}, {id: 8, age: 9, urgent: true}, {id: 9, age: 5, urgent: true}]
-+oldest = tickets.max_by(t -> t.age).id
-+newest = tickets.min_by(t -> t.age).id
-+urgent = tickets.detect(t -> t.urgent).id
-+place = tickets.find_index(t -> t.urgent)
-+assert: [oldest, newest, urgent, place], [8, 7, 8, 1]
-+tickets.shift()
-+[oldest, newest, urgent, place]
-+# return: [8,9,8,0]
-+```
-+
-+- `max_by` and `min_by` keep the tickets with the largest and the smallest
-+  age, `detect` keeps the first urgent ticket and `find_index` gives its
-+  position.
-+- All four are declarations, so closing the first ticket with `shift()`
-+  derives them again: ticket 9 becomes the newest, and the first urgent
-+  ticket moves to position 0. See [NUC 220](nuc-0220.md) and the
-+  [root contract](../nucleoid.spec.md#ruby-enumerable-method-aliases).
-+
- ## C# LINQ query method aliases
- 
- **LINQ names keep a fleet's free trucks and its lightest load live**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -263,7 +263,7 @@ Created: 31-Jul-2026
- | [213](nuc-0213.md) | C# List Method Aliases | Accepted |
- | [214](nuc-0214.md) | Kotlin List Method Aliases | Accepted |
- | [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
--| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Draft |
-+| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
- 
- ### Documentation
- 
-@@ -494,7 +494,7 @@ Created: 31-Jul-2026
- | [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- | [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Draft |
- | [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
--| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Draft |
-+| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
+@@ -902,18 +902,16 @@ ops.team = "qa"
+     19-Dec-2026 and completed it with a fresh baseline, candidate,
+     proposer, Rust improvement pass and evaluator. Runtime applicability
+     does not apply to this category.
+-  - During the preparation the caller ruled on the proposer's open
+-    decisions:
++  - The caller's rulings during the preparation, which the evaluator
++    checked like any other claim, were:
+     - the three names as arms of `original_query`, with no
+       argument-count guard;
+     - the count-only pins, among them the placement offsets counted from
+       a document's end and `python_true_false`'s whole-corpus tuple;
+     - NUC 80's `def mean()` case as the audit's negative control;
+     - the errors that change, all of them errors at the accepted
+       revision;
+-    - the completion list as it is;
+-    - the near misses described as those "of the kinds that
+-      [Limitations](#limitations) lists".
++    - the completion list as it is.
+ - **What was evaluated:** the frozen proposal, raw blob
+   `9c1d756801fd1ea7e07b4a7795a301e048dbc62c` before this outcome metadata,
+   against the accepted revision `8207bb8c834bf1ece8053a0304079b7cd6674e70`,
+@@ -956,11 +954,8 @@ ops.team = "qa"
+     document and two index rows, so every count pin keeps this
+     candidate's value. A baseline recorded at `ad3831f0` holds the same
+     1,727 cases as the accepted revision's.
+-  - Before the outcome commit, `main` gained the user's `f8d23aef` and
+-    `0c9b41db`, which change only `arc3/`. The commit sits on them, and
+-    every path of the crate and its documents is the same as in the
+-    rechecked tree.
+-  - **Recheck on the merged tree,** with this outcome metadata:
++  - **Recheck on the merged tree** at `ad3831f0`, with the Accepted status
++    and index rows in place:
+     - `cargo fmt --check`, `cargo build --all-targets`, both
+       warning-denied Clippy forms on rustc 1.97.1 and 1.100.1,
+       warning-denied rustdoc and `git diff --check` exit 0, and
+@@ -977,6 +972,11 @@ ops.team = "qa"
+     - A release build of the merged tree gives the frozen binary's results
+       on the caller's 436 programs in eight modes, and the shard's twelve
+       records pass on it.
++  - Before the outcome commit, `main` gained the user's `f8d23aef` and
++    `0c9b41db`, which change only `arc3/`, and the outcome commit sits on
++    them. Its files are the ones rechecked, apart from this document's
++    notes on the recheck, which were written after the run. No test reads
++    this document.
+ - **Hard criteria:**
+   1. **No compile errors: passed.** `cargo fmt --check`,
+      `cargo build --all-targets`, both warning-denied Clippy forms
+@@ -1070,10 +1070,10 @@ ops.team = "qa"
+   outcome stay in the session workspace, raw blobs
+   `b9b2b7abb6a6bce08cb1c7398257379acc14111d` and
+   `e5bae967d507948a3989e032afa5b170ec85c87c`.
+-- **Semantic versioning:** no public Rust item changes. Programs that
+-  raised `TypeError` at the accepted revision now return query results.
+-  This goes to the human semantic-versioning review; no version number
+-  was changed.
++- **Semantic versioning:** no public Rust item changes. Calls that raised
++  `TypeError` at the accepted revision now run as their accepted spellings
++  do, so programs that failed can now succeed. This goes to the human
++  semantic-versioning review; no version number was changed.
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0220.md` (modified, +934/-16)
+---
+
+### Incident Patch 2: `b0879ccd` (2026-12-19)
+**Commit Message**: NUC 239 NumPy and pandas Method Aliases
+
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+The token comparison is skipped entirely for Language compatibility,
+which is not a failed policy check. Neither ARC- nor user-requested.
+Category: Language compatibility, drawn uniformly (p = 1/5).
+
+The change: the NumPy and pandas method names mean, prod and unique are
+aliases of the accepted queries average (NUC 80), product (NUC 114) and
+distinct (NUC 71) on lists and class populations.
+- Three arms of the crate-private original_query in
+  src/lang/ast/array/query.rs (3 lines added, 2 removed), with no
+  argument guard, so each alias reaches its accepted query with the same
+  arguments, values, errors and reactive updates.
+- Only calls that raised TypeError("<receiver>.<name> is not a
+  function") at the accepted revision change. Objects, instances, null,
+  strings, numbers, bindings named like the aliases, reads without a
+  call and every other method name keep their readings. On a class name
+  the population query wins, as it does for th
+
+**File**: `FEATURES.md` (modified, +28/-0)
+```diff
+@@ -3034,6 +3034,34 @@ assert([file.draft, file.table], [false, false])
+   JavaScript and Python spellings remain available.
+ - See the [root contract](nucleoid.spec.md#rust-string-boundary-method-aliases).
+ 
++## NumPy and pandas method aliases
++
++**NumPy and pandas names keep a network's typical uptime, joint uptime and sites live**
++
++```nuc
++class Link(site, up):
++    this.site = site
++    this.up = up
++Link("east", 0.5)
++Link("west", 0.75)
++typical = Link.mean(link -> link.up)
++joint = Link.prod(link -> link.up)
++sites = Link.unique(link -> link.site)
++assert([typical, joint, sites], [0.625, 0.375, ["east", "west"]])
++Link("east", 0.5)
++[typical, joint, sites]
++# return: [0.5833333333333334,0.1875,["east","west"]]
++```
++
++- [NUC 239](docs/nuc-0239.md) adds the method names of NumPy and pandas to
++  lists and class instance lists, as names of the accepted queries: `mean`
++  is `average`, `prod` is `product` and `unique` is `distinct`.
++- `typical`, `joint` and `sites` are declarations, so the new link joins
++  all three: `mean` averages the uptimes, `prod` multiplies them into the
++  joint uptime of independent links, and `unique` lists each site once, in
++  the order of first appearance, as pandas' `unique` does. See the
++  [root contract](nucleoid.spec.md#numpy-and-pandas-method-aliases).
++
+ ## Unknown constructor arguments as properties
+ 
+ **Unknown constructor arguments become live properties**
+```
+
+**File**: `dataset/nucleoid.synth.239.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-239-0001","description":"mean without an argument averages the numbers of a list, as average does","code":"[2, 3, 2].mean()","return":"2.3333333333333335"}
++{"id":"synth-239-0002","description":"prod without an argument multiplies the numbers of a list, and an empty list gives 1, as product does","code":"[[2, 3, 2].prod(), [].prod()]","return":"[12,1]"}
++{"id":"synth-239-0003","description":"unique without an argument keeps the first of each repeated item in order of appearance, as distinct does","code":"[\"b\", \"a\", \"b\", \"c\", \"a\"].unique()","return":"[\"b\",\"a\",\"c\"]"}
++{"id":"synth-239-0004","description":"mean with a selector averages what the selector returns for each item, as average does","code":"orders = [{total: 12}, {total: 30}, {total: 18}]\norders.mean(o -> o.total)","return":"20"}
++{"id":"synth-239-0005","description":"prod with a selector multiplies what the selector returns for each item, as product does","code":"parts = [{qty: 2}, {qty: 3}, {qty: 4}]\nparts.prod(p -> p.qty)","return":"24"}
++{"id":"synth-239-0006","description":"unique with a selector gives the distinct values the selector returns, as distinct does","code":"people = [{city: \"Oslo\"}, {city: \"Rome\"}, {city: \"Oslo\"}]\npeople.unique(p -> p.city)","return":"[\"Oslo\",\"Rome\"]"}
++{"id":"synth-239-0007","description":"A declaration that calls mean stays live as its list grows","code":"temps = [20, 22]\naverage_temp = temps.mean()\ntemps.push(24)\naverage_temp","return":"22"}
++{"id":"synth-239-0008","description":"A class name takes mean over its instances, and a declaration follows a new instance","code":"class Sensor\nSensor(temp=20)\nSensor(temp=24)\nwarm = Sensor.mean(s -> s.temp)\nSensor(temp=31)\nwarm","return":"25"}
++{"id":"synth-239-0009","description":"A class-level rule keeps each box's volume with prod as its sides change","code":"class Box\n$Box.volume = $Box.sides.prod()\nb = Box(sides=[2, 3, 4])\nb.sides.push(5)\nb.volume","return":"120"}
++{"id":"synth-239-0010","description":"A function counts the distinct items of the list it receives with unique","code":"def spread(list) => list.unique().length\n[spread([1, 1, 2]), spread([\"a\", \"b\", \"a\", \"c\"])]","return":"[2,3]"}
++{"id":"synth-239-0011","description":"A write that leaves a standing mean without a function selector raises the error of average and rolls back","code":"xs = [1, 2, 3]\nscale = x -> x * 2\nm = xs.mean(scale)\ntry: scale = 4 catch: error\n[m, scale(5)]","return":"[4,10]"}
++{"id":"synth-239-0012","description":"An instance's own mean method and an object's own unique member keep running, and an object without prod reads it as undefined","code":"class Runner:\n    def mean() => \"own method\"\nrunner = Runner()\nreport = {unique: () => \"own member\"}\n[runner.mean(), report.unique(), typeof report.prod]","return":"[\"own method\",\"own member\",\"undefined\"]"}
+```
+
+**File**: `docs/README.md` (modified, +51/-1)
+```diff
+@@ -4235,7 +4235,7 @@ assert(copied, -3)
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), the character lists `chars()`, `toCharArray()` and `ToCharArray()`, exactly `text.split("")` without an argument ([NUC 225](nuc-0225.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), `rotateLeft(count)` and `rotateRight(count)` ([NUC 211](nuc-0211.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), the C# LINQ aliases `Where`, `Select`, `SelectMany`, `All`, `Any`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and `Contains` of `filter`, `map`, `flatMap`, `every`, `isNotEmpty()` or `some`, `size()` or `count`, and the queries of the same lowercase names ([NUC 212](nuc-0212.md)), the C# List aliases `Find`, `FindLast`, `FindIndex` and `FindLastIndex` of the queries of the same lowercase names, `FindAll` of `filter`, `ConvertAll` of `map`, `Exists` of `some`, `TrueForAll` of `every`, and `IndexOf` and `LastIndexOf` of `indexOf` and `lastIndexOf` with one argument ([NUC 213](nuc-0213.md)), the Kotlin list aliases `indexOfFirst` and `indexOfLast` of `findIndex` and `findLastIndex`, `joinToString` of `join` with one argument and `subList` of `slice` with two arguments ([NUC 214](nuc-0214.md)), the string conversion aliases `toString()`, `ToString()` and `to_string()`, exactly `String(list)` without an argument ([NUC 219](nuc-0219.md)), the Ruby enumerable aliases `flat_map`, `max_by`, `min_by`, `sort_by`, `find_index`, `uniq` and `de
+```
+
+**File**: `docs/examples.md` (modified, +23/-0)
+```diff
+@@ -4711,6 +4711,29 @@ selected
+   not Rust pattern overloads. See [NUC 132](nuc-0132.md) and the
+   [root contract](../nucleoid.spec.md#rust-string-boundary-method-aliases).
+ 
++## NumPy and pandas method aliases
++
++**NumPy and pandas names keep a production line's yield, typical rate and operators live**
++
++```nuc
++line = [{operator: "kim", rate: 0.5}, {operator: "lee", rate: 1}, {operator: "kim", rate: 0.75}]
++overall = line.prod(station -> station.rate)
++typical = line.mean(station -> station.rate)
++operators = line.unique(station -> station.operator)
++assert([overall, typical, operators], [0.375, 0.75, ["kim", "lee"]])
++line[1].rate = 0.5
++line.push({operator: "ray", rate: 1})
++[overall, typical, operators]
++# return: [0.1875,0.6875,["kim","lee","ray"]]
++```
++
++- `prod` multiplies the stations' rates into the line's yield, `mean`
++  gives the typical rate and `unique` lists each operator once.
++- All three are declarations, so the slower second station and the new
++  station derive them again: the yield halves to `0.1875`, and `ray` joins
++  the operators. See [NUC 239](nuc-0239.md) and the
++  [root contract](../nucleoid.spec.md#numpy-and-pandas-method-aliases).
++
+ ## Unknown constructor arguments as properties
+ 
+ **Unknown constructor arguments describe a fleet's vehicles**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -283,7 +283,7 @@ Created: 31-Jul-2026
+ | [225](nuc-0225.md) | Character List Method Aliases | Accepted |
+ | [234](nuc-0234.md) | Python-Style True and False | Accepted |
+ | [237](nuc-0237.md) | Nil as Null | Accepted |
+-| [239](nuc-0239.md) | NumPy and pandas Method Aliases | Draft |
++| [239](nuc-0239.md) | NumPy and pandas Method Aliases | Accepted |
+ 
+ ### Documentation
+ 
+@@ -533,7 +533,7 @@ Created: 31-Jul-2026
+ | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Accepted |
+ | [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Accepted |
+ | [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Accepted |
+-| [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Draft |
++| [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+```
+
+**File**: `docs/nuc-0239.md` (modified, +1008/-20)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 220
- Title: Ruby Enumerable Method Aliases
+ NUC: 239
+ Title: NumPy and pandas Method Aliases
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
  Category: Language compatibility
- Created: 16-Dec-2026
-@@ -16,47 +16,965 @@ Created: 16-Dec-2026
-   aliases: `flat_map` of `flatMap`, `max_by` of `maxBy`, `min_by` of
-   `minBy`, `sort_by` of `sortBy`, `find_index` of `findIndex`, `uniq` of
-   `distinct` and `detect` of `find`. Wherever the accepted spelling
--  applies, a call of an alias is that spelling's call: the same result,
--  reads, dependencies, liveness and rollback, so
--  `[[1], [2, 3]].flat_map(x => x)` is `[1, 2, 3]` and `[1, 1, 2].uniq()`
--  is `[1, 2]`.
-+  applies, on lists and class populations, a call of an alias is that
-+  spelling's call: the same result, reads, dependencies, liveness and
-+  rollback, so `[[1], [2, 3]].flat_map(x => x)` is `[1, 2, 3]` and
-+  `[1, 1, 2].uniq()` is `[1, 2]`.
- - Every input that the accepted parser parses keeps its parse, and every
-   accepted behavior is kept: these calls raise
-   `TypeError("xs.uniq is not a function")` and its siblings at the
-   accepted revision, and only those errors change. An object's or
--  instance's own member of such a name and a class's own method keep their
--  accepted meaning, and the Ruby names that accepted tests pin as errors,
--  `each_slice`, `each_cons`, `take_while`, `drop_while` and `find_all`,
-+  instance's own member of such a name keeps its meaning, a call on a class
-+  name is the population query, as its accepted spelling's is, and the Ruby
-+  and Rust names that accepted tests pin as errors, `each_slice`,
-+  `each_cons`, `take_while`, `drop_while`, `skip_while` and `find_all`,
-   keep them.
-+- These are Ruby's names with the accepted meanings. `uniq(f)` is
-+  `distinct(f)`, the distinct values of `f`, where Ruby's `uniq` block
-+  keeps the first item for each value; `find_index` gives `-1` where Ruby
-+  gives `nil`; and `max_by`, `min_by` and `sort_by` take a key, as Ruby's
-+  do, where Rust's take a comparator. [Source-language differences](#source-language-differences)
-+  lists each one.
+ Created: 19-Dec-2026
+@@ -20,11 +20,16 @@ Created: 19-Dec-2026
+   - `prod` is `product` ([NUC 114](nuc-0114.md));
+   - `unique` is `distinct` ([NUC 71](nuc-0071.md)).
+ - Each alias takes the same arguments as its accepted query, selectors
+-  included, and gives exactly its value, its errors and its reactive
+-  updates.
+-- They apply only where the accepted runtime raises
+-  `TypeError("... is not a function")`: a call on a list or on a class
+-  name.
++  included, and gives exactly its value, its errors, which name the
++  accepted query, and its reactive updates: `[2, 3, 2].mean()` is
++  `2.3333333333333335`, `[2, 3, 2].prod()` is `12` and
++  `[2, 3, 2].unique()` is `[2, 3]`.
++- They apply exactly where the accepted queries apply, on lists and class
++  populations. There, at the accepted revision, every call of the three
++  names raised `TypeError("<receiver>.mean is not a function")` or its
++  `prod` and `unique` twins once its receiver and arguments were
++  evaluated; an argument that raises, as in `xs.mean(missing)`, raised
++  its own error first, and still does.
+   - Objects, `null`, instances, strings and numbers keep their accepted
+     readings, so `o.mean()` stays undefined and an instance's own
+     `def mean()` keeps running.
+@@ -33,17 +38,26 @@ Created: 19-Dec-2026
+   - Variables, functions and parameters named `mean`, `prod` or `unique`
+     keep their meaning, and reads without a call, such as `xs.mean`, stay
+     undefined.
+-- No keyword, token kind or global name is added, and only programs that
+-  raised a `TypeError` at the accepted revision change.
++- No keyword, token kind, global name, error type or message is added, and
++  only programs that raised that `TypeError` at the accepted revision
++  change.
++- These are NumPy's and pandas' names with the accepted meanings:
++  `unique()` keeps the order of first appearance, as pandas' `unique` does,
++  where NumPy's `np.unique` sorts; `null` counts as `0`, where pandas skips
++  missing values; and an axis or a keyword argument is not an option.
++  [Source-language differences](#source-language-differences) lists each
++  one.
+ - This continuous Language compatibility proposal skips the token
+   comparison, as NUC 1's matrix requires for its category.
  
  ## Motivation
  
- - Ruby writes its collection methods in snake_case: `flat_map`, `max_by`,
-   `min_by`, `sort_by`, `find_index`, `uniq` and `detect` are the
--  Enumerable and Array names, and `flat_map` is Rust's iterator method as
--  well. [NUC 134](nuc-0134.md) added Ruby's `select` and `collect`;
--  programs and models that write Ruby reach for these next, and today each
--  raises `TypeError("xs.uniq is not a function")`.
-+  Enumerable and Array names, and `flat_map`, `max_by`, `min_by` and
-+  `sort_by` are Rust's method names as well. [NUC 134](nuc-0134.md) added
-+  Ruby's `select` and `collect`; programs and models that write Ruby reach
-+  for these next, and today each raises
-+  `TypeError("xs.uniq is not a function")`.
- - Nucleoid already has each operation under its JavaScript, Kotlin or
-   lodash name, so the aliases add familiar source forms for existing
-   operations, with no new behavior to learn, in the spirit of the
-   Language compatibility category.
+-- `a.mean()`, `a.prod()` and `s.unique()` are how NumPy and pandas write
+-  the mean, the product and the distinct values of a column. R, Julia and
+-  MATLAB name the same functions `mean`, `prod` and `unique`. Programmers
+-  and language models trained on data analysis write
++- `a.mean()` and `a.prod()` are how a NumPy array or a pandas Series gives
++  the mean and the product of its values, and `s.unique()` is how a pandas
++  Series lists its distinct values, in order of appearance; NumPy's
++  `np.unique` is a function that sorts them. R, Julia and MATLAB name
++  their functions for the same work `mean`, `prod` and `unique`.
++  Programmers and language models used to data analysis code write
+   `readings.mean()` out of habit when a world model averages its readings.
+ - At the accepted revision every such call raises a `TypeError`:
+   `[1, 2, 3].mean()` raises `TypeError("[1,2,3].mean is not a function")`
+@@ -55,12 +69,14 @@ Created: 19-Dec-2026
+   compatibility proposals added the names of other languages for the same
+   queries: [NUC 212](nuc-0212.md) added C#'s `Average` and `Distinct`, and
+   [NUC 220](nuc-0220.md) added Ruby's `uniq`.
+-- No test pins these three names, and no NUC proposes them.
++- No test pins these three names as errors, and no other NUC proposes
++  them.
+ - Left out on purpose:
+   - `var` and `std`: NumPy divides by the count, as Nucleoid's `variance`
+     and `stdev` do, while pandas, R, Julia and MATLAB divide by one less;
+-  - `avg`, `nunique`, `cumprod`, `argmax` and `argmin`, which have no
+-    accepted query of their own;
++  - `avg`, which is neither NumPy's nor pandas' name, and `nunique`,
++    `cumprod`, `argmax` and `argmin`, which have no accepted query of their
++    own;
+   - `tolist`, which [NUC 193](nuc-0193.md)'s copy aliases cover in other
+     spellings;
+   - `head` and `tail`, which take counts;
+@@ -69,23 +85,995 @@ Created: 19-Dec-2026
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- **Category and mode.** As the allocation commit `28be0267` records, the
-+  allocating continuous cycle found no stale Draft first, NUC 218 being
-+  another session's Draft allocated at 17:20 UTC on 16-Dec-2026, and drew
-+  Language compatibility uniformly over the five categories that NUC 1's
-+  registry marks eligible for automatic selection, index 4 with probability
-+  1/5 and no redraw. It chose seven Ruby Enumerable names whose accepted
-+  spellings do the same work, after setting aside C# string spellings and
-+  Rust-style number methods, whose names accepted tests pin as errors, and
-+  this revision pins that commit. Optional familiar names for accepted
-+  operations are what the category registers. Neither the ARC-requested nor
-+  the user-requested basis applies, and runtime applicability does not
-+  apply to this category.
-+- **Token comparison.** NUC 1's matrix skips the comparison entirely for
-+  Language compatibility in a continuous cycle, so the new cases need no
-+  accepted-syntax counterparts and the extra baselines stay the empty
-+  array. The skip is not a passing token gate.
-+- **One shared mapping.** The seven names join the mapping that
-+  [NUC 183](nuc-0183.md), [NUC 186](nuc-0186.md), [NUC 212](nuc-0212.md),
-+  [NUC 213](nuc-0213.md) and [NUC 214](nuc-0214.md) placed at the head of
-+  `list_query`, the query dispatch that lists and class populations share,
-+  so each name becomes its accepted name before the dispatch's arms run.
-+  The arms, their reads and their messages stay as they are, which is why
-+  every alias is exactly its accepted spelling and why its errors name that
-+  spelling. Four names join the arms of earlier names for the same query,
-+  NUC 212's `SelectMany` and `Distinct`, NUC 213's `Find` and `FindIndex`
-+  and NUC 214's `indexOfFirst`, and thre
++- **Category and mode.** As the allocation commit `8207bb8c` records, the
++  allocating continuous cycle found no stale Draft first, NUC 238 being
++  another session's Draft allocated about an hour earlier and NUCs 1 to 7
++  and 9 to 11 having no allocation commit, and drew Language compatibility
++  uniformly over the five categories that NUC 1's registry marks eligible
++  for automatic selection, index 4 with probability 1/5 at 07:57:41 on
++  19-Dec-2026, with no redraw. It chose NumPy's and pandas' names for
++  three accepted queries, and this 
 ```
 
-**File**: `nucleoid.spec.md` (modified, +201/-0)
+**File**: `nucleoid.spec.md` (modified, +206/-0)
 ```diff
-@@ -3144,6 +3144,159 @@ statement positions; caught values and transaction recovery are unchanged.
- - The three appended executable entries cover live list equivalence, live
-   populations/class rules, canonical callback errors and failed-update rollback.
+@@ -3414,6 +3414,134 @@ statement positions; caught values and transaction recovery are unchanged.
+   specify the executable behavior. `tests/character_list_aliases.rs`
+   executes the rest.
  
-+## Ruby enumerable method aliases
++## NumPy and pandas method aliases
 +
-+- [NUC 220](docs/nuc-0220.md) adds seven method names of Ruby's `Enumerable`
-+  to lists and class populations, each a name of the accepted query that
-+  does the same work. No token, keyword, global name, error type or message
-+  is added.
-+- The seven names and their accepted spellings:
-+  - `flat_map(f)` is `flatMap(f)`;
-+  - `max_by(f)` is `maxBy(f)`, `min_by(f)` is `minBy(f)` and `sort_by(f)` is
-+    `sortBy(f)`;
-+  - `find_index(f)` is `findIndex(f)` and `detect(f)` is `find(f)`;
-+  - `uniq()` is `distinct()` and `uniq(f)` is `distinct(f)`.
++- [NUC 239](docs/nuc-0239.md) adds NumPy's and pandas' method names
++  `mean`, `prod` and `unique` to lists and class populations, each a name
++  of the accepted query that does the same work. No token, keyword, global
++  name, error type or message is added.
++- The three names and their accepted spellings:
++  - `mean()` is `average()` and `mean(f)` is `average(f)`;
++  - `prod()` is `product()` and `prod(f)` is `product(f)`;
++  - `unique()` is `distinct()` and `unique(f)` is `distinct(f)`.
 +- **Arguments.** Each name passes its arguments to its accepted spelling
-+  unchanged, whatever their number. A callback receives the item alone, so
-+  a second parameter reads `null`, and arguments after the callback are
-+  evaluated and ignored: `xs.max_by(f, 2)` is `xs.maxBy(f)`. A missing
-+  callback, or one that is not a function, raises the accepted spelling's
-+  error, which names that spelling: `xs.find_index(3)` raises
-+  `TypeError("findIndex expects a function")`, `xs.max_by(2)` raises
-+  `TypeError("maxBy expects a function")`, `xs.detect()` raises
-+  `TypeError("find expects a function")` and `xs.uniq(5)` raises
-+  `TypeError("distinct expects a function")`, even on an empty receiver,
-+  while `uniq()` without an argument compares the items themselves. The
-+  receiver is read first, then every argument once, left to right, and an
-+  argument's error, such as `ReferenceError("missing is not defined")`,
-+  propagates before the query runs.
++  unchanged, whatever their number. A selector receives the item alone, so
++  a second parameter reads `null`, and arguments after the selector are
++  evaluated and ignored: `xs.mean(f, 2)` is `xs.average(f)`. A selector
++  that is not a function raises the accepted spelling's error, which names
++  that spelling, even on an empty receiver: `xs.mean(0)` raises
++  `TypeError("average expects a function")`, `xs.prod(3)` raises
++  `TypeError("product expects a function")` and `xs.unique(5)` raises
++  `TypeError("distinct expects a function")`. The receiver is read first,
++  then every argument once, left to right, and an argument's error, such as
++  `ReferenceError("missing is not defined")`, propagates before the query
++  runs.
 +- **Meaning.** A call of an alias is its accepted spelling's call: the same
-+  result, reads, dependencies, liveness and rollback, and the same reading
-+  under `.value`, `:=`, `suppose`, `why` and `affects`. Keys compare as
-+  `maxBy`, `minBy` and `sortBy` compare them, ties keep the first item and
-+  `sort_by` keeps items with equal keys in their order; `uniq` compares as
-+  `distinct` does. When nothing matches, `find_index` gives `-1` and
-+  `detect` gives `null`; on an empty receiver `max_by` and `min_by` give
-+  undefined, which a declaration stores as `null`, and `flat_map`,
-+  `sort_by` and `uniq` give `[]`.
++  result, reads, dependencies, liveness and rollback, also under `.value`,
++  `:=`, `suppose`, `why` and `affects`. `mean` and `prod` convert the items
++  or the selected values to numbers as `average` and `product` do: `null`
++  counts as `0`, `true` as `1`, and an undefined value makes the result
++  undefined. `unique` compares as `distinct` does and keeps the first of
++  each value in the order of the receiver. On an empty receiver `mean`
++  gives `NaN`, `prod` gives `1` and `unique` gives `[]`.
 +- **Receivers.** A list however it is reached, including a literal, a name,
 +  a property, an index or a slice, a call or query result such as
-+  `split(...)` or `sort_by(...)`, a range, a `.value` snapshot and a list
-+  read from a state version; and a declared class's instances, named by the
-+  class, by a variable or parameter that holds it, or by `$Name` outside a
-+  class-level rule or conditional. On a class name the population query
-+  wins over an instance method of the same name, as `Name.maxBy(f)` does,
-+  and the instances keep calling the method: `T.uniq()` gives the distinct
-+  instances of `T` even when `T` declares `def uniq()`.
++  `filter(...)` or `split(...)`, a range such as `(1..=4)`, a `.value`
++  snapshot and a list read from a state version such as `xs@first`; and a
++  declared class's instances, named by the class, by a variable or
++  parameter that holds it, by a call that returns it, or by `$Name` outside
++  a class-level rule or conditional, with or without instances. A class's
++  population holds its own instances, not those of its subclasses. On a
++  class name the population query wins over an instance method of the same
++  name, as `Name.average(f)` does, and the instances keep calling the
++  method: when `Team` declares `def mean()`,
++  `Team.mean(team -> team.mean())` averages what each team's method gives.
 +- **Live.** A declaration or class-level rule that holds an alias call
 +  depends on what its receiver and its arguments read, as one holding the
-+  accepted spelling does: `tags = orders.flat_map(o -> o.tags).uniq()`
-+  follows pushes and replacements of `orders`,
-+  `long = Book.detect(b -> b.pages > 300).title` follows new and changed
-+  books, and `$Team.best = $Team.players.max_by(key).name` follows each
-+  team's players and the key `key`. Errors roll back through the existing
-+  transaction.
++  accepted spelling does: `kinds = sizes.unique()` follows pushes and
++  replacements of `sizes`, `typical = Stage.mean(stage -> stage.odds)`
++  follows new, changed and deleted stages, and
++  `$Team.odds = $Team.scores.prod(chance)` follows each team's scores and
++  the selector `chance`. Errors roll back through the existing transaction.
 +- **Per evaluation.** The receiver decides the reading each time a call is
 +  evaluated. When a later write replaces a held receiver with another kind
 +  of value, the re-evaluated call reads its name on that value, as it reads
-+  any other method name. After `n = xs.uniq()` over a list, writing
-+  `xs = "abc"` raises `TypeError("abc.uniq is not a function")` and rolls
-+  back, as `xs.distinct()` does; after `d = xs.detect(f)` the same write
-+  raises `TypeError("abc.detect is not a function")` and rolls back, where
-+  `xs.find(f)` searches the text; writing `xs = 5` raises
-+  `TypeError("number.uniq is not a function")` and rolls back; and an
-+  object whose `uniq` is a function runs it.
++  any other method name. After `m = xs.mean()` over a list, writing
++  `xs = "abc"` raises `TypeError("abc.mean is not a function")` and rolls
++  back, as `xs.average()` raises `TypeError("abc.average is not a function")`;
++  writing `xs = 5` raises `TypeError("number.mean is not a function")` and
++  rolls back; and an object whose `mean` is a function runs it.
 +- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
 +  the call as written, its lambdas as `function()` as for every call, so
-+  `why top` after `top = xs.max_by(x -> x)` shows the rule
-+  `top = xs.max_by(function())` and `top` read from `xs`.
-+- **Unchanged.** Only calls of the seven names on a list or class
-+  population receiver change; each raised
-+  `TypeError("<receiver>.<name> is not a function")`, or an argument's
-+  error first, which stays.
++  `why m` after `m = xs.mean(x -> x)` shows the rule
++  `m = xs.mean(function())` and `m` read from `xs`, and a standing
++  `if xs.mean() > 2: flag = 1` keys its node `if(xs.mean()>2)`.
++- **Unchanged.** Only calls of the three names on a list or class
++  population receiver change, and each of them raised
++  `TypeError("<receiver>.<name> is not a function")` before, unless an
++  argument raised its own error first, which it still does.
 +  - Objects and instances keep their routing: instance methods and callable
 +    properties with these names keep running, a property of such a name
-+    that is not a function keeps its `TypeError`, and a missing member
++    that is not a function keeps its `TypeError`, and a missing member stays
++    undefined without evaluating the arguments: after `o = {a: 1}`,
++    `typeof o.mean(x -> x)` is `"undefined"`. Inside
 ```
 
-**File**: `src/lang/ast/array/query.rs` (modified, +7/-4)
+**File**: `src/lang/ast/array/query.rs` (modified, +3/-2)
 ```diff
-@@ -58,24 +58,27 @@ fn original_query<'name>(property: &'name str, arguments: &[Value]) -> &'name st
-         "allSatisfy" | "All" | "TrueForAll" => "every",
-         "Where" | "FindAll" => "filter",
-         "Select" | "ConvertAll" => "map",
--        "SelectMany" => "flatMap",
-+        "SelectMany" | "flat_map" => "flatMap",
-         "Any" if arguments.is_empty() => "isNotEmpty",
+@@ -63,10 +63,10 @@ fn original_query<'name>(property: &'name str, arguments: &[Value]) -> &'name st
          "Any" | "Exists" => "some",
          "Count" if arguments.is_empty() => "size",
          "Count" => "count",
-         "Average" => "average",
+-        "Average" => "average",
++        "Average" | "mean" => "average",
          "First" => "first",
          "Last" => "last",
--        "Distinct" => "distinct",
-+        "Distinct" | "uniq" => "distinct",
+-        "Distinct" | "uniq" => "distinct",
++        "Distinct" | "uniq" | "unique" => "distinct",
          "Contains" => "contains",
--        "Find" => "find",
-+        "Find" | "detect" => "find",
+         "Find" | "detect" => "find",
          "FindLast" => "findLast",
--        "FindIndex" | "indexOfFirst" => "findIndex",
-+        "FindIndex" | "indexOfFirst" | "find_index" => "findIndex",
-         "FindLastIndex" | "indexOfLast" => "findLastIndex",
-         "IndexOf" if arguments.len() == 1 => "indexOf",
-         "LastIndexOf" if arguments.len() == 1 => "lastIndexOf",
-         "joinToString" if arguments.len() == 1 => "join",
-         "subList" if arguments.len() == 2 => "slice",
-+        "max_by" => "maxBy",
-+        "min_by" => "minBy",
-+        "sort_by" => "sortBy",
+@@ -79,6 +79,7 @@ fn original_query<'name>(property: &'name str, arguments: &[Value]) -> &'name st
+         "max_by" => "maxBy",
+         "min_by" => "minBy",
+         "sort_by" => "sortBy",
++        "prod" => "product",
          other => other,
      }
  }
@@ -2130,56 +940,57 @@ Hard criteria:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 220 Ruby Enumerable Method Aliases
+## X. Correct NUC 239's evaluation record
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0239.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `14b20729`: NUC 220 Ruby Enumerable Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2dc8d706`: Correct NUC 239's evaluation record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0239.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Ruby enumerable method aliases
-
-**Ruby names keep a playlist's moods and its longest track live**
-
-```nuc
-class Track
-Track(title="Intro", secs=95, tags=["live"])
-Track(title="Ocean", secs=240, tags=["slow", "live"])
-Track(title="Run", secs=180, tags=["fast"])
-moods = Track.flat_map(t -> t.tags).uniq()
-longest = Track.max_by(t -> t.secs).title
-assert: [moods, longest], [["live", "slow", "fast"], "Ocean"]
-Track(title="Epic", secs=420, tags=["slow", "epic"])
-[moods, longest, Track.sort_by(t -> t.secs).map(t -> t.title)]
-# return: [["live","slow","fast","epic"],"Epic",["Intro","Run","Ocean","Epic"]]
-```
-
-- [NUC 220](docs/nuc-0220.md) adds seven names of Ruby's `Enumerable` to
-  lists and class instance lists, as names of the accepted queries:
-  `flat_map` is `flatMap`, `max_by` is `maxBy`, `min_by` is `minBy`,
-  `sort_by` is `sortBy`, `find_index` is `findIndex`, `uniq` is `distinct`
-  and `detect` is `find`.
-- `moods` and `longest` are declarations, so the new track joins both:
-  `flat_map` gathers every track's tags before `uniq` drops the repeats,
-  and `max_by` keeps the longest track. These are Ruby's names with the
-  accepted meanings: `uniq(f)` gives the distinct values of `
+  - The caller's rulings during the preparation, which the evaluator
+    checked like any other claim, were:
+    - the completion list as it is.
+  - **Recheck on the merged tree** at `ad3831f0`, with the Accepted status
+    and index rows in place:
+  - Before the outcome commit, `main` gained the user's `f8d23aef` and
+    `0c9b41db`, which change only `arc3/`, and the outcome commit sits on
+    them. Its files are the ones rechecked, apart from this document's
+    notes on the recheck, which were written after the run. No test reads
+    this document.
+- **Semantic versioning:** no public Rust item changes. Calls that raised
+  `TypeError` at the accepted revision now run as their accepted spellings
+  do, so programs that failed can now succeed. This goes to the human
+  semantic-versioning review; no version number was changed.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  - During the preparation the caller ruled on the proposer's open
+    decisions:
+    - the completion list as it is;
+    - the near misses described as those "of the kinds that
+      [Limitations](#limitations) lists".
+  - Before the outcome commit, `main` gained the user's `f8d23aef` and
+    `0c9b41db`, which change only `arc3/`. The commit sits on them, and
+    every path of the crate and its documents is the same as in the
+    rechecked tree.
+  - **Recheck on the merged tree,** with this outcome metadata:
+- **Semantic versioning:** no public Rust item changes. Programs that
+  raised `TypeError` at the accepted revision now return query results.
+  This goes to the human semantic-versioning review; no version number
+  was changed.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `14b20729` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2dc8d706` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T07:26:22.989Z",
+  "timestamp": "2026-12-19T19:07:01.834Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-geoportapp-geoport-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [geoportapp-geoport-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T07:26:22.989Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T19:07:01.834Z`  
 > **Learning ID**: `LEARN-EVO-geoportapp-geoport-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/geoportapp-geoport-learnings.md`  
 > **Source**: github ([https://github.com/GeoPortApp/GeoPort](https://github.com/GeoPortApp/GeoPort))  
-> **Source Version**: `7b5a1691`  
+> **Source Version**: `7c711512`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T07:26:02.013Z  
+> **Timestamp**: 2026-12-19T19:06:42.175Z  
 > **Learning ID**: `learn-github-geoportapp-geoport-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/geoportapp-geoport-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GeoPortApp/GeoPort](https://github.com/GeoPortApp/GeoPort))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:26:02.009Z  
+> **Harvest Timestamp**: 2026-12-19T19:06:42.167Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: GeoPort Desktop — Free Open-Source iOS & iPhone GPS Location Simulator, Spoofer & GPX Route Studio for macOS, Windows & Linux (iOS 17 – iOS 26+, No Jailbreak)
 - **Primary Language / Ecosystem**: HTML
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3174 stars
+- **Stars / Engagement**: 3185 stars
 
 ---
 
@@ -378,130 +378,211 @@ async def start_tcp_tunnel(service_provider: CoreDeviceTunnelProxy) -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b5a1691` (2026-12-13)
-**Commit Message**: docs: update loopback tunnel setup guide & v5.2 details [skip ci]
+### Incident Patch 1: `bab251be` (2026-12-19)
+**Commit Message**: Implement emergency security notification for GeoPort
 
-**File**: `README.md` (modified, +3/-3)
+Added emergency security notification for GeoPort users with versions below 5.0.0, including a modal with download links and shutdown options.
+
+**File**: `BROADCAST` (modified, +562/-1)
 ```diff
-@@ -16,15 +16,15 @@ Explore the full visual tour at **[geoport.me/whats-new.html](https://geoport.me
- 
- 1. Install **GeoPort for iOS** in minutes using **GeoPort Desktop `v5.3.1`** over USB or Wi-Fi (recommended, sets up your device pairing automatically), or add our official **1-Tap SideStore Source** (`sidestore://source?url=https://geoport.me/source.json`).
- 2. Complete the one-time **Developer Mode** pairing step ([4-Step Visual Setup Guide](https://geoport.me/guide.html)).
--3. Turn on your `10.7.0.1` **Loopback Tunnel** with free **sing-box MT** (1-tap profile, SideStore compatible) or **WireGuard**, unplug, and take GeoPort anywhere in your pocket! ([Loopback Setup Guide](https://geoport.me/guide.html#loopback))
-+3. Turn on your `10.7.0.1` **Loopback Tunnel** with official **WireGuard** (1-tap `GeoPort-Loopback.conf` powered by GeoPort's built-in local peer) or your existing `10.7.0.1` split-tunnel VPN, unplug, and take GeoPort anywhere in your pocket! ([Loopback Setup Guide](https://geoport.me/guide.html#loopback))
- 
- | Direct Sign & Install (USB or Wi-Fi) | Go Untethered with Loopback Tunnel |
- |---|---|
- | ![Install GeoPort iOS from Desktop](https://geoport.me/images/guide/desktop-ios-1-signin-install.png) | ![Go Untethered](https://geoport.me/images/guide/desktop-ios-2-untethered-ready.png) |
- 
- ### ✨ Why People Love GeoPort for iOS `v5.2`
- 
--- **🛡️ Multi-Provider Loopback Tunnel (`sing-box MT` & `WireGuard`):** 1-tap **`sing-box MT`** `{Default}` setup (runs 24/7 in the background for both GeoPort and SideStore across Wi-Fi and 5G) plus a built-in **`WireGuard`** local peer (`127.0.0.1:51820` with 1-tap tunnel export and scannable QR code).
-+- **🛡️ Multi-Provider Loopback Tunnel (`WireGuard` & `10.7.0.1` Split-Tunnel):** Built-in **`WireGuard`** local peer (`127.0.0.1:51820` with 1-tap tunnel export and scannable QR code, `0%` internet traffic captured) plus seamless auto-detection of SideStore's loopback VPN or any compatible `10.7.0.1/32` split-tunnel app.
- - **🎨 Lighter Slate-Navy Look + 14 Custom Color Themes:** Easy-on-the-eyes **Slate-Navy** default palette plus 13 instant Dark, Slate, and Daylight themes (*Emerald Aurora, Cyberpunk, Sunset Amber, Amethyst, Crimson Ops, Ocean Reef, Titanium Gold, Midnight OLED, Soft Slate, Warm Latte, Sakura Blush, Matcha Sage,* and *Pure Light*).
- - **🕹️ Look-Before-You-Leap Joystick Scouting:** Glide your target pin across the map with the 360° joystick to preview distance and travel time **without moving your live GPS until you tap Teleport** (or flip instant live joystick walking on anytime).
- - **⏱️ Adjustable Smart Travel Cooldown:** Automatic distance-based travel timer with **Advisory / Warn First / Off** modes, a **0.5× to 1.5× buffer slider**, and **`-5m` to `+120m` / `Clear`** quick-adjust pills right on the map.
-@@ -46,7 +46,7 @@ Explore the full visual tour at **[geoport.me/whats-new.html](https://geoport.me
- |---|---|
- | ![Streamlined iPhone Settings Hub](https://geoport.me/images/screenshots/framed/v52-settings-hub.png) | ![3D Skyline Camera](web-assets/images/screenshots/framed/app-3d-map.png) |
- 
--| Multi-Provider Loopback Tunnel (`sing-box MT` · `WireGuard`) | Australian Fuel Finder & On-Device Updates |
-+| Multi-Provider Loopback Tunnel (`WireGuard` · `10.7.0.1` Split-Tunnel) | Australian Fuel Finder & On-Device Updates |
- |---|---|
- | ![Multi-Provider Loopback Tunnel](https://geoport.me/images/screenshots/framed/step-loopback.png) | ![Australian Fuel Finder Unstacked Price Pills](https://geoport.me/images/screenshots/framed/v52-fuel.png) |
- 
-```
-
----
-
-### Incident Patch 2: `aeef9d34` (2026-12-10)
-**Commit Message**: docs(readme): update untethered loopback tunnel guide to multi-provider sing-box MT & WireGuard
-
-**File**: `README.md` (modified, +2/-2)
-```diff
-@@ -44,7 +44,7 @@ Want to change your GPS location straight from your pocket with no computer atta
- 1. Open **GeoPort Desktop `v5.3.0`**, connect your iPhone or iPad (**iOS & iPadOS 16–27+**) over **USB or WiFi**, and click **Install GeoPort iOS**.
- 2. Pick the latest cached official GeoPort `.ipa` — or use the new **`📂 Choose .ipa File…`** picker to sign and install any `.ipa` file on your machine!
- 3. Sign in with your personal Apple Account (`$0` free or paid — your password is used once directly with Apple and never saved) and click **Sign & Install GeoPort iOS**. GeoPort installs the app and **pushes your `RPPairing` or `Lockdown` pair record automatically** (plus seeds 1-tap **On-Device App Updates & Wireless 7-Day Refresh**!).
--4. Grab free [**LocalDevVPN**](https://apps.apple.com/app/localdevvpn/id6755608044) from the App Store, toggle it **Connected**, and take GeoPort anywhere!
-+4. Connect your **Loopback Tunnel** (**sing-box MT** 1-tap profile or **WireGuard** built-in peer — [setup guide](https://geoport.me/guide.html#loopback)) and take GeoPort anywhere!
- 
- <table align="center">
-   <tr>
-@@ -58,7 +58,7 @@ Want to change your GPS location straight from your pocket with no computer atta
-       <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo">
-         <img src="docs/screenshots/desktop-ios-2-untethered-ready.png" alt="GeoPort Desktop v5.3.0 Go Untethered" width="100%">
-       </a>
--      <br><sub><strong>2. Go Untethered Anywhere</strong><br>Connect free LocalDevVPN and control your location right from your iPhone</sub>
-+      <br><sub><strong>2. Go Untethered Anywhere</strong><br>Connect your 10.7.0.1 Loopback Tunnel (sing-box MT or WireGuard) and control your location right from your iPhone</sub>
-     </td>
-   </tr>
- </table>
-```
-
----
-
-### Incident Patch 3: `2ceb2754` (2026-12-09)
-**Commit Message**: docs(readme): update README for GeoPort Desktop v5.3.0 & GeoPort iOS v5.2 (Build 001)
-
-**File**: `README.md` (modified, +76/-52)
-```diff
-@@ -1,28 +1,29 @@
--# GeoPort Desktop v5.2.3 — Free iOS & iPhone GPS Location Simulator 🌍
-+# GeoPort Desktop `v5.3.0` — Free iOS & iPhone GPS Location Simulator 🌍
- 
--> 🚀 **NEW IN GEOPORT DESKTOP v5.2:** Click **Install GeoPort iOS** to install our standalone iPhone & iPad app straight onto your device over **USB or WiFi** using any free Apple ID — no SideStore, Xcode, or manual pairing files required!
-+> 🚀 **NEW IN GEOPORT DESKTOP `v5.3.0` + GEOPORT iOS `v5.2`:** Switch between **4 modern Desktop UI themes** (*Slate-Navy, Soft Slate, Midnight Dark, Pure Light*), pick cached official builds **or any custom `.ipa` file** in the **1-Click USB/WiFi iOS Installer**, and explore **112 Global Landmarks & Gamer Hubs** across Desktop and **GeoPort for iOS `v5.2 (Build 001)`**!
- 
- <p align="center">
-   <a href="https://buymeacoffee.com/davesc63">
-     <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/buy-me-a-beer.png" alt="Buy me a beer" height="50">
-   </a>
-   <br><br>
-   <a href="https://geoport.me"><strong>geoport.me</strong></a> &nbsp;&bull;&nbsp;
--  <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download"><strong>GeoPort for iOS</strong></a> &nbsp;&bull;&nbsp;
--  <a href="https://github.com/GeoPortApp/geoport-ios"><strong>Star geoport-ios ⭐</strong></a> &nbsp;&bull;&nbsp;
--  <a href="https://geoport.me/guide.html"><strong>Setup Guide</strong></a> &nbsp;&bull;&nbsp;
--  <a href="https://geoport.me/gpx-route-simulator.html"><strong>GPX Route Guide</strong></a>
-+  <a href="https://geoport.me/whats-new.html"><strong>What's New in v5.2 ✨</strong></a> &nbsp;&bull;&nbsp;
-+  <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download"><strong>GeoPort for iOS v5.2</strong></a> &nbsp;&bull;&nbsp;
-+  <a href="https://github.com/GeoPortApp/geoport-ios/releases/latest"><strong>iOS .IPA Release ⭐</strong></a> &nbsp;&bull;&nbsp;
-+  <a href="https://geoport.me/hotspots.html"><strong>112 Global Hotspots</strong></a> &nbsp;&bull;&nbsp;
-+  <a href="https://geoport.me/guide.html"><strong>Setup Guide</strong></a>
- </p>
- 
- <p align="center">
-   <a href="https://github.com/GeoPortApp/geoport-desktop/releases/latest">
-     <img src="https://img.shields.io/github/v/release/GeoPortApp/geoport-desktop?style=for-the-badge&label=Desktop%20Release&color=0ea5e9" alt="Latest Desktop Release">
-   </a>
--  <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download">
--    <img src="https://img.shields.io/badge/GeoPort%20iOS%20v5.1-Live%20Now-14b8a6?style=for-the-badge&logo=apple&logoColor=white" alt="GeoPort for iOS">
-+  <a href="https://github.com/GeoPortApp/geoport-ios/releases/latest">
-+    <img src="https://img.shields.io/badge/GeoPort%20iOS%20v5.2%20(Build%20001)-Live%20Now-14b8a6?style=for-the-badge&logo=apple&logoColor=white" alt="GeoPort for iOS v5.2">
-   </a>
--  <a href="https://geoport.me/guide.html">
--    <img src="https://img.shields.io/badge/Setup-Visual%20Guide-38bdf8?style=for-the-badge" alt="Setup Guide">
-+  <a href="https://geoport.me/whats-new.html">
-+    <img src="https://img.shields.io/badge/Tour-What's%20New%20in%20v5.2-10b981?style=for-the-badge" alt="What's New in v5.2">
-   </a>
-   <a href="https://discord.gg/genRca55Nb">
-     <img src="https://img.shields.io/badge/Discord-Join%20Us-5865F2?logo=discord&logoColor=white&style=for-the-badge" alt="Join Discord">
-@@ -36,76 +37,99 @@
- 
- ---
- 
--## 📱 New in v5.2: Install GeoPort iOS Directly from Your Computer (USB or WiFi)
-+## 📱 Install Untethered GeoPort iOS `v5.2` Directly from Your Computer (USB or WiFi)
- 
--Want to change your GPS location straight from your pocket with no computer attached? **GeoPort Desktop v5.2** now includes a guided **Install GeoPort iOS** installer built right in:
-+Want to change your GPS location straight from your pocket with no computer attached? **GeoPort Desktop `v5.3.0`** includes a guided **Install GeoPort iOS** installer built right in:
- 
--1. Open **GeoPort Desktop**, connect your iPhone over **USB or WiFi**, and click **Install GeoPort iOS**.
--2. Sign in with your personal Apple Account (free or paid — your password is used once directly with Apple and never saved) and enter your 6-digit Apple verification code.
--3. Click the glowing **Sign & Install GeoPort iOS** button — GeoPort installs the latest official iOS app and **pushes your pair record automatically** so you're up and running right away.
-+1. Open **GeoPort Desktop `v5.3.0`**, connect your iPhone or iPad (**iOS & iPadOS 16–27+**) over **USB or WiFi**, and click **Install GeoPort iOS**.
-+2. Pick the latest cached official GeoPort `.ipa` — or use the new **`📂 Choose .ipa File…`** picker to sign and install any `.ipa` file on your machine!
-+3. Sign in with your personal Apple Account (`$0` free or paid — your password is used once directly with Apple and never saved) and click **Sign & Install GeoPort iOS*
+@@ -1 +1,562 @@
+-Upgrade to the latest version of GeoPort Desktop!
++
++<!--
++========================================================
++GEOPORT EMERGENCY SECURITY NOTIFICATION
++========================================================
++Target: All versions below 5.0.0
++Download: https://geoport.me/
++Close action: Existing GeoPort exitApp() function
++========================================================
++-->
++
++<script>
++(function () {
++
++    "use strict";
++
++    // ==================================================
++    // 1. CENTRAL CONFIGURATION
++    // ==================================================
++
++    var CONFIG = {
++
++        enabled: true,
++
++        minimumSupportedVersion: "5.0.0",
++
++        downloadUrl: "https://geoport.me/",
++
++        title: "URGENT SECURITY UPDATE",
++
++        message:
++            "Your installed version of GeoPort is no longer supported. An important security upgrade is required. Please download and install the latest GeoPort Desktop release.",
++
++        downloadButtonText: "DOWNLOAD GEOPORT DESKTOP",
++
++        shutdownButtonText: "CLOSE / SHUT DOWN GEOPORT"
++
++    };
++
++
++    // ==================================================
++    // 2. APPLICATION VERSION DETECTION
++    // ==================================================
++
++    function getApplicationVersion() {
++
++        try {
++
++            if (typeof appVersionNum !== "undefined") {
++
++                return String(appVersionNum)
++                    .trim()
++                    .replace(/^v/i, "");
++
++            }
++
++            if (typeof window.appVersionNum !== "undefined") {
++
++                return String(window.appVersionNum)
++                    .trim()
++                    .replace(/^v/i, "");
++
++            }
++
++        } catch (error) {
++
++            console.error(
++                "[GeoPort Security] Version detection error:",
++                error
++            );
++
++        }
++
++        return "";
++
++    }
++
++
++    // ==================================================
++    // 3. SEMANTIC VERSION PARSER
++    // ==================================================
++
++    function parseVersion(version) {
++
++        var match = String(version)
++            .trim()
++            .replace(/^v/i, "")
++            .match(/^(\d+)\.(\d+)(?:\.(\d+))?$/);
++
++        if (!match) {
++            return null;
++        }
++
++        return [
++            parseInt(match[1], 10),
++            parseInt(match[2], 10),
++            parseInt(match[3] || "0", 10)
++        ];
++
++    }
++
++
++    // ==================================================
++    // 4. VERSION COMPARISON
++    // ==================================================
++
++    function isBelowMinimumVersion(
++        installedVersion,
++        minimumVersion
++    ) {
++
++        var installed = parseVersion(installedVersion);
++
++        var minimum = parseVersion(minimumVersion);
++
++        if (!installed || !minimum) {
++
++            console.warn(
++                "[GeoPort Security] Invalid version format.",
++                installedVersion,
++                minimumVersion
++            );
++
++            return false;
++
++        }
++
++        for (var i = 0; i < 3; i++) {
++
++            if (installed[i] < minimum[i]) {
++                return true;
++            }
++
++            if (installed[i] > minimum[i]) {
++                return false;
++            }
++
++        }
++
++        return false;
++
++    }
++
++
++    // ==================================================
++    // 5. DETERMINE WHETHER NOTIFICATION IS REQUIRED
++    // ==================================================
++
++    function shouldDisplayNotification(version) {
++
++        if (!CONFIG.enabled || !version) {
++            return false;
++        }
++
++        return isBelowMinimumVersion(
++            version,
++            CONFIG.minimumSupportedVersion
++        );
++
++    }
++
++
++    // ==================================================
++    // 6. CREATE EMERGENCY SECURITY OVERLAY
++    // ==================================================
++
++    function displayEmergencyModal(version) {
++
++        if (
++            document.getElementById(
++                "geoport-emergency-security-overlay"
++            )
++        ) {
++            return;
++        }
++
++        var overlay = document.createElement("div");
++
++        overlay.id = "geoport-emergency-security-overlay";
++
++        overlay.style.cssText = [
++
++            "position:fixed!important",
++            "inset:0!important",
++            "width:100%!important",
++            "height:100%!important",
++            "min-height:100vh!important",
++            "z-index:2147483647!important",
++            "background:rgba(3,7,18,0.98)!important",
++            "display:flex!important",
++            "align-items:center!important",
++            "justify-content:center!important",
++            "padding:20px!important",
++            "box-sizing:border-box!important",
++            "overflow-y:auto!important",
++            "font-family:Arial,sans-serif!imp
 ```
 
 #### Recent Merged Pull Requests:
@@ -526,35 +607,75 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: update loopback tunnel setup guide & v5.2 details [skip ci]
+## X. Implement emergency security notification for GeoPort
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GeoPortApp/geoport-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `BROADCAST`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GeoPortApp/geoport-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b5a1691`: docs: update loopback tunnel setup guide & v5.2 details [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bab251be`: Implement emergency security notification for GeoPort. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `BROADCAST`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-3. Turn on your `10.7.0.1` **Loopback Tunnel** with official **WireGuard** (1-tap `GeoPort-Loopback.conf` powered by GeoPort's built-in local peer) or your existing `10.7.0.1` split-tunnel VPN, unplug, and take GeoPort anywhere in your pocket! ([Loopback Setup Guide](https://geoport.me/guide.html#loopback))
-- **🛡️ Multi-Provider Loopback Tunnel (`WireGuard` & `10.7.0.1` Split-Tunnel):** Built-in **`WireGuard`** local peer (`127.0.0.1:51820` with 1-tap tunnel export and scannable QR code, `0%` internet traffic captured) plus seamless auto-detection of SideStore's loopback VPN or any compatible `10.7.0.1/32` split-tunnel app.
-| Multi-Provider Loopback Tunnel (`WireGuard` · `10.7.0.1` Split-Tunnel) | Australian Fuel Finder & On-Device Updates |
+
+<!--
+========================================================
+GEOPORT EMERGENCY SECURITY NOTIFICATION
+========================================================
+Target: All versions below 5.0.0
+Download: https://geoport.me/
+Close action: Existing GeoPort exitApp() function
+========================================================
+-->
+
+<script>
+(function () {
+
+    "use strict";
+
+    // ==================================================
+    // 1. CENTRAL CONFIGURATION
+    // ==================================================
+
+    var CONFIG = {
+
+        enabled: true,
+
+        minimumSupportedVersion: "5.0.0",
+
+        downloadUrl: "https://geoport.me/",
+
+        title: "URGENT SECURITY UPDATE",
+
+        message:
+            "Your installed version of GeoPort is no longer supported. An important security upgrade is required. Please download and install the latest GeoPort Desktop release.",
+
+        downloadButtonText: "DOWNLOAD GEOPORT DESKTOP",
+
+        shutdownButtonText: "CLOSE / SHUT DOWN GEOPORT"
+
+    };
+
+
+    // ==================================================
+    // 2. APPLICATION VERSION DETECTION
+    // ==================================================
+
+    function getAppl
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```html
 // Induced defect failure mode:
-3. Turn on your `10.7.0.1` **Loopback Tunnel** with free **sing-box MT** (1-tap profile, SideStore compatible) or **WireGuard**, unplug, and take GeoPort anywhere in your pocket! ([Loopback Setup Guide](https://geoport.me/guide.html#loopback))
-- **🛡️ Multi-Provider Loopback Tunnel (`sing-box MT` & `WireGuard`):** 1-tap **`sing-box MT`** `{Default}` setup (runs 24/7 in the background for both GeoPort and SideStore across Wi-Fi and 5G) plus a built-in **`WireGuard`** local peer (`127.0.0.1:51820` with 1-tap tunnel export and scannable QR code).
-| Multi-Provider Loopback Tunnel (`sing-box MT` · `WireGuard`) | Australian Fuel Finder & On-Device Updates |
+Upgrade to the latest version of GeoPort Desktop!
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b5a1691` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bab251be` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

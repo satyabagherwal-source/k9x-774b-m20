@@ -4,24 +4,24 @@
 {
   "source_repository": "GeoPortApp/geoport-desktop",
   "source_url": "https://github.com/GeoPortApp/GeoPort",
-  "source_version": "df945681",
+  "source_version": "7c711512",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-29T15:21:01.352Z",
+  "timestamp": "2026-12-19T19:06:44.653Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-geoportapp-geoport-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GeoPortApp/geoport-desktop](https://github.com/GeoPortApp/GeoPort) (Revision: `df945681`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-29T15:21:01.352Z`  
+> **Provenance**: Harvested from [GeoPortApp/geoport-desktop](https://github.com/GeoPortApp/GeoPort) (Revision: `7c711512`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-19T19:06:44.653Z`  
 > **Learning ID**: `learn-github-geoportapp-geoport-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from GeoPortApp/geoport-desktop:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/geoportapp-geoport-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GeoPortApp/GeoPort](https://github.com/GeoPortApp/GeoPort))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T15:20:59.402Z  
+> **Harvest Timestamp**: 2026-12-19T19:06:42.167Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `GeoPortApp/geoport-desktop`
-- **Description**: GeoPort Desktop — Open-Source Location Simulation Suite for macOS, Windows & Linux (iOS 17 – iOS 26+)
+- **Description**: GeoPort Desktop — Free Open-Source iOS & iPhone GPS Location Simulator, Spoofer & GPX Route Studio for macOS, Windows & Linux (iOS 17 – iOS 26+, No Jailbreak)
 - **Primary Language / Ecosystem**: HTML
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3136 stars
+- **Stars / Engagement**: 3185 stars
 
 ---
 
@@ -367,195 +367,211 @@ async def start_tcp_tunnel(service_provider: CoreDeviceTunnelProxy) -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `df945681` (2026-11-28)
-**Commit Message**: chore(broadcast): update Desktop broadcast message [gp-ops]
+### Incident Patch 1: `bab251be` (2026-12-19)
+**Commit Message**: Implement emergency security notification for GeoPort
 
-**File**: `BROADCAST` (modified, +1/-1)
+Added emergency security notification for GeoPort users with versions below 5.0.0, including a modal with download links and shutdown options.
+
+**File**: `BROADCAST` (modified, +562/-1)
 ```diff
-@@ -1 +1 @@
--GeoPort v5.0.3 is live upgrade now! https://geoport.me
-+Try the new iOS app - No PC / Mac required - https://geoport.me/ios.html
-```
-
----
-
-### Incident Patch 2: `eeded8b5` (2026-11-27)
-**Commit Message**: Update repository links to geoport-desktop and cross-link geoport-ios
-
-**File**: `FAQ.md` (modified, +14/-14)
-```diff
-@@ -16,31 +16,31 @@ Current Version: v2.2.0
- - Click from point to point to create a route / track on the map
- - Select `Download` to save your track
-   
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/create-track.gif" width="65%">
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/create-track.gif" width="65%">
- 
- # Import / Save markers on the map
- - Select the `Upload` button
- - Choose a file with coordinates / markers / GPX tracks
- - Information is loaded to the map
- - You can select the `Download` button to save your markers to a file
- - 
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/import-markers.gif" width="65%">
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/import-markers.gif" width="65%">
- 
- # Replay a track / auto-walk with speed selection
- - Select the `Upload` button
- - Choose a GPX / geojson file with playback coordinates
- - Select the `Speed` button
- - Choose the playback speed (walk = 6km/h, run = 12km/h, ride = 20km/h, drive = 50km/h, custom = 3 digit input in km/h)
- - 
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/gpx-play.gif" width="65%">
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/gpx-play.gif" width="65%">
- 
- # Update / Save markers on the map
- - Double-click the map to place an icon
- - Right-click the icon to pop-up the properties of the marker
- - Enter the details of the location
- - Select `Download` to save your marker information to a file
- - 
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/update-markers.gif" width="65%">
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/update-markers.gif" width="65%">
- 
- 
- 
-@@ -52,7 +52,7 @@ Thanks to some updates in <a href="https://github.com/doronz88/pymobiledevice3">
- 
- You will need to connect at least once with a USB cable to create / accept the pairing request. This enables the wifi connection to then be discovered after.
- 
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-wifi.png" width="65%">
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-wifi.png" width="65%">
- 
- 
- **Please note**: 
-@@ -62,27 +62,27 @@ If your device doesn't appear in the list. Unlock your device, hit refresh a few
- 
- 
- # Location Notifications
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-notifications-demo.gif">
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-notifications-demo.gif">
- 
- ## How to install Mac version
- MacOS installation has been improved to use the Apple DMG process
- I don't have a developer certificate to sign the app, so you will get some popups the first time after downloading.
- Open the DMG file then you can run GeoPort directly there, or you can drag it into your Applications folder
- 
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-dmg.png" width="75%">
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-dmg.png" width="75%">
- 
- 
- ### Additional Mac installation steps - One time only
- 
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-verify.png" width="20%">
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-verify.png" width="20%">
- <br>
- Open `Settings` 
- Select `Privacy & Security`
- Select `Open`
- <br>
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-open.png" width="60%">
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-open.png" width="60%">
- <br>
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-open2.png" width="60%">
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-open2.png" width="60%">
- 
- ## FAQ / Troubleshooting
- 
-@@ -100,14 +100,14 @@ If GeoPort is already installed, you can change this setting by going into:
- 1. Allow both `Public` and `Private`
- 2. Delete the entry for GeoPort. Re-run GeoPort and when prompted to allow connects - select both checkboxes
- 
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-win-fw1.png"></img>
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-win-fw1.png"></img>
- ### Figure 1 - Windows Firewall in Control Panel
- 
- 
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-win-fw2.png"></img>
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-win-fw2.png"></img>
- ### Figure 2 - Windows firewall incoming rules
- 
--<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-win-fw3.png"></img>
-+<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-win-fw3.png"></img>
- ### Figure 3 - Network adapter pop-up on first run
- 
- ### Supported iOS
-@@ -120,4 +120,4 @@ MacOS Intel
- Linux - Ubuntu 22.04
- 
- # Need more help?
--Please open an issue: https://gi
-```
-
-**File**: `README.md` (modified, +12/-9)
-```diff
-@@ -1,8 +1,11 @@
- # GeoPort v5: Your iOS Location, Anywhere! 🌍
- 
-+> **Want 100% untethered location simulation directly on your iPhone or iPad (no Mac/PC required)?** Explore [**GeoPort for iOS (`GeoPortApp/geoport-ios`)**](https://github.com/GeoPortApp/geoport-ios) and [**geoport.me/ios.html**](https://geoport.me/ios.html).
+@@ -1 +1,562 @@
+-Upgrade to the latest version of GeoPort Desktop!
++
++<!--
++========================================================
++GEOPORT EMERGENCY SECURITY NOTIFICATION
++========================================================
++Target: All versions below 5.0.0
++Download: https://geoport.me/
++Close action: Existing GeoPort exitApp() function
++========================================================
++-->
++
++<script>
++(function () {
++
++    "use strict";
++
++    // ==================================================
++    // 1. CENTRAL CONFIGURATION
++    // ==================================================
++
++    var CONFIG = {
++
++        enabled: true,
++
++        minimumSupportedVersion: "5.0.0",
++
++        downloadUrl: "https://geoport.me/",
++
++        title: "URGENT SECURITY UPDATE",
++
++        message:
++            "Your installed version of GeoPort is no longer supported. An important security upgrade is required. Please download and install the latest GeoPort Desktop release.",
++
++        downloadButtonText: "DOWNLOAD GEOPORT DESKTOP",
++
++        shutdownButtonText: "CLOSE / SHUT DOWN GEOPORT"
++
++    };
 +
 +
- <p align="center">
-   <a href="https://buymeacoffee.com/davesc63">
--    <img src="https://raw.githubusercontent.com/davesc63/GeoPort/main/images/buy-me-a-beer.png" alt="Buy me a beer" height="50">
-+    <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/buy-me-a-beer.png" alt="Buy me a beer" height="50">
-   </a>
-   <br><br>
-   <a href="https://geoport.me"><strong>https://geoport.me</strong></a> &nbsp;&bull;&nbsp;
-@@ -11,8 +14,8 @@
- </p>
- 
- <p align="center">
--  <a href="https://github.com/GeoPortApp/GeoPort/releases/latest">
--    <img src="https://img.shields.io/github/v/release/GeoPortApp/GeoPort?style=for-the-badge&label=Desktop%20Release&color=0ea5e9" alt="Latest Desktop Release">
-+  <a href="https://github.com/GeoPortApp/geoport-desktop/releases/latest">
-+    <img src="https://img.shields.io/github/v/release/GeoPortApp/geoport-desktop?style=for-the-badge&label=Desktop%20Release&color=0ea5e9" alt="Latest Desktop Release">
-   </a>
-   <a href="https://geoport.me/ios.html#waitlist">
-     <img src="https://img.shields.io/badge/iOS%20Untethered-Register%20Waitlist-14b8a6?style=for-the-badge" alt="Register for the iOS Waitlist">
-@@ -111,7 +114,7 @@ GeoPort v5 is a ground-up architectural upgrade built on the latest **`pymobiled
- - **🎨 Dual Web UI (`Spatial HUD` & `Classic`)** — Launch into the dark glassmorphic Spatial Studio or click **Classic UI** anytime if you prefer the original GeoPort layout.
- 
- <p align="center">
--  <img src="https://raw.githubusercontent.com/davesc63/GeoPort/main/images/geoport-demo.gif" alt="GeoPort Live Demo">
-+  <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/geoport-demo.gif" alt="GeoPort Live Demo">
- </p>
- 
- ---
-@@ -130,7 +133,7 @@ GeoPort v5.0.2+ includes **21 curated map overlays** out of the box across both
- 
- ### Live GitHub Sync & Custom Local Overrides
- 
--GeoPort automatically syncs new or updated map providers from [`MAP_LAYERS.json`](https://github.com/GeoPortApp/GeoPort/blob/main/MAP_LAYERS.json) (or click the **`↻` sync icon** next to the map dropdown anytime) — so map URLs and styles stay fresh without needing a new app binary.
-+GeoPort automatically syncs new or updated map providers from [`MAP_LAYERS.json`](https://github.com/GeoPortApp/geoport-desktop/blob/main/MAP_LAYERS.json) (or click the **`↻` sync icon** next to the map dropdown anytime) — so map URLs and styles stay fresh without needing a new app binary.
- 
- You can also add your own custom XYZ tile servers, set a personal API key, or change default startup layers locally — **applied immediately on browser refresh (`F5`) with no restart or repackaging**:
- 
-@@ -167,7 +170,7 @@ You can also add your own custom XYZ tile servers, set a personal API key, or ch
- For the 🇦🇺 Aussies 🇦🇺 chasing the sharpest bowser prices — switch to **Fuel Mode** in GeoPort to find the cheapest live fuel stations across **QLD, NSW, VIC, WA, and ACT** by fuel grade (`U91`, `E10`, `U95`, `U98`, `Diesel`, `LPG`) and jump straight to the station pin in one click!
- 
- <p align="center">
--  <img src="https://raw.githubusercontent.com/davesc63/GeoPort/main/images/fuel.png" alt="GeoPort Fuel Mode" width="55%">
-+  <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/fuel.png" alt="GeoPort Fuel Mode" width="55%">
- </p>
- 
- ---
-@@ -180,7 +183,7 @@ Apple requires **Developer Mode** to be enabled on iOS 16+ before location simul
- - **Passcode / Face ID Enabled**: GeoPort v5 automatically reveals the hidden **Developer Mode** menu in `Settings → Privacy & Security → Developer Mode` on your iPhone so you can toggle it on **without removing your passcode**.
- 
- <p align="center">
--  <img src="https://raw.githubusercontent.com/davesc63/GeoPort/main/images/devmode.png" alt="Developer Mode" width="50%">
-+  <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/devmode.png" alt="Developer Mode" width="50%">
- </p>
- 
- ---
-@@ -189,7 +192,7 @@ Apple requires **Developer Mode** to be enabled on iOS 16+ before location simul
- 
- **No Python, Xcode, or command-line tools required** — GeoPort Desktop ships as a single self-contained download for every platform:
- 
--1. **Download the latest Desktop release** from [**geoport.me**](https://geoport.me) or [**GitHub Releases**](https://github.com/GeoPortApp/GeoPort/releases/latest):
-+1. **Download the latest Desktop release** from [**geoport.me**](https://geoport.me) or [**GitHub Releases**](https://github.com/GeoPortApp/geoport-desktop/releases/latest):
-    - **Windows 10 / 11 (x64)**: `GeoPort-Windows-v5.x.x.exe` *(install [iTunes](https://www.apple.com/itunes/) or Ap
++    // ==================================================
++    // 2. APPLICATION VERSION DETECTION
++    // ==================================================
++
++    function getApplicationVersion() {
++
++        try {
++
++            if (typeof appVersionNum !== "undefined") {
++
++                return String(appVersionNum)
++                    .trim()
++                    .replace(/^v/i, "");
++
++            }
++
++            if (typeof window.appVersionNum !== "undefined") {
++
++                return String(window.appVersionNum)
++                    .trim()
++                    .replace(/^v/i, "");
++
++            }
++
++        } catch (error) {
++
++            console.error(
++                "[GeoPort Security] Version detection error:",
++                error
++            );
++
++        }
++
++        return "";
++
++    }
++
++
++    // ==================================================
++    // 3. SEMANTIC VERSION PARSER
++    // ==================================================
++
++    function parseVersion(version) {
++
++        var match = String(version)
++            .trim()
++            .replace(/^v/i, "")
++            .match(/^(\d+)\.(\d+)(?:\.(\d+))?$/);
++
++        if (!match) {
++            return null;
++        }
++
++        return [
++            parseInt(match[1], 10),
++            parseInt(match[2], 10),
++            parseInt(match[3] || "0", 10)
++        ];
++
++    }
++
++
++    // ==================================================
++    // 4. VERSION COMPARISON
++    // ==================================================
++
++    function isBelowMinimumVersion(
++        installedVersion,
++        minimumVersion
++    ) {
++
++        var installed = parseVersion(installedVersion);
++
++        var minimum = parseVersion(minimumVersion);
++
++        if (!installed || !minimum) {
++
++            console.warn(
++                "[GeoPort Security] Invalid version format.",
++                installedVersion,
++                minimumVersion
++            );
++
++            return false;
++
++        }
++
++        for (var i = 0; i < 3; i++) {
++
++            if (installed[i] < minimum[i]) {
++                return true;
++            }
++
++            if (installed[i] > minimum[i]) {
++                return false;
++            }
++
++        }
++
++        return false;
++
++    }
++
++
++    // ==================================================
++    // 5. DETERMINE WHETHER NOTIFICATION IS REQUIRED
++    // ==================================================
++
++    function shouldDisplayNotification(version) {
++
++        if (!CONFIG.enabled || !version) {
++            return false;
++        }
++
++        return isBelowMinimumVersion(
++            version,
++            CONFIG.minimumSupportedVersion
++        );
++
++    }
++
++
++    // ==================================================
++    // 6. CREATE EMERGENCY SECURITY OVERLAY
++    // ==================================================
++
++    function displayEmergencyModal(version) {
++
++        if (
++            document.getElementById(
++                "geoport-emergency-security-overlay"
++            )
++        ) {
++            return;
++        }
++
++        var overlay = document.createElement("div");
++
++        overlay.id = "geoport-emergency-security-overlay";
++
++        overlay.style.cssText = [
++
++            "position:fixed!important",
++            "inset:0!important",
++            "width:100%!important",
++            "height:100%!important",
++            "min-height:100vh!important",
++            "z-index:2147483647!important",
++            "background:rgba(3,7,18,0.98)!important",
++            "display:flex!important",
++            "align-items:center!important",
++            "justify-content:center!important",
++            "padding:20px!important",
++            "box-sizing:border-box!important",
++            "overflow-y:auto!important",
++            "font-family:Arial,sans-serif!imp
 ```
 
 #### Recent Merged Pull Requests:
@@ -580,13 +596,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. broadcast): update Desktop broadcast message [gp-ops]
+## X. Implement emergency security notification for GeoPort
 
 **RULE**:
 When implementing operations in `BROADCAST`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GeoPortApp/geoport-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `df945681`: broadcast): update Desktop broadcast message [gp-ops]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bab251be`: Implement emergency security notification for GeoPort. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `BROADCAST`.
@@ -594,17 +610,61 @@ Subsystems managing HTML data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-Try the new iOS app - No PC / Mac required - https://geoport.me/ios.html
+
+<!--
+========================================================
+GEOPORT EMERGENCY SECURITY NOTIFICATION
+========================================================
+Target: All versions below 5.0.0
+Download: https://geoport.me/
+Close action: Existing GeoPort exitApp() function
+========================================================
+-->
+
+<script>
+(function () {
+
+    "use strict";
+
+    // ==================================================
+    // 1. CENTRAL CONFIGURATION
+    // ==================================================
+
+    var CONFIG = {
+
+        enabled: true,
+
+        minimumSupportedVersion: "5.0.0",
+
+        downloadUrl: "https://geoport.me/",
+
+        title: "URGENT SECURITY UPDATE",
+
+        message:
+            "Your installed version of GeoPort is no longer supported. An important security upgrade is required. Please download and install the latest GeoPort Desktop release.",
+
+        downloadButtonText: "DOWNLOAD GEOPORT DESKTOP",
+
+        shutdownButtonText: "CLOSE / SHUT DOWN GEOPORT"
+
+    };
+
+
+    // ==================================================
+    // 2. APPLICATION VERSION DETECTION
+    // ==================================================
+
+    function getAppl
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```html
 // Induced defect failure mode:
-GeoPort v5.0.3 is live upgrade now! https://geoport.me
+Upgrade to the latest version of GeoPort Desktop!
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `df945681` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bab251be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

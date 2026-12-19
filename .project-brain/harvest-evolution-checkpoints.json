@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T18:52:00.883Z",
+  "last_updated": "2026-12-19T19:07:06.620Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T18:25:52.165Z",
@@ -1328,7 +1328,7 @@
       "staged_for_review": 1
     },
     "crate-crate-learnings.md": {
-      "processed_at": "2026-12-18T11:09:36.011Z",
+      "processed_at": "2026-12-19T19:07:03.582Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2578,7 +2578,7 @@
       "staged_for_review": 0
     },
     "hf-argmaxinc-whisperkit-coreml-learnings.md": {
-      "processed_at": "2026-12-14T03:00:56.740Z",
+      "processed_at": "2026-12-19T19:07:00.042Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4018,7 +4018,7 @@
       "staged_for_review": 0
     },
     "geoportapp-geoport-learnings.md": {
-      "processed_at": "2026-12-16T07:26:19.460Z",
+      "processed_at": "2026-12-19T19:07:01.255Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5108,7 +5108,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12189,
+  "total_dossiers_evaluated": 12192,
   "total_canonical_promoted": 1096,
-  "total_staged_for_review": 8983
+  "total_staged_for_review": 8985
 }

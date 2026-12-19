@@ -1215,8 +1215,8 @@
     "sourceUrl": "https://huggingface.co/argmaxinc/whisperkit-coreml",
     "sourceVersion": "hf-argmaxinc-whisperkit-coreml",
     "license": "Open-Source",
-    "contentHash": "133b646e13ad50344ba8ebcaf9bfecb5fae6a15e0e3db998ee21dbe2722ce357",
-    "lastHarvestedAt": "2026-12-14T03:00:35.093Z",
+    "contentHash": "00f97ff1740484593e1c3e20c9287a7ee409fba1ae7980ced99770b9136eaba7",
+    "lastHarvestedAt": "2026-12-19T19:06:37.199Z",
     "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml"
   },
   "hf-qwen-qwen3-8b": {
@@ -2223,20 +2223,20 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "970ce8f3",
+    "sourceVersion": "02a7eea3",
     "license": "Apache-2.0",
-    "contentHash": "2cd52cecad4425ece6f568d952407a281ed82ba74826fcce788f01cb1d74d5cd",
-    "lastHarvestedAt": "2026-12-18T11:04:52.881Z",
+    "contentHash": "5477988faa25fb98976a1b497d0d8f50dbd279e9f10c8f2557b7c954a999db90",
+    "lastHarvestedAt": "2026-12-19T19:06:52.602Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "ad3831f0",
+    "sourceVersion": "2dc8d706",
     "license": "Apache-2.0",
-    "contentHash": "820d73aa7ec4b8f4155cd569f3f359df81105e52be02508f9c6e660b24ca7b94",
-    "lastHarvestedAt": "2026-12-19T17:12:10.600Z",
+    "contentHash": "470b618a80178422909e83c8f7b63f4eab8087915c6d9d1e5262c863cbd2683e",
+    "lastHarvestedAt": "2026-12-19T19:06:54.724Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -13603,10 +13603,10 @@
     "repository": "GeoPortApp/geoport-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/GeoPortApp/GeoPort",
-    "sourceVersion": "7b5a1691",
+    "sourceVersion": "7c711512",
     "license": "GPL-3.0",
-    "contentHash": "5dd711a4f9e069020b251e8bcca9b4697857c77fbdc1d25c790298a491a8e2cd",
-    "lastHarvestedAt": "2026-12-16T07:26:03.827Z",
+    "contentHash": "4323a8ea0e4be3c0cbf10d6f924f88f501aa1f165696bb530fe765bcfbdebc28",
+    "lastHarvestedAt": "2026-12-19T19:06:43.950Z",
     "learningId": "learn-github-geoportapp-geoport-desktop"
   },
   "oracle-devrel-oracle-ai-developer-hub": {
