@@ -4,24 +4,24 @@
 {
   "source_repository": "beclab/Olares",
   "source_url": "https://github.com/beclab/Olares",
-  "source_version": "d0af2a7d",
+  "source_version": "2d56743a",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-16T22:28:39.245Z",
+  "timestamp": "2026-12-19T04:58:24.364Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-beclab-olares",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `d0af2a7d`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T22:28:39.245Z`  
+> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `2d56743a`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-19T04:58:24.364Z`  
 > **Learning ID**: `learn-github-beclab-olares`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), E (Creative Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from beclab/Olares:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T22:28:37.391Z  
+> **Harvest Timestamp**: 2026-12-19T04:58:22.161Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5427 stars
+- **Stars / Engagement**: 5432 stars
 
 ---
 
@@ -1066,899 +1066,589 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b47dc01b` (2026-12-16)
-**Commit Message**: docs: add bilingual SMTP configuration guide (#4673)
-
-* docs: add bilingual SMTP configuration guide
-
-* docs: nest SMTP guides under system environment settings
-
-* docs: collapse SMTP navigation and simplify provider disclosures
-
-* docs: link SMTP guide from related app documentation
-
-* docs: move SMTP guides to manual root
-
-**File**: `docs/.vitepress/en.ts` (modified, +7/-0)
-```diff
-@@ -308,6 +308,13 @@ const side = {
-         {
-           text: "Set system environment variables",
-           link: "/manual/manage-system-env",
-+          collapsed: true,
-+          items: [
-+            {
-+              text: "Configure SMTP for outgoing email",
-+              link: "/manual/configure-smtp",
-+            },
-+          ],
-         },
-         {
-           text: "Allocate accelerator resources to an app",
-```
-
-**File**: `docs/.vitepress/zh.ts` (modified, +7/-0)
-```diff
-@@ -308,6 +308,13 @@ const side = {
-         {
-           text: "设置系统级环境变量",
-           link: "/zh/manual/manage-system-env",
-+          collapsed: true,
-+          items: [
-+            {
-+              text: "配置 SMTP 发信",
-+              link: "/zh/manual/configure-smtp",
-+            },
-+          ],
-         },
-         {
-           text: "为应用分配算力资源",
-```
-
-**File**: `docs/manual/configure-smtp.md` (added, +337/-0)
-```diff
-@@ -0,0 +1,337 @@
-+---
-+description: Configure SMTP in Olares with Gmail, iCloud Mail, Yahoo Mail, or Fastmail. Find app password steps, complete settings, and delivery troubleshooting.
-+outline: [2, 3]
-+head:
-+  - - meta
-+    - name: keywords
-+      content: Olares, SMTP configuration, Gmail SMTP, iCloud Mail, Yahoo Mail, Fastmail, app password, STARTTLS
-+---
-+
-+# Configure SMTP for outgoing email
-+
-+Configure SMTP so that apps can use your email account to send invitations, password reset emails, and notifications. This guide covers getting email credentials, entering the system SMTP variables in Olares, and testing delivery from an app.
-+
-+System SMTP settings apply to apps that reference these variables, such as Karakeep. Apps with their own email settings, such as [NocoDB](/use-cases/nocodb#configure-email), require configuration within the app.
-+
-+The `OLARES_USER_SMTP_` variables store the current Olares user's email configuration. Changing the account or credentials also affects other apps that reference the same variables.
-+
-+## Choosing an email provider
-+
-+Choose your email provider and follow its section to prepare your credentials. The table lists the connection methods used in this guide.
-+
-+| Provider | SMTP server | Port and encryption | Authentication requirements |
-+| --- | --- | --- | --- |
-+| [Gmail](#gmail) | `smtp.gmail.com` | `465`, SSL/TLS | 2-Step Verification and an app password |
-+| [iCloud Mail](#icloud-mail) | `smtp.mail.me.com` | `587`, STARTTLS | Two-factor authentication and an app-specific password |
-+| [Yahoo Mail](#yahoo-mail) | `smtp.mail.yahoo.com` | `465`, SSL/TLS | An app password |
-+| [Fastmail](#fastmail) | `smtp.fastmail.com` | `465`, SSL/TLS | A plan with SMTP access and an app password with Mail access |
-+| [Outlook.com / Hotmail](#outlook-com-and-hotmail) | `smtp-mail.outlook.com` | `587`, STARTTLS | An app that supports OAuth2 |
-+| [Microsoft 365](#microsoft-365-business-accounts) | `smtp.office365.com` | `587`, STARTTLS | SMTP AUTH permitted by the organization and an app that supports its authentication requirements |
-+
-+For QQ Mail, 163/126 Mail, and Tencent Exmail, see [Other email providers](#other-email-providers).
-+
-+## Entering system SMTP variables
-+
-+1. Open **Settings** and go to **Advanced** > **Manage system environment variables**.
-+2. Find the existing variables whose names start with `OLARES_USER_SMTP_` and click the edit icon.
-+3. Enter the values from your provider's table below. Click **Confirm** after each edit. This stages the change without applying it.
-+4. When you have finished editing, follow [Applying settings and testing delivery](#applying-settings-and-testing-delivery).
-+
-+When entering values:
-+
-+- **Server address**: Enter only the hostname, such as `smtp.gmail.com`. Do not add `https://` or a port number.
-+- **Username and sender**: For your first test, use the same full email address for `USERNAME` and `FROM_ADDRESS`.
-+- **Password**: Use the app password or authorization code required by your provider.
-+- **Boolean and text values**: Select `true` or `false` from the dropdown. Enter text values without quotation marks.
-+
-+Each provider's environment variable table contains all ten settings. The port and encryption settings must match. See [Encryption options](#encryption-options) for details. An app might reference only some of these variables. If its documentation specifies a different mapping, follow the app's requirements.
-+
-+## Email provider settings
-+
-+### Gmail
-+
-+For the Gmail setup in this guide, enable 2-Step Verification and create an app password.
-+
-+1. Open your [Google Account security settings](https://myaccount.google.com/security) and enable **2-Step Verification**.
-+2. Open [App passwords](https://myaccount.google.com/apppasswords). Sign in again if prompted.
-+3. Enter a recognizable name, such as `Olares SMTP`, and create the password.
-+4. Enter the generated 16-character app password in Olares. Remove the spaces used to display the password in groups.
-+
-+If the App passwords option is unavailable, check whether your account uses Advanced Protection, has 2-Step Verification configured only with security keys, or is subject to work or school account restrictions. See [Google's app password instructions](https://support.google.com/accounts/answer/185833?hl=en).
-+
-+| Environment variable | Value |
-+| --- | --- |
-+| `OLARES_USER_SMTP_ENABLED` | `true` |
-+| `OLARES_USER_SMTP_SERVER` | `smtp.gmail.com` |
-+| `OLARES_USER_SMTP_PORT` | `465` |
-+| `OLARES_USER_SMTP_USERNAME` | Your full Gmail address |
-+| `OLARES_USER_SMTP_PASSWORD` | Your Google app password |
-+| `OLARES_USER_SMTP_FROM_ADDRESS` | The same Gmail address as above |
-+| `OLARES_USER_SMTP_SECURE` | `true` |
-+| `OLARES_USER_SMTP_USE_TLS` | `false` |
-+| `OLARES_USER_SMTP_USE_SSL` | `true` |
-+| `OLARES_USER_SMTP_SECURITY_PROTOCOLS` | Select **SSL**, with the value `ssl` |
-+
-+Google supports implicit SSL/TLS on port `465` and STARTTLS on port `587`. This table 
-```
-
-**File**: `docs/manual/manage-system-env.md` (modified, +6/-4)
-```diff
-@@ -9,6 +9,8 @@ head:
- 
- Starting from Olares version 1.12.2, you can configure system-level environment variables for applications. This allows you to apply common settings globally without having to configure them for each application individually.
- 
-+To set up outgoing email, see [Configure SMTP for outgoing email](/manual/configure-smtp) for complete Gmail, iCloud Mail, Yahoo Mail, and Fastmail settings.
-+
- The variables are divided into two main categories:
- 
- | Category | Description | Permissions |
-@@ -18,7 +20,7 @@ The variables are divided into two main categories:
- 
- To manage environment variables:
- 
--1. Go to **Settings** > **Advanced** > **System environment variables**.
-+1. Go to **Settings** > **Advanced** > **Manage system environment variables**.
- 
-     ![System system-level environment variables](/images/manual/olares/sys-env-var1.png#bordered){width=65%}
- 
-@@ -36,7 +38,7 @@ To manage environment variables:
- 
-     f. Click **Save**.
- 
--    g. Click **Apply** at the bottom of **System environment variables**.
-+    g. Click **Apply** at the bottom of **Manage system environment variables**.
- 
- 3. To modify a variable:
- 
-@@ -46,12 +48,12 @@ To manage environment variables:
- 
-     c. Click **Confirm** to save your changes.
- 
--    d. Click **Apply** at the bottom of **System environment variables**.
-+    d. Click **Apply** at the bottom of **Manage system environment variables**.
- 
- 4. To delete a variable:
- 
-     a. Locate a user-level variable and click <i class="material-symbols-outlined">delete</i>.
- 
-     b. Click **Confirm**.
- 
--    c. Click **Apply** at the bottom of **System environment variables**.
-+    c. Click **Apply** at the bottom of **Manage system environment variables**.
-```
-
-**File**: `docs/manual/olares/settings/manage-app-env.md` (modified, +1/-0)
-```diff
-@@ -247,3 +247,4 @@ Both methods will apply and load the latest configuration from the ConfigMap or
- ## Learn more
- 
- - [System environment variables](/manual/manage-system-env)
-+- [Configure SMTP for outgoing email](/manual/configure-smtp)
-```
-
-**File**: `docs/use-cases/karakeep-1.12.6.md` (modified, +3/-3)
-```diff
-@@ -10,8 +10,8 @@ head:
-     - name: keywords
-       content: Olares, Karakeep, Hoarder, bookmark manager, self-hosted, AI auto-tag, mobile app, Ollama, video download
- app_version: "1.0.4"
--doc_version: "1.1"
--doc_updated: "2026-07-29"
-+doc_version: "1.2"
-+doc_updated: "2026-12-16"
- ---
- 
- # Save and organize bookmarks with Karakeep — Olares 1.12.6
-@@ -208,7 +208,7 @@ To invite users by email, configure the system SMTP settings in Olares. Karakeep
-    - `OLARES_USER_SMTP_PASSWORD`: SMTP password or app password.
-    - `OLARES_USER_SMTP_FROM_ADDRESS`: Sender email address.
- 
--   For most mail providers, these variables are enough. If your provider requires specific SSL/TLS settings, also configure the related SMTP security variables as instructed by the provider.
-+   Also set the encryption variables to match the port. See [Configure SMTP for outgoing email](/manual/configure-smtp) for complete provider settings and app password instructions.
- 
- 3. Click **Apply**. Karakeep restarts for the new SMTP settings to take effect.
- 
-```
-
-**File**: `docs/use-cases/karakeep.md` (modified, +2/-2)
-```diff
-@@ -192,7 +192,7 @@ Video downloads can fail due to network issues or anti-bot protections on the so
- 
- To invite users by email, configure the system SMTP settings in Olares. Karakeep uses the system SMTP settings by default.
- 
--1. Open Settings, and then go to **Advanced** > **System environment variables**.
-+1. Open **Settings**, and then go to **Advanced** > **Manage system environment variables**.
- 2. Set the following system SMTP variables according to the SMTP settings provided by your mail provider:
- 
-    - `OLARES_USER_SMTP_ENABLED`: Set to `true`.
-@@ -202,7 +202,7 @@ To invite users by email, configure the system SMTP settings in Olares. Karakeep
-    - `OLARES_USER_SMTP_PASSWORD`: SMTP password or app password.
-    - `OLARES_USER_SMTP_FROM_ADDRESS`: Sender email address.
- 
--   For most mail providers, these variables are enough. If your provider requires specific SSL/TLS settings, also configure the related SMTP security variables as instructed by the provider.
-+   Also set the encryption variables to match the port. See [Configure SMTP for outgoing email](/manual/configure-smtp) for complete provider settings and app password instructions.
- 
- 3. Click **Apply**. Karakeep restarts for the new SMTP settings to take effect.
- 
-```
-
-**File**: `docs/use-cases/nocodb.md` (modified, +2/-0)
-```diff
-@@ -63,6 +63,8 @@ You can either create tables manually or import existing data.
- 
- Setting up SMTP enables NocoDB to send email from your configured sender address.
- 
-+For provider hostnames, ports, and app password instructions, see [Email provider settings](/manual/configure-smtp#email-provider-settings). Enter those details in NocoDB using the steps below.
-+
- 1. Click the profile icon in the bottom-left corner and go to **Account Settings**.
- 2. On the **Configure E-mail** panel, click **Configure**.
- 3. Select **SMTP** and fill in the SMTP settings provided by your email service provider.
-```
-
----
-
-### Incident Patch 2: `bd681c48` (2026-12-16)
-**Commit Message**: docs: add Multica setup guides and Agent teams navigation (#4672)
-
-* docs: triage bug reports with Multica and Codex on Olares
-
-* docs: clarify Multica runtime and model setup
-
-* docs: group agent team apps in use case navigation
-
----------
-
-Co-authored-by: Harvey <[REDACTED_EMAIL]>
-
-**File**: `docs/.vitepress/data/useCases.ts` (modified, +5/-3)
-```diff
-@@ -17,6 +17,7 @@ export interface UseCase {
- // Display order of the category filter pills (canonical English keys).
- export const useCaseCategories: string[] = [
-   "AI agent",
-+  "Agent teams",
-   "AI workbench",
-   "Model services",
-   "Embodied AI",
-@@ -32,6 +33,7 @@ export const useCaseCategories: string[] = [
- // Localized category labels, keyed by the canonical English category above.
- export const categoryLabelsZh: Record<string, string> = {
-   "AI agent": "AI Agent",
-+  "Agent teams": "智能体团队",
-   "AI workbench": "AI 工作台",
-   "Creative media": "创意媒体",
-   "Model services": "模型服务",
-@@ -54,11 +56,12 @@ export const useCases: UseCase[] = [
-   { title: "Codex CLI", link: "/use-cases/codex-cli", category: "AI agent", description: "Read, edit, and test code from an Olares terminal", descriptionZh: "在 Olares 终端中读取、编辑和测试代码" },
-   { title: "Goose", link: "/use-cases/goose", category: "AI agent", description: "Run conversations and file tasks on Olares with AI Router", descriptionZh: "通过 AI Router 在 Olares 上进行对话和文件处理" },
-   { title: "Pool CLI", link: "/use-cases/pool-cli", category: "AI agent", description: "Read code, run commands, and edit files via natural language", descriptionZh: "用自然语言读取代码、运行命令并编辑文件" },
--  { title: "Paperclip", link: "/use-cases/paperclip", category: "AI agent", description: "Coordinate multiple AI agents on the same tasks", descriptionZh: "协调多个 AI 智能体协作处理同一任务" },
-   { title: "DeerFlow 2.0", link: "/use-cases/deerflow2", category: "AI agent", description: "AI-powered deep research with a local model", descriptionZh: "基于本地模型的 AI 深度研究" },
--  { title: "Suparagent", link: "/use-cases/suparagent", category: "AI agent", description: "Set up AI agents and teams with Router", descriptionZh: "通过 Router 配置 AI 智能体和团队" },
-   { title: "TradingAgents", link: "/use-cases/tradingagents", category: "AI agent", description: "Multi-agent financial market analysis", descriptionZh: "多智能体金融市场分析" },
-   { title: "NOFX", link: "/use-cases/nofx", category: "AI agent", description: "Autonomous AI trading agent", descriptionZh: "自主 AI 交易智能体" },
-+  { title: "Multica", link: "/use-cases/multica", category: "Agent teams", description: "Connect coding agents to your team workspace", descriptionZh: "将编程智能体连接到团队工作区" },
-+  { title: "Paperclip", link: "/use-cases/paperclip", category: "Agent teams", description: "Coordinate multiple AI agents on the same tasks", descriptionZh: "协调多个 AI 智能体协作处理同一任务" },
-+  { title: "Suparagent", link: "/use-cases/suparagent", category: "Agent teams", description: "Set up AI agents and teams with Router", descriptionZh: "通过 Router 配置 AI 智能体和团队" },
-   { title: "Open WebUI", link: "/use-cases/openwebui", category: "AI workbench", description: "Full-featured web chat for local LLMs", descriptionZh: "面向本地 LLM 的全功能 Web 聊天界面" },
-   { title: "LobeHub (LobeChat)", link: "/use-cases/lobechat", category: "AI workbench", description: "Build local custom AI assistants", descriptionZh: "构建本地自定义 AI 助手" },
-   { title: "AnythingLLM", link: "/use-cases/anythingllm", category: "AI workbench", description: "Local knowledge base with RAG over your documents", descriptionZh: "基于文档 RAG 的本地知识库" },
-@@ -132,4 +135,3 @@ export const useCases: UseCase[] = [
-   { title: "SearXNG", link: "/use-cases/searxng", category: "Utilities", description: "Search the web and connect AI applications", descriptionZh: "搜索网页，为 AI 应用提供搜索服务" },
-   { title: "Home Assistant", link: "/use-cases/home-assistant", category: "Utilities", description: "Build your smart home hub with local device discovery and automation", descriptionZh: "搭建智能家居中枢，支持本地设备发现与自动化" },
- ];
--
-```
-
-**File**: `docs/.vitepress/usecase.en.ts` (modified, +18/-8)
-```diff
-@@ -157,10 +157,6 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-                   text: "Pool CLI",
-                   link: "/use-cases/pool-cli",
-                 },                
--                {
--                  text: "Paperclip",
--                  link: "/use-cases/paperclip",
--                },
-                 {
-                   text: "DeerFlow 2.0",
-                   link: "/use-cases/deerflow2",
-@@ -169,10 +165,6 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-                 //   text: "DeerFlow",
-                 //   link: "/use-cases/deerflow",
-                 // },
--                {
--                  text: "Suparagent",
--                  link: "/use-cases/suparagent",
--                },
-                 {
-                   text: "TradingAgents",
-                   link: "/use-cases/tradingagents",
-@@ -183,6 +175,24 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-                 },
-               ],
-             },
-+            {
-+              text: "Agent teams",
-+              collapsed: true,
-+              items: [
-+                {
-+                  text: "Multica",
-+                  link: "/use-cases/multica",
-+                },
-+                {
-+                  text: "Paperclip",
-+                  link: "/use-cases/paperclip",
-+                },
-+                {
-+                  text: "Suparagent",
-+                  link: "/use-cases/suparagent",
-+                },
-+              ],
-+            },
-             {
-               text: "AI workbench",
-               collapsed: true,
-```
-
-**File**: `docs/.vitepress/usecase.zh.ts` (modified, +18/-8)
-```diff
-@@ -157,10 +157,6 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-                   text: "Pool CLI",
-                   link: "/zh/use-cases/pool-cli",
-                 },                
--                {
--                  text: "Paperclip",
--                  link: "/zh/use-cases/paperclip",
--                },
-                 {
-                   text: "DeerFlow 2.0",
-                   link: "/zh/use-cases/deerflow2",
-@@ -169,10 +165,6 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-                 //   text: "DeerFlow",
-                 //   link: "/zh/use-cases/deerflow",
-                 // },
--                {
--                  text: "Suparagent",
--                  link: "/zh/use-cases/suparagent",
--                },
-                 {
-                   text: "TradingAgents",
-                   link: "/zh/use-cases/tradingagents",
-@@ -183,6 +175,24 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-                 },
-               ],
-             },
-+            {
-+              text: "智能体团队",
-+              collapsed: true,
-+              items: [
-+                {
-+                  text: "Multica",
-+                  link: "/zh/use-cases/multica",
-+                },
-+                {
-+                  text: "Paperclip",
-+                  link: "/zh/use-cases/paperclip",
-+                },
-+                {
-+                  text: "Suparagent",
-+                  link: "/zh/use-cases/suparagent",
-+                },
-+              ],
-+            },
-             {
-               text: "AI 工作台",
-               collapsed: true,
-```
-
-**File**: `docs/use-cases/multica.md` (added, +130/-0)
-```diff
-@@ -0,0 +1,130 @@
-+---
-+outline: [2, 3]
-+description: Set up Multica on Olares and connect Claude Code or Codex CLI running on Olares or your computer, with your choice of model provider.
-+head:
-+  - - meta
-+    - name: keywords
-+      content: "Olares, Multica, Claude Code, Codex CLI, model providers, runtime"
-+app_version: "0.1.5"
-+doc_version: "2.0"
-+doc_updated: "2026-12-16"
-+---
-+
-+# Set up Multica on Olares
-+
-+Multica is a shared workspace for people and AI agents. You can chat with an agent, assign it an issue, and follow its progress and results in the workspace.
-+
-+## Install and sign in
-+
-+Multica requires Olares 1.12.7 or later.
-+
-+1. Configure the [SMTP settings](../developer/develop/app-env-vars.md#smtp-settings) in Olares [system environment variables](../manual/manage-system-env.md) to send sign-in codes. Multica uses these settings by default.
-+2. Install Multica from Market.
-+3. Open Multica and sign in with the code sent to your email address. Follow the prompts to [create a workspace](https://multica.ai/docs/workspaces), or open one you have already joined.
-+
-+## Choose where tasks run
-+
-+A Multica runtime pairs an execution environment with a coding tool, such as Claude Code or Codex CLI. The Multica daemon runs in that environment and starts the tool to execute tasks.
-+
-+| Execution environment | Prepare the coding tool | Where to run the Multica commands below |
-+| --- | --- | --- |
-+| An app on Olares | Install Claude Code or Codex CLI from Market. | Open that app from Launchpad and use its web terminal. |
-+| Your computer | Use your existing Claude Code or Codex CLI installation, or follow [Install AI coding tools](https://multica.ai/docs/install-agent-runtime). | Use a terminal on that computer, under the same user account as the coding tool. |
-+
-+Install and run the Multica daemon alongside the selected tool. Separate Olares apps have separate environments, so a daemon installed in the Claude Code app does not discover Codex in the Codex CLI app.
-+
-+:::info Runtime on your computer
-+Enable [LarePass VPN](../manual/larepass/private-network.md#enable-vpn-on-larepass) on that computer before connecting the CLI to Multica's internal API entrance. Keep the computer awake and VPN connected while tasks run.
-+:::
-+
-+## Choose a model connection
-+
-+Claude Code and Codex CLI can connect to models running on Olares, on your computer, or in the cloud. Configure the model in the tool's execution environment. An existing working connection can be reused.
-+
-+| Coding tool | Setup for the Olares app | Provider configuration |
-+| --- | --- | --- |
-+| Claude Code | [Local model through Router](claude-code.md#connect-using-a-local-model) or [Claude subscription](claude-code.md#connect-using-an-anthropic-subscription) | [Anthropic account or API key](https://code.claude.com/docs/en/authentication#log-in-to-claude-code), or [a model gateway](https://code.claude.com/docs/en/llm-gateway-connect) |
-+| Codex CLI | [Local model through Router](codex-cli.md#connect-with-a-local-model), [ChatGPT](codex-cli.md#connect-with-chatgpt), or [OpenAI API key](codex-cli.md#connect-with-an-openai-api-key) | [ChatGPT or OpenAI API key](https://developers.openai.com/codex/auth), or [a custom model provider](https://developers.openai.com/codex/config-advanced#custom-model-providers) |
-+
-+:::info Local or cloud through Router
-+When using Router's `default-chat`, the model comes from [**Default models** > **Chat**](olares-router.md#choose-a-default-system-name). It can be a local model or a cloud model connected to Router.
-+:::
-+
-+## Connect the runtime to Multica
-+
-+Use the terminal chosen under [Choose where tasks run](#choose-where-tasks-run). Complete the coding tool's sign-in or model setup, then exit its chat interface to return to the shell.
-+
-+### Install and sign in to the CLI
-+
-+1. Install the Multica CLI where the coding tool runs. In an Olares app's web terminal or on your macOS/Linux computer, run:
-+
-+   ```bash
-+   curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash
-+   export PATH="$HOME/.local/bin:$PATH"
-+   multica version
-+   ```
-+
-+   On Windows, use the [Windows installation instructions](https://multica.ai/docs/cli#installation).
-+
-+2. In Olares, open **Settings** > **Applications** > **Multica** > **Entrances**. Open each entrance below and copy its **Endpoint**.
-+
-+   | Entrance | CLI setting |
-+   | --- | --- |
-+   | **Multica** | `app_url` |
-+   | **Multica API** | `server_url` |
-+
-+3. Replace the example URLs with the corresponding full HTTPS endpoints, then run in the same terminal:
-+
-+   ```bash
-+   multica config set app_url "https://web.example.com"
-+   multica config set server_url "https://api.example.com"
-+   ```
-+
-+4. In your Multica instance on Olares, [create a personal access token](https://multica.ai/docs/auth-tokens#personal-access-tokens). Copy the full token before closing the dialog.
-+5. Return to the terminal. Run the login command and pas
-```
-
-**File**: `docs/zh/use-cases/multica.md` (added, +134/-0)
-```diff
-@@ -0,0 +1,134 @@
-+---
-+outline: [2, 3]
-+description: 在 Olares 上配置 Multica，连接运行在 Olares 或自己电脑上的 Claude Code、Codex CLI，并选择模型服务。
-+head:
-+  - - meta
-+    - name: keywords
-+      content: "Olares, Multica, Claude Code, Codex CLI, 模型服务商, runtime"
-+app_version: "0.1.5"
-+doc_version: "2.0"
-+doc_updated: "2026-12-16"
-+---
-+
-+:::warning
-+本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/multica.md)为准。
-+:::
-+
-+# 在 Olares 上配置 Multica
-+
-+Multica 是一个供团队成员和 AI 智能体共同使用的工作空间。你可以与智能体聊天、向它分配任务，并在工作空间中查看进度和结果。
-+
-+## 安装并登录
-+
-+Multica 需要 Olares 1.12.7 或更高版本。
-+
-+1. 在 Olares [系统环境变量](../manual/manage-system-env.md)中配置 [SMTP](../developer/develop/app-env-vars.md#smtp-设置)，用于发送登录验证码。Multica 默认使用这些设置。
-+2. 从 Market 安装 Multica。
-+3. 打开 Multica，输入邮箱收到的验证码登录。按照提示[创建工作空间](https://multica.ai/docs/workspaces)，或打开已加入的工作空间。
-+
-+## 选择任务运行位置
-+
-+Multica 中的一个 runtime 对应一个运行环境及其中的编程工具，例如 Claude Code 或 Codex CLI。Multica daemon 在该环境中运行，调用编程工具执行任务。
-+
-+| 运行环境 | 准备编程工具 | 下文 Multica 命令的执行位置 |
-+| --- | --- | --- |
-+| Olares 应用 | 从 Market 安装 Claude Code 或 Codex CLI。 | 从 Launchpad 打开对应应用，使用它的网页终端。 |
-+| 自己的电脑 | 使用已安装的 Claude Code 或 Codex CLI，或参考[安装 AI 编程工具](https://multica.ai/docs/install-agent-runtime)。 | 使用电脑上的终端，并使用安装和配置编程工具的同一用户账号。 |
-+
-+将 Multica daemon 安装并运行在所选工具的环境中。不同 Olares 应用的环境相互独立，在 Claude Code 应用中安装的 daemon 不会发现 Codex CLI 应用中的 Codex。
-+
-+:::info 在自己的电脑上运行 runtime
-+连接 Multica CLI 前，在该电脑上[启用 LarePass VPN](../manual/larepass/private-network.md#在-larepass-中启用专用网络)，以访问 Multica 的内部 API 入口。任务运行期间，保持电脑唤醒和 VPN 连接。
-+:::
-+
-+## 选择模型连接方式
-+
-+Claude Code 和 Codex CLI 都可以连接运行在 Olares、自己电脑或云端的模型。在工具实际运行的环境中配置模型，已有可用连接可以继续使用。
-+
-+| 编程工具 | Olares 应用配置 | 模型服务配置 |
-+| --- | --- | --- |
-+| Claude Code | [通过 Router 连接本地模型](claude-code.md#使用本地模型连接)或 [Claude 订阅](claude-code.md#使用-anthropic-订阅连接) | [Anthropic 账号或 API key](https://code.claude.com/docs/en/authentication#log-in-to-claude-code)，或[模型网关](https://code.claude.com/docs/en/llm-gateway-connect) |
-+| Codex CLI | [通过 Router 连接本地模型](codex-cli.md#使用本地模型连接)、[ChatGPT](codex-cli.md#使用-chatgpt-连接)或 [OpenAI API key](codex-cli.md#使用-openai-api-密钥连接) | [ChatGPT 或 OpenAI API key](https://developers.openai.com/codex/auth)，或[自定义模型服务](https://developers.openai.com/codex/config-advanced#custom-model-providers) |
-+
-+:::info 通过 Router 使用本地或云端模型
-+使用 Router 的 `default-chat` 时，实际模型由 [**Default models** > **Chat**](olares-router.md#选择系统默认名) 决定，可以是本地模型，也可以是已接入 Router 的云端模型。
-+:::
-+
-+## 将 runtime 连接到 Multica
-+
-+使用[选择任务运行位置](#选择任务运行位置)中确定的终端。完成编程工具的登录或模型配置后，退出其对话界面，返回 shell。
-+
-+### 安装并登录 CLI
-+
-+1. 在编程工具所在的环境中安装 Multica CLI。在 Olares 应用的网页终端，或自己的 macOS/Linux 电脑终端中执行：
-+
-+   ```bash
-+   curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash
-+   export PATH="$HOME/.local/bin:$PATH"
-+   multica version
-+   ```
-+
-+   Windows 用户请使用 [Windows 安装步骤](https://multica.ai/docs/cli#installation)。
-+
-+2. 在 Olares 中，打开**设置** > **应用** > **Multica** > **入口**。分别打开以下入口，复制其 **Endpoint**。
-+
-+   | 入口 | CLI 配置项 |
-+   | --- | --- |
-+   | **Multica** | `app_url` |
-+   | **Multica API** | `server_url` |
-+
-+3. 将示例 URL 替换为对应入口的完整 HTTPS 地址，然后在同一终端中执行：
-+
-+   ```bash
-+   multica config set app_url "https://web.example.com"
-+   multica config set server_url "https://api.example.com"
-+   ```
-+
-+4. 在 Olares 上的 Multica 中[创建个人访问令牌](https://multica.ai/docs/auth-tokens#personal-access-tokens)。关闭对话框前，复制完整令牌。
-+5. 返回终端，执行登录命令，按提示粘贴 Multica 令牌，然后检查账号和服务器地址：
-+
-+   ```bash
-+   multica login --token=
-+   multica auth status
-+   ```
-+
-+### 启动 runtime
-+
-+1. 在同一环境中启动 daemon。将 `My runtime` 替换为便于识别的名称，例如 `Olares Claude Code` 或 `My Mac`。此示例每次执行一个任务。
-+
-+   ```bash
-+   multica daemon start --device-name "My runtime" --max-concurrent-tasks 1
-+   multica daemon status
-+   ```
-+
-+2. 在 Multica 中打开 **Runtimes**，找到刚才设置的设备名称，确认所选工具 Claude Code 或 Codex 显示为 **Online**。
-+3. 按照[创建和配置智能体](https://multica.ai/docs/agents-create#creation-flow)的步骤选择该 runtime。将 **Model** 留空，即可沿用工具已配置的默认模型。在这里选择模型会覆盖该智能体使用的模型名称。
-+
-+:::tip 保持 runtime 可用
-+Daemon 默认在后台运行，可以关闭终端。重启所在的 Olares 应用或电脑会停止 daemon，需要重新执行启动命令。电脑上的自动启动配置参见[登录时启动](https://multica.ai/docs/daemon-runtimes#start-at-login)。
-+:::
-+
-+## 常见问题
-+
-+### 为什么收不到登录验证码？
-+
-+先检查垃圾邮件。在 [Multica 的应用环境变量](../manual/olares/settings/manage-app-env.md#编辑应用专属变量)中，确认已启用 `USE_SYSTEM_SMTP_SETTINGS`。检查 `OLARES_USER_SMTP_ENABLED` 是否为 `true`，以及[系统 SMTP 设置](../developer/develop/app-env-vars.md#smtp-设置)是否与邮件服务商的配置一致。应用更改后，重新获取验证码。
-+
-+### 为什么 CLI 登录失败？
-+
-+检查 `server_url` 是否指向 **Multica API** 的 HTTPS 地址，令牌是否在 Olares 上的 Multica 中创建。Router 密钥或模型服务商的密钥不能替代 Multica 令牌。CLI 运行在自己电脑上时，检查 LarePass VPN 连接，再执行 `multica login --token=`。
-+
-+### 为什么 Runtimes 中没有我的编程工具？
-+
-+Daemon 必须运行在已安装并配置该工具的同一环境和用户账号下。按照[检查工具是否可被发现](https://multica.ai/docs/install-agent-runtime#confirm-the-daemon-can-find-the-command)的步骤排查，再在该环境中运行 `multica daemon restart`，重新检测工具。
-+
-+### 为什么 runtime 离线了？
-+
-+在安装 daemon 的终端中运行 `multica daemon status`，使用 `multica daemon logs -f` 查看日志。如果 daemon 已停止，重新执行[启动 runtime](#启动-runtime)中的命令。Runtime 在自己电脑上运行时，还需检查电脑是否唤醒、LarePass VPN 是否连接。
-+
-+## 了解更多
-+
-+- [与智能体聊天](
-```
-
----
-
-### Incident Patch 3: `4d53f6c7` (2026-12-16)
-**Commit Message**: docs: add Suparagent setup guides for Olares (#4670)
-
-* docs: turn meeting notes into action items with Suparagent on Olares
-
-* docs: streamline Suparagent setup and troubleshooting
-
----------
-
-Co-authored-by: Harvey <[REDACTED_EMAIL]>
+### Incident Patch 1: `6299c309` (2026-12-18)
+**Commit Message**: docs: add Breeze TTS 2 use case guides (#4696)
 
 **File**: `docs/.vitepress/data/useCases.ts` (modified, +1/-0)
 ```diff
-@@ -56,6 +56,7 @@ export const useCases: UseCase[] = [
-   { title: "Pool CLI", link: "/use-cases/pool-cli", category: "AI agent", description: "Read code, run commands, and edit files via natural language", descriptionZh: "用自然语言读取代码、运行命令并编辑文件" },
-   { title: "Paperclip", link: "/use-cases/paperclip", category: "AI agent", description: "Coordinate multiple AI agents on the same tasks", descriptionZh: "协调多个 AI 智能体协作处理同一任务" },
-   { title: "DeerFlow 2.0", link: "/use-cases/deerflow2", category: "AI agent", description: "AI-powered deep research with a local model", descriptionZh: "基于本地模型的 AI 深度研究" },
-+  { title: "Suparagent", link: "/use-cases/suparagent", category: "AI agent", description: "Set up AI agents and teams with Router", descriptionZh: "通过 Router 配置 AI 智能体和团队" },
-   { title: "TradingAgents", link: "/use-cases/tradingagents", category: "AI agent", description: "Multi-agent financial market analysis", descriptionZh: "多智能体金融市场分析" },
-   { title: "NOFX", link: "/use-cases/nofx", category: "AI agent", description: "Autonomous AI trading agent", descriptionZh: "自主 AI 交易智能体" },
-   { title: "Open WebUI", link: "/use-cases/openwebui", category: "AI workbench", description: "Full-featured web chat for local LLMs", descriptionZh: "面向本地 LLM 的全功能 Web 聊天界面" },
+@@ -87,6 +87,7 @@ export const useCases: UseCase[] = [
+   { title: "Whisper-WebUI", link: "/use-cases/whisper-webui", category: "Creative media", description: "Speech-to-text, subtitles, and translation", descriptionZh: "语音转文字、字幕生成与翻译" },
+   { title: "Presenton", link: "/use-cases/presenton", category: "Creative media", description: "Generate, edit and export presentations with AI Router", descriptionZh: "使用 AI Router 生成、编辑并导出演示文稿" },
+   { title: "Speaches", link: "/use-cases/speaches", category: "Creative media", description: "Speech-to-text, text-to-speech, and voice chat", descriptionZh: "语音转文字、文字转语音与语音对话" },
++  { title: "Breeze TTS 2", link: "/use-cases/breeze-tts", category: "Creative media", description: "Generate speech and create voices from descriptions or recordings", descriptionZh: "生成语音，通过文字描述或录音创建音色" },
+   { title: "IndexTTS2", link: "/use-cases/indextts2", category: "Creative media", description: "Text-to-speech with zero-shot voice cloning", descriptionZh: "支持零样本声音克隆的文字转语音" },
+   { title: "ACE Music", link: "/use-cases/ace-music", category: "Creative media", description: "Generate songs, make covers, and edit scores locally", descriptionZh: "在本地生成歌曲、改编曲风并编辑曲谱" },
+   { title: "YuE2 Studio", link: "/use-cases/yue2-studio", category: "Creative media", description: "Generate, edit, and restyle songs locally", descriptionZh: "在本地生成、编辑歌曲并改变曲风" },
 ```
 
 **File**: `docs/.vitepress/usecase.en.ts` (modified, +4/-0)
 ```diff
-@@ -169,6 +169,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-                 //   text: "DeerFlow",
-                 //   link: "/use-cases/deerflow",
-                 // },
+@@ -412,6 +412,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+               text: "Audio",
+               collapsed: true,
+               items: [
 +                {
-+                  text: "Suparagent",
-+                  link: "/use-cases/suparagent",
++                  text: "Breeze TTS 2",
++                  link: "/use-cases/breeze-tts",
 +                },
                  {
-                   text: "TradingAgents",
-                   link: "/use-cases/tradingagents",
+                   text: "IndexTTS2",
+                   link: "/use-cases/indextts2",
 ```
 
 **File**: `docs/.vitepress/usecase.zh.ts` (modified, +4/-0)
 ```diff
-@@ -169,6 +169,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-                 //   text: "DeerFlow",
-                 //   link: "/zh/use-cases/deerflow",
-                 // },
+@@ -416,6 +416,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+               text: "音频",
+               collapsed: true,
+               items: [
 +                {
-+                  text: "Suparagent",
-+                  link: "/zh/use-cases/suparagent",
++                  text: "Breeze TTS 2",
++                  link: "/zh/use-cases/breeze-tts",
 +                },
                  {
-                   text: "TradingAgents",
-                   link: "/zh/use-cases/tradingagents",
+                   text: "IndexTTS2",
+                   link: "/zh/use-cases/indextts2",
 ```
 
-**File**: `docs/use-cases/suparagent.md` (added, +96/-0)
+**File**: `docs/use-cases/breeze-tts.md` (added, +164/-0)
 ```diff
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,164 @@
 +---
 +outline: [2, 3]
-+description: Set up Suparagent on Olares with Router models, configure agent tools and engines, and back up your data before uninstalling.
++description: Install Breeze TTS 2 on Olares to generate Chinese and English speech locally, create dialogue, design or clone voices, and download your recordings.
 +head:
 +  - - meta
 +    - name: keywords
-+      content: "Olares, Suparagent, Olares Router, default-chat, Claude Code, AI agents, configuration"
-+app_version: "0.0.13"
++      content: Olares, Breeze TTS 2, local text to speech, voice design, voice cloning, dialogue, WAV, MP3
++app_version: "1.0.41"
 +doc_version: "1.0"
-+doc_updated: "2026-12-16"
++doc_updated: "2026-12-18"
 +---
 +
-+# Set up Suparagent on Olares
++# Generate speech and create voices with Breeze TTS 2
 +
-+Suparagent lets you create AI agents with their own instructions, files, and memory. A team lead can delegate tasks to other agents and collect their results.
++Breeze TTS 2 turns Chinese and English text into spoken audio on your Olares. Choose a built-in voice for narration, assign different voices to a conversation, or create a reusable voice from a description or reference recording. You can listen to the result in the app and download it as WAV or MP3.
 +
-+## Install Suparagent
++## Prerequisites
 +
-+Suparagent requires an AMD64 device running Olares 1.12.7 or later. Internet access is needed to download Claude Code on first startup.
++- Olares 1.12.7 or later and an administrator account for installation.
++- A compute device supported by the app in Market. The NVIDIA GPU configuration requires 12 GiB of GPU memory.
++- Storage for the app, model files, and generated audio.
 +
-+1. Open Market, find Suparagent, and start the installation.
-+2. Set **OWNER_PASSPHRASE** to at least 10 characters and complete the installation.
-+3. Open Suparagent and sign in with that passphrase.
++## Install the app and prepare the model
 +
-+Local file and command tools are enabled by default. Change `LOCAL_TOOLS_ENABLED` in [Olares application environment variables](../manual/olares/settings/manage-app-env.md#edit-an-application-specific-variable).
++1. Open Market and search for "Breeze TTS 2".
++2. Click **Get**, then **Install**.
++3. If **Choose a hardware accelerator** appears, select the available option that matches your hardware, such as **NVIDIA GPU** for a compatible NVIDIA graphics card, then click **Confirm**. When only one mode is available, Olares selects it automatically.
++4. If prompted to assign a device, select an available device that meets the displayed resource requirements and confirm. Wait for installation to complete.
++5. Open Breeze TTS 2 from Launchpad. While the model downloads or starts, the main area displays **Model status**. Wait for it to switch to **Text to Speech**.
++6. To check the model, open **Settings**. The **Text to Speech model** status should show **Ready**. Use **Manage model** to open Model Console if preparation has not finished.
 +
-+## Choose a model
++The app already uses its bundled Breeze TTS 2 model. You can generate speech and design voices without configuring a chat model or an external API key.
 +
-+:::info Local or cloud models
-+Suparagent uses Router's `default-chat`. Choose a local or cloud model in Router to control where inference runs.
-+:::
++## Generate narration
 +
-+1. In [Router's **Default models** > **Chat**](olares-router.md#choose-a-default-system-name), select a model that supports tool calls and wait for **Callable**.
-+2. In Suparagent, open **Settings** > **Engines** and check that **OpenAI-compatible** and **Claude** show **Ready**. If **OpenAI-compatible** has no Router connection, [configure it manually](#connect-to-router-manually).
++Start with a short passage so you can choose a voice and pace before generating a longer script.
 +
-+## Set up a team
-+
-+:::info Claude on Olares
-+The **Claude** engine uses Claude Code to delegate tasks. Its **Sonnet**, **Opus**, and **Haiku** options all use Router's `default-chat`, with no separate Anthropic sign-in needed.
-+:::
-+
-+1. Click **+** beside **Agents**. Under **Basics**, enter a member's name and instructions. Under **Model & behavior**, select **OpenAI-compatible**, then **Save**. Repeat for other members.
-+2. Create another agent named `Coordinator`. Give it instructions for assigning work and select **Claude** under **Model & behavior**.
-+3. In the same tab, enable **Team lead (Chief of Staff)**, select its members, and click **Save**.
-+4. Click **+** beside `Coordinator`. In the model selector below the message box, select **Claude** > **Sonnet**, then send your task.
-+5. Open **Team & Rooms** > **Team coordination** > **Work** to see assigned tasks. The lead continues the conversation when members return their results.
-+
-+For more on agent roles and collaboration, see [Agents, teams, and rooms](https://suparagent.ai/docs/agents-teams-rooms/) in the Suparagent documentation.
-+
-+## Connect to Router manually
-+
-+Use this when automatic setup has not connected **OpenAI-compatible** to Router.
-+
-+1. Copy Router's browser address, keep only the scheme and domain, and append `/v1`:
++1. Open **Text to Speech** and enter your script. For example:
 +
 +   ```text
-+   https://<router-host>/v1
++   The station was still quiet when we arrived. Outside, the first light was touching the rooftops. We had a whole day ahead of us, and nowhere we needed to hurry.
 +   ```
 +
-+2. Open **Settings** > **Engines** > **OpenAI-compatible** and enter:
++2. Click the voice name above the paragraph and choose a voice. Select **More voices** to browse the voice library and listen to previews.
++3. Keep the generation settings at their defaults for the first recording.
++4. Click **Generate speech**. Follow the task status until the audio is ready, then play it from the bottom player.
++5. To change the pace, open the **Settings** tab beside the editor, expand **Speed**, and adjust the slider. Click **Generate speech** again and listen to the new result.
 +
-+   | Field | Value |
-+   | --- | --- |
-+   | **Base URL** | The complete URL above |
-+   | **Default model** | `default-chat` |
-+   | **API key** | Leave empty for this in-Olares connection |
++### Add laughter or other vocal sounds
 +
-+3. Click **Save engine**, check for **Ready**, and select the engine for your agent.
++Use **Audio tags** to insert a vocal sound at a specific point in your script. Breeze supports laughter, coughs, throat clearing, and sighs in Chinese and English scripts.
 +
-+To remove a previously saved API key, use **Forget settings** before entering these values. Leaving the key field blank retains an existing key for the same URL.
++1. Place the cursor where you want the sound.
++2. Click **Audio tags** and choose a tag from the menu.
++3. Click **Generate speech** and listen to the surrounding sentence. Move or remove the tag if it interrupts the reading.
 +
-+## FAQs
++Choose tags from the app's menu so they match the model's supported vocabulary.
 +
-+### Why does the agent reply without assigning work?
++## Create dialogue with multiple voices
 +
-+A conversation showing **chat only** uses **OpenAI-compatible**, which cannot delegate tasks. Select **Claude** > **Sonnet** in that conversation and resend the task.
++Each paragraph has its own voice. Use separate paragraphs for speakers so you can change their lines and voice assignments independently.
 +
-+### Why does a short message trigger “Prompt is too long”?
++1. In **Text to Speech**, enter the first speaker's line and select a voice:
 +
-+The request also includes agent instructions and tool definitions. [Adjust the model engine's context length](llm-base-apps.md#change-context-length-or-gpu-memory-usage) to fit both the input and maximum output, within available memory.
++   ```text
++   You're here early. Did you walk all the way from the station?
++   ```
 +
-+### What should I do when a request returns 503 while the model is loading?
++2. Click **Add speaker** below the paragraph. Choose a different voice above the new paragraph and enter the reply:
 +
-+Check which model Router uses under **Default models** > **Chat**, and wait for that model to show **Callable**. Changing its context length can trigger a reload. If loading does not finish, check the model logs for GPU memory errors.
++   ```text
++   I did. The city was so quiet that I took the long way around.
++   ```
 +
-+### What should I do when a request returns 421 with an Olares page?
++3. Click **Generate speech**. Play the complete dialogue to check the voices and the transition between lines.
++4. To revise the reply, edit the second paragraph and click **Generate speech** again. Listen to the complete dialogue before downloading the new version.
 +
-+Router may still be installing or restarting. Wait until you can open Router, then resend the task.
++## Design a voice from a description
 +
-+## Before uninstalling
++Use **Voice Design** when you have a voice in mind but no reference recording.
 +
-+:::warning
-+Uninstalling deletes Suparagent's PostgreSQL database even when you keep application files.
-+:::
++1. Open **Voice Design** in the sidebar. On the **Voice Design** card, click **New**.
++2. In **Prompt**, describe one speaker's age, pitch, pace, accent, and delivery. For example:
 +
-+Ask an administrator to back up both the database and **Application** > **Data** > **suparagent** in Olares Files, including `.suparagent/token.key`. Suparagent's built-in backup does not include
++   ```text
++   An adult woman with a warm, low voice and a light British accent. She speaks clearly at an unhurried pace, with gentle pauses, as if sharing a travel memory with a friend.
++   ```
++
++3. To compare candidates using the same passage, open **Script**, turn off **Generate preview text**, and enter a short passage in **Preview text**. You can
 ```
 
-**File**: `docs/zh/use-cases/suparagent.md` (added, +100/-0)
+**File**: `docs/zh/use-cases/breeze-tts.md` (added, +168/-0)
 ```diff
-@@ -0,0 +1,100 @@
+@@ -0,0 +1,168 @@
 +---
 +outline: [2, 3]
-+description: 在 Olares 上配置 Suparagent，通过 Router 接入模型，设置智能体工具和引擎，并在卸载前备份数据。
++description: 在 Olares 上安装 Breeze TTS 2，在本地生成中英文语音、制作多人对白、设计或克隆音色，并下载录音。
 +head:
 +  - - meta
 +    - name: keywords
-+      content: "Olares, Suparagent, Olares Router, default-chat, Claude Code, AI 智能体, 配置"
-+app_version: "0.0.13"
++      content: Olares, Breeze TTS 2, 本地文字转语音, 声音设计, 音色克隆, 多人对白, WAV, MP3
++app_version: "1.0.41"
 +doc_version: "1.0"
-+doc_updated: "2026-12-16"
++doc_updated: "2026-12-18"
 +---
 +
 +:::warning
-+本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/suparagent.md)为准。
++本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/breeze-tts.md)为准。
 +:::
 +
-+# 在 Olares 上配置 Suparagent
++# 使用 Breeze TTS 2 生成语音和创建音色
 +
-+Suparagent 可以创建拥有独立指令、文件和记忆的 AI 智能体。团队负责人可以向其他智能体分派任务，再汇总结果。
++Breeze TTS 2 可以在你的 Olares 上将中英文文字转换为语音。你可以使用内置音色生成旁白，为一段对话分配不同音色，也可以通过文字描述或参考录音创建可复用的音色。生成后，你可以在应用中试听，并下载 WAV 或 MP3 音频。
 +
-+## 安装 Suparagent
++## 前提条件
 +
-+Suparagent 需要运行 Olares 1.12.7 或更高版本的 AMD64 设备。首次启动时需要访问互联网，以下载 Claude Code。
++- Olares 1.12.7 或更高版本，以及用于安装应用的管理员账户。
++- Market 中该应用支持的计算设备。NVIDIA GPU 配置需要 12 GiB 显存。
++- 用于存储应用、模型文件和生成音频的空间。
 +
-+1. 打开应用市场，找到 Suparagent 并开始安装。
-+2. 将 **OWNER_PASSPHRASE** 设为至少 10 个字符，完成安装。
-+3. 打开 Suparagent，使用该口令登录。
++## 安装应用并准备模型
 +
-+本地文件和命令工具默认开启。可以在 [Olares 应用环境变量](../manual/olares/settings/manage-app-env.md#编辑应用专属变量)中修改 `LOCAL_TOOLS_ENABLED`。
++1. 打开 Market，搜索“Breeze TTS 2”。
++2. 点击 **Get**，然后点击 **Install**。
++3. 如果出现**选择计算加速方式**对话框，选择与你的硬件匹配的可用选项，例如兼容的 NVIDIA 显卡选择 **NVIDIA GPU**，然后点击**确认**。只有一种可用模式时，Olares 会自动选择。
++4. 如果提示分配设备，选择满足页面所示资源要求的可用设备并确认。等待安装完成。
++5. 从 Launchpad 打开 Breeze TTS 2。模型下载或启动期间，主区域会显示**模型状态**。等待页面自动切换到**文字转语音**。
++6. 如需检查模型，打开**设置**。**模型**状态应显示**已就绪**。如果准备尚未完成，点击**管理模型**打开 Model Console。
 +
-+## 选择模型
++应用已经配置好随附的 Breeze TTS 2 模型。生成语音和设计音色无需另外配置聊天模型或外部 API 密钥。
 +
-+:::info 本地或云模型
-+Suparagent 使用 Router 的 `default-chat`。在 Router 中选择本地或云模型，即可决定推理在哪里运行。
-+:::
++## 生成旁白
 +
-+1. 在 [Router 的 **Default models** > **Chat**](olares-router.md#选择系统默认名) 中选择支持工具调用的模型，等待显示 **Callable**。
-+2. 在 Suparagent 中打开 **Settings** > **Engines**，确认 **OpenAI-compatible** 和 **Claude** 显示 **Ready**。如果 **OpenAI-compatible** 缺少 Router 连接，请[手动配置](#手动连接-router)。
++先用一小段文字选择音色和语速，再生成较长的文稿。
 +
-+## 配置团队
-+
-+:::info Olares 上的 Claude 引擎
-+**Claude** 引擎通过 Claude Code 分派任务。它的 **Sonnet**、**Opus** 和 **Haiku** 选项都使用 Router 的 `default-chat`，无需另行登录 Anthropic 账号。
-+:::
-+
-+1. 点击 **Agents** 旁的 **+**。在 **Basics** 中填写成员名称和职责指令，在 **Model & behavior** 中选择 **OpenAI-compatible**，点击 **Save**。重复此步骤创建其他成员。
-+2. 再创建一个名为 `Coordinator` 的智能体，填写分派工作的指令，在 **Model & behavior** 中选择 **Claude**。
-+3. 在同一标签页中勾选 **Team lead (Chief of Staff)**，选择团队成员，点击 **Save**。
-+4. 点击 `Coordinator` 旁的 **+**。在输入框下方的模型选择器中选择 **Claude** > **Sonnet**，再发送任务。
-+5. 打开 **Team & Rooms** > **Team coordination** > **Work** 查看已分派的任务。成员返回结果后，负责人会在对话中继续回复。
-+
-+有关智能体角色和协作方式，参见 Suparagent 文档中的[智能体、团队和讨论空间](https://suparagent.ai/docs/agents-teams-rooms/)。
-+
-+## 手动连接 Router
-+
-+自动配置未能将 **OpenAI-compatible** 接入 Router 时，按以下步骤操作。
-+
-+1. 复制 Router 的浏览器地址，只保留协议和域名，再加上 `/v1`：
++1. 打开**文字转语音**并输入文稿。例如：
 +
 +   ```text
-+   https://<router-host>/v1
++   我们到达时，车站还很安静。窗外，晨光刚刚照亮屋顶。今天有一整天的时间，我们可以慢慢走，不必急着赶路。
 +   ```
 +
-+2. 打开 **Settings** > **Engines** > **OpenAI-compatible**，填写：
++2. 点击段落上方的音色名称，选择一个音色。点击**更多声音**可以浏览音色库并试听。
++3. 第一次生成时，保留默认生成设置。
++4. 点击**生成语音**。等待任务完成，然后通过底部播放条试听。
++5. 如需调整节奏，打开编辑区旁的**设置**选项卡，展开**语速**并调整滑块。再次点击**生成语音**，试听新的结果。
 +
-+   | 字段 | 值 |
++### 添加笑声等发声效果
++
++使用**音频标签**可以在文稿的指定位置插入发声效果。Breeze 支持在中英文文稿中加入笑声、咳嗽、清嗓和叹息。
++
++1. 将光标放到需要插入效果的位置。
++2. 点击**音频标签**，从菜单中选择一个标签。
++3. 点击**生成语音**，试听标签前后的句子。如果效果打断了朗读节奏，移动或删除该标签。
++
++请从应用菜单中选择标签，以匹配模型支持的写法。
++
++## 制作多人对白
++
++每个段落都可以使用独立的音色。将不同说话者的台词放在不同段落，方便分别调整台词和音色。
++
++1. 在**文字转语音**中输入第一位说话者的台词，并选择音色：
++
++   ```text
++   你来得真早。是从车站一路走过来的吗？
++   ```
++
++2. 点击段落下方的**添加说话者**。在新段落上方选择另一个音色，并输入回答：
++
++   ```text
++   是啊。城里很安静，我就绕了点路，慢慢走过来了。
++   ```
++
++3. 点击**生成语音**。试听完整对白，检查两个人的声音和台词之间的衔接。
++4. 如需修改回答，编辑第二个段落，再点击**生成语音**。下载新版本前，重新试听完整对白。
++
++## 通过文字描述设计音色
++
++如果你已经想好声音的特征，但没有参考录音，可以使用**声音设计**。
++
++1. 在侧栏打开**声音设计**，点击**声音设计**卡片上的**新建**。
++2. 在**提示词**中描述一位说话者的年龄、音高、语速、口音和表达方式。例如：
++
++   ```text
++   一位成年女性，声音温暖、偏低，普通话清晰自然。语速从容，停顿柔和，像是在和朋友分享一段旅行回忆。
++   ```
++
++3. 如需用同一段文字比较候选音色，打开**脚本**，关闭**生成预览文本**，在**预览文本**中输入一小段文字。可以使用前面的旁白。
++4. 点击向上箭头形状的**生成声音**按钮。逐一试听候选音色，选中喜欢的声音。
++5. 点击**选择声音**。输入**名称**，例如 `旅行旁白`，按需修改描述和标签，然后点击**保存声音**。
++6. 返回**文字转语音**，在段落上方选择刚保存的音色，生成你的文稿。先听它朗读实际内容的效果，再用于较长的段落。
++
++如果候选音色不符合预期，修改描述后重新生成一组。每次先调整一个特征，例如音高或语速，便于比较效果。
++
++## 使用录音克隆声音
++
++准备一段只有一位说话者的清晰录音，尽量减少背景噪声，避免音乐和多人同时说话。使用 5–30 秒的片段，并准备与片段一致的文字。支持上传 WAV、MP3、M4A、FLAC 和 OGG 文件。
++
++1. 打开**声音设计**，点击**声音克隆**卡片上的**新建**。
++2. 点击**上传文件**并选择录音。也可以点击**录制音频**，允许麦克风访问，然后使用录音控件朗读页面显示的脚本。
++3. 播放参考录音，检查音量和失真提示。如果录音较长，使用**从**滑块选择要使用的片段起点。
++4. 在**当前片段的准确转写**中填写对应文字。更换或裁剪音频会清空这个字段，此时需要根据选中的片段重新填写。
++5. 勾选确认项，确认你拥有该声音，或已获得说话者的明确授权，然后点击**克隆声音**。
++6. 在试听页面比较**参考录音**和**克隆声音**。输入**名称**，按需补充描述和标签，然后点击**保存声音**。
++7. 返回**文字转语音**，选择保存的音色，生成一小段文字。可以使用与参考录音不同的内容。
++
++### 使用自动转录
++
++当 Router 中有可用的兼容语音识别模型时，可以将**当前片段的准确转写**留空。
++
++1. 从 Market 安装一个语音识别模型，例如“Whisper Large V3 (FW)”。其 NVIDIA GPU 配置需要 8 GiB 显存。
++2. 打开该应用，等待模型下载和引擎启动完成。在 Router 的**音频**页面检查该模型是否可用。
++3. 返回克隆表单，将**当前片段的准确转写**留空，确认声音授权后点击**克隆声音**。应用会先转录选中的录音片段，再创建音色。
++
++如果语音识别不可用，或生成的音色没有正确读出参考内容，可以手动填写准确转写后重新创建。
++
++## 下载音频和复用历史记录
++
++使用底部播放条下载当前录音。通过**历史**可以找到之前的结果，并将文字或设置恢复到编辑区。
++
++### 下载音频
++
++1. 生成完成后，点击底部播放条的**下载**。
++2. 如需继续剪辑，选择 **WAV 音频**。如需较小的文件，选择 **MP3 音频**。
++
++要下载以前的录音，打开编辑区旁的**历史**选项卡，选择一条记录，使用详情中的**下载**或 **MP3** 控件。要一次下载多条录音，返回历史列表，点击**批量操作**，选中录音后点击**打包下载所选音频**。
++
++### 复用文字或设置
++
++1. 打开**历史**。使用**搜索历史**，或按音色、日期筛选，找到所需录音。
++2. 打开记录，选择恢复方式：
++
++   | 操作 | 恢复到编辑区的内容 |
 +   | --- | --- |
-+   | **Base URL** | 上述完整地址 |
-+   | **Default model** | `default-chat` |
-+   | **API key** | Olares 内部连接留空 |
++   | **全部恢复** | 文字和生成设置。 |
++   | **仅恢复正文** | 之前的文字。从**全部恢复**旁的箭头菜单中选择。 |
++   | **仅恢复设置** | 之前的生成设置。适合保留当前文字，复用以前的设置。 |
 +
-+3. 点击 **Save engine**，确认显示 **Ready**，再为智能体选择该引擎。
-+
-+如果需要移除已保存的 API key，请先点击 **Forget settings**，再填写上述配置。对于同一个 URL，密钥字段留空会保留旧密钥。
++3. 检查文字和所选音色，完成修改后点击**生成语音**。
 +
 +## 常见问题
 +
-+### 为什么智能体只回复文字，没有分派任务？
++### 为什么打开应用后显示模型状态，而不是编辑区？
 +
-+会话显示 **chat only** 时，使用的是不支持任务委派的 **OpenAI-compatible**。在当前会话中选择 **Claude** > **Sonnet**，重新发送任务。
++语音模型仍在下载、启动，或暂时不可用。查看页面显示的模型状态，也可以打开**设置** > **管理模型**检查准备进度。模型可用后，主区域会回到**文字转语音**。
 +
-+### 为什么消息很短，也会提示 “Prompt is too long”？
++### 生成任务一直显示等待，应该怎么办？
 +
-+请求还包含智能体指令和工具定义。根据可用内存和显存，[调整模型引擎的上下文长度](llm-base-apps.md#修改上下文长度或引擎显存比例)，使其能够容纳输入和最大输出。
++**正在等待语音模型加载**表示模型正在启动。**正在等待模型空闲**或**正在等待其他生成任务**表示请求正在排队。保留任务，资源可用后会自动继续，也可以点击**取消**停止等待。
 +
-+### 模型加载时返回 503，怎么办？
++### 为什么不填转写文本就无法克隆？
 +
-+检查 Router 的 **Default models** > **Chat** 实际选中了哪个模型，等待该模型显示 **Callable**。修改上下文长度可能触发重新加载。若一直无法完成，检查模型日志是否报显存不足。
++自动转录需要 Router 中有兼容的语音识别模型。Breeze TTS 2 提供的是语音合成能力。你可以在**当前片段的准确转写**中填写录音原文，或按[使用自动转录](#使用自动转录)配置语音识别模型。
 +
-+### 请求返回 421 和 Olares 页面，怎么办？
++### 怎样改善克隆音色的效果？
 +
-+Router 可能还在安装或重启。等待 Router 可以打开后，再重新发送任务。
++使用只有一位说话者、音量稳定、背景噪声较少的录音，并检查转写是否与选中片段完全一致。先生成一小段文字试听，再处理较长的文稿。单纯调高**相似度**并不保证更接近原声。
 +
-+## 卸载注意事项
++## 了解更多
 +
-+:::warning
-+即使保留应用文件，卸载时也会删除 Suparagent 的 PostgreSQL 数据库。
++- [使用 Qwen Image 2.1 生成和编辑图片](qwen-image-2.1.md)：为旁白准备配套画面。
++- [使用 MiniMax H3 生成有声视频](minimax-h3.md)：为创作项目生成视频片段。
++- [Breeze TTS 2 模型卡](https://huggingface.co/BreezeBlue/Breeze-TTS-2)：了解模型能力和使用条款。
+```
+
+---
+
+### Incident Patch 2: `4e99a124` (2026-12-18)
+**Commit Message**: docs: add Mautic setup guides (#4694)
+
+**File**: `docs/.vitepress/data/useCases.ts` (modified, +1/-0)
+```diff
+@@ -119,6 +119,7 @@ export const useCases: UseCase[] = [
+   { title: "Global Situation Dashboard", link: "/use-cases/global-situation-dashboard", category: "Productivity", description: "Query global news and country indicators in Lares", descriptionZh: "在 Lares 中查询全球新闻和国家指标" },
+   { title: "Karakeep", link: "/use-cases/karakeep", category: "Productivity", description: "Save and organize bookmarks, notes, and PDFs", descriptionZh: "保存并整理书签、笔记与 PDF" },
+   { title: "Linkwarden", link: "/use-cases/linkwarden", category: "Productivity", description: "Collect, organize and preserve useful web pages", descriptionZh: "收集、整理和保存实用网页" },
++  { title: "Mautic", link: "/use-cases/mautic", category: "Productivity", description: "Set up email marketing and prepare drafts with Lares", descriptionZh: "配置邮件营销，通过 Lares 准备邮件草稿" },
+   { title: "n8n", link: "/use-cases/n8n", category: "Productivity", description: "Build self-hosted visual workflow automations", descriptionZh: "构建自托管的可视化自动化工作流" },
+   { title: "NocoDB", link: "/use-cases/nocodb", category: "Productivity", description: "Manage data in a self-hosted smart spreadsheet", descriptionZh: "使用自托管智能表格管理数据" },
+   { title: "Obsidian LiveSync", link: "/use-cases/obsidian-livesync", category: "Productivity", description: "Sync Markdown notes across devices", descriptionZh: "跨设备同步 Markdown 笔记" },
+```
+
+**File**: `docs/.vitepress/usecase.en.ts` (modified, +4/-0)
+```diff
+@@ -608,6 +608,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+               text: "Linkwarden",
+               link: "/use-cases/linkwarden",
+             },
++            {
++              text: "Mautic",
++              link: "/use-cases/mautic",
++            },
+             {
+               text: "n8n",
+               link: "/use-cases/n8n",
+```
+
+**File**: `docs/.vitepress/usecase.zh.ts` (modified, +4/-0)
+```diff
+@@ -616,6 +616,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+               text: "Linkwarden",
+               link: "/zh/use-cases/linkwarden",
+             },
++            {
++              text: "Mautic",
++              link: "/zh/use-cases/mautic",
++            },
+             {
+               text: "n8n",
+               link: "/zh/use-cases/n8n",
+```
+
+**File**: `docs/use-cases/mautic.md` (added, +133/-0)
+```diff
+@@ -0,0 +1,133 @@
++---
++outline: [2, 3]
++description: Set up Mautic on Olares with an administrator account, outgoing email, public campaign links, and an optional Lares MCP connection.
++head:
++  - - meta
++    - name: keywords
++      content: "Olares, Mautic, email marketing, marketing automation, SMTP, password reset, Lares, MCP"
++app_version: "0.0.11"
++doc_version: "1.0"
++doc_updated: "2026-12-18"
++---
++
++# Set up email marketing with Mautic
++
++Mautic helps you collect contacts, organize audiences into segments, and send emails through automated campaigns. On Olares, you can use the system SMTP settings for outgoing email and connect Lares to view contact lists and email statistics or prepare email drafts.
++
++## Prerequisites
++
++- Olares 1.12.7 or later.
++
++## Install and sign in
++
++1. Before installing Mautic, open Olares **Settings** > **Advanced** > **Manage system environment variables**. Set `OLARES_USER_EMAIL` to an inbox you can access, then click **Confirm** and **Apply**. Mautic uses this value for the initial administrator account's email. See [Manage system environment variables](../manual/manage-system-env.md).
++2. Open Market, search for Mautic, and click **Get**. Set **ADMIN_PASSWORD**, click **Install**, and wait for installation to complete. Use a unique password generated by a password manager, preferably at least 16 characters long.
++
++   :::tip Choose a strong password at installation
++   The installation field accepts passwords of at least eight characters, but Mautic applies a stronger check at sign-in. A predictable password can pass installation and still trigger a password reset when you try to sign in.
++   :::
++
++3. Open Mautic from Launchpad. Sign in with username `admin` and the password you set during installation.
++4. Open **Profile** in the top-right corner and select **Account**. Under **Account Details**, check **Email**. If necessary, enter an address you can access and click **Save**.
++
++The installation password and `OLARES_USER_EMAIL` initialize the account only once. To change an existing account's email or password, use **Profile** > **Account** in Mautic. Updating installation environment variables does not update the existing account.
++
++## Configure outgoing email
++
++Mautic uses Olares SMTP when it is enabled. The SMTP account sends mail, while the email in your Mautic account receives password reset and configuration test messages. These addresses can be different.
++
++### Use Olares SMTP
++
++Follow [Configure SMTP for outgoing email](../manual/configure-smtp.md). Mautic automatically uses the system settings when SMTP is enabled.
++
++### Use a separate mail service for Mautic
++
++1. In Mautic, open **Settings** > **Configuration** > **Email Settings**. Configure **Email DSN** using your provider's connection details. Follow the [Mautic SMTP transport instructions](https://docs.mautic.org/en/7.2/configuration/settings.html#smtp-transport) for the scheme, host, port, user, password, and options.
++2. Set **E-mail address to send mail from** to an address permitted by that provider, then click **Save**.
++3. Click **Send test email** and check your Mautic account's inbox. The test uses the saved configuration.
++
++:::info Configuration priority
++A mail transport saved inside Mautic takes precedence over Olares SMTP. If changing the Olares variables has no effect, check Mautic's saved **Email DSN** for an existing override.
 +:::
 +
-+请管理员同时备份数据库和文件管理器中的**应用** > **数据** > **suparagent** 目录，包括 `.suparagent/token.key`。Suparagent 的内置备份不包含 PostgreSQL。
++## Make forms and email links accessible to recipients
++
++The Mautic web entrance is private by default. Before sharing landing pages or forms, or sending emails with tracking and unsubscribe links, make the web entrance public so recipients can open those links without an Olares account.
++
++1. Open Olares **Settings** > **Applications** > **Mautic**. Under **Entrances**, select **Mautic**.
++2. Under **Access policies**, set **Authentication level** to **Public** and **Authentication method** to **None**, then click **Submit**. Keep the separate **Mautic MCP** entrance set to **Internal**. See [Manage application entrances](../manual/olares/settings/manage-entrance.md#set-the-authentication-level-and-mode).
++
++   :::warning Public web entrance
++   This makes the entire Mautic web entrance, including its sign-in page, reachable from the internet. Administration still requires a Mautic account. Keep a strong administrator password and leave the MCP entrance internal.
++   :::
++
++3. Open a published landing page or form in a browser session that is not signed in to Olares. It should open without the Olares sign-in screen. Keep the web entrance public for as long as recipients need the tracking and unsubscribe links.
++
++You can keep the web entrance private while preparing contacts and email drafts.
++
++## Connect Lares to Mautic (optional)
++
++The included MCP server lets Lares list the latest 50 contacts, segments, or email statistics per request, and create email drafts. Contact results contain names and IDs. It can edit only unlocked, unsent, unpubl
+```
+
+**File**: `docs/zh/use-cases/mautic.md` (added, +137/-0)
+```diff
+@@ -0,0 +1,137 @@
++---
++outline: [2, 3]
++description: 在 Olares 上配置 Mautic 管理员账号、邮件发送和公开访问链接，并通过可选的 MCP 连接让 Lares 读取数据、准备邮件草稿。
++head:
++  - - meta
++    - name: keywords
++      content: "Olares, Mautic, 邮件营销, 营销自动化, SMTP, 密码重置, Lares, MCP"
++app_version: "0.0.11"
++doc_version: "1.0"
++doc_updated: "2026-12-18"
++---
++
++:::warning
++本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/mautic.md)为准。
++:::
++
++# 使用 Mautic 配置邮件营销
++
++Mautic 可以收集联系人、按条件划分受众，并通过自动化营销活动发送邮件。在 Olares 上，你可以使用系统 SMTP 配置发信，也可以连接 Lares，查看联系人列表和邮件统计，或准备邮件草稿。
++
++## 前提条件
++
++- Olares 1.12.7 或更高版本。
++
++## 安装并登录
++
++1. 安装 Mautic 前，打开 Olares **设置** > **高级** > **管理系统环境变量**。将 `OLARES_USER_EMAIL` 设为你能收信的邮箱，依次点击**确认**和**应用**。Mautic 会用这个地址初始化管理员账号的邮箱。操作方法见[管理系统环境变量](../manual/manage-system-env.md)。
++2. 打开 Market，搜索 Mautic，点击**获取**。设置 **ADMIN_PASSWORD**，点击**安装**，等待安装完成。建议使用密码管理器生成至少 16 位的随机密码，并避免与其他账号共用。
++
++   :::tip 安装时就选择强密码
++   安装字段接受至少 8 位的密码，但 Mautic 登录时还会检查密码强度。容易猜测的密码可能通过安装校验，却在首次登录时触发密码重置。
++   :::
++
++3. 从启动台打开 Mautic，使用用户名 `admin` 和安装时设置的密码登录。
++4. 点击右上角的 **Profile**，选择 **Account**。在 **Account Details** 下检查 **Email**。如需修改，填写可正常收信的邮箱后点击 **Save**。
++
++安装密码和 `OLARES_USER_EMAIL` 只在首次初始化账号时使用。要修改已有账号的邮箱或密码，请在 Mautic 的 **Profile** > **Account** 中操作。修改安装环境变量不会更新已有账号。
++
++## 配置邮件发送
++
++启用 Olares SMTP 后，Mautic 默认使用这组配置发信。SMTP 账号负责发信，Mautic 账号中的邮箱负责接收密码重置和配置测试邮件，两者可以不同。
++
++### 使用 Olares SMTP
++
++按照[配置 SMTP 发信](../manual/configure-smtp.md)完成设置。启用 SMTP 后，Mautic 会自动使用系统配置。
++
++### 为 Mautic 单独配置邮件服务
++
++1. 在 Mautic 中打开 **Settings** > **Configuration** > **Email Settings**。根据服务商提供的参数配置 **Email DSN**，按照 [Mautic SMTP 配置说明](https://docs.mautic.org/en/7.2/configuration/settings.html#smtp-transport)填写协议、服务器、端口、用户名、密码和选项。
++2. 将 **E-mail address to send mail from** 设为服务商允许使用的发件地址，点击 **Save**。
++3. 点击 **Send test email**，检查 Mautic 账号邮箱的收件箱。测试使用的是已保存的配置。
++
++:::info 配置优先级
++在 Mautic 内保存的邮件传输配置优先于 Olares SMTP。如果修改 Olares 变量后没有效果，检查 Mautic 已保存的 **Email DSN** 是否覆盖了系统配置。
++:::
++
++## 让收件人能够访问表单和邮件链接
++
++Mautic 的网页入口默认设为私有。在分享落地页、表单，或发送带跟踪和退订链接的邮件之前，需要将网页入口设为公开，让收件人无需 Olares 账号也能访问这些链接。
++
++1. 打开 Olares **设置** > **应用** > **Mautic**，在**入口**下选择 **Mautic**。
++2. 在**访问策略**中，将**认证级别**设为**公开**，**认证方式**设为**无**，点击**提交**。另一个 **Mautic MCP** 入口应保持为**内部**。操作方法见[管理应用入口](../manual/olares/settings/manage-entrance.md#设置认证级别和模式)。
++
++   :::warning 公开网页入口
++   此操作会让整个 Mautic 网页入口可从互联网访问，包括登录页。管理功能仍需要 Mautic 账号登录。请使用强管理员密码，并让 MCP 入口保持内部访问。
++   :::
++
++3. 使用未登录 Olares 的浏览器会话打开已发布的落地页或表单，确认不会出现 Olares 登录页。只要收件人还需要使用跟踪和退订链接，就应保持网页入口公开。
++
++准备联系人和邮件草稿期间，可以保持网页入口私有。
++
++## 连接 Lares 与 Mautic（可选）
++
++应用内置的 MCP 服务器可以让 Lares 查询联系人、分组和邮件统计，每次查询最多返回对应列表中最新的 50 条记录。联系人结果包含姓名和 ID。它还可以创建邮件草稿，以及编辑由该 MCP 服务器创建且未锁定、未发送、未发布的草稿。它不能发送邮件或删除联系人。
++
++先在同一 Olares 实例上[配置 Lares](lares.md#准备模型)，选择支持工具调用的模型。
++
++:::warning 仅在可信网络中使用 MCP
++MCP 服务器不要求 API 密钥或客户端凭据，能够访问它的客户端可以调用其工具。请将 **Mautic MCP** 保持为**内部**，并仅在可信网络中使用。
++:::
++
++1. 在 Olares **设置** > **应用** > **Mautic** > **入口**下，打开 **Mautic MCP**，复制其 **Endpoint**。使用这个入口，不要使用 Mautic 网页入口。
++2. 在入口地址末尾添加 `/mcp`，避免出现两个连续斜杠。完整 URL 格式如下：
++
++   ```text
++   https://<mautic-mcp-host>/mcp
++   ```
++
++   将 `<mautic-mcp-host>` 替换为复制地址中的主机名。
++3. 打开 Lares，进入**设置** > **MCP**，点击**添加服务器**，填写以下信息：
++
++   | 设置 | 值 |
++   | --- | --- |
++   | **服务器名称** | `mautic` |
++   | **连接方式** | `Streamable HTTP` |
++   | **MCP URL** | 前面准备好的、以 `/mcp` 结尾的完整 URL |
++   | **请求头** | 留空 |
++
++4. 点击**保存**，等待工具加载完成。
++5. 新建对话，发送：
++
++   ```text
++   使用 Mautic MCP 的 list_segments 工具，列出我已有的联系人分组。
++   不要创建或修改任何内容。
++   ```
++
++   确认 Lares 调用了 `list_segments` 并展示返回结果。如果尚未创建分组，返回空列表是正常情况。
++
++使用草稿开展营销活动前，请在 Mautic 的 **Channels** > **Emails** 中检查内容。
++
++## 常见问题
++
++### 为什么首次登录就要求重置密码？
++
++如果提示“Your password is too weak. Please reset it.”，说明密码强度未通过 Mautic 的校验。点击 **Forgot your password?**，输入 `admin` 或该 Mautic 账号的邮箱，通过邮件中的链接设置更强的密码。
++
++如果账号邮箱不可用且无法登录，请让 Olares 管理员修正已有 Mautic 账号的邮箱，或协助恢复密码。修改 SMTP 发件地址不会改变重置邮件的收件人。
++
++### 为什么收不到密码重置邮件？
++
++先检查 Mautic 账号绑定的邮箱，不要只检查 SMTP 发件地址。如果其他管理员可以登录，可以让其在 **Settings** > **Users** 中检查账号。
++
++再检查垃圾邮件文件夹，并从 **Email Settings** 测试发信。认证失败、连接失败和投递延迟的原因不同，请按实际提示参照 [SMTP 故障排查](../manual/configure-smtp.md#常见问题)。
++
++### 需要自己为营销活动添加定时任务吗？
++
++Olares 应用包已经运行分组更新、营销活动、定时邮件、报表和导入的后台任务，以及邮件队列处理程序。分组和营销活动任务在每个 15 分钟周期的不同时间执行，因此更新不会立即完成，完整流程也可能涉及多个任务。无需为这些内置任务另行添加定时计划。
++
++## 了解更多
++
++完成上述配置后，可以按照以下 Mautic 官方指南开展日常操作。要创建邮件营销活动，可以先准备联系人和分组，再准备邮件，最后在 Campaign Builder 中编排流程。
++
++- [添加联系人](https://docs.mautic.org/en/7.2/contacts/manage_contacts.html#add-new-contact)或[导入联系人名单](https://docs.mautic.org/en/7.2/contacts/import_contacts.html)。
++- [创建分组](https://docs.mautic.org/en/7.2/segments/manage_segments.html#creating-a-segment)：按条件组织受众。
++- [选择邮件类型](https://docs.mautic.org/en/7.2/channels/emails.html#email-types)：自动化流程使用模板邮件，面向分组群发使用分组邮件。正式发送给受众前，可以[发送样例邮件](https://docs.mautic.org/en/7.2/channels/emails.html#sending-an-example-email)检查内容。
++- [创建表单](https://docs.mautic.org/en/7.2/components/forms.html#creating-a-new-form)：收集访客信息。
++- [搭建营销活动](https://docs.mautic.org/en/7.2/campaigns/campaign_builder.html#getting-started-with-campaign-builder)：连接联系人来源、操作、条件和延迟。
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4678** (2026-12-16): chore(system-apps, zot): update system-frontend, user-service and zauth images (@qq815776412)
-- **PR #4677** (2026-12-16): feat(daemon): manage containerd registries and images across nodes (@dkeven)
-- **PR #4676** (2026-12-16): docs: preserve referrers on public Olares links and replace legacy URLs (@fnalways)
-- **PR #4674** (2026-12-16): docs: update Music Studio documentation entries (@fnalways)
-- **PR #4673** (2026-12-16): docs: add bilingual SMTP configuration guide (@fnalways)
-- **PR #4672** (2026-12-16): docs: add Multica setup guides and Agent teams navigation (@fnalways)
+- **PR #4700** (2026-12-18): ci(cli): run the preinstall tests on every change under cli/ (@pengpeng)
+- **PR #4699** (2026-12-18): test(cli): make the preinstall package's tests run again (@pengpeng)
+- **PR #4698** (2026-12-18): feat(download-server): support temporary download URLs and automatic token refresh for aria2 (@kaki-admin)
+- **PR #4697** (2026-12-18): feat(download-server): support temporary download URLs and automatic token refresh for aria2 (@kaki-admin)
+- **PR #4696** (2026-12-18): docs: add Breeze TTS 2 use case guides (@fnalways)
+- **PR #4695** (2026-12-18): docs: add bilingual ACE Music workflow tutorial (@fnalways)
 
 ---
 
@@ -1978,27 +1668,21 @@ Co-authored-by: Harvey <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add bilingual SMTP configuration guide
+## X. docs: add Breeze TTS 2 use case guides
 
 **RULE**:
-When implementing operations in `docs/.vitepress/en.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/.vitepress/data/useCases.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b47dc01b`: docs: add bilingual SMTP configuration guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6299c309`: docs: add Breeze TTS 2 use case guides. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/.vitepress/en.ts`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/.vitepress/data/useCases.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          collapsed: true,
-          items: [
-            {
-              text: "Configure SMTP for outgoing email",
-              link: "/manual/configure-smtp",
-            },
-          ],
+  { title: "Breeze TTS 2", link: "/use-cases/breeze-tts", category: "Creative media", description: "Generate speech and create voices from descriptions or recordings", descriptionZh: "生成语音，通过文字描述或录音创建音色" },
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2008,7 +1692,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b47dc01b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6299c309` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

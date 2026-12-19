@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-B04N",
-    "timestamp": "2026-12-17T10:07:21.959Z",
-    "repository": "zvec-ai/zvec-grep",
-    "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "390585208871f3cd1b2bc32e1ea8fb6c88e44c5bfd994eeb3ecbd41e1057900e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-DU0N",
-    "timestamp": "2026-12-17T10:09:34.007Z",
-    "repository": "amir1376/ab-download-manager",
-    "learningId": "learn-github-amir1376-ab-download-manager",
-    "contentHash": "3f15e372dbaaccdcb468e798ddd96ead7d5bff1e7665d6ef7c70b68b197a1769",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-1BHL",
-    "timestamp": "2026-12-17T10:27:49.737Z",
-    "repository": "ouch-org/ouch",
-    "learningId": "learn-github-ouch-org-ouch",
-    "contentHash": "0b51a94e0e3d85d2b9b9a4af39c0df07a99b49900476eeb8eb9655c4f9d9b98b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-1CH3",
     "timestamp": "2026-12-17T10:27:51.015Z",
     "repository": "n4ze3m/tiny-voca",
@@ -7490,6 +7445,51 @@
     "repository": "genkit-ai/genkit",
     "learningId": "learn-github-genkit-ai-genkit",
     "contentHash": "39679ad2276e65a5057ee060d127fa68aa5ca301152127bc5f5b273e02039b77",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-55QF",
+    "timestamp": "2026-12-19T04:58:13.959Z",
+    "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+    "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
+    "contentHash": "6b33035f2ec2302f7ef20f48e591724e8acc18f0dfc6a54cb376f33376b187fc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-5DH0",
+    "timestamp": "2026-12-19T04:58:23.988Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "6271cbf1527f8dff6e85543b39e7e8c5bbdc60b09bef71b746505ed8a3b6601b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-5H0K",
+    "timestamp": "2026-12-19T04:58:28.580Z",
+    "repository": "RediSearch/RediSearch",
+    "learningId": "learn-github-redisearch-redisearch",
+    "contentHash": "22a6d4a67f356064fbe3ed0c4175bd076a4abd703d51d6187782590c50f3e69b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

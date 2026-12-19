@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T04:43:44.541Z",
+  "last_updated": "2026-12-19T04:58:37.090Z",
   "total_records": 4423,
   "domains": {
     "A": {
@@ -12533,8 +12533,8 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
-      "content_hash": "8f1e8e93138cff8e3e059350f651da17f52aa5c5b6c0a63134068d4961dc03b0",
-      "created_at": "2026-12-13T17:03:42.355Z"
+      "content_hash": "ce22cbd6821ea1096e2fd36d17d9c88933da307a5062535c42bc134c44e1b2ad",
+      "created_at": "2026-12-19T04:58:14.345Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants",
@@ -12551,8 +12551,8 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
-      "content_hash": "9a65229c9e95b80eb959cb98274974749c6b54a68440b3655bcaf570d3aff91f",
-      "created_at": "2026-12-13T17:03:56.014Z"
+      "content_hash": "229f4df2ff213e0d625b81ec0e851484c4f84d5dc18a62b156dab50acb6c5833",
+      "created_at": "2026-12-19T04:58:33.072Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria",
@@ -16807,8 +16807,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "b1986229c51b242300497948b8c568fe938135f5b2dab707cf9782250b843556",
-      "created_at": "2026-12-16T22:28:39.534Z"
+      "content_hash": "8da389e075f0d65f39c5774744239af583b60687fb37c95bf7716bd456f3f944",
+      "created_at": "2026-12-19T04:58:24.695Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -16867,8 +16867,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "c42173003371e2ff6dd9c09db94f0b16eb476d449d65a1a9e8fe57a73cd051c7",
-      "created_at": "2026-12-16T22:28:52.887Z"
+      "content_hash": "998d6c70995dd6e2a10aed5886fb50b74ed9cba51ed657446274ca113f70a4ab",
+      "created_at": "2026-12-19T04:58:35.591Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -29974,8 +29974,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "cb461bd21150c537956ee34a2ebdf7ff27dfb97c93898af55622eca8a4283623",
-      "created_at": "2026-12-17T22:44:49.913Z"
+      "content_hash": "ceeeed12ebbecf4201a6bfd86d75738ed883732c9550c350f8830e3c485cb317",
+      "created_at": "2026-12-19T04:58:29.268Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -38099,8 +38099,8 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-learnings-architecture-intelligence-redisearch-redisearch-.md",
       "repository": "redisearch-redisearch-learnings",
-      "content_hash": "2b7365d9b88ff7c8f4689adf19739abccabe22d95ac3df93c475db7f59bbaee9",
-      "created_at": "2026-12-17T22:44:55.773Z"
+      "content_hash": "f3d23a72efd75062440610a21597d31e24896dd05465a9f9396c6c45a51e85e1",
+      "created_at": "2026-12-19T04:58:37.090Z"
     },
     "DOM-J-FBEC7580": {
       "record_id": "DOM-J-FBEC7580",

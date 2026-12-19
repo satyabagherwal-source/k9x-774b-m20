@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T04:43:44.116Z",
+  "last_updated": "2026-12-19T04:58:36.775Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166601,6 +166601,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-5DRG",
+      "directive_title": "add Breeze TTS 2 use case guides",
+      "source_repo": "beclab/Olares",
+      "source_commit": "2d56743a",
+      "staged_file": "11_INBOX/candidate-directives/CD-5DRG-add-breeze-tts-2-use-case-guides.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-5NC7",
+      "directive_title": "[MOD-21841] Fix disk shutdown and guard clean-pool submissions",
+      "source_repo": "redisearch-redisearch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5NC7-mod-21841-fix-disk-shutdown-and-guard-clean-pool-submissions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-527534",
+      "directive_title": "Forensic Learning Record (Deep Inspection): DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-527534-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-5M62",
+      "directive_title": "docs: add Breeze TTS 2 use case guides",
+      "source_repo": "beclab-olares-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5M62-docs-add-breeze-tts-2-use-case-guides.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-36E9D5",
+      "directive_title": "[MOD-21841] Fix disk shutdown and guard clean-pool submissions",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "redisearch-redisearch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-36E9D5--mod-21841-fix-disk-shutdown-and-guard-c.md",
+      "staged_date": "2026-12-19"
     }
   ]
 }

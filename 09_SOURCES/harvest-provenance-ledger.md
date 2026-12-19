@@ -20267,3 +20267,6 @@ Every entry in this ledger must capture:
 | `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `60581a35` | Multi-dimensional audit evidence | 2026-12-19T04:43:29.063Z |
 | `learn-github-openkruise-kruise` | `https://github.com/openkruise/kruise` | `01214155` | Multi-dimensional audit evidence | 2026-12-19T04:43:31.905Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `580b2d7d` | Multi-dimensional audit evidence | 2026-12-19T04:43:36.723Z |
+| `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-19T04:58:13.965Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `2d56743a` | Multi-dimensional audit evidence | 2026-12-19T04:58:23.994Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `2f114ba4` | Multi-dimensional audit evidence | 2026-12-19T04:58:28.586Z |

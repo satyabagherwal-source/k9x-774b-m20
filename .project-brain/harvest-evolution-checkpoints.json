@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T04:43:45.047Z",
+  "last_updated": "2026-12-19T04:58:37.634Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T04:31:39.446Z",
@@ -658,7 +658,7 @@
       "staged_for_review": 0
     },
     "beclab-olares-learnings.md": {
-      "processed_at": "2026-12-18T01:35:11.927Z",
+      "processed_at": "2026-12-19T04:58:33.423Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -958,7 +958,7 @@
       "staged_for_review": 1
     },
     "redisearch-redisearch-learnings.md": {
-      "processed_at": "2026-12-17T22:44:54.633Z",
+      "processed_at": "2026-12-19T04:58:36.201Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2123,7 +2123,7 @@
       "staged_for_review": 0
     },
     "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md": {
-      "processed_at": "2026-12-13T17:03:55.665Z",
+      "processed_at": "2026-12-19T04:58:32.652Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5073,7 +5073,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12045,
+  "total_dossiers_evaluated": 12048,
   "total_canonical_promoted": 1075,
-  "total_staged_for_review": 8893
+  "total_staged_for_review": 8896
 }

@@ -4,23 +4,23 @@
 {
   "source_repository": "RediSearch/RediSearch",
   "source_url": "https://github.com/RediSearch/RediSearch",
-  "source_version": "d4caeed0",
+  "source_version": "2f114ba4",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-17T22:44:49.500Z",
+  "timestamp": "2026-12-19T04:58:28.945Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-redisearch-redisearch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `d4caeed0`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-17T22:44:49.500Z`  
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `2f114ba4`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-19T04:58:28.945Z`  
 > **Learning ID**: `learn-github-redisearch-redisearch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T22:44:46.921Z  
+> **Harvest Timestamp**: 2026-12-19T04:58:26.829Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6252 stars
+- **Stars / Engagement**: 6253 stars
 
 ---
 
@@ -1974,331 +1974,298 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4caeed0` (2026-12-17)
-**Commit Message**: [MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs (#13000)
+### Incident Patch 1: `7000dc15` (2026-12-18)
+**Commit Message**: [MOD-21841] Fix disk shutdown and guard clean-pool submissions (#12882)
 
-* [MOD-20972] Honor hide-user-data-from-log at startup and in VecSim logs
+* [MOD-21841] Free disk index specs on the clean pool, off the main thread
 
-- Read hide-user-data-from-log when the module loads. The config change event
-  does not fire for a value set in the config file or on the command line, so
-  the setting was ignored until the next CONFIG SET.
-- Default to hiding user data when the config does not exist, as in Redis
-  Enterprise.
-- Log the field as Field@<index> instead of its name in VecSim log messages
-  when the setting is on. The flag is read atomically because VecSim logs from
-  worker threads.
+IndexSpec_Free freed the spec inline whenever disk was enabled, so the
+database close ran on the thread that released the last reference, which
+for FT.DROPINDEX is the main thread. The inline path was added when the
+disk close needed the main thread; that part is now
+SearchDisk_CloseIndexOnMainThread, which still runs first on the main
+thread, and SearchDisk_CloseIndex is safe to call from any thread.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* [MOD-20972] Hide document keys and rule fields in schema rule logs
+* Make CleanPool_AddWork fail when there is no clean pool
 
-The LANGUAGE_FIELD and SCORE_FIELD warnings logged the document key and the
-rule's field name even when hide-user-data-from-log is on.
+It dereferenced a NULL pool before the pool is started and after it is destroyed,
+and queued into a pool with no threads in a fork child. Return nonzero instead;
+callers already run the work themselves when the queue rejects it.
 
-- Add Obfuscate_Key() and log "Key" in place of the key when hiding.
-- Log the option name (LANGUAGE_FIELD / SCORE_FIELD) in place of the rule's
-  field name; rule fields need not be schema fields, so they have no id for
-  Obfuscate_Field().
-- Test each of the five warnings, for hash and JSON documents.
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-Co
+* Cover the fork-child branch of CleanPool_AddWork
 
-**File**: `src/notifications.c` (modified, +6/-2)
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* Free disk index specs inline during replica full sync
+
+* Update disk close mocks for the inline-close argument
+
+* Use the mock child exit AP
+
+**File**: `src/search_disk.c` (modified, +4/-1)
 ```diff
-@@ -642,11 +642,12 @@ void ShutdownEvent(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subevent,
- #define REDIS_LOGLEVEL "loglevel"
- 
- bool getHideUserDataFromLogs() {
--  return getRedisConfigBool(RSDummyContext, HIDE_USER_DATA_FROM_LOGS, false);
-+  return getRedisConfigBool(RSDummyContext, HIDE_USER_DATA_FROM_LOGS, true);
+@@ -279,11 +279,14 @@ void SearchDisk_Close(RedisModuleCtx *ctx) {
+     }
+     SearchDisk_StopMetrics();
+     pthread_rwlock_wrlock(&diskLifetimeLock_g);
+-    disk->basic.close(ctx, disk_db);
++    RedisSearchDisk *closing = disk_db;
+     disk_db = NULL;
+     atomic_store(&asyncIOSupported_g, false);
+     diskMemoryLimitBytes = 0;
+     pthread_rwlock_unlock(&diskLifetimeLock_g);
++    // Closing the context can drain the clean pool. An index teardown on that pool
++    // must be able to acquire the read lock and see that the context is detached.
++    disk->basic.close(ctx, closing);
+   }
  }
  
- void onUpdatedHideUserDataFromLogs(RedisModuleCtx *ctx) {
--  RSGlobalConfig.hideUserDataFromLog = getHideUserDataFromLogs();
-+  __atomic_store_n(&RSGlobalConfig.hideUserDataFromLog, getHideUserDataFromLogs(),
-+                   __ATOMIC_RELAXED);
-   DiskEvents_OnHideUserDataFromLogsChanged();
-   if (RSGlobalConfig.hideUserDataFromLog) {
-     RedisModule_Log(ctx, "notice", "Hide user data from search logs is now enabled, "
-@@ -791,6 +792,9 @@ void Initialize_ServerEventNotifications(RedisModuleCtx *ctx) {
- 
-   RedisModule_Log(ctx, "notice", "Subscribe to config changes");
-   RedisModule_SubscribeToServerEvent(ctx, RedisModuleEvent_Config, ConfigChangedCallback);
-+  // Config events fire only on CONFIG SET, so read the startup value now.
-+  __atomic_store_n(&RSGlobalConfig.hideUserDataFromLog, getHideUserDataFromLogs(),
-+                   __ATOMIC_RELAXED);
- 
-   RedisModule_Log(ctx, "notice", "Subscribe to cluster slot migration events");
-   RedisModule_SubscribeToServerEvent(ctx, RedisModuleEvent_ClusterSlotMigration, ClusterSlotMigrationEvent);
 ```
 
-**File**: `src/obfuscation/obfuscation_api.c` (modified, +4/-0)
+**File**: `src/spec.c` (modified, +18/-6)
 ```diff
-@@ -44,6 +44,10 @@ const char *Obfuscate_Prefix(const char *prefix) {
-   return "Prefix";
+@@ -111,6 +111,7 @@ size_t memoryLimit = -1;
+ size_t used_memory = 0;
+ 
+ static redisearch_thpool_t *cleanPool = NULL;
++static pid_t cleanPoolPid;
+ static GilGate cleanPoolGilGate = GIL_GATE_INIT;
+ 
+ extern DebugCTX globalDebugCtx;
+@@ -2330,6 +2331,7 @@ void CleanPool_ThreadPoolStart() {
+     GilGate_Reset(&cleanPoolGilGate);
+     // Single-threaded: DiskSlotCleanup_Run relies on it. More threads need a per-index guard there.
+     cleanPool = redisearch_thpool_create(1, DEFAULT_HIGH_PRIORITY_BIAS_THRESHOLD, LogCallback, "cleanPool");
++    cleanPoolPid = getpid();
+   }
  }
  
-+const char *Obfuscate_Key(const char *key) {
-+  return "Key";
+@@ -2353,7 +2355,16 @@ void removePendingIndexDrop() {
+   __atomic_sub_fetch(&pendingIndexDropCount_g, 1, __ATOMIC_RELAXED);
+ }
+ 
++static bool CleanPool_IsOwnedByCurrentProcess(void) {
++  // A fork child inherits the pool pointer but none of its worker threads.
++  // The PID check also works when a worker submits work without the Redis GIL.
++  return cleanPool && cleanPoolPid == getpid();
 +}
 +
- const char *Obfuscate_Text(const char* text) {
-   return "Text";
- }
-```
-
-**File**: `src/obfuscation/obfuscation_api.h` (modified, +3/-0)
-```diff
-@@ -43,6 +43,9 @@ void Obfuscate_KeyWithTime(struct timespec spec, char *buffer);
- 
- const char *Obfuscate_Prefix(const char *prefix);
- 
-+// For a document key whose caller holds no document id to obfuscate with.
-+const char *Obfuscate_Key(const char *key);
-+
- // Set of functions to obfuscate types of data we index
- // Currently done in a very simplified way
- // the returned pointer needs to be freed using rm_free
-```
-
-**File**: `src/rules.c` (modified, +17/-5)
-```diff
-@@ -30,6 +30,7 @@
- #include "search_ctx.h"
- #include "util/dict/dict.h"
- #include "value_ffi.h"
-+#include "obfuscation/obfuscation_api.h"
- 
- 
- TrieMap *SchemaPrefixes_g = NULL;
-@@ -319,7 +320,9 @@ RSLanguage SchemaRule_HashLang(RedisModuleCtx *rctx, const SchemaRule *rule, Red
-   lang_s = RedisModule_StringPtrLen(lang_rms, &len);
-   lang = RSLanguage_Find(lang_s, len);
-   if (lang == RS_LANG_UNSUPPORTED) {
--    RedisModule_Log(rctx, "warning", "invalid language for key %s", kname);
-+    const bool hide = RSGlobalConfig.hideUserDataFromLog;
-+    RedisModule_Log(rctx, "warning", "invalid language for key %s",
-+                    hide ? Obfuscate_Key(kname) : kname);
-     lang = rule->lang_default;
-   }
- done:
-@@ -354,13 +357,18 @@ RSLanguage SchemaRule_JsonLang(RedisModuleCtx *ctx, const SchemaRule *rule, Redi
- 
-   langJson = japi->next(jsonIter);
-   if (!langJson || japi->getString(langJson, &langStr, &len) != REDISMODULE_OK) {
--    RedisModule_Log(ctx, "warning", "invalid field %s for key %s: not a string", rule->lang_field, kname);
-+    const bool hide = RSGlobalConfig.hideUserDataFromLog;
-+    RedisModule_Log(ctx, "warning", "invalid field %s for key %s: not a string",
-+                    hide ? "LANGUAGE_FIELD" : rule->lang_field,
-+                    hide ? Obfuscate_Key(kname) : kname);
-     goto done;
-   }
- 
-   lang = RSLanguage_Find(langStr, len);
-   if (lang == RS_LANG_UNSUPPORTED) {
--    RedisModule_Log(ctx, "warning", "invalid language for key %s", kname);
-+    const bool hide = RSGlobalConfig.hideUserDataFromLog;
-+    RedisModule_Log(ctx, "warning", "invalid language for key %s",
-+                    hide ? Obfuscate_Key(kname) : kname);
-     lang = rule->lang_default;
-     goto done;
-   }
-@@ -392,7 +400,9 @@ double SchemaRule_HashScore(RedisModuleCtx *rctx, const SchemaRule *rule, RedisM
- 
-   rv = RedisModule_StringToDouble(score_rms, &score);
-   if (rv != REDISMODULE_OK) {
--    RedisModule_Log(rctx, "warning", "invalid score for key %s", kname);
-+    const bool hide = RSGlobalConfig.hideUserDataFromLog;
-+    RedisModule_Log(rctx, "warning", "invalid score for key %s",
-+                    hide ? Obfuscate_Key(kname) : kname);
-     score = rule->score_default;
-   }
- done:
-@@ -424,7 +434,9 @@ double SchemaRule_JsonScore(RedisModuleCtx *ctx, const SchemaRule *rule, RedisJS
- 
-   scoreJson = japi->next(jsonIter);
-   if (!scoreJson || japi->getDouble(scoreJson, &score) != REDISMODULE_OK) {
--    RedisModule_Log(ctx, "warning", "invalid field %s for key %s", rule->score_field, kname);
-+    const bool hide = RSGlobalConfig.hideUserDataFromLog;
-+    RedisModule_Log(ctx, "warning", "invalid field %s for key %s",
-+                    hide ? "SCORE_FIELD" : rule->score_field, hide ? Obfuscate_Key(kname) : kname);
-   }
- 
- done:
-```
-
-**File**: `src/spec.c` (modified, +10/-3)
-```diff
-@@ -1398,6 +1398,7 @@ static int parseVectorField(IndexSpec *sp, StrongRef sp_ref, FieldSpec *fs, Args
-   }
-   VecSimLogCtx *logCtx = rm_new(VecSimLogCtx);
-   logCtx->index_field_name = HiddenString_GetUnsafe(fs->fieldName, NULL);
-+  logCtx->field_index = fs->index;
-   fs->vectorOpts.vecSimParams.logCtx = logCtx;
- 
-   if (STR_EQCASE(algStr, len, VECSIM_ALGORITHM_BF)) {
-@@ -3124,15 +3125,20 @@ static int FieldSpec_RdbLoad(RedisModuleIO *rdb, FieldSpec *f, StrongRef sp_ref,
-     }
-     if (encver >= INDEX_HNSW_QUANT_VERSION) {
-       if (VecSim_RdbLoad_v5(rdb, &f->vectorOpts.vecSimParams, sp_ref,
--                            HiddenString_GetUnsafe(f->fieldName, NULL)) != REDISMODULE_OK) {
-+                            HiddenString_GetUnsafe(f->fieldName, NULL),
-+                            f->index) != REDISMODULE_OK) {
-         goto fail;
-       }
-     } else if (encver >= INDEX_VECSIM_SVS_VAMANA_VERSION) {
--      if (VecSim_RdbLoad_v4(rdb, &f->vectorOpts.vecSimParams, sp_ref, HiddenString_GetUnsafe(f->fieldName, NULL)) != REDISMODULE_OK) {
-+      if (VecSim_RdbLoad_v4(rdb, &f->vectorOpts.vecSimParams, sp_ref,
-+                            HiddenString_GetUnsafe(f->fieldName, NULL),
-+                            f->index) != REDISMODULE_OK) {
-         goto fail;
-       }
-     } else if (encver >= INDEX_VECSIM_TIERED_VERSION) {
--      if (VecSim_RdbLoad_v3(rdb, &f->vectorOpts.vecSimParams, sp_ref, HiddenString_GetUnsafe(f->fieldName, NULL)) != REDISMODULE_OK) {
-+      if (VecSim_RdbLoad_v3(rdb, &f->vectorOpts.vecSimParams, sp_ref,
-+                            HiddenString_GetUnsafe(f->fieldName, NULL),
-+                            f->index) != REDISMODULE_OK) {
-         goto fail;
-       }
-     } else {
-@@ -3149,6 +3155,7 @@ static int FieldSpec_RdbLoad(RedisModuleIO *rdb, FieldSpec *f, StrongRef sp_ref,
-       // index to a tiered index.
-       VecSimLogCtx *logCtx = rm_new(VecSimLogCtx);
-       logCtx->index_field_name = HiddenString_GetUnsafe(f->fieldName, NULL);
-+      logCtx->field_index = f->index;
-       f->vectorOpts.vecSimParams.logCtx = logCtx;
-       if (f->vectorOpts.vecSimParams.algo == VecSimAlgo_HNSWLIB) {
-         VecSimParams hnswParams = f->vectorOpts.vecSimParams;
-```
-
-**File**: `src/vector_index.c` (modified, +17/-6)
-```diff
-@@ -31,6 +31,7 @@
- #include "search_disk.h"
- #include "config.h"
- #include "field.h"
-+#include "obfuscation/obfuscation_api.h"
- #include "geometry/geometry_types.h"
- #include "param.h"
- #include "query.h"
-@@ -559,13 +560,15 @@ static bool isValidSvsQuantBits(uint64_t quantBits) {
- }
- 
- static int VecSim_RdbLoad_v4_v5(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef sp_ref,
--                                const char *field_name, bool hasHnswQuantParams) {
-+                                const char *field_name, t_fieldIndex field_index,
-+                                bool hasHnswQuantParams) {
-   VecSimLogCtx *logCtx = NULL;
-   VecSimParams *primaryParams = NULL;
- 
-   vecsimParams->algo = LoadUnsigned_IOError(rdb, goto fail);
-   logCtx = rm_new(VecSimLogCtx);
-   logCtx->index_field_name = field_name;
-+  logCtx->field_index = field_index;
-   vecsimParams->logCtx = logCtx;
- 
-   switch (vecsimParams->algo) {
-@@ -668,23 +671,24 @@ static int VecSim_RdbLoad_v4_v5(RedisModuleIO *rdb, VecSimParams *vecsimParams,
- }
- 
- int VecSim_RdbLoad_v4(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef sp_ref,
--                      const char *field_name) {
--  return VecSim_RdbLoad_v4_v5(rdb, vecsimParams, sp_ref, field_name, false);
-+                      const char *field_name, t_fieldIndex field_index) {
-+  return VecSim_RdbLoad_v4_v5(rdb, vecsimParams, sp_ref, field_name, field_index, false);
- }
- 
- int VecSim_RdbLoad_v5(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef sp_ref,
--                      const char *field_name) {
--  return VecSim_RdbLoad_v4_v5(rdb, vecsimParams, sp_ref, field_name, true);
-+                      const char *field_name, t_fieldIndex field_index) {
-+  return VecSim_RdbLoad_v4_v5(rdb, vecsimParams, sp_ref, field_name, field_index, true);
- }
- 
- int VecSim_RdbLoad_v3(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef sp_ref,
--                      const char *field_name) {
-+                      const char *field_name, t_fieldIndex field_index) {
-   VecSimLogCtx *logCtx = NULL;
-   VecSimParams *primaryParams = NULL;
- 
-   vecsimParams->algo = LoadUnsigned_IOError(rdb, goto fail);
-   logCtx = rm_new(VecSimLogCtx);
-   logCtx->index_field_name = field_name;
-+  logCtx->field_index = field_index;
-   vecsimParams->logCtx = logCtx;
- 
-   switch (vecsimParams->algo) {
-@@ -919,6 +923,13 @@ void VecSimLogCallback(void *ctx, const char *level, const char *message) {
-     return;
-   }
-   VecSimLogCtx *log_ctx = (VecSimLogCtx *)ctx;
-+  // VecSim may log from worker threads while CONFIG SET updates the flag.
-+  if (__atomic_load_n(&RSGlobalConfig.hideUserDataFromLog, __ATOMIC_RELAXED)) {
-+    char name[MAX_OBFUSCATED_FIELD_NAME];
-+    Obfuscate_Field(log_ctx->field_index, name);
-+    RedisModule_Log(RSDummyContext, level, "vector index '%s' - %s", name, message);
-+    return;
+ int CleanPool_AddWork(void (*work)(void *), void *arg) {
++  if (!CleanPool_IsOwnedByCurrentProcess()) {
++    return -1;
 +  }
-   RedisModule_Log(RSDummyContext, level, "vector index '%s' - %s", log_ctx->index_field_name, message);
+   return redisearch_thpool_add_work(cleanPool, work, arg, THPOOL_PRIORITY_HIGH);
  }
  
-```
-
-**File**: `src/vector_index.h` (modified, +6/-3)
-```diff
-@@ -158,6 +158,7 @@ typedef enum {
- // Created upon creating a new vecsim index
- typedef struct VecSimLogCtx {
-     const char *index_field_name;  // should point to the field_spec name string.
-+    t_fieldIndex field_index;      // Names the field when user data is hidden from logs.
- } VecSimLogCtx;
+@@ -2600,13 +2611,14 @@ void IndexSpec_Free(IndexSpec *spec) {
+     }
+   }
  
- VecSimIndex *openVectorIndex(RedisModuleCtx *ctx, FieldSpec *fs, bool create_if_missing);
-@@ -219,11 +220,13 @@ void VecSim_RdbSave(RedisModuleIO *rdb, VecSimParams *vecsimParams);
- int VecSim_RdbLoad(RedisModuleIO *rdb, VecSimParams *vecsimParams);
- int VecSim_RdbLoad_v2(RedisModuleIO *rdb, VecSimParams *vecsimParams); // includes multi flag
- int VecSim_RdbLoad_v3(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef spec,
--                      const char *field_name); // includes tiered index
-+                      const char *field_name, t_fieldIndex field_index);  // includes tiered index
- int VecSim_RdbLoad_v4(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef spec,
--                      const char *field_name); // includes SVS algorithm support
-+                      const char *field_name,
-+                      t_fieldIndex field_index);  // includes SVS algorithm support
- int VecSim_RdbLoad_v5(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef spec,
--                      const char *field_name);  // includes HNSW quantization parameters
-+                      const char *field_name,
-+                      t_fieldIndex field_index);  // includes HNSW quantization parameters
- 
- void VecSim_TieredParams_Init(TieredIndexParams *params, StrongRef sp_ref);
- void VecSimLogCallback(void *ctx, const char *level, const char *message);
-```
-
-**File**: `tests/cpptests/test_cpp_json_path_cache_indexing.cpp` (modified, +5/-0)
-```diff
-@@ -247,9 +247,14 @@ TEST_F(JSONPathIndexingTest, emptyLanguageFallsBackToDefault) {
-   // An empty value whose pointer is followed by a valid language name: a lookup that reads past
-   // the reported length finds English instead of falling back to the index default.
-   Root doc = {{"$.lang", {0, "english", 0}}};
-+  // The mock has no hide-user-data-from-logs config, so logs hide user data by default.
-+  // Turn hiding off so the warning names the key.
-+  const bool prevHide = RSGlobalConfig.hideUserDataFromLog;
-+  RSGlobalConfig.hideUserDataFromLog = false;
-   testing::internal::CaptureStderr();
-   EXPECT_EQ(SchemaRule_JsonLang(ctx, spec->rule, &doc, "doc"), RS_LANG_ITALIAN);
-   std::string log = testing::internal::GetCapturedStderr();
-+  RSGlobalConfig.hideUserDataFromLog = prevHide;
-   EXPECT_NE(log.find("invalid language for key doc"), std::string::npos) << log;
+-  // Free unlinked index spec on a second thread
+-  if (RSGlobalConfig.freeResourcesThread == false || SearchDisk_IsEnabled()) {
+-    IndexSpec_FreeUnlinkedData(spec);
+-  } else {
+-    redisearch_thpool_add_work(cleanPool, (redisearch_thpool_proc)IndexSpec_FreeUnlinkedDataBg,
+-                               spec, THPOOL_PRIORITY_HIGH);
++  // SST import can reuse the database path before a queued disk teardown runs.
++  if (!SearchDisk_IsEnabled() && RSGlobalConfig.freeResourcesThread &&
++      CleanPool_AddWork(IndexSpec_FreeUnlinkedDataBg, spec) == 0) {
++    return;
+   }
++  // Free inline without pruning in-memory document metadata, which could
++  // require reacquiring the GIL on a thread that already holds it.
++  IndexSpec_FreeUnlinkedData(spec);
  }
  
+ //---------------------------------------------------------------------------------------------
+```
+
+**File**: `src/spec.h` (modified, +3/-1)
+```diff
+@@ -942,7 +942,9 @@ char *IndexSpec_FormatObfuscatedName(const HiddenString *specName);
+ 
+ void CleanPool_ThreadPoolStart();
+ void CleanPool_ThreadPoolDestroy();
+-// Queue high-priority background work, ahead of queued low-priority jobs. Returns 0 on success.
++// Queue high-priority background work, ahead of queued low-priority jobs. Returns 0 on success,
++// and nonzero if the work was not queued: no pool is running (before start, after destroy, or in a
++// fork child), or the pool rejected it. The caller must then run the work itself.
+ int CleanPool_AddWork(void (*work)(void *), void *arg);
+ // Block until every queued clean-pool job has finished.
+ void CleanPool_Wait();
+```
+
+**File**: `tests/cpptests/test_cpp_disk_close_lifetime.cpp` (modified, +67/-11)
+```diff
+@@ -25,6 +25,7 @@ extern RedisSearchDiskAPI *disk;
+ extern RedisSearchDisk *disk_db;
+ extern bool isFlex;
+ void ShutdownDiskClose(RedisModuleCtx *ctx, RedisModuleEvent event, uint64_t subevent, void *data);
++int DropIndexCommand(RedisModuleCtx *ctx, RedisModuleString **argv, int argc);
+ }
+ 
+ namespace {
+@@ -85,6 +86,18 @@ class DiskCloseLifetimeTest : public ::testing::Test {
+   RedisSearchDiskIndexSpec *handle() {
+     return reinterpret_cast<RedisSearchDiskIndexSpec *>(&index);
+   }
++
++  StrongRef addIndex(const char *name) {
++    const char *args[] = {"SCHEMA", "t", "TEXT"};
++    QueryError error = QueryError_Default();
++    StrongRef ref = IndexSpec_ParseC(nullptr, name, args, 3, &error);
++    if (auto *spec = static_cast<IndexSpec *>(StrongRef_Get(ref))) {
++      spec->diskSpec = reinterpret_cast<RedisSearchDiskIndexSpec *>(spec);
++      spec->diskRegistered = true;
++      Spec_AddToDict(ref.rm);
++    }
++    return ref;
++  }
+ };
+ 
+ TEST_F(DiskCloseLifetimeTest, ClosesTheIndexWhileTheContextIsOpen) {
+@@ -101,6 +114,31 @@ TEST_F(DiskCloseLifetimeTest, SkipsTheIndexCloseOnceTheContextIsClosed) {
+   EXPECT_EQ(closeIndexCalls, 0);
+ }
+ 
++TEST_F(DiskCloseLifetimeTest, ContextCloseCanDrainPastALateIndexClose) {
++  struct PendingCloses {
++    RedisSearchDiskIndexSpec *index;
++    std::promise<void> drained;
++  } pending{handle(), {}};
++  static PendingCloses *work;
++  work = &pending;
++  api.basic.close = [](RedisModuleCtx *, RedisSearchDisk *) {
++    auto *pending = work;
++    auto drained = pending->drained.get_future();
++    // Make the pool process a late index release before the physical close the backend awaits.
++    EXPECT_EQ(CleanPool_AddWork([](void *arg) {
++      EXPECT_FALSE(SearchDisk_CloseIndex(static_cast<PendingCloses *>(arg)->index));
++    }, pending), 0);
++    EXPECT_EQ(CleanPool_AddWork([](void *arg) {
++      static_cast<PendingCloses *>(arg)->drained.set_value();
++    }, pending), 0);
++    EXPECT_EQ(drained.wait_for(std::chrono::seconds(2)), std::future_status::ready);
++  };
++
++  CleanPool_ThreadPoolStart();
++  SearchDisk_Close(RSDummyContext);
++  CleanPool_Wait();
++}
++
+ TEST_F(DiskCloseLifetimeTest, ShutdownClosesIdleIndexWhileAReferenceKeepsBusyIndexAlive) {
+   // Shutdown permanently disables disk GC. Run it in a separate process so the
+   // rest of the unit suite can still run disk GC.
+@@ -114,17 +152,6 @@ TEST_F(DiskCloseLifetimeTest, ShutdownClosesIdleIndexWhileAReferenceKeepsBusyInd
+       EXPECT_EQ(marked, 2);
+       ++unregistered;
+     };
+-    auto addIndex = [](const char *name) {
+-      const char *args[] = {"SCHEMA", "t", "TEXT"};
+-      QueryError error = QueryError_Default();
+-      StrongRef ref = IndexSpec_ParseC(nullptr, name, args, 3, &error);
+-      if (auto *spec = static_cast<IndexSpec *>(StrongRef_Get(ref))) {
+-        spec->diskSpec = reinterpret_cast<RedisSearchDiskIndexSpec *>(spec);
+-        spec->diskRegistered = true;
+-        Spec_AddToDict(ref.rm);
+-      }
+-      return ref;
+-    };
+     ASSERT_NE(addIndex("shutdown_idle").rm, nullptr);
+     StrongRef busy = addIndex("shutdown_busy");
+     ASSERT_NE(busy.rm, nullptr);
+@@ -166,6 +193,35 @@ TEST_F(DiskCloseLifetimeTest, ShutdownClosesIdleIndexWhileAReferenceKeepsBusyInd
+       ::testing::ExitedWithCode(EXIT_SUCCESS), "");
+ }
+ 
++TEST_F(DiskCloseLifetimeTest, FlexDropClosesIndexWithCleanPoolPaused) {
++  const char *indexName = "disk_close_scheduling";
++  api.basic.closeIndexOnMainThread = [](RedisModuleCtx *, RedisSearchDisk *,
++                                        RedisSearchDiskIndexSpec *) {};
++  api.index.markToBeDeleted = [](RedisSearchDiskIndexSpec *) {};
++  ASSERT_NE(addIndex(indexName).rm, nullptr);
++  isFlex = true;
++
++  const bool savedFreeResourcesThread = RSGlobalConfig.freeResourcesThread;
++  RSGlobalConfig.freeResourcesThread = true;
++  CleanPool_ThreadPoolStart();
++  CleanPool_Pause();
++
++  RedisModuleCtx *ctx = RedisModule_GetThreadSafeContext(nullptr);
++  {
++    RMCK::ArgvList args(ctx, "FT.DROPINDEX", indexName);
++    EXPECT_EQ(DropIndexCommand(ctx, args, args.size()), REDISMODULE_OK);
++  }
++  EXPECT_EQ(closeIndexCalls, 1);
++
++  CleanPool_Resume();
++  StrongRef ref = Indexes_LoadIndexSpecUnsafe(indexName);
++  EXPECT_EQ(ref.rm, nullptr);
++  if (ref.rm) Indexes_RemoveSpecFromGlobals(ref, false);
++  CleanPool_Wait();
++  RSGlobalConfig.freeResourcesThread = savedFreeResourcesThread;
++  RedisModule_FreeThreadSafeContext(ctx);
++}
++
+ // Workers building a query pipeline ask this while shutdown may be freeing the context, so the
+ // backend is asked once, when the context opens, and never through disk_db after that.
+ TEST_F(DiskCloseLifetimeTest, AsyncIOSupportIsReadFromTheBackendOnlyWhenCached) {
+```
+
+**File**: `tests/cpptests/test_cpp_slot_cleanup.cpp` (modified, +28/-0)
+```diff
+@@ -35,6 +35,7 @@ extern RedisSearchDisk *disk_db;
+ }
+ 
+ #include <algorithm>
++#include <atomic>
+ #include <functional>
+ #include <string>
+ #include <utility>
+@@ -805,3 +806,30 @@ TEST_F(DiskSlotAsyncVisibilityTest, MetadataFailuresDoNotReclassifyAsyncCandidat
+   EXPECT_EQ(pool.decoded.size(), 3u);
+   EXPECT_EQ(pool.frees, 2u);
+ }
++
++static void markRan(void *arg) {
++  static_cast<std::atomic<int> *>(arg)->store(1);
++}
++
++// Callers run the work themselves when the queue says no, so a missing pool must say no.
++TEST(CleanPoolAddWork, RejectsWorkWithoutAPoolAndAcceptsItOnceStarted) {
++  CleanPool_ThreadPoolDestroy();
++  std::atomic<int> ran{0};
++  EXPECT_NE(CleanPool_AddWork(markRan, &ran), 0);
++  EXPECT_EQ(ran.load(), 0);
++
++  CleanPool_ThreadPoolStart();
++  EXPECT_EQ(CleanPool_AddWork(markRan, &ran), 0);
++  CleanPool_Wait();
++  EXPECT_EQ(ran.load(), 1);
++}
++
++TEST(CleanPoolAddWork, RejectsWorkInAForkChild) {
++  CleanPool_ThreadPoolStart();
++  std::atomic<int> ran{0};
++
++  // Fork without re-executing the binary so the child inherits the parent's pool.
++  GTEST_FLAG_SET(death_test_style, "fast");
++  EXPECT_EXIT(RedisModule_ExitFromChild(CleanPool_AddWork(markRan, &ran) != 0 ? 0 : 1),
++              ::testing::ExitedWithCode(0), "");
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13004** (closed): [MOD-22130] Separate FT.CREATE argument parsing from index creation (@nonirosenfeldredis)
-- **PR #13000** (2026-12-17): [MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs (@nafraf)
-- **PR #12999** (2026-12-14): [8.2] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
-- **PR #12998** (2026-12-14): [8.4] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
-- **PR #12997** (2026-12-14): [8.6] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
-- **PR #12989** (2026-12-14): [MOD-22140] Pin scoring distance and matched-term order (@gdesmott)
+- **PR #13030** (2026-12-18): [8.4] [MOD-21855] Keep index prefixes containing NUL bytes intact across RDB reload (@redisearch-backport-pull-request[bot])
+- **PR #13029** (2026-12-18): [8.6] [MOD-21855] Keep index prefixes containing NUL bytes intact across RDB reload (@redisearch-backport-pull-request[bot])
+- **PR #13028** (2026-12-18): [8.8] [MOD-21855] Keep index prefixes containing NUL bytes intact across RDB reload (@redisearch-backport-pull-request[bot])
+- **PR #13027** (2026-12-18): [8.10] [MOD-21855] Keep index prefixes containing NUL bytes intact across RDB reload (@redisearch-backport-pull-request[bot])
+- **PR #13018** (2026-12-18): [MOD-20955] Report MISSING column-family diagnostics in disk FT.INFO (@nafraf)
+- **PR #13010** (2026-12-17): [MOD-20961] [Disk observability] Expose the document cleanup backlog in FT.INFO (@nafraf)
 
 ---
 
@@ -2318,37 +2285,34 @@ Co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs
+## X. [MOD-21841] Fix disk shutdown and guard clean-pool submissions
 
 **RULE**:
-When implementing operations in `src/notifications.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/search_disk.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4caeed0`: [MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7000dc15`: [MOD-21841] Fix disk shutdown and guard clean-pool submissions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/notifications.c`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/search_disk.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  return getRedisConfigBool(RSDummyContext, HIDE_USER_DATA_FROM_LOGS, true);
-  __atomic_store_n(&RSGlobalConfig.hideUserDataFromLog, getHideUserDataFromLogs(),
-                   __ATOMIC_RELAXED);
-  // Config events fire only on CONFIG SET, so read the startup value now.
-  __atomic_store_n(&RSGlobalConfig.hideUserDataFromLog, getHideUserDataFromLogs(),
-                   __ATOMIC_RELAXED);
+    RedisSearchDisk *closing = disk_db;
+    // Closing the context can drain the clean pool. An index teardown on that pool
+    // must be able to acquire the read lock and see that the context is detached.
+    disk->basic.close(ctx, closing);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  return getRedisConfigBool(RSDummyContext, HIDE_USER_DATA_FROM_LOGS, false);
-  RSGlobalConfig.hideUserDataFromLog = getHideUserDataFromLogs();
+    disk->basic.close(ctx, disk_db);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4caeed0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7000dc15` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

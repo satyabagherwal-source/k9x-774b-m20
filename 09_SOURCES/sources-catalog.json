@@ -645,8 +645,8 @@
     "sourceUrl": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
     "sourceVersion": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "380d4855f324f1b209ea7bf82178f4f64fca8ef0202c0182436d6bd983b52653",
-    "lastHarvestedAt": "2026-12-13T17:03:42.047Z",
+    "contentHash": "6b33035f2ec2302f7ef20f48e591724e8acc18f0dfc6a54cb376f33376b187fc",
+    "lastHarvestedAt": "2026-12-19T04:58:13.965Z",
     "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf"
   },
   "hf-canberkkkkkk-ema-lightning": {
@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "85367f45",
+    "sourceVersion": "2d56743a",
     "license": "AGPL-3.0",
-    "contentHash": "e0317ffc6df98c4c8d15036a6c160cd682ca5f95c015111924759dfce86ad7ed",
-    "lastHarvestedAt": "2026-12-18T01:35:00.700Z",
+    "contentHash": "6271cbf1527f8dff6e85543b39e7e8c5bbdc60b09bef71b746505ed8a3b6601b",
+    "lastHarvestedAt": "2026-12-19T04:58:23.994Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "d4caeed0",
+    "sourceVersion": "2f114ba4",
     "license": "NOASSERTION",
-    "contentHash": "1c487b34a1990fdd5007c198651ca0ff8c1016bac1f1553c4cec7ee726afc7de",
-    "lastHarvestedAt": "2026-12-17T22:44:48.991Z",
+    "contentHash": "22a6d4a67f356064fbe3ed0c4175bd076a4abd703d51d6187782590c50f3e69b",
+    "lastHarvestedAt": "2026-12-19T04:58:28.586Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {

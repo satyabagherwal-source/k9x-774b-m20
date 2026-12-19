@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T04:43:40.628Z",
-    "lastVerified": "2026-12-19T04:43:40.628Z",
+    "lastChecked": "2026-12-19T04:58:32.407Z",
+    "lastVerified": "2026-12-19T04:58:32.407Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -242,9 +242,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T04:02:32.872Z",
+    "lastChecked": "2026-12-19T04:58:25.526Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T04:02:32.872Z"
+    "lastVerified": "2026-12-19T04:58:25.526Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -688,9 +688,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-18T22:31:25.230Z",
+    "lastChecked": "2026-12-19T04:58:20.192Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-18T22:31:25.230Z"
+    "lastVerified": "2026-12-19T04:58:20.192Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -3061,12 +3061,12 @@
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T01:34:58.377Z",
-    "lastVerified": "2026-12-18T01:34:58.377Z",
+    "lastChecked": "2026-12-19T04:58:22.161Z",
+    "lastVerified": "2026-12-19T04:58:22.161Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
-    "contentHash": "e0317ffc6df98c4c8d15036a6c160cd682ca5f95c015111924759dfce86ad7ed",
+    "contentHash": "6271cbf1527f8dff6e85543b39e7e8c5bbdc60b09bef71b746505ed8a3b6601b",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 1,
@@ -3390,12 +3390,12 @@
     "officialUrl": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T17:03:41.218Z",
-    "lastVerified": "2026-12-13T17:03:41.218Z",
+    "lastChecked": "2026-12-19T04:58:13.009Z",
+    "lastVerified": "2026-12-19T04:58:13.009Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-    "contentHash": "380d4855f324f1b209ea7bf82178f4f64fca8ef0202c0182436d6bd983b52653",
+    "contentHash": "6b33035f2ec2302f7ef20f48e591724e8acc18f0dfc6a54cb376f33376b187fc",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7009,14 +7009,14 @@
     "officialUrl": "https://github.com/RediSearch/RediSearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T22:44:46.921Z",
-    "lastVerified": "2026-12-17T22:44:46.921Z",
+    "lastChecked": "2026-12-19T04:58:26.829Z",
+    "lastVerified": "2026-12-19T04:58:26.829Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "1c487b34a1990fdd5007c198651ca0ff8c1016bac1f1553c4cec7ee726afc7de",
+    "contentHash": "22a6d4a67f356064fbe3ed0c4175bd076a4abd703d51d6187782590c50f3e69b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8058,9 +8058,9 @@
   "veirt-weathr": {
     "name": "weathr",
     "officialUrl": "https://github.com/Veirt/weathr",
-    "lastChecked": "2026-12-17T13:46:54.734Z",
+    "lastChecked": "2026-12-19T04:58:10.124Z",
     "revisionIdentifier": "7d403a0c",
-    "lastVerified": "2026-12-17T13:46:54.734Z"
+    "lastVerified": "2026-12-19T04:58:10.124Z"
   },
   "hf-phocinae-phocinae-largha-150m-v1": {
     "name": "Phocinae/Phocinae-Largha-150M-v1",
@@ -11483,12 +11483,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "mikelikesdesign-swiftui-experiments": {
-    "name": "mikelikesdesign/SwiftUI-experiments",
+    "name": "SwiftUI-experiments",
     "officialUrl": "https://github.com/mikelikesdesign/SwiftUI-experiments",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-15T20:51:39.259Z",
-    "lastVerified": "2026-12-15T20:51:39.259Z",
+    "lastChecked": "2026-12-19T04:58:15.315Z",
+    "lastVerified": "2026-12-19T04:58:15.315Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
@@ -11497,7 +11497,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2e4daf05"
   },
   "solidjs-solid": {
     "name": "solidjs/solid",

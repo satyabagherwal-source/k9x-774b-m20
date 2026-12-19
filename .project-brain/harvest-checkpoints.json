@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T04:43:36.733Z",
+  "last_updated": "2026-12-19T04:58:28.595Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -800,14 +800,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "380d4855f324f1b209ea7bf82178f4f64fca8ef0202c0182436d6bd983b52653",
-      "verified_at": "2026-12-13T17:03:42.055Z",
+      "content_hash": "6b33035f2ec2302f7ef20f48e591724e8acc18f0dfc6a54cb376f33376b187fc",
+      "verified_at": "2026-12-19T04:58:13.982Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T17:03:42.055Z"
+      "last_updated": "2026-12-19T04:58:13.983Z"
     },
     "canberkkkkkk/ema-lightning": {
       "repository": "canberkkkkkk/ema-lightning",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "e0317ffc6df98c4c8d15036a6c160cd682ca5f95c015111924759dfce86ad7ed",
-      "verified_at": "2026-12-18T01:35:00.712Z",
+      "content_hash": "6271cbf1527f8dff6e85543b39e7e8c5bbdc60b09bef71b746505ed8a3b6601b",
+      "verified_at": "2026-12-19T04:58:24.004Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:35:00.712Z"
+      "last_updated": "2026-12-19T04:58:24.004Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "1c487b34a1990fdd5007c198651ca0ff8c1016bac1f1553c4cec7ee726afc7de",
-      "verified_at": "2026-12-17T22:44:49.003Z",
+      "content_hash": "22a6d4a67f356064fbe3ed0c4175bd076a4abd703d51d6187782590c50f3e69b",
+      "verified_at": "2026-12-19T04:58:28.595Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T22:44:49.003Z"
+      "last_updated": "2026-12-19T04:58:28.595Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
