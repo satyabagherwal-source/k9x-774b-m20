@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T01:52:57.046Z",
+  "last_updated": "2026-12-19T02:03:42.905Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -605,14 +605,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
-      "content_hash": "687185fd03e7522707240058659e4f6d6042def297c5080250cc6bbc7b97e566",
-      "verified_at": "2026-12-13T13:50:17.915Z",
+      "content_hash": "f0d21a19cbe955723d088203a6c97d91126d4cca9e73a1bcac13d883a6b70a2e",
+      "verified_at": "2026-12-19T02:03:25.978Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T13:50:17.915Z"
+      "last_updated": "2026-12-19T02:03:25.978Z"
     },
     "inclusionAI/Ming-Image-0.1-Design": {
       "repository": "inclusionAI/Ming-Image-0.1-Design",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "6724e229555acae2d37f7960d64e9c5e4192264888d013ad057a2fcc8d6b8ec3",
-      "verified_at": "2026-12-19T01:10:09.091Z",
+      "content_hash": "d346e699d6d8c05c3e5311efb8e9e8e9646331370c282b6d9a8698dc585f8d39",
+      "verified_at": "2026-12-19T02:03:42.904Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T01:10:09.091Z"
+      "last_updated": "2026-12-19T02:03:42.904Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "e24216c619830bd592cc1a97fa4d458b66bd6c027945ad8bc1e7afdf47283359",
-      "verified_at": "2026-12-18T19:28:49.336Z",
+      "content_hash": "9c09389f65df6da965824b271eaba493a85576398bde30f55e467c4b61270224",
+      "verified_at": "2026-12-19T02:03:37.596Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T19:28:49.336Z"
+      "last_updated": "2026-12-19T02:03:37.596Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "32117911fe918d29f4824fa142dd8dc1519e2dbd476aaa6c392ee18fe44fdad0",
-      "verified_at": "2026-12-17T19:46:14.985Z",
+      "content_hash": "aa2e806882ecac42ef7aea344e58aade8ec0d9071a1554a0ba752b6129514e4f",
+      "verified_at": "2026-12-19T02:03:41.181Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T19:46:14.985Z"
+      "last_updated": "2026-12-19T02:03:41.181Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -10746,14 +10746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zvec-ai-zvec-grep",
-      "content_hash": "390585208871f3cd1b2bc32e1ea8fb6c88e44c5bfd994eeb3ecbd41e1057900e",
-      "verified_at": "2026-12-17T10:07:21.974Z",
+      "content_hash": "12b71351dfc0b78206426bff2a3284e06f1df84c5d04d6c1ec3fcbbe17c24c76",
+      "verified_at": "2026-12-19T02:03:28.184Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T10:07:21.974Z"
+      "last_updated": "2026-12-19T02:03:28.184Z"
     },
     "JetBrains/kotlinconf-app": {
       "repository": "JetBrains/kotlinconf-app",

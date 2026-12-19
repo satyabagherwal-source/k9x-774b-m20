@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T01:53:08.126Z",
+  "last_updated": "2026-12-19T02:03:52.282Z",
   "total_verified_learnings": 9360,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38039,
+  "total_items": 38049,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "df69a1c4cf9c74bb0550d5111244d2027ed8f40be9720d113aada48522f77a34",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-19T00:28:57.009Z"
+      "content_hash": "5a5bde74dd9860a7f0ab19f47eee8c903d2aa9dc6ee414ab9a9c2dbc98a8097c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T02:03:49.794Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "afb94b47f446efb1b51fdf401f485bc01b98a5eb5004fb91d6142e833d3c27c3",
+      "content_hash": "63cb981c50a392846be4022d94378ec570fe5aceeeda8bc888ac64d23ea0380c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:28:57.433Z"
+      "persisted_at": "2026-12-19T02:03:50.038Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "e7f79a11",
-      "content_hash": "2ed99b74e6baae31838eda382cc73889f9fda3b8a239354d24f01550b2367340",
+      "source_version": "90c9f43b",
+      "content_hash": "1dd9ba584defcb28258abf335b0a524627b192ea8b8bee2c49fe749a094bb4ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T01:10:10.486Z"
+      "persisted_at": "2026-12-19T02:03:43.886Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -113751,9 +113751,9 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "ff4df038b4b1dcce36c62f6b322281a531edc25a61bfa3773c8869649c55acb8",
+      "content_hash": "357110aa91fc301f75f6a30ef9b2dad35a9105da33fa9ef5c5ffb079393c9286",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T18:40:16.675Z"
+      "persisted_at": "2026-12-19T02:03:26.345Z"
     },
     "candidate_directive-release-v0-82-0-2311": {
       "item_id": "candidate_directive-release-v0-82-0-2311",
@@ -113847,9 +113847,9 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "cef1af98158855935a141a931cec930f64d0f0d8a6874c75b82e7f44d38a8260",
+      "content_hash": "9b043249ce1c7ee518da2a6447e016b3bf10f7f645cc34ba8328d309c738111f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T18:40:32.215Z"
+      "persisted_at": "2026-12-19T02:03:50.727Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -223982,8 +223982,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "e7f79a11",
-      "content_hash": "6724e229555acae2d37f7960d64e9c5e4192264888d013ad057a2fcc8d6b8ec3",
+      "source_version": "90c9f43b",
+      "content_hash": "d346e699d6d8c05c3e5311efb8e9e8e9646331370c282b6d9a8698dc585f8d39",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -224531,6 +224531,11 @@
           "number": 14872,
           "title": "bump qsv-stats from 0.58 to 0.59",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14878,
+          "title": "explode, pseudo): write each output row without building a new record",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224538,7 +224543,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T01:10:08.613Z",
+      "verified_at": "2026-12-19T02:03:42.486Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226175,10 +226180,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "e7f79a11",
-      "content_hash": "3fbcaceff12dee4fcdc77c6e811cc3ab7adde2b143044dbc2eea4ed458160fdd",
+      "source_version": "90c9f43b",
+      "content_hash": "3ef741016fac9f1530a311fd4a3c2b199f3088e861b5eaee02dceb0e78f3e630",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T01:10:10.021Z"
+      "persisted_at": "2026-12-19T02:03:43.608Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -233460,8 +233465,8 @@
       "slug": "zvec-ai-zvec-grep",
       "platform": "github",
       "source_url": "https://github.com/zvec-ai/zvec-grep",
-      "source_version": "de5d591b",
-      "content_hash": "390585208871f3cd1b2bc32e1ea8fb6c88e44c5bfd994eeb3ecbd41e1057900e",
+      "source_version": "835580fe",
+      "content_hash": "12b71351dfc0b78206426bff2a3284e06f1df84c5d04d6c1ec3fcbbe17c24c76",
       "dossier_path": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "promoted_rules": [
@@ -233569,6 +233574,11 @@
           "number": 14582,
           "title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14875,
+          "title": "remove AACR from retrieval-only runs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233576,7 +233586,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T10:07:21.618Z",
+      "verified_at": "2026-12-19T02:03:27.836Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233630,10 +233640,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/zvec-ai-zvec-grep-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona.md",
       "title": "Agent Contract: zvec-ai/zvec-grep Autonomous Specialist Persona",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "de5d591b",
-      "content_hash": "4eb9cb51d10c404986f55e3d14343023c68bdc782902071482c3639a22ce6044",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-17T10:07:23.484Z"
+      "source_version": "835580fe",
+      "content_hash": "b2ce0e07c00cae5f7eb0cb70015a39d28755f6077805b963846d01257e2cdaa3",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T02:03:29.253Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep",
@@ -233642,10 +233652,10 @@
       "relative_path": "08_VERIFICATION/zvec-ai-zvec-grep-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai/zvec-grep",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "de5d591b",
-      "content_hash": "7524e5ec0663ccc90768890c621aa4764fb6dd3180fcb8f20f7179e62e8b3183",
+      "source_version": "835580fe",
+      "content_hash": "1a16fd80cfe75e88fcc04378c669f7a27a738b468a8e20d771c9489bf86ec74d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T10:07:23.720Z"
+      "persisted_at": "2026-12-19T02:03:29.497Z"
     },
     "learn-huggingface-openbmb-minicpm-ocr-1-0": {
       "learning_id": "learn-huggingface-openbmb-minicpm-ocr-1-0",
@@ -246404,8 +246414,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "df6e08dc",
-      "content_hash": "32117911fe918d29f4824fa142dd8dc1519e2dbd476aaa6c392ee18fe44fdad0",
+      "source_version": "de06ec1f",
+      "content_hash": "aa2e806882ecac42ef7aea344e58aade8ec0d9071a1554a0ba752b6129514e4f",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -246538,6 +246548,11 @@
           "number": 14653,
           "title": "stop acknowledging skipped GCs as fully listed",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14877,
+          "title": "keep a WAL for the metadata of metric tables created with skip_wal",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246545,7 +246560,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T19:46:14.504Z",
+      "verified_at": "2026-12-19T02:03:40.807Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246587,10 +246602,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "df6e08dc",
-      "content_hash": "79827fdb9febcd2a34e0879be17134c8ed627e143495510324b1128216f5341f",
+      "source_version": "de06ec1f",
+      "content_hash": "b45dc14e30af232e20fe7f098fc2c789ac6c29088b7f721f6f4ddfee6c283e11",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T19:46:15.886Z"
+      "persisted_at": "2026-12-19T02:03:41.877Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -282132,8 +282147,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "b20c2163",
-      "content_hash": "e24216c619830bd592cc1a97fa4d458b66bd6c027945ad8bc1e7afdf47283359",
+      "source_version": "7916e3d3",
+      "content_hash": "9c09389f65df6da965824b271eaba493a85576398bde30f55e467c4b61270224",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -282261,6 +282276,11 @@
           "number": 14494,
           "title": "use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14876,
+          "title": "propagate shell completion generation errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282268,7 +282288,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T19:28:48.856Z",
+      "verified_at": "2026-12-19T02:03:37.240Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282310,10 +282330,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "b20c2163",
-      "content_hash": "de040303fecbbf5fddb24dd76b1707f43d6b0618679a7682216d573b071813da",
+      "source_version": "7916e3d3",
+      "content_hash": "ecca6199071e9a259c55c47dce8af76541d3170264bfcb9509bac9fd6d290ec7",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T19:28:49.793Z"
+      "persisted_at": "2026-12-19T02:03:38.266Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -282322,10 +282342,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "c7ceaa8c",
-      "content_hash": "a516986de5b35da7e419d3e3462f37700825cbff7b5e0b41f51359439013c0fb",
+      "source_version": "7916e3d3",
+      "content_hash": "b1bead595cb4b9db17284a8ea472171d9962a3163eda03b10f6c10ba6786a94a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T20:53:18.012Z"
+      "persisted_at": "2026-12-19T02:03:38.655Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -282371,9 +282391,9 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b3c12a0609b4fdc230d5c180a5bada67583d5cb3176b7d00ffb8d1188908a3d",
+      "content_hash": "4ed4f101e8022da4d3dba1a1d38e1068c1651b86a83613a2058f251e660817fd",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T23:06:45.452Z"
+      "persisted_at": "2026-12-19T02:03:52.013Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings",
@@ -282383,9 +282403,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "871434c1b80eefa32f66a330100d9191bd188652359f50057a3bbe899bfb013f",
+      "content_hash": "c7e3e312d8b767f7edee22bf000c06fdc7950367247c438bba1bd5d62bc58796",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:06:45.734Z"
+      "persisted_at": "2026-12-19T02:03:52.282Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -305980,7 +306000,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "687185fd03e7522707240058659e4f6d6042def297c5080250cc6bbc7b97e566",
+      "content_hash": "f0d21a19cbe955723d088203a6c97d91126d4cca9e73a1bcac13d883a6b70a2e",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "promoted_rules": [
@@ -306005,7 +306025,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T13:50:17.416Z",
+      "verified_at": "2026-12-19T02:03:25.528Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -413462,10 +413482,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-content-information-intelligence-zvec-ai-zvec-grep-core-invari.md",
       "title": "Content & Information Intelligence: zvec-ai/zvec-grep Core Invariants",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "92e9b797",
-      "content_hash": "319a898e27e9518c271d1276f0c4a3dab9b34df83ccc9cbf2be8f05b32ca11b0",
+      "source_version": "835580fe",
+      "content_hash": "8cb9fdbcb2491461e6dbd899335e70dae98ea58c1f82ea50620c4af2fea67c40",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T05:33:48.250Z"
+      "persisted_at": "2026-12-19T02:03:28.900Z"
     },
     "rule-11711": {
       "learning_id": "rule-11711",
@@ -413513,9 +413533,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "413ab30ab7a49a42104cb0d5772e6c34c032041d2aa3e5edde1986bd49910f1c",
+      "content_hash": "185f9fcbb244afac9e53ccfed5bd1a0dfa6be36b2e5c75e138f274358a1b17ff",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T03:55:19.092Z"
+      "persisted_at": "2026-12-19T02:03:49.468Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -533628,6 +533648,134 @@
       "content_hash": "da980529a3c78b4bf309f1385b86d2d14dbf952ddbea8edd30b525092866c2d8",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T01:53:04.419Z"
+    },
+    "rule-14875": {
+      "learning_id": "rule-14875",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14875,
+      "title": "remove AACR from retrieval-only runs",
+      "source_url": "https://github.com/zvec-ai/zvec-grep",
+      "source_version": "835580fe",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T02:03:27.836Z"
+    },
+    "candidate_directive-remove-aacr-from-retrieval-only-runs": {
+      "item_id": "candidate_directive-remove-aacr-from-retrieval-only-runs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WF4V-remove-aacr-from-retrieval-only-runs.md",
+      "title": "remove AACR from retrieval-only runs",
+      "repository": "zvec-ai/zvec-grep",
+      "source_version": "835580fe",
+      "content_hash": "90ca25ceac9b45a1fb7e9ee2bce490c41815f455b5c6375b28e6bd30022a46a5",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T02:03:28.544Z"
+    },
+    "rule-14876": {
+      "learning_id": "rule-14876",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14876,
+      "title": "propagate shell completion generation errors",
+      "source_url": "https://github.com/sigstore/cosign",
+      "source_version": "7916e3d3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T02:03:37.240Z"
+    },
+    "candidate_directive-propagate-shell-completion-generation-errors": {
+      "item_id": "candidate_directive-propagate-shell-completion-generation-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WMEH-propagate-shell-completion-generation-errors.md",
+      "title": "propagate shell completion generation errors",
+      "repository": "sigstore/cosign",
+      "source_version": "7916e3d3",
+      "content_hash": "d50800c0dcbea58ebca90098d949d41eeedcb12d2a5fb5bfa7f3fd7d7bd82609",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T02:03:37.962Z"
+    },
+    "rule-14877": {
+      "learning_id": "rule-14877",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14877,
+      "title": "keep a WAL for the metadata of metric tables created with skip_wal",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "de06ec1f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T02:03:40.807Z"
+    },
+    "candidate_directive-keep-a-wal-for-the-metadata-of-metric-tables-created-with-skip_wal": {
+      "item_id": "candidate_directive-keep-a-wal-for-the-metadata-of-metric-tables-created-with-skip_wal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WP65-keep-a-wal-for-the-metadata-of-metric-tables-created-with-skip_wal.md",
+      "title": "keep a WAL for the metadata of metric tables created with skip_wal",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "de06ec1f",
+      "content_hash": "db703f05dcfcd5df2227f36890bab0c717275d82f805475ac85a98e850221993",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T02:03:41.551Z"
+    },
+    "rule-14878": {
+      "learning_id": "rule-14878",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14878,
+      "title": "explode, pseudo): write each output row without building a new record",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "90c9f43b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T02:03:42.486Z"
+    },
+    "candidate_directive-explode-pseudo-write-each-output-row-without-building-a-new-record": {
+      "item_id": "candidate_directive-explode-pseudo-write-each-output-row-without-building-a-new-record",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WQHE-explode-pseudo-write-each-output-row-without-building-a-new-record.md",
+      "title": "explode, pseudo): write each output row without building a new record",
+      "repository": "dathere/qsv",
+      "source_version": "90c9f43b",
+      "content_hash": "c6e33befd1aaabf902b4843a9e391899a600524d0f458e753170bbe6c19061a9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T02:03:43.252Z"
+    },
+    "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs": {
+      "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WV1U-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "title": "benchmarks): remove AACR from retrieval-only runs",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0f01f7d50a575a674d26771646aa78c6ac3b27c4a7c81c0c403696237ff64d76",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T02:03:49.172Z"
+    },
+    "candidate_directive-cli-propagate-shell-completion-generation-errors": {
+      "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WWXI-cli-propagate-shell-completion-generation-errors.md",
+      "title": "cli): propagate shell completion generation errors",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "943dcaf80938f7f1f20486134bfd6b7013477bfc527677ac22f3fa2d5126f58b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T02:03:51.606Z"
     }
   },
   "ai-builder-brain": {

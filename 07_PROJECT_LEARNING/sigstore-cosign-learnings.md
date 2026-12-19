@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source**: github ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
-> **Source Version**: `b20c2163`  
+> **Source Version**: `7916e3d3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T19:28:48.219Z  
+> **Timestamp**: 2026-12-19T02:03:36.029Z  
 > **Learning ID**: `learn-github-sigstore-cosign`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T19:28:48.214Z  
+> **Harvest Timestamp**: 2026-12-19T02:03:36.024Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6546 stars
+- **Stars / Engagement**: 6547 stars
 
 ---
 
@@ -1715,7 +1715,6 @@ func New() *cobra.Command {
 	cmd.AddCommand(VerifyAttestation())
 	cmd.AddCommand(VerifyBlob())
 	cmd.AddCommand(VerifyBlobAttestation())
-	cmd.AddCommand(Triangulate())
 	cmd.AddCommand(TrustedRoot())
 	cmd.AddCommand(SigningConfig())
 	cmd.AddCommand(Env())
@@ -1750,11 +1749,7 @@ func New() *cobra.Command {
 
 package cli
 
-import (
-	"os"
-
-	"github.com/spf13/cobra"
-)
+import "github.com/spf13/cobra"
 
 func Completion() *cobra.Command {
 	completionCmd := &cobra.Command{
@@ -1788,17 +1783,19 @@ PowerShell:
 		DisableFlagsInUseLine: true,
 		ValidArgs:             []string{"bash", "zsh", "fish", "powershell"},
 		Args:                  cobra.MatchAll(cobra.ExactArgs(1), cobra.OnlyValidArgs),
-		Run: func(cmd *cobra.Command, args []string) {
+		RunE: func(cmd *cobra.Command, args []string) error {
+			out := cmd.OutOrStdout()
 			switch args[0] {
 			case "bash":
-				_ = cmd.Root().GenBashCompletion(os.Stdout)
+				return cmd.Root().GenBashCompletion(out)
 			case "zsh":
-				_ = cmd.Root().GenZshCompletion(os.Stdout)
+				return cmd.Root().GenZshCompletion(out)
 			case "fish":
-				_ = cmd.Root().GenFishCompletion(os.Stdout, true)
+				return cmd.Root().GenFishCompletion(out, true)
 			case "powershell":
-				_ = cmd.Root().GenPowerShellCompletionWithDesc(os.Stdout)
+				return cmd.Root().GenPowerShellCompletionWithDesc(out)
 			}
+			return nil
 		},
 	}
 
@@ -1813,11 +1810,11 @@ PowerShell:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5320** (2026-12-18): **cosign completion can report success when writing the script fails**
+  *Symptoms*: **Description**  `cosign completion` discards errors returned by Cobra's script generators. On Linux, run `cosign completion bash > /dev/full` and then `echo $?`. The command can exit with status 0 even though it failed to write the script. It should report the write error and exit with a nonzero status.  The same error handling affects Bash, Zsh, Fish, and PowerShell.  **Version**  Source checkout at commit `0958676c`.
+
 - **Issue #5309** (2026-12-16): **PKCS#11 keys hash with SHA-256 even for P-384/P-521 keys**
   *Symptoms*: **Description**  <!--Tell us about the bug. What went wrong? How can we reproduce it? What should the correct behavior be? -->  The PKCS#11 key hashes with SHA-256 regardless of the key. `Sign` and `VerifySignature` hardcode SHA-256, and `SignMessage` falls back to SHA-256 when the caller passes no hash option. For an ECDSA P-384 or P-521 key on a token, sigstore pairs those with SHA-384 and SHA-512 respectively.  I hit this with a YubiKey 5 holding an ECDSA P-384 key in PIV slot 9c, used through `libykcs11`. In v3.1.6, `cosign sign-blob --key pkcs11:...` produced a signature over a SHA-256 digest, and verifying it against the public key failed with:  ``` invalid signature when validating ASN.1 encoded signature ```  On `main`, #5271 fixed this incompletely. Reproduce with:  ```shell ykman piv keys generate --algorithm ECCP384 9c p384.pem ykman piv certificates generate --subject "CN=cosign-p384-test" 9c p384.pem  URI='pkcs11:token=YubiKey%20PIV%20%23<serial>;object=Private%20key%20for%20Digital%20Signature?module-path=/path/to/libykcs11.dylib&pin-value=<pin>'  echo hello > artifact # The slot's self-signed certificate would otherwise go into the bundle in place of the key. COSIGN_PKCS11_IGNORE_CERTIFICATE=1 cosign sign-blob --key "$URI" --no-signing-config --bundle artifact.sigstore.json artifact  # Verifying with the exported public key succeeds (sigstore's verifier uses SHA-384): cosign public-key --key "$URI" > p384.pub cosign verify-blob --key p384.pub --rekor-threshold=
-
-- **Issue #5292** (2026-12-10): **fix: cosign env drops unregistered variable values containing '='**
-  *Symptoms*: ## Describe the bug In `cmd/cosign/cli/env.go`, `printEnv` parses environment entries with `strings.Split(e, "=")` and only reads the value when `len(envSplit) == 2`:  ```go envSplit := strings.Split(e, "=") key := envSplit[0] ... val := "" if len(envSplit) == 2 {     val = envSplit[1] } ```  When an unregistered environment variable with a `COSIGN_`, `SIGSTORE_`, or `TUF_` prefix has a value containing `=` (such as a URL with query parameters or a base64-encoded string), `len(envSplit)` is greater than 2 and `val` is left empty: - With `--show-sensitive-values`: prints `KEY=` instead of `KEY=<value>`. - Without `--show-sensitive-values`: prints `KEY=` instead of `KEY=******`, making a set variable look unset.  ## Steps to reproduce 1. Set an unregistered `COSIGN_*` variable whose value contains `=`, e.g. `COSIGN_CUSTOM_URL="https://example.com/?a=b"`. 2. Run `cosign env` and `cosign env --show-sensitive-values`. 3. Observe both print `COSIGN_CUSTOM_URL=` instead of `COSIGN_CUSTOM_URL=******` and `COSIGN_CUSTOM_URL=https://example.com/?a=b`.  ## Expected behavior `printEnv` should split only on the first `=` (e.g., via `strings.Cut(e, "=")`), preserving values that contain `=`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1834,81 +1831,139 @@ PowerShell:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b20c2163` (2026-12-18)
-**Commit Message**: Remove unused Sign() from piv and pkcs11 (#5336)
+### Incident Patch 1: `3104b9c4` (2026-12-15)
+**Commit Message**: fix(cli): propagate shell completion generation errors
 
-Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
+AI assistance: OpenAI Codex reverted the help text and documentation changes and ran the completion tests.
 
-**File**: `pkg/cosign/pivkey/pivkey.go` (modified, +0/-11)
+Signed-off-by: guabanpi <[REDACTED_EMAIL]>
+
+**File**: `cmd/cosign/cli/completion.go` (modified, +8/-10)
 ```diff
-@@ -18,7 +18,6 @@
- package pivkey
+@@ -15,11 +15,7 @@
  
- import (
--	"context"
- 	"crypto"
- 	"crypto/ecdsa"
- 	"crypto/rand"
-@@ -259,16 +258,6 @@ func (k *Key) SignerVerifier() (signature.SignerVerifier, error) {
- 	return k, nil
- }
+ package cli
  
--func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, error) {
--	signer := k.Priv.(crypto.Signer)
--	h := sha256.Sum256(rawPayload)
--	sig, err := signer.Sign(rand.Reader, h[:], crypto.SHA256)
--	if err != nil {
--		return nil, nil, err
--	}
--	return sig, h[:], err
--}
+-import (
+-	"os"
 -
- func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
- 	signer := k.Priv.(crypto.Signer)
- 	digest, hf, err := signature.ComputeDigestForSigning(
+-	"github.com/spf13/cobra"
+-)
++import "github.com/spf13/cobra"
+ 
+ func Completion() *cobra.Command {
+ 	completionCmd := &cobra.Command{
+@@ -53,17 +49,19 @@ PowerShell:
+ 		DisableFlagsInUseLine: true,
+ 		ValidArgs:             []string{"bash", "zsh", "fish", "powershell"},
+ 		Args:                  cobra.MatchAll(cobra.ExactArgs(1), cobra.OnlyValidArgs),
+-		Run: func(cmd *cobra.Command, args []string) {
++		RunE: func(cmd *cobra.Command, args []string) error {
++			out := cmd.OutOrStdout()
+ 			switch args[0] {
+ 			case "bash":
+-				_ = cmd.Root().GenBashCompletion(os.Stdout)
++				return cmd.Root().GenBashCompletion(out)
+ 			case "zsh":
+-				_ = cmd.Root().GenZshCompletion(os.Stdout)
++				return cmd.Root().GenZshCompletion(out)
+ 			case "fish":
+-				_ = cmd.Root().GenFishCompletion(os.Stdout, true)
++				return cmd.Root().GenFishCompletion(out, true)
+ 			case "powershell":
+-				_ = cmd.Root().GenPowerShellCompletionWithDesc(os.Stdout)
++				return cmd.Root().GenPowerShellCompletionWithDesc(out)
+ 			}
++			return nil
+ 		},
+ 	}
+ 
 ```
 
-**File**: `pkg/cosign/pkcs11key/pkcs11key.go` (modified, +0/-16)
+**File**: `cmd/cosign/cli/completion_test.go` (added, +72/-0)
 ```diff
-@@ -18,7 +18,6 @@
- package pkcs11key
- 
- import (
--	"context"
- 	"crypto"
- 	"crypto/ecdsa"
- 	"crypto/rand"
-@@ -256,21 +255,6 @@ func (k *Key) Verifier() (signature.Verifier, error) {
- 	return k, nil
- }
- 
--func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, error) {
--	hf, err := k.defaultHash()
--	if err != nil {
--		return nil, nil, err
--	}
--	h := hf.New()
--	h.Write(rawPayload)
--	digest := h.Sum(nil)
--	sig, err := k.signer.Sign(rand.Reader, digest, hf)
--	if err != nil {
--		return nil, nil, err
--	}
--	return sig, digest, err
--}
--
- func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
- 	defaultHash, err := k.defaultHash()
- 	if err != nil {
+@@ -0,0 +1,72 @@
++//
++// Copyright 2026 The Sigstore Authors.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package cli
++
++import (
++	"bytes"
++	"errors"
++	"io"
++	"strings"
++	"testing"
++
++	"github.com/spf13/cobra"
++)
++
++func TestCompletion(t *testing.T) {
++	tests := []struct {
++		shell  string
++		marker string
++	}{
++		{shell: "bash", marker: "# bash completion for cosign"},
++		{shell: "zsh", marker: "#compdef cosign"},
++		{shell: "fish", marker: "# fish completion for cosign"},
++		{shell: "powershell", marker: "# powershell completion for cosign"},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.shell, func(t *testing.T) {
++			execute := func(out io.Writer) error {
++				root := &cobra.Command{Use: "cosign", SilenceUsage: true, SilenceErrors: true}
++				root.AddCommand(Completion())
++				root.SetOut(out)
++				root.SetArgs([]string{"completion", tt.shell})
++				return root.Execute()
++			}
++
++			t.Run("output", func(t *testing.T) {
++				var out bytes.Buffer
++				if err := execute(&out); err != nil {
++					t.Fatalf("completion failed: %v", err)
++				}
++				if !strings.Contains(out.String(), tt.marker) {
++					t.Errorf("completion output did not contain %q", tt.marker)
++				}
++			})
++
++			t.Run("write error", func(t *testing.T) {
++				if err := execute(failingCompletionWriter{}); !errors.Is(err, io.ErrClosedPipe) {
++					t.Errorf("completion returned %v, want %v", err, io.ErrClosedPipe)
++				}
++			})
++		})
++	}
++}
++
++type failingCompletionWriter struct{}
++
++func (failingCompletionWriter) Write([]byte) (int, error) {
++	return 0, io.ErrClosedPipe
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5337** (2026-12-18): Remove `cosign triangulate` command (@piceri)
 - **PR #5336** (2026-12-18): Remove unused Sign() from piv and pkcs11 (@steiza)
 - **PR #5334** (2026-12-17): chore(deps): bump the actions group across 1 directory with 6 updates (@dependabot[bot])
 - **PR #5327** (2026-12-17): Backporting pkcs11 ECDSA P-384 to release-3.1 (@steiza)
 - **PR #5326** (closed): [release-3.1] Add ECDSA P-384 support to PIV (@steiza)
 - **PR #5325** (closed): Add ECDSA P-384 support to PIV (@steiza)
-- **PR #5324** (2026-12-17): [release-3.1] Support ECDSA P-384 in legacy VerifySET (@aaronlew02)
 
 ---
 
@@ -1922,3 +1977,50 @@ Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. cli): propagate shell completion generation errors
+
+**RULE**:
+When implementing operations in `cmd/cosign/cli/completion.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3104b9c4`: cli): propagate shell completion generation errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/cli/completion.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+import "github.com/spf13/cobra"
+		RunE: func(cmd *cobra.Command, args []string) error {
+			out := cmd.OutOrStdout()
+				return cmd.Root().GenBashCompletion(out)
+				return cmd.Root().GenZshCompletion(out)
+				return cmd.Root().GenFishCompletion(out, true)
+				return cmd.Root().GenPowerShellCompletionWithDesc(out)
+			return nil
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+import (
+	"os"
+
+	"github.com/spf13/cobra"
+)
+		Run: func(cmd *cobra.Command, args []string) {
+				_ = cmd.Root().GenBashCompletion(os.Stdout)
+				_ = cmd.Root().GenZshCompletion(os.Stdout)
+				_ = cmd.Root().GenFishCompletion(os.Stdout, true)
+				_ = cmd.Root().GenPowerShellCompletionWithDesc(os.Stdout)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3104b9c4` are properly handled with clean fallback behavior.

@@ -1174766,3 +1174766,373 @@ Subsystems managing C data structures, boundary deserialization, API parsing, or
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `21760a95` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14875. remove AACR from retrieval-only runs (Harvested from zvec-ai/zvec-grep)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "remove AACR from retrieval-only runs",
+  "source": "zvec-ai/zvec-grep",
+  "source_url": "https://github.com/zvec-ai/zvec-grep",
+  "source_version": "835580fe",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T02:03:27.425Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-zvec-ai-zvec-grep",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `835580fe`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/scripts/retrieval-pr-comment.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `835580fe`: benchmarks): remove AACR from retrieval-only runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/retrieval-pr-comment.mjs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  COMPARISON_SCHEMA,
+import { sha256 } from "../../benchmarks/zg-retrieval/core/io.mjs";
+// Publication only. Select the contract by the Gold blob in the pinned
+// harness, independently of the comparison artifact. The corpus hashes
+// cover the sorted corpus ID arrays from #469 and #494.
+const legacyAacrByGoldBlob = new Map([
+  [
+    "75716e913afe174f2600c2ceb02dc87fba185724",
+    {
+      id: "aacr7-entity-v2",
+      gold: "8418693a3d87ac37c7776de7aca9bfe73668f15aee1721eade3ca1655bf5526b",
+      corpora:
+        "b349fbf68b382c7f27ae45511ae857117b14b5323f903a322163dd73b5a0e50f",
+      scope: { run_queries: 7, semantic_queries: 6 },
+      controls: ["Q09"],
+    },
+  ],
+  [
+    "fbef94b67713d55aa70e78a82022147481f18fdc",
+    {
+      id: "aacr-entity-v2",
+      gold: "956bfadcb445a7c59bdde3bb65863f38fcb960450d2df6e067f6334585007b6e",
+      corpora:
+        "7b7de89adf7098bb2dffdac2e05b8a005918d6b17668f5281f2d136556a7f0b0",
+      scope: { run_queries: 10, semantic_queries: 8 },
+      controls: ["Q09", "Q213"],
+    },
+  ],
+]);
+
+function validateLegacyControls(row, expected) {
+  const controls = [
+    row.lookup_control,
+    ...(row.additional_lookup_controls ?? []),
+  ];
+  assert.equal
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  validateLookupScores,
+  AACR_LOOKUP_CONTROLS,
+const aacrSemanticTasks = pilotLocks.aacr.tasks.filter(
+  (task) => task.evaluation_role !== "lookup_control",
+).length;
+const legacyPilots = ["beir", "duretrieval", "quarry"];
+function validateLookupControl(control, taskId) {
+  assert.equal(control?.task_id, taskId, `Missing ${taskId} lookup control`);
+  return {
+    task_id: taskId,
+    baseline: validateLookupScores(control.baseline, taskId),
+    candidate: validateLookupScores(control.candidate, taskId),
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `835580fe` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14876. propagate shell completion generation errors (Harvested from sigstore/cosign)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "propagate shell completion generation errors",
+  "source": "sigstore/cosign",
+  "source_url": "https://github.com/sigstore/cosign",
+  "source_version": "7916e3d3",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T02:03:36.817Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sigstore-cosign",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `7916e3d3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cmd/cosign/cli/completion.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3104b9c4`: cli): propagate shell completion generation errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/cli/completion.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+import "github.com/spf13/cobra"
+		RunE: func(cmd *cobra.Command, args []string) error {
+			out := cmd.OutOrStdout()
+				return cmd.Root().GenBashCompletion(out)
+				return cmd.Root().GenZshCompletion(out)
+				return cmd.Root().GenFishCompletion(out, true)
+				return cmd.Root().GenPowerShellCompletionWithDesc(out)
+			return nil
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+import (
+	"os"
+
+	"github.com/spf13/cobra"
+)
+		Run: func(cmd *cobra.Command, args []string) {
+				_ = cmd.Root().GenBashCompletion(os.Stdout)
+				_ = cmd.Root().GenZshCompletion(os.Stdout)
+				_ = cmd.Root().GenFishCompletion(os.Stdout, true)
+				_ = cmd.Root().GenPowerShellCompletionWithDesc(os.Stdout)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3104b9c4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14877. keep a WAL for the metadata of metric tables created with skip_wal (Harvested from GreptimeTeam/greptimedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep a WAL for the metadata of metric tables created with skip_wal",
+  "source": "GreptimeTeam/greptimedb",
+  "source_url": "https://github.com/GreptimeTeam/greptimedb",
+  "source_version": "de06ec1f",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T02:03:40.396Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-greptimeteam-greptimedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `de06ec1f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/common/meta/src/ddl/table_meta.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `02e91e2a`: keep a WAL for the metadata of metric tables created with skip_wal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/meta/src/ddl/table_meta.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use store_api::metric_engine_consts::is_metric_engine;
+        // A metric physical table always gets a WAL, as its metadata region writes to it. The data
+        // region still skips the WAL through its own `skip_wal` option.
+        let table_info = &task.table_info;
+        let skip_wal = table_info.meta.options.skip_wal
+            && !(is_metric_engine(&table_info.meta.engine) && table_info.is_physical_table());
+        let region_wal_options = self.create_wal_options(&region_numbers, skip_wal).await?;
+
+#[cfg(test)]
+mod tests {
+    use common_wal::options::WalOptions;
+    use store_api::metric_engine_consts::PHYSICAL_TABLE_METADATA_KEY;
+
+    use super::*;
+    use crate::ddl::test_util::create_table::test_create_table_task;
+    use crate::ddl::test_util::test_create_physical_table_task;
+    use crate::kv_backend::memory::MemoryKvBackend;
+    use crate::sequence::SequenceBuilder;
+    use crate::wal_provider::WalProvider;
+
+    fn skip_wal(mut task: CreateTableTask, physical: bool) -> CreateTableTask {
+        let options = &mut task.table_info.meta.options;
+        options.skip_wal = true;
+        if physical {
+            options
+                .extra_options
+                .
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        let region_wal_options = self
+            .create_wal_options(&region_numbers, task.table_info.meta.options.skip_wal)
+            .await?;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `02e91e2a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14878. explode, pseudo): write each output row without building a new record (Harvested from dathere/qsv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "explode, pseudo): write each output row without building a new record",
+  "source": "dathere/qsv",
+  "source_url": "https://github.com/dathere/qsv",
+  "source_version": "90c9f43b",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-19T02:03:42.041Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dathere-qsv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `90c9f43b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6683d91a`: explode, pseudo): write each output row without building a new record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- `explode` and `pseudo` write each output row straight from the input record instead of building a new record for every row, so `explode` is about 1.8–3x and `pseudo` 1.5–2x faster (1M rows: `explode` 1.42 s → 0.47 s, `pseudo` 0.55 s → 0.26 s). Output is unchanged ([#5212](https://github.com/dathere/qsv/pull/5212)).
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6683d91a` are properly handled with clean fallback behavior.

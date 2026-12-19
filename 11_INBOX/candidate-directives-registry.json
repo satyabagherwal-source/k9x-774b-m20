@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T01:53:07.103Z",
+  "last_updated": "2026-12-19T02:03:51.606Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166050,6 +166050,72 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-24E5B7-variables-keep-overflowing-variant-colum.md",
       "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-WF4V",
+      "directive_title": "remove AACR from retrieval-only runs",
+      "source_repo": "zvec-ai/zvec-grep",
+      "source_commit": "835580fe",
+      "staged_file": "11_INBOX/candidate-directives/CD-WF4V-remove-aacr-from-retrieval-only-runs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-WMEH",
+      "directive_title": "propagate shell completion generation errors",
+      "source_repo": "sigstore/cosign",
+      "source_commit": "7916e3d3",
+      "staged_file": "11_INBOX/candidate-directives/CD-WMEH-propagate-shell-completion-generation-errors.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-WP65",
+      "directive_title": "keep a WAL for the metadata of metric tables created with skip_wal",
+      "source_repo": "GreptimeTeam/greptimedb",
+      "source_commit": "de06ec1f",
+      "staged_file": "11_INBOX/candidate-directives/CD-WP65-keep-a-wal-for-the-metadata-of-metric-tables-created-with-skip_wal.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-WQHE",
+      "directive_title": "explode, pseudo): write each output row without building a new record",
+      "source_repo": "dathere/qsv",
+      "source_commit": "90c9f43b",
+      "staged_file": "11_INBOX/candidate-directives/CD-WQHE-explode-pseudo-write-each-output-row-without-building-a-new-record.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-WV1U",
+      "directive_title": "benchmarks): remove AACR from retrieval-only runs",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WV1U-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-WWXI",
+      "directive_title": "cli): propagate shell completion generation errors",
+      "source_repo": "sigstore-cosign-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WWXI-cli-propagate-shell-completion-generation-errors.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "I"
     }
   ]
 }

@@ -20193,3 +20193,8 @@
 | `CYCLE-20261219-ZBEW` | `2026-12-19T01:37:44.072Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9125` | Yes (`cc4b2708...`) |
 | `CYCLE-20261219-IJS3` | `2026-12-19T01:52:41.379Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`cc0ca9bc...`) |
 | `CYCLE-20261219-IVUP` | `2026-12-19T01:52:57.025Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14874` | Yes (`832013a3...`) |
+| `CYCLE-20261219-WD50` | `2026-12-19T02:03:25.956Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`f0d21a19...`) |
+| `CYCLE-20261219-WEUJ` | `2026-12-19T02:03:28.171Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14875` | Yes (`12b71351...`) |
+| `CYCLE-20261219-WM3U` | `2026-12-19T02:03:37.578Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14876` | Yes (`9c09389f...`) |
+| `CYCLE-20261219-WOVK` | `2026-12-19T02:03:41.168Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14877` | Yes (`aa2e8068...`) |
+| `CYCLE-20261219-WQ7F` | `2026-12-19T02:03:42.891Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14878` | Yes (`d346e699...`) |

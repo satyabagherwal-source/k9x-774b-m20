@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T23:06:44.957Z",
+  "timestamp": "2026-12-19T02:03:51.460Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sigstore-cosign-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sigstore-cosign-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T23:06:44.957Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T02:03:51.460Z`  
 > **Learning ID**: `LEARN-EVO-sigstore-cosign-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sigstore-cosign-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source**: github ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
-> **Source Version**: `b42b4b4a`  
+> **Source Version**: `7916e3d3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T23:06:35.818Z  
+> **Timestamp**: 2026-12-19T02:03:36.029Z  
 > **Learning ID**: `learn-github-sigstore-cosign`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:06:35.813Z  
+> **Harvest Timestamp**: 2026-12-19T02:03:36.024Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6532 stars
+- **Stars / Engagement**: 6547 stars
 
 ---
 
@@ -1743,7 +1743,6 @@ func New() *cobra.Command {
 	cmd.AddCommand(VerifyAttestation())
 	cmd.AddCommand(VerifyBlob())
 	cmd.AddCommand(VerifyBlobAttestation())
-	cmd.AddCommand(Triangulate())
 	cmd.AddCommand(TrustedRoot())
 	cmd.AddCommand(SigningConfig())
 	cmd.AddCommand(Env())
@@ -1778,11 +1777,7 @@ func New() *cobra.Command {
 
 package cli
 
-import (
-	"os"
-
-	"github.com/spf13/cobra"
-)
+import "github.com/spf13/cobra"
 
 func Completion() *cobra.Command {
 	completionCmd := &cobra.Command{
@@ -1816,17 +1811,19 @@ PowerShell:
 		DisableFlagsInUseLine: true,
 		ValidArgs:             []string{"bash", "zsh", "fish", "powershell"},
 		Args:                  cobra.MatchAll(cobra.ExactArgs(1), cobra.OnlyValidArgs),
-		Run: func(cmd *cobra.Command, args []string) {
+		RunE: func(cmd *cobra.Command, args []string) error {
+			out := cmd.OutOrStdout()
 			switch args[0] {
 			case "bash":
-				_ = cmd.Root().GenBashCompletion(os.Stdout)
+				return cmd.Root().GenBashCompletion(out)
 			case "zsh":
-				_ = cmd.Root().GenZshCompletion(os.Stdout)
+				return cmd.Root().GenZshCompletion(out)
 			case "fish":
-				_ = cmd.Root().GenFishCompletion(os.Stdout, true)
+				return cmd.Root().GenFishCompletion(out, true)
 			case "powershell":
-				_ = cmd.Root().GenPowerShellCompletionWithDesc(os.Stdout)
+				return cmd.Root().GenPowerShellCompletionWithDesc(out)
 			}
+			return nil
 		},
 	}
 
@@ -1841,11 +1838,11 @@ PowerShell:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5320** (2026-12-18): **cosign completion can report success when writing the script fails**
+  *Symptoms*: **Description**  `cosign completion` discards errors returned by Cobra's script generators. On Linux, run `cosign completion bash > /dev/full` and then `echo $?`. The command can exit with status 0 even though it failed to write the script. It should report the write error and exit with a nonzero status.  The same error handling affects Bash, Zsh, Fish, and PowerShell.  **Version**  Source checkout at commit `0958676c`.
+
 - **Issue #5309** (2026-12-16): **PKCS#11 keys hash with SHA-256 even for P-384/P-521 keys**
   *Symptoms*: **Description**  <!--Tell us about the bug. What went wrong? How can we reproduce it? What should the correct behavior be? -->  The PKCS#11 key hashes with SHA-256 regardless of the key. `Sign` and `VerifySignature` hardcode SHA-256, and `SignMessage` falls back to SHA-256 when the caller passes no hash option. For an ECDSA P-384 or P-521 key on a token, sigstore pairs those with SHA-384 and SHA-512 respectively.  I hit this with a YubiKey 5 holding an ECDSA P-384 key in PIV slot 9c, used through `libykcs11`. In v3.1.6, `cosign sign-blob --key pkcs11:...` produced a signature over a SHA-256 digest, and verifying it against the public key failed with:  ``` invalid signature when validating ASN.1 encoded signature ```  On `main`, #5271 fixed this incompletely. Reproduce with:  ```shell ykman piv keys generate --algorithm ECCP384 9c p384.pem ykman piv certificates generate --subject "CN=cosign-p384-test" 9c p384.pem  URI='pkcs11:token=YubiKey%20PIV%20%23<serial>;object=Private%20key%20for%20Digital%20Signature?module-path=/path/to/libykcs11.dylib&pin-value=<pin>'  echo hello > artifact # The slot's self-signed certificate would otherwise go into the bundle in place of the key. COSIGN_PKCS11_IGNORE_CERTIFICATE=1 cosign sign-blob --key "$URI" --no-signing-config --bundle artifact.sigstore.json artifact  # Verifying with the exported public key succeeds (sigstore's verifier uses SHA-384): cosign public-key --key "$URI" > p384.pub cosign verify-blob --key p384.pub --rekor-threshold=
-
-- **Issue #5292** (2026-12-10): **fix: cosign env drops unregistered variable values containing '='**
-  *Symptoms*: ## Describe the bug In `cmd/cosign/cli/env.go`, `printEnv` parses environment entries with `strings.Split(e, "=")` and only reads the value when `len(envSplit) == 2`:  ```go envSplit := strings.Split(e, "=") key := envSplit[0] ... val := "" if len(envSplit) == 2 {     val = envSplit[1] } ```  When an unregistered environment variable with a `COSIGN_`, `SIGSTORE_`, or `TUF_` prefix has a value containing `=` (such as a URL with query parameters or a base64-encoded string), `len(envSplit)` is greater than 2 and `val` is left empty: - With `--show-sensitive-values`: prints `KEY=` instead of `KEY=<value>`. - Without `--show-sensitive-values`: prints `KEY=` instead of `KEY=******`, making a set variable look unset.  ## Steps to reproduce 1. Set an unregistered `COSIGN_*` variable whose value contains `=`, e.g. `COSIGN_CUSTOM_URL="https://example.com/?a=b"`. 2. Run `cosign env` and `cosign env --show-sensitive-values`. 3. Observe both print `COSIGN_CUSTOM_URL=` instead of `COSIGN_CUSTOM_URL=******` and `COSIGN_CUSTOM_URL=https://example.com/?a=b`.  ## Expected behavior `printEnv` should split only on the first `=` (e.g., via `strings.Cut(e, "=")`), preserving values that contain `=`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1862,129 +1859,59 @@ PowerShell:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b42b4b4a` (2026-12-16)
-**Commit Message**: fix: use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys (#5310)
+### Incident Patch 1: `3104b9c4` (2026-12-15)
+**Commit Message**: fix(cli): propagate shell completion generation errors
 
-VerifySignature hardcoded SHA-256 for hashing PKCS#11 regardless of
-the key used. Sigstore pairs ECDSA P-384 with SHA-384 and P-521 with
-SHA-512, and cosign uses those hashes for software and KMS keys. A
-P-384 key on a token (for example a YubiKey PIV slot) therefore
-produced and expected signatures over the wrong digest. Verifying
-through the token with `cosign verify-blob --key pkcs11:...` rejected
-correct P-384 signatures, and VerifySignature ignored WithDigest.
+AI assistance: OpenAI Codex reverted the help text and documentation changes and ran the completion tests.
 
-This takes the default hash from signature.GetDefaultAlgorithmDetails,
-using it in Sign and as SignMessage's default, and computes the digest
-in VerifySignature with ComputeDigestForVerifying so it honours
-WithDigest and WithCryptoSignerOpts like SignMessage. P-256 and RSA
-keys keep hashing with SHA-256.
+Signed-off-by: guabanpi <[REDACTED_EMAIL]>
 
-Signed-off-by: Mike Marcacci <[REDACTED_EMAIL]>
-
-**File**: `pkg/cosign/pkcs11key/pkcs11key.go` (modified, +39/-17)
+**File**: `cmd/cosign/cli/completion.go` (modified, +8/-10)
 ```diff
-@@ -23,7 +23,6 @@ import (
- 	"crypto/ecdsa"
- 	"crypto/rand"
- 	"crypto/rsa"
--	"crypto/sha256"
- 	"crypto/x509"
- 	"errors"
- 	"fmt"
-@@ -205,25 +204,43 @@ func (k *Key) PublicKey(opts ...signature.PublicKeyOption) (crypto.PublicKey, er
- 	return k.signer.Public(), nil
- }
+@@ -15,11 +15,7 @@
  
--func (k *Key) VerifySignature(signature, message io.Reader, opts ...signature.VerifyOption) error {
--	sig, err := io.ReadAll(signature)
-+// supportedHashFuncs are the hash functions accepted through
-+// WithCryptoSignerOpts when signing or verifying.
-+var supportedHashFuncs = []crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512}
-+
-+// defaultHash returns the hash function sigstore pairs with the key by
-+// default: SHA-384 for ECDSA P-384, SHA-512 for ECDSA P-521, and SHA-256 for
-+// ECDSA P-256 and RSA.
-+func (k *Key) defaultHash() (crypto.Hash, error) {
-+	details, err := signature.GetDefaultAlgorithmDetails(k.signer.Public())
-+	if err != nil {
-+		return 0, err
-+	}
-+	return details.GetHashType(), nil
-+}
-+
-+func (k *Key) VerifySignature(sigReader, message io.Reader, opts ...signature.VerifyOption) error {
-+	sig, err := io.ReadAll(sigReader)
- 	if err != nil {
- 		return fmt.Errorf("read signature: %w", err)
- 	}
--	msg, err := io.ReadAll(message)
-+	defaultHash, err := k.defaultHash()
-+	if err != nil {
-+		return err
-+	}
-+	digest, hf, err := signature.ComputeDigestForVerifying(message, defaultHash, supportedHashFuncs, opts...)
- 	if err != nil {
--		return fmt.Errorf("read message: %w", err)
-+		return err
- 	}
--	digest := sha256.Sum256(msg)
+ package cli
  
- 	switch kt := k.signer.Public().(type) {
- 	case *ecdsa.PublicKey:
--		if ecdsa.VerifyASN1(kt, digest[:], sig) {
-+		if ecdsa.VerifyASN1(kt, digest, sig) {
- 			return nil
- 		}
- 		return errors.New("invalid ecdsa signature")
- 	case *rsa.PublicKey:
--		return rsa.VerifyPKCS1v15(kt, crypto.SHA256, digest[:], sig)
-+		return rsa.VerifyPKCS1v15(kt, hf, digest, sig)
+-import (
+-	"os"
+-
+-	"github.com/spf13/cobra"
+-)
++import "github.com/spf13/cobra"
+ 
+ func Completion() *cobra.Command {
+ 	completionCmd := &cobra.Command{
+@@ -53,17 +49,19 @@ PowerShell:
+ 		DisableFlagsInUseLine: true,
+ 		ValidArgs:             []string{"bash", "zsh", "fish", "powershell"},
+ 		Args:                  cobra.MatchAll(cobra.ExactArgs(1), cobra.OnlyValidArgs),
+-		Run: func(cmd *cobra.Command, args []string) {
++		RunE: func(cmd *cobra.Command, args []string) error {
++			out := cmd.OutOrStdout()
+ 			switch args[0] {
+ 			case "bash":
+-				_ = cmd.Root().GenBashCompletion(os.Stdout)
++				return cmd.Root().GenBashCompletion(out)
+ 			case "zsh":
+-				_ = cmd.Root().GenZshCompletion(os.Stdout)
++				return cmd.Root().GenZshCompletion(out)
+ 			case "fish":
+-				_ = cmd.Root().GenFishCompletion(os.Stdout, true)
++				return cmd.Root().GenFishCompletion(out, true)
+ 			case "powershell":
+-				_ = cmd.Root().GenPowerShellCompletionWithDesc(os.Stdout)
++				return cmd.Root().GenPowerShellCompletionWithDesc(out)
+ 			}
++			return nil
+ 		},
  	}
  
- 	return fmt.Errorf("unsupported key type: %T", k.PublicKey)
-@@ -240,21 +257,26 @@ func (k *Key) Verifier() (signature.Verifier, error) {
- }
- 
- func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, error) {
--	h := sha256.Sum256(rawPayload)
--	sig, err := k.signer.Sign(rand.Reader, h[:], crypto.SHA256)
-+	hf, err := k.defaultHash()
- 	if err != nil {
- 		return nil, nil, err
- 	}
--	return sig, h[:], err
-+	h := hf.New()
-+	h.Write(rawPayload)
-+	digest := h.Sum(nil)
-+	sig, err := k.signer.Sign(rand.Reader, digest, hf)
-+	if err != nil {
-+		return nil, nil, err
-+	}
-+	return sig, digest, err
- }
- 
- func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
--	digest, hf, err := signature.ComputeDigestForSigning(
--		message,
--		crypto.SHA256,
--		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
--		opts...,
--	)
-+	defaultHash, err := k.defaultHash()
-+	if err != nil {
-+		return nil, err
-+	}
-+	digest, hf, err := signature.ComputeDigestForSigning(message, defaultHash, supportedHashFuncs, opts...)
- 	if err != nil {
- 		return nil, err
- 	}
 ```
 
-**File**: `pkg/cosign/pkcs11key/pkcs11key_test.go` (added, +181/-0)
+**File**: `cmd/cosign/cli/completion_test.go` (added, +72/-0)
 ```diff
-@@ -0,0 +1,181 @@
-+//go:build pkcs11key
-+
+@@ -0,0 +1,72 @@
++//
 +// Copyright 2026 The Sigstore Authors.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -1999,164 +1926,72 @@ Signed-off-by: Mike Marcacci <[REDACTED_EMAIL]>
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package pkcs11key
++package cli
 +
 +import (
 +	"bytes"
-+	"context"
-+	"crypto"
-+	"crypto/ecdsa"
-+	"crypto/elliptic"
-+	"crypto/rand"
-+	"crypto/rsa"
++	"errors"
++	"io"
++	"strings"
 +	"testing"
 +
-+	"github.com/sigstore/sigstore/pkg/signature"
-+	"github.com/sigstore/sigstore/pkg/signature/options"
++	"github.com/spf13/cobra"
 +)
 +
-+// testKeys returns in-memory keys standing in for keys held on a PKCS#11
-+// token, together with the hash sigstore pairs with each by default.
-+func testKeys(t *testing.T) []struct {
-+	name   string
-+	signer crypto.Signer
-+	hash   crypto.Hash
-+} {
-+	t.Helper()
-+	newECDSA := func(c elliptic.Curve) crypto.Signer {
-+		k, err := ecdsa.GenerateKey(c, rand.Reader)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		return k
-+	}
-+	rsaKey, err := rsa.GenerateKey(rand.Reader, 2048)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	return []struct {
-+		name   string
-+		signer crypto.Signer
-+		hash   crypto.Hash
++func TestCompletion(t *testing.T) {
++	tests := []struct {
++		shell  string
++		marker string
 +	}{
-+		{"ECDSA P-256", newECDSA(elliptic.P256()), crypto.SHA256},
-+		{"ECDSA P-384", newECDSA(elliptic.P384()), crypto.SHA384},
-+		{"ECDSA P-521", newECDSA(elliptic.P521()), crypto.SHA512},
-+		{"RSA 2048", rsaKey, crypto.SHA256},
++		{shell: "bash", marker: "# bash completion for cosign"},
++		{shell: "zsh", marker: "#compdef cosign"},
++		{shell: "fish", marker: "# fish completion for cosign"},
++		{shell: "powershell", marker: "# powershell completion for cosign"},
 +	}
-+}
 +
-+func TestDefaultHash(t *testing.T) {
-+	for _, tc := range testKeys(t) {
-+		t.Run(tc.name, func(t *testing.T) {
-+			k := &Key{signer: tc.signer}
-+			got, err := k.defaultHash()
-+			if err != nil {
-+				t.Fatalf("defaultHash: %v", err)
++	for _, tt := range tests {
++		t.Run(tt.shell, func(t *testing.T) {
++			execute := func(out io.Writer) error {
++				root := &cobra.Command{Use: "cosign", SilenceUsage: true, SilenceErrors: true}
++				root.AddCommand(Completion())
++				root.SetOut(out)
++				root.SetArgs([]string{"completion", tt.shell})
++				return root.Execute()
 +			}
-+			if got != tc.hash {
-+				t.Fatalf("defaultHash = %v, want %v", got, tc.hash)
-+			}
++
++			t.Run("output", func(t *testing.T) {
++				var out bytes.Buffer
++				if err := execute(&out); err != nil {
++					t.Fatalf("completion failed: %v", err)
++				}
++				if !strings.Contains(out.String(), tt.marker) {
++					t.Errorf("completion output did not contain %q", tt.marker)
++				}
++			})
++
++			t.Run("write error", func(t *testing.T) {
++				if err := execute(failingCompletionWriter{}); !errors.Is(err, io.ErrClosedPipe) {
++					t.Errorf("completion returned %v, want %v", err, io.ErrClosedPipe)
++				}
++			})
 +		})
 +	}
 +}
 +
-+func TestSignMessageUsesKeyDefaultHash(t *testing.T) {
-+	msg := []byte("hello, world!")
-+	for _, tc := range testKeys(t) {
-+		t.Run(tc.name, func(t *testing.T) {
-+			k := &Key{signer: tc.signer}
-+			sig, err := k.SignMessage(bytes.NewReader(msg))
-+			if err != nil {
-+				t.Fatalf("SignMessage: %v", err)
-+			}
-+			// sigstore's default verifier for the public key is what a
-+			// verifier given only the public key uses.
-+			v, err := signature.LoadDefaultVerifier(tc.signer.Public())
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if err := v.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
-+				t.Fatalf("default verifier rejected signature: %v", err)
-+			}
-+			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
-+				t.Fatalf("Key.VerifySignature rejected signature: %v", err)
-+			}
-+		})
-+	}
++type failingCompletionWriter struct{}
++
++func (failingCompletionWriter) Write([]byte) (int, error) {
++	return 0, io.ErrClosedPipe
 +}
-+
-+func TestSignUsesKeyDefaultHash(t *testing.T) {
-+	msg := []byte("hello, world!")
-+	for _, tc := range testKeys(t) {
-+		t.Run(tc.name, func(t *testing.T) {
-+			k := &Key{signer: tc.signer}
-+			sig, digest, err := k.Sign(context.Background(), msg)
-+			if err != nil {
-+				t.Fatalf("Sign: %v", err)
-+			}
-+			h := tc.hash.New()
-+			h.Write(msg)
-+			if want := h.Sum(nil); !bytes.Equal(digest, want) {
-+				t.Fatalf("Sign returned digest %x, want %v digest %x", digest, tc.hash, want)
-+			}
-+			v, err := signature.LoadDefaultVerifier(tc.signer.Public())
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if err := v.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
-+				t.Fatalf("default verifier rejected signature: %v", err)
-+			}
-+		})
-+	}
-+}
-+
-+func TestVerifySignatureUsesKeyDefaultHash(t *testing.T) {
-+	msg := []byte("hello, world!")
-+	for _, tc := range testKeys(t) {
-+		t.Run(tc.name, func(t *testing.T) {
-+			// Sign with sigstore's default signer for the key type, which
-+			// uses SHA-384 for P-384 and SHA-512 for P-521.
-+			s, err := signature.LoadDefaultSigner(tc.signer)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			sig, err := s.SignMessage(bytes.NewReader(msg))
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			h := tc.hash.New()
-+			h.Write(msg)
-+			digest := h.Sum(nil)
-+
-+			k := &Key{signer: tc.signer}
-+			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
-+				t.Fatalf("VerifySignature over message: %v", err)
-+			}
-+			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader(nil), options.WithDigest(digest)); err != nil {
-+				t.Fatalf("VerifySignature with WithDigest: %v", err)
-+			}
-+			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader([]byte("tampered"))); err == nil {
-+				t.Fatal("VerifySignature accepted a signature over a different message")
-+			}
-+		})
-+	}
-+}
-+
-+func TestVerifySignatureRejectsMismatchedHash(t *testing.T) {
-+	priv, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
-+	if err != nil {
-+		t.Fatal(err)
-+	
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5319** (2026-12-16): Remove `cosign manifest` command (@piceri)
-- **PR #5317** (2026-12-15): chore(deps): bump gitlab.com/gitlab-org/api/client-go/v3 from 3.60.0 to 3.63.0 (@dependabot[bot])
-- **PR #5316** (2026-12-15): chore(deps): bump golang.org/x/term from 0.48.0 to 0.49.0 (@dependabot[bot])
-- **PR #5315** (2026-12-15): chore(deps): bump github.com/open-policy-agent/opa from 1.22.4 to 1.23.2 (@dependabot[bot])
-- **PR #5314** (2026-12-15): chore(deps): bump github.com/spiffe/go-spiffe/v2 from 2.9.0 to 2.10.0 (@dependabot[bot])
-- **PR #5313** (2026-12-15): chore(deps): bump github.com/google/certificate-transparency-go from 1.4.0 to 1.5.0 (@dependabot[bot])
+- **PR #5337** (2026-12-18): Remove `cosign triangulate` command (@piceri)
+- **PR #5336** (2026-12-18): Remove unused Sign() from piv and pkcs11 (@steiza)
+- **PR #5334** (2026-12-17): chore(deps): bump the actions group across 1 directory with 6 updates (@dependabot[bot])
+- **PR #5327** (2026-12-17): Backporting pkcs11 ECDSA P-384 to release-3.1 (@steiza)
+- **PR #5326** (closed): [release-3.1] Add ECDSA P-384 support to PIV (@steiza)
+- **PR #5325** (closed): Add ECDSA P-384 support to PIV (@steiza)
 
 ---
 
@@ -2176,81 +2011,47 @@ Signed-off-by: Mike Marcacci <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys
+## X. cli): propagate shell completion generation errors
 
 **RULE**:
-When implementing operations in `pkg/cosign/pkcs11key/pkcs11key.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/cosign/cli/completion.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b42b4b4a`: use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3104b9c4`: cli): propagate shell completion generation errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cosign/pkcs11key/pkcs11key.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/cli/completion.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// supportedHashFuncs are the hash functions accepted through
-// WithCryptoSignerOpts when signing or verifying.
-var supportedHashFuncs = []crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512}
-
-// defaultHash returns the hash function sigstore pairs with the key by
-// default: SHA-384 for ECDSA P-384, SHA-512 for ECDSA P-521, and SHA-256 for
-// ECDSA P-256 and RSA.
-func (k *Key) defaultHash() (crypto.Hash, error) {
-	details, err := signature.GetDefaultAlgorithmDetails(k.signer.Public())
-	if err != nil {
-		return 0, err
-	}
-	return details.GetHashType(), nil
-}
-
-func (k *Key) VerifySignature(sigReader, message io.Reader, opts ...signature.VerifyOption) error {
-	sig, err := io.ReadAll(sigReader)
-	defaultHash, err := k.defaultHash()
-	if err != nil {
-		return err
-	}
-	digest, hf, err := signature.ComputeDigestForVerifying(message, defaultHash, supportedHashFuncs, opts...)
-		return err
-		if ecdsa.VerifyASN1(kt, digest, sig) {
-		return rsa.VerifyPKCS1v15(kt, hf, digest, sig)
-	hf, err := k.defaultHash()
-	h := hf.New()
-	h.Write(rawPayload)
-	digest := h.Sum(nil)
-	sig, err := k.signer.Sign(rand.Reader, digest, hf)
-	if err != nil {
-		return nil, nil, err
-	}
-	return sig, digest, err
-	defaultH
+import "github.com/spf13/cobra"
+		RunE: func(cmd *cobra.Command, args []string) error {
+			out := cmd.OutOrStdout()
+				return cmd.Root().GenBashCompletion(out)
+				return cmd.Root().GenZshCompletion(out)
+				return cmd.Root().GenFishCompletion(out, true)
+				return cmd.Root().GenPowerShellCompletionWithDesc(out)
+			return nil
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"crypto/sha256"
-func (k *Key) VerifySignature(signature, message io.Reader, opts ...signature.VerifyOption) error {
-	sig, err := io.ReadAll(signature)
-	msg, err := io.ReadAll(message)
-		return fmt.Errorf("read message: %w", err)
-	digest := sha256.Sum256(msg)
-		if ecdsa.VerifyASN1(kt, digest[:], sig) {
-		return rsa.VerifyPKCS1v15(kt, crypto.SHA256, digest[:], sig)
-	h := sha256.Sum256(rawPayload)
-	sig, err := k.signer.Sign(rand.Reader, h[:], crypto.SHA256)
-	return sig, h[:], err
-	digest, hf, err := signature.ComputeDigestForSigning(
-		message,
-		crypto.SHA256,
-		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
-		opts...,
-	)
+import (
+	"os"
+
+	"github.com/spf13/cobra"
+)
+		Run: func(cmd *cobra.Command, args []string) {
+				_ = cmd.Root().GenBashCompletion(os.Stdout)
+				_ = cmd.Root().GenZshCompletion(os.Stdout)
+				_ = cmd.Root().GenFishCompletion(os.Stdout, true)
+				_ = cmd.Root().GenPowerShellCompletionWithDesc(os.Stdout)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b42b4b4a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3104b9c4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

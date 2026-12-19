@@ -20226,3 +20226,8 @@ Every entry in this ledger must capture:
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `d437e7ed` | Multi-dimensional audit evidence | 2026-12-19T01:37:44.078Z |
 | `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-19T01:52:41.387Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `3843c44d` | Multi-dimensional audit evidence | 2026-12-19T01:52:57.032Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-19T02:03:25.961Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `835580fe` | Multi-dimensional audit evidence | 2026-12-19T02:03:28.176Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `7916e3d3` | Multi-dimensional audit evidence | 2026-12-19T02:03:37.584Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `de06ec1f` | Multi-dimensional audit evidence | 2026-12-19T02:03:41.173Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `90c9f43b` | Multi-dimensional audit evidence | 2026-12-19T02:03:42.895Z |

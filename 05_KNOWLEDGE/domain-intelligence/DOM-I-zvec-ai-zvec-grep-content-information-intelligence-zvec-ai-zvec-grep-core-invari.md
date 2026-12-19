@@ -4,24 +4,24 @@
 {
   "source_repository": "zvec-ai/zvec-grep",
   "source_url": "https://github.com/zvec-ai/zvec-grep",
-  "source_version": "92e9b797",
+  "source_version": "835580fe",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T05:33:48.018Z",
+  "timestamp": "2026-12-19T02:03:28.543Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zvec-ai-zvec-grep",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `92e9b797`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T05:33:48.018Z`  
+> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `835580fe`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T02:03:28.543Z`  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zvec-ai/zvec-grep:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T05:33:46.424Z  
+> **Harvest Timestamp**: 2026-12-19T02:03:26.613Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local-first search across your workspace, built for humans and AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4398 stars
+- **Stars / Engagement**: 4429 stars
 
 ---
 
@@ -1140,563 +1140,1182 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `587240d3` (2026-12-01)
-**Commit Message**: fix(index): stop failing a file for records that name nothing (#465)
+### Incident Patch 1: `835580fe` (2026-12-18)
+**Commit Message**: refactor(benchmarks): remove AACR from retrieval-only runs (#534)
 
-* fix(graph): stop nameless references from failing a file's graph write
+* refactor(benchmarks): remove AACR from retrieval-only runs
 
-`ID or reference name is empty` rejects the whole file rather than the one
-edge, so two spellings that produce a zero-width name cost every entity of
-the file: `--graph` marked bitcoin's `src/bitcoin-cli.cpp` failed, with 0
-entities indexed.
+Run five suites and publish schema 4 comparisons. Keep historical PR comments compatible by checking the Gold blob at the pinned harness commit. Reject unknown suites during comparison and rendering so a partial report cannot appear complete.
 
-Error recovery leaves a zero-width `type_identifier` where an initializer
-spells no type (`const std::optional<std::string>& rpcwallet = {}`), and a
-zero-width `identifier` where a declaration's declarator would be (a class
-head carrying an export macro, e.g. `class LEVELDB_EXPORT Iterator { … }`,
-keeps its body's statements in recovery). Both read as the type or the name
-and queue a reference spelled `""`.
+* fix(ci): use explicit indentation count in retrieval workflow test
 
-Neither spelling names anything, so neither reports one: the construction
-stays unreported and the declarator binds no name.
-
-* test(engine): pin the empty-reference-name fixtures for R1
-
-The four R1 constructions from INDEX_FAILURES_DIAGNOSIS.md get an
-end-to-end fixture: each one indexes a single-file workspace with graph
-collection enabled and asserts the file does not fail. The text-only
-contro
-
-**File**: `rust/crates/zg-engine/src/api/index.rs` (modified, +3/-0)
+**File**: `.github/scripts/retrieval-pr-comment.mjs` (modified, +172/-105)
 ```diff
-@@ -776,6 +776,8 @@ pub mod result {
-         pub entities_created: usize,
-         pub duration_micros: u64,
-         pub timings: Vec<TimingEntry>,
-+        /// Bounded samples of paths whose content holds no indexable text,
-+        /// covering both scan-time rejects and preparation-time decode failures.
-         pub skipped: Vec<SkippedFile>,
-         /// Full skip counts, independent of the bounded diagnostic samples.
-         #[serde(default)]
-@@ -796,6 +798,7 @@ pub mod result {
-         Empty,
-         TooLarge,
-         Unsupported,
-+        /// The bytes hold binary content rather than text.
-         Binary,
-     }
+@@ -4,9 +4,9 @@ import { readFileSync } from "node:fs";
+ import { lstat, readFile } from "node:fs/promises";
+ import { join } from "node:path";
+ import {
++  COMPARISON_SCHEMA,
+   QA_DIAGNOSTICS,
+   markdownVersionComparison,
+-  validateLookupScores,
+ } from "../../benchmarks/zg-retrieval/expansion/compare.mjs";
+ import { QUALITY_METRICS } from "../../benchmarks/zg-retrieval/reports/ci.mjs";
+ import {
+@@ -16,11 +16,11 @@ import {
+   validatePdfIdentity,
+ } from "../../benchmarks/zg-retrieval/reports/pdf.mjs";
+ import { QA_SCORING } from "../../benchmarks/zg-retrieval/core/suite.mjs";
++import { sha256 } from "../../benchmarks/zg-retrieval/core/io.mjs";
+ import { validateIndexCounts } from "../../benchmarks/zg-retrieval/core/index-counts.mjs";
+ import { validateIndexSettings } from "../../benchmarks/zg-retrieval/core/index-settings.mjs";
+ import { pilotCorpusIds } from "../../benchmarks/zg-retrieval/expansion/datasets.mjs";
+ import {
+-  AACR_LOOKUP_CONTROLS,
+   PILOT_FILE_RECALL_METRICS,
+   PILOT_NAMES,
+   PILOT_QA_SCORING,
+@@ -36,9 +36,6 @@ const pilotLocks = Object.fromEntries(
+     trustedJson(`../../benchmarks/zg-retrieval/expansion/data/${lockFile}`),
+   ]),
+ );
+-const aacrSemanticTasks = pilotLocks.aacr.tasks.filter(
+-  (task) => task.evaluation_role !== "lookup_control",
+-).length;
+ const expectedCorpusIds = {
+   pdf: [PDF_CORPUS_ID],
+   sweqa: trustedJson("../../benchmarks/zg-retrieval/data/source.lock.json")
+@@ -60,7 +57,6 @@ const sameRepo = (left, right) =>
+   typeof right === "string" &&
+   left.toLowerCase() === right.toLowerCase();
+ const positiveInteger = (value) => Number.isSafeInteger(value) && value > 0;
+-const legacyPilots = ["beir", "duretrieval", "quarry"];
  
-```
-
-**File**: `rust/crates/zg-engine/src/domain/entity.rs` (modified, +3/-1)
-```diff
-@@ -213,7 +213,9 @@ fn validate_fragment_range(content: &Content, range: Range) -> EngineResult<()>
-     }
+ function validateRequest(request, run, repository) {
+   assert.equal(request.schema_version, 1, "Unsupported PR context schema");
+@@ -169,35 +165,132 @@ function validateDiagnostic(
+   return { eligible_tasks: eligible, [level]: scores };
  }
  
--fn content_has_value(content: &Content) -> bool {
-+/// Whether content names something a search can return: text with no
-+/// non-whitespace character and images with no bytes are not indexable.
-+pub(crate) fn content_has_value(content: &Content) -> bool {
-     match content {
-         Content::Text(text) | Content::Code(text) => !text.trim().is_empty(),
-         Content::Image(image) => !image.data().is_empty(),
-```
-
-**File**: `rust/crates/zg-engine/src/domain/mod.rs` (modified, +1/-0)
-```diff
-@@ -20,6 +20,7 @@ pub(crate) use entity::Entity;
- pub(crate) use entity::EntityFragment;
- pub(crate) use entity::EntityId;
- pub(crate) use entity::FragmentId;
-+pub(crate) use entity::content_has_value;
- 
- // Glob rules.
- pub use glob::GlobRule;
-```
-
-**File**: `rust/crates/zg-engine/src/domain/source/file.rs` (modified, +25/-5)
-```diff
-@@ -65,9 +65,12 @@ impl FileRecord {
-         snapshot: &FileSnapshot,
-         index_status: &FileIndexStatus,
-     ) -> EngineResult<()> {
--        if index_status.is_indexed() && snapshot.content_hash.is_none() {
-+        // A skip answers for the bytes it inspected just as a published file
-+        // does: without a hash every later scan would see a different file.
-+        let answers_for_bytes = index_status.is_indexed() || index_status.is_skipped();
-+        if answers_for_bytes && snapshot.content_hash.is_none() {
-             return Err(EngineError::invalid_argument(format!(
--                "indexed files must have a content hash: {}",
-+                "indexed and skipped files must have a content hash: {}",
-                 relative_path.display()
-             )));
-         }
-@@ -108,6 +111,10 @@ pub(crate) enum FileIndexStatus {
-         indexed_epoch_ms: u64,
-         entity_count: u64,
-     },
-+    /// The path was read and its bytes carry no indexable text. Keeping the
-+    /// snapshot makes the decision answer for later status scans and diffs,
-+    /// which otherwise count the path as new on every run.
-+    Skipped,
-     Deleting,
-     Failed {
-         error: String,
-@@ -119,26 +126,39 @@ impl FileIndexStatus {
-         self.indexed_epoch_ms().is_some()
-     }
- 
-+    pub(crate) const fn is_skipped(&self) -> bool {
-+        matches!(self, Self::Skipped)
-+    }
+-function validateLookupControl(control, taskId) {
+-  assert.equal(control?.task_id, taskId, `Missing ${taskId} lookup control`);
+-  return {
+-    task_id: taskId,
+-    baseline: validateLookupScores(control.baseline, taskId),
+-    candidate: validateLookupScores(control.candidate, taskId),
++// Publication only. Select the contract by the Gold blob in the pinned
++// harness, independently of the comparison artifact. The corpus hashes
++// cover the sorted corpus ID arrays from #469 and #494.
++const legacyAacrByGoldBlob = new Map([
++  [
++    "75716e913afe174f2600c2ceb02dc87fba185724",
++    {
++      id: "aacr7-entity-v2",
++      gold: "8418693a3d87ac37c7776de7aca9bfe73668f15aee1721eade3ca1655bf5526b",
++      corpora:
++        "b349fbf68b382c7f27ae45511ae857117b14b5323f903a322163dd73b5a0e50f",
++      scope: { run_queries: 7, semantic_queries: 6 },
++      controls: ["Q09"],
++    },
++  ],
++  [
++    "fbef94b67713d55aa70e78a82022147481f18fdc",
++    {
++      id: "aacr-entity-v2",
++      gold: "956bfadcb445a7c59bdde3bb65863f38fcb960450d2df6e067f6334585007b6e",
++      corpora:
++        "7b7de89adf7098bb2dffdac2e05b8a005918d6b17668f5281f2d136556a7f0b0",
++      scope: { run_queries: 10, semantic_queries: 8 },
++      controls: ["Q09", "Q213"],
++    },
++  ],
++]);
 +
-+    /// Whether a pass still owes this path work, as opposed to a file that is
-+    /// published or one that was read and left out for good.
-+    pub(crate) const fn needs_indexing(&self) -> bool {
-+        matches!(
-+            self,
-+            Self::NotIndexed | Self::Deleting | Self::Failed { .. }
-+        )
-+    }
-+
-     pub(crate) const fn indexed_epoch_ms(&self) -> Option<u64> {
-         match self {
-             Self::Indexed {
-                 indexed_epoch_ms, ..
-             } => Some(*indexed_epoch_ms),
--            Self::NotIndexed | Self::Deleting | Self::Failed { .. } => None,
-+            Self::NotIndexed | Self::Skipped | Self::Deleting | Self::Failed { .. } => None,
-         }
-     }
- 
-     pub(crate) const fn entity_count(&self) -> u64 {
-         match self {
-             Self::Indexed { entity_count, .. } => *entity_count,
--            Self::NotIndexed | Self::Deleting | Self::Failed { .. } => 0,
-+            Self::NotIndexed | Self::Skipped | Self::Deleting | Self::Failed { .. } => 0,
-         }
-     }
- 
-     pub(crate) fn error(&self) -> Option<&str> {
-         match self {
-             Self::Failed { error } => Some(error),
--            Self::NotIndexed | Self::Indexed { .. } | Self::Deleting => None,
-+            Self::NotIndexed | Self::Indexed { .. } | Self::Skipped | Self::Deleting => None,
-         }
-     }
- }
-```
-
-**File**: `rust/crates/zg-engine/src/extraction/code.rs` (modified, +198/-0)
-```diff
-@@ -31,6 +31,16 @@ use super::{
- const DEFAULT_CODE_CHUNK_CHARS: usize = 3_600;
- const DEFAULT_CODE_CHUNK_OVERLAP_CHARS: usize = 540;
- const COMPONENT_CODE_FORMATS: [FileFormat; 2] = [FileFormat::Vue, FileFormat::Svelte];
-+/// Deepest nesting the walk and the graph scans follow before a file answers as
-+/// plain text.
-+///
-+/// Every pass below recurses once per level of the syntax tree, so the bound is
-+/// set for the smallest stack the pass runs on — a daemon's blocking worker
-+/// (2 MiB) rather than the CLI's main thread (8 MiB) — with room to spare.
-+/// Sources written by hand nest an order of magnitude less; the depth shows up
-+/// in generated code, where the alternative is an abort that takes the whole
-+/// index down instead of one file's graph.
-+const MAX_TREE_DEPTH: usize = 256;
- 
- pub(super) fn extract_for_indexing(
-     source: &TextSource,
-@@ -107,6 +117,14 @@ fn extract_code(
-     let Some(tree) = parser.parse(&source.text, None) else {
-         return Ok(fallback_output(source, max_chars, overlap_chars));
-     };
-+    // The scan and the walk that follow recurse once per level of this tree,
-+    // and a generated file can nest deeper than the stack the pass runs on. The
-+    // depth is read without recursion, before either pass starts, so a tree
-+    // neither of them can bound answers as plain text in both graph settings:
-+    // the file stays searchable and no abort ends the whole index.
-+    if tree_depth(&tree) > MAX_TREE_DEPTH {
-+        return Ok(fallback_output(source, max_chars, overlap_chars));
-+    }
-     let bytes = source.text.as_bytes();
-     let mut entities = Vec::new();
-     // The walk buffers containment edges and name references; the post-walk
-@@ -159,6 +177,33 @@ fn extract_code(
-     ))
- }
- 
-+/// Deepest nesting one parsed tree holds, read with a cursor rather than a
-+/// recursive descent: the measurement decides whether the recursive passes
-+/// below can run, so it must hold for any depth the parser produced.
-+fn tree_depth(tree: &tree_sitter::Tree) -> usize {
-+    let mut cursor = tree.walk();
-+    let mut depth = 0;
-+    let mut deepest = 0;
-+    loop {
-+        if cursor.goto_first_child() {
-+            depth += 1;
-+            deepest = deepest.max(depth);
-+            continue;
-+        }
-+        // A leaf: take the next sibling, or climb until one exists. Reaching
-+        // the root without one ends the traversal.
-+        loop {
-+            if cursor.goto_next_sibling() {
-+                break;
-+            }
-+            if !cursor.goto_parent() {
-+                return deepest;
-+            }
-+            depth -= 1;
-+        }
-+    }
++function validateLegacyControls(row, expected) {
++  const controls = [
++    row.lookup_control,
++    ...(row.additional_lookup_controls ?? []),
++  ];
++  assert.equal(controls.length, expected.length, "Wrong lookup control count");
++  const scores = (value) => {
++    const { file_recall_at_10, entity_recall_at_10 } = value ?? {};
++    const valid = (n) => Number.isFinite(n) && n >= 0 && n <= 1;
++    assert.ok(valid(file_recall_at_10), "Invalid control File Recall@10");
++    assert.ok(
++      entity_recall_at_10 === null || valid(entity_recall_at_10),
++      "Invalid control Entity Recall@10",
++    );
++    return { file_recall_at_10, entity_recall_at_10 };
+   };
++  return expected.map((task_id, index) => {
++    const control = controls[index];
++    assert.equal(control?.task_id, task_id, "Wrong lookup control");
++    return {
++      task_id,
++      baseline: scores(control.baseline),
++      candidate: scores(control.candidate),
++    };
++  });
 +}
 +
- /// Turns the walked entities into what retrieval indexes and the resolver
- /// stores: their fragments in walk order, the gaps between them, and the
- /// partitioned graph. Both consume the same walk, which is why the entity set
-@@ -2195,6 +2240,82 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn empty_brace_initializer_queues_no_nameless_construction() {
-+        // `const Wallet& wallet = {}` spells no type at its initializer, yet
-+        // error recovery keeps a zero-width `type_identifier` there. Reading
-+        // that empty text as a type name queues a reference spelled `""`, and
-+        // the graph write then rejects the file as a whole with
-+        // "ID or reference name is empty".
-+        use crate::domain::GraphEdgeKind;
-+
-+        let source = test_source(
-+            FileFormat::Cpp,
-+            "empty_initializer.cpp",
-+            concat!(
-+                "struct Wallet {\n",
-+                "    int id;\n",
-+                "};\n",
-+                "int run(const Wallet& wallet = {}, int limit = 0) { return limit; }\n",
-+            ),
-+        );
-+        let graph = extract_for_indexing(&source, ChunkOptions::default())
-+            .expect("extraction")
-+            .graph
-+            .expect("code sources carry a graph");
-+        let nameless: Vec<&str> = graph
-+            .pending
-+            .iter()
-+            .filter(|reference| reference.ref_kind == GraphEdgeKind::Calls)
-+            .map(|reference| reference.ref_name.as_str())
-+            .filter(|name| name.trim().is_empty())
-+            .collect();
-+        assert!(
-+            nameless.is_empty(),
-+            "an empty brace initializer must queue no nameless call reference"
-+        );
-+    }
-+
-+    #[test]
-+    fn recovery_declarator_binds_no_nameless_name() {
-+        // An export macro between `class` and the class name leaves the body's
-+        // statements in error recovery, and a call through a function pointer
-+        // inside a nested type then leaves a zero-width declarator behind. A
-+        // `declares` reference spelled `""` fails the whole file's graph write
-+        // with "ID or reference name is empty".
-+        use crate::domain::GraphEdgeKind;
-+
-+        let source = test_source(
-+            FileFormat::Cpp,
-+            "recovered_declarator.cpp",
-+            concat!(
-+   
++function legacyPilotNotes(result) {
++  if (!result.aacr_scope) return "";
++  const { run_queries, semantic_queries } = result.aacr_scope;
++  const lines = [
++    `${run_queries} queries run per mode. The semantic means cover ${semantic_queries} queries. Exact-lookup scores are reported separately.`,
++    "",
++    "#### Exact-lookup controls",
++    "",
++    "| Query | Mode | Baseline File Recall@10 | Candidate File Recall@10 | Baseline Entity Recall@10 | Candidate Entity Recall@10 |",
++    "| --- | --- | ---: | ---: | ---: | ---: |",
++  ];
++  const percent = (n) => (n === null ? "N/A" : `${(n * 100).toFixed(2)}%`);
++  for (const row of result.rows.filter((row) => row.suite === "aacr"))
++    for (const { task_id, baseline, candidate } of row.controls) {
++      const cells = [
++        baseline.file_recall_a
 ```
 
-**File**: `rust/crates/zg-engine/src/extraction/graph.rs` (modified, +22/-0)
+**File**: `.github/scripts/retrieval-pr-comment.test.mjs` (modified, +262/-207)
 ```diff
-@@ -806,6 +806,13 @@ impl WalkContext {
-         line: usize,
-         column: usize,
-     ) {
-+        // A specifier that spells nothing (`require("")`) names no target, and
-+        // a reference spelled `""` fails the whole file's graph write with
-+        // "ID or reference name is empty". Every import form funnels through
-+        // this wrapper, so the guard sits here rather than at each caller.
-+        if module_path.trim().is_empty() {
-+            return;
-+        }
-         self.add_name_edge(NameEdge {
-             ref_kind: GraphEdgeKind::Imports,
-             owner_index: FILE_SCOPE_INDEX,
-@@ -943,6 +950,21 @@ mod tests {
-         assert_eq!(context.name_edges().len(), 5);
-     }
+@@ -17,7 +17,6 @@ import { summarizeIndexCounts } from "../../benchmarks/zg-retrieval/core/index-c
+ import { summarizeIndexSettings } from "../../benchmarks/zg-retrieval/core/index-settings.mjs";
+ import { pilotCorpusIds } from "../../benchmarks/zg-retrieval/expansion/datasets.mjs";
+ import {
+-  AACR_LOOKUP_CONTROLS,
+   PILOT_FILE_RECALL_METRICS,
+   PILOT_QA_SCORING,
+   PILOT_SUITES,
+@@ -45,15 +44,13 @@ const currentWorkflow = await readFile(
+   new URL("../workflows/retrieval-only.yml", import.meta.url),
+   "utf8",
+ );
+-// Historical five-suite harness remains publishable after the current workflow
+-// adds PDF. The publisher determines required suites from this pinned YAML.
++// The pinned workflow determines whether the comparison must include PDF.
+ const workflow = `jobs:
+   sweqa: {}
+   beir: {}
+   duretrieval: {}
+-  quarry: {}
+-  aacr:
+-    name: AACR / search traces
++  quarry:
++    name: Quarry / preimage
+   results:
+     needs: [
+       authorize,
+@@ -63,7 +60,6 @@ const workflow = `jobs:
+       beir,
+       duretrieval,
+       quarry,
+-      aacr,
+     ]
+ `;
+ const models = {
+@@ -72,10 +68,6 @@ const models = {
+     Object.entries(PILOT_SUITES).map(([name, config]) => [name, config.model]),
+   ),
+ };
+-const aacrScope = {
+-  run_queries: PILOT_SUITES.aacr.taskCount,
+-  semantic_queries: PILOT_SUITES.aacr.taskCount - AACR_LOOKUP_CONTROLS.length,
+-};
+ const readTrustedJson = async (path) =>
+   JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
+ const corpusIds = {
+@@ -105,18 +97,18 @@ const countsFor = (suite, entities = 1000, fragments = 2000) =>
+     })),
+   );
  
-+    #[test]
-+    fn an_empty_import_specifier_records_no_reference() {
-+        // `require("")` spells no module, and a reference spelled `""` fails
-+        // the whole file's graph write with "ID or reference name is empty".
-+        // Every import form funnels through the wrapper, so it drops the
-+        // reference instead of naming nothing.
-+        let mut context = WalkContext::new();
-+        context.add_import_edge("", Some("require(\"\")"), 1, 0);
-+        context.add_import_edge("   ", Some("require(\"   \")"), 2, 0);
-+        assert!(context.name_edges().is_empty());
-+        // A specifier that names a module still records its reference.
-+        context.add_import_edge("./utils.js", Some("require('./utils.js')"), 3, 0);
-+        assert_eq!(context.name_edges().len(), 1);
-+    }
-+
-     #[test]
-     fn buffers_call_import_and_inheritance_references() {
-         let mut context = WalkContext::new();
-```
-
-**File**: `rust/crates/zg-engine/src/extraction/graph/collector.rs` (modified, +20/-5)
-```diff
-@@ -438,15 +438,21 @@ fn visit_for_calls(
- /// The plain type a brace construction builds and where it is written:
- /// `X{}` names `X` at that spelling. A template or qualified spelling names a
- /// type the bare-name resolution cannot place, so it stays unreported.
-+///
-+/// An initializer that spells no type, `const Wallet& wallet = {}`, leaves a
-+/// zero-width `type_identifier` behind in error recovery. Its text names
-+/// nothing, and a reference spelled `""` fails the whole file's graph write,
-+/// so the spelling must read non-empty.
- fn constructed_type_name(node: Node<'_>, source: &[u8]) -> Option<(String, tree_sitter::Point)> {
-     let spelled = node.child_by_field_name("type")?;
-     if spelled.kind() != "type_identifier" {
-         return None;
-     }
--    Some((
--        node_text(spelled, source).to_owned(),
--        spelled.start_position(),
--    ))
-+    let name = node_text(spelled, source);
-+    if name.trim().is_empty() {
-+        return None;
-+    }
-+    Some((name.to_owned(), spelled.start_position()))
+-function addPilotQa(payload, name, eligibleTasks = 1) {
++function addPilotQa(payload, name) {
+   const { suite, goldVersion } = PILOT_SUITES[name];
+   payload.pilot_qa_gold[name] = {
+     id: `${suite}-entity-v${goldVersion}`,
+     sha256: "a".repeat(64),
+   };
+   const diagnostic = {
+-    eligible_tasks: eligibleTasks,
++    eligible_tasks: 1,
+     entity: {
+       ...Object.fromEntries(QA_ENTITY_METRICS.map(([, key]) => [key, 0.25])),
+       metric_task_counts: Object.fromEntries(
+-        QA_ENTITY_METRICS.map(([, key]) => [key, eligibleTasks]),
++        QA_ENTITY_METRICS.map(([, key]) => [key, 1]),
+       ),
+     },
+   };
+@@ -160,27 +152,11 @@ const report = {
+     })),
+   ),
+ };
+-addPilotQa(report, "aacr", aacrScope.semantic_queries);
++for (const name of Object.keys(PILOT_SUITES)) addPilotQa(report, name);
+ 
+-function addAacrLookupControls(value) {
+-  const rows = value.rows.filter((row) => row.suite === "aacr");
+-  for (const row of rows) {
+-    const [lookup_control, ...additional_lookup_controls] =
+-      AACR_LOOKUP_CONTROLS.map((task_id) => ({
+-        task_id,
+-        baseline: { file_recall_at_10: 1, entity_recall_at_10: 1 },
+-        candidate: { file_recall_at_10: 1, entity_recall_at_10: 1 },
+-      }));
+-    Object.assign(row, { lookup_control, additional_lookup_controls });
+-  }
+-  return rows;
+-}
+-
+-function sixSuiteReport(profile = "small") {
++function fiveSuiteReport(profile = "small") {
+   const value = structuredClone(report);
+-  value.schema_version = 3;
+-  value.aacr_scope = { ...aacrScope };
+-  addAacrLookupControls(value);
++  value.schema_version = 4;
+   value.pdf_identity = pdfComparisonIdentity(pdfReport(undefined, 1, profile));
+   for (const mode of ["hybrid", "fts", "vector"])
+     value.rows.push({
+@@ -197,8 +173,221 @@ function sixSuiteReport(profile = "small") {
+   return value;
  }
  
- /// Where a call node stands relative to building a value: a `new X()` site, a
-@@ -2303,7 +2309,16 @@ fn peel_declarator_name(node: Node<'_>, source: &[u8]) -> Option<String> {
-             // A `typedef` spells its new name with the type grammar's own
-             // identifier (`typedef Iter<Element> iterator`).
-             "identifier" | "field_identifier" | "type_identifier" => {
--                return Some(node_text(current, source).to_owned());
-+                let name = node_text(current, source);
-+                // A declaration the parser recovered (`class MACRO Name { … }`
-+                // keeps its body's statements in recovery) can leave a
-+                // zero-width identifier where the declarator would be: it
-+                // binds no name, and a reference spelled `""` fails the whole
-+                // file's graph write.
-+                if name.trim().is_empty() {
-+                    return None;
-+                }
-+                return Some(name.to_owned());
-             }
-             "pointer_declarator"
-             | "reference_declarator"
++const goldBlobs = {
++  7: "75716e913afe174f2600c2ceb02dc87fba185724",
++  10: "fbef94b67713d55aa70e78a82022147481f18fdc",
++};
++
++function legacyReport({ pdf = true, queries = 10 } = {}) {
++  const value = pdf ? fiveSuiteReport() : structuredClone(report);
++  value.schema_version = pdf ? 3 : 2;
++  value.aacr_scope = {
++    run_queries: queries,
++    semantic_queries: queries === 7 ? 6 : 8,
++  };
++  value.pilot_qa_gold.aacr =
++    queries === 7
++      ? {
++          id: "aacr7-entity-v2",
++          sha256:
++            "8418693a3d87ac37c7776de7aca9bfe73668f15aee1721eade3ca1655bf5526b",
++        }
++      : {
++          id: "aacr-entity-v2",
++          sha256:
++            "956bfadcb445a7c59bdde3bb65863f38fcb960450d2df6e067f6334585007b6e",
++        };
++  const control = (task_id) => ({
++    task_id,
++    baseline: { file_recall_at_10: 1, entity_recall_at_10: 1 },
++    candidate: { file_recall_at_10: 0.5, entity_recall_at_10: null },
++  });
++  for (const row of report.rows.filter((row) => row.suite === "quarry"))
++    value.rows.push({
++      ...structuredClone(row),
++      suite: "aacr",
++      lookup_control: control("Q09"),
++      ...(queries === 10
++        ? { additional_lookup_controls: [control("Q213")] }
++        : {}),
++    });
++  return value;
++}
++
++function legacyWorkflow(pdf) {
++  return (pdf ? currentWorkflow : workflow)
++    .replace(
++      /^ {2}results:/m,
++      "  aacr:\n    name: Historical searches\n  results:",
++    )
++    .replace(/^( +)quarry,$/m, "$1quarry,\n$1aacr,");
++}
++
++for (const [pdf, 
 ```
 
-**File**: `rust/crates/zg-engine/src/extraction/mod.rs` (modified, +1/-1)
+**File**: `.github/workflows/retrieval-only.yml` (modified, +0/-80)
 ```diff
-@@ -14,7 +14,7 @@ mod spi;
- mod text;
+@@ -467,77 +467,6 @@ jobs:
+           if-no-files-found: warn
+           retention-days: 14
  
- pub(crate) use preparation::{
--    ExtractionOperation, ExtractionPort, ExtractionRequest, ExtractionService,
-+    ExtractionError, ExtractionOperation, ExtractionPort, ExtractionRequest, ExtractionService,
- };
+-  aacr:
+-    name: AACR / search traces
+-    env:
+-      RETRIEVAL_EMBEDDING: ${{ inputs.embedding }}
+-    needs: [authorize, package-candidate]
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 360
+-    steps:
+-      - uses: actions/checkout@v6
+-        with:
+-          ref: ${{ needs.authorize.outputs.harness-commit }}
+-          persist-credentials: false
+-      - uses: ./.github/actions/retrieval-authorize
+-        id: access
+-      - uses: actions/download-artifact@v8
+-        with:
+-          name: package-${{ inputs.artifact_prefix || 'retrieval' }}-candidate
+-          path: ${{ runner.temp }}/package
+-      - name: Verify the candidate package identity
+-        run: |
+-          node benchmarks/shared/rust-package-cache.mjs verify \
+-            --directory "$RUNNER_TEMP/package" \
+-            --commit "${{ needs.package-candidate.outputs.candidate-commit }}"
+-      - name: Cache the code model
+-        if: inputs.embedding == 'local'
+-        uses: actions/cache@v5
+-        with:
+-          path: ${{ runner.temp }}/aacr-model-cache
+-          key: retrieval-aacr-potion-code-16m-v2-v1-${{ runner.os }}-${{ runner.arch }}
+-      - name: Run AACR retrieval suite
+-        env:
+-          ZVEC_GREP_API_KEY: ${{ secrets.QWEN_EMBEDDING_API_KEY }}
+-          ZVEC_GREP_ENDPOINT: ${{ vars.QWEN_EMBEDDING_ENDPOINT }}
+-        run: |
+-          node benchmarks/zg-retrieval/expansion/run.mjs \
+-            --suite aacr \
+-            --package "$RUNNER_TEMP/package/candidate.tgz" \
+-            --output "$RUNNER_TEMP/aacr" \
+-            --model-cache "$RUNNER_TEMP/aacr-model-cache" \
+-            --candidate-commit "${{ needs.package-candidate.outputs.candidate-commit }}" \
+-            ${{ inputs.gold_stages && '--gold-stages' || '' }}
+-      - name: Publish AACR results for this job
+-        if: ${{ always() && steps.access.outcome == 'success' }}
+-        run: |
+-          if [ -f "$RUNNER_TEMP/aacr/report.md" ]; then
+-            cat "$RUNNER_TEMP/aacr/report.md" >> "$GITHUB_STEP_SUMMARY"
+-          else
+-            echo '## AACR: no report produced' >> "$GITHUB_STEP_SUMMARY"
+-          fi
+-      - name: Preserve AACR report
+-        if: ${{ always() && steps.access.outcome == 'success' }}
+-        uses: actions/upload-artifact@v7
+-        with:
+-          name: ${{ inputs.artifact_prefix || 'retrieval' }}-aacr-report
+-          path: |
+-            ${{ runner.temp }}/aacr/report.json
+-            ${{ runner.temp }}/aacr/report.md
+-            ${{ runner.temp }}/aacr/gold-stages.json
+-          if-no-files-found: warn
+-          retention-days: 14
+-      - name: Preserve AACR public evidence
+-        if: ${{ always() && steps.access.outcome == 'success' }}
+-        uses: actions/upload-artifact@v7
+-        with:
+-          name: ${{ inputs.artifact_prefix || 'retrieval' }}-aacr-evidence
+-          path: |
+-            ${{ runner.temp }}/aacr/evidence/
+-            !${{ runner.temp }}/aacr/evidence/**/runtime-home/**
+-          if-no-files-found: warn
+-          retention-days: 14
+-
+   pdf:
+     name: PDF / HR (${{ inputs.pdf_profile }})
+     env:
+@@ -652,7 +581,6 @@ jobs:
+         beir,
+         duretrieval,
+         quarry,
+-        aacr,
+         pdf,
+       ]
+     runs-on: ubuntu-24.04
+@@ -695,13 +623,6 @@ jobs:
+         with:
+           name: ${{ inputs.artifact_prefix || 'retrieval' }}-quarry-report
+           path: ${{ runner.temp }}/results-input/quarry
+-      - name: Download AACR report
+-        if: ${{ always() && steps.access.outcome == 'success' }}
+-        continue-on-error: true
+-        uses: actions/download-artifact@v8
+-        with:
+-          name: ${{ inputs.artifact_prefix || 'retrieval' }}-aacr-report
+-          path: ${{ runner.temp }}/results-input/aacr
+       - name: Download PDF report
+         if: ${{ always() && steps.access.outcome == 'success' }}
+         continue-on-error: true
+@@ -722,7 +643,6 @@ jobs:
+             --beir "$RUNNER_TEMP/results-input/beir/report.json" \
+             --duretrieval "$RUNNER_TEMP/results-input/duretrieval/report.json" \
+             --quarry "$RUNNER_TEMP/results-input/quarry/report.json" \
+-            --aacr "$RUNNER_TEMP/results-input/aacr/report.json" \
+             --pdf "$RUNNER_TEMP/results-input/pdf/report.json" \
+             --output "$RUNNER_TEMP/retrieval-results"
+       - name: Publish the unified results page
+```
+
+**File**: `benchmarks/README.md` (modified, +3/-3)
+```diff
+@@ -12,7 +12,7 @@ resource use. Setup, frozen inputs and scoring details live with each suite.
  
- pub(crate) use code::code_outline;
+ | Benchmark           | Scope                                                                                                                       | Local instructions                                                                                                    |
+ | ------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+-| Retrieval-only      | SWE-QA20, BEIR, DuRetrieval, Quarry, AACR traces (10 queries, 8 semantic and 2 exact-lookup controls) and ViDoRe v3 HR (318 English queries); hybrid, fts and vector | [SWE-QA20 runner](zg-retrieval/README.md#run-swe-qa20-locally), [expansion runners](zg-retrieval/expansion/README.md), [complete PDF HR](zg-retrieval/pdf/hr/README.md) |
++| Retrieval-only      | SWE-QA20, BEIR, DuRetrieval, Quarry and ViDoRe v3 HR (318 English queries); hybrid, fts and vector | [SWE-QA20 runner](zg-retrieval/README.md#run-swe-qa20-locally), [expansion runners](zg-retrieval/expansion/README.md), [complete PDF HR](zg-retrieval/pdf/hr/README.md) |
+ | SWE-QA e2e          | 20 software-engineering questions; baseline vs zvec-grep agent profiles                                                     | [Setup and smoke runs](swe-qa-bench/README.md#local-setup)                                                            |
+ | BrowseComp-Plus e2e | 100 questions over a fixed document corpus                                                                                  | [Setup and execution](browse-comp-plus/README.md)                                                                     |
+ 
+@@ -50,12 +50,12 @@ Recall@10/100, MRR@10, nDCG@10 and full-run reciprocal rank. `retrieval-base-*`
+ the completed automatic run through a separate `workflow_run` job. It creates
+ one English result comment per PR and updates it on later runs and reruns,
+ including for fork contributions. It links both commits and the source run,
+-shows all eighteen suite/mode rows with base / head / delta, separates diagnostic
++shows all fifteen suite/mode rows with base / head / delta, separates diagnostic
+ scores from formal scores, and marks missing or invalid results as incomplete. Cancelled runs and results for outdated base/head
+ commits are skipped. Manual comparison dispatches do not post this automatic
+ comment; `@zg-bench` retains its own per-request comment.
+ 
+-A PR that adds or renames a suite shows **Failed / incomplete** in the automatic
++A PR that adds, removes or renames a suite shows **Failed / incomplete** in the automatic
+ comment until it merges: the publisher validates the metric table with
+ default-branch code. The run and its `retrieval-comparison` artifact are
+ unaffected; `@zg-bench` posts the comparison as a separate comment.
+```
+
+**File**: `benchmarks/README_CN.md` (modified, +3/-3)
+```diff
+@@ -10,7 +10,7 @@ Retrieval-only 衡量不同产品版本的检索质量；e2e 衡量 Agent 接入
+ 
+ | Benchmark           | 范围                                                                                                             | 本地运行说明                                                                                                        |
+ | ------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+-| Retrieval-only      | SWE-QA20、BEIR、DuRetrieval、Quarry、AACR traces（10 题，8 题语义诊断和 2 题精确查找对照）及 ViDoRe v3 HR（318 道英文问题）；hybrid、fts、vector 三种模式 | [SWE-QA20 runner](zg-retrieval/README.md#run-swe-qa20-locally)、[扩展套件 runner](zg-retrieval/expansion/README.md)、[完整 PDF HR](zg-retrieval/pdf/hr/README.md) |
++| Retrieval-only      | SWE-QA20、BEIR、DuRetrieval、Quarry 及 ViDoRe v3 HR（318 道英文问题）；hybrid、fts、vector 三种模式 | [SWE-QA20 runner](zg-retrieval/README.md#run-swe-qa20-locally)、[扩展套件 runner](zg-retrieval/expansion/README.md)、[完整 PDF HR](zg-retrieval/pdf/hr/README.md) |
+ | SWE-QA e2e          | 20 道软件工程问答；baseline 与 zvec-grep 两组 Agent                                                              | [配置与小规模运行](swe-qa-bench/README_CN.md#本地配置)                                                              |
+ | BrowseComp-Plus e2e | 固定文档库上的 100 道问答                                                                                        | [配置与运行](browse-comp-plus/README_CN.md)                                                                         |
+ 
+@@ -32,9 +32,9 @@ Retrieval-only 衡量不同产品版本的检索质量；e2e 衡量 Agent 接入
+ 
+ PR 自动评测无需维护者角色和模型密钥；同一个 PR 的新提交会取消上一次自动评测。版本对比展示 **base / head / delta**，并链接到两个固定 commit。Code/text 保留 File/Entity 指标；PDF 展示 File MRR@10，以及 Page Recall@10/100、MRR@10、nDCG@10 和完整返回结果的倒数排名。`retrieval-base-*`、`retrieval-head-*` 保留各版本证据。
+ 
+-[Retrieval PR comment](../.github/workflows/retrieval-pr-comment.yml) 通过独立的 `workflow_run` 任务发布已完成的自动评测：每个 PR 创建一条英文结果评论，后续运行和重跑更新同一条，支持 fork PR。评论包含两个 commit、原运行链接，以及 18 行套件/模式的 base / head / delta；诊断分与正式分分别展示；缺失或无效结果明确显示 incomplete。已取消的运行、base/head 已过期的结果会跳过。手动 comparison 不发布这条自动评论；`@zg-bench` 继续使用各次请求自己的评论。
++[Retrieval PR comment](../.github/workflows/retrieval-pr-comment.yml) 通过独立的 `workflow_run` 任务发布已完成的自动评测：每个 PR 创建一条英文结果评论，后续运行和重跑更新同一条，支持 fork PR。评论包含两个 commit、原运行链接，以及 15 行套件/模式的 base / head / delta；诊断分与正式分分别展示；缺失或无效结果明确显示 incomplete。已取消的运行、base/head 已过期的结果会跳过。手动 comparison 不发布这条自动评论；`@zg-bench` 继续使用各次请求自己的评论。
+ 
+-新增或改名 suite 的 PR 在合入前，自动评论会显示 **Failed / incomplete**：发布器用默认分支代码校验指标表。评测运行和 `retrieval-comparison` artifact 不受影响；`@zg-bench` 会以单独评论发布对比。
++新增、移除或改名 suite 的 PR 在合入前，自动评论会显示 **Failed / incomplete**：发布器用默认分支代码校验指标表。评测运行和 `retrieval-comparison` artifact 不受影响；`@zg-bench` 会以单独评论发布对比。
+ 
+ 评论触发和调用模型的手动评测要求仓库角色明确为 `admin` 或 `maintain`；执行任务会重新检查原触发者和重跑者当前的权限。评论命令不会开启 e2e。引用或代码块中的命令、编辑旧评论、普通 Issue 和代码行 review 评论不会启动任务。运行中 PR 发生变化时，两个固定 SHA 保持不变；需要新建命令评论才能测试当前版本。
+ 
+```
+
+**File**: `benchmarks/zg-retrieval/README.md` (modified, +14/-15)
+```diff
+@@ -1,6 +1,6 @@
+ # ZG Retrieval-only benchmark
+ 
+-Compare FTS, Vector and Hybrid search on six frozen suites. Each request uses the original question. The five code/text suites use the Rust public MCP search interface; the PDF suite uses public direct CLI detail output. There is no answering agent, query rewriting or LLM judge.
++Compare FTS, Vector and Hybrid search on five frozen suites. Each request uses the original question. The four code/text suites use the Rust public MCP search interface; the PDF suite uses public direct CLI detail output. There is no answering agent, query rewriting or LLM judge.
+ 
+ The [ViDoRe v3 HR suite](pdf/hr/README.md) searches all 14 complete PDFs and
+ 1,110 pages in both profiles: PRs use the fixed stratified **small** selection
+@@ -25,13 +25,15 @@ retrieval; compare candidate versions only under the same page protocol.
+ | [Manual single-version run](../../.github/workflows/retrieval-only.yml) | **Retrieval-only → Run workflow**. The workflow ref selects the harness; `candidate_ref` selects the Rust candidate and defaults to `main`. `pdf_profile` defaults to `small`; choose `full` for all 318 queries. Enable `gold_stages` for traces. |
+ | [Manual paired comparison](../../.github/workflows/retrieval-pr.yml) | **Retrieval-only PR → Run workflow**. Supply full `baseline_sha` / `candidate_sha` and `baseline_repository` / `candidate_repository` (`owner/name`). Select one `pdf_profile` for both candidates, default `small`. This does not post a PR comment. |
+ 
+-The five code/text suites build their indexes with `--fts-lang zh` (Jieba with lowercase). For older candidates whose index help predates language presets, the harness uses their built-in Jieba default. The PDF suite preserves the candidate's default FTS language settings. Index evidence records the arguments and observed settings.
++The four code/text suites build their indexes with `--fts-lang zh` (Jieba with lowercase). For older candidates whose index help predates language presets, the harness uses their built-in Jieba default. The PDF suite preserves the candidate's default FTS language settings. Index evidence records the arguments and observed settings.
+ 
+ All runs include all three modes. Paired runs use the same harness and configured local models, build separate fresh indexes, and request stage capture on both versions. Code/text traces expose internal stages when supported; PDF traces show native-to-page projection, with internal stages unavailable. Paired runs do not run answering-agent E2E tests or receive remote model credentials.
+ 
+ Manual and comment runs require maintain/admin access for both the original actor and the re-run actor. See [benchmark setup](../README.md) for repository configuration. The [PR result publisher](../../.github/workflows/retrieval-pr-comment.yml) must be merged into the default branch before it can update comments; it ignores cancelled or outdated runs.
+ 
+-The profile-aware publisher and its trusted report modules must also reach the default branch before PR comments can display the new PDF protocol. An older publisher rejects unsupported identities as incomplete; the branch's six-suite comparison and downloadable reports still run independently. Automatic PR publication accepts only the frozen `small` profile.
++New PR runs use the frozen `small` PDF profile and the five-suite comparison format (schema 4). Until the updated publisher reaches the default branch, the automatic comment may show **Failed / incomplete**. The downloadable comparison remains available.
++
++For in-flight runs and reruns, the updated publisher checks the suite jobs and dependencies in the original workflow. It can display earlier comparisons (schemas 1–3), including the separate lookup scores from the frozen seven- and ten-query code-review suites. Outdated PR commits are still skipped. Use the original harness commit for offline replay.
+ 
+ ## Read the results
+ 
+@@ -43,9 +45,9 @@ The PR comment shows code/text File/Entity tables, PDF File/Page tables and a **
+ | --- | --- |
+ | `retrieval-trace.html` | Interactive trace for paired runs; select suite, question, baseline/candidate and repetition. PDF shows the observed native-to-page projection. |
+ | `retrieval-comparison` | Paired `summary.md` and `summary.json`; exact scores and deltas remain in JSON. |
+-| `retrieval-results` | Single-version combined summary across all six suites. |
+-| `retrieval-{zg,beir,duretrieval,quarry,aacr}-report` | Suite scores and per-question results. SWE-QA20 also retains `report.json`, `report.md` and `scores.jsonl`. |
+-| `retrieval-{zg,beir,duretrieval,quarry,aacr}-evidence` | Public requests/responses, corpus/model inventories and index status. |
++| `retrieval-results` | Single-version combined summary across all five suites. |
++| `retrieval-{zg,beir,duretrieval,quarry}-report` | Suite scores and per-question results. SWE-QA20 also retains `report.json`, `report.md` and `scores.jsonl`. |
++| `retrieval-{zg,beir,duretrieval,quarry
+```
+
+**File**: `benchmarks/zg-retrieval/expansion/AACR.md` (removed, +0/-121)
+```diff
+@@ -1,121 +0,0 @@
+-# AACR code-review searches
+-
+-`aacr` is a retrieval-only diagnostic suite of 10 code-review queries from seven
+-public PR snapshots. The runner sends these queries directly to the
+-search tool and scores File and Entity retrieval against reviewed source evidence.
+-
+-| ID | PR | Query |
+-| --- | --- | --- |
+-| Q02 | [Union #3414](https://github.com/unionlabs/union/pull/3414) | finality_update finalized_header execution timestamp |
+-| Q03 | [Filament #15217](https://github.com/filamentphp/filament/pull/15217) | TextColumn time method formatting |
+-| Q04 | Union #3414 | block_timestamp microseconds Aptos |
+-| Q05 | Union #3414 | EthereumConsensusState timestamp field |
+-| Q07 | [Timescale #8138](https://github.com/timescale/timescaledb/pull/8138) | compressed table schema creation column order |
+-| Q09 | Union #3414 | ExecutionPayload timestamp |
+-| E01 | [Elasticsearch #124403](https://github.com/elastic/elasticsearch/pull/124403) | ListenableFuture addListener implementation already completed |
+-| Q100 | [GoFr #1681](https://github.com/gofr-dev/gofr/pull/1681) | GetOrDefault config implementation |
+-| Q42 | [Spring AI Alibaba #869](https://github.com/alibaba/spring-ai-alibaba/pull/869) | setPropertiesFromEnv constructor tool calling properties |
+-| Q213 | [mpv #15828](https://github.com/mpv-player/mpv/pull/15828) | mp_load_builtin_scripts implementation |
+-
+-`data/aacr.json` pins queries, commits, Git trees and index selection. The
+-source-review record documents the recorded tool inputs for Q07, E01, Q100,
+-Q42 and Q213. Q42 and Q213 use the query field verbatim and take their PR
+-snapshots from the [AACR source-pack manifest](https://huggingface.co/datasets/osolmaz/aacr-bench-harbor/blob/74ac80e9341637e888588722540fe67ad7f080ea/source-packs/manifest.json).
+-The source lock and Gold digests identify each dataset revision. Use the
+-matching harness commit to review historical artifacts. Keep queries from the
+-same PR in the same development/test partition.
+-
+-## Gold and scope
+-
+-Eight semantic queries feed the quality means. Q09 and Q213 are reported
+-individually as exact-lookup controls, each with one File and one Entity target.
+-Operational counts include every query.
+-The PR comparison lists File Recall@10 and Entity Recall@10 for each control,
+-version and retrieval mode. In the comparison JSON, `aacr_scope` records the
+-query counts. Each AACR mode row stores Q09 in `lookup_control` and Q213 in
+-`additional_lookup_controls`.
+-
+-Gold uses the [shared authoring and matching rules](../../docs/benchmark-gold-authoring-and-matching.md):
+-source byte ranges, full containment and any complete accepted evidence set.
+-Scores average five calls per query before averaging queries. Native ranks and
+-duplicates remain unchanged. A File hit does not establish complete evidence.
+-Stage diagnostics include every Entity target. Use task IDs to inspect semantic
+-coverage.
+-
+-`gold/aacr-review.json` records independent source-review scope and limitations.
+-Labels were reviewed by AI (exact model unknown), not a human; the sealed
+-process does not guarantee perfect blindness or exhaustive answers. Q02 covers
+-the local timestamp read/type chain, Q04 the Hubble conversion and import plus
+-the `block_timestamp` reads in both Movement modules, and Q05 one Rust type/field
+-declaration. External time-unit specifications and conditional ABI/protobuf
+-representations are not mandatory answers. Q07 covers new physical compressed
+-chunks. E01 covers type identity, entry/fast path, terminal dispatch, and
+-success/failure callback delivery. Each two-span evidence group requires both
+-spans. Concurrent-completion retries, wrappers, docs and tests are supplementary.
+-Q100 covers the production `(*EnvLoader).GetOrDefault` implementation and its
+-handling of environment values. The probe switch's call site was already known
+-when the reviewer issued the query.
+-Q42 covers `CommonToolCallProperties.setPropertiesFromEnv` and every direct
+-constructor call in the pinned Java source. Each constructor illustrates one
+-use of the shared method. Recall measures coverage across the ten reviewed
+-files and source targets. Q213 covers the complete `mp_load_builtin_scripts`
+-definition in `player/scripting.c`. The declaration and call site provide
+-context outside the Gold.
+-
+-The Q42 saved-run diagnostic measures Top 10 coverage of service-specific
+-constructors that pass API key or secret environment variable names. The two
+-groups are listed in `gold/aacr-review.json`. A group hits when any member
+-appears in the final Top 10. File and Entity hits are counted separately over
+-five calls per mode. The shared method, AliTranslate's constructor with generic
+-names, and Bing Search's token constructor remain in the ten-target Gold.
+-
+-The contributor retains the review archives identified by filename and SHA-256
+-in that summary. They contain the original findings and adjudications.
+-Public pinned sources suffice to reproduce r
+```
+
+**File**: `benchmarks/zg-retrieval/expansion/README.md` (modified, +11/-23)
+```diff
+@@ -38,10 +38,6 @@ runner and combined report free of repeated suite-specific constants.
+   queries, qrels and target IDs. This is a ten-query pilot on the C-MTEB corpus
+   subset, not a score on DuReader's original full 8.09-million-passage corpus.
+ 
+-- **AACR search traces** use 10 queries from seven pinned PR snapshots, with
+-  eight semantic diagnostics and two separately reported exact-lookup controls. See
+-  [inputs, source-review scope and reproduction](AACR.md).
+-
+ Each suite uses its own specified embedding model. The MCP requests use the
+ same fixed mode order (hybrid, fts, vector), explicit `preview: "full"`,
+ `limit: 10`, no agent, and five calls per query; all five results supply quality and stability, while the fifth
+@@ -58,7 +54,7 @@ overall nDCG, while these pilots use a query average. Absolute scores across
+ suites do not share a corpus or relevance definition.
+ 
+ Indexed Entity and Fragment totals sum the independently built corpus indexes:
+-six for BEIR, one for DuRetrieval, twenty for Quarry and seven for AACR. Shared content across
++six for BEIR, one for DuRetrieval and twenty for Quarry. Shared content across
+ separate indexes is counted in each index; modes and repeated calls do not
+ multiply counts. The JSON retains each index's counts. Missing counts remain
+ N/A, including Fragment counts from older candidates that did not expose them.
+@@ -74,21 +70,21 @@ Full preview displays each retrieved Entity's complete content; short preview
+ displays excerpts. Preserve earlier default-short artifacts and use their
+ matching scorer for review.
+ 
+-The five code/text suites use the same public response parser. It tolerates one empty
++The four code/text suites use the same public response parser. It tolerates one empty
+ trailing source line immediately after a result's public range, matching the
+ Rust MCP presentation of files ending in a newline. Nonempty or further
+ out-of-range source lines are still rejected.
+ 
+-After one shared Rust package build, SWE-QA20, BEIR, DuRetrieval, Quarry and AACR
++After one shared Rust package build, SWE-QA20, BEIR, DuRetrieval and Quarry
+ run alongside the [complete ViDoRe v3 HR PDF suite](../pdf/hr/README.md)
+-in six parallel suite jobs. BEIR, DuRetrieval and PDF use
+-`local/bekko-256-int8`; the three code suites use
++in five parallel suite jobs. BEIR, DuRetrieval and PDF use
++`local/bekko-256-int8`; the two code suites use
+ `local/potion-code-16m-v2`. These configured models are the default `local`
+-workflow choice. The optional `remote` choice overrides all six suites with
++workflow choice. The optional `remote` choice overrides all five suites with
+ `qwen/qwen3.7-text-embedding` without changing the pinned dataset files. Each
+ job publishes its own aggregate metrics and
+ per-question results, including failed questions. The final `Retrieval results`
+-job publishes one page with all six suite sections, even if a suite fails.
++job publishes one page with all five suite sections, even if a suite fails.
+ 
+ BEIR and DuRetrieval's Parquet readers are pinned in separate requirements
+ files and installed only in their CI jobs. A local run needs the corresponding
+@@ -98,9 +94,9 @@ original query/qrel records are checked in.
+ 
+ ## Gold and scoring
+ 
+-All four pilots support the opt-in [Gold stage diagnostic](../README.md#gold-coverage-by-retrieval-stage).
++All three pilots support the opt-in [Gold stage diagnostic](../README.md#gold-coverage-by-retrieval-stage).
+ Add `--gold-stages` to the local `expansion/run.mjs` command with `--suite beir`,
+-`--suite duretrieval`, `--suite quarry`, or `--suite aacr`.
++`--suite duretrieval`, or `--suite quarry`.
+ The shared runner receives captures through MCP response metadata and matches
+ them against each suite's verified File and Entity targets. New suites reuse
+ this path after preparing their corpus and Gold; ZG has no suite-specific
+@@ -111,11 +107,6 @@ capture or scoring rules.
+ | BEIR | Original positive document qrels | Original SciFact evidence sentences where available, LLM-annotated evidence spans for NFCorpus and FiQA, and the paired ArguAna argument body |
+ | DuRetrieval | Original positive passage qrels | LLM-annotated answer spans within the published passages |
+ | Quarry | Unique paths of original positive units | Original function ranges on the pinned preimage, with indentation and separators outside the function excluded |
+-| AACR | Reviewed semantic File targets. Q09 and Q213 are reported separately. | Reviewed semantic Entity targets. Q09 has one two-span target; Q213 has one function target. |
+-
+-AACR is scored with the same File and Entity rules as the other suites. Its
+-eight semantic queries feed the aggregate means. The exact-lookup controls
+-Q09 and Q213 are reported separately.
+ 
+ ZG's [Gold manifests](gold/) are assembled, annotated, and checked with LLM
+ assistance against the pinned data above. Entity scores are diagnostic, not
+@@ -128,11 +119,8 @@ rules; manifest hashes and Git commits identify each
 ```
 
 ---
 
-### Incident Patch 2: `bc9779ec` (2026-12-01)
-**Commit Message**: docs: add README review guidance and trim Rust documentation history (#464)
+### Incident Patch 2: `54b3882d` (2026-12-18)
+**Commit Message**: feat(indexing): include normalized relative path in code fragment index inputs (#522)
 
-* docs: request human approval for README changes
+* feat(indexing): include normalized relative path in code fragment index inputs
 
-* docs: move the README review requirement to root AGENTS.md
+* fix(indexing): reserve path budget in code fallbacks and add dual-path tests
 
-* docs: trim implementation history from Rust READMEs
-
-* docs: clarify README scope and execution mode consistency
-
-* docs: require justification for differences between execution modes
-
-**File**: `AGENTS.md` (added, +9/-0)
+**File**: `rust/crates/zg-engine/src/extraction/embedding_input.rs` (modified, +149/-10)
 ```diff
-@@ -0,0 +1,9 @@
-+# README guidance
+@@ -1,17 +1,29 @@
+ //! Builds embedding inputs and reserves chunk space for the metadata prefix.
+ 
++use std::path::Path;
 +
-+Write READMEs for both humans and agents. Include only what readers need to understand or use the project. Omit details that are already clear from the surrounding text or examples.
+ use crate::{
+     domain::{CodeMetadata, Content, EntityMetadata, MarkdownMetadata},
+     utils::{collapse_whitespace, take_utf16, utf16_len},
+ };
+ 
++#[cfg(test)]
+ pub(crate) fn vector_content_for_fragment(
+     content: &Content,
+     metadata: Option<&EntityMetadata>,
+     max_chars: Option<usize>,
++) -> Vec<Content> {
++    vector_content_for_fragment_with_path(content, metadata, None, max_chars)
++}
 +
-+If you change any README, show the human reviewer the README diff and call out any documented behavior, command, or prerequisite you removed or changed. Ask them to read the diff and explicitly confirm before merge that they read and approve the README changes.
++pub(crate) fn vector_content_for_fragment_with_path(
++    content: &Content,
++    metadata: Option<&EntityMetadata>,
++    code_path: Option<&Path>,
++    max_chars: Option<usize>,
+ ) -> Vec<Content> {
+     let mut contents = vec![content.clone()];
+-    let metadata = vector_metadata_text(metadata, metadata_budget(max_chars));
++    let metadata = vector_metadata_text(metadata, code_path, metadata_budget(max_chars));
+     if !metadata.is_empty() {
+         if let Some(Content::Text(text) | Content::Code(text)) = contents.first_mut() {
+             *text = format!("{metadata}\n{text}");
+@@ -27,7 +39,17 @@ pub(super) fn chunk_options_for_metadata(
+     chunk_overlap_chars: usize,
+     metadata: Option<&EntityMetadata>,
+ ) -> (usize, usize) {
+-    let metadata_text = vector_metadata_text(metadata, metadata_budget(Some(max_chunk_chars)));
++    chunk_options_for_metadata_with_path(max_chunk_chars, chunk_overlap_chars, metadata, None)
++}
 +
-+# Direct and server modes
++pub(super) fn chunk_options_for_metadata_with_path(
++    max_chunk_chars: usize,
++    chunk_overlap_chars: usize,
++    metadata: Option<&EntityMetadata>,
++    code_path: Option<&Path>,
++) -> (usize, usize) {
++    let metadata_text =
++        vector_metadata_text(metadata, code_path, metadata_budget(Some(max_chunk_chars)));
+     let separator_chars = usize::from(!metadata_text.is_empty());
+     let content_max = max_chunk_chars
+         .saturating_sub(utf16_len(&metadata_text) + separator_chars)
+@@ -47,26 +69,36 @@ fn fit_text_to_chars(value: &str, max_chars: usize) -> String {
+     format!("{prefix}...")
+ }
+ 
+-fn vector_metadata_text(metadata: Option<&EntityMetadata>, max_chars: Option<usize>) -> String {
+-    let Some(metadata) = metadata else {
+-        return String::new();
+-    };
++pub(crate) fn normalized_code_path(path: &Path) -> Option<String> {
++    let text = path.to_string_lossy().replace('\\', "/");
++    let trimmed = text.trim();
++    (!trimmed.is_empty()).then(|| trimmed.to_owned())
++}
+ 
++fn vector_metadata_text(
++    metadata: Option<&EntityMetadata>,
++    code_path: Option<&Path>,
++    max_chars: Option<usize>,
++) -> String {
++    let file_line = code_path
++        .and_then(normalized_code_path)
++        .map(|value| format!("file: {value}"));
+     let lines = match metadata {
+-        EntityMetadata::Code(CodeMetadata {
++        Some(EntityMetadata::Code(CodeMetadata {
+             symbol_type,
+             symbol_name,
+             scope,
+             signature,
+             documentation,
+             ..
+-        }) => vec![
++        })) => vec![
+             match (symbol_type, symbol_name) {
+                 (Some(kind), Some(name)) => Some(format!("symbol: {} {name}", kind.as_str())),
+                 (Some(kind), None) => Some(format!("symbol: {}", kind.as_str())),
+                 (None, Some(name)) => Some(format!("symbol: {name}")),
+                 (None, None) => None,
+             },
++            file_line,
+             scope.as_ref().map(|value| format!("scope: {value}")),
+             signature
+                 .as_ref()
+@@ -75,21 +107,128 @@ fn vector_metadata_text(metadata: Option<&EntityMetadata>, max_chars: Option<usi
+                 .as_ref()
+                 .map(|value| format!("doc: {}", collapse_whitespace(value))),
+         ],
+-        EntityMetadata::Markdown(MarkdownMetadata {
++        Some(EntityMetadata::Markdown(MarkdownMetadata {
+             heading,
+             level,
+             scope,
+-        }) => vec![
++        })) => vec![
+             heading.as_ref().map(|value| format!("heading: {value}")),
+             level.map(|value| format!("heading_level: {value}")),
+             scope.as_ref().map(|value| format!("scope: {value}")),
+         ],
++        None => vec![file_line],
+     };
+ 
+     let text = lines.into_iter().flatten().collect::<Vec<_>>().join("\n");
++    if text.is_empty() {
++        return text;
++    }
+     max_chars.map_or(text.clone(), |limit| fit_text_to_chars(&text, limit))
+ }
+ 
+ fn metadata_budget(max_chars: Option<usize>) -> Option<usize> {
+     max_chars.map(|value| value / 4)
+ }
 +
-+Keep direct and server modes consistent. Allow their behavior to differ only when there is a sound reason, and explain why the difference is necessary.
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::domain::SymbolType;
++
++    #[test]
++    fn code_path_adds_normalized_file_header_without_affecting_text() {
++        let code_meta = EntityMetadata::Code(CodeMetadata {
++            symbol_type: Some(SymbolType::Function),
++            symbol_name: Some("verify".into()),
++            scope: None,
++            signature: None,
++            documenta
 ```
 
-**File**: `rust/crates/zg-engine/src/extraction/README.md` (modified, +12/-34)
+**File**: `rust/crates/zg-engine/src/extraction/extractors/code/mod.rs` (modified, +31/-8)
 ```diff
-@@ -24,28 +24,16 @@ headings in the middle of a line are supported.
- Markdown owns ATX/Setext recognition and code-fence handling. Its `TextSourceMap`
- converts section offsets to source `TextRange` values, retains the existing line
- and byte-column conventions, and shares its line index with heading recognition.
--The adapter retains `MarkdownMetadata` and uses the existing metadata budget and
--`text_fragments` implementation. Long sections
--remain complete entities with multiple retrieval fragments. The persisted
--metadata shape and extraction routing do not change in this refactor.
--
--A future LaTeX adapter can recognize sectioning commands and feed the same
--splitter without converting the source to Markdown. DOCX or PDF adapters can
--supply extracted text and headings from their document structure. Such offsets
--refer to that extracted text, **not** to bytes in the original binary file.
--Those adapters must supply original-document location mapping when constructing
--entities. They can opt into the shared source-map module or retain their own
--mapping implementation; persisting page, paragraph, or slide locations requires
--a separate domain change.
--The splitter deliberately returns text offsets rather than claiming a source
--`Range`. It does not infer headings, perform OCR, or impose sectioning on sheets
--and slides that need different semantic entities.
-+Long sections remain complete entities with multiple retrieval fragments.
+@@ -29,8 +29,8 @@ use self::graph::{
+ };
+ use super::plain_text::extract_plain_text_entities;
+ use crate::extraction::{
+-    ChunkOptions, ExtractedEntity, ExtractionOutput, TextSource, chunk_options_for_metadata,
+-    chunking::text_fragments,
++    ChunkOptions, ExtractedEntity, ExtractionOutput, TextSource,
++    chunk_options_for_metadata_with_path, chunking::text_fragments,
+ };
+ 
+ const DEFAULT_CODE_CHUNK_CHARS: usize = 3_600;
+@@ -88,7 +88,7 @@ fn extract_code(
+         let fragments = extract_script_blocks(source, max_chars, overlap_chars)?;
+         return if fragments.is_empty() {
+             Ok(ExtractionOutput {
+-                fragments: extract_plain_text_entities(source.text, max_chars, overlap_chars),
++                fragments: extract_plain_code_entities(source, max_chars, overlap_chars),
+                 graph: None,
+             })
+         } else {
+@@ -258,7 +258,7 @@ fn assemble_output(
+             .then(|| partition_walk(graph_context, entity_heads))
+             .filter(|graph| !graph.directives.is_empty());
+         return ExtractionOutput {
+-            fragments: extract_plain_text_entities(source.text, max_chars, overlap_chars),
++            fragments: extract_plain_code_entities(source, max_chars, overlap_chars),
+             graph: partitioned,
+         };
+     }
+@@ -309,6 +309,24 @@ fn resolve_options(options: ChunkOptions) -> Result<(usize, usize), EngineError>
+     Ok((max_chars, overlap_chars))
+ }
+ 
++/// Reserves space for the `file:` prefix before slicing metadata-free code text.
++fn plain_code_chunk_options(
++    source: &TextSource,
++    max_chars: usize,
++    overlap_chars: usize,
++) -> (usize, usize) {
++    chunk_options_for_metadata_with_path(max_chars, overlap_chars, None, Some(source.relative_path))
++}
 +
-+For converted documents, section offsets refer to the extracted UTF-8 text.
-+The adapter maps those offsets to original document locations when constructing
-+entities and defines how to store and return those locations in search results.
++fn extract_plain_code_entities(
++    source: &TextSource,
++    max_chars: usize,
++    overlap_chars: usize,
++) -> Vec<ExtractedEntity> {
++    let (content_max, content_overlap) = plain_code_chunk_options(source, max_chars, overlap_chars);
++    extract_plain_text_entities(source.text, content_max, content_overlap)
++}
++
+ /// What a file no adapter parses still yields: its text, chunked, and no
+ /// graph. Nothing was walked, so there are no edges to partition.
+ fn fallback_output(
+@@ -317,7 +335,7 @@ fn fallback_output(
+     overlap_chars: usize,
+ ) -> ExtractionOutput {
+     ExtractionOutput {
+-        fragments: extract_plain_text_entities(source.text, max_chars, overlap_chars),
++        fragments: extract_plain_code_entities(source, max_chars, overlap_chars),
+         graph: None,
+     }
+ }
+@@ -1029,8 +1047,12 @@ fn append_entity(
+     output: &mut Vec<ExtractedEntity>,
+ ) {
+     let metadata = code_entity_metadata(entity);
+-    let (content_max, content_overlap) =
+-        chunk_options_for_metadata(max_chars, overlap_chars, Some(&metadata));
++    let (content_max, content_overlap) = chunk_options_for_metadata_with_path(
++        max_chars,
++        overlap_chars,
++        Some(&metadata),
++        Some(source.relative_path),
++    );
+     let range = TextRange::from_coordinates(
+         entity.node.start_byte(),
+         entity.end_node.end_byte(),
+@@ -1140,6 +1162,7 @@ fn append_code_gaps(
+         return;
+     }
  
- New formats should share the engine extraction path across server and direct
- execution, and update structural-enrichment eligibility when appropriate.
- Supporting converted documents in indexed search also requires an explicit
--decision about direct lexical search over their extracted text. This refactor
--adds no new file-format support and needs no index migration.
-+decision about direct lexical search over their extracted text.
- 
- ## Optional source mapping
- 
-@@ -79,30 +67,20 @@ provide their own `SourceMap` implementation.
- An entity selection can be mapped again using entity-relative fragment offsets.
- Selecting a fragment through its entity must produce the same text, original
- document interval, and source parts as selecting it directly from the full map.
--The segment implementation is available for future converted-format adapters;
--ordinary Markdown uses only `TextSourceMap` and pays no per-segment cost.
- 
- ### Compatibility with PDF extraction
- 
--The PDF work in PR #386 can keep its existing sequence: assemble transient
--Markdown and `PdfSourceMap`, call `markdown::extract`, then use the returned
--`Range::Text` coordinates to slice its own map into `Range::Pdf`. Markdown's
--entry point and text-range output remain unchanged, including the unstructured
--fallback. There is no mandatory source-map field on `TextSource` or entities.
--
--The generic module does not replace `PdfSourceMap`, its whitespace-only coverage
--rule, page/block validation, serialization, or search behavior. Both PRs remain
--independent. An optional later adapter could implement the trait by delegating
--to PDF's existing `slice`; sharing its internals or migrating stored mappings
--would be separate changes with PDF-specific regression coverage. New converted
--formats must separately define how locations are persisted and returned by
--server/direct search; this extraction-only interface does not supply that path.
-+The PDF adapter builds transient Markdown and a `PdfSourceMap`. Only whitespace
-+separators may lack a source location. The adapter runs
-+`markdown::extract` and uses each entity's text range to slice the map and
-+resolve its PDF pages and blocks. See [PDF extraction](pdf/README.md) for
-+coordinate conventions and failure handling.
- 
- ## Verification
- 
- The generic splitter tests use supplied heading positions, including inline
- commands and arbitrary depths, without a Markdown parser. Markdown compatibility
--snapshots were captured from the original extractor and cover LF/CRLF, Unicode,
-+snapshots cover LF/CRLF, Unicode,
- hierarchy, repeated headings, fences, fallback, retrieval ranges, entity IDs,
- metadata, and embedding inputs. Transport tests compare Markdown previews in
- direct and server modes, including full entities spanning multiple fragments.
++    let (gap_max, gap_overlap) = plain_code_chunk_options(source, max_chars, overlap_chars);
+     let line_offsets = line_byte_offsets(source.text);
+     for (start, end) in gaps {
+         let gap = &source.text[start..end];
+@@ -1148,7 +1171,7 @@ fn append_code_gaps(
+             continue;
+         }
+         let text_start = start + (gap.len() - gap.trim_start().len());
+-        let chunks = extract_plain_text_entities(text, max_chars, overlap_chars);
++        let chunks = extract_plain_text_entities(text, gap_max, gap_overlap);
+         let remapped = remap_script_block_entities(source, chunks, &line_offsets, text_start);
+         output.extend(remapped);
+     }
 ```
 
-**File**: `rust/micro-bench/model/README.md` (modified, +3/-4)
+**File**: `rust/crates/zg-engine/src/extraction/extractors/code/tests.rs` (modified, +87/-2)
 ```diff
-@@ -222,7 +222,7 @@ baseline profile and adequate resource sampling. Unavailable metrics stay N/A.
- Schema 5 uses new result directories. Do not rewrite or resume historical v3/v4
- datasets under this protocol. Execution diagnostics and batching profile fields
- are additive to schema 5; older schema 5 records without them remain readable.
--The new policy/source fingerprint still requires a fresh experiment directory.
-+Use a fresh experiment directory when the policy or source fingerprint changes.
+@@ -7,7 +7,7 @@ use crate::domain::{
  
- ## Single-table output
+ use crate::extraction::{
+     ChunkOptions, ExtractedEntity, extract, extract_for_indexing, test_content, test_metadata,
+-    test_source, vector_content_for_fragment,
++    test_source, vector_content_for_fragment_with_path,
+ };
  
-@@ -289,9 +289,8 @@ including admission. `session_initializations` counts
- native Session creations; `pool_fallbacks` counts successful whole-pool GPU-to-CPU
- transitions. Neither should increase during a steady measured phase.
+ fn named<'a>(fragments: &'a [super::ExtractedEntity], name: &str) -> &'a super::ExtractedEntity {
+@@ -2625,7 +2625,12 @@ fn long_entities_preserve_headers_delimiters_and_large_whitespace_gaps() {
+             let start = usize::try_from(range.start_offset()).expect("fragment start");
+             let end = usize::try_from(range.end_offset()).expect("fragment end");
+             let content = Content::Code(text[start..end].to_owned());
+-            let vector = vector_content_for_fragment(&content, entity.metadata.as_ref(), Some(120));
++            let vector = vector_content_for_fragment_with_path(
++                &content,
++                entity.metadata.as_ref(),
++                Some(source.relative_path),
++                Some(120),
++            );
+             let [Content::Code(vector)] = vector.as_slice() else {
+                 panic!("text embedding");
+             };
+@@ -2819,6 +2824,86 @@ fn unsupported_and_declaration_free_code_fall_back_to_plain_text() {
+     }
+ }
  
--Historical main records without execution diagnostics remain readable. Intermediate
--PR reports use their archived source snapshot or the harness at their recorded
--commit; the current harness validates only the final execution format.
-+To validate archived reports with an older execution format, use the harness
-+from the recorded commit.
- 
- ## Optional mixed MiniLM regression
- 
++#[test]
++fn fallback_and_gap_code_chunks_reserve_path_header_budget() {
++    let max_chars = 1_024;
++    let options = ChunkOptions {
++        max_chunk_chars: Some(max_chars),
++        chunk_overlap_chars: Some(153),
++    };
++    let fixtures = [
++        (
++            FileFormat::Svelte,
++            "nested/view.svelte",
++            "nested/view.svelte",
++            format!("<p>x{}tail</p>\n", "a,".repeat(506)),
++        ),
++        (
++            FileFormat::Rust,
++            "nested/x.rs",
++            "nested/x.rs",
++            format!("//{}tail\n", "a,".repeat(509)),
++        ),
++        (
++            FileFormat::Ruby,
++            r"nested\script.rb",
++            "nested/script.rb",
++            format!("# {}tail\n", "a,".repeat(509)),
++        ),
++        (
++            FileFormat::C,
++            "nested/gap.c",
++            "nested/gap.c",
++            format!("int f(void) {{ return 1; }}\n//{}tail\n", "a,".repeat(509)),
++        ),
++    ];
++
++    for (format, path, expected_path, text) in fixtures {
++        let source = test_source(std::slice::from_ref(&format), path, &text);
++        let entities = extract_for_indexing(source, options)
++            .expect("code extraction")
++            .fragments;
++        let plain_entities = entities
++            .iter()
++            .filter(|entity| entity.metadata.is_none())
++            .collect::<Vec<_>>();
++        assert!(
++            plain_entities.len() > 1,
++            "{format:?} should split near-limit plain/gap body once path budget is reserved"
++        );
++        for entity in &entities {
++            assert_source_backed(&source, entity);
++            let vector = vector_content_for_fragment_with_path(
++                &entity.content,
++                entity.metadata.as_ref(),
++                Some(source.relative_path),
++                Some(max_chars),
++            );
++            let [Content::Code(rendered)] = vector.as_slice() else {
++                panic!("expected code embedding");
++            };
++            assert!(
++                crate::utils::utf16_len(rendered) <= max_chars,
++                "{format:?}: rendered length {} exceeded {max_chars}",
++                crate::utils::utf16_len(rendered)
++            );
++            if entity.metadata.is_none() {
++                assert!(rendered.starts_with(&format!("file: {expected_path}\n")));
++            } else {
++                assert!(rendered.contains(&format!("file: {expected_path}\n")));
++            }
++        }
++        let last_plain = plain_entities.last().expect("last plain entity");
++        let Content::Code(last_body) = &last_plain.content else {
++            panic!("expected code content");
++        };
++        assert!(
++            last_body.contains("tail"),
++            "{format:?}: final chunk should retain trailing token"
++        );
++    }
++}
++
+ #[test]
+ fn walk_collects_contains_edges_and_pending_references() {
+     use super::graph::FILE_SCOPE_INDEX;
 ```
 
-**File**: `rust/npm/README.md` (modified, +5/-7)
+**File**: `rust/crates/zg-engine/src/extraction/mod.rs` (modified, +3/-1)
 ```diff
-@@ -216,10 +216,9 @@ CPU/GPU CI validates its specific driver/runtime environments, not every older
- driver. See NVIDIA's [minor-version compatibility caveats](https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html)
- and [cubin compatibility rules](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility).
+@@ -23,7 +23,9 @@ pub(crate) use types::ExtractionOutput;
+ pub(crate) use types::TextSource;
  
--The primary GGUF CUDA plugin remains directly under `lib/`; there is no new
--`lib/cuda13/` directory. Explicit CPU execution uses a selective CPU-plugin
--loader rather than scanning that directory for every backend, and ignores
--`GGML_BACKEND_PATH`. Optional GPU registration is separate from CPU initialization.
-+The primary GGUF CUDA plugin lives directly under `lib/`. Explicit CPU execution
-+loads only CPU plugins and ignores `GGML_BACKEND_PATH`. Optional GPU registration
-+is separate from CPU initialization.
- Before scoring CPU variants, a device-independent ggml timer call resolves the
- core import. This keeps `ggml-base.dll` loaded for the process lifetime on
- Windows, including when temporary scoring handles are released; it does not
-@@ -244,9 +243,8 @@ package retains the cross-platform `bin/zg.exe` native entry point so npm's
- Windows shim and Unix symlink both enter the executable directly.
+ // Embedding inputs.
++#[cfg(test)]
+ pub(crate) use embedding_input::vector_content_for_fragment;
++pub(crate) use embedding_input::{normalized_code_path, vector_content_for_fragment_with_path};
  
- Self-contained native packages (macOS, Linux ARM64 and deliberate CPU-only
--builds) retain schema-1 checksums. The installer supports native schemas 1 and 3;
--the unpublished schema-2 format with mandatory CUDA npm dependencies is not
--supported. Plugin component checksums still use their own schema 1.
-+builds) use schema-1 checksums. The installer supports native schemas 1 and 3.
-+Plugin component checksums use their own schema 1.
+ // Code outlines.
+ pub(crate) use extractors::code::code_outline;
+@@ -35,7 +37,7 @@ pub(crate) use extractors::code::graph::PYTHON_UNBOUND_TYPE;
+ pub(crate) use extractors::code::graph::PartitionedGraph;
  
- The published meta package supports Node.js 14.14 and newer for installation
- only, not for CLI execution. Online plugin transport requires npm 7+ and
+ // Helpers shared by the format-specific extractors.
+-use embedding_input::chunk_options_for_metadata;
++use embedding_input::{chunk_options_for_metadata, chunk_options_for_metadata_with_path};
+ 
+ // Test support.
+ #[cfg(test)]
 ```
 
-**File**: `rust/npm/compliance/README.md` (modified, +3/-3)
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/pipeline.rs` (modified, +250/-10)
 ```diff
-@@ -15,9 +15,9 @@ either or both of the following:
- CUDA components can carry their own inputs under
- `<target>/<component-suffix>/LICENSES/` and `SBOM.spdx.json`, for example
- `linux-x64-gnu/ort-cuda-part1/` or `win32-x64-msvc/ggml-cuda13/`.
--Any supplied SBOM should describe that package's actual payload (including fragment
--provenance and the original library where relevant), not an unchanged SBOM for
--the former monolithic package. See `platforms.json` for all component names.
-+Each SBOM should describe the payload of its own package, including fragment
-+provenance and the original library where relevant. See
-+[`platforms.json`](../platforms.json) for component names.
+@@ -38,7 +38,7 @@ use crate::{
+     },
+     extraction::{
+         ExtractedEntity, ExtractionOperation, ExtractionRequest, ExtractionService,
+-        vector_content_for_fragment,
++        normalized_code_path, vector_content_for_fragment_with_path,
+     },
+     file_selection::ScanPolicy,
+     models::{
+@@ -1178,7 +1178,11 @@ async fn prepare_candidate(
+             ))
+         })
+         .collect::<Result<HashMap<_, _>, EngineError>>()?;
+-    let mut fragments = prepare_fragments(&bound.entities, chunk_options.max_chunk_chars)?;
++    let mut fragments = prepare_fragments(
++        &bound.entities,
++        file.relative_path().as_path(),
++        chunk_options.max_chunk_chars,
++    )?;
+     for fragment in &mut fragments {
+         fragment.model = owners[&fragment.entity_id].clone();
+     }
+@@ -1265,11 +1269,13 @@ fn model_for_content<'a>(
  
- When preparing these documents, account for redistributed Rust dependencies,
- native SDKs, model runtimes, dictionary data, and their transitive components.
+ fn prepare_fragments(
+     entities: &[Entity],
++    relative_path: &Path,
+     max_chars: Option<usize>,
+ ) -> Result<Vec<PreparedFragment>, EngineError> {
+     entities
+         .iter()
+         .flat_map(|entity| {
++            let code_path = (entity.content().kind() == ContentKind::Code).then_some(relative_path);
+             entity.fragments().iter().map(move |fragment| {
+                 let content = match (fragment.range.clone(), entity.content()) {
+                     (Range::Full, content) => Cow::Borrowed(content),
+@@ -1294,10 +1300,11 @@ fn prepare_fragments(
+                     model: String::new(),
+                     entity_id: entity.id().clone(),
+                     fragment_id: fragment.id.clone(),
+-                    fts_text: lexical_text(&content, entity.metadata()),
+-                    embedding_content: vector_content_for_fragment(
++                    fts_text: lexical_text(&content, entity.metadata(), code_path),
++                    embedding_content: vector_content_for_fragment_with_path(
+                         &content,
+                         entity.metadata(),
++                        code_path,
+                         max_chars,
+                     ),
+                 })
+@@ -1306,8 +1313,16 @@ fn prepare_fragments(
+         .collect()
+ }
+ 
+-fn lexical_text(content: &Content, metadata: Option<&EntityMetadata>) -> String {
++fn lexical_text(
++    content: &Content,
++    metadata: Option<&EntityMetadata>,
++    code_path: Option<&Path>,
++) -> String {
+     let mut output = String::new();
++    if let Some(normalized) = code_path.and_then(normalized_code_path) {
++        output.push_str(&normalized);
++        output.push('\n');
++    }
+     if let Some(metadata) = metadata {
+         match metadata {
+             EntityMetadata::Code(code) => {
+@@ -2712,8 +2727,12 @@ mod tests {
+                 panic!("code content expected");
+             };
+             assert!(!content.contains("recallneedle"));
+-            let prepared =
+-                prepare_fragments(&bound.entities, options.max_chunk_chars).expect("index inputs");
++            let prepared = prepare_fragments(
++                &bound.entities,
++                source.relative_path,
++                options.max_chunk_chars,
++            )
++            .expect("index inputs");
+             assert!(!prepared.is_empty());
+             for item in prepared {
+                 assert!(item.fts_text.contains("recallneedle"), "{format:?}");
+@@ -2727,6 +2746,222 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn code_fragment_inputs_include_normalized_relative_path() {
++        for (format, path, expected_path, text) in [
++            (
++                FileFormat::Rust,
++                "pathneedle/docs.rs",
++                "pathneedle/docs.rs",
++                "pub fn verify() -> bool { true }",
++            ),
++            (
++                FileFormat::TypeScript,
++                r"pathneedle\nested\docs.ts",
++                "pathneedle/nested/docs.ts",
++                "export function verify(): boolean { return true; }",
++            ),
++        ] {
++            let source = TextSource {
++                relative_path: Path::new(path),
++                formats: &[format],
++                text,
++            };
++            let options = crate::extraction::ChunkOptions::default();
++            let extracted = extract_for_indexing(source, options).expect("extract code");
++            let bound = bind_entities(FileId::new(42), extracted.fragments).expect("bind entities");
++            assert_eq!(bound.entities.len(), 1, "{format:?}");
++            let entity = &bound.entities[0];
++            let Content::Code(content) = entity.content() else {
++                panic!("code content expected");
++            };
++            assert!(!content.contains("pathneedle"));
++            assert!(!format!("{:?}", entity.metadata()).contains("pathneedle"));
++
++            let prepared = prepare_fragments(
++                &bound.entities,
++                source.relative_path,
++                options.max_chunk_chars,
++            )
++            .expect("index inputs");
++        
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #478** (2026-12-01): feat(models): add ModelScope fallback for PP-S (@feihongxu0824)
-- **PR #468** (2026-12-02): chore(rust): upgrade llama.cpp to released 0.1.162 SDK (@feihongxu0824)
-- **PR #466** (2026-11-26): fix(ci): cache the PDFium SDK alongside Cargo build artifacts (@egolearner)
-- **PR #465** (2026-12-01): fix(index): stop failing a file for records that name nothing (@lnfjpt)
-- **PR #464** (2026-12-01): docs: add README review guidance and trim Rust documentation history (@egolearner)
-- **PR #460** (2026-12-02): ci(bench): default SWE-QA E2E to Qwen4 Max (@Cuiyus)
+- **PR #535** (2026-12-17): fix(rg): keep revision searches working with non-UTF-8 Git paths (@luoxiaojian)
+- **PR #534** (2026-12-18): refactor(benchmarks): remove AACR from retrieval-only runs (@zhanglei1949)
+- **PR #533** (2026-12-17): feat(rg): search a Git revision without switching the working tree (@luoxiaojian)
+- **PR #522** (2026-12-18): feat(indexing): include normalized relative path in code fragment index inputs (@egolearner)
+- **PR #513** (2026-12-11): docs: note main branch stability and index rebuild requirement in READMEs (@egolearner)
+- **PR #512** (2026-12-15): feat(index): support external workspace storage (@egolearner)
 
 ---
 
@@ -1716,33 +2335,77 @@ contro
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. index): stop failing a file for records that name nothing
+## X. benchmarks): remove AACR from retrieval-only runs
 
 **RULE**:
-When implementing operations in `rust/crates/zg-engine/src/api/index.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/retrieval-pr-comment.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `587240d3`: index): stop failing a file for records that name nothing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `835580fe`: benchmarks): remove AACR from retrieval-only runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/api/index.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/retrieval-pr-comment.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        /// Bounded samples of paths whose content holds no indexable text,
-        /// covering both scan-time rejects and preparation-time decode failures.
-        /// The bytes hold binary content rather than text.
+  COMPARISON_SCHEMA,
+import { sha256 } from "../../benchmarks/zg-retrieval/core/io.mjs";
+// Publication only. Select the contract by the Gold blob in the pinned
+// harness, independently of the comparison artifact. The corpus hashes
+// cover the sorted corpus ID arrays from #469 and #494.
+const legacyAacrByGoldBlob = new Map([
+  [
+    "75716e913afe174f2600c2ceb02dc87fba185724",
+    {
+      id: "aacr7-entity-v2",
+      gold: "8418693a3d87ac37c7776de7aca9bfe73668f15aee1721eade3ca1655bf5526b",
+      corpora:
+        "b349fbf68b382c7f27ae45511ae857117b14b5323f903a322163dd73b5a0e50f",
+      scope: { run_queries: 7, semantic_queries: 6 },
+      controls: ["Q09"],
+    },
+  ],
+  [
+    "fbef94b67713d55aa70e78a82022147481f18fdc",
+    {
+      id: "aacr-entity-v2",
+      gold: "956bfadcb445a7c59bdde3bb65863f38fcb960450d2df6e067f6334585007b6e",
+      corpora:
+        "7b7de89adf7098bb2dffdac2e05b8a005918d6b17668f5281f2d136556a7f0b0",
+      scope: { run_queries: 10, semantic_queries: 8 },
+      controls: ["Q09", "Q213"],
+    },
+  ],
+]);
+
+function validateLegacyControls(row, expected) {
+  const controls = [
+    row.lookup_control,
+    ...(row.additional_lookup_controls ?? []),
+  ];
+  assert.equal
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  validateLookupScores,
+  AACR_LOOKUP_CONTROLS,
+const aacrSemanticTasks = pilotLocks.aacr.tasks.filter(
+  (task) => task.evaluation_role !== "lookup_control",
+).length;
+const legacyPilots = ["beir", "duretrieval", "quarry"];
+function validateLookupControl(control, taskId) {
+  assert.equal(control?.task_id, taskId, `Missing ${taskId} lookup control`);
+  return {
+    task_id: taskId,
+    baseline: validateLookupScores(control.baseline, taskId),
+    candidate: validateLookupScores(control.candidate, taskId),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `587240d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `835580fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
