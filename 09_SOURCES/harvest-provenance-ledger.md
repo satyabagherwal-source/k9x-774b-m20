@@ -20466,3 +20466,7 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `4ee94f32` | Multi-dimensional audit evidence | 2026-12-19T20:29:40.376Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `b52ab61c` | Multi-dimensional audit evidence | 2026-12-19T20:29:47.092Z |
 | `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-19T20:42:33.244Z |
+| `learn-huggingface-baai-bge-large-en-v1-5` | `https://huggingface.co/BAAI/bge-large-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-19T20:53:50.945Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `002e2964` | Multi-dimensional audit evidence | 2026-12-19T20:53:53.529Z |
+| `learn-github-anshpay-simbox` | `https://github.com/anshpay/simbox` | `865458ad` | Multi-dimensional audit evidence | 2026-12-19T20:53:58.318Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `ac55ba18` | Multi-dimensional audit evidence | 2026-12-19T20:54:00.111Z |

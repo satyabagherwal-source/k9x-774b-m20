@@ -20433,3 +20433,7 @@
 | `CYCLE-20261219-EZYQ` | `2026-12-19T20:29:40.370Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15036` | Yes (`e68f0bec...`) |
 | `CYCLE-20261219-F55A` | `2026-12-19T20:29:47.086Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15037` | Yes (`786432cb...`) |
 | `CYCLE-20261219-VKBB` | `2026-12-19T20:42:33.239Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md` | Yes (`0168e79b...`) |
+| `CYCLE-20261219-A38D` | `2026-12-19T20:53:50.941Z` | `BAAI/bge-large-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md` | Yes (`fe08f814...`) |
+| `CYCLE-20261219-A585` | `2026-12-19T20:53:53.525Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15038` | Yes (`c73a50e3...`) |
+| `CYCLE-20261219-A8X2` | `2026-12-19T20:53:58.310Z` | `anshpay/simbox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15039` | Yes (`9767ae6e...`) |
+| `CYCLE-20261219-AAAZ` | `2026-12-19T20:54:00.107Z` | `rook/rook` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rook-rook-learnings.md` | Yes (`9c5688f5...`) |

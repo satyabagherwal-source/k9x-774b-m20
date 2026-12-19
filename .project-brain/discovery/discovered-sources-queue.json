@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T20:29:59.020Z",
+  "updated_at": "2026-12-19T20:54:06.963Z",
   "stats": {
-    "total_discovered": 20538,
-    "approved_pending_harvest": 19543,
+    "total_discovered": 20542,
+    "approved_pending_harvest": 19547,
     "harvested_count": 0,
     "rejected_count": 995,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19505,
+      "COMMUNITY_AND_EXPERT": 19509,
       "OFFICIAL_DOCUMENTATION": 597,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -444901,6 +444901,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
         "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-20CB7E863923": {
+      "id": "SRC-20CB7E863923",
+      "url": "https://github.com/fallow-rs/fallow/issues/7016",
+      "title": "https://github.com/fallow-rs/fallow/issues/7016",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T20:54:04.525Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-5F0D3191A673": {
+      "id": "SRC-5F0D3191A673",
+      "url": "https://github.com/fallow-rs/fallow/issues/6910",
+      "title": "https://github.com/fallow-rs/fallow/issues/6910",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T20:54:04.669Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-4EC9C4679D3E": {
+      "id": "SRC-4EC9C4679D3E",
+      "url": "https://github.com/fallow-rs/fallow/issues/6902",
+      "title": "https://github.com/fallow-rs/fallow/issues/6902",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T20:54:04.819Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-492166F27ABB": {
+      "id": "SRC-492166F27ABB",
+      "url": "https://github.com/anshpay/simbox.git",
+      "title": "https://github.com/anshpay/simbox.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T20:54:06.963Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
+        "fileName": "anshpay-simbox-learnings.md"
       }
     }
   }

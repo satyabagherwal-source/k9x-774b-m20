@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T20:42:33.264Z",
+  "last_updated": "2026-12-19T20:54:00.205Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1715,14 +1715,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-large-en-v1-5",
-      "content_hash": "20b9612489105b06db0101b22683f25b154c7d67d2d07bcb891efa9adf0cce50",
-      "verified_at": "2026-12-14T04:37:26.520Z",
+      "content_hash": "fe08f8147dac4cbf3239f907a2589f5fc81a765e85392e0dd006bfdd36f112ea",
+      "verified_at": "2026-12-19T20:53:50.961Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T04:37:26.520Z"
+      "last_updated": "2026-12-19T20:53:50.961Z"
     },
     "zai-org/GLM-5.3": {
       "repository": "zai-org/GLM-5.3",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "72707558f3be921c848bd50d636d02540b4a7f6bd8b4c30aef3c4b95a9281f90",
-      "verified_at": "2026-12-18T03:37:22.280Z",
+      "content_hash": "c73a50e3685da244a8635fad58b8fddd1cefc7e6aeee14baa1401da55d45a2cb",
+      "verified_at": "2026-12-19T20:53:53.537Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T03:37:22.280Z"
+      "last_updated": "2026-12-19T20:53:53.537Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "b29e6f83afe3674ee0becb9caabc446c95422cf2d02f11c05a115e036196831f",
-      "verified_at": "2026-12-18T17:04:40.525Z",
+      "content_hash": "9c5688f5dc7557354d46dcfd3a9bfa33e775cdf8d38fa54ec789497613424f5c",
+      "verified_at": "2026-12-19T20:54:00.204Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T17:04:40.525Z"
+      "last_updated": "2026-12-19T20:54:00.204Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",
@@ -22281,14 +22281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-anshpay-simbox",
-      "content_hash": "b53534c41af1b900e6d477e0f4d97e73dbdc278eef7f093ba1b69944c2f8bab3",
-      "verified_at": "2026-12-16T09:47:06.364Z",
+      "content_hash": "9767ae6eec8c7a77207804c3c80bf5242151a92f8d1f44d37c1fa0fc54d4535a",
+      "verified_at": "2026-12-19T20:53:58.327Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T09:47:06.364Z"
+      "last_updated": "2026-12-19T20:53:58.327Z"
     },
     "pierridotite/mobile-agent-testers": {
       "repository": "pierridotite/mobile-agent-testers",

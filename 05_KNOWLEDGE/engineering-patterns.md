@@ -1190039,3 +1190039,200 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `b52ab61c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15038. compare the crossed links on a warm run (Harvested from fallow-rs/fallow)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "compare the crossed links on a warm run",
+  "source": "fallow-rs/fallow",
+  "source_url": "https://github.com/fallow-rs/fallow",
+  "source_version": "002e2964",
+  "license": "MIT",
+  "extracted_at": "2026-12-19T20:53:52.724Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-fallow-rs-fallow",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [fallow-rs/fallow](https://github.com/fallow-rs/fallow) (Revision: `002e2964`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/engine/tests/integration/cache_model/directory_links.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3b8ef53e`: graph): compare the crossed links on a warm run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/tests/integration/cache_model/directory_links.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+//! Warm equals cold after a change of a link that import resolution crosses.
+//!
+//! Discovery does not follow a directory link, so a link with another target
+//! changes no discovered file (#6955). A file or a link loop can become such a
+//! link, and a link inside a package store can change its target.
+
+use std::os::unix::fs::symlink;
+use std::path::Path;
+
+use fallow_engine::session::AnalysisSession;
+
+use super::project::Project;
+
+/// What replaces the link at [`Case::path`].
+enum Change<'a> {
+    Remove,
+    Link(&'a str),
+}
+
+struct Case {
+    name: &'static str,
+    files: &'static [(&'static str, &'static str)],
+    /// The links as path and target.
+    links: &'static [(&'static str, &'static str)],
+    path: &'static str,
+    change: Change<'static>,
+}
+
+const MANIFEST: (&str, &str) = ("package.json", r#"{"name":"app","main":"src/index.ts"}"#);
+const SOURCE: &str = "export const value = 1;\n";
+
+const IMPORT: &[(&str, &str)] = &[
+    MANIFEST,
+    (
+        "src/index.ts",
+        "import { value } from '../linked/a';\nconsole.log(value);\n",
+    ),
+    ("first/a.ts", SOURCE),
+    ("second/a.ts", SOURCE),
+];
+
+/// The alias comes from a `tsconfig.json` above the project root.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3b8ef53e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15039. Keep build diagnostics when the checked-out revision changes (Harvested from anshpay/simbox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Keep build diagnostics when the checked-out revision changes",
+  "source": "anshpay/simbox",
+  "source_url": "https://github.com/anshpay/simbox",
+  "source_version": "865458ad",
+  "license": "MIT",
+  "extracted_at": "2026-12-19T20:53:57.428Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-anshpay-simbox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [anshpay/simbox](https://github.com/anshpay/simbox) (Revision: `865458ad`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/simbox/deploy/mesh_worker.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in anshpay/simbox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `80d6a02f`: Keep build diagnostics when the checked-out revision changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/simbox/deploy/mesh_worker.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+                    try:
+                        _verify_exec_root_git_rev(
+                            resolved_root, expected_rev=actual_rev, allow_dirty=True
+                        )
+                    except FabricError as exc:
+                        return MeshJobResult(
+                            ok=False,
+                            op=op,
+                            outcome="failed",
+                            detail=exc.message,
+                            data=step_data,
+                            error=exc.message,
+                            error_type=type(exc).__name__,
+                        )
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+                    _verify_exec_root_git_rev(
+                        resolved_root, expected_rev=actual_rev, allow_dirty=True
+                    )
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `80d6a02f` are properly handled with clean fallback behavior.

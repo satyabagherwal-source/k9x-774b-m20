@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T20:42:50.623Z",
+  "last_updated": "2026-12-19T20:54:08.353Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T20:42:45.050Z",
@@ -448,7 +448,7 @@
       "staged_for_review": 1
     },
     "fallow-rs-fallow-learnings.md": {
-      "processed_at": "2026-12-18T03:37:39.227Z",
+      "processed_at": "2026-12-19T20:54:04.417Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2633,7 +2633,7 @@
       "staged_for_review": 1
     },
     "hf-baai-bge-large-en-v1.5-learnings.md": {
-      "processed_at": "2026-12-14T04:37:46.621Z",
+      "processed_at": "2026-12-19T20:54:06.128Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4753,7 +4753,7 @@
       "staged_for_review": 0
     },
     "anshpay-simbox-learnings.md": {
-      "processed_at": "2026-12-16T09:51:41.870Z",
+      "processed_at": "2026-12-19T20:54:06.853Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5108,7 +5108,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12213,
+  "total_dossiers_evaluated": 12216,
   "total_canonical_promoted": 1097,
-  "total_staged_for_review": 8998
+  "total_staged_for_review": 9000
 }

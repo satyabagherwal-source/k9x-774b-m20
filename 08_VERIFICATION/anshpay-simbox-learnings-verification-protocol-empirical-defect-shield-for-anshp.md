@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T09:51:42.659Z",
+  "timestamp": "2026-12-19T20:54:07.375Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-anshpay-simbox-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [anshpay-simbox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T09:51:42.659Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T20:54:07.375Z`  
 > **Learning ID**: `LEARN-EVO-anshpay-simbox-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/anshpay-simbox-learnings.md`  
 > **Source**: github ([https://github.com/anshpay/simbox](https://github.com/anshpay/simbox))  
-> **Source Version**: `c1c11bc3`  
+> **Source Version**: `865458ad`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T09:47:04.633Z  
+> **Timestamp**: 2026-12-19T20:53:56.686Z  
 > **Learning ID**: `learn-github-anshpay-simbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/anshpay-simbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/anshpay/simbox](https://github.com/anshpay/simbox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T09:47:04.494Z  
+> **Harvest Timestamp**: 2026-12-19T20:53:56.681Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source execution fabric for mobile & Apple development: Linux x86sim/KVM/Android, outbound Mac/device mesh, policy routing, .simtrace/.simstate, and visual sweeps.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3508 stars
+- **Stars / Engagement**: 3699 stars
 
 ---
 
@@ -91,7 +91,7 @@ def register_engine_parsers(
 ) -> None:
     engine_parser = subparsers.add_parser(
         "engine",
-        help="Manage reims-vgpu (macOS VM) and x86sim (Linux-native iOS 27.2) engines.",
+        help="Install or inspect the simulator and VM engines.",
     )
     engine_sub = engine_parser.add_subparsers(dest="engine_cmd", required=True)
 
@@ -329,7 +329,8 @@ def handle_engine_command(
         overall_ok = reims_present and qemu_present and all_present_ok
         if args.json:
             print_json(
-               
+                {
+                    "
 ```
 
 ### Core Architecture Module: `src/simbox/cli/state.py`
@@ -339,6 +340,7 @@ def handle_engine_command(
 from __future__ import annotations
 
 import argparse
+import sys
 from typing import TYPE_CHECKING, Any
 
 from simbox.cli.common import (
@@ -363,6 +365,10 @@ from simbox.paths import SimboxPaths
 if TYPE_CHECKING:
     from simbox.config import SimboxConfig
 
+_CHECKPOINT_WARNING = (
+    "Simbox v0.1.5 and v0.1.6 reject checkpoints containing parent_sha256 and parent_state_id. "
+    "Keep the original archive for rollback."
+)
 _BACKEND_CHOICES: tuple[str, ...] = ("linux-x86sim", "mac-native")
 _MAX_DEFAULTS_JSON_BYTES = 4 * 1024 * 1024
 
@@ -396,7 +402,8 @@ def register_state_parsers(
         "state",
         parents=[json_parent],
         allow_abbrev=False,
-        help="Pack, verify, extract, diff, capture, and restore portable .simstate fixtures.",
+        help="Pack, verify, extract, fork, checkpoint, diff, capture, and restore "
+        "portable .simstate fixtures.",
     )
     state_sub = state_p.add_subparsers(dest="state_cmd", required=True)
 
@@ -471,6 +478,34 @@ def register_state_parsers(
     ext_p.add_argument("dest_dir", help="Destination directory.")
     ext_p.add_argument("--overwrite", action="store_true", help="Replace existing destination.")
 
+    fork_p = state_sub.add_parser(
+        "fork",
+        parents=[child_json],
+        allow_abbrev=False,
+        help="Create a private writable workspace from a verified local .simstate fixture.",
+    )
+    fork_p.add_argument("state_file", help="Path to .simstate archive.")
+    fork_p.add_argument(
+        "--name", required=True, help="New workspace name under SIMBOX_HOME/state-forks."
+    )
+    fork_p.add_argument(
+        "--parent-sha256", required=True, help="Expected lowercase SHA-256 of the archive bytes."
+    )
+
+    checkpoint = state_sub.add_parser(
+        "checkpoint",
+        description=_CHECKPOINT_WARNING,
+        parents=[child_json],
+        allow_abbrev=False,
+        help="Save a writable fork without replacing existing files. " + _CHECKPOINT_WARNING,
+    )
+    checkpoint.add_argument("name", help="Workspace name under SIMBOX_HOME/state-forks.")
+    checkpoint.add_argument("dest", help="New .simstate archive path outside state-forks.")
+    checkpoint.add_argument("--parent", required=True, help="Original parent .simstate archive.")
+    checkpoint.add_argument(
+        "--parent-sha256", required=True, help="Trusted SHA-256 of the parent archive."
+    )
+
     diff_p = state_sub.add_parser(
         "diff",
         parents=[child_json],
@@ -479,6 +514,12 @@ def register_state_parsers(
     )
     diff_p.add_argument("left_state", help="Baseline .simstate archive.")
     diff_p.add_argument("right_state", help="Candidate .simstate archive.")
+
+    diff_p.add_argument(
+        "--require-identical",
+        action="store_true",
+        help="Exit 1 if fixture contents differ. Ignore names, state IDs and timestamps.",
+    )
 
     cap_p = state_sub.add_parser(
         "capture",
@@ -564,46 +605,7 @@ def handle_state_command(
         fixture = resolve_attr("create_simstate")(
             dest,
             name=args.name,
-            bundle_id=args.bundle_id,
-            platform=args.platform,
-            files_dir=files_dir,
-            defaults=defaults,
-            defaults_encoded=bool(getattr(args, "encoded_defaults", False)),
-            permissions=perms,
-            notes=args.notes,
-            redact=not bool(args.no_redact),
-        )
-        if want_json:
-            emit_fabric_json(
-                {"ok": True, "path": str(dest), "fixture": fixture.to_dict()}, domain="state"
-            )
-        else:
-            print_output(
-                f"Packed .simstate {fixture.state_id} ({len(fixture.member_hashes)} file(s), "
-                f"redacted={fixture.redacted}) -> {dest}"
-            )
-        return 0
-
-    if cmd in ("inspect", "verify"):
-        src = require_cli_path(args.state_file, "state_file", err_cls=FabricError)
-        fixture = resolve_attr("load_simstate")(src)
-        if want_json:
-            emit_fabric_json(
-                {"ok": True, "verified": True, "path": str(src), "fixture": fixture.to_dict()},
-                domain="state",
-            )
-        else:
-            print_output(
-                f"Verified .simstate {fixture.state_id}: name={fixture.name} "
-                f"bundle_id={fixture.bundle_id} platform={fixture.platform} "
-                f"files={len(fixture.member_hashes)} defaults={len(fixture.defaults)} "
-                f"permissions={len(fixture.permissions)} redacted={fixture.redacted}"
-            )
-        return 0
-
-    if cmd == "extract":
-        src = require_cli_path(args.state_file, "state_file", err_cls=FabricError)
-        dest_dir = re
+            bundle_id=args.
 ```
 
 ### Core Architecture Module: `src/simbox/core/__init__.py`
@@ -878,6 +880,7 @@ from collections.abc import Iterator, Sequence
 from pathlib import Path
 from typing import Any
 
+from simbox._png import MAX_PNG_FILE_BYTES
 from simbox.errors import (
     DiskSpaceError,
     EngineInstallError,
@@ -888,7 +891,6 @@ from simbox.errors import (
 
 logger = logging.getLogger(__name__)
 
-MAX_PNG_FILE_BYTES = 100 * 1024 * 1024  # 100 MiB (shared with simbox._png without eager import)
 MAX_TOML_BYTES = 2 * 1024 * 1024  # 2 MiB cap for reading vm.toml / vms.toml
 VM_LIFECYCLE_LOCK_NAME = ".simbox-vm.lock"
 
@@ -961,7 +963,8 @@ def atomic_write_text(
         fsync_dir(target.parent)
     finally:
         if tmp_path is not None:
-            tmp_path.unlink(missing_ok=True)
+            with contextlib.suppress(OSError):
+                tmp_path.unlink(missing_ok=True)
 
 
 def atomic_write_bytes(path: Path, content: bytes, *, mode: int | None = None) -> None:
@@ -995,14 +998,15 @@ def atomic_write_bytes(path: Path, content: bytes, *, mode: int | None = None) -
         fsync_dir(target.parent)
     finally:
         if tmp_path is not None:
-            tmp_path.unlink(missing_ok=True)
+            with contextlib.suppress(OSError):
+                tmp_path.unlink(missing_ok=True)
 
 
 def atomic_write_json(
     path: Path,
     payload: Any,
     *,
-    indent: int = 2,
+    indent: int | None = 2,
     mode: int | None = None,
 ) -> None:
     """Atomically serialize payload as strict formatted JSON (allow_nan=False)."""
@@ -1191,8 +1195,7 @@ def ensure_free_disk_space(
     """Guard against allocating or downloading large images onto a nearly full volume."""
     probe = target_dir.expanduser()
     while not probe.exists() and probe != probe.parent:
-        probe = probe.parent
-    usage = shutil.disk_usag
+  
 ```
 
 ### Core Architecture Module: `src/simbox/core/host.py`
@@ -1210,7 +1213,7 @@ import stat
 import struct
 import subprocess
 import sys
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -1278,12 +1281,12 @@ def _normalize_posix_parts(path: Path | str) -> tuple[str, ...]:
     return tuple(parts)
 
 
-def parse_mount_fstype(mounts_content: str, target_path: Path) -> str | None:
-    """Find the filesystem type for target_path via longest mountpoint prefix match."""
-    target_parts = _normalize_posix_parts(target_path)
-    best_len = -1
-    best_fstype: str | None = None
+MountTableEntry = tuple[tuple[str, ...], str]
 
+
+def parse_mounts_table(mounts_content: str) -> tuple[MountTableEntry, ...]:
+    """Parse /proc/mounts content once into normalized (mount_parts, fstype) entries."""
+    entries: list[MountTableEntry] = []
     for line in mounts_content.splitlines():
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
@@ -1293,8 +1296,17 @@ def parse_mount_fstype(mounts_content: str, target_path: Path) -> str | None:
             continue
         mountpoint = _unescape_mount_path(fields[1])
         fstype = fields[2]
-        mount_parts = _normalize_posix_parts(mountpoint)
+        entries.append((_normalize_posix_parts(mountpoint), fstype))
+    return tuple(entries)
 
+
+def lookup_mount_fstype(mounts_table: Sequence[MountTableEntry], target_path: Path) -> str | None:
+    """Find the filesystem type for target_path from a pre-parsed mounts table."""
+    target_parts = _normalize_posix_parts(target_path)
+    best_len = -1
+    best_fstype: str | None = None
+
+    for mount_parts, fstype in mounts_table:
         if len(mount_parts) > len(target_parts):
             continue
         if target_parts[: len(mount_parts)] != mount_parts:
@@ -1305,6 +1317,11 @@ def parse_mount_fstype(mounts_content: str, target_path: Path) -> str | None:
             best_fstype = fstype
 
     return best_fstype
+
+
+def parse_mount_fstype(mounts_content: str, target_path: Path) -> str | None:
+    """Find the filesystem type for target_path via longest mountpoint prefix match."""
+    return lookup_mount_fstype(parse_mounts_table(mounts_content), target_path)
 
 
 def detect_btrfs_nocomp(path: Path) -> bool | None:
@@ -1426,6 +1443,15 @@ def parse_vulkaninfo_summary(output: str) -> list[dict[str, str]]:
     return gpus
 
 
+def is_hardware_vulkan_gpu(gpu: Mapping[str, str]) -> bool:
+    """Return True if a parsed vulkaninfo GPU entry is a recognized hardware GPU."""
+    return (
+        not is_software_vulkan_gpu(gpu)
+        and bool(gpu.get("device_name", "").strip())
+        and gpu.get("device_type") in _HARDWARE_VULKAN_DEVICE_TYPES
+    )
+
+
 @dataclass(frozen=True)
 class HostVulkanGpuProbe:
     """Outcome of probing the host Vulkan GPU stack via ``vulkaninfo --summary``."""
@@ -1478,39 +1504,7 @@ def probe_host_vulkan_gpu(*, timeout: float = 5.0) -> HostVulkanGpuProbe:
         stderr_snippet = " | ".join(proc.stderr.strip().splitlines()[:2])
         detail = f" ({stderr_snippet})" if stderr_snippet else ""
         return HostVulkanGpuProbe(
-            gpu_available=False,
-            gpu_name=None,
-            state="unknown",
-            gpus=(),
-            warning=f"vulkaninfo --summary exited with status {proc.returncode}{detail}.",
-        )
-
-    gpus = parse_vulkaninfo_summary(proc.stdout)
-    if not gpus:
-        return HostVulkanGpuProbe(
-            gpu_available=False,
-            gpu_name=None,
-            state="unavailable",
-            gpus=(),
-            warning="No Vulkan GPUs detected by vulkaninfo --summary.",
-        )
-
-    hw_gpus = [
-        gpu
-        for gpu in gpus
-        if not is_software_vulkan_gpu(gpu)
-        and bool(gpu.get("device_name", "").strip())
-        and gpu.get("device_type") in _HARDWARE_VULKAN_DEVICE_TYPES
-    ]
-    if hw_gpus:
-        primary = next(
-            (
-                gpu
-                for gpu in hw_gpus
-                if gpu.get("device_type") == "PHYSICAL_DEVICE_TYPE_DISCRETE_GPU"
-            ),
-            hw_gpus[0],
-     
+            gpu_available=Fa
 ```
 
 ### Core Architecture Module: `src/simbox/core/net.py`
@@ -1997,6 +1991,7 @@ def run_bounded(
             stderr=subprocess.PIPE,
             env=env,
             cwd=cwd,
+            start_new_session=True,
         ) as proc:
             if stage_out is not None:
                 stage_out[:] = ["launched"]
@@ -2025,35 +2020,32 @@ def run_bounded(
                             del buf[:-max_bytes]
                 code = proc.wait(timeout=max(0.0, deadline - time.monotonic()))
             except BaseException:
-                if proc.poll() is None:
-                    proc.terminate()
-                    try:
+                pgid = proc.pid
+                try:
+                    if proc.poll() is None:
+                        with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
+                            os.killpg(pgid, signal.SIGTERM)
+                        with contextlib.suppress(ProcessLookupError, OSError):
+                            proc.terminate()
+                        try:
+                            proc.wait(timeout=0.2)
+                        except subprocess.TimeoutExpired:
+                            with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
+                                os.killpg(pgid, signal.SIGKILL)
+                            with contextlib.suppress(ProcessLookupError, OSError):
+                                proc.kill()
+                finally:
+                    with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
+                        os.killpg(pgid, signal.SIGKILL)
+                    if proc.poll() is None:
+                        with contextlib.suppress(ProcessLookupError, OSError):
+                            proc.kill()
+                    with contextlib.suppress(subprocess.TimeoutExpired, OSError):
                         proc.wait(timeout=0.2)
-                    except subprocess.TimeoutExpired:
-                        proc.kill()
                 raise
 
     def decode(index: int) -> str:
-        # Never let a truncated suffix masquerade as a complete JSON document.
-        prefix = "[output truncated]\n" if truncated[index] else ""
-        value = buffers[index].decode("utf-8", errors="replace")
-        return prefix + value.replace("\r\n", "\n").replace("\r", "\n")
-
-    return subprocess.CompletedProcess(argv, code, decode(0), decode(1))
-
-
-def _terminate_process_group(proc: subprocess.Popen[bytes], pgid: int) -> None:
-    """Terminate and unconditionally SIGKILL the entire process group, then reap ``proc``."""
-    with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
-        os.killpg(pgid, signal.SIGTERM)
-    with contextlib.suppress(subprocess.TimeoutExpired):
-        proc.wait(timeout=2.0)
-    # Always escalate SIGKILL to the entire process group so surviving descendants holding
-    # pipes open are terminated even when the group leader already exited cleanly on SIGTERM.
-    with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
-        os.killpg(pgid, signal.SIGKILL)
-    with contextlib.suppress(subprocess.TimeoutExpired, OSError):
-        proc
+        # Never let a truncated suffix masquerade
 ```
 
 ### Core Architecture Module: `src/simbox/core/validate.py`
@@ -2125,9 +2117,23 @@ def _reject_json_constant(token: str) -> Any:
     raise ValueError(f"Non-standard JSON constant not allowed: {token!r}")
 
 
+def _parse_finite_json_float(token: str) -> float:
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError(f"non-finite float not allowed: {token!r}")
+    return value
+
+
 def strict_json_loads(raw_json: str) -> Any:
-    """Parse JSON while rejecting NaN, Infinity, and -Infinity constants."""
-    return json.loads(raw_json, parse_constant=_reject_json_constant)
+    """Parse JSON while rejecting NaN, Infinity, -Infinity, overflowing floats, and deep nesting."""
+    try:
+        return json.loads(
+            raw_json,
+            parse_constant=_reject_json_constant,
+            parse_float=_parse_finite_json_float,
+        )
+    except RecursionError as exc:
+        raise ValueError("JSON nesting too deep") from exc
 
 
 def validate_safe_segment(
@@ -2363,6 +2369,8 @@ from simbox.errors import FabricError, SimboxError, SubprocessError
 from simbox.fabric.artifacts import ArtifactStore
 from simbox.fabric.cas_transfer import (
     MAX_CAS_WIRE_BYTES,
+    ArtifactTransferLimit,
+    ArtifactUnavailable,
     materialize_artifact_for_install,
     pack_artifact_archive,
     unpack_and_import_artifact_archive,
@@ -2471,7 +2479,6 @@ _SAFE_PASSTHROUGH_ENV_EXACT: frozenset[str] = frozenset(
         "TMP",
         "TERM",
         "DEVELOPER_DIR",
-        "SIMBOX_HOME",
         "ANDROID_HOME",
         "ANDROID_SDK_ROOT",
         "JAVA_HOME",
@@ -2641,8 +2648,7 @@ class WorkerOpJournal:
             raise
 
     def __del__(self) -> None:
-        with contextlib.suppress(Exception):
-      
+        with contextli
 ```
 
 
@@ -2651,13 +2657,11 @@ class WorkerOpJournal:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #103** (2026-12-15): **chore(release): prepare v0.2.0 release metadata, changelog, and docs sync**
-  *Symptoms*: ## Summary Implements Phase 2 / PR 2.3: prepares `simbox` `v0.2.0` release metadata, comprehensive `CHANGELOG.md`, and final product/engineering documentation reconciliation covering Slices 1–4B, Phase 1 fixes, and Phase 4 features.  ### Changes - `pyproject.toml` & `src/simbox/__init__.py`: bumps version to `0.2.0` (preserving MIT license, `LICENSE`/`NOTICE.md`/`TRADEMARK.md` packaging metadata, and zero runtime third-party dependencies). - `CHANGELOG.md`: adds full `[0.2.0] - 2026-12-15` release notes covering Slices 1–4A, Phase 1 hardening (`#69`, `#80`, `#81`, `#82`, `#83`, `#84`, `#85`), Slice 4B cloud/multi-arch/K8s (`#57`, `#86`, `#88`, `#90`, `#98`), and Phase 4 workflows/hardening (`#89`, `#91`, `#92`, `#93`, `#94`, `#95`, `#96`, `#97`, `#99`, `#100`, `#101`). - `README.md`, `ROADMAP.md`, `docs/PARITY.md`, `docs/engineering/{current-state,known-issues,roadmap}.md`, `tests/test_docs_contracts.py`: synchronized truthfully with current `main` (including marking Slice 4B and Phase 4 implemented, `#MAIN-2` resolved, Android binary AXML `verify`/`sweep` supported, and honestly preserving pending live-hardware sign-off boundaries).  ## Verification - `ruff check .`, `ruff format --check .`, `mypy src/simbox` (133 source files), `shellcheck` + `bash -O compat32 -n` - Full `pytest` suite (**5,109 passed**) - Wheel + sdist build, `--no-deps` isolated venv install, `simbox --version` == `simbox 0.2.0`, `simbox --help`, `simbox completion bash | bash -n`, MIT + 3 license files +
-
-- **Issue #102** (2026-12-15): **feat(cli): wire deterministic multi-node --shards flags into simbox test**
-  *Symptoms*: ## Summary Completes the CLI surface for Phase 4 / PR 4.2: adds opt-in deterministic multi-node test sharding flags (`--shards`, `--shard-target`, `--max-concurrency`) to `simbox test`.  ### Changes - `src/simbox/cli/workflow.py`:   - Adds `--shards N`, repeatable `--shard-target TARGET`, `--max-concurrency N`, and `--output-artifact` alias for `--output` on `simbox test`.   - Validates flag combinations fail-closed (`--shards` <-> `--shard-target`, rejecting `--output`/`--output-artifact`/`--op-id`/`--workflow` with sharding).   - Lazily dispatches to `run_sharded_test_step` (preserving PEP 562 lazy CLI imports), formats both `--json` and human summaries for dry-run plans and shard execution results, and exits `0` on pass/dry-run or `1` on partial/full shard failure. - `tests/test_fabric_sharding.py`: 12 new CLI regression tests covering validation, dry runs, all-pass and partial-failure exit codes, and host-env isolation.  ## Verification - `ruff check .`, `ruff format --check .`, `mypy src/simbox` (133 source files), `shellcheck` + `bash -O compat32 -n` - Full `pytest` suite (**5,117 passed**, 4 skipped) + PEP 562 lazy-import check
+- **Issue #67** (2026-12-17): **error: x86sim command timed out after 60.0s: start iphone18max**
+  *Symptoms*: ### What happened?  Ref to the [Quickstart] section at [https://github.com/anshpay/simbox].  Everything is fine before running boot operation on my AMD Ryzen9 5950X with 128G memory and GTX 1050Ti ,Ubuntu 26.04 LTS.  > simbox native boot iphone18max error: x86sim command timed out after 60.0s: start iphone18max hint: Verify host load and that no x86sim daemon is wedged.  ### Reproduction Steps  python -m venv myvenv source ./myvenv/bin/activate pip --version pip 25.1.1 from /vphone/ios/simbox/myvenv/lib/python3.14/site-packages/pip (python 3.14)  git clone https://github.com/anshpay/simbox.git cd simbox pip install -e .  simbox engine install --backend x86sim simbox native status simbox native gpus simbox native presets  simbox native setup-xcode --xip ../../deps/Xcode_27.2.xip simbox native runtime fetch 24B8117 simbox native create iphone18max --preset iphone-18-pro-max --gpu auto simbox native boot iphone18max   # Broken here    ### Host Environment  > lsb_release -a No LSB modules are available. Distributor ID: Ubuntu Description:    Ubuntu 26.04.1 LTS Release:        26.04 Codename:       resolute  > uname -a Linux mx 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux  > python --version Python 3.14.4  > pip --version pip 25.1.1 from /usr/lib/python3/dist-packages/pip (python 3.14)  > free -h                total        used        free      shared  buff/cache   available Mem:           121Gi        10Gi       2.7Gi       795Mi 
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/anshpay/simbox/pull/102?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summary><strong>
+  > After pulling latest code with commit `17e46f074`,  `simbox native boot iphone18max` still not work.  What I do: ```shell > git pull origin main > pip install -e . > simbox native status simbox native (x86sim) — READY   Binary:      /home/mx/.local/share/simbox/engine/x86sim/releases/0.12.9/x86sim.AppImage   Darling:     userns   GPU:         NVIDIA GeForce GTX 1050 Ti · discrete (2 usable)   AOT:         available   Can Boot:    yes  [OK]   Processor                AMD Ryzen 9 5950X 16-Core Processor, 32 threads [OK]   Linux kernel             7.0.0-48-generic [OK]   Memory                   121 GB [OK]   Disk space               76 GB free in /home/mx/.local/share/x86sim [OK]   Graphics (Vulkan)        drivers: asahi, freedreno, gfxstream_vk, intel, intel_hasvk, nouveau, nvidia, radeon, virtio [OK]   Programs                 curl, openssl, setsid, ip, ipsw, 7-Zip [OK]   Resource limits          systemd user manager: devices get a disk IO cap and low CPU priority [OK]   Apple's simula
+  > Landed #80 on `main` (building on @MSedgeMC's fix in #68):  1. `x86sim start` now receives the full `--timeout` budget (plus `--wait-slot`, minimum 60s) instead of timing out at a hardcoded 60s. 2. Default per-phase boot timeout (`--timeout`) is now **360s** for startup and **360s** for `wait home`, giving cold first boots and `x86sim`'s 180s stall recovery room to finish. 3. If `wait home` still exits 1 with `no frame`, Simbox now prints next steps to inspect `simbox native devices --json` and the AppImage boot log (`~/.cache/x86sim/launcher-boot-<device-id>.log`) before retrying.  Leaving this issue open until you can retest on `main` (and if `no frame` still occurs, please attach the boot log so we can investigate the underlying frame/GPU stall).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2674,745 +2678,243 @@ class WorkerOpJournal:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a93a7b2f` (2026-12-15)
-**Commit Message**: fix(net): restore socket timeout and bound reads strictly to deadline (#81)
+### Incident Patch 1: `80d6a02f` (2026-12-18)
+**Commit Message**: Keep build diagnostics when the checked-out revision changes
 
-Completes #64 by restoring the original socket timeout in `finally`, clamping each read to `min(orig_timeout, remaining)` without the 50 ms floor, temporarily using the remaining deadline on nonblocking (`0.0`) sockets while restoring `0.0` afterward, and adding real-socket regression coverage.
-
-Refs #64.
-Co-authored-by: MSedge <[REDACTED_EMAIL]>
-
-**File**: `src/simbox/core/net.py` (modified, +48/-25)
+**File**: `src/simbox/deploy/mesh_worker.py` (modified, +14/-3)
 ```diff
-@@ -269,33 +269,56 @@ def read_bounded_stream(
-     read_fn = resp.read1 if callable(getattr(resp, "read1", None)) else resp.read
-     chunks: list[bytes] = []
-     total_bytes = 0
--    while True:
--        remaining_time = deadline - time.monotonic()
--        if remaining_time <= 0.0:
--            raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline")
-+    orig_timeout: float | None = None
-+    if active_sock is not None:
-+        try:
-+            orig_timeout = active_sock.gettimeout()
-+        except (AttributeError, OSError):
-+            # Leave the socket untouched if its original mode cannot be restored.
-+            active_sock = None
-+    try:
-+        while True:
-+            remaining_time = deadline - time.monotonic()
-+            if remaining_time <= 0.0:
-+                raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline")
-+            if active_sock is not None:
-+                # None or nonblocking (0.0) wait up to the remaining deadline so a
-+                # nonblocking read1() returning None/b"" on EAGAIN never silently truncates
-+                # an undeclared-length body; finally: always restores orig_timeout.
-+                if orig_timeout is not None and orig_timeout > 0.0:
-+                    remaining_time = min(orig_timeout, remaining_time)
-+                with contextlib.suppress(OSError):
-+                    active_sock.settimeout(remaining_time)
-+            try:
-+                chunk = read_fn(DOWNLOAD_CHUNK_SIZE)
-+            except TimeoutError as exc:
-+                raise EngineInstallError(
-+                    f"Download from {url} exceeded wall-clock deadline"
-+                ) from exc
-+            if chunk is None:
-+                raise EngineInstallError(
-+                    f"Download from {url} failed: nonblocking stream returned no data before EOF"
-+                )
-+            if not chunk:
-+                break
-+            total_bytes += len(chunk)
-+            if total_bytes > max_bytes:
-+                raise EngineInstallError(
-+                    f"Response from {url} exceeded size limit of {max_bytes} bytes"
-+                )
-+            if declared is not None and total_bytes > declared:
-+                raise EngineInstallError(
-+                    f"Download from {url} exceeded declared Content-Length: received {total_bytes} "
-+                    f"of {declared} bytes"
-+                )
-+            if sink is not None:
-+                sink.write(chunk)
-+            else:
-+                chunks.append(chunk)
-+    finally:
-         if active_sock is not None:
-             with contextlib.suppress(OSError):
--                active_sock.settimeout(max(0.05, remaining_time))
--        try:
--            chunk = read_fn(DOWNLOAD_CHUNK_SIZE)
--        except TimeoutError as exc:
--            raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline") from exc
--        if not chunk:
--            break
--        total_bytes += len(chunk)
--        if total_bytes > max_bytes:
--            raise EngineInstallError(
--                f"Response from {url} exceeded size limit of {max_bytes} bytes"
--            )
--        if declared is not None and total_bytes > declared:
--            raise EngineInstallError(
--                f"Download from {url} exceeded declared Content-Length: received {total_bytes} "
--                f"of {declared} bytes"
--            )
--        if sink is not None:
--            sink.write(chunk)
--        else:
--            chunks.append(chunk)
-+                active_sock.settimeout(orig_timeout)
-     if declared is not None and total_bytes < declared:
-         raise EngineInstallError(
-             f"Download from {url} was truncated: received {total_bytes} of "
-```
-
-**File**: `tests/test_core.py` (modified, +99/-0)
-```diff
-@@ -6,10 +6,12 @@
- import http.client
- import io
- import os
-+import socket
- import stat
- import subprocess
- import sys
- import tarfile
-+import threading
- import time
- from pathlib import Path
- from typing import Any
-@@ -744,6 +746,103 @@ def open(self, *_args: object, **_kwargs: object) -> _HeadersResp:
-                 )
-             assert not dest_conflict.exists()
- 
-+    @pytest.mark.parametrize(
-+        ("socket_timeout", "budget"), [(2.0, 0.2), (0.1, 2.0)], ids=["deadline", "shorter-socket"]
-+    )
-+    def test_deadline_bounds_blocking_socket_read(
-+        self, socket_timeout: float, budget: float
-+    ) -> None:
-+        server, client = socket.socketpair()
-+        with server, client, http.client.HTTPResponse(client) as resp:
-+            client.settimeout(socket_timeout)
-+            # Leave the peer open without sending the promised body.
-+            server.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\n")
-+            resp.begin()
-+            started = time.monotonic()
-+            with pytest.raises(EngineInstallError, match="deadline"):
-+                read_bounded_stream(resp, max_bytes=1024, deadline=started + budget, url="console")
-+            assert time.monotonic() - started < 0.8
-+            assert client.gettimeout() == socket_timeout
-+
-+    @pytest.mark.parametrize("original", [12.0, None, 0.0])
-+    def test_reused_connection_preserves_timeout(self, original: float | None) -> None:
-+        server, client = socket.socketpair()
-+        with server, client:
-+            client.settimeout(original)
-+            for body in (b"{}", b"[]"):
-+                server.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n" + body)
-+                with http.client.HTTPResponse(client) as resp:
-+                    resp.begin()
-+                    result = read_bounded_stream(
-+                        resp, max_bytes=2, deadline=time.monotonic() + 0.2, url="console"
-+                    )
-+                    assert result == body
-+                    assert client.gettimeout() == original
-+
-+    def test_size_limit_restores_explicit_socket_timeout(self) -> None:
-+        server, client = socket.socketpair()
-+        with server, client, client.makefile("rb") as stream:
-+            client.settimeout(12.0)
-+            server.sendall(b"abc")
-+            with pytest.raises(EngineInstallError, match="size limit"):
-+                read_bounded_stream(
-+                    stream, max_bytes=2, deadline=time.monotonic() + 0.2, url="console", sock=client
-+                )
-+            assert client.gettimeout() == 12.0
-+
-+    def test_nonblocking_socket_waits_for_delayed_undeclared_length_body(self) -> None:
-+        server, client = socket.socketpair()
-+        headers_sent = threading.Event()
-+
-+        def peer() -> None:
-+            server.sendall(b"HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n")
-+            headers_sent.set()
-+            time.sleep(0.05)
-+            server.sendall(b"delayed-body")
-+            server.shutdown(socket.SHUT_WR)
-+
-+        writer = threading.Thread(target=peer, daemon=True)
-+        writer.start()
-+        try:
-+            with server, client, http.client.HTTPResponse(client) as resp:
-+                assert headers_sent.wait(timeout=1.0)
-+                client.settimeout(2.0)
-+                resp.begin()
-+                client.settimeout(0.0)
-+                body = read_bounded_stream(
-+                    resp, max_bytes=1024, deadline=time.monotonic() + 1.0, url="console"
-+                )
-+                assert body == b"delayed-body"
-+                assert client.gettimeout() == 0.0
-+        finally:
-+            writer.join(timeout=2.0)
-+
-+    def test_nonblocking_socket_stalled_undeclared_length_body_times_out(self) -> None:
-+        server, client = socket.socketpair()
-+        with server, client, http.client.HTTPResponse(client) as resp:
-+            server.sendall(b"HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n")
-+            client.settimeout(2.0)
-+            resp.begin()
-+            client.settimeout(0.0)
-+            with pytest.raises(EngineInstallError, match="deadline"):
-+                read_bounded_stream(
-+                    resp, max_bytes=1024, deadline=time.monotonic() + 0.15, url="console"
-+                )
-+            assert client.gettimeout() == 0.0
-+
-+    def test_nonblocking_stream_returning_none_raises_instead_of_truncating(self) -> None:
-+        class _NoneStream:
-+            def __init__(self) -> None:
-+                self.headers: dict[str, str] = {}
-+
-+            def read1(self, _n: int) -> bytes | None:
-+                return None
-+
-+        with pytest.raises(EngineInstallError, match="nonblocking stream"):
-+            read_bounded_stream(
-+                _NoneStream(), max_bytes=1024, deadline=time.monotonic() + 1.0, url="console"
-+            )
-+
- 
- class TestCoreSubprocAndHost:
-     def test_bounded_capture_drains_both_pipes_and_keeps_exit_status(self) -> None:
-```
-
----
-
-### Incident Patch 2: `e670ad7d` (2026-12-15)
-**Commit Message**: fix(turbo): verify x86sim dedicated scope helpers and add Linux pidfd syscall fallback (#79)
-
-* fix(turbo): bind x86sim dedicated scope helpers and add Linux pidfd syscall fallback
-
-Fixes real-infrastructure blocker #MAIN-1 found during post-merge Stage 2
-verification on live x86sim 0.12.6:
-
-- Exclude AppImage squashfuse mount servers (*.appimage) from
-  _is_x86sim_runtime_executable so UUID-bound freeze never attempts to
-  SIGSTOP a userspace FUSE server sitting in the caller's cgroup.
-- Include XPC_SIMULATOR_LAUNCHD_NAME and SIMULATOR_DEVICE_UDID in
-  _PROC_UUID_ENV_KEYS and match embedded UUIDs in simulator env values
-  while ignoring unrelated non-simulator environment UUIDs.
-- Verify helper daemons (mtlvk, x86sim ctl simaudio, x86sim ctl
-  mdnsresponder) via _verify_pids_uuid_binding when they share a
-  dedicated per-instance x86sim.slice/x86sim-<pid>.scope (or
-  device-dedicated) cgroup v2 with >=1 directly UUID-matched process
-  and zero conflicting UUIDs or foreign-UID processes in that scope.
-- Add lazy Linux x86_64/aarch64 SYS_pidfd_open (434) and
-  SYS_pidfd_send_signal (424) ctypes fallbacks when standalone Python
-  builds omit os.pidfd_open / signal.pidfd_send_signal.
-
-
-**File**: `src/simbox/turbo/freeze.py` (modified, +374/-31)
-```diff
-@@ -11,10 +11,12 @@
- import json
- import logging
- import os
-+import platform
- import re
- import shlex
- import signal
- import stat
-+import sys
- import threading
- import time
- from collections.abc import Callable, Iterator, Mapping, Sequence
-@@ -1155,6 +1157,89 @@ def _read_pidfd_pid(
-     return None
- 
- 
-+_SYS_PIDFD_SEND_SIGNAL = 424
-+_SYS_PIDFD_OPEN = 434
-+_UNIFIED_PIDFD_ARCHES = frozenset({"x86_64", "amd64", "aarch64", "arm64"})
-+_PIDFD_LIBC: Any | None = None
-+_PIDFD_LIBC_INITIALIZED = False
-+_PIDFD_LIBC_LOCK = threading.Lock()
-+
-+
-+def _load_linux_pidfd_libc() -> Any | None:
-+    """Lazily load libc for Linux pidfd syscalls when Python lacks os.pidfd_open."""
-+    global _PIDFD_LIBC, _PIDFD_LIBC_INITIALIZED
-+    if _PIDFD_LIBC_INITIALIZED:
-+        return _PIDFD_LIBC
-+    with _PIDFD_LIBC_LOCK:
-+        if _PIDFD_LIBC_INITIALIZED:
-+            return _PIDFD_LIBC
-+        if sys.platform == "linux" and platform.machine().lower() in _UNIFIED_PIDFD_ARCHES:
-+            try:
-+                import ctypes
-+
-+                libc = ctypes.CDLL(None, use_errno=True)
-+                libc.syscall.restype = ctypes.c_long
-+                _PIDFD_LIBC = libc
-+            except OSError:
-+                _PIDFD_LIBC = None
-+        _PIDFD_LIBC_INITIALIZED = True
-+        return _PIDFD_LIBC
-+
-+
-+def _pidfd_open(pid: int, flags: int = 0) -> int:
-+    """Open a Linux pidfd via ``os.pidfd_open`` or direct ``SYS_pidfd_open`` fallback."""
-+    native = getattr(os, "pidfd_open", None)
-+    if callable(native):
-+        return int(native(pid, flags))
-+    libc = _load_linux_pidfd_libc()
-+    if libc is not None:
-+        import ctypes
-+
-+        ctypes.set_errno(0)
-+        fd = int(
-+            libc.syscall(
-+                ctypes.c_long(_SYS_PIDFD_OPEN),
-+                ctypes.c_int(int(pid)),
-+                ctypes.c_uint(int(flags)),
-+            )
-+        )
-+        if fd < 0:
-+            err = ctypes.get_errno() or errno.ENOSYS
-+            raise OSError(err, os.strerror(err))
-+        return fd
-+    raise OSError(errno.ENOSYS, "pidfd_open is unavailable on this platform")
-+
-+
-+def _pidfd_send_signal(pidfd: int, sig: int, flags: int = 0) -> None:
-+    """Signal a Linux pidfd via ``signal.pidfd_send_signal`` or ``SYS_pidfd_send_signal``."""
-+    native = getattr(signal, "pidfd_send_signal", None)
-+    if callable(native):
-+        if flags:
-+            native(pidfd, sig, None, flags)
-+        else:
-+            native(pidfd, sig)
-+        return
-+    libc = _load_linux_pidfd_libc()
-+    if libc is not None:
-+        import ctypes
-+
-+        ctypes.set_errno(0)
-+        rc = int(
-+            libc.syscall(
-+                ctypes.c_long(_SYS_PIDFD_SEND_SIGNAL),
-+                ctypes.c_int(int(pidfd)),
-+                ctypes.c_int(int(sig)),
-+                ctypes.c_void_p(0),
-+                ctypes.c_uint(int(flags)),
-+            )
-+        )
-+        if rc < 0:
-+            err = ctypes.get_errno() or errno.ENOSYS
-+            raise OSError(err, os.strerror(err))
-+        return
-+    raise OSError(errno.ENOSYS, "pidfd_send_signal is unavailable on this platform")
-+
-+
- def _open_verified_pidfd(
-     pid: int,
-     expected_uid: int,
-@@ -1174,7 +1259,7 @@ def _open_verified_pidfd(
-     pidfd = -1
-     try:
-         try:
--            pidfd = os.pidfd_open(pid, 0)
-+            pidfd = _pidfd_open(pid, 0)
-         except ProcessLookupError:
-             return None
-         cur = _read_proc_uid_and_starttime(pid, proc_root=proc_root, raise_on_io_error=True)
-@@ -1383,11 +1468,20 @@ def _probe_pid_liveness_independent(
-     return "live"
- 
- 
--def _read_proc_cgroup_v2_relpath(pid: int, *, proc_root: Path | None = None) -> str | None:
-+def _read_proc_cgroup_v2_relpath(
-+    pid: int,
-+    *,
-+    proc_root: Path | None = None,
-+    raise_on_io_error: bool = False,
-+) -> str | None:
-     if isinstance(pid, bool) or not isinstance(pid, int) or not (1 < pid <= _MAX_LINUX_PID):
-         return None
-     root = proc_root if proc_root is not None else _PROC_ROOT
--    txt = _read_bounded_sysfs_text(root / str(pid) / "cgroup", max_bytes=4096)
-+    txt = _read_bounded_sysfs_text(
-+        root / str(pid) / "cgroup",
-+        max_bytes=4096,
-+        raise_on_io_error=raise_on_io_error,
-+    )
-     if not txt:
-         return None
-     for line in txt.splitlines():
-@@ -1405,14 +1499,32 @@ def _build_device_marker_re(device_name: str) -> re.Pattern[str]:
-     )
- 
- 
-+def _is_appimage_executable(argv0: str, exe_target: str = "") -> bool:
-+    """Return True for AppImage squashfuse mount servers (*.appimage).
-+
-+    On Linux, AppImage runtimes fork a squashfuse daemon that stays in the caller's
-+    cgroup serving /tmp/.mount_x86sim*; stopping a FUSE server risks D-state hangs.
-+    Also strips the kernel's ``" (deleted)"`` suffix on unlinked ``/proc/<pid>/exe`` targets.
-+    """
-+    for candidate in (exe_target, argv0):
-+        if not candidate:
-+            continue
-+        cleaned = candidate.removesuffix(" (deleted)")
-+ 
-```
-
-**File**: `src/simbox/turbo/pool.py` (modified, +25/-37)
-```diff
-@@ -66,10 +66,10 @@
-     open_verified_pidfd,
-     parse_thaw_intent,
-     pid_uuid_binding,
-+    pidfd_send_signal,
-     probe_pid_liveness_independent,
-     read_bounded_json_file,
-     read_bounded_json_with_bytes,
--    read_proc_cmdline_args,
-     read_proc_uid_state_and_starttime,
-     read_regular_file_bytes_bounded,
-     read_strict_freeze_json_file,
-@@ -81,6 +81,7 @@
-     validate_non_flag_text,
-     validate_safe_name,
-     verify_cgroup_frozen_membership,
-+    verify_pids_uuid_binding,
-     wait_cgroup_frozen,
-     write_cgroup_freeze_value,
- )
-@@ -768,7 +769,7 @@ def _refreeze_resumed_pids_best_effort(
-                         clean_dev,
-                     )
-                     continue
--                signal.pidfd_send_signal(fd_slot[0], signal.SIGSTOP)
-+                pidfd_send_signal(fd_slot[0], signal.SIGSTOP)
-                 signaled.append((r_pid, r_start))
-             except ProcessLookupError:
-                 continue
-@@ -900,7 +901,7 @@ def _resume_verified_pid(
-         on_before_signal()
-         maybe_resumed_pids.append((pid, starttime))
-         try:
--            signal.pidfd_send_signal(pidfd_slot[0], signal.SIGCONT)
-+            pidfd_send_signal(pidfd_slot[0], signal.SIGCONT)
-         except ProcessLookupError:
-             maybe_resumed_pids.pop()
-             on_not_resumed()
-@@ -1397,22 +1398,16 @@ def _verify_pinned_freeze_membership(
-                 cgroup_root=cgroup_root,
-             )
- 
--        for cand_pid, cand_st in post_pids:
--            binding = pid_uuid_binding(
--                cand_pid,
--                read_proc_cmdline_args(cand_pid, proc_root=proc_root),
--                expected_uuid=clean_expected_uuid,
--                starttime=cand_st,
--                ps_uuid_bound_pids=merged_bound,
--                proc_root=proc_root,
--            )
--            if binding != "match":
--                raise FreezeIdentityMismatchError(
--                    f"Refusing pinned freeze for native device {clean_dev!r}: "
--                    f"post-freeze PID {cand_pid} lacks verified ownership for UUID "
--                    f"{clean_expected_uuid!r} (status={binding})."
--                )
--            if record.method == "sigstop":
-+        verify_pids_uuid_binding(
-+            post_pids,
-+            device_name=clean_dev,
-+            expected_uuid=clean_expected_uuid,
-+            ps_uuid_bound_pids=merged_bound,
-+            proc_root=proc_root,
-+            pid_uuid_binding_fn=pid_uuid_binding,
-+        )
-+        if record.method == "sigstop":
-+            for cand_pid, cand_st in post_pids:
-                 try:
-                     post_info = read_proc_uid_state_and_starttime(
-                         cand_pid, proc_root=proc_root, raise_on_io_error=True
-@@ -1447,7 +1442,7 @@ def _rollback_early_sigstop_handles(
-         try:
-             for spid, _stime, spidfd in stopped_handles:
-                 try:
--                    signal.pidfd_send_signal(spidfd, signal.SIGCONT)
-+                    pidfd_send_signal(spidfd, signal.SIGCONT)
-                 except ProcessLookupError:
-                     unresolved_pids.pop(spid, None)
-                 except OSError:
-@@ -1571,21 +1566,14 @@ def freeze_device(
-                     hint=f"Boot it first with 'simbox native boot {clean_dev}'.",
-                 )
-             if clean_expected_uuid is not None:
--                for cand_pid, cand_st in pids:
--                    binding = pid_uuid_binding(
--                        cand_pid,
--                        read_proc_cmdline_args(cand_pid, proc_root=proc_root),
--                        expected_uuid=clean_expected_uuid,
--                        starttime=cand_st,
--                        ps_uuid_bound_pids=ps_uuid_bound_pids,
--                        proc_root=proc_root,
+@@ -1839,9 +1839,20 @@ def execute_mesh_job(
+                 if params.get("expected_source_rev") is not None:
+                     # Pin the full pre-build HEAD even for abbreviated requests.
+                     # Generated outputs may themselves be untracked.
+-                    _verify_exec_root_git_rev(
+-                        resolved_root, expected_rev=actual_rev, allow_dirty=True
 -                    )
--                    if binding != "match":
--                        raise FreezeIdentityMismatchError(
--                            f"Refusing UUID-bound freeze for native device {clean_dev!r}: "
--                            f"PID {cand_pid} lacks verified ownership for UUID "
--                            f"{clean_expected_uuid!r} (status={binding})."
--                        )
-+                verify_pids_uuid_binding(
-+                    pids,
-+                    device_name=clean_dev,
-+                    expected_uuid=clean_expected_uuid,
-+                    ps_uuid_bound_pids=ps_uuid_bound_pids,
-+                    proc_root=proc_root,
-+                    pid_uuid_binding_fn=pid_uuid_binding,
-+                )
- 
-             # Only use cgroup.freeze when the cgroup manager explicitly guarantees
-             # exclusive device ownership across the write; otherwise use race-free pidfd handles.
-@@ -1685,7 +1673,7 @@ def freeze_device(
-                             # transfers ownership to stopped_handles before SIGINT can surface.
-                             with defer_sigint():
-                                 try:
--                                   
++                    try:
++                        _verify_exec_root_git_rev(
++                            resolved_root, expected_rev=actual_rev, allow_dirty=True
++                        )
++                    except FabricError as exc:
++                        return MeshJobResult(
++                            ok=False,
++                            op=op,
++                            outcome="failed",
++                            detail=exc.message,
++                            data=step_data,
++                            error=exc.message,
++                            error_type=type(exc).__name__,
++                        )
+                 resolved_out = _resolve_contained_path(resolved_root, rel_out_art, must_exist=True)
+                 store = (
+                     ArtifactStore(paths)
 ```
 
-**File**: `tests/test_turbo.py` (modified, +428/-0)
+**File**: `tests/test_mesh_cas_and_remote_exec.py` (modified, +7/-1)
 ```diff
-@@ -10384,3 +10384,431 @@ def _g_write(path: Path, payload: Any) -> None:
-             g_live.discard(fd)
-             with contextlib.suppress(OSError):
-                 real_close(fd)
-+
-+
-+def test_x86sim_appimage_fuse_excluded_and_launchd_name_uuid_matched(
-+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    """AppImage FUSE mount servers are never matched as simulator workload PIDs, while
-+    XPC_SIMULATOR_LAUNCHD_NAME embedded UUIDs verify binding and unrelated env UUIDs are ignored."""
-+    from simbox.turbo.freeze import (
-+        FreezeIdentityMismatchError,
-+        _discover_device_pids,
-+        _is_x86sim_runtime_executable,
-+        _pid_uuid_binding,
-+    )
-+
-+    udid_a = "11111111-aaaa-4bbb-8ccc-111111111111"
-+    udid_b = "22222222-aaaa-4bbb-8ccc-222222222222"
-+    unrelated_uuid = "33333333-aaaa-4bbb-8ccc-333333333333"
-+    assert (
-+        _is_x86sim_runtime_executable(
-+            "/home/user/.local/share/simbox/engine/x86sim/releases/0.12.6/x86sim.AppImage",
-+            "/home/user/.local/share/simbox/engine/x86sim/releases/0.12.6/x86sim.AppImage",
-+        )
-+        is False
-+    )
-+    assert (
-+        _is_x86sim_runtime_executable(
-+            "/usr/local/bin/x86sim",
-+            "/home/u/.local/share/simbox/engine/x86sim/0.12.6/x86sim.AppImage (deleted)",
-+        )
-+        is False
-+    )
-+    assert (
-+        _is_x86sim_runtime_executable(
-+            "/home/user/.local/share/x86sim/app/0.12.6/tools/launcher/target/release/x86sim",
-+            "",
-+        )
-+        is True
-+    )
-+
-+    fake_proc = tmp_path / "proc"
-+    my_uid = os.geteuid()
-+    monkeypatch.setattr(os, "getpid", lambda: 99991)
-+    monkeypatch.setattr(os, "getppid", lambda: 99990)
-+
-+    def _mk_proc(
-+        pid: int,
-+        *,
-+        start: int,
-+        cmdline: bytes,
-+        env: bytes = b"",
-+        cgroup: str | None = None,
-+    ) -> None:
-+        pdir = fake_proc / str(pid)
-+        pdir.mkdir(parents=True, exist_ok=True)
-+        (pdir / "status").write_text(
-+            f"Name:\tx86sim\nUid:\t{my_uid}\t{my_uid}\t{my_uid}\t{my_uid}\n",
-+            encoding="utf-8",
-+        )
-+        (pdir / "stat").write_text(
-+            f"{pid} (x86sim) S " + " ".join(["0"] * 18) + f" {start} 0 0\n",
-+            encoding="utf-8",
-+        )
-+        (pdir / "cmdline").write_bytes(cmdline)
-+        (pdir / "environ").write_bytes(env)
-+        if cgroup is not None:
-+            (pdir / "cgroup").write_text(f"0::{cgroup}\n", encoding="utf-8")
-+
-+    # AppImage squashfuse server sits in caller's cgroup with no UUID — must be excluded,
-+    # including when explicitly passed in ps_pids even if placed in the dedicated scope.
-+    _mk_proc(
-+        70001,
-+        start=100,
-+        cmdline=(
-+            b"/home/u/.local/share/simbox/engine/x86sim/releases/0.12.6/x86sim.AppImage\x00"
-+            b"x86sim\x00start\x00/home/u/.local/share/x86sim/var/device-a64-iphone18\x00"
-+        ),
-+        env=f"T3CODE_THREAD_ID={unrelated_uuid}\x00".encode(),
-+        cgroup="/user.slice/user-1000.slice/user@1000.service/x86sim.slice/x86sim-70000.scope",
-+    )
-+    # Real iOS daemon carrying XPC_SIMULATOR_LAUNCHD_NAME + unrelated LaunchInstanceID.
-+    _mk_proc(
-+        70002,
-+        start=200,
-+        cmdline=b"/opt/x86sim/RuntimeRoot/System/Library/CoreServices/SpringBoard\x00",
-+        env=(
-+            f"XPC_SIMULATOR_LAUNCHD_NAME=com.apple.CoreSimulator.SimDevice.{udid_a.upper()}\x00"
-+            f"LaunchInstanceID={unrelated_uuid}\x00"
-+        ).encode(),
-+        cgroup="/user.slice/user-1000.slice/user@1000.service/x86sim.slice/x86sim-70000.scope",
-+    )
-+    assert (
-+        _pid_uuid_binding(
-+            70002,
-+            ["/opt/x86sim/RuntimeRoot/System/Library/CoreServices/SpringBoard"],
-+            expected_uuid=udid_a,
-+            starttime=200,
-+            proc_root=fake_proc,
-+        )
-+        == "match"
-+    )
-+    assert (
-+        _pid_uuid_binding(
-+            70002,
-+            ["/opt/x86sim/RuntimeRoot/System/Library/CoreServices/SpringBoard"],
-+            expected_uuid=udid_b,
-+            starttime=200,
-+            proc_root=fake_proc,
-+        )
-+        == "mismatch"
-+    )
-+    assert _discover_device_pids(
-+        "iphone18",
-+        ps_pids=[70001, 70002],
-+        proc_root=fake_proc,
-+        expected_uuid=udid_a,
-+        ps_uuid_bound_pids={70001: 100},
-+    ) == [(70002, 200)]
-+
-+    # Conflicting UUID in XPC_SIMULATOR_LAUNCHD_NAME still fails closed.
-+    with pytest.raises(FreezeIdentityMismatchError, match="70002"):
-+        _discover_device_pids(
-+            "iphone18",
-+            ps_pids=[70002],
-+            proc_root=fake_proc,
-+            expected_uuid=udid_b,
-+        )
-+
-+
-+@pytest.mark.parametrize(
-+    "case",
-+    [
-+        "same_scope",
-+        "unnamed_helper_in_scope",
-+        "shared_cgroup",
-+        "slice_only",
-+        "other_scope",
-+        "poisoned_uuid",
-+        "poisoned_uid",
-+        "unrea
+@@ -577,7 +577,8 @@ def test_remote_run_step_e2e_source_rev_allowlist_env_scrub_and_artifact_return(
+             "> build/Out.app/Info.plist\n"
+             'printf "binary-data" > build/Out.app/Out\n'
+             "chmod 755 build/Out.app/Out\n"
+-            'if [ "$1" = move-head ]; then git commit --allow-empty -qm moved; fi\n'
++            'if [ "$1" = move-head ]; then '
++            "git commit --allow-empty -qm moved; echo MOVED >&2; fi\n"
+             'echo "BUILD_OK"\n',
+             encoding="utf-8",
+         )
+@@ -696,6 +697,11 @@ def test_remote_run_step_e2e_source_rev_allowlist_env_scrub_and_artifact_return(
+                 assert not moved.ok
+                 assert "does not match" in moved.detail
+                 assert head_rev in moved.detail
++                assert moved.data["source_rev"] == head_rev
++                assert moved.data["exit_code"] == 0
++                assert "BUILD_OK" in moved.data["stdout"]
++                assert "MOVED" in moved.data["stderr"]
++                assert "artifact_id" not in moved.data
+                 assert not moved.artifacts
+             finally:
+                 stop.set()
 ```
 
 ---
 
-### Incident Patch 3: `9a19e2f1` (2026-12-14)
-**Commit Message**: fix(native): give x86sim start the boot timeout budget
+### Incident Patch 2: `eabbec22` (2026-12-18)
+**Commit Message**: Synchronize timeout tests with probe entry and late completion
 
-The start subprocess was capped at a hard-coded 60 s while the
---timeout value only applied to the later wait-home step, so a first
-boot that legitimately takes longer failed with:
-x86sim command timed out after 60.0s: start <name>
-
-Derive the start timeout from home_timeout (plus any --wait-slot
-budget), clamped to the maximum supported timeout, and cover it with
-a regression test.
-
-(cherry picked from commit 17a844f9afc9c2be8d9b4807dda467af01974e7e)
-
-**File**: `src/simbox/native/client.py` (modified, +4/-1)
+**File**: `tests/test_fabric_models.py` (modified, +40/-14)
 ```diff
-@@ -698,7 +698,10 @@ def start_device(
-         start_args = ["start", target_selector]
-         if clean_wait_slot > 0:
-             start_args.extend(["--wait", str(clean_wait_slot)])
--        start_proc = self._run(start_args, timeout=max(60.0, float(clean_wait_slot) + 60.0))
-+        start_timeout = min(
-+            _MAX_TIMEOUT_SECONDS, max(60.0, float(clean_wait_slot) + clean_home_timeout)
-+        )
-+        start_proc = self._run(start_args, timeout=start_timeout)
+@@ -1431,6 +1431,25 @@ def provenance(self) -> HardwareProvenance:
+         assert res_prop[0].status is NodeStatus.READY
+         assert prop_calls == 1
  
-         if not wait_home:
-             elapsed = time.monotonic() - t0
++        def probe_until_started(
++            registry: DriverRegistry, *started: _threading.Event
++        ) -> list[NodeCapabilityManifest]:
++            from types import SimpleNamespace
++
++            # Expire the probe budget only after every driver enters. A busy
++            # runner may otherwise exhaust it before a worker even starts.
++            # Keep a real upper bound in case a worker never reaches its gate.
++            limit = _time.monotonic() + 5.0
++
++            def clock() -> float:
++                if all(event.is_set() for event in started) or _time.monotonic() >= limit:
++                    return 1.0
++                return 0.0
++
++            with monkeypatch.context() as patch:
++                patch.setattr(proto_mod, "time", SimpleNamespace(monotonic=clock))
++                return registry.probe_all(timeout=0.05)
++
+         # 2. Hung driver is not re-entered while previous probe is running, and recovers once done.
+         hung_entered = _threading.Event()
+         hung_release = _threading.Event()
+@@ -1469,8 +1488,8 @@ def probe_capabilities(
+         reg_hung.register(hung_drv)
+         hung_prop_guard = True
+         try:
+-            first = reg_hung.probe_all(timeout=0.05)
+-            assert hung_entered.wait(timeout=2.0)
++            first = probe_until_started(reg_hung, hung_entered)
++            assert hung_entered.is_set()
+             assert first[0].status is NodeStatus.OFFLINE
+             assert hung_calls == 1
+ 
+@@ -1494,7 +1513,8 @@ def probe_capabilities(
+         finally:
+             hung_prop_guard = False
+             hung_release.set()
+-            assert hung_exited.wait(timeout=5.0)
++            if hung_entered.is_set():
++                assert hung_exited.wait(timeout=5.0)
+ 
+         # Wait briefly for worker finally block to release in-flight tracking, then probe succeeds.
+         deadline_wait = _time.monotonic() + 2.0
+@@ -1508,26 +1528,29 @@ def probe_capabilities(
+         assert hung_calls == 2
+ 
+         # 3. Slot 2 finishing AFTER deadline while slot 1 builds offline manifest is rejected.
++        slot1_entered = _threading.Event()
++        slot2_entered = _threading.Event()
+         slot1_release = _threading.Event()
+         slot2_allow_finish = _threading.Event()
+-        slot2_done = _threading.Event()
++        slot2_worker: _threading.Thread | None = None
+ 
+         class _SlowSlot1(_StubProbeDriver):
+             def probe_capabilities(
+                 self, *, node_id: str | None = None, labels: tuple[str, ...] = ()
+             ) -> NodeCapabilityManifest:
+-                slot1_release.wait(timeout=5.0)
++                slot1_entered.set()
++                slot1_release.wait(timeout=15.0)
+                 return super().probe_capabilities(node_id=node_id, labels=labels)
+ 
+         class _LateSlot2(_StubProbeDriver):
+             def probe_capabilities(
+                 self, *, node_id: str | None = None, labels: tuple[str, ...] = ()
+             ) -> NodeCapabilityManifest:
+-                slot2_allow_finish.wait(timeout=5.0)
+-                try:
+-                    return super().probe_capabilities(node_id=node_id, labels=labels)
+-                finally:
+-                    slot2_done.set()
++                nonlocal slot2_worker
++                slot2_worker = _threading.current_thread()
++                slot2_entered.set()
++                slot2_allow_finish.wait(timeout=15.0)
++                return super().probe_capabilities(node_id=node_id, labels=labels)
+ 
+         orig_offline = proto_mod._offline_probe_manifest
+ 
+@@ -1540,17 +1563,20 @@ def _release_slot2_after_deadline(
+         ) -> NodeCapabilityManifest:
+             if backend is BackendKind.LINUX_X86SIM and not slot2_allow_finish.is_set():
+                 slot2_allow_finish.set()
+-                assert slot2_done.wait(timeout=5.0)
+-                # Give worker thread a moment to record completed_at and signal done.set().
+-                _time.sleep(0.02)
++                # Ensure the late result has actually been recorded before
++                # the registry examines it, independent of CPU scheduling.
++                assert slot2_worker is not None
++                slot2_worker.join(timeout=5.0)
++                assert not slot2_worker.is_alive()
+             return orig_offline(driver, backend, labels, warning, **kwargs)
+ 
+         monkeypatch.setattr(proto_mod, "_offline_probe_manifest", _release_slot2_after_deadline)
+         reg_late = DriverRegistry()
+         reg_late.register(_SlowSlot1(BackendKind.LINUX_X86SIM, HardwareProvenance.LINUX_EMULATED))
+         reg_late.register(_LateSlot2(BackendKind.MAC_NATIVE, HardwareProvenance.APPLE_HARDWARE))
+         try:
+-            late_res = reg_late.probe_all(timeout=0.05)
++            late_res = probe_until_started(reg_late, slot1_entered, slot2_entered)
++   
 ```
 
-**File**: `tests/test_x86sim.py` (modified, +30/-0)
+---
+
+### Incident Patch 3: `0a621c93` (2026-12-17)
+**Commit Message**: Reject pinned remote artifacts when Git HEAD changes during the build
+
+(cherry picked from commit d2686978393809a0e23a2a2087cfa868a5fac9ec)
+
+**File**: `src/simbox/deploy/mesh_worker.py` (modified, +6/-0)
 ```diff
-@@ -3728,3 +3728,33 @@ def test_device_path_through_regular_file_invalidates_uuid(tmp_path: Path) -> No
-     device = {"id": uid, "path": str(path / "device")}
-     assert inspect_x86sim_device_identity(device) == ("invalid", None)
-     assert x86sim_device_claims_uuid(device, uid)
+@@ -1836,6 +1836,12 @@ def execute_mesh_job(
+                     error_type="FabricError",
+                 )
+             if rel_out_art is not None:
++                if params.get("expected_source_rev") is not None:
++                    # Pin the full pre-build HEAD even for abbreviated requests.
++                    # Generated outputs may themselves be untracked.
++                    _verify_exec_root_git_rev(
++                        resolved_root, expected_rev=actual_rev, allow_dirty=True
++                    )
+                 resolved_out = _resolve_contained_path(resolved_root, rel_out_art, must_exist=True)
+                 store = (
+                     ArtifactStore(paths)
+```
+
+**File**: `tests/test_mesh_cas_and_remote_exec.py` (modified, +16/-0)
+```diff
+@@ -577,6 +577,7 @@ def test_remote_run_step_e2e_source_rev_allowlist_env_scrub_and_artifact_return(
+             "> build/Out.app/Info.plist\n"
+             'printf "binary-data" > build/Out.app/Out\n'
+             "chmod 755 build/Out.app/Out\n"
++            'if [ "$1" = move-head ]; then git commit --allow-empty -qm moved; fi\n'
+             'echo "BUILD_OK"\n',
+             encoding="utf-8",
+         )
+@@ -681,6 +682,21 @@ def test_remote_run_step_e2e_source_rev_allowlist_env_scrub_and_artifact_return(
+                 )
+                 assert dirty_res.ok is False
+                 assert "dirty" in dirty_res.detail.lower()
 +
-+
-+def test_start_device_start_timeout_tracks_boot_timeout(
-+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    """Regression for issue #67: x86sim start must get the boot timeout budget.
-+
-+    The start subprocess used to be hard-coded to 60 s while --timeout only
-+    applied to the later wait-home step, so a first boot taking longer than a
-+    minute failed with: x86sim command timed out after 60.0s: start <name>.
-+    """
-+    fake_exe = tmp_path / "x86sim"
-+    fake_exe.write_text("#!/bin/sh\n", encoding="utf-8")
-+    fake_exe.chmod(0o755)
-+    client = NativeSimulatorClient(binary_path=fake_exe)
-+    start_timeouts: list[float] = []
-+
-+    def fake_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
-+        if "start" in cmd:
-+            timeout = kwargs.get("timeout")
-+            assert isinstance(timeout, float)
-+            start_timeouts.append(timeout)
-+        return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
-+
-+    monkeypatch.setattr("simbox.native.models.run_bounded", fake_run)
-+    client.start_device("iphone18", wait_home=False, home_timeout=180.0)
-+    assert start_timeouts and start_timeouts[-1] >= 180.0
-+
-+    client.start_device("iphone18", wait_home=False, wait_slot_seconds=30, home_timeout=180.0)
-+    assert start_timeouts[-1] >= 210.0
++                # Dirty files are allowed here, but a different commit is not.
++                moved = remote.run_step(
++                    StepKind.BUILD,
++                    ["./gradlew", "move-head"],
++                    expected_source_rev=head_rev[:12],
++                    allow_dirty=True,
++                    output_artifact="build/Out.app",
++                    env={"CUSTOM_BUILD_FLAG": "release-42"},
++                    download_store=op_store,
++                )
++                assert not moved.ok
++                assert "does not match" in moved.detail
++                assert head_rev in moved.detail
++                assert not moved.artifacts
+             finally:
+                 stop.set()
+                 worker_thread.join(timeout=5.0)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #103** (2026-12-15): chore(release): prepare v0.2.0 release metadata, changelog, and docs sync (@anshpay)
-- **PR #102** (2026-12-15): feat(cli): wire deterministic multi-node --shards flags into simbox test (@anshpay)
-- **PR #101** (2026-12-15): feat(fabric): verify Android APK binary AXML identity and enable Android verify & sweep (@anshpay)
-- **PR #100** (2026-12-15): feat(fabric): support distributed topology plan/up/down over outbound mesh workers (@anshpay)
-- **PR #99** (2026-12-15): fix(guest): prevent canceled debloat watchdogs from deleting parent temp captures (@anshpay)
-- **PR #98** (2026-12-15): ci(docker): build, smoke-test, and publish multi-arch amd64/arm64 GHCR manifests (@anshpay)
+- **PR #191** (2026-12-19): Run the offline expense sync service from an installed wheel (@anshpay)
+- **PR #189** (2026-12-19): Build an isolated Android expense fixture for checkpoint handoff (@anshpay)
+- **PR #188** (2026-12-19): Produce and fork an offline expense checkpoint from separate private directories (@anshpay)
+- **PR #187** (2026-12-19): Reconstruct and verify one offline expenses checkpoint before forking (@anshpay)
+- **PR #185** (2026-12-19): Show both synthetic cancellation outcomes in a read-only local browser view (@anshpay)
+- **PR #184** (2026-12-19): Keep the GPU shader-cache test independent of the host filesystem (@anshpay)
 
 ---
 
@@ -3432,78 +2934,46 @@ a regression test.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. net): restore socket timeout and bound reads strictly to deadline
+## X. Keep build diagnostics when the checked-out revision changes
 
 **RULE**:
-When implementing operations in `src/simbox/core/net.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in anshpay/simbox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/simbox/deploy/mesh_worker.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in anshpay/simbox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a93a7b2f`: net): restore socket timeout and bound reads strictly to deadline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `80d6a02f`: Keep build diagnostics when the checked-out revision changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/simbox/core/net.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/simbox/deploy/mesh_worker.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    orig_timeout: float | None = None
-    if active_sock is not None:
-        try:
-            orig_timeout = active_sock.gettimeout()
-        except (AttributeError, OSError):
-            # Leave the socket untouched if its original mode cannot be restored.
-            active_sock = None
-    try:
-        while True:
-            remaining_time = deadline - time.monotonic()
-            if remaining_time <= 0.0:
-                raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline")
-            if active_sock is not None:
-                # None or nonblocking (0.0) wait up to the remaining deadline so a
-                # nonblocking read1() returning None/b"" on EAGAIN never silently truncates
-                # an undeclared-length body; finally: always restores orig_timeout.
-                if orig_timeout is not None and orig_timeout > 0.0:
-                    remaining_time = min(orig_timeout, remaining_time)
-                with contextlib.suppress(OSError):
-                    active_sock.settimeout(remaining_time)
-            try:
-                chunk = read_fn(DOWNLOAD_CHUNK_SIZE)
-            except TimeoutError as exc:
-                raise EngineInstal
+                    try:
+                        _verify_exec_root_git_rev(
+                            resolved_root, expected_rev=actual_rev, allow_dirty=True
+                        )
+                    except FabricError as exc:
+                        return MeshJobResult(
+                            ok=False,
+                            op=op,
+                            outcome="failed",
+                            detail=exc.message,
+                            data=step_data,
+                            error=exc.message,
+                            error_type=type(exc).__name__,
+                        )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    while True:
-        remaining_time = deadline - time.monotonic()
-        if remaining_time <= 0.0:
-            raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline")
-                active_sock.settimeout(max(0.05, remaining_time))
-        try:
-            chunk = read_fn(DOWNLOAD_CHUNK_SIZE)
-        except TimeoutError as exc:
-            raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline") from exc
-        if not chunk:
-            break
-        total_bytes += len(chunk)
-        if total_bytes > max_bytes:
-            raise EngineInstallError(
-                f"Response from {url} exceeded size limit of {max_bytes} bytes"
-            )
-        if declared is not None and total_bytes > declared:
-            raise EngineInstallError(
-                f"Download from {url} exceeded declared Content-Length: received {total_bytes} "
-                f"of {declared} bytes"
-            )
-        if sink is not None:
-            sink.write(chunk)
-        else:
-            chunks.append(chunk)
+                    _verify_exec_root_git_rev(
+                        resolved_root, expected_rev=actual_rev, allow_dirty=True
+                    )
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a93a7b2f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `80d6a02f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

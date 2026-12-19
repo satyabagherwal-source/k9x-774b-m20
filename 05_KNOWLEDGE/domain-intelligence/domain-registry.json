@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T20:42:49.347Z",
+  "last_updated": "2026-12-19T20:54:07.861Z",
   "total_records": 4489,
   "domains": {
     "A": {
@@ -12329,8 +12329,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "7219ef96203a9b77b85722cb000540d11df861de91925d2e17149f00511a8a3c",
-      "created_at": "2026-12-18T17:04:41.412Z"
+      "content_hash": "b468f2fe9e0376bf8a94746a5e1bdb8b6e66e2b6801b6b392cca1ffa69b0344d",
+      "created_at": "2026-12-19T20:54:00.904Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -18624,8 +18624,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-large-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-research-knowledge-intelligence-baai-bge-large-en-v1-5.md",
       "repository": "BAAI/bge-large-en-v1.5",
-      "content_hash": "2c30817fb462be14d6eed8b9241a683d4cf1879f837fba2d2ddee25ff0d98e25",
-      "created_at": "2026-12-14T04:37:26.939Z"
+      "content_hash": "7dba87532f7a8fc747dc1cd4eecebe8aa9066527832591c21cbcc1afd141d4bb",
+      "created_at": "2026-12-19T20:53:51.313Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants",
@@ -18702,8 +18702,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-large-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-large-en-v1.5-learnings",
-      "content_hash": "82783c630355cd6043ef32358a67b33b1c4eea24e940ca4c69e2dd2453523b2b",
-      "created_at": "2026-12-14T04:37:47.156Z"
+      "content_hash": "bef424d8ad41592be9b10be3ddc72880031d9b218e500ee2fb3ec5bc7e0aec9f",
+      "created_at": "2026-12-19T20:54:06.511Z"
     },
     "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants",
@@ -27221,8 +27221,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "71abfe0d62ab19422c8e6b58036ebdf5e7c6d79f6bb3928a56d5a6cfb5ea97b1",
-      "created_at": "2026-12-11T17:14:25.150Z"
+      "content_hash": "d38de389fd59dbdff92ef0d21bb23c28c2cbe101d0c49c27e64c15059186f657",
+      "created_at": "2026-12-19T20:53:54.169Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants",
@@ -27239,8 +27239,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-learnings-quality-verification-intelligence-fallow-rs-fallow-le.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "3dd03ccc3b118a46844ac507d40715c17b13819b360034a970edc39275f25a9a",
-      "created_at": "2026-12-11T17:14:42.434Z"
+      "content_hash": "17bb792ffe03a1ac034547c535c55fb6a9986fd9d992fa3b500f94d4f5be2034",
+      "created_at": "2026-12-19T20:54:05.560Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -68757,8 +68757,8 @@
       "title": "Architecture Intelligence: anshpay/simbox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anshpay-simbox-architecture-intelligence-anshpay-simbox-core-invariants.md",
       "repository": "anshpay/simbox",
-      "content_hash": "73c58a91177e1c2a501774631e3685c8a18ac7fc35bfd6c90ad48b31b1ec164a",
-      "created_at": "2026-12-16T09:47:07.052Z"
+      "content_hash": "3414bd273990c6a9c9f3fb515eb69f6c65ea5303d8838fad3010c4606e915303",
+      "created_at": "2026-12-19T20:53:59.018Z"
     },
     "DOM-D-474BE051": {
       "record_id": "DOM-D-474BE051",
@@ -68817,8 +68817,8 @@
       "title": "Architecture Intelligence: anshpay-simbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anshpay-simbox-learnings-architecture-intelligence-anshpay-simbox-learnings-core.md",
       "repository": "anshpay-simbox-learnings",
-      "content_hash": "d5046d03c2aca473402ba9ee2df4a82e61529bd95a4164a239dd7ad013d615dd",
-      "created_at": "2026-12-16T09:51:43.219Z"
+      "content_hash": "c4f4c5082cb172623d6f5245ae29347d7ea5ad58a69a96d2efaa98f1dd6c0e38",
+      "created_at": "2026-12-19T20:54:07.861Z"
     },
     "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-core-invariants",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T17:14:42.042Z",
+  "timestamp": "2026-12-19T20:54:05.105Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fallow-rs-fallow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fallow-rs-fallow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T17:14:42.042Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T20:54:05.105Z`  
 > **Learning ID**: `LEARN-EVO-fallow-rs-fallow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fallow-rs-fallow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `8831f1e0`  
+> **Source Version**: `002e2964`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T17:14:23.107Z  
+> **Timestamp**: 2026-12-19T20:53:51.918Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T17:14:23.103Z  
+> **Harvest Timestamp**: 2026-12-19T20:53:51.913Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5491 stars
+- **Stars / Engagement**: 5544 stars
 
 ---
 
@@ -383,11 +383,11 @@ export { default as Orphan } from "./Orphan.vue";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6234** (2026-12-11): **Codex AGENTS.md block says runtime errors do not block, even with --strict**
-  *Symptoms*: ## Problem  `fallow hooks install --target agent --agent codex --strict` writes a gate script with `GATE_STRICT='1'`, and inserts this sentence in the managed `AGENTS.md` block:  > A JSON runtime error such as `{ "error": true, ... }` does not block.  In strict mode the gate blocks on a runtime error ("The audit returns a runtime error, an unexpected exit code, or an unreadable report", Commit gate docs, Strict mode). An agent that reads the block is told the opposite of what the installed gate does.  The same block also says to set `[audit] gate = "all"` in `fallow.toml`, while the project's config file is `.fallowrc.json`.  ## Expected  When the gate is installed with `--strict`, the block says that a runtime error blocks. The config hint names the config file the project uses, or stays format-neutral.  fallow 3.56.0. 
+- **Issue #7036** (2026-12-19): **audit JSON omits skipped-large-file when only health or duplication skipped the file**
+  *Symptoms*: ## Problem  `fallow audit --format json` omits `skipped-large-file` when only the health or the duplication walk skipped the file. A consumer cannot see that a section did not read part of the code.  This is the same gap as #7028, for the skip kinds of the walk. #7028 covers only files that failed to read or to parse.  ## Reproduction  Measured on `main` at adf122119ee and with the fix for #7022. A project with one entry file, an unused `orphan.ts` and a `huge.test.ts` above the size limit of 5 MiB. A second commit changes `orphan.ts`.  | Command | `skipped-large-file` in the report | | --- | --- | | `fallow health` | yes | | `fallow dupes` | yes | | `fallow audit --base HEAD~1 --only dead-code` | yes, under `dead_code.workspace_diagnostics` | | `fallow audit --base HEAD~1 --only health` | no | | `fallow audit --base HEAD~1 --only dupes` | no | | `fallow audit --base HEAD~1 --production-dead-code` | no |  The result does not depend on the order of the walks.  ## Cause  `crates/cli/src/audit_output.rs` near lines 1398 and 1478 serializes only the duplication payload and the health report. `crates/output/src/audit_output.rs` near line 162 keeps only run notices at the root. `crates/api/src/runtime_json.rs` near line 217 selects run notices too.  ## Expected  Use the rule of #7028: a skip that the dead-code section does not report goes into the `workspace_diagnostics` array at the `audit` root, one entry per file, in a fixed order. No new field.  ## Checks for the fix  - The six
 
-- **Issue #6233** (2026-12-11): **test-only-exports: an import from vite.config.ts counts as a test importer**
-  *Symptoms*: ## Problem  `test-only-exports` reports an export that a tool config file uses, such as `vite.config.ts` importing a local Vite plugin, when a test also imports it. Fallow treats the config file as a test-side importer, so the export looks test-only although the production build runs it. Declaring the config file in `entry` or `supportEntry` does not change the result.  ## Reproduction  fallow 3.56.0.  ```json // package.json { "name": "repro", "private": true, "type": "module", "devDependencies": { "vite": "8.0.0", "vitest": "5.0.0" } } ```  ```ts // vite.config.ts import { defineConfig } from 'vite' import { banner } from './plugins/banner'  export default defineConfig({ plugins: [banner()] }) ```  ```ts // plugins/banner.ts export const banner = () => {   return { name: 'banner' } } ```  ```ts // src/__tests__/banner.test.ts import { expect, it } from 'vitest' import { banner } from '../../plugins/banner'  it('names the plugin', () => {   expect(banner().name).toBe('banner') }) ```  ```json // .fallowrc.json { "entry": ["src/main.ts"], "rules": { "test-only-exports": "error" } } ```  ```text $ fallow dead-code --format compact test-only-export:plugins/banner.ts:1:banner ```  The JSON finding lists `vite.config.ts` under `test_importers`. The same happens with `pwa-assets.config.ts` (vite-pwa-assets-generator plugin) importing a helper from `src/`.  ## Expected  An import from a tool config file counts as production use, or at least an entry or support entry that names the 
+- **Issue #7035** (2026-12-19): **Sessions of one run share the diagnostics registry: a warm session loses or inherits a source read failure**
+  *Symptoms*: ## Problem  Two analysis sessions of one resolved run share one registry of workspace diagnostics. Each parse replaces all source read failures in it, and each walk replaces all skipped files. A session that reuses its cached modules then reads the entries of the other session.  Two effects, both measured on `main` at adf122119ee and with the fix for #7022 (the independent review of #7033 found them; they exist before that fix):  1. A warm dead-code session loses or inherits a `source-read-failure`. The caveat `incomplete-import-graph` on a finding then changes without a file change. This caveat is evidence for a safe delete. 2. The health section of a combined run reads the skipped files of the last walk, not of the parse that it reuses.  The probe shows the first effect in an engine session that is reused (watch mode, the LSP server, the MCP server, the programmatic API). It does not show a failure in a fresh CLI process.  ## Reproduction  The probe opens a dead-code session and a health session with opposite production settings on one resolved run. Only the session without production mode reads `broken.test.ts`, which has the byte `ff`. The probe analyzes dead code, calls `health.parsed_parts(true)`, then analyzes dead code again with no file change.  | Setup | First run | Second run | | --- | --- | --- | | Production health | `[IncompleteImportGraph]` | `[]`: the read failure is lost | | Production dead code | `[]` | `[IncompleteImportGraph]`: the read failure appears | |
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -404,1735 +404,1392 @@ export { default as Orphan } from "./Orphan.vue";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8831f1e0` (2026-12-11)
-**Commit Message**: fix(hooks): align AGENTS.md block with strict gate and config format (#6239)
+### Incident Patch 1: `3b8ef53e` (2026-12-19)
+**Commit Message**: fix(graph): compare the crossed links on a warm run (#7005)
 
-* fix(hooks): match the AGENTS.md block to the gate strict mode and config format
+* fix(graph): compare the crossed links on a warm run
 
-The managed AGENTS.md block said that a JSON runtime error does not block,
-also when the install wrote a strict gate. It also named fallow.toml for
-the audit.gate hint in a project with a JSON config.
+The graph cache reuses the import resolutions of the last run. A
+resolution can go through a directory symlink. Discovery does not follow
+such a link, so no discovered file changes when the link goes away or gets
+another target. The cache key did not hold these links, and the warm run
+gave the old result.
 
-The block body now comes from a template. A strict gate gives the strict
-sentence. The audit.gate hint uses the syntax of the config file that
-fallow finds, and a neutral form when there is none. The agent install
-guide step and the Codex hooks install use the same body.
+The graph cache now stores each directory and each link that a resolution
+crosses, with the target of the link. A warm run compares them and resolves
+the imports again when one differs.
 
-Closes #6234
+A directory that holds a discovered file is not stored, because the file
+list in the key covers it. Below `node_modules`, only the package
+directories are stored. The lockfile and the install marker cover the rest.
+
+Closes #6955
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* docs(changelog): add fragment for the AGENTS.md block fix
+* fix(graph): compare repaired paths and inner links on a warm run
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+The graph cache stored only the lookups that failed with "not found". Store
+each lookup that leads to nothing, each crossed link inside a package or a
+package store, and the link or the file that blocks a lookup inside an
+install. A repair
 
-* fix(hooks): keep the AGENTS.md block in line with every gate install
-
-The block now reads the strict mode of the gate scripts as they are after
-the install. A Cursor install writes no gate, so --strict no longer makes
-its block strict. A Claude Code gate install updates an existing block.
-The strict mode probe reads only inside the project and only regular
-files.
-
-The runtime-erro
-
-**File**: `.agents/skills/fallow/references/patterns.md` (modified, +1/-1)
+**File**: `crates/engine/tests/integration/cache_model/directory_links.rs` (added, +419/-0)
 ```diff
-@@ -823,7 +823,7 @@ Codex reads the same PreToolUse shape and runs the same gate script from `.codex
- 
- Codex loads project hooks only when the project `.codex/` layer is trusted, and it asks you to review each new or changed hook in `/hooks` before it runs.
- 
--Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the full text is `AGENTS_BLOCK_BODY` in `crates/cli/src/setup_hooks.rs`):
-+Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the template is `crates/cli/src/setup_hooks/agents_block.md`). The block follows the installed gate. With `--strict`, or a strict gate script from an earlier install, it says that a runtime error blocks the commit or push. Otherwise it says that a runtime error does not block. The `audit.gate` hint uses the syntax of the fallow config file of the project:
- 
- ```md
- Fallow checks the changed code before each `git commit` and `git push`. In Claude Code and Codex, a PreToolUse hook from `fallow agent install` runs this check and blocks the command when the verdict is `fail`. When no hook runs the gate, run `fallow audit --format json --quiet --explain --gate-marker agent` before each commit and push.
-```
-
-**File**: `.claude/skills/fallow/references/patterns.md` (modified, +1/-1)
-```diff
-@@ -823,7 +823,7 @@ Codex reads the same PreToolUse shape and runs the same gate script from `.codex
- 
- Codex loads project hooks only when the project `.codex/` layer is trusted, and it asks you to review each new or changed hook in `/hooks` before it runs.
- 
--Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the full text is `AGENTS_BLOCK_BODY` in `crates/cli/src/setup_hooks.rs`):
-+Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the template is `crates/cli/src/setup_hooks/agents_block.md`). The block follows the installed gate. With `--strict`, or a strict gate script from an earlier install, it says that a runtime error blocks the commit or push. Otherwise it says that a runtime error does not block. The `audit.gate` hint uses the syntax of the fallow config file of the project:
- 
- ```md
- Fallow checks the changed code before each `git commit` and `git push`. In Claude Code and Codex, a PreToolUse hook from `fallow agent install` runs this check and blocks the command when the verdict is `fail`. When no hook runs the gate, run `fallow audit --format json --quiet --explain --gate-marker agent` before each commit and push.
-```
-
-**File**: `changelog.d/fix-hooks-strict-guidance.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+### Fixed
+@@ -0,0 +1,419 @@
++//! Warm equals cold after a change of a link that import resolution crosses.
++//!
++//! Discovery does not follow a directory link, so a link with another target
++//! changes no discovered file (#6955). A file or a link loop can become such a
++//! link, and a link inside a package store can change its target.
 +
-+- **`AGENTS.md` block matches strict gate mode and project config syntax.** With a strict gate, the managed block states that a JSON runtime error blocks `git commit` and `git push`. A reinstall without `--strict` or `--no-strict` keeps the strict text when an earlier strict gate exists, and a Claude Code gate install updates an existing block. The `audit.gate` hint names the config file of the project and uses its TOML or JSON syntax. A Cursor install writes no gate, so `--strict` does not change the block for Cursor. Run `fallow agent install` again to get the new block. Thanks [@viclafouch](https://github.com/viclafouch) for the report. (Closes [#6234](https://github.com/fallow-rs/fallow/issues/6234))
-```
-
-**File**: `crates/cli/src/agent_install/guide.rs` (modified, +24/-6)
-```diff
-@@ -13,8 +13,8 @@ use super::{
-     Ctx, Harness, MARKER_PREFIX, MARKER_VERSION, Reason, Scope, Step, StepReport, StepStatus,
- };
- use crate::setup_hooks::{
--    AGENTS_BLOCK_START, AgentsOutcome, remove_managed_block, strip_managed_block,
--    upsert_managed_block,
-+    AGENTS_BLOCK_START, AgentsOutcome, CLAUDE_GATE_DIR, CODEX_GATE_DIR, agents_block_body,
-+    agents_block_strict, remove_managed_block, strip_managed_block, upsert_managed_block,
- };
- use crate::state_file::read_optional_text;
- 
-@@ -44,7 +44,7 @@ pub fn install(ctx: &Ctx, harnesses: &[Harness]) -> Vec<StepReport> {
-         );
-         return steps;
-     }
--    steps.push(install_agents_guide(ctx));
-+    steps.push(install_agents_guide(ctx, harnesses));
-     if harnesses.contains(&Harness::Claude) {
-         steps.push(install_claude_import(ctx));
-     }
-@@ -63,7 +63,19 @@ pub fn uninstall(ctx: &Ctx, harnesses: &[Harness]) -> Vec<StepReport> {
-     steps
- }
- 
--fn install_agents_guide(ctx: &Ctx) -> StepReport {
-+/// The project gate directories that the hooks step writes for `harnesses`.
-+fn gate_dirs(harnesses: &[Harness]) -> Vec<&'static str> {
-+    harnesses
-+        .iter()
-+        .filter_map(|harness| match harness {
-+            Harness::Claude => Some(CLAUDE_GATE_DIR),
-+            Harness::Codex => Some(CODEX_GATE_DIR),
-+            Harness::Cursor => None,
-+        })
-+        .collect()
-+}
-+
-+fn install_agents_guide(ctx: &Ctx, harnesses: &[Harness]) -> StepReport {
-     let path = ctx.root.join(AGENTS_FILE);
-     let base =
-         StepReport::new(None, Step::Guide, StepStatus::Written, Scope::Shared).path(ctx, &path);
-@@ -74,6 +86,12 @@ fn install_agents_guide(ctx: &Ctx) -> StepReport {
-         Ok(existing) => existing,
-         Err(error) => return failed(ctx, &path, error),
-     };
-+    // The guide step runs before the hooks step: the gates that this run
-+    // writes take its strict choice, and other gates keep their mode.
-+    let body = agents_block_body(
-+        &ctx.root,
-+        agents_block_strict(&ctx.root, ctx.strict, &gate_dirs(harnesses)),
-+    );
- 
-     if existing.is_none() {
-         if ctx.dry_run {
-@@ -84,7 +102,7 @@ fn install_agents_guide(ctx: &Ctx) -> StepReport {
-         if let Err(error) = std::fs::write(&path, guide) {
-             return failed(ctx, &path, error);
-         }
--        if let Err(error) = upsert_managed_block(&path, false) {
-+        if let Err(error) = upsert_managed_block(&path, &body, false) {
-             return failed(ctx, &path, error);
-         }
-         return match stamp_authored(&path) {
-@@ -93,7 +111,7 @@ fn install_agents_guide(ctx: &Ctx) -> StepReport {
-         };
-     }
- 
--    match upsert_managed_block(&path, ctx.dry_run) {
-+    match upsert_managed_block(&path, &body, ctx.dry_run) {
-         Ok(AgentsOutcome::Inserted | AgentsOutcome::Replaced) => base.detail("fallow checks block"),
-         Ok(AgentsOutcome::Unchanged) => base.with_status(StepStatus::Unchanged),
-         Ok(AgentsOutcome::MalformedPreserved) => base
-```
-
-**File**: `crates/cli/src/agent_install/tests.rs` (modified, +71/-0)
-```diff
-@@ -102,6 +102,77 @@ fn managed_agents_block_states_the_gate_and_points_to_the_skill() {
-     }
- }
- 
-+/// The managed block states the runtime-error behavior of the gates that the
-+/// same install writes, and names the config file of the project (issue
-+/// #6234). Cursor gets no gate, so `--strict` does not change its block.
-+#[test]
-+fn managed_agents_block_follows_strict_mode_and_config_format() {
-+    for (harness, gate) in [
-+        (Harness::Claude, true),
-+        (Harness::Codex, true),
-+        (Harness::Cursor, false),
-+    ] {
-+        let dir = tempfile::tempdir().unwrap();
-+        std::fs::write(dir.path().join(".fallowrc.json"), "{}\n").unwrap();
-+        let mut install = ctx(dir.path(), Mode::Install);
-+        install.strict = Some(true);
-+        guide::install(&install, &[harness]);
-+        let agents = std::fs::read_to_string(dir.path().join("AGENTS.md")).unwrap();
-+        assert_eq!(
-+            agents.contains("runs in strict mode"),
-+            gate,
-+            "{harness:?}: strict sentence only with a gate:\n{agents}"
-+        );
-+        assert_eq!(
-+            agents.contains("does not block"),
-+            !gate,
-+            "{harness:?}:\n{agents}"
-+        );
-+        assert!(
-+            agents.contains("`\"audit\": { \"gate\": \"all\" }` in `.fallowrc.json`"),
-+            "{harness:?}: block must name the JSON config:\n{agents}"
-+        );
-+        assert!(!agents.contains("fallow.toml"), "{harness:?}:\n{agents}");
-+
-+        install.strict = Some(false);
-+        guide::install(&install, &[harness]);
-+        let agents = std::fs::read_to_string(dir.path().join("AGENTS.md")).unwrap();
-+        assert!(
-+            agents.contains("does not block, unless `FALLOW_GATE_STRICT=1` is set."),
-+            "{harness:?}: --no-strict block:\n{agents}"
-+        );
-+    }
-+}
-+
-+/// Without `--strict` or `--no-strict`, the block keeps the strict mode of an
-+/// installed gate, as the gate script does. A Cursor install with `--strict`
-+/// keeps a non-strict gate of another harness non-strict in the block.
-+#[test]
-+fn managed_agents_block_keeps_strict_mode_of_installed_gate() {
-+    for strict in [true, false] {
-+        let dir = tempfile::tempdir().unwrap();
-+        let hooks = dir.path().join(".claude").join("hooks");
-+        std::fs::create_dir_all(&hooks).unwrap();
-+        std::fs::write(
-+            hooks.join("fallow-gate.sh"),
-+            crate::setup_hooks::render_gate_script(false, None, strict),
-+        )
-+        .unwrap();
-+        guide::install(&ctx(dir.path(), Mode::Install), &[Harness::Claude]);
-+        let agents = std::fs::read_to_string(dir.path().join("AGENTS.md")).unwrap();
-+        assert_eq!(agents.contains("runs in strict mode"), strict, "{agents}");
-+
-+        let mut cursor = ctx(dir.path(), Mode::Install);
-+        cursor.strict = Some(true);
-+        guide::install(&cursor, &[Harness::Cursor]);
-+        let after = std::fs::read_to_string(dir.path().join("AGENTS.md")).unwrap();
-+        assert_eq!(
-+            after, agents,
-+            "a Cursor install must not change the gate facts"
-+        );
-+    }
-+}
-+
- #[test]
- fn guide_uninstall_deletes_authored_files_but_keeps_edited_ones() {
-     let dir = tempfile::tempdir().unwrap();
-```
-
-**File**: `crates/cli/src/setup_hooks.rs` (modified, +58/-187)
-```diff
-@@ -107,13 +107,16 @@ pub const AGENTS_BLOCK_START: &str = "<!-- fallow:setup-hooks:start -->";
- /// Managed-block end marker for the AGENTS.md routing block.
- pub const AGENTS_BLOCK_END: &str = "<!-- fallow:setup-hooks:end -->";
- 
--/// Body of the managed block that `fallow setup-hooks` maintains in
--/// `AGENTS.md`. The block states the gate and points to the `fallow` skill;
--/// the PreToolUse hooks do the enforcement. `AGENTS.md` loads in every
--/// session, so the task map stays in the skill, which loads only on demand.
--/// The `start` and `end` markers bracket the body so that a re-run replaces
--/// it in place and does not append a duplicate.
--pub const AGENTS_BLOCK_BODY: &str = include_str!("setup_hooks/agents_block.md");
-+// The managed block that `fallow setup-hooks` maintains in `AGENTS.md`
-+// states the gate and points to the `fallow` skill; the PreToolUse hooks do
-+// the enforcement. `AGENTS.md` loads in every session, so the task map stays
-+// in the skill, which loads only on demand. The `start` and `end` markers
-+// bracket the body so that a re-run replaces it in place and does not append
-+// a duplicate.
-+#[path = "setup_hooks_agents_block.rs"]
-+mod agents_block;
-+use agents_block::refresh_claude_agents_block;
-+pub use agents_block::{CLAUDE_GATE_DIR, CODEX_GATE_DIR, agents_block_body, agents_block_strict};
- 
- /// Marker embedded in generated hook scripts so uninstall (and upgrades)
- /// can recognize a previously-generated file and remove it without `--force`.
-@@ -481,8 +484,21 @@ impl Plan {
-         if let Some(claude) = &self.claude {
-             report.claude = Some(claude.execute(opts, mode)?);
-         }
-+        // A dry run writes no gate script, so the block takes the strict
-+        // choice of this run for each gate of the plan.
-+        let mut rewritten = Vec::new();
-+        if opts.dry_run {
-+            if self.claude.is_some() {
-+                rewritten.push(CLAUDE_GATE_DIR);
-+            }
-+            if self.codex.is_some() {
-+                rewritten.push(CODEX_GATE_DIR);
-+            }
-+        }
-         if let Some(codex) = &self.codex {
--            report.codex = Some(codex.execute(opts, mode)?);
-+            report.codex = Some(codex.execute(opts, mode, &rewritten)?);
-+        } else if self.claude.is_some() && mode == Mode::Install && !opts.user {
-+            report.agents_block = refresh_claude_agents_block(opts, &rewritten)?;
-         }
-         if mode == Mode::Install && self.claude.is_some() && opts.gitignore_claude {
-             let added = if opts.dry_run {
-@@ -555,7 +571,12 @@ impl CodexTargets {
-         })
-     }
- 
--    fn execute(&self, opts: &SetupHooksOptions<'_>, mode: Mode) -> Result<CodexReport, String> {
-+    fn execute(
-+        &self,
-+        opts: &SetupHooksOptions<'_>,
-+        mode: Mode,
-+        rewritten: &[&str],
-+    ) -> Result<CodexReport, String> {
-         let files = GateFiles {
-             settings_path: &self.hooks_path,
-             script_path: &self.script_path,
-@@ -570,7 +591,13 @@ impl CodexTargets {
-         let agents_block = match &self.agents_path {
-             Some(path) => {
-                 let outcome = match mode {
--                    Mode::Install => upsert_managed_block(path, opts.dry_run),
-+                    Mode::Install => {
-+                        // The gate scripts are written, so the block reads
-+                        // their strict mode.
-+                        let strict = agents_block_strict(opts.root, opts.strict, rewritten);
-+                        let body = agents_block_body(opts.root, strict);
-+                        upsert_managed_block(path, &body, opts.dry_run)
-+                    }
-                     Mode::Uninstall => remove_managed_block(path, opts.dry_run),
-                 }
-                 .map_err(|e| format!("Failed to update {}: {e}", path.display()))?;
-@@ -679,6 +706,9 @@ pub struct Report {
-     /// entry was already there, `None` when the install did not use
-     /// `.gitignore`.
-     pub gitignore_claude_added: Option<bool>,
-+    /// The existing `AGENTS.md` block that a Claude Code gate install keeps
-+    /// in line with the gate. A Codex install reports its block in `codex`.
-+    pub agents_block: Option<AgentsBlockReport>,
- }
- 
- /// Outcome for the hook config handler and the gate script of one harness.
-@@ -1274,9 +1304,13 @@ pub fn find_managed_block_bounds(text: &str) -> Option<(usize, usize)> {
- /// Development`, or `## Local development` heading (if present); failing
- /// that it is appended at the end with a horizontal-rule separator so the
- /// block reads as deliberate rather than orphaned prose.
--pub fn upsert_managed_block(path: &Path, dry_run: bool) -> std::io::Result<AgentsOutcome> {
-+pub fn upsert_managed_block(
-+    path: &Path,
-+    body: &str,
-+    dry_run: bool,
-+) -> std::io::Result<AgentsOutcome> {
-     let existing = read_optional_text(path)?.unwrap_or_default();
--    let new_block = format!("{AGENTS_BLOCK_START}\n{AGENTS_BLOCK_BOD
-```
-
-**File**: `crates/cli/src/setup_hooks/agents_block.md` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- ## Fallow checks
- 
--Use fallow for code-quality, cleanup, and setup tasks in this repository. Fallow checks the changed code before each `git commit` and `git push`. In Claude Code and Codex, a PreToolUse hook from `fallow agent install` runs this check and blocks the command when the verdict is `fail`. When no hook runs the gate, run `fallow audit --format json --quiet --explain --gate-marker agent` before each commit and push. If the verdict is `fail`, fix the reported findings before you try again. A JSON runtime error such as `{ "error": true, ... }` does not block.
-+Use fallow for code-quality, cleanup, and setup tasks in this repository. Fallow checks the changed code before each `git commit` and `git push`. In Claude Code and Codex, a PreToolUse hook from `fallow agent install` runs this check and blocks the command when the verdict is `fail`. When no hook runs the gate, run `fallow audit --format json --quiet --explain --gate-marker agent` before each commit and push. If the verdict is `fail`, fix the reported findings before you try again. @@RUNTIME_ERROR@@
- 
--Audit defaults to `gate=new-only`: only findings introduced by the current changeset affect the verdict. Inherited findings on touched files are reported under `attribution` and annotated with `introduced: false`, but do not block the commit. Set `[audit] gate = "all"` in `fallow.toml` to gate every finding in changed files.
-+Audit defaults to `gate=new-only`: only findings introduced by the current changeset affect the verdict. Inherited findings on touched files are reported under `attribution` and annotated with `introduced: false`, but do not block the commit. @@GATE_ALL@@ to gate every finding in changed files.
- 
- The `fallow` skill has the task map and the rules for edits, cleanup, and complexity findings. `fallow agent install` writes that skill. Without skills, read the same task map from `fallow schema` (`task_matrix`).
-```
-
-**File**: `crates/cli/src/setup_hooks_agents_block.rs` (added, +389/-0)
-```diff
-@@ -0,0 +1,389 @@
-+//! Body of the managed `AGENTS.md` block. The body follows the installed
-+//! gate: its strict mode and the config file format of the project.
-+
++use std::os::unix::fs::symlink;
 +use std::path::Path;
 +
-+use super::{
-+    AgentsBlockReport, AgentsOutcome, SetupHooksOptions, find_managed_block_bounds,
-+    is_generated_gate_script, is_strict_gate_script, upsert_managed_block,
-+};
-+use crate::state_file::{read_optional_text, read_optional_text_in_root};
++use fallow_engine::session::AnalysisSession;
 +
-+/// Template of the managed block. `@@RUNTIME_ERROR@@` and `@@GATE_ALL@@`
-+/// take the sentences of [`agents_block_body`].
-+const AGENTS_BLOCK_TEMPLATE: &str = include_str!("setup_hooks/agents_block.md");
++use super::project::Project;
 +
-+const RUNTIME_ERROR_PASSES: &str = "A JSON runtime error such as `{ \"error\": true, ... }` does not block, unless `FALLOW_GATE_STRICT=1` is set.";
-+const RUNTIME_ERROR_BLOCKS: &str = "The installed gate runs in strict mode: a JSON runtime error such as `{ \"error\": true, ... }` also blocks the command, unless `FALLOW_GATE_STRICT=0` is set. Fix the cause of the error before you try again.";
-+
-+/// The project directories of the two harnesses with a gate script.
-+pub const CLAUDE_GATE_DIR: &str = ".claude";
-+pub const CODEX_GATE_DIR: &str = ".codex";
-+
-+/// The managed block body for a gate with strict mode `strict` in the project
-+/// at `root`. The `audit.gate` hint uses the syntax of the config file that
-+/// fallow finds from `root`, and a neutral form when the project has none.
-+#[must_use]
-+pub fn agents_block_body(root: &Path, strict: bool) -> String {
-+    let runtime_error = if strict {
-+        RUNTIME_ERROR_BLOCKS
-+    } else {
-+        RUNTIME_ERROR_PASSES
-+    };
-+    AGENTS_BLOCK_TEMPLATE
-+        .replace("@@RUNTIME_ERROR@@", runtime_error)
-+        .replace("@@GATE_ALL@@", &gate_all_hint(root))
++/// What replaces the link at [`Case::path`].
++enum Change<'a> {
++    Remove,
++    Link(&'a str),
 +}
 +
-+fn gate_all_hint(root: &Path) -> String {
-+    let path = fallow_engine::project_config::find_config_file(root);
-+    let name = path
-+        .as_deref()
-+        .and_then(Path::file_name)
-+        .map(|n| n.to_string_lossy().into_owned());
-+    let is_toml = path
-+        .as_deref()
-+        .and_then(Path::extension)
-+        .is_some_and(|ext| ext.eq_ignore_ascii_case("toml"));
-+    match name {
-+        Some(name) if is_toml => {
-+            format!("Set `gate = \"all\"` in the `[audit]` table of `{name}`")
++struct Case {
++    name: &'static str,
++    files: &'static [(&'static str, &'static str)],
++    /// The links as path and target.
++    links: &'static [(&'static str, &'static str)],
++    path: &'static str,
++    change: Change<'static>,
++}
++
++const MANIFEST: (&str, &str) = ("package.json", r#"{"name":"app","main":"src/index.ts"}"#);
++const SOURCE: &str = "export const value = 1;\n";
++
++const IMPORT: &[(&str, &str)] = &[
++    MANIFEST,
++    (
++        "src/index.ts",
++        "import { value } from '../linked/a';\nconsole.log(value);\n",
++    ),
++    ("first/a.ts", SOURCE),
++    ("second/a.ts", SOURCE),
++];
++
++/// The alias comes from a `tsconfig.json` above the project root.
++const TSCONFIG_FILES: &[(&str, &str)] = &[
++    MANIFEST,
++    (
++        "../tsconfig.json",
++        r#"{"compilerOptions":{"paths":{"@shared/*":["./project/shared/*"]}}}"#,
++    ),
++    ("tsconfig.json", r#"{"files":["./linked/index.ts"]}"#),
++    (
++        "src/index.ts",
++        "import { value } from '@shared/a';\nconsole.log(value);\n",
++    ),
++    ("shared/a.ts", SOURCE),
++    ("other/keep.txt", ""),
++];
++
++const WORKSPACE: &[(&str, &str)] = &[
++    (
++        "package.json",
++        r#"{"name":"root","private":true,"workspaces":["packages/*"]}"#,
++    ),
++    (
++        "packages/app/package.json",
++        r#"{"name":"app","main":"index.ts","dependencies":{"@demo/a":"*"}}"#,
++    ),
++    (
++        "packages/app/index.ts",
++        "import { value } from '@demo/a';\nconsole.log(value);\n",
++    ),
++    (
++        "packages/a/package.json",
++        r#"{"name":"@demo/a","main":"index.ts"}"#,
++    ),
++    ("packages/a/index.ts", SOURCE),
++    (
++        "packages/b/package.json",
++        r#"{"name":"@demo/b","main":"index.ts"}"#,
++    ),
++    ("packages/b/index.ts", SOURCE),
++    ("node_modules/@demo/keep", ""),
++    ("node_modules/.pnpm/a@1/node_modules/@demo/keep", ""),
++];
++
++const CASES: &[Case] = &[
++    Case {
++        name: "import through a link with another target",
++        files: IMPORT,
++        links: &[("linked", "first")],
++        path: "linked",
++        change: Change::Link("second"),
++    },
++    Case {
++        name: "import through a removed link",
++        files: IMPORT,
++        links: &[("linked", "first")],
++        path: "linked",
++        change: Change::Remove,
++    },
++    Case {
++        name: "import through a chain of links",
++        files: IMPORT,
++        links: &[("linked", "next"), ("next", "first")],
++        path: "next",
++        change: Change::Link("second"),
++    },
++    Case {
++        name: "alias through a link",
++        files: &[
++            MANIFEST,
++            (
++                "tsconfig.json",
++                r#"{"compilerOptions":{"paths":{"@linked/*":["./linked/*"]}}}"#,
++            ),
++            (
++                "src/index.ts",
++                "import { value } from '@linked/a';\nconsole.log(value);\n",
++            ),
++            ("first/a.ts", SOURCE),
++            ("second/a.ts", SOURCE),
++        ],
++        links: &[("linked", "first")],
++        path: "linked",
++        change: Change::Link("second"),
++    },
++    Case {
++        name: "ignored directory that becomes a link",
++        files: &[
++            MANIFEST,
++            (
++                "src/index.ts",
++                "import { value } from '../dist/a';\nconsole.log(value);\n",
++            ),
++            ("dist/a.ts", SOURCE),
++            ("first/a.ts", SOURCE),
++        ],
++        links: &[],
++        path: "dist",
++        change: Change::Link("first"),
++    },
++    Case {
++        name: "tsconfig files entry through a link with another target",
++        files: TSCONFIG_FILES,
++        links: &[("linked", "src")],
++        path: "linked",
++        change: Change::Link("other"),
++    },
++    Case {
++        name: "tsconfig files entry through a removed link",
++        files: TSCONFIG_FILES,
++        links: &[("linked", "src")],
++        path: "linked",
++        change: Change::Remove,
++    },
++    Case {
++        name: "workspace package link in node_modules",
++        files: WORKSPACE,
++        links: &[("node_modules/@demo/a", "../../packages/a")],
++        path: "node_modules/@demo/a",
++        change: Change::Link("../../packages/b"),
++    },
++    Case {
++        name: "package link inside the pnpm store",
++        files: WORKSPACE,
++        links: &[
++            ("node_modules/@demo/a", "../.pnpm/a@1/node_modules/
+```
+
+**File**: `crates/engine/tests/integration/cache_model/mod.rs` (modified, +2/-0)
+```diff
+@@ -7,6 +7,8 @@
+     reason = "tests use unwrap and expect to keep fixture setup concise"
+ )]
+ 
++#[cfg(unix)]
++mod directory_links;
+ mod project;
+ mod read_set;
+ mod sequences;
+```
+
+**File**: `crates/graph/src/cache/mod.rs` (modified, +5/-1)
+```diff
+@@ -48,7 +48,7 @@ pub use store::{GRAPH_CACHE_FILE, GraphCacheStore};
+ /// Never reuse a version number that a published build wrote, even from a
+ /// development commit. Git history and the CHANGELOG record the reason for
+ /// each bump.
+-pub const GRAPH_CACHE_VERSION: u32 = 170;
++pub const GRAPH_CACHE_VERSION: u32 = 171;
+ 
+ /// Cached form of a resolved target.
+ ///
+@@ -479,6 +479,7 @@ impl CachedResolvedProject {
+         let start = std::time::Instant::now();
+         let result = if self.missed_probes.key.changed(root)
+             || self.missed_probes.any_exists(root)
++            || self.missed_probes.crossed.changed(root)
+             || crate::missed_probes::any_missing(root, &self.external_targets)
+         {
+             Err(CacheRestoreError::ProbeChanged)
+@@ -553,6 +554,9 @@ pub fn cache_resolved_project(
+         .collect::<Option<Vec<_>>>()?;
+     let mut missed_probes = resolved.missed_probes.clone();
+     let external_targets = external_targets(root, resolved, &mut missed_probes.key);
++    for target in &external_targets {
++        missed_probes.crossed.add_target(root, target);
++    }
+     let mut cached = CachedResolvedProject {
+         modules,
+         replaced_module_targets,
+```
+
+**File**: `crates/graph/src/cache/source_pin.rs` (modified, +1/-1)
+```diff
+@@ -29,7 +29,7 @@ use syn::{Attribute, Meta, Token};
+ use super::GRAPH_CACHE_VERSION;
+ 
+ /// The graph cache version and the source hash that it was decided for.
+-const PIN: (u32, &str) = (170, "5ab3fcf2ab63899f");
++const PIN: (u32, &str) = (171, "33af087e5a05a851");
+ 
+ #[test]
+ #[cfg_attr(miri, ignore = "the filesystem is blocked by Miri isolation")]
+```
+
+**File**: `crates/graph/src/crossed_paths.rs` (added, +462/-0)
+```diff
+@@ -0,0 +1,462 @@
++//! The directories and links that import resolution crossed.
++//!
++//! The persisted graph cache reuses import resolutions. A resolution can go
++//! through a directory symlink, and the link can later point to another
++//! directory, or go away, while each discovered file stays the same (#6955).
++//! An ignored directory or an installed package can also become a link.
++//!
++//! The cache key covers a directory that holds a discovered file: discovery
++//! does not follow directory links, so a link in its place removes the file
++//! from the key. This module records the other directories and files, and each
++//! link with its target. A warm run compares each of them and refuses the
++//! cache when one differs. A file counts because it can become a directory
++//! link.
++//!
++//! A link counts in each directory, also in a package store. A plain directory
++//! or file inside an installed package or a package store does not count: the
++//! lockfiles and install markers in the key cover it. The exceptions are a
++//! file in the place of a directory, and the end of a link, because only a
++//! damaged or edited install has them and a repair can keep the lockfile. A
++//! path outside the project root is not recorded.
++
++use std::path::{Component, Path, PathBuf};
++use std::sync::atomic::{AtomicBool, Ordering};
++
++use dashmap::{DashMap, DashSet};
++use fallow_types::discover::DiscoveredFile;
++use rustc_hash::{FxBuildHasher, FxHashSet};
++
++use crate::installed_versions::PARALLEL_MIN;
++use crate::missed_probes::{is_plain_relative, portable};
++
++/// What a path was when a resolution crossed it. No step follows a link.
++#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
++enum Step {
++    Dir,
++    File,
++    /// The text of the link.
++    Link(String),
++    /// Nothing, for a path that a link names.
++    Missing,
++}
++
++impl Step {
++    /// The state of `path` now. `None` when the text of the link is not UTF-8.
++    fn read(path: &Path) -> Option<Self> {
++        let Ok(metadata) = path.symlink_metadata() else {
++            return Some(Self::Missing);
++        };
++        if metadata.is_symlink() {
++            let target = std::fs::read_link(path).ok()?;
++            return Some(Self::Link(target.to_str()?.to_owned()));
 +        }
-+        Some(name) => format!("Set `\"audit\": {{ \"gate\": \"all\" }}` in `{name}`"),
-+        None => "Set `audit.gate` to `\"all\"` in the fallow config file".to_string(),
++        Some(if metadata.is_dir() {
++            Self::Dir
++        } else {
++            Self::File
++        })
++    }
++
++    /// True when `path` has this state now.
++    fn holds(&self, path: &Path) -> bool {
++        match self {
++            // One system call: `read_link` fails for a path that is no link.
++            Self::Link(target) => {
++                std::fs::read_link(path).is_ok_and(|now| now.to_str() == Some(target))
++            }
++            Self::Dir | Self::File | Self::Missing => Self::read(path).as_ref() == Some(self),
++        }
 +    }
 +}
 +
-+/// Strict mode for the block after the current install. A gate directory in
-+/// `rewritten` gets the `pending` choice of `--strict` or `--no-strict`, and
-+/// keeps the mode of its script when `pending` is `None`. Each other gate
-+/// keeps the mode of its fallow-written project script. The block is one
-+/// text for every harness, so a strict gate of one harness makes the block
-+/// strict: then the block never says that a runtime error passes while a
-+/// gate blocks it.
-+#[must_use]
-+pub fn agents_block_strict(root: &Path, pending: Option<bool>, rewritten: &[&str]) -> bool {
-+    [CLAUDE_GATE_DIR, CODEX_GATE_DIR].iter().any(|dir| {
-+        pending
-+            .filter(|_| rewritten.contains(dir))
-+            .unwrap_or_else(|| project_gate_is_strict(root, dir))
-+    })
++/// A [`Step`] without the text of a link.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum Kind {
++    Dir,
++    File,
++    Link,
++    Missing,
 +}
 +
-+/// True when the project gate script of `dir` is fallow-written and strict.
-+/// The read stays inside the project and refuses a file that is not a
-+/// regular file.
-+fn project_gate_is_strict(root: &Path, dir: &str) -> bool {
-+    let path = root.join(dir).join("hooks").join("fallow-gate.sh");
-+    read_optional_text_in_root(root, &path)
-+        .ok()
-+        .flatten()
-+        .is_some_and(|script| is_generated_gate_script(&script) && is_strict_gate_script(&script))
-+}
-+
-+/// Keep an existing project `AGENTS.md` block in line with a Claude Code
-+/// gate install. An `AGENTS.md` that links outside the project stays as it
-+/// is: the Claude Code install does not own that file, so it does not write
-+/// through the link.
-+pub(super) fn refresh_claude_agents_block(
-+    opts: &SetupHooksOptions<'_>,
-+    rewritten: &[&str],
-+) -> Result<Option<AgentsBlockReport>, String> {
-+    let path = opts.root.join("AGENTS.md");
-+    if fallow_types::path_guard::outside_link(opts.root, &path).is_some() {
-+        return Ok(None);
++impl From<&Step> for Kind {
++    fn from(step: &Step) -> Self {
++        match step {
++            Step::Dir => Self::Dir,
++            Step::File => Self::File,
++            Step::Link(_) => Self::Link,
++            Step::Missing => Self::Missing,
++        }
 +    }
-+    let strict = agents_block_strict(opts.root, opts.strict, rewritten);
-+    let body = agents_block_body(opts.root, strict);
-+    Ok(refresh_managed_block(&path, &body, opts.dry_run)
-+        .map_err(|e| format!("Failed to update {}: {e}", path.display()))?
-+        .map(|outcome| AgentsBlockReport { path, outcome }))
 +}
 +
-+/// Replace the managed block in `path` when the file has one, and leave the
-+/// file alone otherwise. A gate install that does not own the block, such as
-+/// the Claude Code gate, keeps an existing block in line with the gate.
-+fn refresh_managed_block(
-+    path: &Path,
-+    body: &str,
-+    dry_run: bool,
-+) -> std:
++/// What a step learned about a path that it found.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum Found {
++    File,
++    Dir,
++    /// The path can be a link.
++    Unknown,
++}
++
++impl From<&std::fs::Metadata> for Found {
++    fn from(metadata: &std::fs::Metadata) -> Self {
++        if metadata.is_symlink() {
++            Self::Unknown
++        } else if metadata.is_dir() {
++            Self::Dir
++        } else {
++            Self::File
++        }
++    }
++}
++
++/// The crossed paths of one resolution run, root-relative and sorted.
++#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
++pub struct CrossedPaths {
++    steps: Vec<(String, Step)>,
++    #[serde(skip)]
++    uncacheable: bool,
++}
++
++impl CrossedPaths {
++    /// Add the state of a resolved file that discovery does not list.
++    pub(crate) fn add_target(&mut self, root: &Path, relative: &str) {
++        let Err(index) = self
++            .steps
++            .binary_search_by(|(path, _)| path.as_str().cmp(relative))
++        else {
++            return;
++        };
++        match Step::read(&root.join(relative)) {
++            None | Some(Step::Missing) => self.uncacheable = true,
++            Some(step) => self.steps.insert(index, (relative.to_owned(), step)),
++        }
++    }
++
++    /// True when each stored path is a plain path below the root.
++    pub(crate) fn has_plain_paths(&self) -> bool {
++        !self.uncacheable && self.steps.iter().all(|(path, _)| is_plain_relative(path))
++    }
++
++    /// True when a crossed path has another state now.
++    pub(crate) fn changed(&self, root: &Path) -> bool {
++        let check = |(path, step): &(String, Step)| !step.holds(&
+```
+
+**File**: `crates/graph/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -21,6 +21,7 @@
+ )]
+ 
+ pub mod cache;
++mod crossed_paths;
+ pub mod graph;
+ pub mod installed_versions;
+ pub mod missed_probes;
+```
+
+**File**: `crates/graph/src/missed_probes.rs` (modified, +75/-38)
+```diff
+@@ -26,8 +26,10 @@ use std::path::{Component, Path, PathBuf};
+ use std::sync::Arc;
+ 
+ use dashmap::DashSet;
+-use rustc_hash::FxBuildHasher;
++use fallow_types::discover::DiscoveredFile;
++use rustc_hash::{FxBuildHasher, FxHashSet};
+ 
++use crate::crossed_paths::{CrossedPaths, CrossedRecorder, Found};
+ use crate::installed_versions::PARALLEL_MIN;
+ 
+ thread_local! {
+@@ -50,15 +52,17 @@ struct Active {
+     /// Read package manifests below `node_modules`, spelled as
+     /// [`crate::installed_versions::manifest_key`] gives them.
+     package_manifests: DashSet<String, FxBuildHasher>,
++    crossed: CrossedRecorder,
+ }
+ 
+ /// Collects the missed paths below one project root until [`Self::finish`].
+ #[derive(Default)]
+ pub(crate) struct MissRecorder(Option<Arc<Active>>);
+ 
+ impl MissRecorder {
+-    /// Start to record the missed paths below `root`.
+-    pub(crate) fn start(root: &Path) -> Self {
++    /// Start to record the missed paths below `root`, where discovery found
++    /// `files`.
++    pub(crate) fn start(root: &Path, files: &[DiscoveredFile]) -> Self {
+         let mut scopes = vec![root.to_path_buf()];
+         if let Ok(canonical) = dunce::canonicalize(root)
+             && canonical != root
+@@ -69,6 +73,7 @@ impl MissRecorder {
+             scopes,
+             paths: DashSet::with_hasher(FxBuildHasher),
+             package_manifests: DashSet::with_hasher(FxBuildHasher),
++            crossed: CrossedRecorder::new(root, files),
+         })))
+     }
+ 
+@@ -79,20 +84,31 @@ impl MissRecorder {
+         task()
+     }
+ 
+-    pub(crate) fn finish(self) -> RecordedProbes {
++    /// Stop, with the same `files` as [`Self::start`].
++    pub(crate) fn finish(self, files: &[DiscoveredFile]) -> RecordedProbes {
+         let Some(active) = self.0 else {
+             return RecordedProbes::default();
+         };
++        let discovered: FxHashSet<&Path> = files
++            .iter()
++            .filter_map(|file| file.path.strip_prefix(&active.scopes[0]).ok())
++            .collect();
+         let mut key = ProbeKey::default();
+         let paths = active
+             .paths
+             .iter()
+             .filter_map(|path| key.record(&active.scopes[0], &path))
+             .collect();
+-        let missed = MissedProbes {
++        let mut missed = MissedProbes {
+             key,
++            crossed: active.crossed.finish(&discovered),
+             ..MissedProbes::from_paths(paths)
+         };
++        // The cache key lists each discovered file. Nothing can exist below
++        // one until it leaves that list.
++        missed
++            .dirs
++            .retain(|entry| !discovered.contains(Path::new(&entry.dir)));
+         let mut package_manifests: Vec<String> = active
+             .package_manifests
+             .iter()
+@@ -125,6 +141,8 @@ pub struct MissedProbes {
+     /// Sorted by directory, each with sorted file names.
+     dirs: Vec<MissedDir>,
+     pub(crate) key: ProbeKey,
++    /// The directories and links on the way to each found path.
++    pub(crate) crossed: CrossedPaths,
+ }
+ 
+ #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+@@ -177,8 +195,8 @@ impl MissedProbes {
+             let dir = root.join(&entry.dir);
+             // A missing directory holds none of the names, and the creation
+             // of the directory itself is a separate missed path when a
+-            // resolution step checked it.
+-            dir.metadata().is_ok()
++            // resolution step checked it. A file in its place holds no names.
++            dir.metadata().is_ok_and(|metadata| metadata.is_dir())
+                 && entry
+                     .names
+                     .iter()
+@@ -195,6 +213,7 @@ impl MissedProbes {
+     /// root (see [`is_plain_relative`]) and each name is one component.
+     pub(crate) fn has_plain_paths(&self) -> bool {
+         self.key.has_plain_paths()
++            && self.crossed.has_plain_paths()
+             && self.dirs.iter().all(|entry| {
+                 (entry.dir.is_empty() || is_plain_relative(&entry.dir))
+                     && entry.names.iter().all(|name| {
+@@ -221,7 +240,8 @@ impl MissedProbes {
+ ///
+ /// A path below `node_modules` is not recorded: the graph cache key reads
+ /// the lockfiles and install markers that a package manager writes on each
+-/// install, and these cover the content of `node_modules`.
++/// install, and these cover the content of `node_modules`. A link or a file
++/// above such a path is recorded, because a repair of it is not an install.
+ pub(crate) fn note(path: &Path) {
+     CURRENT.with_borrow(|current| {
+         let Some(active) = current else { return };
+@@ -231,19 +251,43 @@ pub(crate) fn note(path: &Path) {
+         let Some(relative) = active
+             .scopes
+             .iter()
+-            .find_map(|scope| project_relative(scope, path))
++            .find_map(|scope| path.strip_prefix(scope).ok())
++            .filter(|relative| !relative.as_os_str().is_empty())
+         else {
+             return;
+   
+```
+
+**File**: `crates/graph/src/read_trace.rs` (modified, +31/-2)
+```diff
+@@ -22,6 +22,7 @@ use std::path::{Path, PathBuf};
+ 
+ use oxc_resolver::{FileMetadata, FileSystem, FileSystemOs, ResolveError};
+ 
++use crate::crossed_paths::Found;
+ use crate::missed_probes;
+ 
+ /// What a resolution step learned from a path.
+@@ -80,10 +81,22 @@ impl TracedPath for Path {
+     }
+ }
+ 
+-/// [`std::fs::metadata`], with a missing path reported as a missed probe.
++/// [`std::fs::metadata`], with a missing path reported as a missed probe and
++/// a found path as a crossed path.
+ fn checked_metadata(path: &Path) -> io::Result<std::fs::Metadata> {
+-    let result = std::fs::metadata(path);
++    let own = std::fs::symlink_metadata(path);
++    let is_link = own.as_ref().is_ok_and(std::fs::Metadata::is_symlink);
++    let result = if is_link {
++        std::fs::metadata(path)
++    } else {
++        own
++    };
+     missed_probes::note_if_missing(path, &result);
++    if is_link {
++        missed_probes::note_found(path, Found::Unknown);
++    } else if let Ok(metadata) = &result {
++        missed_probes::note_found(path, metadata.into());
++    }
+     result
+ }
+ 
+@@ -102,6 +115,10 @@ pub(crate) fn canonicalize(path: impl AsRef<Path>) -> io::Result<PathBuf> {
+     note(path, ReadKind::File);
+     let result = realpath(path);
+     missed_probes::note_if_missing(path, &result);
++    // A link that leads to nothing is still a link that the lookup crossed.
++    if result.is_ok() || path.is_symlink() {
++        missed_probes::note_found(path, Found::Unknown);
++    }
+     result
+ }
+ 
+@@ -213,6 +230,18 @@ impl FileSystem for ProbeFs {
+         self.refuse(path)?;
+         let result = self.0.symlink_metadata(path);
+         missed_probes::note_if_missing(path, &result);
++        // The resolver reads each path on the way to a result with this call.
++        // It also reads a file here that it needs as a directory.
++        if let Ok(metadata) = &result {
++            let found = if metadata.is_symlink() {
++                Found::Unknown
++            } else if metadata.is_dir() {
++                Found::Dir
++            } else {
++                Found::File
++            };
++            missed_probes::note_found(path, found);
++        }
+         result
+     }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `a4831455` (2026-12-11)
-**Commit Message**: fix(overrides): read pnpm 12 override selectors and wildcards (#6225)
+### Incident Patch 2: `2e163289` (2026-12-19)
+**Commit Message**: fix(audit): read three more tsconfig presets at the audit base (#7026)
 
-* fix(overrides): read pnpm 12 dependency-group selectors and wildcards
+* fix(audit): read three more tsconfig presets at the audit base
 
-pnpm 12 accepts a `:prod`, `:optional` or `:peer` suffix on the target of
-an override key, and `*` or `?` wildcards in the parent and target names.
-The override parser now strips the suffix, so `canvg:optional` maps to the
-package `canvg`. A suffix on the parent is an unparsable key, because pnpm
-rejects it.
+Three cases still gave a wrong `introduced` flag for `unused-type` findings.
 
-The unused-override check matches a wildcard name against the declared and
-the lockfile packages. It does not report an override with the value `-`.
-pnpm removes the matched package, so the lockfile has no entry for it, and
-pnpm itself does not report an unmatched removal.
+- A tsconfig whose parent does not load counted as unknown, also when its own
+  options decide. The merged tsconfig now knows which options a config that
+  did not load can still override. An option that the child sets is certain.
+- With a root at a workspace member, the base snapshot had no `node_modules`
+  for a linked package. A preset in that package then found another version
+  of its parent, or none. The snapshot now links these directories, also for
+  a package that another linked package links.
+- The base cache key does not show an edit of an installed file in place. The
+  run now records each installed file that a guarded read opens. The cache
+  entry stores that record and is stale when the content of a file changes.
+  It also stores the `extends` lookups of installed presets, so a preset that
+  appears later, or a link with a new target, makes the entry stale. A run
+  that saw two versions of one file stores no entry.
+  The base cache of `fallow security --ga
 
-Closes #6224
+**File**: `.github/workflows/ci.yml` (modified, +1/-0)
+```diff
+@@ -200,6 +200,7 @@ jobs:
+               - 'crates/engine/src/churn.rs'
+               - 'crates/engine/src/churn_cache_path.rs'
+               - 'crates/engine/src/git_env.rs'
++              - 'crates/engine/src/installed_reads.rs'
+               - 'crates/engine/src/repo_refs.rs'
+               - 'crates/engine/src/repo_refs_binary.rs'
+               - 'crates/mcp/src/root_scope.rs'
+```
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -1435,6 +1435,7 @@ dependencies = [
+  "rustix",
+  "tempfile",
+  "windows-sys 0.101.0",
++ "xxhash-rust",
+ ]
+ 
+ [[package]]
+```
 
-* docs(changelog): note the pnpm 12 override selector fix
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(overrides): check pnpm override keys as pnpm parses them
-
-pnpm rejects an override key with more than one parent, a range with `:`,
-or a name that npm does not accept for a package. The key parser now
-rejects these keys too, so they are reported as misconfigured. `?` is not
-a wildcard i
-
-**File**: `changelog.d/fix-pnpm-optional-overrides.md` (added, +3/-0)
+**File**: `changelog.d/fix-audit-base-preset-gaps.md` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
 +### Fixed
 +
-+- **`unused-dependency-override` now reads pnpm 12 override selectors and wildcards, and no longer reports `-` removals.** fallow strips `:prod`, `:optional`, and `:peer` target suffixes and matches `*` wildcards against declared and lockfile packages. fallow never reports a `-` removal without a parent as unused, and reports a `-` removal with a parent when the parent is absent. fallow reports override keys that pnpm rejects as `misconfigured-dependency-override`, such as parent suffixes, multiple parents, invalid characters, and colons in ranges. When `packageManager` pins pnpm before 12.17.0, fallow keeps the old syntax: it rejects selector suffixes and matches `*` literally. npm and bun keep the old behavior for `-` values and `*` characters. `unresolved-catalog-reference` now respects typed overrides for their own dependency group and wildcard overrides for every group. Thanks [@ulrichstark](https://github.com/ulrichstark) for the report. (Closes [#6224](https://github.com/fallow-rs/fallow/issues/6224))
++- **`fallow audit` reads three more tsconfig presets correctly at the base.** An option that a tsconfig sets itself, such as `"declaration": true` with `"noEmit": false`, decides again when its parent does not load. An inherited `noEmit` or `declaration` no longer decides when a parent that did not load can override it. With `--root` at a workspace member, a linked preset package uses its own `node_modules`, and a workspace package that only the head has no longer hides an installed preset. An installed preset that changes, appears or gets another link target, with no lockfile change, now gives a new base analysis and not an old cached one. The base cache of `fallow security --gate newly-reachable` gets the same check. (Closes [#7016](https://github.com/fallow-rs/fallow/issues/7016))
 ```
 
-**File**: `crates/config/src/workspace/mod.rs` (modified, +3/-3)
+**File**: `crates/cli/src/audit.rs` (modified, +3/-0)
 ```diff
-@@ -41,9 +41,9 @@ pub use pnpm_catalog::{
-     parse_package_json_catalog_data, parse_pnpm_catalog_data,
- };
- pub use pnpm_overrides::{
--    MisconfigReason, OverrideSource, ParsedOverrideKey, PnpmOverrideData, PnpmOverrideEntry,
--    is_valid_override_value, override_misconfig_reason, override_source_label, parse_override_key,
--    parse_pnpm_package_json_overrides, parse_pnpm_workspace_overrides,
-+    MisconfigReason, OverrideDependencyGroup, OverrideSource, ParsedOverrideKey, PnpmOverrideData,
-+    PnpmOverrideEntry, is_valid_override_value, override_misconfig_reason, override_source_label,
-+    parse_override_key, parse_pnpm_package_json_overrides, parse_pnpm_workspace_overrides,
- };
- pub use pnpm_workspace::*;
- pub use tsconfig::*;
+@@ -910,6 +910,9 @@ fn execute_audit_for_host(
+     head: &ResolvedRun,
+ ) -> Result<AuditResult, ExitCode> {
+     let _single_error = crate::error::SingleError::start();
++    // The base cache stores the installed files that the run reads.
++    let _installed_reads =
++        (!opts.no_cache).then(fallow_engine::installed_reads::InstalledReadRecording::start);
+     let start = Instant::now();
+ 
+     let base = resolve_base_ref(opts)?;
 ```
 
-**File**: `crates/config/src/workspace/npm_overrides.rs` (modified, +4/-1)
+**File**: `crates/cli/src/audit_backend.rs` (modified, +6/-2)
 ```diff
-@@ -129,7 +129,8 @@ fn parse_resolution_key(key: &str) -> Option<ParsedOverrideKey> {
-         if pnpm_delimiter(&trimmed[delimiter + 1..]).is_some() {
-             return None;
-         }
--        return parse_override_key(trimmed);
-+        // bun has no dependency-group suffix.
-+        return parse_override_key(trimmed).filter(|key| key.target_dependency_group.is_none());
+@@ -105,9 +105,13 @@ impl AuditBackend for CliAuditBackend<'_> {
      }
  
-     let mut segments: Vec<String> = Vec::with_capacity(2);
-@@ -172,6 +173,7 @@ fn parse_resolution_key(key: &str) -> Option<ParsedOverrideKey> {
-         parent_version_selector,
-         target_package,
-         target_version_selector,
-+        target_dependency_group: None,
+     fn save_cached_base(&self, key: &AuditBaseSnapshotCacheKey, snapshot: &AuditKeySnapshot) {
+-        if !self.type_aware.cli_enabled() {
+-            save_cached_base_snapshot(self.opts, self.host_root, key, snapshot);
++        if self.type_aware.cli_enabled() {
++            return;
+         }
++        let Some(installed) = fallow_engine::installed_reads::installed_context_record() else {
++            return;
++        };
++        save_cached_base_snapshot(self.opts, self.host_root, key, snapshot, installed);
+     }
+ 
+     fn workspace_patterns(&self) -> Vec<String> {
+```
+
+**File**: `crates/cli/src/audit_cache.rs` (modified, +15/-3)
+```diff
+@@ -12,6 +12,7 @@ use fallow_output::{ExceededThreshold, FindingSeverity};
+ use fallow_types::audit_cache::{
+     AuditCacheKeyBuilder, AuditConfigFingerprint, AuditCoverageFileFingerprint,
+     AuditCoverageFingerprint, AuditRulePackFingerprint, AuditTypeAwareFingerprint,
++    InstalledContextRecord,
+ };
+ use fallow_types::source_fingerprint::SourceFingerprint;
+ use rustc_hash::{FxHashMap, FxHashSet};
+@@ -115,7 +116,10 @@ use fallow_engine::resolved_run::ResolvedRun;
+ /// Version 37 reads installed packages from the checkout and stores the types
+ /// that a base kept because a tsconfig did not load (#6984). A version-36
+ /// snapshot lacks the findings that an unread installed package hid.
+-pub(super) const AUDIT_BASE_SNAPSHOT_CACHE_VERSION: u8 = 37;
++/// Version 38 stores the installed files that the run read (#7016). A
++/// version-37 snapshot has no such record, so an edit of an installed preset
++/// in place could reuse a stale base snapshot.
++pub(super) const AUDIT_BASE_SNAPSHOT_CACHE_VERSION: u8 = 38;
+ const MAX_AUDIT_BASE_SNAPSHOT_CACHE_SIZE: usize = 16 * 1024 * 1024;
+ /// Most snapshot files that one cache version directory keeps. Each key folds
+ /// in the base SHA and the changed files, so every new commit or edit adds a
+@@ -187,6 +191,9 @@ pub(super) struct CachedAuditKeySnapshot {
+     /// The match of each `--critical-entry` selector, in selector order.
+     /// `None` when the base pass had no selector.
+     pub(super) critical_entries: Option<Vec<CachedCriticalEntry>>,
++    /// The installed files that the run used. The snapshot is valid only
++    /// while each record holds.
++    pub(super) installed: InstalledContextRecord,
+ }
+ 
+ /// The match of one `--critical-entry` selector in the cached snapshot.
+@@ -513,6 +520,7 @@ pub(super) fn cached_from_snapshot(
+             .critical_entries
+             .as_ref()
+             .map(cached_critical_entries),
++        installed: InstalledContextRecord::default(),
      })
  }
  
-@@ -266,6 +268,7 @@ fn build_npm_key(path: &[String], key: &str) -> (String, Option<ParsedOverrideKe
-             parent_version_selector,
-             target_package,
-             target_version_selector,
-+            target_dependency_group: None,
-         }),
-     )
- }
-```
-
-**File**: `crates/config/src/workspace/pnpm_overrides.rs` (modified, +114/-19)
-```diff
-@@ -30,6 +30,14 @@
- //! - `react>react-dom` (parent matcher; override `react-dom` only inside `react`'s subtree)
- //! - `react@1>zoo` (parent matcher with version selector on the parent)
- //! - `@scope/parent>@scope/child` (scoped packages on both sides)
-+//! - `canvg:optional`, `foo@^1:prod`, `react>react-dom:peer` (pnpm 12: a
-+//!   `:prod`, `:optional` or `:peer` suffix restricts the target to one
-+//!   dependency group; a suffix on the parent is invalid)
-+//! - `@babel/*`, `@mui/*>react` (pnpm 12: a `*` wildcard in a name)
-+//!
-+//! pnpm rejects a key with more than one parent, a range that contains `:`,
-+//! and a name that npm does not accept for an old package. Such a key does
-+//! not parse here either.
- //!
- //! Special values that are valid pnpm syntax and must NOT be flagged as
- //! misconfigured: `-` (removal), `$ref` (self-reference to a workspace dep),
-@@ -91,6 +99,41 @@ pub struct ParsedOverrideKey {
-     /// Optional version selector on the target (e.g. `@types/react@<18` has
-     /// `target_version_selector = Some("<18")`).
-     pub target_version_selector: Option<String>,
-+    /// The dependency group that a pnpm 12 `:prod`, `:optional` or `:peer`
-+    /// suffix restricts the target to. `None` for an untyped key.
-+    pub target_dependency_group: Option<OverrideDependencyGroup>,
-+}
-+
-+/// The dependency group of a pnpm 12 override pseudo-selector.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum OverrideDependencyGroup {
-+    /// `:prod`, the `dependencies` map.
-+    Prod,
-+    /// `:optional`, the `optionalDependencies` map.
-+    Optional,
-+    /// `:peer`, the `peerDependencies` map.
-+    Peer,
-+}
-+
-+const DEPENDENCY_GROUP_SUFFIXES: [(&str, OverrideDependencyGroup); 3] = [
-+    (":prod", OverrideDependencyGroup::Prod),
-+    (":optional", OverrideDependencyGroup::Optional),
-+    (":peer", OverrideDependencyGroup::Peer),
-+];
-+
-+/// Split a trailing dependency-group pseudo-selector off a selector segment.
-+/// pnpm keeps the suffix when the rest is empty or ends with `@`, because
-+/// the text after `@` is a version range.
-+fn strip_dependency_group(segment: &str) -> (&str, Option<OverrideDependencyGroup>) {
-+    DEPENDENCY_GROUP_SUFFIXES
-+        .iter()
-+        .find_map(|(suffix, group)| {
-+            segment
-+                .strip_suffix(suffix)
-+                .filter(|rest| !rest.is_empty() && !rest.ends_with('@'))
-+                .map(|rest| (rest, Some(*group)))
-+        })
-+        .unwrap_or((segment, None))
- }
- 
- /// Parse the `overrides:` section of `pnpm-workspace.yaml`. Returns an empty
-@@ -145,38 +188,35 @@ pub fn parse_pnpm_package_json_overrides(source: &str) -> PnpmOverrideData {
- }
- 
- /// Parse an override key into `parent`, `target`, and optional version
--/// selectors. Returns `None` when the key cannot be split into a recognised
--/// shape (empty key, parent or target missing).
-+/// selectors. Returns `None` for a key that pnpm rejects: an empty part,
-+/// more than one parent, a dependency-group suffix on the parent, a range
-+/// with `:`, or an invalid package name.
- #[must_use]
- pub fn parse_override_key(key: &str) -> Option<ParsedOverrideKey> {
-     let trimmed = key.trim();
-     if trimmed.is_empty() || trimmed.starts_with('>') {
+@@ -688,6 +696,7 @@ pub(super) fn load_cached_base_snapshot(
+         || cached.cli_version != env!("CARGO_PKG_VERSION")
+         || cached.key_hash != key.hash
+         || cached.base_sha != key.base_sha
++        || !fallow_engine::installed_reads::installed_context_is_current(&cached.installed)
+     {
          return None;
      }
+@@ -821,16 +830,19 @@ pub fn sweep_base_snapshot_cache(
  
--    let delimiter = trimmed
--        .as_bytes()
--        .iter()
--        .enumerate()
--        .skip(1)
--        .find_map(|(index, byte)| {
--            (*byte == b'>' && !matches!(trimmed.as_bytes()[index - 1], b' ' | b'|' | b'@'))
--                .then_some(index)
--        });
--    let (parent_part, target_part) = if let Some(idx) = delimiter {
--        (Some(trimmed[..idx].trim()), trimmed[idx + 1..].trim())
--    } else {
--        (None, trimmed)
-+    let (parent_part, target_part) = match parent_delimiter(trimmed) {
-+        Some(idx) => (Some(trimmed[..idx].trim()), trimmed[idx + 1..].trim()),
-+        None => (None, trimmed),
+ /// Save the base snapshot into the cache directory of the audit. The writes
+ /// are checked from `host_root`, the checkout that the user runs in, which
+-/// is not `opts.root` for `--staged`.
++/// is not `opts.root` for `--staged`. `installed` has the installed files
++/// that the run used.
+ pub(super) fn save_cached_base_snapshot(
+     opts: &AuditOptions<'_>,
+     host_root: &Path,
+     key: &AuditBaseSnapshotCacheKey,
+     snapshot: &AuditKeySnapshot,
++    installed: InstalledContextRecord,
+ ) {
+-    let Some(cached) = cached_from_snapshot(key, snapshot) else {
++    let Some(mut cached) = cached_from_snapshot(key, snapshot) else {
+         return;
      };
-+    if parent_delimiter(target_part).is_some() {
-+        return None;
-+    }
- 
--    let (target_package, target_version_selector) = split_pkg_and_selector(target_part)?;
-+    let (target_part, target_dependency_group) = strip_dependency_group(target_part);
-+    let (target_package, target_version_selector) = split_selector_segment(target_part)?;
- 
-     let (parent_package, parent_version_selector) = match parent_part {
--        Some(parent) if !parent.is_empty() => {
--            let (pkg, selector) = split_pkg_and_selector(parent)?;
-+        Some(parent) => {
-+            if strip_dependency_group(parent).1.is_some() {
-+                return None;
-+            }
-+            let (pkg, selector) = split_selector_segment(parent)?;
-             (Some(pkg), selector)
-         }
--        Some(_) => return None,
-         None => (None, None),
-     };
- 
-@@ -185,9 +225,64 @@ pub fn parse_override_key(key: &str) -> Option<ParsedOverrideKey> {
-         parent_version_selector,
-         target_package,
-         target_version_selector,
-+        target_dependen
++    cached.installed = installed;
+     let dir = audit_base_snapshot_cache_dir(opts.cache_dir);
+     let target = audit_base_snapshot_cache_file(opts.cache_dir, key);
+     let cache = CacheTarget::new(host_root, opts.cache_dir);
 ```
 
-**File**: `crates/core/src/analyze/package_manager.rs` (modified, +54/-0)
+**File**: `crates/cli/src/audit_tests.rs` (modified, +44/-6)
 ```diff
-@@ -120,6 +120,60 @@ impl DeclaredPackageManager {
-     }
- }
+@@ -1,5 +1,6 @@
+ use super::cache::{BaseKeyRequest, config_file_fingerprint};
+ use super::*;
++use fallow_types::audit_cache::InstalledContextRecord;
+ use std::fmt::Write as _;
  
-+/// How pnpm reads the names of an override key.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub enum PnpmOverrideSyntax {
-+    /// pnpm 12.17.0 and later: a `:prod`, `:optional` or `:peer` suffix on
-+    /// the target, and `*` as a wildcard in a name.
-+    Selectors,
-+    /// Before pnpm 12.17.0: a dependency-group suffix is an invalid key and
-+    /// `*` is a plain character of the name.
-+    Literal,
-+}
-+
-+impl PnpmOverrideSyntax {
-+    /// The syntax of the declared pnpm version. A missing or partial
-+    /// version reads as the newest syntax.
-+    pub fn for_declared(declared: Option<DeclaredPackageManager>) -> Self {
-+        let before_selectors = declared
-+            .and_then(DeclaredPackageManager::pnpm_version)
-+            .and_then(|version| version.is_before(12, 17, 0));
-+        if before_selectors == Some(true) {
-+            Self::Literal
-+        } else {
-+            Self::Selectors
-+        }
-+    }
-+
-+    /// Whether the package `name` matches the name `pattern` of a key.
-+    pub fn name_matches(self, pattern: &str, name: &str) -> bool {
-+        match self {
-+            Self::Selectors => wildcard_name_matches(pattern, name),
-+            Self::Literal => pattern == name,
-+        }
-+    }
-+}
-+
-+/// Whether the package `name` matches the name `pattern` of a pnpm 12
-+/// override key, where `*` matches any run of characters, `/` included.
-+fn wildcard_name_matches(pattern: &str, name: &str) -> bool {
-+    let Some((first, rest)) = pattern.split_once('*') else {
-+        return pattern == name;
-+    };
-+    let Some(mut remaining) = name.strip_prefix(first) else {
-+        return false;
-+    };
-+    let mut parts: Vec<&str> = rest.split('*').collect();
-+    let last = parts.pop().unwrap_or_default();
-+    for part in parts {
-+        match remaining.find(part) {
-+            Some(index) => remaining = &remaining[index + part.len()..],
-+            None => return false,
-+        }
-+    }
-+    remaining.len() >= last.len() && remaining.ends_with(last)
-+}
-+
- /// Major version from a `packageManager` field that names pnpm, read from the
- /// root `package.json` source. Returns `None` for another package manager, a
- /// missing field, invalid JSON, or a version without a numeric major. The
-```
-
-**File**: `crates/core/src/analyze/unused_catalog/mod.rs` (modified, +81/-21)
-```diff
-@@ -70,9 +70,9 @@ use std::ops::ControlFlow;
- use std::path::{Path, PathBuf};
+ /// Write the review-benchmark fixture, build its corpus, and remove the
+@@ -2821,7 +2822,13 @@ fn base_snapshot_save_bounds_the_cache_directory() {
+         base_sha: "abc123".to_string(),
+     };
  
- use fallow_config::{
--    CompiledIgnoreCatalogReferenceRule, KeyLocation, ManifestPatternMatcher, PackageJson,
--    PnpmCatalogData, PnpmOverrideData, ResolvedConfig, WorkspaceDiagnostic,
--    WorkspaceDiagnosticKind, WorkspaceInfo, is_independent_pnpm_project,
-+    CompiledIgnoreCatalogReferenceRule, KeyLocation, ManifestPatternMatcher,
-+    OverrideDependencyGroup, PackageJson, PnpmCatalogData, PnpmOverrideData, ResolvedConfig,
-+    WorkspaceDiagnostic, WorkspaceDiagnosticKind, WorkspaceInfo, is_independent_pnpm_project,
-     nested_member_dirs_missing, parse_bun_package_json_resolutions, parse_override_key,
-     parse_package_json_catalog_data, parse_pnpm_catalog_data, parse_pnpm_package_json_overrides,
-     parse_pnpm_workspace_overrides, record_workspace_diagnostics,
-@@ -84,7 +84,8 @@ use super::package_json_utils::{
-     DEPENDENCIES, DEV_DEPENDENCIES, OPTIONAL_DEPENDENCIES, PEER_DEPENDENCIES, visit_section_keys,
- };
- use super::package_manager::{
--    PackageJsonOverrideReads, declared_pnpm_major, pnpm_workspace_overrides_ignored,
-+    DeclaredPackageManager, PackageJsonOverrideReads, PnpmOverrideSyntax, declared_pnpm_major,
-+    pnpm_workspace_overrides_ignored,
- };
- 
- mod suppressions;
-@@ -527,10 +528,39 @@ struct CatalogConsumers {
-     /// (non-`catalog:`) version range. Used to surface "this catalog entry
-     /// is unreferenced, but these consumers declare a hardcoded version."
-     hardcoded: Vec<(String, PathBuf)>,
--    /// `(parent, target)` pairs of the override keys that pnpm applies before
--    /// it resolves a `catalog:` reference to `target`. `parent` is `None` for
--    /// a plain key (`vite`) and the parent name for a `parent>vite` key.
--    overridden: FxHashSet<(Option<String>, String)>,
-+    /// The override keys that pnpm applies before it resolves a `catalog:`
-+    /// reference to their target.
-+    overridden: Vec<OverriddenTarget>,
-+}
-+
-+/// An override key that replaces a matching `catalog:` reference.
-+#[derive(Debug)]
-+struct OverriddenTarget {
-+    /// The parent name pattern, `None` for a key without a parent.
-+    parent: Option<String>,
-+    target: String,
-+    /// The only dependency group that a typed key (`vite:prod`) covers.
-+    group: Option<OverrideDependencyGroup>,
-+    syntax: PnpmOverrideSyntax,
-+}
-+
-+impl OverriddenTarget {
-+    fn covers(&self, reference: &ConsumerReference) -> bool {
-+        let group_matches = self.group.is_none_or(|group| {
-+            reference.section.and_then(DepSection::override_group) == Some(group)
-+        });
-+        let parent_matches = self.parent.as_deref().is_none_or(|parent| {
-+            reference
-+                .consumer_package
-+                .as_deref()
-+                .is_some_and(|consumer| self.syntax.name_matches(parent, consumer))
-+        });
-+        group_matches
-+            && parent_matches
-+            && self
-+                .syntax
-+                .name_matches(&self.target, &reference.package_name)
-+    }
- }
- 
- impl CatalogConsumers {
-@@ -541,12 +571,9 @@ impl CatalogConsumers {
-         if reference.from_override {
-             return false;
-         }
--        let target = &reference.package_name;
--        self.overridden.contains(&(None, target.clone()))
--            || reference.consumer_package.as_ref().is_some_and(|consumer| {
--                self.overridden
--                    .contains(&(Some(consumer.clone()), target.clone()))
--            })
-+        self.overridden
-+            .iter()
-+            .any(|overridden| overridden.covers(reference))
-     }
- }
- 
-@@ -558,6 +585,8 @@ struct ConsumerReference {
-     line: u32,
-     /// The `name` of the consumer `package.json`, `None` for an override.
-     consumer_package: Option<String>,
-+    /// The dependency section of the reference, `None` for an override.
-+    section: Option<DepSection>,
-     /// Whether the reference is an override value, not a `package.json`
-     /// dependency.
-     from_override: bool,
-@@ -659,6 +688,7 @@ fn collect_catalog_consumer_dependency(
-             consumer_path: ctx.absolute_path.to_path_buf(),
-             line,
-             consumer_package: ctx.package_name.map(str::to_owned),
-+            section: Some(section),
-             from_override: false,
-         });
-     } else if is_hardcoded_version(version) {
-@@ -682,9 +712,16 @@ fn collect_catalog_consumer_dependency(
- ///
- /// The same sources also fill `CatalogConsumers::overridden`.
- fn collect_pnpm_override_consumers(root: &Path, consumers: &mut CatalogConsumers) {
-+    let syntax = PnpmOverrideSyntax::for_declared(
-+        PackageJson::read_source(&root.join(PACKAGE_JSON_FILE))
-+            .ok()
-+            .and_then(|source| serde_json::from_str::<serde_json::Value>(&source).ok())
-+            .as_ref()
-+            .and_then(DeclaredPackageManager::from_manifest),
+-    save_cached_base_snapshot(&opts, opts.root, &key, &AuditKeySnapshot::default());
++    save_cached_base_snapshot(
++        &opts,
++        opts.root,
++        &key,
++        &AuditKeySnapshot::default(),
++        InstalledContextRecord::default(),
 +    );
-     for (data, source_path) in pnpm_override_sources(root) {
-         collect_override_
+ 
+     let dir = audit_base_snapshot_cache_dir(&cache_root);
+     let snapshots = fs::read_dir(&dir)
+@@ -2868,7 +2875,13 @@ fn staged_base_snapshot_save_is_checked_from_the_host_checkout() {
+         base_sha: "abc123".to_string(),
+     };
+ 
+-    save_cached_base_snapshot(&opts, &host, &key, &AuditKeySnapshot::default());
++    save_cached_base_snapshot(
++        &opts,
++        &host,
++        &key,
++        &AuditKeySnapshot::default(),
++        InstalledContextRecord::default(),
++    );
+ 
+     assert_eq!(
+         fs::read_dir(&other)
+@@ -2896,7 +2909,13 @@ fn staged_base_snapshot_save_writes_into_the_host_checkout() {
+         base_sha: "abc123".to_string(),
+     };
+ 
+-    save_cached_base_snapshot(&opts, &host, &key, &AuditKeySnapshot::default());
++    save_cached_base_snapshot(
++        &opts,
++        &host,
++        &key,
++        &AuditKeySnapshot::default(),
++        InstalledContextRecord::default(),
++    );
+ 
+     assert!(audit_base_snapshot_cache_file(&cache_root, &key).exists());
+ }
+@@ -2935,7 +2954,13 @@ fn staged_base_snapshot_save_writes_in_a_worktree_of_a_bare_repository() {
+         base_sha: "abc123".to_string(),
+     };
+ 
+-    save_cached_base_snapshot(&opts, &host, &key, &AuditKeySnapshot::default());
++    save_cached_base_snapshot(
++        &opts,
++        &host,
++        &key,
++        &AuditKeySnapshot::default(),
++        InstalledContextRecord::default(),
++    );
+ 
+     assert!(audit_base_snapshot_cache_file(&host.join("build/cache"), &key).exists());
+ }
+@@ -2955,7 +2980,13 @@ fn base_snapshot_link_out_of_the_cache_dir_is_not_read() {
+         base_sha: "abc123".to_string(),
+     };
+     let outside_opts = audit_review_benchmark_options(&outside, &config_path, &outside_root, 1);
+-    save_cached_base_snapshot(&outside_opts, &outside, &key, &AuditKeySnapshot::default());
++    save_cached_base_snapshot(
++        &outside_opts,
++        &outside,
++        &key,
++        &AuditKeySnapshot::default(),
++        InstalledContextRecord::default(),
++    );
+     assert!(load_cached_base_snapshot(&outside_opts, &outside, &key).is_some());
+ 
+     let opts = audit_review_benchmark_options(&root, &config_path, &cache_root, 1);
+@@ -2979,7 +3010,13 @@ fn base_snapshot_cache_hit_refreshes_the_file_age() {
+         hash: 0xfeed_beef,
+         base_sha: "abc123".to_string(),
+     };
+-    save_cached_base_snapshot(&opts, opts.root, &key, &AuditKeySnapshot::default());
++    save_cached_base_snapshot(
++        &opts,
++        opts.root,
++        &key,
++        &AuditKeySnapshot::default(),
++        InstalledContextRecord::default(),
++    );
+     let path = audit_base_snapshot_cache_file(&cache_root, &key);
+     let old = std::time::SystemTime::now() - Duration::from_hours(20 * 24);
+     fs::File::options()
+@@ -3089,6 +3126,7 @@ fn audit_base_snapshot_cache_rejects_mismatched_key() {
+         public_api_signatures: None,
+         own_config_unused_code: None,
+         critical_entries: None,
++        installed: InstalledContextRecord::default(),
+     };
+     let cache_dir = audit_base_snapshot_cache_dir(&cache_root);
+     ensure_audit_base_snapshot_cache_dir(&cache_dir).expect("cache dir should be created");
 ```
 
-**File**: `crates/core/src/analyze/unused_overrides.rs` (modified, +37/-12)
+**File**: `crates/cli/src/security.rs` (modified, +8/-39)
 ```diff
-@@ -81,7 +81,7 @@ use fallow_types::results::{
- use rustc_hash::FxHashSet;
- 
- use super::package_manager::{
--    DeclaredPackageManager, PackageJsonOverrideReads, PackageManagerKind,
-+    DeclaredPackageManager, PackageJsonOverrideReads, PackageManagerKind, PnpmOverrideSyntax,
-     pnpm_workspace_overrides_ignored,
+@@ -41,7 +41,6 @@ use fallow_types::results::{
+     SecurityUnresolvedCalleeDiagnostic, TaintConfidence, TraceHop, TraceHopRole,
  };
+ use rustc_hash::FxHashSet;
+-use xxhash_rust::xxh3::xxh3_64;
  
-@@ -143,6 +143,8 @@ pub struct PnpmOverrideState {
-     /// manifest has no `overrides` key (bun ignores `resolutions` otherwise);
-     /// empty for every other package manager (issue #2367).
-     bun_resolutions_data: PnpmOverrideData,
-+    /// How the declared pnpm version reads the keys of the two pnpm sources.
-+    pnpm_syntax: PnpmOverrideSyntax,
-     /// Every package name that appears in `dependencies` / `devDependencies` /
-     /// `peerDependencies` / `optionalDependencies` of any workspace
-     /// `package.json` (root + members).
-@@ -532,6 +534,7 @@ pub fn find_unused_dependency_overrides(
-         declared: &state.declared_packages,
-         resolved: &state.lockfile_packages,
-         hint: state.transitive_hint,
-+        pnpm_syntax: Some(state.pnpm_syntax),
-         ignore_rules: &config.compiled_ignore_dependency_overrides,
-         findings: &mut findings,
-     });
-@@ -542,6 +545,7 @@ pub fn find_unused_dependency_overrides(
-         declared: &state.declared_packages,
-         resolved: &state.lockfile_packages,
-         hint: state.transitive_hint,
-+        pnpm_syntax: Some(state.pnpm_syntax),
-         ignore_rules: &config.compiled_ignore_dependency_overrides,
-         findings: &mut findings,
-     });
-@@ -552,6 +556,7 @@ pub fn find_unused_dependency_overrides(
-         declared: &state.declared_packages,
-         resolved: &state.lockfile_packages,
-         hint: state.transitive_hint,
-+        pnpm_syntax: None,
-         ignore_rules: &config.compiled_ignore_dependency_overrides,
-         findings: &mut findings,
-     });
-@@ -562,6 +567,7 @@ pub fn find_unused_dependency_overrides(
-         declared: &state.declared_packages,
-         resolved: &state.lockfile_packages,
-         hint: HINT_MAY_BE_TRANSITIVE_BUN_RESOLUTIONS,
-+        pnpm_syntax: None,
-         ignore_rules: &config.compiled_ignore_dependency_overrides,
-         findings: &mut findings,
-     });
-@@ -575,6 +581,8 @@ struct UnusedOverrideSourceInput<'a> {
-     declared: &'a FxHashSet<String>,
-     resolved: &'a FxHashSet<String>,
-     hint: &'static str,
-+    /// The key syntax of a pnpm source, `None` for an npm or bun source.
-+    pnpm_syntax: Option<PnpmOverrideSyntax>,
-     ignore_rules: &'a [CompiledIgnoreDependencyOverrideRule],
-     findings: &'a mut Vec<UnusedDependencyOverride>,
+ use crate::base_worktree::{BaseWorktree, git_rev_parse};
+ use crate::error::emit_input_error;
+@@ -935,20 +934,18 @@ fn apply_security_gate(
+     Ok(Some(mode))
  }
-@@ -595,18 +603,18 @@ fn collect_unused_from_source(input: &mut UnusedOverrideSourceInput<'_>) {
-         if value.starts_with('$') {
-             continue;
-         }
-+        // A pnpm `-` value removes the matched dependency, so the lockfile
-+        // has no entry for it after the install, and pnpm itself does not
-+        // report an unmatched removal. Only the parent of a scoped key can
-+        // show that the removal matches nothing.
-+        if input.pnpm_syntax.is_some() && value.trim() == "-" && parsed.parent_package.is_none() {
-+            continue;
-+        }
  
--        let target_declared = input.declared.contains(&parsed.target_package);
--        let target_resolved = input.resolved.contains(&parsed.target_package);
--        let parent_declared = parsed
--            .parent_package
--            .as_ref()
--            .is_some_and(|p| input.declared.contains(p));
--        let parent_resolved = parsed
--            .parent_package
--            .as_ref()
--            .is_some_and(|p| input.resolved.contains(p));
--        if target_declared || target_resolved || parent_declared || parent_resolved {
-+        let syntax = input.pnpm_syntax.unwrap_or(PnpmOverrideSyntax::Literal);
-+        let known = |name: &str| package_is_known(syntax, name, input.declared, input.resolved);
-+        let parent_known = parsed.parent_package.as_deref().is_some_and(known);
-+        if known(&parsed.target_package) || parent_known {
-             continue;
-         }
+-use base_cache::{load_cached_security_base_snapshot, save_cached_security_base_snapshot};
++use base_cache::cached_or_computed_base;
  
-@@ -635,6 +643,23 @@ fn collect_unused_from_source(input: &mut UnusedOverrideSourceInput<'_>) {
+-const SECURITY_BASE_SNAPSHOT_CACHE_VERSION: u8 = 2;
++/// Version 3 covers the installed packages of the base run (#7016): the key
++/// has the dependency context, and the entry has the installed files that the
++/// run read.
++const SECURITY_BASE_SNAPSHOT_CACHE_VERSION: u8 = 3;
+ 
+ #[derive(Debug, Clone, Default)]
+ struct SecurityKeySnapshot {
+     reachable: FxHashSet<String>,
+ }
+ 
+-struct SecurityBaseSnapshotCacheKey {
+-    hash: u64,
+-    base_sha: String,
+-}
+-
+ fn retain_gate_newly_reachable(
+     opts: &SecurityOptions<'_>,
+     config: &fallow_config::ResolvedConfig,
+@@ -969,14 +966,9 @@ fn retain_gate_newly_reachable(
+             opts.output,
+         ));
+     };
+-    let cache_key = security_base_snapshot_cache_key(opts, config, &base_sha)?;
+-    let base = if let Some(snapshot) = load_cached_security_base_snapshot(config, &cache_key) {
+-        snapshot
+-    } else {
+-        let snapshot = compute_base_security_snapshot(opts, config, base_ref, &base_sha)?;
+-        save_cached_security_base_snapshot(config, &cache_key, &snapshot);
+-        snapshot
+-    };
++    let base = cached_or_computed_base(opts, config, &base_sha, || {
++        compute_base_security_snapshot(opts, config, base_ref, &base_sha)
++    })?;
+     results.security_findings.retain(|finding| {
+         security_reachability_key(finding, opts.root)
+             .is_some_and(|key| !base.reachable.contains(&key))
+@@ -1096,29 +1088,6 @@ fn security_kind_key(kind: SecurityFindingKind) -> &'static str {
      }
  }
  
-+/// Whether a declared or a resolved package matches the name `pattern`.
-+fn package_is_known(
-+    syntax: PnpmOverrideSyntax,
-+    pattern: &str,
-+    declared: &FxHashSet<String>,
-+    resolved: &FxHashSet<String>,
-+) -> bool {
-+    if declared.contains(pattern) || resolved.contains(pattern) {
-+        return true;
-+    }
-+    pattern.contains('*')
-+        && declared
-+            .iter()
-+            .chain(resolved)
-+            .any(|name| syntax.name_matches(pattern, name))
-+}
-+
- /// Emit one `MisconfiguredDependencyOverride` for every entry whose key cannot
- /// be parsed or whose value is missing.
- #[must_use]
-```
-
-**File**: `crates/core/src/analyze/unused_overrides_read.rs` (modified, +21/-1)
-```diff
-@@ -118,11 +118,16 @@ fn read_override_sources(
-         declared.and_then(DeclaredPackageManager::pnpm_major),
-     )
-     .pnpm_overrides;
--    let package_json_data = root_pkg_source
-+    let mut package_json_data = root_pkg_source
-         .as_deref()
-         .filter(|_| reads_pnpm_overrides)
-         .map(parse_pnpm_package_json_overrides)
-         .unwrap_or_default();
-+    let pnpm_syntax = PnpmOverrideSyntax::for_declared(declared);
-+    if pnpm_syntax == PnpmOverrideSyntax::Literal {
-+        reject_dependency_group_keys(&mut workspace_yaml_data);
-+        reject_dependency_group_keys(&mut package_json_data);
-+    }
-     let npm_package_json_data = root_pkg_source
-         .as_deref()
-         .map(parse_npm_package_json_overrides)
-@@ -176,9 +181,24 @@ fn read_override_sources(
-         lockfile_packages: lockfile_resolution.packages,
-         unreadable_lockfiles: lockfile_resolution.unreadable_lockfiles,
-         transitive_hint: lockfile_resolution.transitive_hint,
-+        pnpm_syntax,
-     })
- }
- 
-+/// pnpm before 12.17.0 cannot parse a key with a dependency-group suffix,
-+/// so such an entry is a misconfiguration, not a usage question.
-+fn reject_dependency_group_keys(data: &mut PnpmOverrideData) {
-+    for entry in &mut data.entries {
-+        if entry
-+            .parsed_key
-+            .as_ref()
-+            .is_some_and(|key| key.target_dependency_group.is_some())
-+        {
-+            entry.parsed_key = None;
-+        }
-+    }
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
+-fn security_base_snapshot_cache_key(
+-    opts: &SecurityOptions<'_>,
+-    config: &fallow_config::ResolvedConfig,
+-    base_sha: &str,
+-) -> Result<SecurityBaseSnapshotCacheKey, ExitCode> {
+-    let payload = crate::security_rule_selection::base_snapshot_cache_payload(
+-        SECURITY_BASE_SNAPSHOT_CACHE_VERSION,
+-        opts,
+-        config,
+-        base_sha,
+-    );
+-    let bytes = serde_json::to_vec(&payload).map_err(|err| {
+-        emit_input_error(
+-            &format!("failed to build security gate cache key: {err}"),
+-            opts.output,
+-        )
+-    })?;
+-    Ok(SecurityBaseSnapshotCacheKey {
+-        hash: xxh3_64(&bytes),
+-        base_sha: base_sha.to_owned(),
+-    })
+-}
+-
+ struct SecurityAnalysisState {
+     results: AnalysisResults,
+     workspace_diagnostics: Vec<fallow_config::WorkspaceDiagnostic>,
 ```
 
 ---
 
-### Incident Patch 3: `834ad6ca` (2026-12-11)
-**Commit Message**: fix(playwright): keep only selected test files for computed and regex test configs (#6227)
+### Incident Patch 3: `54db9a07` (2026-12-19)
+**Commit Message**: fix: read the knex directories and correct the effect of calls such as repeat (#6964)
 
-* fix(playwright): keep test files, not every file, for computed projects
+* fix(plugins): read the knex directories from the knexfile
 
-A Playwright config can compute its projects or its testMatch, for
-example `projects: shard([...])` or a spread of `flag ? [...] : []`.
-The plugin then kept every script file below testDir as an entry
-point. With `testDir: '.'` no file of the package could be reported
-as unused.
-
-The plugin now reads each array branch of a spread conditional in
-`projects` and in a `testMatch` array. A value that it cannot read
-keeps the Playwright default testMatch files when testDir holds the
-config directory. A dedicated testDir below the config keeps every
-script file, because a computed testMatch there can select any file.
-A testMatch glob with a directory part narrows below testDir when no
-directory name of the glob names testDir or a parent of it.
-
-Refs #6216
+The knex plugin matched only the default directories, so a configured migration or seed directory was reported as unused files. The config reader also took the leading slash of a later path.join argument as an absolute path. Node.js joins such an argument below the first one.
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* docs(changelog): add Playwright computed test entries fragment
+* fix(security): give calls that only build a value the effect pure
+
+The banned-effect rule reads only the called name. A catalogue row for a call such as repeat had the effect process, because a large count can use much memory. The rule then reported each call, also one with a constant count.
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* fix(playwright): keep read globs of a partly computed testMatch
+* fix(plugins): follow the knex rules for files in a configured directory
 
-A testMatch array with a call or a s
+Knex loads the direct children of a directory, and only seeds can recurse. It loads js, cjs and ts files by default, and an empty loadExtensions loads no file. The config reader keeps an absolute path.join value after an empty argument, and a joined path stays a file path.
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+Signed-off-by: Bart Waar
+
+**File**: `changelog.d/fix-knex-dirs-and-effect-repeat.md` (added, +5/-0)
 ```diff
-@@ -175,7 +175,7 @@ jobs:
-               - 'crates/core/src/plugins/mise.rs'
-               - 'crates/core/src/plugins/osls.rs'
-               - 'crates/core/src/plugins/path_rule_index.rs'
--              - 'crates/core/src/plugins/playwright.rs'
-+              - 'crates/core/src/plugins/playwright/tests.rs'
-               - 'crates/core/src/plugins/project_glob.rs'
-               - 'crates/core/src/plugins/release_it.rs'
-               - 'crates/core/src/plugins/serverless_framework.rs'
-```
-
-**File**: `changelog.d/fix-playwright-computed-test-entries.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,5 @@
 +### Fixed
 +
-+- **Narrow Playwright entry points for computed `projects` and `testMatch` configs.** The Playwright plugin now reads array branches of conditional, `||`, `??`, and `&&` spreads in `projects` and `testMatch`. An unreadable spread no longer hides the entries of other projects. When `testDir` holds the config directory (for example `testDir: '.'`), an unreadable project or `testMatch` now keeps only `*.spec.*` and `*.test.*` files. A `testMatch` glob with a directory part now produces a narrow pattern below `testDir` when no directory name matches `testDir` or a parent directory. Thanks [@puckey](https://github.com/puckey) for the report. (Closes [#6216](https://github.com/fallow-rs/fallow/issues/6216))
-+- **Translate Playwright regular-expression `testMatch` and `testIgnore` patterns to globs.** The Playwright plugin now converts single-segment regular expressions in `testMatch` and `testIgnore` to globs. `testIgnore` patterns now remove their files from the entry points of their project. Conditional, `||`, `??`, and `&&` project objects now produce one project per branch. When Fallow cannot translate a `testMatch` regular expression, it keeps every script file below `testDir` and records a `plugin-config-unreadable` diagnostic with reason `regex-not-translated`. Helpers and other non-test files under `testDir` now receive dead-code checks. Thanks [@viclafouch](https://github.com/viclafouch) for the report. (Closes [#6222](https://github.com/fallow-rs/fallow/issues/6222))
++- **`fallow dead-code` no longer reports knex migrations and seeds in a configured directory as unused files.** The knex plugin now reads `migrations.directory` and `seeds.directory` from the knexfile, also in each environment block. Each value can be a string or an array. The plugin follows `loadExtensions` and the `recursive` option of `seeds`. (Closes [#6910](https://github.com/fallow-rs/fallow/issues/6910))
++- **A `banned-effect` rule for `process` no longer reports calls that only build a value.** Examples are `repeat` of `effect/String`, `padStart`, `padEnd`, `Array()`, `RegExp()` and `Buffer.alloc()`. These calls now have the effect `pure`. The candidates of `fallow security` do not change. (Closes [#6902](https://github.com/fallow-rs/fallow/issues/6902))
++- **Config readers now resolve `path.join(__dirname, "/dir")` below the directory of the config file.** Node.js keeps the first argument of `join` before a segment with a leading slash. Fallow read such a value as an absolute path, so it did not find the files of that directory. `path.resolve` does not change.
 ```
 
-**File**: `crates/core/src/plugins/playwright.rs` (removed, +0/-1535)
+**File**: `crates/cli/tests/integration/banned_call_new_tests.rs` (modified, +2/-2)
 ```diff
-@@ -1,1535 +0,0 @@
--//! Playwright test runner plugin.
--//!
--//! Detects Playwright projects and marks test files and config as entry points.
--
--use std::path::{Path, PathBuf};
--
--use rustc_hash::FxHashMap;
--
--use oxc_ast::ast::{Expression, LogicalOperator, ObjectExpression, ObjectPropertyKind};
--
--use super::config_parser;
--use super::{PathRule, Plugin, PluginResult, web_server_app};
--use crate::scripts;
--
--/// Test entry patterns for a project without a config, or with a config whose
--/// test locations are not statically known. The directory patterns also keep
--/// the helpers in the conventional test directories.
--const DEFAULT_TEST_ENTRY_PATTERNS: &[&str] = &[
--    "**/*.spec.{ts,tsx,js,jsx}",
--    "**/*.test.{ts,tsx,js,jsx}",
--    "tests/**/*.{ts,tsx,js,jsx}",
--    "e2e/**/*.{ts,tsx,js,jsx}",
--];
--
--/// The file-name patterns of [`DEFAULT_TEST_ENTRY_PATTERNS`]. A config with a
--/// static `testDir` keeps them, because other test runners (for example
--/// `node --test`) select files with the same names and do not always have
--/// their own plugin.
--const TEST_FILE_NAME_PATTERNS: &[&str] =
--    &["**/*.spec.{ts,tsx,js,jsx}", "**/*.test.{ts,tsx,js,jsx}"];
--
--/// The file extensions of the Playwright default `testMatch`,
--/// `**/*.@(spec|test).?(c|m)[jt]s?(x)`.
--const TEST_FILE_EXTENSIONS: &str = "{ts,tsx,js,jsx,mts,cts,mjs,cjs}";
--
--/// The test runner package. It activates the plugin by itself.
--const TEST_RUNNER_PACKAGE: &str = "@playwright/test";
--
--/// The core package. It also exports the test runner at `playwright/test`, but
--/// Vitest and Rstest browser modes and automation scripts use it without the
--/// runner. It activates the plugin only together with a Playwright config.
--const CORE_PACKAGE: &str = "playwright";
--
--/// The default root config files. One of them together with the core package
--/// shows that the project uses the test runner.
--const CONFIG_FILES: &[&str] = &["playwright.config.ts", "playwright.config.js"];
--
--/// The default config and the configs named `playwright.<name>.config.*`,
--/// which projects select with `--config` for separate suites, for example
--/// `playwright.e2e.config.ts`. A config with any other name is read when a
--/// package script passes it with `--config` or `-c`.
--const CONFIG_PATTERNS: &[&str] = &[
--    "playwright.config.{ts,js,mts,mjs,cts,cjs}",
--    "playwright.*.config.{ts,js,mts,mjs,cts,cjs}",
--];
--
--/// The binary whose `--config` / `-c` script argument names a Playwright
--/// config.
--const SCRIPT_CONFIG_BINARIES: &[&str] = &["playwright"];
--
--pub struct PlaywrightPlugin;
--
--impl Plugin for PlaywrightPlugin {
--    fn name(&self) -> &'static str {
--        "playwright"
--    }
--
--    fn enablers(&self) -> &'static [&'static str] {
--        &[TEST_RUNNER_PACKAGE]
--    }
--
--    fn is_enabled_with_deps(&self, deps: &[String], root: &Path) -> bool {
--        let has = |name: &str| deps.iter().any(|dep| dep == name);
--        has(TEST_RUNNER_PACKAGE)
--            || (has(CORE_PACKAGE)
--                && CONFIG_FILES
--                    .iter()
--                    .any(|file| crate::discover::project_read::is_probed_file(&root.join(file))))
--    }
--
--    fn entry_patterns(&self) -> &'static [&'static str] {
--        DEFAULT_TEST_ENTRY_PATTERNS
--    }
--
--    fn config_patterns(&self) -> &'static [&'static str] {
--        CONFIG_PATTERNS
--    }
--
--    fn always_used(&self) -> &'static [&'static str] {
--        CONFIG_PATTERNS
--    }
--
--    fn tooling_dependencies(&self) -> &'static [&'static str] {
--        &[TEST_RUNNER_PACKAGE, CORE_PACKAGE]
--    }
--
--    fn script_config_binaries(&self) -> &'static [&'static str] {
--        SCRIPT_CONFIG_BINARIES
--    }
--
--    fn fixture_glob_patterns(&self) -> &'static [&'static str] {
--        &[
--            "**/fixtures/**/*.{ts,tsx,js,jsx,json}",
--            "e2e/fixtures/**/*.{ts,tsx,js,jsx,json}",
--        ]
--    }
--
--    fn resolve_config(&self, config_path: &Path, source: &str, root: &Path) -> PluginResult {
--        let mut result = PluginResult::default();
--
--        let config_dir = config_path
--            .parent()
--            .filter(|parent| parent.is_absolute())
--            .unwrap_or(root);
--
--        let imports = config_parser::extract_imports(source, config_path);
--        for imp in &imports {
--            let dep = crate::resolve::extract_package_name(imp);
--            result.referenced_dependencies.push(dep);
--        }
--
--        for key in ["globalSetup", "globalTeardown"] {
--            for file in branch_strings(source, config_path, key) {
--                add_loaded_module(&mut result, &file, root, config_dir);
--            }
--        }
--
--        add_reporters(&mut result, source, config_path, root, config_dir);
--
--        let web_server = collect_web_server(source, config_path, root, config_dir);
--        result
--            .referenced_dependencies
--            .extend(web_server.referenced_dependencies);
--        result.setup_files.extend(web_server.setup_files);
--        result
+@@ -214,13 +214,13 @@ fn shipped_template_reports_new_function_under_the_call_rule_only() {
+ #[test]
+ fn banned_effect_output_does_not_change_for_new_expressions() {
+     let dir = project(
+-        "export const a = new RegExp(\"x\");\nexport const b = new Array(3);\nexport const c = new Function(\"x\");\nexport const d = RegExp(\"y\");\n",
++        "export const a = new RegExp(\"x\");\nexport const b = new Array(3);\nexport const c = new Function(\"x\");\nexport const d = Function(\"y\");\n",
+         r#"{ "id": "no-process", "kind": "banned-effect", "effects": ["process"] }"#,
+     );
+     // Line 4 is the positive control: the call form still reports.
+     assert_eq!(
+         policy_lines(&policy_json(dir.path())),
+-        vec![pair(4, "process: RegExp")]
++        vec![pair(4, "process: Function")]
+     );
+ }
+ 
 ```
 
-**File**: `crates/core/src/plugins/playwright/mod.rs` (added, +1077/-0)
+**File**: `crates/core/src/analyze/policy/tests.rs` (modified, +29/-8)
 ```diff
-@@ -0,0 +1,1077 @@
-+//! Playwright test runner plugin.
-+//!
-+//! Detects Playwright projects and marks test files and config as entry points.
+@@ -478,15 +478,10 @@ fn banned_effect_ignores_new_form() {
+         Severity::Warn,
+     );
+     let graph = build_graph(&root, &["src/app.ts"]);
+-    // The call form of `RegExp` is the positive control for this rule.
++    // The call form of `Function` is the positive control for this rule.
+     let modules = vec![module(
+         0,
+-        vec![
+-            new_callee("RegExp", 0),
+-            new_callee("Array", 10),
+-            new_callee("Function", 20),
+-            callee("RegExp", 30),
+-        ],
++        vec![new_callee("Function", 0), callee("Function", 10)],
+         Vec::new(),
+     )];
+     let suppressions = SuppressionContext::empty();
+@@ -495,7 +490,33 @@ fn banned_effect_ignores_new_form() {
+     let violations =
+         find_policy_violations(&graph, &modules, &config, &suppressions, &line_offsets);
+     let matched: Vec<&str> = violations.iter().map(|v| v.matched.as_str()).collect();
+-    assert_eq!(matched, vec!["process: RegExp"]);
++    assert_eq!(matched, vec!["process: Function"]);
++}
 +
++/// The security catalogue has rows for calls that can use too much memory or
++/// CPU time on untrusted input. Such a call has no process effect
++/// (fallow-rs/fallow#6902).
++#[test]
++fn banned_effect_ignores_calls_that_only_build_a_value() {
++    let callees = [
++        "Str.repeat",
++        "text.padStart",
++        "text.padEnd",
++        "Array",
++        "RegExp",
++        "Buffer.alloc",
++        "Buffer.allocUnsafe",
++        "eval",
++    ];
++    let callees = callees
++        .iter()
++        .zip(0..)
++        .map(|(path, offset)| callee(path, offset * 10))
++        .collect();
++    assert_eq!(
++        banned_effect_matches(EffectKind::Process, module(0, callees, Vec::new())),
++        vec!["process: eval"]
++    );
+ }
+ 
+ #[test]
+```
+
+**File**: `crates/core/src/plugins/config_parser.rs` (modified, +4/-10)
+```diff
+@@ -26,7 +26,7 @@ pub(crate) use multi_config::{
+     extract_each_config_entries, extract_each_config_require_strings,
+     extract_each_config_shallow_strings, find_config_objects,
+ };
+-use string_values::string_or_array_in;
++use string_values::{join_path_segments, path_argument, string_or_array_in};
+ #[path = "config_parser_alias_constant.rs"]
+ mod alias_constant;
+ #[path = "config_parser_alias_entry.rs"]
+@@ -1579,7 +1579,9 @@ fn call_expression_to_path_string(call: &CallExpression, scope: PathScope<'_>) -
+             return None;
+         }
+ 
+-        segments.push(scoped_string(expr, scope)?);
++        let segment = scoped_string(expr, scope)?;
++        let anchored = index > segments.len();
++        segments.push(path_argument(callee_name, anchored, &segments, segment));
+     }
+ 
+     (!segments.is_empty()).then(|| join_path_segments(&segments))
+@@ -1719,14 +1721,6 @@ fn is_import_meta_url_expression(expr: &Expression) -> bool {
+     }
+ }
+ 
+-fn join_path_segments(segments: &[String]) -> String {
+-    let mut joined = PathBuf::new();
+-    for segment in segments {
+-        joined.push(segment);
+-    }
+-    joined.to_string_lossy().replace('\\', "/")
+-}
+-
+ /// Extract an alias replacement string plus whether it was written as a plain
+ /// bare string literal. A bare string literal (not starting with `./`/`../`/`/`)
+ /// signals a potential package-to-package alias; a path expression
+```
+
+**File**: `crates/core/src/plugins/config_parser_string_values.rs` (modified, +31/-0)
+```diff
+@@ -1,6 +1,8 @@
+ //! The string values of a config expression that holds one path or a list
+ //! of paths.
+ 
++use std::path::PathBuf;
++
+ use fallow_extract::JsText;
+ use oxc_ast::ast::{Expression, ObjectPropertyKind};
+ 
+@@ -133,3 +135,32 @@ fn static_string_array(expr: &Expression) -> Option<Vec<String>> {
+         _ => None,
+     }
+ }
++
++/// The argument `segment` of a `path.join` or `path.resolve` call, as a segment
++/// for [`join_path_segments`]. `anchored` is true after a directory anchor such
++/// as `__dirname`, and `earlier` holds the arguments between the two.
++///
++/// `join` keeps the earlier arguments before a segment with a leading slash,
++/// but it ignores an empty argument. `resolve` starts again at that segment.
++/// The result starts with `./`, so it stays a file path: `join(__dirname,
++/// "/lodash")` does not name the package `lodash`.
++pub(super) fn path_argument(
++    callee: &str,
++    anchored: bool,
++    earlier: &[String],
++    segment: String,
++) -> String {
++    let first = !anchored && earlier.iter().all(String::is_empty);
++    if callee != "join" || first || !segment.starts_with(['/', '\\']) {
++        return segment;
++    }
++    format!("./{}", segment.trim_start_matches(['/', '\\']))
++}
++
++pub(super) fn join_path_segments(segments: &[String]) -> String {
++    let mut joined = PathBuf::new();
++    for segment in segments {
++        joined.push(segment);
++    }
++    joined.to_string_lossy().replace('\\', "/")
++}
+```
+
+**File**: `crates/core/src/plugins/knex.rs` (modified, +239/-2)
+```diff
+@@ -1,8 +1,14 @@
+ //! Knex.js query builder plugin.
+ //!
+ //! Detects Knex projects and marks migration and seed files as entry points.
++//! Reads `migrations.directory` and `seeds.directory` from the knexfile, also
++//! in each environment block.
+ 
+-use super::Plugin;
 +use std::path::{Path, PathBuf};
 +
-+use rustc_hash::FxHashMap;
++use oxc_ast::ast::{Expression, ObjectExpression, ObjectPropertyKind};
 +
-+use oxc_ast::ast::{
-+    ArrayExpression, ArrayExpressionElement, Expression, LogicalOperator, ObjectExpression,
-+    ObjectPropertyKind, RegExpFlags,
-+};
++use super::{Plugin, PluginResult, config_parser};
+ 
+ const ENABLERS: &[&str] = &["knex"];
+ 
+@@ -11,14 +17,245 @@ const ENTRY_PATTERNS: &[&str] = &[
+     "seeds/**/*.{ts,js,mjs,cjs}",
+ ];
+ 
+-const ALWAYS_USED: &[&str] = &["knexfile.{ts,js,mjs,cjs,mts,cts}"];
++const CONFIG_PATTERNS: &[&str] = &["knexfile.{ts,js,mjs,cjs,mts,cts}"];
 +
-+use super::config_parser;
-+use super::{PathRule, Plugin, PluginResult, web_server_app};
-+use crate::scripts;
-+use fallow_extract::JsText;
-+use oxc_span::GetSpan;
++const ALWAYS_USED: &[&str] = CONFIG_PATTERNS;
+ 
+ const TOOLING_DEPENDENCIES: &[&str] = &["knex"];
+ 
++/// The sections of a knex config that name directories with files to run. The
++/// name is also the default directory of the section.
++const DIRECTORY_SECTIONS: &[&str] = &["migrations", "seeds"];
 +
-+mod test_regex;
++/// The source extensions that knex loads when a section has no
++/// `loadExtensions`.
++const DEFAULT_EXTENSIONS: &[&str] = &["js", "cjs", "ts"];
 +
-+/// Test entry patterns for a project without a config, or with a config whose
-+/// test locations are not statically known. The directory patterns also keep
-+/// the helpers in the conventional test directories.
-+const DEFAULT_TEST_ENTRY_PATTERNS: &[&str] = &[
-+    "**/*.spec.{ts,tsx,js,jsx}",
-+    "**/*.test.{ts,tsx,js,jsx}",
-+    "tests/**/*.{ts,tsx,js,jsx}",
-+    "e2e/**/*.{ts,tsx,js,jsx}",
-+];
++/// The extensions of a section whose `loadExtensions` is not static.
++const UNKNOWN_EXTENSIONS: &[&str] = &["js", "cjs", "mjs", "ts", "cts", "mts"];
 +
-+/// The file-name patterns of [`DEFAULT_TEST_ENTRY_PATTERNS`]. A config with a
-+/// static `testDir` keeps them, because other test runners (for example
-+/// `node --test`) select files with the same names and do not always have
-+/// their own plugin.
-+const TEST_FILE_NAME_PATTERNS: &[&str] =
-+    &["**/*.spec.{ts,tsx,js,jsx}", "**/*.test.{ts,tsx,js,jsx}"];
-+
-+/// The file extensions of the Playwright default `testMatch`,
-+/// `**/*.@(spec|test).?(c|m)[jt]s?(x)`.
-+const TEST_FILE_EXTENSIONS: &str = "{ts,tsx,js,jsx,mts,cts,mjs,cjs}";
-+
-+/// The test runner package. It activates the plugin by itself.
-+const TEST_RUNNER_PACKAGE: &str = "@playwright/test";
-+
-+/// The core package. It also exports the test runner at `playwright/test`, but
-+/// Vitest and Rstest browser modes and automation scripts use it without the
-+/// runner. It activates the plugin only together with a Playwright config.
-+const CORE_PACKAGE: &str = "playwright";
-+
-+/// The default root config files. One of them together with the core package
-+/// shows that the project uses the test runner.
-+const CONFIG_FILES: &[&str] = &["playwright.config.ts", "playwright.config.js"];
-+
-+/// The default config and the configs named `playwright.<name>.config.*`,
-+/// which projects select with `--config` for separate suites, for example
-+/// `playwright.e2e.config.ts`. A config with any other name is read when a
-+/// package script passes it with `--config` or `-c`.
-+const CONFIG_PATTERNS: &[&str] = &[
-+    "playwright.config.{ts,js,mts,mjs,cts,cjs}",
-+    "playwright.*.config.{ts,js,mts,mjs,cts,cjs}",
-+];
-+
-+/// The binary whose `--config` / `-c` script argument names a Playwright
-+/// config.
-+const SCRIPT_CONFIG_BINARIES: &[&str] = &["playwright"];
-+
-+pub struct PlaywrightPlugin;
-+
-+impl Plugin for PlaywrightPlugin {
-+    fn name(&self) -> &'static str {
-+        "playwright"
-+    }
-+
-+    fn enablers(&self) -> &'static [&'static str] {
-+        &[TEST_RUNNER_PACKAGE]
-+    }
-+
-+    fn is_enabled_with_deps(&self, deps: &[String], root: &Path) -> bool {
-+        let has = |name: &str| deps.iter().any(|dep| dep == name);
-+        has(TEST_RUNNER_PACKAGE)
-+            || (has(CORE_PACKAGE)
-+                && CONFIG_FILES
-+                    .iter()
-+                    .any(|file| crate::discover::project_read::is_probed_file(&root.join(file))))
-+    }
-+
-+    fn entry_patterns(&self) -> &'static [&'static str] {
-+        DEFAULT_TEST_ENTRY_PATTERNS
-+    }
-+
-+    fn config_patterns(&self) -> &'static [&'static str] {
-+        CONFIG_PATTERNS
-+    }
-+
-+    fn always_used(&self) -> &'static [&'static str] {
-+        CONFIG_PATTERNS
-+    }
-+
-+    fn tooling_dependencies(&self) -> &'static [&'static str] {
-+        &[TEST_RUNNER_PACKAGE, CORE_PACKAGE]
-+    }
-+
-+    fn script_config_binaries(&self) -> &'static [&'static str] {
-+        SCRIPT_CONFIG_BINARIES
-+    }
-+
-+    fn fixture_glob_patterns(&self) -> &'static [&'static str] {
-+        &[
-+            "**/fixtures/**/*.{ts,tsx,js,jsx,json}",
-+            "e2e/fixtures/**/*.{ts,tsx,js,jsx,json}",
-+        ]
-+    }
-+
-+    fn resolve_config(&self, config_path: &Path, source: &str, root: &Path) -> PluginResult {
+ define_plugin! {
+     struct KnexPlugin => "knex",
+     enablers: ENABLERS,
+     entry_patterns: ENTRY_PATTERNS,
++    config_patterns: CONFIG_PATTERNS,
+     always_used: ALWAYS_USED,
+     tooling_dependencies: TOOLING_DEPENDENCIES,
++    resolve_config(config_path, source, root) {
 +        let mut result = PluginResult::default();
++        result.extend_entry_patterns(configured_entry_patterns(source, config_path, root));
++        result
++    }
++}
 +
-+        let config_dir = config_path
-+            .parent()
-+            .filter(|parent| parent.is_absolute())
-+            .unwrap_or(root);
-+
-+        let imports = config_parser::extract_imports(source, config_path);
-+        for imp in &imports {
-+            let dep = crate::resolve::extract_package_name(imp);
-+            result.referenced_dependencies.push(dep);
-+        }
-+
-+        for key in ["globalSetup", "globalTeardown"] {
-+            for file in branch_strings(source, config_path, key) {
-+                add_loaded_module(&mut result, &file, root, config_dir);
++/// The entry patterns of the directories that the knexfile names. A knexfile
++/// holds one config, or one config for each environment.
++fn configured_entry_patterns(source: &str, config_path: &Path, root: &Path) -> Vec<String> {
++    config_parser::extract_from_source(source, config_path, |program| {
++        let config = config_parser::find_config_object(program)?;
++        let environments = config
++            .properties
++            .iter()
++            .filter_map(|property| match property {
++                ObjectPropertyKind::ObjectProperty(property) => {
++                    config_parser::object_expression(&property.value)
++                }
++                ObjectPropertyKind::SpreadProperty(_) => None,
++            });
++        let mut patterns = Vec::new();
++        for config in std::iter::once(config).chain(environments) {
++            for section in DIRECTORY_SECTIONS {
++                if let Some(object) = config_parser::property_object(config, section) {
++                    push_section_patterns(section, object, config_path, root, &mut patterns);
++                }
 +            }
 +        }
-+
-+        add_reporters(&mut result, source, config_path, root, config_dir);
-+
-+        let web_server = collect_web_server(source, config_path, root, config_dir);
-+        result
-+            .referenced_depend
-```
-
-**File**: `crates/core/src/plugins/playwright/test_regex.rs` (added, +351/-0)
-```diff
-@@ -0,0 +1,351 @@
-+//! Translation of a regular-expression `testMatch` or `testIgnore` into globs.
-+//!
-+//! Playwright tests a regular expression against the absolute file path. The
-+//! translation covers a regular expression that matches inside one path
-+//! segment: literal characters, escaped punctuation, `.` for any character,
-+//! groups of literal alternatives such as `(spec|test)`, a `?` after a
-+//! character or a group, alternatives at the top level, an optional leading
-+//! `.*`, and an optional trailing `$`. Any other regular expression has no
-+//! translation.
-+//!
-+//! The globs of a `testMatch` name select every file that the expression
-+//! selects, and can select more. The globs of a `testIgnore` name select
-+//! only files that the expression selects, because a broader exclusion would
-+//! make a test file look unused.
-+
-+/// The most file names that one regular expression can expand to. A larger
-+/// expansion has no translation.
-+const MAX_NAMES: usize = 64;
-+
-+/// The glob fragment for a `.` of the regular expression. A `.` matches one
-+/// UTF-16 unit, which can be a part of a character, and also a `/`. A glob
-+/// `?` matches one byte, so the fragment is `*` or `/`, which selects more.
-+const ANY_CHARACTER: &str = "{*,/}";
-+
-+/// One literal name that a regular expression matches in a path.
-+#[derive(Clone, Debug, PartialEq, Eq)]
-+pub(super) struct RegexName {
-+    /// The name as a glob fragment. A `.` of the regular expression becomes
-+    /// [`ANY_CHARACTER`].
-+    pub(super) glob: String,
-+    /// Whether the regular expression ends with `$`. The name is then the
-+    /// end of the file name.
-+    pub(super) at_end: bool,
++        Some(patterns)
++    })
++    .unwrap_or_default()
 +}
 +
-+impl RegexName {
-+    /// The globs, relative to a directory, of the files that a `testMatch`
-+    /// name can match. A name at the end matches the end of the file name.
-+    /// Any other name matches a part of the file name or of a directory name.
-+    /// The globs ignore case, and also accept the Unicode case folds `ſ` of
-+    /// `s` and `K` (Kelvin sign) of `k` that an `iu` expression accepts.
-+    pub(super) fn match_globs(&self) -> Vec<String> {
-+        let glob = super::case_insensitive_glob(&self.glob)
-+            .replace("[sS]", "[sS\u{17f}]")
-+            .replace("[kK]", "[kK\u{212a}]");
-+        self.globs(&glob)
++/// Add one pattern for each directory of the `migrations` or `seeds` section
++/// `name`. With `--knexfile`, the knex CLI changes to the directory of the
++/// knexfile, so a relative path starts there.
++///
++/// Knex loads the direct children of a directory. Only `seeds` has an option,
++/// `recursive`, for the files below them.
++fn push_section_patterns(
++    name: &str,
++    section: &ObjectExpression<'_>,
++    config_path: &Path,
++    root: &Path,
++    patterns: &mut Vec<String>,
++) {
++    let extensions = load_extensions(section);
++    if extensions.is_empty() {
++        return;
 +    }
-+
-+    /// The globs, relative to a directory, of the files that a `testIgnore`
-+    /// name matches, or `None` when the name has a `.`: a glob cannot match
-+    /// exactly one UTF-16 unit.
-+    pub(super) fn ignore_globs(&self, case_insensitive: bool) -> Option<Vec<String>> {
-+        if self.glob.contains(ANY_CHARACTER) {
-+            return None;
-+        }
-+        let glob = if case_insensitive {
-+            super::case_insensitive_glob(&self.glob)
-+        } else {
-+            self.glob.clone()
++    let depth = if name == "seeds" && is_recursive(section) {
++        "**/*"
++    } else {
++        "*"
++    };
++    let directories = match config_parser::property_expr(section, "directory") {
++        Some(directory) => config_parser::expression_to_path_values(directory),
++        None => vec![PathBuf::from(name)],
++    };
++    for directory in directories {
++        let Some(prefix) = directory_prefix(&directory, config_path, root) else {
++            continue;
 +        };
-+        Some(self.globs(&glob))
-+    }
-+
-+    fn globs(&self, glob: &str) -> Vec<String> {
-+        if self.at_end {
-+            vec![format!("**/*{glob}")]
-+        } else {
-+            vec![format!("**/*{glob}*"), format!("**/*{glob}*/**")]
-+        }
-+    }
-+
-+    /// Whether the name can match a part of the absolute path at or above
-+    /// `testDir`, whose lowercase directory names are `dir_names`. A name
-+    /// without an end anchor can match inside one of the names. A `.` can
-+    /// match the `/` after one of them, so a name with a `.` counts when a
-+    /// name holds the part before the first `.`.
-+    pub(super) fn can_match_above(&self, dir_names: &[String]) -> bool {
-+        let inside_name = |name: &String| {
-+            globset::GlobBuilder::new(&format!("*{}*", self.glob))
-+                .case_insensitive(true)
-+                .build()
-+                .is_ok_and(|glob| glob.compile_matcher().is_match(name))
-+        };
-+        if !self.at_end && dir_names.iter().any(inside_name) {
-+            return true;
-+        }
-+        match self.glob.split_once(ANY_CHARACTER) {
-+            Some(("", _)) => true,
-+            Some((head, _)) => {
-+                let head = head.to_lowercase();
-+                dir_names.iter().any(|name| name.contains(&head))
++        for extension in &extensions {
++            let pattern = format!("{prefix}{depth}.{extension}");
++            if !patterns.contains(&pattern) {
++                patterns.push(pattern);
 +            }
-+            None => false,
 +        }
 +    }
 +}
 +
-+/// The names that a regular expression matches, or `None` when the
-+/// expression has no translation.
-+pub(super) fn translate(pattern: &str) -> Option<Vec<RegexName>> {
-+    let mut names = Vec::new();
-+    for alternative in split_top_level(pattern)? {
-+        let alternative = alternative.strip_prefix(".*").unwrap_or(alternative);
-+        if alternative.starts_with('^') {
-+            return None;
-+        }
-+        let (body, at_end) = match alternative.strip_suffix('$') {
-+            Some(body) if !body.ends_with('\\') => (body, true),
-+            _ => (alternative, false),
-+        };
-+        for glob in expand(body)? {
-+            if glob.is_empty() {
-+                return None;
-+            }
-+            names.push(RegexName { glob, at_end });
-+  
-```
-
-**File**: `crates/core/src/plugins/playwright/tests.rs` (added, +1181/-0)
-```diff
-@@ -0,0 +1,1181 @@
-+use super::*;
-+
-+fn deps(names: &[&str]) -> Vec<String> {
-+    names.iter().map(|name| (*name).to_string()).collect()
-+}
-+
-+#[test]
-+fn enabled_by_test_package_without_config() {
-+    let temp = tempfile::tempdir().expect("tempdir");
-+    assert!(PlaywrightPlugin.is_enabled_with_deps(&deps(&["@playwright/test"]), temp.path()));
-+}
-+
-+#[test]
-+fn enabled_by_bare_package_with_config() {
-+    let temp = tempfile::tempdir().expect("tempdir");
-+    std::fs::write(temp.path().join("playwright.config.ts"), "").expect("write config");
-+    assert!(PlaywrightPlugin.is_enabled_with_deps(&deps(&["playwright"]), temp.path()));
-+}
-+
-+#[test]
-+fn bare_package_without_config_does_not_enable() {
-+    // Vitest browser mode, Rstest browser mode, and browser automation
-+    // scripts use the `playwright` package without the test runner.
-+    let temp = tempfile::tempdir().expect("tempdir");
-+    assert!(!PlaywrightPlugin.is_enabled_with_deps(&deps(&["playwright"]), temp.path()));
-+}
-+
-+#[test]
-+fn resolve_config_both_setup_and_teardown() {
-+    let source = r#"
-+        export default {
-+            globalSetup: "./setup.ts",
-+            globalTeardown: "./teardown.ts"
-+        };
-+    "#;
-+    let plugin = PlaywrightPlugin;
-+    let result = plugin.resolve_config(
-+        Path::new("playwright.config.ts"),
-+        source,
-+        Path::new("/project"),
-+    );
-+    assert_eq!(
-+        result.setup_files,
-+        vec![
-+            Path::new("/project/setup.ts"),
-+            Path::new("/project/teardown.ts"),
-+        ]
-+    );
-+}
-+
-+#[test]
-+fn resolve_config_custom_reporters() {
-+    let source = r#"
-+        export default {
-+            reporter: [
-+                ["./reporters/custom.ts", { outputFile: "out.json" }],
-+                ["allure-playwright"],
-+                ["@scope/reporter/json"],
-+                ["list"],
-+                ["html", { open: "never" }]
-+            ]
-+        };
-+    "#;
-+    let result = PlaywrightPlugin.resolve_config(
-+        Path::new("/project/playwright.config.ts"),
-+        source,
-+        Path::new("/project"),
-+    );
-+    assert_eq!(
-+        result.setup_files,
-+        vec![Path::new("/project/reporters/custom.ts")]
-+    );
-+    assert_eq!(
-+        result.referenced_dependencies,
-+        vec![
-+            "allure-playwright".to_string(),
-+            "@scope/reporter".to_string()
-+        ]
-+    );
-+}
-+
-+#[test]
-+fn reporter_paths_and_package_names() {
-+    for path in [
-+        "./r.ts",
-+        "../r.ts",
-+        "/abs/r.ts",
-+        "C:/repo/r.ts",
-+        "c:\\repo\\r.ts",
-+    ] {
-+        assert!(is_reporter_path(path), "{path} is a path");
++/// The glob text before the file name: the directory from the project root
++/// with a slash, or an empty text for the project root. `None` for a directory
++/// outside the project.
++fn directory_prefix(directory: &Path, config_path: &Path, root: &Path) -> Option<String> {
++    if let Some(relative) =
++        config_parser::normalize_filesystem_config_path(directory, config_path, root)
++    {
++        return Some(format!("{}/", globset::escape(&relative)));
 +    }
-+    for package in ["allure-playwright", "@scope/reporter/json", "C:", "c:r"] {
-+        assert!(!is_reporter_path(package), "{package} is a package name");
-+    }
++    let base = config_path.parent()?;
++    (config_parser::lexical_normalize(&base.join(directory)) == root).then(String::new)
 +}
 +
-+#[test]
-+fn resolve_config_imports() {
-+    let source = r#"
-+        import { defineConfig, devices } from '@playwright/test';
-+        export default defineConfig({
-+            globalSetup: "./setup.ts"
-+        });
-+    "#;
-+    let plugin = PlaywrightPlugin;
-+    let result = plugin.resolve_config(
-+        Path::new("playwright.config.ts"),
-+        source,
-+        Path::new("/project"),
-+    );
-+    assert!(
-+        result
-+            .referenced_dependencies
-+            .contains(&"@playwright/test".to_string())
-+    );
-+    assert_eq!(result.setup_files, vec![Path::new("/project/setup.ts")]);
-+}
-+
-+#[test]
-+fn resolve_config_setup_without_dot_slash() {
-+    let source = r#"
-+        export default {
-+            globalSetup: "tests/global-setup.ts"
-+        };
-+    "#;
-+    let plugin = PlaywrightPlugin;
-+    let result = plugin.resolve_config(
-+        Path::new("playwright.config.ts"),
-+        source,
-+        Path::new("/project"),
-+    );
-+    assert_eq!(
-+        result.setup_files,
-+        vec![Path::new("/project/tests/global-setup.ts")]
-+    );
-+}
-+
-+fn resolve(source: &str) -> PluginResult {
-+    PlaywrightPlugin.resolve_config(
-+        Path::new("playwright.config.ts"),
-+        source,
-+        Path::new("/project"),
-+    )
-+}
-+
-+#[test]
-+fn conditional_reporter_and_global_setup_read_each_branch() {
-+    let result = resolve(
-+        r#"
-+        const external = Boolean(process.env.EXTERNAL_ORIGIN);
-+        export default defineConfig({
-+            reporter: external ? "./a.ts" : [["./b.ts"], ["allure-playwright"]],
-+            globalSetup: external ? undefined : "./setup.ts",
-+            globalTeardown: process.env.TEARDOWN || "./teardown.ts",
-+        });
-+        "#,
-+    );
-+    assert_eq!(
-+        result.setup_files,
-+        vec![
-+            PathBuf::from("/project/setup.ts"),
-+            PathBuf::from("/project/teardown.ts"),
-+            PathBuf::from("/project/a.ts"),
-+            PathBuf::from("/project/b.ts"),
-+        ]
-+    );
-+    assert!(
-+        result
-+            .referenced_dependencies
-+            .contains(&"allure-playwright".to_string())
-+    );
-+}
-+
-+#[test]
++/// True when the section can load files below the direct children. An option
++/// that is not static counts as tru
 ```
 
-**File**: `crates/core/tests/integration_test.rs` (modified, +2/-0)
+**File**: `crates/security/data/security_matchers.toml` (modified, +12/-7)
 ```diff
-@@ -447,6 +447,8 @@ mod sfc_template_assets;
- mod stale_suppressions;
- #[path = "integration_test/suppression_comments.rs"]
- mod suppression_comments;
-+#[path = "integration_test/test_entry_fallbacks.rs"]
-+mod test_entry_fallbacks;
- #[path = "integration_test/test_only_deps.rs"]
- mod test_only_deps;
- #[path = "integration_test/thin_wrapper.rs"]
-```
-
-**File**: `crates/core/tests/integration_test/test_entry_fallbacks.rs` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+//! Regression tests for issues #6216 and #6222. A Playwright config with
-+//! computed projects or with a regular-expression `testMatch` keeps the test
-+//! files as entry points, and no other file. A source file that nothing
-+//! imports stays an unused file, and a helper keeps its unused exports.
-+
-+use super::common::{create_config, fixture_path};
-+
-+fn analyze(fixture: &str) -> (std::path::PathBuf, fallow_core::results::AnalysisResults) {
-+    let root = fixture_path(fixture);
-+    let config = create_config(root.clone());
-+    let results = fallow_core::analyze(&config).expect("analysis should succeed");
-+    (root, results)
-+}
-+
-+fn unused_files(fixture: &str) -> Vec<String> {
-+    let (root, results) = analyze(fixture);
-+    let mut files: Vec<String> = results
-+        .unused_files
-+        .iter()
-+        .map(|finding| {
-+            let path = finding
-+                .file
-+                .path
-+                .strip_prefix(&root)
-+                .unwrap_or(&finding.file.path);
-+            path.to_string_lossy().replace('\\', "/")
-+        })
-+        .collect();
-+    files.sort();
-+    files
-+}
-+
-+#[test]
-+fn computed_playwright_projects_keep_only_test_files() {
-+    assert_eq!(
-+        unused_files("issue-6216-playwright-computed-projects"),
-+        vec!["util/orphan.ts".to_string()]
-+    );
-+}
-+
-+#[test]
-+fn regex_test_match_keeps_only_the_matched_files() {
-+    assert_eq!(
-+        unused_files("issue-6222-playwright-regex-test-match"),
-+        vec!["e2e/orphan.ts".to_string()]
-+    );
-+    let (_, results) = analyze("issue-6222-playwright-regex-test-match");
-+    let exports: Vec<&str> = results
-+        .unused_exports
-+        .iter()
-+        .map(|finding| finding.export.export_name.as_str())
-+        .collect();
-+    assert_eq!(exports, vec!["unusedHelper"]);
-+}
+@@ -48,6 +48,11 @@
+ # crates/core/tests/integration_test/security_shape_matrix.rs generates each
+ # equivalent form of every call row and checks that each accepted form gives
+ # the same candidate.
++# `effect` classifies the call for `banned-effect` rules in rule packs. That
++# check reads only the callee, not the untrusted source. So a row for a call
++# that only builds a value (`*.repeat`, `RegExp`, `Buffer.alloc`) has the effect
++# `pure`, also when untrusted input can make the call expensive.
++#
+ # Optional import_provenance narrows a matcher to bindings traceable to a
+ # specific import source (trades one FN for fewer FPs on same-named locals).
+ # When import_provenance is set and the module has no matching import, the
+@@ -461,7 +466,7 @@ evidence_template = "Non-literal code assigned to {callee} (the browser runs it
+ id = "dynamic-regex"
+ cwe = 1333
+ title = "Dynamic regular expression sink"
+-effect = "process"
++effect = "pure"
+ sink_shape = "call"
+ callee_patterns = ["RegExp"]
+ arg_index = 0
+@@ -472,7 +477,7 @@ evidence_template = "Non-literal pattern passed to {callee}(). Candidate for ver
+ id = "dynamic-regex"
+ cwe = 1333
+ title = "Dynamic regular expression sink"
+-effect = "process"
++effect = "pure"
+ sink_shape = "new-expression"
+ callee_patterns = ["RegExp"]
+ arg_index = 0
+@@ -483,7 +488,7 @@ evidence_template = "Non-literal pattern passed to new {callee}(). Candidate for
+ id = "redos-regex"
+ cwe = 1333
+ title = "ReDoS regex sink"
+-effect = "process"
++effect = "pure"
+ sink_shape = "member-call"
+ callee_patterns = ["RegExp.redos"]
+ arg_index = 0
+@@ -495,7 +500,7 @@ evidence_template = "Risky regex pattern fragment `{regex}` is applied to untrus
+ id = "resource-amplification"
+ cwe = 400
+ title = "Resource amplification sink"
+-effect = "process"
++effect = "pure"
+ sink_shape = "call"
+ callee_patterns = ["Array"]
+ arg_index = 0
+@@ -506,7 +511,7 @@ evidence_template = "Untrusted size reaches {callee}(). Candidate for verificati
+ id = "resource-amplification"
+ cwe = 400
+ title = "Resource amplification sink"
+-effect = "process"
++effect = "pure"
+ sink_shape = "new-expression"
+ callee_patterns = ["Array"]
+ arg_index = 0
+@@ -517,7 +522,7 @@ evidence_template = "Untrusted size reaches new {callee}(). Candidate for verifi
+ id = "resource-amplification"
+ cwe = 400
+ title = "Resource amplification sink"
+-effect = "process"
++effect = "pure"
+ sink_shape = "member-call"
+ callee_patterns = ["Buffer.alloc", "Buffer.allocUnsafe", "Buffer.allocUnsafeSlow", "*.repeat", "*.padStart", "*.padEnd"]
+ arg_index = 0
+@@ -1407,7 +1412,7 @@ evidence_template = "Deprecated {callee}() (single-pass MD5 key derivation, no I
+ id = "unsafe-buffer-alloc"
+ cwe = 1188
+ title = "Unsafe Buffer allocation sink"
+-effect = "process"
++effect = "pure"
+ sink_shape = "member-call"
+ callee_patterns = ["Buffer.allocUnsafe", "Buffer.allocUnsafeSlow"]
+ arg_index = 0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6239** (2026-12-11): fix(hooks): align AGENTS.md block with strict gate and config format (@BartWaardenburg)
-- **PR #6238** (2026-12-11): fix(dead-code): count build config imports as production use in test-only-exports (@BartWaardenburg)
-- **PR #6236** (2026-12-11): chore: sync post-release pins to v3.57.0 (@BartWaardenburg)
-- **PR #6235** (2026-12-11): fix(health): name callbacks of template-literal test titles (@BartWaardenburg)
-- **PR #6231** (2026-12-11): fix(deps): map the email binary to react-email and trace plugin tooling without evidence (@BartWaardenburg)
-- **PR #6230** (2026-12-11): fix(boundaries): skip empty-zone warning for production-excluded zones (@BartWaardenburg)
+- **PR #7054** (2026-12-19): ci: check that each release crate exists before a release starts (@BartWaardenburg)
+- **PR #7051** (2026-12-19): chore: sync main through #7043 into v4 (@BartWaardenburg)
+- **PR #7047** (2026-12-19): chore: sync main through #7027 into v4 (@BartWaardenburg)
+- **PR #7045** (2026-12-19): perf(core): rule out absent config files with one listing check (@BartWaardenburg)
+- **PR #7044** (2026-12-19): ci: set limits for the drift and coverage jobs (@BartWaardenburg)
+- **PR #7043** (2026-12-19): test(audit): run the base cache test in its own process (@BartWaardenburg)
 
 ---
 
@@ -2152,31 +1809,73 @@ A testMatch array with a call or a s
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hooks): align AGENTS.md block with strict gate and config format
+## X. graph): compare the crossed links on a warm run
 
 **RULE**:
-When implementing operations in `.agents/skills/fallow/references/patterns.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/engine/tests/integration/cache_model/directory_links.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8831f1e0`: hooks): align AGENTS.md block with strict gate and config format. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3b8ef53e`: graph): compare the crossed links on a warm run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/fallow/references/patterns.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/tests/integration/cache_model/directory_links.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the template is `crates/cli/src/setup_hooks/agents_block.md`). The block follows the installed gate. With `--strict`, or a strict gate script from an earlier install, it says that a runtime error blocks the commit or push. Otherwise it says that a runtime error does not block. The `audit.gate` hint uses the syntax of the fallow config file of the project:
+//! Warm equals cold after a change of a link that import resolution crosses.
+//!
+//! Discovery does not follow a directory link, so a link with another target
+//! changes no discovered file (#6955). A file or a link loop can become such a
+//! link, and a link inside a package store can change its target.
+
+use std::os::unix::fs::symlink;
+use std::path::Path;
+
+use fallow_engine::session::AnalysisSession;
+
+use super::project::Project;
+
+/// What replaces the link at [`Case::path`].
+enum Change<'a> {
+    Remove,
+    Link(&'a str),
+}
+
+struct Case {
+    name: &'static str,
+    files: &'static [(&'static str, &'static str)],
+    /// The links as path and target.
+    links: &'static [(&'static str, &'static str)],
+    path: &'static str,
+    change: Change<'static>,
+}
+
+const MANIFEST: (&str, &str) = ("package.json", r#"{"name":"app","main":"src/index.ts"}"#);
+const SOURCE: &str = "export const value = 1;\n";
+
+const IMPORT: &[(&str, &str)] = &[
+    MANIFEST,
+    (
+        "src/index.ts",
+        "import { value } from '../linked/a';\nconsole.log(value);\n",
+    ),
+    ("first/a.ts", SOURCE),
+    ("second/a.ts", SOURCE),
+];
+
+/// The alias comes from a `tsconfig.json` above the project root.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the full text is `AGENTS_BLOCK_BODY` in `crates/cli/src/setup_hooks.rs`):
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8831f1e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3b8ef53e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

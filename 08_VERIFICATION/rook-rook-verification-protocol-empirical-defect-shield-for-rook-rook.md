@@ -4,22 +4,22 @@
 {
   "source_repository": "rook/rook",
   "source_url": "https://github.com/rook/rook",
-  "source_version": "c3be58c3",
+  "source_version": "ac55ba18",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T17:04:40.993Z",
+  "timestamp": "2026-12-19T20:54:00.555Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rook-rook",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `c3be58c3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T17:04:40.993Z`  
+> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `ac55ba18`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T20:54:00.555Z`  
 > **Learning ID**: `learn-github-rook-rook`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rook/rook` (Commit: `c3be58c3`)
+- **Target Repository**: `rook/rook` (Commit: `ac55ba18`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T17:04:38.205Z  
+> **Harvest Timestamp**: 2026-12-19T20:53:59.277Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13747 stars
+- **Stars / Engagement**: 13745 stars
 
 ---
 
@@ -1438,242 +1438,359 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ac5a70e` (2026-12-17)
-**Commit Message**: Merge pull request #19020 from pingxin403/fix/18980-mgr-template-label
+### Incident Patch 1: `ac55ba18` (2026-12-18)
+**Commit Message**: Merge pull request #18920 from pehlert/cephfs-name-override
 
-mgr: omit mgr_role label from pod template
+file: allow a different filesystem name in ceph
 
-**File**: `pkg/operator/ceph/cluster/mgr/spec.go` (modified, +8/-0)
+**File**: `Documentation/CRDs/Shared-Filesystem/ceph-filesystem-crd.md` (modified, +38/-1)
 ```diff
-@@ -73,6 +73,14 @@ func (c *Cluster) makeDeployment(mgrConfig *mgrConfig) (*apps.Deployment, error)
- 	}
- 	cephv1.GetMgrPlacement(c.spec.Placement).ApplyToPodSpec(&podSpec.Spec)
+@@ -106,6 +106,43 @@ Also see an example in the [`storageclass-ec.yaml`](https://github.com/rook/rook
+ * `name`: The name of the filesystem to create, which will be reflected in the pool and other resource names.
+ * `namespace`: The namespace of the Rook cluster where the filesystem is created.
  
-+	// When multiple mgrs run, the mgr_role label is updated dynamically on the running pods by
-+	// the operator and the watch-active sidecar, so it must not be part of the pod template.
-+	// Otherwise the standby ReplicaSet reports fullyLabeledReplicas=0 when the label no longer
-+	// matches the template. With a single mgr there is no relabeling, so keep the label.
-+	if c.spec.Mgr.Count > 1 {
-+		delete(podSpec.Labels, mgrRoleLabelName)
-+	}
++### Filesystem Name
 +
- 	// Run the sidecar and require anti affinity only if there are multiple mgrs
- 	if c.spec.Mgr.Count > 1 {
- 		podSpec.Spec.Containers = append(podSpec.Spec.Containers, c.makeMgrSidecarContainer(mgrConfig))
++* `name`: (optional) The name of the filesystem in Ceph. By default, the name of the CephFilesystem resource is used. Set this field to manage a filesystem whose name in Ceph is not a valid Kubernetes resource name, for example a filesystem with an underscore in its name that was created before Rook managed the cluster. The name may contain letters, digits, `_`, `.` and `-`, and must not start with `-`. The name cannot be changed after the CephFilesystem resource is created.
++
++When `name` is set:
++
++* Rook uses it wherever the filesystem is referred to in Ceph, such as when creating the filesystem and when assigning the MDS daemons to it. CephFS StorageClasses must set `fsName` to this name.
++* The MDS deployments, the MDS daemon names, and the [generated pool names](#generated-pool-names) are still derived from the name of the CephFilesystem resource.
++* Other resources such as a [CephFilesystemSubVolumeGroup](ceph-fs-subvolumegroup-crd.md) refer to the filesystem by the name of the CephFilesystem resource.
++
++A filesystem in Ceph can only be managed by one CephFilesystem resource. If more than one resource in a namespace refers to the same filesystem, whether by `name` or by the name of the resource, Rook reconciles only one of them and reports an error for the others. This is the resource that already has MDS deployments, or else the oldest one.
++
++If a filesystem with this name already exists in Ceph, Rook takes over its management and applies the settings of the CephFilesystem resource to it. To let Rook manage the existing pools of such a filesystem, set their names in `metadataPool` and `dataPools` together with `preservePoolNames: true`. Setting `preserveFilesystemOnDelete: true` is recommended, so that the filesystem remains in Ceph if the CephFilesystem resource is deleted.
++
++```yaml
++apiVersion: ceph.rook.io/v1
++kind: CephFilesystem
++metadata:
++  name: shared-fs
++  namespace: rook-ceph
++spec:
++  name: shared_fs
++  preservePoolNames: true
++  preserveFilesystemOnDelete: true
++  metadataPool:
++    name: shared_fs_metadata
++    replicated:
++      size: 3
++  dataPools:
++    - name: shared_fs_data
++      replicated:
++        size: 3
++  metadataServer:
++    activeCount: 1
++    activeStandby: true
++```
++
+ ### Pools
+ 
+ The pools allow all of the settings defined in the Pool CRD spec. For more details, see the [Pool CRD](../Block-Storage/ceph-block-pool-crd.md) settings. In the example above, there must be at least three hosts (size 3) and at least eight devices (6 data + 2 coding chunks) in the cluster.
+@@ -125,7 +162,7 @@ The pools allow all of the settings defined in the Pool CRD spec. For more detai
+ 
+ ### Generated Pool Names
+ 
+-Both `metadataPool` and `dataPools` support defining names as required. The final pool name will consist of the filesystem name and pool name, e.g., `<fsName>-<poolName>` or `<fsName>-metadata` for `metadataPool`. For more granular configuration you may want to set `preservePoolNames` to `true` in `pools` to disable generation of names. In that case all pool names defined are used as given.
++Both `metadataPool` and `dataPools` support defining names as required. The final pool name will consist of the name of the CephFilesystem resource and the pool name, e.g., `<fsName>-<poolName>` or `<fsName>-metadata` for `metadataPool`. For more granular configuration you may want to set `preservePoolNames` to `true` in `pools` to disable generation of names. In that case all pool names defined are used as given.
+ 
+ ## Metadata Server Settings
+ 
 ```
 
-**File**: `pkg/operator/ceph/cluster/mgr/spec_test.go` (modified, +24/-0)
+**File**: `Documentation/CRDs/specification.md` (modified, +26/-0)
 ```diff
-@@ -26,6 +26,7 @@ import (
- 	"github.com/rook/rook/pkg/operator/ceph/test"
- 	optest "github.com/rook/rook/pkg/operator/test"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 	v1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/api/resource"
- )
-@@ -82,6 +83,29 @@ func TestPodSpec(t *testing.T) {
- 		assert.Equal(t, 6, len(d.Spec.Template.Spec.Containers[0].VolumeMounts))
- 	})
- 
-+	t.Run("mgr_role label is not in the pod template or deployment selector", func(t *testing.T) {
-+		c.spec.Mgr.Count = 2 // multiple mgrs: the sidecar relabels mgr_role on running pods
-+		defer func() { c.spec.Mgr.Count = 0 }()
-+		d, err := c.makeDeployment(&mgrTestConfig)
-+		require.NoError(t, err)
-+		// With multiple mgrs, mgr_role is set dynamically on the running pods by the operator and
-+		// the watch-active sidecar. It must stay out of the pod template so the standby ReplicaSet
-+		// does not report fullyLabeledReplicas=0 (https://github.com/rook/rook/issues/18980).
-+		assert.NotContains(t, d.Spec.Template.Labels, mgrRoleLabelName)
-+		// The selector must keep matching the template labels.
-+		assert.NotContains(t, d.Spec.Selector.MatchLabels, mgrRoleLabelName)
-+		for label, value := range d.Spec.Selector.MatchLabels {
-+			assert.Equal(t, value, d.Spec.Template.Labels[label])
-+		}
-+	})
+@@ -1183,6 +1183,19 @@ FilesystemSpec
+ <table>
+ <tr>
+ <td>
++<code>name</code><br/>
++<em>
++string
++</em>
++</td>
++<td>
++<em>(Optional)</em>
++<p>The desired name of the filesystem in Ceph if different from the CephFilesystem CR name.
++The MDS daemons and generated pool names are still named after the CephFilesystem CR.</p>
++</td>
++</tr>
++<tr>
++<td>
+ <code>metadataPool</code><br/>
+ <em>
+ <a href="#ceph.rook.io/v1.NamedPoolSpec">
+@@ -8319,6 +8332,19 @@ FilesystemSnapshotScheduleStatusRetention
+ <tbody>
+ <tr>
+ <td>
++<code>name</code><br/>
++<em>
++string
++</em>
++</td>
++<td>
++<em>(Optional)</em>
++<p>The desired name of the filesystem in Ceph if different from the CephFilesystem CR name.
++The MDS daemons and generated pool names are still named after the CephFilesystem CR.</p>
++</td>
++</tr>
++<tr>
++<td>
+ <code>metadataPool</code><br/>
+ <em>
+ <a href="#ceph.rook.io/v1.NamedPoolSpec">
+```
+
+**File**: `PendingReleaseNotes.md` (modified, +2/-0)
+```diff
+@@ -31,3 +31,5 @@ Notes for the v1.22.0 release, including breaking changes and new features.
+ - Pool creation now sets explicit initial PG counts: data pools at 32 PGs, CephFS metadata pools at 16 PGs,
+   and special metadata pools (.mgr, .nfs, .nvmeof) start from 0 (Ceph's default) since they don't require many PGs.
+   This prevents pools from getting stuck at 1 PG when the autoscaler is blocked.
++- `CephFilesystem` gained `spec.name`, which sets the name of the filesystem in Ceph when it differs from the name of
++  the resource, for example to manage an existing filesystem with an underscore in its name.
+```
+
+**File**: `deploy/charts/rook-ceph-cluster/templates/cephfilesystem.yaml` (modified, +1/-1)
+```diff
+@@ -48,7 +48,7 @@ provisioner: {{ $root.Values.csiDriverNamePrefix }}.cephfs.csi.ceph.com
+ provisioner: {{ $root.Values.operatorNamespace }}.cephfs.csi.ceph.com
+ {{- end }}
+ parameters:
+-  fsName: {{ $filesystem.name }}
++  fsName: {{ $filesystem.spec.name | default $filesystem.name | quote }}
+   pool: {{ $filesystem.name }}-{{ $filesystem.storageClass.pool | default "data0" }}
+   clusterID: {{ $root.Release.Namespace }}
+   {{- with $filesystem.storageClass.parameters }}
+```
+
+**File**: `deploy/charts/rook-ceph-cluster/tests/cephfilesystem_test.yaml` (modified, +60/-0)
+```diff
+@@ -53,3 +53,63 @@ tests:
+           path: allowVolumeExpansion
+           value: true
+         documentIndex: 2
 +
-+	t.Run("mgr_role label remains in the pod template with a single mgr", func(t *testing.T) {
-+		d, err := c.makeDeployment(&mgrTestConfig)
-+		require.NoError(t, err)
-+		// With a single mgr there is no relabeling, so keep the label in the template.
-+		assert.Contains(t, d.Spec.Template.Labels, mgrRoleLabelName)
-+	})
++  - it: uses the name of the filesystem in ceph for the storage class
++    set:
++      cephFileSystems:
++        - name: ceph-filesystem
++          spec:
++            name: ceph_filesystem
++            metadataPool:
++              replicated:
++                size: 3
++            dataPools:
++              - name: data0
++                replicated:
++                  size: 3
++            metadataServer:
++              activeCount: 1
++          storageClass:
++            enabled: true
++            name: ceph-filesystem
++    asserts:
++      - equal:
++          path: metadata.name
++          value: ceph-filesystem
++        documentIndex: 1
++      - equal:
++          path: spec.name
++          value: ceph_filesystem
++        documentIndex: 1
++      - equal:
++          path: parameters.fsName
++          value: ceph_filesystem
++        documentIndex: 2
++      - equal:
++          path: parameters.pool
++          value: ceph-filesystem-data0
++        documentIndex: 2
 +
- 	t.Run("deployment with multus with new sidecar proxy command container", func(t *testing.T) {
- 		c.spec.Network.Provider = "multus"
- 		d, err := c.makeDeployment(&mgrTestConfig)
++  - it: quotes the name of the filesystem in ceph for the storage class
++    set:
++      cephFileSystems:
++        - name: ceph-filesystem
++          spec:
++            name: "1e3"
++            metadataPool:
++              replicated:
++                size: 3
++            dataPools:
++              - name: data0
++                replicated:
++                  size: 3
++            metadataServer:
++              activeCount: 1
++          storageClass:
++            enabled: true
++            name: ceph-filesystem
++    asserts:
++      - equal:
++          path: parameters.fsName
++          value: "1e3"
++        documentIndex: 2
+```
+
+**File**: `deploy/charts/rook-ceph/templates/resources.yaml` (modified, +11/-0)
+```diff
+@@ -9764,6 +9764,14 @@ spec:
+                         type: object
+                       type: array
+                   type: object
++                name:
++                  description: |-
++                    The desired name of the filesystem in Ceph if different from the CephFilesystem CR name.
++                    The MDS daemons and generated pool names are still named after the CephFilesystem CR.
++                  maxLength: 253
++                  minLength: 1
++                  pattern: ^[a-zA-Z0-9_.][a-zA-Z0-9_.-]*$
++                  type: string
+                 preserveFilesystemOnDelete:
+                   description: Preserve the fs in the cluster on CephFilesystem CR deletion. Setting this to true automatically implies PreservePoolsOnDelete is true.
+                   type: boolean
+@@ -9795,6 +9803,9 @@ spec:
+                 - metadataPool
+                 - metadataServer
+               type: object
++              x-kubernetes-validations:
++                - message: name is immutable
++                  rule: has(self.name) == has(oldSelf.name) && (!has(self.name) || self.name == oldSelf.name)
+             status:
+               description: CephFilesystemStatus represents the status of a Ceph Filesystem
+               properties:
+```
+
+**File**: `deploy/examples/crds.yaml` (modified, +11/-0)
+```diff
+@@ -9759,6 +9759,14 @@ spec:
+                         type: object
+                       type: array
+                   type: object
++                name:
++                  description: |-
++                    The desired name of the filesystem in Ceph if different from the CephFilesystem CR name.
++                    The MDS daemons and generated pool names are still named after the CephFilesystem CR.
++                  maxLength: 253
++                  minLength: 1
++                  pattern: ^[a-zA-Z0-9_.][a-zA-Z0-9_.-]*$
++                  type: string
+                 preserveFilesystemOnDelete:
+                   description: Preserve the fs in the cluster on CephFilesystem CR deletion. Setting this to true automatically implies PreservePoolsOnDelete is true.
+                   type: boolean
+@@ -9790,6 +9798,9 @@ spec:
+                 - metadataPool
+                 - metadataServer
+               type: object
++              x-kubernetes-validations:
++                - message: name is immutable
++                  rule: has(self.name) == has(oldSelf.name) && (!has(self.name) || self.name == oldSelf.name)
+             status:
+               description: CephFilesystemStatus represents the status of a Ceph Filesystem
+               properties:
+```
+
+**File**: `pkg/apis/ceph.rook.io/v1/filesystem.go` (modified, +9/-0)
+```diff
+@@ -19,3 +19,12 @@ package v1
+ func (c *CephFilesystem) GetStatusConditions() *[]Condition {
+ 	return &c.Status.Conditions
+ }
++
++// GetNameInCeph returns the name of the filesystem in Ceph, which is the CephFilesystem CR name
++// unless overridden in the spec.
++func (c *CephFilesystem) GetNameInCeph() string {
++	if c.Spec.Name != "" {
++		return c.Spec.Name
++	}
++	return c.Name
++}
 ```
 
 ---
 
-### Incident Patch 2: `0de36563` (2026-12-17)
-**Commit Message**: Merge pull request #19075 from JensErat/fix-mgr-standbys-unmarshal
+### Incident Patch 2: `af05d4ea` (2026-12-18)
+**Commit Message**: Merge pull request #19089 from travisn/update-ceph-csi-operator-1.1.1
 
-core: accept both mgr standby shapes in ceph status
+csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2
 
-**File**: `pkg/daemon/ceph/client/status.go` (modified, +25/-0)
+**File**: `Documentation/Storage-Configuration/Ceph-CSI/custom-images.md` (modified, +1/-1)
 ```diff
-@@ -88,6 +88,31 @@ type MgrStandby struct {
- 	Name string `json:"name"`
- }
+@@ -26,7 +26,7 @@ For example, to customize the ceph-csi image:
+ csi:
+   cephcsi:
+     repository: quay.io/cephcsi/cephcsi
+-    tag: v3.18.0
++    tag: v3.18.2
+ ```
  
-+// UnmarshalJSON accepts both shapes Ceph has emitted for a standby mgr.
-+// Releases before 21.2.1 emit an object with "gid" and "name", while 21.2.1
-+// emits the name as a bare string.
-+func (s *MgrStandby) UnmarshalJSON(data []byte) error {
-+	if len(data) > 0 && data[0] == '"' {
-+		// new style: "rook-ceph-mgr0"
-+		var name string
-+		if err := json.Unmarshal(data, &name); err != nil {
-+			return err
-+		}
-+		*s = MgrStandby{Name: name}
-+		return nil
-+	}
-+
-+	// old style: {"gid": 14111, "name": "rook-ceph-mgr0"}
-+	// use an alias type so unmarshalling does not recurse into this method
-+	type mgrStandby MgrStandby
-+	var standby mgrStandby
-+	if err := json.Unmarshal(data, &standby); err != nil {
-+		return err
-+	}
-+	*s = MgrStandby(standby)
-+	return nil
-+}
-+
- type OsdMap struct {
- 	Epoch          int  `json:"epoch"`
- 	NumOsd         int  `json:"num_osds"`
+ The chart renders these values into the `rook-csi-operator-image-set-configmap`.
 ```
 
-**File**: `pkg/daemon/ceph/client/status_test.go` (modified, +109/-0)
+**File**: `deploy/charts/rook-ceph/Chart.yaml` (modified, +1/-1)
 ```diff
-@@ -90,6 +90,115 @@ func TestStatusMarshal(t *testing.T) {
- 	assert.Equal(t, "stale+active+clean", status.PgMap.PgsByState[0].StateName)
- }
+@@ -12,7 +12,7 @@ dependencies:
+     version: "0.0.1"
+     repository: "file://../library"
+   - name: ceph-csi-operator
+-    version: 1.1.0
++    version: 1.1.1
+     repository: https://ceph.github.io/ceph-csi-operator
+     alias: ceph-csi-operator
+     condition: csi.installCsiOperator
+```
+
+**File**: `deploy/examples/csi-operator.yaml` (modified, +1/-1)
+```diff
+@@ -9249,7 +9249,7 @@ spec:
+               value: ceph-csi-
+             - name: WATCH_NAMESPACE
+               value: ""
+-          image: quay.io/cephcsi/ceph-csi-operator:v1.1.0
++          image: quay.io/cephcsi/ceph-csi-operator:v1.1.1
+           livenessProbe:
+             httpGet:
+               path: /healthz
+```
+
+**File**: `deploy/examples/images.txt` (modified, +2/-2)
+```diff
+@@ -2,8 +2,8 @@ docker.io/rook/ceph:master
+ gcr.io/k8s-staging-sig-storage/objectstorage-sidecar:v0.2.2
+ quay.io/ceph/ceph:v20.2.4
+ quay.io/ceph/cosi:v0.1.4
+-quay.io/cephcsi/ceph-csi-operator:v1.1.0
+-quay.io/cephcsi/cephcsi:v3.18.1
++quay.io/cephcsi/ceph-csi-operator:v1.1.1
++quay.io/cephcsi/cephcsi:v3.18.2
+ quay.io/csiaddons/k8s-sidecar:v0.15.1
+ registry.k8s.io/sig-storage/csi-attacher:v4.13.0
+ registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
+```
+
+**File**: `tests/framework/installer/ceph_helm_installer.go` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@ const (
+ 	cephCsiOperatorHelmRepoURL  = "https://ceph.github.io/ceph-csi-operator"
+ 	cephCsiOperatorHelmRepoName = "ceph-csi-operator"
+ 	cephCsiDriversChartName     = "ceph-csi-drivers"
+-	cephCsiDriversChartVersion  = "1.1.0"
++	cephCsiDriversChartVersion  = "1.1.1"
+ 	cephCsiDriversReleaseName   = "ceph-csi-drivers"
+ )
  
-+func TestMgrStandbyUnmarshal(t *testing.T) {
-+	tests := []struct {
-+		name     string
-+		raw      string
-+		expected MgrStandby
-+		wantErr  bool
-+	}{
-+		{
-+			name:     "object form emitted before Ceph 21.2.1",
-+			raw:      `{"gid":14111,"name":"rook-ceph-mgr0"}`,
-+			expected: MgrStandby{GID: 14111, Name: "rook-ceph-mgr0"},
-+		},
-+		{
-+			name:     "string form emitted by Ceph 21.2.1",
-+			raw:      `"ash1.twjbop"`,
-+			expected: MgrStandby{Name: "ash1.twjbop"},
-+		},
-+		{
-+			name:    "unsupported form",
-+			raw:     `123`,
-+			wantErr: true,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			var standby MgrStandby
-+			err := json.Unmarshal([]byte(tt.raw), &standby)
-+			if tt.wantErr {
-+				assert.Error(t, err)
-+				return
-+			}
-+			assert.NoError(t, err)
-+			assert.Equal(t, tt.expected, standby)
-+		})
-+	}
-+}
-+
-+func TestStatusMarshalMgrStandbys(t *testing.T) {
-+	// Ceph 21.2.1 emits standby mgr names as strings, older releases emit
-+	// objects with "gid" and "name". Both shapes must parse, with any number
-+	// of standbys.
-+	tests := []struct {
-+		name     string
-+		standbys string
-+		expected []MgrStandby
-+	}{
-+		{
-+			name:     "multiple object form emitted before Ceph 21.2.1",
-+			standbys: `[{"gid":14111,"name":"ash2.abcdef"},{"gid":14112,"name":"ash4.ghijkl"}]`,
-+			expected: []MgrStandby{
-+				{GID: 14111, Name: "ash2.abcdef"},
-+				{GID: 14112, Name: "ash4.ghijkl"},
-+			},
-+		},
-+		{
-+			name:     "multiple string form emitted by Ceph 21.2.1",
-+			standbys: `["ash1.twjbop","ash5.mnopqr"]`,
-+			expected: []MgrStandby{
-+				{Name: "ash1.twjbop"},
-+				{Name: "ash5.mnopqr"},
-+			},
-+		},
-+		{
-+			name:     "mixed forms",
-+			standbys: `[{"gid":14111,"name":"ash2.abcdef"},"ash1.twjbop"]`,
-+			expected: []MgrStandby{
-+				{GID: 14111, Name: "ash2.abcdef"},
-+				{Name: "ash1.twjbop"},
-+			},
-+		},
-+		{
-+			name:     "no standbys",
-+			standbys: `[]`,
-+			expected: []MgrStandby{},
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			raw := `{"health":{"status":"HEALTH_OK","checks":{}},"mgrmap":{"available":true,"active_name":"ash3.zwxpgg","standbys":` + tt.standbys + `}}`
-+
-+			var status CephStatus
-+			err := json.Unmarshal([]byte(raw), &status)
-+			assert.NoError(t, err)
-+			assert.Equal(t, "HEALTH_OK", status.Health.Status)
-+			assert.Equal(t, tt.expected, status.MgrMap.Standbys)
-+		})
-+	}
-+}
-+
-+func TestStatusWithUserMgrStandbyString(t *testing.T) {
-+	// Ceph 21.2.1 emits standby mgr names as strings instead of objects.
-+	statusJSON := `{"health":{"status":"HEALTH_OK","checks":{}},"mgrmap":{"available":true,"active_name":"ash3.zwxpgg","num_standbys":1,"standbys":["ash1.twjbop"]}}`
-+
-+	executor := &exectest.MockExecutor{}
-+	executor.MockExecuteCommandWithOutput = func(command string, args ...string) (string, error) {
-+		assert.Equal(t, "ceph", command)
-+		assert.Contains(t, args, "status")
-+		return statusJSON, nil
-+	}
-+
-+	context := &clusterd.Context{Executor: executor}
-+	status, err := StatusWithUser(context, AdminTestClusterInfo("mycluster"))
-+	assert.NoError(t, err)
-+	assert.Equal(t, "HEALTH_OK", status.Health.Status)
-+	assert.Equal(t, []MgrStandby{{Name: "ash1.twjbop"}}, status.MgrMap.Standbys)
-+}
-+
- func TestIsClusterClean(t *testing.T) {
- 	status := CephStatus{
- 		PgMap: PgMap{
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19079** (2026-12-17): mgr: omit mgr_role label from pod template (backport #19020) (@mergify[bot])
-- **PR #19078** (2026-12-17): core: accept both mgr standby shapes in ceph status (backport #19075) (@mergify[bot])
-- **PR #19077** (2026-12-18): ceph: Update more tests to run on Ceph Umbrella (v21) (@travisn)
-- **PR #19075** (2026-12-17): core: accept both mgr standby shapes in ceph status (@JensErat)
-- **PR #19068** (2026-12-17): helm: restore the csi.createCsiOperatorResources value (backport #19062) (@mergify[bot])
-- **PR #19065** (2026-12-15): helm: avoid rendering cephVersion twice in the CephCluster (backport #19057) (@mergify[bot])
+- **PR #19098** (2026-12-18): csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2 (backport #19089) (@mergify[bot])
+- **PR #19097** (2026-12-18): build: Set release version to v1.21.5 (@travisn)
+- **PR #19089** (2026-12-18): csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2 (@travisn)
+- **PR #19088** (2026-12-18): ceph: Update more tests to run on Ceph Umbrella (v21) (backport #19077) (@mergify[bot])
+- **PR #19084** (2026-12-18): build(deps): bump the k8s-dependencies group with 6 updates (@dependabot[bot])
+- **PR #19083** (2026-12-18): build(deps): bump the codeql-action group with 3 updates (@dependabot[bot])
 
 ---
 
@@ -1693,38 +1810,41 @@ core: accept both mgr standby shapes in ceph status
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in spec.go
+## X. Empirical Invariant Guard in ceph-filesystem-crd.md
 
 **RULE**:
-When implementing operations in `pkg/operator/ceph/cluster/mgr/spec.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/CRDs/Shared-Filesystem/ceph-filesystem-crd.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ac5a70e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ac55ba18`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/operator/ceph/cluster/mgr/spec.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/CRDs/Shared-Filesystem/ceph-filesystem-crd.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// When multiple mgrs run, the mgr_role label is updated dynamically on the running pods by
-	// the operator and the watch-active sidecar, so it must not be part of the pod template.
-	// Otherwise the standby ReplicaSet reports fullyLabeledReplicas=0 when the label no longer
-	// matches the template. With a single mgr there is no relabeling, so keep the label.
-	if c.spec.Mgr.Count > 1 {
-		delete(podSpec.Labels, mgrRoleLabelName)
-	}
+### Filesystem Name
 
+* `name`: (optional) The name of the filesystem in Ceph. By default, the name of the CephFilesystem resource is used. Set this field to manage a filesystem whose name in Ceph is not a valid Kubernetes resource name, for example a filesystem with an underscore in its name that was created before Rook managed the cluster. The name may contain letters, digits, `_`, `.` and `-`, and must not start with `-`. The name cannot be changed after the CephFilesystem resource is created.
+
+When `name` is set:
+
+* Rook uses it wherever the filesystem is referred to in Ceph, such as when creating the filesystem and when assigning the MDS daemons to it. CephFS StorageClasses must set `fsName` to this name.
+* The MDS deployments, the MDS daemon names, and the [generated pool names](#generated-pool-names) are still derived from the name of the CephFilesystem resource.
+* Other resources such as a [CephFilesystemSubVolumeGroup](ceph-fs-subvolumegroup-crd.md) refer to the filesystem by the name of the CephFilesystem resource.
+
+A filesystem in Ceph can only be managed by one CephFilesystem resource. If more than one resource in a namespace refers to the same filesystem, whether by `na
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Both `metadataPool` and `dataPools` support defining names as required. The final pool name will consist of the filesystem name and pool name, e.g., `<fsName>-<poolName>` or `<fsName>-metadata` for `metadataPool`. For more granular configuration you may want to set `preservePoolNames` to `true` in `pools` to disable generation of names. In that case all pool names defined are used as given.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ac5a70e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ac55ba18` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

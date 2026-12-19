@@ -55,8 +55,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-large-en-v1.5",
     "sourceVersion": "hf-baai-bge-large-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "20b9612489105b06db0101b22683f25b154c7d67d2d07bcb891efa9adf0cce50",
-    "lastHarvestedAt": "2026-12-14T04:37:26.508Z",
+    "contentHash": "fe08f8147dac4cbf3239f907a2589f5fc81a765e85392e0dd006bfdd36f112ea",
+    "lastHarvestedAt": "2026-12-19T20:53:50.945Z",
     "learningId": "learn-huggingface-baai-bge-large-en-v1-5"
   },
   "hf-zai-org-glm-5.3": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "bef3aebb",
+    "sourceVersion": "002e2964",
     "license": "MIT",
-    "contentHash": "72707558f3be921c848bd50d636d02540b4a7f6bd8b4c30aef3c4b95a9281f90",
-    "lastHarvestedAt": "2026-12-18T03:37:22.272Z",
+    "contentHash": "c73a50e3685da244a8635fad58b8fddd1cefc7e6aeee14baa1401da55d45a2cb",
+    "lastHarvestedAt": "2026-12-19T20:53:53.529Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "c3be58c3",
+    "sourceVersion": "ac55ba18",
     "license": "Apache-2.0",
-    "contentHash": "b29e6f83afe3674ee0becb9caabc446c95422cf2d02f11c05a115e036196831f",
-    "lastHarvestedAt": "2026-12-18T17:04:40.513Z",
+    "contentHash": "9c5688f5dc7557354d46dcfd3a9bfa33e775cdf8d38fa54ec789497613424f5c",
+    "lastHarvestedAt": "2026-12-19T20:54:00.111Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -14713,10 +14713,10 @@
     "repository": "anshpay/simbox",
     "platform": "github",
     "sourceUrl": "https://github.com/anshpay/simbox",
-    "sourceVersion": "c1c11bc3",
+    "sourceVersion": "865458ad",
     "license": "MIT",
-    "contentHash": "b53534c41af1b900e6d477e0f4d97e73dbdc278eef7f093ba1b69944c2f8bab3",
-    "lastHarvestedAt": "2026-12-16T09:47:06.353Z",
+    "contentHash": "9767ae6eec8c7a77207804c3c80bf5242151a92f8d1f44d37c1fa0fc54d4535a",
+    "lastHarvestedAt": "2026-12-19T20:53:58.318Z",
     "learningId": "learn-github-anshpay-simbox"
   },
   "pierridotite-mobile-agent-testers": {
