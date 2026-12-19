@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T05:41:25.018Z",
+  "timestamp": "2026-12-19T14:53:38.002Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-a2ui-project-a2ui-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [a2ui-project-a2ui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T05:41:25.018Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T14:53:38.002Z`  
 > **Learning ID**: `LEARN-EVO-a2ui-project-a2ui-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source**: github ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
-> **Source Version**: `5086aa38`  
+> **Source Version**: `1ff5fdaf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T05:40:33.932Z  
+> **Timestamp**: 2026-12-19T14:53:20.753Z  
 > **Learning ID**: `learn-github-a2ui-project-a2ui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T05:40:33.926Z  
+> **Harvest Timestamp**: 2026-12-19T14:53:20.744Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, SwiftUI and Jetpack Compose.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 19567 stars
+- **Stars / Engagement**: 19926 stars
 
 ---
 
@@ -114,11 +114,12 @@ _STRICT_TYPE_KEYWORDS = frozenset({
     "properties",
     "required",
     "type",
+    "x-a2ui-url-context",
 })
 
 # Keywords that only annotate a schema, which may sit next to a keyword that
 # determines the whole type (`$ref`, `const`, a union or a one-item `allOf`).
-_ANNOTATION_KEYWORDS = frozenset({"description", "default"})
+_ANNOTATION_KEYWORDS = frozenset({"description", "default", "x-a2ui-url-context"})
 
 # Keywords that only apply to a schema with an explicit `type`.
 _TYPED_KEYWORDS = frozenset({"properties", "required", "items", "additionalProperties"})
@@ -141,7 +142,7 @@ _CONSTRAINT_KEYWORDS: dict[str, str] = {
 }
 
 # Annotation keywords of a property that spec-faithful models only publish.
-_PUBLISHED_KEYWORDS: tuple[str, ...] = ("format",)
+_PUBLISHED_KEYWORDS: tuple[str, ...] = ("format", "x-a2ui-url-context")
 
 
 def json_type_name(value: Any) -> str:
@@ -237,6 +238,9 @@ class PydanticCodegen:
         # `format` is published, extra `allOf` members are kept (`SpecAllOf`)
         # and descriptions keep their line breaks.
         self.spec_fidelity = False
+        # When set, extra `allOf` members beyond the first are preserved via
+        # `SpecAllOf` even when `spec_fidelity` is False.
+        self.preserve_allof = False
         # The `a2ui.core.schema._json_schema` helpers the generated code uses.
         self.used_helpers: set[str] = set()
         # When set, the models keep what a catalog document without common
@@ -286,6 +290,7 @@ class PydanticCodegen:
         keys = set(prop)
         if (
             keys - _STRICT_TYPE_KEYWORDS
+            or (not self.spec_fidelity and "x-a2ui-url-context" in prop)
             or ("oneOf" in prop and "anyOf" in prop)
             or len(prop.get("allOf", [])) > 1
             or isinstance(prop.get("type"), list)
@@ -299,13 +304,7 @@ class PydanticCodegen:
         if "const" in prop:
             siblings = keys - {"const"} - _ANNOTATION_KEYWORDS
             const_type = json_type_name(prop["const"])
-            type_matches = prop.get("type") == const_type or (
-                prop.get("type") == "number" and const_type == "integer"
-            )
-            if siblings - {"type"} or ("type" in siblings and not type_matches):
-                raise self._unsupported(prop_name, prop)
-        for union_key in ("oneOf", "anyOf"):
-            if
+            type_matches = prop.ge
 ```
 
 ### Core Architecture Module: `.agents/skills/a2ui-generate-pydantic-models/scripts/utils.py`
@@ -406,6 +405,7 @@ def to_snake_case(name: str) -> str:
         name = name.lstrip("@") or "at"
     if re.match(r"^v\d+(?:_\d+)*$", name):
         return name
+    name = name.replace("-", "_")
     s1 = re.sub(r"(.)([A-Z][a-z]+)", r"\1_\2", name)
     return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s1).lower()
 
@@ -564,9 +564,219 @@ def topological_sort_defs(defs: dict[str, Any]) -> list[str]:
         if name in visited:
             return
         visited.add(name)
-        for dep in sorted(graph.get(name, set()), key=spec_index.__getitem__):
-            visit(dep)
-        
+        for dep in sorted(graph.get(name, set()), key=spec_index.__getitem__
+```
+
+### Core Architecture Module: `eval/a2ui_eval/report_hooks.py`
+```
+# Copyright 2024 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Stdlib-only strategy reporting hooks for eval summary and comparison CLIs.
+
+Kept free of `inspect_ai` and `a2ui` imports so standalone CLI scripts such as
+`eval/bin/run_ci_evals.py` and `eval/bin/report_evals.py` can run under system
+Python without activating the eval virtualenv.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
+import statistics
+from typing import Any
+
+SampleColumn = tuple[str, Callable[[Mapping[str, Any]], str]]
+
+_DECISION_METADATA_KEYS: tuple[str, ...] = (
+    "decision_backend",
+    "decision_model_id",
+    "decision_latency_ms",
+    "decision_calls",
+    "decision_fallback",
+    "decision_tier",
+    "decision_template_id",
+)
+
+
+def _has_decision_metadata(samples: Sequence[Mapping[str, Any]]) -> bool:
+    """Returns True when any sample carries decision strategy metadata."""
+    for sample in samples:
+        meta = sample.get("metadata") or {}
+        if any(meta.get(key) is not None for key in _DECISION_METADATA_KEYS):
+            return True
+    return False
+
+
+def _first_meta_str(samples: Sequence[Mapping[str, Any]], key: str) -> str | None:
+    """Returns the first truthy string value for `key` in sample metadata."""
+    for sample in samples:
+        val = (sample.get("metadata") or {}).get(key)
+        if val:
+            return str(val)
+    return None
+
+
+def numeric_metadata_values(
+    samples: Sequence[Mapping[str, Any]], key: str
+) -> list[float]:
+    """Collects non-null numeric metadata values for `key` across `samples`."""
+    values: list[float] = []
+    for sample in samples:
+        val = (sample.get("metadata") or {}).get(key)
+        if val is not None:
+            values.append(float(val))
+    return values
+
+
+def decision_summarize_samples(
+    samples: Sequence[Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Extracts decision-specific aggregate metrics for `report_evals.strategy_summary`."""
+    if not samples or not _has_decision_metadata(samples):
+        return {}
+
+    decision_lats = numeric_metadata_values(samples, "decision_latency_ms")
+    decision_calls = numeric_metadata_values(samples, "decision_calls")
+    fallback_count = sum(
+        1 for s in samples if (s.get("metadata") or {}).get("decision_fallback")
+    )
+    return {
+        "median_decision_latency_ms": (
+            statistics.median(decision_lats) if decision_lats else None
+        ),
+        "round_trips_per_surface": (
+            statistics.mean(decision_calls) if decision_calls else None
+        ),
+        "fallback_rate": fallback_count / len(samples),
+        "decision_backend": _first_meta_str(samples, "decision_backend"),
+        "decision_model_id": _first_meta_str(samples, "decision_model_id"),
+    }
+
+
+def decision_group_variant(samples: Sequence[Mapping[str, Any]]) -> str | None:
+    """Returns the decision backend name used by `samples`, if any."""
+    return _first_meta_str(samples, "decision_backend")
+
+
+def _format_decision_path(sample: Mapping[str, Any]) -> str:
+    """Formats the `Path` column cell from `decision_tier` and `decision_template_id`."""
+    meta = sample.get("metadata") or {}
+    tier = meta.get("decision_tier") or "-"
+    template_id = meta.get("decision_template_id") or "-"
+    return f"{tier} · {template_id}"
+
+
+def _format_decision_ms(sample: Mapping[str, Any]) -> str:
+    """Formats the `Decision ms` column cell from `decision_latency_ms`."""
+    meta = sample.get("metadata") or {}
+    dec_ms = meta.get("decision_latency_ms")
+    return f"{float(dec_ms):.1f}ms" if dec_ms is not None else "-"
+
+
+def decision_sample_columns(
+    samples: Sequence[Mapping[str, Any]],
+) -> list[tuple[str, Callable[[Mapping[str, Any]], str]]]:
+    """Returns extra markdown summary columns when `samples` carry decision metadata."""
+    if not _has_decision_metadata(samples):
+        return []
+    return [
+        ("Path", _format_decision_path),
+        ("Decision ms", _format_decision_ms),
+    ]
+
+
+@dataclass(frozen=True)
+class StrategyReportHooks:
+    """Optional strategy-specific hooks for eval summary and comparison reports."""
+
+    summarize_samples: (
+        Callable[[Sequence[Mapping[str, Any]]], dict[str, Any]] | None
+    ) = None
+    group_variant: Callable[[Sequence[Mapping[str, Any]]], str | None] | None = None
+    sample_columns: (
+        Callable[[Sequence[Mapping[str, Any]]], Sequence[SampleColumn]] | None
+    ) = None
+
+
+STRATEGY_REPORT_HOOKS: dict[str, StrategyReportHooks] = {
+    "decision": StrategyReportHooks(
+        summarize_samples=decision_summarize_samples,
+        group_variant=decision_group_variant,
+        sample_columns=decision_sample_columns,
+    ),
+}
+
+
+def _matching_report_hooks(strategy: str | None) -> Sequence[StrategyReportHooks]:
+    """Returns the report hooks applicable to `strategy` (or all hooks if unset)."""
+    if strategy is not None:
+        hook = STRATEGY_REPORT_HOOKS.get(strategy)
+        return (hook,) if hook is not None else ()
+    return tuple(STRATEGY_REPORT_HOOKS.values())
+
+
+def collect_strategy_summary(
+    samples: Sequence[Mapping[str, Any]],
+    strategy: str | None = None,
+) -> dict[str, Any]:
+    """Collects strategy-specific aggregate summary fields for `samples`."""
+    merged: dict[str, Any] = {}
+    for hook in _matching_report_hooks(strategy):
+        if hook.summarize_samples is not None:
+            merged.update(hook.summarize_samples(samples))
+    return merged
+
+
+def collect_sample_columns(
+    samples: Sequence[Mapping[str, Any]],
+    strategy: str | None = None,
+) -> list[SampleColumn]:
+    """Collects extra markdown summary columns contributed by strategy hooks."""
+    columns: list[SampleColumn] = []
+    for hook in _matching_report_hooks(strategy):
+        if hook.sample_columns is not None:
+            columns.extend(hook.sample_columns(samples))
+    return columns
+
+
+def collect_group_variant(
+    samples: Sequence[Mapping[str, Any]],
+    strategy: str | None = None,
+) -> str | None:
+    """Returns an optional strategy-defined grouping variant label for `samples`."""
+    for hook in _matching_report_hooks(strategy):
+        if hook.group_variant is not None:
+            variant = hook.group_variant(samples)
+            if variant:
+                return variant
+    return None
+
+
+__all__ = [
+    "STRATEGY_REPORT_HOOKS",
+    "SampleColumn",
+    "StrategyReportHooks",
+    "collect_group_variant",
+    "collect_sample_columns",
+    "collect_strategy_summary",
+    "decision_group_variant",
+    "decision_sample_columns",
+    "decision_summarize_samples",
+    "numeric_metadata_values",
+]
+
 ```
 
 ### Core Architecture Module: `eval/a2ui_eval/scorers.py`
@@ -853,12 +1063,70 @@ def collect_payload_facts(
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import time
-from inspect_ai.solver import Solver, solver, TaskState, Generate
-from inspect_ai.model._model import sample_model_usage
+from collections.abc import MutableMapping
 from pathlib import Path
+import time
+from typing import Any
+
+from inspect_ai.model._model import sample_model_usage
+from inspect_ai.solver import Generate, Solver, TaskState, solver
 
 GIT_ROOT = (Path(__file__).resolve().parent / "../../..").resolve()
+
+
+def snapshot_model_usage(model_name: str) -> tuple[int, int, int, int]:
+    """Returns `(total_input, cached, output, reasoning)` tokens for `model_name`."""
+    usage = sample_model_usage().get(model_name)
+    if not usage:
+        return (0, 0, 0, 0)
+    raw_input = usage.input_tokens or 0
+    cache_read = usage.input_tokens_cache_read or 0
+    cache_write = usage.input_tokens_cache_write or 0
+    return (
+        raw_input + cache_read + cache_write,
+        cache_read + cache_write,
+        usage.output_tokens or 0,
+        usage.reasoning_tokens or 0,
+    )
+
+
+def record_usage_delta(
+    metadata: MutableMapping[str, Any],
+    model_name: str,
+    before: tuple[int, int, int, int],
+    duration: float,
+    *,
+    accumulate: bool = False,
+) -> None:
+    """Writes or accumulates `inference_*` token and duration deltas into `metadata`."""
+    after_total_input, after_cached, after_output, after_reasoning = (
+        snapshot_model_usage(model_name)
+    )
+    before_total_input, before_cached, before_output, before_reasoning = before
+    deltas: dict[str, int | float] = {
+        "inference_duration_seconds": duration,
+        "inference_input_tokens": after_total_input - before_total_input,
+        "inference_output_tokens": after_output - before_output,
+        "inference_cached_tokens": after_cached - before_cached,
+        "inference_reasoning_tokens": after_reasoning - before_reasoning,
+    }
+    for key, delta in deltas.items():
+        if accumulate:
+            metadata[key] = (metadata.get(key) or 0) + delta
+        else:
+            metadata[key] = delta
+
+
+def extract_working_time(output: Any, start_time: float) -> float:
+    """Returns pure model working time from `output`, falling back to wall time."""
+    working_time = getattr(output, "time", None)
+    if working_time is None:
+        output_call = getattr(output, "call", None)
+        if output_call and getattr(output_call, "time", None):
+            working_time = output_call.time
+    return (
+        float(working_time) if working_time is not None else (time.time() - start_time)
+    )
 
 
 @solver
@@ -867,47 +1135,13 @@ def measured_generate() -> Solver:
 
     async def solve(state: TaskState, generate: Generate) -> TaskState:
         start_time = time.time()
-
-        usage_before = sample_model_usage().get(str(state.model))
-        before_input = usage_before.input_tokens if usage_before else 0
-        before_cr = usage_before.input_tokens_cache_read or 0 if usage_before else 0
-        before_cw = usage_before.input_tokens_cache_write or 0 if usage_before else 0
-        before_total_input = before_input + before_cr + before_cw
-        before_cached = before_cr + before_cw
-        before_output = usage_before.output_tokens if usage_before else 0
-        before_reasoning = usage_before.reasoning_tokens or 0 if usage_before else 0
+        model_name = str(state.model)
+        before = snapshot_model_usage(model_name)
 
         state = await generate(state)
 
-        usage_after = sample_model_usage().get(str(state.model))
-        after_input = usage_after.input_tokens if usage_after else 0
-        after_cr = usage_after.input_tokens_cache_read or 0 if usage_after else 0
-        after_cw = usage_after.input_tokens_cache_write or 0 if usage_after else 0
-        after_total_input = after_input + after_cr + after_cw
-        after_cached = after_cr + after_cw
-        after_output = usage_after.output_tokens if usage_after else 0
-        after_reasoning = usage_after.reasoning_tokens or 0 if usage_after else 0
-
-        # Redefine inference_duration_seconds to measure pure working time of successful model call
-        working_time = None
-        output_call = (
-            getattr(state.output, "call", None) if hasattr(state, "output") else None
-        )
-        if output_call and getattr(output_call, "time", None):
-            working_time = output_call.time
-
-        duration = (
-            working_time if working_time is not None else (time.time() - start_time)
-        )
-        state.metadata["inference_duration_seconds"] = duration
-        state.metadata["inference_input_tokens"] = (
-            after_total_input - before_total_input
-        )
-        state.metadata["inference_output_tokens"] = after_output - before_output
-        state.metadata["inference_cached_tokens"] = after_cached - before_cached
-        state.metadata["inference_reasoning_tokens"] = (
-            after_reasoning - before_reasoning
-        )
+        duration = extract_working_time(getattr(state, "output", None), start_time)
+        record_usage_delta(state.metadata, model_name, before, duration)
 
         return state
 
@@ -1875,153 +2109,19 @@ def get_git_diff(workspace_root: str) -> str:
 
 ```
 
-### Core Architecture Module: `python/a2ui_adk/src/a2ui/adk/renderer_calls_store.py`
-```
-# Copyright 2024 Google LLC
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#      https://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-
-"""Module for the A2uiRendererCallsStore.
-
-A `RendererFunctionCalls` holds the agent's pending `callRendererFunction`
-calls of one conversation, as asyncio futures, so like an
-`A2uiRequestProcessor` it can't be kept in ADK session state.
-`A2uiRendererCallsStore` keeps one per session in memory. A tool gets the
-session's instance to call a renderer function, and the callback from
-`a2ui_rpc_callback` gets the same instance to settle the call when the
-renderer's `rendererFunctionResponse` arrives.
-
-Usage Example:
-
-  ```python
-  renderer_calls = A2uiRendererCallsStore()
-
-  # In the agent
-  agent = LlmAgent(
-      ...,
-      before_agent_callback=a2ui_rpc_callback(
-          catalogs=catalogs, renderer_calls=renderer_calls.get
-      ),
-  )
-
-  # In a tool
-  message, result = renderer_calls.get(tool_context).call(
-      catalog_id=CATALOG_ID, name="getLocation"
-  )
-
-  # When the session ends
-  renderer_calls.remove(session.id)
-  ```
-"""
-
-from __future__ import annotations
-
-from google.adk.agents.readonly_context import ReadonlyContext
-from google.adk.utils.feature_decorator import experimental
-
-from a2ui.rpc import DEFAULT_RENDERER_CALL_TIMEOUT, RendererFunctionCalls
-
-
-@experimental
-class A2uiRendererCallsStore:
-    """Keeps a `RendererFunctionCalls` for each session, outside session state.
-
-    `get` creates the session's instance the first time it is asked for, with
-    the store's `default_timeout` and `max_pending`. Call `remove` when a
-    session ends: it disposes the session's instance, which fails its pending
-    calls. Nothing is evicted on its own.
-    """
-
-    def __init__(
-        self,
-        *,
-        default_timeout: float | None = DEFAULT_RENDERER_CALL_TIMEOUT,
-        max_pending: int | None = None,
-    ) -> None:
-        """Initializes the store.
-
-        Args:
-            default_timeout: The `default_timeout` of each session's
-                `RendererFunctionCalls`.
-            max_pending: The `max_pending` of each session's
-                `RendererFunctionCalls`.
-
-        Raises:
-            ValueError: If `default_timeout` is not a finite positive number
-                or None, or `max_pending` is less than 1, as for
-                `RendererFunctionCalls`.
-        """
-        # Checks the settings the way each session's instance will.
-        RendererFunctionCalls(default_timeout=default_timeout, max_pending=max_pending)
-        self._default_timeout = default_timeout
-        self._max_pending = max_pending
-        self._calls: dict[str, RendererFunctionCalls] = {}
-
-    def get(self, ctx: ReadonlyContext) -> RendererFunctionCalls:
-        """Returns the `RendererFunctionCalls` of the context's session.
-
-        It has the signature of a `RendererFunctionCallsProvider`, so it can be
-        passed as the `renderer_calls` of `a2ui_rpc_callback`.
-        """
-        return self.get_for_session(ctx.session.id)
-
-    def get_for_session(self, session_id: str) -> RendererFunctionCalls:
-        """Returns the session's `RendererFunctionCalls`, creating it if needed.
-
-        An instance that was disposed outside the store is replaced.
-        """
-        calls = self._calls.get(session_id)
-        if calls is None or calls.disposed:
-            calls = RendererFunctionCalls(
-                default_timeout=self._default_timeout, max_pending=self._max_pending
-            )
-            self._calls[session_id] = calls
-        return calls
-
-    def remove(self, session_id: str, reason: str = "The session was removed.") -> None:
-        """Removes and disposes the session's instance, if it has one.
-
-        Its pending calls fail with `A2uiRpcError(reason)`.
-        """
-        calls = self._calls.pop(session_id, None)
-        if calls is not None:
-            calls.dispose(reason)
-
-    def dispose(self, reason: str = "The store was disposed.") -> None:
-        """Removes and disposes every session's instance, as on shutdown."""
-        calls, self._calls = self._calls, {}
-        for instance in calls.values():
-            instance.dispose(reason)
-
-    def __contains__(self, session_id: object) -> bool:
-        return session_id in self._calls
-
-    def __len__(self) -> int:
-        return len(self._calls)
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4685** (2026-12-09): **docs(site): document cross-SDK Agent SDK extensibility**
-  *Symptoms*: ## Motivation  Keep the public developer guide in sync with the TypeScript and Dart Agent SDK extensibility additions.  ## Summary of Changes  - Updated `docs/site/src/content/docs/guides/extending-the-agent-sdk.mdx` to document cross-SDK support across TypeScript, Python, and Dart for `RendererState.commit`, `surfaceCatalogs`, `ExpressCompiler`, `validatePayload`, and experimental `CatalogSchemaInspector` / `resolveDefaultCatalogId` (`@a2ui/agent/experimental`, `a2ui.utils.experimental`, `package:a2ui_agent/experimental.dart`). - Added Starlight `<Tabs>` code examples using public facade imports only.  ## Testing Performed  - `yarn format:check:all` - `python3 scripts/fix_licenses.py --check`  Part 6 of 6 in Stack B (stacked on `feat/ext-6b-dart-playground`).
+- **Issue #4903** (2026-12-18): **docs: decision diagram composed step**
+  *Symptoms*: ## Problem  _Replace this paragraph with a description of the problem this PR solves. List which issues are fixed by this PR. For larger changes, raising an issue first helps reduce redundant work._  ## Changes  _Replace this paragraph with a description of what this PR is changing or adding. Consider including before/after screenshots._  ## Pre-launch Checklist  One time:  - [ ] I signed the [CLA]. - [x] I read the [Contributors Guide]. - [x] I read the [Style Guide]. - [x] I have built and run at least one [sample].  For this PR:  - [ ] My PR title follows `<type>(<scope>): <subject>` (use `!` and add the `breaking-change` label or a `BREAKING CHANGE:` footer if breaking), and does not edit package `CHANGELOG.md` files (generated at release time). - [x] I updated/added relevant documentation. - [ ] My code changes (if any) have tests. - [ ] If my branch is on a fork, I have verified that [scripts/e2e_test.sh](https://github.com/a2ui-project/a2ui/blob/main/scripts/e2e_test.sh) passes.  If you need help, consider asking for advice on the [discussion board].  <!-- Links -->  [CLA]: https://cla.developers.google.com/ [Contributors Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md [discussion board]: https://github.com/a2ui-project/a2ui/discussions [Style Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md#coding-style [sample]: https://github.com/a2ui-project/a2ui/blob/main/samples/simple_chat/README.md 
 
-- **Issue #4661** (2026-12-08): **release(python): a2ui-core 0.9.0, a2ui-agent-sdk 0.14.0, a2ui-agent-experimental 0.1.0**
-  *Symptoms*: ## Summary  Prepare the next Python SDK release for `a2ui-core` (`0.9.0`), `a2ui-agent-sdk` (`0.14.0`), and the initial release of `a2ui-agent-experimental` (`0.1.0`) by adding release changelog sections, updating the internal `a2ui-core` dependency pin in `a2ui-agent-sdk`, and updating package `fallback-version` values.  ## Changes  - `python/a2ui_core/CHANGELOG.md` and `python/a2ui_core/pyproject.toml`: Add the `## 0.9.0` changelog section (6 entries, including 3 breaking changes) and bump `fallback-version` from `0.8.0` to `0.9.0`. - `python/a2ui_agent/CHANGELOG.md` and `python/a2ui_agent/pyproject.toml`: Add the `## 0.14.0` changelog section (11 entries, including 1 breaking change and the updated core dependency pin), update the `a2ui-core` dependency constraint from `>=0.8.0,<0.9.0` to `>=0.9.0,<0.10.0`, and bump `fallback-version` from `0.13.0` to `0.14.0`. - `python/a2ui_agent_experimental/CHANGELOG.md` and `python/a2ui_agent_experimental/pyproject.toml`: Add the initial `## 0.1.0` changelog section (2 entries covering the decision kernel and synthesis tracks) and bump `fallback-version` from `0.0.0` to `0.1.0`.  ## Impact & Risks  - This PR prepares metadata and changelogs for the release workflow (`release-pypi.yml`) and does not change runtime code. - `a2ui-core 0.9.0` and `a2ui-agent-sdk 0.14.0` include previously landed breaking changes documented in their respective `CHANGELOG.md` sections. - `a2ui-a2a` (`0.5.0`) and `a2ui-adk` (`0.4.0`) have no unreleased commi
+- **Issue #4902** (2026-12-18): **docs: move the decision models docs to gemini-decision-2**
+  *Symptoms*: Update decision model references from decision 1 to decision 2  ## Pre-launch Checklist  One time:  - [ ] I signed the [CLA]. - [x] I read the [Contributors Guide]. - [x] I read the [Style Guide]. - [x] I have built and run at least one [sample].  For this PR:  - [ ] My PR title follows `<type>(<scope>): <subject>` (use `!` and add the `breaking-change` label or a `BREAKING CHANGE:` footer if breaking), and does not edit package `CHANGELOG.md` files (generated at release time). - [x] I updated/added relevant documentation. - [ ] My code changes (if any) have tests. - [ ] If my branch is on a fork, I have verified that [scripts/e2e_test.sh](https://github.com/a2ui-project/a2ui/blob/main/scripts/e2e_test.sh) passes.  If you need help, consider asking for advice on the [discussion board].  <!-- Links -->  [CLA]: https://cla.developers.google.com/ [Contributors Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md [discussion board]: https://github.com/a2ui-project/a2ui/discussions [Style Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md#coding-style [sample]: https://github.com/a2ui-project/a2ui/blob/main/samples/simple_chat/README.md 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- a2ui-docs-site-preview --> ### 🧹 Docs Site Preview Removed  The preview for PR #4902 has been cleaned up because the pull request is closed.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2038,968 +2138,1797 @@ class A2uiRendererCallsStore:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aae84c77` (2026-12-08)
-**Commit Message**: feat(eval): add expect_no_ui solvers, dev-split lock, and trace import (#4646)
+### Incident Patch 1: `38458be6` (2026-12-17)
+**Commit Message**: feat(spec,conformance): add URL security policy contract, basic catalog marks, and conformance suite (#4102)
 
 ## Summary
 
-Wires `expect_no_ui` plain-text handling and one-shot vs. repair
-telemetry into all eval solver strategies. Locks
-`iterative_format_optimizer` to the `dev` split with 3-stage log
-parsing, and updates `import_trace.py` to emit semantic assertions with
-PII redaction and Express payload compilation.
+**Problem:** Each SDK checks only the scheme of agent-supplied URLs, so
+a prompt-injected agent can put data-model values into a URL on any host
+and the renderer sends them there (#4045).
+
+Adds the shared, language-agnostic contract for the URL security policy
+proposed in #4045: the proposal document, direct `x-a2ui-url-context`
+annotations on the published basic catalogs (`v1`, `v0_9`, `v0_9_1`) and
+built-in SDK catalog models, and the shared conformance suite
+(`F-CORE-47`) that every core SDK will run once its stacked PR lands.
+This PR does not implement the policy in any SDK.
 
 ## Changes
 
-- Updated `eval/a2ui_eval/strategies/format.py`,
-`eval/a2ui_eval/strategies/subagent_tool.py`,
-`eval/a2ui_eval/strategies/skill_mode.py`, and
-`eval/datasets/defaults.py` for plain-text replies on `expect_no_ui`
-samples, one-shot/repair telemetry, and outer-agent `system_prompt`
-injection.
-- Exported public `interpolate_version()` in `eval/a2ui_eval/dataset.py`
-for reuse by `eval/bin/import_trace.py`.
-- Updated
-`eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/`
-(`runner.py`, `optimize_format.py`, `compare_results.py`,
-`utils/reporter.py`) for `dev`-split enforcement, `--dataset` selection,
-3-stage scorer parsing, and pure inference latency extraction.
-- Updated `eval/bin/import_trace.py` with `--split`, `--cuj-category`,
-`--strict-component-assertions`, PII-safe
+1. **`specification/proposals/url_security_policy.md`** defines:
+- the three URL contexts (`media`, `navigation`, `embed`) plus the
+`none` opt-out and deterministic tie-breaking (`embed` > `navigation` >
+`media` > `none`)
+- the `x-a2ui-url-context` catalog annotation with a closed allow-list
+of supported schema placements (`properties`, `items`,
+`additionalProperties`, `allOf`/`oneOf`/`anyOf`, local `#/$defs/`, and
+`theme` properties), the declared types a mark may sit on, a
 
-**File**: `eval/a2ui_eval/dataset.py` (modified, +6/-3)
+**File**: `.agents/skills/a2ui-generate-pydantic-models/SKILL.md` (modified, +1/-1)
 ```diff
-@@ -68,13 +68,16 @@ def _resolve_catalog_path(catalog_path: str) -> str:
-     return catalog_path
+@@ -79,7 +79,7 @@ When executed for a target version `<version>` (e.g. `v1.0` -> `v1_0`), the scri
+    - For versions with a common types schema (v0.9+), the models carry everything `Catalog.validation_schema` and `Catalog.to_json()` need to rebuild the specification's `catalog.json` shape from them:
+      - A component's `allOf` references to common types defs (for example `Checkable`) become base classes, and catalog defs (`CatalogComponentCommon`) become base models. A component with more than one base sets `extra="forbid"`, because Pydantic would otherwise inherit an open base's config. A component description becomes the class docstring and fails generation if it cannot be one.
+      - A function's description becomes the `FunctionApi.description` attribute. Keywords on the `args` object that fields cannot produce (`unevaluatedProperties`, `additionalProperties`, required-alternative `anyOf`) are declared with `SchemaKeywords` as the model's `json_schema_extra`, and an unknown keyword fails generation.
+-     - Field constraints (`minItems`, `minimum`, ...) are emitted as `Field` arguments, so they are validated and published; `format` and `default` are published through `json_schema_extra`. An `allOf` member that only adds keywords becomes a `SpecAllOf` annotation.
++     - Field constraints (`minItems`, `minimum`, ...) are emitted as `Field` arguments, so they are validated and published; `format`, `default`, and `x-a2ui-url-context` are published through `json_schema_extra`. Below the property level (a leaf `$defs` entry, `items`, `additionalProperties`, a union member, or the single member of a one-item `allOf`), `format` and `x-a2ui-url-context` are published through an `Annotated[..., SchemaKeywords(...)]` type instead. A keyword on the single member of a one-item `allOf` is written on the property itself rather than inside `allOf[0]`; the same URL context applies either way. An `allOf` member that only adds keywords becomes a `SpecAllOf` annotation.
+    - The conformance cases `test_v08_basic_catalog_to_json`, `test_v09_basic_catalog_to_json` and `test_v10_basic_catalog_to_json`, and `python/a2ui_core/tests/test_basic_catalog_documents.py`, compare `BasicCatalog().to_json()` with the published files, so any drift fails the tests.
  
- 
--def _interpolate_version(path: str, version: str | None) -> str:
-+def interpolate_version(path: str, version: str | None) -> str:
-     """Fills the '{version}' placeholder and maps moved catalog locations."""
-     if version:
-         path = path.replace("{version}", _version_to_dir_name(version))
-     return _resolve_catalog_path(path)
- 
- 
-+_interpolate_version = interpolate_version
-+
-+
- def _normalize_catalog_specs(
-     item: dict[str, Any],
-     version: str | None,
-@@ -97,12 +100,12 @@ def _normalize_catalog_specs(
-     specs: list[dict[str, Any]] = []
-     for raw in raw_specs:
-         specs.append({
--            "path": _interpolate_version(raw["path"], version),
-+            "path": interpolate_version(raw["path"], version),
-             "catalog_id": raw.get("catalog_id"),
-             "allowed_components": raw.get("allowed_components"),
-             "allowed_functions": raw.get("allowed_functions"),
-             "examples": [
--                _interpolate_version(e, version) for e in raw.get("examples") or []
-+                interpolate_version(e, version) for e in raw.get("examples") or []
-             ],
-         })
-     return specs
+ 3. **`python/a2ui_core/src/a2ui/core/schema/__init__.py`**:
 ```
 
-**File**: `eval/a2ui_eval/strategies/format.py` (modified, +17/-0)
+**File**: `.agents/skills/a2ui-generate-pydantic-models/scripts/catalog_generators.py` (modified, +21/-14)
 ```diff
-@@ -245,6 +245,11 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
-         if not state.output or not state.output.completion:
-             return state
- 
-+        assertions = state.metadata.get("assertions") or {}
-+        if assertions.get("expect_no_ui"):
-+            state.metadata["validation_retries_used"] = 0
-+            return state
-+
-         resolved_catalog_path = str(GIT_ROOT / state.metadata["catalog"])
-         ctx = _CompileContext(
-             format_name=format_name,
-@@ -255,6 +260,10 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
-         )
- 
-         completion = state.output.completion.strip()
-+        if "inference_input_tokens" in state.metadata:
-+            state.metadata["first_attempt_input_tokens"] = state.metadata[
-+                "inference_input_tokens"
-+            ]
-         result = await _attempt_compile(ctx, completion)
-         state.metadata["pass_at_1"] = result.ok
- 
-@@ -272,8 +281,16 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
-             ).strip()
-             result = await _attempt_compile(ctx, completion)
- 
-+        first_attempt_valid = bool(state.metadata["pass_at_1"])
-         state.metadata["pass_at_k"] = result.ok
-+        state.metadata["first_attempt_valid"] = first_attempt_valid
-         state.metadata["validation_retries_used"] = retries_used
-+        if first_attempt_valid:
-+            state.metadata["compile_status"] = "clean"
-+        elif result.ok:
-+            state.metadata["compile_status"] = "repaired"
-+        else:
-+            state.metadata["compile_status"] = "failed"
-         _apply_compile_result(state, result, completion)
-         return state
- 
-```
-
-**File**: `eval/a2ui_eval/strategies/skill_mode.py` (modified, +3/-1)
-```diff
-@@ -106,7 +106,9 @@ def _skill_index_prompt(
-             " not in this prompt. Before writing any UI, call `read_a2ui_skill`"
-             " with the name of each skill you need, starting with"
-             f" `{CORE_SKILL_NAME}`, and follow the loaded instructions exactly."
--            f" Then reply with the UI enclosed in {tag}."
-+            " When a user interface is appropriate for the request, reply with"
-+            f" the UI enclosed in {tag}. If the request is best answered in"
-+            " plain text without a UI, reply directly in plain text."
-         ),
-         "",
-         "Available skills:",
-```
-
-**File**: `eval/a2ui_eval/strategies/subagent_tool.py` (modified, +23/-18)
-```diff
-@@ -42,7 +42,6 @@
-     Solver,
-     TaskState,
-     solver,
--    system_message,
-     use_tools,
- )
- from inspect_ai.tool import Tool, tool
-@@ -68,6 +67,7 @@
-     "compiled_messages",
-     "subagent_pass_at_1",
-     "subagent_validation_retries_used",
-+    "subagent_tool_called",
- )
- 
- 
-@@ -221,6 +221,7 @@ async def execute(input: str) -> str:  # pylint: disable=redefined-builtin
-             input: The UI layout request.
-         """
-         sample_meta: dict[str, Any] = store().get(SAMPLE_META_STORE_KEY) or {}
-+        sample_meta["subagent_tool_called"] = True
-         catalog_path = sample_meta.get("catalog")
-         if not catalog_path:
-             raise ValueError("Catalog path is missing from the store.")
-@@ -327,30 +328,34 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:  # pylint: d
-     return solve
- 
- 
-+@solver
-+def _outer_system_prompt() -> Solver:
-+    """Injects the outer agent prompt plus any domain system_prompt."""
-+
-+    async def solve(state: TaskState, generate: Generate) -> TaskState:  # pylint: disable=unused-argument
-+        base = (
-+            "You are a helpful assistant. When the user's request warrants a"
-+            " user interface, delegate to the `a2ui_specialist` tool. When"
-+            " plain text is sufficient and no UI is appropriate, reply directly"
-+            " in plain text without calling `a2ui_specialist`."
+@@ -154,7 +154,9 @@ def generate_basic_catalog_components(
+     for def_name in sorted_leaf_defs:
+         def_spec = custom_leaf_defs[def_name]
+         py_sym = codegen.local_def_symbols[def_name]
+-        base_py_type = codegen.map_json_type_to_python(def_name, def_spec)
++        base_py_type = codegen.with_published_keywords(
++            codegen.map_json_type_to_python(def_name, def_spec), def_spec
 +        )
-+        domain = str(state.metadata.get("system_prompt") or "").strip()
-+        full = f"## Domain Instructions\n{domain}\n\n{base}" if domain else base
-+        state.messages.insert(0, ChatMessageSystem(content=full))
-+        return state
-+
-+    return solve
-+
-+
- def subagent_tool_strategy(
-     version: str | None = None,
-     subagent_format: str = "direct_json",
-     max_validation_retries: int = 0,
- ) -> list[Solver]:
--    """Returns the solver chain for the 'subagent_tool' evaluation strategy.
--
--    Args:
--        version: The protocol version the specialist targets. None uses each
--            sample's `version` metadata, then `0.9.1`.
--        subagent_format: The inference format the specialist writes in,
--            `direct_json` or `express`.
--        max_validation_retries: How many times a rejected specialist answer is
--            sent back with the validation error before the tool gives up.
--
--    Returns:
--        The list of solvers for the `subagent_tool` strategy.
--    """
-+    """Returns the solver chain for the 'subagent_tool' evaluation strategy."""
-     validate_format(subagent_format)
-     return [
--        system_message(
--            "You are a helpful assistant. To fulfill UI requests, you MUST"
--            " delegate to the `a2ui_specialist` tool."
+         field_kwargs: list[str] = []
+         if "description" in def_spec:
+             field_kwargs.append(
+@@ -543,15 +545,7 @@ def generate_basic_catalog_styles(
+     codegen = PydanticCodegen(version)
+     codegen.schema_defaults = spec_fidelity
+     codegen.spec_fidelity = spec_fidelity
+-    style_blocks = [
+-        (
+-            f"{FILE_HEADER}\n"
+-            "from typing import Any\n"
+-            "from pydantic import BaseModel, Field, ConfigDict\n"
+-            "from ...schema.common_types import StrictBaseModel"
 -        ),
-+        _outer_system_prompt(),
-         push_metadata_to_store(),
-         use_tools([
-             a2ui_specialist(
-```
-
-**File**: `eval/bin/import_trace.py` (modified, +107/-16)
-```diff
-@@ -36,8 +36,8 @@
- final user turn that precedes the golden assistant A2UI payload (the last
- assistant message holding an `<a2ui-json>` or `<a2ui>` block), secrets and
- personal data are redacted, and Stage 2 `assertions` are derived from the
--golden payload when it is Direct JSON. The entry is checked against
--`datasets/dataset_schema.json` and appended to the output YAML.
-+golden payload when it is Direct JSON or compilable Express. The entry is
-+checked against `datasets/dataset_schema.json` and appended to the output YAML.
- 
- Output files must live under `eval/datasets/`, whose `.gitattributes` encrypts
- every YAML file through transcrypt. The tool refuses to write a YAML file
-@@ -432,16 +432,48 @@ def _parse_json_lines(block: str) -> list[dict[str, Any]] | None:
-     return items or None
- 
- 
--def derive_assertions(payload: list[dict[str, Any]]) -> dict[str, list[str]]:
--    """Builds Stage 2 assertions from a golden Direct JSON payload."""
-+def derive_assertions(
-+    payload: list[dict[str, Any]],
-+    *,
-+    strict_components: bool = False,
-+    sanitize: bool = True,
-+) -> dict[str, Any]:
-+    """Builds Stage 2 assertions from a golden A2UI payload.
-+
-+    By default emits format-agnostic semantic assertions (`requires_action`,
-+    plus up to 5 non-trivial `required_data_values`). Pass
-+    `strict_components=True` to derive strict widget/path/action assertions.
-+    """
-     facts = collect_payload_facts(payload)
--    assertions: dict[str, list[str]] = {}
--    if facts.component_types:
--        assertions["required_components"] = sorted(facts.component_types)
--    if facts.bound_paths:
--        assertions["required_bindings"] = sorted(facts.bound_paths)
-+    assertions: dict[str, Any] = {}
-+    if strict_components:
-+        if facts.component_types:
-+            assertions["required_components"] = sorted(facts.component_types)
-+        if facts.bound_paths:
-+            assertions["required_bindings"] = sorted(facts.bound_paths)
-+        if facts.action_names:
-+            assertions["required_actions"] = sorted(facts.action_names)
-+        return assertions
-+
-     if facts.action_names:
--        assertions["required_actions"] = sorted(facts.action_names)
-+        assertions["requires_action"] = True
-+    seen: set[str] = set()
-+    values: list[str] = []
-+    for raw in facts.data_values:
-+        cleaned = " ".join(str(raw).split()).strip()
-+        if cleaned.lower() in {"true", "false"}:
-+            continue
-+        if sanitize:
-+            sanitized = sanitize_text(cleaned)
-+            if sanitized != cleaned:
-+                continue
-+        if len(cleaned) >= 3 and cleaned.lower() not in seen:
-+            seen.add(cleaned.lower())
-+            values.append(cleaned)
-+        if len(values) >= 5:
-+            break
-+    if values:
-+        assertions["required_data_values"] = values
-     return assertions
- 
- 
-@@ -484,6 +516,9 @@ def build_entry(
-     description: str | None,
-     tags: list[str],
-     sanitize: bool = True,
-+    split: str | None = None,
-+    cuj_category: str | None = None,
-+    strict_components: bool = False,
- ) -> dict[str, Any]:
-     """Turns a normalised conversation into a schema-shaped dataset entry."""
-     system_prompt, conversation = split_system_prompt(messages)
-@@ -500,27 +535,61 @@ def build_entry(
-         "description": description,
-         "catalog": catalog,
-     }
-+    if split:
-+        entry["split"] = split
-+    if cuj_category:
-+        entry["cuj_category"] = cuj_category
-     if system_prompt:
-         entry["system_prompt"] = system_prompt
-     entry["messages"] = kept
-     entry["target"] = description
-     if tags:
-         entry["tags"] = tags
--    assertions = _golden_assertions(conversation, golden_index)
-+    assertions = _golden_assertions(
-+        conversation,
-+        golden_index,
-+        catalog=catalog,
-+        strict_components=strict_components,
-+        sanitize=sanitize,
-+    )
-     if assertions:
-         entry["assertions"] = assertions
-     return entry
- 
- 
- def _golden_assertions(
--    conversation: list[dict[str, Any]], golden_index: int | None
--) -> dict[str, list[str]]:
--    """Derives assertions from the golden message, or returns an empty dict."""
-+    conversation: list[dict[str, Any]],
-+    golden_index: int | None,
-+    *,
-+    catalog: str = DEFAULT_CATALOG,
-+    strict_components: bool = False,
-+    sanitize: bool = True,
-+) -> dict[str, Any]:
-+    """Derives assertions from a Direct JSON or Express golden message."""
-     if golden_index is None:
-         return {}
--    block = extract_a2ui_block(conversation[golden_index].get("content") or "")
-+    content = conversation[golden_index].get("content") or ""
-+    block = extract_a2ui_block(content)
-     payload = parse_payload(block) if block else None
--    return derive_assertions(payload) if payload else {}
-+    if payload is None and block:
-+        try:
-+            from a2ui_eval.dataset import interpolate_version
-+            from a2ui_eval.runner i
-```
-
-**File**: `eval/datasets/defaults.py` (modified, +2/-0)
-```diff
-@@ -27,6 +27,7 @@
- 3. Among the 'updateComponents' messages in the output, there MUST be one root component with id: 'root'.
- 4. Ensure all component children are referenced by ID, NOT nested inline as objects.
- 5. Always wrap every A2UI JSON block in both the literal opening <a2ui-json> tag and closing </a2ui-json> tag. Do NOT wrap the tags in backticks or replace the opening <a2ui-json> tag with a markdown code fence (such as ```json).
-+6. Only emit an A2UI block when the user's request warrants a user interface. For plain-text questions or requests where no UI is appropriate, reply in plain text without A2UI tags.
- """
- 
- FORMAT_AGNOSTIC_ROLE_DESCRIPTION = (
-@@ -39,4 +40,5 @@
- 1. Construct the user interface on surfaceId 'main'.
- 2. If components are defined, ensure there is one root component with id: 'root'.
- 3. Always wrap every A2UI block in both the literal opening <a2ui> tag and closing </a2ui> tag. Do NOT wrap the tags in backticks or replace the opening <a2ui> tag with a markdown code fence (such as ```a2ui).
-+4. Only emit an A2UI block when the user's request warrants a user interface. For plain-text questions or requests where no UI is appropriate, reply in plain text without A2UI tags.
- """
-```
-
-**File**: `eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/compare_results.py` (modified, +12/-7)
-```diff
-@@ -306,18 +306,23 @@ def extract_metrics(
-         val_schema = None
-         val_quality = None
-         if isinstance(s_scores, dict):
--            a2ui_sc = s_scores.get("a2ui_scorer")
--            if isinstance(a2ui_sc, dict):
--                val_schema = a2ui_sc.get("value")
--            qa_sc = s_scores.get("measured_model_graded_qa")
-+            s1_sc = s_scores.get("stage1_schema_scorer") or s_scores.get("a2ui_scorer")
-+            if isinstance(s1_sc, dict):
-+                val_schema = s1_sc.get("value")
-+            qa_sc = s_scores.get("stage3_rubric_judge") or s_scores.get(
-+                "measured_model_graded_qa"
-+            )
-             if isinstance(qa_sc, dict):
-                 val_quality = qa_sc.get("value")
-         elif isinstance(s_scores, list):
-             for sc in s_scores:
-                 if isinstance(sc, dict):
--                    if sc.get("name") == "a2ui_scorer":
-+                    if sc.get("name") in ("stage1_schema_scorer", "a2ui_scorer"):
-                         val_schema = sc.get("value")
--                    elif sc.get("name") == "measured_model_graded_qa":
-+                    elif sc.get("name") in (
-+                        "stage3_rubric_judge",
-+                        "measured_model_graded_qa",
-+                    ):
-                         val_quality = sc.get("value")
- 
-         if val_schema is not None:
-@@ -326,7 +331,7 @@ def extract_metrics(
-                 schema_passes += 1
-         if val_quality is not None:
-             total_quality += 1
--            if val_quality == "C":
-+            if val_quality in ("C", 1.0):
-                 quality_passes += 1
- 
-     schema_acc = (schema_passes / total_schema) if total_schema > 0 else None
-```
-
-**File**: `eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/optimize_format.py` (modified, +41/-12)
-```diff
-@@ -322,6 +322,14 @@ def main(argv: list[str] | None = None) -> None:
-         default=0.0,
-         help="Generation temperature for evaluation model",
-     )
-+    parser.add_argument(
-+        "--dataset",
-+        type=str,
-+        default=None,
-+        help=(
-+            "Dataset name to evaluate (defaults to cuj_v1_0 if present, else core_v1_0)"
-+        ),
-+    )
-     args = parser.parse_args(argv)
- 
-     if args.compile:
-@@ -376,9 +384,21 @@ def main(argv: list[str] | None = None) -> None:
-     # 1. Run Pytest unit tests
-     pytest_results = run_unit_tests()
- 
--    # 2. Setup prompts filter (small-scale by default, unless --full is provided)
-+    # 2. Setup dataset & prompts filter (locked to --split dev to prevent leakage)
-+    datasets_dir = os.path.join(eval_root, "datasets")
-+    default_dataset = (
-+        "cuj_v1_0"
-+        if os.path.exists(os.path.join(datasets_dir, "cuj_v1_0.yaml"))
-+        else "core_v1_0"
-+    )
-+    selected_dataset = args.dataset or default_dataset
-     selected_prompts = args.prompt
--    if not args.full and not args.sanity and not selected_prompts:
-+    if (
-+        not args.full
-+        and not args.sanity
-+        and not selected_prompts
-+        and selected_dataset == "core_v1_0"
-+    ):
-         selected_prompts = [
-             "dogBreedGenerator",
-             "loginForm",
-@@ -407,6 +427,8 @@ def main(argv: list[str] | None = None) -> None:
-         thinking_budget=args.thinking_budget,
-         epochs=args.epochs,
-         temperature=args.temperature,
-+        split="dev",
-+        dataset=selected_dataset,
-     )
- 
-     if not eval_success:
-@@ -440,23 +462,30 @@ def main(argv: list[str] | None = None) -> None:
-             algo_passed = False
-             quality_passed = False
-             if isinstance(s_scores, dict):
-+                s1_obj = s_scores.get("stage1_schema_scorer") or s_scores.get(
-+                    "a2ui_scorer"
-+                )
-                 algo_passed = (
--                    s_scores.get("a2ui_scorer", {}).get("value") == 1.0
--                    if isinstance(s_scores.get("a2ui_scorer"), dict)
--                    else False
-+                    s1_obj.get("value") == 1.0 if isinstance(s1_obj, dict) else False
-+                )
-+                s3_obj = s_scores.get("stage3_rubric_judge") or s_scores.get(
-+                    "measured_model_graded_qa"
-                 )
-                 quality_passed = (
--                    s_scores.get("measured_model_graded_qa", {}).get("value") == "C"
--                    if isinstance(s_scores.get("measured_model_graded_qa"), dict)
-+                    s3_obj.get("value") in ("C", 1.0)
-+                    if isinstance(s3_obj, dict)
-                     else False
-                 )
-             elif isinstance(s_scores, list):
-                 for sc in s_scores:
-                     if isinstance(sc, dict):
--                        if sc.get("name") == "a2ui_scorer":
-+                        if sc.get("name") in ("stage1_schema_scorer", "a2ui_scorer"):
-                             algo_passed = sc.get("value") == 1.0
--                        elif sc.get("name") == "measured_model_graded_qa":
--                            quality_passed = sc.get("value") == "C"
-+                        elif sc.get("name") in (
-+                            "stage3_rubric_judge",
-+                            "measured_model_graded_qa",
-+                        ):
-+                            quality_passed = sc.get("value") in ("C", 1.0)
- 
-             s_dur = None
-             s_reas = None
-@@ -507,7 +536,7 @@ def main(argv: list[str] | None = None) -> None:
-             "thinking_budget": args.thinking_budget,
-             "temperature": args.temperature,
-             "model": args.model,
--            "dataset": "core_v1_0",
-+            "dataset": selected_dataset,
-             "epochs": epochs_val,
-             "run_name": budget_name,
+-    ]
+-
++    body_blocks: list[str] = []
+     if styles_spec and isinstance(styles_spec, dict):
+         # v0.8 styles: map of style name to schema definition (e.g. font, primaryColor)
+         styles_props_schema = {
+@@ -563,16 +557,29 @@ def generate_basic_catalog_styles(
+                 else ""
+             ),
          }
-@@ -516,7 +545,7 @@ def main(argv: list[str] | None = None) -> None:
-             "model": args.model,
-             "thinking_budget": args.thinking_budget,
-             "temperature": args.temperature,
--            "dataset": "core_v1_0",
-+            "dataset": selected_dataset,
-             "epochs": epochs_val,
-             "run_config": run_config,
-             "metrics": {
+-        style_blocks.append(
++        body_blocks.append(
+             codegen.compile_object_def(
+                 "Styles", styles_props_schema, base_class="BaseModel"
+             )
+         )
+-        style_blocks.append("Theme = Styles")
++        body_blocks.append("Theme = Styles")
+     elif style_theme_def is not None:
+-        style_blocks.append(codegen.compile_object_def("Theme", defs[style_theme_def]))
++        body_blocks.append(codegen.compile_object_def("Theme", defs[style_theme_def]))
++
++    body_text = "\n\n\n".join(b.strip() for b in body_blocks if b.strip())
++    typing_imports = ["Any"]
++    if "Annotated[" in body_text:
++        typing_imports.insert(0, "Annotated")
++    header_lines = [
++        FILE_HEADER,
++        f"from typing import {', '.join(typing_imports)}",
++        "from pydantic import BaseModel, Field, ConfigDict",
++        "from ...schema.common_types import StrictBaseModel",
++    ]
++    if codegen.used_helpers:
++        header_lines.append(_helpers_import(codegen.used_helpers).strip())
+ 
+-    return "\n\n\n".join(b.strip() for b in style_blocks if b.strip()) + "\n"
++    return "\n".join(header_lines) + "\n\n\n" + body_text + "\n"
+ 
+ 
+ def _common_types_uris(node: Any) -> set[str]:
+```
+
+**File**: `.agents/skills/a2ui-generate-pydantic-models/scripts/engine.py` (modified, +48/-20)
+```diff
+@@ -45,11 +45,12 @@
+     "properties",
+     "required",
+     "type",
++    "x-a2ui-url-context",
+ })
+ 
+ # Keywords that only annotate a schema, which may sit next to a keyword that
+ # determines the whole type (`$ref`, `const`, a union or a one-item `allOf`).
+-_ANNOTATION_KEYWORDS = frozenset({"description", "default"})
++_ANNOTATION_KEYWORDS = frozenset({"description", "default", "x-a2ui-url-context"})
+ 
+ # Keywords that only apply to a schema with an explicit `type`.
+ _TYPED_KEYWORDS = frozenset({"properties", "required", "items", "additionalProperties"})
+@@ -72,7 +73,7 @@
+ }
+ 
+ # Annotation keywords of a property that spec-faithful models only publish.
+-_PUBLISHED_KEYWORDS: tuple[str, ...] = ("format",)
++_PUBLISHED_KEYWORDS: tuple[str, ...] = ("format", "x-a2ui-url-context")
+ 
+ 
+ def json_type_name(value: Any) -> str:
+@@ -220,6 +221,7 @@ def _check_strict_shape(self, prop_name: str, prop: dict[str, Any]) -> None:
+         keys = set(prop)
+         if (
+             keys - _STRICT_TYPE_KEYWORDS
++            or (not self.spec_fidelity and "x-a2ui-url-context" in prop)
+             or ("oneOf" in prop and "anyOf" in prop)
+             or len(prop.get("allOf", [])) > 1
+             or isinstance(prop.get("type"), list)
+@@ -244,6 +246,25 @@ def _check_strict_shape(self, prop_name: str, prop: dict[str, Any]) -> None:
+         if "allOf" in prop and keys - {"allOf"} - _ANNOTATION_KEYWORDS:
+             raise self._unsupported(prop_name, prop)
+ 
++    def with_published_keywords(self, mapped: str, node: Any) -> str:
++        """Wraps a mapped type in `Annotated[..., SchemaKeywords(...)]` when
++        spec fidelity is enabled and `node` carries published keywords.
++
++        The keywords are published on the schema of the wrapped type. For the
++        single member of a one-item `allOf`, that is the property itself: the
++        generated model writes `{"x-a2ui-url-context": ...}` on the property
++        rather than inside `allOf[0]`. The same context applies either way.
++        """
++        published = (
++            {k: node[k] for k in _PUBLISHED_KEYWORDS if k in node}
++            if self.spec_fidelity and isinstance(node, dict)
++            else {}
++        )
++        if not published:
++            return mapped
++        self.used_helpers.add("SchemaKeywords")
++        return f"Annotated[{mapped}, SchemaKeywords({python_literal(published)})]"
++
+     def map_json_type_to_python(self, prop_name: str, prop: dict[str, Any]) -> str:
+         """Maps JSON Schema property type to Python typing string.
+ 
+@@ -308,20 +329,9 @@ def map_json_type_to_python(self, prop_name: str, prop: dict[str, Any]) -> str:
+             if union_items is not None:
+                 mapped_items = []
+                 for item in union_items:
+-                    mapped = self.map_json_type_to_python(prop_name, item)
+-                    published = (
+-                        {k: item[k] for k in _PUBLISHED_KEYWORDS if k in item}
+-                        if self.spec_fidelity and isinstance(item, dict)
+-                        else {}
++                    mapped = self.with_published_keywords(
++                        self.map_json_type_to_python(prop_name, item), item
+                     )
+-                    if published:
+-                        # A member has no field to carry the keyword, so the
+-                        # member's type does.
+-                        self.used_helpers.add("SchemaKeywords")
+-                        mapped = (
+-                            f"Annotated[{mapped},"
+-                            f" SchemaKeywords({python_literal(published)})]"
+-                        )
+                     if mapped not in mapped_items:
+                         mapped_items.append(mapped)
+                 if len(mapped_items) == 1:
+@@ -333,7 +343,10 @@ def map_json_type_to_python(self, prop_name: str, prop: dict[str, Any]) -> str:
+             if self.strict and not allOf_items:
+                 raise self._unsupported(prop_name, prop)
+             if allOf_items:
+-                first = self.map_json_type_to_python(prop_name, allOf_items[0])
++                first = self.with_published_keywords(
++                    self.map_json_type_to_python(prop_name, allOf_items[0]),
++                    allOf_items[0],
++                )
+                 if (self.spec_fidelity or self.preserve_allof) and len(allOf_items) > 1:
+                     extra = allOf_items[1:]
+                     if "$ref" in json.dumps(extra):
+@@ -362,10 +375,15 @@ def map_json_type_to_python(self, prop_name: str, prop: dict[str, Any]) -> str:
+             items = prop.get("items", {})
+             if isinstance(items, list):
+                 item_types = [
+-                    self.map_json_type_to_python(prop_name, it) for it in items
++                    self.with_published_keywords(
++                        self.map_json_type_to_python(prop_name, it), it
++                    )
++                    for it in items
+                 ]
+                 
+```
+
+**File**: `catalogs/basic/v0_9/basic_catalog_implementation_guide.md` (modified, +9/-9)
+```diff
+@@ -55,13 +55,13 @@ An audio player.
+ ### Media URLs (`Image`, `Video`, `AudioPlayer`)
+ 
+ **Security Constraints & Implementation Requirements (Mandatory):**
+-`Image.url`, `Video.url` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform:
++`Image.url`, `Video.url` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform. These rules summarize the `media` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source: it defines the full baseline, including host and port checks, and the host allowlists an app can add on top. _(Note: these rules describe target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045.)_
+ 
+-1. **Trim First:** Remove leading and trailing whitespace and control characters before validating. An empty result is rejected.
+-2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Reject any other scheme by rendering nothing (or the platform's empty placeholder) for that media, rather than raising an error.
+-3. **Require `scheme://` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`). Reject forms such as `https:host`, which browsers resolve against the page.
+-4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), counting `\` as `/`, because it points at another host. Check the scheme and the leading slashes after dropping tab, newline and carriage-return characters, as browser URL parsers do, so `ht\ttps://host` and `/\t/host` are rejected too.
+-5. **Validate Cheaply:** Validation can run on every render, and a `data:` URL can be megabytes long, so inspect only the scheme prefix and the first characters instead of copying the whole string.
++1. **Block, Never Clean Up:** Reject an empty URL and any URL that contains whitespace, a control or format character, or a backslash anywhere, including at the start or end. Do not trim or strip these characters before validating: URL parsers drop them, so `ht\ttps://host` and `/\evil.example` would otherwise reach another scheme or host.
++2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Accept a `data:` URL only when its media type is `image/*`, `audio/*` or `video/*`. Reject `image/svg+xml`, which can carry script, and every other media type unless the host app opts in to it through the policy's `allowedMediaDataTypes`.
++3. **Require `scheme://host` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`) and has no userinfo. Reject forms such as `https:host`, which browsers resolve against the page, and `https://good.example@evil.example`.
++4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), because it points at another host.
++5. **Show the Empty State When Blocked:** A blocked URL resolves to no value. Render nothing (or the platform's empty placeholder) for that media without making a request, rather than raising an error, and report it locally as a `URL_BLOCKED` warning that carries only the redacted URL.
+ 
+ ### Row
+ 
+@@ -280,10 +280,10 @@ Because `formatString` contains dynamic expressions embedded _within_ a string l
+ **Logic:** Open `args.url` using the native platform's URL handler (e.g., opening in the system browser or deep-linking to an app). This function returns `void` and is executed as a side-effect.
+ 
+ **Security Constraints & Implementation Requirements (Mandatory):**
+-To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other non-HTTP schemes:
++To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other unsafe schemes, `openUrl` checks its URL in the `navigation` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source for these rules _(target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045)_:
+ 
+-1. **Resolve Relative URLs:** Before validation, resolve relative paths against the current environment context (e.g., `window.location.href` in browsers) using standard URL parsing.
+-2. **Enforce Scheme Allowlist:** Strictly validate that the resolved URL protocol/scheme is either `https:` or `http:`. Throw an execution or runtime error (such as `A2uiExpressionError`) and abort the act
+```
+
+**File**: `catalogs/basic/v0_9/catalog.json` (modified, +8/-4)
+```diff
+@@ -53,7 +53,8 @@
+             },
+             "url": {
+               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+-              "description": "The URL of the image to display."
++              "description": "The URL of the image to display.",
++              "x-a2ui-url-context": "media"
+             },
+             "description": {
+               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+@@ -197,7 +198,8 @@
+             },
+             "url": {
+               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+-              "description": "The URL of the video to display."
++              "description": "The URL of the video to display.",
++              "x-a2ui-url-context": "media"
+             }
+           },
+           "required": ["component", "url"]
+@@ -222,7 +224,8 @@
+             },
+             "url": {
+               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+-              "description": "The URL of the audio to be played."
++              "description": "The URL of the audio to be played.",
++              "x-a2ui-url-context": "media"
+             },
+             "description": {
+               "description": "A description of the audio, such as a title or summary.",
+@@ -1268,7 +1271,8 @@
+         "iconUrl": {
+           "type": "string",
+           "format": "uri",
+-          "description": "A URL for an image that identifies the agent or tool associated with the surface."
++          "description": "A URL for an image that identifies the agent or tool associated with the surface.",
++          "x-a2ui-url-context": "media"
+         },
+         "agentDisplayName": {
+           "type": "string",
+```
+
+**File**: `catalogs/basic/v0_9_1/basic_catalog_implementation_guide.md` (modified, +9/-9)
+```diff
+@@ -55,13 +55,13 @@ An audio player.
+ ### Media URLs (`Image`, `Video`, `AudioPlayer`)
+ 
+ **Security Constraints & Implementation Requirements (Mandatory):**
+-`Image.url`, `Video.url` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform:
++`Image.url`, `Video.url` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform. These rules summarize the `media` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source: it defines the full baseline, including host and port checks, and the host allowlists an app can add on top. _(Note: these rules describe target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045.)_
+ 
+-1. **Trim First:** Remove leading and trailing whitespace and control characters before validating. An empty result is rejected.
+-2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Reject any other scheme by rendering nothing (or the platform's empty placeholder) for that media, rather than raising an error.
+-3. **Require `scheme://` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`). Reject forms such as `https:host`, which browsers resolve against the page.
+-4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), counting `\` as `/`, because it points at another host. Check the scheme and the leading slashes after dropping tab, newline and carriage-return characters, as browser URL parsers do, so `ht\ttps://host` and `/\t/host` are rejected too.
+-5. **Validate Cheaply:** Validation can run on every render, and a `data:` URL can be megabytes long, so inspect only the scheme prefix and the first characters instead of copying the whole string.
++1. **Block, Never Clean Up:** Reject an empty URL and any URL that contains whitespace, a control or format character, or a backslash anywhere, including at the start or end. Do not trim or strip these characters before validating: URL parsers drop them, so `ht\ttps://host` and `/\evil.example` would otherwise reach another scheme or host.
++2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Accept a `data:` URL only when its media type is `image/*`, `audio/*` or `video/*`. Reject `image/svg+xml`, which can carry script, and every other media type unless the host app opts in to it through the policy's `allowedMediaDataTypes`.
++3. **Require `scheme://host` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`) and has no userinfo. Reject forms such as `https:host`, which browsers resolve against the page, and `https://good.example@evil.example`.
++4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), because it points at another host.
++5. **Show the Empty State When Blocked:** A blocked URL resolves to no value. Render nothing (or the platform's empty placeholder) for that media without making a request, rather than raising an error, and report it locally as a `URL_BLOCKED` warning that carries only the redacted URL.
+ 
+ ### Row
+ 
+@@ -280,10 +280,10 @@ Because `formatString` contains dynamic expressions embedded _within_ a string l
+ **Logic:** Open `args.url` using the native platform's URL handler (e.g., opening in the system browser or deep-linking to an app). This function returns `void` and is executed as a side-effect.
+ 
+ **Security Constraints & Implementation Requirements (Mandatory):**
+-To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other non-HTTP schemes:
++To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other unsafe schemes, `openUrl` checks its URL in the `navigation` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source for these rules _(target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045)_:
+ 
+-1. **Resolve Relative URLs:** Before validation, resolve relative paths against the current environment context (e.g., `window.location.href` in browsers) using standard URL parsing.
+-2. **Enforce Scheme Allowlist:** Strictly validate that the resolved URL protocol/scheme is either `https:` or `http:`. Throw an execution or runtime error (such as `A2uiExpressionError`) and abort the act
+```
+
+**File**: `catalogs/basic/v0_9_1/catalog.json` (modified, +8/-4)
+```diff
+@@ -53,7 +53,8 @@
+             },
+             "url": {
+               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+-              "description": "The URL of the image to display."
++              "description": "The URL of the image to display.",
++              "x-a2ui-url-context": "media"
+             },
+             "description": {
+               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+@@ -197,7 +198,8 @@
+             },
+             "url": {
+               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+-              "description": "The URL of the video to display."
++              "description": "The URL of the video to display.",
++              "x-a2ui-url-context": "media"
+             }
+           },
+           "required": ["component", "url"]
+@@ -222,7 +224,8 @@
+             },
+             "url": {
+               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+-              "description": "The URL of the audio to be played."
++              "description": "The URL of the audio to be played.",
++              "x-a2ui-url-context": "media"
+             },
+             "description": {
+               "description": "A description of the audio, such as a title or summary.",
+@@ -1268,7 +1271,8 @@
+         "iconUrl": {
+           "type": "string",
+           "format": "uri",
+-          "description": "A URL for an image that identifies the agent or tool associated with the surface."
++          "description": "A URL for an image that identifies the agent or tool associated with the surface.",
++          "x-a2ui-url-context": "media"
+         },
+         "agentDisplayName": {
+           "type": "string",
+```
+
+**File**: `catalogs/basic/v1/basic_catalog_implementation_guide.md` (modified, +9/-9)
+```diff
+@@ -66,13 +66,13 @@ An audio player.
+ ### Media URLs (`Image`, `Video`, `AudioPlayer`)
+ 
+ **Security Constraints & Implementation Requirements (Mandatory):**
+-`Image.url`, `Video.url`, `Video.posterUrl` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform:
++`Image.url`, `Video.url`, `Video.posterUrl` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform. These rules summarize the `media` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source: it defines the full baseline, including host and port checks, and the host allowlists an app can add on top. _(Note: these rules describe target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045.)_
+ 
+-1. **Trim First:** Remove leading and trailing whitespace and control characters before validating. An empty result is rejected.
+-2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Reject any other scheme by rendering nothing (or the platform's empty placeholder) for that media, rather than raising an error.
+-3. **Require `scheme://` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`). Reject forms such as `https:host`, which browsers resolve against the page.
+-4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), counting `\` as `/`, because it points at another host. Check the scheme and the leading slashes after dropping tab, newline and carriage-return characters, as browser URL parsers do, so `ht\ttps://host` and `/\t/host` are rejected too.
+-5. **Validate Cheaply:** Validation can run on every render, and a `data:` URL can be megabytes long, so inspect only the scheme prefix and the first characters instead of copying the whole string.
++1. **Block, Never Clean Up:** Reject an empty URL and any URL that contains whitespace, a control or format character, or a backslash anywhere, including at the start or end. Do not trim or strip these characters before validating: URL parsers drop them, so `ht\ttps://host` and `/\evil.example` would otherwise reach another scheme or host.
++2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Accept a `data:` URL only when its media type is `image/*`, `audio/*` or `video/*`. Reject `image/svg+xml`, which can carry script, and every other media type unless the host app opts in to it through the policy's `allowedMediaDataTypes`.
++3. **Require `scheme://host` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`) and has no userinfo. Reject forms such as `https:host`, which browsers resolve against the page, and `https://good.example@evil.example`.
++4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), because it points at another host.
++5. **Show the Empty State When Blocked:** A blocked URL resolves to no value. Render nothing (or the platform's empty placeholder) for that media without making a request, rather than raising an error, and report it locally as a `URL_BLOCKED` warning that carries only the redacted URL.
+ 
+ ### Row
+ 
+@@ -309,10 +309,10 @@ Because `formatString` contains dynamic expressions embedded _within_ a string l
+ **Logic:** Open `args.url` using the native platform's URL handler (e.g., opening in the system browser or deep-linking to an app). This function returns `void` and is executed as a side-effect.
+ 
+ **Security Constraints & Implementation Requirements (Mandatory):**
+-To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other non-HTTP schemes:
++To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other unsafe schemes, `openUrl` checks its URL in the `navigation` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source for these rules _(target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045)_:
+ 
+-1. **Resolve Relative URLs:** Before validation, resolve relative paths against the current environment context (e.g., `window.location.href` in browsers) using standard URL parsing.
+-2. **Enforce Scheme Allowlist:** Strictly validate that the resolved URL protocol/scheme is either `https:` or `http:`. Throw an execution or runtime error (such as `A
 ```
 
 ---
 
-### Incident Patch 2: `2c16570a` (2026-12-08)
-**Commit Message**: fix(deps): pin sharp to ^0.35.4 via resolutions (GHSA-rgj7-g3m4-5g8c) (#4640)
+### Incident Patch 2: `9e5c539a` (2026-12-18)
+**Commit Message**: fix(core): align Dart, Python, and Swift expanded-node cap handling (#4885)
 
-## Summary
+### Why
+A post-review congruence audit across all four core SDKs surfaced
+edge-case bugs and behavioral drift in the expanded-node cap
+implementations that landed in
+[#4879](https://github.com/a2ui-project/a2ui/pull/4879) (Dart),
+[#4880](https://github.com/a2ui-project/a2ui/pull/4880) (Python), and
+[#4881](https://github.com/a2ui-project/a2ui/pull/4881) (Swift):
+- Recursive expanded-node counting in Dart and Swift could overflow the
+call stack on deep leaf-first chains under `allowMissingRoot: true` (and
+hit O(N^2) work in Swift when a small cycle suppressed memoization).
+- Dart `ComponentGraphBound` multiplied and summed expanded sizes
+without 64-bit signed integer overflow guards.
+- Dart and Swift lacked `truncatedParents` recovery, leaving omitted
+siblings (`rows + footer` shrink) and moved children (`A -> B` at cap)
+permanently missing and leaving `nodeLimitReported` stuck `true` when
+recovering to exactly `maxNodes`.
+- Python's lazy stale-edge retirement could emit a spurious
+`MAX_NODES_EXCEEDED` error when replacing stale children with a new
+container whose final subtree fit within `max_nodes`, and i
 
-Pin `sharp` to `^0.35.4` in root `package.json` `resolutions` to resolve
-security advisory GHSA-rgj7-g3m4-5g8c in `miniflare`'s transitive
-dependency.
-
-## Changes
-
-- Added `"sharp": "^0.35.4"` to `resolutions` in `package.json`.
-- Regenerated `yarn.lock`, collapsing `miniflare@4.20260611.0`'s nested
-`sharp@0.34.5` onto the hoisted `sharp@0.35.4` already resolved for
-`next@16.3.6`.
-
-**File**: `package.json` (modified, +2/-1)
+**File**: `dart/a2ui_core/lib/src/core/component_graph_bound.dart` (modified, +57/-7)
 ```diff
-@@ -91,6 +91,7 @@
-     "ip-address": "10.1.1",
-     "@anthropic-ai/sdk": "0.91.1",
-     "postcss": "8.5.10",
--    "fast-xml-parser": "5.7.0"
-+    "fast-xml-parser": "5.7.0",
-+    "sharp": "0.35.4"
+@@ -19,6 +19,11 @@ import 'package:meta/meta.dart';
+ import '../validation/component_graph.dart';
+ import '../validation/component_refs.dart';
+ 
++/// Largest exact integer representable on both Dart VM (64-bit) and web
++/// (IEEE-754 double). Exceeding this marks the bound as overflowed so
++/// [ComponentGraphBound.admits] falls back to the full graph check.
++const int _maxSafeExpandedSize = 9007199254740991;
++
+ /// What a check found about a surface's component graph, which had no
+ /// self-reference and no cycle: the references each component holds, and an
+ /// upper bound on the longest chain of references below each.
+@@ -65,7 +70,11 @@ class ComponentGraphBound {
+           final String child = children[childIndex];
+           childIndex++;
+           if (!graph.containsKey(child)) {
+-            expandedSize += 1;
++            if (expandedSize >= _maxSafeExpandedSize) {
++              bound._expandedSizeOverflowed = true;
++            } else {
++              expandedSize += 1;
++            }
+             continue;
+           }
+           final int? below = bound._heights[child];
+@@ -81,7 +90,13 @@ class ComponentGraphBound {
+             break;
+           }
+           if (below >= height) height = below + 1;
+-          expandedSize += bound._expandedSizes[child] ?? 1;
++          final int childSize = bound._expandedSizes[child] ?? 1;
++          if (childSize > _maxSafeExpandedSize - expandedSize) {
++            bound._expandedSizeOverflowed = true;
++            expandedSize = _maxSafeExpandedSize;
++          } else {
++            expandedSize += childSize;
++          }
+         }
+         if (!ready) continue;
+         bound._heights[frame.id] = height;
+@@ -118,6 +133,10 @@ class ComponentGraphBound {
+   /// At least the largest of [_expandedSizes].
+   int _maxExpandedSize = 0;
+ 
++  /// True when an expanded size exceeded [_maxSafeExpandedSize] during
++  /// construction, forcing [admits] to fall back to the full graph check.
++  bool _expandedSizeOverflowed = false;
++
+   /// The reference fields each type's references were read through.
+   final Map<String, ComponentRefFields?> _fields = {};
+ 
+@@ -205,6 +224,21 @@ class ComponentGraphBound {
+     return _admitsExpandedSizes(batch, holds, maxExpandedNodes);
    }
+ 
++  bool _addPendingDelta(
++    Map<String, int> pendingDelta,
++    String parent,
++    int delta,
++    int mult,
++    int maxExpandedNodes,
++  ) {
++    if (delta > maxExpandedNodes ~/ mult) return false;
++    final int contribution = delta * mult;
++    final int existing = pendingDelta[parent] ?? 0;
++    if (contribution > maxExpandedNodes - existing) return false;
++    pendingDelta[parent] = existing + contribution;
++    return true;
++  }
++
+   /// Updates expanded subtree size upper bounds for [batch] and propagates only
+   /// positive deltas upward in ascending height order (O(1) per ancestor edge,
+   /// avoiding O(degree) sibling re-summation when streaming children one by
+@@ -215,7 +249,9 @@ class ComponentGraphBound {
+     int maxExpandedNodes,
+   ) {
+     if (maxExpandedNodes < 1) return false;
+-    if (_maxExpandedSize > maxExpandedNodes) return false;
++    if (_expandedSizeOverflowed || _maxExpandedSize > maxExpandedNodes) {
++      return false;
++    }
+ 
+     final List<String> batchOrdered = batch.keys.toList()
+       ..sort((a, b) => (_heights[a] ?? 0).compareTo(_heights[b] ?? 0));
+@@ -229,7 +265,6 @@ class ComponentGraphBound {
+         if (childSize > maxExpandedNodes - size) return false;
+         size += childSize;
+       }
+-      if (size > maxExpandedNodes) return false;
+       _expandedSizes[id] = size;
+       if (size > _maxExpandedSize) _maxExpandedSize = size;
+ 
+@@ -239,8 +274,15 @@ class ComponentGraphBound {
+         if (parents != null) {
+           for (final MapEntry(key: String parent, value: int mult)
+               in parents.entries) {
+-            if (!batch.containsKey(parent)) {
+-              pendingDelta[parent] = (pendingDelta[parent] ?? 0) + delta * mult;
++            if (!batch.containsKey(parent) &&
++                !_addPendingDelta(
++                  pendingDelta,
++                  parent,
++                  delta,
++                  mult,
++                  maxExpandedNodes,
++                )) {
++              return false;
+             }
+           }
+         }
+@@ -273,7 +315,15 @@ class ComponentGraphBound {
+       if (parents != null) {
+         for (final MapEntry(key: String parent, value: int mult)
+             in parents.entries) {
+-          pendingDelta[parent] = (pendingDelta[parent] ?? 0) + delta * mult;
++          if (!_addPendingDelta(
++            pendingDelta,
++            parent,
++            delta,
++            mult,
++            maxExpandedNodes,
++          )) {
++            return false;
++          }
+         }
+       }
+     }
+```
+
+**File**: `dart/a2ui_core/lib/src/resolution/node_resolver.dart` (modified, +230/-81)
+```diff
+@@ -135,12 +135,17 @@ class NodeResolver<T extends ComponentApi> {
+   /// Parents holding a placeholder for a component id, awaiting its arrival.
+   final Map<String, Set<MutableComponentNode<T>>> _pendingParents = {};
+ 
++  /// Parents that omitted at least one child due to [_maxNodes], in insertion
++  /// order for deterministic partial-capacity recovery.
++  final Set<MutableComponentNode<T>> _truncatedParents = {};
++
+   late final Subscription _onCreatedSub;
+   late final Subscription _onDeletedSub;
+   _NodeRecord<T>? _rootRecord;
+   bool _disposed = false;
+   bool _disposeRequested = false;
+   bool _nodeLimitReported = false;
++  bool _recoveringTruncated = false;
+   int _materializeDepth = 0;
+   int _updateDepth = 0;
+   final Map<_DiagnosticScope, Set<String>> _dispatchedErrors = {};
+@@ -255,11 +260,71 @@ class NodeResolver<T extends ComponentApi> {
+     );
+   }
+ 
+-  void _maybeResetNodeLimit() {
+-    if (_materializeDepth == 0 &&
+-        _nodeLimitReported &&
+-        _records.length < _maxNodes) {
++  void _finishMaterialize() {
++    if (_materializeDepth != 0 ||
++        _recoveringTruncated ||
++        _disposed ||
++        _disposeRequested) {
++      return;
++    }
++    _recoverTruncatedParents();
++    _syncNodeLimitState();
++  }
++
++  void _recoverTruncatedParents() {
++    if (_truncatedParents.isEmpty || _recoveringTruncated || _disposed) {
++      return;
++    }
++    _recoveringTruncated = true;
++    try {
++      while (_truncatedParents.isNotEmpty &&
++          _records.length < _maxNodes &&
++          !_disposed &&
++          !_disposeRequested) {
++        final int prevCount = _records.length;
++        final List<MutableComponentNode<T>> candidates = List.of(
++          _truncatedParents,
++        );
++        var progressed = false;
++        for (final parent in candidates) {
++          if (_disposed || _disposeRequested) break;
++          final _NodeRecord<T>? record = _records[parent];
++          if (record == null || parent.disposed) {
++            _truncatedParents.remove(parent);
++            progressed = true;
++            continue;
++          }
++          if (_records.length >= _maxNodes) break;
++          final int beforeParent = _records.length;
++          _materialize(record);
++          if (!_truncatedParents.contains(parent) ||
++              _records.length != beforeParent) {
++            progressed = true;
++          }
++        }
++        if (!progressed && _records.length == prevCount) {
++          break;
++        }
++      }
++    } finally {
++      _recoveringTruncated = false;
++    }
++  }
++
++  void _syncNodeLimitState() {
++    if (_materializeDepth != 0 ||
++        _recoveringTruncated ||
++        _disposed ||
++        _disposeRequested) {
++      return;
++    }
++    _truncatedParents.removeWhere(
++      (node) => node.disposed || !_records.containsKey(node),
++    );
++    if (_truncatedParents.isEmpty) {
+       _nodeLimitReported = false;
++    } else if (!_nodeLimitReported) {
++      _reportNodeLimitExceeded();
+     }
+   }
+ 
+@@ -304,6 +369,7 @@ class NodeResolver<T extends ComponentApi> {
+         _disposeNode(node);
+       }
+       _pendingParents.clear();
++      _truncatedParents.clear();
+       _retiringNodes.clear();
+       _dispatchedErrors.clear();
+       _warnedReferencePaths.clear();
+@@ -338,21 +404,26 @@ class NodeResolver<T extends ComponentApi> {
+     if (_surface.componentsModel.get(component.id) == null) {
+       return;
+     }
+-    if (component.id == _surface.rootId) {
+-      _buildRoot();
+-    }
+-    final Set<MutableComponentNode<T>>? waiting = _pendingParents.remove(
+-      component.id,
+-    );
+-    if (waiting != null) {
+-      for (final MutableComponentNode<T> parent in waiting) {
+-        final _NodeRecord<T>? record = _records[parent];
+-        if (record != null && !parent.disposed) {
+-          _materialize(record);
++    _materializeDepth++;
++    try {
++      if (component.id == _surface.rootId) {
++        _buildRoot();
++      }
++      final Set<MutableComponentNode<T>>? waiting = _pendingParents.remove(
++        component.id,
++      );
++      if (waiting != null) {
++        for (final MutableComponentNode<T> parent in waiting) {
++          final _NodeRecord<T>? record = _records[parent];
++          if (record != null && !parent.disposed) {
++            _materialize(record);
++          }
+         }
+       }
++    } finally {
++      _materializeDepth--;
++      _finishMaterialize();
+     }
+-    _maybeResetNodeLimit();
+   }
+ 
+   void _onComponentDeleted(String id) {
+@@ -377,28 +448,33 @@ class NodeResolver<T extends ComponentApi> {
+         rootDeleted = true;
+       }
+     }
+-    if (rootDeleted && _rootRecord != null) {
+-      // An earlier deletion listener may already have replaced the model.
+-      final ComponentModel? model = _surface.componentsModel.get(id);
+-      if (model == null || !identical(_rootRecord!.componentModel, model)) {
+-        final MutableComponentNode<T> oldRoot = _rootRecord!.node;
+-        _rootRecord = null;
+-        _rootNode.va
+```
+
+**File**: `dart/a2ui_core/lib/src/validation/component_graph.dart` (modified, +74/-33)
+```diff
+@@ -457,6 +457,15 @@ void checkComponentGraph(
+   ValidationConfig config, {
+   String defaultRootId = 'root',
+ }) {
++  final int expandedLimit =
++      config.maxExpandedNodes ?? maxExpandedComponentNodes;
++  if (expandedLimit < 1) {
++    throw RangeError.value(
++      expandedLimit,
++      'maxExpandedNodes',
++      'must be a positive integer',
++    );
++  }
+   if (ids.isEmpty) return;
+   final String rootId = config.rootId ?? defaultRootId;
+ 
+@@ -503,52 +512,84 @@ void checkComponentGraph(
+     referencesOf,
+     rootId: rootId,
+     allowMissingRoot: config.allowMissingRoot,
+-    maxExpandedNodes: config.maxExpandedNodes,
++    maxExpandedNodes: expandedLimit,
+   );
+ }
+ 
+-/// Computes memoized bottom-up expanded subtree node counts in O(V + E) and
+-/// throws [A2uiRecursionError] as soon as the expanded count exceeds
+-/// [maxExpandedNodes] (which defaults to [maxExpandedComponentNodes]).
++/// Computes memoized bottom-up expanded subtree node counts iteratively in
++/// O(V + E) and throws [A2uiRecursionError] as soon as the expanded count
++/// exceeds [maxExpandedNodes].
+ void _checkExpandedNodeLimit(
+   Set<String> ids,
+   Iterable<ComponentReference> Function(String id) referencesOf, {
+   required String rootId,
+   required bool allowMissingRoot,
+-  int? maxExpandedNodes,
++  required int maxExpandedNodes,
+ }) {
+-  final int limit = maxExpandedNodes ?? maxExpandedComponentNodes;
+-  if (limit < 1) {
+-    throw RangeError.value(
+-      limit,
+-      'maxExpandedNodes',
+-      'must be a positive integer',
+-    );
+-  }
+-
++  final limit = maxExpandedNodes;
+   final memo = <String, int>{};
+ 
+-  int countSubtree(String nodeId) {
+-    final int? cached = memo[nodeId];
+-    if (cached != null) return cached;
+-    var total = 1;
+-    if (total > limit) {
+-      throw A2uiRecursionError(
+-        'Expanded component tree limit exceeded: node count > $limit',
+-      );
+-    }
+-    for (final ComponentReference reference in referencesOf(nodeId)) {
+-      final String childId = reference.id;
+-      final int childCount = ids.contains(childId) ? countSubtree(childId) : 1;
+-      if (childCount > limit - total) {
+-        throw A2uiRecursionError(
+-          'Expanded component tree limit exceeded: node count > $limit',
+-        );
++  void countSubtree(String startId) {
++    if (memo.containsKey(startId)) return;
++    final stack =
++        <({String id, List<ComponentReference> refs, int index, int total})>[
++          (
++            id: startId,
++            refs: referencesOf(startId).toList(),
++            index: 0,
++            total: 1,
++          ),
++        ];
++    while (stack.isNotEmpty) {
++      final ({String id, List<ComponentReference> refs, int index, int total})
++      frame = stack.last;
++      final List<ComponentReference> refs = frame.refs;
++      int index = frame.index;
++      int total = frame.total;
++      var pushed = false;
++      while (index < refs.length) {
++        final String childId = refs[index].id;
++        index++;
++        final int childCount;
++        if (ids.contains(childId)) {
++          final int? cached = memo[childId];
++          if (cached == null) {
++            if (stack.length >= limit) {
++              throw A2uiRecursionError(
++                'Expanded component tree limit exceeded: node count > $limit',
++              );
++            }
++            stack[stack.length - 1] = (
++              id: frame.id,
++              refs: refs,
++              index: index - 1,
++              total: total,
++            );
++            stack.add((
++              id: childId,
++              refs: referencesOf(childId).toList(),
++              index: 0,
++              total: 1,
++            ));
++            pushed = true;
++            break;
++          }
++          childCount = cached;
++        } else {
++          childCount = 1;
++        }
++        if (childCount > limit - total) {
++          throw A2uiRecursionError(
++            'Expanded component tree limit exceeded: node count > $limit',
++          );
++        }
++        total += childCount;
++      }
++      if (!pushed) {
++        memo[frame.id] = total;
++        stack.removeLast();
+       }
+-      total += childCount;
+     }
+-    memo[nodeId] = total;
+-    return total;
+   }
+ 
+   if (allowMissingRoot) {
+```
+
+**File**: `dart/a2ui_core/test/component_graph_bound_test.dart` (modified, +112/-0)
+```diff
+@@ -305,6 +305,118 @@ void main() {
+       ),
+     );
+   });
++
++  test('rejects a top-down streamed DAG bomb via ancestor delta '
++      'propagation', () {
++    const deferredConfig = ValidationConfig(
++      allowOrphanComponents: true,
++      allowDanglingReferences: true,
++      allowMissingRoot: true,
++      maxDepth: 12,
++      maxExpandedNodes: 50,
++    );
++    final model = SurfaceComponentsModel(catalog: TestCatalog());
++
++    void streamBatch(List<Map<String, Object?>> batch) {
++      model.checkComponentsUpdate(batch, deferredConfig, model.refFields);
++      apply(model, batch);
++    }
++
++    // Stream parents before children so pendingDelta and _parentMultiplicity
++    // propagate upward when L1 arrives.
++    streamBatch([
++      column('L3', ['L2', 'L2', 'L2', 'L2']),
++    ]);
++    streamBatch([
++      column('L2', ['L1', 'L1', 'L1', 'L1']),
++    ]);
++    // L3 is now 1 + 4 * (1 + 4) = 21 <= 50. Adding L1 -> [leaf x 4] expands
++    // L1 from 1 to 5 (delta +4), L2 by +16 to 21, and L3 by +64 to 85 > 50.
++    expect(
++      () => streamBatch([
++        column('L1', ['leaf', 'leaf', 'leaf', 'leaf']),
++      ]),
++      throwsA(
++        isA<A2uiRecursionError>().having(
++          (e) => e.message,
++          'message',
++          contains('Expanded component tree limit exceeded'),
++        ),
++      ),
++    );
++  });
++
++  test('guards against 64-bit signed integer overflow in deep binary DAGs', () {
++    final model = SurfaceComponentsModel(catalog: TestCatalog());
++
++    // 65-level binary DAG: expanded size is 2^66 - 1, which wraps 64-bit
++    // signed int without overflow guards.
++    final graph = <String, (String, Map<String, Object?>)>{
++      'L00': ('Text', <String, Object?>{}),
++    };
++    for (var i = 1; i <= 65; i++) {
++      final prev = 'L${(i - 1).toString().padLeft(2, '0')}';
++      graph['L${i.toString().padLeft(2, '0')}'] = (
++        'Column',
++        <String, Object?>{
++          'children': [prev, prev],
++        },
++      );
++    }
++
++    final bound = ComponentGraphBound.of(graph, model.refFields);
++    expect(
++      bound.admits(
++        {'extra': ('Text', <String, Object?>{})},
++        model.refFields,
++        100,
++        graph.containsKey,
++      ),
++      isFalse,
++    );
++
++    // Top-down delta multiplication guard: delta * mult would wrap 64-bit
++    // signed int when maxExpandedNodes is near the 64-bit limit.
++    const int hugeCap = 1 << 61;
++    final topDown = ComponentGraphBound.of({
++      'parent': (
++        'Column',
++        <String, Object?>{
++          'children': ['mid', 'mid', 'mid', 'mid'],
++        },
++      ),
++      'mid': ('Text', <String, Object?>{}),
++    }, model.refFields);
++    // Replace mid with a chain whose expansion pushes parent past hugeCap;
++    // build a 61-level chain so delta * 4 > hugeCap without overflowing.
++    final bigBatch = <String, (String, Map<String, Object?>)>{
++      'b0': ('Text', <String, Object?>{}),
++    };
++    for (var i = 1; i <= 60; i++) {
++      bigBatch['b$i'] = (
++        'Column',
++        <String, Object?>{
++          'children': ['b${i - 1}', 'b${i - 1}'],
++        },
++      );
++    }
++    bigBatch['mid'] = (
++      'Column',
++      <String, Object?>{
++        'children': ['b60'],
++      },
++    );
++    expect(
++      topDown.admits(
++        bigBatch,
++        model.refFields,
++        100,
++        (id) => id == 'parent' || id == 'mid',
++        maxExpandedNodes: hugeCap,
++      ),
++      isFalse,
++    );
++  });
+ }
+ 
+ /// A map that counts its lookups.
+```
+
+**File**: `dart/a2ui_core/test/component_graph_test.dart` (modified, +65/-0)
+```diff
+@@ -14,6 +14,7 @@
+ 
+ import 'package:a2ui_core/a2ui_core.dart';
+ import 'package:a2ui_core/src/validation/component_graph.dart';
++import 'package:a2ui_core/src/validation/component_refs.dart';
+ import 'package:test/test.dart';
+ 
+ void main() {
+@@ -370,4 +371,68 @@ void main() {
+       });
+     });
+   });
++
++  group('checkComponentGraph', () {
++    test('rejects invalid maxExpandedNodes even on an empty surface', () {
++      for (final bad in [0, -1]) {
++        expect(
++          () => checkComponentGraph(
++            const <String>{},
++            (_) => const [],
++            ValidationConfig(maxExpandedNodes: bad),
++          ),
++          throwsRangeError,
++        );
++      }
++    });
++
++    test('counts a deep 5,000-node leaf-first chain iteratively without '
++        'StackOverflowError', () {
++      const length = 5000;
++      // Leaf is n0000, n0001 -> n0000, ..., n4999 -> n4998. Sorted order
++      // visits n0000 first so detectComponentCycles finishes at depth 0 under
++      // allowMissingRoot: true, exercising the iterative expanded-node walk.
++      final ids = <String>{
++        for (var i = length - 1; i >= 0; i--)
++          'n${i.toString().padLeft(4, '0')}',
++      };
++      final refs = <String, List<ComponentReference>>{
++        'n0000': const [],
++        for (var i = 1; i < length; i++)
++          'n${i.toString().padLeft(4, '0')}': [
++            ComponentReference(
++              'n${(i - 1).toString().padLeft(4, '0')}',
++              'child',
++            ),
++          ],
++      };
++
++      expect(
++        () => checkComponentGraph(
++          ids,
++          (id) => refs[id] ?? const [],
++          const ValidationConfig(allowMissingRoot: true, maxExpandedNodes: 100),
++        ),
++        throwsA(
++          isA<A2uiRecursionError>().having(
++            (e) => e.message,
++            'message',
++            contains('Expanded component tree limit exceeded'),
++          ),
++        ),
++      );
++
++      expect(
++        () => checkComponentGraph(
++          ids,
++          (id) => refs[id] ?? const [],
++          const ValidationConfig(
++            allowMissingRoot: true,
++            maxExpandedNodes: 6000,
++          ),
++        ),
++        returnsNormally,
++      );
++    });
++  });
  }
 ```
 
-**File**: `yarn.lock` (modified, +2/-315)
+**File**: `dart/a2ui_core/test/node_resolver_test.dart` (modified, +266/-0)
 ```diff
-@@ -3173,15 +3173,6 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -2726,6 +2726,205 @@ void main() {
+         ]);
+       });
  
--"@emnapi/runtime@npm:^1.7.0":
--  version: 1.9.1
--  resolution: "@emnapi/runtime@npm:1.9.1"
--  dependencies:
--    tslib: "npm:^2.4.0"
--  checksum: 10c0/750edca117e0363ab2de10622f8ee60e57d8690c2f29c49704813da5cd627c641798d7f3cb0d953c62fdc71688e02e333ddbf2c1204f38b47e3e40657332a6f5
--  languageName: node
--  linkType: hard
--
- "@emnapi/wasi-threads@npm:1.2.1":
-   version: 1.2.1
-   resolution: "@emnapi/wasi-threads@npm:1.2.1"
-@@ -3944,25 +3935,13 @@ __metadata:
-   languageName: node
-   linkType: hard
++      test('recovers omitted sibling footer when dynamic rows '
++          'shrink', () async {
++        final TestSetup fixture = setup(maxNodes: 6);
++        addTearDown(() {
++          fixture.resolver.dispose();
++          fixture.surface.dispose();
++        });
++        final errors = <String>[];
++        fixture.surface.onError.subscribe((err) {
++          errors.add(err.code);
++        });
++
++        fixture.surface.dataModel.set('/items', [
++          for (var i = 0; i < 10; i++) {'v': 'row-$i'},
++        ]);
++        add(fixture.surface, 'item', 'Text', {
++          'text': {'path': 'v'},
++        });
++        add(fixture.surface, 'rows', 'Column', {
++          'children': {'componentId': 'item', 'path': '/items'},
++        });
++        add(fixture.surface, 'footer', 'Text', {'text': 'Footer'});
++        add(fixture.surface, 'root', 'Column', {
++          'children': ['rows', 'footer'],
++        });
++        await flush();
++
++        // root (1) + rows (1) + 4 items = 6 active nodes; footer is omitted.
++        expect(fixture.resolver.activeNodeCount, 6);
++        final ComponentNode root = fixture.resolver.rootNode.value!;
++        expect(
++          (props(root)['children'] as List)
++              .cast<ComponentNode>()
++              .map((n) => n.componentId)
++              .toList(),
++          ['rows'],
++        );
++        expect(errors.where((code) => code == 'MAX_NODES_EXCEEDED'), [
++          'MAX_NODES_EXCEEDED',
++        ]);
++
++        // Shrink rows to 2 items -> frees 2 slots, footer recovers.
++        fixture.surface.dataModel.set('/items', [
++          {'v': 'row-0'},
++          {'v': 'row-1'},
++        ]);
++        await flush();
++
++        expect(fixture.resolver.activeNodeCount, 5);
++        expect(
++          (props(root)['children'] as List)
++              .cast<ComponentNode>()
++              .map((n) => n.componentId)
++              .toList(),
++          ['rows', 'footer'],
++        );
++        expect(errors.where((code) => code == 'MAX_NODES_EXCEEDED'), [
++          'MAX_NODES_EXCEEDED',
++        ]);
++      });
++
++      test('recovers child moved from A to B at maxNodes', () async {
++        final TestSetup fixture = setup(maxNodes: 4);
++        addTearDown(() {
++          fixture.resolver.dispose();
++          fixture.surface.dispose();
++        });
++
++        add(fixture.surface, 'c', 'Text', {'text': 'C'});
++        add(fixture.surface, 'A', 'Column', {
++          'children': ['c'],
++        });
++        add(fixture.surface, 'B', 'Column', {'children': <String>[]});
++        add(fixture.surface, 'root', 'Column', {
++          'children': ['A', 'B'],
++        });
++        await flush();
++
++        expect(fixture.resolver.activeNodeCount, 4);
++
++        // Move c from A to B with B updated first while at cap.
++        fixture.surface.componentsModel.get('B')!.properties = {
++          'children': ['c'],
++        };
++        fixture.surface.componentsModel.get('A')!.properties = {
++          'children': <String>[],
++        };
++        await flush();
++
++        expect(fixture.resolver.activeNodeCount, 4);
++        final ComponentNode root = fixture.resolver.rootNode.value!;
++        final List<ComponentNode> top = (props(root)['children'] as List)
++            .cast<ComponentNode>();
++        final ComponentNode nodeA = top[0];
++        final ComponentNode nodeB = top[1];
++        expect(props(nodeA)['children'] as List, isEmpty);
++        expect(
++          (props(nodeB)['children'] as List)
++              .cast<ComponentNode>()
++              .map((n) => n.componentId)
++              .toList(),
++          ['c'],
++        );
++      });
++
++      test('container swap below cap emits zero MAX_NODES_EXCEEDED '
++          'errors', () async {
++        final TestSetup fixture = setup(maxNodes: 4);
++        addTearDown(() {
++          fixture.resolver.dispose();
++          fixture.surface.dispose();
++        });
++        final errors = <String>[];
++        fixture.surface.onError.subscribe((err) {
++          errors.add(err.code);
++        });
++
++        add(fixture.surface, 'old_a', 'Text', {'text': 'A'});
++        add(fixture.surface, 'old_b', 'Text', {'text': 'B'});
++        add(fixture.surface, 'x1', 'Text', {'text': 'X1'});
++        add(fixture.surface, 'x2', 'Text', {'text': 'X2'});
++        add(fixture.surface, 'x', 'Column', {
++          'children': ['x1', 'x2'],
++        });
++        add(fixture.surface, 'root', 'Column', {
++          'children': ['old_a', 'old_b'],
++        });
++        await flush();
++
++        expect(fixture.resolver.activeNodeCount, 3);
++        expect(errors, isEmpty);
++
++        // Replace [old_a, old_b] with [x] (which has [x1, x2]): final count
++        // is 4 (at cap), so no MAX_NODES_EXCEEDED should be emitted.
++        fixture.surface.componentsModel.get('root')!.properties = {
++          'children': ['x'],
++        };
++        await flush();
++
++        expect(fixture.resolver.act
+```
+
+**File**: `python/a2ui_core/src/a2ui/core/resolution/node_resolver.py` (modified, +54/-35)
+```diff
+@@ -324,7 +324,7 @@ def __init__(
+         self._nodes_by_edge: dict[str, MutableComponentNode] = {}
+         self._nodes_by_component_id: dict[str, set[MutableComponentNode]] = {}
+         self._pending_parents: dict[str, set[MutableComponentNode]] = {}
+-        self._truncated_parents: set[MutableComponentNode] = set()
++        self._truncated_parents: dict[MutableComponentNode, None] = {}
+         self._dispatched_errors: dict[str, dict[str, set[str]]] = {}
+         self._model_subs: list[Subscription] = []
+         self._root_record: _NodeRecord | None = None
+@@ -389,13 +389,15 @@ def _report_node_limit_exceeded(self) -> None:
+             ),
+         })
  
--"@img/colour@npm:^1.0.0, @img/colour@npm:^1.1.0":
-+"@img/colour@npm:^1.1.0":
-   version: 1.1.0
-   resolution: "@img/colour@npm:1.1.0"
-   checksum: 10c0/2ebea2c0bbaee73b99badcefa04e1e71d83f36e5369337d3121dca841f4569533c4e2faddda6d62dd247f0d5cca143711f9446c59bcce81e427ba433a7a94a17
-   languageName: node
-   linkType: hard
+-    def _maybe_reset_node_limit(self) -> None:
+-        if (
+-            self._materialize_depth == 0
+-            and not self._recovering_truncated
+-            and self._node_limit_reported
+-            and not self._truncated_parents
+-        ):
++    def _finalize_node_limit(self) -> None:
++        if self._materialize_depth != 0 or self._recovering_truncated or self._disposed:
++            return
++        for parent in list(self._truncated_parents):
++            if parent.disposed or parent not in self._records:
++                self._truncated_parents.pop(parent, None)
++        if self._truncated_parents:
++            self._report_node_limit_exceeded()
++        elif self._node_limit_reported:
+             self._node_limit_reported = False
  
--"@img/sharp-darwin-arm64@npm:0.34.5":
--  version: 0.34.5
--  resolution: "@img/sharp-darwin-arm64@npm:0.34.5"
--  dependencies:
--    "@img/sharp-libvips-darwin-arm64": "npm:1.2.4"
--  dependenciesMeta:
--    "@img/sharp-libvips-darwin-arm64":
--      optional: true
--  conditions: os=darwin & cpu=arm64
--  languageName: node
--  linkType: hard
--
- "@img/sharp-darwin-arm64@npm:0.35.4":
-   version: 0.35.4
-   resolution: "@img/sharp-darwin-arm64@npm:0.35.4"
-@@ -3975,18 +3954,6 @@ __metadata:
-   languageName: node
-   linkType: hard
+     def _recover_truncated_parents(self) -> None:
+@@ -410,7 +412,7 @@ def _recover_truncated_parents(self) -> None:
+                         break
+                     rec = self._records.get(parent)
+                     if rec is None or parent.disposed:
+-                        self._truncated_parents.discard(parent)
++                        self._truncated_parents.pop(parent, None)
+                         continue
+                     if parent not in self._truncated_parents:
+                         continue
+@@ -435,16 +437,21 @@ def _build_root(self) -> None:
+     def _on_component_created(self, component: ComponentModel) -> None:
+         if self._disposed:
+             return
+-        if component.id == self.root_id:
+-            self._reconcile_root_on_created()
+-        waiting = self._pending_parents.pop(component.id, None)
+-        if waiting:
+-            for parent in list(waiting):
+-                rec = self._records.get(parent)
+-                if rec is not None and not parent.disposed:
+-                    self._materialize(rec)
+-        self._recover_truncated_parents()
+-        self._maybe_reset_node_limit()
++        self._materialize_depth += 1
++        try:
++            if component.id == self.root_id:
++                self._reconcile_root_on_created()
++            waiting = self._pending_parents.pop(component.id, None)
++            if waiting:
++                for parent in list(waiting):
++                    rec = self._records.get(parent)
++                    if rec is not None and not parent.disposed:
++                        self._materialize(rec)
++        finally:
++            self._materialize_depth -= 1
++            if self._materialize_depth == 0:
++                self._recover_truncated_parents()
++                self._finalize_node_limit()
  
--"@img/sharp-darwin-x64@npm:0.34.5":
--  version: 0.34.5
--  resolution: "@img/sharp-darwin-x64@npm:0.34.5"
--  dependencies:
--    "@img/sharp-libvips-darwin-x64": "npm:1.2.4"
--  dependenciesMeta:
--    "@img/sharp-libvips-darwin-x64":
--      optional: true
--  conditions: os=darwin & cpu=x64
--  languageName: node
--  linkType: hard
--
- "@img/sharp-darwin-x64@npm:0.35.4":
-   version: 0.35.4
-   resolution: "@img/sharp-darwin-x64@npm:0.35.4"
-@@ -4008,158 +3975,76 @@ __metadata:
-   languageName: node
-   linkType: hard
+     def _reconcile_root_on_created(self) -> None:
+         current = self.surface.components_model.get(self.root_id)
+@@ -466,15 +473,20 @@ def _on_component_deleted(self, comp_id: str) -> None:
+         affected = self._nodes_by_component_id.get(comp_id)
+         if not affected:
+             return
+-        parents_to_refresh, root_affected = self._collect_affected_parents(affected)
+-        if root_affected and self._root_record is not None:
+-            self._reconcile_root_on_deleted(comp_id)
+-        for parent in parents_to_refresh:
+-            rec = self._records.get(parent)
+-            if rec is not None and not parent.disposed:
+-                self._materialize(rec)
+-        self._recover_truncated_parents()
+-        self._maybe_reset_node_limit()
++        self._materialize_depth += 1
++        try:
++            parents_to_refresh, root_affected = self._collect_affected_parents(affected)
++            if root_affected and self._root_record is not None:
++                self._reconcile_root_on_deleted(comp_id)
++            for parent in parents_to_refresh:
++                rec = self._records.get(parent)
++                if rec is not None and not parent.disposed:
++                    self._materialize(rec)
++        finally:
++            self._materialize_depth -= 1
++            if self._materialize_depth == 0:
++                self._recover_truncated_parents()
++                self._finalize_node_limit()
  
--"@img/sharp-libvips-darwin-arm64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-darwin-arm64@npm:1.2.4"
--  conditions: os=darwin & cpu=arm64
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-darwin-arm64@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-darwin-arm64@npm:1.3.3"
-   conditions: os=darwin & cpu=arm64
-   languageName: node
-   linkType: hard
+     def _collect_affected_parents(
+         self, affected: set[MutableComponentNode]
+@@ -744,8 +756,8 @@ def _child_node(
+                 return existing
+             self._dispose_node(existing)
+         if len(self._records) >= self._max_nodes:
+-            self._truncated_parents.add(parent)
+-            self._report
+```
+
+**File**: `python/a2ui_core/tests/test_resolution.py` (modified, +126/-0)
+```diff
+@@ -2797,3 +2797,129 @@ def fail_if_called(*args: Any, **kwargs: Any) -> set[str]:
  
--"@img/sharp-libvips-darwin-x64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-darwin-x64@npm:1.2.4"
--  conditions: os=darwin & cpu=x64
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-darwin-x64@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-darwin-x64@npm:1.3.3"
-   conditions: os=darwin & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-arm64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-arm64@npm:1.2.4"
--  conditions: os=linux & cpu=arm64 & libc=glibc
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-linux-arm64@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-linux-arm64@npm:1.3.3"
-   conditions: os=linux & cpu=arm64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-arm@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-arm@npm:1.2.4"
--  conditions: os=linux & cpu=arm & libc=glibc
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-linux-arm@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-linux-arm@npm:1.3.3"
-   conditions: os=linux & cpu=arm & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-ppc64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-ppc64@npm:1.2.4"
--  conditions: os=linux & cpu=ppc64 & libc=glibc
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-linux-ppc64@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-linux-ppc64@npm:1.3.3"
-   conditions: os=linux & cpu=ppc64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-riscv64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-riscv64@npm:1.2.4"
--  conditions: os=linux & cpu=riscv64 & libc=glibc
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-linux-riscv64@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-linux-riscv64@npm:1.3.3"
-   conditions: os=linux & cpu=riscv64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-s390x@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-s390x@npm:1.2.4"
--  conditions: os=linux & cpu=s390x & libc=glibc
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-linux-s390x@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-linux-s390x@npm:1.3.3"
-   conditions: os=linux & cpu=s390x & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-x64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-x64@npm:1.2.4"
--  conditions: os=li
+     resolver.dispose()
+     surface.dispose()
++
++
++def test_node_resolver_replaces_stale_children_with_container_below_cap_without_spurious_error() -> (
++    None
++):
++    from a2ui.core import NodeResolver
++
++    cat = BasicCatalog("1.0")
++    surface = SurfaceModel("surf-container-swap", cat)
++    errors: list[str] = []
++    surface.on_error.subscribe(lambda err: errors.append(err.get("code", "")))
++    resolver = NodeResolver(surface, cat, max_nodes=4)
++    cm = surface.components_model
++    cm.add_component(ComponentModel("old_a", "Text", cat, {"text": "old a"}))
++    cm.add_component(ComponentModel("old_b", "Text", cat, {"text": "old b"}))
++    cm.add_component(ComponentModel("x1", "Text", cat, {"text": "x1"}))
++    cm.add_component(ComponentModel("x2", "Text", cat, {"text": "x2"}))
++    cm.add_component(ComponentModel("x", "Column", cat, {"children": ["x1", "x2"]}))
++    cm.add_component(
++        ComponentModel("root", "Column", cat, {"children": ["old_a", "old_b"]})
++    )
++
++    assert resolver.active_node_count == 3
++    assert errors == []
++
++    # Replace [old_a, old_b] with [x] where x -> [x1, x2] (final active count == 4 == max_nodes).
++    # While x materializes before old_a/old_b are cleaned up, it transiently hits max_nodes=4;
++    # post-recovery resolves x1/x2 cleanly and must not emit a spurious MAX_NODES_EXCEEDED error.
++    root_model = cm.get("root")
++    assert root_model is not None
++    root_model.properties = {"children": ["x"]}
++
++    assert resolver.active_node_count == 4
++    assert resolver.root is not None
++    root_children = resolver.root.props["children"]
++    assert [c.component_id for c in root_children] == ["x"]
++    assert [c.component_id for c in root_children[0].props["children"]] == ["x1", "x2"]
++    assert [c for c in errors if c == "MAX_NODES_EXCEEDED"] == []
++
++    resolver.dispose()
++    surface.dispose()
++
++
++def test_node_resolver_defers_node_limit_until_all_pending_parents_materialize() -> (
++    None
++):
++    from a2ui.core import NodeResolver
++
++    cat = BasicCatalog("1.0")
++    surface = SurfaceModel("surf-pending-batch", cat)
++    errors: list[tuple[str, int]] = []
++    resolver = NodeResolver(surface, cat, max_nodes=6)
++    cm = surface.components_model
++    cm.add_component(ComponentModel("p1", "Column", cat, {"children": ["comp"]}))
++    cm.add_component(ComponentModel("p2", "Column", cat, {"children": ["comp"]}))
++    cm.add_component(ComponentModel("root", "Column", cat, {"children": ["p1", "p2"]}))
++    cm.add_component(ComponentModel("leaf1", "Text", cat, {"text": "l1"}))
++    cm.add_component(ComponentModel("leaf2", "Text", cat, {"text": "l2"}))
++
++    assert resolver.active_node_count == 5
++
++    def on_error(err: dict[str, Any]) -> None:
++        if err.get("code") == "MAX_NODES_EXCEEDED":
++            # Count how many of p1/p2 still hold pending placeholders when the error fires.
++            assert resolver.root is not None
++            p_nodes = resolver.root.props["children"]
++            pending_count = sum(
++                1
++                for p in p_nodes
++                for c in p.props.get("children", [])
++                if c.state == "pending"
++            )
++            errors.append((err["code"], pending_count))
++
++    surface.on_error.subscribe(on_error)
++    cm.add_component(
++        ComponentModel("comp", "Column", cat, {"children": ["leaf1", "leaf2"]})
++    )
++
++    assert len(errors) == 1
++    assert errors[0] == ("MAX_NODES_EXCEEDED", 0)
++    assert resolver.active_node_count == 6
++
++    resolver.dispose()
++    surface.dispose()
++
++
++def test_node_resolver_prunes_disposed_truncated_parent_in_finalize() -> None:
++    from a2ui.core import NodeResolver
++
++    cat = BasicCatalog("1.0")
++    surface = SurfaceModel("surf-prune-disposed", cat)
++    errors: list[str] = []
++    resolver = NodeResolver(surface, cat, max_nodes=3)
++    cm = surface.components_model
++    cm.add_component(ComponentModel("c1", "Text", cat, {"text": "1"}))
++    cm.add_component(ComponentModel("c2", "Text", cat, {"text": "2"}))
++    cm.add_component(ComponentModel("a", "Column", cat, {"children": ["c1"]}))
++    cm.add_component(ComponentModel("root", "Column", cat, {"children": ["a"]}))
++
++    assert resolver.active_node_count == 3
++
++    def on_error(err: dict[str, Any]) -> None:
++        code = err.get("code", "")
++        errors.append(code)
++        if code == "UNKNOWN_COMPONENT_TYPE":
++            root_model = cm.get("root")
++            assert root_model is not None
++            root_model.properties = {"children": ["c1", "c2"]}
++
++    surface.on_error.subscribe(on_error)
++    # Adding an unknown component followed by a second child in `a` triggers
++    # UNKNOWN_COMPONENT_TYPE mid-loop, which disposes `a` and fills max_nodes=3
++    # via `root -> [c1, c2]`. The remaining iteration of `a`'s loop must not
++    # re-insert disposed `a` into _truncated_parents or em
 ```
 
 ---
 
-### Incident Patch 3: `88501d72` (2026-12-07)
-**Commit Message**: docs(spec): add A2UI MCP extension specification v1.0 (#4574)
+### Incident Patch 3: `8358f35e` (2026-12-18)
+**Commit Message**: fix(swift/core): align RegexSubset safety checks with hardened v1.0 spec (#4901)
 
-## Summary
+## Problem
 
-Formalizes the [A2UI over MCP
-guide](https://a2ui.org/guides/a2ui-over-mcp/) into a single-file
-normative v1.0 transport extension specification at
-`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`,
-mirroring the A2A extension layout
-(`specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`)
-and aligned with [MCP
-`2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28),
-[MCP Apps
-(`SEP-1865`)](https://modelcontextprotocol.io/extensions/apps/overview),
-and `@a2ui/catalog-mcp`.
+PR #4837 hardened the A2UI v1.0 `regex` dialect and static safety check
+in `specification/v1_0/docs/a2ui_protocol.md` and `@a2ui/web_core` to
+reject regex families that trigger exponential or cubic backtracking
+within the 4,096-code-point value limit. Swift `BasicCatalog` still
+missed nested lookahead rejection, zero-width repeat limits, bounded
+overlapping alternation budgets, adjacent large-bounded overlaps, and
+worst-case backtracking work estimation, and its earlier
+`boundedRunIsAmbiguous` check rejected small zero-width repeats allowed
+by the v1.0 spec.
 
-**Live Preview**: https://a2ui.org/pr-preview/pr-4574/
+Part of #4842.
 
-**Modified pages:**
+## Summary of Changes
 
--
-https://a2ui.org/pr-preview/pr-4574/specification/v1.0-mcp-extension-specification/
-- https://a2ui.org/pr-preview/pr-4574/specification/v1.0-a2ui/
-- https://a2ui.org/pr-preview/pr-4574/guides/a2ui-over-mcp/
+- **`swift/core/Sources/BasicCatalog/Functions/RegexSubset.swift`**:
+- Reject nested lookaheads with `RegexRejection.unsupportedSyntax` in
+`Parser.parseGroup` (tracking `lookaheadDepth` with `defer`) and in
+`hasNestedLookahead` inside `checkSafety`.
+- Replace `boundedRunIsAmbiguous` and `hasMatchShorterThanItsLongest`
+with `isUnsafeRepeat`, rejecting repeated nullable consuming bodies
+(bounded and unbounded) and unbounded or excessive (`> 16`) zero-width
+repeats while accepting small zero-width r
 
-## Changes
-
--
-**`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`**:
-- **Architecture, roles, and coexistence:** Defines MCP Server
-(tool/resource producer or remote agent), MCP Host/Client (orchestrator
-/ conversational agent), and A2UI Renderer responsibilities, and
-clarifies 
-
-**File**: `docs/site/SITE_OUTLINE.md` (modified, +2/-0)
+**File**: `swift/core/Sources/BasicCatalog/Functions/RegexSubset.swift` (modified, +867/-72)
 ```diff
-@@ -77,6 +77,7 @@ All cross-page links must target these exact Starlight routes (with `docs/site/s
- | **Specification** | `<ver>` SDKs Specification                     | **P1**   | `content/docs/specification/<ver>-sdks.md`                                | `/specification/<ver>-sdks/`                               |
- | **Specification** | `<ver>` JSON Schemas Explorer                  | **P1**   | `content/docs/specification/<ver>-schemas.mdx`                            | `/specification/<ver>/schemas/`                            |
- | **Specification** | `<ver>` A2A Extension                          | **P1**   | `content/docs/specification/<ver>-a2ui-extension-specification.md`        | `/specification/<ver>-a2ui-extension-specification/`       |
-+| **Specification** | v1.0 MCP Extension                             | **P1**   | `content/docs/specification/v1.0-mcp-extension-specification.md`          | `/specification/v1.0-mcp-extension-specification/`         |
- | **Specification** | `<ver>` Evolution Guide                        | **P1**   | `content/docs/specification/<ver>-evolution-guide.md`                     | `/specification/<ver>-evolution-guide/`                    |
- | **Specification** | `<ver>` Basic Catalog Guide                    | **P1**   | `content/docs/specification/<ver>-basic-catalog-implementation-guide.mdx` | `/specification/<ver>-basic-catalog-implementation-guide/` |
+@@ -95,6 +95,12 @@ public enum RegexSubset {
+   public static let maxValueCodePoints = 4096
  
-@@ -427,6 +428,7 @@ Single-source specification markdown files directly from `specification/` and `c
-     - `v1.0 SDKs Specification`: [`specification/v1_0/docs/sdks_spec.md`](../../specification/v1_0/docs/sdks_spec.md)
-     - `v1.0 JSON Schemas Explorer`: `/specification/v1.0/schemas/`
-     - `v1.0 A2A Extension`: [`specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`](../../specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md)
-+    - `v1.0 MCP Extension`: [`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`](../../specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md)
-     - `v1.0 Evolution Guide`: [`specification/v1_0/docs/evolution_guide.md`](../../specification/v1_0/docs/evolution_guide.md)
-     - `v1.0 Basic Catalog Guide`: [`catalogs/basic/v1/basic_catalog_implementation_guide.md`](../../catalogs/basic/v1/basic_catalog_implementation_guide.md)
- - **v0.9.1** _(note briefly that v0.9.1 supersedes v0.9)_
-```
-
-**File**: `docs/site/astro.config.mjs` (modified, +4/-0)
-```diff
-@@ -324,6 +324,10 @@ export default defineConfig({
-                   label: 'A2A Extension',
-                   slug: 'specification/v1.0-a2ui-extension-specification',
-                 },
-+                {
-+                  label: 'MCP Extension',
-+                  slug: 'specification/v1.0-mcp-extension-specification',
-+                },
-                 {
-                   label: 'Evolution Guide',
-                   slug: 'specification/v1.0-evolution-guide',
-```
-
-**File**: `docs/site/llms.txt` (modified, +1/-0)
-```diff
-@@ -63,6 +63,7 @@ Parallel Markdown editions of documentation pages are available by appending `.m
- - [v1.0 JSON Schemas](https://a2ui.org/specification/v1.0/schemas/) ([Raw catalog.json](https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json))
- - [v1.0 Basic Catalog Implementation Guide](https://a2ui.org/specification/v1.0-basic-catalog-implementation-guide/) ([Markdown](https://a2ui.org/specification/v1.0-basic-catalog-implementation-guide.md))
- - [v1.0 A2A Extension Specification](https://a2ui.org/specification/v1.0-a2ui-extension-specification/) ([Markdown](https://a2ui.org/specification/v1.0-a2ui-extension-specification.md))
-+- [v1.0 MCP Extension Specification](https://a2ui.org/specification/v1.0-mcp-extension-specification/) ([Markdown](https://a2ui.org/specification/v1.0-mcp-extension-specification.md))
- - [v1.0 Evolution Guide](https://a2ui.org/specification/v1.0-evolution-guide/) ([Markdown](https://a2ui.org/specification/v1.0-evolution-guide.md))
+   private static let maxQuantifierBound = 65535
++  private static let maxZeroWidthRepeat = 16
++  private static let unitLiteralRunChunk = 16
++  private static let maxAdjacentBoundedSpan = 64
++  private static let maxBoundedChoices = maxValueCodePoints
++  private static let unboundedBoundedChoiceFactor = 16
++  private static let maxBacktrackWork = 4 * maxValueCodePoints * maxValueCodePoints
+   private static let surrogateStart: UInt32 = 0xD800
+   private static let surrogateEnd: UInt32 = 0xDFFF
+   private static let maxCodePoint: UInt32 = 0x10FFFF
+@@ -229,6 +235,7 @@ public enum RegexSubset {
+   private struct Parser {
+     let cps: [UInt32]
+     var pos: Int = 0
++    var lookaheadDepth: Int = 0
  
- ## Ecosystem & Optional
-```
-
-**File**: `docs/site/src/content/docs/guides/a2ui-over-mcp.mdx` (modified, +48/-9)
-```diff
-@@ -16,7 +16,10 @@ Instead of repeating the component tree on every tool invocation, the server sen
-   configure `@a2ui/catalog-mcp` and invoke MCP tools from Lit, React, or Angular surfaces, see [Call
-   MCP Tools from A2UI](../mcp-catalog/). If your MCP server ships a sandboxed HTML widget (`ui://`,
-   `text/html;profile=mcp-app`) rather than A2UI JSON messages, see [Embed MCP Apps in A2UI
--  Surfaces](../mcp-apps-in-a2ui/).
-+  Surfaces](../mcp-apps-in-a2ui/). For the normative v1.0 wire specification, see the [MCP Extension
-+  Specification](../../specification/v1.0-mcp-extension-specification/) (note: the runnable examples
-+  below use `_meta.ui.resourceUri` for compatibility with current `@a2ui/catalog-mcp` releases,
-+  while the v1.0 specification standardizes the vendor-prefixed `_meta["org.a2ui/ui"]` key).
- </Aside>
+     init(_ cps: [UInt32]) {
+       self.cps = cps
+@@ -408,14 +415,24 @@ public enum RegexSubset {
+       guard let mod = peek(), mod == 0x3A || mod == 0x3D || mod == 0x21 else {
+         throw RegexSyntaxError("Unsupported group extension", offset: startOffset)
+       }
++      if mod == 0x3A {
++        _ = try next()
++        let body = try parseDisjunction()
++        guard eat(0x29) else {
++          throw RegexSyntaxError("Unclosed group '('", offset: startOffset)
++        }
++        return .group(capturing: false, child: body)
++      }
++      guard lookaheadDepth == 0 else {
++        throw RegexSyntaxError("Nested lookahead is not supported", offset: startOffset)
++      }
+       _ = try next()
++      lookaheadDepth += 1
++      defer { lookaheadDepth -= 1 }
+       let body = try parseDisjunction()
+       guard eat(0x29) else {
+         throw RegexSyntaxError("Unclosed group '('", offset: startOffset)
+       }
+-      if mod == 0x3A {
+-        return .group(capturing: false, child: body)
+-      }
+       return .lookahead(negated: mod == 0x21, child: body)
+     }
  
- <video
-@@ -704,11 +707,11 @@ ui_resource = types.EmbeddedResource(
-   </TabItem>
- </Tabs>
+@@ -698,69 +715,176 @@ public enum RegexSubset {
+     }
+   }
  
--| `audience` value | Behavior                                                                   |
--| ---------------- | -------------------------------------------------------------------------- |
--| _(omitted)_      | Visible to both the user's renderer and the LLM.                           |
--| `["user"]`       | Rendered for the user and excluded from the LLM context window.            |
--| `["assistant"]`  | Passed to the LLM for follow-up reasoning without rendering on the client. |
-+| `audience` value | Advisory host behavior                                                                                           |
-+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
-+| _(omitted)_      | Visible to both the user's renderer and the LLM.                                                                 |
-+| `["user"]`       | Rendered for the user; LLM-orchestrating hosts should exclude the raw JSON from the model context window (hint). |
-+| `["assistant"]`  | Intended for LLM follow-up reasoning; host-level A2UI bridges should skip rendering on the client.               |
- 
- ---
- 
-@@ -933,7 +936,7 @@ When clicked, the renderer resolves `/dates/start` and `/dates/end` against the
- }
- ```
- 
--Declare all five parameters in the server's `a2ui_action` tool schema so schema-validating MCP SDKs do not strip `surfaceId`, `sourceComponentId`, or `timestamp`:
-+Declare all five required parameters (plus optional `userMessage` and `metadata`) in the server's `a2ui_action` tool schema so schema-validating MCP SDKs do not strip fields, and mark `visibility: ['app']` so hosts keep it hidden from language models:
- 
- <Tabs syncKey="sdk-lang">
-   <TabItem label="TypeScript">
-@@ -952,6 +955,12 @@ server.registerTool(
-       sourceComponentId: z.string(),
-       timestamp: z.string(),
-       context: z.record(z.string(), z.unknown()),
-+      userMessage: z.string().optional(),
-+      metadata: z.record(z.string(), z.unknown()).optional(),
-+    },
-+    _meta: {
-+      'org.a2ui/ui': {visibility: ['app']},
-+      ui: {visibility: ['app']},
-     },
-   },
-   async ({name, surfaceId, context}) => {
-@@ -974,8 +983,38 @@ server.registerTool(
-   <TabItem label="Python">
- 
- ```python
--# In @app.list_tools(), declare name, surfaceId, sourceComponentId, timestamp,
--# and context in the "a2ui_action" inputSchema, then handle it in @app.call_tool():
-+# In @app.list_tools(), declare the tool with every action field and keep it
-+# hidden from language models:
-+types.Tool(
-+    name="a2ui_action",
-+    title="A2UI Action",
-+    description="Handles user actions emitted by A2UI surfaces.",
-+    inputSchema={
-+        "type": "object",
-+        "properties": {
-+            "name": {"type": "string"},
-+            "surfaceId": {"type": "string"},
-+            "sourceComponentId": {"type": "string"},
-+            "timestamp": {"type": "string"},
-+            "context": {"type": "object"},
-+            "userMessage": {"type": "string"},
-+            "metadata": {"type": "object"},
-+        },
-+        "required": [
-+            "name",
-+            "surfaceId",
-+            "sourceComponentId",
-+            "timestamp",
-+            "context",
-+        ],
-+    },
-+    _meta={
-+        "org.a2ui/ui": {"visibility": ["app"]},
-+        "ui": {"visibility": ["app"]},
-+    },
-+)
+-  private static func hasNestedQuantifier(_ node: RegexNode) -> Bool {
++  private static func lastSet(_ node: RegexNode) -> [CodePointRange] {
+     switch node {
+-    case .empty, .charSet, .anchor:
+-      return false
+-    case .group(_, let child), .lookahead(_, let child):
+-      return hasNestedQuantifier(child)
++    case .empty, .anchor, .lookahead:
++      return []
++    case .charSet(let ranges):
++      return ranges
++    case .group(_, let child):
++      return lastSet(child)
+     case .repeatNode(let child, _, let max, _):
+-      if let max, max <= 1 {
+-        return hasNestedQuantifier(child)
++      return max == 0 ? [] : lastSet(child)
++    case .alt(let branches):
++      return normalizeRanges(branches.flatMap(lastSet))
++    case .concat(let items):
++      return concatLastSet(items)
++    }
++  }
 +
-+# Then handle it in @app.call_tool():
- if name == "a2ui_action":
-     action_name = arguments["name"]
-     surface_id = arguments["surfaceId"]
-```
-
-**File**: `docs/site/src/content/docs/specification/v1.0-mcp-extension-specification.md` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+---
-+title: v1.0 MCP Extension
-+slug: specification/v1.0-mcp-extension-specification
-+description: A2UI v1.0 extension specification for the Model Context Protocol (MCP).
-+---
++  private static func concatLastSet(_ items: [RegexNode]) -> [CodePointRange] {
++    var ranges: [CodePointRange] = []
++    for item in items.reversed() {
++      ranges.append(contentsOf: lastSet(item))
++      if !isNullable(item) {
++        break
+       }
+-      // The repeat runs its child more than once, so every way the child can match is multiplied.
+-      if hasUnbounded(child) || boundedRunIsAmbiguous(unwrap(child)) {
++    }
++    return normalizeRanges(ranges)
++  }
 +
-+--8<-- "specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md"
++  private static func saturatingAdd(_ lhs: Int, _ rhs: Int, limit: Int) -> Int {
++    if lhs > limit || rhs > limit || lhs > limit - rhs {
++      return limit + 1
++    }
++    return lhs + rhs
++  }
++
++  private static func saturatingMultiply(_ lhs: Int, _ rhs: Int, limit: Int) -> Int {
++    if lhs == 0 || rhs == 0 {
++      return 0
++    }
++    if lhs > limit || rhs > limit || lhs > limit / rhs {
++      return limit + 1
++    }
++    return lhs * rhs
++  }
++
++  private static func saturatingPower(_ base: Int, _ exponent: Int, limit: Int) -> Int {
++    if base <= 1 || exponent <= 0 {
++      return 1
++    }
++    var result = 1
++    var factor = base
++    var power = exponent
++    while power > 0 {
++      if (power & 1) != 0 {
++        result = saturatingMultiply(result, factor, limit: limit)
++        if result > limit {
++          return result
++        }
++      }
++      power >>= 1
++      if power > 0 {
++        factor = saturatingMultiply(factor, factor, limit: limit)
++      }
++    }
++    return result
++  }
++
++  private static func hasNestedLookahead(_ node: RegexNode, insideLookahead: Bool) -> Bool {
++    switch node {
++    case .empty, .charSet, .anchor:
++      return false
++    case .group(_, let child), .repeatNode(let child, _, _, _):
++      return hasNestedLookahead(child, insideLookahead: insideLookahead)
++    case .lookahead(_, let child):
++      if insideLookahead {
+         return true
+       }
+-      return hasNestedQuantifier(child)
++      return hasNestedLookahead(child, insideLookahead: true)
+     case .concat(let items):
+-      return items.contains(where: hasNestedQuantifier)
++      return items.contains { hasNestedLookahead($0, insideLookahead: insideLookahead) }
+     case .alt(let branches):
+-      return bra
 ```
 
-**File**: `docs/site/src/lib/spec-schemas.mjs` (modified, +2/-0)
+**File**: `swift/core/Tests/BasicCatalogTests/RegexSubsetTests.swift` (modified, +176/-30)
 ```diff
-@@ -53,6 +53,8 @@ export const SPEC_DOC_ROUTES = {
-   'specification/v1_0/docs/a2ui_protocol.md': 'specification/v1.0-a2ui',
-   'specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md':
-     'specification/v1.0-a2ui-extension-specification',
-+  'specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md':
-+    'specification/v1.0-mcp-extension-specification',
-   'specification/v1_0/docs/evolution_guide.md': 'specification/v1.0-evolution-guide',
-   'catalogs/basic/v1/basic_catalog_implementation_guide.md':
-     'specification/v1.0-basic-catalog-implementation-guide',
-```
-
-**File**: `specification/v1_0/README.md` (modified, +1/-0)
-```diff
-@@ -19,3 +19,4 @@ These documents describe the pure, transport-agnostic A2UI protocol:
- For integrations using specific communication channels, A2UI defines transport-specific extensions:
+@@ -110,6 +110,10 @@ struct RegexSubsetTests {
+       "\\u{D800}",
+       "\\u{110000}",
+       "\\u{}",
++      "(?=a(?=b))",
++      "(?=a(?!b))",
++      "(?!a(?=b))",
++      "^.*(?=a.*(?=a.*(?=a.*b)))$",
+     ]
+     for pattern in invalidPatterns {
+       let res = RegexSubset.analyze(pattern)
+@@ -145,57 +149,72 @@ struct RegexSubsetTests {
+       "(a|b+)+",
+       "((?:a+))+",
+       "(\\d+){2,}",
+-    ]
+-    for pattern in evil {
+-      let res = RegexSubset.analyze(pattern)
+-      #expect(!res.ok, "Expected nested quantifier rejection: \(pattern)")
+-      #expect(res.reason == .nestedQuantifier)
+-    }
+-
+-    let safe = [
+-      "(?:ab+)?c",
+-      "(a+){0,1}",
+-      "(\\d{1,3}){1,4}",
+-      "(a{1,2})+",
+-    ]
+-    for pattern in safe {
+-      #expect(RegexSubset.analyze(pattern).ok, "Expected safe: \(pattern)")
+-    }
+-  }
+-
+-  @Test func rule2RejectsRepetitionOfAmbiguousNullableGroup() {
+-    // A repeat that runs its child more than once multiplies every way the child can match. The
+-    // ICU engine behind `NSRegularExpression` runs for seconds on each of these patterns with a
+-    // value only a few characters long, with or without an upper bound on the repeat.
+-    let evil = [
++      // Repeated nullable bodies that can consume characters (bounded and unbounded).
+       "(a?){1000}a{1000}",
+       "(a?){500}a{500}",
+       "(?:a?){1000}a{1000}",
+       "((a?)){1000}a{1000}",
+       "(a?b?){100}a{1000}",
+       "(a|b?){1000}a{1000}",
+       "(a|){1000}a{1000}",
++      "(a|){30}",
+       "(a{0,2}){2}",
+       "((?:a?){1}){2}",
+       "(a?){1000,}a{1000}",
++      "(a?){500,}a{500}",
+       "(a|b?){300,}a{300}",
++      "(a?){19,}b",
++      "(a?a?)+c",
+       "(a{0,2})+b",
++      "(a?)+",
++      "(a?)*",
+       "(a?)*a{1000}",
++      // Excessive or unbounded zero-width repeats (boundary at 16).
++      "(?:){17}",
++      "((?=a)){17}",
++      "(?:){65535}",
++      "(?:)+",
++      // Variable-length bodies that overlap across iterations (exponential backtracking).
++      "(a{1,2})+",
++      "^(a{1,2}){30}$",
++      "^(?:a?a)+$",
++      "^(?:aa?)+$",
++      "^(?:a?ba?)+$",
++      "^(?:a?ba?){30}$",
++      "^(?:a?a?b)+$",
++      "^(?:a{1,2}|b)+$",
++      "^(?:a{1,2}b?){30}$",
++      "((?:a{1,2}b){1,4})+",
++      "^(?:a{1,2}){11,12}a$",
+     ]
+     for pattern in evil {
+-      let result = RegexSubset.analyze(pattern)
+-      #expect(!result.ok, "Expected nested quantifier rejection: \(pattern)")
+-      #expect(result.reason == .nestedQuantifier, "Unexpected reason for \(pattern)")
++      let res = RegexSubset.analyze(pattern)
++      #expect(!res.ok, "Expected nested quantifier rejection: \(pattern)")
++      #expect(res.reason == .nestedQuantifier, "Unexpected reason for \(pattern)")
+     }
  
- - [A2A (Agent-to-Agent) extension](extensions/a2a/docs/a2ui_extension_specification.md): The specification mapping A2UI envelopes into A2A messages, including Agent Card metadata and two-way data model synchronization.
-+- [MCP (Model Context Protocol) extension](extensions/mcp/docs/a2ui_extension_specification.md): The specification mapping A2UI layout templates (`a2ui://`), per-call tool updates, capability negotiation, and renderer events over MCP.
-```
-
-**File**: `specification/v1_0/docs/a2ui_protocol.md` (modified, +3/-3)
-```diff
-@@ -90,7 +90,7 @@ To support A2UI, a transport layer must fulfill the following contract:
- 2.  **Message framing**: The transport must clearly delimit individual JSON envelope messages (e.g., using newlines in JSONL, WebSocket frames, or SSE events).
- 3.  **Metadata support**: The transport must provide a mechanism to associate metadata with messages. This is critical for:
-     - **Data model synchronization**: The `sendDataModel` feature requires the renderer to send the current data model state as metadata alongside user actions.
--    - **Capabilities exchange**: Renderer capabilities (supported catalogs, custom components) and Agent capabilities are exchanged via metadata or transport-specific handshakes (like Agent Cards in A2A or initialization in MCP).
-+    - **Capabilities exchange**: Renderer capabilities (supported catalogs, custom components) and Agent capabilities are exchanged via metadata or transport-specific mechanisms (like Agent Cards in A2A, or `server/discover`, per-request `_meta`, and session initialization in MCP).
- 4.  **Bidirectional capability (optional)**: While the rendering stream is unidirectional (Agent -> Renderer), interactive applications require a return channel for `action` messages (Renderer -> Agent).
+     let safe = [
++      "(?:ab+)?c",
++      "(a+){0,1}",
++      "(\\d{1,3}){1,4}",
++      "(?:\\d{2,4}){2}",
+       "(?:ab?){3}c",
+       "(?:ab?){0,2}",
++      "(?:ab?)+c",
++      "(?:a?b)+c",
+       "(a|b){2,4}",
+-      "(?:\\d{2,4}){2}",
+       "(a?){1}",
+       "(a?){0,1}",
+-      "(?:ab?)+c",
++      "((?=a?)){2}",
++      "(?:^^){2}",
++      "(|){2}",
++      "(a{0}){2}",
++      "(?:){16}",
++      "((?=a)){16}",
++      "[^\\s\\S]+",
++      "^(\\d{1,3}\\.){3}\\d{1,3}$",
++      "^([0-9a-fA-F]{4}:){7}[0-9a-fA-F]{4}$",
++      "^([a-z0-9]{1,63}\\.)+[a-z]{2,63}$",
+     ]
+     for pattern in safe {
+       #expect(RegexSubset.analyze(pattern).ok, "Expected safe: \(pattern)")
+@@ -227,19 +246,43 @@ struct RegexSubsetTests {
+       "(\\d|[0-5])+",
+       "(\\w|\\d)+",
+       "([a-m]|[g-z])*",
++      "^(a|a){1,1000}$",
++      "^(a|a){30}$",
++      "(a|aa){1000}b",
++      "(a|ab){13}",
++      "^(x(a|a))+$",
++      "^(a(b|b)){30}$",
++      "^(?:a(?:b|bc)){30}$",
++      "^(?:a|ab){11,12}a$",
++      "^(?:a|ab|c){8}$",
++      "(?:a|ab|ac|ad){6}a",
++      "(?:a{1,5}b|a{1,5}c){11}",
+     ]
+     for pattern in evil {
+       let res = RegexSubset.analyze(pattern)
+       #expect(!res.ok, "Expected overlapping alternation rejection: \(pattern)")
+-      #expect(res.reason == .overlappingAlternation)
++      #expect(res.reason == .overlappingAlternation, "Unexpected reason for \(pattern)")
+     }
  
- ### Transport bindings
-@@ -107,7 +107,7 @@ The **[A2A Extension](../extensions/a2a/docs/a2ui_extension_specification.md)**
- 
- #### MCP (Model Context Protocol) binding
- 
--**[MCP](https://modelcontextprotocol.io/docs/getting-started/intro)** is a standard protocol for exposing data and tools to LLMs. A2UI can be carried over MCP tool calls, tool outputs, or resource subscriptions, allowing agents to dynamically render rich user interfaces for renderer-side applications.
-+The **[MCP Extension](../extensions/mcp/docs/a2ui_extension_specification.md)** maps A2UI over the **[Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28)**. It standardizes `a2ui://` layout template resources, `_meta["org.a2ui/ui"]` (and legacy `_meta.ui`) tool-to-resource linkage, per-call `updateDataModel` tool results, capability negotiation, and bidirectional action, function, and error forwarding.
- 
- #### Other transports
- 
-@@ -1627,7 +1627,7 @@ An agent advertises its capabilities using the [`agent_capabilities.json`] schem
- 
- The `a2uiRendererCapabilities` object in transport metadata follows the [`renderer_capabilities.json`] schema to describe the renderer's capabilities.
- 
--Capabilities carried per message are scoped to that message's turn, and omitting them withdraws A2UI for that turn; capabilities carried at session setup are scoped to the session. Each transport binding states which applies (see [Capability scoping](../extensions/a2a/docs/a2ui_extension_specification.md#capability-scoping) for the A2A rule).
-+Capabilities carried per message are scoped to that message's turn, and omitting them withdraws A2UI for that turn except where the transport binding defines a fixed-template fallback; capabilities carried at session setup are scoped to the session. Each transport binding states which applies (see [A2A capability scoping](../extensions/a2a/docs/a2ui_extension_specification.md#capability-scoping) and [MCP capability resolution and fallback](../extensions/mcp/docs/a2ui_extension_specification.md#server-capability-resolution-order-and-fallback)).
- 
- **Properties:**
- 
++    let usStates =
++      "^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|"
++      + "MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|"
++      + "VT|VA|WA|WV|WI|WY)$"
++    let daysOfMonth =
++      "^(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|17|18|19|20|21|22|"
++      + "23|24|25|26|27|28|29|30|31)$"
+     let safe = [
+       "(a|b)*c",
+       "(cat|dog)+",
+       "(a|ab)",
+       "(a|ab)?",
+       "(\\d|[a-f])+",
++      "^(?:foo|bar|baz){1,5}$",
++      "^(?:ab|ac){1,2}$",
++      "^(?:a|ab){11,12}$",
++      "^(?:a|ab){11,12}c$",
++      usStates,
++      daysOfMonth,
+     ]
+     for pattern in safe {
+       #expect(RegexSubset.analyze(pattern).ok, "Expected safe: \(pattern)")
+@@ -257,24 +300,127 @@ struct RegexSubsetTests {
+       "\\s*.*",
+       "(\\d+)(\\d+)",
+       "\\d+\\b\\d+",
++      // Gro
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4685** (closed): docs(site): document cross-SDK Agent SDK extensibility (@gspencergoog)
-- **PR #4661** (2026-12-08): release(python): a2ui-core 0.9.0, a2ui-agent-sdk 0.14.0, a2ui-agent-experimental 0.1.0 (@gspencergoog)
-- **PR #4652** (2026-12-08): fix(ci): improve api_surface for stacked PRs, TS worktrees, and Python (@jacobsimionato)
-- **PR #4650** (closed): feat(eval): add one-shot status, failure taxonomy, mutated catalog, and follow-up CUJs (@gspencergoog)
-- **PR #4648** (2026-12-08): feat(eval): add tiered CI, judge calibration CLI, and retire legacy v1 (@gspencergoog)
-- **PR #4647** (2026-12-08): feat(eval): add protocol_v1_0, cuj_v1_0, and mutated-catalog datasets (@gspencergoog)
+- **PR #4903** (2026-12-18): docs: decision diagram composed step (@vpm238)
+- **PR #4902** (2026-12-18): docs: move the decision models docs to gemini-decision-2 (@vpm238)
+- **PR #4901** (2026-12-18): fix(swift/core): align RegexSubset safety checks with hardened v1.0 spec (@gspencergoog)
+- **PR #4893** (closed): docs(ecosystem): add xds (@xds/a2ui-react) to catalogs and component libraries (@kjmin-dev)
+- **PR #4890** (closed): docs(agent): document surrounding prose in agent-and-renderer READMEs (@gspencergoog)
+- **PR #4886** (2026-12-18): fix(python/core): keep ComponentId pattern inside $defs.ComponentId (@gspencergoog)
 
 ---
 
@@ -3019,38 +3948,31 @@ clarifies
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. eval): add expect_no_ui solvers, dev-split lock, and trace import
+## X. spec,conformance): add URL security policy contract, basic catalog marks, and co
 
 **RULE**:
-When implementing operations in `eval/a2ui_eval/dataset.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/a2ui-generate-pydantic-models/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aae84c77`: eval): add expect_no_ui solvers, dev-split lock, and trace import. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `38458be6`: spec,conformance): add URL security policy contract, basic catalog marks, and conformance suite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `eval/a2ui_eval/dataset.py`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/a2ui-generate-pydantic-models/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-def interpolate_version(path: str, version: str | None) -> str:
-_interpolate_version = interpolate_version
-
-
-            "path": interpolate_version(raw["path"], version),
-                interpolate_version(e, version) for e in raw.get("examples") or []
+     - Field constraints (`minItems`, `minimum`, ...) are emitted as `Field` arguments, so they are validated and published; `format`, `default`, and `x-a2ui-url-context` are published through `json_schema_extra`. Below the property level (a leaf `$defs` entry, `items`, `additionalProperties`, a union member, or the single member of a one-item `allOf`), `format` and `x-a2ui-url-context` are published through an `Annotated[..., SchemaKeywords(...)]` type instead. A keyword on the single member of a one-item `allOf` is written on the property itself rather than inside `allOf[0]`; the same URL context applies either way. An `allOf` member that only adds keywords becomes a `SpecAllOf` annotation.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-def _interpolate_version(path: str, version: str | None) -> str:
-            "path": _interpolate_version(raw["path"], version),
-                _interpolate_version(e, version) for e in raw.get("examples") or []
+     - Field constraints (`minItems`, `minimum`, ...) are emitted as `Field` arguments, so they are validated and published; `format` and `default` are published through `json_schema_extra`. An `allOf` member that only adds keywords becomes a `SpecAllOf` annotation.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aae84c77` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `38458be6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

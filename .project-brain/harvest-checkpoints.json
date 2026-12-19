@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T14:36:42.132Z",
+  "last_updated": "2026-12-19T14:53:29.571Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1370,14 +1370,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
-      "content_hash": "fd8292bccf7331e29c8fea0181d7ca6600b20c0703fb3433addbb7b4b63ea8a2",
-      "verified_at": "2026-12-13T23:58:34.669Z",
+      "content_hash": "8816e13e6367434933ef0bad98df956683b824e137fe70d2886a97f88055335a",
+      "verified_at": "2026-12-19T14:53:13.681Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T23:58:34.669Z"
+      "last_updated": "2026-12-19T14:53:13.681Z"
     },
     "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw": {
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "e7a9a98b2299be4d6c9999123698c51198e23ec9e088621c5c1d05c02937c31b",
-      "verified_at": "2026-12-18T06:43:40.341Z",
+      "content_hash": "c2412abb90e4ae05607184fd66274ce9bd0407ea5f5de438a1cfae7d85d4eb44",
+      "verified_at": "2026-12-19T14:53:29.570Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T06:43:40.341Z"
+      "last_updated": "2026-12-19T14:53:29.570Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -18111,14 +18111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-a2ui-project-a2ui",
-      "content_hash": "096c03a2f31fcbd20d94d4e43632aba2ec339a0b4d2a4813b9dff5b7db892fd6",
-      "verified_at": "2026-12-16T04:16:11.071Z",
+      "content_hash": "2334c1b39507484037bde27e9ee76637ca06fdc590e37cec064a4c8df7191278",
+      "verified_at": "2026-12-19T14:53:23.036Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T04:16:11.071Z"
+      "last_updated": "2026-12-19T14:53:23.036Z"
     },
     "milind-soni/OpenMausBot": {
       "repository": "milind-soni/OpenMausBot",

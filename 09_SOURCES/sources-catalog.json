@@ -1045,8 +1045,8 @@
     "sourceUrl": "https://huggingface.co/FermionResearch/Phonon-2",
     "sourceVersion": "hf-fermionresearch-phonon-2",
     "license": "Open-Source",
-    "contentHash": "fd8292bccf7331e29c8fea0181d7ca6600b20c0703fb3433addbb7b4b63ea8a2",
-    "lastHarvestedAt": "2026-12-13T23:58:34.660Z",
+    "contentHash": "8816e13e6367434933ef0bad98df956683b824e137fe70d2886a97f88055335a",
+    "lastHarvestedAt": "2026-12-19T14:53:13.658Z",
     "learningId": "learn-huggingface-fermionresearch-phonon-2"
   },
   "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "66b089cb",
+    "sourceVersion": "365e5303",
     "license": "Apache-2.0",
-    "contentHash": "e7a9a98b2299be4d6c9999123698c51198e23ec9e088621c5c1d05c02937c31b",
-    "lastHarvestedAt": "2026-12-18T06:43:40.333Z",
+    "contentHash": "c2412abb90e4ae05607184fd66274ce9bd0407ea5f5de438a1cfae7d85d4eb44",
+    "lastHarvestedAt": "2026-12-19T14:53:29.558Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -12033,10 +12033,10 @@
     "repository": "a2ui-project/a2ui",
     "platform": "github",
     "sourceUrl": "https://github.com/a2ui-project/a2ui",
-    "sourceVersion": "9b695fb3",
+    "sourceVersion": "1ff5fdaf",
     "license": "Apache-2.0",
-    "contentHash": "096c03a2f31fcbd20d94d4e43632aba2ec339a0b4d2a4813b9dff5b7db892fd6",
-    "lastHarvestedAt": "2026-12-16T04:16:11.061Z",
+    "contentHash": "2334c1b39507484037bde27e9ee76637ca06fdc590e37cec064a4c8df7191278",
+    "lastHarvestedAt": "2026-12-19T14:53:23.023Z",
     "learningId": "learn-github-a2ui-project-a2ui"
   },
   "milind-soni-openmausbot": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T14:36:51.475Z",
-  "total_records": 4464,
+  "last_updated": "2026-12-19T14:53:42.222Z",
+  "total_records": 4466,
   "domains": {
     "A": {
       "total": 51,
@@ -1802,7 +1802,7 @@
       ]
     },
     "G": {
-      "total": 677,
+      "total": 679,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2480,7 +2480,9 @@
         "domain_intelligence-architecture-intelligence-atanunq-viu-core-invariants",
         "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-cloudflare-clef-2-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-cloudflare-clef-2-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-cloudflare-clef-2-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-t8y2-dbx-core-invariants",
+        "domain_intelligence-architecture-intelligence-t8y2-dbx-learnings-core-invariants"
       ]
     },
     "H": {
@@ -10762,8 +10764,8 @@
       "title": "Architecture Intelligence: a2ui-project/a2ui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-a2ui-project-a2ui-architecture-intelligence-a2ui-project-a2ui-core-invariants.md",
       "repository": "a2ui-project/a2ui",
-      "content_hash": "1f4b4edfc7c129aa631003373a158b1063325e707654592a8769e293b9a14fcc",
-      "created_at": "2026-12-09T05:40:36.245Z"
+      "content_hash": "f084726548fc2975c6df040dbb72b40ace58bd6495ab617797383e96c5a9413f",
+      "created_at": "2026-12-19T14:53:24.070Z"
     },
     "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-core-invariants",
@@ -10831,8 +10833,8 @@
       "title": "Architecture Intelligence: a2ui-project-a2ui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-a2ui-project-a2ui-learnings-architecture-intelligence-a2ui-project-a2ui-learning.md",
       "repository": "a2ui-project-a2ui-learnings",
-      "content_hash": "e47d8e0a7dda1bf19cba9605eda80f2825500d1c7afdf9b2126baf54935e96de",
-      "created_at": "2026-12-09T05:41:25.579Z"
+      "content_hash": "719bbdf8f928f932a3dc50616750d369fdbaba37c5a0c23955af796046482919",
+      "created_at": "2026-12-19T14:53:38.736Z"
     },
     "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria": {
       "record_id": "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria",
@@ -16241,8 +16243,8 @@
       "title": "Research & Knowledge Intelligence: FermionResearch/Phonon-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-research-knowledge-intelligence-fermionresearch-phon.md",
       "repository": "FermionResearch/Phonon-2",
-      "content_hash": "67c2ddf94ad00df6a896c89c9841fcf64f7eb5f456bcae4c482c80b4c32567b3",
-      "created_at": "2026-12-13T23:58:34.974Z"
+      "content_hash": "7dcafc1ccddf56d1e6e82265cc587a79bcf2c3a3a3838624485b8d6f7d761f1a",
+      "created_at": "2026-12-19T14:53:14.149Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv",
@@ -16310,8 +16312,8 @@
       "title": "Research & Knowledge Intelligence: hf-fermionresearch-phonon-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-learnings-research-knowledge-intelligence-hf-fermion.md",
       "repository": "hf-fermionresearch-phonon-2-learnings",
-      "content_hash": "481e7c918d7b8eeea9b5e29e1fadaff1a578f3ddec84734cdecec835e646bc05",
-      "created_at": "2026-12-13T23:58:47.920Z"
+      "content_hash": "87fc4eb80715c13d174c25ea1e8632d59d53919f18c3a8f84ce576ad191c742d",
+      "created_at": "2026-12-19T14:53:34.828Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning",
@@ -80168,6 +80170,24 @@
       "repository": "mvanhorn-last30days-skill-learnings",
       "content_hash": "4dbb87b9d0fb70d612cdb9cc48c83e8dcaa4dfb821999012895fcce357d9fdae",
       "created_at": "2026-12-19T14:18:23.136Z"
+    },
+    "domain_intelligence-architecture-intelligence-t8y2-dbx-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-t8y2-dbx-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: t8y2/dbx Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-t8y2-dbx-architecture-intelligence-t8y2-dbx-core-invariants.md",
+      "repository": "t8y2/dbx",
+      "content_hash": "7b588675bacdd9bba4cc94375b86ea6e1543fa7f74adfa923f1c3ec0922a67b1",
+      "created_at": "2026-12-19T14:53:30.537Z"
+    },
+    "domain_intelligence-architecture-intelligence-t8y2-dbx-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-t8y2-dbx-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: t8y2-dbx-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-t8y2-dbx-learnings-architecture-intelligence-t8y2-dbx-learnings-core-invariants.md",
+      "repository": "t8y2-dbx-learnings",
+      "content_hash": "c5cb7a28b8b2499bca3fa4666d52f9ff942f126607f3e81c07ed961b8b7c7570",
+      "created_at": "2026-12-19T14:53:42.222Z"
     }
   }
 }

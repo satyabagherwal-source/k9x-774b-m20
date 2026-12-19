@@ -20391,3 +20391,6 @@ Every entry in this ledger must capture:
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `e4885b46` | Multi-dimensional audit evidence | 2026-12-19T14:36:33.362Z |
 | `learn-github-jarvis322-macos-sysdata` | `https://github.com/Jarvis322/macos-sysdata` | `d8e76fad` | Multi-dimensional audit evidence | 2026-12-19T14:36:38.492Z |
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `c6986a83` | Multi-dimensional audit evidence | 2026-12-19T14:36:42.121Z |
+| `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-19T14:53:13.658Z |
+| `learn-github-a2ui-project-a2ui` | `https://github.com/a2ui-project/a2ui` | `1ff5fdaf` | Multi-dimensional audit evidence | 2026-12-19T14:53:23.023Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `365e5303` | Multi-dimensional audit evidence | 2026-12-19T14:53:29.558Z |

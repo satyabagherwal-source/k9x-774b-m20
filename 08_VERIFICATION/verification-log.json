@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-8TTP",
-    "timestamp": "2026-12-17T18:57:33.181Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "967dd2556e2f4df1a6e74ae9c844fe2f134b97fb04e669cf0baef77ad642fbe6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-8X6V",
-    "timestamp": "2026-12-17T18:57:37.543Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "51a50cd4d8c0d4ffd74476c5c844af8f6e64d86605d5347e3e78589d27ad9590",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-TORK",
-    "timestamp": "2026-12-17T19:13:46.400Z",
-    "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
-    "contentHash": "a94869d6a7ae172a034ff78006bf2ed21658f5ba89f9ba0ab6a36c143061db58",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-TQG8",
     "timestamp": "2026-12-17T19:13:48.584Z",
     "repository": "yyjeqhc/webcodex",
@@ -7490,6 +7445,51 @@
     "repository": "aws/aws-cdk",
     "learningId": "learn-github-aws-aws-cdk",
     "contentHash": "5b369bf05a4c62dfbe28824f1c9f0b0b1280eac07b52e8b9666b8b2606010aa7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-EBSJ",
+    "timestamp": "2026-12-19T14:53:13.651Z",
+    "repository": "FermionResearch/Phonon-2",
+    "learningId": "learn-huggingface-fermionresearch-phonon-2",
+    "contentHash": "8816e13e6367434933ef0bad98df956683b824e137fe70d2886a97f88055335a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-EJ0O",
+    "timestamp": "2026-12-19T14:53:23.016Z",
+    "repository": "a2ui-project/a2ui",
+    "learningId": "learn-github-a2ui-project-a2ui",
+    "contentHash": "2334c1b39507484037bde27e9ee76637ca06fdc590e37cec064a4c8df7191278",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-EO27",
+    "timestamp": "2026-12-19T14:53:29.551Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "c2412abb90e4ae05607184fd66274ce9bd0407ea5f5de438a1cfae7d85d4eb44",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

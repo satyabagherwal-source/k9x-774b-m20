@@ -20358,3 +20358,6 @@
 | `CYCLE-20261219-SVYL` | `2026-12-19T14:36:33.357Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14994` | Yes (`1e4b6df6...`) |
 | `CYCLE-20261219-SZX3` | `2026-12-19T14:36:38.487Z` | `Jarvis322/macos-sysdata` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14995` | Yes (`fc9ddbee...`) |
 | `CYCLE-20261219-T2PW` | `2026-12-19T14:36:42.116Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14996` | Yes (`5b369bf0...`) |
+| `CYCLE-20261219-EBSJ` | `2026-12-19T14:53:13.651Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`8816e13e...`) |
+| `CYCLE-20261219-EJ0O` | `2026-12-19T14:53:23.016Z` | `a2ui-project/a2ui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14997` | Yes (`2334c1b3...`) |
+| `CYCLE-20261219-EO27` | `2026-12-19T14:53:29.551Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14998` | Yes (`c2412abb...`) |

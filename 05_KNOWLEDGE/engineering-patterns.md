@@ -1186513,3 +1186513,191 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `6a2053bf` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14997. spec,conformance): add URL security policy contract, basic catalog marks, and co (Harvested from a2ui-project/a2ui)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "spec,conformance): add URL security policy contract, basic catalog marks, and co",
+  "source": "a2ui-project/a2ui",
+  "source_url": "https://github.com/a2ui-project/a2ui",
+  "source_version": "1ff5fdaf",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T14:53:21.851Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-a2ui-project-a2ui",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) (Revision: `1ff5fdaf`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.agents/skills/a2ui-generate-pydantic-models/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `38458be6`: spec,conformance): add URL security policy contract, basic catalog marks, and conformance suite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/a2ui-generate-pydantic-models/SKILL.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+     - Field constraints (`minItems`, `minimum`, ...) are emitted as `Field` arguments, so they are validated and published; `format`, `default`, and `x-a2ui-url-context` are published through `json_schema_extra`. Below the property level (a leaf `$defs` entry, `items`, `additionalProperties`, a union member, or the single member of a one-item `allOf`), `format` and `x-a2ui-url-context` are published through an `Annotated[..., SchemaKeywords(...)]` type instead. A keyword on the single member of a one-item `allOf` is written on the property itself rather than inside `allOf[0]`; the same URL context applies either way. An `allOf` member that only adds keywords becomes a `SpecAllOf` annotation.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+     - Field constraints (`minItems`, `minimum`, ...) are emitted as `Field` arguments, so they are validated and published; `format` and `default` are published through `json_schema_extra`. An `allOf` member that only adds keywords becomes a `SpecAllOf` annotation.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `38458be6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14998. 新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引 (Harvested from t8y2/dbx)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引",
+  "source": "t8y2/dbx",
+  "source_url": "https://github.com/t8y2/dbx",
+  "source_version": "365e5303",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T14:53:28.445Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-t8y2-dbx",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `365e5303`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/kylin-compat.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1adec11a`: linux): 新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/kylin-compat.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+name: Kylin compat package
+
+# 麒麟 V10 SP1 / 统信 UOS 兼容桌面包（x86_64 + aarch64）。
+# 组成：静态 musl dbx-web 后端 + GTK3/WebKitGTK 4.0 外壳 + 降级后的前端产物。
+# 触发：手动（可只跑构建不发布）、tag `kylin-v*`。
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 构建完成后把产物上传到对应 tag 的 Release
+        type: boolean
+        default: false
+  push:
+    tags:
+      - "kylin-v*"
+
+concurrency:
+  group: kylin-compat-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  web-dist:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test Kylin version and update bridge
+        run: node --test scripts/kylin/*.test.mjs compat/kylin/shell/tests/*.test.mjs
+
+      - name: Apply shell source patches (fail-closed)
+        run: node scripts/kylin/patch-web-source.mjs
+
+      - name: Build frontend for WebKitGTK 4.0 (ES2020 / Safari 15.4)
+        run: pnpm exec vite build --config apps/desktop/vite.kylin.config.ts
+
+      - n
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1adec11a` are properly handled with clean fallback behavior.

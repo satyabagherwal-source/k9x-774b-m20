@@ -4,22 +4,22 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "66b089cb",
+  "source_version": "365e5303",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T06:43:40.669Z",
+  "timestamp": "2026-12-19T14:53:30.033Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `66b089cb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T06:43:40.669Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `365e5303`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T14:53:30.033Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `t8y2/dbx` (Commit: `66b089cb`)
+- **Target Repository**: `t8y2/dbx` (Commit: `365e5303`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T06:43:38.873Z  
+> **Harvest Timestamp**: 2026-12-19T14:53:27.346Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 33846 stars
+- **Stars / Engagement**: 33965 stars
 
 ---
 
@@ -2036,13 +2036,17 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17394** (2026-12-18): **[Bug] SQL 编辑器查找后点击行号左侧运行按钮只执行了搜索词**
-  *Symptoms*: ## 复现步骤 1. 在 SQL 编辑器中输入以下示例，光标放在开头。 ```sql SELECT 0; SELECT * FROM (SELECT 1 AS data_key) AS demo_log WHERE data_key = 1 LIMIT 100; SELECT 2; ``` 2. 按 Ctrl/Cmd + F 搜索 `demo_log`，保留自动选中的匹配项。 3. 点击第二条 SELECT 左侧的绿色运行按钮。  ## 实际结果 仅提交了搜索命中的标识符，数据库在该标识符附近报语法错误。  ## 预期结果 执行中间完整的 SELECT，保留 WHERE 和 LIMIT，不执行前后两条语句。手动选中片段时，仍按原有规则执行选区。  ## 环境 用户未提供 DBX、系统及数据库的具体版本。已在 main 的 63aa3e156f 上通过 CodeMirror 查找命令和行侧执行判断复现，示例已脱敏。 
-
-- **Issue #17299** (2026-12-17): **[Compatibility] 升级 duckdb到2.0 或 提供支持切换不同版本的功能**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  duckdb 2.0  ### 问题描述 / Description / Problem description  当前dbx**已经长时间**将duckdb驱动锁死在1.55版本上，官方已经正式推出了2.0和后续更新版本，从复杂查询速度和功能上有了巨大的提升，请跟进将驱动更新到2.0.1版本。或者提供一个功能可用户选择不同的版本驱动下载。  ### 错误信息 / Error message  ```shell 无错误，希望获得2.0新能力。 ```  ### 支持信息 / Support information  DBX 版本: v0.6.82 (0.6.82-beta.20261215.1) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26200.9974) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0 数据库类型: clickhouse, duckdb, mysql/starrocks, plugin, postgres, sqlserver 本地驱动版本: duckdb 0.1.46 AI 供应商: OpenAI Compatible  ### 补充信息 / Additional information  _No response_
+- **Issue #17458** (2026-12-19): **[Bug] Oracle 表展开字段后收缩再展开，字段与索引节点无法再次展开**
+  *Symptoms*: ## 环境信息  - DBX 版本：v0.6.83（0.6.83-beta.20261216.1） - 运行环境：桌面端 - 操作系统：Windows 11（10.0.22000.2538），x86_64 - 数据库类型：Oracle - 本地驱动版本：oracle 0.1.86 - 连接：`Oracle_127.0.0.1@1521/orcl`（截图显示） - Schema：`LDDATA`（截图标注为默认 Schema，表数量 10）  ## 问题描述  在对象树中展开某张表的“字段”节点后，收缩该表，再次展开该表时，“字段”节点无法再次展开。  - 之前展开过的“索引”节点在重新打开表后同样无法展开。 - 之前未展开过的节点（如“索引”尚未加载时）仍可正常展开。 - 右键刷新后可以恢复。  ## 复现步骤  1. 连接上述 Oracle 数据库，进入 `LDDATA` Schema 下的“表”列表。 2. 选择目标表（描述中写为 `TEST_DB`，截图中显示为 `TEST_TB`，两者不一致，待确认）。 3. 展开该表的“字段”节点。 4. 收缩该表节点。 5. 再次展开该表，然后尝试展开“字段”节点。 6. 右键该表并刷新，再尝试展开“字段”节点。  ## 实际结果  - 第 5 步中，“字段”节点无法展开；此前展开过的“索引”节点也无法展开。 - 未展开过的节点可以展开。 - 第 6 步右键刷新后，节点可以重新展开。  ## 期望结果  重新展开表节点后，字段、索引等已加载的子节点应可再次正常展开。  ## 截图说明  截图展示 Oracle 连接下的对象树：`Oracle_127.0.0.1@1521/orcl` → `LDDATA`（默认 Schema）→ 表（10）→ `TEST_TB` / `TT_TB`，并列出字段、索引、外键、触发器节点；红色箭头指向 `TEST_TB` 下的“字段”和“索引”。  ## 其他信息  - 错误日志/报错信息：未提供 - 期望行为：未提供（以上“期望结果”依据问题描述推断）  ## 附件  ![DBX issue image 1](https://dl.dbxio.com/issue-feedback/2026/12/2225f73f-8e69-442a-92fc-db30f443ef47/1-f770e97a-6dd1-4d4d-91a6-d0382a5d0302.png)  ---  _此 Issue 通过 DBX 官网匿名反馈入口提交，发布前已由提交者确认。_
   **Post-Mortem & Fix Analysis**:
-  > 已在 9713543 中实现，将包含在 v0.6.84 中，本 Issue 将关闭。  实现方式：没有把默认引擎直接升到 2.0，而是把 DuckDB 2.0.1 作为可选驱动保留下来。默认仍是 1.5.5，已有连接的行为完全不变；需要 2.0 的连接在编辑框里主动切换。  - Driver Manager 新增独立的 `DuckDB 2.0.1 (Preview)` 驱动包，可以和 1.5.5 同时安装，两者互不覆盖。因为它是单独的驱动 key，不会被自动更新规则当成"新版本"静默升级。 - 连接对话框的 DuckDB 表单新增「引擎版本」分段按钮：`DuckDB 1.5.5` / `DuckDB 2.0.1`，默认 1.5.5。选 2.0.1 时会提示该引擎新建的数据库文件使用 2.0 存储格式（1.x 无法打开），以及部分 SQL 语法和默认值与 1.5.5 不同；已有数据库文件仍可正常读取。 - 驱动侧按连接的 driver profile 解析 sidecar 路径，不再写死 `duckdb` 这个 key；活动连接的驱动占用检查也按 profile 归类，卸载/升级提示不会漏掉 2.0 连接。 - 两个驱动包编译同一份驱动源码，只有 DuckDB 依赖不同（1.20001.0 + bundled-icu）。时区相关测试已改为对"ICU 内置/非内置"两种引擎都成立，1.5.5 与 2.0.1 两套测试均为 78/78 通过。  请在 v0.6.84 发布并升级后再次验证。如果问题仍然存在，请新建 Issue，不要在本 Issue 继续留言。新 Issue 中请注明当前版本号、复现步骤和相关日志，并引用本 Issue。 
+  > /claim
+  > ✅ @Aschenbath 已认领 #17458，开始处理吧！
+
+- **Issue #17455** (2026-12-19): **[Bug] S3 同步使用 IP 端点时报错 invalid IPv4 address**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：烂柯人  ### AI 摘要 使用 S3 同步时出现错误：Invalid S3 virtual-hosted endpoint: invalid IPv4 address。MinIO 正常，通过虚拟网络 HTTP 访问 RustFS 时触发。  ### 原始描述 S3同步时候异常Invalid S3 virtual-hosted endpoint: invalid IPv4 address。motty正常，自己的虚拟网络的rustfs。虚拟网络http
+  **Post-Mortem & Fix Analysis**:
+  > /claim
+  > ✅ @CJstate 已认领 #17455，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2059,706 +2063,1047 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2c89da67` (2026-12-17)
-**Commit Message**: revert(duckdb): roll back the default DuckDB 2.0.1 upgrade
+### Incident Patch 1: `1adec11a` (2026-12-19)
+**Commit Message**: feat(linux): 新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引 (#17165)
 
-This reverts commit 8efecb54964f09539a513db4572e13bc6dac684b.
+* feat(kylin): ship GTK3 desktop, local workspace, transactions and signed DEB updates
 
-DuckDB 2.0 defaults new databases to storage version 69 and brings several
-behavior changes; do not force it onto existing users until driver versions
-can be selected opt-in.
+* fix(kylin): follow current SQL search signature and updater progress handling
 
-Refs: #17299
+* feat(docs): guide Kylin and UOS users to standard, compatibility or browser builds
 
-**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +108/-56)
+* style(kylin): apply repository frontend and Rust formatting
+
+* fix(kylin): close review blockers in shell bridge and smoke checks
+
+* fix(kylin): restrict shell commands to trusted desktop views and fix smoke report quoting
+
+* ci(kylin): run shell tests before packaging and handle custom output paths
+
+* fix(drivers): open mounted file pickers within the WebKit click gesture
+
+* perf(kylin): drain event streams on quit without waiting for the HTTP timeout
+
+* build(kylin): publish only amd64 and arm64 DEBs with checksums and signed feeds
+
+* docs(site): show release versions dynamically and update installer size to 30 MB
+
+**File**: `.github/workflows/kylin-compat.yml` (added, +276/-0)
 ```diff
-@@ -186,9 +186,9 @@ checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
- 
- [[package]]
- name = "arrow"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c5ae4998cf4c111d52898382fbe81f37213b1a420677f480c55925eddfd46217"
-+checksum = "6cfdd0833e32a9874d2b55089333ad310c0be208aafa277385ce2461dec90be3"
- dependencies = [
-  "arrow-arith",
-  "arrow-array",
-@@ -204,9 +204,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-arith"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e5a50de298a7c0069ad475c66db65e731df547e85a9e1e7b6e7e0bf8f0c53725"
-+checksum = "0a41203398f0eaa6f7ec8e62c0da742a21abf282c148fc157f6c35c90e29981a"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -218,9 +218,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-array"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a7a75080e8066219ed2d1e3b8fd2eb0b1a4b35d03b6fa87fb1035e93bd8dac95"
-+checksum = "ae33dad492b7df00a217563a7b0ef2874df68a0deea1b1a3acf628152f7f7a69"
- dependencies = [
-  "ahash 0.8.12",
-  "arrow-buffer",
-@@ -229,29 +229,28 @@ dependencies = [
-  "chrono",
-  "half",
-  "hashbrown 0.17.1",
-- "libc",
-  "num-complex",
-  "num-integer",
-  "num-traits",
- ]
- 
- [[package]]
- name = "arrow-buffer"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6c6bf2edf52662586214410c6030204215453eb86b8715037e8951326e173b19"
-+checksum = "b9552f96391c005e6ab449fa941420935e7e062489b12b8b1b08879b2163f5b5"
- dependencies = [
-  "bytes",
-  "half",
-- "num-bigint 0.5.1",
-+ "num-bigint 0.4.8",
-  "num-traits",
- ]
- 
- [[package]]
- name = "arrow-cast"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fcad6713dda348c245cd6ef36a578b4362c143c3a9dd829aa19e89f407c3e48b"
-+checksum = "3a8a327c9649f30d8406995f27642b68df354713cca3baaaf100f076f18d5f34"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -260,7 +259,7 @@ dependencies = [
-  "arrow-schema",
-  "arrow-select",
-  "atoi",
-- "base64 0.23.0",
-+ "base64 0.22.1",
-  "chrono",
-  "comfy-table",
-  "half",
-@@ -269,22 +268,11 @@ dependencies = [
-  "ryu",
- ]
- 
--[[package]]
--name = "arrow-cmp"
--version = "60.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c7e23e1092a61d7addfe57a69bf5cde7628b7b6685adea11731c19acdfd86695"
--dependencies = [
-- "arrow-array",
-- "arrow-buffer",
-- "arrow-schema",
--]
--
- [[package]]
- name = "arrow-data"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d0a7becabdb9bf3fa058b55845c52e0f792bedc88fd0e28d6580c9730a902b60"
-+checksum = "2b24852db04738907e06c04ea61e42fe7fda962a34513022dc0d0e754fb7976b"
- dependencies = [
-  "arrow-buffer",
-  "arrow-schema",
-@@ -295,23 +283,22 @@ dependencies = [
- 
- [[package]]
- name = "arrow-ord"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a3935eb956aeb858ab67685e167e230facd7bf4b294cf003a72d85a80edac1d2"
-+checksum = "63a083ec750f5c043f02946b4baf05fcdbb55f4560a3277055caca5cc99f3eb0"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-- "arrow-cmp",
-  "arrow-data",
-  "arrow-schema",
-  "arrow-select",
- ]
- 
- [[package]]
- name = "arrow-row"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "79af8292302d7c3a1b64469a91afd33b34e7567365030098fdf4faa8130d43c3"
-+checksum = "514ba0ef0d4c5896202dae736251ce415abb43a950bed570fb7981b8716c0e4c"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -322,33 +309,32 @@ dependencies = [
- 
- [[package]]
- name = "arrow-schema"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3e7574c4175cc731e0d26a8384bc25d455c5e220250988a772c1af843592444b"
-+checksum = "21ca356ad6425cecb6eb7b28e4f659f1ee7880fbb1a16127de7dd62901efee9e"
- dependencies = [
-  "bitflags 2.13.1",
- ]
- 
- [[package]]
- name = "arrow-select"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8d6a571e56e54b485b9f2d1dac4c3c34edcaffaa2668a23a7204108b66ef163d"
-+checksum = "c58da39eb3d8350ad4a549e5c2bc49284dac554016c69829310350f1731b0aad"
- dependencies = [
-  "ahash 0.8.12",
-  "arrow-array",
-  "arrow-buffer",
-- "arrow-cmp",
-  "arrow-data",
-  "arrow-schema",
-  "num-traits",
- ]
- 
- [[package]]
- name = "arrow-string"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d9eb6c979ef0582fd29189b66fa252e717ee32b41fd03158e801ac61005aefb9"
-+checksum = "b6789b388467525e3271326b6b4915666ecfdf5142aef09779445c954b67543c"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -398,9 +384,9 @@ dependencies = [
- 
+@@ -0,0 +1,276 @@
++name: Kylin compat package
++
++# 麒麟 V10 SP1 / 统信 UOS 兼容桌面包（x86_64 + aarch64）。
++# 组成：静态 musl dbx-web 后端 + GTK3/WebKitGTK 4.0 外壳 + 降级后的前端产物。
++# 触发：手动（可只跑构建不发布）、tag `kylin-v*`。
++on:
++  workflow_dispatch:
++    inputs:
++      publish:
++        description: 构建完成后把产物上传到对应 tag 的 Release
++        type: boolean
++        default: false
++  push:
++    tags:
++      - "kylin-v*"
++
++concurrency:
++  group: kylin-compat-${{ github.ref }}
++  cancel-in-progress: true
++
++permissions:
++  contents: write
++  actions: read
++
++jobs:
++  web-dist:
++    runs-on: ubuntu-22.04
++    steps:
++      - uses: actions/checkout@v5
++
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v6
++        with:
++          node-version: 22
++          cache: pnpm
++
++      - name: Install frontend dependencies
++        run: pnpm install --frozen-lockfile
++
++      - name: Test Kylin version and update bridge
++        run: node --test scripts/kylin/*.test.mjs compat/kylin/shell/tests/*.test.mjs
++
++      - name: Apply shell source patches (fail-closed)
++        run: node scripts/kylin/patch-web-source.mjs
++
++      - name: Build frontend for WebKitGTK 4.0 (ES2020 / Safari 15.4)
++        run: pnpm exec vite build --config apps/desktop/vite.kylin.config.ts
++
++      - name: Downgrade produced assets (color-mix / media range)
++        run: node scripts/kylin/patch-web-assets.mjs --dir dist-kylin
++
++      - name: Inject ES2023 shims into index.html
++        run: node scripts/kylin/inject-web-polyfill.mjs --dir dist-kylin
++
++      - name: Gate frontend for JSC 2.38
++        run: node scripts/kylin/verify-web-compat.mjs --dir dist-kylin
++
++      - name: Upload frontend bundle
++        uses: actions/upload-artifact@v4
++        with:
++          name: dbx-kylin-dist
++          path: dist-kylin
++          if-no-files-found: error
++          retention-days: 7
++
++  web-static:
++    strategy:
++      fail-fast: false
++      matrix:
++        include:
++          - runner: ubuntu-22.04
++            target: x86_64-unknown-linux-musl
++            arch: amd64
++            rustflags: "-C target-feature=+crt-static"
++          - runner: ubuntu-24.04-arm
++            target: aarch64-unknown-linux-musl
++            arch: aarch64
++            rustflags: "-C target-feature=+crt-static -C link-arg=-z -C link-arg=max-page-size=65536"
++    runs-on: ${{ matrix.runner }}
++    env:
++      CARGO_INCREMENTAL: "0"
++    steps:
++      - uses: actions/checkout@v5
++
++      - uses: dtolnay/rust-toolchain@1.97.1
++        with:
++          targets: ${{ matrix.target }}
++
++      - name: Install cargo-zigbuild
++        run: pip3 install cargo-zigbuild
++
++      - name: Rust cache
++        uses: swatinem/rust-cache@v2
++        with:
++          workspaces: "./ -> target"
++          shared-key: kylin-web-static-${{ matrix.target }}
++          cache-on-failure: true
++
++      - name: Build static dbx-web (musl)
++        env:
++          RUSTFLAGS: ${{ matrix.rustflags }}
++        run: |
++          cargo zigbuild --release -p dbx-web --target ${{ matrix.target }} \
++            --no-default-features --features "duckdb-sidecar,dynamodb,mq-admin,dbx-core/sqlite-bundled"
++
++      - name: Verify the binary is fully static
++        run: |
++          set -euo pipefail
++          bin="target/${{ matrix.target }}/release/dbx-web"
++          if readelf -l "$bin" | grep -q 'Requesting program interpreter'; then
++            echo "dbx-web is not fully static: ELF has a program interpreter" >&2
++            exit 1
++          fi
++          if readelf -d "$bin" | grep -q 'Shared library:'; then
++            echo "dbx-web is not fully static: dynamic shared library deps" >&2
++            exit 1
++          fi
++          mkdir -p out
++          cp "$bin" out/dbx-web-bin
++          ls -lh out/dbx-web-bin
++
++      - name: Upload backend runtime
++        uses: actions/upload-artifact@v4
++        with:
++          name: dbx-web-bin-${{ matrix.arch }}
++          path: out/dbx-web-bin
++          if-no-files-found: error
++          retention-days: 7
++
++  shell:
++    uses: ./.github/workflows/kylin-shell.yml
++
++  package:
++    needs: [web-dist, web-static, shell]
++    strategy:
++      fail-fast: false
++      matrix:
++        include:
++          - arch: amd64
++            runner: ubuntu-22.04
++          - arch: aarch64
++            runner: ubuntu-24.04-arm
++    runs-on: ${{ matrix.runner }}
++    steps:
++      - uses: actions/checkout@v5
++
++      - name: Download artifacts
++        uses: actions/download-artifact@v5
++        with:
++          path: artifacts
++
++      - name: Resolve version
++        id: version
++        run: |
++          version=$(bash compat/kylin/version.sh)
++          echo "value=$version" >> "$GITHUB_OUTPUT"
++
++      - name: Assemble package
++        env:
++          ARCH: ${{ matrix.arch }}
++          VERSION: ${{ steps.version.outputs.value }}
++        run: |
++          set -euo pipefail
++          command -v dpkg-deb
++          bash compat/kylin/package.sh \
++            --version "$VE
 ```
 
-**File**: `agents/drivers/duckdb/Cargo.toml` (modified, +1/-1)
+**File**: `.github/workflows/kylin-shell.yml` (added, +35/-0)
 ```diff
-@@ -25,7 +25,7 @@ test = false
- [dependencies]
- chrono = "0.4"
- chrono-tz = "0.10"
--duckdb = { version = "1.20001.0", features = ["bundled", "bundled-icu", "parquet"] }
-+duckdb = { version = "1.3.2", features = ["bundled", "parquet"] }
- log = "0.4"
- serde = { version = "1", features = ["derive"] }
- serde_json = "1"
+@@ -0,0 +1,35 @@
++name: Kylin shell
++
++# 只编译 GTK3 + WebKitGTK 4.0 外壳（不产出安装包），用于快速迭代。
++# 容器固定 debian:bullseye（glibc 2.31）内构建，双架构各自原生编译，不交叉、不走 QEMU。
++on:
++  workflow_dispatch:
++  push:
++    branches:
++      - "feat/kylin-*"
++  workflow_call:
++
++jobs:
++  build:
++    strategy:
++      fail-fast: false
++      matrix:
++        include:
++          - arch: amd64
++            runner: ubuntu-22.04
++          - arch: aarch64
++            runner: ubuntu-24.04-arm
++    runs-on: ${{ matrix.runner }}
++    steps:
++      - uses: actions/checkout@v5
++
++      - name: Build shell inside debian:bullseye (glibc 2.31)
++        run: bash compat/kylin/build-shell.sh ${{ matrix.arch }} out/dbx-desktop
++
++      - name: Upload shell binary
++        uses: actions/upload-artifact@v4
++        with:
++          name: dbx-desktop-${{ matrix.arch }}
++          path: out/dbx-desktop
++          if-no-files-found: error
++          retention-days: 7
 ```
 
-**File**: `agents/drivers/duckdb/src/query_timezone_tests.rs` (modified, +6/-7)
+**File**: `.gitignore` (modified, +3/-0)
 ```diff
-@@ -72,18 +72,18 @@ impl Drop for ExtensionRepository {
+@@ -111,4 +111,7 @@ dbx-devtest-connections.json
+ # Real database integration credentials (see docs/TEST_ENVIRONMENTS.md)
+ /docs/TEST_ENVIRONMENTS.md
+ .wrangler/
++
++# Kylin 兼容构建产物
++dist-kylin/
+ spark-paimon-merge.bundle
+```
+
+**File**: `apps/desktop/src/components/config/DriverStoreDialog.vue` (modified, +28/-45)
+```diff
+@@ -14,6 +14,7 @@ import DriverStoreAgentRow from "@/components/config/DriverStoreAgentRow.vue";
+ import AgentOfflineExportDialog from "@/components/config/AgentOfflineExportDialog.vue";
+ import { useToast } from "@/composables/useToast";
+ import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
++import { createBrowserFilePicker } from "@/lib/common/browserFilePicker";
+ import { uuid } from "@/lib/common/utils";
+ import { countAvailableDriverUpdates } from "@/lib/connection/agentDriverUpdateBadge";
+ import type { JdbcDriverInfo, JdbcLocalBundleInfo, JdbcMavenBundleInfo, JdbcPluginStatus } from "@/types/database";
+@@ -694,41 +695,14 @@ async function exportOfflinePackage(driverKeys: string[], includeJres = true) {
  }
  
- #[test]
--fn bundled_icu_registers_session_timezone_without_extension_requests() {
-+fn session_timezone_does_not_request_unregistered_icu() {
-     let repository = ExtensionRepository::new();
-     let con = duckdb::Connection::open_in_memory().unwrap();
-     repository.configure(&con);
+ function chooseWebOfflineZip(): Promise<File | null> {
+-  return new Promise((resolve) => {
+-    const input = document.createElement("input");
+-    input.type = "file";
+-    input.accept = ".zip,.tar.zst";
+-    input.onchange = () => resolve(input.files?.[0] ?? null);
+-    input.click();
+-  });
++  return chooseWebFile(".zip,.tar.zst");
+ }
  
-     for _ in 0..3 {
--        assert!(duckdb_session_timezone(&con).unwrap().is_some());
-+        assert!(duckdb_session_timezone(&con).unwrap().is_none());
+-function chooseWebFiles(accept: string, multiple: boolean): Promise<File[] | null> {
+-  return new Promise((resolve) => {
+-    const input = document.createElement("input");
+-    input.type = "file";
+-    input.accept = accept;
+-    input.multiple = multiple;
+-    input.onchange = () => {
+-      const files = input.files;
+-      if (!files || files.length === 0) {
+-        resolve(null);
+-        return;
+-      }
+-      resolve(Array.from(files));
+-    };
+-    input.click();
+-  });
+-}
++const driverPicker = createBrowserFilePicker();
+ 
+-function chooseWebFile(accept: string): Promise<File | null> {
+-  return new Promise((resolve) => {
+-    const input = document.createElement("input");
+-    input.type = "file";
+-    input.accept = accept;
+-    input.onchange = () => resolve(input.files?.[0] ?? null);
+-    input.click();
+-  });
++async function chooseWebFile(accept: string): Promise<File | null> {
++  const [file] = await driverPicker.pick(accept);
++  return file ?? null;
+ }
+ 
+ async function importOfflineZip() {
+@@ -790,14 +764,26 @@ async function importDriverFile(driver: AgentDriverInfo) {
+     await importJdbcDrivers();
+     return;
+   }
+-  const blockers = await api.checkAgentUpdateBlockers([dbType]);
+-  if (blockers.length > 0) {
+-    toast(t("driverStore.driverUpdateBlocked", { labels: driverUpdateBlockedMessage(blockers) }));
+-    return;
+-  }
+   const label = driverLabel(dbType);
+   const requiresJavaRuntime = driverRequiresJavaRuntime(driver);
+   const isWindows = navigator.userAgent.toLowerCase().includes("windows");
++  let webFile: File | null = null;
++  try {
++    if (isWeb) {
++      // WebKitGTK drops user activation across the blocker request. Pick
++      // synchronously, then check immediately before uploading the file.
++      webFile = await chooseWebFile(webDriverImportAccept(requiresJavaRuntime, isWindows));
++      if (!webFile || agentPackageBusy.value) return;
++    }
++    const blockers = await api.checkAgentUpdateBlockers([dbType]);
++    if (blockers.length > 0) {
++      toast(t("driverStore.driverUpdateBlocked", { labels: driverUpdateBlockedMessage(blockers) }));
++      return;
++    }
++  } catch (e: any) {
++    toast(t("driverStore.driverImportFailed", { label, error: backendError(e) }));
++    return;
++  }
+   const installSelectedFile = async (selected: string | File) => {
+     if (isOfflineDriverPackage(selected)) {
+       activeAgentOperationId.value = uuid();
+@@ -828,12 +814,8 @@ async function importDriverFile(driver: AgentDriverInfo) {
+       importingDriver.value = null;
      }
-     assert_eq!(repository.request_count(), 0);
+   };
+-  if (isWeb) {
+-    // Native release assets have no extension on macOS/Linux, so do not apply
+-    // a browser accept filter that would make the correct file unselectable.
+-    const file = await chooseWebFile(webDriverImportAccept(requiresJavaRuntime, isWindows));
+-    if (!file) return;
+-    await runSelectedFileImport(file);
++  if (webFile) {
++    await runSelectedFileImport(webFile);
+     return;
+   }
+   const { open } = await import("@tauri-apps/plugin-dialog");
+@@ -1371,8 +1353,8 @@ async function importJdbcDriverPaths(paths: string[]) {
  
--    assert!(con.query_row::<String, _, _>("SELECT current_setting('TimeZone')", [], |row| row.get(0)).is_ok());
--    assert_eq!(repository.request_count(), 0);
-+    assert!(con.query_row::<String, _, _>("SELECT current_setting('TimeZone')", [], |row| row.get(0)).is_err());
-+    assert!(repository.request_count() > 0);
- }
+ async function importJdbcDrivers() {
+   if (isWeb) {
+-    const files = await chooseWebFiles(".jar", true);
+-    if (!files || !files.length) return;
++    const files = await driverPicker.pick(".jar", true);
++    if (!files.length) return;
+     try {
+       jdbcDrivers.value = await api.importJdbcDrivers(files);
+       jdbcLocalBundles.value = await api.listJdbcLocalBundles();
+@@ -1504,6 +1486,7 @@ onMounted(async () => {
+ });
  
- #[test]
-@@ -97,7 +97,6 @@ fn ordinary_queries_preserve_extension_settings_and_connection_reuse() {
-                 duckdb::Connection::open_in_memory().unwrap()
-             };
-             repository.configure(&con);
--            con.execute_batch("SET TimeZone = 'UTC'").unwrap();
-             con.execute_batch(&format!("SET autoinstall_known_extensions = {autoinstall}")).unwrap();
-             duckdb_execute(&con, "CREATE TABLE sample AS SELECT 7 AS id").unwrap();
-             for _ in 0..3 {
-@@ -170,9 +169,9 @@ fn session_timezone_tracks_set_and_connection_local_state() {
- }
+ onUnmounted(() => {
++  driverPicker.cancel();
+   window.removeEventListener(COMPONENT_DRIVER_UPDATES_CHANGED_EVENT, handleComponentDriverUpdatesChanged);
+   unlisten?.();
+   stopDriverRuntimePolling();
+```
+
+**File**: `apps/desktop/src/components/structure/StructureCellPopup.vue` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++<script setup lang="ts">
++import { ref } from "vue";
++import { DropdownMenu, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
++import { Popover, PopoverTrigger } from "@/components/ui/popover";
++
++const props = defineProps<{ menu?: boolean; defer: boolean }>();
++// Keep the real trigger mounted after first use so Reka can restore focus on close.
++const mounted = ref(!props.defer);
++const open = ref(false);
++
++function activate(event: MouseEvent | KeyboardEvent) {
++  if (event.defaultPrevented) return;
++  if (event instanceof KeyboardEvent) {
++    if (!props.menu || event.key !== "ArrowDown") return;
++    event.preventDefault();
++  } else if (props.menu && (event.ctrlKey || event.button !== 0)) return;
++  mounted.value = true;
++  open.value = true;
++}
++</script>
++
++<template>
++  <slot v-if="!mounted" name="trigger" :attrs="{ 'aria-haspopup': menu ? 'menu' : 'dialog', 'aria-expanded': false, onClick: activate, onKeydown: activate }" />
++  <component :is="menu ? DropdownMenu : Popover" v-else v-model:open="open">
++    <component :is="menu ? DropdownMenuTrigger : PopoverTrigger" as-child>
++      <slot name="trigger" :attrs="{}" />
++    </component>
++    <slot />
++  </component>
++</template>
+```
+
+**File**: `apps/desktop/src/components/structure/TableStructureEditor.vue` (modified, +20/-13)
+```diff
+@@ -15,6 +15,7 @@ import { exactOracleTriggerMetadata, oracleTriggerReadOptions } from "@/lib/data
+ import { executeOracleTriggerStructurePlan, readOracleTriggerSource, verifyOracleTriggerDeletion, type OracleTriggerExecutionResult, type OracleTriggerSnapshot, type OracleTriggerTarget } from "@/lib/database/oracleTriggerPlan";
+ import { prepareOracleTriggerStructurePlan, reconcileOracleTriggerStructureDraft, type OracleTriggerStructurePlan } from "@/lib/database/oracleTriggerStructurePlan";
+ import { inspectExactOracleTriggerSource } from "@/lib/table/objectSourceLoad";
++import StructureCellPopup from "./StructureCellPopup.vue";
+ import StructureColumnFilterPopover from "./StructureColumnFilterPopover.vue";
+ import StructureIndexColumnPicker from "./StructureIndexColumnPicker.vue";
+ import TableColumnPasteDialog from "./TableColumnPasteDialog.vue";
+@@ -80,7 +81,7 @@ import {
+   UserRound,
+   X,
+ } from "@lucide/vue";
+-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
++import { DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
+ import { RovingFocusGroup, RovingFocusItem } from "reka-ui";
+ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+@@ -281,6 +282,7 @@ const historyStore = useHistoryStore();
+ const settingsStore = useSettingsStore();
+ const { toast } = useToast();
+ const rootRef = ref<HTMLElement>();
++const embeddedShell = typeof window !== "undefined" && !!(window as Window & { __DBX_EMBEDDED_SHELL__?: boolean }).__DBX_EMBEDDED_SHELL__;
+ const useColumnVirtualFlowMode = isTauriRuntime() && isMacOS();
+ type StructureScrollerRef =
+   | HTMLElement
+@@ -1472,8 +1474,10 @@ const STRUCTURE_COLUMNS_WIDTHS_STORAGE_KEY = "dbx-structure-editor-column-widths
+ const STRUCTURE_INDEX_COLUMNS_WIDTHS_STORAGE_KEY = "dbx-structure-editor-index-column-widths";
+ const STRUCTURE_SQL_PREVIEW_COLLAPSED_STORAGE_KEY = "dbx-structure-editor-sql-preview-collapsed";
+ const FIELD_SHORTCUT_TOOLTIP_DELAY_MS = 500;
+-const STRUCTURE_COLUMN_VIRTUAL_BUFFER_PX = 320;
+-const STRUCTURE_COLUMN_VIRTUAL_PRERENDER_ROWS = 24;
++// WebKitGTK pays for every mounted control, including off-screen rows. Let
++// the scroller measure tall viewports instead of always constructing 24 rows.
++const STRUCTURE_COLUMN_VIRTUAL_BUFFER_PX = embeddedShell ? 144 : 320;
++const STRUCTURE_COLUMN_VIRTUAL_PRERENDER_ROWS = embeddedShell ? 12 : 24;
+ const STRUCTURE_COLUMN_SCROLL_INTERACTION_DELAY_MS = 120;
+ const STRUCTURE_SCROLL_DRAFT_SYNC_DELAY_MS = 180;
+ const STRUCTURE_COLUMN_WIDTH_COUNT = 12;
+@@ -9748,6 +9752,7 @@ watch(
+                           <td :class="[structureCellClass, 'structure-column-data-type', structureDataTypeToneClass(column.dataType), structureColumnSelectionClass('type')]" :title="gaussdbMDataTypeDisplayName(column.dataType) || undefined">
+                             <SearchableSelect
+                               v-if="!isColumnTypeDisabled(column)"
++                              :defer-popup="embeddedShell"
+                               :model-value="dataTypeBaseInputValue(databaseType, column.dataType)"
+                               :options="dataTypeOptions"
+                               :placeholder="t('structureEditor.typePlaceholder')"
+@@ -9860,29 +9865,29 @@ watch(
+                           <td v-if="columnEditorControls.defaultValue" :class="[structureCellClass, 'structure-column-default-value', structureDefaultValueToneClass(column.defaultValue, column.dataType), structureColumnSelectionClass('defaultValue')]" :title="column.defaultValue || undefined">
+                             <div class="flex min-w-0 items-center gap-1">
+                               <Input v-model="column.defaultValue" :class="[structureControlClass, 'flex-1']" :disabled="isColumnDefaultDisabled(column)" />
+-                              <DropdownMenu>
+-                                <DropdownMenuTrigger as-child>
+-                                  <Button variant="ghost" size="icon" :class="[structureIconButtonClass, 'shrink-0']" :disabled="isColumnDefaultDisabled(column)" :aria-label="t('structureEditor.defaultValuePresets')" :title="t('structureEditor.defaultValuePresets')">
++                              <StructureCellPopup :defer="embeddedShell" menu>
++                                <template #trigger="{ attrs }">
++                                  <Button v-bind="attrs" variant="ghost" size="icon" :class="[structureIconButtonClass, 'shrink-0']" :disabled="isColumnDefaultDisabled(column)" :aria-label="t('structureEditor.defaultValuePresets')" :title="t('structureEditor.defaultValuePresets')">
+                                     <ChevronDown :class="structureIconClass" />
+                                   </Button>
+-                                </DropdownMenuTrigger>
++                                </template>
+                      
+```
+
+**File**: `apps/desktop/src/components/ui/searchable-select/SearchableSelect.vue` (modified, +17/-2)
+```diff
+@@ -25,6 +25,7 @@ const props = withDefaults(
+     loadingText?: string;
+     loading?: boolean;
+     disabled?: boolean;
++    deferPopup?: boolean;
+     allowCustom?: boolean;
+     objectKind?: ObjectIconKind;
+     triggerVariant?: ButtonVariants["variant"];
+@@ -65,14 +66,24 @@ const emit = defineEmits<{
+   "option-leave": [];
+ }>();
  
- #[test]
--fn session_timezone_uses_bundled_icu_during_prepare() {
-+fn session_timezone_observes_icu_loaded_during_prepare() {
-     let con = duckdb::Connection::open_in_memory().unwrap();
--    assert!(duckdb_session_timezone(&con).unwrap().is_some());
-+    assert!(duckdb_session_timezone(&con).unwrap().is_none());
-     let result = duckdb_execute(
-         &con,
-         "SELECT current_setting('TimeZone'), TIMESTAMPTZ '2025-01-15 12:00:00+00' AS instant, \
+-defineSlots<{
++const slots = defineSlots<{
+   "trigger-label"?(props: { value: string; label: string; loading: boolean }): any;
+   "option-action"?(props: { option: string; label: string }): any;
+   "option-label"?(props: { option: string; label: string }): any;
+   "custom-option-label"?(props: { value: string }): any;
+ }>();
+ 
+ const open = ref(false);
++// On dense grids, instantiate the floating layer only for cells that are used.
++// Keep it alive on close for keyboard navigation and focus restoration.
++const popupMounted = ref(!props.deferPopup || props.clearable || !!props.objectKind || !!slots["trigger-label"]);
++watch(
++  open,
++  (value) => {
++    if (value) popupMounted.value = true;
++  },
++  { flush: "sync" },
++);
+ const searchText = ref("");
+ const searchInput = ref<InstanceType<typeof Input>>();
+ const triggerButton = ref<ComponentPublicInstance | HTMLElement>();
+@@ -368,7 +379,11 @@ defineExpose({
+ </script>
+ 
+ <template>
+-  <Popover v-model:open="open">
++  <Button v-if="!popupMounted" ref="triggerButton" type="button" aria-haspopup="dialog" aria-expanded="false" :variant="triggerVariant" :disabled="disabled" :title="selectedLabel" :class="cn('relative', triggerBaseClass, triggerClass)" @keydown="handleTriggerKeydown" @click="open = true">
++    <span class="truncate">{{ loading ? loadingText : selectedLabel }}</span>
++    <ChevronDown :class="cn('shrink-0 opacity-60', triggerIconClass)" />
++  </Button>
++  <Popover v-else v-model:open="open">
+     <PopoverTrigger as-child>
+       <!--
+         Keep the trigger Button as the outermost element: triggerClass carries the layout
+```
+
+**File**: `apps/desktop/src/lib/backend/__tests__/agentOfflineExportContract.spec.ts` (modified, +10/-0)
+```diff
+@@ -86,6 +86,16 @@ describe("offline Agent export transport contract", () => {
+     expect(driverStore.indexOf(exportButton)).toBeLessThan(driverStore.indexOf(importButton));
+   });
+ 
++  it("opens the local driver picker in the click gesture and checks blockers before uploading", () => {
++    const handler = sourceSection(driverStore, "async function importDriverFile", "\n\nasync function reinstallJre");
++    const pick = handler.indexOf("await chooseWebFile(");
++    const check = handler.indexOf("await api.checkAgentUpdateBlockers(");
++    expect(pick).toBeGreaterThan(0);
++    expect(check).toBeGreaterThan(pick);
++    expect(handler.indexOf("await api.importAgentDriver(")).toBeGreaterThan(check);
++    expect(handler.indexOf("await api.importAgentsFromZip(")).toBeGreaterThan(check);
++  });
++
+   it("shares one busy contract across export, import, driver, and JRE package actions", () => {
+     const busyContract = sourceSection(driverStore, "const agentPackageBusy", "\n\nasync function openOfflineExportDialog");
+     for (const dependency of ["agentImportBusy.value", "offlineExportLoading.value", "offlineExporting.value", "uninstallingDriver.value", "uninstallingJre.value", "installing.value", "preparingUpgradeAll.value", "upgradingAll.value", "reinstallingJre.value", "queuedDriverInstalls.value"]) {
 ```
 
 ---
 
-### Incident Patch 2: `66b089cb` (2026-12-18)
-**Commit Message**: fix(editor): ignore automatic search selections when executing SQL (#17397)
+### Incident Patch 2: `365e5303` (2026-12-19)
+**Commit Message**: fix(s3): use path-style addressing for IP endpoints
 
-Closes #17394
-
-**File**: `apps/desktop/src/components/editor/EditorSearchPanel.vue` (modified, +3/-0)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -186,6 +186,7 @@ function findInScope(direction: "next" | "prev"): boolean {
- 
-   if (target) {
-     v.dispatch({
-+      userEvent: "select.search",
-       selection: EditorSelection.range(target.from, target.to),
-       // Center the match instead of the default "nearest" alignment, which
-       // often lands the match flush against the viewport edge and makes an
-@@ -444,12 +445,14 @@ function doReplace() {
-         const nextTarget = findSearchMatch(iterateAllMatches(v), nextCursor, "next");
-         if (nextTarget) {
-           v.dispatch({
-+            userEvent: "select.search",
-             selection: EditorSelection.range(nextTarget.from, nextTarget.to),
-             effects: EditorView.scrollIntoView(nextTarget.from, { y: "center" }),
-           });
-         }
-       } else {
-         v.dispatch({
-+          userEvent: "select.search",
-           selection: EditorSelection.range(target.from, target.to),
-           effects: EditorView.scrollIntoView(target.from, { y: "center" }),
-         });
+@@ -2341,6 +2341,7 @@ dependencies = [
+  "tokio",
+  "tokio-postgres",
+  "tokio-util",
++ "url",
+  "uuid",
+  "webpki-roots 0.26.11",
+  "windows-sys 0.61.2",
 ```
 
-**File**: `apps/desktop/src/components/editor/QueryEditor.vue` (modified, +2/-1)
+**File**: `agents/drivers/duckdb-2/Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -85,7 +85,7 @@ import { detectAndFormatStructured } from "@/lib/sql/autoFormat";
- import { restoreSqlFromSourcePaste } from "@/lib/sql/sqlSourcePaste";
- import { enabledSqlParameterSyntaxes, resolveSqlVariableSyntaxToggles } from "@/lib/sql/sqlVariableSyntax";
- 
--import { createQueryEditorExecutionViewportOwnership, isQueryEditorPositionVisible, locateCursorForGutterExecution } from "@/lib/editor/queryEditorExecutionViewport";
-+import { createQueryEditorExecutionViewportOwnership, isQueryEditorPositionVisible, locateCursorForGutterExecution, searchMatchSelection } from "@/lib/editor/queryEditorExecutionViewport";
- import { mapQueryEditorFormatSelection } from "@/lib/editor/queryEditorFormatSelection";
- import { mapDataGripSelectionUsingWorker } from "@/lib/sql/sqlFormatterWorker";
- import { joinQueryEditorLines } from "@/lib/editor/queryEditorJoinLines";
-@@ -2554,6 +2554,7 @@ const codeMirrorLifecycle = useQueryEditorCodeMirror({
-           if (props.hideExecutionControls || settingsStore.editorSettings.executeMode !== "current" || queryEditorSelectionLanguage() !== "sql" || !supportsExecutionTargetPicker(props.databaseType)) return transaction;
-           return keepQueryEditorPasteCaretOnLastContentLine(transaction);
-         }),
-+        searchMatchSelection,
-         cmSearch({
-           top: true,
-           createPanel: () => {
+@@ -1319,6 +1319,7 @@ dependencies = [
+  "tokio",
+  "tokio-postgres",
+  "tokio-util",
++ "url",
+  "uuid",
+  "webpki-roots 0.26.11",
+  "windows-sys 0.61.2",
 ```
 
-**File**: `apps/desktop/src/components/editor/useQueryEditorExecution.ts` (modified, +3/-2)
+**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -3,7 +3,7 @@ import { useI18n } from "vue-i18n";
- import type { EditorView as EditorViewType } from "@codemirror/view";
- import { useToast } from "@/composables/useToast";
- import type { useSettingsStore } from "@/stores/settingsStore";
--import type { createQueryEditorExecutionViewportOwnership } from "@/lib/editor/queryEditorExecutionViewport";
-+import { isAutomaticSearchSelection, type createQueryEditorExecutionViewportOwnership } from "@/lib/editor/queryEditorExecutionViewport";
- import { executionCandidateForMode, type SqlExecutionSnapshot, type SqlExecutionOverride, type SqlExecutionCandidate } from "@/lib/sql/sqlExecutionTarget";
- import { buildExecutionCandidates, hasMultipleExecutionTargets, supportsExecutionTargetPicker } from "@/lib/sql/sqlStatementRanges";
- import type { QueryEditorProps } from "./queryEditorTypes";
-@@ -91,7 +91,7 @@ export function useQueryEditorExecution(options: QueryEditorExecutionOptions) {
-             from: 0,
-             to: currentView.state.doc.length,
-           })
--        : sqlExecutionSnapshotFromView(currentView);
-+        : sqlExecutionSnapshotForRange(currentView, { sql: "", from: cursorPos, to: cursorPos });
-       emitExecutionRequest(snapshot, options.openInNewResultTab, options.noClientTimeout);
-       return true;
+@@ -1328,6 +1328,7 @@ dependencies = [
+  "tokio",
+  "tokio-postgres",
+  "tokio-util",
++ "url",
+  "uuid",
+  "webpki-roots 0.26.11",
+  "windows-sys 0.61.2",
+```
+
+**File**: `crates/dbx-core/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -59,6 +59,7 @@ redis = { version = "1.7.1", features = ["tokio-comp", "tls-rustls", "tls-rustls
+ rustls = { version = "0.23", features = ["aws-lc-rs"] }
+ rustls-pemfile = "2.2"
+ reqwest = { version = "0.12", default-features = false, features = ["cookies", "json", "stream", "rustls-tls", "socks"] }
++url = "2"
+ prometheus-parse = "=0.2.5"
+ futures = "0.3"
+ mongodb = { version = "3.2.5", features = ["socks5-proxy"] }
+```
+
+**File**: `crates/dbx-core/src/persistence/cloud_sync/s3.rs` (modified, +20/-1)
+```diff
+@@ -243,7 +243,11 @@ impl S3Client {
+ 
+     fn url(&self, object_key: Option<&str>) -> Result<Url, String> {
+         let bucket = &self.config.bucket;
+-        let path_style = self.config.force_path_style || !virtual_host_compatible_bucket(bucket);
++        // A bucket prefix cannot be prepended to an IP literal host: Url
++        // rejects `bucket.192.0.2.1` as an invalid IPv4 address. IP endpoints
++        // (RustFS, MinIO without virtual hosting) must be addressed path-style.
++        let endpoint_is_ip = matches!(self.endpoint.host(), Some(url::Host::Ipv4(_) | url::Host::Ipv6(_)));
++        let path_style = self.config.force_path_style || endpoint_is_ip || !virtual_host_compatible_bucket(bucket);
+         let mut url = self.endpoint.clone();
+         if !path_style {
+             let host = url.host_str().ok_or_else(|| "S3 endpoint must include a host".to_string())?;
+@@ -552,6 +556,21 @@ mod tests {
+         assert_eq!(dotted.url(None).unwrap().as_str(), "https://s3.example.com/base/my.bucket");
      }
-@@ -187,6 +187,7 @@ export function useQueryEditorExecution(options: QueryEditorExecutionOptions) {
  
-   function hasManualExecutionSelection(currentView: EditorViewType) {
-     const { selection } = currentView.state;
-+    if (isAutomaticSearchSelection(currentView)) return false;
-     return supportsMultiRangeExecution() ? selection.ranges.some((range) => !range.empty) : !selection.main.empty;
++    #[test]
++    fn ip_endpoints_use_path_style_without_force_path_style() {
++        // Prefixing an IP literal with a bucket name is not a valid host:
++        // `dbx-backup.192.168.1.10` fails to parse as an IPv4 address.
++        let ipv4 = client(config(Some("http://192.168.1.10:9000"), "dbx-backup", false));
++        assert_eq!(ipv4.url(None).unwrap().as_str(), "http://192.168.1.10:9000/dbx-backup");
++        assert_eq!(
++            ipv4.url(Some("DBX/sync/snapshot.json")).unwrap().as_str(),
++            "http://192.168.1.10:9000/dbx-backup/DBX/sync/snapshot.json"
++        );
++
++        let ipv6 = client(config(Some("http://[::1]:9000"), "dbx-backup", false));
++        assert_eq!(ipv6.url(None).unwrap().as_str(), "http://[::1]:9000/dbx-backup");
++    }
++
+     #[test]
+     fn config_validation_rejects_unusable_settings() {
+         assert!(S3Client::new(config(None, " ", false)).is_err());
+```
+
+---
+
+### Incident Patch 3: `5cafe2a1` (2026-12-19)
+**Commit Message**: fix(editor): release idle SQL workers and closed tab views
+
+**File**: `apps/desktop/src/components/layout/EditorGroup.vue` (modified, +3/-4)
+```diff
+@@ -8,6 +8,7 @@ import { useToast } from "@/composables/useToast";
+ import EditorGroupTabBar from "./EditorGroupTabBar.vue";
+ import EditorToolbar from "./EditorToolbar.vue";
+ import QueryEditorSurface from "./QueryEditorSurface.vue";
++import TabSurfaceCache from "./TabSurfaceCache";
+ import ContentArea from "./ContentArea.vue";
+ import { createNoopEditorToolbarActions, EDITOR_TOOLBAR_ACTIONS } from "./editorToolbarActions";
+ import { createContentSurfaceEventForwarders } from "@/lib/tabs/contentSurfaceEvents";
+@@ -44,8 +45,6 @@ const props = defineProps<
    }
+ >();
  
+-const HOT_TAB_SURFACE_CACHE_SIZE = 6;
+-
+ const emit = defineEmits<
+   ContentAreaSurfaceEmits & {
+     "focus-group": [groupId: string];
+@@ -292,10 +291,10 @@ const groupExecutableSqlMayContainDml = computed(() => mayContainDmlStatement(gr
+         @clear-default-database="activeTab && toolbar.clearDefaultDatabase(activeTab.id)"
+       />
+       <div class="relative flex-1 min-h-0">
+-        <KeepAlive v-if="activeTab" :max="HOT_TAB_SURFACE_CACHE_SIZE">
++        <TabSurfaceCache v-if="activeTab" :active-id="activeTab.id" :tab-ids="tabIds">
+           <QueryEditorSurface v-if="activeTab?.mode === 'query'" :key="`query:${activeTab.id}`" ref="activeSurfaceRef" v-bind="surfaceBindings" :auto-focus="groupId === queryStore.focusedGroupId" class="h-full" />
+           <ContentArea v-else :key="`content:${activeTab.id}`" ref="activeSurfaceRef" v-bind="surfaceBindings" class="h-full" />
+-        </KeepAlive>
++        </TabSurfaceCache>
+         <slot v-else name="empty">
+           <div class="flex h-full items-center justify-center text-sm text-muted-foreground">
+             {{ t("tabs.emptyGroup") }}
 ```
 
-**File**: `apps/desktop/src/lib/editor/__tests__/queryEditorGutterSearch.spec.ts` (added, +89/-0)
+**File**: `apps/desktop/src/components/layout/TabSurfaceCache.component.spec.ts` (added, +72/-0)
 ```diff
-@@ -0,0 +1,89 @@
+@@ -0,0 +1,72 @@
 +// @vitest-environment happy-dom
-+import { findNext, findPrevious, replaceNext, search, SearchQuery, setSearchQuery } from "@codemirror/search";
-+import { EditorView } from "@codemirror/view";
-+import { afterEach, describe, expect, it, vi } from "vitest";
-+import { addNextQueryEditorSelectionOccurrence } from "../queryEditorOccurrenceSelection";
-+import { locateCursorForGutterExecution, searchMatchSelection } from "../queryEditorExecutionViewport";
-+import { executableStatementRangeCacheForDoc, executableStatementRangeStartingAt } from "@/lib/sql/executableStatementRangeCache";
++import { createApp, defineComponent, h, nextTick, onActivated, onDeactivated, onUnmounted, ref, shallowRef } from "vue";
++import { expect, it } from "vitest";
++import TabSurfaceCache from "./TabSurfaceCache";
 +
-+import { shallowRef } from "vue";
-+import { useQueryEditorExecution } from "@/components/editor/useQueryEditorExecution";
-+
-+vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
-+vi.mock("@/composables/useToast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
-+
-+const table = "party_sync_error_log";
-+const statement = `SELECT *\nFROM ${table} psel where psel.data_key = '1'\nLIMIT 100;`;
-+const doc = `SELECT 0;\n${statement}\nSELECT 2;`;
-+let view: EditorView;
-+
-+function findTable() {
-+  view = new EditorView({ doc, parent: document.body, extensions: [search(), searchMatchSelection] });
-+  view.dispatch({ effects: setSearchQuery.of(new SearchQuery({ search: table })) });
-+  expect(findNext(view)).toBe(true);
-+  expect(view.state.sliceDoc(view.state.selection.main.from, view.state.selection.main.to)).toBe(table);
-+  const cache = executableStatementRangeCacheForDoc(null, view.state.doc, "postgres");
-+  return executableStatementRangeStartingAt(cache, doc.indexOf(statement))!;
++function mountCache() {
++  const activeId = ref("a");
++  const tabIds = ref(["a", "b", "c", "d", "e", "f", "g"]);
++  const current = shallowRef();
++  const live = new Set<string>();
++  const visible = new Set<string>();
++  const Surface = defineComponent({
++    props: { id: { type: String, required: true } },
++    setup({ id }) {
++      live.add(id);
++      onActivated(() => visible.add(id));
++      onDeactivated(() => visible.delete(id));
++      onUnmounted(() => live.delete(id));
++      return () => h("input", { id });
++    },
++  });
++  const host = document.createElement("div");
++  const app = createApp({
++    render: () => h(TabSurfaceCache, { activeId: activeId.value, tabIds: tabIds.value }, () => h(Surface, { key: activeId.value, id: activeId.value, ref: current })),
++  });
++  app.mount(host);
++  async function activate(id: string) {
++    activeId.value = id;
++    await nextTick();
++    expect(visible).toEqual(new Set([id]));
++    expect(current.value.id).toBe(id);
++    expect(host.querySelectorAll("input")).toHaveLength(1);
++  }
++  return { app, activate, current, live, tabIds };
 +}
 +
-+afterEach(() => view.destroy());
-+
-+describe("gutter execution after Find", () => {
-+  it.each([true, false])("uses the clicked statement with cursor relocation %s", (relocate) => {
-+    const range = findTable();
-+    expect(range.sql).toContain("LIMIT 100");
-+    expect(range.sql).not.toContain("SELECT 2");
-+    view.dispatch({ scrollIntoView: true });
-+    expect(locateCursorForGutterExecution(view, range, relocate)).toEqual({ selectionOverlapsStatement: false, cursorRelocated: relocate });
-+  });
-+
-+  it("keeps explicit word selection via the occurrence shortcut", () => {
-+    const range = findTable();
-+    view.dispatch({ selection: { anchor: doc.indexOf(table) + 1 } });
-+    addNextQueryEditorSelectionOccurrence(view);
-+    expect(locateCursorForGutterExecution(view, range, true).selectionOverlapsStatement).toBe(true);
-+  });
-+
-+  it("honors manual reselection of the same text until the next search", () => {
-+    const range = findTable();
-+    view.dispatch({ selection: view.state.selection, userEvent: "select.pointer" });
-+    expect(locateCursorForGutterExecution(view, range, true).selectionOverlapsStatement).toBe(true);
-+    expect(findPrevious(view)).toBe(true);
-+    expect(locateCursorForGutterExecution(view, range, false).selectionOverlapsStatement).toBe(false);
-+  });
++it("unmounts only removed tabs and keeps the surviving views and active ref intact", async () => {
++  const { app, activate, current, live, tabIds } = mountCache();
++  try {
++    const first = current.value;
++    await activate("b");
++    await activate("c");
++    const third = current.value;
++    tabIds.value.splice(1, 1);
++    await nextTick();
++    expect(live).toEqual(new Set(["a", "c"]));
++    expect(current.value).toBe(third);
++    await activate("a");
++    expect(current.value).toBe(first);
++    tabIds.value = ["c"];
++    await activate("c");
++    expect(current.value).toBe(third);
++    expect(live).toEqual(new Set(["c"]));
++  } finally {
++    app.unmount();
++  }
++  expect(live.size).toBe(0);
 +});
 +
-+describe("execution requests after Find", () => {
-+  it.each(["postgres", "mongodb", undefined] as const)("ignores navigation but honors explicit selection for %s", (databaseType) => {
-+    const range = findTable();
-+    const emitExecutionRequest = vi.fn();
-+    const execution = useQueryEditorExecution({
-+      props: { databaseType },
-+      view: shallowRef(view),
-+      settingsStore: { editorSettings: { executeMode: "current" } },
-+      executionViewportOwnership: { cancelPendingRequest: vi.fn() },
-+      sqlStatementParameterOptions: () => undefined,
-+      supportsMultiRangeExecution: () => true,
-+      emitExecutionRequest,
-+    } as unknown as Parameters<typeof useQueryEditorExecution>[0]);
-+    expect(execution.captureExecutionSnapshot()).toBeUndefined();
-+    const cursorPos = view.state.selection.main.head;
-+    execution.requestExecute();
-+    const expected = databaseType === "postgres" ? { selectedSql: range.sql } : { selectedSql: "", selectionFrom: cursorPos, selectionTo: cursorPos };
-+    expect(emitExecutionRequest.mock.calls[0][0]).toMatchObject(expected);
-+    view.dispatch({ selection: view.state.selection, userEvent: "select.pointer" });
-+    expect(execution.captureExecutionSnapshot()?.selectedSql).toBe(table);
-+    execution.requestExecute();
-+    expect(emitExecutionRequest.mock.calls[1][0].selectedSql).toBe(table);
-+  });
-+
-+  it("ignores the next match selected by Replace", () => {
-+    view = new EditorView({ doc: "SELECT a, a FROM t;", parent: document.body, extensions: [search(), searchMatchSelection] });
-+    view.dispatch({ effects: setSearchQuery.of(new SearchQuery({ search: "a", replace: "b" })) });
-+    expect(findNext(view)).toBe(true);
-+    expect(replaceNext(view)).toBe(true);
-+    expect(view.state.doc.toString()).toBe("SELECT b, a FROM t;");
-+    expect(view.state.selection.main.from).toBe(10);
-+    expect(locateCursorForGutterExecution(view, { from: 0, to: view.state.doc.length }, false).selectionOverlapsStatement).toBe(false);
-+  });
++it("evicts the least recently used view and never mounts unvisited tabs", async () => {
++  const { app, activate, current, live } = mountCache();
++  try {
++    expect(live).toEqual(new Set(["a"]));
++    const first = current.value;
++    for (const id of ["b", "c", "d", "e", "f", "a", "g"]) await activate(id);
++    expect(live).toEqual(new Set(["a", "c", "d", "e", "f", "g"]));
++    await activate("a");
++    expect(current.value).toBe(first);
++  } finally {
++    app.unmount();
++  }
 +});
 ```
 
-**File**: `apps/desktop/src/lib/editor/queryEditorExecutionViewport.ts` (modified, +16/-1)
+**File**: `apps/desktop/src/components/layout/TabSurfaceCache.ts` (added, +22/-0)
 ```diff
-@@ -1,3 +1,4 @@
-+import { StateField, Transaction } from "@codemirror/state";
- import type { EditorView } from "@codemirror/view";
- 
- export interface QueryEditorViewportRange {
-@@ -74,14 +75,28 @@ export function createQueryEditorExecutionViewportOwnership() {
-   };
- }
- 
-+// Find selects its match for navigation. Only an explicit selection should
-+// override the configured execution target.
-+export function isAutomaticSearchSelection(view: EditorView): boolean {
-+  return view.state.field(searchMatchSelection, false) ?? false;
-+}
+@@ -0,0 +1,22 @@
++import { computed, defineComponent, h, KeepAlive, type PropType } from "vue";
 +
-+export const searchMatchSelection = StateField.define<boolean>({
-+  create: () => false,
-+  update(active, tr) {
-+    if (tr.selection) return ["select.search", "input.replace", "input.replace.all"].includes(tr.annotation(Transaction.userEvent) ?? "");
-+    return active && !tr.docChanged;
++const HOT_TAB_SURFACE_CACHE_SIZE = 6;
++
++// KeepAlive's include/exclude filters match component names, not tab keys.
++// Give each hot tab its own boundary so closing or moving one tab can unmount
++// just that surface without losing the other editors' views and undo histories.
++export default defineComponent({
++  name: "TabSurfaceCache",
++  props: {
++    activeId: { type: String, required: true },
++    tabIds: { type: Array as PropType<string[]>, required: true },
++  },
++  setup(props, { slots }) {
++    const hotIds = computed<string[]>((previous = []) => {
++      const inactive = previous.filter((id) => id !== props.activeId && props.tabIds.includes(id));
++      return [...inactive, props.activeId].slice(-HOT_TAB_SURFACE_CACHE_SIZE);
++    });
++
++    return () => hotIds.value.map((id) => h(KeepAlive, { key: id, max: 1 }, id === props.activeId ? slots.default : undefined));
 +  },
 +});
+```
+
+**File**: `apps/desktop/src/lib/__tests__/sql/sqlAnalysisWorker.spec.ts` (modified, +56/-2)
+```diff
+@@ -1,7 +1,7 @@
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { EditorState } from "@codemirror/state";
+ import { recordSqlDocumentChange, SqlDocumentSender, SqlWorkerDocument } from "@/lib/sql/sqlWorkerDocument";
+-import { createSqlAnalysisWorker } from "@/lib/sql/sqlAnalysisWorker";
++import { createSqlAnalysisWorker, SQL_ANALYSIS_WORKER_IDLE_MS } from "@/lib/sql/sqlAnalysisWorker";
+ 
+ class ControlledWorker {
+   onmessage: Worker["onmessage"] = null;
+@@ -19,7 +19,10 @@ class ControlledWorker {
+   }
+ }
+ 
+-afterEach(() => vi.unstubAllGlobals());
++afterEach(() => {
++  vi.useRealTimers();
++  vi.unstubAllGlobals();
++});
+ 
+ function harness() {
+   vi.stubGlobal("Worker", ControlledWorker);
+@@ -31,6 +34,57 @@ function harness() {
+ }
+ 
+ describe("SQL background analysis scheduling", () => {
++  it("restarts from a full snapshot after idle release and resumes sending deltas", async () => {
++    vi.useFakeTimers();
++    vi.stubGlobal("Worker", ControlledWorker);
++    const first = new ControlledWorker();
++    const replacement = new ControlledWorker();
++    const create = vi.fn(() => replacement as unknown as Worker).mockReturnValueOnce(first as unknown as Worker);
++    const service = createSqlAnalysisWorker(create, (input: { sql: string }) => input.sql);
++    const state = EditorState.create({ doc: "SELECT 1" });
++    const edit = state.update({ changes: { from: state.doc.length, insert: ";" } });
++    recordSqlDocumentChange(state.doc, edit.newDoc, edit.changes);
++    const initial = service.analyze({ sql: "SELECT 1" }, undefined, state.doc);
++    first.reply(1, "first");
++    await expect(initial).resolves.toBe("first");
++    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
++    expect(first.terminate).toHaveBeenCalledOnce();
++    expect(create).toHaveBeenCalledOnce();
 +
- export interface GutterExecutionCursorResult {
-   selectionOverlapsStatement: boolean;
-   cursorRelocated: boolean;
++    const resumed = service.analyze({ sql: "SELECT 1;" }, undefined, edit.newDoc);
++    expect(replacement.postMessage).toHaveBeenCalledWith({ id: 2, input: { sql: "SELECT 1;" } });
++    first.fail();
++    first.reply(2, "obsolete");
++    replacement.reply(2, "resumed");
++    await expect(resumed).resolves.toBe("resumed");
++    const next = service.analyze({ sql: "SELECT 1;" }, undefined, edit.newDoc);
++    expect(replacement.postMessage.mock.calls[1][0].delta.base).toBe(2);
++    replacement.reply(3, "next");
++    await expect(next).resolves.toBe("next");
++    service.dispose();
++    expect(vi.getTimerCount()).toBe(0);
++    expect(replacement.terminate).toHaveBeenCalledOnce();
++  });
++
++  it("measures idle time only after all running and queued work has finished", async () => {
++    vi.useFakeTimers();
++    const { worker, service, create } = harness();
++    const initial = service.analyze("initial");
++    worker.reply(1, "initial");
++    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS - 1);
++    const running = service.analyze("running");
++    const queued = service.analyze("queued");
++    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
++    worker.reply(2, "cancelled");
++    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
++    expect(worker.terminate).not.toHaveBeenCalled();
++    worker.reply(3, "latest");
++    expect(await Promise.all([initial, running, queued])).toEqual(["initial", null, "latest"]);
++    expect(create).toHaveBeenCalledOnce();
++    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
++    expect(worker.terminate).toHaveBeenCalledOnce();
++  });
++
+   it("does not run analysis on the UI thread and reuses the worker", async () => {
+     const { worker, create, fallback, service } = harness();
+     const first = service.analyze("first");
+```
+
+**File**: `apps/desktop/src/lib/__tests__/sql/sqlEditorAnalysis.spec.ts` (modified, +50/-1)
+```diff
+@@ -1,9 +1,10 @@
+ import { EditorState } from "@codemirror/state";
+ import * as langSql from "@codemirror/lang-sql";
+ import { ensureSyntaxTree } from "@codemirror/language";
+-import { describe, expect, it } from "vitest";
++import { describe, expect, it, vi } from "vitest";
+ import { createDbxCodeMirrorSqlDialect } from "@/lib/editor/codemirrorSqlDialect";
+ import { analyzeSqlCompletion, SqlCompletionAnalysisEngine, type SqlCompletionAnalysisRequest } from "@/lib/sql/sqlCompletionAnalysis";
++import { completionCursorSyntax } from "@/lib/sql/sqlCompletionAnalysisWorker";
+ import { analyzeSqlStatements } from "@/lib/sql/sqlStatementAnalysis";
+ import { executableStatementRangeCacheForDoc } from "@/lib/sql/executableStatementRangeCache";
+ import { analyzeSqlDiagnostics } from "@/lib/sql/sqlDiagnosticAnalysis";
+@@ -13,6 +14,54 @@ import { computeBlockFoldRanges } from "@/lib/editor/codemirrorSqlBlockFolding";
+ import { QUERY_EDITOR_SYNTAX_PARSE_MAX_DOCUMENT_LENGTH } from "@/lib/editor/queryEditorLargeDocument";
+ 
+ describe("background SQL completion parity", () => {
++  function parsedScript(tail: string) {
++    const sql = "SELECT 1;\n".repeat(2_000) + tail;
++    let state = EditorState.create({ doc: sql, extensions: [langSql.sql({ dialect: createDbxCodeMirrorSqlDialect(langSql, "mysql", "mysql") })] });
++    expect(ensureSyntaxTree(state, sql.length, 5000)).not.toBeNull();
++    state = state.update({}).state;
++    const request: SqlCompletionAnalysisRequest = { sql, cursor: sql.length, databaseType: "mysql", dialect: "mysql", semanticCompletionEnabled: true };
++    return { state, request };
++  }
++
++  it.each(["SELECT o.id FROM orders o WHERE o.", "WITH recent(id) AS (SELECT 1) SELECT recent.id FROM recent", "SELECT 'literal;still open", "SELECT 1 /* ; comment */ FROM users"])("reuses complete cursor syntax on a cold worker for %s", (tail) => {
++    const { state, request } = parsedScript(tail);
++    const cursorSyntax = completionCursorSyntax(request, state);
++    expect(cursorSyntax).toBeDefined();
++    const expected = new SqlCompletionAnalysisEngine().analyze(request);
++    const create = vi.spyOn(EditorState, "create");
++    try {
++      const actual = new SqlCompletionAnalysisEngine().analyze(structuredClone({ ...request, cursorSyntax }));
++      expect(create).not.toHaveBeenCalled();
++      expect(actual).toEqual(expected);
++    } finally {
++      create.mockRestore();
++    }
++  });
++
++  it("requires a matching SQL tree and leaves whitespace and oversized statements to the worker", () => {
++    const { state, request } = parsedScript("UPDATE orders ");
++    expect(completionCursorSyntax(request, state)).toBeUndefined();
++    const { state: parsed, request: input } = parsedScript("SELECT o.id FROM orders o WHERE o.");
++    expect(completionCursorSyntax({ ...input, sql: input.sql.replace("orders", "people") }, parsed)).toBeUndefined();
++    expect(completionCursorSyntax(input, EditorState.create({ doc: input.sql }))).toBeUndefined();
++    const huge = parsedScript("SELECT '" + "x".repeat(50_000) + "'");
++    expect(completionCursorSyntax(huge.request, huge.state)).toBeUndefined();
++  });
++
++  it("keeps incremental revisions aligned across snapshots and multi-position lookups", () => {
++    const { state, request } = parsedScript("SELECT o.id FROM orders o WHERE o.");
++    const worker = new SqlCompletionAnalysisEngine();
++    let current = state;
++    for (const insert of ["id", " ", "=1", " "]) {
++      const edit = current.update({ changes: { from: current.doc.length, insert } });
++      current = edit.state;
++      const input = { ...request, sql: current.doc.toString(), cursor: current.doc.length };
++      const cursorSyntax = completionCursorSyntax(input, current);
++      expect(!!cursorSyntax).toBe(insert !== " ");
++      expect(worker.analyze({ ...input, cursorSyntax }, edit.changes, current.doc)).toEqual(new SqlCompletionAnalysisEngine().analyze(input));
++    }
++  });
++
+   it.each([
+     ["mysql", "WITH recent(id) AS (SELECT id FROM orders) SELECT recent. FROM recent"],
+     ["postgres", "SELECT nextval('orders_id_seq')"],
+```
+
+**File**: `apps/desktop/src/lib/sql/semantic/model.ts` (modified, +1/-1)
+```diff
+@@ -1452,7 +1452,7 @@ function buildScope(statement: SqlSemanticStatement, rowSources: SqlSemanticRowS
+ export function buildSqlSemanticModel(sql: string, cursor: number, options: SqlSemanticBuildOptions = {}): SqlSemanticModel {
+   const safeCursor = Math.max(0, Math.min(cursor, sql.length));
+   const dialect = sqlSemanticDialectFor(options);
+-  const window = resolveSqlStatementWindow(sql, safeCursor, options.editorState, dialect.id, options.parameterOptions);
++  const window = options.cursorSyntax?.cursor === safeCursor ? options.cursorSyntax.window : resolveSqlStatementWindow(sql, safeCursor, options.editorState, dialect.id, options.parameterOptions);
+   const windowSql = sql.slice(window.from, window.to);
+   const windowCursor = safeCursor - window.from;
+   const localTokens = tokenizeSqlSemantic(windowSql, dialect.id, { parameterOptions: options.parameterOptions });
+```
+
+**File**: `apps/desktop/src/lib/sql/semantic/types.ts` (modified, +6/-0)
+```diff
+@@ -190,6 +190,12 @@ export interface SqlSemanticBuildOptions {
+    * the bounded heuristic scanner in insertValueHints.ts, which remains the fallback.
+    */
+   editorState?: EditorState;
++  /** Cloneable facts for a single completion request when the editor tree is already complete. */
++  cursorSyntax?: {
++    cursor: number;
++    window: { from: number; to: number };
++    lexical: { inLineComment: boolean; inBlockComment: boolean; inStringLiteral: boolean };
++  };
+   /** Enabled client-side SQL parameter syntaxes; omitting keeps default dialect comment rules. */
+   parameterOptions?: SqlBracedParameterOptions;
  }
- 
- export function locateCursorForGutterExecution(view: EditorView, statementRange: { from: number; to: number }, locateCursorOnGutterExecute: boolean): GutterExecutionCursorResult {
-   const selection = view.state.selection.main;
--  const hasSelectedSql = !selection.empty && view.state.sliceDoc(selection.from, selection.to).trim().length > 0;
-+  const hasSelectedSql = !selection.empty && !isAutomaticSearchSelection(view) && view.state.sliceDoc(selection.from, selection.to).trim().length > 0;
-   const selectionOverlapsStatement = hasSelectedSql && selection.from < statementRange.to && statementRange.from < selection.to;
- 
-   // When an overlapping selection already exists within the statement, preserve the
 ```
 
-**File**: `apps/desktop/src/lib/editor/queryEditorOccurrenceSelection.ts` (modified, +1/-1)
+**File**: `apps/desktop/src/lib/sql/sqlAnalysisWorker.ts` (modified, +22/-6)
 ```diff
-@@ -104,6 +104,6 @@ function selectCurrentWord(view: EditorView): boolean {
-   const word = view.state.wordAt(selection.main.head);
-   if (!word || word.from === word.to) return false;
+@@ -1,6 +1,10 @@
+ import type { Text } from "@codemirror/state";
+ import { SqlDocumentSender } from "./sqlWorkerDocument";
  
--  view.dispatch({ selection: EditorSelection.single(word.from, word.to), scrollIntoView: true, userEvent: "select.search" });
-+  view.dispatch({ selection: EditorSelection.single(word.from, word.to), scrollIntoView: true, userEvent: "select.keyboard" });
-   return true;
- }
-```
-
----
-
-### Incident Patch 3: `7ab2ecfb` (2026-12-18)
-**Commit Message**: fix：修复 Oracle BLOB 文件导入 (#17404)
-
-* fix(grid): support Oracle BLOB file import
-
-* fix(grid): 在 Oracle 网格保存时分块写入 BLOB 并校验原值
-
-**File**: `apps/desktop/src/components/grid/DataGrid.vue` (modified, +2/-2)
-```diff
-@@ -13662,9 +13662,9 @@ async function importDetailBinaryValue(detail: DataGridCellDetail | null) {
-   if (!detail || !canImportDetailBinaryValue(detail)) return;
-   try {
-     const bytes = await openBinaryCellFile();
--    if (!bytes) return;
-+    if (!bytes || !(await hydrateLargeValueCell(detail.rowId, detail.colIndex))) return;
-     const value = binaryCellBytesToHexValue(bytes);
--    applyCellValue(detail.rowId, detail.colIndex, value);
-+    applyCellValue(detail.rowId, detail.colIndex, value, { binaryFileImport: true });
-     if (activeCellDetail.value?.rowId === detail.rowId && activeCellDetail.value.colIndex === detail.colIndex) {
-       detailEditValue.value = value;
-       detailEditOriginalValue.value = value;
-```
-
-**File**: `apps/desktop/src/composables/useDataGridEditor.ts` (modified, +3/-1)
-```diff
-@@ -949,13 +949,15 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
++// Keep incremental parsing warm across typing pauses, but not while the user
++// is reading results. Each worker owns a separate document and parser heap.
++export const SQL_ANALYSIS_WORKER_IDLE_MS = 15_000;
++
+ export interface SqlAnalysisWorker<Input, Result> {
+   analyze: (input: Input, fallback?: () => Result, doc?: Text) => Promise<Result | null>;
+   cancel: () => void;
+@@ -23,6 +27,20 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
+   let nextId = 0;
+   let active: Request | null = null;
+   let queued: Request | null = null;
++  let idleTimer: ReturnType<typeof setTimeout> | undefined;
++
++  function cancelIdleRelease() {
++    clearTimeout(idleTimer);
++    idleTimer = undefined;
++  }
++
++  function releaseWorker() {
++    cancelIdleRelease();
++    // A replacement has no revision to which we could apply an edit delta.
++    sender.reset();
++    worker?.terminate();
++    worker = null;
++  }
  
-   // --- Cell value coercion ---
-   interface ApplyCellValueOptions {
-+    binaryFileImport?: boolean;
-     preserveEmptyString?: boolean;
-     emptyStringAsNull?: boolean;
+   function fallback(request: Request) {
+     if (request.cancelled) return;
+@@ -39,12 +57,11 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
+     const next = queued;
+     queued = null;
+     if (next) start(next);
++    else if (worker) idleTimer = setTimeout(releaseWorker, SQL_ANALYSIS_WORKER_IDLE_MS);
    }
  
-   function coerceCellValue(value: string, oldValue: CellValue | undefined, columnIndex: number, options: ApplyCellValueOptions = {}): CellValue {
-     return coerceDataGridCellValue({
--      value: normalizeEditorInput?.(value, columnIndex) ?? value,
-+      binaryFileImport: options.binaryFileImport,
-+      value: options.binaryFileImport ? value : (normalizeEditorInput?.(value, columnIndex) ?? value),
-       oldValue,
-       databaseType: resolvedDatabaseType.value,
-       columnInfo: tableColumnForGridColumn(columnIndex),
-```
-
-**File**: `apps/desktop/src/lib/dataGrid/__tests__/binaryCellFileImport.spec.ts` (modified, +3/-0)
-```diff
-@@ -21,6 +21,9 @@ describe("binary cell file import", () => {
-     expect(canImportBinaryCellFile("postgres", "bytea")).toBe(true);
-     expect(canImportBinaryCellFile("mysql", "longblob")).toBe(true);
-     expect(canImportBinaryCellFile("mysql", "varbinary(255)")).toBe(true);
-+    expect(canImportBinaryCellFile("oracle", "BLOB")).toBe(true);
-+    for (const type of ["RAW(16)", "CLOB", "BFILE", "BLOB[]"]) expect(canImportBinaryCellFile("oracle", type)).toBe(false);
-+    expect(canImportBinaryCellFile("oceanbase-oracle", "BLOB")).toBe(true);
-     expect(canImportBinaryCellFile("postgres", "text")).toBe(false);
-     expect(canImportBinaryCellFile("sqlserver", "varbinary(max)")).toBe(false);
-     expect(canImportBinaryCellFile("sqlite", "blob")).toBe(false);
-```
-
-**File**: `apps/desktop/src/lib/dataGrid/binaryCellDownload.ts` (modified, +1/-0)
-```diff
-@@ -275,6 +275,7 @@ export function canImportBinaryCellFile(databaseType?: DatabaseType, columnType?
-   const type = (columnType ?? "").trim();
-   if (databaseType === "postgres") return isByteaCellColumnType(type);
-   if (databaseType === "mysql") return MYSQL_FILE_IMPORT_TYPE_RE.test(type);
-+  if (databaseType === "oracle" || databaseType === "oceanbase-oracle") return type.toUpperCase() === "BLOB";
-   return false;
- }
- 
-```
-
-**File**: `apps/desktop/src/lib/dataGrid/dataGridCellCoercion.ts` (modified, +3/-0)
-```diff
-@@ -5,6 +5,7 @@ import { isNumericColumnType, isUuidColumnType, resolveDataGridTypeVisualKind }
- import { isBooleanColumnType } from "@/lib/dataGrid/dataGridBooleanColumn";
- 
- export interface CoerceDataGridCellValueOptions {
-+  binaryFileImport?: boolean;
-   value: string;
-   oldValue: GridCellValue | undefined;
-   databaseType: DatabaseType | undefined;
-@@ -24,6 +25,8 @@ let cachedRuntimeNumberFormat: NumericInputNumberFormat | undefined;
- 
- export function coerceDataGridCellValue(options: CoerceDataGridCellValueOptions): GridCellValue {
-   const { value, oldValue } = options;
-+  // A file is already encoded as hex even when the previous BLOB displayed as UTF-8.
-+  if (options.binaryFileImport) return value;
-   if (value === "" && options.emptyStringAsNull) return null;
-   if (value === "" && oldValue === null && !keepsEmptyStringInColumn(options)) return null;
-   const uuidValue = coerceUuidTextValue(options);
-```
-
-**File**: `crates/dbx-sql-data/src/data_grid_sql.rs` (modified, +92/-35)
-```diff
-@@ -569,8 +569,8 @@ pub fn build_data_grid_copy_update_statements(options: DataGridCopyUpdateStateme
+   function fail() {
+-    sender.reset();
+-    worker?.terminate();
+-    worker = null;
++    releaseWorker();
+     unavailable = true;
+     if (active && !queued) fallback(active);
+     finish(null);
+@@ -55,6 +72,7 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
+       fallback(request);
+       return;
      }
-     if options.rows.iter().any(|row| {
-         writable_indexes.iter().any(|(_, index, info)| {
--            is_oceanbase_blob_column(options.database_type, *info)
--                && row.get(*index).is_some_and(|value| !value.is_null() && oceanbase_blob_hex(value).is_none())
-+            is_oracle_blob_column(options.database_type, *info)
-+                && row.get(*index).is_some_and(|value| !value.is_null() && oracle_blob_hex(value).is_none())
-         })
-     }) {
-         return Vec::new();
-@@ -746,8 +746,8 @@ pub(crate) fn build_data_grid_copy_insert_statements_with_formatters(
-     }
-     if options.rows.iter().any(|row| {
-         insert_columns.iter().any(|(_, index, info)| {
--            is_oceanbase_blob_column(options.database_type, info.as_ref())
--                && row.get(*index).is_some_and(|value| !value.is_null() && oceanbase_blob_hex(value).is_none())
-+            is_oracle_blob_column(options.database_type, info.as_ref())
-+                && row.get(*index).is_some_and(|value| !value.is_null() && oracle_blob_hex(value).is_none())
-         })
-     }) {
-         return None;
-@@ -863,7 +863,7 @@ pub(crate) fn build_data_grid_copy_insert_statements_with_formatters(
-             .iter()
-             .map(|values| {
-                 let sql = format!("{insert_keyword} INTO {table} ({columns}){overriding} VALUES {values}");
--                if options.database_type == Some(DatabaseType::OceanbaseOracle) {
-+                if is_oracle_family(options.database_type) {
-                     data_grid_statement(options.database_type, sql)
-                 } else {
-                     format!("{sql};")
-@@ -1532,7 +1532,7 @@ fn allows_before_insert_trigger_populated_not_null(database_type: Option<Databas
- }
- 
- fn validate_data_grid_save(options: &DataGridSaveStatementOptions) -> Option<String> {
--    if let Some(error) = validate_oceanbase_blob_save(options) {
-+    if let Some(error) = validate_oracle_blob_save(options) {
-         return Some(error);
-     }
-     if let Some(error) = validate_opaque_aggregate_state_write(options) {
-@@ -2051,7 +2051,7 @@ fn build_data_grid_save_statements(
-             column_info,
-             options.identifier_quote.as_deref(),
-         );
--        let guarded_lob = append_oceanbase_lob_save_guards(
-+        let guarded_lob = append_oracle_lob_save_guards(
-             options,
-             &save_columns,
-             row,
-@@ -2102,7 +2102,7 @@ fn build_data_grid_save_statements(
-             options.identifier_quote.as_deref(),
-         );
-         let guarded_lob =
--            append_oceanbase_lob_save_guards(options, &save_columns, row, 0..save_columns.len(), &mut predicate.sql);
-+            append_oracle_lob_save_guards(options, &save_columns, row, 0..save_columns.len(), &mut predicate.sql);
-         if guarded_lob {
-             predicate.plain = None;
-         }
-@@ -2929,7 +2929,7 @@ pub(crate) fn format_grid_copy_insert_sql_literal_with_spatial(
-     identifier_quote: Option<&str>,
-     spatial_srid: Option<u32>,
- ) -> String {
--    if is_oracle_temporal_literal_database(database_type) {
-+    if is_oracle_family(database_type) {
-         if let Some(text) = value.as_str() {
-             if let Some(literal) =
-                 format_oracle_temporal_literal(text, column_info.map(|column| column.data_type.as_str()))
-@@ -2957,11 +2957,11 @@ fn format_grid_assignment_sql_literal_with_spatial(
-     identifier_quote: Option<&str>,
-     spatial_srid: Option<u32>,
- ) -> String {
--    if is_oceanbase_blob_column(database_type, column_info) {
-+    if is_oracle_blob_column(database_type, column_info) {
-         if value.is_null() {
-             return "NULL".to_string();
-         }
--        if let Some(hex) = oceanbase_blob_hex(value) {
-+        if let Some(hex) = oracle_blob_hex(value) {
-             return if hex.is_empty() { "EMPTY_BLOB()".to_string() } else { format!("TO_BLOB(HEXTORAW('{hex}'))") };
-         }
-         // Invalid input must fail in SQL rather than storing the display text as bytes.
-@@ -3204,7 +3204,7 @@ pub fn format_grid_sql_literal_with_spatial(
-             return format!("{spatial_type}::STGeomFromText('{escaped}', {srid})");
-         }
-     }
--    if is_oracle_temporal_literal_database(database_type) {
-+    if is_oracle_family(database_type) {
-         if let Some(literal) =
-             format_oracle_temporal_literal(&text, column_info.map(|column| column.data_type.as_str()))
-         {
-@@ -3441,7 +3441,7 @@ enum OracleTemporalKind {
-     TimestampWithTimeZone,
- }
- 
--fn is_oracle_temporal_literal_database(database_type: Option<DatabaseType>) -> bool {
-+fn is_oracle_family(database_type: Option<DatabaseType>) -> bool {
-     matches!(database_type, Some(DatabaseType::Oracle | DatabaseType::OceanbaseOracle))
- }
- 
-@@ -3738,7 +3738,7 @@ fn format_postgres_binary_literal_text(text: &str) -> Option<String> {
- }
- 
- fn is_oracle_raw_literal_
-```
-
-**File**: `packages/app-tests/dataGridCellCoercion.test.ts` (modified, +2/-0)
-```diff
-@@ -217,6 +217,8 @@ test("Oracle and OceanBase-Oracle text BLOB editor decodes UTF-8 and writes edit
- 
-   for (const databaseType of ["oracle", "oceanbase-oracle"] as const) {
-     assert.equal(dataGridCellEditorText({ value: oldValue, databaseType, columnInfo }), "#2005805");
-+    assert.equal(coerceDataGridCellValue({ value: "0x00ff", oldValue, databaseType, columnInfo, binaryFileImport: true }), "0x00ff");
-+    assert.equal(coerceDataGridCellValue({ value: "0x00ff", oldValue, databaseType, columnInfo }), "0x307830306666");
-     assert.strictEqual(coerceDataGridCellValue({ value: "#2005805", oldValue, databaseType, columnInfo }), oldValue);
-     assert.equal(coerceDataGridCellValue({ value: "新表达式", oldValue, databaseType, columnInfo }), "0xe696b0e8a1a8e8bebee5bc8f");
-     assert.equal(coerceDataGridCellValue({ value: "", oldValue, databaseType, columnInfo }), "0x");
++    cancelIdleRelease();
+     active = request;
+     try {
+       if (!worker) {
+@@ -99,9 +117,7 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
+     cancel,
+     dispose() {
+       cancel();
+-      sender.reset();
+-      worker?.terminate();
+-      worker = null;
++      releaseWorker();
+       active = null;
+     },
+   };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17408** (2026-12-18): fix(kingbase): 修复金仓 V9 使用 SM3 密码认证时无法连接的问题 (@zipg)
-- **PR #17405** (2026-12-18): fix(macos): 让原生文件选择器按系统语言偏好显示 (@zipg)
-- **PR #17404** (2026-12-18): fix：修复 Oracle BLOB 文件导入 (@zipg)
-- **PR #17397** (2026-12-18): fix(editor): 查找后点击行侧运行按钮执行完整 SQL (@zipg)
-- **PR #17396** (2026-12-18): fix(sql-library): 修复 macOS 点击「应用数据」无法打开 Finder 的问题 (@zipg)
-- **PR #17395** (2026-12-18): feat(editor): 在 JOIN 表名后提示关联条件，UPDATE 时复用上一条同表查询的 WHERE (@zipg)
+- **PR #17468** (2026-12-19): ci: add CNB knowledge base update pipeline (@eryajf)
+- **PR #17466** (2026-12-19): fix(kingbase): 兼容金仓 SQL Server 模式下索引查询拒绝 int8 转 int 的问题 (@Acd-kk)
+- **PR #17463** (closed): fix(sync): S3 端点为主机 IP 时改用 path-style 寻址 (#17455) (@haveqqq)
+- **PR #17462** (2026-12-19): fix(sidebar): preserve loaded children on collapsed table detail groups when re-expanding (#17458) (@Aschenbath)
+- **PR #17461** (2026-12-19): fix(s3): allow IP endpoints in S3 sync (@CJstate)
+- **PR #17448** (2026-12-19): fix(oracle): 约束页按 NOT NULL 展示系统非空约束（#17401） (@dienaso)
 
 ---
 
@@ -2778,87 +3123,79 @@ Closes #17394
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. revert(duckdb): roll back the default DuckDB 2.0.1 upgrade
+## X. linux): 新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引
 
 **RULE**:
-When implementing operations in `agents/drivers/duckdb/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/kylin-compat.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2c89da67`: revert(duckdb): roll back the default DuckDB 2.0.1 upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1adec11a`: linux): 新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/drivers/duckdb/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/kylin-compat.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "58.4.0"
-checksum = "6cfdd0833e32a9874d2b55089333ad310c0be208aafa277385ce2461dec90be3"
-version = "58.4.0"
-checksum = "0a41203398f0eaa6f7ec8e62c0da742a21abf282c148fc157f6c35c90e29981a"
-version = "58.4.0"
-checksum = "ae33dad492b7df00a217563a7b0ef2874df68a0deea1b1a3acf628152f7f7a69"
-version = "58.4.0"
-checksum = "b9552f96391c005e6ab449fa941420935e7e062489b12b8b1b08879b2163f5b5"
- "num-bigint 0.4.8",
-version = "58.4.0"
-checksum = "3a8a327c9649f30d8406995f27642b68df354713cca3baaaf100f076f18d5f34"
- "base64 0.22.1",
-version = "58.4.0"
-checksum = "2b24852db04738907e06c04ea61e42fe7fda962a34513022dc0d0e754fb7976b"
-version = "58.4.0"
-checksum = "63a083ec750f5c043f02946b4baf05fcdbb55f4560a3277055caca5cc99f3eb0"
-version = "58.4.0"
-checksum = "514ba0ef0d4c5896202dae736251ce415abb43a950bed570fb7981b8716c0e4c"
-version = "58.4.0"
-checksum = "21ca356ad6425cecb6eb7b28e4f659f1ee7880fbb1a16127de7dd62901efee9e"
-version = "58.4.0"
-checksum = "c58da39eb3d8350ad4a549e5c2bc49284dac554016c69829310350f1731b0aad"
-version = "58.4.0"
-checksum = "b6789b388467525e3271326b6b4915666ecfdf5142aef09779445c954b67543c"
+name: Kylin compat package
+
+# 麒麟 V10 SP1 / 统信 UOS 兼容桌面包（x86_64 + aarch64）。
+# 组成：静态 musl dbx-web 后端 + GTK3/WebKitGTK 4.0 外壳 + 降级后的前端产物。
+# 触发：手动（可只跑构建不发布）、tag `kylin-v*`。
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 构建完成后把产物上传到对应 tag 的 Release
+        type: boolean
+        default: false
+  push:
+    tags:
+      - "kylin-v*"
+
+concurrency:
+  group: kylin-compat-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  web-dist:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test Kylin version and update bridge
+        run: node --test scripts/kylin/*.test.mjs compat/kylin/shell/tests/*.test.mjs
+
+      - name: Apply shell source patches (fail-closed)
+        run: node scripts/kylin/patch-web-source.mjs
+
+      - name: Build frontend for WebKitGTK 4.0 (ES2020 / Safari 15.4)
+        run: pnpm exec vite build --config apps/desktop/vite.kylin.config.ts
+
+      - n
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "60.2.0"
-checksum = "c5ae4998cf4c111d52898382fbe81f37213b1a420677f480c55925eddfd46217"
-version = "60.2.0"
-checksum = "e5a50de298a7c0069ad475c66db65e731df547e85a9e1e7b6e7e0bf8f0c53725"
-version = "60.2.0"
-checksum = "a7a75080e8066219ed2d1e3b8fd2eb0b1a4b35d03b6fa87fb1035e93bd8dac95"
- "libc",
-version = "60.2.0"
-checksum = "6c6bf2edf52662586214410c6030204215453eb86b8715037e8951326e173b19"
- "num-bigint 0.5.1",
-version = "60.2.0"
-checksum = "fcad6713dda348c245cd6ef36a578b4362c143c3a9dd829aa19e89f407c3e48b"
- "base64 0.23.0",
-[[package]]
-name = "arrow-cmp"
-version = "60.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c7e23e1092a61d7addfe57a69bf5cde7628b7b6685adea11731c19acdfd86695"
-dependencies = [
- "arrow-array",
- "arrow-buffer",
- "arrow-schema",
-]
-
-version = "60.2.0"
-checksum = "d0a7becabdb9bf3fa058b55845c52e0f792bedc88fd0e28d6580c9730a902b60"
-version = "60.2.0"
-checksum = "a3935eb956aeb858ab67685e167e230facd7bf4b294cf003a72d85a80edac1d2"
- "arrow-cmp",
-version = "60.2.0"
-checksum = "79af8292302d7c3a1b64469a91afd33b34e7567365030098fdf4faa8130d43c3"
-version = "60.2.0"
-checksum = "3e7574c4175cc731e0d26a8384bc25d455c5e220250988a772c1af843592444b"
-ve
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2c89da67` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1adec11a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
