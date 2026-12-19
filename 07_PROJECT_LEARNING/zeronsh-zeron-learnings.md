@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source**: github ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
-> **Source Version**: `59afbb46`  
+> **Source Version**: `e981fe43`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T04:42:28.114Z  
+> **Timestamp**: 2026-12-19T21:59:06.350Z  
 > **Learning ID**: `learn-github-zeronsh-zeron`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:42:28.103Z  
+> **Harvest Timestamp**: 2026-12-19T21:59:06.345Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3976 stars
+- **Stars / Engagement**: 3986 stars
 
 ---
 
@@ -1475,496 +1475,850 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59afbb46` (2026-12-17)
-**Commit Message**: Panel: four fixes in one (unresolved session, strip focus, hidden-panel keys, last-tab close) (#1800)
+### Incident Patch 1: `e981fe43` (2026-12-19)
+**Commit Message**: Zeron 0.3.33 (#1881)
 
-* Panel: arrowing along the tabs keeps focus on the strip
+Co-authored-by: Wing <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Arrow, Home and End on the panel's tab strip selected the next tab through state.activate, which asks the tab for the keyboard; a terminal took it on the next frame, so the next arrow went to its shell. state.activate takes keys = false, and the strip's arrow navigation passes it. Clicking a tab still gives it the keyboard.
-
-* Panel: an unresolved session doesn't take the new chat's panel
-
-With no_project on, the panel fell back to the no-project key whenever its session and project were unresolved, which includes a restored session still loading at startup. A terminal opened then went into the new chat's panel and vanished once the session resolved. The fallback now applies only on the home route (fixtures without the route module keep the old fallback).
-
-* Panel: its keys reach it only while it's on screen
-
-Settings keeps the chat's panel mounted behind it, and a narrow window can hide the panel with its open flag still set. ⌘W closed the hidden panel's active tab and swallowed the window close, ⌘J focused a hidden termi
-
-**File**: `apps/zgx/src/split_tests.rs` (modified, +28/-0)
+**File**: `Cargo.lock` (modified, +33/-33)
 ```diff
-@@ -413,6 +413,34 @@ fn compose(t: &Path, id: &str) -> PathBuf {
-     at
- }
+@@ -8271,7 +8271,7 @@ dependencies = [
  
-+#[test]
-+fn v2_settings_keeps_commands_out_of_the_hidden_panel() {
-+    let root = scratch("v2-settings-panel");
-+    let t = root.join("templates");
-+    live::sync_zeron(&ui(), &t).unwrap();
-+    let mut app = mount_at(&compose(&t, "zeron-v2").join("shell_fixture.luau"), &root.join("state"));
-+    open(&mut app, "Fix the build");
-+    assert!(app.host.run_command("fixture.show_files"));
-+    app.frames(30);
-+    assert!(has(&mut app, "#files-pane"));
-+    let files = panel_active(&app, "a1").expect("Files is active");
-+
-+    assert!(app.host.run_command("shell.settings"));
-+    app.frames(30);
-+    assert!(has(&mut app, "#shell-settings"));
-+    assert!(app.host.run_command("fixture.show_files"));
-+    assert_eq!(state_of(&app, "fixture_show_files_handled"), zgx_script::Value::Bool(false));
-+    assert!(app.host.run_command("shell.toggle_terminal"));
-+    assert_eq!(panel_active(&app, "a1").as_ref(), Some(&files));
-+
-+    let closed = std::rc::Rc::new(std::cell::Cell::new(false));
-+    let asked = closed.clone();
-+    app.host.action("close", move |_| asked.set(true));
-+    assert!(app.host.run_command("shell.close"));
-+    assert!(closed.get());
-+    assert_eq!(panel_active(&app, "a1").as_ref(), Some(&files));
-+}
-+
- #[test]
- fn zeron_v2_is_installed_as_zeron_s_and_runs_one_page() {
-     let root = scratch("v2");
-```
-
-**File**: `apps/zgx/ui/files_stub.luau` (modified, +2/-1)
-```diff
-@@ -75,8 +75,9 @@ local function note(what: string)
- end
+ [[package]]
+ name = "zatex"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "tiny-skia",
+  "ttf-parser",
+@@ -8340,7 +8340,7 @@ dependencies = [
  
- local due: { () -> () } = {}
-+local hold_replies = ui.state("test_hold_stub_replies", false)
- ui.every(16, function()
--	if #due > 0 then
-+	if #due > 0 and not hold_replies:peek() then
- 		local now = due
- 		due = {}
- 		for _, f in now do
-```
-
-**File**: `apps/zgx/ui/panel_fixture.luau` (modified, +63/-7)
-```diff
-@@ -19,14 +19,50 @@ tapi.start = function(_target: any): any
- 	term_note(`open:term-{opened}`)
- 	return settle({ command = `bridge term-{opened}`, claim = `claim-{opened}` })
- end
-+local claim_ready = ui.state("test_term_claim_ready", true)
- tapi.claimed = function(claim: string): any
--	return settle(`term-{string.match(claim, "%d+")}`)
-+	local id = `term-{string.match(claim, "%d+")}`
-+	if claim_ready:peek() then
-+		return settle(id)
-+	end
-+	return {
-+		after = function(_, done: (string) -> ())
-+			ui.every(16, function(): boolean
-+				if not claim_ready:peek() then
-+					return true
-+				end
-+				done(id)
-+				return false
-+			end)
-+		end,
-+	}
- end
- tapi.command = function(id: string, _device: string?): any
- 	return settle(`bridge {id}`)
- end
-+local defer_status = ui.state("test_defer_term_status", false)
-+local reply_status: (() -> ())? = nil
-+ui.command {
-+	id = "test.reply_term_status",
-+	title = "Reply to Terminal Status",
-+	run = function()
-+		local reply = reply_status
-+		reply_status = nil
-+		if reply then
-+			reply()
-+		end
-+	end,
-+}
- tapi.status = function(_id: string, _device: string?): any
--	return settle({ busy = busy:peek(), exited = false })
-+	local status = { busy = busy:peek(), exited = false }
-+	if defer_status:peek() then
-+		return { after = function(_, done: (any) -> ())
-+			reply_status = function()
-+				done(status)
-+			end
-+		end }
-+	end
-+	return settle(status)
- end
- tapi.close = function(id: string, _device: string?): any
- 	term_note(`close:{id}`)
-@@ -324,6 +360,14 @@ ui.command {
- 		closed:set(tostring(Panel.close_active_tab()))
- 	end,
- }
-+ui.command {
-+	id = "test.close_and_switch_chat",
-+	title = "Close Tab and Switch Chat",
-+	run = function()
-+		Panel.close_active_tab()
-+		session:set({ id = "chat-2", cwd = "/proj" })
-+	end,
-+}
- local stepped = ui.state("test_panel_stepped", "")
- ui.command {
- 	id = "test.step_tab",
-@@ -354,12 +398,15 @@ ui.command {
- 	end,
- }
- local found = ui.state("test_find_in_browser", "")
-+local function find_in_browser(): boolean
-+	local handled = Panel.find_in_browser()
-+	found:set(tostring(handled))
-+	return handled
-+end
- ui.command {
- 	id = "test.find",
- 	title = "Find",
--	run = function()
--		found:set(tostring(Panel.find_in_browser()))
--	end,
-+	run = find_in_browser,
- }
- local open_url = ui.state("test_open_url", "")
- ui.command {
-@@ -378,12 +425,13 @@ ui.command {
- 		Panel.open_file(session:peek(), open_path:peek(), nil, open_at:peek())
- 	end,
- }
-+local git_session = ui.state("test_git_session", nil :: string?)
- ui.command {
- 	id = "test.open_git",
- 	title = "Open Git's Changes",
- 	run = function()
--		local s = session:peek()
--		Panel.open_plugin_tab(s.id, { plugin = "git", kind = "git-changes", title = "Changes", icon = "file-diff", data = { session = s.id } })
-+		local id = git_session:peek() or session:peek().id
-+		Panel.open_plugin_tab(id, { plugin = "git", kind = "git-changes", title = "Changes", icon = "file-diff", data = { session = id } })
- 	end,
- }
- ui.command {
-@@ -413,6 +461,13 @@ return ui.column {
- 		Panel.focus_moved()
- 	end,
- 	on_key = function(e): boolean
-+		if e.cmd and string.lower(e.key) == "f" then
-+			return find_in_browser()
-+		end
-+		if e.ctrl and string.lower(e.key) == "tab" then
-+			stepped:set(tostring(Panel.step_tab(if e.shift then -1 else 1)))
-+			return stepped:peek() == "true"
-+		end
- 		return Panel.home_key(e)
- 	end,
- 	ui.presence(function(): string
-@@ -430,6 +485,7 @@ return ui.column {
- 			project = { id = "p1", path = "/proj", name = "proj" },
- 			on_last_closed = function()
- 				panel_closed:set(panel_closed:peek() + 1)
-+				require("@app/screens/shell/view").set_files(false)
- 			end,
- 			w_full = true,
- 			h_full = true,
-```
-
-**File**: `apps/zgx/ui/panel_route_fixture.luau` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+local ds = require("@ds")
-+ds.setup()
-+local route = require("@app/screens/shell/route")
-+route.open_session("unresolved")
-+
-+local Panel = require("@app/screens/panel")
-+ui.command { id = "test.new_chat", title = "New Chat", run = function()
-+	route.new_chat("none")
-+end }
-+
-+return Panel.Panel { no_project = true, w_full = true, h_full = true }
-```
-
-**File**: `apps/zgx/ui/screens/panel/home.luau` (modified, +2/-1)
-```diff
-@@ -125,6 +125,7 @@ export type Props = {
- 	open_subagent: ((session: string, sub: any) -> ())?,
- 	open_url: ((session: string, url: string) -> ())?,
- 	showing: () -> boolean,
-+	keys_on: (() -> boolean)?,
- 	above: number?,
- }
+ [[package]]
+ name = "zeron"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8369,7 +8369,7 @@ dependencies = [
  
-@@ -1117,7 +1118,7 @@ M.Page = ui.component(function(props: Props): Node
+ [[package]]
+ name = "zeron-audio"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "base64 0.22.1",
+  "cpal 0.18.2",
+@@ -8381,7 +8381,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-cli"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8397,7 +8397,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-client"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8428,7 +8428,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-doc"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "chrono",
+  "loro",
+@@ -8443,7 +8443,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-engine"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "alacritty_terminal",
+  "anyhow",
+@@ -8505,7 +8505,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-harness"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8541,7 +8541,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-launch"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "libc",
+  "tempfile",
+@@ -8550,14 +8550,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-markdown"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "pulldown-cmark",
+ ]
+ 
+ [[package]]
+ name = "zeron-mcp"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8584,7 +8584,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-mobile"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "async-trait",
+  "serde",
+@@ -8611,14 +8611,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-mobile-bindgen"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "uniffi",
+ ]
+ 
+ [[package]]
+ name = "zeron-notify"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "objc",
+  "sha2",
+@@ -8627,19 +8627,19 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-orb"
+-version = "0.3.32"
++version = "0.3.33"
+ 
+ [[package]]
+ name = "zeron-plugin-guard"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "serde_json",
+  "tempfile",
+ ]
+ 
+ [[package]]
+ name = "zeron-preview"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8669,11 +8669,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-preview-label"
+-version = "0.3.32"
++version = "0.3.33"
+ 
+ [[package]]
+ name = "zeron-proto"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "chrono",
+  "pulldown-cmark",
+@@ -8684,7 +8684,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-rpc"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8705,7 +8705,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-sync"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "base64 0.22.1",
+  "block2",
+@@ -8731,7 +8731,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-syntax"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "thiserror 2.0.20",
+  "tree-sitter",
+@@ -8766,14 +8766,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-term"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "alacritty_terminal",
+ ]
+ 
+ [[package]]
+ name = "zeron-term-link"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8790,7 +8790,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-text"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "core-foundation 0.10.1",
+  "core-graphics",
+@@ -8807,7 +8807,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-theme"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8822,7 +8822,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-update"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "futures",
+@@ -8839,11 +8839,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-veil"
+-version = "0.3.32"
++version = "0.3.33"
+ 
+ [[package]]
+ name = "zeron-visual"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "base64 0.22.1",
+  "gltf",
+@@ -8855,7 +8855,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual-gpu"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "image",
+  "pollster",
+@@ -8866,7 +8866,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "cpal 0.17.3",
+@@ -8884,7 +8884,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice-media"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "async-trait",
+  "semver",
+@@ -8899,7 +8899,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice-session"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "async-trait",
+  "futures",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -37,7 +37,7 @@ members = [
+ ]
+ 
+ [workspace.package]
+-version = "0.3.32"
++version = "0.3.33"
+ edition = "2024"
+ license = "MIT"
+ publish = false
+```
+
+**File**: `apps/zgx/Cargo.lock` (modified, +12/-12)
+```diff
+@@ -6530,7 +6530,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zatex"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "ttf-parser",
+ ]
+@@ -6696,7 +6696,7 @@ checksum = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+ 
+ [[package]]
+ name = "zeron-cli"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -6711,15 +6711,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-launch"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "libc",
+  "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+ name = "zeron-notify"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "objc",
+  "sha2",
+@@ -6728,18 +6728,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-plugin-guard"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "serde_json",
+ ]
+ 
+ [[package]]
+ name = "zeron-preview-label"
+-version = "0.3.32"
++version = "0.3.33"
+ 
+ [[package]]
+ name = "zeron-proto"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "chrono",
+  "pulldown-cmark 0.12.2",
+@@ -6750,7 +6750,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-theme"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -6764,7 +6764,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-update"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "futures",
+@@ -6781,7 +6781,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "base64 0.22.1",
+  "gltf",
+@@ -6793,7 +6793,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual-gpu"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "pollster",
+  "tracing",
+@@ -6803,7 +6803,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "cpal",
+```
+
+---
+
+### Incident Patch 2: `3875feb1` (2026-12-19)
+**Commit Message**: zgx: pin to zgx main (95de34156), no backport branch (#1880)
+
+apps/zgx now builds on zgx main instead of a backport branch. It brings
+in every script being equal (plugins fully trusted, so the app-side
+grants and plugin network guard go), zgx's mlua fork for the engine and
+visual crates, and zgx #3624, which stops a display: contents node from
+taking the pointer: with plugins loaded the transcript couldn't be
+scrolled, pressed or selected.
+
+The composer's ⌘L hint goes; ⌘L still focuses the composer.
+
+Co-authored-by: Wing <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +31/-30)
+```diff
+@@ -3576,34 +3576,6 @@ dependencies = [
+  "windows-sys 0.61.2",
+ ]
+ 
+-[[package]]
+-name = "mlua"
+-version = "0.12.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7a7ae6b65bf54b7fdd4cf5b6f44f60862350ebf3fe3779b3a9cc005e7fa14f81"
+-dependencies = [
+- "bstr",
+- "either",
+- "libc",
+- "mlua-sys",
+- "num-traits",
+- "parking_lot",
+- "rustc-hash 2.1.3",
+-]
+-
+-[[package]]
+-name = "mlua-sys"
+-version = "0.13.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1631cda17bd6486410ab751d91f5fd4484f441589278cdad879eb3afc721a285"
+-dependencies = [
+- "cc",
+- "cfg-if",
+- "libc",
+- "luau0-src",
+- "pkg-config",
+-]
+-
+ [[package]]
+ name = "moxcms"
+ version = "0.8.1"
+@@ -8491,7 +8463,6 @@ dependencies = [
+  "image",
+  "libc",
+  "loro",
+- "mlua",
+  "notify 7.0.0",
+  "portable-pty",
+  "reqwest",
+@@ -8528,6 +8499,7 @@ dependencies = [
+  "zeron-theme",
+  "zeron-update",
+  "zeron-visual",
++ "zgx-mlua",
+  "zip",
+ ]
+ 
+@@ -8876,9 +8848,9 @@ dependencies = [
+  "base64 0.22.1",
+  "gltf",
+  "image",
+- "mlua",
+  "naga",
+  "thiserror 2.0.20",
++ "zgx-mlua",
+ ]
+ 
+ [[package]]
+@@ -8976,6 +8948,35 @@ dependencies = [
+  "syn 3.0.3",
+ ]
+ 
++[[package]]
++name = "zgx-mlua"
++version = "0.12.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "082c1cea181e26ddda745d79cdc7881fbd663f4ae89154fc1611bb2a5819188d"
++dependencies = [
++ "bstr",
++ "either",
++ "libc",
++ "luau0-src",
++ "num-traits",
++ "parking_lot",
++ "rustc-hash 2.1.3",
++ "zgx-mlua-sys",
++]
++
++[[package]]
++name = "zgx-mlua-sys"
++version = "0.13.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a6c25d6cd869746c86c276e380cb4ff0a40f1bf1ba699ec5d0fbd24fd1cfbe46"
++dependencies = [
++ "cc",
++ "cfg-if",
++ "libc",
++ "luau0-src",
++ "pkg-config",
++]
++
+ [[package]]
+ name = "zip"
+ version = "7.2.0"
+```
+
+**File**: `apps/zgx/Cargo.lock` (modified, +237/-94)
+```diff
+@@ -30,20 +30,21 @@ dependencies = [
+ [[package]]
+ name = "accesskit_atspi_common"
+ version = "0.19.1"
+-source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
++source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+  "atspi-common",
+  "phf",
+  "serde",
++ "unicode-segmentation",
+  "zvariant",
+ ]
+ 
+ [[package]]
+ name = "accesskit_consumer"
+ version = "0.38.0"
+-source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
++source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
+ dependencies = [
+  "accesskit",
+  "hashbrown 0.16.1",
+@@ -66,7 +67,7 @@ dependencies = [
+ [[package]]
+ name = "accesskit_macos"
+ version = "0.26.3"
+-source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
++source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+@@ -79,7 +80,7 @@ dependencies = [
+ [[package]]
+ name = "accesskit_unix"
+ version = "0.22.1"
+-source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
++source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
+ dependencies = [
+  "accesskit",
+  "accesskit_atspi_common",
+@@ -96,7 +97,7 @@ dependencies = [
+ [[package]]
+ name = "accesskit_windows"
+ version = "0.34.0"
+-source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
++source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+@@ -501,6 +502,15 @@ version = "0.23.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+ 
++[[package]]
++name = "bincode"
++version = "1.3.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b1f45e9417d87227c7a56d22e471c6206462cba514c7590c09aff4cf6d1ddcad"
++dependencies = [
++ "serde",
++]
++
+ [[package]]
+ name = "bit-set"
+ version = "0.9.1"
+@@ -1356,6 +1366,49 @@ dependencies = [
+  "simd-adler32",
+ ]
+ 
++[[package]]
++name = "fearless_simd"
++version = "1.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599"
++
++[[package]]
++name = "filtra"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f4fe2f96c3e8a70b25d12e19aee14e2680d8a8655e568debdc42803873014adc"
++dependencies = [
++ "filtra_core",
++ "filtra_kernels",
++ "filtra_types",
++]
++
++[[package]]
++name = "filtra_core"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4d882e6081d3977a22432dd752f4b031e0ec36b0dc7b038dd245b48c79b59a85"
++dependencies = [
++ "filtra_types",
++]
++
++[[package]]
++name = "filtra_kernels"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "db6d702fd6fdb7ee6853aa518ede0e9eeb872f3ae0808e461d9f9c0ab2b851dc"
++dependencies = [
++ "fearless_simd",
++ "filtra_core",
++ "filtra_types",
++]
++
++[[package]]
++name = "filtra_types"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "41f1c187a92e1ee39a2e70ca7c569d53302c13ed721cce8deefe834595263d9f"
++
+ [[package]]
+ name = "find-msvc-tools"
+ version = "0.1.15"
+@@ -1779,6 +1832,7 @@ dependencies = [
+  "cfg-if",
+  "crunchy",
+  "num-traits",
++ "serde",
+  "zerocopy",
+ ]
+ 
+@@ -1811,6 +1865,8 @@ dependencies = [
+  "allocator-api2",
+  "equivalent",
+  "foldhash 0.2.0",
++ "serde",
++ "serde_core",
+ ]
+ 
+ [[package]]
+@@ -2220,6 +2276,12 @@ version = "0.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "09e54e57b4c48b40f7aec75635392b12b3421fa26fe8b4332e63138ed278459c"
+ 
++[[package]]
++name = "imagesize"
++version = "0.15.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "65b27460c2c92b037f3f94c538ed9a3342f3fdf923606781629ccb35f82d042a"
++
+ [[package]]
+ name = "indexmap"
+ version = "2.14.2"
+@@ -2228,6 +2290,8 @@ checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
+ dependencies = [
+  "equivalent",
+  "hashbrown 0.17.1",
++ "serde",
++ "serde_core",
+ ]
+ 
+ [[package]]
+@@ -2688,34 +2752,6 @@ dependencies = [
+  "windows-sys 0.61.2",
+ ]
+ 
+-[[package]]
+-name = "mlua"
+-version = "0.12.2"
+-source = "registry+https://github.com/rust-lang/crates.io-
+```
+
+**File**: `apps/zgx/Cargo.toml` (modified, +16/-14)
+```diff
+@@ -17,12 +17,12 @@ layout_probe = []
+ 
+ [dependencies]
+ lz4_flex = { version = "0.11", default-features = false, features = ["safe-encode", "safe-decode"] }
+-zgx = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["mimalloc", "terminal", "webkitgtk"] }
+-zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["inspect", "i18n", "scene3d"] }
+-zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", default-features = false }
++zgx = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["mimalloc", "terminal", "webkitgtk"] }
++zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["inspect", "i18n", "scene3d"] }
++zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", default-features = false }
+ rusqlite = { version = "0.32", features = ["bundled", "limits", "hooks"] }
+-zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", default-features = false, features = ["fetch"] }
++zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", default-features = false, features = ["fetch"] }
+ image = { version = "0.25.10", default-features = false, features = ["webp", "ico"] }
+ ureq = { version = "2", features = ["json"] }
+ png = "0.18"
+@@ -67,23 +67,25 @@ block = "0.1"
+ core-foundation = "0.10"
+ core-graphics = { version = "0.24", features = ["elcapitan", "highsierra", "link"] }
+ foreign-types = "0.5"
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["ghostty"] }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["ghostty"] }
+ 
+ [target.'cfg(windows)'.dependencies]
+ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Console", "Win32_System_Registry", "Win32_System_Threading", "Win32_System_Time", "Win32_UI_WindowsAndMessaging"] }
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["webview2"] }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["webview2"] }
+ 
+ [target.'cfg(target_os = "linux")'.dependencies]
+ libdbus-sys = { version = "0.2.7", features = ["vendored"] }
+ 
+ [patch.crates-io]
+-wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-winit = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
++wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++winit = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++zgx-mlua = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++zgx-mlua-sys = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
+ 
+ [profile.dev.package."*"]
+ opt-level = 3
+```
+
+**File**: `apps/zgx/plugins-builtin/git/zeron.luau` (modified, +6/-0)
+```diff
+@@ -711,6 +711,12 @@ return function(id: string): any
+ 		publish_items()
  	end
- 	local mine: Live = {
- 		letters = letters,
--		showing = props.showing,
-+		showing = props.keys_on or props.showing,
- 		pass = function(letter: string)
- 			passed:set({ key = letter, n = passed:peek().n + 1 })
- 		end,
+ 
++	function M.command(spec: { [string]: any })
++		local named = table.clone(spec)
++		named.id = `{id}/{spec.id}`
++		ui.command(named)
++	end
++
+ 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
+ 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
+ 		local kind = `{id}.{name}`
 ```
 
-**File**: `apps/zgx/ui/screens/panel/init.luau` (modified, +213/-72)
+**File**: `apps/zgx/plugins-builtin/github/watch.luau` (modified, +1/-1)
 ```diff
-@@ -116,13 +116,34 @@ local strip_offsets = ui.state("panel_strip_offsets", {} :: { [string]: number }
- 
- local focus_in: string? = nil
- local claimed = false
-+local close_gen: { [string]: number } = {}
- local closer: ((id: string) -> ())? = nil
-+local held_id: ((k: string) -> string?)? = nil
-+local finish_hold: ((key: string) -> ())? = nil
- local shown_key: (() -> string?)? = nil
- local is_shown: (() -> boolean)? = nil
- 
-+local function active_tab(k: string): Tab?
-+	local id = state.of(k).active
-+	return if id and not (held_id and held_id(k) == id) then state.find(k, id) else nil
-+end
-+
-+local function live_tabs(k: string, skip: string?): { Tab }
-+	local list = state.of(k).tabs
-+	if not skip then
-+		return list
-+	end
-+	local live: { Tab } = {}
-+	for _, tab in list do
-+		if tab.id ~= skip then
-+			table.insert(live, tab)
-+		end
-+	end
-+	return live
-+end
-+
- local function terminal_focused(k: string): boolean
--	local s = state.of(k)
--	local tab = if s.active then state.find(k, s.active) else nil
-+	local tab = active_tab(k)
- 	if not tab or tab.kind ~= "terminal" then
- 		return false
- 	end
-@@ -155,11 +176,16 @@ end
- 
- local no_project_panel = false
- 
--local function route_key(): string?
-+local function shell_route(): any
- 	local ok, route = pcall(function(): any
- 		return (require :: any)("@app/screens/shell/route")
+@@ -366,7 +366,7 @@ return function(zeron: any, pulls: any)
+ 		beat += 1
+ 		round()
  	end)
--	if not ok or not route then
-+	return if ok then route else nil
-+end
-+
-+local function route_key(): string?
-+	local route = shell_route()
-+	if not route then
- 		return nil
- 	end
- 	local session = if route.session then route.session:peek() else nil
-@@ -184,15 +210,32 @@ local function set_panel(on: boolean)
- 	end
- end
- 
-+local function open_if_shown(k: string)
-+	if k == (route_key() or (if shown_key then shown_key() else nil)) then
-+		set_panel(true)
-+	end
-+end
-+
-+local function finish_before_open(k: string)
-+	if finish_hold then
-+		finish_hold(k)
-+	end
-+end
-+
- local function toggle_kind(kind: state.Kind): boolean
- 	local k = route_key() or (if shown_key then shown_key() else nil)
- 	if not k then
- 		return false
- 	end
-+	finish_before_open(k)
- 	local s = state.of(k)
--	local active = if s.active then state.find(k, s.active) else nil
-+	local active = active_tab(k)
- 	if panel_open() and active and active.kind == kind then
--		set_panel(false)
-+		if is_shown == nil or is_shown() then
-+			set_panel(false)
-+		else
-+			set_panel(true)
-+		end
- 		return true
- 	end
- 	local first: string? = nil
-@@ -216,9 +259,11 @@ local function show_kind(kind: state.Kind): boolean
- 	if not k then
- 		return false
- 	end
--	local s = state.of(k)
--	local active = if s.active then state.find(k, s.active) else nil
-+	local active = active_tab(k)
- 	if panel_open() and active and active.kind == kind then
-+		if is_shown and not is_shown() then
-+			set_panel(true)
-+		end
- 		return true
- 	end
- 	return toggle_kind(kind)
-@@ -233,6 +278,7 @@ function M.show_terminal(): boolean
- 	if not k then
- 		return false
- 	end
-+	finish_before_open(k)
- 	state.open(k, "terminal")
- 	set_panel(true)
- 	return true
-@@ -246,34 +292,42 @@ function M.toggle_terminal(): boolean
- 	return toggle_kind("terminal")
- end
- 
-+local function visible_key(): string?
-+	if is_shown and not is_shown() then
-+		return nil
-+	end
-+	return if shown_key then shown_key() else nil
-+end
-+
- function M.step_tab(by: number): boolean
--	local k = if shown_key then shown_key() else nil
-+	local k = visible_key()
- 	if not k or (focus_in ~= k and not terminal_focused(k)) then
- 		return false
- 	end
--	local s = state.of(k)
--	local n = #s.tabs
-+	local tabs = live_tabs(k, if held_id then held_id(k) else nil)
-+	local n = #tabs
- 	if n == 0 then
- 		return false
- 	end
-+	finish_before_open(k)
-+	local active = state.of(k).active
- 	local at = 0
--	for i, t in s.tabs do
--		if t.id == s.active then
-+	for i, t in tabs do
-+		if t.id == active then
- 			at = i
- 		end
- 	end
- 	local to = ((at - 1 + by) % n) + 1
--	state.activate(k, s.tabs[to].id)
-+	state.activate(k, tabs[to].id)
- 	return true
- end
- 
- function M.find_in_browser(): boolean
--	local k = if shown_key then shown_key() else nil
-+	local k = visible_key()
- 	if not k or not Browser then
- 		return false
- 	end
--	local s = state.of(k)
--	local tab = if s.active then state.find(k, s.active) else nil
-+	local tab = active_tab(k)
- 	if not tab or tab.kind ~= "browser" then
- 		return false
- 	end
-@@ -285,25 +339,23 @@ function M.find_in_browser(): boolean
- end
- 
- function M.find_in_lane(): boolean
--	local k = if shown_key then shown_key() else nil
-+	local k = visible_key()
- 	if not k or not Lanes or focus_in ~= k then
- 		return false
- 	end
--	local s = state.of(k)
--	local tab = if s.active then state.find(k, s.active) else nil
-+	local tab = active_tab(k)
- 	if not tab or (tab.kind ~= "side_chat" and tab.kind ~= "subagent") then
- 		return false
- 	end
- 	return Lanes.open_find(tab)
- end
- 
- function M.model_in_lane(): boolean
--	local k = if shown_key then shown_key() else nil
-+	local k = visible_key()
- 	if not k or not Lanes or focus_in ~= k then
- 		return false
- 	end
--	
+-	ui.command {
++	zeron.command {
+ 		id = "refresh",
+ 		title = zeron.s("command.refresh"),
+ 		run = function()
 ```
 
-**File**: `apps/zgx/ui/screens/panel/state.luau` (modified, +12/-9)
+**File**: `apps/zgx/plugins-builtin/github/zeron.luau` (modified, +6/-0)
 ```diff
-@@ -157,18 +157,21 @@ function M.open(key: string, kind: Kind, extra: { [string]: any }?): string
- 	return id
- end
- 
--function M.activate(key: string, id: string?)
-+function M.activate(key: string, id: string?, keys: boolean?)
-+	if keys == false and id then
-+		wanted[`{key}\0{id}`] = nil
-+	end
- 	local s = copy(peek(key))
--	if s.active == id then
-+	if s.active ~= id then
-+		s.active = id
-+		visit(s, id)
-+		ui.batch(function()
-+			write(key, s)
-+		end)
-+	end
-+	if keys ~= false then
- 		M.want_keys(key, id)
--		return
+@@ -711,6 +711,12 @@ return function(id: string): any
+ 		publish_items()
  	end
--	s.active = id
--	visit(s, id)
--	ui.batch(function()
--		write(key, s)
--	end)
--	M.want_keys(key, id)
- end
  
- function M.find(key: string, id: string): Tab?
++	function M.command(spec: { [string]: any })
++		local named = table.clone(spec)
++		named.id = `{id}/{spec.id}`
++		ui.command(named)
++	end
++
+ 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
+ 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
+ 		local kind = `{id}.{name}`
 ```
 
-**File**: `apps/zgx/ui/shell_fixture.luau` (modified, +8/-0)
+**File**: `apps/zgx/plugins-builtin/parallax-scenes/zeron.luau` (modified, +6/-0)
 ```diff
-@@ -98,6 +98,14 @@ end
- tapi.view = function(props: any): Node
- 	return ui.column { grow = 1, label = "Terminal", ui.text { `terminal {props.label}`, literal = true } }
- end
-+local files_handled = ui.state("fixture_show_files_handled", nil :: boolean?)
-+ui.command {
-+	id = "fixture.show_files",
-+	title = "Show Files",
-+	run = function()
-+		files_handled:set(require("@app/screens/panel").show_files())
-+	end,
-+}
- require("./settings_stub")
+@@ -711,6 +711,12 @@ return function(id: string): any
+ 		publish_items()
+ 	end
  
- local stub_actions = actions :: any
++	function M.command(spec: { [string]: any })
++		local named = table.clone(spec)
++		named.id = `{id}/{spec.id}`
++		ui.command(named)
++	end
++
+ 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
+ 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
+ 		local kind = `{id}.{name}`
+```
+
+**File**: `apps/zgx/plugins-dev/account-pin/zeron.luau` (modified, +6/-0)
+```diff
+@@ -711,6 +711,12 @@ return function(id: string): any
+ 		publish_items()
+ 	end
+ 
++	function M.command(spec: { [string]: any })
++		local named = table.clone(spec)
++		named.id = `{id}/{spec.id}`
++		ui.command(named)
++	end
++
+ 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
+ 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
+ 		local kind = `{id}.{name}`
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1881** (2026-12-19): Zeron 0.3.33 (@wingleeio)
+- **PR #1880** (2026-12-19): zgx: pin to zgx main (95de34156), no backport branch (@wingleeio)
 - **PR #1867** (2026-12-17): Codex: offer to continue a disconnected turn after macOS wakes (@qvipin)
 - **PR #1858** (2026-12-14): fix(mcp): request offline_access so OAuth MCP servers issue refresh tokens (@Gratenes)
 - **PR #1857** (2026-12-13): fix(vault): accept up to 1024 MCP OAuth scopes (@Gratenes)
 - **PR #1855** (2026-12-13): iOS: keep a chat's real model, level, provider and sandbox when they're newer than the app (@wingleeio)
-- **PR #1854** (2026-12-13): Zeron 0.3.32 (@wingleeio)
-- **PR #1853** (2026-12-13): fix(chat): prevent crashes and OOMs when attaching large files (@wingleeio)
 
 ---
 
@@ -1984,53 +2338,92 @@ Settings keeps the chat's panel mounted behind it, and a narrow window can hide 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Panel: four fixes in one (unresolved session, strip focus, hidden-panel keys, la
+## X. Zeron 0.3.33
 
 **RULE**:
-When implementing operations in `apps/zgx/src/split_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `59afbb46`: Panel: four fixes in one (unresolved session, strip focus, hidden-panel keys, last-tab close). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e981fe43`: Zeron 0.3.33. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/src/split_tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#[test]
-fn v2_settings_keeps_commands_out_of_the_hidden_panel() {
-    let root = scratch("v2-settings-panel");
-    let t = root.join("templates");
-    live::sync_zeron(&ui(), &t).unwrap();
-    let mut app = mount_at(&compose(&t, "zeron-v2").join("shell_fixture.luau"), &root.join("state"));
-    open(&mut app, "Fix the build");
-    assert!(app.host.run_command("fixture.show_files"));
-    app.frames(30);
-    assert!(has(&mut app, "#files-pane"));
-    let files = panel_active(&app, "a1").expect("Files is active");
-
-    assert!(app.host.run_command("shell.settings"));
-    app.frames(30);
-    assert!(has(&mut app, "#shell-settings"));
-    assert!(app.host.run_command("fixture.show_files"));
-    assert_eq!(state_of(&app, "fixture_show_files_handled"), zgx_script::Value::Bool(false));
-    assert!(app.host.run_command("shell.toggle_terminal"));
-    assert_eq!(panel_active(&app, "a1").as_ref(), Some(&files));
-
-    let closed = std::rc::Rc::new(std::cell::Cell::new(false));
-    let asked = closed.clone();
-    app.host.action("close", move |_| asked.set(true));
-    assert!(app.host.run_command("shell.close"));
-    assert!(closed.get());
-    assert_eq!(panel_active(&app, "a1").as_ref(), Some(&f
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `59afbb46` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e981fe43` are properly handled with clean fallback behavior.

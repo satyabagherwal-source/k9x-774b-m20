@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T21:46:21.943Z",
-  "total_cycles_completed": 19218,
-  "total_learnings_persisted": 19218,
-  "total_rules_promoted": 16279,
+  "last_updated": "2026-12-19T21:59:08.131Z",
+  "total_cycles_completed": 19220,
+  "total_learnings_persisted": 19220,
+  "total_rules_promoted": 16280,
   "history": [
-    {
-      "timestamp": "2026-12-19T04:16:53.526Z",
-      "repository": "kgateway-dev/kgateway",
-      "learningId": "learn-github-kgateway-dev-kgateway",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T04:16:59.201Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T04:31:25.016Z",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-19T21:46:21.943Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T21:59:05.105Z",
+      "repository": "autotrust/GEV-26B-Decide",
+      "learningId": "learn-huggingface-autotrust-gev-26b-decide",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T21:59:08.131Z",
+      "repository": "zeronsh/zeron",
+      "learningId": "learn-github-zeronsh-zeron",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

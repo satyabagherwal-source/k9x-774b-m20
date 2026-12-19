@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-WVF7",
-    "timestamp": "2026-12-18T01:20:10.003Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3e1a68381e4266ee3d8a65261e24eb38e81742739ac0dd836d955bc3671537cb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-FP0T",
-    "timestamp": "2026-12-18T01:34:48.173Z",
-    "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
-    "learningId": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
-    "contentHash": "7e8b972aec8e655ec6a31da1af1bb40590f4510aa7f4bdb8faa73abe6d875081",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-FYOM",
     "timestamp": "2026-12-18T01:35:00.694Z",
     "repository": "beclab/Olares",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "e00af35e13fd296b192b9c9451cd4f70d7cc769a607f6676b7b65cd3ce8a09c3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-LZEL",
+    "timestamp": "2026-12-19T21:59:05.085Z",
+    "repository": "autotrust/GEV-26B-Decide",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
+    "contentHash": "85bf43fc020b897c963e3ea722ff38c66fef50671d84719c05493dbc7c2783b4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-M1QU",
+    "timestamp": "2026-12-19T21:59:08.118Z",
+    "repository": "zeronsh/zeron",
+    "learningId": "learn-github-zeronsh-zeron",
+    "contentHash": "7bd55215f11051801d5cfdbca4efbacac9f9569d0ee9a013ef5d9bef2db381bc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

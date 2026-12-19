@@ -17,12 +17,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-19T21:09:10.511Z",
-    "lastVerified": "2026-12-19T21:09:10.511Z",
+    "lastChecked": "2026-12-19T21:59:16.216Z",
+    "lastVerified": "2026-12-19T21:59:16.216Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -31,15 +31,16 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "becd0428"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T21:46:26.374Z",
-    "lastVerified": "2026-12-19T21:46:26.374Z",
+    "lastChecked": "2026-12-19T21:59:16.226Z",
+    "lastVerified": "2026-12-19T21:59:16.226Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -385,9 +386,9 @@
   "enaqx-awesome-react": {
     "name": "awesome-react",
     "officialUrl": "https://github.com/enaqx/awesome-react",
-    "lastChecked": "2026-12-16T11:36:34.027Z",
+    "lastChecked": "2026-12-19T21:59:06.403Z",
     "revisionIdentifier": "e6fd973e",
-    "lastVerified": "2026-12-16T11:36:34.027Z"
+    "lastVerified": "2026-12-19T21:59:06.403Z"
   },
   "nginx-kubernetes-ingress": {
     "name": "nginx/kubernetes-ingress",
@@ -1116,9 +1117,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-19T14:53:19.481Z",
+    "lastChecked": "2026-12-19T21:59:11.397Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-19T14:53:19.481Z"
+    "lastVerified": "2026-12-19T21:59:11.397Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2422,14 +2423,14 @@
     "officialUrl": "https://github.com/zeronsh/zeron",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T04:42:28.103Z",
-    "lastVerified": "2026-12-18T04:42:28.103Z",
+    "lastChecked": "2026-12-19T21:59:06.345Z",
+    "lastVerified": "2026-12-19T21:59:06.345Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "7cc369f13b709c6ae996561a4fd4859aa483e7c3c218e5b0b91e51dae1f20305",
+    "contentHash": "7bd55215f11051801d5cfdbca4efbacac9f9569d0ee9a013ef5d9bef2db381bc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3492,12 +3493,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "neuron-core-neuron-ai": {
-    "name": "neuron-core/neuron-ai",
+    "name": "neuron-ai",
     "officialUrl": "https://github.com/neuron-core/neuron-ai",
     "sourceType": "github",
     "technology": "PHP",
-    "lastChecked": "2026-12-18T15:32:06.981Z",
-    "lastVerified": "2026-12-18T15:32:06.981Z",
+    "lastChecked": "2026-12-19T21:59:13.748Z",
+    "lastVerified": "2026-12-19T21:59:13.748Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-neuron-core-neuron-ai",
@@ -3506,7 +3507,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0d6a0201"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -7002,12 +7004,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "opentofu-opentofu": {
-    "name": "opentofu/opentofu",
+    "name": "opentofu",
     "officialUrl": "https://github.com/opentofu/opentofu",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T18:37:42.913Z",
-    "lastVerified": "2026-12-18T18:37:42.913Z",
+    "lastChecked": "2026-12-19T21:59:08.945Z",
+    "lastVerified": "2026-12-19T21:59:08.945Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-opentofu-opentofu",
@@ -7016,7 +7018,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1e91994b"
   },
   "redisearch-redisearch": {
     "name": "RediSearch/RediSearch",
@@ -7334,12 +7337,12 @@
     "officialUrl": "https://huggingface.co/autotrust/GEV-26B-Decide",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T05:40:27.923Z",
-    "lastVerified": "2026-12-14T05:40:27.923Z",
+    "lastChecked": "2026-12-19T21:59:04.095Z",
+    "lastVerified": "2026-12-19T21:59:04.095Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-    "contentHash": "50da0d8be0aa2fd380c7f415ccd863590514e0499ddb3f8223454b8d758ae781",
+    "contentHash": "85bf43fc020b897c963e3ea722ff38c66fef50671d84719c05493dbc7c2783b4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

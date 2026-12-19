@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T21:47:05.065Z",
+  "last_updated": "2026-12-19T21:59:20.116Z",
   "total_records": 4490,
   "domains": {
     "A": {
@@ -19147,8 +19147,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-research-knowledge-intelligence-autotrust-gev-26b-de.md",
       "repository": "autotrust/GEV-26B-Decide",
-      "content_hash": "3b4b2e9276cdd0bc47ae9167a5296c3ee1f5caaa3a9a3f520b091e412873f5d3",
-      "created_at": "2026-12-14T05:40:29.454Z"
+      "content_hash": "fa95e214f99c29c1a53ddd080e09b7889ff9ac95119b96ac8e4d6155460decf6",
+      "created_at": "2026-12-19T21:59:05.479Z"
     },
     "DOM-D-23D3BE33": {
       "record_id": "DOM-D-23D3BE33",
@@ -19249,8 +19249,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-learnings-research-knowledge-intelligence-hf-autotru.md",
       "repository": "hf-autotrust-gev-26b-decide-learnings",
-      "content_hash": "f004577d56004a52996ff90f536f0c03bbb09b7d2d4b6681a8ffc770899db137",
-      "created_at": "2026-12-14T05:40:51.711Z"
+      "content_hash": "5ed514936babc26a67dc51157b890681956cd146908cc989dd019f228739b377",
+      "created_at": "2026-12-19T21:59:18.855Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants",
@@ -27393,8 +27393,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "2777a601181c950ae471390b11e11e978d1c2784f7617fa2059ffd866a9a3fe2",
-      "created_at": "2026-12-15T00:09:56.979Z"
+      "content_hash": "d43c644c0216cd857c08399bd791701fe2e5ce63635d73347003a8e2d5d2622e",
+      "created_at": "2026-12-19T21:59:08.823Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -27420,8 +27420,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "f3000d2bf5dd313ded18a384eac26fbe5c948e4f5157c83464621b2eb120b1a3",
-      "created_at": "2026-12-15T00:10:11.056Z"
+      "content_hash": "c9a3cc51dcc185d209f260137df98ce7c247264480d3bb86c61fd59c1c30f464",
+      "created_at": "2026-12-19T21:59:17.896Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -33586,8 +33586,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "967cc4b8630d318f6db8b18a349a13f1dc48a84af824fc958d6a4a342ca2ebb8",
-      "created_at": "2026-12-19T20:42:46.194Z"
+      "content_hash": "fea24b02a9535f7b52582770a4d2494d596fbb3b7e44a0ddff903dc859f6b880",
+      "created_at": "2026-12-19T21:59:20.116Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

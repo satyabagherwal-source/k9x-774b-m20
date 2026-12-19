@@ -20452,3 +20452,5 @@
 | `CYCLE-20261219-5H0Q` | `2026-12-19T21:46:14.762Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15046` | Yes (`820da866...`) |
 | `CYCLE-20261219-5MJV` | `2026-12-19T21:46:21.931Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15047` | Yes (`e00af35e...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T21:47:04.032Z` | `storybookjs-storybook` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CF85E41F` [Domain D] | Yes (`ae939cdd...`) |
+| `CYCLE-20261219-LZEL` | `2026-12-19T21:59:05.085Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`85bf43fc...`) |
+| `CYCLE-20261219-M1QU` | `2026-12-19T21:59:08.118Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15048` | Yes (`7bd55215...`) |

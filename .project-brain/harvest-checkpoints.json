@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T21:46:21.947Z",
+  "last_updated": "2026-12-19T21:59:08.134Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1790,14 +1790,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
-      "content_hash": "50da0d8be0aa2fd380c7f415ccd863590514e0499ddb3f8223454b8d758ae781",
-      "verified_at": "2026-12-14T05:40:29.033Z",
+      "content_hash": "85bf43fc020b897c963e3ea722ff38c66fef50671d84719c05493dbc7c2783b4",
+      "verified_at": "2026-12-19T21:59:05.108Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T05:40:29.033Z"
+      "last_updated": "2026-12-19T21:59:05.108Z"
     },
     "ConwayResearch/Underdog-Saluki-27B-1.0": {
       "repository": "ConwayResearch/Underdog-Saluki-27B-1.0",
@@ -5271,14 +5271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeronsh-zeron",
-      "content_hash": "7cc369f13b709c6ae996561a4fd4859aa483e7c3c218e5b0b91e51dae1f20305",
-      "verified_at": "2026-12-18T04:42:30.362Z",
+      "content_hash": "7bd55215f11051801d5cfdbca4efbacac9f9569d0ee9a013ef5d9bef2db381bc",
+      "verified_at": "2026-12-19T21:59:08.133Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:42:30.362Z"
+      "last_updated": "2026-12-19T21:59:08.133Z"
     },
     "welldone-software/why-did-you-render": {
       "repository": "welldone-software/why-did-you-render",

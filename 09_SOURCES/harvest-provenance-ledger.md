@@ -20485,3 +20485,5 @@ Every entry in this ledger must capture:
 | `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `31388d49` | Multi-dimensional audit evidence | 2026-12-19T21:46:14.767Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7326a006` | Multi-dimensional audit evidence | 2026-12-19T21:46:21.936Z |
 | `learn-dom-d-cf85e41f` | `project://storybookjs-storybook` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md` | 2026-12-19T21:47:04.032Z |
+| `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-19T21:59:05.091Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `e981fe43` | Multi-dimensional audit evidence | 2026-12-19T21:59:08.124Z |

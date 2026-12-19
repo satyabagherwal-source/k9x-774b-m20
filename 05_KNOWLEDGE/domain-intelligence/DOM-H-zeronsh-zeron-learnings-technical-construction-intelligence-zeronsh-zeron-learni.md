@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T00:10:10.573Z",
+  "timestamp": "2026-12-19T21:59:17.383Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeronsh-zeron-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeronsh-zeron-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T00:10:10.573Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T21:59:17.383Z`  
 > **Learning ID**: `LEARN-EVO-zeronsh-zeron-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeronsh-zeron-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source**: github ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
-> **Source Version**: `83e15135`  
+> **Source Version**: `e981fe43`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:09:54.631Z  
+> **Timestamp**: 2026-12-19T21:59:06.350Z  
 > **Learning ID**: `learn-github-zeronsh-zeron`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:09:54.470Z  
+> **Harvest Timestamp**: 2026-12-19T21:59:06.345Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3951 stars
+- **Stars / Engagement**: 3986 stars
 
 ---
 
@@ -1503,612 +1503,850 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b139cf68` (2026-12-13)
-**Commit Message**: fix(chat): prevent crashes and OOMs when attaching large files (#1853)
-
-- Bound harness attachment image reads (Claude, Muse, Pi/Cursor/ACP) with bounded_file::read_if_header on blocking threads so large, non-image, or special files are never read into memory.
-- Pass local file paths directly in local chats for non-image files of any size, workspace images, and oversized images instead of copying/uploading and rejecting > 24 MB.
-- Stream remote/ephemeral uploads in 510 KB chunks in apps/zgx and stream-decode UploadCommit atomically off Tokio workers in zeron-engine.
-- Guard oversized local image previews (> 24 MB) in both Rust and Luau UI so ui.image never reads huge files synchronously on the UI thread.
-- Surface file_too_large errors, stop swallowing new-chat send failures, clean up failed optimistic pending entries, and restore attachment cargo on send failure.
+### Incident Patch 1: `e981fe43` (2026-12-19)
+**Commit Message**: Zeron 0.3.33 (#1881)
 
 Co-authored-by: Wing <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `apps/zgx/src/appshots/mod.rs` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +33/-33)
 ```diff
-@@ -224,7 +224,7 @@ pub fn stage(captured: Captured, dir: &std::path::Path) -> Result<Staged, Captur
-     })
- }
+@@ -8271,7 +8271,7 @@ dependencies = [
  
--fn appshot_dir() -> PathBuf {
-+pub(crate) fn appshot_dir() -> PathBuf {
-     std::env::temp_dir().join("zeron-zgx-appshots")
- }
+ [[package]]
+ name = "zatex"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "tiny-skia",
+  "ttf-parser",
+@@ -8340,7 +8340,7 @@ dependencies = [
  
+ [[package]]
+ name = "zeron"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8369,7 +8369,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-audio"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "base64 0.22.1",
+  "cpal 0.18.2",
+@@ -8381,7 +8381,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-cli"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8397,7 +8397,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-client"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8428,7 +8428,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-doc"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "chrono",
+  "loro",
+@@ -8443,7 +8443,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-engine"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "alacritty_terminal",
+  "anyhow",
+@@ -8505,7 +8505,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-harness"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8541,7 +8541,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-launch"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "libc",
+  "tempfile",
+@@ -8550,14 +8550,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-markdown"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "pulldown-cmark",
+ ]
+ 
+ [[package]]
+ name = "zeron-mcp"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8584,7 +8584,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-mobile"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "async-trait",
+  "serde",
+@@ -8611,14 +8611,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-mobile-bindgen"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "uniffi",
+ ]
+ 
+ [[package]]
+ name = "zeron-notify"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "objc",
+  "sha2",
+@@ -8627,19 +8627,19 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-orb"
+-version = "0.3.32"
++version = "0.3.33"
+ 
+ [[package]]
+ name = "zeron-plugin-guard"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "serde_json",
+  "tempfile",
+ ]
+ 
+ [[package]]
+ name = "zeron-preview"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8669,11 +8669,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-preview-label"
+-version = "0.3.32"
++version = "0.3.33"
+ 
+ [[package]]
+ name = "zeron-proto"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "chrono",
+  "pulldown-cmark",
+@@ -8684,7 +8684,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-rpc"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8705,7 +8705,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-sync"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "base64 0.22.1",
+  "block2",
+@@ -8731,7 +8731,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-syntax"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "thiserror 2.0.20",
+  "tree-sitter",
+@@ -8766,14 +8766,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-term"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "alacritty_terminal",
+ ]
+ 
+ [[package]]
+ name = "zeron-term-link"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8790,7 +8790,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-text"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "core-foundation 0.10.1",
+  "core-graphics",
+@@ -8807,7 +8807,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-theme"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8822,7 +8822,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-update"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "futures",
+@@ -8839,11 +8839,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-veil"
+-version = "0.3.32"
++version = "0.3.33"
+ 
+ [[package]]
+ name = "zeron-visual"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "base64 0.22.1",
+  "gltf",
+@@ -8855,7 +8855,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual-gpu"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "image",
+  "pollster",
+@@ -8866,7 +8866,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "cpal 0.17.3",
+@@ -8884,7 +8884,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice-media"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "async-trait",
+  "semver",
+@@ -8899,7 +8899,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice-session"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "async-trait",
+  "futures",
 ```
 
-**File**: `apps/zgx/src/chat.rs` (modified, +279/-43)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -948,6 +948,10 @@ pub fn install(_cx: &mut WindowContext, host: &ScriptHost) {
-     });
+@@ -37,7 +37,7 @@ members = [
+ ]
  
-     reply_functions(host);
-+    host.function("chat.image_previewable", |arg| {
-+        let path = text(&arg);
-+        Value::Bool(path.is_empty() || previewable_local_image(&path))
-+    });
-     let v = view.clone();
-     host.action("chat.open", move |id| {
-         let id = text(&id);
-@@ -3829,6 +3833,10 @@ impl View {
-             chats.after_create.borrow_mut().entry(id).or_default().push(req);
-             return Ok(());
-         }
-+        let field = |key: &str| req.field(key).map(text).filter(|s| !s.is_empty());
-+        let cwd = field("cwd")
-+            .or_else(|| chat["cwd"].as_str().map(Into::into))
-+            .unwrap_or_else(|| "~".into());
-         let mut paths = Vec::new();
-         let mut images = 0;
-         let mut sent_as: std::collections::HashMap<String, String> = std::collections::HashMap::new();
-@@ -3840,10 +3848,13 @@ impl View {
-             if path.is_empty() {
-                 continue;
-             }
--            if a.field("kind").map(text).as_deref() == Some("image") {
-+            let is_img = a.field("kind").map(text).as_deref() == Some("image") || is_image(&path);
-+            if is_img {
-                 images += 1;
-             }
--            if a.field("on_host").is_some_and(Value::truthy) {
-+            if a.field("on_host").is_some_and(Value::truthy)
-+                || use_local_path_directly(&path, is_img, Some(&cwd), target.as_deref())
-+            {
-                 paths.push(path);
-                 continue;
-             }
-@@ -3869,7 +3880,12 @@ impl View {
-                     paths.push(at)
-                 }
-                 Err(why) => {
--                    self.mark_failed(&id, &message_id, None);
-+                    if fresh {
-+                        chats.starting.borrow_mut().remove(&id);
-+                        chats.publish_views();
-+                    }
-+                    self.forget_pending(&id, &message_id);
-+                    self.publish_messages();
-                     return Err(why);
-                 }
-             }
-@@ -3929,10 +3945,6 @@ impl View {
-         }
-         let set_config = fresh.then(|| json!({ "op": "setChatConfig", "chatId": id, "config": config }));
-         let switching = fresh && changes_agent(&chat["config"], &config);
--        let field = |key: &str| req.field(key).map(text).filter(|s| !s.is_empty());
--        let cwd = field("cwd")
--            .or_else(|| chat["cwd"].as_str().map(Into::into))
--            .unwrap_or_else(|| "~".into());
-         let mut request = run_request(&config, &cwd);
-         request["prompt"] = json!(prompt);
-         if !paths.is_empty() {
-@@ -4313,6 +4325,7 @@ impl View {
-             "action": action,
-         });
-         let target = chats.target(&chat);
-+        let cwd = chat["cwd"].as_str();
-         if action == "commit" {
-             params["text"] = json!(args.field("text").map(text).unwrap_or_default());
-             params["expectedTextHash"] = lease.hash.clone();
-@@ -4323,7 +4336,11 @@ impl View {
-                     if path.is_empty() {
-                         continue;
-                     }
--                    if a.field("on_host").is_some_and(Value::truthy) {
-+                    let is_img =
-+                        a.field("kind").map(text).as_deref() == Some("image") || is_image(&path);
-+                    if a.field("on_host").is_some_and(Value::truthy)
-+                        || use_local_path_directly(&path, is_img, cwd, target.as_deref())
-+                    {
-                         paths.push(path);
-                         continue;
-                     }
-@@ -4627,6 +4644,58 @@ async fn command_with(chat: &str, command: Json, transfers: &[Json]) -> Result<(
- }
+ [workspace.package]
+-version = "0.3.32"
++version = "0.3.33"
+ edition = "2024"
+ license = "MIT"
+ publish = false
+```
+
+**File**: `apps/zgx/Cargo.lock` (modified, +12/-12)
+```diff
+@@ -6530,7 +6530,7 @@ dependencies = [
  
- const MAX_ATTACHMENT_BYTES: u64 = 24 * 1024 * 1024;
-+const MAX_IMAGE_PREVIEW_BYTES: u64 = MAX_ATTACHMENT_BYTES;
-+const UPLOAD_RAW_CHUNK: usize = (CHUNK / 4) * 3;
+ [[package]]
+ name = "zatex"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "ttf-parser",
+ ]
+@@ -6696,7 +6696,7 @@ checksum = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+ 
+ [[package]]
+ name = "zeron-cli"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -6711,15 +6711,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-launch"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "libc",
+  "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+ name = "zeron-notify"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "objc",
+  "sha2",
+@@ -6728,18 +6728,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-plugin-guard"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "serde_json",
+ ]
+ 
+ [[package]]
+ name = "zeron-preview-label"
+-version = "0.3.32"
++version = "0.3.33"
+ 
+ [[package]]
+ name = "zeron-proto"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "chrono",
+  "pulldown-cmark 0.12.2",
+@@ -6750,7 +6750,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-theme"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -6764,7 +6764,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-update"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "futures",
+@@ -6781,7 +6781,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "base64 0.22.1",
+  "gltf",
+@@ -6793,7 +6793,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual-gpu"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "pollster",
+  "tracing",
+@@ -6803,7 +6803,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice"
+-version = "0.3.32"
++version = "0.3.33"
+ dependencies = [
+  "anyhow",
+  "cpal",
+```
+
+---
+
+### Incident Patch 2: `3875feb1` (2026-12-19)
+**Commit Message**: zgx: pin to zgx main (95de34156), no backport branch (#1880)
+
+apps/zgx now builds on zgx main instead of a backport branch. It brings
+in every script being equal (plugins fully trusted, so the app-side
+grants and plugin network guard go), zgx's mlua fork for the engine and
+visual crates, and zgx #3624, which stops a display: contents node from
+taking the pointer: with plugins loaded the transcript couldn't be
+scrolled, pressed or selected.
+
+The composer's ⌘L hint goes; ⌘L still focuses the composer.
+
+Co-authored-by: Wing <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +31/-30)
+```diff
+@@ -3576,34 +3576,6 @@ dependencies = [
+  "windows-sys 0.61.2",
+ ]
+ 
+-[[package]]
+-name = "mlua"
+-version = "0.12.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7a7ae6b65bf54b7fdd4cf5b6f44f60862350ebf3fe3779b3a9cc005e7fa14f81"
+-dependencies = [
+- "bstr",
+- "either",
+- "libc",
+- "mlua-sys",
+- "num-traits",
+- "parking_lot",
+- "rustc-hash 2.1.3",
+-]
+-
+-[[package]]
+-name = "mlua-sys"
+-version = "0.13.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1631cda17bd6486410ab751d91f5fd4484f441589278cdad879eb3afc721a285"
+-dependencies = [
+- "cc",
+- "cfg-if",
+- "libc",
+- "luau0-src",
+- "pkg-config",
+-]
+-
+ [[package]]
+ name = "moxcms"
+ version = "0.8.1"
+@@ -8491,7 +8463,6 @@ dependencies = [
+  "image",
+  "libc",
+  "loro",
+- "mlua",
+  "notify 7.0.0",
+  "portable-pty",
+  "reqwest",
+@@ -8528,6 +8499,7 @@ dependencies = [
+  "zeron-theme",
+  "zeron-update",
+  "zeron-visual",
++ "zgx-mlua",
+  "zip",
+ ]
+ 
+@@ -8876,9 +8848,9 @@ dependencies = [
+  "base64 0.22.1",
+  "gltf",
+  "image",
+- "mlua",
+  "naga",
+  "thiserror 2.0.20",
++ "zgx-mlua",
+ ]
+ 
+ [[package]]
+@@ -8976,6 +8948,35 @@ dependencies = [
+  "syn 3.0.3",
+ ]
+ 
++[[package]]
++name = "zgx-mlua"
++version = "0.12.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "082c1cea181e26ddda745d79cdc7881fbd663f4ae89154fc1611bb2a5819188d"
++dependencies = [
++ "bstr",
++ "either",
++ "libc",
++ "luau0-src",
++ "num-traits",
++ "parking_lot",
++ "rustc-hash 2.1.3",
++ "zgx-mlua-sys",
++]
 +
-+fn previewable_local_image(path: &str) -> bool {
-+    match std::fs::metadata(path) {
-+        Ok(meta) => meta.is_file() && meta.len() <= MAX_IMAGE_PREVIEW_BYTES,
-+        Err(_) => true,
-+    }
-+}
++[[package]]
++name = "zgx-mlua-sys"
++version = "0.13.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a6c25d6cd869746c86c276e380cb4ff0a40f1bf1ba699ec5d0fbd24fd1cfbe46"
++dependencies = [
++ "cc",
++ "cfg-if",
++ "libc",
++ "luau0-src",
++ "pkg-config",
++]
 +
-+fn path_is_within(path: &std::path::Path, root: &std::path::Path) -> bool {
-+    if path.as_os_str().is_empty() || root.as_os_str().is_empty() {
-+        return false;
-+    }
-+    if let (Ok(canon_path), Ok(canon_root)) =
-+        (std::fs::canonicalize(path), std::fs::canonicalize(root))
-+    {
-+        return canon_path.starts_with(&canon_root);
-+    }
-+    path.starts_with(root)
-+}
+ [[package]]
+ name = "zip"
+ version = "7.2.0"
+```
+
+**File**: `apps/zgx/Cargo.lock` (modified, +237/-94)
+```diff
+@@ -30,20 +30,21 @@ dependencies = [
+ [[package]]
+ name = "accesskit_atspi_common"
+ version = "0.19.1"
+-source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
++source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+  "atspi-common",
+  "phf",
+  "serde",
++ "unicode-segmentation",
+  "zvariant",
+ ]
+ 
+ [[package]]
+ name = "accesskit_consumer"
+ version = "0.38.0"
+-source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
++source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
+ dependencies = [
+  "accesskit",
+  "hashbrown 0.16.1",
+@@ -66,7 +67,7 @@ dependencies = [
+ [[package]]
+ name = "accesskit_macos"
+ version = "0.26.3"
+-source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
++source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+@@ -79,7 +80,7 @@ dependencies = [
+ [[package]]
+ name = "accesskit_unix"
+ version = "0.22.1"
+-source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
++source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
+ dependencies = [
+  "accesskit",
+  "accesskit_atspi_common",
+@@ -96,7 +97,7 @@ dependencies = [
+ [[package]]
+ name = "accesskit_windows"
+ version = "0.34.0"
+-source = "git+https://github.com/zeronsh/zgx?rev=72036e0f9f52f0042011cc0a363ab40b304dac0c#72036e0f9f52f0042011cc0a363ab40b304dac0c"
++source = "git+https://github.com/zeronsh/zgx?rev=95de34156c896dfe6899dde955f17d87f79887f7#95de34156c896dfe6899dde955f17d87f79887f7"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+@@ -501,6 +502,15 @@ version = "0.23.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+ 
++[[package]]
++name = "bincode"
++version = "1.3.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b1f45e9417d87227c7a56d22e471c6206462cba514c7590c09aff4cf6d1ddcad"
++dependencies = [
++ "serde",
++]
 +
-+fn use_local_path_directly(
-+    path: &str,
-+    is_img: bool,
-+    cwd: Option<&str>,
-+    target: Option<&str>,
-+) -> bool {
-+    if target.is_some() {
-+        return false;
-+    }
-+    let file = std::path::Path::new(path);
-+    if path_is_within(file, &crate::pasted::folder())
-+        || path_is_within(file, &crate::appshots::appshot_dir())
-+    {
-+        return false;
-+    }
-+    if is_img {
-+        let in_cwd = cwd
-+            .filter(|d
-```
-
-**File**: `apps/zgx/src/composer_atoms_tests.rs` (modified, +30/-0)
-```diff
-@@ -901,5 +901,35 @@ fn side_chat_attach_and_drop_insert_inline_chips() {
-     }
- }
+ [[package]]
+ name = "bit-set"
+ version = "0.9.1"
+@@ -1356,6 +1366,49 @@ dependencies = [
+  "simd-adler32",
+ ]
  
-+#[test]
-+fn dropping_huge_image_attaches_as_file_without_ui_image_src() {
-+    let dir = std::env::temp_dir().join(format!("zeron-huge-drop-{}", std::process::id()));
-+    std::fs::create_dir_all(&dir).unwrap();
-+    let huge = dir.join("gigantic.png");
-+    let file = std::fs::File::create(&huge).unwrap();
-+    file.set_len(2 * 1024 * 1024 * 1024).unwrap();
-+    drop(file);
++[[package]]
++name = "fearless_simd"
++version = "1.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599"
 +
-+    let mut app = mount_fixture("chat_fixture.luau");
-+    run_cmd(&app, "go_s6");
-+    app.frames(25);
++[[package]]
++name = "filtra"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f4fe2f96c3e8a70b25d12e19aee14e2680d8a8655e568debdc42803873014adc"
++dependencies = [
++ "filtra_core",
++ "filtra_kernels",
++ "filtra_types",
++]
 +
-+    let composer = app.bounds("#chat-composer");
-+    app.ui.dispatch(InputEvent::FilesDrop {
-+        x: composer.x + composer.width * 0.5,
-+        y: composer.y + composer.height * 0.5,
-+        paths: vec![huge.clone()].into(),
-+    });
-+    app.frames(15);
++[[package]]
++name = "filtra_core"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4d882e6081d3977a22432dd752f4b031e0ec36b0dc7b038dd245b48c79b59a85"
++dependencies = [
++ "filtra_types",
++]
++
++[[package]]
++name = "filtra_kernels"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "db6d702fd6fdb7ee6853aa518ede0e9eeb872f3ae0808e461d9f9c0ab2b851dc"
++dependencies = [
++ "fearless_simd",
++ "filtra_core",
++ "filtra_types",
++]
++
++[[package]]
++name = "filtra_types"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "41f1c187a92e1ee39a2e70ca7c569d53302c13ed721cce8deefe834595263d9f"
++
+ [[package]]
+ name = "find-msvc-tools"
+ version = "0.1.15"
+@@ -1779,6 +1832,7 @@ dependencies = [
+  "cfg-if",
+  "crunchy",
+  "num-traits",
++ "serde",
+  "zerocopy",
+ ]
  
-+    let cargo = read_state(&app, "chat.composer.cargo");
-+    let Value::List(items) = cargo else {
-+        panic!("expected cargo list, got {cargo:?}");
-+    };
-+    assert_eq!(items.len(), 1);
-+    assert_eq!(items[0].field("kind"), Some(&Value::from("file")));
-+    assert_eq!(items[0].field("src"), None);
-+    assert_eq!(items[0].field("name"), Some(&Value::from("gigantic.png")));
+@@ -1811,6 +1865,8 @@ dependencies = [
+  "allocator-api2",
+  "equivalent",
+  "foldhash 0.2.0",
++ "serde",
++ "serde_core",
+ ]
  
-+    let _ = std::fs::remove_dir_all(&dir);
-+}
+ [[package]]
+@@ -2220,6 +2276,12 @@ version = "0.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "09e54e57b4c48b40f7aec75635392b12b3421fa26fe8b4332e63138ed278459c"
+ 
++[[package]]
++name = "imagesize"
++version = "0.15.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "65b27460c2c92b037f3f94c538ed9a3342f3fdf923606781629ccb35f82d042a"
++
+ [[package]]
+ name = "indexmap"
+ version = "2.14.2"
+@@ -2228,6 +2290,8 @@ checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
+ dependencies = [
+  "equivalent",
+  "hashbrown 0.17.1",
++ "serde",
++ "serde_core",
+ ]
+ 
+ [[package]]
+@@ -2688,34 +2752,6 @@ dependencies = [
+  "windows-sys 0.61.2",
+ ]
+ 
+-[[package]]
+-name = "mlua"
+-version = "0.12.2"
+-source = "registry+https://github.com/rust-lang/crates.io-
 ```
 
-**File**: `apps/zgx/src/images.rs` (modified, +3/-0)
+**File**: `apps/zgx/Cargo.toml` (modified, +16/-14)
 ```diff
-@@ -39,6 +39,9 @@ fn path_of(arg: &Value) -> Result<String, String> {
+@@ -17,12 +17,12 @@ layout_probe = []
  
- fn decode(path: &str) -> Result<Arc<zgx::image::ImageData>, String> {
-     let meta = std::fs::metadata(path).map_err(|e| e.to_string())?;
-+    if !meta.is_file() {
-+        return Err("The image isn't a regular file".into());
-+    }
-     if meta.len() > MAX_BYTES {
-         return Err("The image is too large to copy".into());
-     }
-```
-
-**File**: `apps/zgx/src/pasted.rs` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ pub fn install(host: &ScriptHost, platform: Rc<RefCell<Option<PlatformService>>>
-     });
- }
+ [dependencies]
+ lz4_flex = { version = "0.11", default-features = false, features = ["safe-encode", "safe-decode"] }
+-zgx = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["mimalloc", "terminal", "webkitgtk"] }
+-zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["inspect", "i18n", "scene3d"] }
+-zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", default-features = false }
++zgx = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["mimalloc", "terminal", "webkitgtk"] }
++zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["inspect", "i18n", "scene3d"] }
++zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", default-features = false }
+ rusqlite = { version = "0.32", features = ["bundled", "limits", "hooks"] }
+-zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", default-features = false, features = ["fetch"] }
++zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", default-features = false, features = ["fetch"] }
+ image = { version = "0.25.10", default-features = false, features = ["webp", "ico"] }
+ ureq = { version = "2", features = ["json"] }
+ png = "0.18"
+@@ -67,23 +67,25 @@ block = "0.1"
+ core-foundation = "0.10"
+ core-graphics = { version = "0.24", features = ["elcapitan", "highsierra", "link"] }
+ foreign-types = "0.5"
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["ghostty"] }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["ghostty"] }
  
--fn folder() -> PathBuf {
-+pub(crate) fn folder() -> PathBuf {
-     std::env::temp_dir().join("zeron-zgx-pasted")
- }
+ [target.'cfg(windows)'.dependencies]
+ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Console", "Win32_System_Registry", "Win32_System_Threading", "Win32_System_Time", "Win32_UI_WindowsAndMessaging"] }
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c", features = ["webview2"] }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7", features = ["webview2"] }
  
+ [target.'cfg(target_os = "linux")'.dependencies]
+ libdbus-sys = { version = "0.2.7", features = ["vendored"] }
+ 
+ [patch.crates-io]
+-wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-winit = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
+-accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "72036e0f9f52f0042011cc0a363ab40b304dac0c" }
++wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++winit = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++zgx-mlua = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
++zgx-mlua-sys = { git = "https://github.com/zeronsh/zgx", rev = "95de34156c896dfe6899dde955f17d87f79887f7" }
+ 
+ [profile.dev.package."*"]
+ opt-level = 3
 ```
 
-**File**: `apps/zgx/ui/locales/en.json` (modified, +2/-0)
+**File**: `apps/zgx/plugins-builtin/git/zeron.luau` (modified, +6/-0)
 ```diff
-@@ -3143,6 +3143,7 @@
-       "side_chat": "Side chat",
-       "placeholder": "Ask the side chat…",
-       "didnt_send": "Your message didn't send",
-+      "file_too_large": "That file is too large to upload (24 MB max).",
-       "couldnt_fork": "Couldn't fork this chat",
-       "forking": "Forking…",
-       "retry": "Retry"
-@@ -3230,6 +3231,7 @@
-       "edit_conflict": "The queued message changed meanwhile: your edit wasn't saved",
-       "edit_not_saved": "Your edit wasn't saved",
-       "didnt_send": "Your message didn't send",
-+      "file_too_large": "That file is too large to upload (24 MB max).",
-       "didnt_remove": "Couldn't remove that message",
-       "starting_cloud": "Starting a Cloud machine…",
-       "starting": "Starting the chat…",
-```
-
-**File**: `apps/zgx/ui/locales/zh-Hans.json` (modified, +2/-0)
-```diff
-@@ -3143,6 +3143,7 @@
-       "side_chat": "侧边对话",
-       "placeholder": "询问侧边对话…",
-       "didnt_send": "消息未发送",
-+      "file_too_large": "文件太大，无法上传（最大 24 MB）。",
-       "couldnt_fork": "无法分叉此对话",
-       "forking": "正在分叉…",
-       "retry": "重试"
-@@ -3230,6 +3231,7 @@
-       "edit_conflict": "队列中的消息已更改：你的编辑未保存",
-       "edit_not_saved": "你的编辑未保存",
-       "didnt_send": "消息未发送",
-+      "file_too_large": "文件太大，无法上传（最大 24 MB）。",
-       "didnt_remove": "无法移除这条消息",
-       "starting_cloud": "正在启动 Cloud 设备…",
-       "starting": "正在开始对话…",
-```
-
-**File**: `apps/zgx/ui/screens/chat/asks.luau` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ function M.queue_edits(e: Edits): { [string]: any }
- 		end)
- 		store.queue_finish(id, now.item, action, if action == "commit" then words else nil, if action == "commit" then files else nil):after(function() end, function(err: any)
- 			local why = err and err.message
--			e.say("danger", if why == "conflict" then "chat.composer.edit_conflict" else "chat.composer.edit_not_saved")
-+			e.say("danger", if why == "conflict" then "chat.composer.edit_conflict" elseif why == "too_large" then "chat.composer.file_too_large" else "chat.composer.edit_not_saved")
- 		end)
+@@ -711,6 +711,12 @@ return function(id: string): any
+ 		publish_items()
  	end
- 	return {
+ 
++	function M.command(spec: { [string]: any })
++		local named = table.clone(spec)
++		named.id = `{id}/{spec.id}`
++		ui.command(named)
++	end
++
+ 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
+ 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
+ 		local kind = `{id}.{name}`
 ```
 
----
-
-### Incident Patch 2: `d9be8e07` (2026-12-14)
-**Commit Message**: fix(mcp): request offline_access so OAuth MCP servers issue refresh tokens (#1858)
-
-* MCP sign-in: ask for offline_access when the authorization server offers it
-
-Ory Hydra (Tripo's authorization server, and others) issues a refresh token
-only when `offline_access` is granted. Zeron's MCP sign-in asked for the
-resource's own scopes, which never include it, so such a connection got an
-access token alone and dropped to signed-out when it expired (about an
-hour), with nothing to refresh it.
-
-- The scopes a sign-in asks for get `offline_access` added when the
-  authorization server advertises it and neither it nor Hydra's `offline`
-  alias is already there. This applies whatever their source: a server's
-  WWW-Authenticate hint, resource or server metadata, a connection's stored
-  scopes (a re-sign-in reuses them, which would otherwise repeat the gap
-  forever), or scopes asked for explicitly.
-- Dynamic client registration names the scopes the client will ask for
-  (RFC 7591 `scope`), so a server that limits a client to its registered
-  scopes allows them all.
-
-* MCP sign-in: register again without scope when a server refuses it
-
-Some authorization servers may reject RFC 7591 client met
-
-**File**: `crates/engine/src/agent_accounts.rs` (modified, +1/-0)
+**File**: `apps/zgx/plugins-builtin/github/watch.luau` (modified, +1/-1)
 ```diff
-@@ -10253,6 +10253,7 @@ sys.exit(0)
-             saved_at: 1,
-             created_at: None,
-             store_key: None,
-+            credentials_verified: false,
-             source_fingerprint: None,
-         };
-         let outcome = accounts.antigravity_usage(&slot).await;
+@@ -366,7 +366,7 @@ return function(zeron: any, pulls: any)
+ 		beat += 1
+ 		round()
+ 	end)
+-	ui.command {
++	zeron.command {
+ 		id = "refresh",
+ 		title = zeron.s("command.refresh"),
+ 		run = function()
 ```
 
-**File**: `crates/engine/src/mcp_servers/oauth.rs` (modified, +283/-25)
+**File**: `apps/zgx/plugins-builtin/github/zeron.luau` (modified, +6/-0)
 ```diff
-@@ -53,6 +53,9 @@ pub struct DiscoveredOAuth {
-     pub registration_endpoint: Option<String>,
-     pub resource: Option<String>,
-     pub scopes: Vec<String>,
-+    /// The authorization server advertises `offline_access`, the scope under
-+    /// which it issues a refresh token (see [`with_offline_access`]).
-+    pub offline_access: bool,
- }
+@@ -711,6 +711,12 @@ return function(id: string): any
+ 		publish_items()
+ 	end
  
- #[derive(Clone)]
-@@ -130,6 +133,11 @@ struct DynamicClientRegistrationRequest {
-     grant_types: Vec<String>,
-     response_types: Vec<String>,
-     token_endpoint_auth_method: String,
-+    /// The scopes the client will ask for (RFC 7591): a server that limits a
-+    /// client to its registered scopes (Ory Hydra) then allows them all,
-+    /// `offline_access` included.
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    scope: Option<String>,
- }
- 
- #[derive(Debug, Deserialize)]
-@@ -272,6 +280,48 @@ fn names_server(resource: &Url, server: &Url) -> bool {
-     path == above || path.strip_prefix(above).is_some_and(|rest| rest.starts_with('/'))
- }
- 
-+const OFFLINE_ACCESS: &str = "offline_access";
++	function M.command(spec: { [string]: any })
++		local named = table.clone(spec)
++		named.id = `{id}/{spec.id}`
++		ui.command(named)
++	end
 +
-+/// `scopes` with `offline_access` added when the authorization server
-+/// advertises it and neither it nor Hydra's `offline` alias is asked for yet.
-+/// Resource metadata lists the resource's own scopes and never
-+/// `offline_access`, and servers such as Ory Hydra issue a refresh token only
-+/// when it is granted: without it the vault has nothing to refresh with, and
-+/// the connection drops to signed-out when the access token expires.
-+/// Applied to every sign-in's scopes, not only discovered ones: a re-sign-in
-+/// asks for the scopes its connection was stored with, and a connection
-+/// first signed in without `offline_access` would otherwise lack a refresh
-+/// token for good.
-+pub(crate) fn with_offline_access(mut scopes: Vec<String>, advertised: bool) -> Vec<String> {
-+    if advertised
-+        && !scopes.is_empty()
-+        && !scopes.iter().any(|s| s == OFFLINE_ACCESS || s == "offline")
-+    {
-+        scopes.push(OFFLINE_ACCESS.to_owned());
-+    }
-+    scopes
-+}
-+
-+/// The scopes to ask for: the server's `WWW-Authenticate` hint, else the
-+/// protected resource's `scopes_supported`, else the authorization server's;
-+/// with `offline_access` when the authorization server offers it.
-+fn discovered_scopes(
-+    hint: Option<&str>,
-+    resource_scopes: &[String],
-+    server_scopes: &[String],
-+) -> Vec<String> {
-+    let scopes: Vec<String> = match hint {
-+        Some(hint) => hint.split_whitespace().map(str::to_owned).collect(),
-+        None if !resource_scopes.is_empty() => resource_scopes.to_vec(),
-+        None => server_scopes.to_vec(),
-+    };
-+    with_offline_access(scopes, offers_offline_access(server_scopes))
-+}
-+
-+fn offers_offline_access(server_scopes: &[String]) -> bool {
-+    server_scopes.iter().any(|s| s == OFFLINE_ACCESS)
-+}
-+
- fn bound_resource(
-     server: &Url,
-     stated: Option<&str>,
-@@ -471,15 +521,13 @@ pub async fn discover_oauth(
-         )
-     })?;
- 
--    let scopes = if let Some(hint) = hinted_scope {
--        hint.split_whitespace().map(str::to_owned).collect()
--    } else if let Some(ref p) = prm
--        && !p.scopes_supported.is_empty()
--    {
--        p.scopes_supported.clone()
--    } else {
--        auth_meta.scopes_supported
--    };
-+    let scopes = discovered_scopes(
-+        hinted_scope.as_deref(),
-+        prm.as_ref()
-+            .map(|p| p.scopes_supported.as_slice())
-+            .unwrap_or_default(),
-+        &auth_meta.scopes_supported,
-+    );
- 
-     let mut endpoints = vec![
-         auth_meta.authorization_endpoint.as_str(),
-@@ -499,36 +547,63 @@ pub async fn discover_oauth(
-         registration_endpoint: auth_meta.registration_endpoint,
-         resource,
-         scopes,
-+        offline_access: offers_offline_access(&auth_meta.scopes_supported),
-     })
- }
- 
- async fn register_dynamic_client(
-     http: &reqwest::Client,
-     registration_endpoint: &str,
-     redirect_uri: &str,
-+    scopes: &[String],
- ) -> Result<(String, Option<String>), String> {
--    let payload = DynamicClientRegistrationRequest {
-+    let mut payload = DynamicClientRegistrationRequest {
-         client_name: "Zeron".into(),
-         redirect_uris: vec![redirect_uri.to_owned()],
-         grant_types: vec!["authorization_code".into(), "refresh_token".into()],
-         response_types: vec!["code".into()],
-         token_endpoint_auth_method: "none".into(),
-+        scope: (!scopes.is_empty()).then(|| scopes.join(" ")),
-     };
-+    match register_once(http, registration_endpoint, &payload).await? {
-+        Ok(client) => Ok(client),
-+        // A server that refuses the client metadata over its `scope`
-+        // (RFC 7591 lets it): registered as before, without one.
-+        Err((400 | 422, _)) if payload.scope.is_some() => {
-+            payload.scope = None;
-+            register_once(http, registration_endpoint, &payload)
-+                .await?
-+                .map_err(registration_rejected)
-+        }
-+       
+ 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
+ 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
+ 		local kind = `{id}.{name}`
 ```
 
----
-
-### Incident Patch 3: `adcb126a` (2026-12-13)
-**Commit Message**: fix(vault): accept up to 1024 MCP OAuth scopes (#1857)
-
-Cloudflare's MCP sign-in grants up to 405 scopes; the vault capped a connection at 64, so the save failed after a successful sign-in with "scopes must be a list of scope strings". Raise the cap to 1024, accept a space-delimited scope string, name the limits in the refusal, and raise the /vault body cap to 512 KiB to fit.
-
-**File**: `edge/src/vault-routes.ts` (modified, +7/-4)
+**File**: `apps/zgx/plugins-builtin/parallax-scenes/zeron.luau` (modified, +6/-0)
 ```diff
-@@ -24,7 +24,7 @@ import { cloudAccountName } from "./cloud/policy";
+@@ -711,6 +711,12 @@ return function(id: string): any
+ 		publish_items()
+ 	end
  
- const ID_RE = /^[A-Za-z0-9_-]{1,128}$/;
- const KEY_RE = /^[A-Za-z0-9_-]{1,128}$/;
--const MAX_BODY_BYTES = 64 * 1024;
-+const MAX_BODY_BYTES = 512 * 1024;
- const MAX_AUTHORIZED_DEVICES = 64;
- const MAX_CONNECTION_BATCH = 100;
- 
-@@ -426,10 +426,13 @@ export const handleVaultRoute = async (
-         }
-         let scopes: string[] | undefined;
-         if (b.scopes !== undefined) {
--          if (!Array.isArray(b.scopes) || !b.scopes.every((s) => typeof s === "string")) {
--            return bad("scopes must be a list of strings.");
-+          if (typeof b.scopes === "string") {
-+            scopes = b.scopes.split(/\s+/).filter(Boolean);
-+          } else if (Array.isArray(b.scopes) && b.scopes.every((s) => typeof s === "string")) {
-+            scopes = b.scopes as string[];
-+          } else {
-+            return bad("scopes must be a list of strings or one space-separated string.");
-           }
--          scopes = b.scopes as string[];
-         }
-         const req: PutConnectionRequest = {
-           name: b.name,
++	function M.command(spec: { [string]: any })
++		local named = table.clone(spec)
++		named.id = `{id}/{spec.id}`
++		ui.command(named)
++	end
++
+ 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
+ 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
+ 		local kind = `{id}.{name}`
 ```
 
-**File**: `edge/test/workerd/vault-routes.workerd.test.ts` (modified, +7/-1)
+**File**: `apps/zgx/plugins-dev/account-pin/zeron.luau` (modified, +6/-0)
 ```diff
-@@ -145,7 +145,7 @@ describe("/vault routes → VAULT service binding", () => {
-     await bad("POST", "/vault/org1/accounts/codex/active", { slot: "bad id!" });
-     await bad("POST", "/vault/org1/accounts/codex/active", {});
-     await bad("DELETE", "/vault/org1/accounts/codex/bad%20id");
--    await bad("PUT", "/vault/org1/credentials/codex", { material: { key: "x".repeat(70_000) }, authorizedDevices: [] });
-+    await bad("PUT", "/vault/org1/credentials/codex", { material: { key: "x".repeat(600_000) }, authorizedDevices: [] });
-     expect((await call("GET", "/vault/other-org", bearer)).status).toBe(403);
-     expect((await call("GET", "/vault/org1/nope", bearer)).status).toBe(404);
-   });
-@@ -191,6 +191,12 @@ describe("/vault routes → VAULT service binding", () => {
-     expect(await putRes.json()).toMatchObject({ id: "mcp:linear", kind: "mcp", name: "Linear" });
-     expect((await lastCall("putConnection")).args).toEqual([caller, "mcp:linear", putBody]);
+@@ -711,6 +711,12 @@ return function(id: string): any
+ 		publish_items()
+ 	end
  
-+    const granted = Array.from({ length: 405 }, (_, i) => `account.zone-${i}:read`);
-+    const oauthBody = { name: "Cloudflare", url: "https://mcp.cloudflare.com/mcp", authKind: "oauth" };
-+    expect((await call("PUT", "/vault/org1/connections/mcp:cloudflare", bearer, { ...oauthBody, scopes: granted.join(" ") })).status).toBe(200);
-+    expect((await lastCall("putConnection")).args).toEqual([caller, "mcp:cloudflare", { ...oauthBody, scopes: granted }]);
-+    expect((await call("PUT", "/vault/org1/connections/mcp:cloudflare", bearer, { ...oauthBody, scopes: 7 })).status).toBe(400);
++	function M.command(spec: { [string]: any })
++		local named = table.clone(spec)
++		named.id = `{id}/{spec.id}`
++		ui.command(named)
++	end
 +
-     expect((await call("PATCH", "/vault/org1/connections/mcp%3Alinear", bearer, { enabled: false, accountLabel: null })).status).toBe(200);
-     expect((await lastCall("updateConnection")).args).toEqual([caller, "mcp:linear", { enabled: false, accountLabel: null }]);
- 
-```
-
-**File**: `edge/vault/src/connections.ts` (modified, +7/-4)
-```diff
-@@ -47,8 +47,10 @@ const MAX_LABEL_LENGTH = 200;
- const MAX_AUTHORIZED_DEVICES = 32;
- const MAX_HEADERS = 32;
- const MAX_HEADER_VALUE_LENGTH = 8192;
--const MAX_SCOPES = 64;
-+const MAX_SCOPES = 1024;
- const MAX_SCOPE_LENGTH = 128;
-+const SCOPES_MESSAGE = (what: string) =>
-+  `${what} must be a list of scope strings (or one space-separated string): at most ${MAX_SCOPES}, each 1-${MAX_SCOPE_LENGTH} characters`;
- const MAX_TOKEN_LENGTH = 16384;
- const MAX_CLIENT_ID_LENGTH = 512;
- const MAX_CLIENT_SECRET_LENGTH = 4096;
-@@ -143,7 +145,8 @@ const parseAuthorizedDevices = (value: unknown): string[] | undefined => {
-   return out;
- };
- 
--const parseScopes = (value: unknown): string[] | undefined => {
-+const parseScopes = (raw: unknown): string[] | undefined => {
-+  const value = typeof raw === "string" ? raw.split(/\s+/).filter(Boolean) : raw;
-   if (!Array.isArray(value) || value.length > MAX_SCOPES) return undefined;
-   const out: string[] = [];
-   const seen = new Set<string>();
-@@ -263,7 +266,7 @@ const validateMaterial = (
-   let scopes: string[] | undefined;
-   if (raw.scopes !== undefined) {
-     scopes = parseScopes(raw.scopes);
--    if (!scopes) return fail("bad_request", "oauth scopes must be a list of scope strings");
-+    if (!scopes) return fail("bad_request", SCOPES_MESSAGE("oauth scopes"));
-   }
-   let resource: string | undefined;
-   if (raw.resource !== undefined) {
-@@ -451,7 +454,7 @@ export class VaultConnections extends DurableObject<Env> {
-       let requestScopes: string[] = [];
-       if (request.scopes !== undefined) {
-         const parsedScopes = parseScopes(request.scopes);
--        if (!parsedScopes) return fail("bad_request", "scopes must be a list of scope strings");
-+        if (!parsedScopes) return fail("bad_request", SCOPES_MESSAGE("scopes"));
-         requestScopes = parsedScopes;
-       }
- 
-```
-
-**File**: `edge/vault/test/workerd/connections.workerd.test.ts` (modified, +26/-1)
-```diff
-@@ -1,7 +1,7 @@
- import { env, exports } from "cloudflare:workers";
- import { runInDurableObject } from "cloudflare:test";
- import { afterEach, describe, expect, it, vi } from "vitest";
--import type { ConnectionGrantManyRequest, ConnectionGrantRequest, VaultCaller } from "../../src/api";
-+import type { ConnectionGrantManyRequest, ConnectionGrantRequest, PutConnectionRequest, VaultCaller } from "../../src/api";
- import { connectionAad } from "../../src/connections";
- import { envelopeKid, loadKeyring, open, sealJson } from "../../src/crypto";
- import { connectionsStub, devicesStub } from "../../src/names";
-@@ -282,6 +282,31 @@ describe("VaultConnections CRUD, views & encryption", () => {
-       ).toMatchObject({ ok: false, error: "bad_request", status: 400 });
-     }
-   });
-+
-+  it("saves an OAuth sign-in that granted hundreds of scopes, as a list or one space-separated string", async () => {
-+    const { caller } = await setup();
-+    const granted = Array.from({ length: 405 }, (_, i) => `account.zone-${i}:read`);
-+    const put = (scopes: unknown) =>
-+      vault().putConnection(caller, "mcp:cloudflare", {
-+        name: "Cloudflare",
-+        url: "https://mcp.cloudflare.com/mcp",
-+        authKind: "oauth",
-+        scopes,
-+        material: {
-+          kind: "oauth",
-+          accessToken: "at-cf",
-+          tokenEndpoint: "https://mcp.cloudflare.com/token",
-+          clientId: "client-cf",
-+          scopes
-+        }
-+      } as unknown as PutConnectionRequest);
-+
-+    expect(value(await put(granted)).scopes).toEqual(granted);
-+    expect(value(await put(`${granted.join(" ")}  ${granted[0]}`)).scopes).toEqual(granted);
-+    const tooMany = await put(Array.from({ length: 1025 }, (_, i) => `s${i}`));
-+    expect(tooMany).toMatchObject({ ok: false, error: "bad_request", status: 400 });
-+    expect(tooMany.ok ? "" : tooMany.message).toContain("at most 1024");
-+  });
- });
- 
- describe("VaultConnections grants, device authorization, runners & kill switches", () => {
+ 	local offered = ui.shared(`{prefix}.menu_items`, {} :: { any })
+ 	function M.menu_entries(name: string, context: { [string]: any }?): { any }
+ 		local kind = `{id}.{name}`
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1881** (2026-12-19): Zeron 0.3.33 (@wingleeio)
+- **PR #1880** (2026-12-19): zgx: pin to zgx main (95de34156), no backport branch (@wingleeio)
+- **PR #1867** (2026-12-17): Codex: offer to continue a disconnected turn after macOS wakes (@qvipin)
 - **PR #1858** (2026-12-14): fix(mcp): request offline_access so OAuth MCP servers issue refresh tokens (@Gratenes)
 - **PR #1857** (2026-12-13): fix(vault): accept up to 1024 MCP OAuth scopes (@Gratenes)
 - **PR #1855** (2026-12-13): iOS: keep a chat's real model, level, provider and sandbox when they're newer than the app (@wingleeio)
-- **PR #1854** (2026-12-13): Zeron 0.3.32 (@wingleeio)
-- **PR #1853** (2026-12-13): fix(chat): prevent crashes and OOMs when attaching large files (@wingleeio)
-- **PR #1847** (2026-12-12): Zeron 0.3.31 (@wingleeio)
 
 ---
 
@@ -2128,31 +2366,95 @@ Cloudflare's MCP sign-in grants up to 405 scopes; the vault capped a connection 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. chat): prevent crashes and OOMs when attaching large files
+## X. Zeron 0.3.33
 
 **RULE**:
-When implementing operations in `apps/zgx/src/appshots/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b139cf68`: chat): prevent crashes and OOMs when attaching large files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e981fe43`: Zeron 0.3.33. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/src/appshots/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pub(crate) fn appshot_dir() -> PathBuf {
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
+version = "0.3.33"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn appshot_dir() -> PathBuf {
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
+version = "0.3.32"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b139cf68` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e981fe43` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
