@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T13:58:49.307Z",
+  "last_updated": "2026-12-19T14:18:15.950Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1325,14 +1325,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-ocr",
-      "content_hash": "25ee1eb80d6375102bffa0787314c950c89bd6ad2f38b7c7fb1b6a7f5cbb542a",
-      "verified_at": "2026-12-13T23:33:32.413Z",
+      "content_hash": "4fcf19622733ba3246c480bb9273f8dcc98988c9998bc321d15744bd474ca8dd",
+      "verified_at": "2026-12-19T14:18:01.989Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T23:33:32.413Z"
+      "last_updated": "2026-12-19T14:18:01.989Z"
     },
     "Aleph-Alpha/Kolibri-1": {
       "repository": "Aleph-Alpha/Kolibri-1",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "6a09193461d4c0a2fd9e9f853c1f1345a1392e7ba573dce60b7c4b152f95afda",
-      "verified_at": "2026-12-19T06:04:47.829Z",
+      "content_hash": "dd550c7e91f07d2564d23ea77246439d402c0f309bd4d5ab1cfc4500f55450cd",
+      "verified_at": "2026-12-19T14:18:15.949Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T06:04:47.829Z"
+      "last_updated": "2026-12-19T14:18:15.949Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -22889,6 +22889,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-19T11:28:17.003Z"
+    },
+    "mvanhorn/last30days-skill": {
+      "repository": "mvanhorn/last30days-skill",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-mvanhorn-last30days-skill",
+      "content_hash": "d75d0bab51c13a02dbb6228199946a104e4f408f9b446ac9b63bfd189e17365d",
+      "verified_at": "2026-12-19T14:17:58.587Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-19T14:17:58.587Z"
     }
   },
   "repos": {

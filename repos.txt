@@ -6060,3 +6060,7 @@ https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-19T11:27:02.756Z] ---
 # [AI-AGENTS] clipy-recorder/clipy (3893 score) - Open-source, AI-native screen recorder. Record your screen and talk; AI agents l
 https://github.com/clipy-recorder/clipy
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-19T14:17:51.928Z] ---
+# [AI-AGENTS] mvanhorn/last30days-skill (45479 score) - The #1 agentic social search engine. AI agent skill that researches any topic ac
+https://github.com/mvanhorn/last30days-skill

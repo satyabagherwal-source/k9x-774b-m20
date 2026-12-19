@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T13:58:58.654Z",
-  "total_records": 4462,
+  "last_updated": "2026-12-19T14:18:26.582Z",
+  "total_records": 4464,
   "domains": {
     "A": {
       "total": 51,
@@ -131,7 +131,7 @@
       ]
     },
     "D": {
-      "total": 1443,
+      "total": 1445,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1575,7 +1575,9 @@
         "DOM-D-DF4D11A9",
         "domain_intelligence-research-knowledge-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invariant",
         "DOM-D-B45EB658",
-        "domain_intelligence-research-knowledge-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-c"
+        "domain_intelligence-research-knowledge-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-c",
+        "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-learnings-core-invaria"
       ]
     },
     "E": {
@@ -10671,10 +10673,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "db3ced189f23b32bbf3a3f7adef9a9b1971a33256f7f6ecd7ca1503caf7d5e8d",
-      "created_at": "2026-12-19T06:04:48.534Z"
+      "content_hash": "f839ead393abd7a63873be34c54d5cc097c7c8d4cdb147c7546fe1229d767044",
+      "created_at": "2026-12-19T14:18:16.923Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -16083,8 +16085,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-research-knowledge-intelligence-baidu-unlimited-ocr-core-.md",
       "repository": "baidu/Unlimited-OCR",
-      "content_hash": "aa92ff86fd13915f64df4073b3886842428fb9c04ee07aa66cefb5bd45ced446",
-      "created_at": "2026-12-13T23:33:32.812Z"
+      "content_hash": "02e1ea152be73140535fbba6255e0e42febaf0fcc5c32c14822a860b5571436a",
+      "created_at": "2026-12-19T14:18:02.702Z"
     },
     "DOM-D-2A203D84": {
       "record_id": "DOM-D-2A203D84",
@@ -16134,8 +16136,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-learnings-research-knowledge-intelligence-hf-baidu-unlimi.md",
       "repository": "hf-baidu-unlimited-ocr-learnings",
-      "content_hash": "6dd06039c6346d38b6f51fd6438534711b7bbd4e1e8b02f4c077567ff4a83082",
-      "created_at": "2026-12-13T23:33:51.432Z"
+      "content_hash": "edecb32cbaf3f08d8367f01462b70c54ec3cf1bfecb5ab2500d1ba47c17baabc",
+      "created_at": "2026-12-19T14:18:24.540Z"
     },
     "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants",
@@ -26624,8 +26626,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "e4072d3862c3e5362c40e3db079c7b14b274927028b0f9162fc585a72952531b",
-      "created_at": "2026-12-18T06:20:58.437Z"
+      "content_hash": "c7da77089aa4c0a1d289411455236699d5d9efb5b2fefcf8867422e58cfcbdd6",
+      "created_at": "2026-12-19T14:18:26.582Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -80148,6 +80150,24 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-19T13:41:52.344Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: mvanhorn/last30days-skill Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-mvanhorn-last30days-skill-research-knowledge-intelligence-mvanhorn-last30days-sk.md",
+      "repository": "mvanhorn/last30days-skill",
+      "content_hash": "a750492f21d68252ecfbd2bac9d20f497bb673da1d1292e17795b4030dffff81",
+      "created_at": "2026-12-19T14:17:59.575Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-learnings-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-mvanhorn-last30days-skill-learnings-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: mvanhorn-last30days-skill-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-mvanhorn-last30days-skill-learnings-research-knowledge-intelligence-mvanhorn-las.md",
+      "repository": "mvanhorn-last30days-skill-learnings",
+      "content_hash": "4dbb87b9d0fb70d612cdb9cc48c83e8dcaa4dfb821999012895fcce357d9fdae",
+      "created_at": "2026-12-19T14:18:23.136Z"
     }
   }
 }

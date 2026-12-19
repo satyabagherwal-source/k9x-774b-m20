@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T13:58:49.304Z",
-  "total_cycles_completed": 19122,
-  "total_learnings_persisted": 19122,
-  "total_rules_promoted": 16218,
+  "last_updated": "2026-12-19T14:18:15.945Z",
+  "total_cycles_completed": 19125,
+  "total_learnings_persisted": 19125,
+  "total_rules_promoted": 16220,
   "history": [
-    {
-      "timestamp": "2026-12-18T21:04:20.496Z",
-      "repository": "deepseek-ai/DeepSeek-R1",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T21:04:22.647Z",
-      "repository": "yvgude/lean-ctx",
-      "learningId": "learn-github-yvgude-lean-ctx",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T21:04:31.158Z",
-      "repository": "actions/actions-runner-controller",
-      "learningId": "learn-github-actions-actions-runner-controller",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T21:04:38.442Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-19T13:58:49.304Z",
       "repository": "clockworklabs/SpacetimeDB",
       "learningId": "learn-github-clockworklabs-spacetimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T14:17:58.583Z",
+      "repository": "mvanhorn/last30days-skill",
+      "learningId": "learn-github-mvanhorn-last30days-skill",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T14:18:01.985Z",
+      "repository": "baidu/Unlimited-OCR",
+      "learningId": "learn-huggingface-baidu-unlimited-ocr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T14:18:15.945Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

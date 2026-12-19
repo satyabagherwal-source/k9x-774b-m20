@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T13:58:53.076Z",
-    "lastVerified": "2026-12-19T13:58:53.076Z",
+    "lastChecked": "2026-12-19T14:18:20.309Z",
+    "lastVerified": "2026-12-19T14:18:20.309Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T12:51:34.942Z",
+    "lastChecked": "2026-12-19T14:18:12.685Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T12:51:34.942Z"
+    "lastVerified": "2026-12-19T14:18:12.685Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -941,9 +941,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-19T05:52:42.951Z",
+    "lastChecked": "2026-12-19T14:18:07.691Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-19T05:52:42.951Z"
+    "lastVerified": "2026-12-19T14:18:07.691Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1303,14 +1303,14 @@
     "officialUrl": "https://github.com/tursodatabase/turso",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T06:20:13.481Z",
-    "lastVerified": "2026-12-18T06:20:13.481Z",
+    "lastChecked": "2026-12-19T14:18:14.315Z",
+    "lastVerified": "2026-12-19T14:18:14.315Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "2bca206d7d44cc4974731005f5d6eb60a69d9399e0207166e225008b156532d0",
+    "contentHash": "dd550c7e91f07d2564d23ea77246439d402c0f309bd4d5ab1cfc4500f55450cd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5066,9 +5066,9 @@
   "saltstack-salt": {
     "name": "salt",
     "officialUrl": "https://github.com/saltstack/salt",
-    "lastChecked": "2026-12-18T09:06:35.542Z",
+    "lastChecked": "2026-12-19T14:18:05.606Z",
     "revisionIdentifier": "e25996f4",
-    "lastVerified": "2026-12-18T09:06:35.542Z"
+    "lastVerified": "2026-12-19T14:18:05.606Z"
   },
   "tako8ki-gobang": {
     "name": "gobang",
@@ -5352,12 +5352,12 @@
     "officialUrl": "https://huggingface.co/baidu/Unlimited-OCR",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T23:33:31.418Z",
-    "lastVerified": "2026-12-13T23:33:31.418Z",
+    "lastChecked": "2026-12-19T14:18:00.825Z",
+    "lastVerified": "2026-12-19T14:18:00.825Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baidu-unlimited-ocr",
-    "contentHash": "25ee1eb80d6375102bffa0787314c950c89bd6ad2f38b7c7fb1b6a7f5cbb542a",
+    "contentHash": "4fcf19622733ba3246c480bb9273f8dcc98988c9998bc321d15744bd474ca8dd",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -12301,9 +12301,9 @@
   "krishhgg-insomnia": {
     "name": "Insomnia",
     "officialUrl": "https://github.com/krishhgg/Insomnia",
-    "lastChecked": "2026-12-16T03:52:27.597Z",
+    "lastChecked": "2026-12-19T14:18:03.127Z",
     "revisionIdentifier": "3f474ff2",
-    "lastVerified": "2026-12-16T03:52:27.597Z"
+    "lastVerified": "2026-12-19T14:18:03.127Z"
   },
   "unjs-nitro": {
     "name": "nitrojs/nitro",
@@ -17015,6 +17015,23 @@
     "contentHash": "16b4fbb8f9747b451643d2b26cad0d2d2bc5bfe0ecbf05e82520eb788a359746",
     "promotedRulesCount": 3,
     "recentFixesCount": 13,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mvanhorn-last30days-skill": {
+    "name": "mvanhorn/last30days-skill",
+    "officialUrl": "https://github.com/mvanhorn/last30days-skill",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-19T14:17:56.074Z",
+    "lastVerified": "2026-12-19T14:17:56.074Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mvanhorn-last30days-skill",
+    "contentHash": "d75d0bab51c13a02dbb6228199946a104e4f408f9b446ac9b63bfd189e17365d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

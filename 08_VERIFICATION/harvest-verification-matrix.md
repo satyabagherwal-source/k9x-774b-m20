@@ -20351,3 +20351,6 @@
 | `CYCLE-20261219-G7UQ` | `2026-12-19T13:58:42.626Z` | `kirillzyusko/react-native-keyboard-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14990` | Yes (`8689d06e...`) |
 | `CYCLE-20261219-GA5L` | `2026-12-19T13:58:45.609Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14991` | Yes (`a16aba32...`) |
 | `CYCLE-20261219-GCZV` | `2026-12-19T13:58:49.291Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14992` | Yes (`d7a0d636...`) |
+| `CYCLE-20261219-4ZS7` | `2026-12-19T14:17:58.567Z` | `mvanhorn/last30days-skill` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14993` | Yes (`d75d0bab...`) |
+| `CYCLE-20261219-52EF` | `2026-12-19T14:18:01.959Z` | `baidu/Unlimited-OCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md` | Yes (`4fcf1962...`) |
+| `CYCLE-20261219-5D6H` | `2026-12-19T14:18:15.929Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14909` | Yes (`dd550c7e...`) |

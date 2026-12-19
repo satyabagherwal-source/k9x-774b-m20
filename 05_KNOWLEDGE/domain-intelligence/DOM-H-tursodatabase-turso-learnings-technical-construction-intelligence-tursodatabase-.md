@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T06:20:57.813Z",
+  "timestamp": "2026-12-19T14:18:25.861Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-turso-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-turso-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T06:20:57.813Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T14:18:25.861Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-turso-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase-turso-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `40a3c595`  
+> **Source Version**: `fec4b648`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T06:20:13.487Z  
+> **Timestamp**: 2026-12-19T14:18:14.322Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T06:20:13.481Z  
+> **Harvest Timestamp**: 2026-12-19T14:18:14.315Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25602 stars
+- **Stars / Engagement**: 25619 stars
 
 ---
 
@@ -204,35 +204,35 @@ use jni::JNIEnv;
 use std::num::NonZero;
 use turso_core::{LimboError, Statement, Value};
 
-pub const STEP_RESULT_ID_ROW: i32 = 10;
+const STEP_RESULT_ID_ROW: i32 = 10;
 #[allow(dead_code)]
-pub const STEP_RESULT_ID_IO: i32 = 20;
-pub const STEP_RESULT_ID_DONE: i32 = 30;
-pub const STEP_RESULT_ID_INTERRUPT: i32 = 40;
-pub const STEP_RESULT_ID_BUSY: i32 = 50;
-pub const STEP_RESULT_ID_ERROR: i32 = 60;
+const STEP_RESULT_ID_IO: i32 = 20;
+const STEP_RESULT_ID_DONE: i32 = 30;
+const STEP_RESULT_ID_INTERRUPT: i32 = 40;
+const STEP_RESULT_ID_BUSY: i32 = 50;
+const STEP_RESULT_ID_ERROR: i32 = 60;
 
-pub struct TursoStatement {
-    pub(crate) stmt: Statement,
-    pub(crate) connection: TursoConnection,
+pub(crate) struct TursoStatement {
+    stmt: Statement,
+    connection: TursoConnection,
 }
 
 impl TursoStatement {
-    pub fn new(stmt: Statement, connection: TursoConnection) -> Self {
+    pub(crate) fn new(stmt: Statement, connection: TursoConnection) -> Self {
         TursoStatement { stmt, connection }
     }
 
     #[allow(clippy::wrong_self_convention)]
-    pub fn to_ptr(self) -> jlong {
+    pub(crate) fn to_ptr(self) -> jlong {
         Box::into_raw(Box::new(self)) as jlong
     }
 
-    pub fn drop(ptr: jlong) {
+    fn drop(ptr: jlong) {
         let _boxed = unsafe { Box::from_raw(ptr as *mut TursoStatement) };
     }
 }
 
-pub fn to_turso_statement(ptr: jlong) -> Result<&'static mut TursoStatement> {
+fn to_turso_statement(ptr: jlong) -> Result<&'static mut TursoStatement> {
     if ptr == 0 {
         Err(TursoError::InvalidStatementPointer)
     } else {
@@ -523,7 +523,8 @@ pub extern "system" fn Java_tech_turso_core_TursoStatement_changes<'local>(
     stmt_ptr: jlong,
 ) -> jlong {
     let stmt = match to_turso_statement(stmt_ptr) {
-     
+        Ok(stmt) => stmt,
+        Err(
 ```
 
 ### Core Architecture Module: `bindings/java/rs_src/utils.rs`
@@ -560,7 +561,7 @@ pub(crate) fn utf8_byte_arr_to_str(
 /// ```rust
 /// set_err_msg_and_throw_exception(env, obj, Codes::SQLITE_ERROR, "An error occurred".to_string());
 /// ```
-pub fn set_err_msg_and_throw_exception<'local>(
+pub(crate) fn set_err_msg_and_throw_exception<'local>(
     env: &mut JNIEnv<'local>,
     obj: JObject<'local>,
     err_code: i32,
@@ -1460,11 +1461,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13921** (2026-12-18): **core/vdbe: lower the visibility of items in builder, insn and mod**
-  *Symptoms*: ## Background  The CI job `scripts/lint/visibility.sh` is a ratchet. It checks only the items that a pull request adds or changes. For each of these items, it finds the lowest visibility that the uses of the item need. Items that the pull request does not touch keep the visibility that they have.  This pull request is the third of a series that lowers the visibility of old items. The first two are #13908 and #13913. Each pull request in the series changes only visibilities, with a diff of 700 to 1000 lines.  ## Problem  Many old items have more visibility than their uses need. A pull request that touches such an item must fix its visibility, which adds unrelated changes to the pull request. The ratchet moves only as fast as other work touches the old items.  `vdbe` is a private module in a build without the `fuzz` and `bench` features. In that build, `rustc` reports an unused `pub` method only if no public item makes its type reachable. The `ProgramState` methods that return a `BloomFilter` made that type reachable. A lower visibility for these methods makes `rustc` report the methods of `BloomFilter` that no code uses.  ## Solution  This pull request has two commits:  - `core/vdbe`: remove the four methods of `BloomFilter` that no code calls (`insert_bytes`, `contains_bytes`, `count` and `is_empty`). Put `#[cfg(test)]` on `insert_i64` and `contains_i64`, which only tests call. - `core/vdbe`: 358 items in `builder.rs`, `insn.rs` and `mod.rs` get the lowest visibility that the
+- **Issue #13971** (2026-12-19): **core/vdbe: rename the table in trigger bodies of its namespace**
+  *Symptoms*: ## Background  In the PostgreSQL frontend, a table in a namespace has a stored name, such as `__turso_ns16384_t`. A trigger in the same namespace names the table by its bare name, `t`, or as `app.t`. A trigger in another namespace names it as `app.t`. ALTER TABLE RENAME TO rewrites the stored SQL of each trigger that names the table. On main, it also changes the triggers in memory.  ## Problem  - The rewrite of the stored SQL compared the trigger body with the stored name of the table. So it did not change the body. After the database was opened again, an INSERT into the renamed table failed, because the trigger body still named the old table. - The rewrite in memory took any qualifier. So when `app.t` was renamed to `u`, `public.t` in a trigger of `app` became `public.u`. It also did not look at the triggers of other namespaces, so `app.t` in a trigger of `public` stayed.  The schema reload after ALTER TABLE in #13250, higher in this stack, reads the stored body at once.  ## Solution  RENAME TO now renames the table in a trigger as it does in a view, in the stored SQL and in memory:  - A bare name is the table only in a trigger of the table's namespace. - A qualified name is the table only when its qualifier names the table's namespace. - In a command such as `UPDATE t SET x = t.x`, the qualifier of the column names the table that the command changes.  ## Results  - The test `objects_of_a_namespace_survive_reopening_and_renaming` opens the database again after the rename. On
 
-- **Issue #13916** (2026-12-17): **postgres/parser: give the errors of the grammar the SQLSTATE of PostgreSQL**
-  *Symptoms*: ## Background  tursopg parses SQL with pg_query, which contains the grammar and the scanner of PostgreSQL. When the grammar or the scanner refuses a text, pg_query gives the message of the error, but not its SQLSTATE and not its hint. tursopg gave each such error as a syntax error (42601) without a hint. The only exception was a reserved role name.  ## Problem  PostgreSQL gives some errors of its grammar and scanner with another SQLSTATE, or with a hint. For example:  - `SELECT count(*) OVER (ROWS UNBOUNDED FOLLOWING)` gives 42P20 "frame start cannot be UNBOUNDED FOLLOWING". - `SELECT 1 LIMIT 1, 2` gives 42601 with the hint "Use separate LIMIT and OFFSET clauses." - `SELECT E'\u00zz'` gives 22025 "invalid Unicode escape" from the scanner.  tursopg gave 42601 without a hint for all of these. When PostgreSQL and tursopg both refuse a statement, the SQLSTATE and the message must be the same.  ## Solution  - A table in `grammar_error.rs` has some errors of the grammar and the scanner of PostgreSQL (`gram.y`, `scan.l`), and of the functions that they call. These are the errors that have a SQLSTATE other than syntax_error, or that have a hint. The table finds an error by the format of its message, and gives its SQLSTATE and its hint (`FIXME(pg-sqlstate)`). - The parser of a statement and the split of a text into statements use this table. - The table also has the error of the encoding check that the scanner makes for the bytes that the escapes of a string give (22021). - PostgreSQL
+- **Issue #13970** (2026-12-19): **ast: put parentheses around a DEFAULT with two signs**
+  *Symptoms*: ## Background  ALTER TABLE ADD COLUMN writes the SQL of the table again from its column definitions. After DEFAULT, the grammar accepts a literal, or one sign before a number. The writer puts any other default in parentheses.  ## Problem  The PostgreSQL translator writes a negative number as a literal whose text has a sign. So `ALTER TABLE d ADD COLUMN n int DEFAULT OPERATOR(pg_catalog.-) (-1)` gave a minus sign before the literal `-1`, and the writer stored `DEFAULT - -1`. The grammar refuses two signs there, so the next load of the schema failed with `near "-": syntax error`.  On main, the next load happens when the database is opened again. The schema reload after ALTER TABLE in #13250, higher in this stack, reads the SQL at once.  ## Solution  A sign before a literal that has its own sign now gets parentheses: `DEFAULT (- -1)`.  ## Results  - New parser test `test_default_of_a_sign_before_a_signed_number_parses_again`: it writes this default and parses the SQL again. It fails without the change. - After this ADD COLUMN in a PostgreSQL session, the database opens again and `SELECT n FROM d` gives 1. Without the change, the open fails with `near "-": syntax error`. - `cargo test -p turso_parser` and clippy pass.   --- _Generated by [Claude Code](https://claude.ai/code)_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1481,951 +1482,42 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a26e7ac8` (2026-12-18)
-**Commit Message**: Merge 'core/vdbe: lower the visibility of items in builder, insn and mod' from Mikaël Francoeur
+### Incident Patch 1: `70613c4b` (2026-12-19)
+**Commit Message**: testing/simulator: set builder visibility of Interaction by hand
 
-## Background
+The visibility tool cannot handle the items that derive_builder
+generates. They have the same span as `Interaction`, so the tool edits
+the real item twice and gets `pub(crate)(crate)`. It also does not
+narrow `Interaction` itself, and then the `Deref` impl leaks the
+narrowed `InteractionType`.
 
-The CI job `scripts/lint/visibility.sh` is a ratchet. It checks only the
-items that a pull request adds or changes. For each of these items, it
-finds the lowest visibility that the uses of the item need. Items that
-the pull request does not touch keep the visibility that they have.
+Set the visibility of the generated builder and of `Interaction` by hand
+first. The next commit lets the tool narrow the rest of the file.
 
-This pull request is the third of a series that lowers the visibility of
-old items. The first two are #13908 and #13913. Each pull request in the
-series changes only visibilities, with a diff of 700 to 1000 lines.
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01SLcVSMMUxoEDkEpHoGn2vG
 
-## Problem
-
-Many old items have more visibility than their uses need. A pull request
-that touches such an item must fix its visibility, which adds unrelated
-changes to the pull request. The ratchet moves only as fast as other
-work touches the old items.
-
-`vdbe` is a private module in a build without the `fuzz` and `bench`
-features. In that build, `rustc` reports an unused `pub` method only if
-no public item makes its type reachable. The `ProgramState` methods that
-return a `BloomFilter` made that type reachable. A lower visibility for
-these methods makes `rustc` report the methods o
-
-**File**: `core/vdbe/bloom_filter.rs` (modified, +2/-19)
+**File**: `testing/simulator/model/interactions.rs` (modified, +2/-1)
 ```diff
-@@ -45,32 +45,21 @@ impl BloomFilter {
-         }
-     }
- 
-+    #[cfg(test)]
-     #[inline]
-     /// Inserts an i64 value into the bloom filter.
-     pub fn insert_i64(&mut self, value: i64) {
-         self.inner.insert(&value);
-         self.count += 1;
-     }
- 
-+    #[cfg(test)]
-     #[inline]
-     /// Checks if an i64 value might be in the bloom filter.
-     pub fn contains_i64(&self, value: i64) -> bool {
-         self.inner.contains(&value)
-     }
- 
--    #[inline]
--    /// Inserts a byte slice into the bloom filter.
--    pub fn insert_bytes(&mut self, value: &[u8]) {
--        self.inner.insert(&value);
--        self.count += 1;
--    }
--
--    #[inline]
--    /// Checks if a byte slice might be in the bloom filter.
--    pub fn contains_bytes(&self, value: &[u8]) -> bool {
--        self.inner.contains(&value)
--    }
--
-     /// Inserts a Value into the bloom filter.
-     /// Safety NOTE: does not accept NULL values.
-     pub(super) fn insert_value(&mut self, value: &Value) {
-@@ -121,12 +110,6 @@ impl BloomFilter {
-         self.inner.contains(&hash)
-     }
- 
--    pub fn count(&self) -> usize {
--        self.count
--    }
--    pub fn is_empty(&self) -> bool {
--        self.count == 0
--    }
-     pub fn clear(&mut self) {
-         self.inner.clear();
-         self.count = 0;
-```
-
-**File**: `core/vdbe/builder.rs` (modified, +160/-145)
-```diff
-@@ -58,12 +58,12 @@ pub struct CursorKey {
-     /// because it might be ambiguous, e.g. this silly example:
-     /// `SELECT * FROM t WHERE EXISTS (SELECT * from t)` <-- two different cursors, which 't' should we use as key?
-     ///  TableInternalIds are unique within a program, since there is one id per table reference.
--    pub table_reference_id: TableInternalId,
-+    table_reference_id: TableInternalId,
-     /// The index, in case of an index cursor.
-     /// The table reference and index identify one logical index read.
-     pub index: Option<Arc<Index>>,
-     /// Whether this cursor is an special case build cursor.
--    pub is_build: bool,
-+    is_build: bool,
+@@ -470,7 +470,8 @@ impl PropertyMetadata {
  }
  
- impl CursorKey {
-@@ -85,15 +85,15 @@ impl CursorKey {
- 
-     /// Create a cursor key for hash join build operations.
-     /// This creates a separate cursor from the regular table cursor.
--    pub fn hash_build(table_reference_id: TableInternalId) -> Self {
-+    pub(crate) fn hash_build(table_reference_id: TableInternalId) -> Self {
-         Self {
-             table_reference_id,
-             index: None,
-             is_build: true,
-         }
-     }
- 
--    pub fn equals(&self, other: &CursorKey) -> bool {
-+    fn equals(&self, other: &CursorKey) -> bool {
-         if self.table_reference_id != other.table_reference_id {
-             return false;
-         }
-@@ -110,7 +110,7 @@ impl CursorKey {
- 
- /// Context for resolving `Expr::Column` that has a `TableInternalId::SELF_TABLE` placeholder.
- #[derive(Clone)]
--pub enum SelfTableContext {
-+pub(crate) enum SelfTableContext {
-     ForSelect {
-         table_ref_id: TableInternalId,
-         referenced_tables: TableReferences,
-@@ -152,7 +152,7 @@ pub enum DmlRowForm {
- impl DmlRowForm {
-     /// Whether column `col_idx` holds the value ENCODE stored rather than the
-     /// user's value.
--    pub fn holds_stored_value(&self, col_idx: usize) -> bool {
-+    fn holds_stored_value(&self, col_idx: usize) -> bool {
-         match self {
-             DmlRowForm::UserFacing => false,
-             DmlRowForm::Stored => true,
-@@ -189,7 +189,7 @@ impl DmlColumnContext {
-         }
-     }
- 
--    pub fn from_column_reg_mapping<'a>(
-+    pub(crate) fn from_column_reg_mapping<'a>(
-         pairs: impl Iterator<Item = (&'a Column, usize)>,
-         rowid_reg: Option<usize>,
-         form: DmlRowForm,
-@@ -213,7 +213,7 @@ impl DmlColumnContext {
-     }
- 
-     /// The same registers after a step such as ENCODE changed their form.
--    pub fn with_form(&self, form: DmlRowForm) -> Self {
-+    pub(crate) fn with_form(&self, form: DmlRowForm) -> Self {
-         Self {
-             form,
-             ..self.clone()
-@@ -224,11 +224,11 @@ impl DmlColumnContext {
-     /// stored rather than the user's value. A virtual generated column
-     /// follows the row's form like any other column: in a row of stored
-     /// values, its expression's value is ENCODEd too.
--    pub fn holds_stored_value(&self, col_idx: usize) -> bool {
-+    pub(crate) fn holds_stored_value(&self, col_idx: usize) -> bool {
-         self.rowid_alias_col != Some(col_idx) && self.form.holds_stored_value(col_idx)
-     }
- 
--    pub fn to_column_reg(&self, col_idx: usize) -> usize {
-+    pub(crate) fn to_column_reg(&self, col_idx: usize) -> usize {
-         match &self.registers {
-             DmlColumnRegisters::Layout {
-                 base_reg,
-@@ -246,7 +246,7 @@ impl DmlColumnContext {
-     }
- 
-     /// The register of the row's rowid, when the statement gave one.
--    pub fn rowid_reg(&self) -> Option<usize> {
-+    pub(crate) fn rowid_reg(&self) -> Option<usize> {
-         match &self.registers {
-             DmlColumnRegisters::Layout { rowid_reg, .. } => Some(*rowid_reg),
-             DmlColumnRegisters::Indexed { rowid_reg, .. } => *rowid_reg,
-@@ -296,7 +296,7 @@ pub struct ProgramBuilder {
-     /// so that they get evaluated only once at the start of the program.
-     /// The list keeps four spans inline: a statement with a few parameters or
-     /// literals, such as a one-row INSERT, then needs no allocation for it.
--    pub constant_spans: smallvec::SmallVec<[(usize, usize); 4]>,
-+    constant_spans: smallvec::SmallVec<[(usize, usize); 4]>,
-     /// Constant expressions that `resolve_expr` moved to the init section, with
-     /// the register that holds the value of each. An equal constant reads that
-     /// register instead of loading the value again, as SQLite's
-@@ -331,24 +331,24 @@ pub struct ProgramBuilder {
-     max_label_anchor: Option<InsnReference>,
-     explain: ExplainInfo,
-     pub parameters: Parameters,
--    pub result_columns: Vec<ResultSetColumn>,
-+    pub(crate) result_columns: Vec<ResultSetColumn>,
-     /// What `Statement::get_column_type_info` reports for each result column. Only
-     /// filled in when custom types are enabled.
--    pub result_column_types: Vec<Option<crate::statement::ColumnTypeInfo>>,
-+    pub(crate) result_column_types: Vec<Option<crate::statement::ColumnTypeInfo>>,
-     /// The result columns of 
-```
-
-**File**: `core/vdbe/insn.rs` (modified, +94/-93)
-```diff
-@@ -78,7 +78,7 @@ impl CmpInsFlags {
-         (self.0 & flag) != 0
-     }
- 
--    pub fn null_eq(mut self) -> Self {
-+    pub(crate) fn null_eq(mut self) -> Self {
-         self.0 |= CmpInsFlags::NULL_EQ;
-         self
-     }
-@@ -88,21 +88,21 @@ impl CmpInsFlags {
-         self
-     }
- 
--    pub fn has_jump_if_null(&self) -> bool {
-+    pub(super) fn has_jump_if_null(&self) -> bool {
-         self.has(CmpInsFlags::JUMP_IF_NULL)
-     }
- 
--    pub fn has_nulleq(&self) -> bool {
-+    pub(crate) fn has_nulleq(&self) -> bool {
-         self.has(CmpInsFlags::NULL_EQ)
-     }
- 
--    pub fn with_affinity(mut self, affinity: Affinity) -> Self {
-+    pub(crate) fn with_affinity(mut self, affinity: Affinity) -> Self {
-         let aff_code = affinity.as_char_code();
-         self.0 = (self.0 & !Self::AFFINITY_MASK) | aff_code;
-         self
-     }
- 
--    pub fn get_affinity(&self) -> Affinity {
-+    pub(super) fn get_affinity(&self) -> Affinity {
-         let aff_code = self.0 & Self::AFFINITY_MASK;
-         Affinity::from_char_code(aff_code)
-     }
-@@ -111,10 +111,10 @@ impl CmpInsFlags {
- #[derive(Clone, Copy, Debug, Default)]
- pub struct IdxInsertFlags(pub u8);
- impl IdxInsertFlags {
--    pub const APPEND: u8 = 0x01; // Hint: insert likely at the end
--    pub const NCHANGE: u8 = 0x02; // Increment the change counter
--    pub const USE_SEEK: u8 = 0x04; // Skip seek if last one was same key
--    pub const NO_OP_DUPLICATE: u8 = 0x08; // Do not error on duplicate key
-+    const APPEND: u8 = 0x01; // Hint: insert likely at the end
-+    pub(super) const NCHANGE: u8 = 0x02; // Increment the change counter
-+    pub(super) const USE_SEEK: u8 = 0x04; // Skip seek if last one was same key
-+    pub(super) const NO_OP_DUPLICATE: u8 = 0x08; // Do not error on duplicate key
-     pub fn new() -> Self {
-         IdxInsertFlags(0)
-     }
-@@ -129,15 +129,15 @@ impl IdxInsertFlags {
-         }
-         self
-     }
--    pub fn use_seek(mut self, seek: bool) -> Self {
-+    pub(crate) fn use_seek(mut self, seek: bool) -> Self {
-         if seek {
-             self.0 |= IdxInsertFlags::USE_SEEK;
-         } else {
-             self.0 &= !IdxInsertFlags::USE_SEEK;
-         }
-         self
-     }
--    pub fn nchange(mut self, change: bool) -> Self {
-+    pub(crate) fn nchange(mut self, change: bool) -> Self {
-         if change {
-             self.0 |= IdxInsertFlags::NCHANGE;
-         } else {
-@@ -149,7 +149,7 @@ impl IdxInsertFlags {
-     /// This is a bit of a hack we use to make ephemeral indexes for UNION work --
-     /// instead we should allow overwriting index interior cells, which we currently don't;
-     /// this should (and will) be fixed in a future PR.
--    pub fn no_op_duplicate(mut self) -> Self {
-+    pub(crate) fn no_op_duplicate(mut self) -> Self {
-         self.0 |= IdxInsertFlags::NO_OP_DUPLICATE;
-         self
-     }
-@@ -159,12 +159,12 @@ impl IdxInsertFlags {
- pub struct InsertFlags(pub u8);
- 
- impl InsertFlags {
--    pub const UPDATE_ROWID_CHANGE: u8 = 0x01; // Flag indicating this is part of an UPDATE statement where the row's rowid is changed
--    pub const REQUIRE_SEEK: u8 = 0x02; // Flag indicating that a seek is required to insert the row
--    pub const EPHEMERAL_TABLE_INSERT: u8 = 0x04; // Flag indicating that this is an insert into an ephemeral table
--    pub const SET_LAST_ROWID: u8 = 0x08; // Flag indicating that this insert sets last_insert_rowid(). As in SQLite, only INSERT sets it
--    pub const SKIP_STATEMENT_CHANGE_COUNT: u8 = 0x10; // Flag indicating that changes() must not count this insert
--    pub const SKIP_ALL_CHANGE_COUNTS: u8 = 0x20; // Flag indicating that neither changes() nor total_changes() must count this insert
-+    pub(super) const UPDATE_ROWID_CHANGE: u8 = 0x01; // Flag indicating this is part of an UPDATE statement where the row's rowid is changed
-+    pub(crate) const REQUIRE_SEEK: u8 = 0x02; // Flag indicating that a seek is required to insert the row
-+    pub(super) const EPHEMERAL_TABLE_INSERT: u8 = 0x04; // Flag indicating that this is an insert into an ephemeral table
-+    pub(super) const SET_LAST_ROWID: u8 = 0x08; // Flag indicating that this insert sets last_insert_rowid(). As in SQLite, only INSERT sets it
-+    pub(crate) const SKIP_STATEMENT_CHANGE_COUNT: u8 = 0x10; // Flag indicating that changes() must not count this insert
-+    pub(super) const SKIP_ALL_CHANGE_COUNTS: u8 = 0x20; // Flag indicating that neither changes() nor total_changes() must count this insert
- 
-     pub fn new() -> Self {
-         InsertFlags(0)
-@@ -179,22 +179,22 @@ impl InsertFlags {
-         self
-     }
- 
--    pub fn update_rowid_change(mut self) -> Self {
-+    pub(crate) fn update_rowid_change(mut self) -> Self {
-         self.0 |= InsertFlags::UPDATE_ROWID_CHANGE;
-         self
-     }
- 
--    pub fn is_ephemeral_table_insert(mut self) -> Self {
-+    pub(crate) fn is_ephemeral_table_insert(mut self) -> Self {
-         self.0 |= InsertFlags::EPHEMERAL_TABLE_INSERT;
-         self
-     }
- 
--    pub fn set_l
-```
-
-**File**: `core/vdbe/mod.rs` (modified, +120/-127)
-```diff
-@@ -24,8 +24,8 @@ use crate::translate::plan::BitSet;
- use crate::types::IOResultOr;
- use crate::types::{Extendable, NanPolicy, Text, ValueBlob};
- use crate::{turso_assert, turso_assert_ne, turso_debug_assert, Double};
--pub mod affinity;
--pub mod array;
-+pub(crate) mod affinity;
-+pub(crate) mod array;
- pub mod array_value;
- pub mod bloom_filter;
- pub mod builder;
-@@ -120,10 +120,10 @@ const MAX_CHECK_INTERVAL: u64 = 256;
- /// inside the other, the same as SQLite's `SQLITE_MAX_TRIGGER_DEPTH` (1000).
- /// The compilation and the execution of these programs recurse one time for
- /// each level, so this limit bounds their stack use.
--pub(crate) const MAX_TRIGGER_DEPTH: usize = 1000;
-+const MAX_TRIGGER_DEPTH: usize = 1000;
- 
- /// The error when a statement goes past [MAX_TRIGGER_DEPTH], the same as in SQLite.
--pub(crate) const TRIGGER_DEPTH_ERROR: &str = "too many levels of trigger recursion";
-+const TRIGGER_DEPTH_ERROR: &str = "too many levels of trigger recursion";
- 
- pub(crate) type MvccCommitStateMachine = CommitStateMachine<MvccClock, DynAllocator>;
- 
-@@ -133,7 +133,7 @@ pub(crate) type MvccCommitStateMachine = CommitStateMachine<MvccClock, DynAlloca
- /// maintenance program to completion; the parked statement makes the state
- /// machine re-entrant across I/O yields.
- #[derive(Debug)]
--pub enum ViewDeltaApplyState {
-+pub(crate) enum ViewDeltaApplyState {
-     NotStarted,
-     Processing {
-         views: crate::alloc::Vec<String>, // view names (all materialized views have storage)
-@@ -286,7 +286,7 @@ pub(crate) fn step_view_delta_batch(
- /// (Insn::PopulateMaterializedViews).
- #[derive(Debug)]
- pub struct PopulateMatViewsState {
--    pub view_idx: usize,
-+    view_idx: usize,
-     pub stmt: Option<Box<crate::statement::Statement>>,
- }
- 
-@@ -308,7 +308,7 @@ pub enum BranchOffset {
- 
- impl BranchOffset {
-     /// Returns true if the branch offset is an offset.
--    pub fn is_offset(&self) -> bool {
-+    fn is_offset(&self) -> bool {
-         matches!(self, BranchOffset::Offset(_))
-     }
- 
-@@ -333,7 +333,7 @@ impl BranchOffset {
-     /// Returns the branch offset as a signed integer.
-     /// Used in explain output, where we don't want to panic in case we have an unresolved
-     /// label or placeholder.
--    pub fn as_debug_int(&self) -> i32 {
-+    fn as_debug_int(&self) -> i32 {
-         match self {
-             BranchOffset::Label(v) => *v as i32,
-             BranchOffset::Offset(v) => *v as i32,
-@@ -342,9 +342,9 @@ impl BranchOffset {
-     }
- }
- 
--pub type CursorID = usize;
-+pub(crate) type CursorID = usize;
- 
--pub type PageIdx = i64;
-+type PageIdx = i64;
- 
- // Index of insn in list of insns
- type InsnReference = u32;
-@@ -532,7 +532,7 @@ impl Register {
-     /// Callers about to overwrite the register use this to recycle its
-     /// allocation instead of dropping it.
-     #[inline]
--    pub fn take_buf(&mut self) -> RecordBuf {
-+    fn take_buf(&mut self) -> RecordBuf {
-         match std::mem::replace(self, Register::Value(Value::Null)) {
-             Register::Record(record) => record.retire(),
-             _ => RecordBuf::alloc(),
-@@ -550,7 +550,7 @@ impl Register {
-         id = "register_previously_contained_null"
-     )]
-     #[inline]
--    pub fn put_record_into_null_register(&mut self, record: ImmutableRecord) {
-+    fn put_record_into_null_register(&mut self, record: ImmutableRecord) {
-         let emptied = std::mem::replace(self, Register::Record(record));
-         turso_debug_assert!(matches!(emptied, Register::Value(Value::Null)));
-         std::mem::forget(emptied);
-@@ -559,7 +559,7 @@ impl Register {
-     /// Fallibly sets the register to a copy of `val`, reusing the register's
-     /// existing allocation when possible; see [Value::try_clone_from].
-     #[inline]
--    pub fn try_clone_value_from(&mut self, val: &Value) -> crate::Result<()> {
-+    fn try_clone_value_from(&mut self, val: &Value) -> crate::Result<()> {
-         match self {
-             Register::Value(v) => v.try_clone_from(val)?,
-             _ => {
-@@ -611,7 +611,7 @@ impl Register {
-     /// Set the value of the register to a floating point,
-     /// reusing Register::Value(Value::Numeric(Numeric::Float(_))) if possible.
-     #[inline(always)]
--    pub fn set_float(&mut self, val: Double) {
-+    fn set_float(&mut self, val: Double) {
-         match self {
-             Register::Value(Value::Numeric(Numeric::Float(existing))) => {
-                 *existing = val;
-@@ -656,7 +656,7 @@ impl Register {
- 
-     /// Move a blob into the register without copying its allocation.
-     #[inline]
--    pub fn set_blob(&mut self, val: ValueBlob) -> Result<()> {
-+    fn set_blob(&mut self, val: ValueBlob) -> Result<()> {
-         match self {
-             Register::Value(other_value_kind) => {
-                 *other_value_kind = Value::Blob(val);
-@@ -670,7 +670,7 @@ impl Register {
- 
-     // Set the value of the register to NULL,
-     // reusing the existing Register::Value(Value::Null) if possible.
--    pub fn set_null(&mut self)
-```
-
----
-
-### Incident Patch 2: `b0e720d6` (2026-12-17)
-**Commit Message**: Merge 'Automated CPU Optimization: fewer allocations and less memory for each statement' from Mikaël Francoeur
-
-This run of the automated optimization task measures memory instead of
-CPU instructions, as requested for this run. The title keeps the prefix
-of the task.
-
-## Background
-
-The `CodSpeed Memory` workflow runs the memory benchmarks of
-`perf/memory/codspeed/` with the memory instrument of CodSpeed. For each
-benchmark, CodSpeed reports the peak heap, the allocated bytes and the
-number of allocations.
-
-- The memory profiles run SQL workloads through the Rust SDK in WAL and
-MVCC mode. Each work item prepares its statement again, so the profiles
-count the allocations of the parse, the translation and the run of each
-statement. Most of their allocations come from the INSERTs that seed the
-tables (10,000 rows for `read-heavy`, `mixed`, `scan-heavy` and `update-
-churn`), and from the UPDATEs of `update-churn`.
-- The `footprint` benchmarks keep 1, 8 or 32 databases, connections or
-prepared statements open at the same time, and sort or join tables.
-
-PR #13808, #13771, #13738 and #13570 had other changes of this kind.
-This PR does not repeat their changes.
-
-## Problem
-
-The prepare of 
-
-**File**: `core/namespace.rs` (modified, +12/-4)
-```diff
-@@ -47,6 +47,9 @@ impl NamespaceId {
-     }
- }
- 
-+/// The namespaces that a name without a qualifier is looked up in, in order.
-+pub(crate) type SearchOrder = smallvec::SmallVec<[NamespaceRef; 1]>;
-+
- /// A namespace of one of the connection's databases: the place a name
- /// resolves to, where the object is looked up by its name.
- #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-@@ -285,16 +288,18 @@ impl Qualifiers {
- 
-     /// The targets of [`Self::search_order`]. Without a search path, this
-     /// does not copy the names of the databases, which the order of each
--    /// compiled statement does not need.
--    pub fn search_order_targets(&self, search_path: Option<&[String]>) -> Vec<NamespaceRef> {
-+    /// compiled statement does not need. The list keeps one target inline,
-+    /// because each statement makes one and most connections have only the
-+    /// main database.
-+    pub(crate) fn search_order_targets(&self, search_path: Option<&[String]>) -> SearchOrder {
-         if search_path.is_some() {
-             return self
-                 .search_order(search_path)
-                 .into_iter()
-                 .map(|namespace| namespace.target)
-                 .collect();
-         }
--        let mut order = vec![NamespaceRef::root_of(MAIN_DB_ID)];
-+        let mut order: SearchOrder = smallvec::smallvec![NamespaceRef::root_of(MAIN_DB_ID)];
-         order.extend(
-             self.attached_databases()
-                 .into_iter()
-@@ -399,7 +404,10 @@ mod tests {
-                 .into_iter()
-                 .map(|namespace| namespace.target)
-                 .collect();
--            assert_eq!(namespaces.search_order_targets(search_path), targets);
-+            assert_eq!(
-+                namespaces.search_order_targets(search_path).as_slice(),
-+                targets.as_slice()
-+            );
-         }
-     }
- 
-```
-
-**File**: `core/parameters.rs` (modified, +30/-12)
-```diff
-@@ -34,6 +34,15 @@ pub struct Parameters {
-     /// makes preparing a statement with N parameters O(N^2) (e.g. a large
-     /// multi-row `INSERT ... VALUES` with bound parameters).
-     present: HashMap<NonZero<usize>, bool>,
-+    /// The names of the named parameters. None until the first named
-+    /// parameter, because most statements have none, and the two maps take
-+    /// 64 bytes.
-+    names: Option<Box<ParameterNames>>,
-+}
-+
-+/// The names of the named parameters of a statement, in both directions.
-+#[derive(Debug, Clone, Default)]
-+struct ParameterNames {
-     /// Named-parameter name -> index, for O(1) name dedup/lookup.
-     name_to_index: HashMap<String, NonZero<usize>>,
-     /// Index -> name for indices whose slot is a `Named` parameter. Lets us
-@@ -85,8 +94,7 @@ impl Parameters {
-             next_index: 1.try_into().unwrap(),
-             list: vec![],
-             present: HashMap::default(),
--            name_to_index: HashMap::default(),
--            index_to_name: HashMap::default(),
-+            names: None,
-         }
-     }
- 
-@@ -103,14 +111,14 @@ impl Parameters {
-     }
- 
-     pub fn is_indexed(&self, index: NonZero<usize>) -> bool {
--        self.present.contains_key(&index) && !self.index_to_name.contains_key(&index)
-+        self.present.contains_key(&index) && self.name_at(index).is_none()
-     }
- 
-     /// The name of the parameter at `index`: the ":name"/"@name"/"$name"
-     /// text for named parameters, "?N" for explicit numbered ones, and None
-     /// for anonymous `?` slots, matching sqlite3_bind_parameter_name.
-     pub fn name(&self, index: NonZero<usize>) -> Option<String> {
--        if let Some(name) = self.index_to_name.get(&index) {
-+        if let Some(name) = self.name_at(index) {
-             Some(name.clone())
-         } else if self.present.get(&index).copied().unwrap_or(false) {
-             Some(format!("?{index}"))
-@@ -121,8 +129,8 @@ impl Parameters {
- 
-     pub fn index(&self, name: impl AsRef<str>) -> Option<NonZero<usize>> {
-         let name = name.as_ref();
--        if let Some(index) = self.name_to_index.get(name) {
--            return Some(*index);
-+        if let Some(index) = self.index_named(name) {
-+            return Some(index);
-         }
-         // "?N" resolves to N when that numbered marker exists, as
-         // sqlite3_bind_parameter_index does.
-@@ -163,7 +171,7 @@ impl Parameters {
-         // slot keeps its name — a later ?N spelling of the same index
-         // neither renames it nor makes "?N" resolvable — and a numbered
-         // slot keeps "?N" across later bare-? occurrences.
--        let numbered = numbered && !self.index_to_name.contains_key(&index);
-+        let numbered = numbered && self.name_at(index).is_none();
-         // An index that is present only gets its numbered bit. An insert would
-         // also work, but it makes room for a new entry before it looks for the
-         // key, so it grows a full map. A statement registers each of its
-@@ -190,7 +198,7 @@ impl Parameters {
- 
-         // A `Named` slot already exists at this index: keep it (matching the
-         // first name encountered), as the original list-scan did.
--        if let Some(existing_name) = self.index_to_name.get(&index) {
-+        if let Some(existing_name) = self.name_at(index) {
-             if existing_name != &name {
-                 tracing::trace!(
-                     "named parameter alias at {index} as {name}; keeping existing name {existing_name}"
-@@ -206,17 +214,17 @@ impl Parameters {
- 
-         tracing::trace!("named parameter at {index} as {name}");
-         self.present.insert(index, false);
--        self.name_to_index.entry(name.clone()).or_insert(index);
--        self.index_to_name.insert(index, name.clone());
-+        let names = self.names.get_or_insert_with(Box::default);
-+        names.name_to_index.entry(name.clone()).or_insert(index);
-+        names.index_to_name.insert(index, name.clone());
-         self.list.push(Parameter::Named(name, index));
-         index
-     }
- 
-     pub fn push(&mut self, name: impl AsRef<str>) -> NonZero<usize> {
-         match name.as_ref() {
--            name if name.starts_with(['$', ':', '@', '#']) => match self.name_to_index.get(name) {
-+            name if name.starts_with(['$', ':', '@', '#']) => match self.index_named(name) {
-                 Some(index) => {
--                    let index = *index;
-                     tracing::trace!("named parameter at {index} as {name}");
-                     index
-                 }
-@@ -232,6 +240,16 @@ impl Parameters {
-             }
-         }
-     }
-+
-+    /// The name of the `Named` parameter at `index`.
-+    fn name_at(&self, index: NonZero<usize>) -> Option<&String> {
-+        self.names.as_ref()?.index_to_name.get(&index)
-+    }
-+
-+    /// The index of the named parameter `name`.
-+    fn index_named(&self, name: &str) -> Option<NonZero<usize>> {
-+        self.names.as_ref()?.name_to_index.get(name).copied()
-+    }
- }
- 
- #[cfg(test)]
-```
-
-**File**: `core/schema.rs` (modified, +3/-1)
-```diff
-@@ -5148,7 +5148,9 @@ impl Schema {
-             fk_mismatch_err("<unknown>", &normalize_ident(self.ident_rules, table_name))
-         })?;
- 
--        let mut out = Vec::try_with_capacity_ext(4)?; // arbitrary estimate
-+        // Most tables are not the parent of a foreign key, so the list makes
-+        // no room before its first key.
-+        let mut out = crate::alloc::vec![];
-         for (child_namespace, objects) in &self.namespaces {
-             for t in objects.tables.values() {
-                 let Some(child) = t.btree() else {
-```
-
-**File**: `core/security/permission.rs` (modified, +5/-4)
-```diff
-@@ -360,8 +360,9 @@ pub(crate) struct RequiredPermissions(Arc<Mutex<RequiredPermissionsState>>);
- struct RequiredPermissionsState {
-     relations: Vec<RecordedRelation>,
-     /// The queries that are being planned one inside the other, outermost
--    /// first, each by its number.
--    query_path: Vec<u32>,
-+    /// first, each by its number. Each SELECT plans at least one query, and
-+    /// few nest more than four, so the path keeps four queries inline.
-+    query_path: smallvec::SmallVec<[u32; 4]>,
-     /// How many queries were planned.
-     queries: u32,
- }
-@@ -372,7 +373,7 @@ struct RecordedRelation {
-     is_target: bool,
-     /// The [`RequiredPermissionsState::query_path`] of the query that uses
-     /// the relation. Empty for the table that the statement writes.
--    query_path: Vec<u32>,
-+    query_path: smallvec::SmallVec<[u32; 4]>,
-     permissions: RelationPermissions,
- }
- 
-@@ -392,7 +393,7 @@ impl RequiredPermissions {
-     ) -> RecordedPermissions {
-         let mut state = self.0.lock();
-         let query_path = if is_target {
--            Vec::new()
-+            smallvec::SmallVec::new()
-         } else {
-             state.query_path.clone()
-         };
-```
-
-**File**: `core/statement.rs` (modified, +8/-6)
-```diff
-@@ -244,8 +244,9 @@ pub struct Statement {
-     query_mode: QueryMode,
-     /// Flag to show if the statement was busy
-     busy: bool,
--    /// Busy handler state for tracking invocations and timeouts
--    busy_handler_state: Option<BusyHandlerState>,
-+    /// Busy handler state for tracking invocations and timeouts. Boxed,
-+    /// because few steps are busy and the state is 48 bytes.
-+    busy_handler_state: Option<Box<BusyHandlerState>>,
-     /// Per-execution timeout override for this statement.
-     /// - `None`: use connection default
-     /// - `Some(Some(duration))`: override with a query-specific timeout
-@@ -266,7 +267,8 @@ pub struct Statement {
-     counted_as_active_root: bool,
-     /// Post-ANALYZE stats refresh still in flight. `_step` drives it, handing
-     /// its waits to the caller, and reports `Done` only once it has finished.
--    analyze_refresh: Option<RefreshAnalyzeStatsState>,
-+    /// Boxed, because only ANALYZE has one and the state is 72 bytes.
-+    analyze_refresh: Option<Box<RefreshAnalyzeStatsState>>,
-     /// True for the parked statement backing an incremental blob handle.
-     /// Counted separately in `Connection::n_active_blob_statements` so
-     /// explicit checkpoints can subtract it — an open blob handle must not
-@@ -684,7 +686,7 @@ impl Statement {
-     /// `sqlite_stat1` scan waits and `Done` once it finished or gave up; the
-     /// refresh is best-effort, so its errors are logged, not surfaced.
-     fn drive_analyze_refresh(&mut self, waker: Option<&Waker>) -> Result<StepResult> {
--        let Some(refresh) = self.analyze_refresh.as_mut() else {
-+        let Some(refresh) = self.analyze_refresh.as_deref_mut() else {
-             return Ok(StepResult::Done);
-         };
-         match refresh_analyze_stats_nonblock(&self.connection, refresh) {
-@@ -843,7 +845,7 @@ impl Statement {
-                 // for another transaction, and only the caller's scheduler can
-                 // let that transaction run. Until it finishes this statement
-                 // keeps reporting IO/Yield, then Done.
--                self.analyze_refresh = Some(RefreshAnalyzeStatsState::Start);
-+                self.analyze_refresh = Some(Box::new(RefreshAnalyzeStatsState::Start));
-                 return self.drive_analyze_refresh(waker);
-             }
-         } else {
-@@ -858,7 +860,7 @@ impl Statement {
-             // Initialize or get existing busy handler state
-             let busy_state = self
-                 .busy_handler_state
--                .get_or_insert_with(|| BusyHandlerState::new(now));
-+                .get_or_insert_with(|| Box::new(BusyHandlerState::new(now)));
- 
-             // Invoke the busy handler to determine if we should retry
-             if busy_state.invoke(&handler, now) {
-```
-
-**File**: `core/translate/catalog.rs` (modified, +2/-2)
-```diff
-@@ -48,7 +48,7 @@ pub(crate) struct CatalogContext<'a> {
-     /// order, from the connection's search path. Temp comes before them.
-     /// The first one is where CREATE puts an object whose name has no
-     /// qualifier.
--    search_order: Vec<NamespaceRef>,
-+    search_order: crate::namespace::SearchOrder,
-     /// The role that needs USAGE on a namespace of the main database to look
-     /// an object up in it, or None when no role does: the statement is the
-     /// engine's, or its role is a superuser. See
-@@ -149,7 +149,7 @@ impl<'a> CatalogContext<'a> {
-     pub(crate) fn limit_to_usable_namespaces(&mut self, role: RoleId) {
-         let (schema, dialect) = (self.schema, self.dialect.clone());
-         self.search_order
--            .retain(|&namespace| role_may_use_namespace(&*dialect, schema, namespace, role));
-+            .retain(|namespace| role_may_use_namespace(&*dialect, schema, *namespace, role));
-         self.usage_role.set(Some(role));
-     }
- 
-```
-
-**File**: `core/translate/delete.rs` (modified, +1/-1)
-```diff
-@@ -167,7 +167,7 @@ pub(super) fn bind_delete(
-         &lowercase_name,
-         target.table.columns(),
-         privilege,
--        &[],
-+        Vec::new,
-         &reads_target_columns,
-     );
- 
-```
-
-**File**: `core/translate/emitter/mod.rs` (modified, +108/-69)
-```diff
-@@ -155,11 +155,9 @@ pub struct Resolver<'a> {
-     /// operates as a side-channel since limbo rewrites the AST rather than
-     /// redirecting column reads at codegen time.
-     pub register_columns: HashMap<usize, RegisterColumn>,
--    /// Each planned subquery that gives one row, keyed by its internal ID.
--    pub(crate) row_value_subqueries: Rc<SubqueryMap<RowValueSubquery>>,
--    /// The types of the result columns of each planned IN subquery, keyed by its
--    /// internal ID.
--    pub(crate) in_subquery_column_types: Rc<SubqueryMap<Vec<ExprType>>>,
-+    /// The planned subqueries that give one row, and the types of the result
-+    /// columns of the planned IN subqueries.
-+    pub(super) subqueries: Rc<PlannedSubqueries>,
-     /// Context and metadata for resolving Expr::Column values that use
-     /// [TableInternalId::SELF_TABLE] as a placeholder. It is boxed because
-     /// few expressions set it, for example the keys of expression indexes
-@@ -174,16 +172,8 @@ pub struct Resolver<'a> {
-     pub defer_foreign_keys: bool,
-     #[cfg(feature = "simulator")]
-     subquery_unnesting_mode: crate::SubqueryUnnestingMode,
--    /// Foreign-key action programs currently being compiled by this resolver.
--    ///
--    /// This is shared with forked resolvers because `translate_inner` can fork
--    /// the resolver while compiling generated foreign-key action SQL. Without
--    /// shared state, a self-referential `ON DELETE CASCADE` could fail to see
--    /// that its own action program is already being built.
--    pub(super) fk_action_compile_stack: FkActionCompileStack,
--    /// Number of active SELECT scopes, including the outermost query.
--    /// Forks share it because they bind parts of the same statement.
--    query_nesting_depth: Rc<Cell<usize>>,
-+    /// The state that the resolver shares with its forks.
-+    pub(super) fork_shared: Rc<ForkShared>,
-     /// The statement is compiled for a role that is not a superuser, which may
-     /// not use a sequence or a PRAGMA anywhere, including inside a view.
-     pub(crate) role_is_not_superuser: bool,
-@@ -202,6 +192,21 @@ pub struct Resolver<'a> {
-     pub(crate) origin: StatementOrigin,
- }
- 
-+/// The state that a resolver shares with its forks, which compile parts of
-+/// the same statement. It is in one `Rc`, so that each statement makes one
-+/// allocation for it.
-+#[derive(Default)]
-+pub(super) struct ForkShared {
-+    /// The foreign-key action programs that are being compiled. Forks share
-+    /// them because `translate_inner` can fork the resolver while compiling
-+    /// generated foreign-key action SQL. Without shared state, a
-+    /// self-referential `ON DELETE CASCADE` could fail to see that its own
-+    /// action program is already being built.
-+    pub(super) fk_action_compile_stack: FkActionCompileStack,
-+    /// Number of active SELECT scopes, including the outermost query.
-+    query_nesting_depth: Cell<usize>,
-+}
-+
- /// The column a register stands for in [Resolver::register_columns].
- #[derive(Debug, Clone)]
- pub struct RegisterColumn {
-@@ -247,44 +252,78 @@ impl RegisterColumn {
-     }
- }
- 
--/// The planned subqueries of one kind in a resolver, such as the ones that give
--/// one row or the ones on the right of IN. A forked resolver starts a
--/// new, empty layer on top of its parent's layer instead of copying it: deeply nested subqueries fork thousands of times, and copying
--/// every entry on each fork made planning them quadratic. What a fork adds
--/// stays out of its parent, because a fork can compile a separate program
--/// (a trigger or a foreign key action) whose internal IDs repeat the parent's.
--pub(crate) struct SubqueryMap<T> {
--    parent: Option<Rc<SubqueryMap<T>>>,
--    own: RefCell<HashMap<TableInternalId, Rc<T>>>,
-+/// The planned subqueries of a resolver: the ones that give one row, and the
-+/// types of the result columns of the ones on the right of IN, each keyed by
-+/// its internal ID. A forked resolver starts a new, empty layer on top of its
-+/// parent's layer instead of copying it: deeply nested subqueries fork
-+/// thousands of times, and copying every entry on each fork made planning
-+/// them quadratic. What a fork adds stays out of its parent, because a fork
-+/// can compile a separate program (a trigger or a foreign key action) whose
-+/// internal IDs repeat the parent's. A fork forks both kinds, so one layer
-+/// holds both.
-+#[derive(Default)]
-+pub(super) struct PlannedSubqueries {
-+    parent: Option<Rc<PlannedSubqueries>>,
-+    row_values: RefCell<HashMap<TableInternalId, Rc<RowValueSubquery>>>,
-+    in_column_types: RefCell<HashMap<TableInternalId, Rc<Vec<ExprType>>>>,
- }
- 
--impl<T> Default for SubqueryMap<T> {
--    fn default() -> Self {
--        Self {
--            parent: None,
--            own: RefCell::default(),
--        }
-+impl PlannedSubqueries {
-+    pub(super) fn insert_row_value(
-+        &self,
-+        subquery_id: TableInternalId,
-+        subquery: RowValueSubquery,
-+    ) {
-+        s
-```
-
----
-
-### Incident Patch 3: `86dd279a` (2026-12-17)
-**Commit Message**: core/security: keep four nested queries of a privilege path inline
-
-The privileges that a statement needs are recorded with the path of the
-query that uses each relation: the numbers of the queries that are
-planned one inside the other. Each SELECT, and each subquery, CTE or
-view inside it, pushes its number on this path when its planning
-starts. The path was a Vec, so each statement that plans a query made
-one allocation for the path, in both dialects, also when it records no
-privilege.
-
-The path is now a SmallVec that keeps four queries inline. It takes 24
-bytes, as the Vec did. The order of the records does not change.
-
-Measured with a counting allocator that runs each benchmark as the
-CodSpeed memory instrument does (one warm-up run, then one measured
-run), against the parent commit:
-
-- 13 footprint benchmarks: allocations -1.4% to 0%, allocated bytes
-  -0.1% to 0%, peak -0.1% to 0%.
-- 64 memory profiles: allocations -0.5% to 0%, allocated bytes 0%, peak
-  0% (without the MVCC update-churn profiles, whose peak changes from
-  run to run).
-
-For example, footprint/connections[32] makes 2,337 allocations instead
-of 2,369.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-S
-
-**File**: `core/security/permission.rs` (modified, +5/-4)
-```diff
-@@ -360,8 +360,9 @@ pub(crate) struct RequiredPermissions(Arc<Mutex<RequiredPermissionsState>>);
- struct RequiredPermissionsState {
-     relations: Vec<RecordedRelation>,
-     /// The queries that are being planned one inside the other, outermost
--    /// first, each by its number.
--    query_path: Vec<u32>,
-+    /// first, each by its number. Each SELECT plans at least one query, and
-+    /// few nest more than four, so the path keeps four queries inline.
-+    query_path: smallvec::SmallVec<[u32; 4]>,
-     /// How many queries were planned.
-     queries: u32,
- }
-@@ -372,7 +373,7 @@ struct RecordedRelation {
-     is_target: bool,
-     /// The [`RequiredPermissionsState::query_path`] of the query that uses
-     /// the relation. Empty for the table that the statement writes.
--    query_path: Vec<u32>,
-+    query_path: smallvec::SmallVec<[u32; 4]>,
-     permissions: RelationPermissions,
- }
- 
-@@ -392,7 +393,7 @@ impl RequiredPermissions {
-     ) -> RecordedPermissions {
-         let mut state = self.0.lock();
-         let query_path = if is_target {
--            Vec::new()
-+            smallvec::SmallVec::new()
-         } else {
-             state.query_path.clone()
-         };
+ #[derive(Debug, Clone, derive_builder::Builder)]
+-pub struct Interaction {
++#[builder(vis = "pub(crate)")]
++pub(crate) struct Interaction {
+     pub connection_index: usize,
+     pub interaction: InteractionType,
+     #[builder(default)]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13921** (2026-12-18): core/vdbe: lower the visibility of items in builder, insn and mod (@LeMikaelF)
-- **PR #13916** (closed): postgres/parser: give the errors of the grammar the SQLSTATE of PostgreSQL (@LeMikaelF)
-- **PR #13915** (closed): postgres: classify arrays of pseudo-types as PostgreSQL does (@LeMikaelF)
-- **PR #13914** (closed): postgres: look for an existing function before refusing PL/pgSQL (@LeMikaelF)
-- **PR #13913** (2026-12-17): core/vdbe: lower the visibility of items in the small files (@LeMikaelF)
-- **PR #13911** (2026-12-17): postgres: make pg_depend a stored catalog (@pedrocarlo)
+- **PR #13971** (2026-12-19): core/vdbe: rename the table in trigger bodies of its namespace (@LeMikaelF)
+- **PR #13970** (2026-12-19): ast: put parentheses around a DEFAULT with two signs (@LeMikaelF)
+- **PR #13969** (closed): postgres: show the triggers of pg_trigger in pg_get_triggerdef and pg_class (@LeMikaelF)
+- **PR #13967** (closed): core: let a dialect store the triggers that execute a function (@LeMikaelF)
+- **PR #13965** (2026-12-19): sync, postgres, macros, bindings: lower the visibility of items in the sync engine and more (@LeMikaelF)
+- **PR #13963** (2026-12-19): testing, sql_generation, tests: lower the visibility of items in the differential oracle and more (@LeMikaelF)
 
 ---
 
@@ -2445,50 +1537,32 @@ Claude-S
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core/vdbe: lower the visibility of items in builder, insn and mod' from M
+## X. testing/simulator: set builder visibility of Interaction by hand
 
 **RULE**:
-When implementing operations in `core/vdbe/bloom_filter.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `testing/simulator/model/interactions.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a26e7ac8`: Merge 'core/vdbe: lower the visibility of items in builder, insn and mod' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70613c4b`: testing/simulator: set builder visibility of Interaction by hand. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/vdbe/bloom_filter.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `testing/simulator/model/interactions.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    #[cfg(test)]
-    #[cfg(test)]
+#[builder(vis = "pub(crate)")]
+pub(crate) struct Interaction {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    #[inline]
-    /// Inserts a byte slice into the bloom filter.
-    pub fn insert_bytes(&mut self, value: &[u8]) {
-        self.inner.insert(&value);
-        self.count += 1;
-    }
-
-    #[inline]
-    /// Checks if a byte slice might be in the bloom filter.
-    pub fn contains_bytes(&self, value: &[u8]) -> bool {
-        self.inner.contains(&value)
-    }
-
-    pub fn count(&self) -> usize {
-        self.count
-    }
-    pub fn is_empty(&self) -> bool {
-        self.count == 0
-    }
+pub struct Interaction {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a26e7ac8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70613c4b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

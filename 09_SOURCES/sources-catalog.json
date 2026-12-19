@@ -1005,8 +1005,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR",
     "sourceVersion": "hf-baidu-unlimited-ocr",
     "license": "Open-Source",
-    "contentHash": "25ee1eb80d6375102bffa0787314c950c89bd6ad2f38b7c7fb1b6a7f5cbb542a",
-    "lastHarvestedAt": "2026-12-13T23:33:32.402Z",
+    "contentHash": "4fcf19622733ba3246c480bb9273f8dcc98988c9998bc321d15744bd474ca8dd",
+    "lastHarvestedAt": "2026-12-19T14:18:01.966Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr"
   },
   "hf-aleph-alpha-kolibri-1": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "40a3c595",
+    "sourceVersion": "fec4b648",
     "license": "MIT",
-    "contentHash": "2bca206d7d44cc4974731005f5d6eb60a69d9399e0207166e225008b156532d0",
-    "lastHarvestedAt": "2026-12-18T06:20:15.367Z",
+    "contentHash": "dd550c7e91f07d2564d23ea77246439d402c0f309bd4d5ab1cfc4500f55450cd",
+    "lastHarvestedAt": "2026-12-19T14:18:15.936Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -15118,5 +15118,15 @@
     "contentHash": "16b4fbb8f9747b451643d2b26cad0d2d2bc5bfe0ecbf05e82520eb788a359746",
     "lastHarvestedAt": "2026-12-19T11:28:16.899Z",
     "learningId": "learn-github-clipy-recorder-clipy"
+  },
+  "mvanhorn-last30days-skill": {
+    "repository": "mvanhorn/last30days-skill",
+    "platform": "github",
+    "sourceUrl": "https://github.com/mvanhorn/last30days-skill",
+    "sourceVersion": "1a95be48",
+    "license": "MIT",
+    "contentHash": "d75d0bab51c13a02dbb6228199946a104e4f408f9b446ac9b63bfd189e17365d",
+    "lastHarvestedAt": "2026-12-19T14:17:58.574Z",
+    "learningId": "learn-github-mvanhorn-last30days-skill"
   }
 }

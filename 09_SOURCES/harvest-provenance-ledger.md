@@ -20384,3 +20384,6 @@ Every entry in this ledger must capture:
 | `learn-github-kirillzyusko-react-native-keyboard-controller` | `https://github.com/kirillzyusko/react-native-keyboard-controller` | `3f90ecb0` | Multi-dimensional audit evidence | 2026-12-19T13:58:42.633Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `a430c03c` | Multi-dimensional audit evidence | 2026-12-19T13:58:45.615Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `5c35bf8d` | Multi-dimensional audit evidence | 2026-12-19T13:58:49.297Z |
+| `learn-github-mvanhorn-last30days-skill` | `https://github.com/mvanhorn/last30days-skill` | `1a95be48` | Multi-dimensional audit evidence | 2026-12-19T14:17:58.574Z |
+| `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-19T14:18:01.966Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `fec4b648` | Multi-dimensional audit evidence | 2026-12-19T14:18:15.936Z |

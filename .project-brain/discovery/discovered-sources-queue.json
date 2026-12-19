@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T13:58:57.841Z",
+  "updated_at": "2026-12-19T14:18:25.441Z",
   "stats": {
-    "total_discovered": 20436,
-    "approved_pending_harvest": 19446,
+    "total_discovered": 20443,
+    "approved_pending_harvest": 19453,
     "harvested_count": 0,
     "rejected_count": 990,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19405,
+      "COMMUNITY_AND_EXPERT": 19412,
       "OFFICIAL_DOCUMENTATION": 595,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -442692,6 +442692,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
         "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-B88590C43555": {
+      "id": "SRC-B88590C43555",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "title": "https://github.com/mvanhorn/last30days-skill",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T14:18:20.749Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mvanhorn-last30days-skill-learnings.md",
+        "fileName": "mvanhorn-last30days-skill-learnings.md"
+      }
+    },
+    "SRC-551135B69FC2": {
+      "id": "SRC-551135B69FC2",
+      "url": "https://www.reddit.com/r/openwrt/comments",
+      "title": "https://www.reddit.com/r/openwrt/comments",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T14:18:20.985Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mvanhorn-last30days-skill-learnings.md",
+        "fileName": "mvanhorn-last30days-skill-learnings.md"
+      }
+    },
+    "SRC-AA6C346E9D28": {
+      "id": "SRC-AA6C346E9D28",
+      "url": "https://dripstack.xyz/",
+      "title": "https://dripstack.xyz/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T14:18:21.211Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mvanhorn-last30days-skill-learnings.md",
+        "fileName": "mvanhorn-last30days-skill-learnings.md"
+      }
+    },
+    "SRC-4D8C231761C8": {
+      "id": "SRC-4D8C231761C8",
+      "url": "https://scrapecreators.com/docs",
+      "title": "https://scrapecreators.com/docs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T14:18:21.435Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mvanhorn-last30days-skill-learnings.md",
+        "fileName": "mvanhorn-last30days-skill-learnings.md"
+      }
+    },
+    "SRC-519C18038FDD": {
+      "id": "SRC-519C18038FDD",
+      "url": "https://github.com/rudycelekli",
+      "title": "https://github.com/rudycelekli",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T14:18:21.689Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mvanhorn-last30days-skill-learnings.md",
+        "fileName": "mvanhorn-last30days-skill-learnings.md"
+      }
+    },
+    "SRC-805E4E18A5C5": {
+      "id": "SRC-805E4E18A5C5",
+      "url": "https://github.com/mvanhorn/last30days-skill/pull/1708",
+      "title": "https://github.com/mvanhorn/last30days-skill/pull/1708",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T14:18:21.917Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mvanhorn-last30days-skill-learnings.md",
+        "fileName": "mvanhorn-last30days-skill-learnings.md"
+      }
+    },
+    "SRC-77A4A2D7E378": {
+      "id": "SRC-77A4A2D7E378",
+      "url": "https://claude.ai/code/session_01SLcVSMMUxoEDkEpHoGn2vG",
+      "title": "https://claude.ai/code/session_01SLcVSMMUxoEDkEpHoGn2vG",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T14:18:25.441Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+        "fileName": "tursodatabase-turso-learnings.md"
       }
     }
   }

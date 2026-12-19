@@ -24499,5 +24499,20 @@
     "qualityScore": 3893,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-19T11:23:20.675Z"
+  },
+  {
+    "name": "last30days-skill",
+    "fullName": "mvanhorn/last30days-skill",
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+    "stars": 85806,
+    "forks": 7772,
+    "openIssues": 47,
+    "language": "Python",
+    "qualityScore": 45479,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-19T14:14:19.996Z"
   }
 ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T13:58:58.336Z",
+  "last_updated": "2026-12-19T14:18:26.079Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166829,13 +166829,13 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-IRP6",
+      "id": "CD-5L0E",
       "directive_title": "testing/simulator: set builder visibility of Interaction by hand",
-      "source_repo": "tursodatabase/turso",
-      "source_commit": "fec4b648",
-      "staged_file": "11_INBOX/candidate-directives/CD-IRP6-testing-simulator-set-builder-visibility-of-interaction-by-hand.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "source_repo": "tursodatabase-turso-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5L0E-testing-simulator-set-builder-visibility-of-interaction-by-hand.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
       "domain_letter": "H"
     },
@@ -168129,6 +168129,35 @@
       "source_repo": "pulumi-pulumi",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D89B59-state-rename-duplicating-replacewith-ent.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-5IEE",
+      "directive_title": "source dates, Threads engagement, DripStack parsing and GitHub owner selection",
+      "source_repo": "mvanhorn-last30days-skill-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5IEE-source-dates-threads-engagement-dripstack-parsing-and-github-owner-selection.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-EC3DD0",
+      "directive_title": "source dates, Threads engagement, DripStack parsing and GitHub owner selection",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mvanhorn-last30days-skill",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EC3DD0-source-dates-threads-engagement-dripstac.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-A699F3",
+      "directive_title": "testing/simulator: set builder visibility of Interaction by hand",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tursodatabase-turso",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A699F3-testing-simulator-set-builder-visibility.md",
       "staged_date": "2026-12-19"
     }
   ]
