@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `79e29154`  
+> **Source Version**: `137abbed`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T18:37:49.106Z  
+> **Timestamp**: 2026-12-20T00:41:15.683Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T18:37:49.099Z  
+> **Harvest Timestamp**: 2026-12-20T00:41:15.676Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9466 stars
+- **Stars / Engagement**: 9470 stars
 
 ---
 
@@ -1076,468 +1076,107 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ca2ebea` (2026-12-17)
-**Commit Message**: fix(compute): compare the stored value when the JNI OnceLocks are already set (#28511)
+### Incident Patch 1: `137abbed` (2026-12-19)
+**Commit Message**: fix(stream): flush buffered CDC changes before stopping a backfill actor (#28457)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/compute/src/server.rs` (modified, +10/-12)
+**File**: `src/stream/src/executor/backfill/cdc/cdc_backfill.rs` (modified, +41/-18)
 ```diff
-@@ -217,21 +217,19 @@ pub async fn compute_node_serve(
+@@ -890,24 +890,16 @@ impl<S: StateStore> CdcBackfillExecutor<S> {
+                                                     needs_rebuild_snapshot = true;
+                                                 }
+                                             }
+-                                            mutation if mutation.is_stop(self.actor_ctx.id) => {
+-                                                // the actor has been dropped, exit the backfill loop
+-                                                tracing::info!(
+-                                                    %table_id,
+-                                                    upstream_table_name,
+-                                                    "CdcBackfill has been dropped due to config change"
+-                                                );
+-                                                state_impl.commit_state(barrier.epoch).await?;
+-                                                yield Message::Barrier(barrier);
+-                                                break 'backfill_loop;
+-                                            }
+                                             _ => (),
+                                         }
+                                     }
+ 
+-                                    // when processing a barrier, check whether can start a new snapshot
+-                                    // if the number of barriers reaches the snapshot interval
+-                                    if needs_rebuild_snapshot || needs_reader_rebuild {
++                                    // On reschedule, the source checkpoints the preceding changes. Flush
++                                    // changes for the scanned prefix and persist the cursor before stopping.
++                                    // The replacement actor will snapshot the remaining keys.
++                                    let stopping = barrier.is_stop(self.actor_ctx.id);
++                                    if !stopping && (needs_rebuild_snapshot || needs_reader_rebuild)
++                                    {
+                                         // staging the barrier
+                                         pending_barrier = Some(barrier);
+                                         tracing::debug!(
+@@ -964,8 +956,10 @@ impl<S: StateStore> CdcBackfillExecutor<S> {
+                                             )
+                                             .await?;
+ 
+-                                        // emit barrier and continue consume the backfill stream
+                                         yield Message::Barrier(barrier);
++                                        if stopping {
++                                            break 'backfill_loop;
++                                        }
+                                     }
+                                 }
+                                 Message::Chunk(chunk) => {
+@@ -1436,7 +1430,8 @@ mod tests {
+     use crate::executor::prelude::StateTable;
+     use crate::executor::test_utils::{MessageSender, MockSource};
+     use crate::executor::{
+-        ActorContext, Barrier, CdcBackfillExecutor, ExternalStorageTable, Message,
++        ActorContext, Barrier, CdcBackfillExecutor, ExternalStorageTable, Message, Mutation,
++        StopMutation,
      };
-     // Store the state_store_url in a static OnceLock for later use in JNI crate
-     // Check the return value and if the variable is set, assert that the value is the same.
--    if let Err(existing_url) = STATE_STORE_URL.set(state_store_url.into()) {
--        assert!(
--            existing_url == state_store_url,
--            "STATE_STORE_URL already set with different value"
--        );
--    }
-+    let stored_url = STATE_STORE_URL.get_or_init(|| state_store_url.into());
-+    assert!(
-+        stored_url == &state_store_url,
-+        "STATE_STORE_URL already set with different value"
-+    );
  
-     // Store the data_directory in a static OnceLock for later use in JNI crate
-     // To be extra safe, check the return value and if the variable is set, assert that the value is the same
--    if let Err(existing_dir) = DATA_DIRECTORY.set(data_directory.to_owned()) {
--        assert_eq!(
--            existing_dir, data_directory,
--            "DATA_DIRECTORY already set with different value"
--        );
--    }
-+    let stored_dir = DATA_DIRECTORY.get_or_init(|| data_directory.to_owned());
-+    assert_eq!(
-+        stored_dir, data_directory,
-+        "DATA_DIRECTORY already set with different value"
-+    );
-     LicenseManager::get().refresh(system_params.license_key());
-     let state_store = Box::pin(StateStoreImpl::new(
-         state_store_url,
-```
-
----
-
-### Incident Patch 2: `d5b54b51` (2026-12-17)
-**Commit Message**: fix(sink): precheck Iceberg schema changes before barriers (#28327)
-
-**File**: `src/connector/src/sink/elasticsearch_opensearch/elasticsearch.rs` (modified, +1/-0)
-```diff
-@@ -65,6 +65,7 @@ impl TryFrom<SinkParam> for ElasticSearchSink {
- impl Sink for ElasticSearchSink {
-     type LogSinker = AsyncTruncateLogSinkerOf<ElasticSearchOpenSearchSinkWriter>;
+     #[tokio::test]
+@@ -2698,17 +2693,32 @@ mod tests {
  
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
-     const SINK_NAME: &'static str = ES_SINK;
- 
-     fn validate_unknown_fields(&self) -> Result<()> {
-```
-
-**File**: `src/connector/src/sink/iceberg/commit.rs` (modified, +640/-42)
-```diff
-@@ -12,15 +12,15 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
--use std::collections::HashMap;
-+use std::collections::{HashMap, HashSet};
- use std::sync::Arc;
- use std::time::Duration;
- 
- use anyhow::{Context, anyhow};
- use async_trait::async_trait;
- use iceberg::Catalog;
- use iceberg::arrow::schema_to_arrow_schema;
--use iceberg::spec::{DataFile, Operation, SerializedDataFile, TableMetadata};
-+use iceberg::spec::{DataFile, NestedField, Operation, SerializedDataFile, TableMetadata, Type};
- use iceberg::table::Table;
- use iceberg::transaction::{AddColumn, ApplyTransactionAction, FastAppendAction, Transaction};
- use itertools::Itertools;
-@@ -29,7 +29,7 @@ use risingwave_common::array::arrow::arrow_schema_iceberg::{
- };
- use risingwave_common::array::arrow::{IcebergArrowConvert, IcebergCreateTableArrowConvert};
- use risingwave_common::bail;
--use risingwave_common::catalog::{Field, RISINGWAVE_ICEBERG_COMMIT_EPOCH};
-+use risingwave_common::catalog::{Field, RISINGWAVE_ICEBERG_COMMIT_EPOCH, Schema as RwSchema};
- use risingwave_common::error::IcebergError;
- use risingwave_pb::connector_service::SinkMetadata;
- use risingwave_pb::connector_service::sink_metadata::Metadata::Serialized;
-@@ -42,6 +42,7 @@ use tokio::sync::mpsc::UnboundedSender;
- use tracing::warn;
- 
- use super::commit_retry::{self, CommitError, CommitRetryLogContext};
-+use super::create_table::{try_matches_arrow_schema, validate_order_key_columns};
- use super::{GLOBAL_SINK_METRICS, IcebergConfig, SinkError, commit_branch, resolve_partition_type};
- use crate::connector_common::{IcebergCommittedSnapshot, IcebergSinkCompactionUpdate};
- use crate::sink::catalog::SinkId;
-@@ -239,6 +240,24 @@ fn schema_contains_same_fields(current: &ArrowFields, expected: &[ArrowField]) -
-     })
- }
- 
-+/// Dropping a container also removes every field nested inside it.
-+fn collect_field_ids(field: &NestedField, ids: &mut HashSet<i32>) {
-+    ids.insert(field.id);
-+    match field.field_type.as_ref() {
-+        Type::Primitive(_) | Type::Variant(_) => {}
-+        Type::Struct(struct_type) => {
-+            for child in struct_type.fields() {
-+                collect_field_ids(child, ids);
-+            }
-+        }
-+        Type::List(list) => collect_field_ids(&list.element_field, ids),
-+        Type::Map(map) => {
-+            collect_field_ids(&map.key_field, ids);
-+            collect_field_ids(&map.value_field, ids);
-+        }
-+    }
-+}
-+
- pub struct IcebergSinkCommitter {
-     pub(super) catalog: Arc<dyn Catalog>,
-     pub(super) table: Table,
-@@ -307,6 +326,10 @@ impl IcebergSinkCommitter {
- 
- #[async_trait]
- impl SinglePhaseCommitCoordinator for IcebergSinkCommitter {
-+    async fn check_schema_change(&mut self, schema_change: &PbSinkSchemaChange) -> Result<()> {
-+        self.check_schema_change_impl(schema_change).await
+     #[tokio::test]
+     async fn test_cdc_backfill_persists_buffered_offset_on_checkpoint() {
++        Box::pin(check_buffered_offset_on_barrier(false, 10)).await;
 +    }
 +
-     async fn init(&mut self) -> Result<()> {
-         tracing::info!(
-             iceberg_component = "sink_committer",
-@@ -384,6 +407,10 @@ impl SinglePhaseCommitCoordinator for IcebergSinkCommitter {
- 
- #[async_trait]
- impl TwoPhaseCommitCoordinator for IcebergSinkCommitter {
-+    async fn check_schema_change(&mut self, schema_change: &PbSinkSchemaChange) -> Result<()> {
-+        self.check_schema_change_impl(schema_change).await
++    #[tokio::test]
++    async fn test_cdc_backfill_drains_buffer_before_actor_stop() {
++        Box::pin(check_buffered_offset_on_barrier(true, 10)).await;
 +    }
 +
-     async fn init(&mut self) -> Result<()> {
-         tracing::info!(
-             iceberg_component = "sink_committer",
-@@ -401,7 +428,7 @@ impl TwoPhaseCommitCoordinator for IcebergSinkCommitter {
-         &mut self,
-         epoch: u64,
-         metadata: Vec<SinkMetadata>,
--        _schema_change: Option<PbSinkSchemaChange>,
-+        schema_change: Option<PbSinkSchemaChange>,
-     ) -> Result<Option<Vec<u8>>> {
-         tracing::debug!(
-             iceberg_component = "sink_committer",
-@@ -414,6 +441,12 @@ impl TwoPhaseCommitCoordinator for IcebergSinkCommitter {
-             "iceberg_sink_pre_commit_started",
++    #[tokio::test]
++    async fn test_cdc_backfill_skips_snapshot_rebuild_on_actor_stop() {
++        Box::pin(check_buffered_offset_on_barrier(true, 1)).await;
++    }
++
++    async fn check_buffered_offset_on_barrier(stop: bool, snapshot_barrier_interval: u32) {
+         let memory_state_store = MemoryStateStore::new();
+         let state_table = create_cdc_state_table(memory_state_store.clone()).await;
+ 
+         let (mut tx, executor) = create_mock_cdc_backfill(
+             create_mock_external_table(),
+             state_table,
+             CdcScanOptions {
+-                snapshot_barrier_interval: 10,
++                snapshot_barrier_interval,
+                 ..Default::default()
+             },
          );
++        let actor_id = executor.actor_ctx.id;
+         let executor = executor.execute_inner();
+         pin_mut!(executor);
  
-+        // Writers are waiting for this barrier. Validate even schema-only epochs, but
-+        // do not issue another catalog request before acknowledging the writers.
-+        if let Some(schema_change) = &schema_change {
-+            self.validate_schema_change(schema_change)?;
-+        }
-+
-         let (write_results, snapshot_id) = match self.pre_commit_inner(epoch, metadata)? {
-             Some((write_results, snapshot_id)) => (write_results, snapshot_id),
-             None => {
-@@ -811,20 +844,20 @@ impl IcebergSinkCommitter {
-         Ok(())
-     }
- 
--    /// During pre-commit metadata, we record the `snapshot_id` corresponding to each batch of files.
--    /// Therefore, the logic for checking whether all files in this batch are present in Iceberg
--    /// has been changed to verifying if their corresponding `snapshot_id` exists in Iceberg.
--    async fn is_snapshot_id_in_iceberg(&self, snapshot_id: i64) -> Result<bool> {
--        let table = self
-+    async fn refresh_table(&mut self) -> Result<()> {
-+ 
-```
-
-**File**: `src/connector/src/sink/iceberg/commit_retry.rs` (modified, +16/-2)
-```diff
-@@ -278,7 +278,7 @@ where
- }
- 
- #[cfg(all(test, not(madsim)))]
--mod tests {
-+pub(super) mod tests {
-     use std::collections::HashMap;
-     use std::sync::atomic::{AtomicUsize, Ordering};
- 
-@@ -328,12 +328,23 @@ mod tests {
-     struct CountingCatalog {
-         table: Table,
-         loads: AtomicUsize,
-+        stall_after_first_load: bool,
-+    }
-+
-+    pub fn stall_after_first_load(table: Table) -> Arc<dyn Catalog> {
-+        Arc::new(CountingCatalog {
-+            table,
-+            loads: AtomicUsize::new(0),
-+            stall_after_first_load: true,
-+        })
-     }
- 
-     #[async_trait]
-     impl Catalog for CountingCatalog {
-         async fn load_table(&self, _table: &TableIdent) -> iceberg::Result<Table> {
--            self.loads.fetch_add(1, Ordering::SeqCst);
-+            if self.loads.fetch_add(1, Ordering::SeqCst) > 0 && self.stall_after_first_load {
-+                std::future::pending::<()>().await;
-+            }
-             Ok(self.table.clone())
-         }
- 
-@@ -427,6 +438,7 @@ mod tests {
-         let catalog = Arc::new(CountingCatalog {
-             table: table.clone(),
-             loads: AtomicUsize::new(0),
-+            stall_after_first_load: false,
-         });
-         let attempts = AtomicUsize::new(0);
- 
-@@ -468,6 +480,7 @@ mod tests {
-         let catalog = Arc::new(CountingCatalog {
-             table: table.clone(),
-             loads: AtomicUsize::new(0),
-+            stall_after_first_load: false,
-         });
- 
-         let error = run_with_retry_from_table(
-@@ -494,6 +507,7 @@ mod tests {
-         let catalog = Arc::new(CountingCatalog {
-             table: table.clone(),
-             loads: AtomicUsize::new(0),
-+            stall_after_first_load: false,
-         });
-         let attempts = AtomicUsize::new(0);
- 
-```
-
-**File**: `src/connector/src/sink/mod.rs` (modified, +19/-0)
-```diff
-@@ -825,6 +825,9 @@ fn is_sink_support_commit_checkpoint_interval(sink_name: &str) -> bool {
- pub trait Sink: TryFrom<SinkParam, Error = SinkError> {
-     const SINK_NAME: &'static str;
- 
-+    /// Whether auto schema changes must be checked by the running coordinator before scheduling.
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = true;
-+
-     type LogSinker: LogSinker;
- 
-     /// Return whether this sink uses exactly-once commit state for the loaded properties.
-@@ -980,6 +983,14 @@ pub trait SinglePhaseCommitCoordinator {
-     /// Initialize the sink committer coordinator.
-     async fn init(&mut self) -> Result<()>;
- 
-+    /// Check a proposed schema change without modifying external resources or commit state.
-+    async fn check_schema_change(&mut self, _schema_change: &PbSinkSchemaChange) -> Result<()> {
-+        Err(SinkError::Coordinator(anyhow!(
-+            "Schema change precheck is not implemented for {}",
-+            std::any::type_name::<Self>()
-+        )))
-+    }
-+
-     /// Commit data directly using single-phase strategy.
-     async fn commit_data(&mut self, epoch: u64, metadata: Vec<SinkMetadata>) -> Result<()>;
- 
-@@ -1002,6 +1013,14 @@ pub trait TwoPhaseCommitCoordinator {
-     /// Initialize the sink committer coordinator.
-     async fn init(&mut self) -> Result<()>;
- 
-+    /// Check a proposed schema change without modifying external resources or commit state.
-+    async fn check_schema_change(&mut self, _schema_change: &PbSinkSchemaChange) -> Result<()> {
-+        Err(SinkError::Coordinator(anyhow!(
-+            "Schema change precheck is not implemented for {}",
-+            std::any::type_name::<Self>()
-+        )))
-+    }
-+
-     /// Return serialized commit metadata to be passed to `commit`.
-     async fn pre_commit(
-         &mut self,
-```
-
-**File**: `src/connector/src/sink/snowflake_redshift/redshift.rs` (modified, +2/-0)
-```diff
-@@ -201,6 +201,8 @@ impl TryFrom<SinkParam> for RedshiftSink {
- impl Sink for RedshiftSink {
-     type LogSinker = CoordinatedLogSinker<RedShiftSinkWriter>;
- 
-+    // Enabled when the coordinator schema precheck is implemented.
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
-     const SINK_NAME: &'static str = REDSHIFT_SINK;
- 
-     crate::impl_validate_sink_unknown_fields!();
-```
-
-**File**: `src/connector/src/sink/snowflake_redshift/snowflake.rs` (modified, +2/-0)
-```diff
-@@ -497,6 +497,8 @@ impl TryFrom<SinkParam> for SnowflakeV2Sink {
- impl Sink for SnowflakeV2Sink {
-     type LogSinker = CoordinatedLogSinker<SnowflakeSinkWriter>;
- 
-+    // Enabled when the coordinator schema precheck is implemented.
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
-     const SINK_NAME: &'static str = SNOWFLAKE_SINK_V2;
- 
-     crate::impl_validate_sink_unknown_fields!();
-```
-
-**File**: `src/connector/src/sink/test_sink.rs` (modified, +1/-0)
-```diff
-@@ -57,6 +57,7 @@ impl TryFrom<SinkParam> for TestSink {
- impl Sink for TestSink {
-     type LogSinker = BoxLogSinker;
- 
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
-     const SINK_NAME: &'static str = "test";
- 
-     fn support_schema_change() -> bool {
-```
-
-**File**: `src/connector/src/sink/trivial.rs` (modified, +1/-0)
-```diff
-@@ -80,6 +80,7 @@ impl<T: TrivialSinkType> TryFrom<SinkParam> for TrivialSink<T> {
- impl<T: TrivialSinkType> Sink for TrivialSink<T> {
-     type LogSinker = Self;
- 
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
-     const SINK_NAME: &'static str = T::SINK_NAME;
- 
-     /// Enable sink decoupling for sink-into-table.
-```
-
----
-
-### Incident Patch 3: `260ef2bf` (2026-12-18)
-**Commit Message**: fix(cdc): preserve literal values during template substitution (#28080)
-
-**File**: `java/connector-node/risingwave-connector-service/src/main/java/com/risingwave/connector/source/common/DbzConnectorConfig.java` (modified, +2/-0)
-```diff
-@@ -117,6 +117,8 @@ protected DbzConnectorConfig(GetEventStreamRequest request) {
-         var substitutionProps = new HashMap<>(userProps);
-         substitutionProps.put("source.id", Long.toString(sourceId));
-         this.substitutor = new StringSubstitutor(substitutionProps);
-+        // User values, including resolved secrets, are literal text, not templates.
-+        this.substitutor.setDisableSubstitutionInValues(true);
- 
-         var dbzProps = loadPropertiesTemplate(DBZ_CONFIG_FILE);
-         customizeDebeziumProperties(dbzProps);
-```
-
-**File**: `java/connector-node/risingwave-connector-service/src/test/java/com/risingwave/connector/source/common/DbzConnectorConfigTest.java` (modified, +103/-0)
-```diff
-@@ -52,6 +52,109 @@ private static DbzConnectorConfig postgresConfig(long sourceId) {
-                 Map.of("cdc.source.wait.streaming.start.timeout", "3600"));
-     }
- 
-+    @Test
-+    public void preservesLiteralCredentialsAcrossRelationalConnectors() {
-+        for (var sourceType :
-+                new SourceType[] {
-+                    SourceType.MYSQL,
-+                    SourceType.MARIADB,
-+                    SourceType.POSTGRES,
-+                    SourceType.SQL_SERVER,
-+                    SourceType.ORACLE
-+                }) {
-+            for (var value :
-+                    new String[] {
-+                        "Example+&%2B Pass9!",
-+                        "Example${username}9!",
-+                        "Example${password}9!",
-+                        "Example${source.id}9!",
-+                        "Example${missing:-fallback}9!",
-+                        "Example$${username}9!",
-+                        "Example${missing}9!"
-+                    }) {
-+                assertLiteralCredentials(sourceType, "audit_user", value);
-+                assertLiteralCredentials(sourceType, value, "audit_password");
-+            }
-+        }
-+    }
-+
-+    private static void assertLiteralCredentials(
-+            SourceType sourceType, String username, String password) {
-+        // Secret-backed credentials also arrive as resolved strings in the request.
-+        var config =
-+                createConfig(
-+                        sourceType,
-+                        123,
-+                        Map.of(
-+                                "username", username,
-+                                "password", password,
-+                                "heartbeat.table.name", "TEST.RW_HEARTBEAT"));
-+        var props = config.getResolvedDebeziumProps();
-+        assertEquals(sourceType.name(), username, config.getUser());
-+        assertEquals(sourceType.name(), password, config.getPassword());
-+        assertEquals(sourceType.name(), username, props.getProperty("database.user"));
-+        assertEquals(sourceType.name(), password, props.getProperty("database.password"));
-+    }
-+
-+    @Test
-+    public void preservesLiteralMongoDbConnectionString() {
-+        for (var password :
-+                new String[] {
-+                    "Example${source.id}9!",
-+                    "Example$${source.id}9!",
-+                    "Example${mongodb.url}9!",
-+                    "Example%24%7Bsource.id%7D9!"
-+                }) {
-+            var url = "mongodb://audit_user:" + password + "@localhost:27017/test";
-+            var config =
-+                    createConfig(
-+                            SourceType.MONGODB,
-+                            123,
-+                            Map.of("mongodb.url", url, "collection.name", "test.users"));
-+
-+            assertEquals(
-+                    url,
-+                    config.getResolvedDebeziumProps().getProperty("mongodb.connection.string"));
-+        }
-+    }
-+
-+    @Test
-+    public void resolvesTemplatePlaceholdersAndDefaultsAcrossConnectors() {
-+        for (var sourceType :
-+                new SourceType[] {
-+                    SourceType.MYSQL,
-+                    SourceType.MARIADB,
-+                    SourceType.POSTGRES,
-+                    SourceType.SQL_SERVER,
-+                    SourceType.ORACLE,
-+                    SourceType.MONGODB
-+                }) {
-+            var userProps = new HashMap<String, String>();
-+            userProps.put("heartbeat.table.name", "TEST.RW_HEARTBEAT");
-+            userProps.put("mongodb.url", "mongodb://localhost:27017/test");
-+            userProps.put("collection.name", "test.users");
-+            var props = createConfig(sourceType, 123, userProps).getResolvedDebeziumProps();
-+
-+            assertEquals("RW_CDC_123", props.getProperty("topic.prefix"));
-+            assertEquals("1024", props.getProperty("max.batch.size"));
-+            // RisingWave handles Oracle backfill, so Debezium skips the data snapshot.
-+            var snapshotMode = sourceType == SourceType.ORACLE ? "no_data" : "initial";
-+            assertEquals(sourceType.name(), snapshotMode, props.getProperty("snapshot.mode"));
-+            assertEquals("60000", props.getProperty("heartbeat.interval.ms"));
-+
-+            userProps.put("debezium.max.batch.size", "512");
-+            userProps.put("debezium.snapshot.mode", "no_data");
-+            userProps.put("debezium.heartbeat.interval.ms", "30000");
-+            userProps.put("debezium.topic.heartbeat.prefix", "literal_${source.id}");
-+            props = createConfig(sourceType, 123, userProps).getResolvedDebeziumProps();
-+
-+            assertEquals("512", props.getProperty("max.batch.size"));
-+            assertEquals("no_data", props.getProperty("snapshot.mode"));
-+            assertEquals("30000", props.getProperty("heartbeat.interval.ms"));
-+            assertEquals("literal_${source.id}", props.getProperty("topic.heartbeat.prefix"));
-+        }
-+    }
-+
-     @Test
-     publi
+@@ -2739,7 +2749,14 @@ mod tests {
+                 r#"{"sourcePartition":{},"sourceOffset":{"file":"1.binlog","pos":4},"isHeartbeat":false}"#,
+             ),
+         ]));
+-        tx.send_barrier(Barrier::new_test_barrier(test_epoch(3)));
++        let mut barrier = Barrier::new_test_barrier(test_epoch(3));
++        if stop {
++            barrier = barrier.with_mutation(Mutation::Stop(StopMutation {
++                dropped_actors: [actor_id
 ```
 
 #### Recent Merged Pull Requests:
@@ -1566,48 +1205,63 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compute): compare the stored value when the JNI OnceLocks are already set
+## X. stream): flush buffered CDC changes before stopping a backfill actor
 
 **RULE**:
-When implementing operations in `src/compute/src/server.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/stream/src/executor/backfill/cdc/cdc_backfill.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ca2ebea`: compute): compare the stored value when the JNI OnceLocks are already set. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `137abbed`: stream): flush buffered CDC changes before stopping a backfill actor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/compute/src/server.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/stream/src/executor/backfill/cdc/cdc_backfill.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let stored_url = STATE_STORE_URL.get_or_init(|| state_store_url.into());
-    assert!(
-        stored_url == &state_store_url,
-        "STATE_STORE_URL already set with different value"
-    );
-    let stored_dir = DATA_DIRECTORY.get_or_init(|| data_directory.to_owned());
-    assert_eq!(
-        stored_dir, data_directory,
-        "DATA_DIRECTORY already set with different value"
-    );
+                                    // On reschedule, the source checkpoints the preceding changes. Flush
+                                    // changes for the scanned prefix and persist the cursor before stopping.
+                                    // The replacement actor will snapshot the remaining keys.
+                                    let stopping = barrier.is_stop(self.actor_ctx.id);
+                                    if !stopping && (needs_rebuild_snapshot || needs_reader_rebuild)
+                                    {
+                                        if stopping {
+                                            break 'backfill_loop;
+                                        }
+        ActorContext, Barrier, CdcBackfillExecutor, ExternalStorageTable, Message, Mutation,
+        StopMutation,
+        Box::pin(check_buffered_offset_on_barrier(false, 10)).await;
+    }
+
+    #[tokio::test]
+    async fn test_cdc_backfill_drains_buffer_before_actor_stop() {
+        Box::pin(check_buffered_offset_on_barrier(true, 10)).await;
+    }
+
+    #[tokio::test]
+    async fn test_cdc_backfill_skips_snapshot_rebuild_on_actor_stop() {
+        Box::pin(check_buffered_offset_on_barrier(true, 1)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    if let Err(existing_url) = STATE_STORE_URL.set(state_store_url.into()) {
-        assert!(
-            existing_url == state_store_url,
-            "STATE_STORE_URL already set with different value"
-        );
-    }
-    if let Err(existing_dir) = DATA_DIRECTORY.set(data_directory.to_owned()) {
-        assert_eq!(
-            existing_dir, data_directory,
-            "DATA_DIRECTORY already set with different value"
-        );
-    }
+                                            mutation if mutation.is_stop(self.actor_ctx.id) => {
+                                                // the actor has been dropped, exit the backfill loop
+                                                tracing::info!(
+                                                    %table_id,
+                                                    upstream_table_name,
+                                                    "CdcBackfill has been dropped due to config change"
+                                                );
+                                                state_impl.commit_state(barrier.epoch).await?;
+                                                yield Message::Barrier(barrier);
+                                                break 'backfill_loop;
+                                            }
+                                    // when processing a barrier, check whether can start a new snapshot
+                                    // if the number of barriers reaches the snapshot interval
+                                    if needs_rebuild_snapshot || needs_reader_rebuild {
+                                        // emit barrier and contin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ca2ebea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `137abbed` are properly handled with clean fallback behavior.

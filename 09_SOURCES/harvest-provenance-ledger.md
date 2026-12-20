@@ -20518,3 +20518,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-20T00:26:33.179Z |
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `64e5d2b9` | Multi-dimensional audit evidence | 2026-12-20T00:26:34.523Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `b39fbfa0` | Multi-dimensional audit evidence | 2026-12-20T00:26:47.555Z |
+| `learn-huggingface-qwen-qwen3-4b` | `https://huggingface.co/Qwen/Qwen3-4B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-20T00:41:02.992Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `3a268c29` | Multi-dimensional audit evidence | 2026-12-20T00:41:05.659Z |
+| `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `382e03f7` | Multi-dimensional audit evidence | 2026-12-20T00:41:10.316Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `137abbed` | Multi-dimensional audit evidence | 2026-12-20T00:41:17.823Z |

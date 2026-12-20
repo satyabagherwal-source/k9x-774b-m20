@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T00:01:01.924Z",
+  "updated_at": "2026-12-20T00:41:26.785Z",
   "stats": {
-    "total_discovered": 20564,
-    "approved_pending_harvest": 19568,
+    "total_discovered": 20570,
+    "approved_pending_harvest": 19574,
     "harvested_count": 0,
     "rejected_count": 996,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19530,
+      "COMMUNITY_AND_EXPERT": 19536,
       "OFFICIAL_DOCUMENTATION": 598,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -445466,6 +445466,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md",
         "fileName": "nervjs-taro-learnings.md"
+      }
+    },
+    "SRC-3DED656C4078": {
+      "id": "SRC-3DED656C4078",
+      "url": "https://github.com/GitoxideLabs/gitoxide/pull/3366",
+      "title": "https://github.com/GitoxideLabs/gitoxide/pull/3366",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:41:22.662Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-E30318ADAF68": {
+      "id": "SRC-E30318ADAF68",
+      "url": "https://github.com/gitbutlerapp/gitbutler/issues/12191",
+      "title": "https://github.com/gitbutlerapp/gitbutler/issues/12191",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:41:22.890Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-B55FE20EAF84": {
+      "id": "SRC-B55FE20EAF84",
+      "url": "https://demo/a.mp3",
+      "title": "https://demo/a.mp3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:41:26.083Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-98D26CDD4C29": {
+      "id": "SRC-98D26CDD4C29",
+      "url": "https://demo/embedded.mp3",
+      "title": "https://demo/embedded.mp3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:41:26.320Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-C312550D3DD4": {
+      "id": "SRC-C312550D3DD4",
+      "url": "https://demo/bad.mp3",
+      "title": "https://demo/bad.mp3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:41:26.566Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-9D0DA01E3F87": {
+      "id": "SRC-9D0DA01E3F87",
+      "url": "https://other/x.mp3",
+      "title": "https://other/x.mp3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:41:26.785Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
       }
     }
   }

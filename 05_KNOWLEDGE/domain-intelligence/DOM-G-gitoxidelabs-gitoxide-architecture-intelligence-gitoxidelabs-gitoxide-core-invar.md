@@ -4,24 +4,24 @@
 {
   "source_repository": "GitoxideLabs/gitoxide",
   "source_url": "https://github.com/GitoxideLabs/gitoxide",
-  "source_version": "bd8a4b3f",
+  "source_version": "3a268c29",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T07:19:28.341Z",
+  "timestamp": "2026-12-20T00:41:06.178Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gitoxidelabs-gitoxide",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `bd8a4b3f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T07:19:28.341Z`  
+> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `3a268c29`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T00:41:06.178Z`  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from GitoxideLabs/gitoxide:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T07:19:26.224Z  
+> **Harvest Timestamp**: 2026-12-20T00:41:03.279Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12259 stars
+- **Stars / Engagement**: 12264 stars
 
 ---
 
@@ -1653,8 +1653,8 @@ where
 - **Issue #3368** (2026-12-18): **fix(gix-config): accept a stray carriage return before a quoted subsection**
   *Symptoms*: (AI agent, OpenCode glm-5.4) This pull request was prepared and is submitted by an AI agent through this account. It speaks only for itself and makes no statements in the account holder's name.  ## Motivation  I compared `gix-config` with `git config --list` on generated configuration files, the way #3345 did. Of 10,956 files, 18 were read by Git and rejected by `gix-config`, and all 18 had the same shape: a carriage return between the section name and a quoted subsection.  ```sh printf '[remote\r"origin"]\nurl = x\n' | git config --file - --list   # remote.origin.url=x ```  `gix-config` rejects the whole file over that one header, so none of its settings can be read.  ## What changes  - `gix-config` skips every whitespace byte but a line ending between a section name and a quoted subsection, as `get_extended_base_var()` in `config.c` does. #3345 did this for the two other places; `section_header()` still skipped spaces and tabs only. It now uses the existing `take_git_whitespace1()`. - A line ending before the quote, a carriage return before `]`, and a carriage return followed by anything but a quote are still errors, as in Git. Git 2.43.0, 2.53.0 and 2.54.0 have the same code here.  Six rows are added to `make_parse_baseline.sh`, answered by Git like the others: three accepted, three rejected.  ## How it was checked  - 10,956 generated files (1,143 from templates for one feature each, 5,829 assembled at random, 3,984 valid files with one or two edits) were given to Git 2.53
 
-- **Issue #3364** (2026-12-17): **fix(gix-pathspec): let `**` behind a literal part match `/` in globs like Git**
-  *Symptoms*: (AI agent, OpenCode glm-5.4) This pull request was prepared and is submitted by an AI agent through this account. It speaks only for itself and makes no statements in the account holder's name.  ## Motivation  Comparing `gix-pathspec` with `git ls-files` on generated pathspecs turned up a class of differences that all have the same shape: a `:(glob)` pathspec whose first wildcard is a `**` right behind its literal part selects fewer paths than it does in Git.  ```sh git ls-files -- ':(glob)dir**'   # dir/file, dir/other, dir/sub/file, dir/sub/sub2/file git ls-files -- ':(glob)x**/z'   # x/y/z, x/z ```  `gix-pathspec` found nothing for the first one and only `x/z` for the second. So a command that filters tracked paths would leave out nested files that `git` selects, for example with `git diff -- ':(glob)src**'`.  ## What changes  - `gix-pathspec` matches `:(glob)` pathspecs the way Git's `git_fnmatch()` in `dir.c` does: the part before the first wildcard is compared as it is, and only the rest goes through `wildmatch()`. The `**` is at the start of what `wildmatch()` sees then and may match `/`, although the Git documentation only says so of a leading `**/`, `/**/` and a trailing `/**`. - `gix-glob` is unchanged. Its pattern matching keeps one byte of the literal part, which is what Git does for ignore patterns in `match_pathname()`; there the `**` stays within one directory. Git's two callers differ, so the rule stays with the caller. - A walk now takes each directory below 
+- **Issue #3367** (2026-12-18): **Keep Windows worktree rename tracking working with untracked DOS device names**
+  *Symptoms*: ## Tasks  This section is for Byron only. Models continuing this PR must not add, remove, check, uncheck, rename, or reorder checkboxes here.  - [ ] refackiew  ----  Everything below this line was generated by Codex GPT-6.  Created by Codex on behalf of Byron. Byron will review before this is ready to merge.  ## Supersedes  Supersedes https://github.com/GitoxideLabs/gitoxide/pull/3366. This is an independent fix for the worktree status failure investigated in @ziyaad-mallick’s PR.  ## Problem  On Windows, a real untracked file named `nul` can make GitButler show an empty worktree. Windows lists the file during directory enumeration, but opening the same path can resolve to the NUL device. When Gitoxide reads untracked files to match them to deleted index entries, a metadata query on that device aborts status. With `core.autocrlf` enabled, the filter can read the empty device stream and report a false rename from a deleted empty file.  Status should list `nul` as untracked and still detect renames involving ordinary files. [GitButler report](https://github.com/gitbutlerapp/gitbutler/issues/12191)  ## Relationship to Git  Git for Windows reports `?? nul` and exits successfully. Git lists untracked paths from directory enumeration. Gitoxide also supports matching untracked files to deleted index entries during status, so the regression checks that an ordinary rename is still detected.  ## Solution  Reuse Gitoxide’s Windows DOS device name check before opening a candidate or appl
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1671,546 +1671,867 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `df761885` (2026-12-17)
-**Commit Message**: fix(gix-zlib): allow Sirocco writers during thread shutdown
+### Incident Patch 1: `6d4fe49b` (2026-12-18)
+**Commit Message**: fix(gix-tix): show worktree changes alongside status warnings
+
+A tracked path with an unresolved clean filter could hide the whole
+worktree pane, including unrelated edits. Keep successful rows and
+show the number of failed entries and the first diagnostic. An
+incomplete scan cannot establish a clean worktree.
+
+Refresh warnings along with their paths on incremental updates.
+A known change is enough to mark a picker entry dirty. Edits still
+require a complete scan.
+
+**File**: `gix-tix/spec.md` (modified, +6/-0)
+```diff
+@@ -2335,6 +2335,12 @@ views.
+   notifications remain relevant. Completed atomic
+   renames, index/HEAD updates, relevant worktree paths, and backend rescan requests
+   invalidate the appropriate cache.
++- When status fails for individual paths, the Worktree pane keeps readable
++  changes visible and shows the error count and first diagnostic. Scoped
++  refreshes match warnings by the Git path reported by status. If status
++  supplies only a native path, the next path refresh scans the full worktree.
++  A known change establishes dirtiness in the picker. An incomplete scan
++  cannot establish a clean worktree or supply the snapshot for an edit.
+ - Incremental status refreshes untracked child events from their top-level path
+   so collapsed directories appear and disappear consistently with a full status.
+   Tracked file events retain their precise path scopes. Watcher event-kind and
+```
+
+**File**: `gix-tix/src/app.rs` (modified, +7/-1)
+```diff
+@@ -1,5 +1,5 @@
+ use std::{
+-    collections::{HashMap, HashSet},
++    collections::{BTreeSet, HashMap, HashSet},
+     ops::Range,
+     sync::Arc,
+     time::{Duration, Instant},
+@@ -210,6 +210,8 @@ pub(crate) struct Changes {
+     pub lines_added: u64,
+     pub lines_removed: u64,
+     pub has_tracked_changes: bool,
++    /// Relative Git path when representable, and a one-line diagnostic.
++    pub status_errors: BTreeSet<(Option<BString>, String)>,
+ }
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+@@ -222,6 +224,10 @@ impl Changes {
+     pub(crate) fn is_visible(&self) -> bool {
+         self.parent.is_some() || self.range.is_some() || !self.paths.is_empty()
+     }
++
++    pub(crate) fn is_clean(&self) -> bool {
++        self.paths.is_empty() && self.status_errors.is_empty()
++    }
+ }
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+```
+
+**File**: `gix-tix/src/lib.rs` (modified, +115/-49)
+```diff
+@@ -8213,33 +8213,58 @@ fn load_worktree_changes_without_lines(
+     repository: &gix::Repository,
+     untracked: gix::status::UntrackedFiles,
+ ) -> Result<Changes> {
+-    let mut status = repository
++    status_rows(repository, worktree_status(repository, untracked)?, false)
++}
++
++fn worktree_status(repository: &gix::Repository, untracked: gix::status::UntrackedFiles) -> Result<gix::status::Iter> {
++    repository
+         .status(gix::progress::Discard)
+         .or_raise(|| message("could not initialize worktree status"))?
+         .untracked_files(untracked)
+         .index_worktree_options_mut(|options| {
+             options.sorting = Some(gix::status::plumbing::index_as_worktree_with_renames::Sorting::ByPathCaseSensitive);
+         })
+         .into_iter(Vec::<BString>::new())
+-        .or_raise(|| message("could not start worktree status"))?;
++        .or_raise(|| message("could not start worktree status"))
++}
++
++fn status_rows(
++    repository: &gix::Repository,
++    status: impl Iterator<Item = Result<gix::status::Item>>,
++    allow_partial: bool,
++) -> Result<Changes> {
+     let mut staged = Vec::new();
+     let mut unstaged = Vec::new();
+     let mut has_tracked_changes = false;
+-    for item in status.by_ref() {
+-        match item.or_raise(|| message("could not obtain worktree status"))? {
+-            gix::status::Item::TreeIndex(change) => {
++    let mut status_errors = std::collections::BTreeSet::new();
++    for item in status {
++        match item {
++            Err(err) => {
++                let Some(entry) = err
++                    .error()
++                    .downcast_ref::<gix::status::plumbing::EntryError>()
++                    .filter(|_| allow_partial)
++                else {
++                    return Err(err.and_raise(message("could not obtain worktree status")));
++                };
++                let diagnostic = match &entry.relative_path {
++                    Some(path) => format!("{path:?} · {}", err.probable_cause()),
++                    None => format!("{err:#}"),
++                };
++                status_errors.insert((entry.relative_path.clone(), diagnostic));
++            }
++            Ok(gix::status::Item::TreeIndex(change)) => {
+                 has_tracked_changes = true;
+                 staged.push(staged_change(change)?);
+             }
+-            gix::status::Item::IndexWorktree(item) => {
++            Ok(gix::status::Item::IndexWorktree(item)) => {
+                 if let Some((path, diff, tracked)) = unstaged_change(item, repository.object_hash())? {
+                     has_tracked_changes |= tracked;
+                     unstaged.push((path, diff));
+                 }
+             }
+         }
+     }
+-    drop(status);
+     staged.sort_by(|(a, _), (b, _)| a.path.cmp(&b.path));
+     unstaged.sort_by(|(a, _), (b, _)| a.path.cmp(&b.path));
+     staged.extend(unstaged);
+@@ -8249,35 +8274,7 @@ fn load_worktree_changes_without_lines(
+         paths,
+         diffs,
+         has_tracked_changes,
+-        ..Changes::default()
+-    })
+-}
+-
+-fn load_unstaged_changes_without_lines(repository: &gix::Repository, patterns: Vec<BString>) -> Result<Changes> {
+-    let mut status = repository
+-        .status(gix::progress::Discard)
+-        .or_raise(|| message("could not initialize incremental worktree status"))?
+-        .untracked_files(gix::status::UntrackedFiles::Collapsed)
+-        .into_index_worktree_iter(patterns)
+-        .or_raise(|| message("could not start incremental worktree status"))?;
+-    let mut unstaged = Vec::new();
+-    let mut has_tracked_changes = false;
+-    for item in status.by_ref() {
+-        if let Some((path, diff, tracked)) = unstaged_change(
+-            item.or_raise(|| message("could not obtain incremental worktree status"))?,
+-            repository.object_hash(),
+-        )? {
+-            has_tracked_changes |= tracked;
+-            unstaged.push((path, diff));
+-        }
+-    }
+-    drop(status);
+-    unstaged.sort_by(|(a, _), (b, _)| a.path.cmp(&b.path));
+-    let (paths, diffs) = unstaged.into_iter().unzip();
+-    Ok(Changes {
+-        paths,
+-        diffs,
+-        has_tracked_changes,
++        status_errors,
+         ..Changes::default()
+     })
+ }
+@@ -8336,10 +8333,8 @@ fn add_worktree_line_counts(mut out: Changes, line_diff_pool: &mut LineDiffPool)
+ }
+ 
+ fn load_worktree_changes(repository: &gix::Repository, line_diff_pool: &mut LineDiffPool) -> Result<Changes> {
+-    add_worktree_line_counts(
+-        load_worktree_changes_without_lines(repository, gix::status::UntrackedFiles::Collapsed)?,
+-        line_diff_pool,
+-    )
++    let status = worktree_status(repository, gix::status::UntrackedFiles::Collapsed)?;
++    add_worktree_line_counts(status_rows(repository, status, true)?, line_diff_pool)
+ }
+ 
+ fn literal_status_patterns(repository: &gix::Repository, scopes: &HashSet<BString>) -> Result<Option<Vec<BString>>> {
+@@ -8442,23 +8437,35 @@ fn update_worktree_changes(
+                 scope
+             })
+            
+```
+
+**File**: `gix-tix/src/ui.rs` (modified, +47/-5)
+```diff
+@@ -522,7 +522,7 @@ pub(crate) fn draw_with_worktree(
+         stashable,
+         selected_is_head && selected_has_stash,
+         selected_is_head && worktree_path_amend,
+-        worktree_changes.is_some_and(|changes| changes.paths.is_empty()),
++        worktree_changes.is_some_and(Changes::is_clean),
+         selected_is_head && tree_changes.is_some_and(|changes| !changes.paths.is_empty()),
+         selected_is_head
+             && worktree_changes.is_some_and(|changes| {
+@@ -1299,7 +1299,10 @@ pub(crate) fn draw_with_worktree(
+         frame.render_widget(Clear, *underlay);
+         frame.render_widget(Block::new().borders(Borders::TOP).title(summary), outer);
+         render_changes(frame, area, changes, pane, app);
+-        if app.changes_focus == Some(pane) || (pane == ChangePane::Worktree && app.worktree_watch_error.is_some()) {
++        if app.changes_focus == Some(pane)
++            || (pane == ChangePane::Worktree
++                && (app.worktree_watch_error.is_some() || !changes.status_errors.is_empty()))
++        {
+             let status = Rect::new(
+                 outer.x.saturating_add(2),
+                 outer.bottom().saturating_sub(1),
+@@ -1327,6 +1330,8 @@ pub(crate) fn draw_with_worktree(
+             }
+             if let Some(error) = app.changes_error(pane) {
+                 spans.push(Span::styled(format!("diff: {error}"), color(Color::LightRed)));
++            } else if let Some((_, error)) = changes.status_errors.first() {
++                spans.push(Span::styled(format!("status: {error}"), color(Color::LightYellow)));
+             } else {
+                 spans.push(Span::raw("↑↓/jk move · h/l pan · <enter> diff"));
+             }
+@@ -1566,7 +1571,7 @@ fn time_travel_shortcuts(
+         .any(|decoration| decoration.kind == DecorationKind::Pin);
+     let clean = app.changes_mode == Some(ChangesMode::Both)
+         && app.changes_error(ChangePane::Worktree).is_none()
+-        && worktree_changes.is_some_and(|changes| changes.paths.is_empty());
++        && worktree_changes.is_some_and(Changes::is_clean);
+     let mut spans = Vec::new();
+     if !clean {
+         spans.push(Span::raw(" · "));
+@@ -2023,7 +2028,7 @@ fn changes_summary(pane: ChangePane, app: &App, changes: &Changes) -> Line<'stat
+             spans.push(Span::raw("── "));
+             spans
+         }
+-        ChangePane::Worktree if changes.paths.is_empty() => vec![
++        ChangePane::Worktree if changes.is_clean() => vec![
+             Span::raw("─ Worktree "),
+             Span::styled("clean", color(Color::Green)),
+             Span::raw(" ── "),
+@@ -2055,6 +2060,16 @@ fn changes_summary(pane: ChangePane, app: &App, changes: &Changes) -> Line<'stat
+         changes.lines_added,
+         changes.lines_removed,
+     );
++    if !changes.status_errors.is_empty() {
++        spans.push(Span::styled(
++            format!(
++                " · {} status error{}",
++                changes.status_errors.len(),
++                if changes.status_errors.len() == 1 { "" } else { "s" }
++            ),
++            color(Color::LightYellow),
++        ));
++    }
+     Line::from(spans)
+ }
+ 
+@@ -5790,6 +5805,21 @@ mod tests {
+             );
+         }
+         app.changes_mode = Some(ChangesMode::Both);
++        let partial = Changes {
++            status_errors: [(Some("bad".into()), "failed to check bad".into())].into(),
++            ..Changes::default()
++        };
++        let summary = changes_summary(ChangePane::Worktree, &app, &partial).to_string();
++        assert!(
++            summary.contains("1 status error") && !summary.contains("clean"),
++            "an incomplete scan cannot certify a clean worktree"
++        );
++        assert!(
++            Line::from(time_travel_shortcuts(&app, &decorations, Some(&partial)))
++                .to_string()
++                .contains("2 stash"),
++            "entry errors retain the stash option"
++        );
+         app.worktree_changes.error = Some("status failed".into());
+         assert!(
+             Line::from(time_travel_shortcuts(&app, &decorations, Some(&clean)))
+@@ -7796,6 +7826,7 @@ mod tests {
+         let changes = Changes {
+             parent: None,
+             range: None,
++            status_errors: Default::default(),
+             paths: vec![
+                 crate::app::PathChange {
+                     kind: ChangeKind::Added,
+@@ -8561,7 +8592,10 @@ mod tests {
+             path: "tree-file-2".into(),
+             lines: Some((0, 0)),
+         });
+-        let worktree = path(ChangeGroup::Staged, "worktree-file");
++        let mut worktree = path(ChangeGroup::Staged, "worktree-file");
++        worktree
++            .status_errors
++            .insert((Some("bad".into()), "bad · filter failed".into()));
+         let mut terminal = Terminal::new(TestBackend::new(120, 10))?;
+         terminal.draw(|frame| {
+             let area = frame.area();
+@@ -8595,6 +8629,14 @@ mod tests {
+         assert_eq!(buffer[(60, 6)].symbol(), "│");
+         assert_eq!(buffer
+```
+
+**File**: `gix-tix/src/worktrunk/mod.rs` (modified, +30/-8)
+```diff
+@@ -671,20 +671,25 @@ fn logical_head(repository: &gix::Repository) -> Result<LogicalHead> {
+ 
+ fn is_dirty(repository: &gix::Repository, mut should_interrupt: impl FnMut() -> bool) -> Result<bool> {
+     gix::error::ensure!(!should_interrupt(), "worktree loading was cancelled");
+-    let mut status = repository
++    let status = repository
+         .status(gix::progress::Discard)
+         .or_raise(|| message("could not initialize worktree status"))?
+         .untracked_files(gix::status::UntrackedFiles::Files)
+         .into_iter(Vec::<BString>::new())
+         .or_raise(|| message("could not start worktree status"))?;
+-    let dirty = status
+-        .next()
+-        .transpose()
+-        .or_raise(|| message("could not obtain worktree status"))
+-        .map(|item| item.is_some())?;
+-    drop(status);
++    let mut entry_error = None;
++    for item in status {
++        gix::error::ensure!(!should_interrupt(), "worktree loading was cancelled");
++        match item {
++            Ok(_) => return Ok(true),
++            Err(error) if error.error().is::<gix::status::plumbing::EntryError>() => {
++                entry_error.get_or_insert(error);
++            }
++            Err(error) => return Err(error),
++        }
++    }
+     gix::error::ensure!(!should_interrupt(), "worktree loading was cancelled");
+-    Ok(dirty)
++    entry_error.map_or(Ok(false), Err)
+ }
+ 
+ fn relation(
+@@ -2139,6 +2144,23 @@ mod tests {
+         Ok(())
+     }
+ 
++    #[test]
++    fn a_failed_status_entry_cannot_prove_a_worktree_clean() -> gix_error::TestResult {
++        let script = "worktree-status-entry-error.sh";
++        let root = gix_testtools::scripted_fixture_read_only(script)?;
++        assert!(
++            is_dirty(&crate::test_repository::open(root)?, || false)?,
++            "a readable change establishes dirtiness"
++        );
++        let root = gix_testtools::scripted_fixture_read_only_with_args(script, ["only-error"])?;
++        let err = is_dirty(&crate::test_repository::open(root)?, || false).expect_err("no change could be established");
++        assert!(
++            err.error().is::<gix::status::plumbing::EntryError>(),
++            "the picker preserves the failed check"
++        );
++        Ok(())
++    }
++
+     #[test]
+     fn workers_stream_and_refresh_dirty_state() -> gix_testtools::Result {
+         let (_temp, repository) = fixture()?;
+```
+
+**File**: `gix-tix/tests/fixtures/worktree-status-entry-error.sh` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++#!/usr/bin/env bash
++set -eu -o pipefail
++
++# An unconfigured filter makes one tracked entry unavailable to strict status.
++git init -q
++printf '%s\n' 'bad filter=missing' >.gitattributes
++echo original >bad
++echo original >sibling
++git add .
++git commit -qm baseline
++echo changed >bad
++if [[ ${1:-} != only-error ]]; then
++    echo changed >sibling
++fi
++touch -t 200001010000 bad sibling
+```
+
+---
+
+### Incident Patch 2: `60dd3ccc` (2026-12-17)
+**Commit Message**: fix(gix-pathspec): preserve relative top pathspec spelling
 
 <!-- agent -->
-A thread-local destructor can create a writer after the current
-thread's encoder pool has been destroyed. Looking up the pool with
-`LocalKey::with()` panics in this case, and a panic in a thread-local
-destructor aborts the process.
+Git's `PATHSPEC_FROMTOP` path keeps a relative operand verbatim.
+Normalizing `:(top,glob)bar**/./` to `bar**/` allowed it to
+select the tracked file `bar`, which Git 2.54.0 leaves out.
+Counting only the trailing slashes missed the dot component.
 
-Use `LocalKey::try_with()` and allocate an encoder when the pool is
-unavailable. Returning the encoder already handles that case.
+Retain the original operand when normalization changes a relative
+top pathspec. Use it for glob and literal comparisons. Keep the
+normalized representation for repository-relative path handling.
 
-The new writer regression test aborted before the fix and passes after
-it. The test initializes the writer pool after registering its own
-thread-local destructor, then writes and verifies a zlib stream from
-that destructor.
+The Git file baseline covers both kinds of dot components, repeated
+slashes inside a pattern, and a glob that normalizes to the root.
+The Git-backed regression failed before the fix and passes with
+the complete spelling. See `init_pathspec_item()` in Git's
+`pathspec.c` at `566b6997dd`.
 
 Assisted-by: GPT 6.2 Sol
 Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
 
-**File**: `gix-zlib/src/stream/deflate/sirocco_backend.rs` (modified, +8/-5)
+**File**: `gix-pathspec/src/lib.rs` (modified, +1/-0)
 ```diff
-@@ -39,11 +39,14 @@ thread_local! {
- impl State {
-     /// A state for `level` from this thread's pool, or a new one.
-     fn take(level: Level) -> State {
--        let pooled = POOL.with(|pool| {
--            let mut pool = pool.borrow_mut();
--            let i = pool.iter().position(|s| s.encoder.level() == level)?;
--            Some(pool.swap_remove(i))
--        });
-+        let pooled = POOL
-+            .try_with(|pool| {
-+                let mut pool = pool.borrow_mut();
-+                let i = pool.iter().position(|s| s.encoder.level() == level)?;
-+                Some(pool.swap_remove(i))
-+            })
-+            .ok()
-+            .flatten();
-         pooled.unwrap_or_else(|| State {
-             encoder: Encoder::new(sirocco::Format::Zlib, level),
-             input: Vec::new(),
+@@ -139,6 +139,7 @@ bitflags! {
+     #[derive(Default, PartialEq, Eq, Debug, Hash, Ord, PartialOrd, Clone, Copy)]
+     pub struct MagicSignature: u32 {
+         /// Matches patterns from the root of the repository
++        /// and preserves the spelling of relative patterns during matching.
+         const TOP = 1 << 0;
+         /// Request ASCII case-insensitive matching (`:(icase)`).
+         ///
 ```
 
-**File**: `gix-zlib/tests/zlib/stream/deflate.rs` (modified, +25/-0)
+**File**: `gix-pathspec/src/search/init.rs` (modified, +19/-12)
 ```diff
-@@ -207,6 +207,31 @@ fn writer_clone_and_reset() -> gix_error::TestResult {
-     Ok(())
- }
+@@ -1,3 +1,4 @@
++use bstr::ByteSlice;
+ use gix_error::Result;
+ use std::path::Path;
  
-+#[test]
-+fn writer_can_be_created_during_thread_shutdown() {
-+    struct FinalWrite;
-+
-+    impl Drop for FinalWrite {
-+        fn drop(&mut self) {
-+            let data = b"write during thread shutdown";
-+            let output = compressed(data, Compression::BEST_SPEED);
-+            assert_deflate_buffer(output, data).expect("the final stream can be decoded");
-+        }
-+    }
-+
-+    std::thread_local! {
-+        static FINAL_WRITE: FinalWrite = const { FinalWrite };
-+    }
-+
-+    std::thread::spawn(|| {
-+        // Register this destructor first so it can run after the writer's encoder cache is dropped.
-+        FINAL_WRITE.with(|_| {});
-+        drop(deflate::Write::new(io::sink(), Compression::BEST_SPEED));
-+    })
-+    .join()
-+    .expect("the writer works during thread-local destruction");
-+}
-+
- #[test]
- fn writes_after_finishing_fail_until_reset() -> gix_error::TestResult {
-     let mut writer = deflate::Write::new(Vec::new(), Compression::BEST_SPEED);
-```
-
----
-
-### Incident Patch 2: `b1a0dd5b` (2026-12-18)
-**Commit Message**: fix(gix-config): accept a stray carriage return before a quoted subsection
-
-`Git` skips every whitespace byte but a line ending between the name of
-a section and a quoted subsection, so it reads `[remote\r"origin"]`.
-`gix-config` only skipped spaces and tabs there and rejected the whole
-file. #3345 moved the two other places where this matters to
-`take_git_whitespace1()`; the section header was left out.
-
-The header uses it as well now. A line ending is still an error there,
-and so is a carriage return that is not followed by a quote, as in
-`Git`.
-
-Six rows of `make_parse_baseline.sh` are answered by `Git` itself, like
-the other rows; three of them fail without this change.
-
-Of 10,956 generated configuration files, 18 differed from `Git` for
-this reason. With the change, `gix-config` and `Git 2.53.0` accept and
-reject the same files and list the same values, except for 59 files
-with a NUL byte, which `git config --list` does not show in full. Git
-2.43.0 gives the same answers on all 18.
-
-Assisted-by: OpenCode agent (glm-5.4)
-
-**File**: `gix-config/src/parse/from_bytes/mod.rs` (modified, +3/-1)
-```diff
-@@ -172,7 +172,9 @@ fn section_header(backing: &[u8], i: &mut &[u8]) -> ParseResult<section::HeaderD
-         };
-     }
- 
--    let whitespace = take_spaces1(&mut c)?;
-+    // Git skips every whitespace byte but a line ending here, so a carriage return that is not part
-+    // of one may separate the name from a quoted subsection: `[section\r"subsection"]`.
-+    let whitespace = take_git_whitespace1(&mut c)?;
-     let Some(rest) = c.strip_prefix(b"\"") else {
-         return Err(());
+@@ -10,17 +11,21 @@ fn mapping_from_pattern(
+     root: &Path,
+     sequence_number: usize,
+ ) -> Result<gix_glob::search::pattern::Mapping<Spec>> {
+-    let extra_top_slashes = if pathspec.signature.contains(MagicSignature::TOP) {
+-        pathspec.path.iter().rev().take_while(|&&byte| byte == b'/').count()
++    let original_top_path = if pathspec.signature.contains(MagicSignature::TOP)
++        && !gix_path::is_absolute(gix_path::from_bstr(pathspec.path.as_bstr())?.as_ref())
++    {
++        Some(pathspec.path.clone())
+     } else {
+-        0
++        None
      };
+-    let top_directory = pathspec
+-        .signature
+-        .contains(MagicSignature::TOP | MagicSignature::MUST_BE_DIR)
+-        .then(|| pathspec.path.clone());
+     pathspec.normalize(prefix, root)?;
+-    let suffix = &pathspec.path[pathspec.prefix_len..];
++    let original_top_path = original_top_path.filter(|original| *original != pathspec.path);
++    if original_top_path.is_some() {
++        pathspec.nil = false;
++        pathspec.prefix_len = 0;
++    }
++    let match_path = original_top_path.as_ref().unwrap_or(&pathspec.path);
++    let suffix = &match_path[pathspec.prefix_len..];
+     let suffix = suffix.strip_prefix(b"/").unwrap_or(suffix);
+     let mut glob = gix_glob::Pattern::from_bytes_without_negation(suffix).unwrap_or_else(|| gix_glob::Pattern {
+         text: suffix.into(),
+@@ -34,22 +39,24 @@ fn mapping_from_pattern(
+         .map(|pos| {
+             // Pathspec wildmatch starts at the first wildcard, so a leading `**` can span `/`.
+             glob.text.drain(..pos);
++            if original_top_path.is_some() && suffix.ends_with(b"/") {
++                glob.text.push(b'/');
++            }
+             glob.first_wildcard_pos = Some(0);
+-            pathspec.path.len() - suffix.len() + pos
++            match_path.len() - suffix.len() + pos
+         });
+     let slash_terminated_glob = (wildcard_pos.is_some() && pathspec.signature.contains(MagicSignature::MUST_BE_DIR))
+         .then(|| {
+             let mut glob = glob.clone();
+-            // Top magic keeps the original slash spelling, including slashes removed by normalization.
+-            glob.text.extend(std::iter::repeat_n(b'/', 1 + extra_top_slashes));
++            glob.text.push(b'/');
+             glob
+         });
+     Ok(gix_glob::search::pattern::Mapping {
+         pattern: glob,
+         value: Spec {
+             wildcard_pos,
+             slash_terminated_glob,
+-            top_directory_spelling_changed: top_directory.is_some_and(|path| path != pathspec.path),
++            original_top_path,
+             attrs_match: {
+                 (!pathspec.attributes.is_empty()).then(|| {
+                     let mut out = gix_attributes::search::Outcome::default();
 ```
 
-**File**: `gix-config/tests/fixtures/make_parse_baseline.sh` (modified, +8/-0)
+**File**: `gix-pathspec/src/search/matching.rs` (modified, +11/-9)
 ```diff
-@@ -50,3 +50,11 @@ baseline 0 cr-before-first-header '\r[submodule "module"]\nurl = ../good\n'
- baseline 0 cr-before-key '[submodule "module"]\n\rurl = ../good\n'
- baseline 0 cr-before-comment "${module}\r# comment\n"
- baseline 128 cr-before-separator "${module}branch\r= main\n"
-+# Git takes a carriage return that is not part of a line ending for whitespace between the section name and
-+# a quoted subsection. A line ending there, or one before the closing bracket, is still an error.
-+baseline 0 cr-before-quoted-subsection '[submodule\r"module"]\nurl = ../good\n'
-+baseline 0 cr-after-space-before-quoted-subsection '[submodule \r"module"]\nurl = ../good\n'
-+baseline 0 cr-before-quoted-subsection-in-crlf-file '[submodule\r"module"]\r\nurl = ../good\r\n'
-+baseline 128 crlf-before-quoted-subsection '[submodule\r\n"module"]\nurl = ../good\n'
-+baseline 128 cr-before-closing-bracket '[submodule "module"\r]\nurl = ../good\n'
-+baseline 128 cr-before-unquoted-name '[submodule\rmodule]\nurl = ../good\n'
+@@ -307,6 +307,7 @@ impl Spec {
+             }
+         };
+         let must_be_dir = self.pattern.signature.contains(MagicSignature::MUST_BE_DIR);
++        let pattern_path = self.match_path();
+         if let Some(pos) = self.wildcard_pos
+             && let Some((head, suffix)) = path.split_at_checked(pos)
+         {
+@@ -323,18 +324,18 @@ impl Spec {
+                 glob
+             };
+             let start = prefix.len() + usize::from(!prefix.is_empty());
+-            if matches_literal(&self.pattern.path[start..pos], &head[start..]) && glob.matches(suffix.as_bstr(), mode) {
++            if matches_literal(&pattern_path[start..pos], &head[start..]) && glob.matches(suffix.as_bstr(), mode) {
+                 return Some(WildcardMatch);
+             }
+         }
+ 
+-        let (head, rest) = path.split_at_checked(self.pattern.path.len())?;
+-        if !matches_literal(&self.pattern.path, head) {
++        let (head, rest) = path.split_at_checked(pattern_path.len())?;
++        if !matches_literal(pattern_path, head) {
+             return None;
+         }
+         match rest.first() {
+             Some(b'/') => Some(Prefix),
+-            None if is_dir || is_gitlink && !self.top_directory_spelling_changed || !must_be_dir => Some(Verbatim),
++            None if is_dir || is_gitlink || !must_be_dir => Some(Verbatim),
+             _ => None,
+         }
+     }
+@@ -344,20 +345,21 @@ impl Spec {
+             return true;
+         }
+         let pattern = &self.pattern;
+-        let prefix_len = self.wildcard_pos.unwrap_or(pattern.path.len());
++        let pattern_path = self.match_path();
++        let prefix_len = self.wildcard_pos.unwrap_or(pattern_path.len());
+         let len = prefix_len.min(path.len());
+         let same_prefix = if pattern.signature.contains(MagicSignature::ICASE) {
+             let fixed_len = len.min(pattern.prefix_len);
+-            path[..fixed_len] == pattern.path[..fixed_len]
+-                && path[fixed_len..len].eq_ignore_ascii_case(&pattern.path[fixed_len..len])
++            path[..fixed_len] == pattern_path[..fixed_len]
++                && path[fixed_len..len].eq_ignore_ascii_case(&pattern_path[fixed_len..len])
+         } else {
+-            path[..len] == pattern.path[..len]
++            path[..len] == pattern_path[..len]
+         };
+         if !same_prefix {
+             return false;
+         }
+         if len < prefix_len {
+-            return is_dir != Some(false) && pattern.path[len] == b'/';
++            return is_dir != Some(false) && pattern_path[len] == b'/';
+         }
+         if self.wildcard_pos.is_some() {
+             return true;
+```
+
+**File**: `gix-pathspec/src/search/mod.rs` (modified, +9/-5)
+```diff
+@@ -1,6 +1,6 @@
+ use std::{borrow::Cow, path::Path};
+ 
+-use bstr::{BStr, ByteSlice};
++use bstr::{BStr, BString, ByteSlice};
+ use gix_error::Result;
+ 
+ use crate::{MagicSignature, Pattern, Search};
+@@ -125,21 +125,25 @@ impl Search {
+ #[derive(Default, Clone, Debug)]
+ pub(crate) struct Spec {
+     pub pattern: Pattern,
+-    /// Byte offset of the first wildcard in the normalized path, counting the literal working-directory prefix.
++    /// Byte offset of the first wildcard in the match path, counting the literal working-directory prefix.
+     /// For example, `*.tmp` from `project[1]/` normalizes to `project[1]/*.tmp`. The `*` is at byte `11`;
+     /// the `[` in the prefix is literal.
+     pub wildcard_pos: Option<usize>,
+     pub attrs_match: Option<gix_attributes::search::Outcome>,
+     /// A copy of the compiled glob with a trailing `/` appended, stored only for directory-only wildcard pathspecs.
+     /// Used for files and directory paths that already end in `/`.
+     pub slash_terminated_glob: Option<gix_glob::Pattern>,
+-    /// Git's exact directory match for gitlinks uses the original spelling of top pathspecs.
+-    pub top_directory_spelling_changed: bool,
++    /// Relative top pathspec spelling when normalization changed it for worktree traversal.
++    pub original_top_path: Option<BString>,
+ }
+ 
+ impl Spec {
++    fn match_path(&self) -> &BStr {
++        self.original_top_path.as_ref().unwrap_or(&self.pattern.path).as_bstr()
++    }
++
+     fn case_sensitive_prefix_len(&self) -> usize {
+-        if self.pattern.always_matches() {
++        if self.pattern.always_matches() || self.original_top_path.is_some() {
+             0
+         } else if self.pattern.signature.contains(MagicSignature::ICASE) {
+             self.pattern.prefix_len
+```
+
+**File**: `gix-pathspec/tests/fixtures/match_baseline_files.sh` (modified, +5/-0)
+```diff
+@@ -100,6 +100,11 @@ baseline ':(glob)bar**/.'
+ baseline ':(glob)bar**/'
+ baseline ':(top,glob)bar**/'
+ baseline ':(top,glob)bar**//'
++baseline ':(top,glob)bar**/./'
++baseline ':(top,glob)bar**/child/../'
++baseline ':(top,glob)bar**/.'
++baseline ':(top,glob)sub/**//bar'
++baseline ':(top,glob)sub*/..'
+ baseline ':(glob)bar**//'
+ baseline ':(glob,icase)BAR**/'
+ baseline ':(glob)bar*/'
 ```
 
 ---
 
-### Incident Patch 3: `06e97984` (2026-12-17)
-**Commit Message**: fix(gix): resolve relative `core.excludesFile` and `core.attributesFile` against the worktree root
+### Incident Patch 3: `d183a46b` (2026-12-18)
+**Commit Message**: fix(gix-status): keep Windows DOS device names out of rename detection
 
-Git changes into the top of the worktree during setup, so a relative
-`core.excludesFile` or `core.attributesFile` is read from the worktree root,
-no matter which subdirectory `git` is invoked from. `gix` resolved these paths
-against `Repository::current_dir()` instead, so opening a repository from a
-subdirectory looked for the file there, didn't find it, and silently dropped
-its patterns. With `core.excludesFile = .my-ignore`, `git status` in `sub/`
-treats the listed files as ignored, while `Repository::excludes()` opened from
-`sub/` does not, so a directory walk or status from there reports them as
-untracked.
+<!-- agent -->
+GitButler reported an empty worktree when an untracked `nul` file was
+present on Windows. A directory walk can see the real file while an
+open resolves to the device. The metadata query can fail, or a clean
+conversion can produce an empty blob and a false rename.
 
-A likely downstream instance is in `starship`, whose `git_status` module
-showed untracked files that `git status` didn't, for a user whose
-repository-local `core.excludesFile` was set to `.mygitignore`
-(https://github.com/starship/starship/issues/6881#issuecomment-3252566332).
-The comment doesn't say which directory the prompt was in, so this is the
-most plausible cause rather than a confirmed one.
+Keep the untracked entry visible even to visitors that abort on the
+first error. Check every path component before filtering or hashing.
+Keep directory walk entries without a blob ID out of the tracker too,
+as similarity scoring can otherwise reopen them.
 
-Now `Repository::excludes()`, `attributes()`, `attributes_only()`,
-`attribute_
+Port `ec2c2f1a4c9f9cd869cf6c4de79b1bfd84522d6c` to the typed status
+visitor API. Exercise sorted and streamed status with both settings
+of `core.autocrlf`. Check that an ordinary rename still matches, the
+empty deletion stays separate and the reserved names follow Git's
+untracked output. Outside Windows both files remain candidates.
 
-**File**: `gix/src/config/cache/access.rs` (modified, +23/-23)
+See https://github.com/gitbutlerapp/gitbutler/issues/12191 and
+https://github.com/GitoxideLabs/gitoxide/pull/3366.
+
+Co-authored-by: Byron <[REDACTED_EMAIL]>
+Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
+
+**File**: `gix-status/src/index_as_worktree_with_renames/mod.rs` (modified, +18/-4)
 ```diff
-@@ -239,11 +239,11 @@ impl Cache {
-     }
+@@ -222,6 +222,11 @@ pub(super) mod function {
+                 .zip(filter);
+             let rewrite_outcome: Result<_> = (|| match tracker {
+                 Some((mut tracker, (mut filter, mut attrs))) => {
++                    let mut try_track = |change, location: &bstr::BStr| match change {
++                        // The tracker can reopen candidates without an ID for similarity scoring.
++                        ModificationOrDirwalkEntry::DirwalkEntry { id: None, .. } => Some(change),
++                        _ => tracker.try_push_change(change, location),
++                    };
+                     let mut entries_for_sorting = options.sorting.map(|_| Vec::new());
+                     let mut buf = Vec::new();
+                     for event in rx {
+@@ -272,7 +277,7 @@ pub(super) mod function {
+                         };
+                         if let Some(v) = entries_for_sorting.as_mut() {
+                             v.push((change, location));
+-                        } else if let Some(change) = tracker.try_push_change(change, location.as_ref())
++                        } else if let Some(change) = try_track(change, location.as_ref())
+                             && visit_entry(collector, rewrite::change_to_entry(change, entries)).is_break()
+                         {
+                             break;
+@@ -287,7 +292,7 @@ pub(super) mod function {
+                         v.sort_by(|a, b| a.1.cmp(&b.1));
+                         let mut remaining = Vec::new();
+                         for (change, location) in v {
+-                            if let Some(change) = tracker.try_push_change(change, location.as_ref()) {
++                            if let Some(change) = try_track(change, location.as_ref()) {
+                                 remaining.push(rewrite::change_to_entry(change, entries));
+                             }
+                         }
+@@ -664,7 +669,7 @@ pub(super) mod function {
+             Modification(crate::index_as_worktree::Record<'index, T, U>),
+             DirwalkEntry {
+                 /// The blob ID of the file's filtered contents or the symlink target. The blob need not exist
+-                /// in the object database. Directories have no blob ID.
++                /// in the object database. Entries without an ID bypass rewrite tracking.
+                 id: Option<gix_hash::ObjectId>,
+                 entry: gix_dir::Entry,
+                 collapsed_directory_status: Option<gix_dir::entry::Status>,
+@@ -722,7 +727,7 @@ pub(super) mod function {
+             }
+         }
  
-     /// Select the global excludes file, observing configured candidates before optional-file checks and any fallback.
--    /// Resolve both configured and fallback paths against `current_dir`, when given, before observation.
-+    /// Resolve both configured and fallback paths against `base_dir` (the worktree root, or the current directory in bare repositories), when given, before observation.
-     #[cfg(feature = "excludes")]
-     pub(crate) fn excludes_file(
-         &self,
--        current_dir: Option<&std::path::Path>,
-+        base_dir: Option<&std::path::Path>,
-         observe: &mut dyn FnMut(&std::path::Path),
-     ) -> Result<Option<PathBuf>> {
-         match trusted_file_path_with_observer(
-@@ -252,20 +252,17 @@ impl Cache {
-             self.filter_config_section,
-             self.lenient_config,
-             self.environment,
--            current_dir,
-+            base_dir,
-             observe,
-         )
-         .or_raise(|| gix_error::message("The value for `core.excludesFile` could not be read from configuration"))?
-         {
-             Some(path) => Ok(Some(path)),
-             None => {
--                let fallback = self
--                    .xdg_config_path("ignore")
--                    .or_error()?
--                    .map(|path| match current_dir {
--                        Some(base) => base.join(path),
--                        None => path,
--                    });
-+                let fallback = self.xdg_config_path("ignore").or_error()?.map(|path| match base_dir {
-+                    Some(base) => base.join(path),
-+                    None => path,
-+                });
-                 if let Some(path) = &fallback {
-                     observe(path);
-                 }
-@@ -434,8 +431,8 @@ impl Cache {
-             filters,
-             attributes: self
-                 .assemble_attribute_globals(
--                    repo.common_dir(),
--                    repo.current_dir(),
-+                    &repo.current_dir().join(repo.common_dir()),
-+                    &repo.pattern_file_base(),
-                     attributes_source,
-                     self.attributes,
-                 )?
-@@ -456,42 +453,45 @@ impl Cache {
-         })
-     }
+-        /// Return `None` for entries that have no blob contents.
++        /// Return `None` for entries that must be reported without rewrite tracking.
+         #[expect(clippy::too_many_arguments)]
+         pub(super) fn calculate_worktree_id(
+             object_hash: gix_hash::Kind,
+@@ -739,6 +744,15 @@ pub(super) mod function {
+                 return Ok(None);
+             };
  
-+    /// Assemble global excludes, including `$GIT_COMMON_DIR/info/exclude`, with `common_dir` used as is.
-+    /// Relative global exclude files are resolved against `base_dir`.
-     #[cfg(feature = "excludes")]
-     pub(crate) fn assemble_exclude_globals(
-         &self,
--        git_dir: &std::path::Path,
--        current_dir: &std::path::Path,
-+        common_dir: &std::path::Path,
-+        base_dir: &std::path::Path,
-         overrides: Option<gix_ignore::Search>,
-         source: gix_worktree::stack::state::ignore::Source,
-         buf: &mut Vec<u8>,
-     ) -> Result<gix_worktree::stack::state::Ignore> {
--        let excludes_file = self.excludes_file(Some(current_dir), &mut |_| {})?;
-+        let excludes_file = self.excludes_file(Some(base_dir), &mut |_| {})?;
-         let parse_ignore = self.ignore_pattern_parser()?;
-         Ok(gix_worktree::stack::state::Ignore::new(
-             overrides.unwrap_or_default(),
--            gix_ignore::Search::from_git_dir(&current_dir.join(git_dir), excludes_file, buf, parse_ignore)
-+            gix_ignore::Search::from_git_dir(common_dir, excludes_file, buf, parse_ignore)
-                 .or_raise(|| gix_error::message("Could not read repository exclude"))?,
-             None,
-             source,
-             parse_ignore,
-         ))
-     }
- 
--    /// Assemble global attributes, including `$GIT_COMMON_DIR/info/attributes`.
-+    /// Assemble global attributes, including `$GIT_COMMON_DIR/info/attributes`, with `common_dir` used as is.
-+    /// Relative global attribute files are resolved against `base_dir`.
-     #[cfg(feature = "attributes")]
-     pub(crate) fn assemble_attribute_globals(
-         &self,
-         common_dir: &std::path::Path,
--        current_dir: &std::path::Path,
-+        base_dir: &std::path::Path,
-         source: gix_worktree::stack::state::attributes::Source,
-         attributes: crate::open::permissions::Attributes,
-     ) -> Result<(gix_worktree::stack::state::Attributes, Vec<u8>)> {
-         let attribute_files = self
--            .attribute_global_paths(attributes, Some(current_dir), &mut |_| {})?
-+            .attribute_global_paths(attributes, Some(base_dir), &mut |_| {})?
-             .into_iter()
-             .flatten()
--            .map(|path| current_dir.join(path));
--        let info_attributes_path = current_dir.join(common_dir).join("info").join("attributes");
-+            .map(|path| base_dir.join(path));
-+        let info_attributes_path = common_dir.join("info").join("attributes");
-         let mut buf = Vec::new();
-         let mut collection = gix_attributes::search::MetadataCollection::default();
-         let state = gix_worktree::stack::state::Attributes::new(
-@@ -509,7 +509,7 @@ impl Cache {
-     pub(cr
-```
-
-**File**: `gix/src/config/cache/mod.rs` (modified, +3/-2)
-```diff
-@@ -38,7 +38,8 @@ impl crate::Repository {
-             kind: DependencyKind::Ignore,
-         });
-         // Share selection with pattern loading, retaining optional candidates before existence checks.
--        self.config.excludes_file(Some(self.current_dir()), &mut |path| {
-+        let pattern_file_base = self.pattern_file_base();
-+        self.config.excludes_file(Some(&pattern_file_base), &mut |path| {
-             dependencies.push(Dependency {
-                 path: path.to_owned(),
-                 kind: DependencyKind::Ignore,
-@@ -51,7 +52,7 @@ impl crate::Repository {
-             });
-             self.config.attribute_global_paths(
-                 self.options.permissions.attributes,
--                Some(self.current_dir()),
-+                Some(&pattern_file_base),
-                 &mut |path| {
-                     dependencies.push(Dependency {
-                         path: path.to_owned(),
-```
-
-**File**: `gix/src/repository/attributes.rs` (modified, +32/-15)
-```diff
-@@ -9,18 +9,17 @@ impl Repository {
-     /// Selection respects repository permissions and configuration path interpolation. Selected paths are included
-     /// even if the files do not exist. Per-directory `.gitattributes` and `$GIT_COMMON_DIR/info/attributes` are excluded;
-     /// obtain the latter by joining `info/attributes` to [`common_dir()`][Self::common_dir].
-+    /// Like in Git, a relative `core.attributesFile` is resolved against the root of the worktree if there is one,
-+    /// or against the [current directory][Self::current_dir()] otherwise.
-     #[cfg(feature = "attributes")]
-     pub fn attribute_global_paths(&self) -> Result<Vec<std::path::PathBuf>> {
-+        let base = self.pattern_file_base();
-         Ok(self
-             .config
--            .attribute_global_paths(
--                self.options.permissions.attributes,
--                Some(self.current_dir()),
--                &mut |_| {},
--            )?
-+            .attribute_global_paths(self.options.permissions.attributes, Some(&base), &mut |_| {})?
-             .into_iter()
-             .flatten()
--            .map(|path| self.current_dir().join(path))
-+            .map(|path| base.join(path))
-             .collect())
-     }
- 
-@@ -36,6 +35,7 @@ impl Repository {
-     /// This takes into consideration all the usual repository configuration, namely:
-     ///
-     /// * `$XDG_CONFIG_HOME/…/ignore|attributes` if `core.excludesFile|attributesFile` is *not* set, otherwise use the configured file.
-+    ///   Like Git, a relative configured path is resolved against the worktree root, or the current directory in bare repositories.
-     /// * `$GIT_COMMON_DIR/info/exclude|attributes` if present.
-     #[cfg(feature = "attributes")]
-     pub fn attributes(
-@@ -51,14 +51,14 @@ impl Repository {
-             gix_glob::pattern::Case::Sensitive
-         };
-         let (attributes, mut buf) = self.config.assemble_attribute_globals(
--            self.common_dir(),
--            self.current_dir(),
-+            &self.current_dir().join(self.common_dir()),
-+            &self.pattern_file_base(),
-             attributes_source,
-             self.options.permissions.attributes,
-         )?;
-         let ignore = self.config.assemble_exclude_globals(
--            self.common_dir(),
--            self.current_dir(),
-+            &self.current_dir().join(self.common_dir()),
-+            &self.pattern_file_base(),
-             exclude_overrides,
-             ignore_source,
-             &mut buf,
-@@ -91,8 +91,8 @@ impl Repository {
-             gix_glob::pattern::Case::Sensitive
-         };
-         let (attributes, buf) = self.config.assemble_attribute_globals(
--            self.common_dir(),
--            self.current_dir(),
-+            &self.current_dir().join(self.common_dir()),
-+            &self.pattern_file_base(),
-             attributes_source,
-             self.options.permissions.attributes,
-         )?;
-@@ -120,6 +120,7 @@ impl Repository {
-     /// This takes into consideration all the usual repository configuration, namely:
-     ///
-     /// * `$XDG_CONFIG_HOME/…/ignore` if `core.excludesFile` is *not* set, otherwise use the configured file.
-+    ///   Like Git, a relative configured path is resolved against the worktree root, or the current directory in bare repositories.
-     /// * `$GIT_COMMON_DIR/info/exclude` if present.
-     ///
-     /// When only excludes are desired, this is the most efficient way to obtain them. Otherwise use
-@@ -138,9 +139,13 @@ impl Repository {
-             gix_glob::pattern::Case::Sensitive
-         };
-         let mut buf = Vec::with_capacity(512);
--        let ignore =
--            self.config
--                .assemble_exclude_globals(self.common_dir(), self.current_dir(), overrides, source, &mut buf)?;
-+        let ignore = self.config.assemble_exclude_globals(
-+            &self.current_dir().join(self.common_dir()),
-+            &self.pattern_file_base(),
-+            overrides,
-+            source,
-+            &mut buf,
-+        )?;
-         let state = gix_worktree::stack::State::IgnoreStack(ignore);
-         let attribute_list = state.id_mappings_from_index(index, index.path_backing(), case);
-         Ok(AttributeStack::new(
-@@ -155,4 +160,16 @@ impl Repository {
-             self,
-         ))
-     }
++            // Windows can enumerate a real file but resolve its name to a DOS device on open.
++            #[cfg(windows)]
++            if rela_path
++                .split(|byte| *byte == b'/')
++                .any(|component| gix_worktree::validate::path::component_is_windows_device(component.into()))
++            {
++                return Ok(None);
++            }
 +
-+    /// Return the directory that relative global pattern files, like `core.excludesFile` and `core.attributesFile`,
-+    /// are resolved against.
-+    ///
-+    /// Git changes into the top of the worktree before reading them, so that's used if there is one.
-+    /// Otherwise, it's the [current directory][Self::current_dir()].
-+    pub(crate) fn pattern_file_base(&self) -> std::path::PathBuf {
-+        match self.workdir() {
-+            Some(workdir) => self.current_dir().join(workdir),
-+            None => self.current_dir().to_owned(),
-+        }
-+    }
- }
+             Ok(Some(match kind {
+                 Kind::File => {
+                     let platform = attrs.at_entry(rela_path, None, objects).or_raise(|| {
 ```
 
-**File**: `gix/tests/fixtures/make_relative_pattern_files.sh` (added, +18/-0)
+**File**: `gix-status/src/index_as_worktree_with_renames/types.rs` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,18 @@
+@@ -283,6 +283,8 @@ pub struct Options<'a> {
+     /// Also note that when `Some(_)`, it will collect certain changes depending on the exact configuration, which typically increases
+     /// the latency until the first entries are received. Note that some entries are never candidates for renames, which means
+     /// they are forwarded to the caller right away.
++    /// On Windows, directory walk entries with a reserved DOS device name in any path component
++    /// are reported without opening them for rewrite tracking.
+     ///
+     /// If `None`, no tracking will occur, which means that all output becomes visible to the delegate immediately.
+     pub rewrites: Option<gix_diff::Rewrites>,
+```
+
+**File**: `gix-status/tests/fixtures/generated-archives/.gitignore` (modified, +3/-0)
+```diff
+@@ -25,3 +25,6 @@ unreadable_untracked_sha256.tar
+ # Contains a mode-000 file and directories that cannot be archived.
+ status_inaccessible.tar
+ status_inaccessible_sha256.tar
++# Contains Windows device names that need to be created by Git Bash.
++status_windows_device_names.tar
++status_windows_device_names_sha256.tar
+```
+
+**File**: `gix-status/tests/fixtures/status_windows_device_names.sh` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
 +#!/usr/bin/env bash
 +set -eu -o pipefail
 +
-+# `core.excludesFile` and `core.attributesFile` are relative paths. Git runs from the top of the
-+# worktree, so it resolves them against the worktree root even when invoked from `sub/`.
++# Git Bash can create real files whose names Win32 can resolve to DOS devices.
++# Keep an empty deletion to catch false matches against the empty NUL stream,
++# and a regular rename to check that status still detects it.
 +git init -q
-+git config core.excludesFile .my-ignore
-+git config core.attributesFile .my-attributes
-+printf 'secret\n' >.my-ignore
-+printf 'file mine\n' >.my-attributes
-+
-+# `sub/` contains no pattern files, so a lookup from there would not find any.
-+mkdir sub
-+touch sub/secret sub/file
-+
-+# Record what Git reports from within `sub/` for paths relative to the worktree root.
-+(cd sub && git check-ignore --no-index ../sub/secret) >.git/check-ignore.baseline
-+(cd sub && git check-attr mine -- ../sub/file) >.git/check-attr.baseline
++git config core.autocrlf false
++printf 'content for the normal rename\n' >source
++: >empty-source
++git add source empty-source
++git commit -qm baseline
++mv source renamed
++rm empty-source
++mkdir nested
++printf 'real worktree content\n' >./nul
++printf 'real worktree content\n' >nested/NuL.txt
++test -s ./nul
++test -s nested/NuL.txt
++git status --porcelain=v1 --untracked-files=all >.git/status.baseline
 ```
 
-**File**: `gix/tests/gix/repository/attributes.rs` (modified, +45/-2)
+**File**: `gix-status/tests/status/index_as_worktree_with_renames.rs` (modified, +94/-0)
 ```diff
-@@ -13,12 +13,15 @@ fn global_paths_include_missing_files_without_loading_them() -> TestResult {
-         &gix::config::tree::Core::ATTRIBUTES_FILE,
-         "definitely-missing-attributes",
-     )?;
--    let expected = repo.current_dir().join("definitely-missing-attributes");
-+    let expected = repo
-+        .current_dir()
-+        .join(repo.workdir().expect("non-bare"))
-+        .join("definitely-missing-attributes");
-     assert!(!expected.exists(), "the selected file is absent");
-     assert_eq!(
-         repo.attribute_global_paths()?,
-         vec![expected],
--        "relative configured paths resolve against the captured current directory, even when absent"
-+        "relative configured paths resolve against the worktree root, even when absent"
-     );
-     let index = repo.index_or_empty()?;
-     repo.attributes_only(
-@@ -47,3 +50,43 @@ fn global_paths_preserve_strict_and_lenient_configuration_handling() -> TestResu
-     );
-     Ok(())
+@@ -743,6 +743,100 @@ fn unreadable_untracked() -> gix_error::TestResult {
+     )
  }
-+
+ 
 +#[test]
-+fn relative_core_attributes_file_resolves_against_the_worktree_root() -> TestResult {
-+    if gix_testtools::run_in_isolated_process()? {
-+        return Ok(());
-+    }
-+    let root = gix_testtools::scripted_fixture_read_only("make_relative_pattern_files.sh")?.canonicalize()?;
-+    let git_baseline = std::fs::read_to_string(root.join(".git/check-attr.baseline"))?;
-+    assert_eq!(
-+        git_baseline.trim(),
-+        "../sub/file: mine: set",
-+        "Git, invoked from `sub/`, reads the relative `core.attributesFile` from the worktree root"
-+    );
++fn windows_device_names_stay_untracked_with_renames() -> gix_error::TestResult {
++    use gix_filter::eol::AutoCrlf;
 +
-+    let _cwd = gix_testtools::set_current_dir(root.join("sub"))?;
-+    let repo = gix::open_opts(&root, crate::restricted())?;
-+    assert_eq!(
-+        repo.current_dir(),
-+        root.join("sub"),
-+        "the repository is opened from a subdirectory"
-+    );
-+    assert_eq!(
-+        repo.attribute_global_paths()?,
-+        vec![root.join(".my-attributes")],
-+        "relative configured paths resolve against the worktree root"
-+    );
-+    let index = repo.index_or_empty()?;
-+    let mut attributes = repo.attributes_only(
-+        &index,
-+        gix_worktree::stack::state::attributes::Source::WorktreeThenIdMapping,
-+    )?;
-+    let mut outcome = attributes.selected_attribute_matches(["mine"]);
-+    assert!(
-+        attributes
-+            .at_entry("sub/file", Some(gix::index::entry::Mode::FILE))?
-+            .matching_attributes(&mut outcome),
-+        "like Git, the relative `core.attributesFile` is found in the worktree root, not the current directory"
-+    );
++    for auto_crlf in [AutoCrlf::Disabled, AutoCrlf::Enabled] {
++        for sorting in [None, Some(Sorting::ByPathCaseSensitive)] {
++            with_sorted_fixture(
++                "status_windows_device_names.sh",
++                "",
++                &[],
++                Some(gix_diff::Rewrites {
++                    track_empty: true,
++                    ..Default::default()
++                }),
++                Some(Default::default()),
++                Fixture::ReadOnly,
++                |index, worktree, objects, mut context, mut options| -> gix_error::TestResult {
++                    let git_status = std::fs::read_to_string(worktree.join(".git/status.baseline"))?;
++                    assert_eq!(
++                        git_status
++                            .lines()
++                            .filter_map(|line| line.strip_prefix("?? "))
++                            .collect::<Vec<_>>(),
++                        ["nested/NuL.txt", "nul", "renamed"],
++                        "Git reports the reserved names and the rename destination as untracked"
++                    );
++
++                    context
++                        .resource_cache
++                        .filter
++                        .worktree_filter
++                        .options_mut()
++                        .eol_config
++                        .auto_crlf = auto_crlf;
++                    options.sorting = sorting;
++                    // A reserved name is a valid untracked entry even for a visitor that aborts on errors.
++                    let mut visitor = EntryErrorRecorder::default();
++                    let outcome = index_as_worktree_with_renames(
++                        index,
++                        worktree,
++                        &mut visitor,
++                        FastEq,
++                        crate::index_as_worktree::SubmoduleStatusMock { dirty: false },
++                        objects,
++                        &mut gix_utils::progress::Discard,
++                        context,
++                        || false,
++                        options,
++                    )?;
++
++                    assert_eq!(
++                        outcome.rewrites.expect("rewrites enabled").num_similarity_checks,
++                        if cfg!(windows) { 0 } else { 2 },
++                        "only on Windows must scoring skip both device names"
++                    );
++                    let mut records = visitor.recorder.records.into_iter().collect::<ExnResult<Vec<_>, _>>()?;
++                    if sorting.is_none() {
++                        records.sort_by(|a, b| a.destination_rela_path().cmp(b.destination_rela_path()));
++                    }
++                    assert_eq!(
++                        records_to_expectations(&records),
++                        [
++                            Expectation::Modification {
++                                rela_path: "empty-source",
++                                status: Change::Removed.into(),
++                            },
++                            Expectation::DirwalkEntry {
++                                rela_path: "nested/NuL.txt",
++                                status: gix_dir::entry::Status::Untracked,
++                                disk_kind: Some(gix_dir::entry::Kind::File),
++                            },
++                            Expectation::DirwalkEntry {
++                                rela_path: "nul",
++                                status: gix_dir::entry::Status::Untracked,
++                                disk_kind: Some(gix_dir::entry::Kind::File),
++                            },
++                            Expectation::Rewrite {
++                                source_rela_path: "source",
++                                dest_rela_path: "renamed",
++                                dest_dirwalk_status: gix_dir::entry::Status::Untracked,
++                                similarity: None,
++                                copy: false,
++                            },
++                        ],
++                        "device paths stay untracked and the ordinary rename is detected with {auto_crlf:?}"
++                    );
++                    Ok(())
++                },
++            )?;
++        }
++    }
 +    Ok(())
 +}
-```
-
-**File**: `gix/tests/gix/repository/excludes.rs` (modified, +31/-0)
-```diff
-@@ -135,3 +135,34 @@ fn worktree_info_exclude_from_common_dir() -> TestResult {
-     );
-     Ok(())
- }
 +
-+#[test]
-+fn relative_core_excludes_file_resolves_against_the_worktree_root() -> TestResult {
-+    if gix_testtools::run_in_isolated_process()? {
-+        return Ok(());
-+    }
-+    let root = gix_testtools::scripted_fixture_read_only("make_relative_pattern_files.sh")?.canonicalize()?;
-+    let git_baseline = std::fs::read_to_string(root.join(".git/check-ignore.baseline"))?;
-+    assert_eq!(
-+        git_baseline.trim(),
-+        "../sub/secret",
-+        "Git, invoked from `sub/`, reads the relative `core.excludesFile` from the worktree root"
-+    );
-+
-+    let _cwd = gix_testtools::set_current_dir(root.join("sub"))?;
-+    let repo = gix::open_opts(&root, crate::restricted())?;
-+    assert_eq!(
-+        repo.current_dir(),
-+        root.join("sub"),
-+        "the repository is opened from a subdirectory"
-+    );
-+    let index = repo.index_or_empty()?;
-+    let mut excludes = repo.excludes(&index, None, Source::WorktreeThenIdMappingIfNotSkipped)?;
-+    assert!(
-+        excludes
-+            .at_entry("sub/secret", Some(gix::index::entry::Mode::FILE))?
-+            .is_excluded(),
-+        "like Git, the relative `core.excludesFile` is found in the worktree root, not the current directory"
-+    );
-+    Ok(())
-+}
+ #[test]
+ fn untracked_file_removed_after_open() -> gix_testtools::TestResult {
+     untracked_file_changed_after_open("bash .git/change-untracked.sh remove")
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #3368** (2026-12-18): fix(gix-config): accept a stray carriage return before a quoted subsection (@Meloneat)
+- **PR #3367** (closed): Keep Windows worktree rename tracking working with untracked DOS device names (@Byron)
+- **PR #3366** (closed): fix(gix-status): keep rename tracking working with an untracked `nul` file on Windows (@ziyaad-mallick)
+- **PR #3365** (2026-12-18): Match Git's pathspec glob and directory selection (@Byron)
 - **PR #3364** (closed): fix(gix-pathspec): let `**` behind a literal part match `/` in globs like Git (@Meloneat)
 - **PR #3363** (2026-12-17): Fix ARMv7 CI failures under QEMU (@Byron)
-- **PR #3362** (2026-12-17): change(gix-zlib)!: make Sirocco the default compression backend (@Byron)
-- **PR #3361** (2026-12-17): fix(gix): resolve relative `core.excludesFile` and `core.attributesFile` against the worktree root (@Rhys-Lindmark)
-- **PR #3360** (2026-12-16): Test curl proxy auth fallbacks with a `libcurl` lacking NTLM and SPNEGO (@EliahKagan)
 
 ---
 
@@ -2230,42 +2551,36 @@ Now `Repository::excludes()`, `attributes()`, `attributes_only()`,
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix-zlib): allow Sirocco writers during thread shutdown
+## X. gix-tix): show worktree changes alongside status warnings
 
 **RULE**:
-When implementing operations in `gix-zlib/src/stream/deflate/sirocco_backend.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix-tix/spec.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `df761885`: gix-zlib): allow Sirocco writers during thread shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6d4fe49b`: gix-tix): show worktree changes alongside status warnings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-zlib/src/stream/deflate/sirocco_backend.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-tix/spec.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let pooled = POOL
-            .try_with(|pool| {
-                let mut pool = pool.borrow_mut();
-                let i = pool.iter().position(|s| s.encoder.level() == level)?;
-                Some(pool.swap_remove(i))
-            })
-            .ok()
-            .flatten();
+- When status fails for individual paths, the Worktree pane keeps readable
+  changes visible and shows the error count and first diagnostic. Scoped
+  refreshes match warnings by the Git path reported by status. If status
+  supplies only a native path, the next path refresh scans the full worktree.
+  A known change establishes dirtiness in the picker. An incomplete scan
+  cannot establish a clean worktree or supply the snapshot for an edit.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let pooled = POOL.with(|pool| {
-            let mut pool = pool.borrow_mut();
-            let i = pool.iter().position(|s| s.encoder.level() == level)?;
-            Some(pool.swap_remove(i))
-        });
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `df761885` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6d4fe49b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

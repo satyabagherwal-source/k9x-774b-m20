@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T00:26:47.567Z",
+  "last_updated": "2026-12-20T00:41:17.836Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1355,14 +1355,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-4b",
-      "content_hash": "50bc3a3603f07f968e0fe914136f9470ad73e2b7e69178295b19181d30178fa6",
-      "verified_at": "2026-12-14T07:44:05.547Z",
+      "content_hash": "5c63669d9cdb44694851034137d0f4341b738b1e1b524fac9f05876a1608401b",
+      "verified_at": "2026-12-20T00:41:03.014Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T07:44:05.547Z"
+      "last_updated": "2026-12-20T00:41:03.014Z"
     },
     "FermionResearch/Phonon-2": {
       "repository": "FermionResearch/Phonon-2",
@@ -3966,14 +3966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maotoumao-musicfree",
-      "content_hash": "7ad77cba2bf181a4f94029563ebd61a2a1e07db0772e5c4dd0d1a99e135043fb",
-      "verified_at": "2026-12-16T15:52:30.487Z",
+      "content_hash": "7a12cfd5ec8757c2b1673612ce244696db16f62b12c10dae040031787a12b036",
+      "verified_at": "2026-12-20T00:41:10.330Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T15:52:30.487Z"
+      "last_updated": "2026-12-20T00:41:10.330Z"
     },
     "nats-io/nats.go": {
       "repository": "nats-io/nats.go",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "15dc2bcb72b6071ae42c39897cdf9f5ba421a888427a85c250af54369d2aded6",
-      "verified_at": "2026-12-18T18:37:51.249Z",
+      "content_hash": "8cea7fc7d0c10cf7ce474cbb7819e9a15cd9e21ab763c2feec6c775279ee7b6e",
+      "verified_at": "2026-12-20T00:41:17.835Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T18:37:51.249Z"
+      "last_updated": "2026-12-20T00:41:17.835Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "84f83182c172defb1a52383509619896efb06f1ae80a2b7638b3c0db69a1c898",
-      "verified_at": "2026-12-18T07:19:27.990Z",
+      "content_hash": "cffd68c6374417ee44c0c64d3087b536d993d0b4ac2db5a2374908c6f0a927ed",
+      "verified_at": "2026-12-20T00:41:05.671Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T07:19:27.990Z"
+      "last_updated": "2026-12-20T00:41:05.671Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",

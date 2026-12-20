@@ -20485,3 +20485,7 @@
 | `CYCLE-20261220-VMMT` | `2026-12-20T00:26:33.173Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md` | Yes (`b95be3ff...`) |
 | `CYCLE-20261220-VNO6` | `2026-12-20T00:26:34.518Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15064` | Yes (`0232e3dd...`) |
 | `CYCLE-20261220-VXQ6` | `2026-12-20T00:26:47.550Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15065` | Yes (`ed25baea...`) |
+| `CYCLE-20261220-E9SA` | `2026-12-20T00:41:02.986Z` | `Qwen/Qwen3-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md` | Yes (`5c63669d...`) |
+| `CYCLE-20261220-EBUD` | `2026-12-20T00:41:05.653Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15066` | Yes (`cffd68c6...`) |
+| `CYCLE-20261220-EFFQ` | `2026-12-20T00:41:10.310Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15067` | Yes (`7a12cfd5...`) |
+| `CYCLE-20261220-EL89` | `2026-12-20T00:41:17.817Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15068` | Yes (`8cea7fc7...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T00:26:57.242Z",
+  "last_updated": "2026-12-20T00:41:27.821Z",
   "total_records": 4495,
   "domains": {
     "A": {
@@ -20016,8 +20016,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants.md",
       "repository": "Qwen/Qwen3-4B",
-      "content_hash": "b2838ffa902331bf509d5149bf91a0860261fd7388b2368705a0ab6615915531",
-      "created_at": "2026-12-14T07:44:06.070Z"
+      "content_hash": "e7bfb0f1d4404d89de400cae1dce06ed4dd2a4b1447ce5a5c036bed235fd160c",
+      "created_at": "2026-12-20T00:41:03.553Z"
     },
     "DOM-D-B7601B75": {
       "record_id": "DOM-D-B7601B75",
@@ -20067,8 +20067,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-4b-lear.md",
       "repository": "hf-qwen-qwen3-4b-learnings",
-      "content_hash": "717d1d7ad83c9cdef8ee462433c2279cd50017e66e0e19806064b019e6e8083c",
-      "created_at": "2026-12-14T07:44:29.001Z"
+      "content_hash": "b4f8e12c56cd9853c16e484ad2286cb02231a3d21385b4947270d05e62be4684",
+      "created_at": "2026-12-20T00:41:25.317Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants",
@@ -22885,8 +22885,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "589d6de2f4237db95606423062d6aed577cfd6c54d89daf34cbbd07f03fb4c9f",
-      "created_at": "2026-12-18T07:19:28.655Z"
+      "content_hash": "95125817677670eddcca414b03a0ce9a4a51449e8edfe3ea9255ff018537b7d5",
+      "created_at": "2026-12-20T00:41:06.656Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -22903,8 +22903,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "8f69b755d7dbc07d52ca14a153947e884af7c9452d03c0955a93fdfeeb7252ac",
-      "created_at": "2026-12-18T07:19:38.504Z"
+      "content_hash": "c49bc464d142db470bf7dc9c8d8629224f4a6af2aac21db8cfaf36a6912860c7",
+      "created_at": "2026-12-20T00:41:23.975Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -36705,8 +36705,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-quality-verification-intelligence-risingwavelabs-risin.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "c0c19da8591af36e6d66d319b8f7e81d878e218364ea0edb56b349397ba88ac4",
-      "created_at": "2026-12-18T18:37:52.174Z"
+      "content_hash": "666c96f4e589c5191c15752bc98ac5dd072465592d43119e8e96d81ac92e90b9",
+      "created_at": "2026-12-20T00:41:18.772Z"
     },
     "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar",
@@ -57209,8 +57209,8 @@
       "title": "Technical Construction Intelligence: maotoumao/MusicFree Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-technical-construction-intelligence-maotoumao-musicfree-core.md",
       "repository": "maotoumao/MusicFree",
-      "content_hash": "fb1a74e1e6247f8654728d84c0841bdab396f3b3c05d8764d6573680120ad130",
-      "created_at": "2026-12-16T15:52:31.150Z"
+      "content_hash": "25e3979ed40e1121e47bf3163664b599e965a4d5e789eb45242cf3de1fe051a2",
+      "created_at": "2026-12-20T00:41:11.269Z"
     },
     "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant",
@@ -57218,8 +57218,8 @@
       "title": "Technical Construction Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-learnings-technical-construction-intelligence-maotoumao-musi.md",
       "repository": "maotoumao-musicfree-learnings",
-      "content_hash": "9b9b66ab3cbd93bbf51b4f1abb57ae396a894dc1c578c4dc8164f858e21b194d",
-      "created_at": "2026-12-16T15:52:39.367Z"
+      "content_hash": "1e7f51bb0ccc174b7bd8b069c6da079eb5bcd19bf1ed8fc1c1350f4d7a98730e",
+      "created_at": "2026-12-20T00:41:27.821Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants",

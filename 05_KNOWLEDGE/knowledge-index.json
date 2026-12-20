@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T00:26:58.658Z",
+  "last_updated": "2026-12-20T00:41:28.208Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38571,
+  "total_items": 38578,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233405,8 +233405,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "79e29154",
-      "content_hash": "15dc2bcb72b6071ae42c39897cdf9f5ba421a888427a85c250af54369d2aded6",
+      "source_version": "137abbed",
+      "content_hash": "8cea7fc7d0c10cf7ce474cbb7819e9a15cd9e21ab763c2feec6c775279ee7b6e",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -233554,6 +233554,11 @@
           "number": 14825,
           "title": "compare the stored value when the JNI OnceLocks are already set",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15068,
+          "title": "flush buffered CDC changes before stopping a backfill actor",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233561,7 +233566,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T18:37:50.727Z",
+      "verified_at": "2026-12-20T00:41:17.350Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233615,10 +233620,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "79e29154",
-      "content_hash": "2862aaa95d42f536e54c286c25721693ba36676b9f6119ffd603e5c82e278bbf",
+      "source_version": "137abbed",
+      "content_hash": "4f03fee8b76ab3b5316d0fdf5d5a6e7d5041f5f4daf8935261804ff0bbebfa47",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T18:37:52.648Z"
+      "persisted_at": "2026-12-20T00:41:19.246Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -249798,7 +249803,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "50bc3a3603f07f968e0fe914136f9470ad73e2b7e69178295b19181d30178fa6",
+      "content_hash": "5c63669d9cdb44694851034137d0f4341b738b1e1b524fac9f05876a1608401b",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "promoted_rules": [],
@@ -249807,7 +249812,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T07:44:05.081Z",
+      "verified_at": "2026-12-20T00:41:02.513Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249824,9 +249829,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "repository": "Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "b2838ffa902331bf509d5149bf91a0860261fd7388b2368705a0ab6615915531",
+      "content_hash": "e7bfb0f1d4404d89de400cae1dce06ed4dd2a4b1447ce5a5c036bed235fd160c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T07:44:06.070Z"
+      "persisted_at": "2026-12-20T00:41:03.553Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants",
@@ -249836,9 +249841,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "717d1d7ad83c9cdef8ee462433c2279cd50017e66e0e19806064b019e6e8083c",
+      "content_hash": "b4f8e12c56cd9853c16e484ad2286cb02231a3d21385b4947270d05e62be4684",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T07:44:29.001Z"
+      "persisted_at": "2026-12-20T00:41:25.317Z"
     },
     "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext": {
       "item_id": "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext",
@@ -262012,8 +262017,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "bd8a4b3f",
-      "content_hash": "84f83182c172defb1a52383509619896efb06f1ae80a2b7638b3c0db69a1c898",
+      "source_version": "3a268c29",
+      "content_hash": "cffd68c6374417ee44c0c64d3087b536d993d0b4ac2db5a2374908c6f0a927ed",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -262166,6 +262171,11 @@
           "number": 14745,
           "title": "allow Sirocco writers during thread shutdown",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15066,
+          "title": "show worktree changes alongside status warnings",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262173,7 +262183,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T07:19:27.599Z",
+      "verified_at": "2026-12-20T00:41:05.171Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262215,10 +262225,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "bd8a4b3f",
-      "content_hash": "589d6de2f4237db95606423062d6aed577cfd6c54d89daf34cbbd07f03fb4c9f",
+      "source_version": "3a268c29",
+      "content_hash": "95125817677670eddcca414b03a0ce9a4a51449e8edfe3ea9255ff018537b7d5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T07:19:28.655Z"
+      "persisted_at": "2026-12-20T00:41:06.656Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -262227,10 +262237,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "bd8a4b3f",
-      "content_hash": "95fd4cdd2cc44603644fd477e5100c68538b772adf772970c5291705195ce37d",
+      "source_version": "3a268c29",
+      "content_hash": "39967601f9a2e492bb58d3ea23724ab906913be6c779d6b53ce6527f568ca451",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T07:19:28.999Z"
+      "persisted_at": "2026-12-20T00:41:07.161Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -262412,9 +262422,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f69b755d7dbc07d52ca14a153947e884af7c9452d03c0955a93fdfeeb7252ac",
+      "content_hash": "c49bc464d142db470bf7dc9c8d8629224f4a6af2aac21db8cfaf36a6912860c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T07:19:38.504Z"
+      "persisted_at": "2026-12-20T00:41:23.975Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -262424,9 +262434,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "338de7391caac40aaed7044f43c448afb6671947db2419f8028618c216589c9f",
+      "content_hash": "ffb5cded985de440bce2dfe2bf3f0c1dcdf0167472a843c21d280afc34b7c161",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T07:19:38.798Z"
+      "persisted_at": "2026-12-20T00:41:24.368Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -302139,13 +302149,13 @@
       "item_id": "candidate_directive-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1U8P-.md",
-      "title": "加固伙伴数据库瘦身、热窗裁剪与云端历史翻页的数据安全",
-      "repository": "makecindy/cindy",
-      "source_version": "15ad14bd",
-      "content_hash": "b6592537cde80e3f78f6247867d7d131fa435488c6205830f5704c20c574d665",
+      "relative_path": "11_INBOX/candidate-directives/CD-EFUA-.md",
+      "title": "兼容不支持音量调节的投放设备",
+      "repository": "maotoumao/MusicFree",
+      "source_version": "382e03f7",
+      "content_hash": "e520309c7639b525999c1f72677c781cf9058de1532d468a2f21ff7ea0019f21",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T12:51:32.570Z"
+      "persisted_at": "2026-12-20T00:41:10.836Z"
     },
     "rule-9059": {
       "learning_id": "rule-9059",
@@ -323698,10 +323708,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-quality-verification-intelligence-risingwavelabs-risin.md",
       "title": "Quality & Verification Intelligence: risingwavelabs/risingwave Core Invariants",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "79e29154",
-      "content_hash": "c0c19da8591af36e6d66d319b8f7e81d878e218364ea0edb56b349397ba88ac4",
+      "source_version": "137abbed",
+      "content_hash": "666c96f4e589c5191c15752bc98ac5dd072465592d43119e8e96d81ac92e90b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T18:37:52.174Z"
+      "persisted_at": "2026-12-20T00:41:18.772Z"
     },
     "rule-9478": {
       "learning_id": "rule-9478",
@@ -428266,8 +428276,8 @@
       "slug": "maotoumao-musicfree",
       "platform": "github",
       "source_url": "https://github.com/maotoumao/MusicFree",
-      "source_version": "f7886b50",
-      "content_hash": "7ad77cba2bf181a4f94029563ebd61a2a1e07db0772e5c4dd0d1a99e135043fb",
+      "source_version": "382e03f7",
+      "content_hash": "7a12cfd5ec8757c2b1673612ce244696db16f62b12c10dae040031787a12b036",
       "dossier_path": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "promoted_rules": [
@@ -428300,6 +428310,11 @@
           "number": 14439,
           "title": "备份恢复、切歌与 Android 版本号",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15067,
+          "title": "兼容不支持音量调节的投放设备",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -428307,7 +428322,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T15:52:30.090Z",
+      "verified_at": "2026-12-20T00:41:09.831Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -428349,10 +428364,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-technical-construction-intelligence-maotoumao-musicfree-core.md",
       "title": "Technical Construction Intelligence: maotoumao/MusicFree Core Invariants",
       "repository": "maotoumao/MusicFree",
-      "source_version": "f7886b50",
-      "content_hash": "fb1a74e1e6247f8654728d84c0841bdab396f3b3c05d8764d6573680120ad130",
+      "source_version": "382e03f7",
+      "content_hash": "25e3979ed40e1121e47bf3163664b599e965a4d5e789eb45242cf3de1fe051a2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T15:52:31.150Z"
+      "persisted_at": "2026-12-20T00:41:11.269Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree",
@@ -428361,10 +428376,10 @@
       "relative_path": "08_VERIFICATION/maotoumao-musicfree-verification-protocol-empirical-defect-shield-for-maotoumao-.md",
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao/MusicFree",
       "repository": "maotoumao/MusicFree",
-      "source_version": "f7886b50",
-      "content_hash": "1439569e1c93286c0b84411d14a702cb0aa958cd129d8e880bfa878ae1b66e00",
+      "source_version": "382e03f7",
+      "content_hash": "ecf4aa97d59a9fec8081ca616412ed102a8e51f7be28079148d97adf4735ec99",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T15:52:31.499Z"
+      "persisted_at": "2026-12-20T00:41:11.779Z"
     },
     "rule-12086": {
       "learning_id": "rule-12086",
@@ -428400,9 +428415,9 @@
       "title": "Technical Construction Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b9b66ab3cbd93bbf51b4f1abb57ae396a894dc1c578c4dc8164f858e21b194d",
+      "content_hash": "1e7f51bb0ccc174b7bd8b069c6da079eb5bcd19bf1ed8fc1c1350f4d7a98730e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T15:52:39.367Z"
+      "persisted_at": "2026-12-20T00:41:27.821Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree-learnings",
@@ -428412,9 +428427,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao-musicfree-learnings",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b64e599291e14697cb096fee79376b53cb9be04eda261cc425f5e7c25155abc",
+      "content_hash": "127958c1ccd05e5123eb4794c8e9c0bb60b9b50fc9dc7b2dff890fe5836dafcc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T15:52:39.664Z"
+      "persisted_at": "2026-12-20T00:41:28.208Z"
     },
     "rule-12087": {
       "learning_id": "rule-12087",
@@ -541491,6 +541506,96 @@
       "content_hash": "c6c0d26289c438641a0286e10cb01940d6d31d98dcf0e3c6250a424df911234c",
       "domain_letter": "K",
       "persisted_at": "2026-12-20T00:26:53.650Z"
+    },
+    "rule-15066": {
+      "learning_id": "rule-15066",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15066,
+      "title": "show worktree changes alongside status warnings",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "3a268c29",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T00:41:05.171Z"
+    },
+    "candidate_directive-show-worktree-changes-alongside-status-warnings": {
+      "item_id": "candidate_directive-show-worktree-changes-alongside-status-warnings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EC8X-show-worktree-changes-alongside-status-warnings.md",
+      "title": "show worktree changes alongside status warnings",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "3a268c29",
+      "content_hash": "b0a5a8e338e0c4995c288620a47f6389357c6f8ac7979e27fde0edf38b991cfd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T00:41:06.179Z"
+    },
+    "rule-15067": {
+      "learning_id": "rule-15067",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15067,
+      "title": "兼容不支持音量调节的投放设备",
+      "source_url": "https://github.com/maotoumao/MusicFree",
+      "source_version": "382e03f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T00:41:09.831Z"
+    },
+    "rule-15068": {
+      "learning_id": "rule-15068",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15068,
+      "title": "flush buffered CDC changes before stopping a backfill actor",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "137abbed",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T00:41:17.350Z"
+    },
+    "candidate_directive-flush-buffered-cdc-changes-before-stopping-a-backfill-actor": {
+      "item_id": "candidate_directive-flush-buffered-cdc-changes-before-stopping-a-backfill-actor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ELMJ-flush-buffered-cdc-changes-before-stopping-a-backfill-actor.md",
+      "title": "flush buffered CDC changes before stopping a backfill actor",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "137abbed",
+      "content_hash": "df543a4ec63f395d6c456b133461f0e73ea588bdaa0bbed622e05815590b3f11",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T00:41:18.333Z"
+    },
+    "candidate_directive-gix-tix-show-worktree-changes-alongside-status-warnings": {
+      "item_id": "candidate_directive-gix-tix-show-worktree-changes-alongside-status-warnings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EPMY-gix-tix-show-worktree-changes-alongside-status-warnings.md",
+      "title": "gix-tix): show worktree changes alongside status warnings",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cb01f8de1d9df56a4a2cbb332bb22e78964f74d2127a476277f10396f8fed740",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T00:41:23.532Z"
+    },
+    "candidate_directive-cast": {
+      "item_id": "candidate_directive-cast",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ESM4-cast.md",
+      "title": "cast): 兼容不支持音量调节的投放设备",
+      "repository": "maotoumao-musicfree-learnings",
+      "source_version": "HEAD",
+      "content_hash": "24a6b21aa7a2a7a15625400d3fa845a2c32a6929f28ceece12c4a32357c53c69",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T00:41:27.389Z"
     }
   },
   "ai-builder-brain": {

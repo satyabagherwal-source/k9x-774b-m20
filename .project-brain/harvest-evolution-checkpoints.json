@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T00:26:59.053Z",
+  "last_updated": "2026-12-20T00:41:28.559Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-20T00:13:30.654Z",
@@ -643,7 +643,7 @@
       "staged_for_review": 1
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-12-18T07:19:37.597Z",
+      "processed_at": "2026-12-20T00:41:22.458Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2728,7 +2728,7 @@
       "staged_for_review": 1
     },
     "hf-qwen-qwen3-4b-learnings.md": {
-      "processed_at": "2026-12-14T07:44:28.449Z",
+      "processed_at": "2026-12-20T00:41:24.750Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4318,7 +4318,7 @@
       "staged_for_review": 0
     },
     "maotoumao-musicfree-learnings.md": {
-      "processed_at": "2026-12-16T15:52:38.556Z",
+      "processed_at": "2026-12-20T00:41:25.817Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5108,7 +5108,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12261,
+  "total_dossiers_evaluated": 12264,
   "total_canonical_promoted": 1101,
-  "total_staged_for_review": 9027
+  "total_staged_for_review": 9029
 }
