@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T12:17:45.921Z",
+  "last_updated": "2026-12-20T12:54:50.952Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "786432cb8c3996b8bbea3e3715f5c1f652a1075d9ca851958f6fc5ede376d7a7",
-      "verified_at": "2026-12-19T20:29:47.104Z",
+      "content_hash": "2a78d6bc2e03d07e8c0e61a6b811df6b25ad0b5ee6ccfc985416736a25f32d8a",
+      "verified_at": "2026-12-20T12:54:50.952Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T20:29:47.104Z"
+      "last_updated": "2026-12-20T12:54:50.952Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "9a577336b2a0f19a97bcd037026bfe1b38a933a19160c1d172ac14c8cbdf3b40",
-      "verified_at": "2026-12-18T20:35:22.698Z",
+      "content_hash": "cdefc4846b0b5701e22a19416a46ba8b0959dd68c7cfb3b5be352ac1e7a63adf",
+      "verified_at": "2026-12-20T12:54:38.259Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T20:35:22.698Z"
+      "last_updated": "2026-12-20T12:54:38.259Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",

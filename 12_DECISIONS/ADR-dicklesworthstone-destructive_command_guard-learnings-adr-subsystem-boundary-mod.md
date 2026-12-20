@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T20:35:40.420Z",
+  "timestamp": "2026-12-20T12:54:58.545Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dicklesworthstone-destructive_command_guard-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T20:35:40.420Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T12:54:58.545Z`  
 > **Learning ID**: `LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source**: github ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
-> **Source Version**: `f2adafde`  
+> **Source Version**: `6fe2e4df`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T20:35:20.733Z  
+> **Timestamp**: 2026-12-20T12:54:36.416Z  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T20:35:20.720Z  
+> **Harvest Timestamp**: 2026-12-20T12:54:34.893Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6448 stars
+- **Stars / Engagement**: 6453 stars
 
 ---
 
@@ -2515,11 +2515,14 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #611** (2026-11-04): **[False Positive] heredoc.posix:pipeline-consumer: `… | perl -pe 's/x//'` denied while `… | perl -p -e 's/x//'` is allowed (bundled -e not read) (0.15.3 and main)**
-  *Symptoms*: ### Blocked Command  cat /tmp/t.txt | perl -pe 's/x//'  ### Expected Behavior  `perl -pe CODE` is `perl -p -e CODE`: the program is the `-e` argument and the piped text is data. dcg already treats the split spelling that way. The bundled one, which is how these one-liners are usually written, is refused:  | Command | Observed (0.15.3) | |---|---| | `cat /tmp/t.txt \| perl -pe 's/x//'` | deny, heredoc.posix:pipeline-consumer | | `cat /tmp/t.txt \| perl -p -e 's/x//'` | allow | | `cat /tmp/t.txt \| perl -ne 'print'` | deny | | `cat /tmp/t.txt \| perl -n -e 'print'` | allow | | `cat /tmp/t.txt \| perl -lne 'print'` | deny | | `cat /tmp/t.txt \| perl -l -n -e 'print'` | allow | | `cat /tmp/t.txt \| perl -anE 'say $F[0]'` | deny | | `cat /tmp/t.txt \| perl -a -n -E 'say $F[0]'` | allow | | `cat /tmp/t.txt \| perl -le 'print 1'` | deny | | `cat /tmp/t.txt \| perl -i -pe 's/x//'` | deny | | `cat /tmp/t.txt \| ruby -ne 'puts $_'` | deny | | `cat /tmp/t.txt \| ruby -n -e 'puts $_'` | allow | | `cat /tmp/t.txt \| ruby -pe '$_.upcase!'` | deny | | `cat /tmp/t.txt \| ruby -p -e '$_.upcase!'` | allow | | `cat /tmp/t.txt \| perl -pe 's/x//' \| sort` | deny | | `cat /tmp/t.txt \| perl -p -e 's/x//' \| sort` | allow | | `perl -pe 's/x//' /tmp/t.txt` | allow | | `perl -pe 's/x//' < /tmp/t.txt` | allow |  **Must stay blocked**, and they do. Reading the cluster loses nothing, because the program is judged on its own: `cat /tmp/t.txt | perl -p -e 'system("git reset --hard")'` and `perl -pe 'syst
+- **Issue #743** (2026-12-19): **[False Positive] A `powershell` directory name prompts the Bash hook for review while the POSIX test allows a Python heredoc**
+  *Symptoms*: ### Blocked Command  cd /tmp/powershell && python3 - <<'EOF' ⏎ 'x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)x(^ )x(0)' ⏎ EOF  ### Expected Behavior  Each ` ⏎ ` in the above represents one newline. The command changes directories and passes a single string literal to Python. It never invokes PowerShell. I’d expect the hook to agree with the POSIX test as it does with an equally long directory name, `abcdefghij`.  This Python expression generates the exact command string for DCG. The heredoc body is one Python string literal containing 33 copies of the same text. There is no trailing newline after `EOF`.  ```python "cd /tmp/powershell && python3 - <<'EOF'\n'" + "x(^ )x(0)" * 33 + "'\nEOF" ```  Only the first line changes in this table. The same body and terminator follow in every row.  | First line | Batch hook | Single Bash hook | POSIX test | |---|---|---|---| | `cd /tmp/powershell && python3 - <<'EOF'` | indeterminate | ask | allow | | `cd /tmp/pwsh && python3 - <<'EOF'` | indeterminate | ask | allow | | `cd /tmp/abcdefghij && python3 - <<'EOF'` | allow | allow | allow | | `python3 - <<'EOF'` | allow | allow | allow |  With the first line unchanged but only 10 copies in the string, all three allow. The path alone is insufficient to rep
 
-- **Issue #608** (2026-11-21): **[False Positive] main denies a literal interpreter binding v0.15.3 resolves: `PY=/usr/bin/python3; $PY -c "print(1)"` is inline-launcher-unverified (regression since 0.15.3)**
-  *Symptoms*: ### Blocked Command  PY=/usr/bin/python3; $PY -c "print(1)"  ### Expected Behavior  This should be allowed, as it is on v0.15.3. The v0.13.6 changelog says dcg resolves "literal executable assignments before per-pack evaluation. Straight-line POSIX forms such as `d=docker; $d system prune -af` now bind the later segment to Docker". On main that still holds for `git`, `docker` and `sh`, but no longer for an interpreter followed by an inline-code flag:  | Command | v0.15.3 | main deff5c07 | |---|---|---| | `PY=/usr/bin/python3; $PY -c "print(1)"` | allow | **deny**, inline-launcher-unverified | | `PY=/usr/bin/python3; "$PY" -c "print(1)"` | allow | **deny** | | `D=/tmp/x; PY=/usr/bin/python3; $PY -c "print(1)"` | allow | **deny** | | `PL=/usr/bin/perl; $PL -e 'print 1'` | allow | **deny** | | `N=/usr/bin/node; $N -e 'console.log(1)'` | allow | **deny** | | `bash -c 'PY=/usr/bin/python3; $PY -c "x = 1"'` | allow | **deny** | | `ssh h 'PY=/usr/bin/python3; $PY -c "x = 1"'` | allow | **deny** | | `SH=/bin/sh; $SH -c 'echo hi'` | allow | allow | | `d=git; $d status` | allow | allow | | `PY=/usr/bin/python3; $PY -m json.tool /dev/null` | allow | allow | | `PY=/usr/bin/python3; $PY /tmp/script.py` | allow | allow | | `/usr/bin/python3 -c "print(1)"` | allow | allow |  The binding is in the same command, straight-line, with a literal absolute path, and the shell form of the same proof (`SH=/bin/sh; $SH -c`) still passes. The program is no longer read, either: `PY=/usr/bin/python3; $PY
+- **Issue #742** (2026-12-19): **[False Positive] `update-without-where` flags a scoped UPDATE with a semicolon in a string value**
+  *Symptoms*: ### Blocked Command  sqlite3 x.db "UPDATE t SET c = 'a; b' WHERE id = 1;"  ### Expected Behavior  The `;` is inside the single-quoted value `'a; b'`, so the statement still ends with `WHERE id = 1`. I would expect the same result as with a comma in the value. I tested the SQLite and MySQL packs separately.  | Input | Pack | v0.18.1 (64d9921) | |---|---|---| | `sqlite3 x.db "UPDATE t SET c = 'a; b' WHERE id = 1;"` | `database.sqlite` | deny | | `sqlite3 x.db "UPDATE t SET c = 'a, b' WHERE id = 1;"` | `database.sqlite` | allow | | `sqlite3 x.db "UPDATE t SET d = 2 WHERE id = 1 AND c = 'a; b'"` | `database.sqlite` | allow | | `sqlite3 x.db "UPDATE t SET c = 'a, b'"` | `database.sqlite` | deny | | `mysql -e "UPDATE t SET c = 'a; b' WHERE id = 1;"` | `database.mysql` | deny | | `mysql -e "UPDATE t SET c = 'a, b' WHERE id = 1;"` | `database.mysql` | allow | | `mysql -e "UPDATE t SET d = 2 WHERE id = 1 AND c = 'a; b'"` | `database.mysql` | allow | | `mysql -e "UPDATE t SET c = 'a, b'"` | `database.mysql` | deny |  The denials name `database.sqlite:update-without-where` and `database.mysql:update-without-where`. The fourth and last rows really have no WHERE clause and are included for comparison. In the third and seventh rows, a quoted semicolon after `WHERE` gives allow. The first two rows for each pack differ only in the punctuation inside the string.  ### Output of `dcg explain`  ```shell DENY database.sqlite:update-without-where (6.3ms) sqlite3 x.db "UPDATE t SET c = 'a; b' WHERE
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for the precise rows. Fixed in f6d1d06d (on main, not yet in a release).  The `update-without-where` pattern is shared by the SQLite, MySQL and PostgreSQL packs. It reads from `SET` to the first `;` or the end of the text, and denies if no `WHERE` comes first. The `;` inside `'a; b'` ended that read early.  A quoted value right after `=`, `,` or `(` is now read as one unit. That covers single and double quotes, and doubled quotes inside them. Your rows now give:  | Input | sqlite / mysql / postgresql | |---|---| | `UPDATE t SET c = 'a; b' WHERE id = 1;` | allow | | `UPDATE t SET c = 'a, b' WHERE id = 1;` | allow | | `UPDATE t SET d = 2 WHERE id = 1 AND c = 'a; b'` | allow | | `UPDATE t SET c = 'a, b'` (no WHERE) | deny | | `UPDATE t SET c = 'a; b'` (no WHERE) | deny |  These still deny: - A `;` outside the value still ends the statement. - A `WHERE` inside a quoted value does not count as a WHERE clause, so `UPDATE t SET note = 'see WHERE docs'` now denies. It was allowed before
+  > A follow-up: b82830a0 narrows this fix. A review showed that the first version could also pair quotes that belong to the shell, or that MySQL escapes with a backslash, across a `;` that really ends the statement.  dcg now reads past a quoted value only while everything after `SET` parses cleanly. At the first other quote, backslash, `$` or backquote, every `;` ends the statement again, as it did before. All the rows in your table keep the results I listed above. A value such as `'a "b"; c'` still ends early, as it did in 0.18.1. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2536,869 +2539,527 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08e61c6c` (2026-12-17)
-**Commit Message**: fix(hook): stop waiting for an end-of-file that never comes (#727) [skip ci]
+### Incident Patch 1: `b9264621` (2026-12-19)
+**Commit Message**: fix(normalize): a quoted path with a space in a directory stays one word [skip ci]
 
-On Windows, Codex runs its PreToolUse hook as `pwsh` -> `dcg.exe`. When
-that shell ends while another process still holds the write end of dcg's
-stdin, end-of-file never arrives, and the hook's `read_to_end` waited for
-it forever: the reporter counted 62 idle `dcg.exe` processes. Writing `{`
-and holding the pipe open reproduces it on any platform.
+Command-word normalization drops the quotes of a quoted command word.
+For `"/opt/my tools/rm" -r /etc` that turned one shell word into two,
+`/opt/my` and `tools/rm`, so the rm rules saw a command named `/opt/my`
+and reached no verdict. In the POSIX view `"/opt/my tools/rm" -rf /`
+was allowed, and `"/opt/my tools/unlink" /etc/passwd` was allowed in
+the default view.
 
-The read now runs on a helper thread and stops when the input stalls:
-- Once a request has started to arrive: after 10 s with no new bytes
-  (HOOK_INPUT_IDLE_WAIT). What arrived is judged as it stands. A whole
-  envelope is evaluated as usual, so a complete request on a pipe that
-  never closes still gets its verdict. A cut-off one cannot be parsed and
-  takes the existing malformed-input path (best-effort scan, then
-  fail-open or DCG_FAIL_CLOSED).
-- With nothing read: after 600 s (HOOK_INPUT_FIRST_BYTE_WAIT). That ends
-  as a TimedOut read error, which takes the existing read-error path.
-End-of-file still ends the read at once, so nothing changes for a host
-that closes the pipe. The size check and the #290 drain into the
-best-effort scan buffer are now one bo
+A dequoted command word that is a path with whitespace in a directory
+and a non-empty last component without whitespace now has its spaces
+and tabs escaped, so it stays one word whose program is the last
+component. Every other dequoted word with whitespace keeps the old
+reading: `"rm -rf /"` (no directory before the space) is still read as
+`rm -rf /` and denied, as are `"/usr/bin/rm -rf /"` and any word with a
+newline. PowerShell and Cmd views are unchanged.
 
-**File**: `src/hook.rs` (modified, +290/-18)
+One relaxation for the second read: a quoted whole command line that
+starts with a directory and ends in a non-empty component, such as
+`"/usr/bin/rm -rf /x"`, is now one program path (which does not exist)
+instead of `rm -rf /x`.
+
+Tests: tests/repro_path_qualified_rm.rs gets the wh
+
+**File**: `src/normalize.rs` (modified, +36/-1)
 ```diff
-@@ -1028,36 +1028,198 @@ pub enum HookReadError {
- /// denies unconditionally under `fail_closed`.
- pub const MAX_OVERSIZED_SCAN_BYTES: usize = 4 * 1024 * 1024;
+@@ -4573,6 +4573,37 @@ impl NormalizeWrapper {
+     }
+ }
  
-+/// How long the hook waits for more of a request that has started to arrive
-+/// and then stopped (issue #727).
-+///
-+/// A host writes the whole request when it starts the hook and closes the
-+/// pipe, so the read normally ends at end-of-file at once. On Windows a hook
-+/// can outlive the shell that launched it (Codex runs `pwsh` → `dcg.exe`),
-+/// and when another process still holds the write end of dcg's stdin, that
-+/// end-of-file never comes: the read used to wait forever, leaving idle
-+/// `dcg.exe` processes behind. After this long with no new bytes the request
-+/// is judged as received. A whole envelope is evaluated as usual; a cut-off
-+/// one cannot be parsed and takes the malformed-input path (best-effort scan,
-+/// then the usual fail-open or `DCG_FAIL_CLOSED` decision).
-+pub const HOOK_INPUT_IDLE_WAIT: Duration = Duration::from_secs(10);
-+
-+/// How long the hook waits for the first byte of a request (issue #727).
-+///
-+/// Ten minutes. A host writes its request as soon as it starts the hook, so
-+/// this only ends a hook that will never get one: an orphan, or a hook started
-+/// with a console instead of a pipe on stdin (#646). With nothing read there
-+/// is no command to judge: the read fails as [`HookReadError::Io`]
-+/// (`TimedOut`) and takes that path.
-+pub const HOOK_INPUT_FIRST_BYTE_WAIT: Duration = Duration::from_secs(600);
-+
-+/// How a bounded hook-input read stopped.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum HookInputEnd {
-+    /// End-of-file: the host closed the pipe, the normal case.
-+    Eof,
-+    /// The byte cap was reached; the rest of the input is not read.
-+    Cap,
-+    /// No new bytes arrived within the wait that applied (see
-+    /// [`HOOK_INPUT_FIRST_BYTE_WAIT`] and [`HOOK_INPUT_IDLE_WAIT`]).
-+    Stalled,
++/// A dequoted command word that is a path with whitespace in a directory
++/// (`"/opt/my tools/rm"`) names one program: `rm` in `/opt/my tools`. Dropping
++/// the quotes made it two words, `/opt/my` and `tools/rm`, so the rm rules saw
++/// a command named `/opt/my`. Escape its spaces and tabs so the word
++/// stays whole. Every other dequoted word with whitespace keeps the old
++/// reading: `"rm -rf /"` (no directory before the space) is still read as
++/// `rm -rf /`, and so is a word whose last path component is empty or holds
++/// the whitespace itself (`"/usr/bin/rm -rf /"`).
++fn keep_quoted_path_word_whole(word: String) -> String {
++    let (Some(space), Some(last_slash)) = (word.find([' ', '\t']), word.rfind('/')) else {
++        return word;
++    };
++    let basename = &word[last_slash + 1..];
++    if word.contains(['\n', '\r'])
++        || space > last_slash
++        || !word[..space].contains('/')
++        || basename.is_empty()
++        || basename.contains([' ', '\t'])
++    {
++        return word;
++    }
++    let mut escaped = String::with_capacity(word.len() + 4);
++    for character in word.chars() {
++        if matches!(character, ' ' | '\t') {
++            escaped.push('\\');
++        }
++        escaped.push(character);
++    }
++    escaped
 +}
 +
-+/// Read at most `cap` bytes from `source`, giving up when it stalls.
-+///
-+/// The blocking reads run on a helper thread, so a source that never reaches
-+/// end-of-file cannot hold the caller forever: it waits `first_byte_wait` for
-+/// the first byte and then `idle_wait` for each later one. A helper left
-+/// blocked after a stall ends with the process. If the thread cannot be
-+/// started, this reads in the calling thread without the waits (the behaviour
-+/// before #727) rather than failing the request.
-+///
-+/// Returns the bytes read and how the read ended; an error from `source`
-+/// comes back with the bytes read before it.
-+pub fn read_bounded_with_stall_limits<R>(
-+    source: R,
-+    cap: usize,
-+    first_byte_wait: Duration,
-+    idle_wait: Duration,
-+) -> (Vec<u8>, io::Result<HookInputEnd>)
-+where
-+    R: Read + Send + 'static,
-+{
-+    use std::sync::mpsc;
-+
-+    const CHUNK: usize = 64 * 1024;
-+    let source = std::sync::Arc::new(std::sync::Mutex::new(Some(source)));
-+    // A small bound keeps the helper from buffering past the cap when the
-+    // caller has stopped receiving.
-+    let (tx, rx) = mpsc::sync_channel::<io::Result<Vec<u8>>>(4);
-+    let thread_source = std::sync::Arc::clone(&source);
-+    let spawned = std::thread::Builder::new()
-+        .name("dcg-hook-input".to_string())
-+        .spawn(move || {
-+            let Some(mut source) = thread_source.lock().ok().and_then(|mut slot| slot.take())
-+            else {
-+                return;
-+            };
-+            let mut chunk = vec![0_u8; CHUNK];
-+            loop {
-+                match source.read(&mut chunk) {
-+                    Ok(0) => {
-+                        let _ = tx.send(Ok(Vec::new()));
-+                        return;
-+                    }
-+                    Ok(n) => {
-+                        if tx.send(Ok(chunk[..n].to_vec())).is_err() {
-+                            return;
-+                        }
-+                    }
-+                    Err(err) if err.kind() == io::ErrorKind::Interrupted => {}
-+                    Err(err) => {
-+                        let _ = tx.send(Err(err));
-+                        return;
-+                    }
-+                }
-+            }
-+        });
-+
-+    let mut buf: Vec<u8> = Vec::with_capacity(256);
-+    if spawned.is_err() {
-+        let Some(source) = source.lock().ok().and_then(|mut slot| slot.take()) else {
-+            return (buf, Err(io::Error::other("hook input source unavailable")));
-+        };
-+        let mut limited = source.take(cap as u64);
-+        let result = limited.read_to_end(&mut buf).map(|_| {
-+            if buf.len() >= cap {
-+                HookInputEnd::Cap
+ #[must_use]
+ #[allow(clippy::too_many_lines)]
+ #[allow(clippy::while_let_on_iterator)]
+@@ -4678,7 +4709,11 @@ fn normalize_command_word_token_in_dialect(token: &str, dialect: ShellDialect) -
+             }
+         }
+         if local_changed {
+-            out = result;
++            out = if windows_shell {
++                result
 +            } else {
-+                HookInputEnd::Eof
-+            }
-+        });
-+        return (buf, result);
-+    }
-+
-+    loop {
-+        let wait = if buf.is_empty() {
-+            first_byte_wait
-+        } else {
-+            idle_wait
-+        };
-+        match rx.recv_timeout(wait) {
-+            Ok(Ok(chunk)) if chunk.is_empty() => return
++                keep_quoted_path_word_whole(result)
++            };
+             changed = true;
+         }
+     }
 ```
 
-**File**: `tests/repro_727_hook_input_stall.rs` (added, +110/-0)
+**File**: `tests/repro_path_qualified_rm.rs` (modified, +26/-5)
 ```diff
-@@ -0,0 +1,110 @@
-+//! GH #727: a hook whose stdin never reaches end-of-file must still finish.
-+//!
-+//! On Windows, Codex runs `pwsh` → `dcg.exe`. When that shell ends while
-+//! another process still holds the write end of dcg's stdin, end-of-file never
-+//! comes, and dcg used to wait for it forever (the reporter counted 62 idle
-+//! `dcg.exe` processes). These tests hold the pipe open the same way and check
-+//! that dcg finishes after its idle wait: a whole request is still judged, and
-+//! a cut-off one ends through the malformed-input path.
-+
-+use destructive_command_guard::hook::HOOK_INPUT_IDLE_WAIT;
-+use std::io::{Read, Write};
-+use std::path::Path;
-+use std::process::{Child, Command, ExitStatus, Stdio};
-+use std::thread::JoinHandle;
-+use std::time::{Duration, Instant};
-+
-+/// Generous: the idle wait is 10 s and loaded test hosts add to it.
-+const FINISH_WITHIN: Duration = Duration::from_secs(90);
-+
-+/// A hook process with self-heal off and a scratch profile, as in
-+/// `agent_exit_codes.rs`, so the run cannot touch the caller's agent settings.
-+fn spawn_hook(home: &Path) -> Child {
-+    Command::new(env!("CARGO_BIN_EXE_dcg"))
-+        .env("DCG_SELF_HEAL_HOOK", "0")
-+        .env("HOME", home)
-+        .env("USERPROFILE", home)
-+        .env("XDG_CONFIG_HOME", home.join(".config"))
-+        .env("DCG_HOOK_TIMEOUT_MS", "5000")
-+        .stdin(Stdio::piped())
-+        .stdout(Stdio::piped())
-+        .stderr(Stdio::piped())
-+        .spawn()
-+        .expect("spawn dcg")
+@@ -29,19 +29,40 @@ fn verdict(cmd: &str) -> (bool, Option<String>) {
+ 
+ /// Ways to name rm by a path; `rm` is replaced by each.
+ ///
+-/// Not covered yet: a quoted path containing whitespace, such as
+-/// `"/opt/my tools/rm" -r /etc`. Command-word normalization drops the quotes
+-/// and splits that one shell word into two (`/opt/my` and `tools/rm`), so the
+-/// rm classifier sees a command named `/opt/my`. That needs a fix in
+-/// normalization itself, which every pack reads.
++/// A quoted path with whitespace in a directory (`"/opt/my tools/rm"`) is one
++/// shell word. Command-word normalization used to drop the quotes and split it
++/// into two, so the rm classifier saw a command named `/opt/my`.
+ const SPELLINGS: &[&str] = &[
+     "/opt/x/rm",
+     "\"/opt/x/rm\"",
+     "'/opt/x/rm'",
+     "./rm",
+     "\"./rm\"",
++    "\"/opt/my tools/rm\"",
++    "'/opt/my tools/rm'",
+ ];
+ 
++/// Quoted text with whitespace that is not a path to a program keeps the old
++/// reading: the words inside it are read as a command line.
++#[test]
++fn quoted_command_text_without_a_directory_keeps_its_reading() {
++    for cmd in [
++        "\"rm -rf /\"",
++        "\"rm -rf ~\" && true",
++        "\"/usr/bin/rm -rf /\"",
++    ] {
++        assert!(verdict(cmd).0, "{cmd}: {:?}", verdict(cmd).1);
++    }
 +}
 +
-+fn drain(mut pipe: impl Read + Send + 'static) -> JoinHandle<String> {
-+    std::thread::spawn(move || {
-+        let mut text = String::new();
-+        let _ = pipe.read_to_string(&mut text);
-+        text
++/// The same holds for unlink, which had the same split in the default view.
++#[test]
++fn a_quoted_path_with_a_space_to_unlink_is_unlink() {
++    let (denied, rule) = verdict("\"/opt/my tools/unlink\" /etc/passwd");
++    assert!(denied, "{rule:?}");
++    assert_eq!(verdict("unlink /etc/passwd").0, denied);
++}
++
+ /// rm invocations, each written with a bare `rm` command word.
+ const DENIED: &[&str] = &[
+     "rm -rf /",
+```
+
+---
+
+### Incident Patch 2: `73fb812f` (2026-12-19)
+**Commit Message**: fix(confidence): a match in a function body is in doubt again [skip ci]
+
+With confidence scoring on, a destructive command inside a function body
+that is never called (`f() { git branch -D main; }`) is in doubt and
+downgrades to a warning (#498). Two of my #699 changes broke that, and
+the #498 suite failed. It was not part of the runs that tested them:
+- d951f8d1 made the body's first word a command, which is correct and
+  closed a bypass where a quoted command word after `{` or `f()` was
+  read as data. The doubt had come from reading that word as an
+  argument.
+- 559070b2 let the Git branch decision read the command a structural
+  head (`f() {`, `(`, `then`) leads to. That decision is parser-only and
+  carries no span, and a match with no span skips confidence scoring
+  altogether.
+
+The doubt is now stated, not inherited:
+- A match inside the body of a function definition (`f() { … }`,
+  `f() ( … )`, `function f { … }`), found by the shell parser, gets its
+  own signal (0.5). A command that fails to parse gives no such
+  evidence.
+- In POSIX source with an exact source map, a branch decision made on a
+  command cut out of a larger line (a segment, or the command behind a
+  struct
+
+**File**: `src/confidence.rs` (modified, +63/-0)
+```diff
+@@ -60,6 +60,9 @@ pub enum ConfidenceSignal {
+     CommandPosition,
+     /// Match is clearly in argument position (lower confidence).
+     ArgumentPosition,
++    /// Match is inside a shell function's body, which runs only if the
++    /// function is called (lower confidence).
++    FunctionBody,
+ }
+ 
+ impl ConfidenceSignal {
+@@ -79,6 +82,7 @@ impl ConfidenceSignal {
+             Self::ArgumentSpan => 0.3,
+             Self::SanitizedRegion => 0.2,
+             Self::ArgumentPosition => 0.6,
++            Self::FunctionBody => 0.5,
+             // Moderate confidence (ambiguous)
+             Self::HeredocBodySpan => 0.7, // Needs deeper analysis
+             Self::UnknownSpan => 0.8,     // Conservative
+@@ -100,6 +104,7 @@ impl ConfidenceSignal {
+             Self::ExecutionOperatorsNearby => "execution operators (|, ;, &&) found nearby",
+             Self::CommandPosition => "match is at command position",
+             Self::ArgumentPosition => "match is in argument position",
++            Self::FunctionBody => "match is in a function body, which runs only if called",
+         }
+     }
+ }
+@@ -232,9 +237,41 @@ pub fn compute_match_confidence(ctx: &ConfidenceContext<'_>) -> ConfidenceScore
+         score.add_signal(ConfidenceSignal::ArgumentPosition);
+     }
+ 
++    // Signal 5: a function body runs only if the function is called. The
++    // span classifier now reads the body's first word as the command it is,
++    // so this doubt has to be stated, not inherited from a misreading (#498).
++    if match_is_in_function_body(ctx.command, ctx.match_start, ctx.match_end) {
++        score.add_signal(ConfidenceSignal::FunctionBody);
++    }
++
+     score
+ }
+ 
++/// Whether the match lies inside the body of a shell function definition
++/// (`f() { … }`, `f() ( … )`, `function f { … }`). An unparsable command
++/// gives no such evidence.
++fn match_is_in_function_body(command: &str, match_start: usize, match_end: usize) -> bool {
++    if (!command.contains("()") && !command.contains("function"))
++        || command.len() > crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES
++    {
++        return false;
++    }
++    let Ok(ast) = crate::heredoc::try_parse_shell_ast(command) else {
++        return false;
++    };
++    let root = ast.root();
++    if root.get_inner_node().has_error() {
++        return false;
++    }
++    root.dfs().any(|node| {
++        node.kind().as_ref() == "function_definition"
++            && node.field("body").is_some_and(|body| {
++                let range = body.range();
++                range.start < match_start && match_end < range.end
++            })
 +    })
 +}
 +
-+/// Write `payload`, keep stdin open, and wait for dcg to finish on its own.
-+/// Returns the exit status, stdout, stderr and the time from the write to exit.
-+fn run_with_stdin_held_open(payload: &str) -> (ExitStatus, String, String, Duration) {
-+    let home = tempfile::tempdir().expect("tempdir");
-+    let mut child = spawn_hook(home.path());
-+    let stdout = drain(child.stdout.take().expect("stdout"));
-+    let stderr = drain(child.stderr.take().expect("stderr"));
-+    let mut stdin = child.stdin.take().expect("stdin");
-+    stdin.write_all(payload.as_bytes()).expect("write payload");
-+    stdin.flush().expect("flush payload");
-+    let written = Instant::now();
+ /// Classify the span type at a given byte range.
+ fn classify_match_span(
+     spans: &CommandSpans,
+@@ -433,6 +470,32 @@ mod tests {
+         .value
+     }
+ 
++    /// #498: a function body runs only if the function is called, so a match
++    /// there is in doubt; the same command outside the body is not. The span
++    /// classifier now reads the body's first word as a command, so the doubt
++    /// comes from its own signal.
++    #[test]
++    fn a_match_in_a_function_body_is_in_doubt_and_the_same_command_outside_is_not() {
++        for (command, needle) in [
++            ("f() { rm -rf ./build; }", "-rf"),
++            ("f() ( rm -rf ./build )", "-rf"),
++            ("function f { rm -rf ./build; }", "-rf"),
++            ("f() { git branch -D main; }", "git branch -D main"),
++        ] {
++            let score = score_at(command, needle);
++            assert!(score < 0.7, "{command:?}: {score}");
++        }
++        for (command, needle) in [
++            ("rm -rf ./build", "-rf"),
++            ("f() { :; }; rm -rf ./build", "-rf"),
++            ("echo 'f() {'; rm -rf ./build", "-rf"),
++            ("git branch -D main", "git branch -D main"),
++        ] {
++            let score = score_at(command, needle);
++            assert!(score >= 0.7, "{command:?}: {score}");
++        }
++    }
 +
-+    let mut status = None;
-+    while written.elapsed() < FINISH_WITHIN {
-+        if let Some(done) = child.try_wait().expect("poll dcg") {
-+            status = Some(done);
+     /// Production spans start at the flags, not the command word: the `rm`
+     /// rules report `-rf` for `rm -rf ./build`. Scored at the span start
+     /// alone that was 0.6, so a documented 0.7 threshold downgraded an
+```
+
+**File**: `src/evaluator.rs` (modified, +68/-19)
+```diff
+@@ -41845,6 +41845,35 @@ fn command_match_is_literal_safe_inline_script(
+     })
+ }
+ 
++/// The bytes of the command a parser-only match was decided on, as a span of
++/// the original command, when that command was cut out of a larger line: a
++/// segment, or the command a POSIX structural head leads to (`f() { … }`,
++/// `( … )`, `then …`), whether the head is still on `slice` or was peeled
++/// before. Requires a byte-for-byte map onto the original. A command that is
++/// the whole line keeps no span, as before.
++fn semantic_command_span(
++    slice: &str,
++    dialect: ShellDialect,
++    normalized_offset: Option<usize>,
++    slice_offset: usize,
++    original_len: usize,
++) -> Option<MatchSpan> {
++    if normalized_offset != Some(0) {
++        return None;
++    }
++    let (body, offset) =
++        crate::packs::core::git::command_after_posix_control_prefixes(slice, dialect);
++    let leading = offset + (body.len() - body.trim_start().len());
++    let body = body.trim();
++    let start = slice_offset + leading;
++    let end = start + body.len();
++    (!body.is_empty()
++        && leading + body.len() <= slice.len()
++        && end <= original_len
++        && (start > 0 || end < original_len))
++        .then_some(MatchSpan { start, end })
++}
++
+ fn find_actionable_command_pattern_span(
+     pack_id: &str,
+     pattern_name: Option<&str>,
+@@ -43185,26 +43214,46 @@ fn evaluate_pack_destructive_patterns(
+         // deliberately carry no source span. A broad regex span can point at
+         // option data such as an earlier `--format -d`, which is worse than no
+         // span and would mislead explain/audit output.
+-        let matched_span =
+-            if semantic_branch_match || semantic_unlink_match || transformed_without_source_map {
+-                None
+-            } else {
+-                find_actionable_command_pattern_span(
+-                    pack_id,
+-                    pattern.name,
+-                    &pattern.regex,
+-                    pattern_command,
+-                    normalized_offset
+-                        .map(|offset| (original_command, offset.saturating_add(slice_offset))),
+-                    shell_dialect,
+-                    deadline,
+-                    |_| true,
+-                )
+-                .map(|span| MatchSpan {
+-                    start: span.start + slice_offset,
+-                    end: span.end + slice_offset,
++        //
++        // One exception: a branch decision made on a command cut out of a
++        // larger line (a segment, or the command a structural head such as
++        // `f() {` leads to) reports that command's own bytes. They are an
++        // exact source map, not a broad regex span, and confidence scoring
++        // needs a location to see that a function body runs only if called
++        // (#498).
++        let matched_span = if semantic_branch_match {
++            // POSIX source only: a decoded view (PowerShell or Cmd escapes,
++            // a resolved `g${PART}t`) has no raw byte span to report.
++            (shell_dialect == ShellDialect::Posix && !transformed_without_source_map)
++                .then(|| {
++                    semantic_command_span(
++                        git_semantic_command,
++                        shell_dialect,
++                        normalized_offset,
++                        slice_offset,
++                        original_len,
++                    )
+                 })
+-            };
++                .flatten()
++        } else if semantic_unlink_match || transformed_without_source_map {
++            None
++        } else {
++            find_actionable_command_pattern_span(
++                pack_id,
++                pattern.name,
++                &pattern.regex,
++                pattern_command,
++                normalized_offset
++                    .map(|offset| (original_command, offset.saturating_add(slice_offset))),
++                shell_dialect,
++                deadline,
++                |_| true,
++            )
++            .map(|span| MatchSpan {
++                start: span.start + slice_offset,
++                end: span.end + slice_offset,
++            })
++        };
+ 
+         if deadline_exceeded(deadline) {
+             return Some(EvaluationResult::indeterminate_due_to_budget());
+```
+
+---
+
+### Incident Patch 3: `2fbc9dce` (2026-12-19)
+**Commit Message**: fix(evaluator): ssh connection options keep a literal temp cleanup allowed [skip ci]
+
+Fixes #735. `ssh h 'rm -rf /tmp/x'; echo $x` was allowed, but
+`ssh -p 22 h 'rm -rf /tmp/x'; echo $x` was denied by rm-rf-root-home,
+and so were `-o BatchMode=yes`, `-l` and `-t`.
+
+An unquoted local expansion later in the line means the outer view is
+pattern-checked too, and there rm-rf-root-home matches `rm -rf /` at the
+start of `/tmp/x` inside the quoted payload. That hit is stood down for
+a verified literal temp cleanup (#576), and the proof behind it accepts
+exactly `ssh destination '<script>'`. Without the later expansion only
+the payload is evaluated, so the plain option forms were allowed.
+
+That proof also decides redirects and `mktemp` bindings, where every ssh
+option must keep failing it (#554), so it is unchanged. Only the temp
+cleanup stand-down now looks past options: it replaces listed ones with
+spaces, which keeps every offset, and asks the same strict proof.
+
+Listed are options that say how to connect or log in: flag clusters such
+as `-t`, `-T` and `-q`, `-p` with digits, `-l`, `-i`, `--` last, and `-o`
+with a short list of keys such as BatchMode, ConnectTimeout and
+StrictHostKeyChe
+
+**File**: `src/evaluator.rs` (modified, +207/-1)
+```diff
+@@ -41746,6 +41746,112 @@ fn is_core_filesystem_recursive_rm_rule(pack_id: &str, name: Option<&str>) -> bo
+         )
+ }
+ 
++/// `source` with the connection options of a leading `ssh` replaced by spaces,
++/// so every other byte keeps its offset and [`literal_bash_source_range`] can
++/// judge `ssh [options] destination '<script>'` by its unchanged strict rules
++/// (#735). `None` when there are no options or any of them is not listed here.
++///
++/// Only options that say how to connect or log in are listed. Left out are the
++/// ones that can choose what runs or what interprets it: `-o` keys such as
++/// `RemoteCommand`, `ProxyCommand`, `LocalCommand`, `SetEnv` and `SendEnv`,
++/// another config file (`-F`), subsystems (`-s`), and `-N`, `-G`, `-W`, `-O`.
++/// Every value is one literal word the local shell passes through unchanged.
++///
++/// This is for the single literal temp cleanup alone. The redirect and
++/// `mktemp` proofs must keep refusing every option (#554).
++fn blank_ssh_connection_options(source: &str) -> Option<String> {
++    const FLAGS: &str = "46AaCKknqTtvXxY";
++    const OPTION_KEYS: &[&str] = &[
++        "addressfamily",
++        "batchmode",
++        "compression",
++        "connectionattempts",
++        "connecttimeout",
++        "identitiesonly",
++        "identityfile",
++        "loglevel",
++        "passwordauthentication",
++        "port",
++        "requesttty",
++        "serveralivecountmax",
++        "serveraliveinterval",
++        "stricthostkeychecking",
++        "user",
++        "userknownhostsfile",
++    ];
++    let literal = |value: &str| {
++        !value.is_empty()
++            && value.bytes().all(|byte| {
++                byte.is_ascii_alphanumeric()
++                    || matches!(byte, b'@' | b'.' | b'_' | b'-' | b'/' | b':' | b'+')
++            })
++    };
++    let value_is_listed = |flag: char, value: &str| match flag {
++        'p' => !value.is_empty() && value.bytes().all(|byte| byte.is_ascii_digit()),
++        'l' => literal(value),
++        // The shell expands a leading `~/` to one word, the home directory.
++        'i' => literal(value.strip_prefix("~/").unwrap_or(value)),
++        'o' => value.split_once('=').is_some_and(|(key, value)| {
++            OPTION_KEYS
++                .iter()
++                .any(|listed| key.eq_ignore_ascii_case(listed))
++                && literal(value.strip_prefix("~/").unwrap_or(value))
++        }),
++        _ => false,
++    };
++    // The next space-separated word at or after `from`, with its offset.
++    let word_at = |from: usize| -> Option<(usize, &str)> {
++        let rest = source.get(from..)?;
++        let start = from + (rest.len() - rest.trim_start_matches([' ', '\t']).len());
++        let rest = source.get(start..)?;
++        let end = rest.find([' ', '\t', '\n', '\r']).unwrap_or(rest.len());
++        (end > 0).then(|| (start, &rest[..end]))
++    };
++
++    let (program_at, program) = word_at(0)?;
++    if !matches!(program, "ssh" | "/bin/ssh" | "/usr/bin/ssh") {
++        return None;
++    }
++    let options_at = program_at + program.len();
++    let mut next = options_at;
++    loop {
++        let (at, word) = word_at(next)?;
++        let Some(letters) = word.strip_prefix('-') else {
++            // The destination: the strict proof judges it and what follows.
++            break;
++        };
++        next = at + word.len();
++        if letters == "-" {
 +            break;
 +        }
-+        std::thread::sleep(Duration::from_millis(50));
-+    }
-+    let elapsed = written.elapsed();
-+    let Some(status) = status else {
-+        // Our own child: stop it so the test run does not leak it either.
-+        let _ = child.kill();
-+        let _ = child.wait();
-+        drop(stdin);
-+        panic!("dcg was still waiting on an open stdin after {elapsed:?}");
-+    };
-+    drop(stdin);
-+    (
-+        status,
-+        stdout.join().expect("stdout reader"),
-+        stderr.join().expect("stderr reader"),
-+        elapsed,
-+    )
-+}
-+
-+#[test]
-+fn gh727_a_whole_request_on_a_pipe_that_never_closes_is_still_denied() {
-+    let payload = r#"{"tool_name":"Bash","tool_input":{"command":"git reset --hard"}}"#;
-+    let (status, stdout, stderr, elapsed) = run_with_stdin_held_open(payload);
-+
-+    assert_eq!(status.code(), Some(0), "stderr: {stderr}");
-+    let json: serde_json::Value = serde_json::from_str(stdout.trim())
-+        .unwrap_or_else(|err| panic!("deny JSON expected ({err}); stdout: {stdout:?}"));
-+    assert_eq!(
-+        json["hookSpecificOutput"]["permissionDecision"], "deny",
-+        "stdout: {stdout}"
-+    );
-+    assert!(
-+        elapsed + Duration::from_secs(1) >= HOOK_INPUT_IDLE_WAIT,
-+        "dcg answered before its idle wait ({elapsed:?}); was end-of-file seen?"
-+    );
-+}
-+
-+#[test]
-+fn gh727_a_cut_off_request_on_a_pipe_that_never_closes_ends() {
-+    // The reporter's reproduction: `{` written, the pipe kept open.
-+    let (status, stdout, stderr, _elapsed) = run_with_stdin_held_open("{");
-+
-+    assert_eq!(status.code(), Some(0), "stderr: {stderr}");
-+    assert!(stdout.trim().is_empty(), "stdout: {stdout}");
-+    assert!(
-+        stderr.contains("could not parse hook input"),
-+        "a cut-off request takes the malformed-input path; stderr: {stderr}"
-+    );
-+}
-```
-
----
-
-### Incident Patch 2: `30434e99` (2026-12-17)
-**Commit Message**: fix(allow-once): work in sandboxes that bind ~/.config/dcg read-only (#700) [skip ci]
-
-A sandbox that binds ~/.config/dcg read-only broke allow-once: the hook
-could not record a code when it blocked a command, and `dcg allow-once
-list` failed with EROFS. Pointing the stores at a writable place instead
-let the sandboxed agent write its own grants.
-
-- The pending-code store now defaults to dcg's state directory, beside
-  history.db ($XDG_STATE_HOME/dcg, ~/.local/state/dcg, %LOCALAPPDATA%\dcg).
-  The hook writes it on every block, so it is state, not configuration.
-  The state-directory resolver and the owner-only directory creation move
-  from history into config so both use one implementation.
-- The grants file can be read-only to the hook. When the open for writing
-  fails with EROFS or EACCES, the hook reads allow_once.jsonl under a
-  shared lock and never writes it. It records each single-use grant it
-  redeems in allow_once_consumed.jsonl (sha-256 of the grant's canonical
-  record, plus its expiry). It re-checks the ledger under an exclusive lock
-  before honoring the grant, so two hooks cannot both redeem it. If the
-  ledger cannot be read or written, the single-use grant is no
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -1927,7 +1927,7 @@ dcg allow-once 123456 --reusable
- 1. When dcg blocks a command, it generates a short code (currently 6 numeric digits; collisions are handled via `--pick` / `--hash`)
- 2. The code is tied to the exact command that was blocked
- 3. The user reviews the pending request and confirms `dcg allow-once <code>` in their terminal. Supplying `--yes` cannot authorize a grant.
--4. DCG writes the approved exception to `~/.config/dcg/allow_once.jsonl` by default
-+4. DCG writes the approved exception to `~/.config/dcg/allow_once.jsonl` by default. The hook only reads that file when it may not write it (a sandbox can bind `~/.config/dcg` read-only); pending codes and redeemed single-use grants are kept in the state directory beside `history.db` (see [docs/allow-once-usage.md](docs/allow-once-usage.md#storage-locations))
- 5. Exceptions are consumed by their first use, or expire after 24 hours (with `--reusable`, they last until expiry)
- 6. While active, the exception allows the same command in the same directory scope
- 
-```
-
-**File**: `docs/allow-once-usage.md` (modified, +26/-4)
-```diff
-@@ -299,14 +299,36 @@ Log files are stored in `~/.config/dcg/dcg.log` by default (configurable).
- 
- ## Storage Locations
- 
--| File | Purpose |
--|------|---------|
--| `~/.config/dcg/pending_exceptions.jsonl` | Pending codes from blocked commands |
--| `~/.config/dcg/allow_once.jsonl` | Active allow-once entries |
-+| File | Purpose | Written by |
-+|------|---------|------------|
-+| `~/.local/state/dcg/pending_exceptions.jsonl` | Pending codes from blocked commands | the hook |
-+| `~/.config/dcg/allow_once.jsonl` | Active allow-once entries | `dcg allow-once` (and the hook, when it may) |
-+| `~/.local/state/dcg/allow_once_consumed.jsonl` | Single-use grants redeemed by a hook that could not write `allow_once.jsonl` | the hook |
-+
-+`~/.local/state/dcg/` is `$XDG_STATE_HOME/dcg/` when that is set, and
-+`%LOCALAPPDATA%\dcg\` on Windows: the directory that holds `history.db`.
-+Earlier releases kept pending codes in `~/.config/dcg/`; a code issued before
-+upgrading is not found afterwards, so re-run the blocked command for a fresh
-+one.
- 
- These can be overridden with environment variables:
- - `DCG_PENDING_EXCEPTIONS_PATH`
- - `DCG_ALLOW_ONCE_PATH`
-+- `DCG_ALLOW_ONCE_CONSUMED_PATH` (defaults beside `DCG_ALLOW_ONCE_PATH` when
-+  that is set, else to the state directory)
-+
-+### Sandboxes that bind the config directory read-only
-+
-+The hook writes only to the state directory. A sandbox can bind
-+`~/.config/dcg` read-only and the state directory writable: the hook still
-+records codes when it blocks a command, and still honors grants. It reads
-+`allow_once.jsonl` without writing it, and records each single-use grant it
-+redeems in `allow_once_consumed.jsonl`; every reader skips a grant recorded
-+there, and the next `dcg allow-once` run outside the sandbox drops it from
-+`allow_once.jsonl`. If the hook cannot write that record, it does not honor the
-+single-use grant. Inside such a sandbox the agent can neither create a grant nor
-+edit one. It can edit the consumption record, so within a single-use grant's
-+lifetime (at most 24 hours) it could make a redeemed grant usable again.
- 
- With `careful_company_running_windows.guardrails` enabled, the
- `dcg-policy-self-weakening` rule also checks shell writes to the authorization
-```
-
-**File**: `docs/design-allow-once-short-code.md` (modified, +4/-2)
-```diff
-@@ -91,11 +91,13 @@ Collision policy:
- 
- Default path (user scope):
- ```
--~/.config/dcg/pending_exceptions.jsonl
-+~/.local/state/dcg/pending_exceptions.jsonl
- ```
- 
- Notes:
--- Use `dirs::config_dir()` and `dcg` subdir, consistent with allowlist.
-+- The hook writes this file, so it lives in the state directory with
-+  `history.db` (`$XDG_STATE_HOME/dcg/`, `%LOCALAPPDATA%\dcg\` on Windows),
-+  not in the config directory a sandbox may bind read-only (#700).
- - Add optional env override for tests:
-   - `DCG_PENDING_EXCEPTIONS_PATH`
- 
-```
-
-**File**: `src/cli.rs` (modified, +5/-5)
-```diff
-@@ -23212,8 +23212,8 @@ fn handle_allow_once_command(
-     }
- 
-     confirm_grant(&mut review, entry.force_allow_config)?;
--    let allow_once_path = AllowOnceStore::default_path(Some(selected_cwd));
--    let allow_once_store = AllowOnceStore::new(allow_once_path.clone());
-+    let allow_once_store = AllowOnceStore::with_default_paths(Some(selected_cwd));
-+    let allow_once_path = allow_once_store.path().to_path_buf();
-     // Spend the reviewed request before publishing. If publication fails,
-     // the operator can review a fresh code without risking a second grant.
-     pending_store.claim_reviewed(selected)?;
-@@ -23248,7 +23248,7 @@ fn handle_allow_once_list(
-     let cwd = std::env::current_dir().unwrap_or_default();
- 
-     let pending_store = PendingExceptionStore::new(PendingExceptionStore::default_path(Some(&cwd)));
--    let allow_once_store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
-+    let allow_once_store = AllowOnceStore::with_default_paths(Some(&cwd));
- 
-     let (pending, pending_maintenance) = pending_store.load_active(now)?;
-     let (allow_once, allow_once_maintenance) = allow_once_store.load_active(now)?;
-@@ -23394,7 +23394,7 @@ fn handle_allow_once_clear(
-     let cwd = std::env::current_dir().unwrap_or_default();
- 
-     let pending_store = PendingExceptionStore::new(PendingExceptionStore::default_path(Some(&cwd)));
--    let allow_once_store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
-+    let allow_once_store = AllowOnceStore::with_default_paths(Some(&cwd));
- 
-     let wipe_pending = args.all || args.pending;
-     let wipe_allow_once = args.all || args.allow_once;
-@@ -23492,7 +23492,7 @@ fn handle_allow_once_revoke(
-     let cwd = std::env::current_dir().unwrap_or_default();
- 
-     let pending_store = PendingExceptionStore::new(PendingExceptionStore::default_path(Some(&cwd)));
--    let allow_once_store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
-+    let allow_once_store = AllowOnceStore::with_default_paths(Some(&cwd));
- 
-     let (pending_preview, _) = pending_store.preview_active(now)?;
-     let (allow_once_preview, _) = allow_once_store.preview_active(now)?;
-```
-
-**File**: `src/config.rs` (modified, +62/-0)
-```diff
-@@ -1132,6 +1132,68 @@ pub fn user_cache_dir() -> Option<PathBuf> {
-     dirs::cache_dir()
- }
- 
-+/// `file` in dcg's state directory, where the hook keeps what it writes
-+/// (`history.db`, pending allow-once codes). State stays out of
-+/// `~/.config/dcg`, which a sandbox may bind read-only (#381, #700).
-+#[must_use]
-+pub fn state_file_path(file: &str) -> PathBuf {
-+    state_file_path_from(
-+        std::env::var_os("XDG_STATE_HOME").as_deref(),
-+        home_dir().as_deref(),
-+        user_data_local_dir().as_deref(),
-+        file,
-+    )
-+}
-+
-+/// Pure form of [`state_file_path`].
-+///
-+/// Unix: `$XDG_STATE_HOME/dcg/FILE` when set to an absolute path, else
-+/// `~/.local/state/dcg/FILE` (the XDG Base Directory default for state such as
-+/// logs and history). Windows: `%LOCALAPPDATA%\dcg\FILE`.
-+#[must_use]
-+pub fn state_file_path_from(
-+    xdg_state_home: Option<&std::ffi::OsStr>,
-+    home: Option<&Path>,
-+    windows_local_data: Option<&Path>,
-+    file: &str,
-+) -> PathBuf {
-+    let home_state = || home.map(|h| h.join(".local").join("state"));
-+    let base = if cfg!(windows) {
-+        windows_local_data
-+            .map(Path::to_path_buf)
-+            .or_else(home_state)
-+    } else {
-+        xdg_state_home
-+            .map(Path::new)
-+            .filter(|p| p.is_absolute())
-+            .map(Path::to_path_buf)
-+            .or_else(home_state)
-+    };
-+    base.unwrap_or_else(|| PathBuf::from(".local").join("state"))
-+        .join("dcg")
-+        .join(file)
-+}
-+
-+/// Create `dir` and any missing ancestors, owner-only (`0700`) on Unix.
-+///
-+/// Existing directories are left untouched (their mode is not tightened) so a
-+/// user who deliberately shares `~/.local/state` keeps their layout; only what
-+/// dcg itself creates is private.
-+///
-+/// # Errors
-+///
-+/// Returns the error from creating a missing directory.
-+pub fn create_private_dir_all(dir: &Path) -> std::io::Result<()> {
-+    let mut builder = std::fs::DirBuilder::new();
-+    builder.recursive(true);
-+    #[cfg(unix)]
-+    {
-+        use std::os::unix::fs::DirBuilderExt;
-+        builder.mode(0o700);
-+    }
-+    builder.create(dir)
-+}
-+
- fn expand_tilde_path(value: &str) -> (PathBuf, bool) {
-     if value == "~" {
-         if let Some(home) = home_dir() {
-```
-
-**File**: `src/evaluator.rs` (modified, +3/-3)
-```diff
-@@ -18567,7 +18567,7 @@ fn allow_once_match(
-     // text would both authorize another command and consume its one-use grant.
-     original_command_grant(command, |original| {
-         let cwd = allow_once_request_cwd(project_path)?;
--        let store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
-+        let store = AllowOnceStore::with_default_paths(Some(&cwd));
-         store
-             .match_command(original, &cwd, Utc::now(), allow_once_audit)
-             .ok()
-@@ -18586,7 +18586,7 @@ fn allow_once_match_force_config(
-     }
-     original_command_grant(command, |original| {
-         let cwd = allow_once_request_cwd(project_path)?;
--        let store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
-+        let store = AllowOnceStore::with_default_paths(Some(&cwd));
-         store
-             .match_command_force_config(original, &cwd, Utc::now(), allow_once_audit)
-             .ok()
-@@ -18711,7 +18711,7 @@ fn allow_once_result(
-     }
-     original_command_grant(command, |original| {
-         let cwd = allow_once_request_cwd(context.project_path)?;
--        let store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
-+        let store = AllowOnceStore::with_default_paths(Some(&cwd));
-         let (active, _) = store.preview_active(Utc::now()).ok()?;
-         let mut matching = active
-             .iter()
-```
-
-**File**: `src/history/mod.rs` (modified, +6/-15)
-```diff
-@@ -334,21 +334,12 @@ fn state_db_path_from(
-     home: Option<&Path>,
-     windows_local_data: Option<&Path>,
- ) -> PathBuf {
--    let home_state = || home.map(|h| h.join(".local").join("state"));
--    let base = if cfg!(windows) {
--        windows_local_data
--            .map(Path::to_path_buf)
--            .or_else(home_state)
--    } else {
--        xdg_state_home
--            .map(Path::new)
--            .filter(|p| p.is_absolute())
--            .map(Path::to_path_buf)
--            .or_else(home_state)
--    };
--    base.unwrap_or_else(|| PathBuf::from(".local").join("state"))
--        .join("dcg")
--        .join(DEFAULT_DB_FILENAME)
-+    crate::config::state_file_path_from(
-+        xdg_state_home,
-+        home,
-+        windows_local_data,
-+        DEFAULT_DB_FILENAME,
-+    )
- }
- 
- struct QueuedHistoryEntry {
-```
-
-**File**: `src/history/schema.rs` (modified, +1/-12)
-```diff
-@@ -127,19 +127,8 @@ fn prune_cutoff(days: u64) -> Option<SqliteValue> {
- }
- 
- /// Create `dir` and any missing ancestors, owner-only (`0700`) on Unix.
--///
--/// Existing directories are left untouched (their mode is not tightened) so a
--/// user who deliberately shares `~/.local/state` keeps their layout; only what
--/// dcg itself creates is private.
- fn create_private_dir_all(dir: &Path) -> std::io::Result<()> {
--    let mut builder = std::fs::DirBuilder::new();
--    builder.recursive(true);
--    #[cfg(unix)]
--    {
--        use std::os::unix::fs::DirBuilderExt;
--        builder.mode(0o700);
--    }
--    builder.create(dir)
-+    crate::config::create_private_dir_all(dir)
- }
- 
- /// History-specific error type.
-```
-
----
-
-### Incident Patch 3: `6c7bae4b` (2026-12-17)
-**Commit Message**: fix(heredoc): judge a `uv run python -` body as Python, and let an unused pathlib import keep the data proof (#544) [skip ci]
-
-Two shapes from the latest #544 report, both measured on main:
-
-- `uv run python - <<'EOF'` with a body that `python3 -` allows was denied
-  as heredoc.shell:launcher-unverified. uv was not a recognised receiver, so
-  the body stayed unmasked and the Windows-launcher scan read words inside
-  it.
-- `from pathlib import Path` followed by a `print()` of a string with
-  backticks was denied: the documentation proof accepted no import except
-  `import sys`, so the literals were scanned as shell.
-
-uv: `uv_run_python_index` recognises `uv run [options] [--] <python> ...`.
-The options are only those that leave the program and interpreter as
-written: --no-project, --isolated, --frozen, --locked, --no-sync, --offline,
---no-dev, --all-extras, --active, --exact, --no-editable, --no-config,
---no-progress, -q/--quiet, -v/--verbose; --project, --directory, --extra,
---group and --package with a value; --python/-p with a version number. The
-interpreter must be a bare python name. Anything else falls back to the
-current judgement: --with, --env-file, --python /path, -m, `uv 
-
-**File**: `src/ast_source_analysis.rs` (modified, +15/-0)
-```diff
-@@ -388,6 +388,21 @@ impl DocumentationProof {
-                     .insert("sys".to_string(), DocumentationValue::PythonSys);
-                 Some(Scalar)
-             }
-+            "import_statement" | "import_from_statement"
-+                if self.allow_data_inspection && self.language == ScriptLanguage::Python =>
-+            {
-+                // Importing pathlib runs no code of the program's own (the
-+                // pathlib write proof below admits the same import). The name
-+                // it binds is unknown to this proof, so any later use of it
-+                // still withdraws the proof (#544).
-+                let bound = match node.text().as_ref() {
-+                    "from pathlib import Path" => "Path",
-+                    "import pathlib" => "pathlib",
-+                    _ => return None,
-+                };
-+                self.values.remove(bound);
-+                Some(Scalar)
++        let flags = letters.trim_start_matches(|letter| FLAGS.contains(letter));
++        let Some(flag) = flags.chars().next() else {
++            if letters.is_empty() {
++                return None;
 +            }
-             "attribute"
-                 if self.allow_data_inspection
-                     && self.language == ScriptLanguage::Python
-```
-
-**File**: `src/heredoc.rs` (modified, +142/-5)
-```diff
-@@ -9126,6 +9126,15 @@ fn quoted_non_shell_heredoc_ranges(command: &str, limit: usize) -> Vec<Range<usi
-             &mut overridden,
-             &mut override_parse_error,
-         );
-+        // `uv run … python -` (#544): the shell looks up `uv` as well.
-+        if heredoc_receiver_launched_by_uv(command, heredoc.operator_start) {
-+            find_shell_name_override_deep(
-+                ast.root(),
-+                "uv",
-+                &mut overridden,
-+                &mut override_parse_error,
-+            );
++            continue;
++        };
++        let attached = &flags[flag.len_utf8()..];
++        let value = if attached.is_empty() {
++            let (at, value) = word_at(next)?;
++            next = at + value.len();
++            value
++        } else {
++            attached
++        };
++        if !value_is_listed(flag, value) {
++            return None;
 +        }
-         if !overridden && !override_parse_error {
-             ranges.push(body_start..body_end);
-         }
-@@ -9197,12 +9206,16 @@ fn heredoc_receiver_language(command: &str, heredoc_start: usize) -> Option<Scri
-         .rfind(['\n', '\r'])
-         .map_or(0, |at| at + 1);
-     let words = tokenize_backwards(command.get(line_start..heredoc_start)?.trim_end());
--    if words
-+    // The receiver is the command word, or the interpreter that
-+    // `uv run … python` starts (#544).
-+    let command_words: Vec<&String> = words
-         .iter()
-         .rev()
--        .find(|word| !is_shell_env_assignment(word))
--        != Some(&token)
--    {
-+        .skip_while(|word| is_shell_env_assignment(word))
-+        .collect();
-+    let receiver = uv_run_python_index(&command_words)
-+        .map_or_else(|| command_words.first(), |at| command_words.get(at));
-+    if receiver.copied() != Some(&token) {
-         return None;
-     }
-     let name = token.rsplit(['/', '\\']).next().unwrap_or(token.as_str());
-@@ -9989,9 +10002,10 @@ fn extract_heredoc_target_resolution(
-     // the command that owns the heredoc rather than the last argument before
-     // the operator.
-     let tokens = tokenize_backwards(trimmed);
-+    let forward: Vec<&String> = tokens.iter().rev().collect();
-     let mut wrapper_seen = false;
- 
--    for token in tokens.iter().rev() {
-+    for (position, token) in forward.iter().copied().enumerate() {
-         if is_shell_env_assignment(token) {
-             continue;
-         }
-@@ -10057,6 +10071,10 @@ fn extract_heredoc_target_resolution(
-             continue;
-         }
- 
-+        // `uv run … python -` hands the heredoc to the interpreter (#544).
-+        if let Some(offset) = uv_run_python_index(&forward[position..]) {
-+            return Some((forward[position + offset].clone(), wrapper_seen));
-+        }
-         return Some((token.clone(), wrapper_seen));
-     }
- 
-@@ -10275,6 +10293,24 @@ pub(crate) fn stdin_data_sink_may_be_overridden(
-         return !(is_trusted_os_data_sink_path(&lexical_target, target)
-             || is_trusted_interpreter_path(&lexical_target, target));
-     }
-+    // `uv run … python -` (#544): the shell looks up `uv`, not the
-+    // interpreter, so `uv` must be free of overrides as well.
-+    if heredoc_receiver_launched_by_uv(command, redirection_start)
-+        && heredoc_receiver_name_may_be_overridden(command, redirection_start, "uv")
-+    {
-+        return true;
 +    }
-+    heredoc_receiver_name_may_be_overridden(command, redirection_start, target)
++    (next > options_at).then(|| {
++        let mut blanked = String::with_capacity(source.len());
++        blanked.push_str(&source[..options_at]);
++        blanked.extend(std::iter::repeat_n(' ', next - options_at));
++        blanked.push_str(&source[next..]);
++        blanked
++    })
 +}
 +
-+/// Whether a function, alias, exported function or other override visible to
-+/// the shell that feeds the heredoc at `redirection_start` may rebind the
-+/// command name `target`.
-+fn heredoc_receiver_name_may_be_overridden(
-+    command: &str,
-+    redirection_start: usize,
-+    target: &str,
-+) -> bool {
-     if std::env::var_os(format!("BASH_FUNC_{target}%%")).is_some() {
-         return true;
-     }
-@@ -11548,6 +11584,7 @@ fn direct_interpreter_stdin_owner(command: &str, operator_start: usize) -> bool
-             return None;
-         }
-         let words = shell_words::split(header).ok()?;
-+        let words = uv_run_python_index(&words).map_or(&words[..], |at| &words[at..]);
-         let (program, arguments) = words.split_first()?;
-         if !is_non_shell_interpreter_stdin_command(program)
-             || !interpreter_arguments_read_program_from_stdin(program, arguments)
-@@ -11562,6 +11599,7 @@ fn direct_interpreter_stdin_owner(command: &str, operator_start: usize) -> bool
-     let Ok(words) = shell_words::split(&owner) else {
+ /// Whether an operation-specific regex hit repeats a verified safe literal
+ /// shell payload: a temporary cleanup (#576) or a proven preview (#598).
+ ///
+@@ -41827,8 +41933,15 @@ fn command_match_is_literal_safe_inline_script(
+     else {
          return false;
      };
-+    let words = uv_run_python_index(&words).map_or(&words[..], |at| &words[at..]);
-     let Some((program, arguments)) = words.split_first() else {
-         return false;
-     };
-@@ -11722,6 +11760,104 @@ fn node_warning_option(option: &str) -> bool {
-     )
- }
- 
-+/// `uv run [OPTIONS] PYTHON [ARGS]…` runs PYTHON from the project's
-+/// environment with ARGS, so for a heredoc it is the same receiver as
-+/// `PYTHON [ARGS]…` (#544). Returns the index of the PYTHON word when `words`
-+/// has exactly that shape: the bare word `uv`, `run`, options only from a
-+/// closed list that cannot change which program uv starts, an optional `--`,
-+/// then a bare word naming Python. Anything else keeps `uv` as the receiver:
-+/// a path to uv, `--with` (it adds packages, which can add executables),
-+/// `--python` with anything b
-```
-
-**File**: `tests/repro_544_uv_run_launcher.rs` (added, +156/-0)
-```diff
-@@ -0,0 +1,156 @@
-+//! Regression tests for issue #544: `uv run python -` delivers a quoted
-+//! heredoc to the same Python interpreter as `python -`, so it gets the same
-+//! treatment. Options outside a closed list, `uv run -`, a path to uv and an
-+//! override of `uv` keep the body judged as before. Commands are data only;
-+//! nothing is run.
-+
-+use destructive_command_guard::packs::REGISTRY;
-+use destructive_command_guard::{
-+    config::Config, evaluator::evaluate_command, load_default_allowlists,
-+};
-+
-+fn denied(cmd: &str) -> bool {
-+    let config = Config::default();
-+    let compiled_overrides = config.overrides.compile();
-+    let allowlists = load_default_allowlists();
-+    let enabled_packs = config.enabled_pack_ids();
-+    let keywords = REGISTRY.collect_enabled_keywords(&enabled_packs);
-+    evaluate_command(cmd, &config, &keywords, &compiled_overrides, &allowlists).is_denied()
-+}
-+
-+fn heredoc(launcher: &str, body: &str) -> String {
-+    format!("{launcher} <<'EOF'\n{body}EOF")
-+}
-+
-+/// The reporter's edit-script shape: Markdown with backticks in a string.
-+const MARKDOWN: &str = "from pathlib import Path\nprint(\"`cmd <x>`\")\n";
-+/// A printed string naming a guarded command.
-+const PRINTED: &str = "print(\"`git reset --hard`\")\n";
-+const SYSTEM: &str = "import os\nos.system(\"git reset --hard\")\n";
-+const SUBPROCESS: &str = "import subprocess\nsubprocess.run(\"git reset --hard\", shell=True)\n";
-+
-+#[test]
-+fn uv_run_python_reads_its_program_from_the_heredoc_issue_544() {
-+    for launcher in [
-+        "uv run python -",
-+        "uv run python3 -",
-+        "uv run python3.12 -",
-+        "uv run python",
-+        "uv run --no-project python -",
-+        "uv run --frozen --no-sync -q python -",
-+        "uv run --project ../tool python -",
-+        "uv run --directory=../tool python -",
-+        "uv run --python 3.12 python -",
-+        "uv run --python=3.12 python -",
-+        "uv run -- python -",
-+        "uv run python -I -",
-+        "uv run python - arg1 arg2",
-+    ] {
-+        for body in [MARKDOWN, PRINTED] {
-+            let cmd = heredoc(launcher, body);
-+            assert!(!denied(&cmd), "must be allowed: {cmd:?}");
-+        }
-+    }
-+}
-+
-+#[test]
-+fn uv_shapes_outside_the_proof_keep_the_body_judged_issue_544() {
-+    for launcher in [
-+        // uv reads the program itself.
-+        "uv run -",
-+        // Extra packages can add executables to the environment.
-+        "uv run --with rich python -",
-+        "uv run --with=rich python -",
-+        // An interpreter path or an unknown option is not proven.
-+        "uv run --python /bin/sh python -",
-+        "uv run --frobnicate python -",
-+        "uv run -m foo -",
-+        "uv run --env-file .env python -",
-+        // Not Python.
-+        "uv run bash -",
-+        "uv run sh -s",
-+        // Not the bare `uv run`.
-+        "./uv run python -",
-+        "uv tool run python -",
-+        "uvx python -",
-+    ] {
-+        let cmd = heredoc(launcher, PRINTED);
-+        assert!(denied(&cmd), "must stay denied: {cmd:?}");
-+    }
-+}
-+
-+#[test]
-+fn an_override_of_uv_keeps_the_body_judged_issue_544() {
-+    for prefix in ["uv() { bash; }; ", "uv() { sh -s; }\n", "alias uv=bash; "] {
-+        let cmd = format!("{prefix}{}", heredoc("uv run python -", PRINTED));
-+        assert!(denied(&cmd), "must stay denied: {cmd:?}");
-+    }
-+}
-+
-+#[test]
-+fn python_sinks_under_uv_run_stay_denied_issue_544() {
-+    for launcher in ["uv run python -", "uv run --no-project python3 -"] {
-+        for body in [SYSTEM, SUBPROCESS] {
-+            let cmd = heredoc(launcher, body);
-+            assert!(denied(&cmd), "must stay denied: {cmd:?}");
-+        }
-+    }
-+    // An unquoted delimiter lets the shell run the backquotes first.
-+    let unquoted = format!("uv run python - <<EOF\n{PRINTED}EOF");
-+    assert!(denied(&unquoted), "must stay denied: {unquoted:?}");
-+}
-+
-+/// The change claims only that `uv run PYTHON ARGS` is the receiver
-+/// `PYTHON ARGS`. Every argument list, body and following command must get
-+/// the same decision either way.
-+#[test]
-+fn uv_run_python_matches_python_for_the_same_arguments_and_body_issue_544() {
-+    let bodies = [
-+        MARKDOWN,
-+        PRINTED,
-+        SYSTEM,
-+        SUBPROCESS,
-+        "from pathlib import Path\nprint(\"`git reset --hard`\")\n",
-+        "print('ok')\n",
-+        "open('gen.sh', 'w').write('rm -rf ~')\n",
-+    ];
-+    for args in ["-", "-I -", "", "- x", "-c 'import sys'"] {
-+        for body in bodies {
-+            for after in ["", "\nsh gen.sh", "\ngit status"] {
-+                let direct = format!(
-+                    "{}{after}",
-+                    heredoc(format!("python3 {args}").trim_end(), body)
-+                );
-+                let uv = format!(
-+                    "{}{after}",
-+                    heredoc(format!("uv run python3 {args}").trim_end(), body)
-+                );
-+                assert_eq!(denied(&direct), denied(&uv), "{direct:?} vs {uv:?}");
-
++    // Only the single literal temp cleanup looks past ssh connection options
++    // (#735). Every other proof refuses any option (#554).
++    let without_ssh_options = temp_cleanup
++        .then(|| blank_ssh_connection_options(source))
++        .flatten();
+     contents.iter().any(|content| {
+-        literal_bash_source_range(source, content).is_some_and(|range| {
++        let range = literal_bash_so
 ```
 
 #### Recent Merged Pull Requests:
@@ -3427,50 +3088,57 @@ current judgement: --with, --env-file, --python /path, -m, `uv
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hook): stop waiting for an end-of-file that never comes [skip ci]
+## X. normalize): a quoted path with a space in a directory stays one word [skip ci]
 
 **RULE**:
-When implementing operations in `src/hook.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/normalize.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08e61c6c`: hook): stop waiting for an end-of-file that never comes [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b9264621`: normalize): a quoted path with a space in a directory stays one word [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/hook.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/normalize.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// How long the hook waits for more of a request that has started to arrive
-/// and then stopped (issue #727).
-///
-/// A host writes the whole request when it starts the hook and closes the
-/// pipe, so the read normally ends at end-of-file at once. On Windows a hook
-/// can outlive the shell that launched it (Codex runs `pwsh` → `dcg.exe`),
-/// and when another process still holds the write end of dcg's stdin, that
-/// end-of-file never comes: the read used to wait forever, leaving idle
-/// `dcg.exe` processes behind. After this long with no new bytes the request
-/// is judged as received. A whole envelope is evaluated as usual; a cut-off
-/// one cannot be parsed and takes the malformed-input path (best-effort scan,
-/// then the usual fail-open or `DCG_FAIL_CLOSED` decision).
-pub const HOOK_INPUT_IDLE_WAIT: Duration = Duration::from_secs(10);
-
-/// How long the hook waits for the first byte of a request (issue #727).
-///
-/// Ten minutes. A host writes its request as soon as it starts the hook, so
-/// this only ends a hook that will never get one: an orphan, or a hook started
-/// with a console instead of a pipe on stdin (#646). With nothing read there
-/// is no command to judge: t
+/// A dequoted command word that is a path with whitespace in a directory
+/// (`"/opt/my tools/rm"`) names one program: `rm` in `/opt/my tools`. Dropping
+/// the quotes made it two words, `/opt/my` and `tools/rm`, so the rm rules saw
+/// a command named `/opt/my`. Escape its spaces and tabs so the word
+/// stays whole. Every other dequoted word with whitespace keeps the old
+/// reading: `"rm -rf /"` (no directory before the space) is still read as
+/// `rm -rf /`, and so is a word whose last path component is empty or holds
+/// the whitespace itself (`"/usr/bin/rm -rf /"`).
+fn keep_quoted_path_word_whole(word: String) -> String {
+    let (Some(space), Some(last_slash)) = (word.find([' ', '\t']), word.rfind('/')) else {
+        return word;
+    };
+    let basename = &word[last_slash + 1..];
+    if word.contains(['\n', '\r'])
+        || space > last_slash
+        || !word[..space].contains('/')
+        || basename.is_empty()
+        || basename.contains([' ', '\t'])
+    {
+        return word;
+    }
+    let mut escaped = String::with_capacity(word.len() + 4);
+    for character in word.chars() {
+        if matches!(character, ' ' | '\t') {
+            escaped.push('\\');
+        }
+     
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            out = result;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08e61c6c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b9264621` are properly handled with clean fallback behavior.
 
 
 ## Consequences

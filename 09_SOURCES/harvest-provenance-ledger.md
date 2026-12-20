@@ -20621,3 +20621,5 @@ Every entry in this ledger must capture:
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `34485da4` | Multi-dimensional audit evidence | 2026-12-20T12:16:50.654Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e6929364` | Multi-dimensional audit evidence | 2026-12-20T12:16:53.104Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `609d5f20` | Multi-dimensional audit evidence | 2026-12-20T12:17:45.910Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `6fe2e4df` | Multi-dimensional audit evidence | 2026-12-20T12:54:38.249Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `f10cd192` | Multi-dimensional audit evidence | 2026-12-20T12:54:50.942Z |

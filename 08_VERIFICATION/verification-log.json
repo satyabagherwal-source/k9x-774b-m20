@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-YL8I",
-    "timestamp": "2026-12-18T13:01:20.514Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "cf6cd53367321e2ee7efd6c6735537122c17f893bb73a30c02486bbe065d99be",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-0OBY",
-    "timestamp": "2026-12-18T13:02:57.838Z",
-    "repository": "Blackfrost-AI/Cyber-Frost-35B",
-    "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
-    "contentHash": "e2be60f4841a0af926e9ddd413c0cead18ee0765cf5fde8367bdd61a34cba0bd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-ORMO",
     "timestamp": "2026-12-18T13:21:41.856Z",
     "repository": "CohereLabs/cohere-transcribe-2.0",
@@ -7490,6 +7460,36 @@
     "repository": "dosco/deeporg",
     "learningId": "learn-github-dosco-deeporg",
     "contentHash": "7095ac138b79edd950afa1ecd2b4fc1a4473fe3221479516859a18d4e6d8cad2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-LO6B",
+    "timestamp": "2026-12-20T12:54:38.243Z",
+    "repository": "Dicklesworthstone/destructive_command_guard",
+    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+    "contentHash": "cdefc4846b0b5701e22a19416a46ba8b0959dd68c7cfb3b5be352ac1e7a63adf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-LXYW",
+    "timestamp": "2026-12-20T12:54:50.936Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "2a78d6bc2e03d07e8c0e61a6b811df6b25ad0b5ee6ccfc985416736a25f32d8a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

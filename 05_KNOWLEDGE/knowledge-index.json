@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T12:37:36.504Z",
+  "last_updated": "2026-12-20T12:55:01.586Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38774,
+  "total_items": 38780,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "b52ab61c",
-      "content_hash": "bcd808a7bd10e969206ae5448fbd3b6279d5459f0cf8a41200c345b662d4f5c7",
+      "source_version": "f10cd192",
+      "content_hash": "073704cc845f45bf448a69082703d02163c6a7fdd72e98839a10b38ca3203797",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:29:48.482Z"
+      "persisted_at": "2026-12-20T12:54:51.976Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a1074126d8273cdc6691300a3301c7ca3b2fccb020e37daa1e4dd069dcc7607",
+      "content_hash": "a3cfe5beba23d63a58aab30cb7ba0b85b1f0b92a3779ec911e8abb5b0c679152",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T18:57:46.500Z"
+      "persisted_at": "2026-12-20T12:54:57.915Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "54e25f944c92d1a10805d8299dbff556f2a9ab34ac63520ebcad5a509703e2a2",
+      "content_hash": "b5a9a2232b24f0e3373f19751b0e71c6924dace62d7adfa22d114519457b0cfa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T12:37:36.504Z"
+      "persisted_at": "2026-12-20T12:55:01.586Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -224173,8 +224173,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "b52ab61c",
-      "content_hash": "786432cb8c3996b8bbea3e3715f5c1f652a1075d9ca851958f6fc5ede376d7a7",
+      "source_version": "f10cd192",
+      "content_hash": "2a78d6bc2e03d07e8c0e61a6b811df6b25ad0b5ee6ccfc985416736a25f32d8a",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -224732,6 +224732,11 @@
           "number": 15037,
           "title": "bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15142,
+          "title": "skip installing a stats CSV that will be discarded",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224739,7 +224744,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T20:29:46.623Z",
+      "verified_at": "2026-12-20T12:54:50.556Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226427,10 +226432,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "b52ab61c",
-      "content_hash": "a5c825944f4278a10be38a4515d22604c4fe6e734a3beaadcdbdae64d3f0103c",
+      "source_version": "f10cd192",
+      "content_hash": "76174bd53fb77802b96a7cb581bf420490a60e12567aa5b4496cbc9108329cc8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T20:29:48.014Z"
+      "persisted_at": "2026-12-20T12:54:51.636Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -226500,9 +226505,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "11f219098d8e5fe5127083c95b54e801ca9b121310bde10f7aad060d062c9794",
+      "content_hash": "e4628ea7a949548f6a44f6bd477fd5988dcd87744bfebc8da53849cf145e40ec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T02:33:35.889Z"
+      "persisted_at": "2026-12-20T12:54:57.610Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -269056,8 +269061,8 @@
       "slug": "dicklesworthstone-destructive_command_guard",
       "platform": "github",
       "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-      "source_version": "f2adafde",
-      "content_hash": "9a577336b2a0f19a97bcd037026bfe1b38a933a19160c1d172ac14c8cbdf3b40",
+      "source_version": "6fe2e4df",
+      "content_hash": "cdefc4846b0b5701e22a19416a46ba8b0959dd68c7cfb3b5be352ac1e7a63adf",
       "dossier_path": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "promoted_rules": [
@@ -269150,6 +269155,11 @@
           "number": 14842,
           "title": "stop waiting for an end-of-file that never comes [skip ci]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15141,
+          "title": "a quoted path with a space in a directory stays one word [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269157,7 +269167,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T20:35:22.257Z",
+      "verified_at": "2026-12-20T12:54:37.852Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269199,10 +269209,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "f2adafde",
-      "content_hash": "47d62568a6e88029b300be421eba4553e258b45f050294967c6950259d37bba2",
+      "source_version": "6fe2e4df",
+      "content_hash": "b7d309e5939716bf7cf78dfd4b1edeab9d55a28527a37cde73ff4eee5130683b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T20:35:23.718Z"
+      "persisted_at": "2026-12-20T12:54:38.963Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma",
@@ -269212,9 +269222,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in dicklesworthstone-destructive_command_guard-learnings",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "8445cf58c69154f4f9c43872216b6a9e02b397679814809f1b8c251e2ac32453",
+      "content_hash": "5fabdcaa504e08578faad70bed41ffb962e66907ad96713928f7753324ce97b5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T20:35:41.416Z"
+      "persisted_at": "2026-12-20T12:54:59.372Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_",
@@ -269224,9 +269234,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dicklesworthstone-destructive_command_guard-learnings",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "9575be8f583542d25924004d09f478dd18e513e91824be3abbac75191c6d8f9d",
+      "content_hash": "71ef8402ec9b9b79927a46a0fdcfee9214386f9e585fdef860b03ec311bf8fad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T20:35:41.705Z"
+      "persisted_at": "2026-12-20T12:54:59.635Z"
     },
     "rule-8661": {
       "learning_id": "rule-8661",
@@ -269298,9 +269308,9 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "955bb8b5709d9251f1fee9377beddf711e5e860f947c24a109472d8f74b0aaaa",
+      "content_hash": "015534f01aef0945e6378dbbdfa828b4ddf525deea72287a5982a7766e71e3da",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T20:35:41.091Z"
+      "persisted_at": "2026-12-20T12:54:59.074Z"
     },
     "rule-8662": {
       "learning_id": "rule-8662",
@@ -521562,13 +521572,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZR65-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M5OU-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2f6007a4ea632b4528a2e1261789d93dbff6be4e4a6cf54ff641e78580c3327",
+      "content_hash": "273cc2ddae5eb268cfe2153f125d2894b936ea4cd008d58aabe47032866e3e5c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T12:37:35.694Z"
+      "persisted_at": "2026-12-20T12:55:00.943Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521578,9 +521588,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "574d207f10fde71948c53140463433e8ff86d726ed1fa604968af0d7187cfdb8",
+      "content_hash": "f978aba6d074d45f8a35c5f9922f72a022089f9eabe267b2ea8491a2308f91ea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T12:37:36.120Z"
+      "persisted_at": "2026-12-20T12:55:01.285Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -544464,6 +544474,82 @@
       "content_hash": "b9124a7a5535f6482093d0faed54122928e602cfeffd5158fa054a6f10f3bcb2",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T12:16:53.469Z"
+    },
+    "rule-15141": {
+      "learning_id": "rule-15141",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15141,
+      "title": "a quoted path with a space in a directory stays one word [skip ci]",
+      "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+      "source_version": "6fe2e4df",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T12:54:37.852Z"
+    },
+    "candidate_directive-a-quoted-path-with-a-space-in-a-directory-stays-one-word-skip-ci": {
+      "item_id": "candidate_directive-a-quoted-path-with-a-space-in-a-directory-stays-one-word-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LOGW-a-quoted-path-with-a-space-in-a-directory-stays-one-word-skip-ci.md",
+      "title": "a quoted path with a space in a directory stays one word [skip ci]",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "6fe2e4df",
+      "content_hash": "ccaceefaacaec156424b2f20e29cabc5ca877e09ce586275551cf417fa924215",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T12:54:38.626Z"
+    },
+    "rule-15142": {
+      "learning_id": "rule-15142",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15142,
+      "title": "skip installing a stats CSV that will be discarded",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "f10cd192",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T12:54:50.556Z"
+    },
+    "candidate_directive-skip-installing-a-stats-csv-that-will-be-discarded": {
+      "item_id": "candidate_directive-skip-installing-a-stats-csv-that-will-be-discarded",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LY99-skip-installing-a-stats-csv-that-will-be-discarded.md",
+      "title": "skip installing a stats CSV that will be discarded",
+      "repository": "dathere/qsv",
+      "source_version": "f10cd192",
+      "content_hash": "da745fdc1f30e9f73541f3fde6663a3534131dea60e750f5c6fb61d7e6443148",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T12:54:51.310Z"
+    },
+    "candidate_directive-stats-skip-installing-a-stats-csv-that-will-be-discarded": {
+      "item_id": "candidate_directive-stats-skip-installing-a-stats-csv-that-will-be-discarded",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M2UM-stats-skip-installing-a-stats-csv-that-will-be-discarded.md",
+      "title": "stats): skip installing a stats CSV that will be discarded",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "88f52056f27e497dd015b006d29553a4095f9a775a0f6faf7d55473ee26cad82",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T12:54:57.264Z"
+    },
+    "candidate_directive-normalize-a-quoted-path-with-a-space-in-a-directory-stays-one-word-skip-ci": {
+      "item_id": "candidate_directive-normalize-a-quoted-path-with-a-space-in-a-directory-stays-one-word-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M3ZX-normalize-a-quoted-path-with-a-space-in-a-directory-stays-one-word-skip-ci.md",
+      "title": "normalize): a quoted path with a space in a directory stays one word [skip ci]",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2beb8c4ca9a1df2b5302e944854162f4c25244b4cd00606adf1f8765439815c8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T12:54:58.750Z"
     }
   },
   "ai-builder-brain": {

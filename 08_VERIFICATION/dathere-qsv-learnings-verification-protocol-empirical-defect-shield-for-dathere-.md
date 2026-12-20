@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T18:57:45.719Z",
+  "timestamp": "2026-12-20T12:54:57.064Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T18:57:45.719Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T12:54:57.064Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `6b909931`  
+> **Source Version**: `f10cd192`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T18:57:35.803Z  
+> **Timestamp**: 2026-12-20T12:54:49.144Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T18:57:35.797Z  
+> **Harvest Timestamp**: 2026-12-20T12:54:49.138Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3929 stars
+- **Stars / Engagement**: 3930 stars
 
 ---
 
@@ -2250,257 +2250,126 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b909931` (2026-12-17)
-**Commit Message**: perf(reverse): read an indexed CSV in blocks instead of seeking per record (#5210)
+### Incident Patch 1: `f10cd192` (2026-12-20)
+**Commit Message**: fix(stats): skip installing a stats CSV that will be discarded (#5217)
 
-* perf(reverse): read an indexed CSV in blocks instead of seeking per record
+* fix(stats): skip installing a stats CSV that will be discarded
 
-`reverse` on an indexed CSV called `seek()` before every record. A seek
-discards the csv reader's 128 KiB read buffer, so each record cost a full
-buffer refill. On a 1,000,000-row, 27 MB file the indexed path took 5.3 s,
-13x slower than the unindexed path (0.4 s), which reads everything into
-memory.
+Keep a fresh result in its tempfile for -c 0 and deprecated negative
+thresholds ending in 5. Retain cache-hit cleanup and the persistent
+CSV used by moarstats for other thresholds.
 
-Seek once per block of 4096 records, read the block forward, and write it
-back to front. Memory stays bounded by the block. Output is byte-identical
-(checked at block boundaries 4095/4096/4097/8192/8193 with and without
---no-headers), and the same 1M-row file now takes 0.3 s.
+Refs #5214
 
-Co-authored-by: dajiaohuang <[REDACTED_EMAIL]>
+OpenAI Codex (GPT-6.3 Astra) assisted with diagnosis, code, tests and review.
 
-* perf(reverse): bound indexed reverse blocks by bytes as well as records
+* docs(changelog): cite #5217 for the stats --cache-threshold 0 entry
 
-A block of 4,096 records could hold gigabytes when records are wide, and
-reusing one ByteRecord per slot kept each slot's largest allocation for
-the rest of the run. Size each block from the index's record offsets so
-it holds at most 4,096 records and 8 MiB (a single larger record is read
-whole), and store it flat so its memory passe
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -62,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- - `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
- - `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
-+- `reverse` on an indexed file is now about as fast as on an unindexed one, while still streaming it in bounded memory (1M rows: 5.3 s → 0.3 s). It seeked once per record, re-reading a full buffer each time; it now reads blocks of up to 4,096 records and 8 MiB (a single larger record is read whole) and writes each block back to front. Output is unchanged ([#5210](https://github.com/dathere/qsv/pull/5210)).
- - `stats --quantile-method approx` on an unindexed file is now about as fast as `exact` instead of ~45% slower (20M rows: 7.1 s → 4.8 s), with the same small memory footprint. The t-digest updates now run on a helper thread instead of the thread that was the bottleneck. Results are unchanged ([#5188](https://github.com/dathere/qsv/pull/5188)).
- - `calamine` 0.40 ([release notes](https://github.com/tafia/calamine/releases/tag/v0.40.0)) fixes these `excel` bugs:
-   - XLSB cells stored as short cell records were read as empty.
+ ### Fixed
+ 
++- `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
+ - `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
+ - `validate`'s `.valid`, `.invalid` and `.validation-errors.tsv` files are no longer readable by anyone the input CSV doesn't admit. They hold the input's rows and values, but were created at the umask default, so a 0600 CSV gave 0644 outputs. They now get the same protection as the stats and frequency caches ([#4619](https://github.com/dathere/qsv/issues/4619)): the existing output's mode, or the umask default for a new one, intersected with the input's, so an existing output wider than the input is narrowed. `--split-ragged`'s `.valid`, which was always 0600, follows the same rule. For a `.sz` or zip input the mode comes from that file, for a `dc:` reference from the cached file, and piped stdin has none. `.valid` and `.invalid` are also written to a temp file and renamed into place, like the error report, so a run that aborts leaves earlier ones as they were. `--valid-output` and `--sarif` are unchanged ([#5199](https://github.com/dathere/qsv/pull/5199)).
+ - `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
 ```
 
-**File**: `src/cmd/reverse.rs` (modified, +127/-10)
+**File**: `src/cmd/stats.rs` (modified, +10/-10)
 ```diff
-@@ -26,14 +26,24 @@ Common options:
-                            CSV into memory using CONSERVATIVE heuristics.
- "#;
- 
-+use std::io::{Read, Seek, SeekFrom};
+@@ -2727,18 +2727,20 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         } else {
+             stats_pathbuf.set_extension("stats.csv");
+         }
+-        // <FILESTEM>.stats.csv is installed unconditionally, by design: the usage text
+-        // documents `qsv stats nyc311.csv` as CREATING nyc311.stats.csv, and `moarstats`
+-        // reads that file directly rather than through the sidecar. --cache-threshold
+-        // governs the SIDECAR (the validity metadata), not this artifact.
++        let discard_cache = args.flag_cache_threshold == 0
++            || (args.flag_cache_threshold.is_negative() && args.flag_cache_threshold % 10 == -5);
 +
- use serde::Deserialize;
++        // When the cache will be discarded, a fresh result can stay in its tempfile.
++        // Otherwise install the CSV even below the time threshold: `moarstats` reads
++        // it directly, without requiring a sidecar.
+         //
+         // Installing it without a sidecar is safe only because every path that reaches
+         // here with a fresh recompute has already removed any stale sidecar via
+         // remove_stats_cache_pair() - so a fresh stats.csv can never end up standing
+         // behind a PREVIOUS run's sidecar. Do not install without preserving that.
+         //
+         // safety: we know the path is a valid PathBuf, so we can use unwrap
+-        if currstats_filename != stats_pathbuf.to_str().unwrap() {
++        if !discard_cache && currstats_filename != stats_pathbuf.to_str().unwrap() {
+             // Installed as a derived artifact, not `fs::copy`: the stats CSV holds data values
+             // (a string column's min/max, its mode/antimode), so it must never be readable by
+             // anyone the input is not readable by. `fs::copy` also stamps the SOURCE's mode
+@@ -2752,9 +2754,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+             installed.install()?;
+         }
  
- use crate::{
-     CliResult,
-     config::{Config, Delimiter},
-+    index::Indexed,
-     util,
- };
- 
-+// The indexed reverse reads a block of records per seek. A block holds at most
-+// REVERSE_BLOCK_RECORDS records and, judged by the index's byte offsets, at most
-+// REVERSE_BLOCK_BYTES of CSV data - except that a block always holds at least one
-+// record, however large.
-+const REVERSE_BLOCK_RECORDS: u64 = 4096;
-+const REVERSE_BLOCK_BYTES: u64 = 8 * 1024 * 1024;
-+
- #[derive(Deserialize)]
- struct Args {
-     arg_input:       Option<String>,
-@@ -52,19 +62,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     let mut rdr = rconfig.reader()?;
-     let mut wtr = Config::new(args.flag_output.as_ref()).writer()?;
- 
--    if let Some(mut idx_file) = rconfig.indexed()? {
-+    if let Some((csv_rdr, idx_rdr)) = rconfig.index_files()? {
-         // we have an index, no need to check avail mem,
-         // we're reading the file in reverse streaming
-+        // `Indexed` and `offsets` share the index file's cursor; both seek before each read.
-+        let mut offsets = idx_rdr.try_clone()?;
-+        let mut idx_file = Indexed::open(csv_rdr, idx_rdr)?;
-         rconfig.write_headers(&mut rdr, &mut wtr)?;
--        let mut record = csv::ByteRecord::new();
--        // iterate record indices from last to first; using a bounded reverse
--        // range avoids u64 underflow when pos reaches 0 (which panics in
--        // debug builds with overflow checks enabled).
--        for pos in (0..idx_file.count()).rev() {
--            idx_file.seek(pos)?;
--            idx_file.read_byte_record(&mut record)?;
--            wtr.write_byte_record(&record)?;
--        }
-+        reverse_indexed(&mut idx_file, &mut offsets, &mut wtr)?;
-     } else {
-         // we don't have an index, we need to read the entire file into memory
-         // we're loading the entire file into memory, we need to check avail mem
-@@ -83,3 +88,115 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
- 
-     Ok(wtr.flush()?)
- }
-+
-+/// Writes the records of `idx_file` last to first.
-+///
-+/// Seeking discards the CSV reader's read buffer, so seeking once per record would
-+/// re-read a full buffer for every record. Instead, seek once per block, read the
-+/// block forward and write it back to front. Blocks are sized from the index's
-+/// record offsets (read from `offsets`, a handle on the same index file), so a
-+/// block's memory is bounded before it is read. A block is stored flat (one byte
-+/// buffer and the field and record ends), so its memory is released to the next
-+/// block instead of staying with whichever record slot once held a wide record.
-+fn reverse_indexed<W: std::io::Write>(
-+    idx_file: &mut Indexed<std::fs::File, std::fs::File>,
-+    offsets: &mut std::fs::File,
-+    wtr: &mut csv::Writer<W>,
-+) -> CliResult<()> {
-+    // with headers, record `i` is entry `i + 1` of the index
-+    let first_entry = u64::from(idx_file.has_headers());
-+    let mut end = idx_file.count();
-+    // the byte offset where record `end` starts; past the last record, the file's end
-+    let mut end_byte = idx_file.get_ref().metadata()?.len();
-+
-+    let mut entries = Vec::new();
-+    let mut starts = Vec::new();
-+    let mut record = csv::ByteRecord::new();
-+    let mut data = Vec::new();
-+    let mut field_ends = Vec::new();
-+    let mut record_ends = Vec::new();
-+    while end > 0 {
-+        let lowest = end.saturating_sub(REVERSE_BLOCK_RECORDS);
-+        entries.resize(((end - lowest) * 8) as usize, 0);
-+        offsets.seek(SeekFrom::Start((lowest + first_entry) * 8))?;
-+        offsets.read_exact(&mut entries)?;
-+        starts.clear();
-+        starts.extend(
-+            entries
-+                .as_chunks::<8>()
-+                .0
-+                .iter()
-+                .map(|e| u64::from_be_bytes(*e)),
-+        );
-+        let start = lowest + block_len(&starts, end_byte, REVERSE_BLOCK_BYTES);
-+
-+        idx_file.seek(start)?;
-+        data.clear();
-+        field_ends.clear();
-+        record_ends.clear();
-+        for _ in start..end {
-+            idx_file.read_byte_record(&mut record)?;
-+            for field in &record {
-+                data.extend_from_slice(field);
-+                field_ends.push(data.len());
-+            }
-+            record_ends.push(field_ends.len());
-+        }
-+        let mut record_end = field_ends.len();
-+        for &record_start in record_ends.iter().rev().skip(1).chain([&0]) {
-+            let mut field_start = if record_start == 0 {
-+                0
-+            } else {
-+                field_ends[record_start - 1]
-+            };
-+            wtr.write_record(
-+                field_ends[record_start..record_end]
-+                    .iter()
-+                    .map(|&field_end| {
-+                        let field = &data[field_start.
+-        if args.flag_cache_threshold == 0
+-            || (args.flag_cache_threshold.is_negative() && args.flag_cache_threshold % 10 == -5)
+-        {
++        if discard_cache {
+             // if the cache threshold zero or is a negative number ending in 5,
+             // delete both the index file and the stats cache file
+             if autoindex_set {
+@@ -2858,8 +2858,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 }
+             }
+         } else if compute_stats {
+-            // We just recomputed and installed a stats.csv but are NOT writing a sidecar
+-            // for it. Any sidecar still on disk describes a DIFFERENT run's args, and the
++            // If we installed a new stats.csv without writing a sidecar
++            // for it, any sidecar still on disk describes a DIFFERENT run's args, and the
+             // next run would validate against it and trust it - serving these stats as if
+             // they had been computed with those args.
+             //
 ```
 
-**File**: `tests/test_reverse.rs` (modified, +74/-0)
+**File**: `tests/test_stats.rs` (modified, +16/-0)
 ```diff
-@@ -175,3 +175,77 @@ fn reverse_indexed_asserts_success() {
-     let expected = vec![svec!["c", "3"], svec!["b", "2"], svec!["a", "1"]];
-     assert_eq!(got, expected);
+@@ -4162,6 +4162,22 @@ fn stats_parallel_vs_sequential_equivalence() {
+     );
  }
-+
-+// The indexed reverse reads the records in blocks. Cover row counts around the
-+// block boundaries (4096 records): the output must be the exact reverse.
+ 
 +#[test]
-+fn reverse_indexed_spans_blocks() {
-+    for n in [0_usize, 1, 4095, 4096, 4097, 8192, 8193, 10_001] {
-+        let mut rows = vec![svec!["id", "note"]];
-+        for i in 0..n {
-+            let id = i.to_string();
-+            let note = format!("line one\nline \"two\", {i}");
-+            rows.push(vec![id, note]);
-+        }
-+        let wrk = Workdir::new(&format!("reverse_indexed_spans_blocks_{n}"));
-+        wrk.create_indexed("in.csv", rows.clone());
-+        let mut cmd = wrk.command("reverse");
-+        cmd.arg("in.csv");
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++fn stats_discarded_cache_needs_no_writable_destination() {
++    let wrk = Workdir::new("stats_discarded_cache_needs_no_writable_destination");
++    wrk.create("data.csv", vec![svec!["v"], svec!["1"], svec!["2"]]);
++    // Block installation even when running as root or on Windows.
++    std::fs::create_dir(wrk.path("data.stats.csv")).unwrap();
 +
-+        let mut expected = vec![rows.remove(0)];
-+        rows.reverse();
-+        expected.extend(rows);
-+        assert_eq!(got, expected, "{n} records");
++    for threshold in ["0", "-105"] {
++        let mut cmd = wrk.command("stats");
++        cmd.args(["--typesonly", "--cache-threshold", threshold, "data.csv"]);
++        let rows: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++        assert_eq!(rows, vec![svec!["field", "type"], svec!["v", "Integer"]]);
++        assert!(wrk.path("data.stats.csv").is_dir());
 +    }
 +}
 +
-+#[test]
-+fn reverse_indexed_no_headers_spans_blocks() {
-+    for n in [1_usize, 4096, 4097, 8193] {
-+        let rows: Vec<Vec<String>> = (0..n)
-+            .map(|i| vec![i.to_string(), format!("a \"quoted\"\nvalue, {i}")])
-+            .collect();
-+        let wrk = Workdir::new(&format!("reverse_indexed_no_headers_spans_blocks_{n}"));
-+        wrk.create_indexed("in.csv", rows.clone());
-+        let mut cmd = wrk.command("reverse");
-+        cmd.arg("--no-headers").arg("in.csv");
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+
-+        let mut expected = rows;
-+        expected.reverse();
-+        assert_eq!(got, expected, "{n} records");
-+    }
-+}
-+
-+#[test]
-+fn reverse_indexed_wide_records() {
-+    // Three 5 MiB records among narrow ones: no block can hold two of them, so the
-+    // byte budget, not the record count, splits the blocks, and each wide record is
-+    // read whole even though it fills most of a block on its own.
-+    let wide = |i: usize| format!("{i}\n\"{}\",", "x".repeat(5 * 1024 * 1024));
-+    let mut rows = vec![svec!["id", "note", "extra"]];
-+    for i in 0..9_000 {
-+        let note = if i % 3_000 == 1_500 {
-+            wide(i)
-+        } else {
-+            format!("n{i}")
-+        };
-+        let extra = if i % 2 == 0 {
-+            String::new()
-+        } else {
-+            "e".to_string()
-+        };
-+        rows.push(vec![i.to_string(), note, extra]);
-+    }
-+    let wrk = Workdir::new("reverse_indexed_wide_records");
-+    wrk.create_indexed("in.csv", rows.clone());
-+    let mut cmd = wrk.command("reverse");
-+    cmd.arg("in.csv");
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+
-+    let mut expected = vec![rows.remove(0)];
-+    rows.reverse();
-+    expected.extend(rows);
-+    assert!(got == expected, "wide records not reversed intact");
-+}
+ #[test]
+ fn stats_cache_threshold_zero_removes_stats_cache() {
+     // With --cache-threshold 0, `run` deletes both the stats CSV and the JSON
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5217** (2026-12-20): fix(stats): skip installing a stats CSV that will be discarded (@Boulea7)
+- **PR #5216** (2026-12-19): deps: bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-12-16 (@jqnatividad)
+- **PR #5215** (2026-12-19): deps: bump qsv-stats from 0.58 to 0.59 (@jqnatividad)
+- **PR #5213** (2026-12-18): perf(stats): column-parallel batches for unindexed stats; deprecate negative --cache-threshold (@jqnatividad)
+- **PR #5212** (2026-12-19): perf(explode, pseudo): write each output row without building a new record (@felipe1fan)
 - **PR #5211** (2026-12-17): perf(stats): write modes/antimodes into one preallocated String; drop itertools (@jqnatividad)
-- **PR #5210** (2026-12-17): perf(reverse): read an indexed CSV in blocks instead of seeking per record (@PohpeDJH)
-- **PR #5209** (closed): build(deps): bump itertools from 0.15.0 to 0.16.0 (@dependabot[bot])
-- **PR #5207** (2026-12-15): build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298 (@dependabot[bot])
-- **PR #5206** (2026-12-15): deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128 (@jqnatividad)
-- **PR #5205** (2026-12-14): refactor(util): move single-use constants into the submodules that use them (@jqnatividad)
 
 ---
 
@@ -2520,13 +2389,13 @@ whole), and store it flat so its memory passe
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reverse): read an indexed CSV in blocks instead of seeking per record
+## X. stats): skip installing a stats CSV that will be discarded
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b909931`: reverse): read an indexed CSV in blocks instead of seeking per record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f10cd192`: stats): skip installing a stats CSV that will be discarded. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2534,7 +2403,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `reverse` on an indexed file is now about as fast as on an unindexed one, while still streaming it in bounded memory (1M rows: 5.3 s → 0.3 s). It seeked once per record, re-reading a full buffer each time; it now reads blocks of up to 4,096 records and 8 MiB (a single larger record is read whole) and writes each block back to front. Output is unchanged ([#5210](https://github.com/dathere/qsv/pull/5210)).
+- `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2544,7 +2413,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b909931` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f10cd192` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

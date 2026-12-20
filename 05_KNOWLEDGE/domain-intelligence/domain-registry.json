@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T12:37:36.120Z",
+  "last_updated": "2026-12-20T12:55:01.285Z",
   "total_records": 4525,
   "domains": {
     "A": {
@@ -14582,8 +14582,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "a5c825944f4278a10be38a4515d22604c4fe6e734a3beaadcdbdae64d3f0103c",
-      "created_at": "2026-12-19T20:29:48.014Z"
+      "content_hash": "76174bd53fb77802b96a7cb581bf420490a60e12567aa5b4496cbc9108329cc8",
+      "created_at": "2026-12-20T12:54:51.636Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14651,8 +14651,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "11f219098d8e5fe5127083c95b54e801ca9b121310bde10f7aad060d062c9794",
-      "created_at": "2026-12-15T02:33:35.889Z"
+      "content_hash": "e4628ea7a949548f6a44f6bd477fd5988dcd87744bfebc8da53849cf145e40ec",
+      "created_at": "2026-12-20T12:54:57.610Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -24956,8 +24956,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "47d62568a6e88029b300be421eba4553e258b45f050294967c6950259d37bba2",
-      "created_at": "2026-12-18T20:35:23.718Z"
+      "content_hash": "b7d309e5939716bf7cf78dfd4b1edeab9d55a28527a37cde73ff4eee5130683b",
+      "created_at": "2026-12-20T12:54:38.963Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -24974,8 +24974,8 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-learnings-architecture-intelligence-.md",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "content_hash": "955bb8b5709d9251f1fee9377beddf711e5e860f947c24a109472d8f74b0aaaa",
-      "created_at": "2026-12-18T20:35:41.091Z"
+      "content_hash": "015534f01aef0945e6378dbbdfa828b4ddf525deea72287a5982a7766e71e3da",
+      "created_at": "2026-12-20T12:54:59.074Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants",
@@ -76309,8 +76309,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "574d207f10fde71948c53140463433e8ff86d726ed1fa604968af0d7187cfdb8",
-      "created_at": "2026-12-20T12:37:36.120Z"
+      "content_hash": "f978aba6d074d45f8a35c5f9922f72a022089f9eabe267b2ea8491a2308f91ea",
+      "created_at": "2026-12-20T12:55:01.285Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

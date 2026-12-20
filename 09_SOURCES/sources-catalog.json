@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "b52ab61c",
+    "sourceVersion": "f10cd192",
     "license": "NOASSERTION",
-    "contentHash": "786432cb8c3996b8bbea3e3715f5c1f652a1075d9ca851958f6fc5ede376d7a7",
-    "lastHarvestedAt": "2026-12-19T20:29:47.092Z",
+    "contentHash": "2a78d6bc2e03d07e8c0e61a6b811df6b25ad0b5ee6ccfc985416736a25f32d8a",
+    "lastHarvestedAt": "2026-12-20T12:54:50.942Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "f2adafde",
+    "sourceVersion": "6fe2e4df",
     "license": "NOASSERTION",
-    "contentHash": "9a577336b2a0f19a97bcd037026bfe1b38a933a19160c1d172ac14c8cbdf3b40",
-    "lastHarvestedAt": "2026-12-18T20:35:22.687Z",
+    "contentHash": "cdefc4846b0b5701e22a19416a46ba8b0959dd68c7cfb3b5be352ac1e7a63adf",
+    "lastHarvestedAt": "2026-12-20T12:54:38.249Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {
