@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T05:27:46.642Z",
+  "updated_at": "2026-12-20T05:41:39.838Z",
   "stats": {
-    "total_discovered": 20692,
-    "approved_pending_harvest": 19694,
+    "total_discovered": 20695,
+    "approved_pending_harvest": 19695,
     "harvested_count": 0,
-    "rejected_count": 998,
+    "rejected_count": 1000,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19648,
+      "COMMUNITY_AND_EXPERT": 19651,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -448268,6 +448268,58 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
         "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-6AE12991FC20": {
+      "id": "SRC-6AE12991FC20",
+      "url": "https://github.com/chaos-mesh/chaos-mesh/pull/5355",
+      "title": "https://github.com/chaos-mesh/chaos-mesh/pull/5355",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T05:41:39.154Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-5E3D2F3DA200": {
+      "id": "SRC-5E3D2F3DA200",
+      "url": "http://123.123.123.123:123/",
+      "title": "http://123.123.123.123:123/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-20T05:41:39.616Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-19025DB22063": {
+      "id": "SRC-19025DB22063",
+      "url": "http://234.234.234.234:234/",
+      "title": "http://234.234.234.234:234/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-20T05:41:39.838Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
       }
     }
   }

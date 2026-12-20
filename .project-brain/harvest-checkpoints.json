@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T05:27:40.191Z",
+  "last_updated": "2026-12-20T05:41:31.270Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2391,14 +2391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-      "content_hash": "00235c875b876db4e20d4541028a2994c06b5474115e87039e7f7c8ca6d7d81d",
-      "verified_at": "2026-12-14T14:06:17.189Z",
+      "content_hash": "4188d4d8b5a04840d779106d6154dabc93a7669c806acf33b5f265f6750af754",
+      "verified_at": "2026-12-20T05:41:20.842Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T14:06:17.189Z"
+      "last_updated": "2026-12-20T05:41:20.842Z"
     },
     "pyannote/speaker-diarization-community-1": {
       "repository": "pyannote/speaker-diarization-community-1",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "f96f990aa64852906e27dd8cc4c8459c5174a5ba8fa9c79f9b5e978f94eb226c",
-      "verified_at": "2026-12-19T02:18:03.882Z",
+      "content_hash": "9314b815bc58102dfc7b1b0563473e817aadd422903311d42589b460134a1d35",
+      "verified_at": "2026-12-20T05:41:31.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T02:18:03.882Z"
+      "last_updated": "2026-12-20T05:41:31.269Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -5826,14 +5826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-reanimated",
-      "content_hash": "743949d9c27e8cffb9bd0774246220b8ce36b3aa80e39e65bb61ffb1142254b6",
-      "verified_at": "2026-12-16T21:01:06.712Z",
+      "content_hash": "6f0a9623328cebea9e2681fd28a40b8e7f2328530e5b644476def1da72781252",
+      "verified_at": "2026-12-20T05:41:28.815Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T21:01:06.712Z"
+      "last_updated": "2026-12-20T05:41:28.815Z"
     },
     "liftbridge-io/liftbridge": {
       "repository": "liftbridge-io/liftbridge",

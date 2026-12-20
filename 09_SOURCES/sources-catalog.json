@@ -1545,8 +1545,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein",
     "license": "Open-Source",
-    "contentHash": "00235c875b876db4e20d4541028a2994c06b5474115e87039e7f7c8ca6d7d81d",
-    "lastHarvestedAt": "2026-12-14T14:06:17.180Z",
+    "contentHash": "4188d4d8b5a04840d779106d6154dabc93a7669c806acf33b5f265f6750af754",
+    "lastHarvestedAt": "2026-12-20T05:41:20.824Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein"
   },
   "hf-pyannote-speaker-diarization-community-1": {
@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "8d2c7619",
+    "sourceVersion": "b419fb9a",
     "license": "Apache-2.0",
-    "contentHash": "f96f990aa64852906e27dd8cc4c8459c5174a5ba8fa9c79f9b5e978f94eb226c",
-    "lastHarvestedAt": "2026-12-19T02:18:03.868Z",
+    "contentHash": "9314b815bc58102dfc7b1b0563473e817aadd422903311d42589b460134a1d35",
+    "lastHarvestedAt": "2026-12-20T05:41:31.259Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -3803,10 +3803,10 @@
     "repository": "software-mansion/react-native-reanimated",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-reanimated",
-    "sourceVersion": "5e6ad4e3",
+    "sourceVersion": "93ba8fda",
     "license": "MIT",
-    "contentHash": "743949d9c27e8cffb9bd0774246220b8ce36b3aa80e39e65bb61ffb1142254b6",
-    "lastHarvestedAt": "2026-12-16T21:01:06.701Z",
+    "contentHash": "6f0a9623328cebea9e2681fd28a40b8e7f2328530e5b644476def1da72781252",
+    "lastHarvestedAt": "2026-12-20T05:41:28.806Z",
     "learningId": "learn-github-software-mansion-react-native-reanimated"
   },
   "liftbridge-io-liftbridge": {

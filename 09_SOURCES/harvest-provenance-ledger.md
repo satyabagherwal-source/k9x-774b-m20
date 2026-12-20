@@ -20565,3 +20565,6 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `40459ab8` | Multi-dimensional audit evidence | 2026-12-20T05:11:08.332Z |
 | `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-20T05:27:33.347Z |
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `dbfbe94c` | Multi-dimensional audit evidence | 2026-12-20T05:27:40.178Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-20T05:41:20.824Z |
+| `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `93ba8fda` | Multi-dimensional audit evidence | 2026-12-20T05:41:28.806Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `b419fb9a` | Multi-dimensional audit evidence | 2026-12-20T05:41:31.259Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T05:27:51.625Z",
+  "last_updated": "2026-12-20T05:41:40.713Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -21674,8 +21674,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-research-knowledge-intelligence-black-fo.md",
       "repository": "black-forest-labs/flux-3-image-klein",
-      "content_hash": "b232bb34d4ce273dcac308a69d8fff1ffe7fc8b212fd0928e2571691a3a85dbc",
-      "created_at": "2026-12-14T14:06:17.535Z"
+      "content_hash": "bbc07669736d4f2ec58ae23af93eedba8fd12d11a944bca47a24938f96038a1d",
+      "created_at": "2026-12-20T05:41:21.257Z"
     },
     "domain_intelligence-architecture-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tw93-mole-core-invariants",
@@ -21743,8 +21743,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
-      "content_hash": "6ac550bc18a2d15bcecb4259205a77e60332ae0c7dcde5501460a5ec488eca1b",
-      "created_at": "2026-12-14T14:06:33.102Z"
+      "content_hash": "f37a71347e5fedf15d6e8d97fe533b4378c1d1041d113d0b9412d1aad4dadfb4",
+      "created_at": "2026-12-20T05:41:36.248Z"
     },
     "domain_intelligence-architecture-intelligence-tw93-mole-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tw93-mole-learnings-core-invariants",
@@ -27324,8 +27324,8 @@
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "9e57c5617b7afe20b3c3aeb4c27de798f3b8a007f674c2558db6d059d22dded7",
-      "created_at": "2026-12-19T02:18:04.890Z"
+      "content_hash": "0eb33c454ba7834e5e756f2b0d3e72d2b1c414356678e60ee969ab1b68a1e4d3",
+      "created_at": "2026-12-20T05:41:32.185Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants",
@@ -27342,8 +27342,8 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-learnings-content-information-intelligence-chaos-mesh-chao.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "14aeb6505ad2bdf56ecaba2bc9df241bf13631e42279546e81053ef4f54e7f05",
-      "created_at": "2026-12-19T02:18:20.079Z"
+      "content_hash": "253d37370a48482e72de2c7d93c81a0fef697836e29e27f1ac0247def19c6778",
+      "created_at": "2026-12-20T05:41:40.713Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants",
@@ -30320,8 +30320,8 @@
       "title": "Technical Construction Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-technical-construction-intelligence-sof.md",
       "repository": "software-mansion/react-native-reanimated",
-      "content_hash": "a00ba771962992508f2841a0470e57de866e0221df05c783ed20725056b171a6",
-      "created_at": "2026-12-16T21:01:07.473Z"
+      "content_hash": "b6fab72a2734f81f7eab89ba6e8094ff4ad4ec7f089964a78a81bc6792b406dc",
+      "created_at": "2026-12-20T05:41:29.889Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants",
@@ -30347,8 +30347,8 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-learnings-technical-construction-intell.md",
       "repository": "software-mansion-react-native-reanimated-learnings",
-      "content_hash": "40b7a4b35ed22718ecbbdd973b01b936c45d475449f3f4a11e0edfdb000da9a9",
-      "created_at": "2026-12-16T21:01:22.681Z"
+      "content_hash": "28aaf802528efd8daa9a89dbfcc309fe4e488a1e8223560073f434657db47b77",
+      "created_at": "2026-12-20T05:41:37.840Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar",

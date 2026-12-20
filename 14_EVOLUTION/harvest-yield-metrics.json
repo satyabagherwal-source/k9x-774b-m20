@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T05:27:40.186Z",
-  "total_cycles_completed": 19292,
-  "total_learnings_persisted": 19292,
-  "total_rules_promoted": 16321,
+  "last_updated": "2026-12-20T05:41:31.266Z",
+  "total_cycles_completed": 19295,
+  "total_learnings_persisted": 19295,
+  "total_rules_promoted": 16323,
   "history": [
-    {
-      "timestamp": "2026-12-19T10:48:05.797Z",
-      "repository": "tauri-apps/tauri",
-      "learningId": "learn-github-tauri-apps-tauri",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T10:48:14.402Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T11:08:01.799Z",
-      "repository": "openai/gpt-oss-120b",
-      "learningId": "learn-huggingface-openai-gpt-oss-120b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T11:08:04.290Z",
       "repository": "erkamyaman/rust-anything",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-20T05:27:40.186Z",
       "repository": "mtkennerly/ludusavi",
       "learningId": "learn-github-mtkennerly-ludusavi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T05:41:20.839Z",
+      "repository": "black-forest-labs/flux-3-image-klein",
+      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T05:41:28.812Z",
+      "repository": "software-mansion/react-native-reanimated",
+      "learningId": "learn-github-software-mansion-react-native-reanimated",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T05:41:31.266Z",
+      "repository": "chaos-mesh/chaos-mesh",
+      "learningId": "learn-github-chaos-mesh-chaos-mesh",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

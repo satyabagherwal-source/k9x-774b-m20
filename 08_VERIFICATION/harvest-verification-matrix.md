@@ -20532,3 +20532,6 @@
 | `CYCLE-20261220-1LWM` | `2026-12-20T05:11:08.326Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15087` | Yes (`36e9a23a...`) |
 | `CYCLE-20261220-MPY5` | `2026-12-20T05:27:33.341Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`7d5f932c...`) |
 | `CYCLE-20261220-MV7W` | `2026-12-20T05:27:40.172Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15088` | Yes (`54d2329e...`) |
+| `CYCLE-20261220-4GFL` | `2026-12-20T05:41:20.818Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`4188d4d8...`) |
+| `CYCLE-20261220-4MLC` | `2026-12-20T05:41:28.800Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15089` | Yes (`6f0a9623...`) |
+| `CYCLE-20261220-4OHH` | `2026-12-20T05:41:31.253Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15090` | Yes (`9314b815...`) |
