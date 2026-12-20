@@ -20587,3 +20587,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-20T07:18:38.095Z |
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-20T07:32:58.644Z |
 | `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `a8973d7c` | Multi-dimensional audit evidence | 2026-12-20T07:33:01.306Z |
+| `learn-huggingface-datalab-to-indra-ocr` | `https://huggingface.co/datalab-to/indra-ocr` | `hf-datalab` | Multi-dimensional audit evidence | 2026-12-20T07:47:56.548Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `51cbe1ec` | Multi-dimensional audit evidence | 2026-12-20T07:48:13.296Z |

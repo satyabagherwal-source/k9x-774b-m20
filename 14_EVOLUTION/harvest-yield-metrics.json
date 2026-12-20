@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T07:33:01.314Z",
-  "total_cycles_completed": 19313,
-  "total_learnings_persisted": 19313,
-  "total_rules_promoted": 16332,
+  "last_updated": "2026-12-20T07:48:13.304Z",
+  "total_cycles_completed": 19315,
+  "total_learnings_persisted": 19315,
+  "total_rules_promoted": 16333,
   "history": [
-    {
-      "timestamp": "2026-12-19T12:51:38.139Z",
-      "repository": "weaviate/weaviate",
-      "learningId": "learn-github-weaviate-weaviate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T13:17:13.320Z",
-      "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-      "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T13:17:29.736Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T07:33:01.314Z",
       "repository": "webrtc-rs/webrtc",
       "learningId": "learn-github-webrtc-rs-webrtc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T07:47:56.566Z",
+      "repository": "datalab-to/indra-ocr",
+      "learningId": "learn-huggingface-datalab-to-indra-ocr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T07:48:13.304Z",
+      "repository": "yugabyte/yugabyte-db",
+      "learningId": "learn-github-yugabyte-yugabyte-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

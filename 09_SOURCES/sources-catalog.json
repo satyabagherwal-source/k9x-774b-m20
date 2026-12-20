@@ -1715,8 +1715,8 @@
     "sourceUrl": "https://huggingface.co/datalab-to/indra-ocr",
     "sourceVersion": "hf-datalab-to-indra-ocr",
     "license": "Open-Source",
-    "contentHash": "ec77e933867e7252333ac31c9483c9d263555a51485e2e93ff95656143b032a8",
-    "lastHarvestedAt": "2026-12-14T16:50:42.392Z",
+    "contentHash": "23221f2bba1c62fdb8637f14ea337ac4caf30ccccb6d87ea1b012146b3915d59",
+    "lastHarvestedAt": "2026-12-20T07:47:56.548Z",
     "learningId": "learn-huggingface-datalab-to-indra-ocr"
   },
   "chrisryugj-kordoc": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "3843c44d",
+    "sourceVersion": "51cbe1ec",
     "license": "NOASSERTION",
-    "contentHash": "832013a38565f5c56968a86a557c4a734ec39298f2a533da3bab6ae95b80140f",
-    "lastHarvestedAt": "2026-12-19T01:52:57.032Z",
+    "contentHash": "fdd674730241052df82fac448dadba04a4b1dc92edfec38f2907e1d0b8956dc9",
+    "lastHarvestedAt": "2026-12-20T07:48:13.296Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {

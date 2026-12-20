@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T07:33:15.293Z",
+  "last_updated": "2026-12-20T07:48:24.240Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38670,
+  "total_items": 38672,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2f8f2d9768fd20e79391cf58894fa56808628eafc769c38e4c1999e69cb9712",
+      "content_hash": "b94708b87b36957e262b876551c94db5a1747cb2553abb6b9443b9f50cf8e64a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T05:27:51.999Z"
+      "persisted_at": "2026-12-20T07:48:24.240Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -246373,8 +246373,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "3843c44d",
-      "content_hash": "832013a38565f5c56968a86a557c4a734ec39298f2a533da3bab6ae95b80140f",
+      "source_version": "51cbe1ec",
+      "content_hash": "fdd674730241052df82fac448dadba04a4b1dc92edfec38f2907e1d0b8956dc9",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -246517,6 +246517,11 @@
           "number": 14874,
           "title": "[#40440] DocDB: Fix PgDistributedVectorIndexTest.CreateIndexAcrossMasterRestart/",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15099,
+          "title": "[#35857] DocDB: Judge master connectivity from heartbeat state instead of ListTa",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246524,7 +246529,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T01:52:56.484Z",
+      "verified_at": "2026-12-20T07:48:12.826Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246590,10 +246595,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "3843c44d",
-      "content_hash": "d136ca81e0f8b6f31fd3cfccd7e66db36c915cabe2a1beb3ecb2add8314b73ec",
+      "source_version": "51cbe1ec",
+      "content_hash": "e05480071cb070ea733124966858c0b41e9e4188d4f8bcd66994a8ee57eede44",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T01:52:58.627Z"
+      "persisted_at": "2026-12-20T07:48:14.706Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -246663,9 +246668,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "49c67ef901b3c9e9f022c66777fb431b80acca28553127362a7246a32713a361",
+      "content_hash": "34ca972a861a1b86a35340cd4000edeaa0b5cfe681be25c5387ba8301854b560",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T01:53:05.390Z"
+      "persisted_at": "2026-12-20T07:48:21.717Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -260584,7 +260589,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/datalab-to/indra-ocr",
       "source_version": "hf-datalab-to-indra-ocr",
-      "content_hash": "ec77e933867e7252333ac31c9483c9d263555a51485e2e93ff95656143b032a8",
+      "content_hash": "23221f2bba1c62fdb8637f14ea337ac4caf30ccccb6d87ea1b012146b3915d59",
       "dossier_path": "07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md",
       "promoted_rules": [],
@@ -260593,7 +260598,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T16:50:41.962Z",
+      "verified_at": "2026-12-20T07:47:56.071Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260610,9 +260615,9 @@
       "title": "Research & Knowledge Intelligence: datalab-to/indra-ocr Core Invariants",
       "repository": "datalab-to/indra-ocr",
       "source_version": "hf-datalab-to-indra-ocr",
-      "content_hash": "4aaac78afb534de744ce4a9879c3ce45dd98ffe2ac909e35623cb8066fa05841",
+      "content_hash": "2030a487a71d91addf0f2a0296c3a32709e7d9ed535482bbc89769400e0929b0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T16:50:42.895Z"
+      "persisted_at": "2026-12-20T07:47:57.100Z"
     },
     "rule-8583": {
       "learning_id": "rule-8583",
@@ -260674,9 +260679,9 @@
       "title": "Research & Knowledge Intelligence: hf-datalab-to-indra-ocr-learnings Core Invariants",
       "repository": "hf-datalab-to-indra-ocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "92885c491e809e50657983c24562b67c391b5b59098fce85914f0c3795a82214",
+      "content_hash": "f99a14671e7c829838a31d6abb94864e813cb015dde56aa1c3080ae5d8a64e53",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T16:51:05.719Z"
+      "persisted_at": "2026-12-20T07:48:18.465Z"
     },
     "candidate_directive-updater-retry-the-update-cache-rename-on-transient-windows-locks": {
       "item_id": "candidate_directive-updater-retry-the-update-cache-rename-on-transient-windows-locks",
@@ -359537,10 +359542,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-architecture-intelligence-yugabyte-yugabyte-db-core-invaria.md",
       "title": "Architecture Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "3843c44d",
-      "content_hash": "2c9c867cc5ca0eb5095a473f5d29009557f843f53cdd98f49a6a916ceb1dbdd0",
+      "source_version": "51cbe1ec",
+      "content_hash": "2a202eae6733695dc9ce747b8fd00db8f3b9b53cf461179633832a4a68012b7d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T01:52:58.076Z"
+      "persisted_at": "2026-12-20T07:48:14.231Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -359550,9 +359555,9 @@
       "title": "Architecture Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "49c651350ad679621bf85b954c80351b4b2966f6e4e81e3ff6477db19a953e9f",
+      "content_hash": "b685cb9614b72a3c5e05fe621c3d5d29fe896720f635c762c6e499cb9d392c48",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T01:53:04.955Z"
+      "persisted_at": "2026-12-20T07:48:21.328Z"
     },
     "rule-10291": {
       "learning_id": "rule-10291",
@@ -521377,13 +521382,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N3Q1-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NU2N-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a4435543a8fc0838f1c58cf76a6c52b85512dfe3e12c73d773adbab65203141",
+      "content_hash": "f024566dfbb821ebffa840ce9bb2a669bdee8dbaaf053b62ee2d0b19fa622de0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T05:27:51.194Z"
+      "persisted_at": "2026-12-20T07:48:23.424Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521393,9 +521398,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ada3c69efcd18ea746744fd168e8a3b7b2dcc3f956723c3ca571dc21306cfeeb",
+      "content_hash": "dd9ec573dbcbcce40d5b8117755d3ac62d1e54dff3127faca3f187f67a11a0e4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T05:27:51.625Z"
+      "persisted_at": "2026-12-20T07:48:23.854Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -542957,6 +542962,32 @@
       "content_hash": "d834347779daa8c9363149147f6b9b1987eadd29a9da1f26d0a124653342721f",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T07:33:10.894Z"
+    },
+    "rule-15099": {
+      "learning_id": "rule-15099",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15099,
+      "title": "[#35857] DocDB: Judge master connectivity from heartbeat state instead of ListTa",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "51cbe1ec",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T07:48:12.826Z"
+    },
+    "candidate_directive-35857-docdb-judge-master-connectivity-from-heartbeat-state-instead-of-listta": {
+      "item_id": "candidate_directive-35857-docdb-judge-master-connectivity-from-heartbeat-state-instead-of-listta",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NS49-35857-docdb-judge-master-connectivity-from-heartbeat-state-instead-of-listta.md",
+      "title": "[#35857] DocDB: Judge master connectivity from heartbeat state instead of ListTa",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "73814e3d20cab5a7cf509850c4e0857484361f5c1bf7d34dd482295fc4343358",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T07:48:20.890Z"
     }
   },
   "ai-builder-brain": {

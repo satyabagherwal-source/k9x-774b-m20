@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-6SE1",
-    "timestamp": "2026-12-18T09:23:46.105Z",
-    "repository": "aws/aws-cdk",
-    "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "ed5de38487082dd05de01e4bb4464e3d1d4180fcff19deabb7f822ee9f231edb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-6W1Y",
-    "timestamp": "2026-12-18T09:23:50.854Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "2c7c47300d666d90b230e8049026396db6ea12c597b9d24f39e64e2cb74a1d14",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-V5WW",
     "timestamp": "2026-12-18T09:42:43.376Z",
     "repository": "thebaselab/codeapp",
@@ -7490,6 +7460,36 @@
     "repository": "webrtc-rs/webrtc",
     "learningId": "learn-github-webrtc-rs-webrtc",
     "contentHash": "c85c4069d7fcc653efecc71035378799e10d963addf0a3b21562e3fad52ed29c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-N9BX",
+    "timestamp": "2026-12-20T07:47:56.541Z",
+    "repository": "datalab-to/indra-ocr",
+    "learningId": "learn-huggingface-datalab-to-indra-ocr",
+    "contentHash": "23221f2bba1c62fdb8637f14ea337ac4caf30ccccb6d87ea1b012146b3915d59",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-NM96",
+    "timestamp": "2026-12-20T07:48:13.290Z",
+    "repository": "yugabyte/yugabyte-db",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "fdd674730241052df82fac448dadba04a4b1dc92edfec38f2907e1d0b8956dc9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

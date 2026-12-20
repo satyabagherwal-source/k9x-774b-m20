@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T07:33:14.909Z",
+  "last_updated": "2026-12-20T07:48:23.854Z",
   "total_records": 4505,
   "domains": {
     "A": {
@@ -22532,8 +22532,8 @@
       "title": "Research & Knowledge Intelligence: datalab-to/indra-ocr Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-research-knowledge-intelligence-datalab-to-indra-ocr-cor.md",
       "repository": "datalab-to/indra-ocr",
-      "content_hash": "4aaac78afb534de744ce4a9879c3ce45dd98ffe2ac909e35623cb8066fa05841",
-      "created_at": "2026-12-14T16:50:42.895Z"
+      "content_hash": "2030a487a71d91addf0f2a0296c3a32709e7d9ed535482bbc89769400e0929b0",
+      "created_at": "2026-12-20T07:47:57.100Z"
     },
     "DOM-D-1138A8F2": {
       "record_id": "DOM-D-1138A8F2",
@@ -22583,8 +22583,8 @@
       "title": "Research & Knowledge Intelligence: hf-datalab-to-indra-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-learnings-research-knowledge-intelligence-hf-datalab-to-.md",
       "repository": "hf-datalab-to-indra-ocr-learnings",
-      "content_hash": "92885c491e809e50657983c24562b67c391b5b59098fce85914f0c3795a82214",
-      "created_at": "2026-12-14T16:51:05.719Z"
+      "content_hash": "f99a14671e7c829838a31d6abb94864e813cb015dde56aa1c3080ae5d8a64e53",
+      "created_at": "2026-12-20T07:48:18.465Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants",
@@ -44626,8 +44626,8 @@
       "title": "Architecture Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-architecture-intelligence-yugabyte-yugabyte-db-core-invaria.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "2c9c867cc5ca0eb5095a473f5d29009557f843f53cdd98f49a6a916ceb1dbdd0",
-      "created_at": "2026-12-19T01:52:58.076Z"
+      "content_hash": "2a202eae6733695dc9ce747b8fd00db8f3b9b53cf461179633832a4a68012b7d",
+      "created_at": "2026-12-20T07:48:14.231Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -44635,8 +44635,8 @@
       "title": "Architecture Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-learnings-architecture-intelligence-yugabyte-yugabyte-db-le.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "49c651350ad679621bf85b954c80351b4b2966f6e4e81e3ff6477db19a953e9f",
-      "created_at": "2026-12-19T01:53:04.955Z"
+      "content_hash": "b685cb9614b72a3c5e05fe621c3d5d29fe896720f635c762c6e499cb9d392c48",
+      "created_at": "2026-12-20T07:48:21.328Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentinel7-h3-core-invariants",
@@ -76289,8 +76289,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ada3c69efcd18ea746744fd168e8a3b7b2dcc3f956723c3ca571dc21306cfeeb",
-      "created_at": "2026-12-20T05:27:51.625Z"
+      "content_hash": "dd9ec573dbcbcce40d5b8117755d3ac62d1e54dff3127faca3f187f67a11a0e4",
+      "created_at": "2026-12-20T07:48:23.854Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

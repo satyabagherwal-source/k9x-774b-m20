@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T07:18:49.389Z",
+  "updated_at": "2026-12-20T07:48:19.948Z",
   "stats": {
-    "total_discovered": 20705,
-    "approved_pending_harvest": 19705,
+    "total_discovered": 20706,
+    "approved_pending_harvest": 19706,
     "harvested_count": 0,
     "rejected_count": 1000,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19659,
+      "COMMUNITY_AND_EXPERT": 19660,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -448540,6 +448540,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings.md",
         "fileName": "hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings.md"
+      }
+    },
+    "SRC-88EBBC626552": {
+      "id": "SRC-88EBBC626552",
+      "url": "https://reviewable.io/reviews/yugabyte/yugabyte-db/41327",
+      "title": "https://reviewable.io/reviews/yugabyte/yugabyte-db/41327",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T07:48:19.948Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
+        "fileName": "yugabyte-yugabyte-db-learnings.md"
       }
     }
   }

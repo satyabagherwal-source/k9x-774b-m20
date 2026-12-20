@@ -20554,3 +20554,5 @@
 | `CYCLE-20261220-LKI0` | `2026-12-20T07:18:38.088Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`0ca2e544...`) |
 | `CYCLE-20261220-40I6` | `2026-12-20T07:32:58.638Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md` | Yes (`67e95e18...`) |
 | `CYCLE-20261220-42K4` | `2026-12-20T07:33:01.300Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15098` | Yes (`c85c4069...`) |
+| `CYCLE-20261220-N9BX` | `2026-12-20T07:47:56.541Z` | `datalab-to/indra-ocr` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md` | Yes (`23221f2b...`) |
+| `CYCLE-20261220-NM96` | `2026-12-20T07:48:13.290Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15099` | Yes (`fdd67473...`) |
