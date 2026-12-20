@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T12:03:28.222Z",
+  "last_updated": "2026-12-20T12:17:55.156Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38768,
+  "total_items": 38774,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238341,8 +238341,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "e29aad62",
-      "content_hash": "b494a376e2264fd796092b24665b49cfe82c219329b9163c0f437e38865e22b2",
+      "source_version": "e6929364",
+      "content_hash": "64abb63c459637ab9325ad1badcbe485f83770c9a80d58b3137254bd9d204923",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239100,6 +239100,11 @@
           "number": 15132,
           "title": "Argument-Trie WeakMap Isolation for Zero-Leak Method Memoization",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15140,
+          "title": "Separate ARC inputs by code and stop calls that change nothing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239107,7 +239112,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T11:14:36.849Z",
+      "verified_at": "2026-12-20T12:16:52.746Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239161,10 +239166,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "e29aad62",
-      "content_hash": "e8ffdba6f6a0fdf2e9a48bc759d6e55ae9d033321ba1d18b804112f8c593b38b",
+      "source_version": "e6929364",
+      "content_hash": "5e12d41de25fb2db02e8ae7199060da927fa605f6c0aa38a73f74073a90bf9a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T11:14:40.034Z"
+      "persisted_at": "2026-12-20T12:16:54.334Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240922,9 +240927,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "44ad8ce4dedb7e6258a58cd6006c37f9e97b4e4adc49041ff0e59d243ac8fedb",
+      "content_hash": "a38555692d30e5ee5fb9aa61586af024f3a37c87e9e1d01122e885e47dba3bd0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T04:14:35.715Z"
+      "persisted_at": "2026-12-20T12:17:50.777Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -240934,9 +240939,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "74e9ceed4a63feea780103f92e942f8e6a1496f4cc99e77596fa35706858bfad",
+      "content_hash": "62f4093d98496ae0af1c55957aaf15b2263d70bdd49d9d509755bccb7a463502",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T04:14:35.952Z"
+      "persisted_at": "2026-12-20T12:17:51.056Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -241325,10 +241330,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "e29aad62",
-      "content_hash": "b70993525f9c1e69a050e6373580040ca3045a6a17ef0a5e3922a79043ae259e",
+      "source_version": "e6929364",
+      "content_hash": "d6080acc03719151cc67246d4b2b15d9b011a58e7a68a072f9dbb249c895b14c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T11:14:39.260Z"
+      "persisted_at": "2026-12-20T12:16:53.773Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -274989,8 +274994,8 @@
       "slug": "redisearch-redisearch",
       "platform": "github",
       "source_url": "https://github.com/RediSearch/RediSearch",
-      "source_version": "2f114ba4",
-      "content_hash": "22a6d4a67f356064fbe3ed0c4175bd076a4abd703d51d6187782590c50f3e69b",
+      "source_version": "34485da4",
+      "content_hash": "a5516b45020f1d4d54b7bf57314a9052a541bc253ae422f1d2ac4d216214edf1",
       "dossier_path": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "promoted_rules": [
@@ -275108,6 +275113,11 @@
           "number": 14900,
           "title": "[MOD-21841] Fix disk shutdown and guard clean-pool submissions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15139,
+          "title": "[MOD-22093] Reduce indexing time for wide documents",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275115,7 +275125,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T04:58:28.206Z",
+      "verified_at": "2026-12-20T12:16:50.303Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279384,8 +279394,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "8745f772",
-      "content_hash": "8b238cae5bac5272a3fa6c221a1134e193bc50834b5e0e3017ab4064110a4634",
+      "source_version": "f200f5bc",
+      "content_hash": "6c9bb6a413634ca7be5c131c4f6419eff69595e187d87e461bc468dce0de9137",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -279543,6 +279553,11 @@
           "number": 14809,
           "title": "Introduce 0.23 -> 0.24 porting guide",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15138,
+          "title": "Reenable tests needing test provider hashing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279550,7 +279565,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T23:43:53.347Z",
+      "verified_at": "2026-12-20T12:16:48.223Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279592,10 +279607,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "8745f772",
-      "content_hash": "9e8feed8d0e653352ef68bcdc838889b102a8e7eea181a04b79cdbb05e730daf",
+      "source_version": "f200f5bc",
+      "content_hash": "2b32edd3a12396c546b8f2aa34f378822272a68cd40acaa500e2b105c3497482",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T23:43:54.268Z"
+      "persisted_at": "2026-12-20T12:16:49.308Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -279604,10 +279619,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "91993666",
-      "content_hash": "b46070cbafb10cfde4f2fe45d0fa133d12a6e0151f6841f557720be32f44827d",
+      "source_version": "f200f5bc",
+      "content_hash": "53c91754ea0937fca2b3e08d3a7cf4d4e14fe49405082254e8ff4baed8d4c8e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T16:32:02.846Z"
+      "persisted_at": "2026-12-20T12:16:49.660Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -279667,9 +279682,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f66f31e0940066e28a5b3308f168984c25c6e664c4c8ab852f0e3f904a7ca74",
+      "content_hash": "0da5acb2573630b4df57e8d678ed7e2298d131a56fd3294dc15ac65b7505700c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T23:44:37.337Z"
+      "persisted_at": "2026-12-20T12:17:53.449Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -279679,9 +279694,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "96a6c1154c90097b33f00f6734fdc2295ab67e016b22b6bfd32a7b4771eecd32",
+      "content_hash": "4b0bacb6b6f6a3784002320f379f35a7790e94f0761511a09dd7dcd73671a1cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T16:32:16.390Z"
+      "persisted_at": "2026-12-20T12:17:53.727Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -296503,10 +296518,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "repository": "RediSearch/RediSearch",
-      "source_version": "2f114ba4",
-      "content_hash": "ceeeed12ebbecf4201a6bfd86d75738ed883732c9550c350f8830e3c485cb317",
+      "source_version": "34485da4",
+      "content_hash": "ffaa0362e3fb5049d4e99207c6be329a9cdb916baec8e298292ce08f6f4ffbc6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:58:29.268Z"
+      "persisted_at": "2026-12-20T12:16:51.304Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch",
@@ -296515,10 +296530,10 @@
       "relative_path": "08_VERIFICATION/redisearch-redisearch-verification-protocol-empirical-defect-shield-for-redisear.md",
       "title": "Verification Protocol: Empirical Defect Shield for RediSearch/RediSearch",
       "repository": "RediSearch/RediSearch",
-      "source_version": "2f114ba4",
-      "content_hash": "2f569f8c6703af068d885659b67b7cc148535191c3d45777c50606fdcd107c07",
+      "source_version": "34485da4",
+      "content_hash": "5685e13c4f24e4087ccd6eb827a5fc44b8244fd93dfe8a80c708649422290d92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:58:29.614Z"
+      "persisted_at": "2026-12-20T12:16:51.610Z"
     },
     "learn-huggingface-autogluon-chronos-2": {
       "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -328264,9 +328279,9 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3d23a72efd75062440610a21597d31e24896dd05465a9f9396c6c45a51e85e1",
+      "content_hash": "8d15e0f4925e1cc36cada86a5644b9f0d31a7a8c499c5ad89f4a205ddea645c2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:58:37.090Z"
+      "persisted_at": "2026-12-20T12:17:54.879Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning",
@@ -328276,9 +328291,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for redisearch-redisearch-learnings",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "e439071094e0846ced5a7533bc350a19db4f0badfaa00cff67b3d03ae1b42a63",
+      "content_hash": "7422af531bd2a350df4259ce9fd3624817cfbb327f70c38e909d03d5d1063e6e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:58:37.381Z"
+      "persisted_at": "2026-12-20T12:17:55.156Z"
     },
     "rule-9566": {
       "learning_id": "rule-9566",
@@ -334045,13 +334060,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "24424f17",
-      "content_hash": "f937492a5d2dc043680b9262b53da889d428cefeeb6714ba2525d386ee555f03",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "609d5f20",
+      "content_hash": "7095ac138b79edd950afa1ecd2b4fc1a4473fe3221479516859a18d4e6d8cad2",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -334206,7 +334221,7 @@
         {
           "number": 15061,
           "title": "preserve incident edges in indexed card lookups",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -334214,7 +334229,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T23:42:07.361Z",
+      "verified_at": "2026-12-20T12:17:45.547Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -334239,13 +334254,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "24424f17",
-      "content_hash": "5cd794cdce7ed4a41369fc0406039b8fb68015ca18d5320630479d30dfd299db",
+      "source_version": "609d5f20",
+      "content_hash": "dad7bc4a12ca35f35836f07f3b2fd5e03e240c33cc0546e428860d3042e3b809",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T23:42:09.379Z"
+      "persisted_at": "2026-12-20T12:17:46.879Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -342225,13 +342240,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "24424f17",
-      "content_hash": "ab203358e8aadc63a35666724100a146934d7054a13216b565a970e2478bcf4d",
+      "source_version": "609d5f20",
+      "content_hash": "af5621de57b7de73f1a688625f0440f4cfadccb110df7ec63a63719bfbb61b71",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T23:42:09.029Z"
+      "persisted_at": "2026-12-20T12:17:46.590Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -372141,10 +372156,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f40e87d5",
-      "content_hash": "1c9494a7d8ca4256fe8b9b292f84bb6212d2b60e24419bf097c379fc30870923",
+      "source_version": "e6929364",
+      "content_hash": "401f81224bb966ea177746e8ee015084361a83facc33cb60d8a187055f3d10ac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T09:50:16.558Z"
+      "persisted_at": "2026-12-20T12:16:54.098Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -541608,14 +541623,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 15061,
       "title": "preserve incident edges in indexed card lookups",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "24424f17",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "609d5f20",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-19T23:42:07.361Z"
+      "verified_at": "2026-12-20T12:17:45.547Z"
     },
     "domain_intelligence-human-need-intelligence-mattermost-mattermost-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-mattermost-mattermost-core-invariants",
@@ -541633,13 +541648,13 @@
       "item_id": "candidate_directive-preserve-incident-edges-in-indexed-card-lookups",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AINF-preserve-incident-edges-in-indexed-card-lookups.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-A9EZ-preserve-incident-edges-in-indexed-card-lookups.md",
       "title": "preserve incident edges in indexed card lookups",
       "repository": "dosco/deeporg",
-      "source_version": "24424f17",
-      "content_hash": "14820f6d0e2079ce484c3805d083991717cfb3b6458bdf7092d069fbbc3d6f6f",
+      "source_version": "609d5f20",
+      "content_hash": "2563a13430b5b8d545c920b13d3763d6e8fd7390158b1524b6a6425f2976478f",
       "domain_letter": "M",
-      "persisted_at": "2026-12-19T23:42:08.621Z"
+      "persisted_at": "2026-12-20T12:17:46.284Z"
     },
     "candidate_directive-passkey-login-5-5-per-passkey-sessions-and-review-fixes": {
       "item_id": "candidate_directive-passkey-login-5-5-per-passkey-sessions-and-review-fixes",
@@ -541669,13 +541684,13 @@
       "item_id": "candidate_directive-catalog-preserve-incident-edges-in-indexed-card-lookups",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AP4T-catalog-preserve-incident-edges-in-indexed-card-lookups.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ACN9-catalog-preserve-incident-edges-in-indexed-card-lookups.md",
       "title": "catalog): preserve incident edges in indexed card lookups",
-      "repository": "dosco-deeporg-learnings",
+      "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "abc9be41e26ef061f4acdcb788107c3eb7971c74a9343a50864e93466abe5d28",
+      "content_hash": "85863510aed4451b9e4a36167568b60feabddbd35fc42e61ca7d09a1219c6f08",
       "domain_letter": "M",
-      "persisted_at": "2026-12-19T23:42:17.022Z"
+      "persisted_at": "2026-12-20T12:17:50.470Z"
     },
     "rule-15062": {
       "learning_id": "rule-15062",
@@ -544371,6 +544386,84 @@
       "content_hash": "f8edce8aff2062df77d863a84022222da1804fd5cdd29bc109e129edd73a82ec",
       "domain_letter": "A",
       "persisted_at": "2026-12-20T12:03:24.171Z"
+    },
+    "rule-15138": {
+      "learning_id": "rule-15138",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15138,
+      "title": "Reenable tests needing test provider hashing",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "f200f5bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T12:16:48.223Z"
+    },
+    "candidate_directive-reenable-tests-needing-test-provider-hashing": {
+      "item_id": "candidate_directive-reenable-tests-needing-test-provider-hashing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AEPH-reenable-tests-needing-test-provider-hashing.md",
+      "title": "Reenable tests needing test provider hashing",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bbe459933b387ebb956fc2c9d12736eab14eada2a2d16a05a0f3e433b160f970",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T12:17:53.142Z"
+    },
+    "rule-15139": {
+      "learning_id": "rule-15139",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15139,
+      "title": "[MOD-22093] Reduce indexing time for wide documents",
+      "source_url": "https://github.com/RediSearch/RediSearch",
+      "source_version": "34485da4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T12:16:50.303Z"
+    },
+    "candidate_directive-mod-22093-reduce-indexing-time-for-wide-documents": {
+      "item_id": "candidate_directive-mod-22093-reduce-indexing-time-for-wide-documents",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AFTB-mod-22093-reduce-indexing-time-for-wide-documents.md",
+      "title": "[MOD-22093] Reduce indexing time for wide documents",
+      "repository": "redisearch-redisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "20ffdbd181c0782b6d627132899750e9fe6693327d8d28b62ebef12350c5103c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T12:17:54.576Z"
+    },
+    "rule-15140": {
+      "learning_id": "rule-15140",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15140,
+      "title": "Separate ARC inputs by code and stop calls that change nothing",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "e6929364",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T12:16:52.746Z"
+    },
+    "candidate_directive-separate-arc-inputs-by-code-and-stop-calls-that-change-nothing": {
+      "item_id": "candidate_directive-separate-arc-inputs-by-code-and-stop-calls-that-change-nothing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-94NW-separate-arc-inputs-by-code-and-stop-calls-that-change-nothing.md",
+      "title": "Separate ARC inputs by code and stop calls that change nothing",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "e6929364",
+      "content_hash": "b9124a7a5535f6482093d0faed54122928e602cfeffd5158fa054a6f10f3bcb2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T12:16:53.469Z"
     }
   },
   "ai-builder-brain": {

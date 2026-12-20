@@ -20617,3 +20617,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-5e9a7962` | `project://vespa-engine-vespa` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md` | 2026-12-20T11:35:54.459Z |
 | `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `ccec717c` | Multi-dimensional audit evidence | 2026-12-20T12:03:10.742Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `9fd7952e` | Multi-dimensional audit evidence | 2026-12-20T12:03:19.540Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `f200f5bc` | Multi-dimensional audit evidence | 2026-12-20T12:16:48.599Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `34485da4` | Multi-dimensional audit evidence | 2026-12-20T12:16:50.654Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e6929364` | Multi-dimensional audit evidence | 2026-12-20T12:16:53.104Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `609d5f20` | Multi-dimensional audit evidence | 2026-12-20T12:17:45.910Z |

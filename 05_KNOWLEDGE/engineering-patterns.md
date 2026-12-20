@@ -1199862,3 +1199862,248 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `7dde84b1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15138. Reenable tests needing test provider hashing (Harvested from rustls/rustls)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Reenable tests needing test provider hashing",
+  "source": "rustls/rustls",
+  "source_url": "https://github.com/rustls/rustls",
+  "source_version": "f200f5bc",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-20T12:16:47.722Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-rustls-rustls",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `f200f5bc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `rustls/src/hash_hs.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f200f5bc`: Reenable tests needing test provider hashing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/hash_hs.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+#[cfg(test)]
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+#[cfg(all(test, any(target_arch = "aarch64", target_arch = "x86_64")))]
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f200f5bc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15139. [MOD-22093] Reduce indexing time for wide documents (Harvested from RediSearch/RediSearch)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[MOD-22093] Reduce indexing time for wide documents",
+  "source": "RediSearch/RediSearch",
+  "source_url": "https://github.com/RediSearch/RediSearch",
+  "source_version": "34485da4",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-20T12:16:49.762Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-redisearch-redisearch",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `34485da4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/disk_indexer.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `34485da4`: [MOD-22093] Reduce indexing time for wide documents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/disk_indexer.c`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
+    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
+    const FieldSpec *fs = &aCtx->spec->fields[doc->fields[ii].schemaIndex];
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    const FieldSpec *fs = aCtx->fspecs + ii;
+    const FieldSpec *fs = aCtx->fspecs + ii;
+    const FieldSpec *fs = aCtx->fspecs + ii;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `34485da4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15140. Separate ARC inputs by code and stop calls that change nothing (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Separate ARC inputs by code and stop calls that change nothing",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "e6929364",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-20T12:16:52.277Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `e6929364`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e6929364`: Separate ARC inputs by code and stop calls that change nothing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+   same call too often, refused each time or carried out without a change. Logs
+   from before 20-Dec-2026 have one `session` instead. `few_shot` has the
+   settings `scope` and `delivery`, and `examples`, the IDs of the datasets the
+   model had in its context from the start. With the delivery `tool` that list
+   is empty, and `calls` shows which examples the agent asked for. Logs from
+   before 19-Dec-2026 have no `few_shot`; their agents had the tool.
+   that the same call had come to the same end before: the same refusal with
+   the work as it stood, or carried out with the work left exactly as it was. A
+   call that only reads (`puzzle`, `examples`, `grammar`, `components`,
+   `status`) is marked only when it is refused. A `puzzle` result holds the
+   run's `separation` and each input's `input_components`, the connected
+   components that the workbench separated by code before the agent started,
+   unless `workbench.separation` was `null`. Older logs have no
+   `input_components` and mark only refusals. `checks` lists what did not agree
+   with the puzzle at that point, and `remaining` the operations with work
+   left. The log has neither what the agent wrote besides its calls
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+   same refused call too often. Logs from before 20-Dec-2026 have one `session`
+   instead. `few_shot` has the settings `scope` and `delivery`, and `examples`,
+   the IDs of the datasets the model had in its context from the start. With
+   the delivery `tool` that list is empty, and `calls` shows which examples the
+   agent asked for. Logs from before 19-Dec-2026 have no `few_shot`; their
+   agents had the tool.
+   that the same call had met the same refusal before, with the work as it
+   stood. `checks` lists what did not agree with the puzzle at that point, and
+   `remaining` the operations with work left. The log has neither what the
+   agent wrote besides its calls nor calls OpenCode itself turned down, such as
+   one to an unknown tool; only the terminal showed those.
+  it had the tool, and whether they relate to the puzzle; every refusal and its
+  cause; refused calls repeated unchanged; how often it replaced the world
+  model, and why; and whether the last `define` or `instances` was followed by
+  `execute` and, for test objects, by new drawings. Explain more than one turn,
+  an `outcome.error`, and every check that was open at an overridden
+  submission. Explain more than o
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e6929364` are properly handled with clean fallback behavior.

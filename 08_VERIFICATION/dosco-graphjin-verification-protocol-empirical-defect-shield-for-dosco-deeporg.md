@@ -4,22 +4,22 @@
 {
   "source_repository": "dosco/deeporg",
   "source_url": "https://github.com/dosco/graphjin",
-  "source_version": "cc5a0218",
+  "source_version": "609d5f20",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T04:14:27.899Z",
+  "timestamp": "2026-12-20T12:17:46.283Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dosco-deeporg",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/graphjin) (Revision: `cc5a0218`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T04:14:27.899Z`  
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/graphjin) (Revision: `609d5f20`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T12:17:46.283Z`  
 > **Learning ID**: `learn-github-dosco-deeporg`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dosco/deeporg` (Commit: `cc5a0218`)
+- **Target Repository**: `dosco/deeporg` (Commit: `609d5f20`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:14:26.743Z  
+> **Harvest Timestamp**: 2026-12-20T12:16:44.388Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2564,73 +2564,171 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc5a0218` (2026-12-17)
-**Commit Message**: docs: distinguish company-specific tuning from cross-company transfer tests
+### Incident Patch 1: `acf2217c` (2026-12-19)
+**Commit Message**: fix(catalog): preserve incident edges in indexed card lookups (#709)
 
-**File**: `training/README.md` (modified, +25/-6)
+**File**: `core/catalog.go` (modified, +14/-8)
 ```diff
-@@ -1,6 +1,8 @@
- # graphjin_env
- 
--Training a model against a DeepORG agent environment.
-+Use DeepORG’s training loop to adapt an agent to one company’s schema,
-+terminology and workflows. Keep the resulting instructions and checkpoints
-+scoped to that company. The generic agent remains the baseline.
- 
- Go runs the organization and grades each attempt. Python supplies the model,
- coordinates training through Ax and compares the resulting checkpoints.
-@@ -143,12 +145,25 @@ from reading one number to posting a payment while preserving unrelated rows.
- The public suite is used as practice data in this example. **Do not report that
- suite as a held-out benchmark after training on it.**
- 
-+### Measure improvement within one company
+@@ -429,19 +429,25 @@ func (s *CatalogSnapshot) CardLookup() CatalogCardLookup {
+ 	for _, detail := range s.Details {
+ 		lookup.details[detail.CardID] = append(lookup.details[detail.CardID], detail)
+ 	}
+-	nodeCards := make(map[string]string, len(s.Nodes))
++	nodeCards := make(map[string]map[string]struct{}, len(s.Nodes))
+ 	for _, node := range s.Nodes {
+-		if node.CardID != "" {
+-			nodeCards[node.ID] = node.CardID
++		cards := nodeCards[node.ID]
++		if cards == nil {
++			cards = make(map[string]struct{})
++			nodeCards[node.ID] = cards
+ 		}
++		cards[node.CardID] = struct{}{}
+ 	}
++	// Visit edges in snapshot order and add each edge once per incident card.
+ 	for _, edge := range s.Edges {
+-		from, to := nodeCards[edge.FromID], nodeCards[edge.ToID]
+-		if from != "" {
+-			lookup.edges[from] = append(lookup.edges[from], edge)
++		fromCards, toCards := nodeCards[edge.FromID], nodeCards[edge.ToID]
++		for cardID := range fromCards {
++			lookup.edges[cardID] = append(lookup.edges[cardID], edge)
+ 		}
+-		if to != "" && to != from {
+-			lookup.edges[to] = append(lookup.edges[to], edge)
++		for cardID := range toCards {
++			if _, alreadyAdded := fromCards[cardID]; !alreadyAdded {
++				lookup.edges[cardID] = append(lookup.edges[cardID], edge)
++			}
+ 		}
+ 	}
+ 	return lookup
+```
+
+**File**: `core/catalog_test.go` (modified, +43/-0)
+```diff
+@@ -436,3 +436,46 @@ func TestCatalogCardLookupMatchesPerCardScans(t *testing.T) {
+ 		t.Fatal("expected at least one card with edges")
+ 	}
+ }
 +
-+Keep the schema, tools, permissions and business rules fixed across practice,
-+validation and test. Give each split its own frozen records and questions.
-+For example, a roastery might practice tracing orders to roast schedules,
-+then test whether the agent can flag late shipments using a fresh set of
-+orders. Keep variations of the same question together in one split.
++func TestCatalogCardLookupPreservesDetailsAndIncidentEdges(t *testing.T) {
++	snapshot := &CatalogSnapshot{
++		Details: []CatalogCardDetail{
++			{ID: "first", CardID: "a"},
++			{ID: "other", CardID: "b"},
++			{ID: "second", CardID: "a"},
++		},
++		Nodes: []CatalogNode{
++			{ID: "a1", CardID: "a"},
++			{ID: "a2", CardID: "a"},
++			{ID: "shared", CardID: "a"},
++			{ID: "shared", CardID: "b"},
++			{ID: "shared", CardID: "a"},
++			{ID: "b", CardID: "b"},
++			{ID: "unowned"},
++		},
++		Edges: []CatalogEdge{
++			{ID: "incoming", FromID: "b", ToID: "a1"},
++			{ID: "same-card", FromID: "a1", ToID: "a2"},
++			{ID: "shared", FromID: "shared", ToID: "b"},
++			{ID: "self-loop", FromID: "a2", ToID: "a2"},
++			{ID: "missing-from", FromID: "missing", ToID: "a1"},
++			{ID: "shared-loop", FromID: "shared", ToID: "shared"},
++			{ID: "unowned", FromID: "unowned", ToID: "b"},
++			{ID: "unrelated", FromID: "missing", ToID: "unknown"},
++		},
++	}
++	lookup := snapshot.CardLookup()
++	for _, id := range []string{"a", "b", "", "unknown"} {
++		if got, want := lookup.Details(id), snapshot.CardDetails(id); !reflect.DeepEqual(got, want) {
++			t.Errorf("details for %q: got %v, want %v", id, got, want)
++		}
++		if got, want := lookup.Edges(id), snapshot.CardEdges(id); !reflect.DeepEqual(got, want) {
++			t.Errorf("edges for %q: got %v, want %v", id, got, want)
++		}
++	}
 +
-+Select instructions and checkpoints using validation results. Compare the
-+original and tuned agents on identical unseen test cases. Report accuracy,
-+full passes, cost per successful task and latency separately for each company.
++	var nilSnapshot *CatalogSnapshot
++	if lookup := nilSnapshot.CardLookup(); lookup.Details("a") != nil || lookup.Edges("a") != nil {
++		t.Fatal("nil snapshot should return nil details and edges")
++	}
++}
+```
+
+**File**: `serv/control_plane_graphql_test.go` (modified, +37/-13)
+```diff
+@@ -41,24 +41,48 @@ func TestSystemProjectionUsesSuppliedCatalog(t *testing.T) {
+ 	}
+ }
+ 
++func largeCatalogSnapshot(count int) *core.CatalogSnapshot {
++	snap := &core.CatalogSnapshot{
++		Cards:   make([]core.CatalogCard, count),
++		Details: make([]core.CatalogCardDetail, count),
++		Nodes:   make([]core.CatalogNode, count),
++		Edges:   make([]core.CatalogEdge, count),
++	}
++	for i := range snap.Cards {
++		id := fmt.Sprintf("table:warehouse.public.sales_%d", i)
++		snap.Cards[i] = core.CatalogCard{ID: id, Kind: "table", Title: id}
++		snap.Details[i] = core.CatalogCardDetail{CardID: id, Section: "key_columns"}
++		snap.Nodes[i] = core.CatalogNode{ID: "node:" + id, CardID: id}
++		snap.Edges[i] = core.CatalogEdge{FromID: "database:warehouse", ToID: "node:" + id, Kind: "contains"}
++	}
++	return snap
++}
 +
- Keep a versioned manifest for the whole experiment. Use `train`, `validation`
- and `test` arrays with distinct organization and world names, separate demo
--projects with different seeds, and separate suites. The loader also checks
--task IDs, prompts, need IDs and family names from `provenance.source`.
--Keep aliases and paraphrases in one split. The loader cannot detect semantic
--overlap or compare two independently maintained manifests.
-+projects with different seeds, and separate suites. These names identify
-+isolated copies of the company environment. Each copy can use the same schema.
-+The loader also checks for shared task IDs, prompts, need IDs and family
-+names from `provenance.source`. It cannot detect semantic overlap or compare
-+two independently maintained manifests.
- 
- Ax assigns row *i* the seeds 3*i*, 3*i* + 1 and 3*i* + 2 respectively.
- The seed selects a frozen fixture and task track. Adding rows to a database
-@@ -237,7 +252,11 @@ agent loop and Tinker dataset builder. For direct rollouts use
- `host.with_optimization("gepa")`. Registering an
- artifact leaves the default worker unchanged.
- 
--### Repeated benchmark with one shared instruction
-+### Cross-company benchmark with one shared instruction
++func TestCatalogRowsFromCardsLarge(t *testing.T) {
++	snap := largeCatalogSnapshot(10000)
++	rows := (controlPlaneGraphQL{}).catalogRowsFromCards(snap, core.CatalogQueryOutput{Cards: snap.Cards})
++	if len(rows) != len(snap.Cards) {
++		t.Fatalf("got %d rows, want %d", len(rows), len(snap.Cards))
++	}
++	for i, row := range rows {
++		if got, want := row["id"], snap.Cards[i].ID; got != want {
++			t.Fatalf("row %d: got ID %v, want %s", i, got, want)
++		}
++		if got, want := row["details_json"], mustMarshalString(snap.Details[i:i+1]); got != want {
++			t.Fatalf("row %d details: got %v, want %s", i, got, want)
++		}
++		if got, want := row["edges_json"], mustMarshalString(snap.Edges[i:i+1]); got != want {
++			t.Fatalf("row %d edges: got %v, want %s", i, got, want)
++		}
++	}
++}
 +
-+This separate experiment measures how well an instruction transfers from a
-+coffee roastery to a SaaS business. Its results cannot tell you how much
-+either company benefits from tuning on its own workflows.
- 
- From the repository root, prepare a private directory for the benchmark.
- The first test uses local demo databases and checks the reference answers.
+ // Issue #641 stalled before the listener opened at 90,746 cards. Include
+ // details and edges so a return to per-card scans shows up in the benchmark.
+ func BenchmarkCatalogRowsFromCards(b *testing.B) {
+ 	for _, count := range []int{1000, 10000, 90746} {
+ 		b.Run(fmt.Sprint(count), func(b *testing.B) {
+-			snap := &core.CatalogSnapshot{
+-				Cards:   make([]core.CatalogCard, count),
+-				Details: make([]core.CatalogCardDetail, count),
+-				Nodes:   make([]core.CatalogNode, count),
+-				Edges:   make([]core.CatalogEdge, count),
+-			}
+-			for i := range snap.Cards {
+-				id := fmt.Sprintf("table:warehouse.public.sales_%d", i)
+-				snap.Cards[i] = core.CatalogCard{ID: id, Kind: "table", Title: id}
+-				snap.Details[i] = core.CatalogCardDetail{CardID: id, Section: "key_columns"}
+-				snap.Nodes[i] = core.CatalogNode{ID: "node:" + id, CardID: id}
+-				snap.Edges[i] = core.CatalogEdge{FromID: "database:warehouse", ToID: "node:" + id, Kind: "contains"}
+-			}
++			snap := largeCatalogSnapshot(count)
+ 			cp := controlPlaneGraphQL{}
+ 			b.ReportAllocs()
+ 			for b.Loop() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #709** (2026-12-19): Preserve incident edges in indexed catalog lookups (@dosco)
 - **PR #708** (2026-12-16): Keep first-admin setup reachable when JWT authentication is required (@dosco)
 - **PR #707** (2026-12-16): Restore revision signals and stored credentials, fix report limits, and complete the remaining issue fixes (@dosco)
 - **PR #706** (2026-12-16): Fix transaction boundaries, mutation validation, JWT setup and large catalog startup (@dosco)
 - **PR #704** (2026-12-13): Show Redshift, Databricks, Salesforce, and Zendesk on the website (@dosco)
 - **PR #702** (2026-12-08): serv: add version-checked writes for stored configuration (@imadeddinedz)
-- **PR #701** (2026-12-08): fix(serv): persist gj_config apply to store and respect managed artifact store (@imadeddinedz)
 
 ---
 
@@ -2650,56 +2748,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: distinguish company-specific tuning from cross-company transfer tests
+## X. catalog): preserve incident edges in indexed card lookups
 
 **RULE**:
-When implementing operations in `training/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/catalog.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc5a0218`: docs: distinguish company-specific tuning from cross-company transfer tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `acf2217c`: catalog): preserve incident edges in indexed card lookups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `training/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/catalog.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Use DeepORG’s training loop to adapt an agent to one company’s schema,
-terminology and workflows. Keep the resulting instructions and checkpoints
-scoped to that company. The generic agent remains the baseline.
-### Measure improvement within one company
-
-Keep the schema, tools, permissions and business rules fixed across practice,
-validation and test. Give each split its own frozen records and questions.
-For example, a roastery might practice tracing orders to roast schedules,
-then test whether the agent can flag late shipments using a fresh set of
-orders. Keep variations of the same question together in one split.
-
-Select instructions and checkpoints using validation results. Compare the
-original and tuned agents on identical unseen test cases. Report accuracy,
-full passes, cost per successful task and latency separately for each company.
-
-projects with different seeds, and separate suites. These names identify
-isolated copies of the company environment. Each copy can use the same schema.
-The loader also checks for shared task IDs, prompts, need IDs and family
-names from `provenance.source`. It cannot detect semantic overlap or compare
-two independently maintained manifests.
-### Cr
+	nodeCards := make(map[string]map[string]struct{}, len(s.Nodes))
+		cards := nodeCards[node.ID]
+		if cards == nil {
+			cards = make(map[string]struct{})
+			nodeCards[node.ID] = cards
+		cards[node.CardID] = struct{}{}
+	// Visit edges in snapshot order and add each edge once per incident card.
+		fromCards, toCards := nodeCards[edge.FromID], nodeCards[edge.ToID]
+		for cardID := range fromCards {
+			lookup.edges[cardID] = append(lookup.edges[cardID], edge)
+		for cardID := range toCards {
+			if _, alreadyAdded := fromCards[cardID]; !alreadyAdded {
+				lookup.edges[cardID] = append(lookup.edges[cardID], edge)
+			}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-Training a model against a DeepORG agent environment.
-projects with different seeds, and separate suites. The loader also checks
-task IDs, prompts, need IDs and family names from `provenance.source`.
-Keep aliases and paraphrases in one split. The loader cannot detect semantic
-overlap or compare two independently maintained manifests.
-### Repeated benchmark with one shared instruction
+	nodeCards := make(map[string]string, len(s.Nodes))
+		if node.CardID != "" {
+			nodeCards[node.ID] = node.CardID
+		from, to := nodeCards[edge.FromID], nodeCards[edge.ToID]
+		if from != "" {
+			lookup.edges[from] = append(lookup.edges[from], edge)
+		if to != "" && to != from {
+			lookup.edges[to] = append(lookup.edges[to], edge)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc5a0218` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `acf2217c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

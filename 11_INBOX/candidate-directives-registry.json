@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T12:03:27.589Z",
+  "last_updated": "2026-12-20T12:17:54.576Z",
   "directives": [
     {
       "id": "CD-001",
@@ -169609,14 +169609,14 @@
       "domain_letter": "A"
     },
     {
-      "id": "CD-AINF",
+      "id": "CD-A9EZ",
       "directive_title": "preserve incident edges in indexed card lookups",
       "source_repo": "dosco/deeporg",
-      "source_commit": "24424f17",
-      "staged_file": "11_INBOX/candidate-directives/CD-AINF-preserve-incident-edges-in-indexed-card-lookups.md",
+      "source_commit": "609d5f20",
+      "staged_file": "11_INBOX/candidate-directives/CD-A9EZ-preserve-incident-edges-in-indexed-card-lookups.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-19",
+      "date_staged": "2026-12-20",
       "domain_letter": "M"
     },
     {
@@ -169638,14 +169638,14 @@
       "staged_date": "2026-12-19"
     },
     {
-      "id": "CD-AP4T",
+      "id": "CD-ACN9",
       "directive_title": "catalog): preserve incident edges in indexed card lookups",
-      "source_repo": "dosco-deeporg-learnings",
+      "source_repo": "dosco-graphjin-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-AP4T-catalog-preserve-incident-edges-in-indexed-card-lookups.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ACN9-catalog-preserve-incident-edges-in-indexed-card-lookups.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-19",
+      "date_staged": "2026-12-20",
       "domain_letter": "M"
     },
     {
@@ -171460,6 +171460,66 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-02C63E-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-AEPH",
+      "directive_title": "Reenable tests needing test provider hashing",
+      "source_repo": "rustls-rustls-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AEPH-reenable-tests-needing-test-provider-hashing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-AFTB",
+      "directive_title": "[MOD-22093] Reduce indexing time for wide documents",
+      "source_repo": "redisearch-redisearch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AFTB-mod-22093-reduce-indexing-time-for-wide-documents.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-94NW",
+      "directive_title": "Separate ARC inputs by code and stop calls that change nothing",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "e6929364",
+      "staged_file": "11_INBOX/candidate-directives/CD-94NW-separate-arc-inputs-by-code-and-stop-calls-that-change-nothing.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7F5E24",
+      "directive_title": "catalog): preserve incident edges in indexed card lookups",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-graphjin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7F5E24-catalog-preserve-incident-edges-in-index.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-2815C8",
+      "directive_title": "Reenable tests needing test provider hashing",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rustls-rustls",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2815C8-reenable-tests-needing-test-provider-has.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-BAB854",
+      "directive_title": "[MOD-22093] Reduce indexing time for wide documents",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "redisearch-redisearch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BAB854--mod-22093-reduce-indexing-time-for-wide.md",
       "staged_date": "2026-12-20"
     }
   ]

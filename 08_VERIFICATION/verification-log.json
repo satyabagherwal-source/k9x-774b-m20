@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-FBUU",
-    "timestamp": "2026-12-18T11:50:22.662Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "2d96b2196e6acec071082d8d0bf3e7a5f5b9803e782600a55554e3d8039e4811",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-6UFH",
-    "timestamp": "2026-12-18T12:11:46.445Z",
-    "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
-    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
-    "contentHash": "cb63f908bfec0b47df032a41934faebd5303f77a726bee4225bd1c24061a30d4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-PL6X",
-    "timestamp": "2026-12-18T12:26:20.937Z",
-    "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
-    "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
-    "contentHash": "1532ac9e51606e192b069a08145666e3ecdb655ae1ac4ab162c2820a57938677",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-PVLB",
-    "timestamp": "2026-12-18T12:26:34.415Z",
-    "repository": "pinecone-io/examples",
-    "learningId": "learn-github-pinecone-io-examples",
-    "contentHash": "576e0727a4aeac074b4444f2c2d2520e551901532f0d5252b98ace128b6e4058",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-YL8I",
     "timestamp": "2026-12-18T13:01:20.514Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7432,66 @@
     "contentHash": "510c1c75c4a8404e6d9c16b9a0aba5bf40d186649aec9edc73e941c6e3b8c0e5",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-90WG",
+    "timestamp": "2026-12-20T12:16:48.592Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "6c9bb6a413634ca7be5c131c4f6419eff69595e187d87e461bc468dce0de9137",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-92HL",
+    "timestamp": "2026-12-20T12:16:50.649Z",
+    "repository": "RediSearch/RediSearch",
+    "learningId": "learn-github-redisearch-redisearch",
+    "contentHash": "a5516b45020f1d4d54b7bf57314a9052a541bc253ae422f1d2ac4d216214edf1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-94DN",
+    "timestamp": "2026-12-20T12:16:53.099Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "64abb63c459637ab9325ad1badcbe485f83770c9a80d58b3137254bd9d204923",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-A94G",
+    "timestamp": "2026-12-20T12:17:45.904Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "7095ac138b79edd950afa1ecd2b4fc1a4473fe3221479516859a18d4e6d8cad2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

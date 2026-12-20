@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T12:03:19.629Z",
+  "last_updated": "2026-12-20T12:17:45.921Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "b494a376e2264fd796092b24665b49cfe82c219329b9163c0f437e38865e22b2",
-      "verified_at": "2026-12-20T11:14:37.350Z",
+      "content_hash": "64abb63c459637ab9325ad1badcbe485f83770c9a80d58b3137254bd9d204923",
+      "verified_at": "2026-12-20T12:16:53.114Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T11:14:37.350Z"
+      "last_updated": "2026-12-20T12:16:53.114Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "8b238cae5bac5272a3fa6c221a1134e193bc50834b5e0e3017ab4064110a4634",
-      "verified_at": "2026-12-18T23:43:53.878Z",
+      "content_hash": "6c9bb6a413634ca7be5c131c4f6419eff69595e187d87e461bc468dce0de9137",
+      "verified_at": "2026-12-20T12:16:48.608Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T23:43:53.878Z"
+      "last_updated": "2026-12-20T12:16:48.608Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "22a6d4a67f356064fbe3ed0c4175bd076a4abd703d51d6187782590c50f3e69b",
-      "verified_at": "2026-12-19T04:58:28.595Z",
+      "content_hash": "a5516b45020f1d4d54b7bf57314a9052a541bc253ae422f1d2ac4d216214edf1",
+      "verified_at": "2026-12-20T12:16:50.662Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T04:58:28.595Z"
+      "last_updated": "2026-12-20T12:16:50.662Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "f937492a5d2dc043680b9262b53da889d428cefeeb6714ba2525d386ee555f03",
-      "verified_at": "2026-12-19T23:42:08.111Z",
+      "content_hash": "7095ac138b79edd950afa1ecd2b4fc1a4473fe3221479516859a18d4e6d8cad2",
+      "verified_at": "2026-12-20T12:17:45.920Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T23:42:08.111Z"
+      "last_updated": "2026-12-20T12:17:45.920Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

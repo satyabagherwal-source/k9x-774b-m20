@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T12:03:27.966Z",
+  "last_updated": "2026-12-20T12:17:54.879Z",
   "total_records": 4525,
   "domains": {
     "A": {
@@ -18132,8 +18132,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "44ad8ce4dedb7e6258a58cd6006c37f9e97b4e4adc49041ff0e59d243ac8fedb",
-      "created_at": "2026-12-18T04:14:35.715Z"
+      "content_hash": "a38555692d30e5ee5fb9aa61586af024f3a37c87e9e1d01122e885e47dba3bd0",
+      "created_at": "2026-12-20T12:17:50.777Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -18288,8 +18288,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "b70993525f9c1e69a050e6373580040ca3045a6a17ef0a5e3922a79043ae259e",
-      "created_at": "2026-12-20T11:14:39.260Z"
+      "content_hash": "d6080acc03719151cc67246d4b2b15d9b011a58e7a68a072f9dbb249c895b14c",
+      "created_at": "2026-12-20T12:16:53.773Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -26783,8 +26783,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "9e8feed8d0e653352ef68bcdc838889b102a8e7eea181a04b79cdbb05e730daf",
-      "created_at": "2026-12-18T23:43:54.268Z"
+      "content_hash": "2b32edd3a12396c546b8f2aa34f378822272a68cd40acaa500e2b105c3497482",
+      "created_at": "2026-12-20T12:16:49.308Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -26801,8 +26801,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "7f66f31e0940066e28a5b3308f168984c25c6e664c4c8ab852f0e3f904a7ca74",
-      "created_at": "2026-12-18T23:44:37.337Z"
+      "content_hash": "0da5acb2573630b4df57e8d678ed7e2298d131a56fd3294dc15ac65b7505700c",
+      "created_at": "2026-12-20T12:17:53.449Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -30076,8 +30076,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "ceeeed12ebbecf4201a6bfd86d75738ed883732c9550c350f8830e3c485cb317",
-      "created_at": "2026-12-19T04:58:29.268Z"
+      "content_hash": "ffaa0362e3fb5049d4e99207c6be329a9cdb916baec8e298292ce08f6f4ffbc6",
+      "created_at": "2026-12-20T12:16:51.304Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -38201,8 +38201,8 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-learnings-architecture-intelligence-redisearch-redisearch-.md",
       "repository": "redisearch-redisearch-learnings",
-      "content_hash": "f3d23a72efd75062440610a21597d31e24896dd05465a9f9396c6c45a51e85e1",
-      "created_at": "2026-12-19T04:58:37.090Z"
+      "content_hash": "8d15e0f4925e1cc36cada86a5644b9f0d31a7a8c499c5ad89f4a205ddea645c2",
+      "created_at": "2026-12-20T12:17:54.879Z"
     },
     "DOM-J-FBEC7580": {
       "record_id": "DOM-J-FBEC7580",
@@ -41227,10 +41227,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "ab203358e8aadc63a35666724100a146934d7054a13216b565a970e2478bcf4d",
-      "created_at": "2026-12-19T23:42:09.029Z"
+      "content_hash": "af5621de57b7de73f1a688625f0440f4cfadccb110df7ec63a63719bfbb61b71",
+      "created_at": "2026-12-20T12:17:46.590Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
