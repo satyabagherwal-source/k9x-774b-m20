@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T03:43:29.405Z",
-    "lastVerified": "2026-12-20T03:43:29.405Z",
+    "lastChecked": "2026-12-20T04:43:59.080Z",
+    "lastVerified": "2026-12-20T04:43:59.080Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T04:31:00.934Z",
-    "lastVerified": "2026-12-20T04:31:00.934Z",
+    "lastChecked": "2026-12-20T04:43:59.093Z",
+    "lastVerified": "2026-12-20T04:43:59.093Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1123,9 +1123,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-19T21:59:11.397Z",
+    "lastChecked": "2026-12-20T04:43:54.079Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-19T21:59:11.397Z"
+    "lastVerified": "2026-12-20T04:43:54.079Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -1874,12 +1874,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "siderolabs-talos": {
-    "name": "siderolabs/talos",
+    "name": "talos",
     "officialUrl": "https://github.com/siderolabs/talos",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T01:24:48.942Z",
-    "lastVerified": "2026-12-19T01:24:48.942Z",
+    "lastChecked": "2026-12-20T04:43:51.689Z",
+    "lastVerified": "2026-12-20T04:43:51.689Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-siderolabs-talos",
@@ -1888,7 +1888,8 @@
     "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5e08d894"
   },
   "sigstore-cosign": {
     "name": "cosign",
@@ -2752,12 +2753,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "invertase-react-native-firebase": {
-    "name": "invertase/react-native-firebase",
+    "name": "react-native-firebase",
     "officialUrl": "https://github.com/invertase/react-native-firebase",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T19:59:36.108Z",
-    "lastVerified": "2026-12-16T19:59:36.108Z",
+    "lastChecked": "2026-12-20T04:43:49.464Z",
+    "lastVerified": "2026-12-20T04:43:49.464Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-invertase-react-native-firebase",
@@ -2766,7 +2767,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "98e434ee"
   },
   "easegress-io-easegress": {
     "name": "easegress",
@@ -4086,8 +4088,8 @@
     "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T12:26:17.434Z",
-    "lastVerified": "2026-12-18T12:26:17.434Z",
+    "lastChecked": "2026-12-20T04:43:44.142Z",
+    "lastVerified": "2026-12-20T04:43:44.142Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-wasm-bindgen-wasm-pack",
@@ -5286,9 +5288,9 @@
   "skytable-skytable": {
     "name": "skytable",
     "officialUrl": "https://github.com/skytable/skytable",
-    "lastChecked": "2026-12-18T22:44:27.767Z",
+    "lastChecked": "2026-12-20T04:43:56.563Z",
     "revisionIdentifier": "b5e93bbc",
-    "lastVerified": "2026-12-18T22:44:27.767Z"
+    "lastVerified": "2026-12-20T04:43:56.563Z"
   },
   "nvidia-cuda-rust": {
     "name": "NVIDIA/cuda-rust",
@@ -8768,12 +8770,12 @@
     "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T12:59:01.113Z",
-    "lastVerified": "2026-12-14T12:59:01.113Z",
+    "lastChecked": "2026-12-20T04:43:46.771Z",
+    "lastVerified": "2026-12-20T04:43:46.771Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
-    "contentHash": "e446c9b1a887ef5664e27d58e0f45bbe396ed81e90f33cf0b5eaa0bb7e0bf718",
+    "contentHash": "ebe0d0aa0cfbc7855c052b22dfa783e6ca03007dad3802d2796819a4588796ae",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

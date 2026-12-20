@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T04:30:49.957Z",
-  "total_cycles_completed": 19284,
-  "total_learnings_persisted": 19284,
+  "last_updated": "2026-12-20T04:43:48.075Z",
+  "total_cycles_completed": 19285,
+  "total_learnings_persisted": 19285,
   "total_rules_promoted": 16317,
   "history": [
-    {
-      "timestamp": "2026-12-19T09:37:52.907Z",
-      "repository": "Qwen/Qwen3.8-Flash-Next",
-      "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T09:59:48.060Z",
       "repository": "callstack/react-native-builder-bob",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-20T04:30:49.957Z",
       "repository": "fishaudio/drama-3",
       "learningId": "learn-huggingface-fishaudio-drama-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T04:43:48.075Z",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

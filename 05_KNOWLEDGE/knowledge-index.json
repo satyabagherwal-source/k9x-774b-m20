@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T04:31:06.340Z",
+  "last_updated": "2026-12-20T04:44:04.920Z",
   "total_verified_learnings": 9370,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "73ac8ff3649c907d56954230c790535b777ee1e1309875390562587c3afb283c",
+      "content_hash": "616fe47fc55508d7ff6e47796d7318dd2e3f37bd8d69987372579161178555b9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T04:18:03.783Z"
+      "persisted_at": "2026-12-20T04:44:04.489Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2726db5ead623757445bfa62315cd75fde1556032575d21b00bc687bffd81c63",
+      "content_hash": "ae4351fc80424ba69bff7aa4bc1fc622352c7327ae6293261d953991e9bda381",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T04:18:04.252Z"
+      "persisted_at": "2026-12-20T04:44:04.920Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4a5aa7c6925adf61439fbcf45c2c663e87d6f857d55d7063b03fb1e12b831b7",
+      "content_hash": "d8777c7bb62656f0561df5ce924fc7b0d7cde96c9a368d672f8247c2eafcb97a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T04:18:01.269Z"
+      "persisted_at": "2026-12-20T04:44:02.358Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -501696,7 +501696,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash-1214",
-      "content_hash": "e446c9b1a887ef5664e27d58e0f45bbe396ed81e90f33cf0b5eaa0bb7e0bf718",
+      "content_hash": "ebe0d0aa0cfbc7855c052b22dfa783e6ca03007dad3802d2796819a4588796ae",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md",
       "promoted_rules": [],
@@ -501705,7 +501705,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T12:59:01.860Z",
+      "verified_at": "2026-12-20T04:43:47.480Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -501722,9 +501722,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1214 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash-1214",
-      "content_hash": "de3e4663639268380736ca7f2b502198968655e93df6063b7578891f5fe92c30",
+      "content_hash": "43bdb44bbd640090b3297e872080bfee68caf0b8a8ad11207b706a9a546667d7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T12:59:02.792Z"
+      "persisted_at": "2026-12-20T04:43:48.508Z"
     },
     "rule-13993": {
       "learning_id": "rule-13993",
@@ -501786,9 +501786,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings",
       "source_version": "HEAD",
-      "content_hash": "23ec3c813cd9ad1c8223d0bdc4ea5869a0549aa2d48ce0addba3af864dc6ff20",
+      "content_hash": "5e2ab398b7b71358a8603247ec8d5c21e935c88990aecead3abb6007209fc5e2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T13:00:03.286Z"
+      "persisted_at": "2026-12-20T04:43:59.841Z"
     },
     "learn-github-mrjackwills-oxker": {
       "learning_id": "learn-github-mrjackwills-oxker",
@@ -521312,13 +521312,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5A0F-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2QLQ-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5bcc5a8ddd8236dc796e6c36336f8ea8c076fc687dc66d495f35efdb15cd146",
+      "content_hash": "503b3e106548c13405a30a3d5992ab76cef2cc53cfb0ca3360c23b231b58b467",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T04:18:00.304Z"
+      "persisted_at": "2026-12-20T04:44:01.455Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521328,9 +521328,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0ad707498415dc505021de148bd5fa90d2adafe4912b97b4246a8988c50b59a",
+      "content_hash": "84423931462e14f37a9af96faee1d63b338934820cdb05f7904b19265e281c21",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T04:18:00.819Z"
+      "persisted_at": "2026-12-20T04:44:01.900Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -541702,13 +541702,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5C9T-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2SLC-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "05af53118249736232dc9082207ef5b9a4dd7c9b519c0a2c201db7d6dc23bfa8",
+      "content_hash": "4b43105bf20c2eb2570790339d514b56c541da1d8bfdc76ab512b0e5c87b5398",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T04:18:03.234Z"
+      "persisted_at": "2026-12-20T04:44:04.033Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",

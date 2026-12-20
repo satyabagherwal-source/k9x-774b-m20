@@ -20557,3 +20557,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-20T03:56:15.750Z |
 | `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-20T04:17:49.526Z |
 | `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-20T04:30:49.940Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-20T04:43:48.056Z |

@@ -20524,3 +20524,4 @@
 | `CYCLE-20261220-DBEO` | `2026-12-20T03:56:15.744Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`da1dc90e...`) |
 | `CYCLE-20261220-51OV` | `2026-12-20T04:17:49.519Z` | `LiquidAI/LFM2.5-24B-A2B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15083, Rule 15084, Rule 15085` | Yes (`fe6a75b6...`) |
 | `CYCLE-20261220-LRV1` | `2026-12-20T04:30:49.933Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`93ff0b75...`) |
+| `CYCLE-20261220-2G9C` | `2026-12-20T04:43:48.048Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1214` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md` | Yes (`ebe0d0aa...`) |

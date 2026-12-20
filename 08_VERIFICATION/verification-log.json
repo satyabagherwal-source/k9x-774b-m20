@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-MSG2",
-    "timestamp": "2026-12-18T06:20:15.362Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "2bca206d7d44cc4974731005f5d6eb60a69d9399e0207166e225008b156532d0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-309V",
     "timestamp": "2026-12-18T06:32:52.003Z",
     "repository": "openbmb/MiniCPM5-15B-A2.5B",
@@ -7490,6 +7475,21 @@
     "repository": "fishaudio/drama-3",
     "learningId": "learn-huggingface-fishaudio-drama-3",
     "contentHash": "93ff0b750cc1121462f3500c7fa3f122df8950166ef48f8afdfd88b6f55977de",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-2G9C",
+    "timestamp": "2026-12-20T04:43:48.048Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
+    "contentHash": "ebe0d0aa0cfbc7855c052b22dfa783e6ca03007dad3802d2796819a4588796ae",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

@@ -14855,8 +14855,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4.1-flash-1214",
     "license": "Open-Source",
-    "contentHash": "e446c9b1a887ef5664e27d58e0f45bbe396ed81e90f33cf0b5eaa0bb7e0bf718",
-    "lastHarvestedAt": "2026-12-14T12:59:02.293Z",
+    "contentHash": "ebe0d0aa0cfbc7855c052b22dfa783e6ca03007dad3802d2796819a4588796ae",
+    "lastHarvestedAt": "2026-12-20T04:43:48.056Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214"
   },
   "infinitary-labs-infinitary-apps": {

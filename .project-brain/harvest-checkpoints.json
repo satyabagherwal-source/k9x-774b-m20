@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T04:30:49.961Z",
+  "last_updated": "2026-12-20T04:43:48.079Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -22491,14 +22491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
-      "content_hash": "e446c9b1a887ef5664e27d58e0f45bbe396ed81e90f33cf0b5eaa0bb7e0bf718",
-      "verified_at": "2026-12-14T12:59:02.305Z",
+      "content_hash": "ebe0d0aa0cfbc7855c052b22dfa783e6ca03007dad3802d2796819a4588796ae",
+      "verified_at": "2026-12-20T04:43:48.078Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T12:59:02.305Z"
+      "last_updated": "2026-12-20T04:43:48.078Z"
     },
     "infinitary-labs/infinitary-apps": {
       "repository": "infinitary-labs/infinitary-apps",
