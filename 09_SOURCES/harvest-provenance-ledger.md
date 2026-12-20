@@ -20537,3 +20537,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-20T01:51:02.221Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `069d2412` | Multi-dimensional audit evidence | 2026-12-20T01:51:10.982Z |
 | `learn-dom-d-777be266` | `project://gardener-gardener` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md` | 2026-12-20T01:51:55.997Z |
+| `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-12-20T02:05:18.322Z |
+| `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/op-studio` | `a05cbad4` | Multi-dimensional audit evidence | 2026-12-20T02:05:20.297Z |
+| `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `8cf71e01` | Multi-dimensional audit evidence | 2026-12-20T02:05:25.516Z |

@@ -6080,3 +6080,7 @@ https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-19T18:39:19.567Z] ---
 # [HUGGINGFACE-AI-MODELS] GeneralReasoning/Relic-Y2K-20B-Chat (3283 score) - Verified Hugging Face Model: GeneralReasoning/Relic-Y2K-20B-Chat (213 likes, 115
 https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-20T02:05:09.406Z] ---
+# [MOBILE-CROSS-PLATFORM] ZSeven-W/op-studio (4320 score) - The world's first open-source AI-native vector design tool and the first to feat
+https://github.com/ZSeven-W/op-studio

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T01:51:11.000Z",
-  "total_cycles_completed": 19264,
-  "total_learnings_persisted": 19264,
-  "total_rules_promoted": 16305,
+  "last_updated": "2026-12-20T02:05:25.522Z",
+  "total_cycles_completed": 19267,
+  "total_learnings_persisted": 19267,
+  "total_rules_promoted": 16307,
   "history": [
-    {
-      "timestamp": "2026-12-19T07:24:54.424Z",
-      "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-      "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T07:24:58.756Z",
-      "repository": "meta/folly",
-      "learningId": "learn-github-meta-folly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T07:40:02.597Z",
-      "repository": "CompVis/stable-diffusion-v1-4",
-      "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T07:40:05.470Z",
       "repository": "google/tcmalloc",
@@ -1403,6 +1382,27 @@
       "repository": "gardener/gardener",
       "learningId": "learn-github-gardener-gardener",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:05:18.334Z",
+      "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+      "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:05:20.306Z",
+      "repository": "ZSeven-W/op-studio",
+      "learningId": "learn-github-zseven-w-op-studio",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:05:25.522Z",
+      "repository": "feathersjs/feathers",
+      "learningId": "learn-github-feathersjs-feathers",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

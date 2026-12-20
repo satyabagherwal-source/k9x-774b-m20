@@ -585,8 +585,8 @@
     "sourceUrl": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
     "sourceVersion": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
     "license": "Open-Source",
-    "contentHash": "0b6ae502025b048e525783d9c5d2ccd7a6a8a7366db24855fb366e5ab289917d",
-    "lastHarvestedAt": "2026-12-14T09:46:58.203Z",
+    "contentHash": "922e315f8db8d3725b54b7f1de851aa98f85740da4ba7e00013cfcdb40f84c75",
+    "lastHarvestedAt": "2026-12-20T02:05:18.322Z",
     "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2"
   },
   "hf-psrben-visionhope": {
@@ -2903,10 +2903,10 @@
     "repository": "feathersjs/feathers",
     "platform": "github",
     "sourceUrl": "https://github.com/feathersjs/feathers",
-    "sourceVersion": "d46fa911",
+    "sourceVersion": "8cf71e01",
     "license": "MIT",
-    "contentHash": "b71f505d4efa763fa60896f7696e9e82ecea713155eaffcccfb06edf7c12ce9f",
-    "lastHarvestedAt": "2026-12-16T17:30:48.957Z",
+    "contentHash": "20a5e9a6e8a179c6b068b4d80f9a99dcb335664e020905bd38143680a5bf8e8b",
+    "lastHarvestedAt": "2026-12-20T02:05:25.516Z",
     "learningId": "learn-github-feathersjs-feathers"
   },
   "litmuschaos-litmus": {
@@ -15168,5 +15168,15 @@
     "contentHash": "3a76209e791046788dc358f2afa050783a8285d28faaca788d355fae21eeb48a",
     "lastHarvestedAt": "2026-12-19T18:39:25.992Z",
     "learningId": "learn-huggingface-generalreasoning-relic-y2k-20b-chat"
+  },
+  "zseven-w-op-studio": {
+    "repository": "ZSeven-W/op-studio",
+    "platform": "github",
+    "sourceUrl": "https://github.com/ZSeven-W/op-studio",
+    "sourceVersion": "a05cbad4",
+    "license": "MIT",
+    "contentHash": "d01289f8f9f8e13a0018db03b649dc98c72824fb1f3988166886f37fd71335a8",
+    "lastHarvestedAt": "2026-12-20T02:05:20.297Z",
+    "learningId": "learn-github-zseven-w-op-studio"
   }
 }

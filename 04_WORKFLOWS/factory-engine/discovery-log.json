@@ -24565,5 +24565,20 @@
     "downloads": 1153,
     "qualityScore": 3283,
     "discoveredAt": "2026-12-19T18:37:11.810Z"
+  },
+  {
+    "name": "op-studio",
+    "fullName": "ZSeven-W/op-studio",
+    "url": "https://github.com/ZSeven-W/op-studio",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "The world's first open-source AI-native vector design tool and the first to feature concurrent Agent Teams. Design-as-Code. Turn prompts into UI directly on the live canvas. A modern alternative to Pencil.",
+    "stars": 7672,
+    "forks": 667,
+    "openIssues": 17,
+    "language": "Rust",
+    "qualityScore": 4320,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-20T02:03:07.686Z"
   }
 ]

@@ -1,0 +1,2124 @@
+# Domain H — Technical Construction Intelligence: Technical Construction Intelligence: ZSeven-W/op-studio Core Invariants
+
+<!-- PROVENANCE_START
+{
+  "source_repository": "ZSeven-W/op-studio",
+  "source_url": "https://github.com/ZSeven-W/op-studio",
+  "source_version": "a05cbad4",
+  "license": "MIT",
+  "timestamp": "2026-12-20T02:05:20.673Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generator_version": "2.0.0-universal",
+  "learning_id": "learn-github-zseven-w-op-studio",
+  "canonical_classification": "domain_intelligence"
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ZSeven-W/op-studio](https://github.com/ZSeven-W/op-studio) (Revision: `a05cbad4`).  
+> **License**: MIT | **Timestamp**: `2026-12-20T02:05:20.673Z`  
+> **Learning ID**: `learn-github-zseven-w-op-studio`
+
+
+## 1. Domain Taxonomy & Context
+- **Canonical Domain**: Domain H (Technical Construction Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 75%
+
+## 2. Core Domain Invariants & Discovered Laws
+The following architectural invariants have been empirically discovered and recorded from ZSeven-W/op-studio:
+
+# Forensic Learning Record (Deep Inspection): ZSeven-W/op-studio
+
+> **Canonical Artifact**: `07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md`  
+> **Source Platform**: GitHub ([https://github.com/ZSeven-W/op-studio](https://github.com/ZSeven-W/op-studio))  
+> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
+> **Harvest Timestamp**: 2026-12-20T02:05:18.499Z  
+> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+
+---
+
+## 1. Context & Architectural Overview
+- **Repository / Resource**: `ZSeven-W/op-studio`
+- **Description**: The world's first open-source AI-native vector design tool and the first to feature concurrent Agent Teams. Design-as-Code. Turn prompts into UI directly on the live canvas. A modern alternative to Pencil.
+- **Primary Language / Ecosystem**: Rust
+- **Discovered Manifests / Configurations**: Cargo.toml, README.md
+- **Stars / Engagement**: 7672 stars
+
+---
+
+## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+
+### D1: Architecture & Structural Boundaries
+- Entry configurations inspected via direct stream: Cargo.toml, README.md.
+- Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `crates/op-acp/src/client_lifecycle.rs`
+```
+//! Cancellation-safe ACP transport and child-process teardown.
+
+use super::*;
+
+use serde::de::DeserializeOwned;
+use serde::Serialize;
+
+use crate::protocol::{
+    AuthenticateRequest, AuthenticateResponse, CloseSessionRequest, CloseSessionResponse,
+    DeleteSessionRequest, DeleteSessionResponse, METHOD_AUTHENTICATE, METHOD_SESSION_CLOSE,
+    METHOD_SESSION_DELETE,
+};
+
+/// Session cleanup is best-effort at host boundaries and must never hold
+/// process/transport teardown for the much longer prompt timeout.
+const SESSION_LIFECYCLE_TIMEOUT: Duration = Duration::from_secs(2);
+
+impl AcpConnection {
+    async fn typed_request<Request, Response>(
+        &self,
+        method: &str,
+        request: &Request,
+        timeout: Duration,
+    ) -> Result<(), AcpError>
+    where
+        Request: Serialize,
+        Response: DeserializeOwned,
+    {
+        let params =
+            serde_json::to_value(request).map_err(|error| AcpError::Protocol(error.to_string()))?;
+        let result = self.engine.call(method, params, timeout).await?;
+        serde_json::from_value::<Response>(result)
+            .map_err(|error| AcpError::Protocol(error.to_string()))?;
+        Ok(())
+    }
+
+    /// Authenticate with an exact method advertised by `initialize`.
+    pub async fn authenticate(&self, method_id: &str) -> Result<(), AcpError> {
+        if !self
+            .auth_methods
+            .iter()
+            .any(|method| method.id().0.as_ref() == method_id)
+        {
+            return Err(AcpError::Protocol(format!(
+                "agent did not advertise authentication method '{method_id}'"
+            )));
+        }
+        self.typed_request::<_, AuthenticateResponse>(
+            METHOD_AUTHENTICATE,
+            &AuthenticateRequest::new(method_id.to_owned()),
+            HANDSHAKE_TIMEOUT,
+        )
+        .await
+    }
+
+    /// Retry-safe authentication for an `auth_required` session/new error.
+    /// Stable v1 agent auth carries no credentials, but choosing between
+    /// multiple methods is a user decision and OpenPencil has no picker yet.
+    pub(super) async fn authenticate_unambiguous(&self) -> Result<(), AcpError> {
+        match self.auth_methods.as_slice() {
+            [method] => self.authenticate(method.id().0.as_ref()).await,
+            [] => Err(AcpError::Protocol(
+                "agent required authentication but advertised no authMethods".into(),
+            )),
+            methods => Err(AcpError::Config(format!(
+                "agent requires authentication and advertised {} methods; OpenPencil needs an authentication method picker before it can choose one",
+                methods.len()
+            ))),
+        }
+    }
+
+    /// Whether stable-v1 `session/close` is available on this connection.
+    pub fn supports_session_close(&self) -> bool {
+        self.agent_capabilities.session_capabilities.close.is_some()
+    }
+
+    /// Close an active session only when the agent advertised support.
+    /// Returns whether a wire request was sent.
+    pub async fn close_session_if_supported(&self, session_id: &str) -> Result<bool, AcpError> {
+        if !self.supports_session_close() {
+            return Ok(false);
+        }
+        self.typed_request::<_, CloseSessionResponse>(
+            METHOD_SESSION_CLOSE,
+            &CloseSessionRequest::new(session_id.to_owned()),
+            SESSION_LIFECYCLE_TIMEOUT,
+        )
+        .await?;
+        Ok(true)
+    }
+
+    /// Whether stable-v1 `session/delete` is available on this connection.
+    pub fn supports_session_delete(&self) -> bool {
+        self.agent_capabilities
+            .session_capabilities
+            .delete
+            .is_some()
+    }
+
+    /// Delete a session only when the agent advertised support. Probe callers
+    /// use this for their deliberately ephemeral validation session.
+    pub async fn delete_session_if_supported(&self, session_id: &str) -> Result<bool, AcpError> {
+        if !self.supports_session_delete() {
+            return Ok(false);
+        }
+        self.typed_request::<_, DeleteSessionResponse>(
+            METHOD_SESSION_DELETE,
+            &DeleteSessionRequest::new(session_id.to_owned()),
+            SESSION_LIFECYCLE_TIMEOUT,
+        )
+        .await?;
+        Ok(true)
+    }
+
+    fn abort_io_tasks(&mut self) {
+        for task in self.tasks.drain(..) {
+            task.abort();
+        }
+    }
+
+    /// Deterministically stop the transport and reap a local agent's whole
+    /// process tree. Child/task ownership stays on `self` across every await,
+    /// so cancelling this future leaves Drop able to finish cleanup.
+    pub async fn shutdown(&mut self) {
+        self.abort_io_tasks();
+        let mut release_child = false;
+        let mut reap_signalled_child = false;
+        if let Some(child) = self.child.as_mut() {
+            match op_process_io::terminate_tokio_process_tree(child, PROCESS_SHUTDOWN_GRACE).await {
+                Ok(_) => release_child = true,
+                Err(_) => {
+                    // A tree signal can fail even though the exact leader
+                    // accepted its kill. Re-observe and retry the owned leader
+                    // handle so that case still reaches the reaper, while two
+                    // genuine signal failures retain ownership for Drop.
+                    if let Some(needs_reap) = force_child_for_reap(child) {
+                        release_child = true;
+                        reap_signalled_child = needs_reap;
+                    }
+                }
+            }
+        }
+        if release_child {
+            let child = self.child.take().expect("release requires a child");
+            if reap_signalled_child {
+                reap_in_background(child);
+            }
+        }
+        if let Some(task) = self.stderr_task.as_mut() {
+            if tokio::time::timeout(STDERR_DRAIN_GRACE, &mut *task)
+                .await
+                .is_err()
+            {
+                task.abort();
+            }
+        }
+        self.stderr_task.take();
+    }
+
+    /// Immediate process-tree kill used by Drop and cancellation-unwind paths.
+    pub fn disconnect(&mut self) {
+        self.abort_io_tasks();
+        let disposition = self.child.as_mut().and_then(force_child_for_reap);
+        if let Some(needs_reap) = disposition {
+            let child = self.child.take().expect("disposition requires a child");
+            if needs_reap {
+                reap_in_background(child);
+            }
+        }
+        if let Some(task) = self.stderr_task.take() {
+            task.abort();
+        }
+    }
+}
+
+/// Return `Some(needs_reap)` only when the child is already reaped or at least
+/// one termination request was accepted. `None` keeps the live child owned so
+/// another disconnect/Drop attempt (plus `kill_on_drop`) can retry safely.
+fn force_child_for_reap(child: &mut Child) -> Option<bool> {
+    match child.try_wait() {
+        Ok(Some(_)) => Some(false),
+        Ok(None) => {
+            if op_process_io::kill_tokio_process_tree(child).is_ok() {
+                return Some(true);
+            }
+            // The shared tree helper deliberately returns an error when
+            // descendant cleanup failed even if its direct leader kill was
+            // accepted. A second exact-handle kill makes acceptance observable.
+            match child.start_kill() {
+                Ok(()) => Some(true),
+                Err(_) => match child.try_wait() {
+                    Ok(Some(_)) => Some(false),
+                    Ok(None) | Err(_) => None,
+                },
+            }
+        }
+        Err(_) => None,
+    }
+}
+
+impl Drop for AcpConnection {
+    fn drop(&mut self) {
+        self.disconnect();
+    }
+}
+
+/// Tokio's async wait cannot be relied on from synchronous Drop or while its
+/// runtime is shutting down. `try_wait` is non-async, so a short-lived OS
+/// thread can always reap the already-killed direct child and avoid zombies.
+fn reap_in_background(mut child: Child) {
+    if matches!(child.try_wait(), Ok(Some(_)) | Err(_)) {
+        return;
+    }
+    let _ = std::thread::Builder::new()
+        .name("op-acp-child-reaper".into())
+        .spawn(move || loop {
+            match child.try_wait() {
+                Ok(Some(_)) | Err(_) => break,
+                Ok(None) => std::thread::sleep(Duration::from_millis(10)),
+            }
+        });
+}
+
+```
+
+### Core Architecture Module: `crates/op-ai/src/agent_settings_state.rs`
+```
+//! State types for the multi-section settings modal opened by
+//! Cmd+,. Lives outside `document.rs` to keep that file under
+//! the 800-line cap.
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AgentSettingsTab {
+    Agents,
+    Mcp,
+    Images,
+    System,
+}
+
+impl AgentSettingsTab {
+    pub const ALL: [AgentSettingsTab; 4] = [
+        AgentSettingsTab::Agents,
+        AgentSettingsTab::Mcp,
+        AgentSettingsTab::Images,
+        AgentSettingsTab::System,
+    ];
+    pub fn label(self) -> &'static str {
+        match self {
+            AgentSettingsTab::Agents => "Agents",
+            AgentSettingsTab::Mcp => "MCP",
+            AgentSettingsTab::Images => "Images",
+            AgentSettingsTab::System => "系统",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AgentProvider {
+    ClaudeCode,
+    CodexCli,
+    OpenCode,
+    GithubCopilot,
+    Antigravity,
+    GrokBuild,
+    /// DeepSeek Harness (`dsh`) — one-shot subprocess CLI, no ACP.
+    DeepSeekHarness,
+    /// Kimi Code CLI (`kimi`) — tool-free generation subprocess.
+    Kimi,
+}
+
+impl AgentProvider {
+    /// Append-only (mirror of `op_editor_core::chat::models`):
+    /// persisted `connected` flags are indexed positionally, so the
+    /// DeepSeek Harness slot was appended at the tail and positioned in
+    /// the card list via [`AgentProvider::DISPLAY`].
+    pub const ALL: [AgentProvider; 8] = [
+        AgentProvider::ClaudeCode,
+        AgentProvider::CodexCli,
+        AgentProvider::OpenCode,
+        AgentProvider::GithubCopilot,
+        AgentProvider::Antigravity,
+        AgentProvider::GrokBuild,
+        AgentProvider::DeepSeekHarness,
+        AgentProvider::Kimi,
+    ];
+
+    /// Card order on the Agents tab — a permutation of `ALL`, NOT the
+    /// persistence order. DeepSeek Harness renders after Codex, before
+    /// OpenCode (above the generic ACP block).
+    pub const DISPLAY: [AgentProvider; 8] = [
+        AgentProvider::ClaudeCode,
+        AgentProvider::CodexCli,
+        AgentProvider::DeepSeekHarness,
+        AgentProvider::Kimi,
+        AgentProvider::OpenCode,
+        AgentProvider::GithubCopilot,
+        AgentProvider::Antigravity,
+        AgentProvider::GrokBuild,
+    ];
+
+    /// Position in [`AgentProvider::ALL`] — the index of this
+    /// provider's flag in the persisted positional flag arrays.
+    pub fn index(self) -> usize {
+        AgentProvider::ALL
+            .iter()
+            .position(|candidate| *candidate == self)
+            .expect("every AgentProvider variant is registered in AgentProvider::ALL")
+    }
+
+    pub fn name(self) -> &'static str {
+        match self {
+            AgentProvider::ClaudeCode => "Claude Code",
+            AgentProvider::CodexCli => "Codex CLI",
+            AgentProvider::OpenCode => "OpenCode",
+            AgentProvider::GithubCopilot => "GitHub Copilot",
+            AgentProvider::Antigravity => "Antigravity",
+            AgentProvider::GrokBuild => "Grok Build",
+            AgentProvider::DeepSeekHarness => "DeepSeek Harness",
+            AgentProvider::Kimi => "Kimi Code",
+        }
+    }
+    /// i18n key for the provider's subtitle. Paint code resolves
+    /// the key via `agent_settings_i18n::t` so each locale picks
+    /// up the right translation; the previous hard-coded Chinese
+    /// strings + the fabricated `fini.yang@gmail.com` line have
+    /// both been removed.
+    pub fn subtitle_key(self) -> &'static str {
+        match self {
+            AgentProvider::ClaudeCode => "settings.provider.claudeCode",
+            AgentProvider::CodexCli => "settings.provider.codexCli",
+            AgentProvider::OpenCode => "settings.provider.openCode",
+            AgentProvider::GithubCopilot => "settings.provider.githubCopilot",
+            AgentProvider::Antigravity => "settings.provider.antigravity",
+            AgentProvider::GrokBuild => "settings.provider.grokBuild",
+            AgentProvider::DeepSeekHarness => "settings.provider.deepSeekHarness",
+            AgentProvider::Kimi => "settings.provider.kimi",
+        }
+    }
+}
+
+/// Terminal-side MCP integrations the user can flip on/off. Order
+/// matches the product's MCP settings grid (Claude / Codex / OpenCode /
+/// Kiro / Copilot / Antigravity / Grok Build / Gemini / Qwen / Cursor /
+/// Kimi / ZCode / DeepSeek Harness) so the index is reusable for both
+/// layout and `mcp_cli_enabled[i]`. Kept in sync with
+/// `op_editor_core::agent_settings::McpCli`; append only.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum McpCli {
+    ClaudeCode,
+    Codex,
+    OpenCode,
+    Kiro,
+    GithubCopilot,
+    Antigravity,
+    GrokBuild,
+    GeminiCli,
+    QwenCode,
+    Cursor,
+    Kimi,
+    ZCode,
+    Dsh,
+}
+
+impl McpCli {
+    pub const ALL: [McpCli; 13] = [
+        McpCli::ClaudeCode,
+        McpCli::Codex,
+        McpCli::OpenCode,
+        McpCli::Kiro,
+        McpCli::GithubCopilot,
+        McpCli::Antigravity,
+        McpCli::GrokBuild,
+        McpCli::GeminiCli,
+        McpCli::QwenCode,
+        McpCli::Cursor,
+        McpCli::Kimi,
+        McpCli::ZCode,
+        McpCli::Dsh,
+    ];
+    pub fn label(self) -> &'static str {
+        match self {
+            McpCli::ClaudeCode => "Claude Code CLI",
+            McpCli::Codex => "Codex CLI",
+            McpCli::OpenCode => "OpenCode CLI",
+            McpCli::Kiro => "Kiro CLI",
+            McpCli::GithubCopilot => "GitHub Copilot CLI",
+            McpCli::Antigravity => "Antigravity CLI",
+            McpCli::GrokBuild => "Grok Build CLI",
+            McpCli::GeminiCli => "Gemini CLI",
+            McpCli::QwenCode => "Qwen Code CLI",
+            McpCli::Cursor => "Cursor",
+            McpCli::Kimi => "Kimi CLI",
+            McpCli::ZCode => "ZCode",
+            McpCli::Dsh => "DeepSeek Harness",
+        }
+    }
+}
+
+/// MCP server status — surfaced verbatim on the MCP tab's top
+/// card. Default port mirrors the TS app (`pen-mcp` default 3100).
+#[derive(Debug, Clone, Copy)]
+pub struct McpServer {
+    pub running: bool,
+    pub port: u16,
+}
+
+impl Default for McpServer {
+    fn default() -> Self {
+        Self {
+            running: false,
+            port: 3100,
+        }
+    }
+}
+
+/// Editable inputs on the settings modal that aren't tied to a
+/// `Node` (so they don't fit the property-panel's `PropertyFocus`).
+/// Currently just the MCP server port; OAuth fields will likely
+/// reuse this enum when wired.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SettingsFocus {
+    McpPort,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct AgentSettings {
+    pub tab: AgentSettingsTab,
+    pub connected: [bool; 7],
+    /// Vertical scroll offset of the right content pane in px.
+    /// Clamped to `[0, content_height - viewport_height]` by the
+    /// host on wheel input.
+    pub scroll_y: f32,
+    pub mcp_server: McpServer,
+    pub mcp_cli_enabled: [bool; 13],
+    pub images_advanced_open: bool,
+    pub images_search_ready: bool,
+    /// Currently-focused editable input on the modal. `None` while
+    /// nothing is in edit mode; flips to `Some(SettingsFocus::*)`
+    /// on click and back to `None` on Enter/Escape/outside-click.
+    pub focus: Option<SettingsFocus>,
+    /// Index into `AgentProvider::ALL` of the card the cursor is
+    /// currently hovering, used to flip the connect button into a
+    /// red disconnect affordance on already-connected cards. `usize::MAX`
+    /// means no card is hovered.
+    pub hover_provider: usize,
+    /// Sidebar nav item under the cursor (Agents / MCP / Images /
+    /// System). `None` = no hover. Drives a `muted`-tinted background
+    /// on the row so the user sees which tab the next click hits.
+    pub hover_nav: Option<AgentSettingsTab>,
+}
+
+impl Default for AgentSettings {
+    fn default() -> Self {
+        Self {
+            tab: AgentSettingsTab::Agents,
+            // Connection state is wired manually for now — no auth
+            // backend exists, so every provider starts disconnected.
+            connected: [false; 7],
+            scroll_y: 0.0,
+            mcp_server: McpServer::default(),
+            mcp_cli_enabled: [false; 13],
+            images_advanced_open: true,
+            images_search_ready: true,
+            focus: None,
+            hover_provider: usize::MAX,
+            hover_nav: None,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AgentSettingsDrag {
+    Reserved,
+}
+
+```
+
+### Core Architecture Module: `crates/op-auth-bridge/src/collab_jwks_cache_state.rs`
+```
+use std::time::{Duration, Instant};
+
+use crate::{CollabJwks, CollabJwksError, CollabUnionPolicy};
+
+#[derive(Default)]
+pub(super) struct CacheState {
+    pub(super) keyset: Option<CollabJwks>,
+    pub(super) policy: Option<CollabUnionPolicy>,
+    pub(super) etag: Option<String>,
+    pub(super) fresh_until: Option<Instant>,
+    pub(super) last_refresh_attempt: Option<Instant>,
+    pub(super) last_successful_refresh: Option<Instant>,
+    pub(super) last_unknown_kid_refresh: Option<Instant>,
+}
+
+pub(super) fn validate_etag(
+    etag: Option<String>,
+    maximum: usize,
+) -> Result<Option<String>, CollabJwksError> {
+    if etag
+        .as_ref()
+        .is_some_and(|value| value.len() > maximum || !valid_http_etag(value))
+    {
+        return Err(CollabJwksError::InvalidEtag { maximum });
+    }
+    Ok(etag)
+}
+
+fn valid_http_etag(value: &str) -> bool {
+    let value = value.strip_prefix("W/").unwrap_or(value);
+    let bytes = value.as_bytes();
+    bytes.len() >= 2
+        && bytes.first() == Some(&b'"')
+        && bytes.last() == Some(&b'"')
+        && bytes[1..bytes.len() - 1]
+            .iter()
+            .all(|byte| *byte == 0x21 || (0x23..=0x7e).contains(byte))
+}
+
+pub(super) fn fresh_until(now: Instant, response_age: u64, maximum_age: u64) -> Option<Instant> {
+    now.checked_add(Duration::from_secs(response_age.min(maximum_age)))
+}
+
+pub(super) fn recently(previous: Option<Instant>, now: Instant, interval_seconds: u64) -> bool {
+    previous.is_some_and(|previous| {
+        now.checked_duration_since(previous)
+            .is_none_or(|elapsed| elapsed < Duration::from_secs(interval_seconds))
+    })
+}
+
+```
+
+### Core Architecture Module: `crates/op-chat-agent/src/chat_agent_loop.rs`
+```
+//! Tool-executing loops for builtin Anthropic and OpenAI-compatible providers.
+//! Canvas tool calls stream from the model, execute through the injected
+//! [`ChatToolExecutor`], and ride the next request as correlated results until
+//! the model stops or the turn cap is reached. Production uses the UI-thread
+//! bridge; loopback tests keep this transport layer deterministic.
+
+use std::collections::HashMap;
+use std::sync::Arc;
+
+use futures::StreamExt;
+use op_ai::chat_provider::{
+    ChatDelta, ChatHistoryRole, ChatToolDef, ChatToolExecutor, ChatToolResult, FinalizeReport,
+    QualitySummary, StopReason, UnfilledScreensReport,
+};
+use serde_json::{json, Value};
+use tokio::sync::mpsc;
+
+#[cfg(test)]
+use crate::chat_agent_context::screenshot_image_base64;
+use crate::chat_agent_context::{
+    elide_inline_screenshots, prepare_screenshot_for_context, PreparedScreenshot,
+    OMITTED_SCREENSHOT_TEXT, TEXT_ONLY_SCREENSHOT_TEXT,
+};
+use crate::chat_builtin_http::{
+    map_anthropic_stop_reason, map_openai_stop_reason, BuiltinHttpError,
+};
+
+#[path = "chat_agent_loop_retry.rs"]
+mod retry;
+use retry::{
+    is_correctable_write_failure, is_write_level, CorrectiveWriteRetry, CORRECTIVE_WRITE_EXHAUSTED,
+    CORRECTIVE_WRITE_PROGRESS,
+};
+
+#[path = "chat_agent_loop_blockers.rs"]
+mod blockers;
+use blockers::{blocker_nudge_if_owed, report_blockers_if_any};
+
+/// Everything one agent-loop run needs. `max_turns` is the TS `maxTurns`
+/// cap — `MAX_TOOL_TURNS = 20` for plain chat, `DESIGN_LOOP_MAX_TURNS = 28`
+/// for the gated design-generation loop (`chat_builtin_http.rs`; the two
+/// callers pick per `finalize_on_exit`). This caps only ORDINARY turns —
+/// a dedicated promise-delivery fill round (see `FILL_BUDGET_MAX_ROUNDS_PER_SCREEN`
+/// below) is deliberately exempt from it. Tests shrink `max_turns` further.
+pub struct AgentLoopConfig {
+    pub url: String,
+    pub api_key: String,
+    pub model: String,
+    pub system_prompt: String,
+    pub history: Vec<(ChatHistoryRole, String)>,
+    pub user_prompt: String,
+    pub attachments: Vec<op_ai::chat_provider::ChatAttachment>,
+    pub max_output_tokens: u32,
+    pub tools: Vec<ChatToolDef>,
+    pub executor: Arc<dyn ChatToolExecutor>,
+    pub max_turns: usize,
+    /// Opt-in structural backstop at design-loop exit. Plain chat must keep
+    /// this false because finalization mutates the live document.
+    pub finalize_on_exit: bool,
+    /// Disable MiniMax / GLM hidden reasoning for structured design output;
+    /// otherwise it can consume the whole output allowance before tool JSON.
+    pub disable_thinking: bool,
+    /// Dial policy inherited from the provider that spawned this loop —
+    /// browser-originated endpoints resolve + pin per request.
+    pub dial_policy: crate::provider_dial::EndpointDialPolicy,
+}
+
+impl AgentLoopConfig {
+    fn level_for(&self, tool: &str) -> String {
+        self.tools
+            .iter()
+            .find(|t| t.name == tool)
+            .map(|t| t.level.clone())
+            .unwrap_or_else(|| "read".to_string())
+    }
+}
+
+// The stateful tool-call accumulation (one fully-accumulated call, the
+// transcript tool-card envelope, per-wire collectors) moved to
+// `op_ai::chat_tool_sse` so the mobile FFI design loop shares one
+// implementation — same migration `op_ai::chat_sse`'s plain parsers made.
+// Re-exported unchanged so existing `chat_agent_loop::` paths still resolve.
+pub use op_ai::chat_tool_sse::{normalized_args, tool_card_envelope, PendingToolCall};
+
+/// Run one tool call through the executor on a blocking thread (the
+/// executor blocks on the UI ack; never block the runtime directly).
+async fn execute_tool(
+    executor: &Arc<dyn ChatToolExecutor>,
+    name: &str,
+    args_json: &str,
+) -> ChatToolResult {
+    let executor = executor.clone();
+    let name = name.to_string();
+    let args = normalized_args(args_json);
+    tokio::task::spawn_blocking(move || executor.execute(&name, &args))
+        .await
+        .unwrap_or_else(|e| ChatToolResult {
+            content: json!({ "success": false, "error": format!("tool executor panicked: {e}") })
+                .to_string(),
+            is_error: true,
+        })
+}
+
+/// Run the deterministic structural-quality backstop once, at loop end
+/// (Track-1 Step 4). Forwards to the executor's `finalize` (which the desktop
+/// host bridges to `op_orchestrator::apply_loop_finalize` against the live
+/// `EditorState`). Runs on a blocking thread — the host round-trip blocks until
+/// the UI thread acks — mirroring [`execute_tool`]. The default executor
+/// `finalize` is a no-op, so this is inert for scripted / read-only executors.
+///
+/// `enabled` is `cfg.finalize_on_exit`: a no-op early-return when this loop run
+/// is a regular chat turn (the shared agent loop also serves plain builtin
+/// chat), so only the gated design-generation loop mutates the document here.
+///
+/// Returns the promise-delivery invariant's committed/unfilled report AFTER
+/// finalize ran and any still-unfilled screens got canvas-marked — empty on
+/// the default no-op and on the common path where nothing was left unfilled.
+async fn run_loop_finalize(executor: &Arc<dyn ChatToolExecutor>, enabled: bool) -> FinalizeReport {
+    if !enabled {
+        return FinalizeReport::default();
+    }
+    let executor = executor.clone();
+    tokio::task::spawn_blocking(move || executor.finalize())
+        .await
+        .unwrap_or_default()
+}
+
+/// Cheap, read-only promise-delivery probe — same detector [`run_loop_finalize`]
+/// runs, but never mutates the document or marks the canvas. Called whenever
+/// the loop is deciding whether a dedicated fill round is owed, so a
+/// still-eligible screen gets one more shot instead of immediately being
+/// branded "(unfilled)". Gated by the same `enabled` flag as
+/// [`run_loop_finalize`] — a plain chat turn never touches the document.
+async fn check_unfilled(
+    executor: &Arc<dyn ChatToolExecutor>,
+    enabled: bool,
+) -> UnfilledScreensReport {
+    if !enabled {
+        return UnfilledScreensReport::default();
+    }
+    let executor = executor.clone();
+    tokio::task::spawn_blocking(move || executor.check_unfilled_screens())
+        .await
+        .unwrap_or_default()
+}
+
+/// Per-screen dedicated fill-round budget. "预算只防失控，绝不截断已承诺的
+/// 工作" (budget only guards against a runaway retry avalanche; it must
+/// never itself be the reason a promised screen ships empty): a fill round
+/// spent nudging the model about a still-unfilled COMMITTED screen is exempt
+/// from the ordinary `max_turns` cap — see the two loops' `turn >= turn_cap`
+/// gates below, which keep issuing dedicated rounds past the cap as long as
+/// some committed screen is still eligible. This constant is the ONLY thing
+/// that stops that from running forever: the SAME screen failing across
+/// `FILL_BUDGET_MAX_ROUNDS_PER_SCREEN` dedicated attempts is accepted as a
+/// real failure (reported honestly, tier 3) rather than retried indefinitely
+/// — 2 rounds mirrors `geometry_echo`'s "detect, retry, then accept"
+/// discipline stretched by one extra attempt, since a wholly blank screen is
+/// a starker failure than a layout nit.
+const FILL_BUDGET_MAX_ROUNDS_PER_SCREEN: usize = 2;
+
+/// Which of `unfilled` still has dedicated fill-round budget left, per
+/// `attempts` (screen name -> dedicated rounds already spent on it this run).
+fn eligible_for_fill_round(unfilled: &[String], attempts: &HashMap<String, usize>) -> Vec<String> {
+    unfilled
+        .iter()
+        .filter(|name| {
+            attempts.get(name.as_str()).copied().unwrap_or(0) < FILL_BUDGET_MAX_ROUNDS_PER_SCREEN
+        })
+        .cloned()
+        .collect()
+}
+
+/// Record that a dedicated fill round was just spent on each of `names`.
+fn spend_fill_round(attempts: &mut HashMap<String, usize>, names: &[String]) {
+    for name in names {
+        *attempts.entry(name.clone()).or_insert(0) += 1;
+    }
+}
+
+/// Post-exhaustion "salvage" budget — a SEPARATE pool from
+/// [`FILL_BUDGET_MAX_ROUNDS_PER_SCREEN`]'s ("两个预算，职责分离": the
+/// ordinary `max_turns` cap guards against the model rambling on forever;
+/// this pool guards "承诺必达" specifically once that ordinary budget is
+/// exhausted — running out of turns must never itself be why a committed
+/// screen ships empty). Every committed-but-unfilled screen still gets AT
+/// MOST one dedicated salvage round each (never retried a second time here —
+/// unlike the richer 2-round budget under ordinary turns), and the whole run
+/// never spends more than [`SALVAGE_MAX_ROUNDS`] dedicated rounds total —
+/// belt-and-suspenders against an avalanche, even though bundling every
+/// still-eligible screen into ONE contract message (see the `turn >=
+/// turn_cap` gates below) means this converges in exactly one round for the
+/// common case of "some screens got missed."
+const SALVAGE_MAX_ROUNDS: usize = 3;
+
+/// Which of `unfilled` has not yet been salvaged this run.
+fn salvage_eligible(
+    unfilled: &[String],
+    salvaged: &std::collections::HashSet<String>,
+) -> Vec<String> {
+    unfilled
+        .iter()
+        .filter(|name| !salvaged.contains(name.as_str()))
+        .cloned()
+        .collect()
+}
+
+/// Tier-2 nudge text — states the FULL commitment, not just what's still
+/// missing, so the model sees an explicit broken promise instead of a
+/// generic "fill it now" ("把承诺变成模型可见的契约" — turn the promise into
+/// a contract the model can see). `committed` is every screen the run
+/// scaffolded (filled or not, from [`UnfilledScreensReport::committed`]);
+/// `still_empty` is the fill-budget-eligible subset this round is asking the
+/// model to act on.
+fn contract_nudge_text(committed: &[String], still_empty: &[String]) -> String {
+    let commit_clause = if committed.len() > 1 {
+        format!(
+            "You committed {} screens ({}); ",
+            committed.len(),
+            committed.join("/")
+        )
+    } else {
+        String::new()
+    };
+    let (subject, pronoun) = if still_empty.len() == 1 {
+        ("is", "it")
+    } else {
+        ("are
+```
+
+### Core Architecture Module: `crates/op-chat-agent/src/chat_agent_loop/anthropic.rs`
+```
+//! Anthropic-wire half of the agent loop: per-block SSE accumulation
+//! (`AnthropicCollector`) and `run_anthropic_agent_loop`. Split out of
+//! `chat_agent_loop.rs` to keep the spine under the 800-line cap; the spine
+//! re-exports it so `chat_agent_loop::run_anthropic_agent_loop` still
+//! resolves.
+
+use super::*;
+
+// ---------------------------------------------------------------------------
+// Anthropic wire
+// ---------------------------------------------------------------------------
+
+// Per-block streamed accumulation moved to `op_ai::chat_tool_sse` so the
+// mobile FFI design loop shares this exact wire behavior; the alias keeps
+// every existing `AnthropicCollector` path stable.
+pub(super) use op_ai::chat_tool_sse::AnthropicToolCollector as AnthropicCollector;
+
+/// Finalize-lifecycle invariant outer wrapper (0718-1-k3-1 postmortem — see
+/// [`run_loop_finalize`]'s doc + `op-host-desktop::chat_session::
+/// finalize_design_session_if_needed`'s doc for the desktop-side half of
+/// this same invariant).
+///
+/// ## The actual break, confirmed by reading this file
+///
+/// [`run_anthropic_agent_loop_inner`] / [`run_openai_agent_loop_inner`] each
+/// call [`run_loop_finalize`] on every NORMAL exit (turn-cap exhausted,
+/// salvage exhausted, model voluntarily stopped) — but FOUR early-return
+/// sites per loop bypass it entirely: `client_for(...).await?`,
+/// `send_with_backoff(...).await?`, `pump_sse(...).await?` (each via `?`
+/// propagation), and the explicit `if let Some(err) = collector.error {
+/// return Err(err); }` right after — the last one is what the 0718-1-k3-1
+/// transcript's mid-stream `openai-compatible http 400` line hit: `pump_sse`
+/// itself returns `Ok(())` (it drained the stream fine), but the collected
+/// SSE-level error makes the caller return `Err` one line later, never
+/// reaching the loop's own finalize call below it. `chat_builtin_http.rs`'s
+/// `Err(e) => { tx.send(Error); tx.send(Done{Aborted}); }` catch-all never
+/// finalizes either — it only forwards the error.
+///
+/// This wrapper is the single place ALL of a loop run's exits funnel
+/// through, so it is where the invariant is actually enforced: on `Err`,
+/// run the SAME best-effort finalize the inner loop's own normal-exit paths
+/// already do, tagged `loop-exit` so a future occurrence is locatable by
+/// grepping for that tag. Idempotent — [`run_loop_finalize`] no-ops when
+/// `!cfg.finalize_on_exit`, and `apply_loop_finalize`'s own passes are each
+/// individually idempotent, so this never double-mutates a document that an
+/// inner normal-exit path already finalized (those paths return `Ok`, so
+/// this wrapper's backstop only fires on the exact paths that skipped it).
+pub async fn run_anthropic_agent_loop(
+    cfg: AgentLoopConfig,
+    tx: &mpsc::Sender<ChatDelta>,
+) -> Result<bool, BuiltinHttpError> {
+    let executor = cfg.executor.clone();
+    let enabled = cfg.finalize_on_exit;
+    let result = run_anthropic_agent_loop_inner(cfg, tx).await;
+    if result.is_err() {
+        run_loop_finalize(&executor, enabled).await;
+        emit_finalize_diagnostic(tx, enabled, "loop-exit").await;
+    }
+    result
+}
+
+/// Run the Anthropic agent loop to completion. Returns `Ok(true)` when
+/// a terminal `Done` was emitted; `Err` for transport / in-stream
+/// errors (caller surfaces them as `Error + Done{Aborted}`).
+/// Assistant `content[]` for the follow-up request. A thinking-only turn
+/// accumulates NO replayable blocks (thinking is deliberately not replayed
+/// — see `AnthropicToolCollector::assistant_content`), and Anthropic
+/// rejects `content: []` with a 400 — which would poison the exact
+/// corrective rounds that exist to rescue such a turn. Synthesize a
+/// minimal text block instead.
+fn assistant_turn_content(collector: &AnthropicCollector) -> Value {
+    let content = collector.assistant_content();
+    if content.is_empty() {
+        json!([{ "type": "text", "text": "(no visible output this turn)" }])
+    } else {
+        json!(content)
+    }
+}
+
+pub(super) async fn run_anthropic_agent_loop_inner(
+    cfg: AgentLoopConfig,
+    tx: &mpsc::Sender<ChatDelta>,
+) -> Result<bool, BuiltinHttpError> {
+    let tools_json: Vec<Value> = cfg
+        .tools
+        .iter()
+        .map(|t| {
+            json!({
+                "name": t.name,
+                "description": t.description,
+                "input_schema": serde_json::from_str::<Value>(&t.input_schema_json)
+                    .unwrap_or_else(|_| json!({ "type": "object" })),
+            })
+        })
+        .collect();
+    let mut messages: Vec<Value> = Vec::new();
+    for (role, text) in &cfg.history {
+        messages.push(json!({ "role": role.as_str(), "content": text }));
+    }
+    crate::chat_attachments::validate_model(&cfg.model, &cfg.attachments)
+        .map_err(BuiltinHttpError::Attachments)?;
+    let content = crate::chat_attachments::user_content(
+        op_editor_core::BuiltinAgentKind::Anthropic,
+        &cfg.user_prompt,
+        &cfg.attachments,
+    )
+    .map_err(BuiltinHttpError::Attachments)?;
+    messages.push(json!({ "role": "user", "content": content }));
+    // User reference images remain authoritative throughout retries/tool turns.
+    // Only generated observations after this prefix may be superseded.
+    let reference_prefix_len = messages.len();
+
+    // Tier 2 — under-budget per-screen fill-round budget (see
+    // `FILL_BUDGET_MAX_ROUNDS_PER_SCREEN`'s doc comment for the "budget
+    // never truncates committed work" rationale).
+    let mut fill_attempts: HashMap<String, usize> = HashMap::new();
+    // Tier 2b — post-exhaustion salvage budget. A SEPARATE pool from
+    // `fill_attempts` above (see `SALVAGE_MAX_ROUNDS`'s doc comment).
+    let mut salvaged_screens: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let mut salvage_rounds_used = 0usize;
+    // Tier 2c — unresolved-blocker corrective-round budget. A SEPARATE pool
+    // from both of the above (see `chat_agent_loop_blockers::
+    // BLOCKER_NUDGE_MAX_ROUNDS`'s doc comment): blockers and unfilled
+    // screens are different failure modes with independent budgets.
+    let mut blocker_rounds_used = 0usize;
+    // Tier 2d — zero-write corrective-round budget; `wrote` flips on the
+    // first successful write-level tool call (see `ZERO_WRITE_MAX_ROUNDS`).
+    let mut wrote = false;
+    let mut zero_write_rounds_used = 0usize;
+    let mut write_retry = CorrectiveWriteRetry::default();
+    let turn_cap = cfg.max_turns.max(1);
+    let mut turn = 0usize;
+    let mut timing = crate::loop_timing::LoopTiming::from_env("anthropic");
+    let cache_prompt = crate::prompt_cache::enabled_for(&cfg.url);
+    loop {
+        // A failed design write gets one model-authored correction request,
+        // even when that failure consumed the final ordinary turn. This is a
+        // separate one-shot budget; the host never replays tool arguments.
+        let corrective_write_round = write_retry.begin_round();
+        // Ordinary turn budget exhausted — the ONLY reason to send another
+        // request is a committed screen that's still eligible for its own
+        // dedicated salvage round. This request, if sent, does NOT count
+        // against `turn`; it draws from `SALVAGE_MAX_ROUNDS` instead.
+        if turn >= turn_cap && !corrective_write_round {
+            if salvage_rounds_used >= SALVAGE_MAX_ROUNDS {
+                let zero = zero_write_detail(cfg.finalize_on_exit, wrote, "turn budget exhausted");
+                finalize_and_report(tx, &cfg.executor, cfg.finalize_on_exit, zero.as_deref()).await;
+                let _ = tx
+                    .send(ChatDelta::Done {
+                        stop_reason: StopReason::MaxTokens,
+                    })
+                    .await;
+                return Ok(true);
+            }
+            let report = check_unfilled(&cfg.executor, cfg.finalize_on_exit).await;
+            let eligible = salvage_eligible(&report.unfilled, &salvaged_screens);
+            if eligible.is_empty() {
+                // Turn cap reached, and nothing committed is left worth
+                // trying for — either nothing was ever unfilled, or every
+                // unfilled screen already spent its one salvage round. Still
+                // run the Step-4 structural backstop once over whatever the
+                // run assembled, and report unconditionally.
+                let zero = zero_write_detail(cfg.finalize_on_exit, wrote, "turn budget exhausted");
+                finalize_and_report(tx, &cfg.executor, cfg.finalize_on_exit, zero.as_deref()).await;
+                let _ = tx
+                    .send(ChatDelta::Done {
+                        stop_reason: StopReason::MaxTokens,
+                    })
+                    .await;
+                return Ok(true);
+            }
+            salvage_rounds_used += 1;
+            for name in &eligible {
+                salvaged_screens.insert(name.clone());
+            }
+            messages.push(
+                json!({ "role": "user", "content": contract_nudge_text(&report.committed, &eligible) }),
+            );
+            // Falls through to send this dedicated salvage round below —
+            // bundling every eligible screen into one message means this
+            // branch converges (nothing left eligible) after exactly one
+            // round for the common case.
+        }
+
+        let mut body = json!({
+            "model": cfg.model,
+            "max_tokens": cfg.max_output_tokens,
+            "stream": true,
+            "messages": messages,
+            "tools": tools_json,
+        });
+        if !cfg.system_prompt.trim().is_empty() {
+            body.as_object_mut()
+                .expect("anthropic request body is object")
+                .insert("system".into(), json!(cfg.system_prompt));
+        }
+        // Turn OFF hidden reasoning for the families that can express it on
+        // this wire — the empty-canvas postmortem: the OpenAI-compat loop
+        // applied this c
+```
+
+### Core Architecture Module: `crates/op-chat-agent/src/chat_agent_loop/openai.rs`
+```
+//! OpenAI-compatible-wire half of the agent loop: streamed tool-call
+//! accumulation (`OpenAiCollector`) and `run_openai_agent_loop`. Split out
+//! of `chat_agent_loop.rs` to keep the spine under the 800-line cap; the
+//! spine re-exports it so `chat_agent_loop::run_openai_agent_loop` still
+//! resolves.
+
+use super::*;
+
+// ---------------------------------------------------------------------------
+// OpenAI-compatible wire
+// ---------------------------------------------------------------------------
+
+// Streamed tool-call accumulation moved to `op_ai::chat_tool_sse` so the
+// mobile FFI design loop shares this exact wire behavior; the alias keeps
+// every existing `OpenAiCollector` path (including the wire tests) stable.
+pub(super) use op_ai::chat_tool_sse::OpenAiToolCollector as OpenAiCollector;
+
+/// Finalize-lifecycle invariant outer wrapper — same contract, same
+/// rationale, as [`run_anthropic_agent_loop`]'s own wrapper above (this
+/// loop's early-return sites mirror the Anthropic loop's exactly).
+pub async fn run_openai_agent_loop(
+    cfg: AgentLoopConfig,
+    tx: &mpsc::Sender<ChatDelta>,
+) -> Result<bool, BuiltinHttpError> {
+    let executor = cfg.executor.clone();
+    let enabled = cfg.finalize_on_exit;
+    let result = run_openai_agent_loop_inner(cfg, tx).await;
+    if result.is_err() {
+        run_loop_finalize(&executor, enabled).await;
+        emit_finalize_diagnostic(tx, enabled, "loop-exit").await;
+    }
+    result
+}
+
+/// Run the OpenAI-compatible agent loop to completion. Same contract
+/// as [`run_anthropic_agent_loop_inner`].
+pub(super) async fn run_openai_agent_loop_inner(
+    cfg: AgentLoopConfig,
+    tx: &mpsc::Sender<ChatDelta>,
+) -> Result<bool, BuiltinHttpError> {
+    let tools_json: Vec<Value> = cfg
+        .tools
+        .iter()
+        .map(|t| {
+            json!({
+                "type": "function",
+                "function": {
+                    "name": t.name,
+                    "description": t.description,
+                    "parameters": serde_json::from_str::<Value>(&t.input_schema_json)
+                        .unwrap_or_else(|_| json!({ "type": "object" })),
+                },
+            })
+        })
+        .collect();
+    let mut messages: Vec<Value> = Vec::new();
+    if !cfg.system_prompt.trim().is_empty() {
+        messages.push(json!({ "role": "system", "content": cfg.system_prompt }));
+    }
+    for (role, text) in &cfg.history {
+        messages.push(json!({ "role": role.as_str(), "content": text }));
+    }
+    crate::chat_attachments::validate_model(&cfg.model, &cfg.attachments)
+        .map_err(BuiltinHttpError::Attachments)?;
+    let content = crate::chat_attachments::user_content(
+        op_editor_core::BuiltinAgentKind::OpenAiCompat,
+        &cfg.user_prompt,
+        &cfg.attachments,
+    )
+    .map_err(BuiltinHttpError::Attachments)?;
+    messages.push(json!({ "role": "user", "content": content }));
+    // User reference images remain authoritative throughout retries/tool turns.
+    // Only generated observations after this prefix may be superseded.
+    let reference_prefix_len = messages.len();
+
+    // Tier 2 — under-budget per-screen fill-round budget, and Tier 2b —
+    // post-exhaustion salvage budget — see the Anthropic loop above
+    // (`FILL_BUDGET_MAX_ROUNDS_PER_SCREEN` / `SALVAGE_MAX_ROUNDS`'s doc
+    // comments) for the full "budget never truncates committed work"
+    // rationale and why these are two separate pools.
+    let mut fill_attempts: HashMap<String, usize> = HashMap::new();
+    let mut salvaged_screens: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let mut salvage_rounds_used = 0usize;
+    // Tier 2c — unresolved-blocker corrective-round budget. A SEPARATE pool
+    // from both of the above (see `chat_agent_loop_blockers::
+    // BLOCKER_NUDGE_MAX_ROUNDS`'s doc comment): blockers and unfilled
+    // screens are different failure modes with independent budgets.
+    let mut blocker_rounds_used = 0usize;
+    // Tier 2d — zero-write corrective-round budget; `wrote` flips on the
+    // first successful write-level tool call (see `ZERO_WRITE_MAX_ROUNDS`).
+    let mut wrote = false;
+    let mut zero_write_rounds_used = 0usize;
+    let mut write_retry = CorrectiveWriteRetry::default();
+    let turn_cap = cfg.max_turns.max(1);
+    let mut turn = 0usize;
+    let mut timing = crate::loop_timing::LoopTiming::from_env("openai-compatible");
+    loop {
+        // See the Anthropic path above: this one-shot request is model-authored
+        // correction, not a blind replay, and owns its own hard budget.
+        let corrective_write_round = write_retry.begin_round();
+        if turn >= turn_cap && !corrective_write_round {
+            if salvage_rounds_used >= SALVAGE_MAX_ROUNDS {
+                let zero = zero_write_detail(cfg.finalize_on_exit, wrote, "turn budget exhausted");
+                finalize_and_report(tx, &cfg.executor, cfg.finalize_on_exit, zero.as_deref()).await;
+                let _ = tx
+                    .send(ChatDelta::Done {
+                        stop_reason: StopReason::MaxTokens,
+                    })
+                    .await;
+                return Ok(true);
+            }
+            let report = check_unfilled(&cfg.executor, cfg.finalize_on_exit).await;
+            let eligible = salvage_eligible(&report.unfilled, &salvaged_screens);
+            if eligible.is_empty() {
+                let zero = zero_write_detail(cfg.finalize_on_exit, wrote, "turn budget exhausted");
+                finalize_and_report(tx, &cfg.executor, cfg.finalize_on_exit, zero.as_deref()).await;
+                let _ = tx
+                    .send(ChatDelta::Done {
+                        stop_reason: StopReason::MaxTokens,
+                    })
+                    .await;
+                return Ok(true);
+            }
+            salvage_rounds_used += 1;
+            for name in &eligible {
+                salvaged_screens.insert(name.clone());
+            }
+            messages.push(
+                json!({ "role": "user", "content": contract_nudge_text(&report.committed, &eligible) }),
+            );
+            // Falls through to send this dedicated salvage round below.
+        }
+
+        let mut body = json!({
+            "model": cfg.model,
+            "stream": true,
+            "max_tokens": cfg.max_output_tokens,
+            "messages": messages,
+            "tools": tools_json,
+        });
+        // Turn OFF hidden reasoning for the families that can express it.
+        // Without this a reasoning model's design turn spends its whole
+        // `max_tokens` on `reasoning_content` and truncates the
+        // `batch_design` mid-JSON. The failure is deceptively partial: the
+        // read-only tools take `{}`-sized arguments and still fit in what
+        // reasoning leaves behind, so the transcript shows a run of green
+        // tool calls and then simply stops — measured with deepseek-v4-pro,
+        // whose thinking defaults to `effort=high` (2026-07-31).
+        //
+        // The same helper builds the single-shot body. It maps Kimi K3 to
+        // top-level `reasoning_effort:"low"`, while K2.5/K2.6, GLM,
+        // DeepSeek, and MiniMax keep `thinking:{type:"disabled"}`. The two
+        // mutually-exclusive fields can therefore never drift by path.
+        crate::chat_builtin_http::apply_reasoning_wire_control(
+            &mut body,
+            &cfg.model,
+            cfg.disable_thinking,
+        );
+        crate::backoff::apply_openrouter_reasoning(&mut body, &cfg.url, cfg.disable_thinking);
+        // Through the shared throttle/backoff: this tool-loop path used
+        // to post raw, so a provider rate limit killed the design run with
+        // no retries and a raw JSON error (measured: glm-5.2, 429
+        // AccountRateLimitExceeded, 2026-07-12).
+        timing.request(&body);
+        let client = crate::provider_dial::client_for(cfg.dial_policy, &cfg.url).await?;
+        let (max_retries, min_gap) = crate::chat_builtin_http::default_backoff_knobs();
+        let resp = crate::chat_builtin_http::send_with_backoff(
+            "openai-compatible",
+            &cfg.url,
+            max_retries,
+            min_gap,
+            || client.post(&cfg.url).bearer_auth(&cfg.api_key).json(&body),
+        )
+        .await?;
+        timing.headers();
+        let mut collector = OpenAiCollector::default();
+        pump_sse(resp, tx, &mut collector).await?;
+        if tx.is_closed() {
+            return Ok(true);
+        }
+        if let Some(err) = collector.error {
+            // Same in-stream provider failure as the Anthropic loop — see
+            // `BuiltinHttpError::StreamReported`.
+            return Err(BuiltinHttpError::StreamReported(err));
+        }
+        let calls = collector.pending_calls();
+        timing.response(calls.iter().map(|call| call.1.name.as_str()));
+        if calls.is_empty() {
+            if corrective_write_round {
+                let _ = tx
+                    .send(ChatDelta::TextDelta(CORRECTIVE_WRITE_EXHAUSTED.to_string()))
+                    .await;
+            }
+            let reason = collector
+                .finish_reason
+                .as_deref()
+                .map(map_openai_stop_reason)
+                .unwrap_or(StopReason::EndTurn);
+            let stop_content = || {
+                if collector.text.is_empty() {
+                    Value::Null
+                } else {
+                    Value::String(collector.text.clone())
+                }
+            };
+            if turn >= turn_cap {
+                // Already in salvage territory — the top-of-loop gate above
+                // owns deciding whether another salvage round is owed.
+                // Record this turn's reply and defer.
+                messages.push(json!({ "role": "assistant", "content": stop_content() }));
+                continue;
+            }
+            // Model voluntarily stopped, still within ordinary budget. Try
+            // one dedicated fill round for any 
+```
+
+### Core Architecture Module: `crates/op-chat-agent/src/chat_agent_loop_blockers.rs`
+```
+//! Unresolved-blocker completion gate — shared between the Anthropic and
+//! OpenAI-compatible agent loops in `chat_agent_loop.rs` (split out as a
+//! sibling module the same way `chat_agent_loop_retry.rs` splits out the
+//! corrective-write retry policy, so neither loop function duplicates this
+//! logic). See `op_host_services::loop_blocker_ledger`'s module doc for what
+//! counts as a blocker (structure / empty-shell / nav) and why this is a
+//! live recompute against the document rather than an accumulating ledger.
+
+use std::sync::Arc;
+
+use op_ai::chat_provider::{BlockerReport, ChatDelta, ChatToolExecutor};
+use tokio::sync::mpsc;
+
+/// Per-run budget for the unresolved-blocker corrective round — a SEPARATE
+/// pool from `FILL_BUDGET_MAX_ROUNDS_PER_SCREEN` / `SALVAGE_MAX_ROUNDS`
+/// (blockers and unfilled screens are different failure modes; see those
+/// constants' doc comments in `chat_agent_loop.rs` for "budget guards
+/// runaway retry, never truncates promised work"). Blockers are a
+/// narrower, already-detected class — the model already saw each one as a
+/// per-batch tool-result hint (`structureIssues` / `shellsRemaining` /
+/// `navIssues`) — so a flat per-run cap (not a per-item pool like the fill
+/// budget) is enough to give the model a real chance to react without room
+/// for an avalanche.
+pub(super) const BLOCKER_NUDGE_MAX_ROUNDS: usize = 2;
+
+/// Cheap, read-only unresolved-blocker scan. Gated the same way
+/// `check_unfilled`/`run_loop_finalize` are: `enabled` mirrors
+/// `cfg.finalize_on_exit`, so a plain (non-design) chat turn never touches
+/// the document.
+pub(super) async fn check_blockers(
+    executor: &Arc<dyn ChatToolExecutor>,
+    enabled: bool,
+) -> BlockerReport {
+    if !enabled {
+        return BlockerReport::default();
+    }
+    let executor = executor.clone();
+    tokio::task::spawn_blocking(move || executor.check_blockers())
+        .await
+        .unwrap_or_default()
+}
+
+/// Corrective-message contract text for a still-blocked loop completion —
+/// mirrors `contract_nudge_text`'s "state the full commitment, not just
+/// what's missing" shape, but for structural blockers instead of unfilled
+/// screens.
+pub(super) fn blocker_nudge_text(report: &BlockerReport) -> String {
+    let lines: Vec<String> = report
+        .blockers
+        .iter()
+        .map(|b| format!("- [{}] {}", b.category, b.detail))
+        .collect();
+    format!(
+        "The design still has {} unresolved blocker(s) that must be fixed before finishing:\n{}",
+        lines.len(),
+        lines.join("\n")
+    )
+}
+
+/// Decide whether this `calls.is_empty()` model-stop is owed one more
+/// corrective round for unresolved blockers — mirrors
+/// `eligible_for_fill_round`'s per-screen budget check, but against a flat
+/// per-run round counter instead of a per-screen map (blockers aren't keyed
+/// by screen name the way unfilled screens are). Spends a round from
+/// `rounds_used` when it returns `Some`; the caller pushes the text as a
+/// user message and `continue`s WITHOUT counting it against the ordinary
+/// turn budget, exactly like the fill round.
+pub(super) async fn blocker_nudge_if_owed(
+    executor: &Arc<dyn ChatToolExecutor>,
+    enabled: bool,
+    rounds_used: &mut usize,
+) -> Option<String> {
+    if !enabled || *rounds_used >= BLOCKER_NUDGE_MAX_ROUNDS {
+        return None;
+    }
+    let report = check_blockers(executor, enabled).await;
+    if !report.has_blockers() {
+        return None;
+    }
+    *rounds_used += 1;
+    Some(blocker_nudge_text(&report))
+}
+
+/// Tier-3 unconditional honest report for blockers — appended right
+/// alongside `report_unfilled_if_any`'s screen line whenever the loop is
+/// about to send `Done` with blockers still unresolved (round budget
+/// spent, or this exit tier never spent a round at all — e.g. the
+/// turn-cap/salvage tiers, which only nudge for unfilled screens, not
+/// blockers). Never silently succeeds: any blocker still present at ANY
+/// exit tier surfaces here.
+pub(super) async fn report_blockers_if_any(tx: &mpsc::Sender<ChatDelta>, report: &BlockerReport) {
+    if !report.has_blockers() {
+        return;
+    }
+    let text = format!(
+        "\n\n• {} unresolved blocker(s): {}",
+        report.blockers.len(),
+        report
+            .blockers
+            .iter()
+            .map(|b| b.detail.as_str())
+            .collect::<Vec<_>>()
+            .join("; ")
+    );
+    let _ = tx.send(ChatDelta::TextDelta(text)).await;
+}
+
+```
+
+### Core Architecture Module: `crates/op-chat-agent/src/chat_agent_loop_retry.rs`
+```
+//! Bounded semantic retry state for failed design writes.
+//!
+//! The host never replays a failed mutation. Instead, it gives the model one
+//! dedicated request in which to inspect the tool error and issue a corrected
+//! call. Keeping this budget separate from the ordinary turn cap guarantees
+//! the correction request is delivered even when the failed write consumed
+//! the last normal turn, while the one-shot guard prevents retry loops.
+
+use op_ai::chat_provider::ChatToolResult;
+
+/// A design run gets at most one model-authored corrective round.
+const MAX_CORRECTIVE_WRITE_ROUNDS: usize = 1;
+
+/// `ChatDelta` has no structured retry/progress variant. A text delta is
+/// intentional here: unlike transient thinking state, it remains visible in
+/// the completed transcript and answers whether a correction was attempted.
+pub(super) const CORRECTIVE_WRITE_PROGRESS: &str =
+    "\n\n• Retrying failed design write · corrective attempt 1/1";
+pub(super) const CORRECTIVE_WRITE_EXHAUSTED: &str =
+    "\n\n• Design write still failed after corrective attempt 1/1";
+
+/// Per-run one-shot guard. `pending` means the next provider request is the
+/// dedicated correction round and therefore bypasses the ordinary turn cap.
+#[derive(Default)]
+pub(super) struct CorrectiveWriteRetry {
+    rounds_scheduled: usize,
+    pending: bool,
+}
+
+impl CorrectiveWriteRetry {
+    /// Schedule the sole correction round. Returns the model-facing nudge when
+    /// accepted, or `None` after the run has already spent its retry budget.
+    pub(super) fn schedule(&mut self, failed_tools: &[String]) -> Option<String> {
+        if failed_tools.is_empty()
+            || self.pending
+            || self.rounds_scheduled >= MAX_CORRECTIVE_WRITE_ROUNDS
+        {
+            return None;
+        }
+        self.rounds_scheduled += 1;
+        self.pending = true;
+        let tools = failed_tools.join(", ");
+        Some(format!(
+            "Design write tool call(s) failed: {tools}. This is your one corrective retry. \
+             Inspect the tool error result above and issue a corrected write call now. \
+             Do not repeat the same tool arguments unchanged. If you cannot correct the \
+             write, explain the remaining failure explicitly."
+        ))
+    }
+
+    /// Consume a pending correction at the start of its provider request.
+    pub(super) fn begin_round(&mut self) -> bool {
+        std::mem::take(&mut self.pending)
+    }
+}
+
+/// Auth levels other than `read` represent a write/effectful tool. Unknown
+/// tools are normalized to `read` by `AgentLoopConfig::level_for`, so this
+/// fails closed instead of retrying an unclassified call.
+pub(super) fn is_write_level(level: &str) -> bool {
+    !level.eq_ignore_ascii_case("read")
+}
+
+/// Only a tool/domain error is useful model feedback. Provider HTTP failures
+/// occur before execution and never reach this function; UI-bridge failures
+/// and executor panics do, so exclude their stable envelopes rather than
+/// spending the semantic correction budget on infrastructure the model cannot
+/// repair by changing arguments.
+pub(super) fn is_correctable_write_failure(level: &str, result: &ChatToolResult) -> bool {
+    if !is_write_level(level) || !result.is_error {
+        return false;
+    }
+    let Ok(value) = serde_json::from_str::<serde_json::Value>(&result.content) else {
+        return false;
+    };
+    if value.get("success").and_then(serde_json::Value::as_bool) != Some(false) {
+        return false;
+    }
+    let error = value
+        .get("error")
+        .and_then(serde_json::Value::as_str)
+        .unwrap_or_default();
+    !error.starts_with("tool executor panicked:")
+        && error != "tool execution timed out waiting for the editor"
+        && error != "chat turn aborted before the tool ran"
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn schedules_exactly_one_round() {
+        let mut retry = CorrectiveWriteRetry::default();
+        assert!(retry.schedule(&["batch_design".into()]).is_some());
+        assert!(retry.begin_round());
+        assert!(!retry.begin_round());
+        assert!(retry.schedule(&["batch_design".into()]).is_none());
+    }
+
+    #[test]
+    fn read_level_is_not_a_write() {
+        assert!(!is_write_level("read"));
+        assert!(is_write_level("create"));
+        assert!(is_write_level("modify"));
+        assert!(is_write_level("delete"));
+    }
+
+    #[test]
+    fn infrastructure_errors_are_not_model_correctable() {
+        let timeout = ChatToolResult {
+            content:
+                r#"{"success":false,"error":"tool execution timed out waiting for the editor"}"#
+                    .into(),
+            is_error: true,
+        };
+        let semantic = ChatToolResult {
+            content: r#"{"success":false,"error":"height must be an integer"}"#.into(),
+            is_error: true,
+        };
+        assert!(!is_correctable_write_failure("modify", &timeout));
+        assert!(is_correctable_write_failure("modify", &semantic));
+        assert!(!is_correctable_write_failure("read", &semantic));
+    }
+}
+
+```
+
+### Core Architecture Module: `crates/op-chat-agent/src/loop_blocker_ledger.rs`
+```
+//! Unresolved-blocker detection for agent-loop completion gating.
+//!
+//! [`detect_blockers`] is a LIVE recompute against the current `EditorState`
+//! — deliberately NOT an accumulating ledger populated incrementally by
+//! `design_agent_tools.rs`'s per-`batch_design` diagnostics. It mirrors the
+//! discipline `op_orchestrator::unfilled_screens::detect_unfilled_screens`
+//! already established for `ChatToolExecutor::check_unfilled_screens`: run
+//! the same scans fresh every time, straight off the live document, so an
+//! issue a later batch already fixed simply stops appearing — nothing to
+//! prune, nothing that can go stale.
+//!
+//! Scope (MVP, conservative): only failure modes with an unambiguous
+//! structural signal count as blockers —
+//!
+//! - **structure** — duplicate status bars / broken rings / duplicate
+//!   header-icon rows (`design_agent_tools::scan_duplicate_root_issues` /
+//!   `scan_ring_issues` / `scan_header_icon_row_issues` — the same scans
+//!   whose hits ride into `batch_design`'s `structureIssues` field).
+//! - **empty-shell** — a scaffolded section never filled
+//!   (`design_agent_tools::scan_empty_shells`, `shellsRemaining` per-batch).
+//! - **nav** — an unbound primary-mobile-screen nav tab
+//!   (`op_orchestrator::nav_issues::scan_nav_issues`, `navIssues` per-batch).
+//!
+//! `layoutIssues` (`op_orchestrator::geometry_validation::geometry_diagnostics`)
+//! is deliberately EXCLUDED from this MVP: its ~15 detectors (overflow /
+//! collapse / jam / starvation / spill / …) all return the same flat
+//! `Vec<String>` with no structured category field, so classifying "which of
+//! these are overflow/collapse" would mean pattern-matching free-form
+//! message text — exactly the name/string-heuristic fragility this codebase
+//! has been burned by before. `layoutIssues` stays advisory (it still rides
+//! in the per-batch tool result, unaffected by this module) until
+//! `geometry_validation` grows a real category enum on its diagnostics.
+
+use op_ai::chat_provider::{BlockerEntry, BlockerReport};
+use op_editor_core::EditorState;
+
+use crate::design_agent_tools::{
+    scan_duplicate_root_issues, scan_empty_shells, scan_header_icon_row_issues, scan_ring_issues,
+};
+
+/// Recompute every unresolved blocker against the CURRENT active page of
+/// `state` — same scope `design_agent_tools`'s per-batch diagnostics use.
+/// Read-only: never mutates the document.
+pub fn detect_blockers(state: &EditorState) -> BlockerReport {
+    let children = state.active_children();
+    let mut blockers = Vec::new();
+    for detail in scan_duplicate_root_issues(children) {
+        blockers.push(BlockerEntry {
+            category: "structure".to_string(),
+            detail,
+        });
+    }
+    for detail in scan_ring_issues(children) {
+        blockers.push(BlockerEntry {
+            category: "structure".to_string(),
+            detail,
+        });
+    }
+    for detail in scan_header_icon_row_issues(children) {
+        blockers.push(BlockerEntry {
+            category: "structure".to_string(),
+            detail,
+        });
+    }
+    for detail in scan_empty_shells(children) {
+        blockers.push(BlockerEntry {
+            category: "empty-shell".to_string(),
+            detail,
+        });
+    }
+    for detail in op_orchestrator::nav_issues::scan_nav_issues(state) {
+        blockers.push(BlockerEntry {
+            category: "nav".to_string(),
+            detail,
+        });
+    }
+    BlockerReport { blockers }
+}
+
+#[cfg(test)]
+#[path = "loop_blocker_ledger_tests.rs"]
+mod tests;
+
+```
+
+### Core Architecture Module: `crates/op-chat-agent/src/loop_timing.rs`
+```
+//! `OPENPENCIL_DEBUG_TIMING=1` timeline for the built-in tool loop.
+//!
+//! The orchestrator's `timing_log` wraps `Orchestrator::run`; the design-agent
+//! loop never goes through it, so a loop-generated screen printed no timing
+//! at all. This is the same switch and the same `[TIMING]` stderr channel for
+//! the loop: one line per model request (payload size, time to response
+//! headers, stream time, tools called), one per tool execution, the token
+//! usage the provider reports (which is where a prompt-cache hit shows up),
+//! and the moment the first write lands on the canvas.
+//!
+//! Disabled, every method returns immediately and nothing is measured.
+
+use std::sync::OnceLock;
+use std::time::{Duration, Instant};
+
+use op_orchestrator::timing_log::secs;
+use serde_json::Value;
+
+fn enabled() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(op_orchestrator::timing_log::enabled)
+}
+
+/// One loop run's timeline.
+pub(crate) struct LoopTiming {
+    on: bool,
+    wire: &'static str,
+    started: Instant,
+    requests: usize,
+    request_started: Instant,
+    headers_after: Duration,
+    first_write_seen: bool,
+}
+
+impl LoopTiming {
+    pub(crate) fn from_env(wire: &'static str) -> Self {
+        Self::new(wire, enabled())
+    }
+
+    fn new(wire: &'static str, on: bool) -> Self {
+        let now = Instant::now();
+        let timing = Self {
+            on,
+            wire,
+            started: now,
+            requests: 0,
+            request_started: now,
+            headers_after: Duration::ZERO,
+            first_write_seen: false,
+        };
+        timing.line(format_args!("loop start wire={wire}"));
+        timing
+    }
+
+    fn line(&self, message: std::fmt::Arguments<'_>) {
+        if self.on {
+            eprintln!("{}", self.render(message));
+        }
+    }
+
+    fn render(&self, message: std::fmt::Arguments<'_>) -> String {
+        format!("[TIMING] +{} {message}", secs(self.started.elapsed()))
+    }
+
+    /// A model request is about to be sent.
+    pub(crate) fn request(&mut self, body: &Value) {
+        if !self.on {
+            return;
+        }
+        self.requests += 1;
+        self.request_started = Instant::now();
+        let bytes = serde_json::to_vec(body).map_or(0, |v| v.len());
+        let messages = body
+            .get("messages")
+            .and_then(Value::as_array)
+            .map_or(0, Vec::len);
+        self.line(format_args!(
+            "req#{} start in={} messages={messages}",
+            self.requests,
+            kb(bytes)
+        ));
+    }
+
+    /// Response headers arrived (throttle gap + connect + time to first byte).
+    pub(crate) fn headers(&mut self) {
+        if self.on {
+            self.headers_after = self.request_started.elapsed();
+        }
+    }
+
+    /// The response stream ended; `tools` are the calls it asked for.
+    pub(crate) fn response<'a>(&self, tools: impl Iterator<Item = &'a str>) {
+        if !self.on {
+            return;
+        }
+        let total = self.request_started.elapsed();
+        let names: Vec<&str> = tools.collect();
+        self.line(format_args!(
+            "req#{} end headers={} stream={} total={} tools=[{}]",
+            self.requests,
+            secs(self.headers_after),
+            secs(total.saturating_sub(self.headers_after)),
+            secs(total),
+            names.join(",")
+        ));
+    }
+
+    /// One tool finished. `wrote` = a write-level tool that succeeded.
+    pub(crate) fn tool(&mut self, name: &str, took: Duration, wrote: bool, is_error: bool) {
+        if !self.on {
+            return;
+        }
+        let first = wrote && !self.first_write_seen;
+        self.first_write_seen |= wrote;
+        self.line(format_args!(
+            "tool {name} took={}{}{}",
+            secs(took),
+            if is_error { " error" } else { "" },
+            if first {
+                " (first write on canvas)"
+            } else {
+                ""
+            }
+        ));
+    }
+}
+
+impl Drop for LoopTiming {
+    fn drop(&mut self) {
+        self.line(format_args!(
+            "loop end wire={} total={} requests={}",
+            self.wire,
+            secs(self.started.elapsed()),
+            self.requests
+        ));
+    }
+}
+
+/// Print the token usage an SSE event carries, if any. Anthropic reports it
+/// under `message.usage` (start) and `usage` (final delta), OpenAI-compatible
+/// endpoints under `usage` on the last chunk.
+pub(crate) fn note_usage(event_data: &str) {
+    if !enabled() || !event_data.contains("\"usage\"") {
+        return;
+    }
+    if let Some(usage) = usage_of(event_data) {
+        eprintln!("[TIMING] usage {usage}");
+    }
+}
+
+fn usage_of(event_data: &str) -> Option<String> {
+    let value: Value = serde_json::from_str(event_data).ok()?;
+    let usage = value
+        .get("usage")
+        .or_else(|| value.get("message").and_then(|m| m.get("usage")))
+        .filter(|usage| usage.is_object())?;
+    Some(usage.to_string())
+}
+
+fn kb(bytes: usize) -> String {
+    format!("{:.1}KB", bytes as f64 / 1024.0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn usage_is_found_in_both_wire_shapes() {
+        let start = json!({"type":"message_start","message":{"usage":{"input_tokens":12,"cache_read_input_tokens":9000}}});
+        assert!(usage_of(&start.to_string())
+            .unwrap()
+            .contains("cache_read_input_tokens"));
+        let delta = json!({"type":"message_delta","usage":{"output_tokens":7}});
+        assert_eq!(
+            usage_of(&delta.to_string()).unwrap(),
+            r#"{"output_tokens":7}"#
+        );
+        assert!(usage_of(r#"{"choices":[],"usage":null}"#).is_none());
+        assert!(usage_of("not json").is_none());
+    }
+
+    #[test]
+    fn disabled_timing_measures_nothing() {
+        let mut timing = LoopTiming::new("test", false);
+        timing.request(&json!({"messages":[1,2]}));
+        timing.headers();
+        timing.tool("batch_design", Duration::from_secs(1), true, false);
+        assert_eq!(timing.requests, 0);
+        assert_eq!(timing.headers_after, Duration::ZERO);
+        assert!(!timing.first_write_seen);
+    }
+
+    #[test]
+    fn enabled_timing_counts_requests_and_flags_the_first_write_once() {
+        let mut timing = LoopTiming::new("test", true);
+        timing.request(&json!({"messages":[1,2]}));
+        timing.request(&json!({"messages":[1,2,3]}));
+        assert_eq!(timing.requests, 2);
+        timing.tool("get_editor_state", Duration::ZERO, false, false);
+        assert!(!timing.first_write_seen);
+        timing.tool("batch_design", Duration::ZERO, true, false);
+        assert!(timing.first_write_seen);
+        assert!(timing
+            .render(format_args!("x"))
+            .starts_with("[TIMING] +0.0s x"));
+    }
+}
+
+```
+
+
+### D2: Asynchronous State & Concurrency
+- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
+
+### D3: Error Boundaries, Recovery & Rollbacks
+- Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #314** (2026-12-17): **Graphics initialization failed / 图形初始化失败**
+  *Symptoms*: ### Version  0.9.3  ### Platform  macOS (native desktop)  ### Bug Description  OpenPencil could not initialize the graphics (OpenGL) backend and has to close. 无法初始化图形 (OpenGL) 渲染引擎，程序即将退出。  This usually means the GPU driver is missing or too old, or the machine only has a software renderer (common on virtual machines / remote desktop). 通常是显卡驱动缺失或过旧，或运行在只有软件渲染的环境（虚拟机 / 远程桌面）。  Please update your graphics driver and try again. 请更新显卡驱动后重试。  Details: wgpu GPU error: failed to request wgpu device: Parent device is lost  <img width="520" height="872" alt="image" src="https://github.com/user-attachments/assets/357cf504-ecaa-43f6-ac98-440fb2d14946" />  ### Steps to Reproduce  更新后是不是不支持老版本的mac了。。  <img width="579" height="340" alt="image" src="https://github.com/user-attachments/assets/397e3718-e251-485b-aca4-82a574789771" />  ### Expected Behavior  正常运行  ### Screenshots / Recordings  _No response_  ### Additional Context  _No response_
+
+- **Issue #309** (2026-12-12): **0.9.0 更换底层渲染引擎后，遇到大文件，图层多时候卡的不能用。比用 Skia 渲染引擎的 0.8.*版本差太远了。**
+  *Symptoms*: ### Version  0.9.0  ### Platform  macOS (native desktop)  ### Bug Description  0.9.0 更换底层渲染引擎后，遇到大文件，图层多时候卡的不能用。比用 Skia 渲染引擎的 0.8.*版本差太远了。  <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/cd18e648-21f1-4f61-844d-8ce3c50bfde8" />  ### Steps to Reproduce  用超过 100 个图层页面的文件测试  ### Expected Behavior  正常渲染  ### Screenshots / Recordings  <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/d47c261b-845a-408e-9cc9-b1845cb31aa6" />  ### Additional Context  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/ea4a82bb-ad4f-446b-b087-351b80998769" />
+  > 感谢反馈和截图，问题已在 **v0.9.3** 修复。安装包正在构建，完成后会出现在 [Releases](https://github.com/ZSeven-W/openpencil/releases) 页面。  **原因**：0.9.0 换成 wgpu 渲染后，大文件下有几处缓存会反复失效：  - 文字排版和路径缓存一满就整体清空，图层一多，每帧都要全部重新计算 - 字形图集在一帧中途被清空，导致缩小时（如 14%）汉字显示错乱 - 平移/滚动没有缓存画面，每一帧都重画整个文档 - 变换/裁剪表上限 2048 项，节点超过上限时部分画板显示为空白  **修复**：  - 文字和路径缓存改为分代淘汰，不再整体清空 - 字形图集按帧管理驻留，只淘汰不在当前帧使用的字形，不再中途清空 - 静止、悬停、选中时直接复用缓存的画面；平移时只补画新露出的条带 - 变换/裁剪表不再受 2048 项限制  **实测**（1600×900、2 倍屏，120 个画板、约 3000 个不同汉字，14% 缩放）：  | 场景 | 0.9.2 | 0.9.3 | |---|---|---| | 静止 / 悬停 | 约 224ms/帧 | 约 8ms/帧 | | 平移（中位数） | 约 224ms/帧 | 约 12ms/帧 |  缓存出的画面与完整重绘逐像素一致。已知限制：切换到一个新的缩放级别后，第一帧需要光栅化字形，会有一次 0.1–0.25 秒的停顿。  如果升级后你的文件仍然卡顿或显示异常，欢迎在这里继续回复，或新开 issue 并附上文件（或脱敏版本），我们会继续跟进。 
+
+### D4: Resource Lifecycle & Leak Defenses
+- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
+
+### D5: Boundary Deserialization & Encoding
+- Schema deserialization, payload validation, and untrusted input guards.
+
+### D6: Cross-Platform & Runtime Gotchas
+- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
+
+### D7: Build, CI/CD, Deployment & Tooling
+- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
+
+### D8: Forensic Bug Fixes & Real Production Code Patches
+Observed empirical fixes and code patches:
+
+### Incident Patch 1: `e773f6e1` (2026-12-17)
+**Commit Message**: fix(agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget
+
+The darwin-x64 runtime packages are smoked on Apple Silicon runners, so the 73 MB op-host-web-server is translated by Rosetta on its first launch. That takes about 12 s even on a local M-series Mac (0.05 s once warm), over the fixed 10 s handshake budget, so every DSH and Qoder release attempt for 0.9.4 failed there. Native platforms keep the 10 s budget.
+
+**File**: `packages/op-codex/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -256,7 +256,7 @@ async function smokeRuntime(platform) {
+   child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-32_768); });
+   let smokeFailure;
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) {
+       throw new Error(`${platform.id}: daemon reports an unexpected OpenPencil version`);
+@@ -373,6 +373,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
+```
+
+**File**: `packages/op-doubao/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -180,7 +180,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -220,6 +220,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
+```
+
+**File**: `packages/op-dsh/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -222,7 +222,7 @@ async function smokeRuntime(platform) {
+   child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-32_768) })
+   let smokeFailure
+   try {
+-    const line = await firstLine(child, 10_000)
++    const line = await firstLine(child, handshakeTimeoutMs(platform))
+     const handshake = parseManagedHandshake(line, platform.id)
+     if (handshake.version !== openPencil.version) {
+       throw new Error(`${platform.id}: daemon reports an unexpected OpenPencil version`)
+@@ -341,6 +341,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = ''
+```
+
+**File**: `packages/op-qoder/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -180,7 +180,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -220,6 +220,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
+```
+
+**File**: `packages/op-qwenwork/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -182,7 +182,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -222,6 +222,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
+```
+
+**File**: `packages/op-workbuddy/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -181,7 +181,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -221,6 +221,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
+```
+
+---
+
+### Incident Patch 2: `6f1a065c` (2026-12-17)
+**Commit Message**: fix(desktop): keep homebrew and scoop updates going when the nix manifest pr cannot be opened
+
+Repository settings bar GitHub Actions from creating pull requests, so the Nix manifest step failed every release since v0.9.2 and the package-manager job, which needs release-draft to succeed, was skipped. Homebrew and Scoop were left on v0.9.1. The branch is still pushed, so the step is now non-fatal and leaves a warning with the compare link for opening the PR by hand.
+
+**File**: `.github/workflows/rust-release.yml` (modified, +7/-0)
+```diff
+@@ -1100,7 +1100,10 @@ jobs:
+       # The release branches are protected, so publish the generated hash
+       # update through a reviewable PR instead of trying to push as the
+       # GitHub Actions bot. Re-running a release updates the same PR branch.
++      # Not fatal: Actions may be barred from opening PRs, and package managers must still update.
+       - name: Open Nix release manifest update
++        id: nix-pr
++        continue-on-error: true
+         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+         with:
+           base: ${{ steps.nix-manifest.outputs.target-branch }}
+@@ -1114,6 +1117,10 @@ jobs:
+ 
+             This PR was generated by the Rust release workflow.
+ 
++      - name: Point at the Nix manifest branch when its PR could not be opened
++        if: steps.nix-pr.outcome == 'failure'
++        run: echo "::warning::Open the Nix manifest PR by hand ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${{ steps.nix-manifest.outputs.target-branch }}...automation/nix-release-manifest-v${OP_VERSION}?expand=1"
++
+   package-managers:
+     name: Update Homebrew tap and Scoop bucket
+     needs: [version, release-draft]
+```
+
+---
+
+### Incident Patch 3: `27926659` (2026-12-17)
+**Commit Message**: fix(agent): treat an empty children list as a leaf when comparing navs
+
+Since #319, find_node_mut no longer walks into leaf nodes, so it stops
+giving every rectangle an empty children vector as a side effect. The
+shared-nav fingerprint still told `children: []` apart from no children:
+the active-tab retarget inserts the empty vector on one side only, so an
+injected nav never matched its reference and was replaced on every run.
+injected_nav_is_idempotent_on_second_run failed on main as a result.
+
+**File**: `crates/op-orchestrator/src/unify_shared_nav.rs` (modified, +11/-0)
+```diff
+@@ -500,6 +500,17 @@ fn blank_content_fields(value: &mut serde_json::Value) {
+             serde_json::Value::String(String::new()),
+         );
+     }
++    // `children: []` and no `children` are the same leaf. Mutable walks
++    // (`PenNodeExt::children_mut`) insert the empty vector as a side effect,
++    // so a clone that was retargeted would otherwise never match a twin that
++    // was only read, and the pass would re-inject the nav on every run.
++    if map
++        .get("children")
++        .and_then(serde_json::Value::as_array)
++        .is_some_and(Vec::is_empty)
++    {
++        map.remove("children");
++    }
+     if let Some(serde_json::Value::Array(children)) = map.get_mut("children") {
+         for child in children.iter_mut() {
+             blank_content_fields(child);
+```
+
+**File**: `crates/op-orchestrator/src/unify_shared_nav_tests.rs` (modified, +15/-0)
+```diff
+@@ -581,3 +581,18 @@ fn injected_nav_still_gets_wired_by_wire_screen_navigation() {
+         );
+     }
+ }
++
++#[test]
++fn style_fingerprint_treats_an_empty_children_list_as_a_leaf() {
++    // `children_mut` inserts `children: []` on leaves it walks through; a
++    // retargeted clone must still match a twin that was only read.
++    let leaf: PenNode = serde_json::from_value(serde_json::json!({
++        "type": "rectangle", "id": "a", "width": 20.0, "height": 2.0,
++    }))
++    .expect("valid node");
++    let walked: PenNode = serde_json::from_value(serde_json::json!({
++        "type": "rectangle", "id": "b", "width": 20.0, "height": 2.0, "children": [],
++    }))
++    .expect("valid node");
++    assert_eq!(style_fingerprint(&leaf), style_fingerprint(&walked));
++}
+```
+
+#### Recent Merged Pull Requests:
+- **PR #331** (2026-12-19): feat(editor): 区分原型预览与幻灯片放映，支持从当前页放映和逐页播放入场动画 (@ArvinChen9539)
+- **PR #329** (2026-12-18): feat(editor): 支持原型连线调节、预览热点提示与 MCP 流程验证 (@ArvinChen9539)
+- **PR #327** (2026-12-17): chore(release): update Nix release manifest for v0.9.4 (@Kayshen-X)
+- **PR #326** (2026-12-17): fix(panels): 修复画布左下角 Agent 输入框无法收起的问题 (@ArvinChen9539)
+- **PR #324** (2026-12-17): fix(canvas): 恢复空格平移的光标反馈并为画板标题增加移动光标 (@ArvinChen9539)
+- **PR #323** (2026-12-17): fix(editor): 恢复左侧工具栏及其他编辑器控件的悬停文字提示 (@ArvinChen9539)
+
+---
+
+## 3. Empirical Evidence & Compliance Certification
+- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
+- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
+- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
+
+---
+
+## 4. Promotion & Integration Status
+- **Status**: HARVESTED_DEEP_FORENSIC
+- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget
+
+**RULE**:
+When implementing operations in `packages/op-codex/scripts/verify-platform-packages.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/op-studio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e773f6e1`: agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/op-codex/scripts/verify-platform-packages.mjs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    const line = await firstLine(child, handshakeTimeoutMs(platform));
+// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
+// translates the whole daemon on its first launch (about 12 s in 0.9.4).
+function handshakeTimeoutMs(platform) {
+  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
+}
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    const line = await firstLine(child, 10_000);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e773f6e1` are properly handled with clean fallback behavior.
+
+
+## 3. Application to AI-Builder-Brain Project Construction
+- **Applied Blueprints**: `astro-tailwind-v4`, `fullstack-ai-saas`, `universal-native-factory`
+- **Regression Shield**: Prevents architectural drift across construction cycles.

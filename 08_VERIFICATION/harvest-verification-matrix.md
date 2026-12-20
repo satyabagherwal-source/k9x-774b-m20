@@ -20504,3 +20504,6 @@
 | `CYCLE-20261220-W9XJ` | `2026-12-20T01:51:02.215Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | Yes (`bd6090cf...`) |
 | `CYCLE-20261220-WGOW` | `2026-12-20T01:51:10.976Z` | `gardener/gardener` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gardener-gardener-learnings.md` | Yes (`9360ee50...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T01:51:55.997Z` | `gardener-gardener` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-777BE266` [Domain D] | Yes (`7a89b7f7...`) |
+| `CYCLE-20261220-EMI4` | `2026-12-20T02:05:18.316Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`922e315f...`) |
+| `CYCLE-20261220-EO0Y` | `2026-12-20T02:05:20.290Z` | `ZSeven-W/op-studio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15074` | Yes (`d01289f8...`) |
+| `CYCLE-20261220-ES1Y` | `2026-12-20T02:05:25.510Z` | `feathersjs/feathers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15075` | Yes (`20a5e9a6...`) |

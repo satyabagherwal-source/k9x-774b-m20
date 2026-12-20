@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T17:31:04.847Z",
+  "timestamp": "2026-12-20T02:05:33.940Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-feathersjs-feathers-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [feathersjs-feathers-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T17:31:04.847Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T02:05:33.940Z`  
 > **Learning ID**: `LEARN-EVO-feathersjs-feathers-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from feathersjs-feathers-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/feathersjs-feathers-learnings.md`  
 > **Source**: github ([https://github.com/feathersjs/feathers](https://github.com/feathersjs/feathers))  
-> **Source Version**: `d46fa911`  
+> **Source Version**: `8cf71e01`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T17:30:46.843Z  
+> **Timestamp**: 2026-12-20T02:05:23.842Z  
 > **Learning ID**: `learn-github-feathersjs-feathers`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/feathersjs-feathers-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/feathersjs/feathers](https://github.com/feathersjs/feathers))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T17:30:46.837Z  
+> **Harvest Timestamp**: 2026-12-20T02:05:23.837Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The API and real-time application framework
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15265 stars
+- **Stars / Engagement**: 15264 stars
 
 ---
 
@@ -1157,206 +1157,768 @@ export default (event: ConnectionEvent) => async (context: HookContext, next: Ne
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d46fa911` (2026-12-15)
-**Commit Message**: fix(mongodb): allow the patched MongoDB driver 7.x as a peer dependency (#3756)
+### Incident Patch 1: `8cf71e01` (2026-12-17)
+**Commit Message**: fix(transport-commons): do not match Object.prototype members in router lookups (#3758)
 
-The peer range `mongodb: ^6.19.0` excluded every driver release that fixes
-GHSA-qmhq-mh7j-xr7c (SRV validation, fixed in 7.8.0) and GHSA-c5cf-gf4q-92vj
-(OIDC token leak, fixed in 7.9.0), so applications could not upgrade without
-a peer conflict. The range is now `^6.19.0 || ^7.9.0`.
+RouteNode stored its children in a plain object, so a path segment like
+`toString`, `constructor` or `__proto__` resolved to the inherited member.
+A request to `/toString` threw `child.lookup is not a function` (a 500
+instead of a 404), `/users/toString` threw instead of matching `/users/:id`,
+and inserting a service at such a path threw.
 
-Development and generated applications use mongodb ^7.10.0. Driver 7 no
-longer accepts a number in `new ObjectId()`, so the adapter test passes a
-string.
-
-**File**: `package-lock.json` (modified, +64/-119)
+**File**: `packages/transport-commons/src/routing/router.ts` (modified, +3/-1)
 ```diff
-@@ -3879,9 +3879,10 @@
-       }
-     },
-     "node_modules/@mongodb-js/saslprep": {
--      "version": "1.4.11",
--      "resolved": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.4.11.tgz",
--      "integrity": "sha512-o9rAHc0IpIjuPSxRutWpE1F62x7n+4mVS4rCNHkzhIUMQcc18bb6xEq5wd2NdN0WjepIyXIppRshYI2kQDOZVA==",
-+      "version": "1.6.5",
-+      "resolved": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.6.5.tgz",
-+      "integrity": "sha512-MTNAZgvIvwTvtlrO2kvvdbI2NsGwBsEvBgTOSu8QelLlqbILl5xu7HyketKDgbvfsKFVkCTbAbZrWZKEuJlJsw==",
-+      "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "sparse-bitfield": "^3.0.3"
-@@ -6934,12 +6935,14 @@
-       "version": "7.0.3",
-       "resolved": "https://registry.npmjs.org/@types/webidl-conversions/-/webidl-conversions-7.0.3.tgz",
-       "integrity": "sha512-CiJJvcRtIgzadHCYXw7dqEnMNRjhGZlYK05Mj9OyktqV8uVT8fD2BFOB7S1uwBE3Kj2Z+4UyPmFw/Ixgw/LAlA==",
-+      "dev": true,
-       "license": "MIT"
-     },
-     "node_modules/@types/whatwg-url": {
--      "version": "11.0.5",
--      "resolved": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-11.0.5.tgz",
--      "integrity": "sha512-coYR071JRaHa+xoEvvYqvnIHaVqaYrLPbsufM9BF63HkwI5Lgmy2QR8Q5K/lYDYo5AK82wOvSOS0UsLTpTG7uQ==",
-+      "version": "13.0.0",
-+      "resolved": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-13.0.0.tgz",
-+      "integrity": "sha512-N8WXpbE6Wgri7KUSvrmQcqrMllKZ9uxkYWMt+mCSGwNc0Hsw9VQTW7ApqI4XNrx6/SaM2QQJCzMPDEXE058s+Q==",
-+      "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "@types/webidl-conversions": "*"
-@@ -9542,12 +9545,13 @@
-       }
-     },
-     "node_modules/bson": {
--      "version": "6.10.4",
--      "resolved": "https://registry.npmjs.org/bson/-/bson-6.10.4.tgz",
--      "integrity": "sha512-WIsKqkSC0ABoBJuT1LEX+2HEvNmNKKgnTAyd0fL8qzK4SH2i9NXg+t08YtdZp/V9IZ33cxe3iV4yM0qg8lMQng==",
-+      "version": "7.3.4",
-+      "resolved": "https://registry.npmjs.org/bson/-/bson-7.3.4.tgz",
-+      "integrity": "sha512-eb33j2Ha6xgygjJ8bhI3sYaI9cLAbSaopZLRJQ5/rxk32XyBSoVVcbeHIzVGJx1SyQpyyoElkoEZgQrg+RVVoA==",
-+      "dev": true,
-       "license": "Apache-2.0",
-       "engines": {
--        "node": ">=16.20.1"
-+        "node": ">=20.19.0"
-       }
-     },
-     "node_modules/buffer": {
-@@ -14415,7 +14419,7 @@
-       "version": "10.2.0",
-       "resolved": "https://registry.npmjs.org/ip-address/-/ip-address-10.2.0.tgz",
-       "integrity": "sha512-/+S6j4E9AHvW9SWMSEY9Xfy66O5PWvVEJ08O0y5JGyEKQpojb0K0GKpz/v5HJ/G0vi3D2sjGK78119oXZeE0qA==",
--      "devOptional": true,
-+      "dev": true,
-       "license": "MIT",
-       "engines": {
-         "node": ">= 12"
-@@ -16904,6 +16908,7 @@
-       "version": "1.5.0",
-       "resolved": "https://registry.npmjs.org/memory-pager/-/memory-pager-1.5.0.tgz",
-       "integrity": "sha512-ZS4Bp4r/Zoeq6+NLJpP+0Zzm0pR8whtGPf1XExKLJBAczGMnSi3It14OiNCStjQjM6NU1okjQGSxgEZN8eBYKg==",
-+      "dev": true,
-       "license": "MIT"
-     },
-     "node_modules/meow": {
-@@ -17875,26 +17880,27 @@
-       }
-     },
-     "node_modules/mongodb": {
--      "version": "6.21.0",
--      "resolved": "https://registry.npmjs.org/mongodb/-/mongodb-6.21.0.tgz",
--      "integrity": "sha512-URyb/VXMjJ4da46OeSXg+puO39XH9DeQpWCslifrRn9JWugy0D+DvvBvkm2WxmHe61O/H19JM66p1z7RHVkZ6A==",
-+      "version": "7.10.0",
-+      "resolved": "https://registry.npmjs.org/mongodb/-/mongodb-7.10.0.tgz",
-+      "integrity": "sha512-BQuCo2KC+3iqWKYDJNMX3m/v5brHryW8HFzNLhZ0JVhfAxmAYd9n7bnFrbUj01vhQB6jc3EibillgxioT9ruxw==",
-+      "dev": true,
-       "license": "Apache-2.0",
-       "dependencies": {
--        "@mongodb-js/saslprep": "^1.3.0",
--        "bson": "^6.10.4",
--        "mongodb-connection-string-url": "^3.0.2"
-+        "@mongodb-js/saslprep": "^1.5.0",
-+        "bson": "^7.3.4",
-+        "mongodb-connection-string-url": "^7.0.2"
-       },
-       "engines": {
--        "node": ">=16.20.1"
-+        "node": ">=20.19.0"
-       },
-       "peerDependencies": {
--        "@aws-sdk/credential-providers": "^3.188.0",
--        "@mongodb-js/zstd": "^1.1.0 || ^2.0.0",
--        "gcp-metadata": "^5.2.0",
--        "kerberos": "^2.0.1",
--        "mongodb-client-encryption": ">=6.0.0 <7",
-+        "@aws-sdk/credential-providers": "^3.806.0",
-+        "@mongodb-js/zstd": "^7.0.0",
-+        "gcp-metadata": "^7.0.1",
-+        "kerberos": "^7.0.0",
-+        "mongodb-client-encryption": "^7.2.0",
-         "snappy": "^7.3.2",
--        "socks": "^2.7.1"
-+        "socks": "^2.8.6"
-       },
-       "peerDependenciesMeta": {
-         "@aws-sdk/credential-providers": {
-@@ -17921,13 +17927,17 @@
-       }
-     },
-     "node_modules/mongodb-connection-string-url": {
--      "version": "3.0.2",
--      "resolved": "https://registry.npmjs.org/mongodb-connection-string-url/-/mongodb-connection-string-url-3.0.2.tgz",
--      "integrity": "sha512-rMO7CGo/9BFwyZABcKAWL8UJwH/Kc2x0g72uhDWzG48URRax5TCIcJ7Rc3RZqffZzO/Gwff/jyKwCU9TN8gehA==",
-+      "version": "7.0.3",
-+      "resolved": "https
+@@ -10,7 +10,9 @@ export interface LookupResult<T> extends LookupData {
+ 
+ export class RouteNode<T = any> {
+   data?: T
+-  children: { [key: string]: RouteNode } = {}
++  // Null prototype so path segments like `toString` or `__proto__`
++  // never resolve to inherited Object.prototype members
++  children: { [key: string]: RouteNode } = Object.create(null)
+   placeholders: RouteNode[] = []
+ 
+   constructor(
 ```
 
-**File**: `packages/adapter-commons/package.json` (modified, +1/-1)
+**File**: `packages/transport-commons/test/routing/router.test.ts` (modified, +31/-0)
 ```diff
-@@ -59,7 +59,7 @@
-     "@types/mongodb": "^4.0.6",
-     "@types/node": "^26.6.11",
-     "mocha": "^12.0.3",
--    "mongodb": "^6.19.0",
-+    "mongodb": "^7.10.0",
-     "shx": "^0.4.0",
-     "ts-node": "^10.9.2",
-     "typescript": "^5.9.3"
+@@ -136,4 +136,35 @@ describe('router', () => {
+     assert.deepStrictEqual(r.lookup('hello'), { params: {}, data: 'two' })
+     assert.deepStrictEqual(r.lookup('hello/world'), { params: {}, data: 'else' })
+   })
++
++  it('does not match Object.prototype members as path segments', () => {
++    const r = new Router<string>()
++
++    r.insert('/users', 'users')
++    r.insert('/users/:id', 'user')
++
++    for (const name of ['toString', 'constructor', 'hasOwnProperty', '__proto__']) {
++      assert.strictEqual(r.lookup(name), null)
++      assert.strictEqual(r.lookup(`users/${name}/extra`), null)
++      assert.deepStrictEqual(r.lookup(`users/${name}`), { params: { id: name }, data: 'user' })
++    }
++  })
++
++  it('can insert and remove paths named like Object.prototype members', () => {
++    const r = new Router<string>()
++
++    for (const name of ['toString', 'constructor', 'hasOwnProperty', '__proto__']) {
++      r.insert(`/${name}`, name)
++      assert.deepStrictEqual(r.lookup(name), { params: {}, data: name })
++    }
++
++    assert.strictEqual(r.lookup('valueOf'), null)
++
++    for (const name of ['toString', 'constructor', 'hasOwnProperty', '__proto__']) {
++      r.remove(`/${name}`)
++      assert.strictEqual(r.lookup(name), null)
++    }
++
++    assert.strictEqual(r.root.hasChildren, false)
++  })
+ })
 ```
 
-**File**: `packages/generators/package.json` (modified, +1/-1)
+---
+
+### Incident Patch 2: `f0f1811b` (2026-12-17)
+**Commit Message**: fix: reject null and object ids in knex get, and $where in the memory and MongoDB adapters
+
+knex: `_get` rejects a null id, so `get(null, query)` no longer returns any
+single matching row (GHSA-77c3-x627-mx27). Array and plain-object ids are
+rejected for get, patch and remove. The no-op `$and` filter override is gone,
+so operators inside `$and` are checked against the allowlist; `$and` and `$or`
+must be arrays, and operator lookups only match own keys.
+
+memory and mongodb: `$where` is always rejected, at any depth of the query,
+including schema-validated queries, direct `_` method calls and an
+`operators` option that lists it, because it runs JavaScript.
+
+memory: null, array and object ids are rejected, the store has a null
+prototype, and non-array `$and`/`$or` is a BadRequest. MongoDB also returns
+BadRequest for non-array `$and`/`$or`.
+
+**File**: `packages/adapter-commons/src/query.ts` (modified, +1/-1)
 ```diff
-@@ -83,7 +83,7 @@
-     "axios": "^1.22.0",
-     "knex": "^3.3.0",
-     "mocha": "^12.0.3",
--    "mongodb": "^6.19.0",
-+    "mongodb": "^7.10.0",
-     "mssql": "^12.8.4",
-     "mysql": "^2.18.1",
-     "pg": "^8.23.1",
+@@ -5,7 +5,7 @@ import { FilterQueryOptions, FilterSettings, PaginationParams } from './declarat
+ 
+ const parse = (value: any) => (typeof value !== 'undefined' ? parseInt(value, 10) : value)
+ 
+-const isPlainObject = (value: any) => {
++export const isPlainObject = (value: any) => {
+   if (!_.isObject(value)) {
+     return false
+   }
 ```
 
-**File**: `packages/mongodb/package.json` (modified, +2/-1)
+**File**: `packages/knex/src/adapter.ts` (modified, +24/-7)
 ```diff
-@@ -57,14 +57,15 @@
-     "@feathersjs/feathers": "^5.0.56"
-   },
-   "peerDependencies": {
--    "mongodb": "^6.19.0"
-+    "mongodb": "^6.19.0 || ^7.9.0"
-   },
-   "devDependencies": {
-     "@feathersjs/adapter-tests": "^5.0.56",
-     "@feathersjs/schema": "^5.0.56",
-     "@types/mocha": "^10.0.10",
-     "@types/node": "^26.6.11",
-     "mocha": "^12.0.3",
-+    "mongodb": "^7.10.0",
-     "mongodb-memory-server": "^11.4.0",
-     "shx": "^0.4.0",
-     "typescript": "^5.9.3"
+@@ -1,6 +1,12 @@
+ import { Id, NullableId, Paginated, Query } from '@feathersjs/feathers'
+ import { _ } from '@feathersjs/commons'
+-import { AdapterBase, PaginationOptions, AdapterQuery, getLimit } from '@feathersjs/adapter-commons'
++import {
++  AdapterBase,
++  PaginationOptions,
++  AdapterQuery,
++  getLimit,
++  isPlainObject
++} from '@feathersjs/adapter-commons'
+ import { BadRequest, MethodNotAllowed, NotFound } from '@feathersjs/errors'
+ import { Knex } from 'knex'
+ 
+@@ -26,6 +32,8 @@ const OPERATORS = {
+ 
+ const RETURNING_CLIENTS = ['postgresql', 'pg', 'oracledb', 'mssql', 'sqlite3']
+ 
++const hasOwn = (obj: object, key: string) => Object.prototype.hasOwnProperty.call(obj, key)
++
+ export class KnexAdapter<
+   Result,
+   Data = Partial<Result>,
+@@ -46,13 +54,10 @@ export class KnexAdapter<
+     super({
+       id: 'id',
+       ...options,
+-      filters: {
+-        ...options.filters,
+-        $and: (value: any) => value
+-      },
+       operators: [
+         ...(options.operators || []),
+         ...Object.keys(options.extendedOperators || {}),
++        '$and',
+         '$like',
+         '$notlike',
+         '$ilike'
+@@ -97,12 +102,16 @@ export class KnexAdapter<
+     return Object.keys(query || {}).reduce((currentQuery, key) => {
+       const value = query[key]
+ 
++      if ((key === '$or' || key === '$and') && !Array.isArray(value)) {
++        throw new BadRequest(`${key} must be an array`)
++      }
++
+       if (_.isObject(value) && !(value instanceof Date)) {
+         return knexify(currentQuery, value, key)
+       }
+ 
+       const column = parentKey || key
+-      const method = METHODS[key as keyof typeof METHODS]
++      const method = hasOwn(METHODS, key) ? METHODS[key as keyof typeof METHODS] : undefined
+ 
+       if (method) {
+         if (key === '$or' || key === '$and') {
+@@ -121,7 +130,7 @@ export class KnexAdapter<
+         return (currentQuery as any)[method](column, value)
+       }
+ 
+-      const operator = operatorsMap[key as keyof typeof operatorsMap] || '='
++      const operator = hasOwn(operatorsMap, key) ? operatorsMap[key as keyof typeof operatorsMap] : '='
+ 
+       return operator === '='
+         ? currentQuery.where(column, value)
+@@ -215,6 +224,10 @@ export class KnexAdapter<
+   }
+ 
+   async _findOrGet(id: NullableId, params?: ServiceParams) {
++    if (Array.isArray(id) || isPlainObject(id)) {
++      throw new BadRequest(`Invalid id '${JSON.stringify(id)}'`)
++    }
++
+     if (id !== null) {
+       const { name, id: idField } = this.getOptions(params)
+       const builder = params.knex ? params.knex.clone() : this.createQuery(params)
+@@ -230,6 +243,10 @@ export class KnexAdapter<
+   }
+ 
+   async _get(id: Id, params: ServiceParams = {} as ServiceParams): Promise<Result> {
++    if (id === null) {
++      throw new BadRequest(`Invalid id '${JSON.stringify(id)}'`)
++    }
++
+     const data = await this._findOrGet(id, params)
+ 
+     if (data.length !== 1) {
 ```
 
-**File**: `packages/mongodb/test/index.test.ts` (modified, +1/-1)
+**File**: `packages/knex/test/index.test.ts` (modified, +80/-0)
 ```diff
-@@ -261,7 +261,7 @@ describe('Feathers MongoDB Service', () => {
-       const results = await peopleService.find({
-         paginate: false,
-         query: {
--          _id: new ObjectId(person._id)
-+          _id: new ObjectId(person._id.toString())
-         }
+@@ -208,6 +208,12 @@ const people = new KnexService({
+   events: ['testing']
+ })
+ 
++// Not registered with the app, so no schema hooks run before the adapter
++const rawPeople = new KnexService<Person>({
++  Model: db,
++  name: 'people'
++})
++
+ const peopleId = new KnexService({
+   Model: db,
+   id: 'customid',
+@@ -464,6 +470,80 @@ describe('Feathers Knex Service', () => {
+ 
+       assert.deepStrictEqual(dave, daves[0])
+     })
++
++    it('get rejects a null id instead of returning a queried record', async () => {
++      await assert.rejects(
++        () => peopleService.get(null as any, { query: { name: 'Dave' } }),
++        (error: any) => error.name === 'BadRequest' && error.message === "Invalid id 'null'"
++      )
++      await assert.rejects(
++        () => peopleService.get(null as any, { query: { $limit: 1, $skip: 1 } }),
++        (error: any) => error.name === 'BadRequest'
++      )
++    })
++
++    it('rejects object and array ids', async () => {
++      for (const id of [{ $ne: 0 }, [daves[1].id]] as any[]) {
++        await assert.rejects(
++          () => peopleService.get(id),
++          (error: any) => error.name === 'BadRequest'
++        )
++        await assert.rejects(
++          () => peopleService.patch(id, { name: 'Changed' }),
++          (error: any) => error.name === 'BadRequest'
++        )
++        await assert.rejects(
++          () => peopleService.remove(id),
++          (error: any) => error.name === 'BadRequest'
++        )
++      }
++
++      const data = await peopleService.find({ paginate: false, query: { name: 'Changed' } })
++
++      assert.strictEqual(data.length, 0)
++    })
++
++    it('validates operators inside $and', async () => {
++      await assert.rejects(
++        () =>
++          rawPeople.find({
++            paginate: false,
++            query: { $and: [{ name: { $where: 'Dave' } }] } as any
++          }),
++        (error: any) => error.name === 'BadRequest' && error.message === 'Invalid query parameter $where'
++      )
++    })
++
++    it('rejects $and and $or that are not arrays', async () => {
++      for (const query of [{ $and: { name: 'Dave' } }, { $or: { name: 'Dave' } }] as any[]) {
++        await assert.rejects(
++          () => rawPeople.find({ paginate: false, query }),
++          (error: any) => error.name === 'BadRequest'
++        )
++      }
++    })
++
++    it('still supports nested $and', async () => {
++      const data: any = await rawPeople.find({
++        paginate: false,
++        query: {
++          $and: [{ $and: [{ name: 'Dave' }, { age: 32 }] }, { $or: [{ $and: [{ name: 'Dave' }] }] }]
++        } as any
++      })
++
++      assert.strictEqual(data.length, 1)
++      assert.strictEqual(data[0].name, 'Dave')
++    })
++
++    it('does not treat inherited object keys as operators', async () => {
++      const data: any = await rawPeople.find({
++        paginate: false,
++        query: { name: { constructor: 'Dave', toString: 'Dave' } } as any
++      })
++
++      assert.strictEqual(data.length, 1)
++      assert.strictEqual(data[0].name, 'Dave')
++    })
+   })
+ 
+   describe('hooks', () => {
+```
+
+**File**: `packages/memory/src/index.ts` (modified, +31/-2)
+```diff
+@@ -5,11 +5,25 @@ import {
+   AdapterBase,
+   AdapterServiceOptions,
+   PaginationOptions,
+-  AdapterParams
++  AdapterParams,
++  isPlainObject
+ } from '@feathersjs/adapter-commons'
+ import sift from 'sift'
+ import { NullableId, Id, Params, Paginated } from '@feathersjs/feathers'
+ 
++// `$where` runs JavaScript, so it is never allowed, whatever the `operators` option says
++const hasWhere = (query: unknown): boolean => {
++  if (Array.isArray(query)) {
++    return query.some(hasWhere)
++  }
++
++  if (!isPlainObject(query)) {
++    return false
++  }
++
++  return Object.keys(query).some((key) => key === '$where' || hasWhere((query as any)[key]))
++}
++
+ export interface MemoryServiceStore<T> {
+   [key: string]: T
+ }
+@@ -46,7 +60,8 @@ export class MemoryAdapter<
+       ...options
+     })
+     this._uId = this.options.startId
+-    this.store = { ...this.options.store }
++    // A null-prototype store, so ids like `__proto__` or `constructor` are plain keys
++    this.store = Object.assign(Object.create(null), this.options.store)
+   }
+ 
+   async getEntries(_params?: ServiceParams) {
+@@ -59,8 +74,18 @@ export class MemoryAdapter<
+   }
+ 
+   getQuery(params: ServiceParams) {
++    if (hasWhere(params.query)) {
++      throw new BadRequest('Invalid query parameter $where')
++    }
++
+     const { $skip, $sort, $limit, $select, ...query } = params.query || {}
+ 
++    for (const key of ['$and', '$or']) {
++      if (key in query && !Array.isArray(query[key])) {
++        throw new BadRequest(`${key} must be an array`)
++      }
++    }
++
+     return {
+       query,
+       filters: { $skip, $sort, $limit, $select }
+@@ -145,6 +170,10 @@ export class MemoryAdapter<
+   }
+ 
+   async _get(id: Id, params: ServiceParams = {} as ServiceParams): Promise<Result> {
++    if (id === null || Array.isArray(id) || isPlainObject(id)) {
++      throw new BadRequest(`Invalid id '${JSON.stringify(id)}'`)
++    }
++
+     const { query } = this.getQuery(params)
+ 
+     if (id in this.store) {
+```
+
+**File**: `packages/memory/test/index.test.ts` (modified, +127/-0)
+```diff
+@@ -1,5 +1,6 @@
+ import assert from 'assert'
+ import adapterTests from '@feathersjs/adapter-tests'
++import { VALIDATED } from '@feathersjs/adapter-commons'
+ import errors from '@feathersjs/errors'
+ import { feathers } from '@feathersjs/feathers'
+ 
+@@ -275,6 +276,132 @@ describe('Feathers Memory Service', () => {
+     }
+   })
+ 
++  describe('invalid ids and queries', () => {
++    const isBadRequest = (error: any) => error.name === 'BadRequest'
++
++    it('get rejects a null id', async () => {
++      const service = new MemoryService<Person>()
++      await service.create({ name: 'Dave', age: 32 })
++
++      await assert.rejects(
++        () => service.get(null as any),
++        (error: any) => isBadRequest(error) && error.message === "Invalid id 'null'"
++      )
++    })
++
++    it('rejects object and array ids', async () => {
++      const service = new MemoryService<Person>()
++      const dave = await service.create({ name: 'Dave', age: 32 })
++
++      for (const id of [{ $ne: 0 }, [dave.id], [String(dave.id)]] as any[]) {
++        await assert.rejects(() => service.get(id), isBadRequest)
++        await assert.rejects(() => service.update(id, { name: 'Changed', age: 1 } as any), isBadRequest)
++        await assert.rejects(() => service.patch(id, { name: 'Changed' }), isBadRequest)
++        await assert.rejects(() => service.remove(id), isBadRequest)
++      }
++
++      assert.deepStrictEqual(await service.get(dave.id), dave)
++    })
++
++    it('does not treat inherited object keys as records', async () => {
++      const service = new MemoryService<Person>()
++      await service.create({ name: 'Dave', age: 32 })
++
++      for (const id of ['__proto__', 'constructor', 'toString', 'hasOwnProperty']) {
++        await assert.rejects(
++          () => service.get(id),
++          (error: any) => error.name === 'NotFound'
++        )
++        await assert.rejects(
++          () => service.update(id, { name: 'Changed', age: 1 } as any),
++          (error: any) => error.name === 'NotFound'
++        )
++        await assert.rejects(
++          () => service.patch(id, { name: 'Changed' }),
++          (error: any) => error.name === 'NotFound'
++        )
++        await assert.rejects(
++          () => service.remove(id),
++          (error: any) => error.name === 'NotFound'
++        )
++      }
++
++      assert.strictEqual(Object.getPrototypeOf(service.store), null)
++      assert.deepStrictEqual(Object.keys(service.store), ['0'])
++    })
++
++    it('stores a record with an inherited key as its id', async () => {
++      const service = new MemoryService<Person>()
++      const record = await service.create({ id: '__proto__', name: 'Proto', age: 1 } as any)
++
++      assert.deepStrictEqual(await service.get('__proto__'), record)
++      assert.deepStrictEqual(await service.find({ paginate: false }), [record])
++      assert.strictEqual(Object.getPrototypeOf(service.store), null)
++    })
++
++    it('rejects $and and $or that are not arrays', async () => {
++      const service = new MemoryService<Person>({ multi: true })
++      await service.create({ name: 'Dave', age: 32 })
++
++      for (const query of [{ $and: { name: 'Dave' } }, { $or: { name: 'Dave' } }] as any[]) {
++        await assert.rejects(() => service.find({ paginate: false, query }), isBadRequest)
++        await assert.rejects(() => service._find({ paginate: false, query }), isBadRequest)
++        await assert.rejects(() => service.patch(null, { age: 1 }, { query }), isBadRequest)
++        await assert.rejects(() => service.remove(null, { query }), isBadRequest)
++      }
++    })
++
++    it('always rejects $where', async () => {
++      // `$where` would run as JavaScript, even when the operator list allows it
++      const service = new MemoryService<Person>({ multi: true, operators: ['$where'] })
++      const dave = await service.create({ name: 'Dave', age: 32 })
++      const isBadRequest = (error: any) =>
++        error.name === 'BadRequest' && error.message === 'Invalid query parameter $where'
++      const validated = (query: any) => {
++        Object.defineProperty(query, VALIDATED, { value: true })
++        return query
++      }
++
++      for (const query of [
++        { $where: 'true' },
++        { $and: [{ $where: 'true' }] },
++        { $or: [{ name: 'Dave' }, { $where: 'true' }] },
++        { $and: [{ $or: [{ $where: 'true' }] }] },
++        { name: { $not: { $where: 'true' } } }
++      ] as any[]) {
++        await assert.rejects(
++          () => service.find({ paginate: false, query: validated({ ...query }) }),
++          isBadRequest
++        )
++        await assert.rejects(() => service._find({ paginate: false, query }), isBadRequest)
++        await assert.rejects(() => service._get(dave.id, { query }), isBadRequest)
++        await assert.rejects(() => service._patch(null, { age: 1 }, { query }), isBadRequest)
++        await assert.rejects(() => service._remove(null, { query }), isBadRequest)
++      }
++
++      assert.deepStrictEqual(await service.get(dave.id), dave)
++    })
+
+```
+
+**File**: `packages/mongodb/src/adapter.ts` (modified, +27/-1)
+```diff
+@@ -20,11 +20,25 @@ import {
+   AdapterServiceOptions,
+   PaginationOptions,
+   AdapterQuery,
+-  getLimit
++  getLimit,
++  isPlainObject
+ } from '@feathersjs/adapter-commons'
+ import { Id, Paginated } from '@feathersjs/feathers'
+ import { errorHandler } from './error-handler'
+ 
++// `$where` runs JavaScript, so it is never allowed, whatever the `operators` option says
++const hasWhere = (query: unknown): boolean => {
++  if (Array.isArray(query)) {
++    return query.some(hasWhere)
++  }
++
++  if (!isPlainObject(query)) {
++    return false
++  }
++
++  return Object.keys(query).some((key) => key === '$where' || hasWhere((query as any)[key]))
++}
++
+ export interface MongoDBAdapterOptions extends AdapterServiceOptions {
+   Model: Collection | Promise<Collection>
+   disableObjectify?: boolean
+@@ -89,8 +103,20 @@ export class MongoDbAdapter<
+ 
+   filterQuery(id: NullableAdapterId, params: ServiceParams) {
+     const options = this.getOptions(params)
++
++    if (hasWhere(params.query)) {
++      throw new BadRequest('Invalid query parameter $where')
++    }
++
+     const { $select, $sort, $limit: _limit, $skip = 0, ...query } = (params.query || {}) as AdapterQuery
+     const $limit = getLimit(_limit, options.paginate)
++
++    for (const key of ['$and', '$or']) {
++      if (key in query && !Array.isArray(query[key])) {
++        throw new BadRequest(`${key} must be an array`)
++      }
++    }
++
+     if (id !== null) {
+       if (typeof id !== 'string' && typeof id !== 'number' && !(id instanceof ObjectId)) {
+         throw new BadRequest(`Invalid id '${JSON.stringify(id)}'`)
+```
+
+**File**: `packages/mongodb/test/index.test.ts` (modified, +81/-0)
+```diff
+@@ -5,6 +5,7 @@ import { MongoMemoryServer } from 'mongodb-memory-server'
+ import { Ajv, FromSchema, getValidator, hooks, querySyntax } from '@feathersjs/schema'
+ import { feathers } from '@feathersjs/feathers'
+ import errors from '@feathersjs/errors'
++import { VALIDATED } from '@feathersjs/adapter-commons'
+ import { MongoDBService, AdapterId } from '../src'
+ 
+ const testSuite = adapterTests([
+@@ -974,6 +975,86 @@ describe('Feathers MongoDB Service', () => {
+         name: 'BadRequest'
        })
+     })
++
++    it('always rejects $where', async () => {
++      // `$where` would run as JavaScript on the database server, even when the operator list allows it
++      const service = new MongoDBService({
++        Model: db.collection('people-where'),
++        multi: true,
++        operators: ['$where']
++      })
++      const dave: any = await service.create({ name: 'Dave', age: 32 })
++      const isBadRequest = (error: any) =>
++        error.name === 'BadRequest' && error.message === 'Invalid query parameter $where'
++      const validated = (query: any) => {
++        Object.defineProperty(query, VALIDATED, { value: true })
++        return query
++      }
++
++      try {
++        for (const query of [
++          { $where: 'true' },
++          { $and: [{ $where: 'true' }] },
++          { $or: [{ name: 'Dave' }, { $where: 'true' }] },
++          { $and: [{ $or: [{ $where: 'true' }] }] },
++          { $nor: [{ $where: 'false' }] }
++        ] as any[]) {
++          await assert.rejects(
++            () => service.find({ paginate: false, query: validated({ ...query }) }),
++            isBadRequest
++          )
++          await assert.rejects(() => service._find({ paginate: false, query }), isBadRequest)
++          await assert.rejects(
++            () => service._find({ paginate: false, query, pipeline: [] } as any),
++            isBadRequest
++          )
++          await assert.rejects(() => service._get(dave._id, { query }), isBadRequest)
++          await assert.rejects(() => service._get(dave._id, { query, pipeline: [] } as any), isBadRequest)
++          await assert.rejects(() => service._patch(null, { age: 1 }, { query }), isBadRequest)
++          await assert.rejects(
++            () => service._update(dave._id, { name: 'Dave', age: 1 }, { query }),
++            isBadRequest
++          )
++          await assert.rejects(() => service._remove(null, { query }), isBadRequest)
++        }
++
++        assert.deepStrictEqual(await service.get(dave._id), dave)
++      } finally {
++        await db.collection('people-where').drop()
++      }
++    })
++
++    it('rejects $and and $or that are not arrays', async () => {
++      // No schema hooks on this service, so the query reaches the adapter
++      const service = app.service('people-customid')
++      await service.create({ customid: 'and-or', name: 'Dave', age: 32 } as any)
++
++      try {
++        for (const query of [{ $and: { name: 'Dave' } }, { $or: { name: 'Dave' } }] as any[]) {
++          const isBadRequest = (error: any) =>
++            error.name === 'BadRequest' && error.message === `${Object.keys(query)[0]} must be an array`
++
++          await assert.rejects(() => service.find({ paginate: false, query }), isBadRequest)
++          await assert.rejects(() => service._find({ paginate: false, query }), isBadRequest)
++          await assert.rejects(() => service.get('and-or', { query }), isBadRequest)
++          await assert.rejects(() => service.get('and-or', { query, pipeline: [] } as any), isBadRequest)
++          await assert.rejects(() => service.patch('and-or', { age: 1 }, { query }), isBadRequest)
++          await assert.rejects(() => service.remove('and-or', { query }), isBadRequest)
++        }
++
++        const found: any = await service.find({
++          paginate: false,
++          query: { $and: [{ name: 'Dave' }, { age: 32 }], $or: [{ age: 32 }, { name: 'Nobody' }] } as any
++        })
++
++        assert.deepStrictEqual(
++          found.map((current: any) => current.customid),
++          ['and-or']
++        )
++      } finally {
++        await service.remove('and-or')
++      }
++    })
+   })
+ 
+   testSuite(app, errors, 'people', '_id')
+```
+
+---
+
+### Incident Patch 3: `23694e2f` (2026-12-17)
+**Commit Message**: docs: fix typos across API docs and guides (#3750)
+
+**File**: `docs/api/application.md` (modified, +1/-1)
+```diff
+@@ -135,7 +135,7 @@ messageService.on('created', (message: Message) => {
+ 
+ <BlockQuote type="info" label="Note">
+ 
+-Note that a server side `app.service(path)` only allows the original service name (e.g. `app.service(':userId/messages')`) and does not parse placeholders. To get a service with route paramters use [.lookup](#lookup-path)
++Note that a server side `app.service(path)` only allows the original service name (e.g. `app.service(':userId/messages')`) and does not parse placeholders. To get a service with route parameters use [.lookup](#lookup-path)
+ 
+ </BlockQuote>
  
 ```
 
+**File**: `docs/api/authentication/oauth.md` (modified, +1/-1)
+```diff
+@@ -225,7 +225,7 @@ The `redirect` query parameter has to stay on the same origin as the configured
+ 
+ Options are usually set under the registered name via [Feathers configuration](../configuration.md) in `config/default.json` or `config/<environment>.json` under the `authentication.oauth` section. Available options are:
+ 
+-- `origins` (default: `app.get('origins')`): A list of URLs from which oAuth authentication should be allowed. For example setting this option to`[ "https://feathersjs.com", "https://feathers.cloud" ]` would allow requests from those domains and redirect back to where the request came from. This can be used **instead of** the `redirect` option for a more consisten cross origin configuration via the `app.get('origins')` configuration value and to allow oAuth logins from multiple domains.
++- `origins` (default: `app.get('origins')`): A list of URLs from which oAuth authentication should be allowed. For example setting this option to`[ "https://feathersjs.com", "https://feathers.cloud" ]` would allow requests from those domains and redirect back to where the request came from. This can be used **instead of** the `redirect` option for a more consistent cross origin configuration via the `app.get('origins')` configuration value and to allow oAuth logins from multiple domains.
+ - `redirect`: The URL of the frontend to redirect to with the access token (or error message). The [authentication client](./client.md) handles those redirects automatically. If not set, the authentication result will be sent as JSON instead.
+ - `defaults`: Default [Grant configuration](https://github.com/simov/grant#configuration) used for all strategies. The following default options are set automatically:
+   - `prefix` (default: `'/oauth'`) - The OAuth base path
+```
+
+**File**: `docs/api/client.md` (modified, +1/-1)
+```diff
+@@ -145,7 +145,7 @@ npm install @feathersjs/client --save
+ 
+ <BlockQuote type="danger" label="Important">
+ 
+-If you are using a module loader like Webpack, Parcel etc., create-react-app and in React Native and Node you **should not use** `@feathersjs/client`. Use the individual client modules instead. This will give you the most modern builds and reduce bundle size and build/load time. See the [REST client](./client/rest.md) and [Socket.io client](./client/socketio.md) chapters for invidual module use.
++If you are using a module loader like Webpack, Parcel etc., create-react-app and in React Native and Node you **should not use** `@feathersjs/client`. Use the individual client modules instead. This will give you the most modern builds and reduce bundle size and build/load time. See the [REST client](./client/rest.md) and [Socket.io client](./client/socketio.md) chapters for individual module use.
+ 
+ </BlockQuote>
+ 
+```
+
+**File**: `docs/api/databases/knex.md` (modified, +3/-3)
+```diff
+@@ -83,7 +83,7 @@ There are additionally several legacy options in the [common API options](./comm
+ 
+ ### createQuery(params)
+ 
+-`service.createQuery(params)` returns a query builder for a service request, including all conditions matching the query syntax. This method can be overriden to e.g. [include associations](#associations) or used in a hook customize the query and then passing it to the service call as [params.knex](#paramsknex).
++`service.createQuery(params)` returns a query builder for a service request, including all conditions matching the query syntax. This method can be overridden to e.g. [include associations](#associations) or used in a hook customize the query and then passing it to the service call as [params.knex](#paramsknex).
+ 
+ ```ts
+ app.service('messages').hooks({
+@@ -170,7 +170,7 @@ Through the REST API:
+ 
+ ### $ilike
+ 
+-For PostgreSQL only, the keywork $ilike can be used instead of $like to make the match case insensitive. The following query retrieves all messages that start with `hello` (case insensitive):
++For PostgreSQL only, the keyword $ilike can be used instead of $like to make the match case insensitive. The following query retrieves all messages that start with `hello` (case insensitive):
+ 
+ ```ts
+ app.service('messages').find({
+@@ -294,7 +294,7 @@ The Knex adapter comes with three hooks that allows to run service method calls
+ 
+ To use the transactions feature, you must ensure that the three hooks (start, end and rollback) are being used.
+ 
+-At the start of any request, a new transaction will be started. All the changes made during the request to the services that are using knex will use the transaction. At the end of the request, if successful, the changes will be commited. If an error occurs, the changes will be forfeit, all the `creates`, `patches`, `updates` and `deletes` are not going to be commited.
++At the start of any request, a new transaction will be started. All the changes made during the request to the services that are using knex will use the transaction. At the end of the request, if successful, the changes will be committed. If an error occurs, the changes will be forfeit, all the `creates`, `patches`, `updates` and `deletes` are not going to be committed.
+ 
+ The object that contains `transaction` is stored in the `params.transaction` of each request.
+ 
+```
+
+**File**: `docs/api/databases/memory.md` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ outline: deep
+ 
+ </Badges>
+ 
+-`@feathersjs/memory` is a service adatper for in-memory data storage that works on all platforms. It is normally not used to store data on a production server but can be useful for data that isn't persistent and to e.g. cache data in browser or React Native applications.
++`@feathersjs/memory` is a service adapter for in-memory data storage that works on all platforms. It is normally not used to store data on a production server but can be useful for data that isn't persistent and to e.g. cache data in browser or React Native applications.
+ 
+ ```bash
+ $ npm install --save @feathersjs/memory
+```
+
+**File**: `docs/api/events.md` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ const messages = app.service('messages')
+ messages.on('patched', (message: Message) => console.log('message patched', message))
+ 
+ // Only listen to an event once
+-messsages.once('removed', (message: Message) => console.log('First time a message has been removed', message))
++messages.once('removed', (message: Message) => console.log('First time a message has been removed', message))
+ 
+ // A reference to a handler
+ const onCreatedListener = (message: Message) => console.log('New message created', message)
+```
+
+**File**: `docs/api/express.md` (modified, +1/-1)
+```diff
+@@ -560,7 +560,7 @@ app.use(
+ )
+ ```
+ 
+-When clicking a normal link, web browsers do _not_ send the appropriate header. In order to initate an authenticated request to a middleware from a browser link, there are two options. One is using a session which is described in the [Server Side rendering guide](../cookbook/express/view-engine.md), another is to add the JWT access token to the query string and mapping it to an authentication request:
++When clicking a normal link, web browsers do _not_ send the appropriate header. In order to initiate an authenticated request to a middleware from a browser link, there are two options. One is using a session which is described in the [Server Side rendering guide](../cookbook/express/view-engine.md), another is to add the JWT access token to the query string and mapping it to an authentication request:
+ 
+ ```ts
+ import { authenticate } from '@feathersjs/express'
+```
+
+**File**: `docs/api/koa.md` (modified, +1/-1)
+```diff
+@@ -188,7 +188,7 @@ app.use('/todos', new TodoService(), {
+   koa: {
+     before: [
+       async (ctx, next) => {
+-        ctx.feathers // data that will be merged into sevice `params`
++        ctx.feathers // data that will be merged into service `params`
+ 
+         // This will run all subsequent middleware and the service call
+         await next()
+```
+
 #### Recent Merged Pull Requests:
+- **PR #3758** (2026-12-17): fix(transport-commons): do not match Object.prototype members in router lookups (@marshallswain)
+- **PR #3757** (closed): fix(feathers): support prototype member names for services and settings (@waw666waw666)
 - **PR #3756** (2026-12-15): fix(mongodb): allow the patched MongoDB driver 7.x as a peer dependency (@marshallswain)
 - **PR #3755** (closed): fix(authentication-client): Retry reauthentication after reconnect (@kukanggg89)
 - **PR #3754** (closed): fix(feathers): narrow hook context result type by method (@kukanggg89)
 - **PR #3753** (closed): fix(client): Enable source maps for the client bundles (@kukanggg89)
-- **PR #3748** (2026-12-08): fix(authentication-local): Improve local authentication checks (@daffl)
-- **PR #3747** (2026-12-08): fix(schema): Tighten up schema validation (@daffl)
 
 ---
 
@@ -1376,73 +1938,33 @@ string.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mongodb): allow the patched MongoDB driver 7.x as a peer dependency
+## X. transport-commons): do not match Object.prototype members in router lookups
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in feathersjs/feathers. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/transport-commons/src/routing/router.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in feathersjs/feathers. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d46fa911`: mongodb): allow the patched MongoDB driver 7.x as a peer dependency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8cf71e01`: transport-commons): do not match Object.prototype members in router lookups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/transport-commons/src/routing/router.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      "version": "1.6.5",
-      "resolved": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.6.5.tgz",
-      "integrity": "sha512-MTNAZgvIvwTvtlrO2kvvdbI2NsGwBsEvBgTOSu8QelLlqbILl5xu7HyketKDgbvfsKFVkCTbAbZrWZKEuJlJsw==",
-      "dev": true,
-      "dev": true,
-      "version": "13.0.0",
-      "resolved": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-13.0.0.tgz",
-      "integrity": "sha512-N8WXpbE6Wgri7KUSvrmQcqrMllKZ9uxkYWMt+mCSGwNc0Hsw9VQTW7ApqI4XNrx6/SaM2QQJCzMPDEXE058s+Q==",
-      "dev": true,
-      "version": "7.3.4",
-      "resolved": "https://registry.npmjs.org/bson/-/bson-7.3.4.tgz",
-      "integrity": "sha512-eb33j2Ha6xgygjJ8bhI3sYaI9cLAbSaopZLRJQ5/rxk32XyBSoVVcbeHIzVGJx1SyQpyyoElkoEZgQrg+RVVoA==",
-      "dev": true,
-        "node": ">=20.19.0"
-      "dev": true,
-      "dev": true,
-      "version": "7.10.0",
-      "resolved": "https://registry.npmjs.org/mongodb/-/mongodb-7.10.0.tgz",
-      "integrity": "sha512-BQuCo2KC+3iqWKYDJNMX3m/v5brHryW8HFzNLhZ0JVhfAxmAYd9n7bnFrbUj01vhQB6jc3EibillgxioT9ruxw==",
-      "dev": true,
-        "@mongodb-js/saslprep": "^1.5.0",
-        "bson": "^7.3.4",
-        "mongodb-connection-string-url": "^7.0.2"
-        "node": 
+  // Null prototype so path segments like `toString` or `__proto__`
+  // never resolve to inherited Object.prototype members
+  children: { [key: string]: RouteNode } = Object.create(null)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      "version": "1.4.11",
-      "resolved": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.4.11.tgz",
-      "integrity": "sha512-o9rAHc0IpIjuPSxRutWpE1F62x7n+4mVS4rCNHkzhIUMQcc18bb6xEq5wd2NdN0WjepIyXIppRshYI2kQDOZVA==",
-      "version": "11.0.5",
-      "resolved": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-11.0.5.tgz",
-      "integrity": "sha512-coYR071JRaHa+xoEvvYqvnIHaVqaYrLPbsufM9BF63HkwI5Lgmy2QR8Q5K/lYDYo5AK82wOvSOS0UsLTpTG7uQ==",
-      "version": "6.10.4",
-      "resolved": "https://registry.npmjs.org/bson/-/bson-6.10.4.tgz",
-      "integrity": "sha512-WIsKqkSC0ABoBJuT1LEX+2HEvNmNKKgnTAyd0fL8qzK4SH2i9NXg+t08YtdZp/V9IZ33cxe3iV4yM0qg8lMQng==",
-        "node": ">=16.20.1"
-      "devOptional": true,
-      "version": "6.21.0",
-      "resolved": "https://registry.npmjs.org/mongodb/-/mongodb-6.21.0.tgz",
-      "integrity": "sha512-URyb/VXMjJ4da46OeSXg+puO39XH9DeQpWCslifrRn9JWugy0D+DvvBvkm2WxmHe61O/H19JM66p1z7RHVkZ6A==",
-        "@mongodb-js/saslprep": "^1.3.0",
-        "bson": "^6.10.4",
-        "mongodb-connection-string-url": "^3.0.2"
-        "node": ">=16.20.1"
-        "@aws-sdk/credential-providers": "^3.188.0",
-        "@mongodb-js/zstd": "^1.1.0 
+  children: { [key: string]: RouteNode } = {}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d46fa911` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8cf71e01` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

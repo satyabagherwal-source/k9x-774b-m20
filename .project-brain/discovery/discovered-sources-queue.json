@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T01:51:58.989Z",
+  "updated_at": "2026-12-20T02:05:33.665Z",
   "stats": {
-    "total_discovered": 20645,
-    "approved_pending_harvest": 19648,
+    "total_discovered": 20652,
+    "approved_pending_harvest": 19654,
     "harvested_count": 0,
-    "rejected_count": 997,
+    "rejected_count": 998,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19604,
+      "COMMUNITY_AND_EXPERT": 19611,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -447241,6 +447241,153 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
         "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-D22EB0665BB7": {
+      "id": "SRC-D22EB0665BB7",
+      "url": "https://github.com/ZSeven-W/op-studio",
+      "title": "https://github.com/ZSeven-W/op-studio",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T02:05:30.187Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md",
+        "fileName": "zseven-w-op-studio-learnings.md"
+      }
+    },
+    "SRC-A70E8541CF2E": {
+      "id": "SRC-A70E8541CF2E",
+      "url": "https://github.com/user-attachments/assets/357cf504-ecaa-43f6-ac98-440fb2d14946",
+      "title": "https://github.com/user-attachments/assets/357cf504-ecaa-43f6-ac98-440fb2d14946",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T02:05:30.353Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md",
+        "fileName": "zseven-w-op-studio-learnings.md"
+      }
+    },
+    "SRC-3EA56FAB69C9": {
+      "id": "SRC-3EA56FAB69C9",
+      "url": "https://github.com/user-attachments/assets/397e3718-e251-485b-aca4-82a574789771",
+      "title": "https://github.com/user-attachments/assets/397e3718-e251-485b-aca4-82a574789771",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T02:05:30.518Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md",
+        "fileName": "zseven-w-op-studio-learnings.md"
+      }
+    },
+    "SRC-504972DCEC7B": {
+      "id": "SRC-504972DCEC7B",
+      "url": "http://127.0.0.1:${handshake.port",
+      "title": "http://127.0.0.1:${handshake.port",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-20T02:05:30.920Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md",
+        "fileName": "zseven-w-op-studio-learnings.md"
+      }
+    },
+    "SRC-D9C491DE217E": {
+      "id": "SRC-D9C491DE217E",
+      "url": "https://feathersjs.com/",
+      "title": "https://feathersjs.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T02:05:33.326Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-B63D4E3C96B1": {
+      "id": "SRC-B63D4E3C96B1",
+      "url": "https://feathers.cloud/",
+      "title": "https://feathers.cloud/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T02:05:33.490Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-CB54C593B5A1": {
+      "id": "SRC-CB54C593B5A1",
+      "url": "https://github.com/simov/grant",
+      "title": "https://github.com/simov/grant",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T02:05:33.665Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
       }
     }
   }
