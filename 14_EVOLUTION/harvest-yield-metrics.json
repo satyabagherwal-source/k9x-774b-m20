@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T11:14:40.136Z",
-  "total_cycles_completed": 19329,
-  "total_learnings_persisted": 19329,
-  "total_rules_promoted": 16367,
+  "last_updated": "2026-12-20T11:35:07.933Z",
+  "total_cycles_completed": 19331,
+  "total_learnings_persisted": 19331,
+  "total_rules_promoted": 16368,
   "history": [
-    {
-      "timestamp": "2026-12-19T14:53:13.677Z",
-      "repository": "FermionResearch/Phonon-2",
-      "learningId": "learn-huggingface-fermionresearch-phonon-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T14:53:23.032Z",
-      "repository": "a2ui-project/a2ui",
-      "learningId": "learn-github-a2ui-project-a2ui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T14:53:29.566Z",
       "repository": "t8y2/dbx",
@@ -1403,6 +1389,20 @@
       "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
       "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T11:34:57.647Z",
+      "repository": "Xudong-Huang/may",
+      "learningId": "learn-github-xudong-huang-may",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T11:35:07.933Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

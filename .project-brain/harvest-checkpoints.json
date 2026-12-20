@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T11:14:40.141Z",
+  "last_updated": "2026-12-20T11:35:07.938Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "2457b4c9e488607a394f487a101d09b54193c2b9ea69360433bf5b9c005276ac",
-      "verified_at": "2026-12-19T04:16:59.205Z",
+      "content_hash": "42e1ebf3a53f4d8d96597336fa178d7aa2d3826169570285db50d5053b7e7ef9",
+      "verified_at": "2026-12-20T11:35:07.938Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T04:16:59.205Z"
+      "last_updated": "2026-12-20T11:35:07.938Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",
@@ -8961,14 +8961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xudong-huang-may",
-      "content_hash": "c17274dc3e4f9df5993398c9e8fef3c62ed064b11819feb442cf87bc6a1e02f5",
-      "verified_at": "2026-12-18T19:28:40.466Z",
+      "content_hash": "6af81f3d7ee50413d43daf28f862f2167c232531b0fc93006a3fca56de342730",
+      "verified_at": "2026-12-20T11:34:57.651Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T19:28:40.466Z"
+      "last_updated": "2026-12-20T11:34:57.651Z"
     },
     "rcbyr/keen-slider": {
       "repository": "rcbyr/keen-slider",

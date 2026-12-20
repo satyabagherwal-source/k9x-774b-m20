@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T11:16:22.535Z",
-  "total_records": 4524,
+  "last_updated": "2026-12-20T11:35:58.448Z",
+  "total_records": 4525,
   "domains": {
     "A": {
       "total": 53,
@@ -135,7 +135,7 @@
       ]
     },
     "D": {
-      "total": 1460,
+      "total": 1461,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1596,7 +1596,8 @@
         "DOM-D-910B6334",
         "DOM-D-777BE266",
         "domain_intelligence-research-knowledge-intelligence-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-",
-        "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gg"
+        "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gg",
+        "DOM-D-5E9A7962"
       ]
     },
     "E": {
@@ -13600,8 +13601,8 @@
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "repository": "Xudong-Huang/may",
-      "content_hash": "5c950c21ff896fc6430adba95d60dfb50fed326a123802f230cd06c1826d9d0d",
-      "created_at": "2026-12-17T03:05:26.734Z"
+      "content_hash": "9df808fe2cd50df4649d5cf332b70295cab6d9ca21a56925b73ea34a18b12c82",
+      "created_at": "2026-12-20T11:34:58.640Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva",
@@ -13636,8 +13637,8 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-learnings-architecture-intelligence-xudong-huang-may-learnings-.md",
       "repository": "xudong-huang-may-learnings",
-      "content_hash": "279c101ac9f1b8bf7a7397d0f6e31cd4a59d8cf027046b508b68b94df2507f79",
-      "created_at": "2026-12-17T03:05:35.545Z"
+      "content_hash": "bfd1d9ffc4b75c47496aa295e5c80fb7ce25eacf4b8b503cefdc5339700f9a93",
+      "created_at": "2026-12-20T11:35:13.226Z"
     },
     "DOM-D-6F87F39B": {
       "record_id": "DOM-D-6F87F39B",
@@ -20210,8 +20211,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "50a79c0716e07518e71af1dd8b6dc80a949288293c8818f2ed88d20121cad421",
-      "created_at": "2026-12-19T04:17:00.114Z"
+      "content_hash": "24c81bb3ee88d92140924a80ae532a8a74920dede4d972be42c50fd73e847add",
+      "created_at": "2026-12-20T11:35:08.465Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -20280,8 +20281,8 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-learnings-architecture-intelligence-vespa-engine-vespa-learni.md",
       "repository": "vespa-engine-vespa-learnings",
-      "content_hash": "beef26df587c6d83a95741f1363494a1eb57fcb7b9bdd3b98cadb12b20972d90",
-      "created_at": "2026-12-17T22:03:05.305Z"
+      "content_hash": "c3f945695cdaab5014a81534fb138b3909f9d01bf30607d5b79a0ef4b637c9a8",
+      "created_at": "2026-12-20T11:35:55.511Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in",
@@ -76308,8 +76309,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "4abb4895b3cefb5f9ee19aef4f9741bb0b73fcbe89bbf3b5510ee632854a9920",
-      "created_at": "2026-12-20T11:16:22.535Z"
+      "content_hash": "71f74fb99b3a41216be73b9856ee010a2eccc9678b082f2447a90503315e2fcd",
+      "created_at": "2026-12-20T11:35:58.448Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -81389,6 +81390,48 @@
       "repository": "hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings",
       "content_hash": "076bbf392c16a587f744a175869a7e20e76eeceec69361b8d74e448fc52de68b",
       "created_at": "2026-12-20T11:16:12.812Z"
+    },
+    "DOM-D-5E9A7962": {
+      "record_id": "DOM-D-5E9A7962",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): vespa-engine/vespa",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  \n> **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  \n> **Source Version**: `5d531341`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structura",
+      "content_hash": "ef0042f51928a1265db834714e8d6439161746c300cbe40d78a409c354ff8f90",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  \n> **Source**: github ([https://github.com/vespa-e -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  \n> **Source**: github ([https://github.com/vespa-e",
+      "provenance": {
+        "source_uri": "project://vespa-engine-vespa/vespa-engine-vespa-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T11:35:14.000Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (vespa-engine-vespa)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of vespa-engine-vespa"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T11:35:54.362Z"
     }
   }
 }

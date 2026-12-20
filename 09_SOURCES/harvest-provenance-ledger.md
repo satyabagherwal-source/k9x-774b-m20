@@ -20612,3 +20612,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf` | `https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-20T11:14:40.128Z |
 | `learn-dom-f-60f32277` | `project://hf-meta-models-muse-glimmer-1.5-30b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md` | 2026-12-20T11:15:23.768Z |
 | `learn-dom-j-8cbf4474` | `project://hf-meta-models-muse-glimmer-1.5-30b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md` | 2026-12-20T11:16:10.460Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `e2398fce` | Multi-dimensional audit evidence | 2026-12-20T11:34:57.639Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `5d531341` | Multi-dimensional audit evidence | 2026-12-20T11:35:07.915Z |
+| `learn-dom-d-5e9a7962` | `project://vespa-engine-vespa` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md` | 2026-12-20T11:35:54.459Z |

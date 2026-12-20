@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T22:03:04.564Z",
+  "timestamp": "2026-12-20T11:35:55.295Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vespa-engine-vespa-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vespa-engine-vespa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T22:03:04.564Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T11:35:55.295Z`  
 > **Learning ID**: `LEARN-EVO-vespa-engine-vespa-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `23b99435`  
+> **Source Version**: `5d531341`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T22:02:55.157Z  
+> **Timestamp**: 2026-12-20T11:35:06.799Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T22:02:55.145Z  
+> **Harvest Timestamp**: 2026-12-20T11:35:06.793Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7217 stars
+- **Stars / Engagement**: 7223 stars
 
 ---
 
@@ -1091,308 +1091,366 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a3c753f` (2026-12-16)
-**Commit Message**: Don't require a validation override on upgrade
+### Incident Patch 1: `5d531341` (2026-12-20)
+**Commit Message**: Merge pull request #39022 from vespa-engine/bratseth/model-evaluation-expression
 
-Do not require a validation override when
-the cause of reindexing is a model version change.
+Bratseth/model evaluation expression
 
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java` (modified, +4/-1)
+**File**: `config-model/src/main/java/com/yahoo/schema/parser/Utils.java` (modified, +0/-59)
 ```diff
-@@ -90,7 +90,10 @@ private void addActionsFromLinguisticsChanges(List<VespaConfigChangeAction> acti
-                         currentOpenNlpConfig.orElse("nothing") + " to " + nextOpenNlpConfig.orElse("nothing"));
- 
-         if (changes.isEmpty()) return;
--        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
-+        // Changes coming with a new Vespa version are caused by the platform, not the application, so they
-+        // should not require a validation override: Reindex without a validation id in that case.
-+        var validationId = context.previousModel().version().equals(context.model().version()) ? ValidationId.indexingChange : null;
-+        actions.add(VespaReindexAction.of(id, validationId, "Linguistics changed: " + String.join("; ", changes)));
+@@ -26,63 +26,4 @@ public static String explanationText(String content) {
+         return (firstLine + "\n" + rest).strip();
      }
  
-     /** Returns whether this field is indexed using linguistics, i.e. is a string (or collection of strings) index. */
+-    /**
+-     * Reads the body of a function from the given stream, up to and including the brace closing it,
+-     * and returns the ranking expression it contains. Nested braces are matched, and braces inside
+-     * string literals and '#' comments are ignored. The stream must be positioned right after the
+-     * left brace opening the body. For compatibility, the expression may also be wrapped in
+-     * "expression: ..." or "expression { ... }"; this wrapping is removed.
+-     *
+-     * @throws java.io.IOException if the end of input is reached before the closing brace
+-     */
+-    public static String parseFunctionBody(SimpleCharStream input) throws java.io.IOException {
+-        StringBuilder body = new StringBuilder();
+-        int depth = 0;
+-        while (true) {
+-            char c = input.readChar();
+-            if (c == '}' && depth == 0) break;
+-            body.append(c);
+-            if (c == '{') {
+-                depth++;
+-            }
+-            else if (c == '}') {
+-                depth--;
+-            }
+-            else if (c == '"' || c == '\'') { // string literal: may contain braces
+-                char quote = c;
+-                do {
+-                    c = input.readChar();
+-                    body.append(c);
+-                    if (c == '\\') body.append(input.readChar());
+-                } while (c != quote);
+-            }
+-            else if (c == '#') { // comment: may contain braces
+-                do {
+-                    c = input.readChar();
+-                    body.append(c);
+-                } while (c != '\n');
+-            }
+-        }
+-        return stripExpressionPrefix(body.toString().trim());
+-    }
+-
+-    /**
+-     * Removes the legacy "expression:" or "expression { }" wrapping from a function body, if present,
+-     * together with any comments preceding it.
+-     */
+-    private static String stripExpressionPrefix(String body) {
+-        String uncommented = body;
+-        while (uncommented.startsWith("#")) {
+-            int newline = uncommented.indexOf('\n');
+-            uncommented = newline < 0 ? "" : uncommented.substring(newline + 1).trim();
+-        }
+-        if ( ! uncommented.startsWith("expression")) return body;
+-        String rest = uncommented.substring("expression".length()).trim();
+-        if (rest.startsWith(":"))
+-            return rest.substring(1).trim();
+-        if (rest.startsWith("{") && rest.endsWith("}"))
+-            return rest.substring(1, rest.length() - 1).trim();
+-        return body;
+-    }
+-
+ }
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/ValidationTester.java` (modified, +9/-0)
+**File**: `config-model/src/main/javacc/SchemaParser.jj` (modified, +2/-1)
 ```diff
-@@ -2,6 +2,7 @@
- package com.yahoo.vespa.model.application.validation;
+@@ -15,6 +15,7 @@ package com.yahoo.schema.parser;
  
- import com.yahoo.collections.Pair;
-+import com.yahoo.component.Version;
- import com.yahoo.config.application.api.ApplicationPackage;
- import com.yahoo.config.model.api.ApplicationClusterEndpoint;
- import com.yahoo.config.model.api.ConfigChangeAction;
-@@ -38,6 +39,7 @@ public class ValidationTester {
-     private final TestProperties properties;
-     private final InMemoryProvisioner hostProvisioner;
-     private String schema = null;
-+    private Version vespaVersion = null;
- 
-     /** Creates a validation tester with 1 node available (in addition to cluster controllers) */
-     public ValidationTester() {
-@@ -71,6 +73,11 @@ public void setSchema(String schema) {
-         this.schema = schema;
-     }
- 
-+    /** Sets the Vespa version to use in deploy invocations. This overrides the default version. */
-+    public void setVespaVersion(Version vespaVersion) {
-+        this.vespaVersion = vespaVersion;
-+    }
-+
-     /**
-      * Deploys an application
-      *
-@@ -107,6 +114,8 @@ public Pair<VespaModel, List<ConfigChangeAction>> deploy(VespaModel previousMode
-                                                              .now(now);
-         if (previousModel != null)
-             deployStateBuilder.previousModel(previousModel);
-+        if (vespaVersion != null)
-+            deployStateBuilder.vespaVersion(vespaVersion);
-         VespaModel newModel = newModelCreator.create(deployStateBuilder);
-         return new Pair<>(newModel, newModelCreator.configChangeActions);
-     }
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/LinguisticsChangeValidationTest.java` (modified, +37/-1)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
- package com.yahoo.vespa.model.application.validation.change;
- 
-+import com.yahoo.component.Version;
-+import com.yahoo.config.application.api.ValidationId;
- import com.yahoo.config.model.api.ConfigChangeAction;
- import com.yahoo.config.model.api.ConfigChangeReindexAction;
- import com.yahoo.config.provision.Environment;
-@@ -12,6 +14,7 @@
- import org.junit.jupiter.api.Test;
- 
- import java.util.List;
-+import java.util.Optional;
- 
- import static org.junit.jupiter.api.Assertions.assertEquals;
- 
-@@ -215,6 +218,20 @@ void changing_linguistics_in_the_indexing_cluster_of_two_causes_reindexing() {
-                      tester.reindexActions(twoClusterServices("", ""), twoClusterServices("", lucene)));
-     }
- 
-+    @Test
-+    void linguistics_change_without_version_change_requires_validation_override() {
-+        var tester = new Tester();
-+        assertEquals(List.of(Optional.of(ValidationId.indexingChange)),
-+                     tester.reindexValidationIds(services(""), new Version(8, 1, 0), services(lucene), new Version(8, 1, 0)));
-+    }
-+
-+    @Test
-+    void linguistics_change_with_version_change_does_not_require_validation_override() {
-+        var tester = new Tester();
-+        assertEquals(List.of(Optional.empty()),
-+                     tester.reindexValidationIds(services(""), new Version(8, 1, 0), services(lucene), new Version(8, 2, 0)));
-+    }
-+
-     private static class Tester {
- 
-         private final ValidationTester tester = new ValidationTester();
-@@ -233,13 +250,32 @@ private static class Tester {
- 
-         /** Returns the messages of the reindex actions resulting from deploying next after previous. */
-         List<String> reindexActions(String previousServices, String nextServices) {
-+            return reindexActions(previousServices, null, nextServices, null).stream()
-+                                                                            .map(ConfigChangeAction::getMessage)
-+                                                                            .toList();
-+        }
-+
-+        /**
-+         * Returns the validation ids of the reindex actions resulting from deploying next after previous,
-+         * on the given Vespa versions.
-+         */
-+        List<Optional<ValidationId>> reindexValidationIds(String previousServices, Version previousVersion,
-+                                                          String nextServices, Version nextVersion) {
-+            return reindexActions(previousServices, previousVersion, nextServices, nextVersion).stream()
-+                                                                                               .map(ConfigChangeAction::validationId)
-+                                                                                               .toList();
-+        }
-+
-+        private List<ConfigChangeAction> reindexActions(String previousServices, Version previousVersion,
-+                                                        String nextServices, Version nextVersion) {
-+            tester.setVespaVersion(previousVersion);
-             VespaModel previous = tester.deploy(null, previousServices, devZone, "<validation-overrides />",
-                                                 "query", "indexing").getFirst();
-+            tester.setVespaVersion(nextVersion);
-             List<ConfigChangeAction> actions = tester.deploy(previous, nextServices, devZone, "<validation-overrides />",
-                                                              "query", "indexing").getSecond();
-             return actions.stream()
-                           .filter(action -> action instanceof ConfigChangeReindexAction)
--                          .map(ConfigChangeAction::getMessage)
-                           .toList();
+ import com.yahoo.config.application.api.DeployLogger;
+ import com.yahoo.config.model.api.ModelContext;
++import com.yahoo.javacc.FunctionBodyParser;
+ import com.yahoo.language.Linguistics;
+ import com.yahoo.language.process.Chunker;
+ import com.yahoo.language.process.Embedder;
+@@ -113,7 +114,7 @@ public class SchemaParser {
+             input.backup(token.next.image.length());
          }
+         try {
+-            return Utils.parseFunctionBody(input);
++            return FunctionBodyParser.parse(input);
+         }
+         catch (java.io.IOException e) { // FastCharStream signals end of input this way
+             throw new ParseException("Unexpected end of input in the body of function '" + functionName + "'");
+```
+
+**File**: `model-integration/src/main/javacc/ModelParser.jj` (modified, +25/-15)
+```diff
+@@ -30,6 +30,7 @@ import java.util.List;
+ import java.util.ArrayList;
+ import ai.vespa.rankingexpression.importer.ImportedModel;
+ import com.yahoo.io.IOUtils;
++import com.yahoo.javacc.FunctionBodyParser;
+ import com.yahoo.tensor.Tensor;
+ import com.yahoo.tensor.IndexedTensor;
+ import com.yahoo.tensor.MixedTensor;
+@@ -59,6 +60,29 @@ public class ModelParser {
+         this.model = model;
+     }
  
++    /**
++     * Consumes the body of a function directly from the input stream, up to and including the brace
++     * closing the body, and returns the ranking expression it contains.
++     * This must be called right after the left brace opening the body has been consumed.
++     * For compatibility, the expression may also be wrapped in "expression: ..." or "expression { ... }".
++     */
++    private String functionBody(String functionName) throws ParseException {
++        SimpleCharStream input = (SimpleCharStream)token_source.input_stream;
++        if (token.next != null) {
++            input.backup(token.next.image.length());
++        }
++        try {
++            return FunctionBodyParser.parse(input);
++        }
++        catch (java.io.IOException e) { // FastCharStream signals end of input this way
++            throw new ParseException("Unexpected end of input in the body of function '" + functionName + "'");
++        }
++        finally {
++            token.next = null;
++            jj_ntk = -1;
++        }
++    }
++
+ }
+ 
+ PARSER_END(ModelParser)
+@@ -95,8 +119,6 @@ TOKEN :
+ | < INPUTS: "inputs" >
+ | < MODEL: "model" >
+ | < TYPE: "type" >
+-| < EXPRESSION_SL: "expression" (" ")* ":" (("{"<BRACE_SL_LEVEL_1>)|<BRACE_SL_CONTENT>)* ("\n")? >
+-| < EXPRESSION_ML: "expression" (<SEARCHLIB_SKIP>)? "{" (("{"<BRACE_ML_LEVEL_1>)|<BRACE_ML_CONTENT>)* "}" >
+ | < #BRACE_SL_LEVEL_1: (("{"<BRACE_SL_LEVEL_2>)|<BRACE_SL_CONTENT>)* "}" >
+ | < #BRACE_SL_LEVEL_2: (("{"<BRACE_SL_LEVEL_3>)|<BRACE_SL_CONTENT>)* "}" >
+ | < #BRACE_SL_LEVEL_3: <BRACE_SL_CONTENT> "}" >
+@@ -199,7 +221,7 @@ void function() :
+           [ parameter = identifier()         { parameters.add(parameter); }
+           ( <COMMA> parameter = identifier() { parameters.add(parameter); } )* ]
+       ")"
+-      lbrace() expression = expression() (<NL>)* <RBRACE> )
++      (<NL>)* <LBRACE> { expression = functionBody(name); } )
+     {
+         model.expression(name, expression);
+     }
+@@ -524,18 +546,6 @@ String uriPath() : { }
+     { return token.image; }
+ }
+ 
+-/** Consumes an expression token and returns its image. */
+-String expression() :
+-{
+-    String exp;
+-}
+-{
+-    ( <EXPRESSION_SL> { exp = token.image.substring(token.image.indexOf(":") + 1); } |
+-      <EXPRESSION_ML> { exp = token.image.substring(token.image.indexOf("{") + 1,
+-                                                    token.image.lastIndexOf("}")); } )
+-    { return exp; }
+-}
+-
+ /** Consumes an identifier. This must be kept in sync with all word tokens that should be parseable as identifiers. */
+ String identifier() : { }
+ {
+```
+
+**File**: `model-integration/src/test/models/vespa/example.model` (modified, +3/-4)
+```diff
+@@ -12,12 +12,11 @@ model example {
+         constant1asLarge tensor(x[3]): file:constant1asLarge.json
+     }
+ 
+-    function foo1() {
+-        expression: file:test.expression
+-    }
++    function foo1() { file:test.expression }
+ 
+     function foo2() {
+-        expression: reduce(sum(input1 * input2, name) * constant(constant1asLarge), max, x) * constant2
++        reduce(sum(input1 * input2, name) * constant(constant1asLarge), max, x)
++        * constant2
+     }
+ 
+ }
+\ No newline at end of file
+```
+
+**File**: `vespajlib/src/main/java/com/yahoo/javacc/FunctionBodyParser.java` (added, +75/-0)
+```diff
+@@ -0,0 +1,75 @@
++// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
++package com.yahoo.javacc;
++
++import java.io.IOException;
++
++/**
++ * Reads the body of a ranking expression function from a JavaCC character stream.
++ * This is shared by the parsers of schemas and of Vespa model files.
++ *
++ * @author bratseth
++ */
++public class FunctionBodyParser {
++
++    private FunctionBodyParser() {}
++
++    /**
++     * Reads the body of a function from the given stream, up to and including the brace closing it,
++     * and returns the ranking expression it contains. Nested braces are matched, and braces inside
++     * string literals and '#' comments are ignored. The stream must be positioned right after the
++     * left brace opening the body. For compatibility, the expression may also be wrapped in
++     * "expression: ..." or "expression { ... }"; this wrapping is removed.
++     *
++     * @throws IOException if the end of input is reached before the closing brace
++     */
++    public static String parse(FastCharStream input) throws IOException {
++        StringBuilder body = new StringBuilder();
++        int depth = 0;
++        while (true) {
++            char c = input.readChar();
++            if (c == '}' && depth == 0) break;
++            body.append(c);
++            if (c == '{') {
++                depth++;
++            }
++            else if (c == '}') {
++                depth--;
++            }
++            else if (c == '"' || c == '\'') { // string literal: may contain braces
++                char quote = c;
++                do {
++                    c = input.readChar();
++                    body.append(c);
++                    if (c == '\\') body.append(input.readChar());
++                } while (c != quote);
++            }
++            else if (c == '#') { // comment: may contain braces
++                do {
++                    c = input.readChar();
++                    body.append(c);
++                } while (c != '\n');
++            }
++        }
++        return stripExpressionPrefix(body.toString().trim());
++    }
++
++    /**
++     * Removes the legacy "expression:" or "expression { }" wrapping from a function body, if present,
++     * together with any comments preceding it.
++     */
++    private static String stripExpressionPrefix(String body) {
++        String uncommented = body;
++        while (uncommented.startsWith("#")) {
++            int newline = uncommented.indexOf('\n');
++            uncommented = newline < 0 ? "" : uncommented.substring(newline + 1).trim();
++        }
++        if ( ! uncommented.startsWith("expression")) return body;
++        String rest = uncommented.substring("expression".length()).trim();
++        if (rest.startsWith(":"))
++            return rest.substring(1).trim();
++        if (rest.startsWith("{") && rest.endsWith("}"))
++            return rest.substring(1, rest.length() - 1).trim();
++        return body;
++    }
++
++}
+```
+
+**File**: `vespajlib/src/test/java/com/yahoo/javacc/FunctionBodyParserTestCase.java` (added, +52/-0)
+```diff
+@@ -0,0 +1,52 @@
++// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
++package com.yahoo.javacc;
++
++import org.junit.Test;
++
++import java.io.IOException;
++
++import static org.junit.Assert.assertEquals;
++import static org.junit.Assert.assertThrows;
++
++/**
++ * @author bratseth
++ */
++public class FunctionBodyParserTestCase {
++
++    @Test
++    public void testUnprefixedBody() throws IOException {
++        assertBody("a + b", " a + b } rest");
++        assertBody("a +\n    b", "\n    a +\n    b\n  } rest");
++    }
++
++    @Test
++    public void testLegacyPrefixedBody() throws IOException {
++        assertBody("a + b", " expression: a + b } rest");
++        assertBody("a + b", "\n  expression {\n    a + b\n  }\n} rest");
++        assertBody("a + b", "\n  # A comment\n  expression: a + b\n} rest");
++    }
++
++    @Test
++    public void testBracesInsideBody() throws IOException {
++        assertBody("tensor(x{}):{{x:a}:1} + \"}\"", " tensor(x{}):{{x:a}:1} + \"}\" } rest");
++        assertBody("# a } comment\n  a", "\n  # a } comment\n  a\n} rest");
++    }
++
++    @Test
++    public void testUnterminatedBody() {
++        assertThrows(IOException.class, () -> FunctionBodyParser.parse(new FastCharStream(" a + b")));
++    }
++
++    private static void assertBody(String expectedBody, String input) throws IOException {
++        FastCharStream stream = new FastCharStream(input);
++        assertEquals(expectedBody, FunctionBodyParser.parse(stream));
++        StringBuilder rest = new StringBuilder();
++        try {
++            while (true) rest.append(stream.readChar());
++        }
++        catch (IOException e) { // end of input
++        }
++        assertEquals(" rest", rest.toString());
++    }
++
++}
 ```
 
 ---
 
-### Incident Patch 2: `f7c8b411` (2026-12-17)
-**Commit Message**: Merge pull request #38999 from vespa-engine/revert-38807-johsol/exclude-sources-cluster-searcher
+### Incident Patch 2: `7c8d77cd` (2026-12-19)
+**Commit Message**: Merge pull request #39023 from vespa-engine/renovate/netty-monorepo
 
-Revert "Remove excluded schemas in ClusterSearcher"
+fix(deps): update netty monorepo to v4.2.22.final
 
-**File**: `container-search/src/main/java/com/yahoo/prelude/cluster/ClusterSearcher.java` (modified, +4/-25)
+**File**: `dependency-versions/pom.xml` (modified, +2/-2)
 ```diff
-@@ -415,35 +415,14 @@ private Set<String> resolveSourceSubset(Set<String> sources) {
- 
-     Set<String> resolveSchemas(Query query) {
-         Set<String> restrict = query.getModel().getRestrict();
--        Set<String> schemas;
-         if (restrict == null || restrict.isEmpty()) {
-             Set<String> sources = query.getModel().getSources();
--            schemas = (sources == null || sources.isEmpty())
--                      ? schema2Searcher.keySet()
--                      : resolveSourceSubset(sources);
-+            return (sources == null || sources.isEmpty())
-+                    ? schema2Searcher.keySet()
-+                    : resolveSourceSubset(sources);
-         } else {
--            schemas = filterValidDocumentTypes(restrict);
-+            return filterValidDocumentTypes(restrict);
-         }
--        return removeExcludedSchemas(schemas, query.getModel().getExcludedSources());
--    }
--
--    /**
--     * Removes the excluded sources which name a schema of this cluster, either as the schema name
--     * or as 'thisCluster.schema'.
--     * Excluded sources naming a cluster are handled by the federation searcher and ignored here, since
--     * a schema may be present in multiple clusters.
--     */
--    private Set<String> removeExcludedSchemas(Set<String> schemas, Set<String> excludedSources) {
--        if (excludedSources == null || excludedSources.isEmpty()) {
--            return schemas;
--        }
--        Set<String> retval = new LinkedHashSet<>();
--        for (String schema : schemas) {
--            if ( ! excludedSources.contains(schema) && ! excludedSources.contains(searchClusterName + "." + schema)) {
--                retval.add(schema);
--            }
--        }
--        return retval;
-     }
- 
-     private Set<String> filterValidDocumentTypes(Collection<String> restrict) {
-```
-
-**File**: `container-search/src/test/java/com/yahoo/prelude/cluster/ClusterSearcherTestCase.java` (modified, +0/-17)
-```diff
-@@ -113,23 +113,6 @@ void testThatDocumentTypesAreResolved() {
-                     assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=cluster1&restrict=type2,type3"));
-                     assertEquals(Set.of("type2"), resolve(cluster1, "&sources=cluster2&restrict=type2"));
-                 }
--                { // excluded sources naming schemas
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-type1,-type2"));
--                    assertEquals(Set.of("type1", "type3"), resolve(cluster1, "&sources=cluster1,-type2"));
--                    assertEquals(Set.of(), resolve(cluster1, "&sources=type2,-type2"));
--                    assertEquals(Set.of("type2"), resolve(cluster1, "&restrict=type1,type2&sources=-type1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-type4")); // schema in another cluster
--                }
--                { // excluded sources naming a schema within this cluster (named 'testScenario' in tests)
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-testScenario.type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-testScenario.type1,-type2"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-otherCluster.type1"));
--                }
--                { // excluded sources naming clusters are handled by the federation searcher, not here
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster2"));
--                }
-             } finally {
-                 type1.deconstruct();
-             }
-```
-
----
-
-### Incident Patch 3: `dfcf2b3b` (2026-12-17)
-**Commit Message**: Revert "Remove excluded schemas in ClusterSearcher"
-
-**File**: `container-search/src/main/java/com/yahoo/prelude/cluster/ClusterSearcher.java` (modified, +4/-25)
-```diff
-@@ -415,35 +415,14 @@ private Set<String> resolveSourceSubset(Set<String> sources) {
- 
-     Set<String> resolveSchemas(Query query) {
-         Set<String> restrict = query.getModel().getRestrict();
--        Set<String> schemas;
-         if (restrict == null || restrict.isEmpty()) {
-             Set<String> sources = query.getModel().getSources();
--            schemas = (sources == null || sources.isEmpty())
--                      ? schema2Searcher.keySet()
--                      : resolveSourceSubset(sources);
-+            return (sources == null || sources.isEmpty())
-+                    ? schema2Searcher.keySet()
-+                    : resolveSourceSubset(sources);
-         } else {
--            schemas = filterValidDocumentTypes(restrict);
-+            return filterValidDocumentTypes(restrict);
-         }
--        return removeExcludedSchemas(schemas, query.getModel().getExcludedSources());
--    }
--
--    /**
--     * Removes the excluded sources which name a schema of this cluster, either as the schema name
--     * or as 'thisCluster.schema'.
--     * Excluded sources naming a cluster are handled by the federation searcher and ignored here, since
--     * a schema may be present in multiple clusters.
--     */
--    private Set<String> removeExcludedSchemas(Set<String> schemas, Set<String> excludedSources) {
--        if (excludedSources == null || excludedSources.isEmpty()) {
--            return schemas;
--        }
--        Set<String> retval = new LinkedHashSet<>();
--        for (String schema : schemas) {
--            if ( ! excludedSources.contains(schema) && ! excludedSources.contains(searchClusterName + "." + schema)) {
--                retval.add(schema);
--            }
--        }
--        return retval;
-     }
- 
-     private Set<String> filterValidDocumentTypes(Collection<String> restrict) {
-```
-
-**File**: `container-search/src/test/java/com/yahoo/prelude/cluster/ClusterSearcherTestCase.java` (modified, +0/-17)
-```diff
-@@ -113,23 +113,6 @@ void testThatDocumentTypesAreResolved() {
-                     assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=cluster1&restrict=type2,type3"));
-                     assertEquals(Set.of("type2"), resolve(cluster1, "&sources=cluster2&restrict=type2"));
-                 }
--                { // excluded sources naming schemas
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-type1,-type2"));
--                    assertEquals(Set.of("type1", "type3"), resolve(cluster1, "&sources=cluster1,-type2"));
--                    assertEquals(Set.of(), resolve(cluster1, "&sources=type2,-type2"));
--                    assertEquals(Set.of("type2"), resolve(cluster1, "&restrict=type1,type2&sources=-type1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-type4")); // schema in another cluster
--                }
--                { // excluded sources naming a schema within this cluster (named 'testScenario' in tests)
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-testScenario.type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-testScenario.type1,-type2"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-otherCluster.type1"));
--                }
--                { // excluded sources naming clusters are handled by the federation searcher, not here
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster2"));
--                }
-             } finally {
-                 type1.deconstruct();
-             }
+@@ -131,8 +131,8 @@
+         <micrometer.vespa.version>1.17.2</micrometer.vespa.version>
+         <mockito.vespa.version>5.24.0</mockito.vespa.version>
+         <mojo-executor.vespa.version>2.4.1</mojo-executor.vespa.version>
+-        <netty.vespa.version>4.2.21.Final</netty.vespa.version>
+-        <netty-tcnative.vespa.version>2.0.85.Final</netty-tcnative.vespa.version>
++        <netty.vespa.version>4.2.22.Final</netty.vespa.version>
++        <netty-tcnative.vespa.version>2.0.86.Final</netty-tcnative.vespa.version>
+         <okhttp.vespa.version>4.12.1</okhttp.vespa.version>
+         <onnxruntime.vespa.version>1.31.0</onnxruntime.vespa.version>
+         <openai-java.vespa.version>1.6.1</openai-java.vespa.version>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39005** (2026-12-17): Drain delayed config responses outside application lock (@hmusum)
-- **PR #39002** (2026-12-17): Scale EDEN quantizer test tolerances with vector magnitudes (@arnej27959)
-- **PR #39001** (2026-12-17): Remove UpgradePolicy and NodeSlice from config-provisioning (@oyving)
-- **PR #39000** (2026-12-17): Log config source used for first config request in config proxy (@hmusum)
-- **PR #38999** (2026-12-17): Revert "Remove excluded schemas in ClusterSearcher" (@johansolbakken)
-- **PR #38997** (closed): Add `quantization` and `bits` to schema highlighting spec (@vekterli)
+- **PR #39023** (2026-12-19): fix(deps): update netty monorepo to v4.2.22.final (@renovate[bot])
+- **PR #39022** (2026-12-20): Bratseth/model evaluation expression (@bratseth)
+- **PR #39020** (2026-12-18): Add the availability zones of the config servers to configserver.def (@onurkaracali)
+- **PR #39019** (2026-12-18): Use YQL short forms (@bratseth)
+- **PR #39018** (closed): Only allow 'alias: name' in struct-field in the language server (@bratseth)
+- **PR #39017** (2026-12-18): Only allow simple alias form in struct-field (@arnej27959)
 
 ---
 
@@ -1406,40 +1464,6 @@ Revert "Remove excluded schemas in ClusterSearcher"
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Don't require a validation override on upgrade
-
-**RULE**:
-When implementing operations in `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `0a3c753f`: Don't require a validation override on upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```java
-// Verified production-grade fix pattern:
-        // Changes coming with a new Vespa version are caused by the platform, not the application, so they
-        // should not require a validation override: Reindex without a validation id in that case.
-        var validationId = context.previousModel().version().equals(context.model().version()) ? ValidationId.indexingChange : null;
-        actions.add(VespaReindexAction.of(id, validationId, "Linguistics changed: " + String.join("; ", changes)));
-```
-
-**NEGATIVE CONSTRAINT**:
-```java
-// Induced defect failure mode:
-        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a3c753f` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

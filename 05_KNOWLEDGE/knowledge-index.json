@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T11:16:22.981Z",
+  "last_updated": "2026-12-20T11:35:58.897Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38761,
+  "total_items": 38764,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4bf1653571003a00222dea3d9e4acb51005676a40d1d89660a3b224d82815f5",
+      "content_hash": "18621af35a6e5412e4bd67d2e776fb67e11fe2bebf3e8a1b931e82523c76fded",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T11:16:22.981Z"
+      "persisted_at": "2026-12-20T11:35:58.897Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221081,8 +221081,8 @@
       "slug": "xudong-huang-may",
       "platform": "github",
       "source_url": "https://github.com/Xudong-Huang/may",
-      "source_version": "cac328cf",
-      "content_hash": "c17274dc3e4f9df5993398c9e8fef3c62ed064b11819feb442cf87bc6a1e02f5",
+      "source_version": "e2398fce",
+      "content_hash": "6af81f3d7ee50413d43daf28f862f2167c232531b0fc93006a3fca56de342730",
       "dossier_path": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "promoted_rules": [
@@ -221135,6 +221135,11 @@
           "number": 14833,
           "title": "support regular file offsets in CoIo and fix io waiter race",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15136,
+          "title": "harden mpsc ordering, docs, and drop/len tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221142,7 +221147,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T19:28:39.943Z",
+      "verified_at": "2026-12-20T11:34:57.136Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221184,10 +221189,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "repository": "Xudong-Huang/may",
-      "source_version": "a92acb17",
-      "content_hash": "5c950c21ff896fc6430adba95d60dfb50fed326a123802f230cd06c1826d9d0d",
+      "source_version": "e2398fce",
+      "content_hash": "9df808fe2cd50df4649d5cf332b70295cab6d9ca21a56925b73ea34a18b12c82",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T03:05:26.734Z"
+      "persisted_at": "2026-12-20T11:34:58.640Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may",
@@ -221196,10 +221201,10 @@
       "relative_path": "08_VERIFICATION/xudong-huang-may-verification-protocol-empirical-defect-shield-for-xudong-huang-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Xudong-Huang/may",
       "repository": "Xudong-Huang/may",
-      "source_version": "cac328cf",
-      "content_hash": "fc298f330395eced09c16105a5b9667defa30cc4dc9990bc9a502dceb53ff8c2",
+      "source_version": "e2398fce",
+      "content_hash": "aa1ead365a04690cf295a2a3bae13d0fd188b92ba081137db1dbd3b866c442db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T19:28:41.745Z"
+      "persisted_at": "2026-12-20T11:34:59.134Z"
     },
     "learn-github-faridsafi-react-native-gifted-chat": {
       "learning_id": "learn-github-faridsafi-react-native-gifted-chat",
@@ -221550,9 +221555,9 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "279c101ac9f1b8bf7a7397d0f6e31cd4a59d8cf027046b508b68b94df2507f79",
+      "content_hash": "bfd1d9ffc4b75c47496aa295e5c80fb7ce25eacf4b8b503cefdc5339700f9a93",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T03:05:35.545Z"
+      "persisted_at": "2026-12-20T11:35:13.226Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may-learnings",
@@ -221562,9 +221567,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xudong-huang-may-learnings",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "e19f6e2a2900ed8d4209f33bf8e7e7b4902dc16295a5448cbebc2731d2a82c77",
+      "content_hash": "6544ceea6aa26eaf4506d3b4854cd809c48dc58021adb551bb6be549d8243832",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T19:29:00.725Z"
+      "persisted_at": "2026-12-20T11:35:13.633Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants",
@@ -250336,8 +250341,8 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "ea2259a4",
-      "content_hash": "2457b4c9e488607a394f487a101d09b54193c2b9ea69360433bf5b9c005276ac",
+      "source_version": "5d531341",
+      "content_hash": "42e1ebf3a53f4d8d96597336fa178d7aa2d3826169570285db50d5053b7e7ef9",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
@@ -250482,7 +250487,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T04:16:58.730Z",
+      "verified_at": "2026-12-20T11:35:07.424Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250524,10 +250529,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "repository": "vespa-engine/vespa",
-      "source_version": "ea2259a4",
-      "content_hash": "50a79c0716e07518e71af1dd8b6dc80a949288293c8818f2ed88d20121cad421",
+      "source_version": "5d531341",
+      "content_hash": "24c81bb3ee88d92140924a80ae532a8a74920dede4d972be42c50fd73e847add",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:17:00.114Z"
+      "persisted_at": "2026-12-20T11:35:08.465Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona",
@@ -250536,10 +250541,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "ea2259a4",
-      "content_hash": "bd8bc144b15a661a8932aa2acafc4a11d7b1e06d2b567db3b035b19d3137820e",
+      "source_version": "5d531341",
+      "content_hash": "a8af25a2377cb8acdefa8d271bfd235c5d546e130a5d6c2a6d70a88078e18591",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:17:00.588Z"
+      "persisted_at": "2026-12-20T11:35:08.870Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -250784,9 +250789,9 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "beef26df587c6d83a95741f1363494a1eb57fcb7b9bdd3b98cadb12b20972d90",
+      "content_hash": "c3f945695cdaab5014a81534fb138b3909f9d01bf30607d5b79a0ef4b637c9a8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T22:03:05.305Z"
+      "persisted_at": "2026-12-20T11:35:55.511Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona",
@@ -250796,9 +250801,9 @@
       "title": "Agent Contract: vespa-engine-vespa-learnings Autonomous Specialist Persona",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "59a21ebead237cf6041f27d3ef306f7c6ce658dbe68cfbfebd20e1b6635fa179",
+      "content_hash": "b285873600ccff042dc5d4190c94d3a7b2e3eef4a7b67b5ff53b6f80c7eee6db",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T22:03:05.769Z"
+      "persisted_at": "2026-12-20T11:35:55.961Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings",
@@ -521537,13 +521542,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3AMR-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SHZ4-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f7cff7bde403bd5b86c0162a1136348b5d5ebd424dea45daccdc9483c106e66",
+      "content_hash": "2c962e5d16f8938224b04a587d68a830c2ad7ba11945fb57fea5e938f6faacfc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T11:16:22.036Z"
+      "persisted_at": "2026-12-20T11:35:57.953Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521553,9 +521558,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4abb4895b3cefb5f9ee19aef4f9741bb0b73fcbe89bbf3b5510ee632854a9920",
+      "content_hash": "71f74fb99b3a41216be73b9856ee010a2eccc9678b082f2447a90503315e2fcd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T11:16:22.535Z"
+      "persisted_at": "2026-12-20T11:35:58.448Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -544273,6 +544278,44 @@
       "content_hash": "d97d35531f9d4fddb39050967a5889a2edd6d2729eec93280d8a7401ef68050f",
       "domain_letter": "K",
       "persisted_at": "2026-12-20T11:16:13.255Z"
+    },
+    "rule-15136": {
+      "learning_id": "rule-15136",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15136,
+      "title": "harden mpsc ordering, docs, and drop/len tests",
+      "source_url": "https://github.com/Xudong-Huang/may",
+      "source_version": "e2398fce",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T11:34:57.136Z"
+    },
+    "candidate_directive-harden-mpsc-ordering-docs-and-drop-len-tests": {
+      "item_id": "candidate_directive-harden-mpsc-ordering-docs-and-drop-len-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R7V0-harden-mpsc-ordering-docs-and-drop-len-tests.md",
+      "title": "harden mpsc ordering, docs, and drop/len tests",
+      "repository": "Xudong-Huang/may",
+      "source_version": "e2398fce",
+      "content_hash": "41d1048f646a567f8312199e988a680615ad17c716030df2231faf386288b216",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T11:34:58.190Z"
+    },
+    "candidate_directive-queue-harden-mpsc-ordering-docs-and-drop-len-tests": {
+      "item_id": "candidate_directive-queue-harden-mpsc-ordering-docs-and-drop-len-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RJ3Z-queue-harden-mpsc-ordering-docs-and-drop-len-tests.md",
+      "title": "queue): harden mpsc ordering, docs, and drop/len tests",
+      "repository": "xudong-huang-may-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f4d5e4efc30d21ca2a777b4302255d9327e2db6f0be8e1608d49bd378f505b74",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T11:35:12.769Z"
     }
   },
   "ai-builder-brain": {
