@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-20T08:08:05.679Z",
+  "updated_at": "2026-12-20T08:31:12.240Z",
   "statistics": {
-    "total_nodes": 1122,
+    "total_nodes": 1123,
     "total_edges": 391,
     "domain_distribution": {
       "D": 540,
       "M": 1,
-      "H": 296,
+      "H": 297,
       "J": 39,
       "K": 99,
       "L": 32,
@@ -25003,6 +25003,28 @@
       ],
       "created_at": "2026-12-20T08:08:05.679Z",
       "updated_at": "2026-12-20T08:08:05.679Z"
+    },
+    "DOM-H-B83BB22A": {
+      "id": "DOM-H-B83BB22A",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Unnecessary Direct Hashing Dependency & Memory Inefficiency in ETag Middleware (BUG-SALVO-01)",
+      "summary": "The upstream `etag` crate had released version 4.1 introducing `EntityTag::from_data_chunks()`. Salvo remained on `etag 4.0` with manual chu -> Upstream library evolution must be monitored continuously to eliminate hand-rolled middleware logic. Upgrading to idiomatic iterator-based c",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://salvo-rs-salvo/salvo-rs-salvo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T08:30:38.311Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (salvo-rs-salvo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-20T08:31:12.239Z",
+      "updated_at": "2026-12-20T08:31:12.239Z"
     }
   },
   "edges": [

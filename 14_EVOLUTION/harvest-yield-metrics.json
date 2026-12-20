@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T08:07:14.015Z",
-  "total_cycles_completed": 19318,
-  "total_learnings_persisted": 19318,
-  "total_rules_promoted": 16340,
+  "last_updated": "2026-12-20T08:30:33.834Z",
+  "total_cycles_completed": 19321,
+  "total_learnings_persisted": 19321,
+  "total_rules_promoted": 16345,
   "history": [
-    {
-      "timestamp": "2026-12-19T13:58:34.141Z",
-      "repository": "deepseek-ai/DeepSeek-V3",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T13:58:42.639Z",
-      "repository": "kirillzyusko/react-native-keyboard-controller",
-      "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T13:58:45.621Z",
-      "repository": "pulumi/pulumi",
-      "learningId": "learn-github-pulumi-pulumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T13:58:49.304Z",
       "repository": "clockworklabs/SpacetimeDB",
@@ -1403,6 +1382,27 @@
       "repository": "berty/berty",
       "learningId": "learn-github-berty-berty",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T08:28:21.893Z",
+      "repository": "ydb-platform/ydb",
+      "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T08:29:31.455Z",
+      "repository": "salvo-rs/salvo",
+      "learningId": "learn-github-salvo-rs-salvo",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T08:30:33.834Z",
+      "repository": "keybase/client",
+      "learningId": "learn-github-keybase-client",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

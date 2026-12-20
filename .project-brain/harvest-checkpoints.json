@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T08:07:14.020Z",
+  "last_updated": "2026-12-20T08:30:33.838Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6726,14 +6726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-keybase-client",
-      "content_hash": "5ba36fe904542e09f597182cf0cdd20e9764d7ea32582ed81d2960740fc2bb46",
-      "verified_at": "2026-12-16T23:18:22.464Z",
+      "content_hash": "c18da3df1565cd91af596a458185e750b4ec3aa00c5a2414a438e01137efb9eb",
+      "verified_at": "2026-12-20T08:30:33.837Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:18:22.464Z"
+      "last_updated": "2026-12-20T08:30:33.837Z"
     },
     "sealerio/sealer": {
       "repository": "sealerio/sealer",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "8de3a95959d164258b9080e98b3f60876f8647397240711e97e967bb3b0dc286",
-      "verified_at": "2026-12-19T02:18:09.608Z",
+      "content_hash": "c6421a334760d950ef33d73f8b90b35437dd106674cdb508ece92ad4709894e3",
+      "verified_at": "2026-12-20T08:28:21.897Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T02:18:09.608Z"
+      "last_updated": "2026-12-20T08:28:21.897Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -8346,14 +8346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-salvo-rs-salvo",
-      "content_hash": "d4c43e29bd5d64393983419328857a0ca00b58f610efd85e8d3dbc8818fbcb14",
-      "verified_at": "2026-12-18T17:04:32.917Z",
+      "content_hash": "72effd36593f99875d85657d910b59c0d95f4e5190734047966cc5fb84b2e129",
+      "verified_at": "2026-12-20T08:29:31.458Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T17:04:32.917Z"
+      "last_updated": "2026-12-20T08:29:31.458Z"
     },
     "react/metro": {
       "repository": "react/metro",

@@ -4,24 +4,24 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "d3355ddf",
+  "source_version": "329d19f2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T02:18:10.135Z",
+  "timestamp": "2026-12-20T08:28:22.327Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `d3355ddf`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T02:18:10.135Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `329d19f2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T08:28:22.327Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform/ydb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T02:18:07.342Z  
+> **Harvest Timestamp**: 2026-12-20T08:28:16.689Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4793 stars
+- **Stars / Engagement**: 4795 stars
 
 ---
 
@@ -2079,1341 +2079,807 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa79863d` (2026-12-18)
-**Commit Message**: Fix local timeouts after wall-clock steps (#63857)
+### Incident Patch 1: `9de876ce` (2026-12-19)
+**Commit Message**: Backport CVE-2026-124851 fix to zstd 1.5.7
 
-**File**: `ydb/core/blob_depot/agent.cpp` (modified, +4/-2)
-```diff
-@@ -39,6 +39,7 @@ namespace NKikimr::NBlobDepot {
-                 agentIt->second.Connection.reset();
-                 TabletCounters->Simple()[NKikimrBlobDepot::COUNTER_AGENTS_CONNECTED] -= 1;
-                 agentIt->second.ExpirationTimestamp = TActivationContext::Now() + ExpirationTimeout;
-+                agentIt->second.ExpirationDeadline = TActivationContext::Monotonic() + ExpirationTimeout;
-                 ScheduleCheckExpiredAgents();
-             }
-         }
-@@ -104,6 +105,7 @@ namespace NKikimr::NBlobDepot {
-         };
-         agent.LastConnectionSequence = it->second.ConnectionSequence;
-         agent.ExpirationTimestamp = TInstant::Max();
-+        agent.ExpirationDeadline = TMonotonic::Max();
-         agent.LastPushedSpaceColor = SpaceMonitor->GetSpaceColor();
-         agent.LastPushedApproximateFreeSpaceShare = SpaceMonitor->GetApproximateFreeSpaceShare();
- 
-@@ -333,7 +335,7 @@ namespace NKikimr::NBlobDepot {
-     void TBlobDepot::HandleCheckExpiredAgents() {
-         CheckExpiredAgentsScheduled = false;
- 
--        const TInstant now = TActivationContext::Now();
-+        const TMonotonic now = TActivationContext::Monotonic();
-         bool morePending = false;
- 
-         // Collected first and expired afterwards: ExpireAgent unblocks garbage collection, which walks Agents of
-@@ -351,7 +353,7 @@ namespace NKikimr::NBlobDepot {
-                 continue;
-             }
- 
--            if (agent.ExpirationTimestamp <= now) {
-+            if (agent.ExpirationDeadline <= now) {
-                 expired.push_back(nodeId);
-             } else {
-                 morePending = true;
-```
+CVE-2026-124851 allows malformed compressed data to disclose stale or uninitialized memory from the streaming decompression buffer (64 KiB by default). Backport upstream commit [0c9d297](https://github.com/meta/zstd/commit/0c9d297531a9f15a717ff24604afc0843b3b1427) (https://github.com/meta/zstd/pull/5023), which bounds the external dictionary history and zeroes literal buffer padding. All five hunks applied without fuzz; the adapted patch is retained for yamaker reimports.
 
-**File**: `ydb/core/blob_depot/blob_depot_tablet.h` (modified, +1/-0)
-```diff
-@@ -125,6 +125,7 @@ namespace NKikimr::NBlobDepot {
-             // Retained after disconnect to reject delayed registrations from older pipe servers.
-             ui64 LastConnectionSequence = 0;
-             TInstant ExpirationTimestamp;
-+            TMonotonic ExpirationDeadline;
-             std::optional<ui64> AgentInstanceId;
-             bool SupportsIdRangeExpiry = false;
-             ui64 HotWriteCreditBytes = 0;
-```
+This is the CVE that prompted the 1.6.0 release and the update in https://nda.ya.ru/t/jsk74hY67zwvLe The backport keeps zstd at 1.5.7.
 
-**File**: `ydb/core/blob_depot/ut/agent_disconnect_ut.cpp` (modified, +11/-1)
+Verification: Linux release CLI build and an 8 MB streaming round trip passed. Local focused checks of history bounds and literal padding failed on the original code and passed after the patch. `ya tool yamaker nix reimport contrib/libs/zstd` reproduced the patched source and generated metadata without changes.
+commit_hash:23ae70d549b66af6a4b78f55c7ec817956fe9975
+
+**File**: `contrib/libs/zstd/lib/decompress/zstd_decompress_block.c` (modified, +35/-0)
 ```diff
-@@ -428,7 +428,7 @@ void CheckQueryBlocksCommit(bool reboot) {
+@@ -123,6 +123,25 @@ static void ZSTD_allocateLiteralsBuffer(ZSTD_DCtx* dctx, void* const dst, const
      }
  }
  
--void CheckExpiredCommit(bool pinGarbageCollection) {
-+void CheckExpiredCommit(bool pinGarbageCollection, bool rewindWallClock = false) {
-     TTestEnv env(TLocalMode{});
-     const auto otherAgent = env.Connect(1);
-     const auto otherId = pinGarbageCollection ? std::make_optional(env.AllocateBlobSeqId(otherAgent)) : std::nullopt;
-@@ -457,7 +457,13 @@ void CheckExpiredCommit(bool pinGarbageCollection) {
-         env.Commit(otherAgent, keptId, NKikimrProto::OK);
-         env.CollectGarbage(otherAgent, expiredId.Step, false, keptId);
-     }
-+    if (rewindWallClock) {
-+        env.Runtime.UpdateCurrentWallTime(env.Runtime.GetCurrentTime() + TDuration::Hours(1));
++/**
++ * Zeros the bytes directly after the decompressed literals so that over-reads
++ * only read zeros, rather than potentially uninitialized memory, or bytes from
++ * prior decompressions.
++ */
++static void ZSTD_zeroLiteralsBufferPadding(ZSTD_DCtx* dctx, size_t litSize)
++{
++    if (dctx->litBufferLocation == ZSTD_split) {
++        BYTE* const litBufferEnd = dctx->litBuffer + litSize - ZSTD_LITBUFFEREXTRASIZE;
++        assert(litBufferEnd == dctx->litBufferEnd);
++        ZSTD_memset(litBufferEnd, 0, WILDCOPY_OVERLENGTH);
++        ZSTD_memset(dctx->litExtraBuffer + ZSTD_LITBUFFEREXTRASIZE, 0, WILDCOPY_OVERLENGTH);
++    } else {
++        BYTE* const litBufferEnd = dctx->litBuffer + litSize;
++        assert(litBufferEnd == dctx->litBufferEnd);
++        ZSTD_memset(litBufferEnd, 0, WILDCOPY_OVERLENGTH);
 +    }
-     env.Disconnect(agent);
-+    if (rewindWallClock) {
-+        env.Runtime.UpdateCurrentWallTime(env.Runtime.GetCurrentTime() - TDuration::Hours(1));
-+    }
-     env.Runtime.SimulateSleep(TDuration::Minutes(2));
-     if (!pinGarbageCollection) {
-         env.Runtime.WaitFor("soft barrier covering the expired id", [&] { return softBarrierIssued; },
-@@ -1029,6 +1035,10 @@ Y_UNIT_TEST_SUITE(BlobDepotAgentDisconnect) {
-         CheckExpiredCommit(false);
-     }
++}
++
+ /*! ZSTD_decodeLiteralsBlock() :
+  * Where it is possible to do so without being stomped by the output during decompression, the literals block will be stored
+  * in the dstBuffer.  If there is room to do so, it will be stored in full in the excess dst space after where the current
+@@ -240,6 +259,7 @@ static size_t ZSTD_decodeLiteralsBlock(ZSTD_DCtx* dctx,
  
-+    Y_UNIT_TEST(ExpiredCommitAfterWallClockStepBack) {
-+        CheckExpiredCommit(true, true);
-+    }
-+
-     Y_UNIT_TEST(PutCompletesBeforeReconnectRegistration) {
-         CheckPutCompletesDuringReconnect(false);
-     }
-```
-
-**File**: `ydb/core/blobstorage/backpressure/queue_backpressure_client.cpp` (modified, +16/-16)
-```diff
-@@ -180,35 +180,35 @@ class TVDiskBackpressureClientActor : public TActorBootstrapped<TVDiskBackpressu
-     // WATCHDOG TIMER SECTOR
-     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+                 RETURN_ERROR_IF(HUF_isError(hufSuccess), corruption_detected, "");
  
--    TInstant WatchdogBarrier = TInstant::Max();
-+    TMonotonic WatchdogBarrier = TMonotonic::Max();
-     bool WatchdogTimerScheduled = false;
- 
-     void ArmWatchdogTimer(const TActorContext& ctx) {
--        const TInstant now = ctx.Now();
-+        const TMonotonic now = ctx.Monotonic();
-         ResetWatchdogTimer(now, true);
-         if (!std::exchange(WatchdogTimerScheduled, true)) {
--            TInstant wakeup = WatchdogBarrier;
-+            TMonotonic wakeup = WatchdogBarrier;
-             if (!AssimilateRequests.empty()) {
-                 wakeup = Min(wakeup, AssimilateRequests.begin()->second.Deadline);
-             }
-             ctx.Schedule(wakeup - now, new TEvQueueWatchdog);
-         }
-     }
- 
--    void ResetWatchdogTimer(TInstant now, bool inverse = false) {
--        if ((WatchdogBarrier == TInstant::Max()) == inverse) {
-+    void ResetWatchdogTimer(TMonotonic now, bool inverse = false) {
-+        if ((WatchdogBarrier == TMonotonic::Max()) == inverse) {
-             WatchdogBarrier = now + QueueWatchdogTimeout;
-         }
-     }
- 
-     void DisarmWatchdogTimer() {
--        WatchdogBarrier = TInstant::Max();
-+        WatchdogBarrier = TMonotonic::Max();
-     }
- 
-     void HandleWatchdog(const TActorContext& ctx) {
-         Y_ABORT_UNLESS(WatchdogTimerScheduled);
-         WatchdogTimerScheduled = false;
--        const TInstant now = ctx.Now();
-+        const TMonotonic now = ctx.Monotonic();
-         if (now >= WatchdogBarrier) {
-             // The disk is not responsive, because we had no advance in progress since it was scheduled/reset.
-             YDB_LOG_CRIT_CTX(ctx, "Watchdog timer hit",
-@@ -222,7 +222,7 @@ class TVDiskBackpressureClientActor : public TActorBootstrapped<TVDiskBackpressu
-             ResetConnection(ctx, NKikimrProto::ERROR, "watchdog timer hit", TDuration::Seconds(1));
-         } else {
-             ExpireAssimilateRequests(now, ctx);
--            if (WatchdogBarrier != TInstant::Max()) {
-+            if (WatchdogBarrier != TMonotonic::Max()) {
-                 // re-schedule event as the barrier has moved during past period
-                 ArmWatchdogTimer(ctx);
-             }
-@@ -426,7 +426,7 @@ class TVDiskBackpressureClientActor : public TActorBootstrapped<TVDiskBackpressu
-                     break;
- 
-                 case NKikimrProto::TRYLATER_SIZE: // watermark overflow
--                    ResetWatchdogTimer(ctx.Now());
-+                    ResetWatchdogTimer(ctx.Monotonic());
-                     [[fallthrough]];
-                 case NKikimrProto::TRYLATER: { // unexpected MsgId/SequenceId on the remote end
-                     const auto& window = F(qos, Window);
-@@ -550,7 +550,7 @@ class TVDiskBackpressureClientActor : public TActorBootstrapped<TVDiskBackpressu
-         }
- 
-         // reset watchdog back to default interval -- we've got successful response
--        ResetWatchdogTimer(ctx.Now());
-+        ResetWatchdogTimer(ctx.Monotonic());
- 
-         TActorId sender;
-         ui64 cookie = 0;
-@@ -602,7 +602,7 @@ class TVDiskBackpressureClientActor : public TActorBootstrapped<TVDiskBackpressu
-         } else if (record.HasWindow()) {
-             const auto& window = record.GetWindow();
-             HandleWindow(ctx, window);
--            ResetWatchdogTimer(ctx.Now());
-+            ResetWatchdogTimer(ctx.Monotonic());
-             Pump(ctx);
-         }
-     }
-@@ -882,7 +882,7 @@ class TVDiskBackpressureClientActor : public TActorBootstrapped<TVDiskBackpressu
-         }
-         StatusRequestCookie = 0;
- 
--        ResetWatchdogTimer(ctx.Now());
-+        ResetWatchdogTimer(ctx.Monotonic());
-         Pump(ctx);
-     }
- 
-@@ -906,7 +906,7 @@ class TVDiskBackpressureClientActor : public TActorBootstrapped<TVDiskBackpressu
-         TVDiskID Target;
-         TActorId Sender;
-         ui64 Cookie;
--        TInstant Deadline;
-+        TMonotonic Deadline;
-     };
- 
-     // ordered by id, which is also the order of deadlines
-@@ -915,7 +915,7 @@ class TVDiskBackpressureClientActor : public TActorBootstrapped<TVDiskBackpressu
- 
-     void Handle(TEvBlobStorage::TEvVAssimilate::TPtr& ev, const TActorContext& ctx) {
-         TAssimilateRequest request{GetQueueRequestVDiskId(ev->Get()->Record), ev->Sender, ev->Cookie,
--            ctx.Now() + QueueWatchdogTimeout};
-+            ctx.Monotonic() + QueueWatchdogTimeout};
-         if (IsReady()) {
-             const ui64 id = NextAssimilateRequestCookie++;
-             SendToVDisk(ctx, std::unique_ptr<IEventBase>(ev->Release().Release()), id, std::move(ev->TraceId));
-@@ -940,7 +940,7 @@ class TVDiskBackpressureClientActor : public TActorBootstrapped<TVDiskBackpressu
-             request.Cookie);
-     }
- 
--    void ExpireAssimilateRequests(TInstant now, const TActorContex
-```
-
-**File**: `ydb/core/blobstorage/backpressure/queue_backpressure_client_ut.cpp` (modified, +130/-0)
-```diff
-@@ -11,6 +11,7 @@
- #include <ydb/core/blobstorage/vdisk/vdisk_actor.h>
- #include <ydb/core/blobstorage/vdisk/common/vdisk_config.h>
- #include <ydb/core/blobstorage/vdisk/common/vdisk_events.h>
-+#include <ydb/core/testlib/actors/test_runtime.h>
- #include <util/folder/tempdir.h>
- 
- using namespace NKikimr;
-@@ -328,3 +329,132 @@ Y_UNIT_TEST_SUITE(TBlobStorageQueueTest) {
-     }
- 
- }
-+
-+class TQueueClockTest {
-+    static constexpr TDuration WatchdogTimeout = TDuration::Seconds(10);
-+
-+    TTestActorRuntime Runtime;
-+    TIntrusivePtr<::NMonitoring::TDynamicCounters> Counters;
-+    TActorId Edge;
-+    TActorId VDisk;
-+    TActorId Queue;
-+    TVDiskID VDiskId{0, 1, 0, 0, 0};
-+
-+public:
-+    TQueueClockTest()
-+        : Counters(MakeIntrusive<::NMonitoring::TDynamicCounters>())
-+    {
-+        auto appData = MakeHolder<TAppData>(0, 1, 2, 1, TMap<TString, ui32>(), nullptr, nullptr, nullptr, nullptr);
-+        Runtime.Initialize(TTestActorRuntime::TEgg{appData.Release(), nullptr, {}, {}, {}});
-+        Edge = Runtime.AllocateEdgeActor();
-+        VDisk = Runtime.AllocateEdgeActor();
-+        TVector<TActorId> actorIds{VDisk};
-+        auto info = MakeIntrusive<TBlobStorageGroupInfo>(TBlobStorageGroupType::ErasureNone, 1U, 1U, 1U, &actorIds);
-+        TBSProxyContextPtr bsCtx = new TBSProxyContext{Counters};
-+        TIntrusivePtr<NBackpressure::TFlowRecord> flowRecord(new NBackpressure::TFlowRecord);
-+        Queue = Runtime.Register(CreateVDiskBackpressureClient(info, VDiskId, NKikimrBlobStorage::PutTabletLog,
-+            Counters, bsCtx, NBackpressure::TQueueClientId(), "PutTabletLog", 0, false, WatchdogTimeout,
-+            flowRecord, NMonitoring::TCountableBase::EVisibility::Public), 0, 0, TMailboxType::Simple, 0, Edge);
-+
-+        auto readiness = Runtime.GrabEdgeEventRethrow<TEvBlobStorage::TEvVCheckReadiness>(VDisk);
-+        Runtime.Send(new IEventHandle(Queue, VDisk,
-+            new TEvBlobStorage::TEvVCheckReadinessResult(NKikimrProto::OK, false), 0, readiness->Cookie));
-+        auto state = Runtime.GrabEdgeEventRethrow<TEvProxyQueueState>(Edge);
-+        UNIT_ASSERT(state->Get()->IsConnected);
-+        Runtime.UpdateCurrentTime(TInstant::Hours(2));
-+        Runtime.EnableScheduleForActor(Queue);
-+    }
-+
-+    TEvBlobStorage::TEvVGet::TPtr SendGet() {
-+        auto request = TEvBlobStorage::TEvVGet::CreateExtremeDataQuery(VDiskId, TInstant::Max(),
-+            NKikimrBlobStorage::EGetHandleClass::AsyncRead, TEvBlobStorage::TEvVGet::EFlags::None,
-+            {}, {TLogoBlobID(1, 1, 1, 0, 10, 0)});
-+        Runtime.Send(new IEventHandle(Queue, Edge, request.release()));
-+        return Runtime.GrabEdgeEventRethrow<TEvBlobStorage::TEvVGet>(VDisk);
-+    }
-+
-+    TEvBlobStorage::TEvVAssimilate::TPtr SendAssimilate() {
-+        auto request = std::make_unique<TEvBlobStorage::TEvVAssimilate>(VDiskId,
-+            std::nullopt, std::nullopt, std::nullopt, false, false);
-+        Runtime.Send(new IEventHandle(Queue, Edge, request.release()));
-+        return Runtime.GrabEdgeEventRethrow<TEvBlobStorage::TEvVAssimilate>(VDisk);
-+    }
-+
-+    void AdvanceTime(TDuration duration) {
-+        Runtime.SimulateSleep(duration);
-+    }
-+
-+    void ScheduleEarlierWatchdog() {
-+        // The completed request leaves a wakeup due before the next request's deadline.
-+        CompleteGet(SendGet());
-+        AdvanceTime(TDuration::Seconds(2));
-+    }
-+
-+    void StepWallClockForward() {
-+        Runtime.UpdateCurrentWallTime(Runtime.GetCurrentTime() + TDuration::Hours(1));
-+        AdvanceTime(WatchdogTimeout - TDuration::Seconds(1));
-+        UNIT_ASSERT(Runtime.CaptureMailboxEvents(Edge.Hint(), Edge.NodeId()).empty());
-+    }
-+
-+    void CompleteGet(const TEvBlobStorage::TEvVGet::TPtr& request) {
-+        auto response = std::make_unique<TEvBlobStorage::TEvVGetResult>();
-+        response->Record.SetStatus(NKikimrProto::OK);
-+        VDiskIDFromVDiskID(VDiskId, response->Record.MutableVDiskID());
-+        *response->Record.MutableMsgQoS()->MutableMsgId() =
-+            request->Get()->Record.GetMsgQoS().GetMsgId();
-+        Runtime.Send(new IEventHandle(Queue, VDisk, response.release(), 0, request->Cookie));
-+        auto result = Runtime.GrabEdgeEventRethrow<TEvBlobStorage::TEvVGetResult>(Edge);
-+        UNIT_ASSERT_VALUES_EQUAL(result->Get()->Record.GetStatus(), NKikimrProto::OK);
-+    }
-+
-+    void CompleteAssimilate(const TEvBlobStorage::TEvVAssimilate::TPtr& request) {
-+        Runtime.Send(new IEventHandle(Queue, VDisk,
-+            new TEvBlobStorage::TEvVAssimilateResult(NKikimrProto::OK, {}, VDiskId), 0, request->Cookie));
-+        auto result = Runtime.GrabEdgeEventRethrow<TEvBlobStorage::TEvVAssimilateResult>(Edge);
-+        UNIT_ASSERT_VALUES_EQUAL(result->Get()->Record.GetStatus(), NKikimrProto::OK);
-+    }
-+
-+    template <typename TEvent>
-+    void ExpectTimeoutAfterWallClockStepBack(TStringBuf reason, TDuration remaining = WatchdogTimeout) {
-+        const auto deadline = Runtime.GetCurrentMonotonicTime()
-```
-
-**File**: `ydb/core/blobstorage/nodewarden/blobstorage_node_warden_ut.cpp` (modified, +68/-0)
-```diff
-@@ -5057,6 +5057,74 @@ Y_UNIT_TEST_SUITE(TBlobStorageWardenTest) {
-             "Static group proxy should be created on-demand after a request on static node");
-     }
- 
-+    void CheckGroupResolverClockStep(bool disconnectRetry) {
-+        const ui32 nodeCount = disconnectRetry ? 3 : 4;
-+        TTestActorSystem runtime(nodeCount);
-+        runtime.Start();
-+
-+        std::set<TActorId> wardenEdges;
-+        auto nodes = MakeIntrusive<TIntrusiveVector<TEvInterconnect::TNodeInfo>>();
-+        for (ui32 nodeId = 1; nodeId <= nodeCount; ++nodeId) {
-+            const auto edge = runtime.AllocateEdgeActor(nodeId);
-+            runtime.RegisterService(MakeBlobStorageNodeWardenID(nodeId), edge);
-+            wardenEdges.insert(edge);
-+            nodes->emplace_back().NodeId = nodeId;
-+        }
-+        const auto nameservice = runtime.AllocateEdgeActor(1);
-+        runtime.RegisterService(GetNameserviceActorId(), nameservice);
-+
-+        NStorage::TNodeWarden warden(MakeIntrusive<TNodeWardenConfig>());
-+        const ui32 groupId = TGroupID(EGroupConfigurationType::Dynamic, 1, 100).GetRaw();
-+        const auto resolverId = runtime.Register(warden.CreateGroupResolverActor(groupId), 1);
-+        const auto request = runtime.WaitForEdgeActorEvent<TEvInterconnect::TEvListNodes>(nameservice, false);
-+        UNIT_ASSERT_VALUES_EQUAL(request->Sender, resolverId);
-+        runtime.SetWallClockOffset(TDuration::Hours(2));
-+        runtime.Send(new IEventHandle(resolverId, nameservice, new TEvInterconnect::TEvNodesInfo(nodes)), 1);
-+
-+        auto waitQuery = [&]() -> ui32 {
-+            auto query = runtime.WaitForEdgeActorEvent(wardenEdges);
-+            UNIT_ASSERT_VALUES_EQUAL(query->GetTypeRewrite(), TEvNodeWardenQueryGroupInfo::EventType);
-+            UNIT_ASSERT_VALUES_EQUAL(query->Get<TEvNodeWardenQueryGroupInfo>()->Record.GetGroupId(), groupId);
-+            return query->Cookie;
-+        };
-+        std::set<ui32> initialQueries;
-+        for (ui32 i = 0; i < 3; ++i) {
-+            initialQueries.insert(waitQuery());
-+        }
-+        UNIT_ASSERT_VALUES_EQUAL(initialQueries.size(), 3);
-+
-+        constexpr ui32 retriedNode = 2;
-+        if (disconnectRetry) {
-+            runtime.Send(new IEventHandle(resolverId, nameservice,
-+                new TEvInterconnect::TEvNodeDisconnected(retriedNode)), 1);
-+            runtime.Sim([&] { return runtime.HasImmediateEvents(); });
-+        }
-+
-+        const TDuration timeout = disconnectRetry ? TDuration::Seconds(1) : TDuration::Seconds(3);
-+        const TInstant start = runtime.GetClock();
-+        runtime.SetWallClockOffset(TDuration::Hours(1));
-+        const ui32 nextNode = waitQuery();
-+        UNIT_ASSERT_VALUES_EQUAL(runtime.GetClock(), start + timeout);
-+        if (disconnectRetry) {
-+            UNIT_ASSERT_VALUES_EQUAL(nextNode, retriedNode);
-+        } else {
-+            UNIT_ASSERT(!initialQueries.contains(nextNode));
-+            // The fourth node's timeout was armed with the clocks apart. Let it start a new round.
-+            runtime.SetWallClockOffset(TDuration::Hours(3));
-+            waitQuery();
-+            UNIT_ASSERT_VALUES_EQUAL(runtime.GetClock(), start + timeout + timeout);
-+        }
-+        runtime.Stop();
-+    }
-+
-+    Y_UNIT_TEST(GroupResolverQueryTimeoutSurvivesWallClockStepBack) {
-+        CheckGroupResolverClockStep(false);
-+    }
-+
-+    Y_UNIT_TEST(GroupResolverNodeRetrySurvivesWallClockStepBack) {
-+        CheckGroupResolverClockStep(true);
-+    }
-+
-     Y_UNIT_TEST(TestUnknownStaticGroupPendingRequestsForwardedAfterConfig) {
-         TStaticGroupProxyTestSetup setup(100, true);
-         setup.Bootstrap();
-```
-
-**File**: `ydb/core/blobstorage/nodewarden/node_warden_group_resolver.cpp` (modified, +6/-6)
-```diff
-@@ -42,13 +42,13 @@ namespace NKikimr::NStorage {
- 
-     private:
-         struct TQueryTimeout {
--            TInstant Expires;
-+            TMonotonic Expires;
-             ui32 NodeId;
-             ui64 Cookie;
-         };
- 
-         struct TNodeTimeout {
--            TInstant Expires;
-+            TMonotonic Expires;
-             ui32 NodeId;
-         };
- 
-@@ -142,7 +142,7 @@ namespace NKikimr::NStorage {
-                 // register in flight request and push it into timeout queue
-                 const ui64 cookie = NextCookie++;
-                 QueriesInFlight.emplace(nodeId, cookie);
--                QueryTimeoutQ.push_back(TQueryTimeout{TActivationContext::Now() + QueryTimeout, nodeId, cookie});
-+                QueryTimeoutQ.push_back(TQueryTimeout{TActivationContext::Monotonic() + QueryTimeout, nodeId, cookie});
-                 if (QueryTimeoutQ.size() == 1) {
-                     Schedule(QueryTimeoutQ.front().Expires, new TEvPrivate::TEvQueryTimeout);
++                ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
+                 dctx->litPtr = dctx->litBuffer;
+                 dctx->litSize = litSize;
+                 dctx->litEntropy = 1;
+@@ -283,6 +303,7 @@ static size_t ZSTD_decodeLiteralsBlock(ZSTD_DCtx* dctx,
+                     {
+                         ZSTD_memcpy(dctx->litBuffer, istart + lhSize, litSize);
+                     }
++                    ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
+                     dctx->litPtr = dctx->litBuffer;
+                     dctx->litSize = litSize;
+                     return lhSize+litSize;
+@@ -329,6 +350,7 @@ static size_t ZSTD_decodeLiteralsBlock(ZSTD_DCtx* dctx,
+                 {
+                     ZSTD_memset(dctx->litBuffer, istart[lhSize], litSize);
                  }
-@@ -225,7 +225,7 @@ namespace NKikimr::NStorage {
-         }
++                ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
+                 dctx->litPtr = dctx->litBuffer;
+                 dctx->litSize = litSize;
+                 return lhSize+1;
+@@ -2183,6 +2205,19 @@ void ZSTD_checkContinuity(ZSTD_DCtx* dctx, const void* dst, size_t dstSize)
+         dctx->prefixStart = dst;
+         dctx->previousDstEnd = dst;
+     }
++    /* The external dictionary and current prefix share the frame window.
++     * As the prefix grows after a wrap, retaining a full external window
++     * could let corrupt offsets alias the destination and expose stale literals.
++     * decodedSize > 0 ensures the frame header has initialized windowSize.
++     * Only kicks in after decoding windowSize bytes because the entire dictionary is
++     * valid as long as a single byte of the dictionary is in the window.
++     */
++    if (dstSize > 0 && dctx->isFrameDecompression && dctx->decodedSize > 0 && dctx->decodedSize >= dctx->fParams.windowSize) {
++        size_t const prefixSize = (size_t)((const char*)dctx->previousDstEnd - (const char*)dctx->prefixStart);
++        size_t const extDictSize = (size_t)((const char*)dctx->prefixStart - (const char*)dctx->virtualStart);
++        U64 const maxExtDictSize = prefixSize < dctx->fParams.windowSize ? dctx->fParams.windowSize - prefixSize : 0;
++        dctx->virtualStart = (const char*)dctx->prefixStart - (size_t)MIN((U64)extDictSize, maxExtDictSize);
++    }
+ }
  
-         void HandleQueryTimeout() {
--            const TInstant now = TActivationContext::Now();
-+            const TMonotonic now = TActivationContext::Monotonic();
-             std::deque<TQueryTimeout>::iterator it;
-             for (it = QueryTimeoutQ.begin(); it != QueryTimeoutQ.end() && it->Expires <= now; ++it) {
-                 if (const auto inflightIt = QueriesInFlight.find(it->NodeId); inflightIt != QueriesInFlight.end() &&
-@@ -306,14 +306,14 @@ namespace NKikimr::NStorage {
-                 {"groupId", GroupId},
-                 {"nodeId", ev->Get()->NodeId});
-             QueriesInFlight.erase(nodeId);
--            NodeTimeoutQ.push_back(TNodeTimeout{TActivationContext::Now() + NodeTimeout, nodeId});
-+            NodeTimeoutQ.push_back(TNodeTimeout{TActivationContext::Monotonic() + NodeTimeout, nodeId});
-             if (NodeTimeoutQ.size() == 1) {
-                 Schedule(NodeTimeoutQ.front().Expires, new TEvPrivate::TEvNodeTimeout);
-             }
-         }
  
-         void HandleNodeTimeout() {
--            const TInstant now = TActivationContext::Now();
-+            const TMonotonic now = TActivationContext::Monotonic();
-             std::deque<TNodeTimeout>::iterator it;
-             for (it = NodeTimeoutQ.begin(); it != NodeTimeoutQ.end() && it->Expires <= now; ++it) {
-                 NodeIdsUnprocessed.insert(it->NodeId); // try processing for this node
 ```
 
-**File**: `ydb/core/blobstorage/ut_blobstorage/sync.cpp` (modified, +39/-9)
+**File**: `contrib/libs/zstd/patches/01-CVE-2026-124851.patch` (added, +89/-0)
 ```diff
-@@ -6,11 +6,49 @@
- #include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclog_public_events.h>
- #include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclogkeeper_committer.h>
- #include <util/random/random.h>
-+#include <util/generic/scope.h>
- #include <deque>
- #include <utility>
- 
- Y_UNIT_TEST_SUITE(BlobStorageSync) {
- 
-+    bool HasBlobIngress(TEnvironmentSetup& env, const TBlobStorageGroupInfo& info, ui32 orderNumber,
-+            const TLogoBlobID& blobId) {
-+        const auto result = env.SyncQueryFactory<TEvBlobStorage::TEvVGetResult>(info.GetActorId(orderNumber), [&] {
-+            return TEvBlobStorage::TEvVGet::CreateExtremeIndexQuery(info.GetVDiskId(orderNumber), TInstant::Max(),
-+                NKikimrBlobStorage::FastRead, TEvBlobStorage::TEvVGet::EFlags::ShowInternals,
-+                {}, {blobId.FullID()});
-+        });
-+        UNIT_ASSERT_VALUES_EQUAL(result->Record.GetStatus(), NKikimrProto::OK);
-+        UNIT_ASSERT_VALUES_EQUAL(result->Record.ResultSize(), 1);
-+        return result->Record.GetResult(0).HasIngress();
-+    }
+@@ -0,0 +1,89 @@
++From 0c9d297531a9f15a717ff24604afc0843b3b1427 Mon Sep 17 00:00:00 2001
++From: Nick Terrell
++Date: Fri, 6 Nov 2026 08:53:26 -0800
++Subject: [PATCH] decompress: prevent stale literal leaks after output buffer
++ wraps
 +
-+    Y_UNIT_TEST(ClockStepBackDoesNotPausePeerSync) {
-+        TEnvironmentSetup env({
-+            .NodeCount = 9,
-+            .Erasure = TBlobStorageGroupType::ErasureMirror3dc,
-+        });
-+        env.CreateBoxAndPool(1, 1);
-+        env.Sim(TDuration::Seconds(30));
-+        const auto info = env.GetGroupInfo(env.GetGroups().front());
-+        const TVDiskID peerVDisk = info->GetVDiskId(0);
++After the streaming output buffer wraps, the external dictionary and
++current prefix must share the frame history window. Retaining expired
++history can allow malformed offsets to expose uninitialized bytes or
++literals from earlier decompressions on the same context.
 +
-+        const auto originalTimeProvider = std::exchange(TAppData::TimeProvider, CreateDeterministicTimeProvider(0));
-+        Y_DEFER {
-+            TAppData::TimeProvider = originalTimeProvider;
-+        };
++Once a full window has been decoded, limit external history to the
++portion not occupied by the current prefix. Apply this bound before
++subsequent blocks even when output remains contiguous. Also zero the
++wildcopy padding after decoder-owned literals, including both parts of a
++split literal buffer, so permitted over-reads only see initialized bytes.
 +
-+        const TLogoBlobID blobId(1, 1, 1, 0, 16, 0, 1);
-+        env.PutBlob(peerVDisk, blobId, TString(16, 'S'));
-+        const auto barrier = env.Runtime->AllocateEdgeActor(info->GetActorId(6).NodeId());
-+        env.Runtime->Schedule(TDuration::Seconds(10),
-+            new IEventHandle(barrier, barrier, new TEvents::TEvWakeup()), nullptr, barrier.NodeId());
-+        env.Runtime->WaitForEdgeActorEvent<TEvents::TEvWakeup>(barrier);
-+
-+        UNIT_ASSERT(HasBlobIngress(env, *info, 6, blobId));
-+    }
-+
-     Y_UNIT_TEST(RejectedLocalSyncDataDoesNotAdvanceCheckpoint) {
-         TEnvironmentSetup env({
-             .NodeCount = 9,
-@@ -21,7 +59,6 @@ Y_UNIT_TEST_SUITE(BlobStorageSync) {
-         env.Sim(TDuration::Seconds(30));
-         const auto info = env.GetGroupInfo(env.GetGroups().front());
-         const TVDiskID peerVDisk = info->GetVDiskId(0);
--        const TVDiskID receiverVDisk = info->GetVDiskId(6);
-         const ui32 receiverNode = info->GetActorId(6).NodeId();
- 
-         bool rejected = false;
-@@ -46,14 +83,7 @@ Y_UNIT_TEST_SUITE(BlobStorageSync) {
-         env.Runtime->FilterFunction = {};
-         UNIT_ASSERT_C(rejected, "A nonempty TEvLocalSyncData must be rejected with OUT_OF_SPACE");
- 
--        const auto result = env.SyncQueryFactory<TEvBlobStorage::TEvVGetResult>(info->GetActorId(6), [&] {
--            return TEvBlobStorage::TEvVGet::CreateExtremeIndexQuery(receiverVDisk, TInstant::Max(),
--                NKikimrBlobStorage::FastRead, TEvBlobStorage::TEvVGet::EFlags::ShowInternals,
--                {}, {blobId.FullID()});
--        });
--        UNIT_ASSERT_VALUES_EQUAL(result->Record.GetStatus(), NKikimrProto::OK);
--        UNIT_ASSERT_VALUES_EQUAL(result->Record.ResultSize(), 1);
--        UNIT_ASSERT_C(result->Record.GetResult(0).HasIngress(),
-+        UNIT_ASSERT_C(HasBlobIngress(env, *info, 6, blobId),
-             "The rejected metadata batch must be fetched again and applied");
-     }
- 
++--- a/lib/decompress/zstd_decompress_block.c
+++++ b/lib/decompress/zstd_decompress_block.c
++@@ -123,6 +123,25 @@
++     }
++ }
++ 
+++/**
+++ * Zeros the bytes directly after the decompressed literals so that over-reads
+++ * only read zeros, rather than potentially uninitialized memory, or bytes from
+++ * prior decompressions.
+++ */
+++static void ZSTD_zeroLiteralsBufferPadding(ZSTD_DCtx* dctx, size_t litSize)
+++{
+++    if (dctx->litBufferLocation == ZSTD_split) {
+++        BYTE* const litBufferEnd = dctx->litBuffer + litSize - ZSTD_LITBUFFEREXTRASIZE;
+++        assert(litBufferEnd == dctx->litBufferEnd);
+++        ZSTD_memset(litBufferEnd, 0, WILDCOPY_OVERLENGTH);
+++        ZSTD_memset(dctx->litExtraBuffer + ZSTD_LITBUFFEREXTRASIZE, 0, WILDCOPY_OVERLENGTH);
+++    } else {
+++        BYTE* const litBufferEnd = dctx->litBuffer + litSize;
+++        assert(litBufferEnd == dctx->litBufferEnd);
+++        ZSTD_memset(litBufferEnd, 0, WILDCOPY_OVERLENGTH);
+++    }
+++}
+++
++ /*! ZSTD_decodeLiteralsBlock() :
++  * Where it is possible to do so without being stomped by the output during decompression, the literals block will be stored
++  * in the dstBuffer.  If there is room to do so, it will be stored in full in the excess dst space after where the current
++@@ -240,6 +259,7 @@
++ 
++                 RETURN_ERROR_IF(HUF_isError(hufSuccess), corruption_detected, "");
++ 
+++                ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
++                 dctx->litPtr = dctx->litBuffer;
++                 dctx->litSize = litSize;
++                 dctx->litEntropy = 1;
++@@ -283,6 +303,7 @@
++                     {
++                         ZSTD_memcpy(dctx->litBuffer, istart + lhSize, litSize);
++                     }
+++                    ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
++                     dctx->litPtr = dctx->litBuffer;
++                     dctx->litSize = litSize;
++                     return lhSize+litSize;
++@@ -329,6 +350,7 @@
++                 {
++                     ZSTD_memset(dctx->litBuffer, istart[lhSize], litSize);
++                 }
+++                ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
++                 dctx->litPtr = dctx->litBuffer;
++                 dctx->litSize = litSize;
++                 return lhSize+1;
++@@ -2183,6 +2205,19 @@
++         dctx->prefixStart = dst;
++         dctx->previousDstEnd = dst;
++     }
+++    /* The external dictionary and current prefix share the frame window.
+++     * As the prefix grows after a wrap, retaining a full external window
+++     * could let corrupt offsets alias the destination and expose stale literals.
+++     * decodedSize > 0 ensures the frame header has initialized windowSize.
+++     * Only kicks in after decoding windowSize bytes because the entire dictionary is
+++     * valid as long as a single byte of the dictionary is in the window.
+++     */
+++    if (dstSize > 0 && dctx->isFrameDecompression && dctx->decodedSize > 0 && dctx->decodedSize >= dctx->fParams.windowSize) {
+++        size_t const prefixSize = (size_t)((const char*)dctx->previousDstEnd - (const char*)dctx->prefixStart);
+++        size_t const extDictSize = (size_t)((const char*)dctx->prefixStart - (const char*)dctx->virtualStart);
+++        U64 const maxExtDictSize = prefixSize < dctx->fParams.windowSize ? dctx->fParams.windowSize - prefixSize : 0;
+++        dctx->virtualStart = (const char*)dctx->prefixStart - (size_t)MIN((U64)extDictSize, maxExtDictSize);
+++    }
++ }
++ 
++ 
 ```
 
 ---
 
-### Incident Patch 2: `0486366f` (2026-12-18)
-**Commit Message**: Fix local Bloom filters in CreateTable, restore and async replication (#63466)
+### Incident Patch 2: `37261f1c` (2026-12-19)
+**Commit Message**: YDBBUGS-1468 [cs bulkupsert] [proto] [arrow] [csv] Fix interval overflow and validate temporal ranges (#63796)
 
-**File**: `ydb/core/grpc_services/rpc_describe_table.cpp` (modified, +5/-3)
+### Changelog entry
+
+- Fixed a bug that allowed typed `BulkUpsert` requests and MiniKQL imports to accept `INT64_MIN` as an `Interval` or `Interval64`.
+- Added range checks for all eight temporal types in Arrow and CSV batches when `EnableBulkUpsertValidation` is enabled. In this mode, Arrow durations for `Interval` must use microseconds.
+
+### Regression tests
+
+- `BulkUpsertIntervalBounds` checks both interval types through protobuf and Arrow. It accepts nulls and both endpoints, rejects values just outside the range and `INT64_MIN`, and verifies that only microsecond durations are accepted and read back unchanged.
+- `BulkUpsertTemporalValidation` checks the maximum valid value and the next value for all eight temporal types in Arrow, plus `INT64_MIN` for `Interval64` in CSV. It verifies that only extended validation rejects these out-of-range values.
+- `InvalidIntervalMinInt64` verifies that both protobuf conversion paths reject `INT64_MIN` for both interval types.
+
+**File**: `ydb/core/grpc_services/rpc_load_rows.cpp` (modified, +99/-1)
 ```diff
-@@ -185,10 +185,10 @@ class TDescribeTableRPC : public TRpcSchemeRequestActor<TDescribeTableRPC, TEvDe
-                     return Reply(Ydb::StatusIds::UNSUPPORTED, ctx);
-                 }
-                 // Neither the dump schema nor replication's public schema can represent expressions.
--                if (requestType == "dump" || requestType == "replication") {
-+                const bool replication = requestType == "replication";
-+                if (requestType == "dump" || replication) {
-                     for (const auto& column : tableDescription.GetColumns()) {
-                         if (column.HasDefaultFromExpression()) {
--                            const bool replication = requestType == "replication";
-                             Request_->RaiseIssue(NYql::TIssue(TStringBuilder()
-                                 << "Cannot " << (replication ? "replicate" : "dump") << " table " << TablePath.Quote()
-                                 << ": " << (replication ? "replicating" : "exporting") << " tables with "
-@@ -233,7 +233,9 @@ class TDescribeTableRPC : public TRpcSchemeRequestActor<TDescribeTableRPC, TEvDe
-                 }
+@@ -601,7 +601,105 @@ class TUploadColumnsRPCPublic : public NTxProxy::TUploadRowsBase<NKikimrServices
  
-                 try {
--                    FillIndexDescription(describeTableResult, tableDescription);
-+                    const bool physicalBloomOnly = (requestType == "dump" || replication)
-+                        && !AppData()->FeatureFlags.GetEnableLocalIndexAsSchemeObject();
-+                    FillIndexDescription(describeTableResult, tableDescription, physicalBloomOnly);
-                 } catch (const std::exception& ex) {
-                     return ReplyOnException(ex, "Unable to fill index description");
-                 }
+     bool ValidateInputBatch(TString& errorMessage) {
+         return ValidateNotNullColumns(errorMessage) &&
+-            ValidateUtf8(errorMessage);
++            ValidateUtf8(errorMessage) &&
++            (!IsBulkUpsertValidationEnabled() || ValidateTemporalColumns(errorMessage));
++    }
++
++    template <typename TYdb, typename TArray>
++    bool ValidateTemporalColumn(const TString& columnName, TString& errorMessage) {
++        const auto column = Batch->GetColumnByName(columnName);
++        if (!column) {
++            // With a CSV header YdbSchema can include columns absent from the batch.
++            if (GetSourceType() == EUploadSource::CSV && GetCsvSettings().header()) {
++                return true;
++            }
++            errorMessage = "Missing temporal column: " + columnName;
++            return false;
++        }
++
++        const auto validate = [&](const auto& array) {
++            for (int64_t row = 0; row < column->length(); ++row) {
++                if (array.IsValid(row) && !NUdf::IsValidLayoutValue<TYdb>(array.Value(row))) {
++                    errorMessage = TStringBuilder() << "Invalid " << NUdf::GetDataTypeInfo(NUdf::TDataType<TYdb>::Slot).Name
++                        << " value in column " << columnName << " at row " << row;
++                    return false;
++                }
++            }
++            return true;
++        };
++        if (column->type_id() == TArray::TypeClass::type_id) {
++            return validate(static_cast<const TArray&>(*column));
++        }
++        if constexpr (std::is_same_v<TYdb, NUdf::TInterval>) {
++            if (column->type_id() == arrow::Type::DURATION) {
++                if (static_cast<const arrow::DurationType&>(*column->type()).unit() != arrow::TimeUnit::MICRO) {
++                    errorMessage = TStringBuilder() << "Expected duration[us] for Interval column " << columnName
++                        << ", got " << column->type()->ToString();
++                    return false;
++                }
++                return validate(static_cast<const arrow::DurationArray&>(*column));
++            }
++        }
++        // InplaceConvertColumns reuses the signed integer buffers after validation.
++        if constexpr (std::is_same_v<TYdb, NUdf::TDatetime>) {
++            if (column->type_id() == arrow::Type::INT32) {
++                return validate(static_cast<const arrow::Int32Array&>(*column));
++            }
++        }
++        if constexpr (std::is_same_v<TYdb, NUdf::TTimestamp>) {
++            if (column->type_id() == arrow::Type::INT64) {
++                return validate(static_cast<const arrow::Int64Array&>(*column));
++            }
++            if (column->type_id() == arrow::Type::TIMESTAMP) {
++                if (static_cast<const arrow::TimestampType&>(*column->type()).unit() != arrow::TimeUnit::MICRO) {
++                    errorMessage = TStringBuilder() << "Expected timestamp[us] for Timestamp column " << columnName
++                        << ", got " << column->type()->ToString();
++                    return false;
++                }
++                return validate(static_cast<const arrow::TimestampArray&>(*column));
++            }
++        }
++        errorMessage = TStringBuilder() << "Unexpected Arrow type " << column->type()->ToString()
++            << " for " << NUdf::GetDataTypeInfo(NUdf::TDataType<TYdb>::Slot).Name << " column " << columnName;
++        return false;
++    }
++
++    bool ValidateTemporalColumns(TString& errorMessage) {
++        for (const auto& [name, type] : YdbSchema) {
++            bool valid;
++            switch (type.GetTypeId()) {
++                case NScheme::NTypeIds::Date:
++                    valid = ValidateTemporalColumn<NUdf::TDate, arrow::UInt16Array>(name, errorMessage);
++                    break;
++                case NScheme::NTypeIds::Datetime:
++                    valid = ValidateTemporalColumn<NUdf::TDatetime, arrow::UInt32Array>(name, errorMessage);
++                    break;
++                case NScheme::NTypeIds::Timestamp:
++                    valid = ValidateTemporalColumn<NUdf::TTimestamp, arrow::UInt64Array>(name, errorMessage);
++                    break;
++                case NScheme::NTypeIds::Interval:
++                    valid = ValidateTemporalColumn<NUdf::TInterval, arrow::Int64Array>(name, errorMessage);
++                    break;
++                case NScheme::NTypeIds::Date32:
++                    valid = ValidateTemporalColumn<NUdf::TDate32, arrow::Int32Array>(name, errorMessage);
++                    break;
++                case NScheme::NTypeIds::Datetime64:
++                    valid = ValidateTemporalColumn<NUdf::TDatetime64, arrow::Int64Array>(name, errorMessage);
++                    break;
++                case NScheme::NTypeIds::Timestamp64:
++                    valid = ValidateTemporalColumn<NUdf::TTimestamp64, arrow::Int64Array>(name, errorMessage);
++
 ```
 
-**File**: `ydb/core/tablet_flat/base/bloom_filter_defaults.h` (modified, +17/-0)
-```diff
-@@ -1,8 +1,25 @@
- #pragma once
- 
-+#include <algorithm>
-+
- namespace NKikimr::NTable {
- 
- // Default false positive probability for bloom filters when not explicitly specified
- inline constexpr double DefaultBloomFilterFpp = 0.0001;
- 
-+inline double GetBloomFilterFpp(const auto& settings) {
-+    return settings.HasFalsePositiveProbability() ? settings.GetFalsePositiveProbability() : DefaultBloomFilterFpp;
-+}
-+
-+inline bool IsBloomFilterKeyPrefix(const auto& columns, const auto& key) {
-+    return !columns.empty() && columns.size() <= key.size()
-+        && std::equal(columns.begin(), columns.end(), key.begin());
-+}
-+
-+inline bool IsValidBloomFilterFpp(double probability) {
-+    // The Bloom writer estimates the number of hashes using float.
-+    const float error = static_cast<float>(probability);
-+    return error > 0.0f && error < 1.0f;
-+}
-+
- } // namespace NKikimr::NTable
-```
-
-**File**: `ydb/core/tx/datashard/export_common.cpp` (modified, +3/-1)
+**File**: `ydb/core/kqp/ut/olap/types/interval_ut.cpp` (modified, +157/-0)
 ```diff
 @@ -1,5 +1,6 @@
- #include "export_common.h"
+ #include "column_type_scenarios.h"
+ #include "column_type_test_base.h"
++#include <yql/essentials/public/udf/udf_data_type.h>
  
-+#include <ydb/core/base/appdata.h>
- #include <ydb/core/engine/mkql_proto.h>
- #include <ydb/core/ydb_convert/table_description.h>
- #include <ydb/core/ydb_convert/ydb_convert.h>
-@@ -52,7 +53,8 @@ static TMaybe<Ydb::Table::CreateTableRequest> GenRowTableScheme(
+ namespace NKikimr {
+ namespace NKqp {
+@@ -285,6 +286,162 @@ Y_UNIT_TEST_SUITE(KqpIntervalColumnShard) {
  
-     try {
-         FillTableBoundary(scheme, tableDesc, mkqlKeyType);
--        FillIndexDescription(scheme, tableDesc);
-+        const bool physicalBloomOnly = HasAppData() && !AppData()->FeatureFlags.GetEnableLocalIndexAsSchemeObject();
-+        FillIndexDescription(scheme, tableDesc, physicalBloomOnly);
-     } catch (const yexception&) {
-         return Nothing();
-     }
-```
-
-**File**: `ydb/core/tx/replication/controller/dst_creator.cpp` (modified, +14/-2)
-```diff
-@@ -403,15 +403,20 @@ class TDstCreator: public TDstSchemeTxActor<TDstCreator> {
-             TxBody.SetOperationType(NKikimrSchemeOp::ESchemeOpCreateIndexedTable);
-             TxBody.SetInternal(true);
-             desc = TxBody.MutableCreateIndexedTable()->MutableTableDescription();
--            if (!FillIndexDescription(*TxBody.MutableCreateIndexedTable(), scheme, AppData()->FeatureFlags.GetEnableCompactFulltextIndex(), status, error)) {
-+            if (!FillIndexDescription(*TxBody.MutableCreateIndexedTable(), scheme,
-+                    AppData()->FeatureFlags.GetEnableCompactFulltextIndex(), status, error, RestoreBloomPrefixes)) {
-                 return Error(NKikimrScheme::StatusSchemeError, error);
-             }
-         } else {
-             TxBody.SetOperationType(NKikimrSchemeOp::ESchemeOpCreateTable);
-             desc = TxBody.MutableCreateTable();
-         }
+     }   // namespace
  
--        Y_ABORT_UNLESS(desc);
-+        // Import replaces the placeholder. SWITCHOVER keeps the destination's filters.
-+        if (RestoreBloomPrefixes && InitialScan) {
-+            RestoreRowTableBloomFilterSettings(*desc, scheme);
-+        }
-+
-         desc->SetName(pathPair.second);
- 
-         FillReplicationConfig(*desc->MutableReplicationConfig());
-@@ -1006,6 +1011,9 @@ class TDstCreator: public TDstSchemeTxActor<TDstCreator> {
-         // check indexes
-         THashMap<TStringBuf, const NKikimrSchemeOp::TIndexDescription*> indexes;
-         for (const auto& index : got.GetTableIndexes()) {
-+            if (RestoreBloomPrefixes && index.GetType() == NKikimrSchemeOp::EIndexTypeLocalBloomFilter) {
-+                continue;
-+            }
-             indexes.emplace(index.GetName(), &index);
-         }
- 
-@@ -1416,6 +1424,9 @@ class TDstCreator: public TDstSchemeTxActor<TDstCreator> {
-         }
- 
-         AssignOwner = StrictOwnership || AppData()->FeatureFlags.GetEnableAsyncReplicationTableOwnership();
-+        // An index implementation table inherits the base table's settings at the time its index is created.
-+        RestoreBloomPrefixes = Kind == TReplication::ETargetKind::Table
-+            && !AppData()->FeatureFlags.GetEnableLocalIndexAsSchemeObject();
-         if (AppData()->FeatureFlags.GetEnableAsyncReplicationSnapshotProvenance()
-             && !InitialScan && !Switchover && StreamName && StreamPath
-             && (Kind == TReplication::ETargetKind::Table || Kind == TReplication::ETargetKind::IndexTable))
-@@ -1532,6 +1543,7 @@ class TDstCreator: public TDstSchemeTxActor<TDstCreator> {
-     const bool StrictOwnership;
-     const bool ProbeOnly;
-     const std::optional<THashSet<TString>> IndexTargets;
-+    bool RestoreBloomPrefixes = false;
-     ui64 RetryGeneration = 0;
-     TPathId DstPathId;
-     TActorId Subscriber;
-```
-
-**File**: `ydb/core/tx/replication/controller/dst_creator_ut.cpp` (modified, +255/-5)
-```diff
-@@ -12,6 +12,7 @@
- #include <ydb/core/persqueue/public/partition_key_range/partition_key_range.h>
- #include <ydb/core/protos/pqconfig.pb.h>
- #include <ydb/core/protos/replication.pb.h>
-+#include <ydb/core/tablet_flat/base/bloom_filter_defaults.h>
- #include <ydb/core/testlib/actors/test_runtime.h>
- #include <ydb/core/testlib/basics/appdata.h>
- #include <ydb/core/tx/scheme_cache/scheme_cache.h>
-@@ -31,6 +32,7 @@
- #include <ydb/public/sdk/cpp/include/ydb-cpp-sdk/client/table/table.h>
- 
- #include <contrib/libs/zstd/include/zstd.h>
-+#include <google/protobuf/text_format.h>
- 
- #include <library/cpp/testing/unittest/registar.h>
- 
-@@ -39,6 +41,7 @@
- 
- #include <atomic>
- #include <functional>
-+#include <optional>
- 
- namespace NKikimr::NReplication::NController {
- 
-@@ -863,6 +866,243 @@ Y_UNIT_TEST_SUITE(DstCreator) {
-             .GetDefaultFromExpression().SerializeAsString(), expression->SerializeAsString());
-     }
- 
-+    using TReplicationConfig = NKikimrReplication::TReplicationConfig;
-+
-+    TActorId StartBloomCreator(TEnv<>& env, const TActorId& proxy, TReplicationConfig::EBootstrapMode mode,
-+            const TString& streamName = {})
-+    {
-+        const auto pathId = env.GetPathId("/Root");
-+        return env.GetRuntime().Register(CreateDstCreator({
-+            .Parent = env.GetSender(),
-+            .SchemeShardId = pathId.OwnerId,
-+            .Proxy = proxy,
-+            .Database = "/Root",
-+            .PathId = pathId,
-+            .ReplicationId = 1,
-+            .TargetId = 1,
-+            .Kind = TReplication::ETargetKind::Table,
-+            .SrcPath = "/Root/Source",
-+            .DstPath = "/Root/Dst",
-+            .Mode = EReplicationMode::ReadOnly,
-+            .Consistency = EConsistencyLevel::Row,
-+            .InitialScan = mode == TReplicationConfig::BOOTSTRAP_MODE_SCAN,
-+            .Switchover = mode == TReplicationConfig::BOOTSTRAP_MODE_SWITCHOVER,
-+            .StreamName = streamName,
-+        }));
-+    }
-+
-+    TEvPrivate::TEvCreateDstResult::TPtr RunBloomCreator(TEnv<>& env,
-+            TReplicationConfig::EBootstrapMode mode, const TString& streamName = {})
-+    {
-+        StartBloomCreator(env, env.GetYdbProxy(), mode, streamName);
-+        return env.GetRuntime().GrabEdgeEvent<TEvPrivate::TEvCreateDstResult>(env.GetSender());
-+    }
-+
-+    void CreateTableWithBloomPrefix(TEnv<>& env, const TString& name, double fpp) {
-+        auto table = MakeTableDescription(TTestTableDescription{
-+            .Name = name,
-+            .KeyColumns = {"k1", "k2", "k3"},
-+            .Columns = {
-+                {.Name = "k1", .Type = "Uint64"},
-+                {.Name = "k2", .Type = "Uint64"},
-+                {.Name = "k3", .Type = "Uint64"},
-+            },
-+            .ReplicationConfig = Nothing(),
-+        });
-+        auto* prefix = table->MutablePartitionConfig()->AddByKeyFilterPrefixes();
-+        prefix->SetPrefixLength(2);
-+        prefix->SetFalsePositiveProbability(fpp);
-+        env.CreateTable("/Root", *table);
-+    }
-+
-+    void CheckDestinationBloomPrefix(TEnv<>& env, ui32 length, double fpp) {
-+        const auto dst = env.GetDescription("/Root/Dst");
-+        const auto& table = dst.GetPathDescription().GetTable();
-+        UNIT_ASSERT_VALUES_EQUAL_C(table.TableIndexesSize(), 0, table.ShortDebugString());
-+        const auto& prefixes = table.GetPartitionConfig().GetByKeyFilterPrefixes();
-+        UNIT_ASSERT_VALUES_EQUAL_C(prefixes.size(), 1, table.ShortDebugString());
-+        UNIT_ASSERT_VALUES_EQUAL(prefixes.Get(0).GetPrefixLength(), length);
-+        UNIT_ASSERT_VALUES_EQUAL(prefixes.Get(0).GetFalsePositiveProbability(), fpp);
-+    }
-+
-+    Y_UNIT_TEST_TWIN(ReplicateLocalBloomFilterPrefix, UseDefaultFpp) {
-+        TFeatureFlags flags;
-+        flags.FeatureFlags.SetEnableLocalIndexAsSchemeObject(false);
-+        TEnv env(flags);
-+        const double fpp = UseDefaultFpp ? NTable::DefaultBloomFilterFpp : 0.05;
-+        CreateTableWithBloomPrefix(env, "Source", fpp);
-+
-+        const auto result = RunBloomCreator(env, TReplicationConfig::BOOTSTRAP_MODE_SCAN);
-+        UNIT_ASSERT_VALUES_EQUAL_C(result->Get()->Status, NKikimrScheme::StatusSuccess, result->Get()->Error);
-+        CheckDestinationBloomPrefix(env, 2, fpp);
-+    }
-+
-+    Y_UNIT_TEST(AttachPreservesImportedBloomProbability) {
-+        TFeatureFlags flags;
-+        flags.FeatureFlags.SetEnableLocalIndexAsSchemeObject(false);
-+        TEnv env(flags);
-+        CreateTableWithBloomPrefix(env, "Source", 0.05);
-+        CreateTableWithBloomPrefix(env, "Dst", 0.01);
-+        SetImportState(env, "/Root/Dst", NKikimrSchemeOp::TTableReplicationConfig::IMPORTED);
-+        const auto importedPath = env.GetPathId("/Root/Dst");
-+
-+        const auto result = RunBloomCreator(env, TReplicationConfig::BOOTSTRAP_MODE_IMPORT);
-+        UNIT_ASSERT_VALUES_EQUAL_C(result->Get()->Status, NKikimrScheme::StatusSuccess, result->Get()->Error);
-+        UNIT_ASSERT_VALUES_EQUAL(result->Get()->DstPathId, importedPath);
-+        C
-```
-
-**File**: `ydb/core/tx/schemeshard/index/operation_create_indexed_table.cpp` (modified, +34/-5)
-```diff
-@@ -6,6 +6,7 @@
- #include <ydb/core/base/kmeans_clusters.h>
- #include <ydb/core/protos/flat_scheme_op.pb.h>
- #include <ydb/core/protos/flat_tx_scheme.pb.h>
-+#include <ydb/core/tablet_flat/base/bloom_filter_defaults.h>
- 
- #define YDB_LOG_THIS_FILE_COMPONENT NKikimrServices::FLAT_TX_SCHEMESHARD
- 
-@@ -120,11 +121,19 @@ TVector<ISubOperation::TPtr> CreateIndexedTable(TOperationId nextId, const TTxTr
-         return {reject};
-     }
- 
--    const NKikimrSchemeOp::TTableDescription& baseTableDescription = indexedTable.GetTableDescription();
-+    auto& baseTableDescription = *indexedTable.MutableTableDescription();
- 
-+    const bool usePhysicalBloomFilters = !tx.GetInternal() && !AppData()->FeatureFlags.GetEnableLocalIndexAsSchemeObject();
-+    const auto isPhysicalBloom = [usePhysicalBloomFilters](const auto& index) {
-+        return usePhysicalBloomFilters && GetIndexType(index) == NKikimrSchemeOp::EIndexTypeLocalBloomFilter;
-+    };
-     TIndexObjectCounts totalCounts;
--    ui32 indexCount = indexedTable.IndexDescriptionSize();
-+    ui32 indexCount = 0;
-     for (const auto& indexDesc : indexedTable.GetIndexDescription()) {
-+        if (isPhysicalBloom(indexDesc)) {
-+            continue;
-+        }
-+        ++indexCount;
-         auto counts = GetIndexObjectCounts(indexDesc);
-         totalCounts.IndexTableCount += counts.IndexTableCount;
-         totalCounts.SequenceCount += counts.SequenceCount;
-@@ -210,16 +219,15 @@ TVector<ISubOperation::TPtr> CreateIndexedTable(TOperationId nextId, const TTxTr
-     }
- 
-     THashMap<TString, TTableColumns> indexes;
-+    THashSet<ui32> bloomPrefixes;
- 
-     TTableColumns baseTableColumns = ExtractInfo(baseTableDescription);
-     for (auto& indexDescription: *indexedTable.MutableIndexDescription()) {
-         const auto& indexName = indexDescription.GetName();
-         const auto indexType = GetIndexType(indexDescription);
- 
-         if (TTableIndexInfo::IsLocalIndex(indexType)) {
--            // Row-table local indexes (prefix bloom filters) have no impl table. Full column
--            // validation is done in KQP; here we enforce a valid, unique name and a non-empty
--            // primary-key prefix - drop logic later treats IndexKeys.size() as the prefix length.
-+            // Row-table local indexes have no impl table. Their key count is the physical prefix length.
-             if (indexType != NKikimrSchemeOp::EIndexTypeLocalBloomFilter || indexDescription.KeyColumnNamesSize() == 0) {
-                 return {CreateReject(nextId, NKikimrScheme::EStatus::StatusInvalidParameter,
-                     TStringBuilder() << "Local index '" << indexName
-@@ -234,6 +242,24 @@ TVector<ISubOperation::TPtr> CreateIndexedTable(TOperationId nextId, const TTxTr
-                 return {CreateReject(nextId, NKikimrScheme::EStatus::StatusInvalidParameter,
-                     TStringBuilder() << "Can't create indexes with not unique names for table, for example: " << indexName)};
-             }
-+            const double fpp = NTable::GetBloomFilterFpp(indexDescription.GetBloomFilterDescription());
-+            if (isPhysicalBloom(indexDescription)) {
-+                if (indexDescription.DataColumnNamesSize() ||
-+                    !NTable::IsBloomFilterKeyPrefix(indexDescription.GetKeyColumnNames(), baseTableDescription.GetKeyColumnNames())) {
-+                    return {CreateReject(nextId, NKikimrScheme::StatusInvalidParameter,
-+                        "A row bloom filter must cover a primary key prefix and have no data columns")};
-+                }
-+                const auto prefixLength = indexDescription.KeyColumnNamesSize();
-+                if (!bloomPrefixes.insert(prefixLength).second) {
-+                    return {CreateReject(nextId, NKikimrScheme::StatusInvalidParameter, "Duplicate Bloom filter prefix")};
-+                }
-+                auto* prefix = baseTableDescription.MutablePartitionConfig()->AddByKeyFilterPrefixes();
-+                prefix->SetPrefixLength(prefixLength);
-+                prefix->SetFalsePositiveProbability(fpp);
-+            } else {
-+                // Older replication controllers can omit the default FPP. A named index must serialize to a nonempty description.
-+                indexDescription.MutableBloomFilterDescription()->SetFalsePositiveProbability(fpp);
-+            }
-             indexes.emplace(indexName, TTableColumns{});
-             continue;
-         }
-@@ -412,6 +438,9 @@ TVector<ISubOperation::TPtr> CreateIndexedTable(TOperationId nextId, const TTxTr
-     }
- 
-     for (auto& indexDescription: indexedTable.GetIndexDescription()) {
-+        if (isPhysicalBloom(indexDescription)) {
-+            continue;
-+        }
-         {
-             auto scheme = TransactionTemplate(
-                 tx.GetWorkingDir() + "/" + baseTableDescription.GetName(),
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard__operation_create_table.cpp` (modified, +13/-1)
-```diff
-@@ -650,10 +650,22 @@ class TCreateTable: public TSubOperation {
-         const bool isServerless = context.SS->IsServerlessDomain(TPath::Init(context.SS->RootPathId(), context.SS));
- 
-         std::optional<TString> defaultPoolKind = InferDefaultPoolKind(domainInfo->EffectiveStoragePools(), schema.GetPartitionConfig());
-+        const bool physicalBloomFilters = !AppData()->FeatureFlags.GetEnableLocalIndexAsSchemeObject();
-+        if (physicalBloomFilters) {
-+            for (const auto& prefix : schema.GetPartitionConfig().GetByKeyFilterPrefixes()) {
-+                if (prefix.GetPrefixLength() > static_cast<ui32>(schema.KeyColumnNamesSize())) {
-+                    result->SetError(NKikimrScheme::StatusInvalidParameter,
-+                        TStringBuilder() << "Invalid bloom filter prefix length " << prefix.GetPrefixLength()
-+                            << " for primary key with " << schema.KeyColumnNamesSize() << " columns");
-+                    return result;
-+                }
-+            }
-+        }
-+
-         NKikimrSchemeOp::TPartitionConfig compilationPartitionConfig;
-         const bool tieringPolicySpecified = schema.GetPartitionConfig().HasTieringPolicy();
-         if (!TPartitionConfigMerger::ApplyChanges(compilationPartitionConfig, TPartitionConfigMerger::DefaultConfig(AppData(), defaultPoolKind),
--                schema.GetPartitionConfig(), schema.GetColumns(), AppData(), isServerless, errStr)
-+                schema.GetPartitionConfig(), schema.GetColumns(), AppData(), isServerless, errStr, physicalBloomFilters)
-             || !TPartitionConfigMerger::VerifyCreateParams(compilationPartitionConfig, AppData(), IsShadowDataAllowed(), errStr)) {
-             result->SetError(NKikimrScheme::StatusInvalidParameter, errStr);
-             return result;
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard_import__create.cpp` (modified, +43/-17)
-```diff
-@@ -704,16 +704,15 @@ struct TSchemeShard::TImport::TTxProgress: public TSchemeShard::TXxport::TTxBase
-         Self->RunningImportSchemeGetters.emplace(importInfo->SchemaMappingGetter);
-     }
- 
--    void DropPlaceholder(TImportInfo& importInfo, ui32 itemIdx, TTxId txId, NIceDb::TNiceDb& db) {
-+    bool TryDropPlaceholder(TImportInfo& importInfo, ui32 itemIdx, TTxId txId, NIceDb::TNiceDb& db) {
-         auto& item = importInfo.Items.at(itemIdx);
-         Y_ABORT_UNLESS(item.ReplicationConfig);
-         const auto path = TPath::Init(item.DstPathId, Self);
-         if (!path.IsResolved() || path.IsDeleted()) {
-             // The drop may have committed before its reply was persisted.
-             item.State = EState::CreateSchemeObject;
-             Self->PersistImportItemState(db, importInfo, itemIdx);
--            CreateTable(importInfo, itemIdx, txId);
--            return;
-+            return false;
-         }
- 
-         auto propose = MakeModifySchemeTransaction(Self, txId, importInfo);
-@@ -725,6 +724,7 @@ struct TSchemeShard::TImport::TTxProgress: public TSchemeShard::TXxport::TTxBase
-         tx.MutableDrop()->SetId(item.DstPathId.LocalPathId);
-         item.SubState = ESubState::Proposed;
-         Send(Self->SelfId(), std::move(propose));
-+        return true;
-     }
- 
-     // An index of such a type built from the restored data may differ from the source one
-@@ -1042,10 +1042,20 @@ struct TSchemeShard::TImport::TTxProgress: public TSchemeShard::TXxport::TTxBase
-         }
-     }
- 
--    void CreateTable(TImportInfo& importInfo, ui32 itemIdx, TTxId txId) {
--        Y_ABORT_UNLESS(itemIdx < importInfo.Items.size());
-+    bool ProposeTableOperation(TImportInfo& importInfo, ui32 itemIdx, TTxId txId, NIceDb::TNiceDb& db, TString& error) {
-         auto& item = importInfo.Items.at(itemIdx);
-         Y_ABORT_UNLESS(item.Table);
-+        Y_ABORT_UNLESS(item.WaitTxId == InvalidTxId);
-+
-+        // A previous version may have accepted the saved schema. Validate it before dropping a replica placeholder.
-+        TVector<TString> indexesToBuild;
-+        auto propose = CreateTablePropose(Self, txId, importInfo, itemIdx, error, indexesToBuild);
-+        if (!propose) {
-+            return false;
-+        }
-+        if (item.State == EState::DropPlaceholder && TryDropPlaceholder(importInfo, itemIdx, txId, db)) {
-+            return true;
-+        }
- 
-         item.SubState = ESubState::Proposed;
- 
-@@ -1055,12 +1065,8 @@ struct TSchemeShard::TImport::TTxProgress: public TSchemeShard::TXxport::TTxBase
-             {"txId", txId},
-         );
- 
--        Y_ABORT_UNLESS(item.WaitTxId == InvalidTxId);
--
--        auto propose = CreateTablePropose(Self, txId, importInfo, itemIdx);
--        Y_ABORT_UNLESS(propose);
--
-         Send(Self->SelfId(), std::move(propose));
-+        return true;
-     }
- 
-     void ProcessSysViewRestore(TTransactionContext& txc, TImportInfo::TPtr importInfo, ui32 itemIdx, const TActorContext& ctx) {
-@@ -2077,7 +2083,28 @@ struct TSchemeShard::TImport::TTxProgress: public TSchemeShard::TXxport::TTxBase
-                 Self->PersistImportItemDstPathId(db, *importInfo, msg.ItemIdx);
-             }
- 
-+            const bool rowTableWithBloom = !IsColumnTable(item)
-+                && AnyOf(item.Table->indexes(), [](const auto& index) {
-+                    return index.has_local_bloom_filter_index();
++    Y_UNIT_TEST_TWIN(BulkUpsertTemporalValidation, Enabled) {
++        auto settings = TIntervalTraits::CreateSettings();
++        settings.AppConfig.MutableColumnShardConfig()->SetEnableBulkUpsertValidation(Enabled);
++        TTestHelper helper(settings);
++        auto client = helper.GetKikimr().GetTableClient();
++        const auto invalidStatus = Enabled ? EStatus::BAD_REQUEST : EStatus::SUCCESS;
++        const auto check = [&](auto typeId, const std::shared_ptr<arrow::DataType>& type, i64 max) {
++            TTestHelper::TColumnTable table;
++            table.SetName(TStringBuilder() << "/Root/Temporal" << typeId << "_" << type->name())
++                .SetPrimaryKey({"id"}).SetSharding({"id"}).SetSchema({
++                    TTestHelper::TColumnSchema().SetName("id").SetType(NScheme::NTypeIds::Int32).SetNullable(false),
++                    TTestHelper::TColumnSchema().SetName("v").SetType(typeId),
 +                });
-+
-+            // Older versions convert all indexes when creating the table unless
-+            // indexes are rebuilt later. With EnableLocalIndexAsSchemeObject enabled,
-+            // the regular import path already performs this conversion.
-+            const bool needsLegacyIndexConversion = !NeedToBuildIndexes(*importInfo, msg.ItemIdx)
-+                && !AppData()->FeatureFlags.GetEnableLocalIndexAsSchemeObject();
-+
-             TString error;
-+            // After a downgrade, an older SchemeShard must be able to convert
-+            // the saved indexes when resuming the import.
-+            if (rowTableWithBloom && needsLegacyIndexConversion) {
-+                NKikimrSchemeOp::TIndexedTableCreationConfig legacy;
-+                Ydb::StatusIds::StatusCode status;
-+                if (!FillIndexDescription(legacy, *item.Table, Self->EnableCompactFulltextIndex, status, error)) {
-+                    return CancelAndPersist(db, importInfo, msg.ItemIdx, error, "invalid table scheme");
++            helper.CreateTable(table);
++            for (const i64 value : {max, max + 1}) {
++                TTestHelper::TUpdatesBuilder updates(arrow::schema({
++                    arrow::field("id", arrow::int32(), false), arrow::field("v", type)}));
++                updates.AddRow().Add(1).AddNull();
++                updates.AddRow().Add(2).Add(value);
++                const auto batch = updates.BuildArrow();
++                const auto result = client.BulkUpsert(table.GetName(), EDataFormat::ApacheArrow,
++                    NArrow::SerializeBatchNoCompression(batch), NArrow::SerializeSchema(*batch->schema())).GetValueSync();
++                const auto expected = value == max ? EStatus::SUCCESS : invalidStatus;
++                UNIT_ASSERT_VALUES_EQUAL_C(result.GetStatus(), expected, table.GetName() << " " << result.GetIssues().ToString());
++                if (expected == EStatus::BAD_REQUEST) {
++                    UNIT_ASSERT_STRING_CONTAINS(result.GetIssues().ToString(), "value in column v at row 1");
 +                }
 +            }
++            const auto checkCsv = [&](const TString& csv, EStatus expected) {
++                const auto result = client.BulkUpsert(table.GetName(), EDataFormat::CSV, csv).GetValueSync();
++                UNIT_ASSERT_VALUES_EQUAL_C(result.GetStatus(), expected, table.GetName() << " " << result.GetIssues().ToString());
++            };
++            if (typeId == NScheme::NTypeIds::Date32) {
++                checkCsv("3,1969-12-31\n4,1969-12-31T23:59:59\n", EStatus::SUCCESS);
++                helper.ReadData(TStringBuilder() << "SELECT v FROM `" << table.GetName() << "` WHERE id >= 3 ORDER BY id",
++                    "[[[-1]];[[-1]]]");
++                checkCsv("5,371085174374400\n", EStatus::BAD_REQUEST); // 2^32 days
++            } else if (typeId == NScheme::NTypeIds::Date) {
++                checkCsv("3,2150-01-01\n", EStatus::BAD_REQUEST);
++                checkCsv("4,1969-12-31\n", EStatus::BAD_REQUEST);
++                checkCsv("5,2106-01-01\n", invalidStatus); // Fits uint16 but exceeds the YDB Date range.
++            } else if (typeId == NScheme::NTypeIds::Datetime && type->id() == arrow::Type::UINT32) {
++                checkCsv("3,4294967296\n", EStatus::BAD_REQUEST);
++            } else if (typeId == NScheme::NTypeIds::Timestamp && type->id() == arrow::Type::TIMESTAMP) {
++                checkCsv("3,18446744073710\n", EStatus::BAD_REQUEST); // Overflows when scaled to microseconds.
++            } else if (typeId == NScheme::NTypeIds::Interval64) {
++                checkCsv("3,-9223372036854775808\n", invalidStatus);
++            }
++        };
++        check(NScheme::NTypeIds::Date, arrow::uint16(), NUdf::MAX_DATE - 1);
++        check(NScheme::NTypeIds::Datetime, arrow::int32(), NUdf::MAX_DATETIME - 1);
++        check(NScheme::NTypeIds::Datetime, arrow::uint32(), NUdf::MAX_DATETIME - 1);
++        check(NScheme::NTypeIds::Timestamp, arrow::int64(), NUdf::MAX_TIMESTAMP - 1);
++        check(NScheme::NTypeIds::Timestamp, arrow::uint64(), NUdf::MAX_TIMESTAMP - 1);
++        check(NScheme::NTypeIds::Timestamp, arrow::timestamp(arrow::TimeUnit::MICRO), NUdf::MAX_TIMESTAMP - 1);
++        check(NScheme::NTypeIds::Interval, arrow::duration(arrow::TimeUnit::MICRO), MaxValidInterval);
++        check(NScheme::NTypeIds::Date32, arrow::int32(), NUdf::MAX_DATE32);
++        check(NScheme::NTypeIds::Datetime64, arrow::int64(), NUdf::MAX_DATETIME64);
++        check(NScheme::NTypeIds::Timestamp64, arrow::int64(), NUdf::MAX_TIMESTAMP64);
++        check(NScheme::NTypeIds::Interval64, arrow::int64(), NUdf::MAX_INTERVAL64);
++    }
 +
-             TVector<TString> indexesToBuild;
-             if (!CreateTablePropose(Self, TTxId(), *importInfo, msg.ItemIdx, error, indexesToBuild)) {
-                 return CancelAndPersist(db, importInfo, msg.ItemIdx, error, "invalid table scheme");
-@@ -2343,12 +2370,7 @@ struct TSchemeShard::TImport::TTxProgress: public TSchemeShard::TXxport::TTxBase
++    Y_UNIT_TEST_TWIN(BulkUpsertTimestampUnits, Enabled) {
++        auto settings = TIntervalTraits::CreateSettings();
++        settings.AppConfig.Mutab
+```
+
+**File**: `ydb/core/ydb_convert/ydb_convert.cpp` (modified, +4/-4)
+```diff
+@@ -490,7 +490,7 @@ Y_FORCE_INLINE void ConvertData(NUdf::TDataTypeId typeId, const Ydb::Value& valu
+             break;
+         case NUdf::TDataType<NUdf::TInterval>::Id:
+             CheckTypeId(value.value_case(), Ydb::Value::kInt64Value, "Interval");
+-            if ((ui64)std::abs(value.int64_value()) >= NUdf::MAX_TIMESTAMP) {
++            if (!NUdf::IsValidLayoutValue<NUdf::TInterval>(value.int64_value())) {
+                 throw yexception() << "Invalid Interval value";
              }
+             res.SetInt64(value.int64_value());
+@@ -518,7 +518,7 @@ Y_FORCE_INLINE void ConvertData(NUdf::TDataTypeId typeId, const Ydb::Value& valu
+             break;
+         case NUdf::TDataType<NUdf::TInterval64>::Id:
+             CheckTypeId(value.value_case(), Ydb::Value::kInt64Value, "Interval64");
+-            if (std::abs(value.int64_value()) > NUdf::MAX_INTERVAL64) {
++            if (!NUdf::IsValidLayoutValue<NUdf::TInterval64>(value.int64_value())) {
+                 throw yexception() << "Invalid Interval64 value";
+             }
+             res.SetInt64(value.int64_value());
+@@ -1170,7 +1170,7 @@ bool CheckValueData(NScheme::TTypeInfo type, const TCell& cell, TString& err) {
+         break;
  
-             switch (item.State) {
--            case EState::DropPlaceholder: {
--                NIceDb::TNiceDb db(txc.DB);
--                DropPlaceholder(*importInfo, i, txId, db);
--      
+     case NScheme::NTypeIds::Interval:
+-        ok = (ui64)std::abs(cell.AsValue<i64>()) < NUdf::MAX_TIMESTAMP;
++        ok = NUdf::IsValidLayoutValue<NUdf::TInterval>(cell.AsValue<i64>());
+         break;
+ 
+     case NScheme::NTypeIds::Date32:
+@@ -1186,7 +1186,7 @@ bool CheckValueData(NScheme::TTypeInfo type, const TCell& cell, TString& err) {
+         break;
+ 
+     case NScheme::NTypeIds::Interval64:
+-        ok = std::abs(cell.AsValue<i64>()) <= NUdf::MAX_INTERVAL64;
++        ok = NUdf::IsValidLayoutValue<NUdf::TInterval64>(cell.AsValue<i64>());
+         break;
+ 
+     case NScheme::NTypeIds::Utf8:
+```
+
+**File**: `ydb/core/ydb_convert/ydb_convert_ut.cpp` (modified, +11/-0)
+```diff
+@@ -722,6 +722,17 @@ variant_index: 1
+ } // ConvertMiniKQLValueToYdbValueTest
+ 
+ Y_UNIT_TEST_SUITE(ConvertYdbValueToMiniKQLValueTest) {
++    Y_UNIT_TEST(InvalidIntervalMinInt64) {
++        Ydb::Value value;
++        value.set_int64_value(Min<i64>());
++        for (auto typeId : {Ydb::Type::INTERVAL, Ydb::Type::INTERVAL64}) {
++            Ydb::Type type;
++            type.set_type_id(typeId);
++            NKikimrMiniKQL::TValue result;
++            UNIT_ASSERT_EXCEPTION_CONTAINS(ConvertYdbValueToMiniKQLValue(type, value, result), yexception, "Invalid Interval");
++        }
++    }
++
+     Y_UNIT_TEST(Void) {
+         TestConvertValueFromYdb("void_type: NULL_VALUE\n", "", "");
+     }
+```
+
+**File**: `ydb/library/formats/arrow/csv/converter/csv_arrow.cpp` (modified, +38/-16)
+```diff
+@@ -13,39 +13,47 @@
+ 
+ #include <util/string/builder.h>
+ #include <util/string/join.h>
++#include <util/system/compiler.h>
+ 
+ #include <array>
++#include <cstdint>
++#include <utility>
+ 
+ 
+ namespace NKikimr::NFormats {
+ 
+ namespace {
+ class TimestampIntParser: public arrow::TimestampParser {
+ public:
+-    TimestampIntParser() {}
+-
+     bool operator()(const char* s, size_t length, arrow::TimeUnit::type out_unit,
+         int64_t* out) const override {
+         int64_t unitsCount;
+         if (!TryFromString(TString(s, length), unitsCount)) {
+             return false;
+         }
+-        *out = unitsCount;
++        int64_t scale = 1;
+         switch (out_unit) {
+             case arrow::TimeUnit::NANO:
+-                *out *= 1000000000;
++                scale = 1000000000;
+                 break;
+             case arrow::TimeUnit::MICRO:
+-                *out *= 1000000;
++                scale = 1000000;
+                 break;
+             case arrow::TimeUnit::MILLI:
+-                *out *= 1000;
++                scale = 1000;
+                 break;
+             case arrow::TimeUnit::SECOND:
+-                *out *= 1;
+                 break;
+         }
++#if Y_HAS_BUILTIN(__builtin_mul_overflow)
++        return !__builtin_mul_overflow(unitsCount, scale, out);
++#else
++        if (unitsCount < INT64_MIN / scale || unitsCount > INT64_MAX / scale) {
++            return false;
++        }
++        *out = unitsCount * scale;
+         return true;
++#endif
+     }
+ 
+     const char* kind() const override { return "ts_int"; }
+@@ -110,15 +118,22 @@ TArrowCSV::TArrowCSV(const TColummns& columns, bool header, const std::set<std::
+ namespace {
+ 
+     template<class TBuilder, class TOriginalArray>
+-    std::shared_ptr<arrow::Array> ConvertArray(std::shared_ptr<arrow::ArrayData> data, ui64 dev) {
++    std::shared_ptr<arrow::Array> ConvertArray(std::shared_ptr<arrow::ArrayData> data, i64 divisor, int64_t& overflowRow) {
+         auto originalArr = std::make_shared<TOriginalArray>(data);
+         TBuilder aBuilder;
+         Y_ABORT_UNLESS(aBuilder.Reserve(originalArr->length()).ok());
+-        for (long i = 0; i < originalArr->length(); ++i) {
++        for (int64_t i = 0; i < originalArr->length(); ++i) {
+             if (originalArr->IsNull(i)) {
+                 Y_ABORT_UNLESS(aBuilder.AppendNull().ok());
+             } else {
+-                aBuilder.UnsafeAppend(originalArr->Value(i) / dev);
++                const i64 raw = originalArr->Value(i);
++                // A partial day before the epoch belongs to the preceding UTC date.
++                const i64 value = raw / divisor - (raw % divisor < 0);
++                if (!std::in_range<typename TBuilder::value_type>(value)) {
++                    overflowRow = i;
++                    return {};
++                }
++                aBuilder.UnsafeAppend(value);
+             }
+         }
+         auto res = aBuilder.Finish();
+@@ -181,20 +196,27 @@ std::shared_ptr<arrow::RecordBatch> TArrowCSV::ConvertColumnTypes(std::shared_pt
+         if (fArr->type()->Equals(originalType)) {
+             resultColumns.emplace_back(fArr);
+         } else if (fArr->type()->id() == arrow::TimestampType::type_id) {
+-            resultColumns.emplace_back([originalType, fArr]() {
++            int64_t overflowRow = 0;
++            auto converted = [&]() {
+                 switch (originalType->id()) {
+                 case arrow::UInt16Type::type_id: // Date
+-                    return ConvertArray<arrow::UInt16Builder, arrow::TimestampArray>(fArr->data(), 86400);
++                    return ConvertArray<arrow::UInt16Builder, arrow::TimestampArray>(fArr->data(), 86400, overflowRow);
+                 case arrow::UInt32Type::type_id: // Datetime
+-                    return ConvertArray<arrow::UInt32Builder, arrow::TimestampArray>(fArr->data(), 1);
++                    return ConvertArray<arrow::UInt32Builder, arrow::TimestampArray>(fArr->data(), 1, overflowRow);
+                 case arrow::Int32Type::type_id: // Date32
+-                    return ConvertArray<arrow::Int32Builder, arrow::TimestampArray>(fArr->data(), 86400);
++                    return ConvertArray<arrow::Int32Builder, arrow::TimestampArray>(fArr->data(), 86400, overflowRow);
+                 case arrow::Int64Type::type_id:// Datetime64, Timestamp64
+-                    return ConvertArray<arrow::Int64Builder, arrow::TimestampArray>(fArr->data(), 1);
++                    return ConvertArray<arrow::Int64Builder, arrow::TimestampArray>(fArr->data(), 1, overflowRow);
+                 default:
+                     Y_ABORT_UNLESS(false);
+                 }
+-            }());
++            }();
++            if (!converted) {
++                errString = TStringBuilder() << ErrorPrefix() << "Temporal value out of range in column "
++                    << f->name() << " at row " << overflowRow;
++                return {};
++            }
++            resultColumns.emplace_back(std::move(converted));
+         } else if (fArr->type()->i
+```
+
+**File**: `ydb/library/mkql_proto/mkql_proto.cpp` (modified, +2/-2)
+```diff
+@@ -1600,7 +1600,7 @@ Y_FORCE_INLINE NUdf::TUnboxedValue KindDataImport(const TType* type, const Ydb::
+         }
+         case NUdf::TDataType<NUdf::TInterval>::Id: {
+             CheckTypeId(value.value_case(), Ydb::Value::kInt64Value, "Interval");
+-            if ((ui64)std::abs(value.int64_value()) >= NUdf::MAX_TIMESTAMP) {
++            if (!NUdf::IsValidLayoutValue<NUdf::TInterval>(value.int64_value())) {
+                 throw yexception() << "Invalid Interval value";
+             }
+             return NUdf::TUnboxedValuePod(value.int64_value());
+@@ -1628,7 +1628,7 @@ Y_FORCE_INLINE NUdf::TUnboxedValue KindDataImport(const TType* type, const Ydb::
+         }
+         case NUdf::TDataType<NUdf::TInterval64>::Id: {
+             CheckTypeId(value.value_case(), Ydb::Value::kInt64Value, "Interval64");
+-            if (std::abs(value.int64_value()) > NUdf::MAX_INTERVAL64) {
++            if (!NUdf::IsValidLayoutValue<NUdf::TInterval64>(value.int64_value())) {
+                 throw yexception() << "Invalid Interval64 value";
+             }
+             return NUdf::TUnboxedValuePod(value.int64_value());
+```
+
+**File**: `ydb/library/mkql_proto/mkql_proto_ut.cpp` (modified, +16/-0)
+```diff
+@@ -1,13 +1,29 @@
+ #include "mkql_proto.h"
+ 
+ #include <ydb/library/mkql_proto/ut/helpers/helpers.h>
++#include <yql/essentials/minikql/computation/mkql_computation_node_holders.h>
+ 
+ using namespace std::string_view_literals;
+ 
+ namespace NKikimr::NMiniKQL {
+ 
+ Y_UNIT_TEST_SUITE(TMiniKQLProtoTest) {
+ 
++    Y_UNIT_TEST(InvalidIntervalMinInt64) {
++        TScopedAlloc alloc(__LOCATION__);
++        TTypeEnvironment env(alloc);
++        TMemoryUsageHolder memInfo("InvalidIntervalMinInt64");
++        THolderFactory factory(alloc.Ref(), memInfo);
++
++        Ydb::Value value;
++        value.set_int64_value(Min<i64>());
++        for (auto typeId : {Ydb::Type::INTERVAL, Ydb::Type::INTERVAL64}) {
++            Ydb::Type type;
++            type.set_type_id(typeId);
++            UNIT_ASSERT_EXCEPTION_CONTAINS(ImportValueFromProto(type, value, env, factory), yexception, "Invalid Interval");
++        }
++    }
++
+     Y_UNIT_TEST(TestCanExport) {
+         auto functionRegistry = CreateFunctionRegistry(CreateBuiltinRegistry());
+         TScopedAlloc alloc(__LOCATION__);
 ```
 
 ---
 
-### Incident Patch 3: `7831d513` (2026-12-18)
-**Commit Message**: fix datashard : defer async index changes until GLOBAL replication commit (1/3: commit logic) (#63697)
+### Incident Patch 3: `38478a8c` (2026-12-19)
+**Commit Message**: YDBBUGS-1464 [cs bulkupsert] [arrow] Fix node crash on duplicate Arrow field names (#63790)
 
-KIKIMR-27718
+### Changelog entry
+Fixed a crash that could occur when BulkUpsert converted an Arrow batch with duplicate field names for a column table. The request now returns BAD_REQUEST and identifies the duplicate field.
 
-**File**: `ydb/core/protos/config.proto` (modified, +11/-0)
+**File**: `ydb/core/formats/arrow/converter.cpp` (modified, +12/-3)
 ```diff
-@@ -1649,6 +1649,17 @@ message TImmediateControlsConfig {
-           MinValue: 0,
-           MaxValue: 31536000, // 365 * 86400
-           DefaultValue: 60 }];
-+
-+        optional uint64 ChangesQueueItemsLimit = 26 [(ControlOptions) = {
-+            Description: "Override for the change queue items limit",
-+            MinValue: 0,
-+            MaxValue: 10000000,
-+            DefaultValue: 0 }];
-+        optional uint64 ChangesQueueBytesLimit = 27 [(ControlOptions) = {
-+            Description: "Override for the change queue bytes limit",
-+            MinValue: 0,
-+            MaxValue: 17179869184,
-+            DefaultValue: 0 }];
-     }
+@@ -236,18 +236,27 @@ static std::shared_ptr<arrow::Array> InplaceConvertColumn(const std::shared_ptr<
  
-     message TTxLimitControls {
-```
-
-**File**: `ydb/core/protos/feature_flags.proto` (modified, +1/-0)
-```diff
-@@ -573,4 +573,5 @@ message TFeatureFlags {
-     // In NORMAL mirror-3-dc groups, let Osiris accept 2+2 as well as 1+1+1.
-     // Until either layout is complete, handoffs can also restore a missing copy.
-     optional bool EnableMirror3DCNormalOsirisLayout111Or22 = 438 [default = false];
-+    optional bool EnableGlobalReplicationAsyncIndexCommit = 439 [default = false, (RequireRestart) = true];
- }
-```
-
-**File**: `ydb/core/tx/datashard/change_collector.cpp` (modified, +1/-1)
-```diff
-@@ -202,7 +202,7 @@ IDataShardChangeCollector* CreateChangeCollector(
-         EAsyncIndexKeySizePolicy indexKeySizePolicy)
- {
-     const bool hasAsyncIndexes = table.HasAsyncIndexes();
--    const bool hasCdcStreams = table.HasCdcStreams();
-+    const bool hasCdcStreams = table.HasCdcStreams() && !table.IsReplicated();
- 
-     if (!hasAsyncIndexes && !hasCdcStreams) {
-         return nullptr;
-```
-
-**File**: `ydb/core/tx/datashard/datashard.cpp` (modified, +40/-9)
-```diff
-@@ -177,6 +177,8 @@ TDataShard::TDataShard(const TActorId &tablet, TTabletStorageInfo *info)
-     , MinLeaderLeaseDurationUs(250000, 1000, 5000000)
-     , ChangeRecordDebugPrint(0, 0, 1)
-     , ReadIteratorKeysExtBlobsPrecharge(0, 0, 1)
-+    , ChangesQueueItemsLimit(0, 0, 10000000)
-+    , ChangesQueueBytesLimit(0, 0, 17179869184)
-     , DataShardSysTables(InitDataShardSysTables(this))
-     , ChangeSenderActivator(info->TabletID)
-     , ChangeExchangeSplitter(this)
-@@ -384,6 +386,9 @@ void TDataShard::InitControls() {
-         TControlBoard::RegisterSharedControl(CdcInitialScanReadAheadLo, icb.DataShardControls.CdcInitialScanReadAheadLo);
-         TControlBoard::RegisterSharedControl(CdcInitialScanReadAheadHi, icb.DataShardControls.CdcInitialScanReadAheadHi);
- 
-+        TControlBoard::RegisterSharedControl(ChangesQueueItemsLimit, icb.DataShardControls.ChangesQueueItemsLimit);
-+        TControlBoard::RegisterSharedControl(ChangesQueueBytesLimit, icb.DataShardControls.ChangesQueueBytesLimit);
-+
-         IcbRegistered = true;
-     }
- }
-@@ -1311,7 +1316,7 @@ void TDataShard::EnqueueChangeRecords(TVector<IDataShardChangeCollector::TChange
- }
- 
- ui32 TDataShard::GetFreeChangeQueueCapacity(ui64 cookie) const {
--    const ui64 sizeLimit = AppData()->DataShardConfig.GetChangesQueueItemsLimit();
-+    const ui64 sizeLimit = GetChangesQueueItemsLimit();
-     if (sizeLimit < ChangesQueue.size()) {
-         return 0;
-     }
-@@ -1331,7 +1336,7 @@ ui32 TDataShard::GetFreeChangeQueueCapacity(ui64 cookie) const {
- }
- 
- ui64 TDataShard::ReserveChangeQueueCapacity(ui32 capacity) {
--    const ui64 sizeLimit = AppData()->DataShardConfig.GetChangesQueueItemsLimit();
-+    const ui64 sizeLimit = GetChangesQueueItemsLimit();
-     if (Max<ui64>(sizeLimit / 2, 1) < ChangeQueueReservedCapacity) {
-         return 0;
-     }
-@@ -1604,7 +1609,11 @@ void TDataShard::ScheduleRemoveLockChanges(ui64 lockId) {
-     }
- }
- 
--void TDataShard::ScheduleRemoveAbandonedLockChanges() {
-+bool TDataShard::ShouldKeepStagedIndexChanges(const NTable::TDatabase& db, const TUserTable& table, ui64 writeTxId) const {
-+    return table.IsReplicated() && db.HasOpenTx(table.LocalTid, writeTxId);
-+}
-+
-+void TDataShard::ScheduleRemoveAbandonedLockChanges(const NTable::TDatabase& db) {
-     bool wasEmpty = PendingLockChangeRecordsToRemove.empty();
- 
-     for (const auto& pr : LockChangeRecords) {
-@@ -1626,6 +1635,13 @@ void TDataShard::ScheduleRemoveAbandonedLockChanges() {
-             continue;
-         }
- 
-+        if (!pr.second.Changes.empty()) {
-+            const auto table = FindUserTable(pr.second.Changes.front().TableId);
-+            if (table && ShouldKeepStagedIndexChanges(db, *table, lockId)) {
-+                continue;
+ arrow::Result<std::shared_ptr<arrow::RecordBatch>> InplaceConvertColumns(const std::shared_ptr<arrow::RecordBatch>& batch,
+                                                           const THashMap<TString, NScheme::TTypeInfo>& columnsToConvert) {
++    const auto& schema = batch->schema();
++    if (!schema->HasDistinctFieldNames()) {
++        for (const auto& field : schema->fields()) {
++            if (schema->GetAllFieldIndices(field->name()).size() > 1) {
++                return arrow::Status::Invalid("Cannot convert Arrow batch with duplicate field name: ", field->name());
 +            }
 +        }
-+
-         PendingLockChangeRecordsToRemove.push_back(lockId);
-     }
- 
-@@ -4151,9 +4167,8 @@ bool TDataShard::CheckTxNeedWait(const NEvents::TDataEvents::TEvWrite::TPtr& ev)
- }
- 
- bool TDataShard::CheckChangesQueueOverflow(ui64 cookie) const {
--    const auto* appData = AppData();
--    const auto sizeLimit = appData->DataShardConfig.GetChangesQueueItemsLimit();
--    const auto bytesLimit = appData->DataShardConfig.GetChangesQueueBytesLimit();
-+    const auto sizeLimit = GetChangesQueueItemsLimit();
-+    const auto bytesLimit = GetChangesQueueBytesLimit();
- 
-     ui32 reserved = ChangeQueueReservedCapacity;
-     if (auto it = ChangeQueueReservations.find(cookie); it != ChangeQueueReservations.end()) {
-@@ -4165,9 +4180,8 @@ bool TDataShard::CheckChangesQueueOverflow(ui64 cookie) const {
- 
- void TDataShard::CheckChangesQueueNoOverflow(ui64 cookie) {
-     if (OverloadSubscribersByReason[RejectReasonIndex(ERejectReason::ChangesQueueOverflow)]) {
--        const auto* appData = AppData();
--        const auto sizeLimit = appData->DataShardConfig.GetChangesQueueItemsLimit();
--        const auto bytesLimit = appData->DataShardConfig.GetChangesQueueBytesLimit();
-+        const auto sizeLimit = GetChangesQueueItemsLimit();
-+        const auto bytesLimit = GetChangesQueueBytesLimit();
- 
-         ui32 reserved = ChangeQueueReservedCapacity;
-         if (auto it = ChangeQueueReservations.find(cookie); it != ChangeQueueReservations.end()) {
-@@ -4180,6 +4194,22 @@ void TDataShard::CheckChangesQueueNoOverflow(ui64 cookie) {
-     }
- }
- 
-+ui64 TDataShard::GetChangesQueueItemsLimit() const {
-+    if (const ui64 limitOverride = ChangesQueueItemsLimit; limitOverride > 0) {
-+        return limitOverride;
 +    }
 +
-+    return AppData()->DataShardConfig.GetChangesQueueItemsLimit();
-+}
-+
-+ui64 TDataShard::GetChangesQueueBytesLimit() const {
-+    if (const ui64 limitOverride = ChangesQueueBytesLimit; limitOverride > 0) {
-+        return limitOverride;
-+    }
-+
-+    return AppData()->DataShardConfig.GetChangesQueueBytesLimit();
-+}
-+
- void TDataShard::SendTableInfoToCountersAggregator(const TActorContext &ctx) {
-     if (!AppData(ctx)->FeatureFlags.GetEnableDataShardDetailedMetrics()) {
-         return;
-@@ -4220,6 +4250,7 @@ void TDataShard
+     std::vector<std::shared_ptr<arrow::Array>> columns = batch->columns();
+     std::vector<std::shared_ptr<arrow::Field>> fields;
+     fields.reserve(batch->num_columns());
+ 
+     for (i32 i = 0; i < batch->num_columns(); ++i) {
+-        auto& colName = batch->column_name(i);
+-        auto origType = batch->schema()->GetFieldByName(colName);
++        const auto& field = schema->field(i);
++        const auto& colName = field->name();
+         auto it = columnsToConvert.find(TString(colName.data(), colName.size()));
+         if (it != columnsToConvert.end()) {
+             columns[i] = InplaceConvertColumn(columns[i], it->second);
+         }
+-        fields.push_back(std::make_shared<arrow::Field>(colName, columns[i]->type(), origType->nullable()));
++        fields.push_back(std::make_shared<arrow::Field>(colName, columns[i]->type(), field->nullable()));
+     }
+     auto resultSchemaFixed = std::make_shared<arrow::Schema>(std::move(fields));
+     auto convertedBatch = arrow::RecordBatch::Make(resultSchemaFixed, batch->num_rows(), std::move(columns));
 ```
 
-**File**: `ydb/core/tx/datashard/datashard__init.cpp` (modified, +1/-1)
+**File**: `ydb/core/formats/arrow/ut/ut_arrow.cpp` (modified, +25/-0)
 ```diff
-@@ -761,7 +761,7 @@ bool TDataShard::TTxInit::ReadEverything(TTransactionContext &txc) {
-         Self->SubscribeNewLocks();
+@@ -626,6 +626,31 @@ Y_UNIT_TEST_SUITE(ArrowTest) {
+         }
      }
  
--    Self->ScheduleRemoveAbandonedLockChanges();
-+    Self->ScheduleRemoveAbandonedLockChanges(txc.DB);
-     Self->ScheduleRemoveAbandonedSchemaSnapshots();
- 
-     return true;
-```
-
-**File**: `ydb/core/tx/datashard/datashard_impl.h` (modified, +7/-1)
-```diff
-@@ -2522,7 +2522,8 @@ class TDataShard
-     bool LoadChangeRecordCommits(NIceDb::TNiceDb& db, TVector<IDataShardChangeCollector::TChange>& records);
-     void ScheduleRemoveLockChanges(ui64 lockId);
-     void ScheduleAncestorGc(ILocksDb::TAncestorGcTask task);
--    void ScheduleRemoveAbandonedLockChanges();
-+    void ScheduleRemoveAbandonedLockChanges(const NTable::TDatabase& db);
-+    bool ShouldKeepStagedIndexChanges(const NTable::TDatabase& db, const TUserTable& table, ui64 writeTxId) const;
-     void ScheduleRemoveSchemaSnapshot(const TSchemaSnapshotKey& key);
-     void ScheduleRemoveAbandonedSchemaSnapshots();
- 
-@@ -2678,6 +2679,8 @@ class TDataShard
- 
-     bool CheckChangesQueueOverflow(ui64 cookie = 0) const;
-     void CheckChangesQueueNoOverflow(ui64 cookie = 0);
-+    ui64 GetChangesQueueItemsLimit() const;
-+    ui64 GetChangesQueueBytesLimit() const;
- 
-     void DeleteReadIterator(TReadIteratorsMap::iterator it);
-     void DeleteReadIterator(TReadIteratorsLocalMap::iterator it);
-@@ -3579,6 +3582,9 @@ class TDataShard
- 
-     TControlWrapper ReadIteratorKeysExtBlobsPrecharge;
- 
-+    TControlWrapper ChangesQueueItemsLimit;
-+    TControlWrapper ChangesQueueBytesLimit;
++    Y_UNIT_TEST(InplaceConvertDuplicateFieldNames) {
++        arrow::Int64Builder builder;
++        UNIT_ASSERT(builder.Append(1).ok());
++        std::shared_ptr<arrow::Array> values;
++        UNIT_ASSERT(builder.Finish(&values).ok());
++        const auto field = arrow::field("ts", arrow::int64(), false);
++        const THashMap<TString, TTypeInfo> types = {{"ts", TTypeInfo(NTypeIds::Timestamp)}};
++        const auto single = arrow::RecordBatch::Make(arrow::schema({field}), 1, {values});
++        const auto singleResult = NArrow::InplaceConvertColumns(single, types);
++        UNIT_ASSERT_C(singleResult.ok(), singleResult.status().ToString());
++        const auto& converted = *singleResult;
++        UNIT_ASSERT(converted->schema()->field(0)->Equals(arrow::field("ts", arrow::timestamp(arrow::TimeUnit::MICRO), false)));
++        const auto timestamps = std::static_pointer_cast<arrow::TimestampArray>(converted->column(0));
++        UNIT_ASSERT_VALUES_EQUAL(timestamps->length(), 1);
++        UNIT_ASSERT(!timestamps->IsNull(0));
++        UNIT_ASSERT_VALUES_EQUAL(timestamps->Value(0), 1);
 +
-     // Set of InRS keys to remove from local DB.
-     THashSet<TReadSetKey> InRSToRemove;
-     TIntrusivePtr<TThrRefBase> DataShardSysTables;
++        const auto key = arrow::field("key", arrow::int64(), false);
++        const auto batch = arrow::RecordBatch::Make(arrow::schema({key, field, field}), 1, {values, values, values});
++        UNIT_ASSERT(batch->ValidateFull().ok());
++        const auto result = NArrow::InplaceConvertColumns(batch, types);
++        UNIT_ASSERT_C(result.status().IsInvalid(), result.status().ToString());
++        UNIT_ASSERT_STRING_CONTAINS(result.status().ToString(), "duplicate field name: ts");
++    }
++
+     Y_UNIT_TEST(BatchBuilder) {
+         std::vector<TDataRow> rows = TestRows();
+ 
 ```
 
-**File**: `ydb/core/tx/datashard/datashard_repl_apply.cpp` (modified, +11/-3)
+**File**: `ydb/core/tx/tx_proxy/upload_rows_common_impl.h` (modified, +10/-22)
 ```diff
-@@ -327,21 +327,26 @@ class TDataShard::TTxApplyReplicationChanges : public TTransactionBase<TDataShar
-         TDataShardUserDb userDb(*Self, txc.DB, 0, Self->GetMvccVersion(), counters, ctx.Now());
-         TDataShardChangeGroupProvider groupProvider(*Self, txc.DB);
-         THolder<IDataShardChangeCollector> collector;
-+        bool deferAsyncIndex = false;
-         if (userTable.HasAsyncIndexes()) {
-             const auto indexKeySizePolicy = userTable.IsReplicated()
-                 ? EAsyncIndexKeySizePolicy::SkipOversizedIntermediateKeys
-                 : EAsyncIndexKeySizePolicy::Reject;
-             collector.Reset(CreateChangeCollector(*Self, userDb, groupProvider, txc.DB, userTable, indexKeySizePolicy));
-             // Previously staged base writes are the logical pre-image for new
-             // global-consistency stream records, including after a shard reboot.
-+            bool hasStagedIndexChanges = false;
-             for (ui64 openTxId : txc.DB.GetOpenTxs(userTable.LocalTid)) {
-                 userDb.AddCommitTxId(fullTableId, openTxId);
-+                hasStagedIndexChanges = hasStagedIndexChanges || Self->HasLockChangeRecords(openTxId);
+@@ -526,11 +526,6 @@ class TUploadRowsBase : public TActorBootstrapped<TUploadRowsBase<DerivedActivit
+ 
+             const Ydb::Type& typeInProto = (*reqColumns)[pos].second;
+             if (disablePgCompatibility && (typeInProto.has_pg_type() || ci.PType.GetTypeId() == NScheme::NTypeIds::Pg)) {
+-                TString errorMessage;
+-                if (!CheckAccess(errorMessage)) {
+-                    errorStatus = Ydb::StatusIds::UNAUTHORIZED;
+-                    return TConclusionStatus::Fail(errorMessage);
+-                }
+                 errorStatus = Ydb::StatusIds::BAD_REQUEST;
+                 return TConclusionStatus::Fail(TStringBuilder() << "PostgreSQL compatibility is disabled for column '" << name << "'");
              }
-+            deferAsyncIndex = userTable.IsReplicated()
-+                && (AppData()->FeatureFlags.GetEnableGlobalReplicationAsyncIndexCommit() || hasStagedIndexChanges);
+@@ -809,13 +804,9 @@ class TUploadRowsBase : public TActorBootstrapped<TUploadRowsBase<DerivedActivit
+             return ReplyWithError(Ydb::StatusIds::PRECONDITION_FAILED, "Index build upload destination table changed", ctx);
          }
  
-         try {
-             for (const auto& change : msg.GetChanges()) {
--                if (!ApplyChange(txc, fullTableId, userTable, source, change, userDb, collector.Get())) {
-+                if (!ApplyChange(txc, fullTableId, userTable, source, change, userDb, collector.Get(), deferAsyncIndex)) {
-                     Y_ENSURE(Result);
-                     break;
-                 }
-@@ -386,7 +391,7 @@ class TDataShard::TTxApplyReplicationChanges : public TTransactionBase<TDataShar
-     bool ApplyChange(
-             TTransactionContext& txc, const TTableId& tableId, const TUserTable& userTable,
-             TReplicationSourceState& source, const NKikimrTxDataShard::TEvApplyReplicationChanges::TChange& change,
--            TDataShardUserDb& userDb, IDataShardChangeCollector* collector)
-+            TDataShardUserDb& userDb, IDataShardChangeCollector* collector, bool deferAsyncIndex)
-     {
-         Y_ENSURE(userTable.IsReplicated() || Self->IsIncrementalRestore());
+-        if (WorkloadManager.IsAdmitted()) {
+-            // Admission resumed. The prepared upload schema belongs to the original table version.
+-            if (entry.TableId != ResolveNamesResult->ResultSet.front().TableId) {
+-                return ReplyWithError(Ydb::StatusIds::SCHEME_ERROR, "Table changed during workload manager admission", ctx);
+-            }
+-            ResolveNamesResult.reset(ev->Get()->Request.Release());
+-            return ContinueAfterResolve(ctx);
++        // Admission resumed. The prepared upload schema belongs to the original table version.
++        if (WorkloadManager.IsAdmitted() && entry.TableId != ResolveNamesResult->ResultSet.front().TableId) {
++            return ReplyWithError(Ydb::StatusIds::SCHEME_ERROR, "Table changed during workload manager admission", ctx);
+         }
  
-@@ -475,7 +480,10 @@ class TDataShard::TTxApplyReplicationChanges : public TTransactionBase<TDataShar
+         TableKind = entry.Kind;
+@@ -837,9 +828,15 @@ class TUploadRowsBase : public TActorBootstrapped<TUploadRowsBase<DerivedActivit
+                 ctx);
+         }
  
-         if (writeTxId) {
-             if (collector) {
--                if (!collector->OnUpdate(tableId, userTable.LocalTid, rop, key, update, *MvccVersion, nullptr)) {
-+                const bool collected = deferAsyncIndex
-+                    ? collector->OnUpdateTx(tableId, userTable.LocalTid, rop, key, update, writeTxId, nullptr)
-+                    : collector->OnUpdate(tableId, userTable.LocalTid, rop, key, update, *MvccVersion, nullptr);
-+                if (!collected) {
-                     throw TNotReadyTabletException();
-                 }
-             }
++        TString errorMessage;
+         ResolveNamesResult.reset(ev->Get()->Request.Release());
++        if (!CheckAccess(errorMessage)) {
++            return ReplyWithError(Ydb::StatusIds::UNAUTHORIZED, errorMessage, ctx);
++        }
++        if (WorkloadManager.IsAdmitted()) {
++            return ContinueAfterResolve(ctx);
++        }
+ 
+-        TString errorMessage;
+         if (!ValidateTable(errorMessage)) {
+             return ReplyWithError(Ydb::StatusIds::SCHEME_ERROR, errorMessage, ctx);
+         }
+@@ -857,7 +854,6 @@ class TUploadRowsBase : public TActorBootstrapped<TUploadRowsBase<DerivedActivit
+             .Database = GetDatabase(),
+             .Domain = entry.DomainInfo.Get(),
+             .GetBulkUpsertContext = [this] { return GetBulkUpsertContext(); },
+-            .CheckAccess = [this](TString& error) { return CheckAccess(error); },
+             .Span = Span,
+         });
+         if (error) {
+@@ -991,10 +987,6 @@ class TUploadRowsBase : public TActorBootstrapped<TUploadRowsBase<DerivedActivit
+ 
+     void WriteToColumnTable(const NActors::TActorContext& ctx) {
+         UploadCountersGuard.OnWritingStarted();
+-        TString accessCheckError;
+-        if (!CheckAccess(accessCheckError)) {
+-            return ReplyWithError(Ydb::StatusIds::UNAUTHORIZED, accessCheckError, ctx);
+-        }
+         if (IsIndexImplTable && !AllowWriteToIndexImplTable) {
+             return ReplyWithError(
+                 Ydb::StatusIds::BAD_REQUEST,
+@@ -1267,10 +1259,6 @@ class TUploadRowsBase : public TActorBootstrapped<TUploadRowsBase<DerivedActivit
+             return ReplyWithError(Ydb::StatusIds::SCHEME_ERROR, "unknown table", ctx);
+         }
+ 
+-        TString accessCheckError;
+-        if (!CheckAccess(accessCheckError)) {
+-            return ReplyWithError(Ydb::StatusIds::UNAUTHORIZED, accessCheckError, ctx);
+-        }
+         if (IsIndexImplTable && !AllowWriteToIndexImplTable) {
+             return ReplyWithError(
+                 Ydb::StatusIds::BAD_REQUEST,
 ```
 
-**File**: `ydb/core/tx/datashard/datashard_ut_change_exchange.cpp` (modified, +52/-0)
+**File**: `ydb/core/tx/tx_proxy/upload_workload_manager.cpp` (modified, +0/-6)
 ```diff
-@@ -7195,6 +7195,58 @@ Y_UNIT_TEST_SUITE(Cdc) {
-         MustNotLoseSchemaSnapshot(true);
+@@ -60,12 +60,6 @@ std::optional<TUploadStatus> TUploadWorkloadManager::StartBulkUpsert(const NActo
+         return std::nullopt;
      }
  
-+    void RunInternalAlterTable(TServer::TPtr server,
-+            const std::function<void(NKikimrSchemeOp::TTableDescription&)>& fillAlter)
-+    {
-+        auto& runtime = *server->GetRuntime();
-+        auto request = MakeHolder<TEvTxUserProxy::TEvProposeTransaction>();
-+        auto& tx = *request->Record.MutableTransaction()->MutableModifyScheme();
-+        tx.SetOperationType(NKikimrSchemeOp::ESchemeOpAlterTable);
-+        tx.SetWorkingDir("/Root");
-+        tx.SetInternal(true);
-+        auto& desc = *tx.MutableAlterTable();
-+        desc.SetName("Table");
-+        fillAlter(desc);
-+        const auto sender = runtime.AllocateEdgeActor();
-+        runtime.Send(new IEventHandle(MakeTxProxyID(), sender, request.Release()));
-+        const auto proposed = runtime.GrabEdgeEventRethrow<TEvTxUserProxy::TEvProposeTransactionStatus>(sender);
-+        UNIT_ASSERT_VALUES_EQUAL(proposed->Get()->Record.GetStatus(),
-+            TEvTxUserProxy::TEvProposeTransactionStatus::EStatus::ExecInProgress);
-+        WaitTxNotification(server, sender, proposed->Get()->Record.GetTxId());
-+    }
-+
-+    Y_UNIT_TEST(ShouldNotSendReplicatedChangesToChangefeedWhenTableHasAsyncIndex) {
-+        // given
-+        TPortManager portManager;
-+        TServerSettings settings(portManager.GetPort(2134), {}, DefaultPQConfig());
-+        settings.SetUseRealThreads(false).SetDomainName("Root");
-+        TServer::TPtr server = new TServer(settings);
-+        auto& runtime = *server->GetRuntime();
-+        const auto edgeActor = runtime.AllocateEdgeActor();
-+        SetupLogging(runtime);
-+        InitRoot(server, edgeActor);
-+        CreateShardedTable(server, edgeActor, "/Root", "Table", SimpleTable()
-+            .Indexes({{"by_value", {"value"}, {}, NKikimrSchemeOp::EIndexTypeGlobalAsync}}));
-+        WaitTxNotification(server, edgeActor, AsyncAlterAddStream(server, "/Root", "Table",
-+            Updates(NKikimrSchemeOp::ECdcStreamFormatJson)));
-+        RunInternalAlterTable(server, [](NKikimrSchemeOp::TTableDescription& desc) {
-+            auto& config = *desc.MutableReplicationConfig();
-+            config.SetMode(NKikimrSchemeOp::TTableReplicationConfig::REPLICATION_MODE_READ_ONLY);
-+            config.SetConsistencyLevel(NKikimrSchemeOp::TTableReplicationConfig::CONSISTENCY_LEVEL_ROW);
-+        });
-+        const auto shard = GetTableShards(server, edgeActor, "/Root/Table").at(0);
-+        TBlockEvents<NChangeExchange::TEvChangeExchange::TEvEnqueueRecords> enqueues(runtime);
-+
-+        // when
-+        ApplyChanges(server, shard, ResolveTableId(server, edgeActor, "/Root/Table"), "source", {
-+            TChange{.Offset = 0, .WriteTxId = 0, .Key = 1, .Value = 10},
-+        });
-+
-+        // then
-+        UNIT_ASSERT_VALUES_EQUAL(enqueues.size(), 1u);
-+        UNIT_ASSERT_VALUES_EQUAL(enqueues.front()->Get()->Records.size(), 1u);
-+    }
-+
-     template <typename TPrepareFunc, typename TTestFunc>
-     void ShouldBreakLocksOnConcurrentSchemeTx(TPrepareFunc prepare, TTestFunc test, Ydb::StatusIds::StatusCode finalCode = Ydb::StatusIds::ABORTED) {
-         TPortManager portManager;
+-    TString error;
+-    if (!params.CheckAccess(error)) {
+-        State = EState::Rejected;
+-        return TUploadStatus(Ydb::StatusIds::UNAUTHORIZED, error);
+-    }
+-
+     SessionId = NWorkloadManager::CreateSessionId("bulk-upsert");
+     params.Span && params.Span.Event("WorkloadManagerAdmission", { { "pool_id", Context.PoolId } });
+     ctx.Send(NWorkloadManager::MakeServiceId(ctx.SelfID.NodeId()),
+```
+
+**File**: `ydb/core/tx/tx_proxy/upload_workload_manager.h` (modified, +0/-1)
+```diff
+@@ -35,7 +35,6 @@ class TUploadWorkloadManager {
+         const TString& Database;
+         const NSchemeCache::TDomainInfo* Domain;
+         TFunctionRef<std::optional<NWorkloadManager::TBulkUpsertContext>()> GetBulkUpsertContext;
+-        TFunctionRef<bool(TString&)> CheckAccess;
+         NWilson::TSpan& Span;
+     };
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #63970** (2026-12-19): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #63969** (2026-12-19): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #63968** (2026-12-19): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #63967** (2026-12-19): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #63966** (2026-12-19): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #63957** (2026-12-18): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #64023** (2026-12-20): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #64021** (2026-12-20): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #64020** (2026-12-20): Sync branches 261220-0044: rightlib to main (@ydbot)
+- **PR #64019** (2026-12-20): Sync branches 261220-0044: main to prestable-27-1-1 (@ydbot)
+- **PR #64018** (2026-12-20): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #64017** (2026-12-20): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
 
 ---
 
@@ -3433,35 +2899,55 @@ KIKIMR-27718
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. local timeouts after wall-clock steps
+## X. Backport CVE-2026-124851 fix to zstd 1.5.7
 
 **RULE**:
-When implementing operations in `ydb/core/blob_depot/agent.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `contrib/libs/zstd/lib/decompress/zstd_decompress_block.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa79863d`: local timeouts after wall-clock steps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9de876ce`: Backport CVE-2026-124851 fix to zstd 1.5.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/blob_depot/agent.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/libs/zstd/lib/decompress/zstd_decompress_block.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-                agentIt->second.ExpirationDeadline = TActivationContext::Monotonic() + ExpirationTimeout;
-        agent.ExpirationDeadline = TMonotonic::Max();
-        const TMonotonic now = TActivationContext::Monotonic();
-            if (agent.ExpirationDeadline <= now) {
+/**
+ * Zeros the bytes directly after the decompressed literals so that over-reads
+ * only read zeros, rather than potentially uninitialized memory, or bytes from
+ * prior decompressions.
+ */
+static void ZSTD_zeroLiteralsBufferPadding(ZSTD_DCtx* dctx, size_t litSize)
+{
+    if (dctx->litBufferLocation == ZSTD_split) {
+        BYTE* const litBufferEnd = dctx->litBuffer + litSize - ZSTD_LITBUFFEREXTRASIZE;
+        assert(litBufferEnd == dctx->litBufferEnd);
+        ZSTD_memset(litBufferEnd, 0, WILDCOPY_OVERLENGTH);
+        ZSTD_memset(dctx->litExtraBuffer + ZSTD_LITBUFFEREXTRASIZE, 0, WILDCOPY_OVERLENGTH);
+    } else {
+        BYTE* const litBufferEnd = dctx->litBuffer + litSize;
+        assert(litBufferEnd == dctx->litBufferEnd);
+        ZSTD_memset(litBufferEnd, 0, WILDCOPY_OVERLENGTH);
+    }
+}
+
+                ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
+                    ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
+                ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
+    /* The external dictionary and current prefix share the frame window.
+     * As the prefix grows after a wrap, retaining a full external window
+     * could let corrupt offsets alias the destinatio
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        const TInstant now = TActivationContext::Now();
-            if (agent.ExpirationTimestamp <= now) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa79863d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9de876ce` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

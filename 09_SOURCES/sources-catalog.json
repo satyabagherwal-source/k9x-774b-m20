@@ -4403,10 +4403,10 @@
     "repository": "keybase/client",
     "platform": "github",
     "sourceUrl": "https://github.com/keybase/client",
-    "sourceVersion": "c0489b55",
+    "sourceVersion": "1b25959b",
     "license": "BSD-3-Clause",
-    "contentHash": "5ba36fe904542e09f597182cf0cdd20e9764d7ea32582ed81d2960740fc2bb46",
-    "lastHarvestedAt": "2026-12-16T23:18:22.455Z",
+    "contentHash": "c18da3df1565cd91af596a458185e750b4ec3aa00c5a2414a438e01137efb9eb",
+    "lastHarvestedAt": "2026-12-20T08:30:33.826Z",
     "learningId": "learn-github-keybase-client"
   },
   "sealerio-sealer": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "d3355ddf",
+    "sourceVersion": "329d19f2",
     "license": "Apache-2.0",
-    "contentHash": "8de3a95959d164258b9080e98b3f60876f8647397240711e97e967bb3b0dc286",
-    "lastHarvestedAt": "2026-12-19T02:18:09.595Z",
+    "contentHash": "c6421a334760d950ef33d73f8b90b35437dd106674cdb508ece92ad4709894e3",
+    "lastHarvestedAt": "2026-12-20T08:28:21.887Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -5483,10 +5483,10 @@
     "repository": "salvo-rs/salvo",
     "platform": "github",
     "sourceUrl": "https://github.com/salvo-rs/salvo",
-    "sourceVersion": "def6498c",
+    "sourceVersion": "e40971dd",
     "license": "Apache-2.0",
-    "contentHash": "d4c43e29bd5d64393983419328857a0ca00b58f610efd85e8d3dbc8818fbcb14",
-    "lastHarvestedAt": "2026-12-18T17:04:32.906Z",
+    "contentHash": "72effd36593f99875d85657d910b59c0d95f4e5190734047966cc5fb84b2e129",
+    "lastHarvestedAt": "2026-12-20T08:29:31.448Z",
     "learningId": "learn-github-salvo-rs-salvo"
   },
   "react-metro": {

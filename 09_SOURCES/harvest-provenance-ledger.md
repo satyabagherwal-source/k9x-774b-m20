@@ -20593,3 +20593,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-20T08:07:03.729Z |
 | `learn-github-berty-berty` | `https://github.com/berty/berty` | `86cccc9d` | Multi-dimensional audit evidence | 2026-12-20T08:07:14.007Z |
 | `learn-dom-i-d5c26812` | `project://greptimeteam-greptimedb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md` | 2026-12-20T08:08:05.686Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `329d19f2` | Multi-dimensional audit evidence | 2026-12-20T08:28:21.887Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `e40971dd` | Multi-dimensional audit evidence | 2026-12-20T08:29:31.448Z |
+| `learn-github-keybase-client` | `https://github.com/keybase/client` | `1b25959b` | Multi-dimensional audit evidence | 2026-12-20T08:30:33.826Z |
+| `learn-dom-h-b83bb22a` | `project://salvo-rs-salvo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md` | 2026-12-20T08:31:12.245Z |

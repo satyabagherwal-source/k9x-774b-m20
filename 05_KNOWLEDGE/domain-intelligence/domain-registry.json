@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T08:08:09.492Z",
-  "total_records": 4510,
+  "last_updated": "2026-12-20T08:31:27.488Z",
+  "total_records": 4513,
   "domains": {
     "A": {
       "total": 53,
@@ -1824,7 +1824,7 @@
       ]
     },
     "G": {
-      "total": 685,
+      "total": 687,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2510,11 +2510,13 @@
         "domain_intelligence-architecture-intelligence-uzairansaruzi-hermex-core-invariants",
         "domain_intelligence-architecture-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-react-native-elements-react-native-elements-core-invar",
-        "domain_intelligence-architecture-intelligence-react-native-elements-react-native-elements-learnings-"
+        "domain_intelligence-architecture-intelligence-react-native-elements-react-native-elements-learnings-",
+        "domain_intelligence-architecture-intelligence-salvo-rs-salvo-core-invariants",
+        "domain_intelligence-architecture-intelligence-salvo-rs-salvo-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1220,
+      "total": 1221,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3735,7 +3737,8 @@
         "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-core-invariants",
         "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-berty-berty-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-berty-berty-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-berty-berty-learnings-core-invariants",
+        "DOM-H-B83BB22A"
       ]
     },
     "I": {
@@ -15881,8 +15884,8 @@
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "repository": "keybase/client",
-      "content_hash": "04d36051301da7c3a2fc69b6b3bcfe87538720bbe6a0a91b60fe587cc0bbc8a0",
-      "created_at": "2026-12-16T23:18:23.083Z"
+      "content_hash": "19bd01d1ad1ed1f9cd61781d44bffae0cd4be304d9878cf6136d561a25c2c152",
+      "created_at": "2026-12-20T08:30:34.718Z"
     },
     "DOM-D-C791DEC9": {
       "record_id": "DOM-D-C791DEC9",
@@ -15941,8 +15944,8 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-learnings-architecture-intelligence-keybase-client-learnings-core.md",
       "repository": "keybase-client-learnings",
-      "content_hash": "a914ac9649af779ed1e4b0dbf88ab1064cbea517cd2e76aafceb32eea23aed32",
-      "created_at": "2026-12-16T23:18:35.191Z"
+      "content_hash": "f9be70fb5bd051fccae6f46fccb5866a0254707a615d73fe5a1b5ef9fe0347f1",
+      "created_at": "2026-12-20T08:31:22.924Z"
     },
     "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
@@ -19602,8 +19605,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "30a2d3952a5698a90d949af516ecb3e594875bf85199690487ed3ac531065d80",
-      "created_at": "2026-12-19T02:18:10.573Z"
+      "content_hash": "94dfd9a6a323bbc12a288350bf5ed46685bc042dad899c020a43e44b3984baad",
+      "created_at": "2026-12-20T08:28:22.803Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -25663,8 +25666,8 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-learnings-technical-construction-intelligence-ydb-platform-ydb-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "8467a5484e1caa82012b93fa2e17fc3b2a9b2d3a53be3baf8dcc0022831507f5",
-      "created_at": "2026-12-15T06:24:38.937Z"
+      "content_hash": "e25e9db75e7da1dbb105d66e83b65ae5b2857659f2f061d289b73dc7dd793910",
+      "created_at": "2026-12-20T08:31:27.488Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -81049,6 +81052,58 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-20T08:08:05.606Z"
+    },
+    "domain_intelligence-architecture-intelligence-salvo-rs-salvo-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-salvo-rs-salvo-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: salvo-rs/salvo Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-salvo-rs-salvo-architecture-intelligence-salvo-rs-salvo-core-invariants.md",
+      "repository": "salvo-rs/salvo",
+      "content_hash": "ef0f48e448e192f1dc757c2c3408ca51862dfc8ce6f098c092a660957f468568",
+      "created_at": "2026-12-20T08:29:33.297Z"
+    },
+    "DOM-H-B83BB22A": {
+      "record_id": "DOM-H-B83BB22A",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Unnecessary Direct Hashing Dependency & Memory Inefficiency in ETag Middleware (BUG-SALVO-01)",
+      "content": "Upstream library evolution must be monitored continuously to eliminate hand-rolled middleware logic. Upgrading to idiomatic iterator-based constructors reduces workspace dependency fanout and binary footprint.",
+      "content_hash": "7d6ad9910f2b6e82e0e7aae47e89bac0d972d22039184b1607afb4f17cf0c216",
+      "summary": "The upstream `etag` crate had released version 4.1 introducing `EntityTag::from_data_chunks()`. Salvo remained on `etag 4.0` with manual chu -> Upstream library evolution must be monitored continuously to eliminate hand-rolled middleware logic. Upgrading to idiomatic iterator-based c",
+      "provenance": {
+        "source_uri": "project://salvo-rs-salvo/salvo-rs-salvo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T08:30:38.311Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (salvo-rs-salvo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `1773ae05` (\"Use from data chuncks method for etag ctor (#2104)\") and Commit `e40971dd` (\"Remove the unused direct xxhash-rust dependency after the ETag refactor (#2105)\")."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T08:31:12.156Z"
+    },
+    "domain_intelligence-architecture-intelligence-salvo-rs-salvo-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-salvo-rs-salvo-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: salvo-rs-salvo-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-salvo-rs-salvo-learnings-architecture-intelligence-salvo-rs-salvo-learnings-core.md",
+      "repository": "salvo-rs-salvo-learnings",
+      "content_hash": "eda31637cbed0d5fde3323a63e108c35ea4e284666a3b79df8199e7f56a98dfa",
+      "created_at": "2026-12-20T08:31:14.629Z"
     }
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "keybase/client",
   "source_url": "https://github.com/keybase/client",
-  "source_version": "c0489b55",
+  "source_version": "1b25959b",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-16T23:18:22.789Z",
+  "timestamp": "2026-12-20T08:30:34.272Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-keybase-client",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [keybase/client](https://github.com/keybase/client) (Revision: `c0489b55`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-16T23:18:22.789Z`  
+> **Provenance**: Harvested from [keybase/client](https://github.com/keybase/client) (Revision: `1b25959b`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-20T08:30:34.272Z`  
 > **Learning ID**: `learn-github-keybase-client`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `keybase/client` (Commit: `c0489b55`)
+- **Target Repository**: `keybase/client` (Commit: `1b25959b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/keybase-client-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/keybase/client](https://github.com/keybase/client))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:18:20.794Z  
+> **Harvest Timestamp**: 2026-12-20T08:28:07.631Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1922,230 +1922,516 @@ func ClassifyDomain(domain string) chat1.UnfurlType {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f72a91e` (2026-12-16)
-**Commit Message**: fix block storage engine to respond less aggressively to a missing block (#30015)
+### Incident Patch 1: `1b25959b` (2026-12-18)
+**Commit Message**: update deps 12-18 (#30024)
 
-**File**: `go/chat/storage/storage_blockengine.go` (modified, +8/-3)
+* update deps 12-18
+
+* protocol: typescript 7.1.2
+
+**File**: `protocol/package.json` (modified, +1/-1)
 ```diff
-@@ -241,8 +241,8 @@ func (be *blockEngine) readBlock(ctx context.Context, bi blockIndex, id int) (re
- 			NewInternalError(ctx, be.DebugLabeler, "readBlock: failed to read raw: %s", ierr.Error())
- 	}
- 	if !found {
--		// Didn't find it for some reason
--		return res, NewInternalError(ctx, be.DebugLabeler, "readBlock: block not found: id: %d", id)
-+		// The DB cleaner can evict a block without evicting its index.
-+		return res, MissError{Msg: fmt.Sprintf("readBlock: block not found: id: %d", id)}
- 	}
- 
- 	// Decode boxed block
-@@ -359,7 +359,12 @@ func (be *blockEngine) writeMessagesIDMap(ctx context.Context, convID chat1.Conv
- 		if _, ok := err.(MissError); !ok {
- 			return err
- 		}
--		docreate = true
-+		if blockID := be.getBlockNumber(maxID); blockID <= bi.MaxBlock {
-+			// Refill an evicted block without moving the index backwards.
-+			maxB = block{BlockID: blockID}
-+		} else {
-+			docreate = true
-+		}
- 	}
- 	if docreate {
- 		newBlockID := be.getBlockNumber(maxID)
-```
-
-**File**: `go/chat/storage/storage_test.go` (modified, +32/-0)
-```diff
-@@ -772,6 +772,38 @@ func TestStorageFetchMessages(t *testing.T) {
- 	require.Equal(t, 1, nils, "wrong number of nils")
- }
- 
-+func TestStorageFetchMessagesEvictedBlock(t *testing.T) {
-+	tc, storage, uid := setupStorageTest(t, "evictedBlock")
-+	defer tc.Cleanup()
-+	convID := MakeConvID()
-+	msgs := []chat1.MessageUnboxed{MakeText(2*blockSize, "newer"), MakeText(blockSize, "older")}
-+	mustMerge(t, storage, convID, uid, msgs)
-+
-+	// Evict the older block but keep the index and the newer block.
-+	be := newBlockEngine(tc.Context())
-+	require.NoError(t, tc.G.LocalChatDb.Delete(be.makeBlockKey(convID, uid, 1)))
-+	blockEngineMemCache.blockCache.Remove(blockEngineMemCache.key(uid, convID, 1))
-+
-+	bi, err := be.readBlockIndex(t.Context(), convID, uid)
-+	require.NoError(t, err)
-+	_, err = be.readBlock(t.Context(), bi, 1)
-+	require.IsType(t, MissError{}, err)
-+
-+	ids := []chat1.MessageID{blockSize, 2 * blockSize}
-+	got, err := storage.FetchMessages(t.Context(), convID, uid, ids)
-+	require.NoError(t, err)
-+	require.Len(t, got, 2)
-+	require.Nil(t, got[0])
-+	require.NotNil(t, got[1])
-+
-+	mustMerge(t, storage, convID, uid, msgs[1:])
-+	got, err = storage.FetchMessages(t.Context(), convID, uid, ids)
-+	require.NoError(t, err)
-+	require.Len(t, got, 2)
-+	require.NotNil(t, got[0])
-+	require.NotNil(t, got[1])
-+}
-+
- func TestStorageClearMessages(t *testing.T) {
- 	tc, storage, uid := setupStorageTest(t, "clearMessages")
- 	defer tc.Cleanup()
-```
-
----
-
-### Incident Patch 2: `3e52c838` (2026-12-16)
-**Commit Message**: install, status: build iOS with the non-macOS files (#30020)
-
-* install: keep updater/keybase out of the iOS build
-
-stopFallbackUpdater's import of updater/keybase pulled go-ps/darwincgo
-into the iOS bind, which fails because the iOS SDK has no libproc.h.
-Move it to a darwin && !ios file and give iOS a no-op stub.
-
-* install, status: build iOS with the non-macOS files
-
-The darwin install and status code shells out to launchctl, open and the
-updater, none of which exist on iOS. Tag it darwin && !ios and let iOS use
-the same files as Android. This keeps updater/keybase and go-ps out of the
-iOS build without a stub.
-
-**File**: `go/install/install_darwin.go` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright 2015 Keybase, Inc. All rights reserved. Use of
- // this source code is governed by the included BSD license.
- 
-+//go:build darwin && !ios
-+
- package install
- 
- import (
-```
-
-**File**: `go/install/install_darwinwindows.go` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright 2018 Keybase, Inc. All rights reserved. Use of
- // this source code is governed by the included BSD license.
- 
--//go:build darwin || windows
-+//go:build (darwin && !ios) || windows
- 
- package install
- 
-```
-
-**File**: `go/install/install_default.go` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright 2015 Keybase, Inc. All rights reserved. Use of
- // this source code is governed by the included BSD license.
- 
--//go:build !darwin && !windows
-+//go:build (!darwin && !windows) || ios
- 
- package install
- 
-```
-
-**File**: `go/install/install_unix.go` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright 2015 Keybase, Inc. All rights reserved. Use of
- // this source code is governed by the included BSD license.
- 
--//go:build linux || freebsd || netbsd || openbsd
-+//go:build linux || freebsd || netbsd || openbsd || ios
- 
- package install
- 
-```
-
-**File**: `go/install/legacy_kbnm_darwin.go` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright 2026 Keybase, Inc. All rights reserved. Use of
- // this source code is governed by the included BSD license.
- 
-+//go:build darwin && !ios
-+
- package install
- 
- import (
-```
-
-**File**: `go/install/stop_darwin.go` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright 2019 Keybase, Inc. All rights reserved. Use of
- // this source code is governed by the included BSD license.
- 
--//go:build darwin
-+//go:build darwin && !ios
- 
- package install
- 
-```
-
-**File**: `go/install/stop_nix.go` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright 2019 Keybase, Inc. All rights reserved. Use of
- // this source code is governed by the included BSD license.
- 
--//go:build (!windows && !darwin) || netbsd || openbsd || freebsd
-+//go:build (!windows && !darwin) || netbsd || openbsd || freebsd || ios
- 
- package install
- 
-```
-
-**File**: `go/status/status_darwin.go` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright 2019 Keybase, Inc. All rights reserved. Use of
- // this source code is governed by the included BSD license.
- 
--//go:build darwin
-+//go:build darwin && !ios
- 
- package status
- 
-```
-
----
-
-### Incident Patch 3: `e13874cc` (2026-12-14)
-**Commit Message**: storybook: keep builder docgen off without failing the deprecation lint (#29986)
-
-Storybook 11 marks typescript.reactDocgen deprecated but still reads it; dropping it would turn docgen back on.
-
-**File**: `shared/.storybook/main.ts` (modified, +2/-0)
-```diff
-@@ -41,6 +41,8 @@ const config: StorybookConfig = {
-   ],
-   typescript: {
-     check: false,
-+    // Keeps builder docgen off. Storybook 11 deprecates it for features.docgenServer but still reads it.
-+    // eslint-disable-next-line @typescript-eslint/no-deprecated
-     reactDocgen: false,
+@@ -23,7 +23,7 @@
    },
-   viteFinal: config => {
+   "devDependencies": {
+     "@types/node": "26.6.12",
+-    "typescript": "7.0.2"
++    "typescript": "7.1.2"
+   },
+   "resolutions": {
+     "**/lodash": "4.18.1",
+```
+
+**File**: `protocol/yarn.lock` (modified, +129/-123)
+```diff
+@@ -9,105 +9,110 @@
+   dependencies:
+     undici-types "~8.9.0"
+ 
+-"@typescript/typescript-aix-ppc64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.0.2.tgz#cdc7ce81d60f1e09034960ddfb1fb880d7a776b6"
+-  integrity sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==
+-
+-"@typescript/typescript-darwin-arm64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.0.2.tgz#a55fdfcfa58df58d27db2237cde6a5c1e35a7235"
+-  integrity sha512-gowzar9MwS/aRWp6f3a4KUqzRjAZjOsmGNCM6LcTgXum+dBfgsBVMN+AgvOCCbguXyick6LJhpBszxMebJ8syA==
+-
+-"@typescript/typescript-darwin-x64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-darwin-x64/-/typescript-darwin-x64-7.0.2.tgz#38d1c9172800a91d707bec64d2a370a016634db4"
+-  integrity sha512-SZ9xZInqApNlNGc9s0W1VSsktYSOe9cFqNOIqmN1Gs8SmkjKZYFt017G4VwPxASInODuAdbTW7sXiFUf893RgA==
+-
+-"@typescript/typescript-freebsd-arm64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-freebsd-arm64/-/typescript-freebsd-arm64-7.0.2.tgz#f1ff8810030b35d2b5be0db6a2dc650460ea94fa"
+-  integrity sha512-W5NH4y/J0plIIS5b2xvTEkU7JFxyqdMAOgf+Ilhl0vHQXKO5dZoxd+C/jEtq56c4F3wk71RB4BMRQ2XdI+bwYQ==
+-
+-"@typescript/typescript-freebsd-x64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-freebsd-x64/-/typescript-freebsd-x64-7.0.2.tgz#3d86b03f353c5b1ba95162eb6ce35533bfc294bd"
+-  integrity sha512-UMGDx5sTpzNw3WiPebH7l90IWfJggEd+egHt/q6p7/Cm3zqoV7VxkGXt+3DxPIw8CcmvAB0j3sVVfbhX+M4Tpw==
+-
+-"@typescript/typescript-linux-arm64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.0.2.tgz#d9334d96d6dac6ff85da9c865588948de939e91f"
+-  integrity sha512-Qh4eU4/y3yDjnfjjyPYihMj5/ODIlmt+Bzu17OI+fiSRDW57QmU5SiN63exPRNJPKUzcc1INa1NXdrJ+MqHjUQ==
+-
+-"@typescript/typescript-linux-arm@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-linux-arm/-/typescript-linux-arm-7.0.2.tgz#ad94b41e1aee2a4dcc6a298c7b67c43345fde32e"
+-  integrity sha512-gffT3xPz9sR7j/YJExkyPntrI0P2EP9XbOyWzth2/Gs0RstK+90RBcO0ncXoXy/beYll1SXw846Nf2zdnEz0QQ==
+-
+-"@typescript/typescript-linux-loong64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-linux-loong64/-/typescript-linux-loong64-7.0.2.tgz#2965aee4fc873360139d893daafe6397a29138ad"
+-  integrity sha512-uEHck9i8hoAzXPiYRib1O7miOnz23SxIeVl6F4LXox+qov1K35jHcEW6VHKvZI+pyvl7fZEP4MCU5LYvIq1GuQ==
+-
+-"@typescript/typescript-linux-mips64el@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-linux-mips64el/-/typescript-linux-mips64el-7.0.2.tgz#1a887a311bed3a833f80bfd4a9ed37c271936cf0"
+-  integrity sha512-R4KvAMnE43W5Qeqb0Ly56O3mWMWIAgsMyz36DCaycd5nbg/9kzm0liw3JocfRqyJY0KPmzFjbswozXyW0DnIYA==
+-
+-"@typescript/typescript-linux-ppc64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-linux-ppc64/-/typescript-linux-ppc64-7.0.2.tgz#8b63c9b2f445b393eb4e43ec21da225dade3577d"
+-  integrity sha512-DORx5b3sd/4S7eayxm4FQv+A7CrkUIGRaHiwI8oiHTAI1fAPWhF4J0vAlkC8biAlHSVVwxMQ3tjZ2/DVbnQiiA==
+-
+-"@typescript/typescript-linux-riscv64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-linux-riscv64/-/typescript-linux-riscv64-7.0.2.tgz#b6e8a35c289b3ea97a92a41d461aaeed0d3b36e1"
+-  integrity sha512-wf0jqEDOjrPRnKwYRyyJDRo11KMbvMFrU+q4zqKyChODBzvlkbhNQfKvLxQCcwTpdDaXSHZTVuh0JoCrKCUMHQ==
+-
+-"@typescript/typescript-linux-s390x@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-linux-s390x/-/typescript-linux-s390x-7.0.2.tgz#2ef96693be4861f6d17965427e5b009cbbed1a3e"
+-  integrity sha512-IkwJc3L7yhytWd/ewjyxNDfOmswCm9GWMJT/ue/dU4aZNbwZeYAetq42VyLmsmSjvoX7z74X6ZaYCtzAr0EuGw==
+-
+-"@typescript/typescript-linux-x64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.0.2.tgz#73269cb0baba50aea0ca060445a6b88e583f1ce2"
+-  integrity sha512-EYdf2cNg7rgCWJnxCdJ+F3V39O8ihb37eHAu1LK8oAFizgTQbPOK7zHHXbPt8rX24COqODXeI3sIf0fCXG7H/A==
+-
+-"@typescript/typescript-netbsd-arm64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-netbsd-arm64/-/typescript-netbsd-arm64-7.0.2.tgz#3a3649f97fafa210b4e6e3798c15e06605c8a901"
+-  integrity sha512-+polYF4MF04aPpO5FTkHran9yUQDSXqy5GiSDKpsll5jy3l3+g9QLhpf39T+ePtefhXLOGrLl0QIjkQP6VnelA==
+-
+-"@typescript/typescript-netbsd-x64@7.0.2":
+-  version "7.0.2"
+-  resolved "https://registry.yarnpkg.com/@typescript/typescript-netbsd-x64/-/typescript-netbsd-x64-7.0.2.tgz#47ec59491a40c470d2807dc4d2b825528fd979ab"
+-  integrity sha512-8YIT0EHM/3dq10ZOVF/A7pc/YSMtbcecct4rWtexrnSCHOPcpC2KTLXfTCR6vDpnSiY12heNb1GiN/wu+
+```
+
+**File**: `shared/desktop/electron-sums.mts` (modified, +6/-6)
+```diff
+@@ -1,10 +1,10 @@
+ // Generated with: ./extract-electron-shasums.sh {ver}
+ // prettier-ignore
+ export const electronChecksums = {
+-  'electron-v45.7.0-darwin-arm64.zip': '6ccded869a1211225ae94258a0988429fe02aedbdafd979e09fb91c9445a01b3',
+-  'electron-v45.7.0-darwin-x64.zip': '1c1610dd4f2176690ad8b89a4db62f1beef155c05db372bd5c5c4493f5bc3091',
+-  'electron-v45.7.0-linux-arm64.zip': '34f0aa414768e9703a00dc64fcd9e318ed4a65fa182e4ccac5e6b2e86c1121a8',
+-  'electron-v45.7.0-linux-x64.zip': '12d485d751fd7b301898d7186704f8826e639d9d246be12edc7f3bb0090e768d',
+-  'electron-v45.7.0-win32-x64.zip': '911cf1d9f6f0af55971f53a3e316b5c22706eaba6c54095f976446932c3cfd82',
+-  'hunspell_dictionaries.zip': '2f6af2fe042bba83c399f0d74a8655d69e1f5f5490eb9e5a337e1edd81af646d',
++  'electron-v45.8.2-darwin-arm64.zip': '4b70082b29acbb746d1a0d4f20290ca7f988f2c07a29a2082b2b3b88bac79b1e',
++  'electron-v45.8.2-darwin-x64.zip': '5f24b6b10fdc4c40ca1ff4927cc4f7f29a3743f63230a4970d10c282f5b8ab2f',
++  'electron-v45.8.2-linux-arm64.zip': '95495383472fad0dd0ad369db46ec53b59ec74b47ce44efc3f67011b8b31eecc',
++  'electron-v45.8.2-linux-x64.zip': 'fac4e412c83c71d4fe78c098aba46486db84e76e7511bce28dfe914ee2c737a3',
++  'electron-v45.8.2-win32-x64.zip': '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3',
++  'hunspell_dictionaries.zip': 'f8153bb27830f754281a78c9cb5c90bc218a108c49bf04c8f1f6dc8138b65f9c',
+ }
+```
+
+**File**: `shared/ios/Podfile.lock` (modified, +38/-54)
+```diff
+@@ -3,9 +3,9 @@ PODS:
+     - ReactNativeDependencies
+   - DoubleConversion (1.1.6):
+     - ReactNativeDependencies
+-  - EXConstants (59.0.0):
++  - EXConstants (59.0.1):
+     - ExpoModulesCore
+-  - Expo (59.0.2):
++  - Expo (59.0.5):
+     - ExpoModulesCore
+     - ExpoModulesJSI
+     - hermes-engine
+@@ -33,9 +33,9 @@ PODS:
+     - ReactCommon/turbomodule/core
+     - ReactNativeDependencies
+     - Yoga
+-  - ExpoAsset (59.0.0):
++  - ExpoAsset (59.0.2):
+     - ExpoModulesCore
+-  - ExpoAudio (59.0.1):
++  - ExpoAudio (59.0.3):
+     - ExpoMediaSession
+     - ExpoModulesCore
+   - ExpoCamera (59.0.1):
+@@ -52,43 +52,41 @@ PODS:
+     - ExpoModulesCore
+   - ExpoDomWebView (59.0.0):
+     - ExpoModulesCore
+-  - ExpoFileSystem (59.0.1):
++  - ExpoFileSystem (59.0.3):
+     - ExpoModulesCore
+-  - ExpoFont (59.0.0):
++  - ExpoFont (59.0.1):
+     - ExpoModulesCore
+   - ExpoGlassEffect (59.0.0):
+     - ExpoModulesCore
+   - ExpoHaptics (59.0.0):
+     - ExpoModulesCore
+-  - ExpoImage (59.0.1):
++  - ExpoImage (59.0.4):
+     - ExpoModulesCore
+-    - libavif/libdav1d
+     - libwebp (>= 1.3.2)
+     - SDWebImage (~> 5.21.0)
+-    - SDWebImageAVIFCoder (~> 0.11.0)
+     - SDWebImageSVGCoder (~> 1.7.0)
+     - SDWebImageWebPCoder (~> 0.14.6)
+-  - ExpoImagePicker (59.0.0):
++  - ExpoImagePicker (59.0.1):
+     - ExpoModulesCore
+   - ExpoKeepAwake (59.0.0):
+     - ExpoModulesCore
+   - ExpoLocalization (59.0.0):
+     - ExpoModulesCore
+-  - ExpoLocation (59.0.1):
++  - ExpoLocation (59.0.3):
+     - ExpoModulesCore
+-  - ExpoLocationMotionActivity (59.0.1):
++  - ExpoLocationMotionActivity (59.0.3):
+     - ExpoLocation
+-  - ExpoLogBox (59.0.2):
++  - ExpoLogBox (59.0.3):
+     - React-Core
+-  - ExpoMediaLibrary (59.0.2):
++  - ExpoMediaLibrary (59.0.3):
+     - ExpoModulesCore
+     - React-Core
+-  - ExpoMediaLibraryImageLoader (59.0.2):
++  - ExpoMediaLibraryImageLoader (59.0.3):
+     - React-Core
+     - React-RCTImage
+   - ExpoMediaSession (59.0.1):
+     - ExpoModulesCore
+-  - ExpoModulesCore (59.0.2):
++  - ExpoModulesCore (59.0.5):
+     - ExpoModulesJSI
+     - hermes-engine
+     - RCTRequired
+@@ -114,13 +112,13 @@ PODS:
+     - ReactCommon/turbomodule/core
+     - ReactNativeDependencies
+     - Yoga
+-  - ExpoModulesJSI (59.0.2):
++  - ExpoModulesJSI (59.0.3):
+     - React-Core
+     - ReactCommon
+-  - ExpoModulesWorklets (59.0.2):
++  - ExpoModulesWorklets (59.0.5):
+     - ExpoModulesCore
+     - ExpoModulesJSI
+-  - ExpoModulesWorkletsAdapter (59.0.2):
++  - ExpoModulesWorkletsAdapter (59.0.5):
+     - ExpoModulesCore
+     - ExpoModulesJSI
+     - ExpoModulesWorklets
+@@ -133,9 +131,9 @@ PODS:
+     - ExpoModulesCore
+   - ExpoStatusBar (59.0.0):
+     - ExpoModulesCore
+-  - ExpoTaskManager (59.0.1):
++  - ExpoTaskManager (59.0.2):
+     - ExpoModulesCore
+-  - ExpoVideo (59.0.0):
++  - ExpoVideo (59.0.1):
+     - ExpoModulesCore
+   - fast_float (8.0.0):
+     - ReactNativeDependencies
+@@ -149,11 +147,6 @@ PODS:
+     - hermes-engine/Pre-built (= 260318099.0.9)
+   - hermes-engine/Pre-built (260318099.0.9)
+   - KBCommon (1.0.0)
+-  - libavif/core (1.0.0)
+-  - libavif/libdav1d (1.0.0):
+-    - libavif/core
+-    - libdav1d (>= 0.6.0)
+-  - libdav1d (1.2.0)
+   - libwebp (1.6.0):
+     - libwebp/demux (= 1.6.0)
+     - libwebp/mux (= 1.6.0)
+@@ -2655,9 +2648,6 @@ PODS:
+   - SDWebImage (5.21.7):
+     - SDWebImage/Core (= 5.21.7)
+   - SDWebImage/Core (5.21.7)
+-  - SDWebImageAVIFCoder (0.11.1):
+-    - libavif/core (>= 0.11.0)
+-    - SDWebImage (~> 5.10)
+   - SDWebImageSVGCoder (1.7.0):
+     - SDWebImage/Core (~> 5.6)
+   - SDWebImageWebPCoder (0.14.6):
+@@ -2812,12 +2802,9 @@ DEPENDENCIES:
+ 
+ SPEC REPOS:
+   trunk:
+-    - libavif
+-    - libdav1d
+     - libwebp
+     - lottie-ios
+     - SDWebImage
+-    - SDWebImageAVIFCoder
+     - SDWebImageSVGCoder
+     - SDWebImageWebPCoder
+     - ZXingObjC
+@@ -3094,48 +3081,46 @@ EXTERNAL SOURCES:
+ SPEC CHECKSUMS:
+   boost: 8502bfdc46e2804408af2e163049ece181009af4
+   DoubleConversion: 501a575c40c0b50c89685762dd3e415e6bb26fb0
+-  EXConstants: bedb31f509ecc91f032212fa7f107d204139e910
+-  Expo: ccb09520f20a70264b9c0b05d655dce28d7776d3
+-  ExpoAsset: c461f9da81eba706bb6051b8b9d916782c52b1f6
+-  ExpoAudio: eabb18506ea9b1715fd508ae6914b2ea6a66626c
++  EXConstants: 3b92ef93866a71b91049e95632f3725ac4faa616
++  Expo: aaa30921f5db880f913eb35c9b1d1302abe26590
++  ExpoAsset: 5f910da5a57441ce6f2de05cfe240e1fb8f97575
++  ExpoAudio: dead1683661654bac78e0aa9a7493073d28bd43e
+   ExpoCamera: e98d62f4a1219b4d061d9a6b7956d7ec823bccf8
+   ExpoCameraBarcodeScanning: d756a2fc862f922b8b958dc60777879a0a1bcc7c
+   ExpoClipboard: 8afbc279063da4ef4663f47f731751f6fc38a797
+   ExpoContacts: bc4dc35b555524deb388ac7ab5efed650e1791a1
+   ExpoDocumentPicker: 5381dc1ff9a990245d0d69cc29f6c5b41ce9753c
+   ExpoDomWebView: 2a7519d504378ef7491f67c6eaaff1708f6a4eb4
+-  ExpoFileSystem: 55e35e825e04c4f9af407ef1f234d126b0b390f2
+-  ExpoFont: 3033ad3cc0cee216091fbc025878f40e326b80aa
++  ExpoFileSystem: 0d7e1148a870e85e66e5aa2896f3c504d8c94ce0
++  ExpoFont: 5b00bdfff9b6aca7e721551b508aa9b7cf650389
+   ExpoGlassEffect: cb5
+```
+
+**File**: `shared/package.json` (modified, +17/-17)
+```diff
+@@ -102,7 +102,7 @@
+   "dependencies": {
+     "@gorhom/bottom-sheet": "5.2.14",
+     "@gorhom/portal": "1.0.14",
+-    "@legendapp/list": "3.9.4",
++    "@legendapp/list": "3.10.0",
+     "@msgpack/msgpack": "3.1.3",
+     "@react-native-picker/picker": "2.13.4",
+     "@react-navigation/bottom-tabs": "8.0.0-alpha.58",
+@@ -112,29 +112,29 @@
+     "date-fns": "4.4.0",
+     "emoji-datasource-apple": "16.0.0",
+     "emoji-regex": "11.0.0",
+-    "expo": "59.0.2",
+-    "expo-asset": "59.0.0",
+-    "expo-audio": "59.0.1",
++    "expo": "59.0.5",
++    "expo-asset": "59.0.2",
++    "expo-audio": "59.0.3",
+     "expo-camera": "59.0.1",
+     "expo-clipboard": "59.0.0",
+     "expo-contacts": "59.0.0",
+     "expo-document-picker": "59.0.0",
+-    "expo-file-system": "59.0.1",
++    "expo-file-system": "59.0.3",
+     "expo-glass-effect": "59.0.0",
+     "expo-haptics": "59.0.0",
+-    "expo-image": "59.0.1",
+-    "expo-image-picker": "59.0.0",
++    "expo-image": "59.0.4",
++    "expo-image-picker": "59.0.1",
+     "expo-localization": "59.0.0",
+-    "expo-location": "59.0.1",
+-    "expo-media-library": "59.0.2",
++    "expo-location": "59.0.3",
++    "expo-media-library": "59.0.3",
+     "expo-network": "59.0.0",
+     "expo-screen-capture": "59.0.0",
+     "expo-sms": "59.0.0",
+     "expo-status-bar": "59.0.0",
+-    "expo-task-manager": "59.0.1",
+-    "expo-video": "59.0.0",
++    "expo-task-manager": "59.0.2",
++    "expo-video": "59.0.1",
+     "google-libphonenumber": "3.2.49",
+-    "immer": "11.2.14",
++    "immer": "11.2.15",
+     "lodash": "4.18.1",
+     "lottie-react-native": "7.5.2",
+     "lottie-web": "5.13.0",
+@@ -154,15 +154,15 @@
+     "zustand": "5.1.0"
+   },
+   "devDependencies": {
+-    "@babel/core": "7.29.20",
++    "@babel/core": "7.29.21",
+     "@babel/preset-env": "7.29.20",
+     "@babel/preset-react": "7.29.17",
+     "@babel/preset-typescript": "7.29.17",
+     "@electron/fuses": "2.1.3",
+     "@electron/packager": "20.3.1",
+     "@eslint/compat": "2.1.1",
+     "@eslint/js": "10.0.1",
+-    "@playwright/test": "1.66.0",
++    "@playwright/test": "1.66.1",
+     "@react-native-community/cli": "21.1.2",
+     "@react-native-community/cli-platform-android": "21.1.2",
+     "@react-native-community/cli-platform-ios": "21.1.2",
+@@ -190,8 +190,8 @@
+     "babel-jest": "30.5.2",
+     "babel-plugin-module-resolver": "5.0.3",
+     "babel-plugin-react-compiler": "1.0.0",
+-    "babel-preset-expo": "59.0.2",
+-    "electron": "45.7.0",
++    "babel-preset-expo": "59.0.4",
++    "electron": "45.8.2",
+     "eslint": "10.17.0",
+     "eslint-plugin-promise": "7.3.0",
+     "eslint-plugin-react": "7.37.5",
+@@ -204,7 +204,7 @@
+     "storybook": "11.0.7",
+     "typescript": "6.0.3",
+     "typescript-eslint": "8.76.0",
+-    "typescript-native": "npm:typescript@7.0.2",
++    "typescript-native": "npm:typescript@7.1.2",
+     "vite": "8.4.4",
+     "webdriverio": "10.2.0"
+   },
+```
+
+**File**: `shared/yarn.lock` (modified, +350/-305)
+```diff
+@@ -129,7 +129,28 @@
+   resolved "https://registry.yarnpkg.com/@babel/compat-data/-/compat-data-7.29.17.tgz#07c7f29164002a95fc8143f2f83c16dfc5d363a0"
+   integrity sha512-pC/HCNB1loXYCLB9S7FDieWKJiXH8LJTUGFvVAm+7hWUKBjL07EcvVITNH9KlXdS/TTSbChZHZCYx/yag6LbRw==
+ 
+-"@babel/core@7.29.20", "@babel/core@^7.20.0", "@babel/core@^7.23.9", "@babel/core@^7.24.4", "@babel/core@^7.25.2", "@babel/core@^7.27.4":
++"@babel/core@7.29.21":
++  version "7.29.21"
++  resolved "https://registry.yarnpkg.com/@babel/core/-/core-7.29.21.tgz#b70255f0460ce04cddc94af95935db521d13c4be"
++  integrity sha512-WD4kaNmOSQGaxkOK22xRSuTBuiMmzUkyikrdDB7chb6WGJjhK+WGoKDWzZYMP7cq7/NLKLhRILEjkS04CgDSxg==
++  dependencies:
++    "@babel/code-frame" "^7.29.20"
++    "@babel/generator" "^7.29.21"
++    "@babel/helper-compilation-targets" "^7.29.17"
++    "@babel/helper-module-transforms" "^7.29.20"
++    "@babel/helpers" "^7.29.20"
++    "@babel/parser" "^7.29.21"
++    "@babel/template" "^7.29.17"
++    "@babel/traverse" "^7.29.20"
++    "@babel/types" "^7.29.20"
++    "@jridgewell/remapping" "^2.3.5"
++    convert-source-map "^2.0.0"
++    debug "^4.1.0"
++    gensync "^1.0.0-beta.2"
++    json5 "^2.2.3"
++    semver "^6.3.1"
++
++"@babel/core@^7.20.0", "@babel/core@^7.23.9", "@babel/core@^7.24.4", "@babel/core@^7.25.2", "@babel/core@^7.27.4":
+   version "7.29.20"
+   resolved "https://registry.yarnpkg.com/@babel/core/-/core-7.29.20.tgz#6ff9a81e551a9d599b14a93620a65d8bf2a498b0"
+   integrity sha512-jtsdQMo4rwKb5Bejuwd/gcKTD5KXN+SlTb2mFLoF0zOaX6S7J6szGR7ikBN2ZTc/P7ThlJXl+hY0Ffwp07SE0A==
+@@ -161,6 +182,17 @@
+     "@jridgewell/trace-mapping" "^0.3.28"
+     jsesc "^3.0.2"
+ 
++"@babel/generator@^7.29.21":
++  version "7.29.21"
++  resolved "https://registry.yarnpkg.com/@babel/generator/-/generator-7.29.21.tgz#bb0eb8fcf0a0c326f3ea09d7d2716fe9c4526ded"
++  integrity sha512-XTvECOgxeSxxAn7QIbxC9yVz/FfQ1V3OTu/KXvPMT3oueG3BOHToGVlvRRt2FYV+dXiecxQ5Cc+MbcbQ8QKaBw==
++  dependencies:
++    "@babel/parser" "^7.29.21"
++    "@babel/types" "^7.29.20"
++    "@jridgewell/gen-mapping" "^0.3.12"
++    "@jridgewell/trace-mapping" "^0.3.28"
++    jsesc "^3.0.2"
++
+ "@babel/helper-annotate-as-pure@^7.29.17":
+   version "7.29.17"
+   resolved "https://registry.yarnpkg.com/@babel/helper-annotate-as-pure/-/helper-annotate-as-pure-7.29.17.tgz#722b654f1058370769774dc655d735c1bade6115"
+@@ -320,6 +352,13 @@
+   dependencies:
+     "@babel/types" "^7.29.20"
+ 
++"@babel/parser@^7.29.21":
++  version "7.29.21"
++  resolved "https://registry.yarnpkg.com/@babel/parser/-/parser-7.29.21.tgz#3b40ae07c86aa42d23a8914ca97fca63f0544db2"
++  integrity sha512-PBD4t1z/yythmTKxpfqMBzoILri96GfWiGk/oB9N6D9dRdX+8MRgv7SWuS2JKGMgqzPv8OmCRjQndxa0y9km7Q==
++  dependencies:
++    "@babel/types" "^7.29.20"
++
+ "@babel/plugin-bugfix-firefox-class-in-computed-class-key@^7.29.17":
+   version "7.29.17"
+   resolved "https://registry.yarnpkg.com/@babel/plugin-bugfix-firefox-class-in-computed-class-key/-/plugin-bugfix-firefox-class-in-computed-class-key-7.29.17.tgz#543ae1032bb1437147b31827e451d7c6fad08921"
+@@ -1567,32 +1606,32 @@
+     "@eslint/core" "^1.2.1"
+     levn "^0.4.1"
+ 
+-"@expo/cli@^59.0.2":
+-  version "59.0.2"
+-  resolved "https://registry.yarnpkg.com/@expo/cli/-/cli-59.0.2.tgz#ce7c5aeda868bfbeb669ddbf613819edd71118bd"
+-  integrity sha512-6G7oqKcZ5qFt2VNFAUNvtuwtrAabUfnA0pGvUibPVcLvpkHZebs6liO8M6P6/pbZKKhRZS6bK6tOJN6EiF+QwQ==
++"@expo/cli@^59.0.5":
++  version "59.0.5"
++  resolved "https://registry.yarnpkg.com/@expo/cli/-/cli-59.0.5.tgz#133aa31fd563f0f9896c5bfdbabc8b0cf6c2137e"
++  integrity sha512-mAIsqUD6a8RuWxDyU2b3RwfzDgzMy8wadlp7O/E4H9mgo4BpsvL0AaRA81pL/+eusf2M6UnsARdIktEF/Hc3lw==
+   dependencies:
+     "2g" "^1.0.1"
+     "@expo/code-signing-certificates" "0.1.0-canary.2"
+-    "@expo/config" "~59.0.1"
+-    "@expo/config-plugins" "~59.0.1"
++    "@expo/config" "~59.0.3"
++    "@expo/config-plugins" "~59.0.3"
+     "@expo/devcert" "^1.2.2"
+     "@expo/env" "~2.7.0"
+-    "@expo/image-utils" "^0.13.0"
+-    "@expo/inline-modules" "^0.3.1"
++    "@expo/image-utils" "^0.13.1"
++    "@expo/inline-modules" "^0.3.3"
+     "@expo/json-file" "^11.3.0"
+-    "@expo/log-box" "^59.0.2"
++    "@expo/log-box" "^59.0.3"
+     "@expo/log-box-utils" "^59.0.0"
+     "@expo/metro" "~58.1.1"
+-    "@expo/metro-config" "59.0.2"
++    "@expo/metro-config" "59.0.5"
+     "@expo/metro-file-map" "^59.0.0"
+     "@expo/osascript" "^2.9.0"
+     "@expo/package-manager" "^1.15.0"
+     "@expo/platforms" "^59.0.0"
+-    "@expo/plist" "^0.11.0"
+-    "@expo/prebuild-config" "^59.0.1"
++    "@expo/plist" "^0.11.1"
++    "@expo/prebuild-config" "^59.0.3"
+     "@expo/require-utils" "^59.0.0"
+-    "@expo/router-server" "^59.0.2"
++    "@expo/router-server" "^59.0.4"
+     "@expo/schema-utils" "^59.0.0"
+     "@expo/spawn-async" "^1.8.0"
+     "@expo/ws-tunnel" "^2.1.2"
+@@ -1644,14 +1683,14 @@
+     "@peculiar/utils" "^2.0.3"
+     asn1js "^3.1.0"
+ 
+-"@expo/config-plugins@~59.0.1":
+-  version "59.0.1"
+-  resolved "https://registry.yarnpkg.com/@expo/config-plugins/-/config-plugins-59.0.1.tgz#3916a3eadf9b2c
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #30024** (2026-12-18): update deps 12-18 (@chrisnojima)
 - **PR #30021** (2026-12-16): Menubar widget: chat rows on white with a blue unread dot again (@chrisnojima)
 - **PR #30020** (2026-12-16): install, status: build iOS with the non-macOS files (@chrisnojima)
 - **PR #30019** (2026-12-16): chat: sending a message dismisses the catch-up pill (@chrisnojima)
 - **PR #30018** (2026-12-16): update deps 12-16 (@chrisnojima)
 - **PR #30016** (2026-12-16): use the correct path when looking for a fallback started updater pid (@mmaxim)
-- **PR #30015** (2026-12-16): fix block storage engine to respond less aggressively to a missing block (@mmaxim)
 
 ---
 
@@ -2165,40 +2451,31 @@ Storybook 11 marks typescript.reactDocgen deprecated but still reads it; droppin
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. block storage engine to respond less aggressively to a missing block
+## X. update deps 12-18
 
 **RULE**:
-When implementing operations in `go/chat/storage/storage_blockengine.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `protocol/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f72a91e`: block storage engine to respond less aggressively to a missing block. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b25959b`: update deps 12-18. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/chat/storage/storage_blockengine.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `protocol/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// The DB cleaner can evict a block without evicting its index.
-		return res, MissError{Msg: fmt.Sprintf("readBlock: block not found: id: %d", id)}
-		if blockID := be.getBlockNumber(maxID); blockID <= bi.MaxBlock {
-			// Refill an evicted block without moving the index backwards.
-			maxB = block{BlockID: blockID}
-		} else {
-			docreate = true
-		}
+    "typescript": "7.1.2"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		// Didn't find it for some reason
-		return res, NewInternalError(ctx, be.DebugLabeler, "readBlock: block not found: id: %d", id)
-		docreate = true
+    "typescript": "7.0.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f72a91e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b25959b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

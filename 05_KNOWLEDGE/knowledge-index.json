@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T08:08:09.940Z",
+  "last_updated": "2026-12-20T08:31:27.950Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38692,
+  "total_items": 38704,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216759,8 +216759,8 @@
       "slug": "salvo-rs-salvo",
       "platform": "github",
       "source_url": "https://github.com/salvo-rs/salvo",
-      "source_version": "def6498c",
-      "content_hash": "d4c43e29bd5d64393983419328857a0ca00b58f610efd85e8d3dbc8818fbcb14",
+      "source_version": "e40971dd",
+      "content_hash": "72effd36593f99875d85657d910b59c0d95f4e5190734047966cc5fb84b2e129",
       "dossier_path": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "promoted_rules": [
@@ -216798,6 +216798,21 @@
           "number": 14813,
           "title": "consolidate workflows, add rust-cache, and harden release preflight",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15110,
+          "title": "Atomic State Waiter Registration Order Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15111,
+          "title": "Zero-Allocation Chunked Stream Digest Calculation",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15112,
+          "title": "Dynamic Transport Timeout Relaxation for Protocol Upgrades",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216805,7 +216820,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T17:04:32.421Z",
+      "verified_at": "2026-12-20T08:29:30.969Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216857,10 +216872,10 @@
       "relative_path": "08_VERIFICATION/salvo-rs-salvo-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo.md",
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "def6498c",
-      "content_hash": "00c9053c1bd71f61bb9db9e73f81a778681211a2fd955d7b83b42b08878e3ea1",
+      "source_version": "e40971dd",
+      "content_hash": "57f8e0553297b18e85f1868de258400f98e6e964ba4a0389c96a454ea54faedb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T17:04:34.602Z"
+      "persisted_at": "2026-12-20T08:29:33.708Z"
     },
     "learn-github-zulip-zulip": {
       "learning_id": "learn-github-zulip-zulip",
@@ -217230,9 +217245,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "02851a27584084b1c459bb6fdf8bc9d156d709eb573f7ef670cffcb297542aee",
+      "content_hash": "b0e1aa301bff7487ff655c65c80bfadfdb247e4a207f2bd0b12d58a3730df11a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T17:04:51.901Z"
+      "persisted_at": "2026-12-20T08:31:15.058Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian",
@@ -231896,8 +231911,8 @@
       "slug": "keybase-client",
       "platform": "github",
       "source_url": "https://github.com/keybase/client",
-      "source_version": "c0489b55",
-      "content_hash": "5ba36fe904542e09f597182cf0cdd20e9764d7ea32582ed81d2960740fc2bb46",
+      "source_version": "1b25959b",
+      "content_hash": "c18da3df1565cd91af596a458185e750b4ec3aa00c5a2414a438e01137efb9eb",
       "dossier_path": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "promoted_rules": [
@@ -231955,6 +231970,11 @@
           "number": 14495,
           "title": "block storage engine to respond less aggressively to a missing block",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15113,
+          "title": "update deps 12-18",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231962,7 +231982,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T23:18:22.101Z",
+      "verified_at": "2026-12-20T08:30:33.279Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232004,10 +232024,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "repository": "keybase/client",
-      "source_version": "c0489b55",
-      "content_hash": "04d36051301da7c3a2fc69b6b3bcfe87538720bbe6a0a91b60fe587cc0bbc8a0",
+      "source_version": "1b25959b",
+      "content_hash": "19bd01d1ad1ed1f9cd61781d44bffae0cd4be304d9878cf6136d561a25c2c152",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T23:18:23.083Z"
+      "persisted_at": "2026-12-20T08:30:34.718Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client",
@@ -232016,10 +232036,10 @@
       "relative_path": "08_VERIFICATION/keybase-client-verification-protocol-empirical-defect-shield-for-keybase-client.md",
       "title": "Verification Protocol: Empirical Defect Shield for keybase/client",
       "repository": "keybase/client",
-      "source_version": "c0489b55",
-      "content_hash": "499a140d55501692f8bd78bd5f49ae7d6cc0fe263627462bdaa6698c661097bc",
+      "source_version": "1b25959b",
+      "content_hash": "80673e73be5c358b03b8426941d8ea9cc0c07fd76109c35cc4277eaf84a17b4c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:18:23.417Z"
+      "persisted_at": "2026-12-20T08:30:35.162Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari",
@@ -232041,9 +232061,9 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "a914ac9649af779ed1e4b0dbf88ab1064cbea517cd2e76aafceb32eea23aed32",
+      "content_hash": "f9be70fb5bd051fccae6f46fccb5866a0254707a615d73fe5a1b5ef9fe0347f1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T23:18:35.191Z"
+      "persisted_at": "2026-12-20T08:31:22.924Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings",
@@ -232053,9 +232073,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for keybase-client-learnings",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "b608ca3d1da859dae1dbe0837959b7244bcde2297528fa3eee60b797dd4b05a6",
+      "content_hash": "8cea3b392790d5306a0b7e52f4a76cbe03c921f1a0a1716f450d003a2b919a1b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:18:35.486Z"
+      "persisted_at": "2026-12-20T08:31:23.393Z"
     },
     "learn-huggingface-edge0-audio8-tts-realistic-0-6b": {
       "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
@@ -247574,8 +247594,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "d3355ddf",
-      "content_hash": "8de3a95959d164258b9080e98b3f60876f8647397240711e97e967bb3b0dc286",
+      "source_version": "329d19f2",
+      "content_hash": "c6421a334760d950ef33d73f8b90b35437dd106674cdb508ece92ad4709894e3",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -247713,6 +247733,11 @@
           "number": 14881,
           "title": "local timeouts after wall-clock steps",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15109,
+          "title": "Backport CVE-2026-124851 fix to zstd 1.5.7",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247720,7 +247745,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:18:09.105Z",
+      "verified_at": "2026-12-20T08:28:21.373Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247762,10 +247787,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "d3355ddf",
-      "content_hash": "30a2d3952a5698a90d949af516ecb3e594875bf85199690487ed3ac531065d80",
+      "source_version": "329d19f2",
+      "content_hash": "94dfd9a6a323bbc12a288350bf5ed46685bc042dad899c020a43e44b3984baad",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T02:18:10.573Z"
+      "persisted_at": "2026-12-20T08:28:22.803Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -247774,10 +247799,10 @@
       "relative_path": "08_VERIFICATION/ydb-platform-ydb-verification-protocol-empirical-defect-shield-for-ydb-platform-.md",
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform/ydb",
       "repository": "ydb-platform/ydb",
-      "source_version": "d3355ddf",
-      "content_hash": "6eadf70f6b39d4a9faf2885664cf8e24d76d5eee35377e0da365ff808aeb7ea8",
+      "source_version": "329d19f2",
+      "content_hash": "b289dd6246c2f02caaf42200d1aa8b245ecb56730c5f29094dc65bd466a1a0a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:18:10.982Z"
+      "persisted_at": "2026-12-20T08:28:23.314Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -272713,9 +272738,9 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8467a5484e1caa82012b93fa2e17fc3b2a9b2d3a53be3baf8dcc0022831507f5",
+      "content_hash": "e25e9db75e7da1dbb105d66e83b65ae5b2857659f2f061d289b73dc7dd793910",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T06:24:38.937Z"
+      "persisted_at": "2026-12-20T08:31:27.488Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings",
@@ -272725,9 +272750,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform-ydb-learnings",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "0db1917654d313bd76c87604b1bf40bd8569aa64536d1a8d7be9731f83f5f220",
+      "content_hash": "4fd26ded2fbbd0d51e28347070d55089d84916ca1c72f6e4571c6cf8bb6a77fa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:24:39.255Z"
+      "persisted_at": "2026-12-20T08:31:27.950Z"
     },
     "rule-8694": {
       "learning_id": "rule-8694",
@@ -543277,6 +543302,160 @@
       "content_hash": "70279d98fc0c8fe106a1f94dc728145013fa97c2ebcee435b80f7598882fd7d1",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T08:07:23.787Z"
+    },
+    "rule-15109": {
+      "learning_id": "rule-15109",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15109,
+      "title": "Backport CVE-2026-124851 fix to zstd 1.5.7",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "329d19f2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:28:21.373Z"
+    },
+    "candidate_directive-backport-cve-2026-124851-fix-to-zstd-1-5-7": {
+      "item_id": "candidate_directive-backport-cve-2026-124851-fix-to-zstd-1-5-7",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-77LG-backport-cve-2026-124851-fix-to-zstd-1-5-7.md",
+      "title": "Backport CVE-2026-124851 fix to zstd 1.5.7",
+      "repository": "ydb-platform-ydb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7a50a84d9db948d037b581c5cc3065d886c0b03c17a2627521ef434a830f578c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T08:31:27.028Z"
+    },
+    "rule-15110": {
+      "learning_id": "rule-15110",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15110,
+      "title": "Atomic State Waiter Registration Order Invariant",
+      "source_url": "https://github.com/salvo-rs/salvo",
+      "source_version": "e40971dd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:29:30.969Z"
+    },
+    "rule-15111": {
+      "learning_id": "rule-15111",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15111,
+      "title": "Zero-Allocation Chunked Stream Digest Calculation",
+      "source_url": "https://github.com/salvo-rs/salvo",
+      "source_version": "e40971dd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:29:30.969Z"
+    },
+    "rule-15112": {
+      "learning_id": "rule-15112",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15112,
+      "title": "Dynamic Transport Timeout Relaxation for Protocol Upgrades",
+      "source_url": "https://github.com/salvo-rs/salvo",
+      "source_version": "e40971dd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:29:30.969Z"
+    },
+    "candidate_directive-atomic-state-waiter-registration-order-invariant": {
+      "item_id": "candidate_directive-atomic-state-waiter-registration-order-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6WVG-atomic-state-waiter-registration-order-invariant.md",
+      "title": "Atomic State Waiter Registration Order Invariant",
+      "repository": "salvo-rs-salvo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fdde0092c8a5a0607a4c4d6508feb9c5c1aea1748fdde45e4898cebec31a2699",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T08:31:13.134Z"
+    },
+    "candidate_directive-zero-allocation-chunked-stream-digest-calculation": {
+      "item_id": "candidate_directive-zero-allocation-chunked-stream-digest-calculation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6WVG-zero-allocation-chunked-stream-digest-calculation.md",
+      "title": "Zero-Allocation Chunked Stream Digest Calculation",
+      "repository": "salvo-rs-salvo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d74322fbee9a7254840da6aada725a7f968806120442217bca5c562d84c5474",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T08:31:13.629Z"
+    },
+    "candidate_directive-dynamic-transport-timeout-relaxation-for-protocol-upgrades": {
+      "item_id": "candidate_directive-dynamic-transport-timeout-relaxation-for-protocol-upgrades",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6WVH-dynamic-transport-timeout-relaxation-for-protocol-upgrades.md",
+      "title": "Dynamic Transport Timeout Relaxation for Protocol Upgrades",
+      "repository": "salvo-rs-salvo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0204fae787167f8d8ff8b30ba49e06bccd02012b0cea94befd90d8ff69bab2af",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T08:31:14.137Z"
+    },
+    "domain_intelligence-architecture-intelligence-salvo-rs-salvo-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-salvo-rs-salvo-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-salvo-rs-salvo-architecture-intelligence-salvo-rs-salvo-core-invariants.md",
+      "title": "Architecture Intelligence: salvo-rs/salvo Core Invariants",
+      "repository": "salvo-rs/salvo",
+      "source_version": "e40971dd",
+      "content_hash": "ef0f48e448e192f1dc757c2c3408ca51862dfc8ce6f098c092a660957f468568",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T08:29:33.297Z"
+    },
+    "rule-15113": {
+      "learning_id": "rule-15113",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15113,
+      "title": "update deps 12-18",
+      "source_url": "https://github.com/keybase/client",
+      "source_version": "1b25959b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:30:33.279Z"
+    },
+    "candidate_directive-update-deps-12-18": {
+      "item_id": "candidate_directive-update-deps-12-18",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7437-update-deps-12-18.md",
+      "title": "update deps 12-18",
+      "repository": "keybase-client-learnings",
+      "source_version": "HEAD",
+      "content_hash": "be01eb788da254a461cc88a415162bd7bceddf5b42882dff44469b868e175cd8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T08:31:22.484Z"
+    },
+    "domain_intelligence-architecture-intelligence-salvo-rs-salvo-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-salvo-rs-salvo-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-salvo-rs-salvo-learnings-architecture-intelligence-salvo-rs-salvo-learnings-core.md",
+      "title": "Architecture Intelligence: salvo-rs-salvo-learnings Core Invariants",
+      "repository": "salvo-rs-salvo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eda31637cbed0d5fde3323a63e108c35ea4e284666a3b79df8199e7f56a98dfa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T08:31:14.629Z"
     }
   },
   "ai-builder-brain": {

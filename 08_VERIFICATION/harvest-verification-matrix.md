@@ -20560,3 +20560,7 @@
 | `CYCLE-20261220-BUI3` | `2026-12-20T08:07:03.723Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15103` | Yes (`ec4df89c...`) |
 | `CYCLE-20261220-C2FL` | `2026-12-20T08:07:14.001Z` | `berty/berty` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15106, Rule 15107, Rule 15108` | Yes (`422b1e7b...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T08:08:05.686Z` | `greptimeteam-greptimedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-D5C26812` [Domain I] | Yes (`27d0e231...`) |
+| `CYCLE-20261220-38QI` | `2026-12-20T08:28:21.882Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15109` | Yes (`c6421a33...`) |
+| `CYCLE-20261220-4QER` | `2026-12-20T08:29:31.443Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15110, Rule 15111, Rule 15112` | Yes (`72effd36...`) |
+| `CYCLE-20261220-62JG` | `2026-12-20T08:30:33.820Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15113` | Yes (`c18da3df...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T08:31:12.245Z` | `salvo-rs-salvo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B83BB22A` [Domain H] | Yes (`7d6ad991...`) |

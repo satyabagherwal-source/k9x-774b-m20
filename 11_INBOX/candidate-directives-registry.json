@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T08:08:07.442Z",
+  "last_updated": "2026-12-20T08:31:27.028Z",
   "directives": [
     {
       "id": "CD-001",
@@ -170829,6 +170829,88 @@
       "source_repo": "greptimeteam-greptimedb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C2C000-ingestion-stalls-caused-by-mutex-content.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-77LG",
+      "directive_title": "Backport CVE-2026-124851 fix to zstd 1.5.7",
+      "source_repo": "ydb-platform-ydb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-77LG-backport-cve-2026-124851-fix-to-zstd-1-5-7.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6WVG",
+      "directive_title": "Zero-Allocation Chunked Stream Digest Calculation",
+      "source_repo": "salvo-rs-salvo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6WVG-zero-allocation-chunked-stream-digest-calculation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6WVH",
+      "directive_title": "Dynamic Transport Timeout Relaxation for Protocol Upgrades",
+      "source_repo": "salvo-rs-salvo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6WVH-dynamic-transport-timeout-relaxation-for-protocol-upgrades.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-7437",
+      "directive_title": "update deps 12-18",
+      "source_repo": "keybase-client-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7437-update-deps-12-18.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-CF2967",
+      "directive_title": "Router Compilation Failure Under Method Chaining and Procedural Macro Churn (BUG-SALVO-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "salvo-rs-salvo",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CF2967-router-compilation-failure-under-method-.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-6WVG",
+      "directive_title": "Atomic State Waiter Registration Order Invariant",
+      "source_repo": "salvo-rs-salvo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6WVG-atomic-state-waiter-registration-order-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-F223AE",
+      "directive_title": "update deps 12-18",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "keybase-client",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F223AE-update-deps-12-18.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-1458BB",
+      "directive_title": "Backport CVE-2026-124851 fix to zstd 1.5.7",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ydb-platform-ydb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1458BB-backport-cve-2026-124851-fix-to-zstd-1-5.md",
       "staged_date": "2026-12-20"
     }
   ]
