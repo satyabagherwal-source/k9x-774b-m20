@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T21:14:11.820Z",
-  "total_cycles_completed": 19380,
-  "total_learnings_persisted": 19380,
-  "total_rules_promoted": 16407,
+  "last_updated": "2026-12-20T21:28:21.081Z",
+  "total_cycles_completed": 19381,
+  "total_learnings_persisted": 19381,
+  "total_rules_promoted": 16408,
   "history": [
-    {
-      "timestamp": "2026-12-19T19:06:52.612Z",
-      "repository": "crate/crate",
-      "learningId": "learn-github-crate-crate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T19:06:54.734Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-20T21:14:11.820Z",
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T21:28:21.081Z",
+      "repository": "sqldelight/sqldelight",
+      "learningId": "learn-github-sqldelight-sqldelight",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

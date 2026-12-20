@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T21:14:22.851Z",
+  "last_updated": "2026-12-20T21:28:32.027Z",
   "total_records": 4540,
   "domains": {
     "A": {
@@ -11273,8 +11273,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "433f8598c95b63c79cd890467e5ae23eb304d7b3f98620041c39f3ca268f0589",
-      "created_at": "2026-12-20T21:14:22.851Z"
+      "content_hash": "966747867684054288c23d6a10618d07b2610aeda55a5c0065f8f37b6bfccf02",
+      "created_at": "2026-12-20T21:28:32.027Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -20217,8 +20217,8 @@
       "title": "Architecture Intelligence: sqldelight/sqldelight Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqldelight-sqldelight-architecture-intelligence-sqldelight-sqldelight-core-invar.md",
       "repository": "sqldelight/sqldelight",
-      "content_hash": "0623361a3f40f2c761c2f2840649171b0de541119b2e889c397102ac883d5460",
-      "created_at": "2026-12-17T11:04:01.437Z"
+      "content_hash": "32dd7dab80827c95e4bfd0ef55832f12b7604503d01ebb1d022a56a15f65e170",
+      "created_at": "2026-12-20T21:28:21.979Z"
     },
     "domain_intelligence-architecture-intelligence-vespa-engine-vespa-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vespa-engine-vespa-core-invariants",
@@ -20287,8 +20287,8 @@
       "title": "Architecture Intelligence: sqldelight-sqldelight-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqldelight-sqldelight-learnings-architecture-intelligence-sqldelight-sqldelight-.md",
       "repository": "sqldelight-sqldelight-learnings",
-      "content_hash": "909143ae66339d6e822cadb15358a547628414c442cb78ca9cddfd568d21915d",
-      "created_at": "2026-12-17T11:04:13.014Z"
+      "content_hash": "695b360c3384b5e8091c2e467461aa427a669be7d3a0e26dac3991e153a712df",
+      "created_at": "2026-12-20T21:28:27.036Z"
     },
     "domain_intelligence-architecture-intelligence-vespa-engine-vespa-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vespa-engine-vespa-learnings-core-invariants",
@@ -80947,8 +80947,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "21719fe1e081c3557a107bbf75b8abe28e1c124f6f16b0a85fd5b0db7bd6e4ba",
-      "created_at": "2026-12-20T21:14:20.410Z"
+      "content_hash": "cbdb7fd012d5053ee3c9575e2dfb95886c25a7b1f580e5357b104315070290f8",
+      "created_at": "2026-12-20T21:28:29.537Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

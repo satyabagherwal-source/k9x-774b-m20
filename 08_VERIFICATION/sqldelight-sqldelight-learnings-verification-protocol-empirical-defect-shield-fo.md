@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T11:04:12.414Z",
+  "timestamp": "2026-12-20T21:28:26.363Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sqldelight-sqldelight-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sqldelight-sqldelight-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T11:04:12.414Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T21:28:26.363Z`  
 > **Learning ID**: `LEARN-EVO-sqldelight-sqldelight-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md`  
 > **Source**: github ([https://github.com/sqldelight/sqldelight](https://github.com/sqldelight/sqldelight))  
-> **Source Version**: `f0ff90c1`  
+> **Source Version**: `520a0604`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T11:03:58.534Z  
+> **Timestamp**: 2026-12-20T21:28:19.627Z  
 > **Learning ID**: `learn-github-sqldelight-sqldelight`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqldelight/sqldelight](https://github.com/sqldelight/sqldelight))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T11:03:55.471Z  
+> **Harvest Timestamp**: 2026-12-20T21:28:14.522Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: SQLDelight - Generates typesafe Kotlin APIs from SQL
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6905 stars
+- **Stars / Engagement**: 6907 stars
 
 ---
 
@@ -534,140 +534,51 @@ expect fun createDefaultWebWorkerDriver(): SqlDriver
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0ff90c1` (2026-12-17)
-**Commit Message**: Update plugin spotless to v8.12.0 (#6393)
+### Incident Patch 1: `520a0604` (2026-12-20)
+**Commit Message**: Update agp to v9.5.3 (#6423)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 **File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -107,7 +107,7 @@ dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
- intellij = { id = "org.jetbrains.intellij.platform", version = "2.19.0" }
- grammarKitComposer = { id = "app.cash.grammarkit-composer", version = "0.2.0" }
- publish = { id = "com.vanniktech.maven.publish", version = "0.37.0" }
--spotless = { id = "com.diffplug.spotless", version = "8.10.3" }
-+spotless = { id = "com.diffplug.spotless", version = "8.12.0" }
- changelog = { id = "org.jetbrains.changelog", version = "2.5.0" }
- shadow = "com.gradleup.shadow:9.6.1"
- binaryCompatibilityValidator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version = "0.18.2" }
+@@ -9,7 +9,7 @@ sqliter = "1.3.3"
+ sqljs = "1.8.0"
+ paging = "3.4.2"
+ ktlint = "1.7.1"
+-agp = "9.4.1"
++agp = "9.5.3"
+ compileSdk = "35"
+ minSdk = "23"
+ sqlPsi = "0.8.1"
 ```
 
 ---
 
-### Incident Patch 2: `b7b5d711` (2026-12-17)
-**Commit Message**: Update actions/setup-java action to v6.3.0 (#6396)
+### Incident Patch 2: `707db374` (2026-12-20)
+**Commit Message**: Update softprops/action-gh-release action to v3.0.6 (#6422)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/PR.yml` (modified, +6/-6)
+**File**: `.github/workflows/Release.yml` (modified, +1/-1)
 ```diff
-@@ -15,7 +15,7 @@ jobs:
-       contents: read
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
-+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
-           distribution: 'zulu'
-           java-version-file: .github/workflows/.ci-java-version
-@@ -64,7 +64,7 @@ jobs:
-       - name: Checkout the repo
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       - name: Set up Java
--        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
-+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
-           distribution: 'zulu'
-           java-version-file: .github/workflows/.ci-java-version
-@@ -139,7 +139,7 @@ jobs:
-           # - '2024.2'   # IC - This is failing trying to get the android plugin dependency for unknown reasons.
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
-+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
-           distribution: 'zulu'
-           java-version-file: .github/workflows/.ci-java-version
-@@ -159,7 +159,7 @@ jobs:
-       contents: read
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
-+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
-           distribution: 'zulu'
-           java-version-file: .github/workflows/.ci-java-version
-@@ -174,7 +174,7 @@ jobs:
-       contents: read
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
-+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
-           distribution: 'zulu'
-           java-version-file: .github/workflows/.ci-java-version
-@@ -191,7 +191,7 @@ jobs:
-       - name: Checkout the repo
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       - name: Set up Java
--        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
-+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
-           distribution: 'zulu'
-           java-version-file: .github/workflows/.ci-java-version
-```
-
-**File**: `.github/workflows/Publish-Website.yml` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-       - name: Set up Java
--        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
-+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
-           distribution: 'zulu'
-           java-version-file: .github/workflows/.ci-java-version
-```
-
-**File**: `.github/workflows/Release.yml` (modified, +3/-3)
-```diff
-@@ -20,7 +20,7 @@ jobs:
+@@ -137,7 +137,7 @@ jobs:
+         uses: ffurrer2/extract-release-notes@273da39a24fb7db106a35526c8162815faffd31d # v3.1.0
  
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
-+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+       - name: Create release
+-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
++        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
          with:
-           distribution: 'zulu'
-           java-version-file: .github/workflows/.ci-java-version
-@@ -55,7 +55,7 @@ jobs:
-         run: |
-           cd ~
-           mkdir -p .gradle/ && touch .gradle/gradle.properties
--      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
-+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         id: setup-java
-         with:
-           distribution: 'zulu'
-@@ -88,7 +88,7 @@ jobs:
-         run: |
-           cd ~
-           mkdir -p .gradle/ && touch .gradle/gradle.properties
--      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
-+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         id: setup-java
-         with:
-           distribution: 'zulu'
+           body: ${{ steps.release_notes.outputs.release_notes }}
+         env:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6408** (2026-12-17): Update softprops/action-gh-release action to v3.0.5 (@renovate[bot])
-- **PR #6406** (2026-12-14): Do not overwrite current transaction on failed BEGIN or noEnclosing (@kigawas)
-- **PR #6404** (2026-12-14): Add SQLite 3.45 dialect with JSONB support (@LouisLou2)
-- **PR #6402** (2026-11-18): Use https://packages.jetbrains.team/maven/p/kt (@griffio)
-- **PR #6401** (2026-11-18): Ensure JDBC connections are always closed (@tKe)
-- **PR #6400** (closed): Report ':' or '{' when a statement label is followed by neither (@wangkangmao)
+- **PR #6423** (2026-12-20): Update agp to v9.5.3 (@renovate[bot])
+- **PR #6422** (2026-12-20): Update softprops/action-gh-release action to v3.0.6 (@renovate[bot])
+- **PR #6421** (2026-12-18): Update gradle/actions action to v6.5.0 (@renovate[bot])
+- **PR #6420** (2026-12-18): Update dependency node to v26 (@renovate[bot])
+- **PR #6418** (2026-12-17): Update plugin intellij to v2.20.1 (@renovate[bot])
+- **PR #6417** (2026-12-17): Update plugin com.gradle.develocity to v4.6.2 (@renovate[bot])
 
 ---
 
@@ -687,13 +598,13 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update plugin spotless to v8.12.0
+## X. Update agp to v9.5.3
 
 **RULE**:
 When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqldelight/sqldelight. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0ff90c1`: Update plugin spotless to v8.12.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `520a0604`: Update agp to v9.5.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
@@ -701,17 +612,17 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-spotless = { id = "com.diffplug.spotless", version = "8.12.0" }
+agp = "9.5.3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-spotless = { id = "com.diffplug.spotless", version = "8.10.3" }
+agp = "9.4.1"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0ff90c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `520a0604` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

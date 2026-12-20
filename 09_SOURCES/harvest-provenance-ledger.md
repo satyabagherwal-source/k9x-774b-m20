@@ -20667,3 +20667,4 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `49f9fd02` | Multi-dimensional audit evidence | 2026-12-20T20:48:10.045Z |
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `4da91305` | Multi-dimensional audit evidence | 2026-12-20T21:01:01.227Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `17fdff80` | Multi-dimensional audit evidence | 2026-12-20T21:14:11.812Z |
+| `learn-github-sqldelight-sqldelight` | `https://github.com/sqldelight/sqldelight` | `520a0604` | Multi-dimensional audit evidence | 2026-12-20T21:28:21.074Z |

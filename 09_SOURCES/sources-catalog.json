@@ -6693,10 +6693,10 @@
     "repository": "sqldelight/sqldelight",
     "platform": "github",
     "sourceUrl": "https://github.com/sqldelight/sqldelight",
-    "sourceVersion": "f0ff90c1",
+    "sourceVersion": "520a0604",
     "license": "Apache-2.0",
-    "contentHash": "3be78783dd7a6d11cf7d57d71ea21404dd6df47129fd30e12c90e1461171bb0c",
-    "lastHarvestedAt": "2026-12-17T11:04:00.629Z",
+    "contentHash": "689c01efaf9fe76280128b47077b8f948652a55c5bc62cc37561d7dbab202b92",
+    "lastHarvestedAt": "2026-12-20T21:28:21.074Z",
     "learningId": "learn-github-sqldelight-sqldelight"
   },
   "kubernetes-sigs-aws-load-balancer-controller": {

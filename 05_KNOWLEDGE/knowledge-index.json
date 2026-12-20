@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T21:14:23.278Z",
+  "last_updated": "2026-12-20T21:28:32.383Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "433f8598c95b63c79cd890467e5ae23eb304d7b3f98620041c39f3ca268f0589",
+      "content_hash": "966747867684054288c23d6a10618d07b2610aeda55a5c0065f8f37b6bfccf02",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T21:14:22.851Z"
+      "persisted_at": "2026-12-20T21:28:32.027Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a1cdf5b09b52386ba5c79c80428aebe1dbb5f71a61093be42e7c10757bd88e0",
+      "content_hash": "8a9cb599b5d5161ec42a08107d3b4bd6e84e2ee2c40721050788065f59e2b706",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T21:14:23.278Z"
+      "persisted_at": "2026-12-20T21:28:32.383Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -250333,8 +250333,8 @@
       "slug": "sqldelight-sqldelight",
       "platform": "github",
       "source_url": "https://github.com/sqldelight/sqldelight",
-      "source_version": "f0ff90c1",
-      "content_hash": "3be78783dd7a6d11cf7d57d71ea21404dd6df47129fd30e12c90e1461171bb0c",
+      "source_version": "520a0604",
+      "content_hash": "689c01efaf9fe76280128b47077b8f948652a55c5bc62cc37561d7dbab202b92",
       "dossier_path": "07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md",
       "promoted_rules": [
@@ -250349,6 +250349,11 @@
           "status": "PROMOTED_AND_VERIFIED"
         },
         {
+          "number": 11843,
+          "title": "Update agp to v9.5.3",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
           "number": 14587,
           "title": "Update plugin spotless to v8.12.0",
           "status": "PROMOTED_AND_VERIFIED"
@@ -250359,7 +250364,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T11:04:00.122Z",
+      "verified_at": "2026-12-20T21:28:20.547Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250401,10 +250406,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqldelight-sqldelight-architecture-intelligence-sqldelight-sqldelight-core-invar.md",
       "title": "Architecture Intelligence: sqldelight/sqldelight Core Invariants",
       "repository": "sqldelight/sqldelight",
-      "source_version": "f0ff90c1",
-      "content_hash": "0623361a3f40f2c761c2f2840649171b0de541119b2e889c397102ac883d5460",
+      "source_version": "520a0604",
+      "content_hash": "32dd7dab80827c95e4bfd0ef55832f12b7604503d01ebb1d022a56a15f65e170",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T11:04:01.437Z"
+      "persisted_at": "2026-12-20T21:28:21.979Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqldelight-sqldelight": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqldelight-sqldelight",
@@ -250413,10 +250418,10 @@
       "relative_path": "08_VERIFICATION/sqldelight-sqldelight-verification-protocol-empirical-defect-shield-for-sqldelig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqldelight/sqldelight",
       "repository": "sqldelight/sqldelight",
-      "source_version": "f0ff90c1",
-      "content_hash": "6a0e421e2c6b95e9503c8397b5fe7c197c47fd9ab94874b011a1777f566492a0",
+      "source_version": "520a0604",
+      "content_hash": "25465517ad893af2330fe6b1e3d786b2f817789685625fabddd5fc5bec1fef08",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T11:04:01.917Z"
+      "persisted_at": "2026-12-20T21:28:22.402Z"
     },
     "learn-github-vespa-engine-vespa": {
       "learning_id": "learn-github-vespa-engine-vespa",
@@ -250850,9 +250855,9 @@
       "title": "Architecture Intelligence: sqldelight-sqldelight-learnings Core Invariants",
       "repository": "sqldelight-sqldelight-learnings",
       "source_version": "HEAD",
-      "content_hash": "909143ae66339d6e822cadb15358a547628414c442cb78ca9cddfd568d21915d",
+      "content_hash": "695b360c3384b5e8091c2e467461aa427a669be7d3a0e26dac3991e153a712df",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T11:04:13.014Z"
+      "persisted_at": "2026-12-20T21:28:27.036Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqldelight-sqldelight-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqldelight-sqldelight-learning",
@@ -250862,9 +250867,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sqldelight-sqldelight-learnings",
       "repository": "sqldelight-sqldelight-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd5377fe90edbe844141f8feb4e6f91ca16b5fd39d093f1400b0abaefcf9711a",
+      "content_hash": "7772df4efbee45ccb8ed92fd5c61d01592e546530fc1a52ee7821ebbe6167327",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T11:04:13.474Z"
+      "persisted_at": "2026-12-20T21:28:27.391Z"
     },
     "domain_intelligence-architecture-intelligence-vespa-engine-vespa-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-vespa-engine-vespa-learnings-core-invariants",
@@ -419992,26 +419997,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11843,
       "title": "Update agp to v9.5.3",
-      "source_url": "https://github.com/JuulLabs/kable",
-      "source_version": "35363ddd",
+      "source_url": "https://github.com/sqldelight/sqldelight",
+      "source_version": "520a0604",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T22:05:41.864Z"
+      "verified_at": "2026-12-20T21:28:20.547Z"
     },
     "candidate_directive-update-agp-to-v9-5-3": {
       "item_id": "candidate_directive-update-agp-to-v9-5-3",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DANL-update-agp-to-v9-5-3.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YFG1-update-agp-to-v9-5-3.md",
       "title": "Update agp to v9.5.3",
-      "repository": "juullabs-kable-learnings",
+      "repository": "sqldelight-sqldelight-learnings",
       "source_version": "HEAD",
-      "content_hash": "502096b620047c357df375e69ebf9c4dc9fcb8ae237b2fb1d86f3c4a027291a1",
+      "content_hash": "d2ccd1895275daf0151e1ff0c4a85ff9cbb6f4477983a11f1f5625eedb2271fc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T22:05:55.378Z"
+      "persisted_at": "2026-12-20T21:28:26.545Z"
     },
     "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants",
@@ -542439,13 +542444,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GC4S-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YJBD-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3c09a6c2ec101d715920b53b2b8ab09cd146436ce420289f274d4c63efc8c45",
+      "content_hash": "c0e7b5ba27d3140873ea1856120871ad92d7d07740b1196627f0ff695ff2beb6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T21:14:22.444Z"
+      "persisted_at": "2026-12-20T21:28:31.562Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542455,9 +542460,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "21719fe1e081c3557a107bbf75b8abe28e1c124f6f16b0a85fd5b0db7bd6e4ba",
+      "content_hash": "cbdb7fd012d5053ee3c9575e2dfb95886c25a7b1f580e5357b104315070290f8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T21:14:20.410Z"
+      "persisted_at": "2026-12-20T21:28:29.537Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542467,9 +542472,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "3deade18741beec97c723ae5037fee75c060ecae2c834631848d42851cd4a9fc",
+      "content_hash": "b6c652f86e16be4ae15be9d41e2ff1bd7bae1432ce0d5463eb1d2914e1f0861c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T21:14:20.833Z"
+      "persisted_at": "2026-12-20T21:28:29.956Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",

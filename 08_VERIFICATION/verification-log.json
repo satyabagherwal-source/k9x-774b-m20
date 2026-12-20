@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-1BM3",
-    "timestamp": "2026-12-18T17:43:24.171Z",
-    "repository": "ukisai/Swift-Qwen4-35B-A3B",
-    "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b",
-    "contentHash": "97a0f14541ad42c1cfb3c79d14df26495e15d6e11b52eff02ea0491d0309e0ca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-TACJ",
     "timestamp": "2026-12-18T18:05:08.899Z",
     "repository": "thinkingmachines/Inkling-2-Mini-Base",
@@ -7490,6 +7475,21 @@
     "repository": "t8y2/dbx",
     "learningId": "learn-github-t8y2-dbx",
     "contentHash": "9885480be65937874568f27210afc856e5a685775b99a4958fc2aeba76b67466",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-YB7W",
+    "timestamp": "2026-12-20T21:28:21.068Z",
+    "repository": "sqldelight/sqldelight",
+    "learningId": "learn-github-sqldelight-sqldelight",
+    "contentHash": "689c01efaf9fe76280128b47077b8f948652a55c5bc62cc37561d7dbab202b92",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

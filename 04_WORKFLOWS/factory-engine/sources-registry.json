@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T21:14:16.144Z",
-    "lastVerified": "2026-12-20T21:14:16.144Z",
+    "lastChecked": "2026-12-20T21:28:25.382Z",
+    "lastVerified": "2026-12-20T21:28:25.382Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T20:35:39.019Z",
+    "lastChecked": "2026-12-20T21:28:20.482Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T20:35:39.020Z"
+    "lastVerified": "2026-12-20T21:28:20.482Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1569,9 +1569,9 @@
   "valeriansaliou-sonic": {
     "name": "sonic",
     "officialUrl": "https://github.com/valeriansaliou/sonic",
-    "lastChecked": "2026-12-19T15:13:59.135Z",
+    "lastChecked": "2026-12-20T21:28:17.952Z",
     "revisionIdentifier": "45c3cffb",
-    "lastVerified": "2026-12-19T15:13:59.135Z"
+    "lastVerified": "2026-12-20T21:28:17.952Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec",
@@ -1646,9 +1646,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-20T14:17:37.272Z",
+    "lastChecked": "2026-12-20T21:28:15.472Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-20T14:17:37.272Z"
+    "lastVerified": "2026-12-20T21:28:15.472Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -6060,8 +6060,8 @@
     "officialUrl": "https://github.com/octodns/octodns",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-19T18:25:29.370Z",
-    "lastVerified": "2026-12-19T18:25:29.370Z",
+    "lastChecked": "2026-12-20T21:28:12.973Z",
+    "lastVerified": "2026-12-20T21:28:12.973Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-octodns-octodns",
@@ -6718,12 +6718,12 @@
     "officialUrl": "https://github.com/sqldelight/sqldelight",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-17T11:03:55.471Z",
-    "lastVerified": "2026-12-17T11:03:55.471Z",
+    "lastChecked": "2026-12-20T21:28:14.522Z",
+    "lastVerified": "2026-12-20T21:28:14.522Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sqldelight-sqldelight",
-    "contentHash": "3be78783dd7a6d11cf7d57d71ea21404dd6df47129fd30e12c90e1461171bb0c",
+    "contentHash": "689c01efaf9fe76280128b47077b8f948652a55c5bc62cc37561d7dbab202b92",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -7845,9 +7845,9 @@
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
     "officialUrl": "https://github.com/bahdotsh/wrkflw",
-    "lastChecked": "2026-12-19T03:48:47.440Z",
+    "lastChecked": "2026-12-20T21:28:05.468Z",
     "revisionIdentifier": "7234f173",
-    "lastVerified": "2026-12-19T03:48:47.440Z"
+    "lastVerified": "2026-12-20T21:28:05.468Z"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
     "name": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -10245,9 +10245,9 @@
   "samvelik-sitemap-checker": {
     "name": "sitemap-checker",
     "officialUrl": "https://github.com/samvelik/sitemap-checker",
-    "lastChecked": "2026-12-15T03:36:15.003Z",
+    "lastChecked": "2026-12-20T21:28:07.889Z",
     "revisionIdentifier": "unknown",
-    "lastVerified": "2026-12-15T03:36:15.003Z"
+    "lastVerified": "2026-12-20T21:28:07.889Z"
   },
   "android-kotlin-multiplatform-samples": {
     "name": "kotlin-multiplatform-samples",
